@@ -420,23 +420,31 @@ def resolve(context, item_id: str, rel: str = "") -> Path:
     return path
 
 
+def _count(n, noun: str) -> str:
+    """Pure logic. "1 photo", "3 photos", "0 clips": a count with its noun in the right number."""
+    return f"{n} {noun}" + ("" if n == 1 else "s")
+
+
 def say(context, words: str = "") -> str:
     """For "what content do I have?" or "what content do I have for the walnut wand?": a craft's folder in a line, or
-    the folders with content, and how many photos are waiting to be tagged."""
+    the folders with content, and how many photos are waiting to be tagged; each count in the right number ("1 photo,
+    0 clips", `_count`)."""
     found = folders(context)
     low = (words or "").lower()
     named = next((f for f in found if f["product_id"] and f["name"].lower() in low), None)
     if named:
         if not (named["photos"] or named["videos"]):
             return f"{named['name']}'s folder is empty. Add photos or clips on the Maker Desk's Marketing tab."
-        return (f"{named['name']}: {named['photos']} photo(s), {named['videos']} clip(s), {named['posts']} post(s). "
+        return (f"{named['name']}: {_count(named['photos'], 'photo')}, {_count(named['videos'], 'clip')}, "
+                f"{_count(named['posts'], 'post')}. "
                 "Open it under Marketing, Content.")
     full = [f for f in found if f["product_id"] and (f["photos"] or f["videos"])]
     loose = next((f for f in found if not f["product_id"]), None)
     if not full and not loose:
         return "Your content library is empty. Add photos or clips with Add photo/video on the Marketing tab."
-    parts = [f"{f['name']} ({f['photos']} photo(s), {f['videos']} clip(s))" for f in full[:6]]
+    parts = [f"{f['name']} ({_count(f['photos'], 'photo')}, {_count(f['videos'], 'clip')})" for f in full[:6]]
     said = ("Content by craft: " + "; ".join(parts) + ".") if parts else "No craft has content yet."
     if loose:
-        said += f" {loose['photos'] + loose['videos']} item(s) aren't tagged to a craft yet."
+        count = loose['photos'] + loose['videos']
+        said += f" {_count(count, 'item')} {'isn' if count == 1 else 'aren'}'t tagged to a craft yet."
     return said

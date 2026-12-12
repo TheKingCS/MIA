@@ -894,7 +894,8 @@ def _build_context() -> AppContext:
     The greenhouse link is there too, on its own temporary folder.
     His learning paths are there too, on a temporary folder, and the household folder's files (his prints), and his
     fitness store and the action center the quick commands run through, and his flock; on his own model settings
-    (`_his_model_settings`), never the defaults' small fallback."""
+    (`_his_model_settings`), never the defaults' small fallback. The maker business's books (recipes, the business
+    book, the festival finder) are there too, on the temporary folder."""
     config = ConfigManager()
     for key, value in _his_model_settings().items():  # his model, never the defaults' small fallback (2026-12-01)
         config.set(f"llm.{key}", value)
@@ -990,6 +991,15 @@ def _build_context() -> AppContext:
     # files kept in the household's folder (a print part's STL and slice: core/print_parts._folder) go to the
     # temporary folder too, never his real data/prints (a live check, 2026-12-01, made a seed pot there)
     context.home_dir = _TEMP_DATA_DIR
+    # the maker business's books, kept in the temporary folder like the rest (the real runtime adds them in
+    # core/core_runtime.py); without them the festival finder said it "isn't on this MIA" (a day test, H-0105)
+    from core.business_book import BusinessBook
+    from core.craft_recipes import CraftRecipeBook
+    from core.festival_finder import FestivalBook
+
+    context.craft_recipes = CraftRecipeBook(context, data_dir=_TEMP_DATA_DIR)
+    context.business = BusinessBook(context, data_dir=_TEMP_DATA_DIR)
+    context.festivals = FestivalBook(context, data_dir=_TEMP_DATA_DIR)
     return context
 
 

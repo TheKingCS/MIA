@@ -93,6 +93,7 @@ def test_open_graph_tags_and_a_title_fill_in_when_theres_no_json_ld():
 
 
 def test_dates_his_words_give_are_read_in_code():
+    """Dates, times, names and places from his words, in code; a place keeps its "the"."""
     assert ei.dates_in("it's October 12-13", TODAY) == ("2027-10-12", "2027-10-13", True)
     assert ei.dates_in("Jan 16, 2027", TODAY) == ("2027-01-16", "2027-01-16", False)
     assert ei.dates_in("the 20th of December", TODAY)[0] == "2026-12-20"
@@ -103,7 +104,7 @@ def test_dates_his_words_give_are_read_in_code():
     assert ei.time_in("starts at 9 am") == "09:00" and ei.time_in("from 1:30pm") == "13:30"
     said = ei.details_from_words("we're selling, it's the Fall Craft Fair, October 12 at the county fairgrounds",
                                  TODAY)
-    assert (said.name, said.start, said.place) == ("Fall Craft Fair", "2027-10-12", "county fairgrounds")
+    assert (said.name, said.start, said.place) == ("Fall Craft Fair", "2027-10-12", "the county fairgrounds")
     assert ei.selling("we're selling at this") and not ei.selling("we're just going, not selling")
 
 
@@ -121,6 +122,7 @@ def test_a_login_wall_asks_for_his_details_and_his_next_words_finish_it(world):
 
 
 def test_the_model_is_the_last_resort_its_answer_checked_and_marked(world):
+    """The model reads a page only when code can't, its answer checked and marked as the model's."""
     prompts = []
 
     def model(prompt):

@@ -305,13 +305,23 @@ def break_even(context, booth_fee=0, miles=0, days=1, place: str = "", today: Op
 # ---------------------------------------------------------------- words
 
 
+_FEE_PLACES = {"etsy": "Etsy's fees", "square": "Square's fees", "paypal": "PayPal's fees", "ebay": "eBay's fees",
+               "card": "the share paid by card"}
+
+
 def _typical_note(context) -> str:
-    """The sentence naming the rates still at the typical default, or ""."""
+    """The sentence naming what's still at the typical default, in words, never the rates' key names: "Etsy's fees, Square's fees and the share paid by card are typical US figures..."; or
+    ""."""
     _r, typical = rates(context)
     if not typical:
         return ""
-    return (" Fees at typical US rates (" + ", ".join(k.replace("_", " ") for k in typical[:4])
-            + ("..." if len(typical) > 4 else "") + "): check your own statements and set yours.")
+    named = []
+    for key in typical:  # "etsy_listing_fee" -> "Etsy's fees"; what's still the typical figure, in words
+        said = _FEE_PLACES.get(key.split("_", 1)[0], key.split("_", 1)[0].title() + "'s fees")
+        if said not in named:
+            named.append(said)
+    listed = named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
+    return " " + listed[0].upper() + listed[1:] + " are typical US figures: check your own statements and set yours."
 
 
 def say_break_even(context, words: str, today: Optional[date] = None) -> str:

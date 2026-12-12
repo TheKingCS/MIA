@@ -85,6 +85,7 @@ def test_a_post_needs_its_photos_tagged_to_a_craft(shop):  # noqa: F811
 
 
 def test_she_says_what_content_each_craft_has(shop):  # noqa: F811
+    """A craft's folder in a line, its counts in the right number ("1 photo, 0 clips"), and the untagged ones."""
     from core import content_library
 
     wand = shop.products.add_product("Walnut wand")
@@ -93,11 +94,12 @@ def test_she_says_what_content_each_craft_has(shop):  # noqa: F811
     lib.add_bytes("a.jpg", _jpeg(), product_id=wand.product_id)
     lib.add_bytes("b.jpg", _jpeg())
     said = content_library.say(shop)
-    assert "Walnut wand (1 photo(s), 0 clip(s))" in said and "1 item(s) aren't tagged" in said
-    assert content_library.say(shop, "what do I have for the walnut wand?").startswith("Walnut wand: 1 photo(s)")
+    assert "Walnut wand (1 photo, 0 clips)" in said and "1 item isn't tagged" in said
+    assert content_library.say(shop, "what do I have for the walnut wand?").startswith("Walnut wand: 1 photo, 0 clips")
 
 
 def test_a_photo_shared_from_the_phone_is_filed_under_a_craft_and_leaves_the_inbox(shop, tmp_path):  # noqa: F811
+    """A shared photo is filed in its craft's folder and leaves the Inbox; the card counts it in the right number."""
     from types import SimpleNamespace
 
     from core import content_library, maker_desk

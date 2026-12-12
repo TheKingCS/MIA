@@ -89,7 +89,8 @@ def register_maker_extras_tools(registry: AssistantActionRegistry) -> None:
     """Registers the maker extras' tools (domain business): cure_dry_status, customer_requests, channel_profit,
     where_we_will_be, event_lessons, wood_story, experiments_status, season_trends, classes_status,
     consignment_status, brand_check, business_hours (read), and log_request, log_business_hours,
-    set_business_hours_target, add_signup (records only)."""
+    set_business_hours_target, add_signup (records only). season_trends answers what to make for a season or a holiday, never crops (best_bets's), each description
+    saying so."""
     s = {"type": "string"}
     words = {"question": {**s, "description": "the person's words"}}
 
@@ -121,10 +122,11 @@ def register_maker_extras_tools(registry: AssistantActionRegistry) -> None:
                                    "that tree"))
     tool("experiments_status", "His small-batch experiments: sell-through so far and the verdict they point to.",
          words, _reader("maker_experiments"), ("experiment", "sell-through", "small batch", "test batch"))
-    tool("season_trends", "The seasons coming that sell his kinds of goods (general retail seasons), when to start "
-         "making, and his own best months.", words, _reader("maker_trends"),
+    tool("season_trends", "What crafts and goods to make for a coming season or holiday (Christmas, the holidays, "
+         "Halloween, Mother's Day...): the seasons that sell his kinds of goods, when to start making, and his own best "
+         "months. Not crops or livestock (best_bets).", words, _reader("maker_trends"),
          ("what's trending", "make for the season", "make for halloween", "make for christmas", "seasonal",
-          "trend radar", "for the holidays"))
+          "trend radar", "for the holidays", "make for the holidays", "sell for the holidays"))
     tool("classes_status", "His classes ahead: seats filled, money, who hasn't paid, materials short.", words,
          _reader("maker_classes"), ("class filling", "my classes", "carving class", "workshop class", "how many signed up"))
     tool("consignment_status", "What's at each consignment shop and what they owe this month.", words,

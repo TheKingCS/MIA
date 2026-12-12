@@ -17,6 +17,10 @@
  */
 (function () {
   "use strict";
+  /** "1 photo", "3 photos": a count with its noun in the right number. */
+  function count(n, noun) {
+    return n + " " + noun + (n === 1 ? "" : "s");
+  }
   const { el, act, form } = MIAShell;
   const $ = (id) => document.getElementById(id);
   const id = new URLSearchParams(location.search).get("id") || "";
@@ -137,7 +141,7 @@
       onclick: () => open(f.product_id) },
       thumb(f.cover, f.cover ? "photo" : ""),
       el("span", { class: "maker-tile-name" }, "📁 " + f.name),
-      el("span", { class: "maker-tile-sub" }, f.photos + " photo(s) · " + f.videos + " clip(s) · " + f.posts + " post(s)"),
+      el("span", { class: "maker-tile-sub" }, count(f.photos, "photo") + " · " + count(f.videos, "clip") + " · " + count(f.posts, "post")),
       f.posted_on && f.posted_on.length ? el("span", { class: "maker-tile-sub" }, "On " + f.posted_on.join(", ")
         + (f.reach != null ? " · reached " + f.reach : "")) : null)))
       : empty("No crafts yet. Add products in the Workshop, then their photos here.");
@@ -574,3 +578,4 @@
     draw();
   });
 })();
+

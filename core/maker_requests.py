@@ -32,7 +32,8 @@ log = get_logger(__name__)
 WORTH_MAKING = 3  # asks before it's worth making (the plan's rule of thumb)
 OPEN, MADE, DISMISSED = "open", "made", "dismissed"
 _ARTICLES = {"a", "an", "the", "some", "any", "another", "more"}
-_ASKED = re.compile(r"\b(?:asked|asking|asks|wanted|wants|requested|looking)\s+(?:me\s+)?(?:for|about)\s+(.+)", re.I)
+_ASKED = re.compile(r"\b(?:(?:asked|asking|asks|requested|looking)\s+(?:me\s+)?(?:for|about)|(?:wanted|wants)"
+                    r"(?:\s+(?:me\s+)?(?:for|about))?)\s+(.+)", re.I)
 
 
 class RequestBook(MakerStore):
@@ -59,8 +60,8 @@ def key_of(thing: str) -> str:
 
 
 def thing_in(words: str) -> str:
-    """Pure logic. The thing asked for in his words ("someone asked for a dragon staff" → "dragon staff"), else the
-    words themselves trimmed."""
+    """Pure logic. The thing asked for in his words ("someone asked for a dragon staff" → "dragon staff", a "too" or
+    "as well" at the end left off), else the words themselves trimmed."""
     text = str(words or "").strip()
     found = _ASKED.search(text)
     if found:
@@ -69,6 +70,10 @@ def thing_in(words: str) -> str:
     words = text.split()
     while words and words[0].lower() in _ARTICLES:
         words = words[1:]
+    while words and words[-1].lower() in ("too", "also", "again", "please"):  # "...spoon too" (H-0105)
+        words = words[:-1]
+    if len(words) > 2 and " ".join(words[-2:]).lower() == "as well":
+        words = words[:-2]
     return " ".join(words)
 
 

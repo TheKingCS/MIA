@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2564 files, 533,689 lines; 2564 files describe themselves; 27,547 of 27,693 classes and functions are documented.
+2565 files, 533,933 lines; 2565 files describe themselves; 27,559 of 27,705 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-947 files, 300,516 lines; 13,547 of 13,625 classes and functions documented
+947 files, 300,624 lines; 13,549 of 13,627 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1252,7 +1252,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1195 files, 146,669 lines; 11,556 of 11,624 classes and functions documented
+1196 files, 146,800 lines; 11,566 of 11,634 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1832,6 +1832,7 @@
 - `tests/test_make_next.py`: "What should I make next?" (core/make_next.py): products that sold in the last 90 days, the ones under a month of stock first, best per hour first among them; nothing that hasn't sold is suggested.
 - `tests/test_maker_balance.py`: The burnout guard (core/maker_balance.py): his business hours a week from builds finished, market days (booth hours from the debrief or his setting, else said as unknown) and what he logs, against his own weekly target; two weeks over is said gently, at most once a week.
 - `tests/test_maker_classes.py`: Teaching classes (core/maker_classes.py): a class with seats and a price, sign-ups until it's full, the materials for every student from its recipe, the money, cancelling a seat or the class, and the day-before reminder.
+- `tests/test_maker_day_fixes.py`: The maker business's day test, fixed (docs/HANDOFFS/H-0105, Zac 2026-12-12: "fix the business tool problems yourself").
 - `tests/test_maker_desk.py`: The Maker Desk (core/maker_desk.py): every tab in the concept pictures' order and the same shape; Today's greeting, the one Needs You list, Your Workshop and MIA's Suggestion; Make's build cards with their recipe's steps; Products' filters; Business Analytics' numbers against the period before (a pe
 - `tests/test_maker_experiments.py`: Small-batch experiments (core/maker_experiments.py): a new product made in a small batch, its sell-through read from the ledger in its window, and a verdict (keep, change, drop) with the numbers at the end.
 - `tests/test_maker_extras_actions.py`: The maker extras' action kinds (core/maker_extras_actions.py): every kind is on the action contract with a label, its params and both halves, and a refused one changes nothing.
@@ -2452,7 +2453,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 25,401 lines
+128 files, 25,406 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

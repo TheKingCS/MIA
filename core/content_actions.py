@@ -198,9 +198,9 @@ def _post_parts(context, params):
 
 
 def _describe_post(context, params) -> str:
-    """The approval sentence for content.post."""
+    """The approval sentence for content.post ("from 1 photo or clip", "from 3 photos and clips")."""
     items, _files, pid = _post_parts(context, params)
-    return (f"Draft a post for {_craft(context, pid)} from {len(items)} photo(s)/clip(s), waiting for your yes before "
+    return (f"Draft a post for {_craft(context, pid)} from {len(items)} {'photo or clip' if len(items) == 1 else 'photos and clips'}, waiting for your yes before "
             "anything is published")
 
 

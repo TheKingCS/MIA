@@ -87,6 +87,7 @@ def test_etsys_inventory_is_rewritten_with_only_the_quantity_changed():
 
 
 def test_a_sale_sets_etsys_quantity_and_selling_out_takes_every_listing_down(shop, wand):  # noqa: F811
+    """A sale sets Etsy's quantity, and selling out takes every listing down, each line saying "sold" once."""
     etsy = _connect(shop)
     shop.ledger.record_sale(wand.product_id, 1, 40, description="Sold Wand")
     lines = listing_sync.sync(shop, wand.product_id, sold=True)
@@ -101,8 +102,8 @@ def test_a_sale_sets_etsys_quantity_and_selling_out_takes_every_listing_down(sho
     assert lines[0] == "Etsy: Wand's listing is inactive now."
     assert etsy.calls[-1][0] == "PATCH" and etsy.calls[-1][1].endswith("/shops/42/listings/111")
     assert "state=inactive" in etsy.calls[-1][2].decode()
-    assert "Marketplace: remove Wand or mark it sold (sold). Tell me when it's done." in lines
-    assert "Instagram Shop: mark Wand sold out (sold). Tell me when it's done." in lines
+    assert "Marketplace: remove Wand or mark it sold. Tell me when it's done." in lines
+    assert "Instagram Shop: mark Wand sold out. Tell me when it's done." in lines
     assert len(lines) == 3  # the market table has nothing to do
     assert _listing(shop, wand.product_id, "Etsy").status == "Inactive"
     assert len(listing_sync.book(shop).open_reminders()) == 2
@@ -140,6 +141,7 @@ def test_the_listing_the_sale_came_through_is_left_alone(shop, wand):  # noqa: F
 
 
 def test_a_reminder_is_said_again_after_a_day_and_done_closes_it(shop, wand):  # noqa: F811
+    """A reminder is said again after a day and "done" closes it; "sold" isn't said twice in it."""
     from core.communication_gate import TIMELY
 
     shop.ledger.record_sale(wand.product_id, 3, 120)
@@ -147,7 +149,7 @@ def test_a_reminder_is_said_again_after_a_day_and_done_closes_it(shop, wand):  #
     now = datetime.now()
     first = listing_sync.offer(shop, now)
     assert len(first) == 2 and all(c.urgency == TIMELY and c.fingerprint.endswith("-1") for c in first)
-    assert first[0].message.startswith("Marketplace: remove Wand or mark it sold (sold).")
+    assert first[0].message.startswith("Marketplace: remove Wand or mark it sold.")
     later = listing_sync.offer(shop, now + timedelta(hours=listing_sync.REMIND_AGAIN_HOURS + 1))
     assert all(c.fingerprint.endswith("-2") and c.message.startswith("Still to do:") for c in later)
     assert "Waiting on you: Marketplace: remove Wand" in listing_sync.say(shop)

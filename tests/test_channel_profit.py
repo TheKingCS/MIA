@@ -35,6 +35,7 @@ def _sales(w):
 
 
 def test_profit_by_channel_and_event_counts_every_cost(maker):  # noqa: F811
+    """Each channel and event keeps what fees, booth, gas and materials leave, and the note names the figures still typical, in words."""
     from datetime import date
 
     w = maker
@@ -51,7 +52,7 @@ def test_profit_by_channel_and_event_counts_every_cost(maker):  # noqa: F811
     assert channels[cp.ETSY]["profit"] == round(30 - 3.30 - 5, 2)
     assert channels[cp.DIRECT]["profit"] == 20.0 and channels[cp.MARKET]["profit"] == event["profit"]
     said = cp.say(w, "which channel makes me the most?", today)
-    assert "Etsy" in said and "Harvest Fair" in said and "typical US rates" in said
+    assert "Etsy" in said and "Harvest Fair" in said and "typical US figures" in said
 
 
 def test_break_even_before_applying_against_his_typical_day(maker):  # noqa: F811

@@ -245,7 +245,8 @@ def plan(context, product_id: str, sold: bool = False, sold_via: str = "", why: 
     etsy_quantity, etsy_deactivate, remind_remove (Marketplace), mark_sold_out (his Facebook/Instagram shop),
     link_needed (an Etsy listing without its number) or bring_back (available again where MIA took it down). `sold`:
     a sale just happened, so a one-of-a-kind is gone whatever the stock says. `why` is said in reminders ("sold",
-    "on hold for ..."). [] for an unknown product."""
+    "on hold for ..."), unless the line already says it ("mark it sold", never "mark it sold (sold)"). [] for an unknown
+    product."""
     products = getattr(context, "products", None)
     product = products.get_product(product_id) if products is not None else None
     if product is None:
@@ -287,9 +288,11 @@ def plan(context, product_id: str, sold: bool = False, sold_via: str = "", why: 
         elif channel in (MARKETPLACE, SOCIAL):
             if target <= 0 and listing.status == "Active" and listing.listing_id not in reminded:
                 if channel == MARKETPLACE:
-                    step.update(do="remind_remove", line=f"Marketplace: remove {name} or mark it sold ({why}).")
+                    step.update(do="remind_remove", line=f"Marketplace: remove {name} or mark it sold"
+                                                        + ("." if why == "sold" else f" ({why})."))
                 else:
-                    step.update(do="mark_sold_out", line=f"{where}: mark {name} sold out ({why}).")
+                    step.update(do="mark_sold_out", line=f"{where}: mark {name} sold out"
+                                                        + ("." if why in ("sold", "none left") else f" ({why})."))
             elif target > 0 and listing.status == "Sold Out" and kept.get("marked_by_mia"):
                 step.update(do="bring_back", line=f"{where}: {name} is available again ({target}): list it again "
                                                   "when you want.")

@@ -260,7 +260,8 @@ def best_bets(context, words: str = "") -> str:
 
 
 def register_enterprise_sum_actions(registry) -> None:
-    """Registers enterprise_sums and best_bets (the Business app's): read only, his own words."""
+    """Registers enterprise_sums and best_bets (the Business app's): read only, his own words. best_bets is crops and
+    livestock for money, its description saying it isn't what crafts to make for a holiday (season_trends)."""
     from core.assistant_actions import AssistantAction
 
     words = {"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
@@ -277,6 +278,7 @@ def register_enterprise_sum_actions(registry) -> None:
                                                 "make growing garlic")))
     registry.register(AssistantAction(
         name="best_bets", domain="business",
-        description="The crops or animals that most often pay best on a small place.",
+        description="The crops or livestock that most often pay best on a small farm (what to grow or raise for "
+                    "money); never what crafts or goods to make for a season or holiday (season_trends).",
         parameters=words, handler=lambda c, a: best_bets(c, str(a.get("question") or "")),
         prompt_arg="question", trigger_phrases=("most profitable crops", "most profitable animal")))

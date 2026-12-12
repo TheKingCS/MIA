@@ -81,8 +81,8 @@ class EventFacts:
         return bool(self.name and self.start)
 
     def missing(self) -> list[str]:
-        """The facts still needed to plan, in words."""
-        return [word for word, have in (("its name", self.name), ("the date", self.start)) if not have]
+        """The facts still needed to plan, in words that follow "I couldn't find" ("the event's name", "its date")."""
+        return [word for word, have in (("the event's name", self.name), ("its date", self.start)) if not have]
 
 
 # ------------------------------------------------------------------ dates and times (pure)
@@ -119,6 +119,9 @@ _DAY_MONTH = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?" + _MONTH_WOR
 _NUMERIC = re.compile(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b")
 _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 _WEEKDAY = re.compile(r"\b(this|next|on)?\s*(" + "|".join(_WEEKDAYS) + r")\b", re.IGNORECASE)
+_ON_THE_DAY = re.compile(r"\bon the (\d{1,2})(?:st|nd|rd|th)\b", re.IGNORECASE)
+_HOURS = re.compile(r"\bfrom (\d{1,2})(?::(\d{2}))?\s*(?:-|–|to|until|till)\s*\d{1,2}(?::\d{2})?\b(?!\s*(?:a\.?m|p\.?m))",
+                    re.IGNORECASE)
 _CLOCK = re.compile(r"\b(?:at|from|starts?(?: at)?)\s+(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)", re.IGNORECASE)
 
 
@@ -136,7 +139,8 @@ def _upcoming(month: int, day: int, year: Optional[int], today: date) -> Optiona
 def dates_in(text: str, today: date) -> tuple[str, str, bool]:
     """Pure logic. The first day (and last, for a range like "March 14-15") a text names, as YYYY-MM-DD, and whether
     the year was worked out rather than said; ("", "", False) when it names none. Reads "October 12", "Oct 12-13,
-    2027", "12th of October", "10/12", "tomorrow", "today", "this Saturday"."""
+    2027", "12th of October", "10/12", "on the 20th" (this month's, else next month's: worked out), "tomorrow", "today",
+    "this Saturday"."""
     text = str(text or "")
     found = _MONTH_DAY.search(text)
     if found:
@@ -164,6 +168,17 @@ def dates_in(text: str, today: date) -> tuple[str, str, bool]:
         day = _upcoming(int(found.group(1)), int(found.group(2)), year, today) if 1 <= int(found.group(1)) <= 12 else None
         if day is not None:
             return day.isoformat(), day.isoformat(), year is None
+    found = _ON_THE_DAY.search(text)
+    if found:
+        month, year = today.month, today.year
+        for _ in range(2):  # this month, else next month's
+            try:
+                day = date(year, month, int(found.group(1)))
+            except ValueError:
+                day = None
+            if day is not None and day >= today:
+                return day.isoformat(), day.isoformat(), True
+            month, year = (1, year + 1) if month == 12 else (month + 1, year)
     low = text.lower()
     if re.search(r"\btomorrow\b", low):
         day = today + timedelta(days=1)
@@ -181,10 +196,17 @@ def dates_in(text: str, today: date) -> tuple[str, str, bool]:
 
 
 def time_in(text: str) -> str:
-    """Pure logic. A start time his words give ("at 9 am", "from 10:30am") as HH:MM, or ""."""
+    """Pure logic. A start time his words give ("at 9 am", "from 10:30am", or a market's hours "from 9 to 4", read
+    7 to 12 as morning and 1 to 6 as afternoon) as HH:MM, or ""."""
     found = _CLOCK.search(str(text or ""))
     if not found:
-        return ""
+        hours = _HOURS.search(str(text or ""))  # "from 9 to 4": a market's hours, morning to afternoon
+        if not hours:
+            return ""
+        hour, minute = int(hours.group(1)), int(hours.group(2) or 0)
+        if not (1 <= hour <= 12 and minute < 60):
+            return ""
+        return f"{hour if hour >= 7 else hour + 12:02d}:{minute:02d}"
     hour, minute = int(found.group(1)), int(found.group(2) or 0)
     if not (1 <= hour <= 12 and minute < 60):
         return ""
@@ -418,25 +440,40 @@ def read_event(context, url: str, fetch: Optional[Callable] = None, ask: Optiona
 
 _NAME_SAID = re.compile(r"\b(?:it'?s|its|called|named|the event is)\s+(?:the\s+)?(.+?)(?=,|\.|;| on | at | in | this "
                         r"| next | from |$)", re.IGNORECASE)
-_PLACE_SAID = re.compile(r"\b(?:at|in)\s+(?:the\s+)?(?!\d)(.+?)(?=,|\.|;| on | from | this | next |$)", re.IGNORECASE)
+_GOING_TO = re.compile(r"\b(?:going|headed|heading|go|selling|sell|vending|vend|set(?:ting)? up|(?:a|our) (?:booth|table|"
+                       r"stall)) (?:to|at)\s+(?:the\s+)?(?!(?:sell|be|go|do|get|have|see|set|vend|a booth|my|our|his|her)\b)"
+                       r"(.+?)(?=,|\.|;| on | at | in | this | next | from | tomorrow| today|\s+" + _MONTH_WORD.replace("(", "(?:", 1)
+                       + r"\b|$)", re.IGNORECASE)
+_PLACE_SAID = re.compile(r"\b(?:at|in)\s+(?!\d)((?:the\s+)?.+?)(?=,|\.|;| on | from | this | next |$)", re.IGNORECASE)
 
 
 def details_from_words(words: str, today: Optional[date] = None) -> EventFacts:
     """Pure logic. The event as his words give it: "it's the Fall Craft Fair, October 12 at the county fairgrounds"
-    gives a name, a day and a place, each marked "said" (a year he didn't say is "worked out"). Only his words."""
+    gives a name, a day and a place, each marked "said" (a year he didn't say is "worked out"); so do "we're going to
+    the X on December 20" and "selling at the X, December 20 at the armory" (`_GOING_TO`), the place read after the
+    name. Only his words."""
     today = today or date.today()
     words = str(words or "")
     facts = EventFacts()
     found = _NAME_SAID.search(words)
+    name_end = 0
     if found:
         name = found.group(1).strip(" .,'\"")
         if name and not re.match(r"^(going|selling|on|at|this|that)\b", name, re.IGNORECASE):
             facts.name, facts.how["name"] = name[:120], "said"
+            name_end = found.end(1)
+    if not facts.name:
+        found = _GOING_TO.search(words)  # "we're going to the X on...", "selling at the X, December 20" (H-0105)
+        name = found.group(1).strip(" .,'\"") if found else ""
+        if name and not re.match(r"^(?:the )?(?:market|farmers'? market|it|there|that|this|(?:this|that|the) (?:one|event|fair|show|market))$", name, re.IGNORECASE):
+            facts.name, facts.how["name"] = name[:120], "said"
+            name_end = found.end(1)
     first, last, guessed = dates_in(words, today)
     if first:
         facts.start, facts.end = first, last
         facts.how["start"] = facts.how["end"] = "worked out" if guessed else "said"
-    found = _PLACE_SAID.search(re.sub(_CLOCK, " ", words))
+    rest = words[name_end:] if name_end else words  # the place comes after the name, never the name again
+    found = _PLACE_SAID.search(re.sub(_CLOCK, " ", rest))
     if found:
         place = found.group(1).strip(" .,'\"")
         if place and not _MONTH_DAY.match(place) and not re.match(r"^\d", place):
@@ -658,7 +695,7 @@ def say(context, link: str = "", words: str = "", fetch: Optional[Callable] = No
         today: Optional[date] = None) -> str:
     """For "we're going to this" with an event link: the page read (`read_event`), his words over it, and the plan
     put up as `event.going` for his yes (held: something MIA read started it). Too little to plan with: says why and
-    asks for the name, date and place, the link remembered so his next words (`follow_up`, or `say` with no link)
+    asks for the name, date and place ("I couldn't find the event's name"), the link remembered so his next words (`follow_up`, or `say` with no link)
     finish it. "We're just going" is attending only."""
     today = today or date.today()
     who = _who(context)
@@ -674,7 +711,7 @@ def say(context, link: str = "", words: str = "", fetch: Optional[Callable] = No
     facts = merged(page, details_from_words(words, today))
     if not facts.usable():
         _WAITING[who] = {"page": facts, "sell": sell}
-        why = (problem + ". ") if problem else ("I couldn't find the event's " + " and ".join(facts.missing()) + ". ")
+        why = (problem + ". ") if problem else ("I couldn't find " + " and ".join(facts.missing()) + ". ")
         return why + ASK_DETAILS
     _WAITING.pop(who, None)
     reply = _said(facts, sell)

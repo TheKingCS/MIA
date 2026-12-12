@@ -6,7 +6,8 @@ The maker business's assistant tools (docs/future/MAKER_BUSINESS_OS_PLAN.md; Zac
 this out"): his listings across channels (core/listing_sync.py), the end of a selling day (core/square_sales.py), a
 how-to video into a recipe (core/video_recipe.py), an event he's going to (core/event_intake.py), stock photos and
 post drafts from what he shared (core/photo_studio.py, core/publish_queue.py), by voice as on the Maker Desk
-(DEC-0125). Shared photos and clips are found as the newest in his Inbox (`latest_inbox_media`).
+(DEC-0125). Shared photos and clips are found as the newest in his Inbox (`latest_inbox_media`). A day's typed
+sales are read with or without a colon (`typed_sales`, a day-test finding, docs/HANDOFFS/H-0105).
 
 How: the read tools answer from their modules' `say`. A change that only touches his records (a Marketplace listing
 marked taken down) runs through `_run` like the screen's press. A change that reaches outside MIA (an Etsy listing
@@ -26,7 +27,8 @@ log = get_logger(__name__)
 
 
 def _card(context, kind: str, params: dict) -> str:
-    """Proposes an action kind as a card held for his yes, and says what it would do; or why it can't."""
+    """Proposes an action kind as a card held for his yes, and says what it would do (one full stop, even when the
+    summary ends with its own); or why it can't."""
     from core.actions import ActionError
 
     actions = getattr(context, "actions", None)
@@ -36,7 +38,9 @@ def _card(context, kind: str, params: dict) -> str:
         card = actions.propose(context, kind, params, proposed_by="mia", hold=True)
     except ActionError as problem:
         return str(problem)
-    return f"{card.summary}. It's waiting for your yes: press Approve, or say \"approve it\"."
+    summary = card.summary.rstrip()
+    stop = "" if summary.endswith((".", "!", "?")) else "."  # a summary ending its own sentence (the sync's lines)
+    return f"{summary}{stop} It's waiting for your yes: press Approve, or say \"approve it\"."
 
 
 def _product_id(context, said: str):
@@ -97,12 +101,34 @@ def _release_hold(context, arguments: dict) -> str:
     return _card(context, "listing.release", {"product_id": pid})
 
 
+_SOLD_LEAD = re.compile(r"^\s*(?:(?:today|yesterday),?\s+)?(?:(?:i|we)\s+)?sold(?:\s+today|\s+at the market)?\s*,?\s*",
+                       re.I)
+
+
+def typed_sales(said: str) -> str:
+    """Pure logic. The sale lines in what he typed or said, one a line, for square.import_day: the part after a colon
+    when there is one; otherwise the words themselves when they hold a sale ("2 cherry spoon 50 cash"; a day-test
+    finding, docs/HANDOFFS/H-0105: the model passes the list without a colon); "" when they hold none, so the card
+    reads the newest Square export. " / " and ";" separate sales like new lines."""
+    from datetime import date
+
+    from core import square_sales
+
+    said = str(said or "")
+    if ":" in said:
+        listed = said.split(":", 1)[1]
+    else:
+        listed = _SOLD_LEAD.sub("", said)
+    listed = re.sub(r"\s+/\s+|\s*;\s*", "\n", listed).strip()
+    if ":" in said:
+        return listed
+    return listed if square_sales.read_text(listed, date.today().isoformat())["rows"] else ""
+
+
 def _import_square_day(context, arguments: dict) -> str:
-    """Tool import_square_day: the day's sales brought in (his typed or said list after a colon, else the newest
-    Square export in Downloads), as a card."""
-    said = str(arguments.get("sales") or "")
-    listed = said.split(":", 1)[1].strip() if ":" in said else ""
-    return _card(context, "square.import_day", {"text": listed})
+    """Tool import_square_day: the day's sales brought in (his typed or said list, with or without a colon:
+    `typed_sales`; else the newest Square export in Downloads), as a card."""
+    return _card(context, "square.import_day", {"text": typed_sales(str(arguments.get("sales") or ""))})
 
 
 def _day_sales_report(context, arguments: dict) -> str:

@@ -72,7 +72,8 @@ def _brand_name(context) -> str:
 
 
 def upcoming(context, today: Optional[date] = None, days: int = AHEAD_DAYS) -> list:
-    """{date, place, source} for his market days and accepted festivals from today to `days` ahead, by date."""
+    """{date, place, source} for his market days, accepted festivals and the events he said he's selling at (the
+    calendar's "(selling)" days, source "event") from today to `days` ahead, by date, one a day."""
     today = today or date.today()
     end = today + timedelta(days=days)
     out, seen_markets = [], set()
@@ -87,6 +88,20 @@ def upcoming(context, today: Optional[date] = None, days: int = AHEAD_DAYS) -> l
                 and getattr(f, "market_id", "") not in seen_markets):
             where = ", ".join(x for x in (f.name, getattr(f, "town", "")) if x)
             out.append({"date": when, "place": where, "source": "festival"})
+    # events he said he's selling at (core/event_intake's "Name (selling)" days on the calendar, a day-test finding,
+    # docs/HANDOFFS/H-0105), unless that day already has a market day or a festival of his
+    taken = {e["date"] for e in out}
+    calendar_store = getattr(context, "calendar", None)
+    for e in (calendar_store.all_events() if calendar_store is not None else []):
+        title = str(getattr(e, "title", "") or "")
+        when = day(getattr(e, "date", ""))
+        if not title.endswith(" (selling)") or not when or not today <= when <= end or when in taken:
+            continue
+        where = re.search(r"\bWhere: (.+?)\.(?:\s|$)", str(getattr(e, "notes", "") or ""))
+        name = title[: -len(" (selling)")]
+        place = name + (", " + re.sub(r"^the ", "", where.group(1)) if where else "")
+        out.append({"date": when, "place": place, "source": "event"})
+        taken.add(when)
     return sorted(out, key=lambda x: (x["date"], x["place"]))
 
 
