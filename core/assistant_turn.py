@@ -3717,6 +3717,29 @@ _OWN_TOOLS = (
                               r"|how long (?:does|do|will) (?:a |an )?(?:herbal )?tinctures? (?:last|keep)"
                               r")\s*[?.!]*\s*$", re.I), True),
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is|are) (?:raw )?elderberr(?:y|ies) safe to eat(?: raw)?\s*[?.!]*\s*$", re.I), True),
+    # brewing and fermenting's troubles and times (a brewing sweep, 2026-12-12: 15 of 40 went to the model, "when do I
+    # harvest hops?" got "which crop?"), before the harvest's routes; core/kitchen_making.BREW decides, making_facts
+    # hard cider
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how long (?:does|will|do|should) (?:a |my )?mead (?:take|need)(?: to ferment)?"
+                               r"|why (?:did|has|does|is) (?:my )?mead (?:stop(?:ped)? bubbling|stuck|not bubbling)"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|grow|start) (?:a )?(?:kombucha )?scoby(?: from scratch)?"
+                               r"|why is (?:my )?(?:kombucha )?scoby (?:black|turning black|moldy|fuzzy|green)"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|get) (?:my )?kombucha (?:fizzy|fizzier|bubbly|carbonated)"
+                               r"|what(?:'s| is) (?:a |the )?(?:vinegar mother|mother of vinegar)"
+                               r"|(?:can|do|will) (?:homemade )?(?:soda|ginger ale|ginger beer|kombucha) bottles (?:explode|burst|blow up)"
+                               r"|how (?:do|can|should) (?:i|we|you) grow hops"
+                               r"|when (?:do|should) (?:i|we|you) (?:harvest|pick) (?:my )?hops"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:wine|a wine) from (?:wild )?(?:berries|blackberries|elderberries|wild fruit)"
+                               r"|how (?:do|can|should) (?:i|we|you) make dandelion wine"
+                               r"|what(?:'s| is) an airlock(?: for)?"
+                               r"|how long should (?:homemade )?wine (?:age|be aged)"
+                               r"|why does (?:my )?(?:homemade )?wine taste (?:like vinegar|sour)"
+                               r"|why is (?:my )?(?:homemade )?yogh?urt (?:runny|thin|watery|not setting)"
+                               r"|why (?:is|isn'?t) (?:my )?(?:sourdough )?starter (?:not )?rising"
+                               r"|is kahm yeast (?:dangerous|safe|bad|harmful|mold|okay|ok)"
+                               r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) make hard cider from (?:store(?:-bought)? )?(?:apple )?juice\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

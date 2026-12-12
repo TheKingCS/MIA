@@ -3,7 +3,10 @@ core.kitchen_making
 =====================
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
-model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
+model). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
+kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
+(poisonous to dogs), wild berry and dandelion wine, an airlock, aging wine, wine gone to vinegar, runny yogurt and
+a starter that won't rise. `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
 first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
 slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
 thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
@@ -744,6 +747,98 @@ RULES = (
 # Cooking over fire, wood, coals and smoke, checked first (a fire cooking sweep, 2026-12-12: 31 of 40 went to the model).
 # Charcoal and smoke make carbon monoxide: never indoors, in a garage, a tent or a closed shed.
 _CO = "Charcoal and smoldering fires make carbon monoxide: only outdoors, never in a garage, tent or closed building."
+# brewing and fermenting's troubles and times (a brewing sweep, 2026-12-12: 15 of 40 went to the model, "when do I
+# harvest hops?" got "which crop?" and a starter that won't rise got dense bread), checked first; the safety in each
+_BOTTLE_BURST = (" Bottles under pressure can burst and throw glass: use bottles made for it (swing-top or a soda "
+                 "bottle), fill one plastic soda bottle as a gauge (rock hard means ready), put them in the fridge then, "
+                 "and open them over a sink pointed away from faces.")
+BREW = (
+    (r"\bmead\b[^?]*\b(?:stop\w*|stuck|not bubbl\w*|quit\w*|no bubbles)\b|\b(?:stopped|stuck)\b[^?]*\bmead\b",
+     "Mead stopped bubbling: first take a hydrometer reading; at 1.000 or below it's simply done. If it's still "
+     "sweet and high (a stuck ferment), honey is short of nutrients: stir in yeast nutrient (staggered, a little "
+     "each day in the first week is best), keep it at 60 to 70 F, and swirl it to rouse the yeast; if nothing in "
+     "a week, pitch fresh wine yeast started in a little warm water and must. A quiet airlock alone doesn't mean "
+     "stuck: the gas can leak past a loose lid."),
+    (r"\bmead\b[^?]*\b(?:how long|weeks|months|time|take)\b|\bhow long\b[^?]*\bmead\b",
+     "Mead's time: the main ferment takes 2 to 6 weeks (faster with yeast nutrient and at 60 to 70 F), until the "
+     "hydrometer reads steady for a few days. Then rack it off the sediment and age it: drinkable at 3 to 6 months, "
+     "much better at 6 to 12, and strong sweet meads keep improving for years. Bottle only when it's clear and the "
+     "reading hasn't moved for 2 weeks, or bottles can burst."),
+    (r"\bscoby\b[^?]*\b(?:black|mold\w*|fuzzy|fuzz|green|blue|spots?)\b",
+     "A black or fuzzy kombucha scoby: dry, fuzzy spots of blue, green, black or white on top are mold: throw out "
+     "the scoby and the whole batch, clean the jar, and start again. A scoby that's dark brown, stringy, has brown "
+     "threads hanging below or is lumpy is normal yeast. A scoby that's black all over is old and worn out: "
+     "compost it and use a fresh one. Prevent mold with enough starter tea (about 2 cups a gallon, so it's acid "
+     "from the start), a warm spot (70 to 80 F) and a cloth cover."),
+    (r"\b(?:make|grow|start)\w*\b[^?]*\bscoby\b|\bscoby\b[^?]*\bfrom scratch\b",
+     "Growing a kombucha scoby: pour a bottle of raw, unflavored store kombucha into a jar with about 2 cups of "
+     "cooled sweet black tea (1 tea bag, 2 tablespoons sugar), cover with a cloth and leave it at 70 to 80 F, "
+     "undisturbed. A thin skin forms in 1 to 2 weeks and thickens to about 1/4 in in 3 to 4: then it can brew a "
+     "gallon. Keep the liquid as your starter tea. Throw it out if fuzzy mold appears."),
+    (r"\bkombucha\b[^?]*\b(?:fizz\w*|carbonat\w*|bubbl\w*|second ferment\w*)\b",
+     "Fizzy kombucha: a second ferment. When the first batch tastes right, bottle it in swing-top bottles with "
+     "about a teaspoon of sugar, or a little juice or fruit, per 16 oz, filled to an inch from the top, and leave "
+     "it 2 to 4 days at room temperature, then chill it." + _BOTTLE_BURST),
+    (r"\bvinegar mother\b|\bmother of vinegar\b|\bmother\b[^?]*\bvinegar\b",
+     "A vinegar mother is the slimy, jelly-like mat of acetic acid bacteria that turns alcohol into vinegar. It "
+     "grows on its own in raw, unpasteurized vinegar (the strands in raw cider vinegar) or on wine or cider left "
+     "open to air. Add a piece, or a cup of raw vinegar, to hard cider or wine to start a batch; keep it covered "
+     "with cloth, at 70 to 80 F. It's harmless; fuzzy, dry mold on top is not: throw that out."),
+    (r"\b(?:soda|ginger ale|ginger beer|kombucha|kefir|bottles?)\b[^?]*\b(?:explod\w*|burst\w*|blow up)\b",
+     "Yes, homemade soda bottles can explode: the yeast keeps making gas as long as there's sugar." + _BOTTLE_BURST
+     + " Never use thin decorative glass or screw-top wine bottles."),
+    (r"\bhops?\b[^?]*\b(?:harvest\w*|pick\w*|ready)\b|\b(?:harvest|pick)\w*\b[^?]*\bhops\b",
+     "Harvesting hops: in late summer, when the cones feel papery and dry, spring back when squeezed, smell "
+     "strongly, and the yellow powder (lupulin) inside is easy to see; the tips may start to brown. Pick a cone "
+     "and pull it apart to check. Dry them on screens in a dark, airy room or a dehydrator at 95 F or less until "
+     "the center stem snaps, then store them sealed in the freezer. Wear gloves and long sleeves: the bines scratch. "
+     "Hops are poisonous to dogs: keep cones and spent hops away from them."),
+    (r"\bhops\b",
+     "Growing hops: plant rhizomes in spring in full sun and rich, well-drained soil, 3 ft apart (5 ft for "
+     "different kinds). They climb 15 to 20 ft: give them strong twine to a high wire. In spring keep 2 to 3 strong "
+     "shoots per twine, winding them clockwise, and cut the rest. Water deeply. The first year's crop is small; "
+     "full crops from year 2 or 3. Hops are poisonous to dogs: keep cones and spent hops away from them."),
+    (r"\bwild (?:berry|berries|fruit)\b[^?]*\bwine\b|\bwine\b[^?]*\bwild (?:berry|berries|fruit)\b",
+     "Wine from wild berries: be sure of every berry: blackberries, raspberries, elderberries (cooked first, stems "
+     "off: raw they make people sick) and wild grapes are common choices. About 3 to 4 lb of fruit and 2 to 2 1/2 lb "
+     "of sugar per gallon: crush the fruit in a sanitized bucket, pour on boiling water with the sugar dissolved, "
+     "cool it, add a Campden tablet and pectic enzyme, wait a day, then add wine yeast and yeast nutrient. "
+     "Stir daily for a week, strain into a jug under an airlock, and rack and age it as any wine."),
+    (r"\bdandelion wine\b",
+     "Dandelion wine: pick about 2 quarts of fully open flowers on a sunny morning, from unsprayed ground away from "
+     "roads, and pull off the yellow petals: the green base makes it bitter. Pour a gallon of boiling water over "
+     "them, steep 1 to 2 days, strain, then boil with about 3 lb of sugar and the zest and juice of 2 lemons and "
+     "an orange; cool, add wine yeast and nutrient, and ferment under an airlock. It needs 6 months or more to age."),
+    (r"\bwhat\b[^?]*\bairlocks?\b(?![^?]*\b(?:bubbl\w*|stopp?\w*)\b)|\bairlocks?\b[^?]*\bfor\b\s*[?.!]*\s*$",
+     "An airlock lets the carbon dioxide from fermenting out while keeping air, fruit flies and germs out. Fill it "
+     "to the line with sanitizer or cheap vodka (water works but can grow things), fit it to a bung in the jug or "
+     "bucket lid, and watch it bubble. It isn't a hydrometer: slow bubbling doesn't prove it's done, and a leaky "
+     "lid can make it go quiet."),
+    (r"\bwine\b[^?]*\b(?:age|aged|aging|ageing|mature|how long before)\b|\bhow long\b[^?]*\bage\b[^?]*\bwine\b",
+     "Aging homemade wine: most fruit and country wines are drinkable at 6 months and best at 1 year; light whites "
+     "and rosés at 3 to 6 months; reds and strong wines 1 to 2 years or more. Age it in a full jug under an airlock "
+     "(little air space) at a steady 55 to 65 F in the dark, racking off the sediment every few months, then in "
+     "bottles. Taste as you go: when it stops getting better, drink it."),
+    (r"\bwine\b[^?]*\b(?:vinegar|sour|acetic)\b",
+     "Wine that tastes like vinegar has turned: acetic acid bacteria got in with air, usually from too much head "
+     "space, a jug left unsealed, a dry airlock or fruit flies. It can't be reversed; use it as vinegar if it smells "
+     "clean. Next time: fill jugs to the neck, keep the airlock topped up, sanitize everything, add a Campden "
+     "tablet per gallon at the start and at racking, and keep fruit flies away."),
+    (r"\byogh?urt\b[^?]*\b(?:runny|thin|watery|not set\w*|didn'?t set|won'?t set)\b",
+     "Runny yogurt, the usual causes: the milk wasn't heated to 180 F and held there a few minutes (that's what "
+     "thickens it); it was too hot (over 120 F) when the starter went in and killed it, or too cool while it sat "
+     "(keep it at 105 to 115 F); the starter was old or a sweetened kind; or it was stirred or moved while setting. "
+     "Give it longer: 8 to 12 hours sets firmer. Ultra-pasteurized milk often sets thin. Strain it through cloth for "
+     "thick, Greek-style yogurt."),
+    (r"\bstarter\b[^?]*\b(?:not rising|won'?t rise|isn'?t rising|doesn'?t rise|no bubbles|not bubbl\w*|flat|dead|sluggish)\b",
+     "A sourdough starter that won't rise: in the first week, a burst of bubbles on day 2 to 3 then nothing is "
+     "normal (that's other bacteria dying back): keep feeding. Then: keep it warmer (75 to 80 F, an oven with the "
+     "light on); feed it equal weights of flour and water once or twice a day, throwing out all but a few spoonfuls "
+     "first; add some whole wheat or rye; use chlorine-free water (left out overnight, or filtered). Grey liquid "
+     "on top (hooch) means it's hungry: pour it off and feed it. Pink or orange streaks mean throw it out."),
+)
+
+
 FIRE = (
     (r"\brust\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\brust\w*\b",
      "Rusty cast iron: scrub the rust off with steel wool or a wire brush (soak it in half vinegar, half water for "
@@ -1084,11 +1179,11 @@ DAIRY = (
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (cooking over fire, coals and smoke in `FIRE`
-    first, then butchering and meat in `MEAT`, then milk
+    """Pure logic. The preserving or making step his words ask about (brewing and fermenting's troubles and times in
+    `BREW` first, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT`, then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in FIRE + MEAT + DAIRY + RULES:
+    for pattern, answer in BREW + FIRE + MEAT + DAIRY + RULES:  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

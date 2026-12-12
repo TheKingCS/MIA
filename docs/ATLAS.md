@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2572 files, 535,393 lines; 2572 files describe themselves; 27,606 of 27,752 classes and functions are documented.
+2573 files, 535,580 lines; 2573 files describe themselves; 27,611 of 27,757 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 301,581 lines; 13,569 of 13,647 classes and functions documented
+949 files, 301,699 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -435,7 +435,7 @@
 - `core/kind_grants.py`: "Approve From Now On" (DEC-0215, amended by Zac 2026-11-17: "MIA should offer an approve for now or Approve going forward option"). On a card for a change MIA may make within a grant, the person can approve this once, or approve it from now on: then each time MIA herself proposes that kind of change
 - `core/kitchen_actions.py`: Every change the Kitchen screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py, from the shared table in core/record_actions.py: recipes (add, edit, delete, their ingredients written one per line), the pantry (add, edit, delete), the grocery list (add, check of
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
-- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer); first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first,
+- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BUR
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
 - `core/kitchen_swaps.py`: A kitchen's weights and substitutions, in code (a kitchen sweep, 2026-12-02: each went to the model). `cup_weight` answers "how many grams in a cup of flour?" or "how many cups in a pound of sugar?" from `CUP_GRAMS` (the usual weight of a cup of each ingredient, spooned and levelled); `kitchen_swap`
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1201 files, 147,303 lines; 11,593 of 11,661 classes and functions documented
+1202 files, 147,372 lines; 11,598 of 11,666 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1328,6 +1328,7 @@
 - `tests/test_boot_sound.py`: Unit tests for core.boot_sound — pure synthesis logic, no audio hardware/I/O involved; also the six startup sounds to choose from and the Settings choice that picks one (or Off) (see that module's docstring for why real playback can't be verified in this dev sandbox). write_boot_sound_wav() is exerc
 - `tests/test_boss_battles.py`: Boss battles (DEC-0028): every debt is a boss (max HP is the highest balance seen, payments are hits, interest heals it), and any mission can be made into one (its objectives are its HP); and the same by voice (core/assistant_game_actions.py).
 - `tests/test_brand_kit.py`: His brand kit (core/brand_kit.py): set in parts, a post's text checked (length per platform, his banned words, the logo from the studio's log), and his lore kept in his words, reused only when he cleared it.
+- `tests/test_brewing_sweep.py`: A brewing sweep (2026-12-12): forty questions on mead, kombucha, kefir, vinegar, sodas, beer, hops, wine, yogurt, ferments and sourdough through whole turns; fifteen had gone to the model and two got wrong answers.
 - `tests/test_broiler_batch.py`: A batch of meat birds as a mission (core/broiler_batch.py): each breed's steps dated from the day they came (Cornish cross: off the heat week 3, a feeding schedule from week 2, pasture week 4, processing week 8), the feed the batch eats, the batch saved inside the change, its first week said as week
 - `tests/test_browser.py`: MIA's browser (DEC-0117) against a pretend browser: what the safety rules let her do alone, a commit waiting for the person (approved on screen or with a yes, refused when the page changed), secrets never typed, a task taught by showing and replayed, learned after two clean runs, the Browser screen 
 - `tests/test_budget_left.py`: "How much is left in my grocery budget?" by voice (budget_left): the Money page's own budget targets, spent and left for the one he named or all ("grocery" is Groceries, "gas" Transportation, never "Other" inside "brother"), over a target said plainly, an unknown one named with the ones he has, and 
