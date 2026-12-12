@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Hide and leather sweep (2026-12-12):** 29 of 40 hide, leather and fiber questions went to the model; now all
+  40 are answered in code, the new ones by core/craft_rules.py's `LEATHER` table (checked first) through one
+  `craft_rule` route; smoking a hide sits before brain tanning, or "brain tanned" takes it. Brain tanning names
+  chronic wasting disease. Test: tests/test_hide_leather_sweep.py.
 - **Poultry sweep (2026-12-12):** 15 of 40 duck, goose, turkey, guinea, quail and game bird questions went to the
   model, and three ("can ducks eat chicken feed?", how many eggs geese and quail lay) were told "No flock in MIA yet";
   now all 40 are answered in code, the new ones by core/animal_facts.py's `FOWL` table (after `HORSES`) through one

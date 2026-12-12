@@ -4700,6 +4700,19 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # hides, leather and fiber (a hide and leather sweep, 2026-12-12: 29 of 40 went to the model); core/craft_rules
+    # decides (`LEATHER`, then its older bark tanning, conditioning and wool rows); a deer hide's tanning stays
+    # core/making_facts's outline
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:brain[- ]?tan|flesh|salt|store) (?:a |the |my )?(?:deer )?(?:hide|pelt|skin)s?|how (?:do|can|should) (?:i|we|you) make (?:rawhide|buckskin|moccasins|sinew(?: thread)?|(?:a )?knife sheath|(?:a )?leather (?:pouch|bag))"
+        r"|what(?:'s| is) the difference between rawhide and leather|how (?:do|can|should) (?:i|we|you) soften (?:a |the )?(?:tanned )?(?:hide|pelt|leather)"
+        r"|how (?:do|can|should) (?:i|we|you) smoke (?:a |the )?(?:brain[- ]?tanned )?(?:hide|buckskin)|how (?:do|can|should) (?:i|we|you) tan (?:a |the )?(?:cow ?hide|cattle hide|sheep ?skin)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:sew|stitch) leather(?: by hand)?|what(?:'s| is) (?:a )?saddle stitch|what thread (?:do|should) (?:i|you) use for leather"
+        r"|how (?:do|can|should) (?:i|we|you) (?:punch|make) holes in leather|how (?:do|can|should) (?:i|we|you) (?:cut|dye) leather|how (?:do|can|should) (?:i|we|you) (?:finish|burnish) (?:the )?leather edges"
+        r"|how (?:do|can|should) (?:i|we|you) waterproof (?:my )?leather boots|how (?:do|can|should) (?:i|we|you) (?:fix|repair) (?:a )?(?:tear|rip|hole) in leather|how (?:do|can|should) (?:i|we|you) stretch leather"
+        r"|what leather is (?:the )?best for (?:a )?wallet|what(?:'s| is) veg(?:etable)?[- ]tanned leather|how (?:do|can|should) (?:i|we|you) make (?:hide )?glue from hides?|how (?:do|can|should) (?:i|we|you) make hide glue"
+        r"|how (?:do|can|should) (?:i|we|you) (?:care for|clean|condition) (?:a |my )?(?:leather )?saddle|how (?:do|can|should) (?:i|we|you) card wool"
+        r")\s*[?.!]*\s*$", re.I), True),
     # ducks, geese, turkeys, guineas, quail and game birds (a poultry sweep, 2026-12-12: 15 of 40 went to the model,
     # and three were told "No flock in MIA yet"); core/animal_facts decides (`FOWL`, then its older rows in `STOCK`)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

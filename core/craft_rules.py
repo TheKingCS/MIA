@@ -2,7 +2,11 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). `craft_rule`
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A hide and leather
+sweep (2026-12-12) put `LEATHER` first: brain tanning and smoking (chronic wasting disease named), fleshing, salting,
+rawhide, softening, cowhide, sheepskin, buckskin, the saddle stitch, thread, holes, cutting, dyeing, edges, a sheath,
+moccasins, tears, stretching, vegetable tanning, sinew, hide glue, a pouch, a saddle's care,
+storing a hide and carding wool. `craft_rule`
 answers by what his words ask (`RULES`, each needing its subject, the safety in the answer): starting blacksmithing and
 a forge, hardening and tempering steel, bark-tanning a hide, sewing leather and a belt's leather, building a
 workbench, the wood and the oil for a cutting board, a forge's heats and fuel, a candle's wick, what a quilt sells for,
@@ -196,6 +200,127 @@ HOMEMADE = (
 )
 
 # (what his words ask, the answer), checked in order; each needs its subject
+# Hides, leather and fiber, checked first (a hide and leather sweep, 2026-12-12: 29 of 40 went to the model). Brains
+# from deer can carry chronic wasting disease: gloves, and no brains from a CWD area or a sick-looking animal.
+LEATHER = (
+    (r"\bsmok\w*\b[^?]*\b(?:hide|buckskin|brain[- ]?tan\w*)\b",
+     "Smoking a brain-tanned hide: sew it into a tube or bag, hang it with its open end over a smoldering fire of "
+     "rotten (punky) wood, with smoke and no flame, for about 30 minutes to an hour per side until it turns golden "
+     "brown. The smoke keeps it soft after it gets wet. Watch it the whole time: a flame ruins it."),
+    (r"\bbrain[- ]?tan\w*\b(?![^?]*\bsmok\w*\b)",
+     "Brain tanning: flesh the hide, then scrape off the hair and the grain layer (wet-scrape on a beam, or dry-scrape "
+     "a stretched rawhide). Soak it in a warm solution of the animal's brains (about one brain per hide, mashed into "
+     "warm water) or egg yolks, wring it, and repeat until it's soaked through. Then soften it by stretching and "
+     "working it constantly as it dries, and smoke it so it stays soft after getting wet. Gloves: deer brains can carry "
+     "chronic wasting disease; don't use them from a CWD area or a sick animal (eggs work too)."),
+    (r"\bflesh\w*\b[^?]*\b(?:hide|pelt|skin)s?\b",
+     "Fleshing a hide: drape it over a fleshing beam (a smooth log or pipe leaned against your hip) flesh side up, "
+     "and push a dull fleshing knife or drawknife away from you to scrape off every bit of fat, meat and membrane, "
+     "working from the neck to the tail. Keep it damp. Anything left on rots or blocks the tan. Gloves."),
+    (r"\bsalt\w*\b[^?]*\b(?:hide|pelt|skin)s?\b",
+     "Salting a hide to keep it until tanning: flesh it first, lay it flat flesh side up, and rub in plenty of fine, "
+     "non-iodized salt, about a pound per pound of hide, to every edge. Fold it flesh to flesh, let it drain on a "
+     "slope for a day, resalt, and let it dry somewhere cool and shaded. Salted dry, it keeps for months."),
+    (r"\b(?:make|making)\b[^?]*\brawhide\b|\brawhide\b[^?]*\b(?:make|made)\b",
+     "Rawhide: flesh the hide and take the hair off (scrape it, or soak it in wood-ash water or lime a few days until "
+     "it slips), lace it into a frame or stake it out taut, and let it dry hard. That's it: untanned and stiff, it's "
+     "for drum heads, lacing, chair seats and bindings; soaked, it softens to shape and shrinks tight as it dries."),
+    (r"\brawhide\b[^?]*\bleather\b|\bleather\b[^?]*\brawhide\b",
+     "Rawhide is skin that's only cleaned and dried: hard, stiff, and it rots if it stays wet. Leather has been tanned "
+     "(with bark tannins, brains and smoke, or chemicals), which changes the fibres so it stays flexible and resists "
+     "rot. Rawhide shrinks tight when it dries, which is why it's used for lashing."),
+    (r"\bsoft\w*\b[^?]*\b(?:tanned )?(?:hide|pelt|skin|leather)\b|\bbreak\w*\b[^?]*\bhide\b",
+     "Softening a tanned hide: work it constantly while it dries from damp: pull it over the edge of a board or a "
+     "steel cable, stretch it in every direction, and rub it, for hours, until it's dry and soft. If it dries stiff, "
+     "dampen it and work it again. A little oil (neatsfoot) helps a bark-tanned hide."),
+    (r"\btan\w*\b[^?]*\b(?:cow ?hide|cattle hide|steer hide|cowhide)\b",
+     "Tanning a cowhide: it's big and heavy, so a tanning kit (alum or a commercial tan) or bark tanning. Salt it right "
+     "after skinning, flesh it on a beam, soak it in the tanning solution in a big plastic tub for the days the kit "
+     "says, stirring daily, then rinse, oil the flesh side, and work it soft as it dries. A hair-on hide makes a rug; "
+     "many people send a cowhide to a tannery."),
+    (r"\btan\w*\b[^?]*\bsheep ?skins?\b|\bsheep ?skins?\b[^?]*\btan\w*\b",
+     "Tanning a sheepskin with the wool on: salt it soon after skinning, then wash it in cool water with a wool "
+     "detergent, flesh it, and soak it in an alum and salt or commercial tanning solution for several days. Rinse, "
+     "oil the skin side, then stretch and work it soft as it dries; card or brush the wool. Hot water felts the wool."),
+    (r"\bbuckskin\b",
+     "Buckskin is a brain-tanned (or egg-tanned) and smoked deer hide with the hair and the grain layer scraped off: "
+     "soft, breathable and washable. The steps: flesh, dehair and scrape the grain, soak in brains, wring, soften by "
+     "working until dry, then smoke. It takes a long day or two per hide."),
+    (r"\bsew\w*\b[^?]*\bleather\b|\bsaddle stitch\w*\b|\bleather\b[^?]*\bstitch\w*\b",
+     "Sewing leather by hand (the saddle stitch): mark a line, punch the holes with stitching chisels or an awl, then "
+     "use one waxed thread with a blunt harness needle on each end. Pass both needles through each hole from opposite "
+     "sides, pulling them snug each time, and backstitch two holes at the end. It's stronger than a machine stitch, "
+     "because one broken thread won't unravel the seam."),
+    (r"\bthread\b[^?]*\bleather\b|\bleather\b[^?]*\bthread\b",
+     "Thread for leather: waxed polyester thread (strong and rot-proof) or waxed linen (traditional, a bit softer), "
+     "0.8 to 1 mm for wallets and small goods, 1 to 1.2 mm for belts, sheaths and bags. Artificial sinew works for "
+     "rougher work. Never cotton: it rots."),
+    (r"\b(?:punch\w*|make)\b[^?]*\bholes?\b[^?]*\bleather\b",
+     "Punching holes in leather: stitching chisels (diamond prongs) struck with a mallet on a poly or rubber board for "
+     "stitch holes in a straight row, a rotary punch for belt holes and small work, a drive punch for larger ones, "
+     "or an awl. Mark the stitch line with a wing divider first, about 1/8 to 3/16 inch from the edge."),
+    (r"\bcut\w*\b[^?]*\bleather\b",
+     "Cutting leather: a very sharp utility knife or round knife against a steel straightedge on a cutting mat, in "
+     "several light passes rather than one hard one; a strap cutter for belts and straps; heavy shears only for thin "
+     "leather. Trace your pattern on the grain (top) side, and keep the knife stropped."),
+    (r"\bdy\w*\b[^?]*\bleather\b|\bleather dye\b",
+     "Dyeing leather: only vegetable-tanned leather takes dye well. Clean it with a deglazer, dampen it slightly, "
+     "then apply spirit or water-based dye with a wool dauber or sponge in circles, several thin coats for even "
+     "color. Let it dry, buff it, then seal it with a top coat (Resolene or wax). Gloves and air."),
+    (r"\bedges?\b[^?]*\bleather\b|\bleather\b[^?]*\bedges?\b|\bburnish\w*\b",
+     "Finishing leather edges: bevel the corners with an edge beveler, sand them smooth, dampen the edge (or add gum "
+     "tragacanth or beeswax), and burnish it hard with a wooden slicker or canvas until it's glassy. Dye before or "
+     "after, then wax."),
+    (r"\bknife sheath\b|\bsheath\b[^?]*\b(?:make|knife)\b",
+     "Making a knife sheath: 7 to 9 oz vegetable-tanned leather. Trace the knife with room for the stitching and a "
+     "welt (a strip along the edge so the blade can't cut the stitches), cut it out, glue the welt in, punch and "
+     "saddle-stitch, then wet-mold it around the knife (wrapped in plastic) and let it dry. Dye, finish and add a "
+     "belt loop."),
+    (r"\bmoccasins?\b",
+     "Making moccasins: trace your foot on paper for a pattern (a one-piece wraparound pattern is simplest, or a "
+     "sole with a vamp on top), cut it from soft buckskin or 3 to 4 oz leather, and sew it inside out with a "
+     "whipstitch or a running stitch in sinew or waxed thread, then turn it right side out. Add a thicker sole "
+     "for outdoor wear."),
+    (r"\b(?:fix|repair)\w*\b[^?]*\b(?:tear|rip|hole)\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:tear|rip)\b",
+     "Fixing a tear in leather: trim loose fibres, glue a thin backing patch of leather or canvas inside with contact "
+     "cement, press the torn edges together onto it, and stitch if it carries load. For a surface scuff or small "
+     "tear on upholstery, a flexible leather filler and color-matched dye."),
+    (r"\bstretch\w*\b[^?]*\bleather\b|\bleather\b[^?]*\bstretch\w*\b",
+     "Stretching leather (shoes, a belt, a tight strap): dampen it with water or a leather stretch spray, then wear "
+     "it or fit it over a stretcher until it dries in shape. Gentle and slow: too much water and heat cracks it. "
+     "Condition it after."),
+    (r"\b(?:best|what)\b[^?]*\bleather\b[^?]*\bwallet\b|\bwallet\b[^?]*\bleather\b",
+     "Leather for a wallet: 2 to 4 oz (about 1 to 1.6 mm), vegetable-tanned if you'll tool or dye it, or chrome-tanned "
+     "or a firm goatskin for something soft and thin. Thinner leather keeps it from getting bulky with the layers."),
+    (r"\bveg(?:etable|gie)?[- ]tan\w*\b",
+     "Vegetable-tanned leather is tanned slowly with plant tannins (oak, chestnut, mimosa bark): firm, takes tooling, "
+     "molding, dye and burnishing, and darkens beautifully with age. Chrome-tanned is softer, more water-resistant and "
+     "cheaper, for garments and upholstery, but can't be tooled or wet-molded."),
+    (r"\bsinew\b",
+     "Making sinew thread: take the long back strap tendons (along the spine) or leg tendons from a deer, scrape them "
+     "clean, dry them hard, then pound them gently until they split into fibres. Peel off thin strands, wet them in "
+     "your mouth or water, and twist them into thread. Sinew shrinks and glues itself as it dries."),
+    (r"\bglue\b[^?]*\b(?:hide|hides|skin)\b|\bhide glue\b",
+     "Hide glue: simmer hide scraps or rawhide (fleshed and dehaired) in water just below boiling for hours until it "
+     "dissolves, strain it, and let it gel; dry it into flakes to keep. Warm it in a double boiler to use. It's "
+     "strong, sands well, and comes apart with heat and steam."),
+    (r"\bleather (?:pouch|bag)\b|\b(?:pouch|bag)\b[^?]*\bleather\b",
+     "A leather pouch: cut a circle of soft leather, punch holes every inch around the edge, and run a leather lace "
+     "through them for a drawstring. Or a flap pouch: one piece folded with a flap, saddle-stitched along the sides, "
+     "and a button or toggle."),
+    (r"\bsaddle\b[^?]*\b(?:care|clean\w*|condition\w*|oil\w*)\b|\b(?:care|clean\w*|condition\w*|oil\w*)\b[^?]*\bsaddle\b",
+     "Caring for a leather saddle: wipe off dirt and sweat after riding, clean it with glycerin saddle soap and a "
+     "barely damp sponge, let it dry away from heat, then condition it lightly (neatsfoot oil or a conditioner) a few "
+     "times a year, more on new or dry leather. Store it covered on a saddle rack in a dry, ventilated room."),
+    (r"\bstor\w*\b[^?]*\b(?:hide|pelt|skin|fur)s?\b",
+     "Storing a hide: raw, salt it well and keep it dry and cool, or freeze it rolled in a bag. Tanned, roll it hair "
+     "in (never fold), in a breathable cloth bag, somewhere cool and dry, with cedar against moths. Check it yearly."),
+    (r"\bcard\w*\b[^?]*\bwool\b",
+     "Carding wool: wash it first. With hand cards, put a thin layer of locks on one card's teeth, then brush lightly "
+     "across it with the other card, the handles in opposite directions, several times until the fibres lie parallel "
+     "and airy; then roll it off into a rolag for spinning. A drum carder does more at once."),
+)
+
 RULES = (
     # annealing (a metalwork sweep, 2026-12-11: it went to the model), first
     (r"\banneal\w*\b",
@@ -685,10 +810,10 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `HOMEMADE` (soap,
-    candles, salves and the home apothecary) is checked first."""
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `LEATHER` (hides,
+    leather and fiber) is checked first, then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

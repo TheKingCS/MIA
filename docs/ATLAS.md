@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2473 files, 508,877 lines; 2473 files describe themselves; 26,238 of 26,384 classes and functions are documented.
+2474 files, 509,078 lines; 2474 files describe themselves; 26,240 of 26,386 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,931 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,069 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -215,7 +215,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). `craft_rule` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer): starting blacksmithing and a forge, hardening and tempering steel, bark-tanning a hide, sewing le
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A hide and leather sweep (2026-12-12) put `LEATHER` first: brain tanning and smoking (chronic wasting disease named), fleshing, salting, rawhide, softening, cowhide, sheepskin, buckskin, the saddle stitc
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1146 files, 141,459 lines; 11,222 of 11,290 classes and functions documented
+1147 files, 141,522 lines; 11,224 of 11,292 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1579,6 +1579,7 @@
 - `tests/test_her_asks.py`: His bare answer to her own last question finished in code (core/her_asks, brainstorm round 19): the generator's fuel and burn rate, his town (only when found, never a command of his), and "is it a good day to work outside?" said in her forecast's own words so her ask reaches him as hers.
 - `tests/test_her_asks_build.py`: A build she offered to work out, kept up across turns (core/her_asks, the conversation check 2026-11-26): its size is its materials, "how much would it cost?" asks the size, and "add it to my projects" adds it; never a board's size, a stale "it", a second project of the name, or a statement about ma
 - `tests/test_herd_sweep.py`: A second livestock sweep (2026-12-11): forty goat, cow, pig, sheep, rabbit, duck and turkey questions went through whole turns with a stubbed model; 22 had gone to the model, and "what do I do when my goat is in labor?" got a person's childbirth steps from the emergency floor. Each now reaches code 
+- `tests/test_hide_leather_sweep.py`: A hide and leather sweep (2026-12-12): forty hide, leather and fiber questions through whole turns; twenty-nine had gone to the model.
 - `tests/test_his_words_reach_the_tool.py`: A calculator whose one detail is his question (canning_time, feed_mix, bleach_for_water, meat_cure) gets his own words, never the model's (core/tool_loop.his_words; live check, 2026-11-25: "how long do I pressure can quart jars of green beans?" reached canning_time with the tool's own description as
 - `tests/test_history_and_links.py`: The interconnection work from the first self-audit (DEC-0108, 2026-11-07): `life_events.on_change` puts a store's changes in her history, and the new link kinds let the rest of a life's records be linked, with the refs the history carries.
 - `tests/test_hobby_lessons.py`: His hobbies' courses answer their own how-tos (core/lesson_answer.py, the live sweep 2026-11-25): tuning, a chord progression, barre and power chords, the pentatonic, string bends, wood joints and finishes, progressive overload; never a car's finish or an oil change.
