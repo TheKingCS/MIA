@@ -4700,6 +4700,27 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # concrete and masonry (a concrete and masonry sweep, 2026-12-12: 34 of 40 went to the model); core/shop_facts
+    # decides (`CONCRETE`, then its older slab, post, retaining-wall and French-drain rows); "how much concrete for..."
+    # stays core/house_sums's sums
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:mix|finish|seal|stain|cure) concrete(?: by hand| in a wheelbarrow)?"
+        r"|what(?:'s| is) the (?:mix )?ratio (?:for|of) (?:concrete|mortar)|what is the mortar ratio|what(?:'s| is) the concrete (?:mix )?ratio"
+        r"|do (?:i|we|you) need rebar in (?:a |my |the )?(?:concrete )?(?:slab|driveway|patio|pad)"
+        r"|how (?:do|can|should) (?:i|we|you) pour (?:concrete )?footings|how (?:deep|wide|thick) should (?:the |my |a )?footings? be|what(?:'s| is) the frost (?:line|depth)"
+        r"|when can (?:i|we|you) (?:walk|drive|park) on (?:new |fresh |the )?concrete"
+        r"|how (?:do|can|should) (?:i|we|you) (?:keep|stop) concrete from cracking|what are (?:control|expansion) joints"
+        r"|how (?:do|can|should) (?:i|we|you) pour concrete in (?:cold|winter|the cold)(?: weather)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|repair|fill|patch) (?:a )?crack(?:s)? in (?:the |my )?concrete|how (?:do|can|should) (?:i|we|you) (?:patch|repair|resurface) (?:a |the |my )?concrete (?:floor|slab|steps?|driveway|walk)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:lay|stack|build with) (?:concrete |cinder )?blocks|how (?:do|can|should) (?:i|we|you) mix mortar|how (?:do|can|should) (?:i|we|you) (?:repoint|tuck ?point) (?:brick|a brick wall|bricks)"
+        r"|how (?:do|can|should) (?:i|we|you) build (?:a )?(?:dry[- ]stack(?:ed)? )?stone wall|how (?:do|can|should) (?:i|we|you) (?:lay|install) pavers|what (?:base )?goes under pavers"
+        r"|(?:what is |what's )?quikrete (?:vs\.?|or|versus) sakrete|how much does (?:a|an 80 lb|one) bag of concrete cover"
+        r"|what(?:'s| is) the difference between cement and concrete|how (?:do|can|should) (?:i|we|you) (?:build|make|set up) (?:concrete )?forms(?: for (?:a )?(?:slab|concrete|pad))?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build|pour) (?:a )?concrete counter ?top|what is hydraulic cement"
+        r"|how (?:do|can|should) (?:i|we|you) waterproof (?:a |my |the )?(?:block|basement|foundation) wall"
+        r"|how (?:do|can|should) (?:i|we|you) level (?:the )?ground for (?:a )?shed|what(?:'s| is) (?:a )?gravel pad for (?:a )?shed|how (?:do|can|should) (?:i|we|you) build (?:a )?gravel pad(?: for (?:a )?shed)?"
+        r"|how (?:do|can|should) (?:i|we|you) pour (?:a )?concrete pad for (?:a )?hot tub|what is (?:a )?french drain"
+        r")\s*[?.!]*\s*$", re.I), True),
     # knots, rope and rigging (a knots and rigging sweep, 2026-12-12: 32 of 40 went to the model); core/woods_rules
     # decides knots and rope, core/equipment_rules straps, chains and winches; the bowline, clove and trucker's hitch
     # stay core/bushcraft's lesson

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2466 files, 507,351 lines; 2466 files describe themselves; 26,219 of 26,365 classes and functions are documented.
+2467 files, 507,592 lines; 2467 files describe themselves; 26,222 of 26,368 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,902 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,062 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1139 files, 140,962 lines; 11,203 of 11,271 classes and functions documented
+1140 files, 141,043 lines; 11,206 of 11,274 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1346,6 +1346,7 @@
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
 - `tests/test_compost_soil_sweep.py`: A compost and soil sweep (2026-12-12): forty compost and soil questions through whole turns; thirty-one had gone to the model.
 - `tests/test_computer_files.py`: Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside text, every write, copy and move (one file or all the PDFs at once)
+- `tests/test_concrete_masonry_sweep.py`: A concrete and masonry sweep (2026-12-12): forty concrete, block, brick, stone and paver questions through whole turns; thirty-four had gone to the model.
 - `tests/test_condition_watch.py`: "Tell me when..." (core/condition_watch.py, 2026-11-25): his words read in code into a watch on tonight's low, tomorrow's rain, a pantry item, the feed or his supplies; checked each day and said once through the gate (every day it's true when he said "whenever"); kept in his own folder, added and st *(1 undocumented)*
 - `tests/test_config_manager.py`: Unit tests for core.config_manager.ConfigManager.
 - `tests/test_connections.py`: The magic is in the connections (core/connections.py, Zac 2026-11-08): a remark that ties into something started weeks ago is noticed, held, raised once in a later conversation if it fits, then let go. These check the two ways a tie is found (the link graph, shared words), the guards (a week old at 

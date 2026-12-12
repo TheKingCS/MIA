@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Concrete and masonry sweep (2026-12-12):** 34 of 40 concrete, block, brick, stone and paver questions went to
+  the model; now all 40 are answered in code by core/shop_facts.py's new `CONCRETE` table (checked before `RULES`)
+  through one `shop_rule` route. "How much concrete for a 10 by 10 slab?" stays core/house_sums's sums. Waterproofing
+  a block wall sits before laying block, or "block wall" takes it. Test: tests/test_concrete_masonry_sweep.py.
 - **Knots and rigging sweep (2026-12-12):** 32 of 40 knot, rope and rigging questions went to the model; now
   answered in core/woods_rules.py (`KNOTS`: 13 knots and hitches, joining ropes, a rope's end, rope strength and
   fibers, paracord, working load limit, coiling, a rope to a tree) and core/equipment_rules.py (`RIGGING`: ratchet

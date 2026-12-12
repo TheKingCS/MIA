@@ -8,6 +8,11 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   softwood and hardwood, from the usual charts (`SCREW_PILOTS`, `LAG_PILOTS`).
 - **A joist's span** (`span_for`): the floor joist spans core/build_calcs uses (`JOIST_SPANS`, kept below the weakest
   common species in the IRC's table), with the code-and-span-table note.
+- **Concrete and masonry** (`CONCRETE`, checked before `RULES`; a concrete and masonry sweep, 2026-12-12): mixing,
+  the mix and mortar ratios, rebar, footings and the frost line, finishing, when to walk on it, cracking and control
+  joints, cold weather, crack and floor repair, block, mortar, repointing, stone walls, pavers, sealing, staining,
+  bagged brands and yield, cement against concrete, forms, countertops, hydraulic cement, a wet block wall, a shed
+  pad and a hot tub pad. Wet concrete and lime burn skin; footings and structural walls go by the local code.
 - **Rules of thumb** (`shop_rule`, `RULES`): stud spacing, framing nails, deck screws (and treated lumber's
   fasteners), a screw's length, a drain's slope, a sheet's weight, sandpaper grits; and metal and mending (2026-12-11): welding,
   MIG against stick, cutting and drilling metal, (a metalwork sweep, 2026-12-11) flux-core, a 120 V welder,
@@ -111,6 +116,139 @@ def span_for(context, words: str = "") -> str:
 # (what his words ask, the answer), checked in order; each row asks for its own subject, so a grinder's grit, a
 # machine screw's length or a bag of mud's weight is never the wood shop's (the review, 2026-12-02)
 _NOT_WOOD = r"(?![^?]*\b(?:grinder|grinding|concrete|sharpen\w*|chisel|knife|knives|blade|car|auto|paint(?:ed)? car|headlight|flap|steel|metal|aluminum|lawn|sandbox|sealer|glass|stone|tile|whetstone|wet sand\w*)\b)"
+# Concrete and masonry, checked first (a concrete and masonry sweep, 2026-12-12: 34 of 40 went to the model). Wet
+# concrete and mortar burn skin (lime): gloves, long sleeves and eye protection. Structural work (footings, walls over
+# about 3 ft, a slab under a building) goes by the local code and its inspector.
+CONCRETE = (
+    (r"\bhow (?:do|can|should) (?:i|we|you) mix concrete\b|\bmix\w*\b[^?]*\bconcrete\b[^?]*\b(?:by hand|wheelbarrow|mixer)\b",
+     "Mixing concrete: a wheelbarrow or mixing tub with a hoe, or a drum mixer. Bagged mix: pour in most of the water "
+     "the bag names first (about 3 quarts for an 80 lb bag), add the dry mix, and work it until evenly wet with no dry "
+     "pockets, like thick oatmeal that holds its shape; add water only a little at a time. Too wet is weak and "
+     "cracks. Gloves, eye protection and long sleeves: wet concrete burns skin. Use it within about an hour."),
+    (r"\bratio\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\b(?:ratio|mix ratio|proportions?)\b",
+     "A concrete mix from scratch: 1 part Portland cement, 2 parts sand, 3 parts gravel by volume (1:2:3), with about "
+     "half as much water as cement by weight (a 0.5 water-cement ratio), mixed to a thick, workable paste. For "
+     "footings and slabs, about 1:2:4 is common too. Less water is stronger. For small jobs, bagged mix is easier "
+     "and consistent."),
+    (r"\brebar\b|\bwire mesh\b[^?]*\b(?:slab|concrete)\b|\breinforc\w*\b[^?]*\b(?:slab|concrete)\b",
+     "Reinforcing a slab: rebar (#3 or #4 on a grid about 18 to 24 inches) or welded wire mesh, held up in the middle "
+     "of the slab's thickness on chairs or bricks (lying on the ground it does nothing). It holds cracks tight rather "
+     "than stopping them. A small walkway can skip it with control joints; a driveway, a shed floor, or anything "
+     "carrying weight should have it. Fiber mix adds a little crack resistance."),
+    (r"\bhow (?:deep|wide|thick|big)\b[^?]*\bfootings?\b|\bfootings?\b[^?]*\b(?:pour|how|deep|depth|size|wide)\w*\b|\b(?:pour|dig)\w*\b[^?]*\bfootings?\b",
+     "Footings: dug below the frost line (your county's building office sets the depth: from about 12 inches in the "
+     "South to 48 or more in the north), on undisturbed soil, typically twice as wide as the wall or post they carry "
+     "and as deep as the wall is wide (a 16 inch wide, 8 inch thick footing under an 8 inch block wall), with rebar "
+     "and the inspector's check before the pour where a permit applies. Pour them level, and let them cure several "
+     "days before building on them."),
+    (r"\bfrost (?:line|depth)\b",
+     "The frost line is how deep the ground freezes in your area in winter. Footings and posts go below it, or frost "
+     "heave lifts and cracks them. It runs from near zero in the Deep South to 4 to 5 ft in the far north; your "
+     "county's building department sets the local figure (it's in the code)."),
+    (r"\bfinish\w*\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\bfinish\w*\b|\bbroom finish\b|\btrowel\w*\b[^?]*\bconcrete\b",
+     "Finishing concrete: screed it level with a straight board in a sawing motion, then float it with a bull float "
+     "to push the stones down. Wait until the bleed water on top is gone (it holds a thumbprint about 1/4 inch deep), "
+     "then edge the sides, cut control joints with a groover, and float it again. Trowel it smooth for indoors, or "
+     "drag a broom across for a non-slip outdoor finish. Never trowel while water's on top: it weakens the surface."),
+    (r"\bwalk\w*\b[^?]*\b(?:on )?(?:new |fresh )?concrete\b|\bdrive\w*\b[^?]*\b(?:on )?(?:new |fresh )?concrete\b",
+     "New concrete: walk on it after about 24 to 48 hours, light use after a week, a car after about 7 days (a heavy "
+     "truck or equipment after 28, when it's near full strength). Keep it damp the first week (mist it or cover it "
+     "with plastic) so it cures strong, and keep it from freezing."),
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\bconcrete\b[^?]*\bcrack\w*\b|\bcontrol joints?\b|\bexpansion joints?\b",
+     "Keeping concrete from cracking (it always cracks some): a firm, compacted gravel base; not too much water in the "
+     "mix; rebar or mesh in the middle; control joints cut a quarter of the thickness deep, spaced no more than 2 to 3 "
+     "times the slab's thickness in feet (every 8 to 12 ft for a 4 inch slab) so it cracks there neatly; and a slow, "
+     "damp cure for a week. Expansion joints (a foam strip) go where it meets a wall or another slab."),
+    (r"\bconcrete\b[^?]*\b(?:cold|winter|freez\w*)\b|\b(?:cold|winter)\b[^?]*\bpour\w*\b[^?]*\bconcrete\b",
+     "Pouring concrete in cold weather: it must not freeze for the first several days until it reaches about 500 psi "
+     "(about 2 days). Don't pour on frozen ground. Use warm water and an accelerator or a high-early mix, then cover "
+     "it with insulated blankets or straw under plastic for 3 to 7 days. Below about 40 F it barely gains strength, "
+     "and below 25 F it's best to wait, or tent and heat it (vent any heater's fumes)."),
+    (r"\b(?:fix|repair|fill|patch|seal)\w*\b[^?]*\bcrack\w*\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\bcrack\w*\b[^?]*\b(?:fix|repair|fill)\w*\b|"
+     r"\b(?:patch|repair|resurface)\w*\b[^?]*\bconcrete (?:floor|slab|step|steps|driveway|walk)\b",
+     "Fixing concrete cracks: clean out the crack with a wire brush and a vacuum. Thin cracks under 1/4 inch: a "
+     "concrete crack sealant or caulk (polyurethane flexes). Wider: undercut it slightly, wet it, and pack in a "
+     "vinyl patching compound or mortar, trowel it smooth. Spalled or worn areas: a bonding agent, then a "
+     "resurfacer spread thin. A crack that keeps widening, or one side higher than the other, is the ground moving "
+     "under it: that's a foundation question for a pro."),
+    (r"\bwaterproof\w*\b[^?]*\b(?:block|basement|foundation|concrete) walls?\b|\b(?:block|basement) walls?\b[^?]*\b(?:leak\w*|wet|damp|waterproof\w*)\b",
+     "Waterproofing a block wall: first move the water away outside: gutters and downspouts carried 6 to 10 ft out, "
+     "the soil sloped away from the house 6 inches over 10 ft. Inside, plug leaks with hydraulic cement and roll on "
+     "two coats of a masonry waterproofing paint. The lasting fix is outside: dig down, damp-proof membrane, and a "
+     "drain tile; or an inside drain and sump. Persistent water or a bowing wall is for a foundation contractor."),
+    (r"\b(?:lay|laying|stack|build)\w*\b[^?]*\b(?:concrete |cinder )?blocks?\b(?![^?]*\bretaining\b)|\bblock wall\b(?![^?]*\b(?:waterproof|seal|leak)\w*\b)",
+     "Laying concrete block: on a level footing, snap a chalk line and lay the corners first, checked level, plumb and "
+     "square, then string a line between them for each course. Mortar (3/8 inch joints) on the footing and the "
+     "block's face shells, each block pressed into place and tapped level, the joints staggered half a block. Strike "
+     "the joints when thumbprint-hard. Fill the cores with rebar and concrete where the code calls for it."),
+    (r"\bmix\w*\b[^?]*\bmortar\b|\bmortar\b[^?]*\b(?:ratio|mix|proportions?)\b",
+     "Mortar: Type N (1 part Portland cement, 1 lime, 6 sand) for most above-ground walls and repointing old brick; "
+     "Type S (1:1/2:4.5) for below grade, retaining walls and block foundations. Bagged mortar mix is easiest. Mix "
+     "it to a creamy paste like peanut butter that holds on a tilted trowel, small batches you'll use within about "
+     "90 minutes. Gloves: lime burns."),
+    (r"\brepoint\w*\b|\btuck ?point\w*\b",
+     "Repointing brick: rake out the old, crumbling mortar about 3/4 inch deep (2 to 2.5 times the joint's height) "
+     "with a joint raker or grinder (dust mask and goggles), brush and dampen the joints, then pack in new mortar in "
+     "layers with a pointing trowel and tool it to match. For old, soft brick use a soft lime mortar (Type N or "
+     "O), never harder than the brick, or the brick cracks instead of the joint."),
+    (r"\b(?:build|lay|stack)\w*\b[^?]*\b(?:dry[- ]stack\w* )?stone walls?\b|\bdry[- ]stack\w*\b",
+     "A dry-stacked stone wall: a trench 6 to 12 inches deep filled with compacted gravel, the wall about half as wide "
+     "at the base as it is tall, leaning back into the bank a little (an inch per foot of height). Big stones at the "
+     "bottom, each one on two below (\"one over two, two over one\"), long ones (through-stones) across the wall every "
+     "few feet, small stones packed into the middle, flat caps on top. Under about 3 ft without engineering."),
+    (r"\b(?:lay|install|put down)\w*\b[^?]*\bpavers?\b|\b(?:base|under)\b[^?]*\bpavers?\b|\bpaver (?:patio|base)\b",
+     "Laying pavers: dig out about 7 to 9 inches for a patio (more for a driveway), sloped away from the house 1/4 "
+     "inch per foot. Put down 4 to 6 inches of crushed gravel base (3/4 inch minus) in 2 inch layers, each compacted "
+     "with a plate compactor, then an inch of screeded concrete sand. Set the pavers in a pattern, edge restraints "
+     "around, compact them, then sweep polymeric sand into the joints and mist it."),
+    (r"\bseal\w*\b[^?]*\bconcrete\b(?![^?]*\bcrack)|\bconcrete sealer\b",
+     "Sealing concrete: wait at least 28 days after the pour. Clean it well (a pressure washer, then let it dry 24 "
+     "hours). A penetrating sealer (silane or siloxane) for driveways and walks, invisible and lasting years; an "
+     "acrylic sealer for a sheen on patios. Two thin coats with a roller or sprayer, not puddled. Reseal every 2 to "
+     "5 years."),
+    (r"\bstain\w*\b[^?]*\bconcrete\b|\bconcrete stain\b",
+     "Staining concrete: clean and etch it (or a pressure wash) so it takes the stain; acid stain reacts with the "
+     "concrete for mottled, natural colors (rinse and neutralize after), water-based stain gives even, wider colors. "
+     "Test a hidden spot, apply it in thin coats with a sprayer, let it dry, then seal it. Gloves, goggles and air "
+     "with acid stain."),
+    (r"\bquikrete\b[^?]*\bsakrete\b|\bsakrete\b[^?]*\bquikrete\b",
+     "Quikrete and Sakrete are two brands of the same kinds of bagged mixes (concrete, mortar, sand mix, fast-setting "
+     "post mix), made to the same standards; the color of the bag tells the mix, not the brand. Pick by the product "
+     "(a 4000 psi or 5000 psi concrete for slabs, fast-setting for posts) and what your store carries."),
+    (r"\b(?:how much|how many)\b[^?]*\bbag\b[^?]*\bconcrete\b[^?]*\bcover\w*\b|\bbag of concrete\b[^?]*\b(?:cover|yield|make)\w*\b",
+     "A bag of concrete's yield: an 80 lb bag makes about 0.6 cubic foot, a 60 lb about 0.45, a 40 lb about 0.3. At "
+     "4 inches thick, an 80 lb bag covers about 2 square feet. A cubic yard is about 45 bags of 80 lb, so past about "
+     "a yard, a ready-mix truck is cheaper and easier. Ask \"how much concrete for a 10 by 10 slab?\" for the sums."),
+    (r"\bdifference\b[^?]*\bcement\b[^?]*\bconcrete\b|\bcement\b[^?]*\b(?:vs\.?|or|versus)\b[^?]*\bconcrete\b",
+     "Cement is the powder (Portland cement) that hardens with water; concrete is cement mixed with sand, gravel and "
+     "water, the strong building material. Mortar is cement, lime and sand without gravel, the glue between bricks "
+     "and blocks. So a \"cement sidewalk\" is really concrete."),
+    (r"\b(?:build|make|set)\w*\b[^?]*\bconcrete forms?\b|\bforms? for (?:a |the )?(?:slab|concrete|pad|footing)\b|\bform\w* (?:a )?(?:slab|pad)\b",
+     "Concrete forms: 2 by 4s for a 4 inch slab (2 by 6s for thicker), set on edge along string lines, staked every 3 "
+     "to 4 ft from outside, with the top edges level (or sloped 1/8 to 1/4 inch per foot to drain). Screws, not nails, "
+     "so they come apart. Check the corners square by the 3-4-5 rule. Oil the inside faces so they release, and brace "
+     "them well: wet concrete pushes hard."),
+    (r"\bconcrete counter ?tops?\b",
+     "A concrete countertop: a form of melamine board built upside down (the bottom of the form becomes the top), "
+     "seams caulked; a countertop mix (high-strength with fibers) poured 1.5 to 2 inches thick with mesh or rebar in "
+     "the middle; vibrated by tapping the form to remove bubbles; cured damp under plastic for a week; then flipped, "
+     "polished and sealed with a food-safe sealer. It's heavy: about 25 lb a square foot."),
+    (r"\bhydraulic cement\b",
+     "Hydraulic cement sets in 3 to 5 minutes, even against running water, and expands as it sets: for plugging active "
+     "leaks and holes in basement walls and around pipes. Chisel the hole wider at the back than the front, mix "
+     "small amounts (it sets fast), push it in and hold it a few minutes. It's a patch, not a cure for a wet wall."),
+    (r"\blevel\w*\b[^?]*\b(?:ground|site|pad)\b[^?]*\bshed\b|\bshed\b[^?]*\blevel\w*\b|\bgravel pad\b|\bshed (?:base|foundation|pad)\b",
+     "A shed pad: mark it a foot bigger all round than the shed, strip the sod and topsoil, and level it by digging the "
+     "high side (not filling the low with loose dirt). Treated 4 by 6 timbers or landscape timbers for a frame, "
+     "landscape fabric, then 4 to 6 inches of crushed gravel (3/4 inch minus) in layers, each compacted, raked "
+     "level. Gravel drains, so the floor stays dry; concrete blocks or skids on top for the shed."),
+    (r"\b(?:concrete )?pad\b[^?]*\bhot tub\b|\bhot tub\b[^?]*\b(?:pad|slab|base)\b",
+     "A hot tub's pad: a filled tub weighs 3,000 to 6,000 lb or more, so a 4 to 6 inch concrete slab with rebar or "
+     "mesh on 4 inches of compacted gravel, level, a little bigger than the tub (check its manual's spec). Pavers on "
+     "a compacted base or a rated prefab pad can work for smaller tubs. A deck needs an engineer's check. Plan the "
+     "electric (a GFCI disconnect, usually 240 V) with an electrician before the pour."),
+)
+
 RULES = (
     # welding and metalwork, a second round (a metalwork sweep, 2026-12-11: each went to the model), first
     (r"\bwhat(?:'s| is)\b[^?]*\bflux[- ]?core(?: welding| wire)?\b|\bflux[- ]?core\b[^?]*\b(?:work|how|good|need gas)\b",
@@ -612,9 +750,10 @@ RULES = (
 
 
 def shop_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic. The rule of thumb his words ask about (`CONCRETE`, concrete and masonry, first, then `RULES`), or
+    None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in CONCRETE + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None
