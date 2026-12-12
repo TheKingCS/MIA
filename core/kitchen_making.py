@@ -6,7 +6,10 @@ Putting food by and making it from the homestead's own, in code (a preserving sw
 model). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
 kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
 (poisonous to dogs), wild berry and dandelion wine, an airlock, aging wine, wine gone to vinegar, runny yogurt and
-a starter that won't rise. `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
+a starter that won't rise. A grain sweep (2026-12-12) put `GRAIN` after it: hulling and rolling oats,
+backyard rice, nixtamal, masa and hominy (pickling lime's caution, `_LIME`), drying corn on the cob, shelling,
+storing and softening dry beans, the best acorns, nuts kept from going rancid, quinoa and its saponins, amaranth,
+roasted sunflower seeds, sprouted grain flour, malt, flour without a mill and weevils. `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
 first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
 slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
 thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
@@ -839,6 +842,112 @@ BREW = (
 )
 
 
+# grains, beans and nuts from the field to the pantry by hand (a grain sweep, 2026-12-12: 28 of 40 went to the
+# model), after `BREW`; the safety in each answer
+_LIME = (" Cal (pickling or slaked lime) is caustic: measure it with a dry spoon, keep it off skin and out of eyes "
+         "(gloves help), and keep it away from children; use food-grade lime only.")
+GRAIN = (
+    (r"\bhull\w*\b[^?]*\boats?\b|\boats?\b[^?]*\bhull\w*\b",
+     "Hulling oats at home is the hard part of growing them: ordinary oats hold their hulls tight. Grow hulless "
+     "(naked) oats instead, which thresh out clean like wheat. For hulled oats, toast the grain lightly in the oven "
+     "(about 180 F for an hour) to make the hulls brittle, then rub them in a burlap sack or run them through a mill "
+     "set wide open, and winnow the chaff off in a breeze or in front of a fan."),
+    (r"\brolled oats?\b|\boat(?:meal)? flakes?\b|\b(?:roll|flake)\w*\b[^?]*\boats\b",
+     "Rolled oats at home: steam hulled oat groats 10 to 15 minutes until slightly soft (or soak them a few hours), "
+     "then flatten them in a hand flaker or oat roller (or a pasta machine or a rolling pin, for a little), and dry "
+     "the flakes in a low oven or dehydrator. Without a roller, cut oats (steel cut) are just groats chopped in a "
+     "blender or mill set coarse."),
+    (r"\brice\b[^?]*\b(?:grow\w*|plant\w*|backyard|garden)\b|\bgrow\w*\b[^?]*\brice\b",
+     "Rice in a backyard: it needs about 4 months of warm weather (above 70 F) and steady water, but not a flooded "
+     "paddy. Soak seed (a short or medium grain, or an upland kind) and start it indoors 4 to 6 weeks before the "
+     "last frost, then plant it in a lined bed, a kiddie pool or 5-gallon buckets of heavy soil, kept wet or under "
+     "an inch or two of water. Drain it when the grain heads droop golden, cut and dry the stalks, then thresh, and "
+     "hull it in a mill or by pounding: brown rice needs the hull off, white needs the bran rubbed off too."),
+    (r"\bnixtamal\w*\b|\bmasa\b",
+     "Nixtamal (for masa and tortillas): rinse 2 lb of dried field corn (dent or flint, not sweet corn), bring it to "
+     "a simmer in about 3 quarts of water with 1 tablespoon of food-grade pickling lime (cal), simmer 20 to 30 "
+     "minutes until the skins slip, then cover and soak overnight. Rinse and rub it well in several changes of "
+     "water until the skins are gone, then grind it wet (a hand mill or a metate) into masa, with a little water "
+     "until it holds together. It frees the corn's niacin: people living on corn without it got pellagra." + _LIME),
+    (r"\bhominy\b",
+     "Hominy is nixtamalized corn cooked whole: simmer dried field corn with pickling lime (1 tablespoon per 2 lb "
+     "of corn in 3 quarts of water) 30 to 60 minutes until the skins slip, soak overnight, rinse and rub off the "
+     "skins in several waters, pick off the dark tips, then simmer in fresh water 2 to 3 hours until tender and "
+     "puffed. It freezes well; canning it needs a pressure canner." + _LIME),
+    (r"\bdr(?:y|ying)\b[^?]*\bcorn\b[^?]*\bcob\b|\bcorn\b[^?]*\bcob\b[^?]*\bdr(?:y|ying)\b|\bdr(?:y|ying)\b[^?]*\b(?:flint|dent|field|indian) corn\b",
+     "Drying corn on the cob: leave field corn (flint, dent, popcorn) on the stalk until the husks are brown and the "
+     "kernels hard and dented, then pick it, pull the husks back, and hang it braided or in mesh bags in a dry, "
+     "airy place out of rain and mice for 2 to 4 weeks, until the kernels shell off easily and won't dent with a "
+     "fingernail. Sweet corn is dried cut off the cob in a dehydrator instead."),
+    (r"\bshell\w*\b[^?]*\bbeans\b|\bthresh\w*\b[^?]*\b(?:dry|dried|soup|field) beans\b|\bbeans\b[^?]*\bshell\w*\b",
+     "Shelling dry beans: pull the plants when most pods are dry and rattle, and hang them in a dry place to finish. "
+     "For a few, shell them by hand. For more, put the dry pods in a feed sack or pillowcase and walk on it or beat "
+     "it with a stick, or flail them on a tarp; then pour the beans from one bucket to another in a breeze or in "
+     "front of a fan to blow off the chaff. Let them dry another week or two before storing."),
+    (r"\bstor\w*\b[^?]*\b(?:dry|dried)? ?beans\b|\bbeans\b[^?]*\bstor\w*\b|\bbeans\b[^?]*\blong[- ]term\b",
+     "Storing dry beans: dry them until a bean shatters when hit with a hammer, then freeze them for 3 to 4 days (or "
+     "a week in a cold winter) to kill weevil eggs. Keep them in glass jars or food-grade buckets with tight lids, "
+     "or Mylar bags with oxygen absorbers, cool, dark and dry. They're safe for many years but get harder to cook "
+     "after 1 to 2: use the oldest first."),
+    (r"\bbeans?\b[^?]*\b(?:won'?t|wont|not|never|don'?t)\b[^?]*\b(?:soften|cook|get soft|tender)\b|\b(?:old|hard)\b[^?]*\bbeans?\b[^?]*\b(?:soft|cook)\w*\b",
+     "Old beans that won't soften: beans dry out with age, and hard water and acid (tomatoes, vinegar, molasses) keep "
+     "them hard. Soak them overnight in plenty of water with about 1/2 teaspoon of baking soda per pound, rinse, then "
+     "cook in fresh, soft or filtered water, adding acid and salt only once they're tender; a pressure cooker (about "
+     "15 to 25 minutes at pressure) softens most. Very old beans may never soften: grind them for bean flour or soup."),
+    (r"\b(?:which|what|best)\b[^?]*\bacorns?\b",
+     "The best acorns to eat: white oaks (white, bur, swamp white, chestnut, Oregon and valley oaks) have less tannin "
+     "and need less leaching; their leaves have rounded lobes and their acorns sprout in fall. Red and black oaks "
+     "(pointed, bristle-tipped leaves) are more bitter but leach out fine. Pick sound, heavy acorns without holes and "
+     "float them: the floaters have worms. Every acorn is leached before eating: raw tannin upsets the stomach."),
+    (r"\bnuts?\b[^?]*\b(?:rancid|stor\w*|keep\w*)\b|\b(?:stor\w*|keep\w*)\b[^?]*\bnuts\b",
+     "Storing nuts so they don't go rancid: their oils go bad with warmth, light and air. Dry them well first, keep "
+     "them in the shell when you can (it keeps 2 to 3 times longer), and store them in sealed jars or bags in a "
+     "cool, dark place for a few months, the fridge for about a year, or the freezer for 2 years. Rancid nuts smell "
+     "like paint or old oil and taste bitter: throw them out."),
+    (r"\bsaponins?\b|\bquinoa\b[^?]*\b(?:wash|rins|bitter|soap)\w*\b",
+     "Washing saponins off quinoa: the seed coat is soapy and bitter. Soak home-grown quinoa 30 minutes, then rub it "
+     "between your hands or agitate it in a bowl or a blender on low with water, rinsing several times until the "
+     "water no longer foams. Store-bought quinoa is usually pre-washed but still benefits from a rinse in a fine "
+     "sieve. Dry it thoroughly before storing."),
+    (r"\bquinoa\b",
+     "Growing quinoa: it likes cool summers (it won't set seed much above 90 F), so sow it in early spring, 1/4 in "
+     "deep, 10 to 18 in apart, in full sun and well-drained soil. It looks like its weed cousin lambsquarters, so "
+     "mark the rows. Harvest when the leaves drop and the seeds rub off easily (about 90 to 120 days), cut the "
+     "heads, dry them, rub them through a screen, winnow, and wash off the saponins before cooking."),
+    (r"\bamaranth\b",
+     "Growing amaranth for grain: sow it after the last frost when the soil is warm, barely covered, thinned to 12 to "
+     "18 in apart, in full sun; it's drought-tolerant and grows 4 to 8 ft. Harvest when the seeds fall when you "
+     "shake the head (often before the leaves die): bend the heads into a bucket and rub, or cut and dry them on a "
+     "tarp, then screen and winnow. The young leaves are good cooked greens."),
+    (r"\broast\w*\b[^?]*\bsunflower seeds?\b|\bsunflower seeds?\b[^?]*\broast\w*\b",
+     "Roasting sunflower seeds: soak them in the shell overnight in salted water (1/4 cup of salt to 2 quarts), "
+     "drain and pat dry, spread them one layer deep on a baking sheet and roast at 300 to 325 F for 25 to 40 minutes, "
+     "stirring now and then, until crisp and lightly browned. Shelled seeds roast in about 10 to 15 minutes. Cool them "
+     "and store them sealed."),
+    (r"\bsprout\w*\b[^?]*\b(?:grain|wheat|flour)\b",
+     "Sprouted grain flour: soak wheat berries (or another grain) 8 to 12 hours, drain, and rinse twice a day for 1 "
+     "to 2 days until tiny white tails just show (no longer, or it tastes grassy). Dry them completely in a "
+     "dehydrator or oven at 110 to 150 F (12 to 24 hours), until hard, then grind as usual. Store the flour in the "
+     "fridge or freezer. Sprouted grain is milder and easier for some to digest."),
+    (r"\bmalt\w*\b",
+     "Malting barley (or wheat): soak clean grain 8 to 12 hours, draining and airing it every few hours, then spread "
+     "it 2 to 3 in deep and keep it damp and cool (50 to 65 F), turning it twice a day, until the rootlets are 1 to "
+     "1.5 times the grain's length (3 to 5 days). Then dry it at 90 to 120 F until crisp, and higher (up to 200 F or "
+     "more) for darker malts. Rub off the rootlets and store it dry for brewing. Grain that smells moldy goes."),
+    (r"\bflour\b[^?]*\bwithout (?:a )?(?:grain )?mill\b|\b(?:grind|make)\w*\b[^?]*\bwithout (?:a |any )?(?:mill|electricity|power)\b",
+     "Grinding without a mill or power: a blender or coffee grinder makes coarse flour in small batches (sift and "
+     "regrind the coarse part); a mortar and pestle or two stones (a quern or a flat stone and a hand stone) work "
+     "slowly. Toast corn and beans lightly first so they grind easier. A hand-cranked grain mill is the lasting "
+     "answer: a few minutes' cranking a cup. Freshly ground flour keeps a few days at room temperature: grind what "
+     "you'll use."),
+    (r"\bweevils?\b|\b(?:bugs|beetles|moths)\b[^?]*\b(?:flour|grain|rice|pantry)\b",
+     "Weevils in flour: throw out flour that's badly infested, and freeze what's lightly touched or still clean for 4 "
+     "to 7 days at 0 F to kill eggs and larvae, then sift it. Clean the cupboard, check every grain, pasta and "
+     "cereal for them, and keep dry goods in airtight glass, metal or heavy plastic. Freezing new flour and grain for "
+     "4 days when you bring it home stops the next ones. A few eaten by mistake are harmless."),
+)
+
+
 FIRE = (
     (r"\brust\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\brust\w*\b",
      "Rusty cast iron: scrub the rust off with steel wool or a wire brush (soak it in half vinegar, half water for "
@@ -1180,10 +1289,10 @@ DAIRY = (
 
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (brewing and fermenting's troubles and times in
-    `BREW` first, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT`, then milk
+    `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT`, then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in BREW + FIRE + MEAT + DAIRY + RULES:  # brewing's troubles first (2026-12-12)
+    for pattern, answer in BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

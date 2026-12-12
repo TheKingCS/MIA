@@ -3762,6 +3762,38 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my )?(?:sunchokes|jerusalem artichokes) (?:from )?spreading"
                              r"|how (?:do|can|should) (?:i|we|you) (?:plant|start|design) (?:a )?(?:food forest|forest garden)"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # grains, beans and nuts by hand (a grain sweep, 2026-12-12: 28 of 40 went to the model); core/kitchen_making.GRAIN
+    # decides, land_rules and making_facts the threshing, small grains, grain stored, flour kept and sunflower seed
+    # they already had
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how (?:do|can|should) (?:i|we|you) (?:hull|dehull) oats"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:rolled|steel[- ]cut) oats"
+                               r"|how (?:do|can|should) (?:i|we|you) grow rice(?: in (?:a|my|the) (?:backyard|garden|yard)| at home)?"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:nixtamali[sz]e|make nixtamal(?: from)?) (?:dried |dry |field )?corn"
+                               r"|how (?:do|can|should) (?:i|we|you) make (?:masa|hominy)(?: from (?:dried|dry|field) corn)?"
+                               r"|how (?:do|can|should) (?:i|we|you) dry (?:field |flint |dent )?corn on the cob"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:shell|thresh|store) (?:dry |dried |soup )?beans(?: long[- ]term)?"
+                               r"|why (?:won'?t|don'?t|aren'?t) (?:my )?(?:old )?beans (?:soften|get soft|cook|softening)"
+                               r"|(?:which|what) acorns are (?:the )?(?:best|good|safe) to eat"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:store|keep) nuts(?: so (?:they|it) (?:don'?t|won'?t) go rancid| from going rancid)?"
+                               r"|how (?:do|can|should) (?:i|we|you) grow (?:quinoa|amaranth)(?: for grain)?"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:wash|rinse|get) (?:the )?saponins? off (?:the )?quinoa"
+                               r"|how (?:do|can|should) (?:i|we|you) roast sunflower seeds"
+                               r"|how (?:do|can|should) (?:i|we|you) sprout (?:grain|wheat|wheat berries) for flour"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|malt) (?:malt|barley|grain)(?: for (?:beer|brewing))?"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:make|grind) (?:flour|corn|wheat|cornmeal) without (?:a )?(?:grain )?(?:mill|electricity|power)"
+                               r"|how (?:do|can|should) (?:i|we|you) grind (?:wheat|wheat berries|grain) into flour"
+                               r"|how (?:do|can|should) (?:i|we|you) (?:kill|get rid of) weevils(?: in (?:my )?(?:flour|grain|rice|pantry))?"
+                               r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we|you) thresh (?:wheat|oats|rye|grain)(?: by hand)?"
+                             r"|how (?:do|can|should) (?:i|we|you) grow (?:wheat|oats|rye) for (?:food|flour|eating)"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:store|keep|protect) grain (?:from|away from|safe from) (?:mice|rats|rodents)"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how long (?:does|will) (?:whole wheat |fresh(?:ly)? ground |home ?ground )?flour (?:keep|last)"
+                               r"|how (?:do|can|should) (?:i|we|you) harvest sunflower seeds"
+                               r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
