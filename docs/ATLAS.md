@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2592 files, 540,233 lines; 2592 files describe themselves; 27,709 of 27,855 classes and functions are documented.
+2593 files, 540,475 lines; 2593 files describe themselves; 27,713 of 27,859 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 304,772 lines; 13,579 of 13,657 classes and functions documented
+949 files, 304,935 lines; 13,579 of 13,657 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -223,7 +223,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A studio pottery sweep (2026-12-12) put `POTTERY` first of all: centering, throwing a bowl and a mug, handles, trimming, leather-hard and bone-dry, drying and its cracks, bisque, cones, earthenware and s
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A knifemaking sweep (2026-12-12) put `KNIVES` first of all: a knife from a file, steels and 1084, quench oil, normalizing, decarb, testing hardness, warps and cracks, grinding and the grinds, handles (sc
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1221 files, 148,952 lines; 11,686 of 11,754 classes and functions documented
+1222 files, 149,031 lines; 11,690 of 11,758 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1786,6 +1786,7 @@
 - `tests/test_kitchen_module.py`: Unit tests for modules.kitchen.module's pure row formatters — no Qt event loop needed, same shape as tests/test_budget_module.py.
 - `tests/test_kitchen_sweep_three.py`: A kitchen sweep three (2026-12-11): forty everyday cooking questions put through whole turns.
 - `tests/test_kitchen_sweep_two.py`: A kitchen sweep (2026-12-11): forty canning, fermenting, baking, storing and cooking questions went through whole turns with a stubbed model; 12 had gone to the model. Each now reaches core/kitchen_making's last rows (sauerkraut gone slimy, soft pickles, dense bread, blanching before freezing, flour
+- `tests/test_knifemaking_sweep.py`: A knifemaking sweep (2026-12-12): forty questions on steel, heat treating, grinding, handles, sheaths and sharpening through whole turns; thirty-four had gone to the model, a kydex sheath got leather's answer and a knife without a forge got a forge's.
 - `tests/test_knots_rigging_sweep.py`: A knots and rigging sweep (2026-12-12): forty knot, rope and rigging questions through whole turns; thirty-two had gone to the model.
 - `tests/test_knowledge_ids.py`: Every knowledge entry in work/knowledge/ has its own id: two sessions working at once can each write the next number, and a merge then brings both in (found 2026-11-07: seven pairs). Renumber the newer one when this fails.
 - `tests/test_knowledge_pack_delete.py`: Deleting a Knowledge pack from the web (core/reference_library_manager.delete_confirmed): only once its name is typed, as the desktop asks, because the file is gone for good.

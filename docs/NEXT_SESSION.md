@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Knifemaking sweep (2026-12-12):** 40 questions on steel, heat treating, grinding, handles, sheaths and
+  sharpening; 34 had gone to the model, a kydex sheath got the leather sheath and a knife without a forge got how
+  to build a forge. New `KNIVES` table in core/craft_rules.py, checked first, and a route; hardening, tempering,
+  whetstones, angles, an axe and a chisel stay the older rows'. tests/test_knifemaking_sweep.py.
 - **Studio pottery sweep (2026-12-12):** 40 questions on throwing, drying, glazing and firing; 38 had gone to the
   model. New `POTTERY` table in core/craft_rules.py, checked first, and a route; pottery's everyday words (slab,
   bisque, wedge, reclaim, crawl, craze, handles, cone, dishwasher-safe) need clay beside them, and an ash glaze,

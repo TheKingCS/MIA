@@ -2,7 +2,11 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A studio pottery sweep
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A knifemaking sweep
+(2026-12-12) put `KNIVES` first of all: a knife from a file, steels and 1084, quench oil, normalizing, decarb,
+testing hardness, warps and cracks, grinding and the grinds, handles (scales, pins, wood, a hidden tang), a guard,
+etching and a maker's mark, a strop, serrated edges, chips and rust, kydex, a belt grinder, a knife without a forge,
+damascus, a kitchen knife and its thickness, pricing and selling (check his own laws). A studio pottery sweep
 (2026-12-12) put `POTTERY` first of all: centering, throwing a bowl and a mug, handles, trimming, leather-hard and
 bone-dry, drying and its cracks, bisque, cones, earthenware and stoneware, glazing, glaze thickness, crawling,
 crazing and pinholes, making glaze, glaze food safety, loading, timing and costing a kiln firing (`_kiln_cost`, in his
@@ -110,6 +114,151 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+# Making knives (a knifemaking sweep, 2026-12-12: 34 of 40 went to the model, a kydex sheath got leather's and a knife
+# without a forge got a forge's), checked first: a knife from a file, steels and 1084, the quench oil, normalizing,
+# decarb, testing hardness, warps and cracks, grinding and the grinds, handles (scales, pins, wood, a hidden tang),
+# a guard, etching and a maker's mark, stropping, serrated edges, chips and rust, kydex, a belt grinder, stock
+# removal, damascus, a kitchen knife and its thickness, pricing and selling. Hardening, tempering, a whetstone, the
+# angle, an axe and a chisel stay the older rows'.
+KNIVES = (
+    (r"\bknife\b[^?]*\bfrom (?:an? )?(?:old )?files?\b",
+     "A knife from an old file: many old files are high-carbon steel, but some are case-hardened only, so test it: "
+     "it should snap with a fine gray grain. Anneal it first (heat to non-magnetic, cool slowly in ashes) so you can "
+     "cut and drill it, grind the shape and bevels, then harden and temper it yourself. Grind slowly with water nearby "
+     "so the edge never blues before heat treating. Eye protection and a respirator for the grinding dust."),
+    (r"\b(?:what|which|best)\b[^?]*\bsteel\b[^?]*\bknife\b|\bknife steel\b",
+     "Steel for a first knife: 1084 (forgiving to harden in a forge or with a torch and canola oil), then 1075 or "
+     "80CrV2; 1095 and O1 hold an edge well but want a faster oil or tighter control. Stainless steels (AEB-L, 440C, "
+     "CPM steels) need a kiln and foil, so send them out for heat treating. Buy known steel from a knifemaking "
+     "supplier for your first blades."),
+    (r"\b1084\b",
+     "1084 is a simple high-carbon steel (about 0.84% carbon, with manganese): it hardens to about 60 to 62 HRC "
+     "quenched from about 1,500 F (just past non-magnetic) in warm canola oil, tempers back at about 400 F, and "
+     "forgives small mistakes. It isn't stainless: wipe and oil it, and it forms a patina."),
+    (r"\b(?:what|which)\b[^?]*\boil\b[^?]*\bquench\w*\b|\bquench\w*\b[^?]*\boil\b",
+     "Quench oil: for 1084 and other simple steels, canola oil warmed to about 120 to 130 F works well; a commercial "
+     "fast quench oil (Parks 50) for 1095 and W2. Use a deep metal container with a metal lid (to smother a flare-up), "
+     "enough oil to cover the blade well, quench edge-first straight down, no swirling side to side. Outdoors, gloves, "
+     "face shield, and never water with oil-quenching steels."),
+    (r"\bnormaliz\w*\b",
+     "Normalizing steel: heat the blade evenly to just past non-magnetic and let it cool in still air to black, three "
+     "times, each a little cooler. It relieves stress from forging or grinding and refines the grain, so the blade "
+     "warps less and hardens evenly. Do it before hardening."),
+    (r"\bdecarb\w*\b",
+     "Decarb is a skin of steel that lost its carbon to the air during heating, so it won't harden: a file skates on "
+     "the edge but bites the surface. Leave the blade a little thick before heat treat and grind the decarb off "
+     "after, or coat it with anti-scale compound or wrap stainless foil for stainless steels."),
+    (r"\btest\w*\b[^?]*\bblade\b[^?]*\bhard\b|\bhow (?:do|can|should) (?:i|we) (?:tell|know) if\b[^?]*\bhardened\b",
+     "Testing a blade's hardness: after the quench, before tempering, a new file should skate off the edge without "
+     "biting (test near the edge, not the spine). After tempering it should bite a little. A Rockwell tester gives the "
+     "number (about 58 to 61 HRC for most knives); a brass rod flexed on the edge should roll it slightly and spring "
+     "back, not chip."),
+    (r"\bwarp\w*\b[^?]*\bquench\w*\b|\bquench\w*\b[^?]*\bwarp\w*\b",
+     "A blade warping in the quench: uneven heating, an uneven grind (one side thinner), stress left from forging "
+     "(normalize first), or going in at an angle or swirling. Straighten it right after the quench while it's still "
+     "warm (in the first minute or so) or during tempering by clamping it over shims. Normalize and grind evenly "
+     "next time."),
+    (r"\bcrack\w*\b[^?]*\bquench\w*\b|\bquench\w*\b[^?]*\bcrack\w*\b",
+     "A blade cracking in the quench: too hot (overheated past orange), too fast a quench for the steel (water on an "
+     "oil-hardening steel), a sharp corner or a deep scratch at the plunge that starts it, or an edge ground too thin "
+     "before heat treat. Keep the edge as thick as a dime, round inside corners, normalize, and use the right oil. A "
+     "cracked blade can't be saved; temper and keep it as a lesson."),
+    (r"\bgrind\w*\b[^?]*\bbevels?\b",
+     "Grinding a bevel: scribe a centerline on the edge (a drill bit of the steel's thickness on a flat surface), mark "
+     "the plunge, then grind each side evenly toward the line on a belt grinder with a coarse belt (36 to 60 grit), "
+     "using a file guide at the plunge, then finer belts. Leave the edge as thick as a dime before heat treat. Dip in "
+     "water often; eye protection and a respirator."),
+    (r"\bfull flat grind\b|\bflat grind\b",
+     "A full flat grind tapers the blade flat from the spine to the edge on each side: thin behind the edge, so it "
+     "slices well (kitchen knives, slicers), though a little less strong at the tip than a saber grind. It's harder to "
+     "grind evenly by hand than a scandi."),
+    (r"\bscandi\w*\b(?: grind)?",
+     "A scandi grind is a single flat bevel on each side, ground right to the edge with no secondary bevel: easy to "
+     "grind and easy to sharpen on a flat stone (lay the bevel flat), strong and good for carving wood. Common on "
+     "bushcraft knives."),
+    (r"\bscales?\b[^?]*\bknife\b|\bknife\b[^?]*\bscales?\b|\b(?:make|attach)\w*\b[^?]*\bknife handle\b|\bmake\b[^?]*\bhandle\b[^?]*\bknife\b",
+     "A knife handle (full tang, scales): two slabs of handle material drilled to match the tang's holes, the front "
+     "ends finished first (they're hard to reach later), glued with slow-cure epoxy and pinned, clamped, then shaped "
+     "on the grinder and by hand to fit your grip, sanded to 400 and oiled or waxed. Tape the blade first so you "
+     "don't cut yourself or scratch it."),
+    (r"\bpins?\b[^?]*\bknife\b|\bknife\b[^?]*\bpins\b",
+     "Handle pins: brass, nickel silver or stainless rod (often 1/8 or 3/16 in) through drilled holes in the tang and "
+     "both scales, set in epoxy and peened or sanded flush. They hold the scales if the epoxy ever lets go; corby "
+     "bolts and mosaic pins do the same with looks."),
+    (r"\bwood\b[^?]*\bknife handle\b|\bknife handle\b[^?]*\bwood\b",
+     "Wood for a knife handle: dense, oily or stabilized woods that don't swell with water: stabilized burls, "
+     "desert ironwood, cocobolo, African blackwood, walnut or maple (stabilized or well oiled). Micarta and G10 "
+     "aren't wood but are the toughest for a working knife. Seal any wood; avoid soft and open-grained woods."),
+    (r"\bhidden tang\b",
+     "A hidden tang handle: a narrow tang through a drilled block (or two halves glued around it), the hole filled "
+     "with slow epoxy, and a pin or a threaded end with a pommel nut to lock it. Drill the block from both ends and "
+     "file the slot to fit the tang snugly; dry-fit before gluing."),
+    (r"\bguard\b[^?]*\bknife\b|\bknife\b[^?]*\bguard\b",
+     "A knife guard: a brass, nickel silver or steel plate with a slot cut to fit the tang tightly (drill a row of "
+     "holes, then file), slid on to the shoulder, soldered or epoxied in place, then shaped. It stops your hand "
+     "sliding onto the edge; on a full-tang knife, shape the scales' front into a finger choil instead."),
+    (r"\betch\w*\b[^?]*\b(?:knife|blade)\b",
+     "Etching a knife: a stencil and an electro-etcher (a small power unit with a pad soaked in electrolyte) for a "
+     "logo, or for a whole-blade patina, ferric chloride diluted with water, the blade cleaned first, dipped and "
+     "buffed in cycles. Then neutralize with baking soda and water. Gloves, eye protection and airflow; ferric "
+     "chloride stains and corrodes."),
+    (r"\bmaker'?s mark\b[^?]*\b(?:knife|blade)\b",
+     "A maker's mark on a knife: an electro-etched logo from a stencil (cleanest, easy to repeat), or a steel stamp "
+     "struck while the blade is hot and soft before heat treat. Put it on the ricasso, near the handle, where it "
+     "won't be ground off."),
+    (r"\b(?:use|using)\b[^?]*\bstrop\b|\bstrop(?:ping)?\b[^?]*\b(?:knife|edge|blade|razor)\b",
+     "Using a strop: leather glued to a flat board, loaded with a polishing compound (green chromium oxide). Draw the "
+     "edge backward, spine first, at the sharpening angle, light pressure, 10 to 20 strokes a side, alternating. It "
+     "polishes and removes the burr. Never push edge-first into the leather."),
+    (r"\bserrat\w*\b",
+     "Sharpening a serrated knife: a tapered ceramic rod matched to each scallop, on the beveled side only, a few "
+     "light strokes each, then a pass on the flat back side to take off the burr. Or leave it to a sharpening service."),
+    (r"\bchip\w*\b[^?]*\bknife\b|\bknife\b[^?]*\bchip\w*\b",
+     "A chipped knife: grind the whole edge back past the chip on a coarse stone (or a belt, cool and slow), keeping "
+     "the angle and the edge's curve, then sharpen up through the grits. A big chip takes a lot of steel off; fix the "
+     "tip's line so it isn't off center."),
+    (r"\brust\w*\b[^?]*\b(?:knife|knives)\b|\b(?:knife|knives)\b[^?]*\brust\w*\b",
+     "Rust on a knife: light rust comes off with oil and fine steel wool or a rust eraser; heavier with a paste of "
+     "baking soda or vinegar for a short soak, then scrub, rinse, dry. Wipe it with a thin coat of food-safe oil "
+     "(mineral oil or camellia) on carbon steel. Store it dry, out of a leather sheath for long storage."),
+    (r"\bkydex\b",
+     "A kydex sheath: heat a sheet (0.08 in for most knives) in an oven at about 325 to 350 F until floppy, fold it "
+     "over the knife (wrapped in tape so it's spaced), press it hard in a foam press for a minute, then trace, cut, "
+     "drill and rivet with eyelets, sand the edges. Retention is set by how deep the press molds the guard area. "
+     "Gloves; the plastic is hot."),
+    (r"\bbelt grinder\b",
+     "A belt grinder for knives: a 2x72 in grinder is the standard (variable speed, a flat platen, a work rest); a "
+     "1x30 or a 2x42 is a cheap start but slower and runs hot. Buy good ceramic belts in several grits. A dust mask "
+     "or respirator, eye protection, and never grind aluminum on a belt used for steel (fire risk)."),
+    (r"\bwithout a forge\b|\bstock removal\b",
+     "A knife without a forge: stock removal: cut the shape from a bar of known steel (1084) with a hacksaw or angle "
+     "grinder, file and grind the bevels, drill the handle holes, then harden it with a torch (two MAPP torches in a "
+     "brick box) or send it to a heat treating service, temper in a kitchen oven, and fit the handle. Most knife "
+     "makers start this way."),
+    (r"\bdamascus\b",
+     "Damascus (pattern-welded) steel: layers of two steels (1084 and 15N20 are a common pair) stacked, heated to "
+     "welding heat with flux, pressed or hammered together, drawn out, cut, stacked and welded again to build "
+     "layers, then forged to shape, heat treated, and etched in ferric chloride to show the pattern. It needs a forge "
+     "that reaches welding heat and a press or a lot of hammer work. Start with simple steel."),
+    (r"\b(?:make|build|forge|grind)\b[^?]*\bkitchen knife\b",
+     "A kitchen knife: thin stock (about 3/32 in or 2 to 2.5 mm, thinner at the tip), a full flat or convex grind "
+     "down to a very thin edge, a stainless or simple carbon steel heat treated harder than a field knife (60 to 62 "
+     "HRC), a handle that's comfortable in a pinch grip, and enough height that your knuckles clear the board."),
+    (r"\bhow thick\b[^?]*\bknife\b",
+     "How thick a knife: kitchen knives about 3/32 in (2 to 2.5 mm), slicing and hunting knives 1/8 in (3 mm), "
+     "bushcraft and outdoor knives 5/32 to 3/16 in (4 to 5 mm), and choppers 1/4 in. Thinner cuts better; thicker "
+     "takes abuse."),
+    (r"\bprice\w*\b[^?]*\bknife\b|\bknife\b[^?]*\bprice\w*\b",
+     "Pricing a handmade knife: steel, handle material, pins, belts and the sheath, plus your hours (often 8 to 20 a "
+     "knife at first) at a wage you'd take, then compare with makers of similar knives. Your first knives sell for "
+     "less while you build a name; a sheath included and a clear steel and heat treat description earn more."),
+    (r"\bsell\w*\b[^?]*\bknives\b|\bknives\b[^?]*\bsell\w*\b",
+     "Selling knives you make: allowed in most places as ordinary fixed blades and folders, but rules vary: some "
+     "countries, states and cities limit blade length, carrying or certain kinds (switchblades, daggers, gravity "
+     "knives), and some limit selling to minors. Check your own laws and the marketplace's rules (Etsy allows "
+     "kitchen and outdoor knives), and say the steel and heat treatment honestly."),
+)
 
 def _kiln_cost(context) -> str:
     """A kiln firing's power cost, worked from kilowatt-hours with an example rate in his currency (core.region.money)."""
@@ -2207,8 +2356,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `POTTERY` (throwing,
-    drying, glazing and firing) first, then `WORKSHOP` (setting up a
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `KNIVES` (steel, heat
+    treating, grinding, handles, sheaths and selling) first, then `POTTERY` (throwing,
+    drying, glazing and firing), then `WORKSHOP` (setting up a
     shop, its tools, dust, power, safety and jigs), then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
     refinishing and food safety), then `LEATHERGOODS` (belts,
     wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`),
@@ -2224,7 +2374,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

@@ -4141,6 +4141,19 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) price (?:my )?pottery|what pottery sells(?: best)?|how (?:do|can|should) (?:i|we) make pottery dishwasher[- ]safe"
                               r"|what (?:pottery )?wheel should (?:i|we) buy|how (?:do|can|should) (?:i|we) keep clay moist|how (?:do|can|should) (?:i|we) sign (?:my )?pottery"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # making knives (a knifemaking sweep, 2026-12-12: 34 of 40 went to the model); core/craft_rules.KNIVES decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) make a knife from (?:an? )?(?:old )?file|what steel is best for a knife|what(?:'s| is) 1084(?: steel)?"
+                              r"|what oil should (?:i|we) quench in|how (?:do|can|should) (?:i|we) grind a bevel|what(?:'s| is) a (?:full flat|scandi) grind"
+                              r"|how (?:do|can|should) (?:i|we) (?:make|attach) (?:a knife handle|scales to a knife|a hidden tang handle|a guard for a knife)"
+                              r"|what are pins for a knife handle|what wood is best for a knife handle|how (?:do|can|should) (?:i|we) etch a knife"
+                              r"|how (?:do|can|should) (?:i|we) put a maker'?s mark on a knife|how (?:do|can|should) (?:i|we) use a strop|how (?:do|can|should) (?:i|we) sharpen a serrated knife"
+                              r"|how (?:do|can|should) (?:i|we) fix a chipped knife|how (?:do|can|should) (?:i|we) remove rust from a knife|how (?:do|can|should) (?:i|we) make a knife sheath (?:from|out of) kydex"
+                              r"|what belt grinder should (?:i|we) buy|can (?:i|we) make a knife without a forge|how (?:do|can|should) (?:i|we) normalize steel|what(?:'s| is) decarb(?: on a knife)?"
+                              r"|how (?:do|can|should) (?:i|we) test if a blade is hard(?:ened)?|why did my blade (?:warp|crack) in the quench"
+                              r"|how (?:do|can|should) (?:i|we) make a damascus knife|how (?:do|can|should) (?:i|we) price a handmade knife|can (?:i|we) sell knives (?:i|we) make"
+                              r"|how (?:do|can|should) (?:i|we) make a kitchen knife|how thick should a knife be|how (?:do|can|should) (?:i|we) harden a knife(?: blade)?|what temperature (?:should (?:i|we) )?(?:to )?temper a knife(?: at)?"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
