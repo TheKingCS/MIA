@@ -4700,6 +4700,23 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # horses (a horse sweep, 2026-12-12: 35 of 40 went to the model); core/animal_facts decides (`HORSES`, then its
+    # older blanket and fence rows in `STOCK`); colic and founder say call the vet now
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how much (?:does it|would it|will it) cost to (?:keep|own|have|feed) (?:a |my |the |our )?horses?(?:'s?)?(?: a (?:year|month))?|how (?:do|can|should) (?:i|we|you) (?:pick out|clean) (?:a |my |the |our )?horses?(?:'s?)? hooves"
+        r"|what(?:'s| is) thrush(?: in horses)?|what are (?:the )?signs of colic(?: in (?:a |my |the |our )?horses?(?:'s?)?)?|what (?:do|should) (?:i|we) do (?:if|when) (?:a |my |the |our )?horses?(?:'s?)? (?:has|have|gets?) colic"
+        r"|how often (?:should|do) (?:i|we) (?:de-?worm|worm) (?:a |my |the |our )?horses?(?:'s?)?|what (?:vaccines|shots) (?:does|do) (?:a |my |the |our )?horses?(?:'s?)? need"
+        r"|how often (?:do|does|should) (?:a |my |the |our )?horses?(?:'s?)? (?:need )?(?:their |its )?teeth floated|how (?:do|can|should) (?:i|we|you) tell (?:a |my |the |our )?horses?(?:'s?)? age by (?:its |their )?teeth"
+        r"|what(?:'s| is) (?:laminitis|founder)(?: in horses)?|can horses eat grass clippings"
+        r"|what plants are (?:poisonous|toxic) (?:to|for) horses|how (?:do|can|should) (?:i|we|you) blanket (?:a |my |the |our )?horses?(?:'s?)?(?: in (?:the )?winter)?|does (?:a |my |the |our )?horses?(?:'s?)? need a blanket(?: in (?:the )?winter)?"
+        r"|how (?:do|can|should) (?:i|we|you) build (?:a )?(?:horse shelter|run[- ]?in(?: shed)?)|how big should (?:a )?(?:horse )?stall be|how (?:do|can|should) (?:i|we|you) (?:clean|muck(?: out)?) (?:a |the )?(?:horse )?stalls?"
+        r"|what bedding is (?:the )?best for horses|how (?:high|tall) should (?:a )?horse fence be|what(?:'s| is) the best fenc(?:e|ing) for horses"
+        r"|how (?:do|can|should) (?:i|we|you) catch (?:a |my |the |our )?horses?(?:'s?)? that (?:won'?t|doesn'?t want to) be caught|how (?:do|can|should) (?:i|we|you) (?:teach|train) (?:a |my |the |our )?horses?(?:'s?)? to lead|how (?:do|can|should) (?:i|we|you) tie (?:a |my |the |our )?horses?(?:'s?)?(?: up)?(?: safely)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:groom|saddle|bridle) (?:a |my |the |our )?horses?(?:'s?)?|how (?:do|can|should) (?:i|we|you) check (?:a |my |the |our )?horses?(?:'s?)? vital signs|how (?:do|can|should) (?:i|we|you) tell if (?:a |my |the |our )?horses?(?:'s?)? is (?:underweight|too thin|skinny)"
+        r"|what(?:'s| is) (?:a )?body condition score for horses|can horses and (?:cattle|cows) share (?:a )?pasture"
+        r"|how (?:do|can|should) (?:i|we|you) introduce (?:a )?new horse to (?:the |my )?herd|how (?:do|can|should) (?:i|we|you) load (?:a |my |the |our )?horses?(?:'s?)? (?:in|into|onto) (?:a |the )?trailer"
+        r"|what(?:'s| is) (?:a )?coggins(?: test)?|what(?:'s| is) strangles"
+        r")\s*[?.!]*\s*$", re.I), True),
     # hand tools and sharpening (a hand tools sweep, 2026-12-12: 26 of 40 went to the model); core/equipment_rules
     # decides (`TOOLCARE`); an axe, a maul and a knife on a stone stay core/woods_rules
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

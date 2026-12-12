@@ -4,7 +4,10 @@ core.animal_facts
 
 The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the
 model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from
-land-grant extension guides, said as typical:
+land-grant extension guides, said as typical. A horse sweep (2026-12-12) added `HORSES`, checked before `STOCK`: the
+yearly cost (US figures), hooves and thrush, colic and laminitis (call the vet now), worming, vaccines, teeth, poisonous
+plants, shelter, stalls and bedding, handling, tack, vital signs, body condition, a new horse, trailers, Coggins and
+strangles. The rest:
 
 - **Gestation** (`GESTATION`): each animal's days carrying, and with a breeding date said ("she was bred on March
   3", "bred 3/14") the due date and the days left (`due_date`).
@@ -430,6 +433,139 @@ BEES = (
 
 # the herd's care (a livestock sweep, 2026-12-11: 22 of 40 went to the model, and a goat in labor got a person's
 # childbirth steps), each needing its own animal's words
+# Horses, checked before `STOCK` (a horse sweep, 2026-12-12: 35 of 40 went to the model). Colic, founder and choke
+# are emergencies: each says call the vet now, before anything else.
+HORSES = (
+    (r"\b(?:cost|expensive|spend)\w*\b[^?]*\b(?:keep|own|have|feed)\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\bcost\w*\b[^?]*\b(?:year|month|keep)\b",
+     "Keeping a horse, a year (typical US figures, late 2026; ask locally for yours): hay and feed about US$1,500 "
+     "to 3,000, a farrier US$300 to 1,200 (trims or shoes), routine vet, shots, dental and worming US$500 to 1,000, "
+     "bedding and supplies a few hundred, plus an emergency fund (colic surgery can be US$5,000 to 10,000 or more), "
+     "and board if not on your land. Usually US$3,000 to 6,000 a year at home. The purchase price is the small "
+     "part."),
+    (r"\bpick\w*\b[^?]*\bhooves|\bpick\w*\b[^?]*\bhoof\b|\bclean\w*\b[^?]*\b(?:horse'?s? )?hooves\b",
+     "Picking out hooves: stand at the shoulder facing the tail, run your hand down the back of the leg and squeeze "
+     "the tendon or lean gently until the horse lifts its foot. Hold it, and pick from heel to toe, cleaning the "
+     "grooves beside the frog (never dig into the frog), and check for stones, nails, cracks, heat and a bad smell. "
+     "Daily, and before and after riding. Keep your feet out from under it."),
+    (r"\bthrush\b",
+     "Thrush is a bacterial infection of the frog: black, foul-smelling goo in the grooves beside it, sometimes "
+     "soft or tender. It comes from standing in mud, wet bedding or manure. Pick and scrub the hooves daily, keep "
+     "the stall dry and clean, and treat with a thrush product (or diluted iodine or copper sulfate) in the grooves. "
+     "Ask the farrier to trim back the ragged frog; lameness means call the vet."),
+    (r"\bcolic\w*\b",
+     "Colic (belly pain) is an emergency: " + "Call your vet now" + ". Signs: pawing, looking or kicking at the belly, "
+     "rolling or lying down a lot, sweating, no manure, curled lip, not eating, a fast pulse (over 50). While you "
+     "wait: take away all feed, leave water, note the pulse, temperature and gut sounds, and hand-walk it gently if "
+     "it's trying to roll and you can do it safely. Don't give any medicine unless the vet says to."),
+    (r"\bdeworm\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\b(?:deworm\w*|worm\w*)\b",
+     "Deworming horses: today it's done by fecal egg counts, not by the calendar. Most adult horses need only 1 or "
+     "2 treatments a year (spring and fall, one covering tapeworms and bots); a high shedder (the count shows) "
+     "needs more. Ask your vet for a count each spring. Pick up manure from paddocks and don't spread fresh manure "
+     "on horse pasture. Foals and young horses have their own schedule."),
+    (r"\bvaccin\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\b(?:vaccin\w*|shots)\b",
+     "Horse vaccines: the core ones every year are tetanus, Eastern and Western equine encephalitis, West Nile, and "
+     "rabies. Risk-based ones (by where you live and whether it travels): flu and rhino, strangles, Potomac horse "
+     "fever, botulism. Your vet sets the schedule; spring is usual, before mosquito season."),
+    (r"\bfloat\w*\b[^?]*\bteeth\b|\bteeth\b[^?]*\bfloat\w*\b",
+     "Floating teeth (filing off sharp points and hooks): once a year for most adult horses, every 6 months for "
+     "young horses (2 to 5) and older ones. Signs it's due: dropping feed (quidding), whole grain in the manure, "
+     "head tossing, weight loss. An equine vet or dentist does it, usually under sedation."),
+    (r"\bage\b[^?]*\bhorse\w*\b[^?]*\bteeth\b|\bhorse\w*\b[^?]*\bage\b[^?]*\bteeth\b|\btell\b[^?]*\bhorse'?s? age\b",
+     "Aging a horse by its teeth (rough past 10): a horse has all its permanent incisors at 5; the cups (dark "
+     "hollows) wear off the lower incisors by about 6, 7 and 8 (centrals, middles, corners); Galvayne's groove shows "
+     "at the top of the upper corner incisor at about 10, halfway down at 15, the whole length at 20; and the teeth "
+     "slant forward more with age. Papers or a vet's estimate are better."),
+    (r"\blaminitis\b|\bfounder\w*\b",
+     "Laminitis (founder) is inflammation of the tissue holding the coffin bone in the hoof: an emergency. "
+     + "Call your vet now" + ". Signs: a horse rocking back on its heels, reluctant to walk, hot hooves, a strong "
+     "pulse at the fetlock. Causes: too much rich grass or grain, obesity and metabolic disease, a retained "
+     "placenta, hard ground. Take it off grass and grain, stand it in deep soft bedding or sand, and cold-hose or ice "
+     "the feet while you wait."),
+    (r"\bgrass clippings\b",
+     "Never feed horses grass clippings: they ferment fast into a wet, packed mass that causes choke, colic and "
+     "laminitis, and can carry mold or toxic plants. Compost them instead. Grazing grass is fine; it's the cut "
+     "pile that's dangerous."),
+    (r"\b(?:poison\w*|toxic)\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\b(?:poison\w*|toxic)\b",
+     "Plants poisonous to horses: red maple leaves (wilted), yew, oleander, black walnut shavings in bedding, "
+     "cherry and other Prunus leaves (wilted), oak acorns, bracken fern, tansy ragwort, hoary alyssum, horsetail, "
+     "foxglove, nightshade, and buttercups in quantity. Walk your fences and pasture, pull them, and keep cut "
+     "branches and garden waste away from horses. Ask your extension office what grows locally."),
+    (r"\b(?:build|need)\w*\b[^?]*\bhorse (?:shelter|barn|run[- ]?in)\b|\brun[- ]?in shed\b",
+     "A horse shelter: a three-sided run-in shed, open away from the prevailing wind, about 12 by 12 ft per horse "
+     "(more for herds, so a bossy one can't trap another), at least 10 ft tall at the front, on high, well-drained "
+     "ground with a gravel or packed pad. Kick boards inside to 4 ft, no sharp edges or exposed nails."),
+    (r"\bhow big\b[^?]*\b(?:horse )?stalls?\b|\bstall size\b|\bsize\b[^?]*\bhorse stall\b",
+     "A horse stall: 12 by 12 ft for an average horse (10 by 10 for a pony, 12 by 14 or larger for a big horse or a "
+     "mare and foal), ceilings 10 to 12 ft, doors at least 4 ft wide and 8 ft tall, and good air without drafts. "
+     "Turnout every day matters more than a big stall."),
+    (r"\b(?:clean|muck)\w*\b[^?]*\b(?:horse )?stalls?\b|\bmuck\w* out\b",
+     "Mucking a stall: daily. Turn the horse out (or tie it), pick out manure piles with a stall fork, dig out wet "
+     "spots to the floor and toss them, sprinkle lime or a stall freshener on the wet area, let it air, then bank "
+     "the clean bedding back and top up with fresh. A full strip-out every week or two."),
+    (r"\bbedding\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\bbedding\b",
+     "Horse bedding: pine shavings (the most common, absorbent), pelleted bedding (absorbs most, little waste), or "
+     "straw (warm, cheap, but some horses eat it). Never black walnut shavings: they cause laminitis. Rubber mats "
+     "under it cut the bedding needed. Dust-free for horses with breathing trouble."),
+    (r"\bcatch\w*\b[^?]*\bhorse\b|\bhorse\b[^?]*\b(?:won'?t|wont|hard to) (?:be )?catch\w*\b",
+     "A horse that won't be caught: walk up slowly at its shoulder, not its face, without staring, halter held low. "
+     "If it walks off, keep it moving calmly until it turns to face you, then stop and let it come. Make being "
+     "caught pleasant (a scratch, a treat, then let it go sometimes without working). Never chase it into a corner."),
+    (r"\b(?:teach|train)\w*\b[^?]*\bhorses?\b[^?]*\blead\b|\blead\w*\b[^?]*\b(?:train\w*|teach\w*)\b[^?]*\bhorses?\b",
+     "Teaching a horse to lead: a halter and lead rope, you at its shoulder. Ask with light, steady pressure on the "
+     "rope and release the instant it steps forward; repeat for stopping and backing. Short sessions, never "
+     "wrapping the rope around your hand, and a helmet. A green or pushy horse is worth a trainer's help."),
+    (r"\btie\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\btie\w*\b",
+     "Tying a horse safely: at about eye level or higher, to something solid (never a fence board or a gate), "
+     "with a quick-release knot or a tie with a breakaway (baling twine loop or a blocker ring), the rope short "
+     "enough that it can't get a leg over, about an arm's length. Never tie by the reins."),
+    (r"\bgroom\w*\b[^?]*\bhorses?\b",
+     "Grooming a horse: a curry comb in circles to loosen dirt and hair (not on bony legs or face), a stiff brush "
+     "flicking in the direction of the hair, a soft brush to finish and for the face, a mane and tail comb or your "
+     "fingers, then pick the hooves. Check for cuts, heat, swelling and ticks as you go. Before every ride."),
+    (r"\bsaddl\w*\b[^?]*\bhorses?\b|\bput\w* (?:on )?(?:a )?saddle\b",
+     "Saddling a horse: groomed first, especially the back. The pad set forward on the withers, then slid back into "
+     "place so the hair lies flat; the saddle set gently on top, then the girth or cinch done up loosely, tightened "
+     "in stages, checked again before mounting (most horses hold their breath). Western: front cinch snug, back "
+     "cinch just touching."),
+    (r"\bbridl\w*\b",
+     "Bridling a horse: halter around its neck, stand at its left side, hold the bridle's crown in your right hand "
+     "between the ears, the bit cradled in your left hand under its mouth; slip a thumb into the gap behind the "
+     "front teeth to open the mouth, guide the bit in, ease the crown over the ears, then fasten the throatlatch "
+     "(a fist's width) and noseband."),
+    (r"\bvital signs\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\b(?:vital signs|vitals|pulse|heart rate|respiration)\b",
+     "A horse's vital signs, at rest: temperature 99 to 101.5 F; pulse 28 to 44 beats a minute (feel under the jaw "
+     "or listen behind the left elbow); breathing 10 to 24 a minute (watch the flank); gums moist and pink, color "
+     "back within 2 seconds of pressing; gut sounds on both sides. Learn your own horse's normal when it's well."),
+    (r"\b(?:underweight|thin|skinny)\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\b(?:underweight|too thin|skinny)\b|\bbody condition score\b",
+     "A horse's body condition (the Henneke score, 1 to 9): 5 is ideal (ribs felt but not seen); under 4, it's "
+     "thin (ribs and hip bones easy to see, a sharp spine); over 7, it's fat (a crease down the back, fat pads at the "
+     "tail). A thin horse needs its teeth checked, a fecal egg count, more good hay before more grain, and a vet "
+     "if it doesn't gain."),
+    (r"\bhorses?\b[^?]*\b(?:cattle|cows?)\b[^?]*\b(?:share|together|same pasture)\b|\b(?:cattle|cows?)\b[^?]*\bhorses?\b[^?]*\b(?:share|together)\b",
+     "Horses and cattle can share pasture, and it helps: they graze different plants, and each breaks the other's "
+     "worm cycle. Watch for horns and bullying at hay, feed them separately (cattle feed with ionophores like "
+     "Rumensin is deadly to horses), and give enough space."),
+    (r"\bintroduc\w*\b[^?]*\bnew horse\b|\bnew horse\b[^?]*\b(?:herd|introduc\w*)\b",
+     "Introducing a new horse: quarantine it 2 to 3 weeks first (strangles and flu travel), then a paddock beside "
+     "the herd over a safe fence for a week or more. Then put it in with the calmest herd member, then the rest in a "
+     "big space with several hay piles, shoes off the hind feet if you can. Expect squealing and kicking for a few "
+     "days; separate it if anyone is getting hurt."),
+    (r"\bload\w*\b[^?]*\bhorses?\b[^?]*\btrailer\b|\btrailer\b[^?]*\bload\w*\b[^?]*\bhorses?\b",
+     "Loading a horse into a trailer: practice before you need it. A trailer hitched and steady, the inside light "
+     "and open, hay in front. Lead it straight in, walking beside its shoulder, not in front of it, and never get "
+     "trapped between it and the wall; reward each step forward, and back off pressure the moment it tries. Tie "
+     "it only once the butt bar or door is closed, and untie before opening it to unload."),
+    (r"\bcoggins\b",
+     "A Coggins test is a blood test for equine infectious anemia (EIA), an incurable virus spread by biting flies. "
+     "Most states require a negative test within the last year (some 6 months) to travel, show, sell or board a "
+     "horse. Your vet draws it."),
+    (r"\bstrangles\b",
+     "Strangles is a contagious bacterial infection (Streptococcus equi): fever, thick nasal discharge, and swollen, "
+     "abscessing lymph nodes under the jaw. Call your vet, isolate the horse right away, and keep separate buckets, "
+     "tools and clothes; it spreads on hands, water and tack. Most recover in weeks; some stay carriers. New "
+     "horses get quarantined for this reason."),
+)
+
 STOCK = (
     # rabbits, ducks, turkeys, quail, guineas and geese (a small stock sweep, 2026-12-11: they went to a gestation or
     # "which animal?"), first
@@ -1265,7 +1401,7 @@ BEES_TWO = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    """Pure logic. The herd's care his words ask (`HORSES`, a horse's care, checked first; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
@@ -1275,7 +1411,7 @@ def stock_answer(words: str) -> Optional[str]:
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in STOCK if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in HORSES + STOCK if re.search(pattern, said, re.I)), None)
 
 
 def hen_answer(words: str) -> Optional[str]:

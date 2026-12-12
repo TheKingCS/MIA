@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2470 files, 508,271 lines; 2470 files describe themselves; 26,231 of 26,377 classes and functions are documented.
+2471 files, 508,492 lines; 2471 files describe themselves; 26,233 of 26,379 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,519 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,672 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -24,7 +24,7 @@
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
-- `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical:
+- `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical. A horse sweep (2026-12-12) ad
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
 - `core/app_context.py`: Defines AppContext: a small bundle of shared services (config, logger factory, event bus) that gets handed to every module and every GUI component.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1143 files, 141,265 lines; 11,215 of 11,283 classes and functions documented
+1144 files, 141,333 lines; 11,217 of 11,285 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1601,6 +1601,7 @@
 - `tests/test_homestead_month.py`: "What should I be doing on the homestead this month?" (core/homestead_year.this_month, brainstorm round 18): his own month first, then the season's usual work, the flock's only with hens.
 - `tests/test_homestead_sums.py`: Three homestead sums worked out in code (core/homestead_sums.py; live sweep, 2026-11-25, each had been answered from memory): water to store at a gallon a person a day for the days and people said (or his settings), a generator's hours on the fuel said at his burn rate (or how to tell MIA his rate, 
 - `tests/test_homestead_year.py`: The homestead's year (core/homestead_year.py, brainstorm 4.4): his confirmed garden plans' crop dates and his recurring upkeep, month by month over the next twelve, from his own records (a frequent task once a month, with how many times). *(1 undocumented)*
+- `tests/test_horse_sweep.py`: A horse sweep (2026-12-12): forty horse-keeping questions through whole turns; thirty-five had gone to the model.
 - `tests/test_hourly_earnings.py`: What his work really makes an hour (core/hourly_earnings.py): finished jobs' revenue less materials and expenses over their hours, added up by hours, the best and lowest named, a finished job with no sale linked counted apart and never as zero, a batch sold later from stock counted for the job that 
 - `tests/test_house_calc.py`: A house's shell worked out in code (core/build_calcs.house, Zac 2026-11-28: "help me build houses ... materials ... to industry standard"), from the calculators that were there, with insulation by IECC 2021's climate zones.
 - `tests/test_house_sweep.py`: A sweep of everyday home-repair questions (2026-12-10): a breaker tripping, a water heater that isn't getting hot, a smelly sink, clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop had gone to the model. Each now reaches core/house_fixes.py, with its safety li
