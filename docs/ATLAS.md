@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2586 files, 538,654 lines; 2586 files describe themselves; 27,677 of 27,823 classes and functions are documented.
+2587 files, 538,928 lines; 2587 files describe themselves; 27,683 of 27,829 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 303,723 lines; 13,574 of 13,652 classes and functions documented
+949 files, 303,918 lines; 13,577 of 13,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -545,7 +545,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A shipping sweep (2026-12-12) put `SHIPPING` first of all: shipping a board, fragile pieces, candles, soap, a knife (`_us_rule`), furniture and framed work, the box, pricing shipping, free shipping, the 
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). An online shop sweep (2026-12-12) put `ONLINE` after `SHIPPING`: listing titles, tags and search, descriptions, photos, video, ads, Etsy's fees (`_etsy_fees`, craft_rules' answer), the first sale, review
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1215 files, 148,422 lines; 11,659 of 11,727 classes and functions documented
+1216 files, 148,501 lines; 11,662 of 11,730 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1955,6 +1955,7 @@
 - `tests/test_ohms_law.py`: Unit tests for Ohm's law solve() (core/toolbox_calcs.py; modules.toolbox.calculators.ohms_law re-exports it).
 - `tests/test_onboarding.py`: Unit tests for core.onboarding's pure functions — see gui/home_dashboard.py's _inject_first_run_welcome() for how this feeds a brand-new user's very first conversation. Same shape as tests/test_startup_briefing.py.
 - `tests/test_online_lookup.py`: Looking things up online, when asked (core/online_lookup.py, DEC-0053, T-0017): only the search words leave the computer, only to the person's own SearXNG, never when offline, off or on a child's account, and every result is said with its source and date as content from the web. And the real connect
+- `tests/test_online_shop_sweep.py`: An online shop sweep (2026-12-12): forty questions a maker asks about running an Etsy shop through whole turns; thirty-eight had gone to the model.
 - `tests/test_online_watch.py`: Offline awareness follow-ups (core/online_watch.py): noticing a settled change of connection, telling the owner through the communication gate, and "remind me when I'm back online".
 - `tests/test_operating_journal.py`: The Operating Journal (DEC-0097, core/operating_journal.py): lines in the person's words, each read by code for what the records can check; self-rated otherwise; how they did as plain numbers by week (and each line's meter), never a judgment; talked to with "add to my operating journal" and "rate ..
 - `tests/test_opportunity.py`: Opportunity scoring and recommendations (Procurement P3, core/opportunity.py; the proposal's section 17 rows it covers): a find is linked to the right need; every opportunity names all nine dimensions with reasons; a price is called a saving only when it's verified against prices seen, and "bargain"

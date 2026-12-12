@@ -2,7 +2,12 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A shipping sweep
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). An online shop
+sweep (2026-12-12) put `ONLINE` after `SHIPPING`: listing titles, tags and search, descriptions, photos, video, ads,
+Etsy's fees (`_etsy_fees`, craft_rules' answer), the first sale, reviews and a bad one, setting up and naming a
+shop, the About section, listing often, renewing, Star Seller (`_star_seller`), vacation mode, sales and coupons,
+custom orders, their price and deposit (`_deposit`), refunds and hard customers, messages, a brand, a maker's
+story, Amazon Handmade, a website, repeat buyers, what to make next and digital downloads. A shipping sweep
 (2026-12-12) put `SHIPPING` first of all: shipping a board, fragile pieces, candles, soap, a knife (`_us_rule`),
 furniture and framed work, the box, pricing shipping, free shipping, the cheapest way and the Postal Service's
 services (US only, else `_SHIP_ELSE`), labels, weighing, dimensional weight, abroad, insurance, a lost or broken
@@ -330,6 +335,175 @@ SHIPPING = (
      "Shipping supplies cheap: buy boxes and mailers in bundles online (Uline, Amazon, Packola, or wholesale), the "
      "Postal Service's free Priority Mail boxes for that service, and save boxes and paper from your own deliveries. "
      "Shops and liquor stores often give boxes away."),
+)
+
+def _etsy_fees(context, said: str = "") -> str:
+    """Etsy's fees for "how do Etsy fees work?": core/craft_rules' own answer (its figures in his currency)."""
+    from core.craft_rules import _etsy_money
+
+    return _etsy_money(context)
+
+
+def _star_seller(context, said: str = "") -> str:
+    """Etsy's Star Seller bar, its sales floor in his currency (core.region.money)."""
+    from core.region import money
+
+    return ("Star Seller is Etsy's badge for shops that look after buyers, checked each month over the last 3 months: "
+            "replying to 95% of first messages within 24 hours, shipping 95% of orders on time with tracking, and an "
+            f"average review of 4.8 or more, with at least 5 orders and {money(300, ',.0f')} in sales in that time. To "
+            "get it: saved replies on your phone, a processing time you always keep, tracked labels bought on Etsy, and "
+            "careful packing. Etsy changes the bar now and then, so check your shop's Star Seller page.")
+
+
+def _deposit(context, said: str = "") -> str:
+    """A deposit on custom work, the small-order line in his currency (core.region.money)."""
+    from core.region import money
+
+    return ("A deposit on custom work: 25 to 50% up front, not refundable once you've bought materials or started, and "
+            "the rest before it ships or at pickup. Custom materials you'd never use otherwise (a special slab, a "
+            f"client's own design) are worth asking full payment for. On small orders (under about {money(100, ',.0f')}) "
+            "many makers just take it all up front. Write the deposit, the price, the timeline and the changes "
+            "allowed in a short note you both agree to.")
+
+
+# Running an online shop (an online shop sweep, 2026-12-12: 38 of 40 went to the model), checked after `SHIPPING`:
+# listings and search, photos and video, ads, fees (`_etsy_fees`), reviews, the shop itself, Star Seller
+# (`_star_seller`), sales and coupons, custom work and its deposit (`_deposit`), refunds and hard customers, a
+# brand and story, other places to sell, and what to make next. A platform's rules change, so none is said as fixed.
+ONLINE = (
+    (r"\b(?:good|write|best)\b[^?]*\b(?:etsy |listing |product )?titles?\b",
+     "A good listing title: say plainly what it is first, the words a buyer would type (\"Walnut cutting board, "
+     "end grain, large\"), then one or two details that matter (size, wood, personalized). Keep it short and readable, "
+     "not a pile of keywords: Etsy now favors clear titles and uses your tags and attributes for the rest."),
+    (r"\btags?\b[^?]*\betsy\b|\betsy\b[^?]*\btags?\b|\bhow many tags\b",
+     "Etsy tags: use all 13, each up to 20 characters, as phrases buyers search (\"walnut cutting board\", \"gift for "
+     "cook\", \"housewarming gift\") rather than single words. Don't just repeat the title: add materials, styles, who "
+     "it's for and occasions. Fill in the attributes (color, material, occasion) too; they count as tags."),
+    (r"\b(?:get|be|being)\b[^?]*\bfound\b[^?]*\b(?:etsy|online)\b|\betsy seo\b|\bseo\b[^?]*\betsy\b",
+     "Getting found on Etsy (its SEO): clear titles in buyers' words, all 13 tags as phrases, the attributes filled in, "
+     "good first photos (the thumbnail sells the click), fair prices and shipping (free shipping helps in the US), and "
+     "a shop that gets sales and good reviews, since Etsy shows listings that convert. New listings get a short boost, "
+     "so list regularly. Search your own words and see what ranks."),
+    (r"\b(?:write|good)\b[^?]*\b(?:product |listing |item )?descriptions?\b",
+     "A product description: the first line says what it is and why someone wants it (Etsy and Google show it), then "
+     "the facts in short lines: size, materials, finish, care, what's included, and that it's handmade (each one "
+     "varies). Add how you made it in a sentence or two, and answer the questions buyers ask before they have to."),
+    (r"\bhow many (?:photos|pictures)\b|\b(?:photos|pictures)\b[^?]*\blisting\b",
+     "Listing photos: use every slot Etsy gives (at least 5, ideally 10): the whole piece on a clean background "
+     "first, then close-ups of the detail and grain, it in use, one showing size (a hand, a known object), the back or "
+     "underside, and any options. Daylight, no flash. Share one with me and I'll make a clean stock photo of it."),
+    (r"\bvideo\b[^?]*\b(?:listing|etsy|product)\b",
+     "A listing video: yes, Etsy shows them and they help. 5 to 15 seconds, no sound needed: turn the piece in your "
+     "hands, show it in use, or show the finish catching the light. A phone in daylight is plenty."),
+    (r"\betsy ads\b|\bads\b[^?]*\betsy\b|\boffsite ads\b",
+     "Etsy Ads: wait until a listing has good photos, reviews and some sales on its own, then try a small daily budget "
+     "on your best sellers for a few weeks and compare what you spent with what those sales earned. Many small shops "
+     "lose money on ads. Offsite Ads (Etsy advertising you elsewhere) are different: you pay only when they bring a "
+     "sale, a share of it, and shops under a set yearly sales level can opt out."),
+    (r"\betsy\b[^?]*\bfees?\b|\bfees?\b[^?]*\betsy\b",
+     _etsy_fees),
+    (r"\bfirst sale\b",
+     "Your first sale: 20 or more listings (more listings, more ways to be found), clear photos and titles, prices a "
+     "little below where you'll settle, and tell people you know: friends, family, your local groups and your email "
+     "list. A first few sales and reviews from real buyers get the shop moving in Etsy's search."),
+    (r"\bmore reviews\b|\bget\b[^?]*\breviews\b",
+     "More reviews: ship fast and pack well (most bad reviews are about shipping), a handwritten thank-you card with a "
+     "line asking for a review, and a message a few days after delivery checking it arrived well. Never offer "
+     "anything for a review; Etsy forbids it."),
+    (r"\b(?:bad|negative|poor|unfair|1[- ]star)\b[^?]*\breviews?\b",
+     "A bad review: wait a day before answering. Message the buyer privately, kindly, and offer to put it right "
+     "(replace, repair, refund); many change the review after. Then reply once in public, short and calm: thank them, "
+     "say what you did or offered, no arguing. Buyers read how you answer more than the review. If it breaks Etsy's "
+     "rules (abusive, about something else), report it."),
+    (r"\bset up\b[^?]*\b(?:etsy |online )?shop\b|\bstart\b[^?]*\betsy shop\b",
+     "Setting up an Etsy shop: a shop name, your bank and tax details for payment, a few listings ready (photos, "
+     "titles, tags, prices, shipping profiles), your policies (returns, processing time), a shop banner and photo, "
+     "and the About section. Open with 10 to 20 listings so buyers see a real shop. A separate business account "
+     "keeps the money clean."),
+    (r"\bname\b[^?]*\b(?:my |our )?(?:etsy )?shop\b",
+     "A shop name: short, easy to spell and say, not too narrow (you'll make more than you do now), and free as an "
+     "Etsy shop, a web address and on Instagram. Your own name or your land's name works well for handmade. Say a "
+     "few out loud to friends before choosing."),
+    (r"\babout (?:section|page|me)\b",
+     "An About section: who you are and where you make things (a sentence or two), how you make them and why, and a "
+     "few photos of your workshop and you at work. Buyers of handmade want the maker; keep it warm and short."),
+    (r"\bhow often\b[^?]*\blist\b|\blist new\b",
+     "Listing new items: a few a week does more than a big batch once in a while, because each new listing gets a "
+     "short boost in search. A steady 1 or 2 a week, or a new variation of a best seller, keeps the shop fresh."),
+    (r"\brenew\w*\b[^?]*\blistings?\b|\blistings?\b[^?]*\brenew\w*\b",
+     "Renewing listings: each listing runs 4 months, then auto-renews (if you left that on) for the listing fee. "
+     "Renewing a slow listing by hand bumps it a little in search, but better titles, tags and photos do more. Turn "
+     "auto-renew off for anything you've stopped making."),
+    (r"\bstar seller\b",
+     _star_seller),
+    (r"\bvacation mode\b",
+     "Vacation mode: turn it on if you can't ship for more than a few days. It hides your listings but can cost "
+     "search ranking when you return. For a short break, lengthen the processing time instead and add a note in the "
+     "shop announcement."),
+    (r"\b(?:run|have|hold)\b[^?]*\bsale\b[^?]*\b(?:etsy|shop|online)\b",
+     "Running a sale on Etsy: Shop Manager, Marketing, Sales and discounts. Pick a percent off (15 to 25% is common), "
+     "the listings and the dates; tie it to an occasion (a holiday, your shop's birthday) and tell your email list. "
+     "Raise no prices just to mark them down. Sales help at slow times; too many teach buyers to wait."),
+    (r"\bcoupon\b|\bdiscount code\b",
+     "A coupon code on Etsy: Shop Manager, Marketing, Sales and discounts, Create a coupon. Choose the amount (a "
+     "percent or free shipping), a name buyers can type, and an end date. Put it on your thank-you card for a "
+     "next order, or send it to your email list or to people who favorited an item."),
+    (r"\bprice\b[^?]*\bcustom\b",
+     "Pricing custom work: your normal price for the piece, plus time for the back-and-forth and design (often an "
+     "hour or more), plus any special materials, plus a little for the risk of a redo. Custom is worth more than "
+     "stock, so charge more, take a deposit, and set how many changes the price includes."),
+    (r"\bdeposits?\b[^?]*\b(?:custom|orders?|commissions?)\b",
+     _deposit),
+    (r"\b(?:take|accept|do|offer)\b[^?]*\bcustom (?:orders?|work|pieces?)\b",
+     "Taking custom orders: say on your listing what can change (size, wood, a name) and what can't, ask for the "
+     "details in one message, then confirm it all in writing (price, deposit, timeline, what's allowed to change) "
+     "before you start. Make a custom listing for that buyer on Etsy, and send a photo before it ships."),
+    (r"\b(?:wants?|asks?|asking)\b[^?]*\b(?:a )?refund\b|\brefund\b[^?]*\bcustomer\b",
+     "A customer who wants a refund: ask kindly what went wrong and look at your policy. Broken, lost or not as "
+     "described: refund or replace it, quickly, whatever the policy. A change of mind: follow your returns policy "
+     "(often a refund once it's back, the buyer paying postage). Keep it polite and in Etsy's messages, where "
+     "there's a record."),
+    (r"\b(?:difficult|rude|demanding|hard)\b[^?]*\bcustomers?\b",
+     "A difficult customer: stay calm and short, answer the facts, and put what you'll do in writing. Set limits on "
+     "changes and timelines before you start custom work. If it goes badly, refund and part ways politely; one "
+     "customer isn't worth weeks of stress. Keep it all in Etsy's messages so there's a record. I can draft a reply "
+     "for you to send."),
+    (r"\b(?:reply|respond|answer)\w*\b[^?]*\b(?:messages?|customers?)\b[^?]*\b(?:fast|quick\w*|faster)\b",
+     "Answering messages fast: the Etsy Seller app's notifications on, saved replies for the questions you get most "
+     "(shipping times, custom orders, care, sizes), and two set times a day to clear them. A short \"thanks, I'll "
+     "check and reply tonight\" counts as answering."),
+    (r"\b(?:build|make)\b[^?]*\bbrand\b",
+     "Building a brand: one name and logo everywhere (shop, labels, cards, Instagram), a look your photos share (the "
+     "same background and light), a few materials or styles you're known for, and your story. It's mostly being the "
+     "same, well, for a long time."),
+    (r"\b(?:tell|share|write)\b[^?]*\bstory\b",
+     "Telling your story as a maker: where you are, how you learned, why you make what you do, and where your "
+     "materials come from (a walnut from a neighbor's farm sells better than walnut). Show the work: photos and "
+     "short videos of you making things. Keep it true and short, in your About section, on cards and online."),
+    (r"\bamazon handmade\b",
+     "Amazon Handmade: you apply and are approved as a maker, there's no listing fee, and Amazon takes a larger share "
+     "of each sale (about 15%). Huge reach, but less room for your brand and story, and stricter shipping. Try it "
+     "with your best sellers once Etsy runs smoothly."),
+    (r"\b(?:own|my own)\b[^?]*\bwebsite\b|\bwebsite\b[^?]*\b(?:my own|own)\b",
+     "Your own website: worth it once you have regulars and your own audience (Instagram, an email list, markets): "
+     "lower fees and your brand, but no buyers find you there unless you bring them. Square Online, Shopify or Big "
+     "Cartel run it simply. Many makers keep Etsy for new buyers and their site for regulars."),
+    (r"\brepeat customers?\b[^?]*\bonline\b|\bonline\b[^?]*\brepeat customers?\b",
+     "Repeat customers online: a thank-you card with a coupon for next time, an email list (a monthly note with new "
+     "pieces), new things often enough to come back for, and remembering people: a note to a past buyer when you make "
+     "something like what they bought."),
+    (r"\bwhat to make next\b|\bwhat (?:should|do) (?:i|we) make next\b",
+     "What to make next: look at what sells and what people ask for (your sales, favorites and messages), what you "
+     "like making and can make well and quickly, and what fits next season's occasions. Make a few, list or bring "
+     "them to a market, and let the sales decide. Ask \"what's my best seller?\" for your own numbers."),
+    (r"\b(?:know|tell)\b[^?]*\b(?:product|item|it)\b[^?]*\bwill sell\b",
+     "Will it sell: search Etsy for it and see if others sell it (reviews show real sales), at what price, and "
+     "whether yours is better or different. Then make a few and test them at a market or as a listing for a few "
+     "weeks before making many. People asking for it is the best sign."),
+    (r"\bdigital downloads?\b|\bsell\b[^?]*\b(?:plans|patterns|printables)\b",
+     "Selling digital downloads (plans, patterns, printables): make it once, sell it many times, no shipping. Your "
+     "build plans with a cut list and clear drawings sell well to woodworkers. Clear photos of the finished piece, an "
+     "honest skill level, and a PDF that prints well. Price low (often a few to twenty or so) and make many."),
 )
 
 # A small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model), checked first. The
@@ -1156,11 +1330,11 @@ RULES = (
 
 def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
-    a maker's goods, first, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
+    a maker's goods, first, then `ONLINE`, running an online shop, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in SHIPPING + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
+    for pattern, answer in SHIPPING + ONLINE + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None
