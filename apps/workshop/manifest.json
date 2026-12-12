@@ -67,7 +67,10 @@
       "sell_goods",
       "unlist_product",
       "update_material",
-      "video_recipe"
+      "video_recipe",
+      "start_curing",
+      "start_drying",
+      "log_wood"
     ],
     "actions": [
       "component.add",

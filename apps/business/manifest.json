@@ -113,7 +113,12 @@
       "log_request",
       "log_business_hours",
       "set_business_hours_target",
-      "add_signup"
+      "add_signup",
+      "leave_on_consignment",
+      "set_brand",
+      "add_class",
+      "keep_debrief",
+      "start_experiment"
     ],
     "actions": [
       "customer.add",

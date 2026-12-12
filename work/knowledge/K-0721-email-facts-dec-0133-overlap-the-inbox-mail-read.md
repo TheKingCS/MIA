@@ -1,5 +1,5 @@
 ---
-id: K-0541
+id: K-0721
 kind: implementation
 title: Email facts (DEC-0133) overlap the Inbox mail reader (DEC-0120)
 status: confirmed
