@@ -9,7 +9,11 @@ SODIS, testing, TDS, iron, hard water, sulfur, a UV system, dew and boiled pond 
 sweep (2026-12-12) added `RADIO`, after `WATER`: ham and GMRS licences (US rules said as that), FRS and GMRS, a
 first radio, range, dipoles and J-poles, SWR, grounding, repeaters, programming, CB, 73, the phonetic alphabet,
 simplex, weather radios, a crystal radio, shortwave, emergency frequencies, a family plan, Morse, Winlink, off-grid
-power, the 2 m band, APRS, satellite messengers and cell signal, every antenna kept clear of power lines. `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
+power, the 2 m band, APRS, satellite messengers and cell signal, every antenna kept clear of power lines. A sanitation sweep (2026-12-12) added `SANITATION`, after `RADIO`: an
+emergency toilet, washing and hair without running water, a handwashing station, hand sanitizer, dishes the
+three-bucket way, bleach for dishes and a spray (never mixed, `_BLEACH`), garbage and burning it, a dead animal, flies,
+cloth pads and diapers, camping and stored drinking water (a "water tank" stays out: it can be the fish tank,
+where bleach kills the fish). `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
 where they matter): a composting toilet and humanure, greywater, rainwater for drinking, a wood stove's reach and its
 clearances and installing one, lithium against lead-acid batteries, panels in series or parallel, net metering,
 heating and keeping food cold without the grid, the cords a winter takes, water made safe by sunlight, an
@@ -756,6 +760,96 @@ RADIO = (
      "phones can text emergency services by satellite with no signal at all."),
 )
 
+# keeping clean and keeping disease out when the water or the toilet doesn't run (a sanitation sweep, 2026-12-12:
+# 27 of 40 went to the model; a "water tank" stays out, since it can be the aquaponics fish tank). Bleach is plain
+# unscented household bleach (6 to 8.25%), never mixed with ammonia,
+# vinegar or other cleaners (`_BLEACH`). Lice and scabies stay health questions, not here.
+_BLEACH = ("Plain unscented bleach only, and never mix it with ammonia, vinegar or other cleaners: the fumes are "
+           "poisonous.")
+SANITATION = (
+    (r"\bemergency toilet\b|\b(?:toilet|sewer)\b[^?]*\b(?:doesn'?t|does not|won'?t|isn'?t|not) (?:work|flush)\w*\b|\b(?:human )?waste\b[^?]*\b(?:disaster|emergency|toilet (?:doesn'?t|won'?t|isn'?t))\b",
+     "An emergency toilet: a 5-gallon bucket lined with two heavy trash bags, a seat or the old toilet seat on top. "
+     "After each use, cover the waste with sawdust, kitty litter, peat or dry dirt, and keep a lid on. Pee in a "
+     "separate container if you can (it's what makes the bucket smell and fill), poured away from water. Tie off a "
+     "bag when it's a third full and store bagged waste sealed, away from water and the house, until it can be "
+     "collected or buried 2 ft deep and 200 ft from any well or stream. Wash hands every time; disease spreads fast "
+     "this way. Don't flush a toilet when the sewer's backed up."),
+    (r"\b(?:bath|bathe|wash (?:up|myself))\b[^?]*\bwithout (?:running )?water\b|\bsponge bath\b|\bbucket bath\b",
+     "A bath without running water: a basin of warm water and a washcloth: face first, then down, armpits, groin and "
+     "feet last, rinsing with a second cloth or a cup of clean water. About a gallon does it. Wipes or a little rubbing "
+     "alcohol on a cloth between washes. Wash hands with soap even when the rest waits."),
+    (r"\bwash\w*\b[^?]*\bhair\b[^?]*\bwithout (?:running )?water\b|\b(?:no[- ]water|dry) shampoo\b",
+     "Washing hair without running water: lean over a basin and pour a pitcher of warm water over it, a little "
+     "shampoo, then rinse with a second pitcher, a gallon or two in all. Dry shampoo between: cornstarch or "
+     "arrowroot (with a little cocoa for dark hair) worked into the roots and brushed out."),
+    (r"\bhand ?washing station\b|\btippy[- ]?tap\b|\bwash\w* (?:my )?hands\b[^?]*\bwithout (?:running )?water\b",
+     "A handwashing station (a tippy tap): a jug with a small hole near the cap hangs from a stick on two posts; a "
+     "string from the jug's handle to a foot pedal tips it, so you wash without touching it. A cooler or jug with a "
+     "spigot on a table works too, with soap on a string and a bucket below. Wash 20 seconds with soap; soap and water "
+     "beat sanitizer, especially on dirty hands."),
+    (r"\b(?:make|homemade)\b[^?]*\bhand sanitizer\b",
+     "Hand sanitizer (the World Health Organization's simple way): 2/3 cup 99% isopropyl rubbing alcohol and 1/3 cup "
+     "aloe vera gel. It must end up at least 60% alcohol to work, so don't use 70% alcohol or add water. Label it and "
+     "keep it away from children and flames. Soap and water are better whenever you have them."),
+    (r"\b(?:three|3)[- ](?:bucket|basin|tub|sink)s?\b|\bdish\w*\b[^?]*\bwithout (?:running )?water\b|\bwash\w* dishes\b[^?]*\b(?:camp\w*|off[- ]grid|no water)\b",
+     "Dishes without running water, the three-bucket way: scrape plates clean first. Bucket 1, hot soapy water to "
+     "wash; bucket 2, clean water to rinse; bucket 3, sanitizing water (1 tablespoon plain unscented bleach per "
+     "gallon of cool water, a minute's soak). Air dry; no towel. Wash cleanest to dirtiest, and dump the grey water "
+     "away from any well or stream. " + _BLEACH),
+    (r"\bsaniti[sz]\w*\b[^?]*\bdishes\b[^?]*\bbleach\b|\bbleach\b[^?]*\bdishes\b",
+     "Sanitizing dishes with bleach: wash and rinse first (bleach doesn't work on dirty dishes), then soak them a "
+     "minute in 1 tablespoon of plain unscented bleach per gallon of cool water (hot water drives it off). Air dry; "
+     "don't rinse or towel. Make the solution fresh each day. " + _BLEACH),
+    (r"\b(?:make|homemade|mix)\b[^?]*\b(?:disinfectant|bleach) (?:spray|solution|cleaner)\b",
+     "A disinfecting spray: 4 teaspoons of plain unscented bleach in a quart of water (1/3 cup per gallon), mixed "
+     "fresh each day, since it weakens. Clean the surface first, spray it, leave it wet a minute, then wipe. Label the "
+     "bottle. " + _BLEACH),
+    (r"\bgarbage\b|\btrash\b[^?]*\b(?:off[- ]grid|rural|country|no pickup)\b|\brubbish\b",
+     "Garbage off-grid: shrink it first: food scraps to compost or chickens, paper and cardboard to compost or kindling, "
+     "metal and glass rinsed for the recycling run, so what's left is mostly plastic. Keep that in a lidded metal can "
+     "away from animals, and haul it to the county transfer station; many rural counties run one. Burning trash is "
+     "banned in many places (ask \"how do I burn trash safely?\")."),
+    (r"\bburn\w*\b[^?]*\b(?:trash|garbage|rubbish)\b|\bburn barrel\b",
+     "Burning trash: check first: many states and counties ban burning household trash, and most ban it during fire "
+     "danger. Where it's allowed, burn only paper, cardboard and untreated wood, never plastic, foam, treated wood, "
+     "rubber or batteries (the smoke is toxic). Use a burn barrel with a screen lid, 50 ft from buildings, on a calm "
+     "day, with water and a shovel at hand, and stay with it until it's out cold."),
+    (r"\b(?:dispose|get rid|bury|burial)\w*\b[^?]*\bdead (?:animals?|livestock|chickens?|goats?|sheep|pigs?|cows?|deer|carcass\w*)\b|\bcarcass\w*\b[^?]*\b(?:dispose|bury|get rid)\w*\b",
+     "A dead animal: wear gloves. Bury it at least 3 ft deep (4 for big animals), away from wells, streams and wet "
+     "ground, covered well so dogs and coyotes don't dig; a layer of lime under the soil helps. Or compost it in a big "
+     "pile of wood chips or sawdust, or call a rendering service for cattle and horses. States regulate disposal. An "
+     "animal that died suddenly or of something unknown: call your vet before you move it; some diseases must be "
+     "reported, and some (anthrax, rabies) are dangerous to handle."),
+    (r"\b(?:keep|get rid of|control|reduce|stop)\b[^?]*\bflies\b|\bflies\b[^?]*\b(?:around|house|barn|yard|manure)\b",
+     "Keeping flies down: take away where they breed: clean up manure and wet bedding at least weekly (they hatch in "
+     "about a week), cover the compost and garbage, and fix leaks that keep ground wet. Screens on doors and windows, "
+     "fly traps and sticky strips in the barn, fly predators (tiny wasps, bought) for livestock, and a fan where "
+     "people sit outside."),
+    (r"\bfly traps?\b|\b(?:make|homemade)\b[^?]*\btrap\b[^?]*\bflies\b",
+     "A fly trap: cut the top off a plastic bottle, set it upside down in the bottom like a funnel, and bait it with "
+     "a little water and sugar, vinegar and a drop of dish soap, or a bit of meat or fish for barn flies. Flies go in "
+     "and can't find the way out. Hang it away from where people sit, since it stinks; empty it weekly."),
+    (r"\b(?:reusable |cloth )(?:menstrual |period )?pads?\b|\bmenstrual pads?\b",
+     "Reusable menstrual pads: two layers of absorbent cotton (flannel or old towel) with a leak-proof layer (PUL or "
+     "fleece) on the bottom, sewn into a pad shape with wings that snap under. Rinse in cold water right after (hot sets "
+     "blood), soak in cold water, then wash with the laundry and dry in the sun. Change every few hours, like any pad."),
+    (r"\bcloth diapers?\b",
+     "Washing cloth diapers by hand: knock solids into the toilet or bucket toilet, then keep them in a lidded pail "
+     "(dry, or with water and a little baking soda). Every 2 days: rinse in cold water, wash in hot water with "
+     "detergent, agitating well (a plunger in a bucket works as a washer), rinse twice until no soap is left, and dry "
+     "in the sun, which bleaches stains and kills germs. No fabric softener; it stops them absorbing."),
+    (r"\b(?:keep|stay)\w* clean\b[^?]*\b(?:camp\w*|backpack\w*|trail|woods)\b|\bhygiene\b[^?]*\bcamp\w*\b",
+     "Keeping clean while camping: wash hands before food and after the toilet (a little soap and water, or "
+     "sanitizer); a wipe-down with a cloth and a little water each evening; clean, dry socks every day; brush teeth "
+     "and spit away from camp. Wash yourself and dishes 200 ft from lakes and streams with biodegradable soap, "
+     "scattering the water, and dig a cat hole for the toilet."),
+    (r"\bstor\w*\b[^?]*\b(?:drinking )?water\b[^?]*\b(?:safe\w*|drink\w*|emergenc\w*)\b|\bwater storage\b[^?]*\b(?:drink\w*|safe)\b",
+     "Storing drinking water: a gallon per person per day, two weeks' worth if you can. Use food-grade containers "
+     "(water jugs, new food-grade barrels, bottles), never milk jugs (they break down) or anything that held "
+     "chemicals. Fill from a safe tap; city water keeps as is, well water gets 1/8 teaspoon plain unscented bleach per "
+     "gallon. Seal, date, keep cool and dark and off concrete, and replace every 6 months."),
+)
+
 WINTER = (
     (r"\b(?:propane|kerosene|gas|buddy|camp|patio|space)\b[^?]*\bheaters?\b[^?]*\b(?:indoors?|inside|in the house|in a tent|"
      r"in the garage|safe)\b|\b(?:safe|indoors?|inside)\b[^?]*\b(?:propane|kerosene) heaters?\b",
@@ -1177,14 +1271,14 @@ def _inverter_bank(said: str) -> Optional[str]:
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else solar, batteries and generators (`POWER`), else water caught, stored, moved and
-    cleaned (`WATER`), else radios and staying in touch (`RADIO`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
+    cleaned (`WATER`), else radios and staying in touch (`RADIO`), else keeping clean (`SANITATION`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
-    for pattern, answer in POWER + WATER + RADIO:  # radio after (a radio sweep, 2026-12-12); solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
+    for pattern, answer in POWER + WATER + RADIO + SANITATION:  # radio after (a radio sweep, 2026-12-12); solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
         if re.search(pattern, said, re.I):
             return answer
     for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2483 files, 511,030 lines; 2483 files describe themselves; 26,269 of 26,415 classes and functions are documented.
+2484 files, 511,227 lines; 2484 files describe themselves; 26,274 of 26,420 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,347 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,461 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1156 files, 142,196 lines; 11,252 of 11,320 classes and functions documented
+1157 files, 142,279 lines; 11,257 of 11,325 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2073,6 +2073,7 @@
 - `tests/test_salvage_sweep.py`: A sweep of everyday salvage questions (2026-12-10): each one reaches the code that answers it.
 - `tests/test_salvage_water_path.py`: Rig water from salvage (core/salvage_water_path.py, DEC-0310 S2): the staged build is whole and his words find it; each stage is finished by evidence (the depth he measured and the flow he timed are counted, the rest said) before the next; its safety lines are in its lessons, not left to the model; 
 - `tests/test_salvage_wind_path.py`: Build a windmill from salvage (core/salvage_wind_path.py, DEC-0310 S3): the staged build is whole and his words find it; each stage is finished by evidence (his average wind, the generator's volts spun at a known speed and the first charge's amps are counted, the rest said) before the next; its safe
+- `tests/test_sanitation_sweep.py`: A sanitation sweep (2026-12-12): forty toilet, washing, dishes, bleach, garbage, flies and water-keeping questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_savings_goals.py`: Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them. MIA only counts: nothing here moves money. And the second Fable 
 - `tests/test_scheduler.py`: The plain-Python scheduler (core/scheduler.py, DEC-0155): jobs on intervals by a clock that's passed in, under the store lock or not now, one failure never stopping the rest, and no catching up after a sleep.
 - `tests/test_script_library_manager.py`: Unit tests for core.script_library_manager. Isolates _DATA_DIR/_SCRIPTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_journal_manager.py's isolated_paths) — same shape throughout, since ScriptLibraryManager is deliberately the same persisted-JSON CRUD pattern as JournalManager,

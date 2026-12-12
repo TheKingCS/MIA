@@ -4704,6 +4704,26 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # keeping clean when the water or the toilet doesn't run (a sanitation sweep, 2026-12-12: 27 of 40 went to the
+    # model); core/offgrid_rules decides (`SANITATION`), core/craft_rules the toothpaste and ash lye it already had;
+    # lice and scabies stay health questions
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:make|set up|rig) an? (?:emergency|bucket) toilet|what (?:do|should) (?:i|we) do with (?:the )?(?:human )?waste if the toilet (?:doesn'?t|won'?t) (?:work|flush)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:handle|deal with|dispose of) (?:human )?waste (?:after|in|during) (?:a |an )?(?:disaster|emergency|power outage)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:take a bath|bathe|wash (?:up|myself)) without (?:running )?water|how (?:do|can|should) (?:i|we|you) wash (?:my )?hair without (?:running )?water"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build|set up) (?:a )?hand ?washing station|what(?:'s| is) a tippy[- ]?tap|how (?:do|can|should) (?:i|we|you) make (?:homemade )?hand sanitizer"
+        r"|how (?:do|can|should) (?:i|we|you) wash (?:the )?dishes without (?:running )?water|how (?:do|can|should) (?:i|we|you) set up (?:a )?(?:three|3)[- ]bucket (?:dish(?:washing)? )?system"
+        r"|how (?:do|can|should) (?:i|we|you) sanitize (?:the )?dishes with bleach|how (?:do|can|should) (?:i|we|you) make (?:a )?(?:homemade )?(?:disinfectant|bleach) (?:spray|solution)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|handle) (?:the )?(?:garbage|trash) (?:off[- ]grid|in the country|out here)|how (?:do|can|should) (?:i|we|you) burn (?:trash|garbage)(?: safely)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:dispose of|get rid of|bury) (?:a )?dead (?:animals?|livestock|chickens?|goats?|sheep|pigs?|cows?)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:keep|get) (?:the )?flies (?:down|away)(?: around the (?:house|barn|yard))?|how (?:do|can|should) (?:i|we|you) make a fly trap"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:reusable |cloth )?(?:menstrual|period) pads|how (?:do|can|should) (?:i|we|you) wash cloth diapers(?: by hand)?|how (?:do|can|should) (?:i|we|you) make a sawdust toilet"
+        r"|how (?:do|can|should) (?:i|we|you) (?:keep|stay) clean (?:while|when) (?:camping|backpacking)"
+        r"|how (?:do|can|should) (?:i|we|you) store (?:drinking )?water (?:safely )?(?:for drinking|for emergencies)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) brush (?:my )?teeth without toothpaste|how (?:do|can|should) (?:i|we|you) make (?:my own |homemade )?toothpaste|how (?:do|can|should) (?:i|we|you) make (?:lye )?soap from (?:wood )?ashes|how (?:do|can|should) (?:i|we|you) make lye from (?:wood )?ashes"
+        r")\s*[?.!]*\s*$", re.I), True),
     # growing under cover and stretching the season (a greenhouse and season sweep, 2026-12-12: 27 of 40 went to the
     # model); core/crop_growing decides (`COVER`); the greenhouse course's lessons answer theirs first
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
