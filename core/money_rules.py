@@ -2,7 +2,12 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A rules and permits
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A market sweep
+(2026-12-12) put `MARKET` before everything: selling at an honor stand, a CSA, finding and keeping customers, pricing
+produce, a market's booth, cards and the cash float (`_float`, in his currency), display, restaurants, stores,
+wholesale, a craft fair, an email list and Instagram, a name, a logo, product photos, selling online and shipping, a
+complaint, a discount, whether a market day was worth it, tracking sales, how much to bring, firewood and honey;
+selling and labeling soap went to `LOCAL` (the US rule there). A rules and permits
 sweep (2026-12-12) put `LOCAL` first: chickens in town, selling at a farmers market and its insurance, permits for a
 well, a septic, solar and a pond, rainwater's legality, an RV and a tiny house on the land, zoning and finding it,
 property lines, a survey before a fence, right-to-farm, a rooster and the neighbors, animals per acre, a burn
@@ -142,6 +147,177 @@ _LOCAL_ELSE = ("Building, land use and animal rules are set where you live: your
 # the rules a homestead runs into: zoning, permits, animals in town, a rooster, neighbours and selling at a market or
 # fair (a rules and permits sweep, 2026-12-12: 27 of 40 went to the model, and selling honey and a septic's and solar's
 # permits got "Compliance isn't kept"), checked first; US rules only in the US (`_us_rule`), else `_LOCAL_ELSE`
+def _float(context, said: str = "") -> str:
+    """The cash float for a market day, in his currency (`core.region.money`): about 100 to 150 in small notes."""
+    from core.region import money
+
+    return (f"A market float: about {money(100, ',.0f')} to {money(150, ',.0f')} in small bills and coins, mostly the "
+            "two smallest notes (most people pay with a bigger one), in a locked box or an apron that stays on "
+            "you. Price in round numbers (whole or half amounts, tax included) so change is easy, count the float "
+            "before and after, and take cards too: many shoppers carry no cash.")
+
+
+# Selling at a farm stand, a market or a fair, and finding customers (a market sweep, 2026-12-12: 36 of 40 went to
+# the model), checked first. Each says the general way; his own numbers stay her market-day tools' (a day's report,
+# a debrief, the list for tomorrow).
+MARKET = (
+    (r"\bhonou?r (?:system|box|stand)\b|\b(?:steal\w*|theft|thie\w*)\b[^?]*\b(?:farm )?stand\b|\bstand\b[^?]*\b(?:steal\w*|theft)\b",
+     "An honor-system farm stand: a locking cash box bolted down (or a slot into a locked box), emptied often so little "
+     "sits in it; a payment code (a QR code for a card or payment app) so fewer people need cash; prices posted big; "
+     "and a cheap trail camera in view, with a sign that says so. Most people pay; keep the costly things (meat, "
+     "honey) for the stand's open hours or a cooler with a lock, and count what's taken each day so you see a pattern "
+     "early. Check whether your road and county allow a stand there."),
+    (r"\bcsa\b|\bcommunity[- ]supported agriculture\b",
+     "A CSA (community-supported agriculture): members pay before the season for a weekly share, which pays for seed "
+     "and work up front. Start small (10 to 20 members) with a season you're sure of, price a share from what the same "
+     "food costs at the market over the weeks plus a little for the convenience, list what a typical week holds, set "
+     "a pickup day and place, and send a short note each week with what's in the box and a recipe. Grow about 20% "
+     "more than the shares need, for the bad weeks. A written agreement says members share the season's risk."),
+    (r"\brepeat (?:customers?|buyers?|business)\b|\bcustomers? (?:to )?come back\b",
+     "Repeat customers: the same day and place every week, the same quality, and remembering names and what they like. "
+     "Get their email or number (a sign-up sheet or a card) and tell them when the new batch is ready; a punch card "
+     "(the 10th dozen free) or a regulars' heads-up on something scarce; a thank-you note in the bag; and ask what "
+     "they'd like you to make. Most of a small business's sales come from the people who already bought once."),
+    (r"\b(?:find|get)\w*\b[^?]*\bcustomers?\b|\bwho (?:will|would) buy\b",
+     "Finding customers: start with the people who already know you (neighbors, work, church, family) and ask each to "
+     "tell one person; a sign at the road; your local Facebook groups and Marketplace; the farmers market; and a "
+     "card or flyer at the feed store and the library board. Eggs, honey and bread sell best by word of mouth and a "
+     "regular day. Ask every buyer for their number or email to tell them when you have more: repeat buyers are the "
+     "business."),
+    (r"\bpric\w*\b[^?]*\b(?:vegetables|veggies|produce|eggs|tomatoes|greens|fruit)\b",
+     "Pricing produce and eggs: see what the farmers market, the grocery store's local or organic section and other "
+     "stands near you charge, then price at or just above the store's organic price, not below the store's regular: "
+     "fresh, local and yours is worth more. Know your floor too, what it costs you (seed, feed, water, packaging and "
+     "your time), and never go under it. Round numbers sell faster at a stand. Ask \"what should I charge for my "
+     "eggs?\" and I'll work it out from your own feed and eggs."),
+    (r"\b(?:get|getting) (?:into|accepted (?:at|to|into))\b[^?]*\bmarkets?\b|\b(?:apply|join)\w*\b[^?]*\bfarmers'? markets?\b",
+     "Getting into a farmers market: apply early (many take applications in winter for the season), read the rules (many "
+     "are growers-only: you sell what you grew or made), and have what they ask for: a description and photos of what "
+     "you'll sell, any license or permit it needs, and often liability insurance. Offer something the market lacks; a "
+     "new vendor often starts on a waiting list or as a day vendor. Visit as a shopper first and ask the manager."),
+    (r"\b(?:set|setting) up\b[^?]*\b(?:booth|stall|table)\b|\b(?:booth|stall)\b[^?]*\b(?:look|display|set ?up|layout)\w*\b|"
+     r"\bmake my (?:market )?(?:booth|stall|table) look\b",
+     "A market booth that sells: a 10x10 canopy weighted (25 to 40 lb a leg: wind takes canopies), tables at waist "
+     "height or raised on risers, a tablecloth to the ground, and the goods stacked full and high in baskets or crates "
+     "(a full table looks fresh; a sparse one looks picked over). Prices on everything, big; your name on a banner at "
+     "eye level; the best seller at the front corner where people walk in; and you standing, not sitting behind the "
+     "table. Take a photo of a good layout to repeat it."),
+    (r"\b(?:first|1st)\b[^?]*\b(?:farmers'? )?market\b[^?]*\b(?:need|bring)\b|\bwhat (?:do|should) (?:i|we) (?:need|bring)\b[^?]*\b(?:first )?(?:market|fair|show)\b",
+     "A first market: canopy and weights, tables and cloths, your goods (bring more than you think: a full table sells), "
+     "price signs, a banner with your name, a cash float and a card reader (charged, with a backup battery), bags, a "
+     "notebook for what sold, business cards, water, a chair you won't use much, sunscreen, tape, clips and zip ties, "
+     "and any permit or license the market asked for. Get there early. Afterward, tell me how it went and I'll keep "
+     "it for next time."),
+    (r"\b(?:take|taking|accept\w*)\b[^?]*\b(?:cards?|credit|debit|card payments?)\b|\bcard reader\b",
+     "Taking cards at a market: a phone card reader (Square, SumUp, PayPal Zettle or similar) is free or cheap and charges "
+     "about 2.5 to 3% a sale; it works offline at most and syncs later, but test that before the day. Charge the reader "
+     "and your phone, bring a battery pack, and post a sign that you take cards: card shoppers spend more. A QR code "
+     "for a payment app covers the rest. Bring a day's export home and I'll read it into your sales."),
+    (r"\b(?:how much|what) (?:change|cash)\b[^?]*\b(?:bring|take|float|start)\b|\b(?:cash )?float\b[^?]*\bmarket\b", _float),
+    (r"\b(?:display|arrang\w*|stack\w*)\b[^?]*\b(?:produce|vegetables|veggies|fruit|eggs)\b",
+     "Displaying produce: piled full and high (abundance sells), in baskets, crates or bins tilted toward the shopper, "
+     "color beside color (red tomatoes by green beans), the same item kept together, and a few cut or opened to show "
+     "the inside. Keep the bins topped up from boxes under the table, never empty. Prices on each, and a sign for "
+     "what's unusual and how to cook it."),
+    (r"\b(?:keep|keeping)\b[^?]*\b(?:produce|vegetables|veggies|greens|lettuce|fruit)\b[^?]*\bfresh\b[^?]*\b(?:market|stand|booth|day)\b",
+     "Keeping produce fresh at the market: harvest in the cool of the morning (or the evening before for sturdy crops), "
+     "cool it fast in cold water, and keep greens, herbs and berries in coolers with ice packs, out of the sun, putting "
+     "out a little at a time. Shade the table (the canopy, and a light cloth over the display), mist greens now and "
+     "then, and stand cut herbs and flowers in water. Tomatoes, potatoes, onions and squash stay out of the cooler."),
+    (r"\bsell\w*\b[^?]*\b(?:to )?restaurants?\b|\b(?:restaurants?|chefs?)\b[^?]*\b(?:buy|sell)\w*\b",
+     "Selling to restaurants: visit in the quiet afternoon (2 to 4), never at lunch or dinner, with a sample and a list "
+     "of what you'll have and when. Chefs want the same quality every time, on a set day, at about wholesale price, "
+     "with an invoice: start with one or two you can serve well. Herbs, salad greens, specialty items and eggs are the "
+     "usual way in. Meat and some foods need licensed processing to be sold to a restaurant."),
+    (r"\bsell\w*\b[^?]*\b(?:to )?(?:a |the )?(?:grocery|grocer|store|co-?op)\b",
+     "Selling to a grocery store: start with a local or independent store or a food co-op (chains buy through "
+     "distributors). Ask for the produce or grocery buyer, bring a sample and your wholesale prices, and expect to give "
+     "about half the shelf price. They'll want steady supply, labels or packaging, invoices, sometimes liability "
+     "insurance and, for food, the license your state needs. A co-op often has a local-grower program to start in."),
+    (r"\bwholesale\b[^?]*\bretail\b|\bretail\b[^?]*\bwholesale\b",
+     "Wholesale or retail: retail (market, stand, online, your own customers) gets the full price but costs your time "
+     "selling; wholesale (a store, a restaurant, a co-op) sells more at once at about half, with no booth day. Most small "
+     "makers do both: retail for the margin and the stories, wholesale for steady volume once the price still leaves a "
+     "profit at half. Work out your cost first: if wholesale at half doesn't cover it plus a profit, stay retail."),
+    (r"\bsell\w*\b[^?]*\b(?:craft (?:fair|show)|art (?:fair|show)|craft market)\b",
+     "Selling at a craft fair: apply early (good fairs fill months ahead), pick ones whose shoppers fit your price, and "
+     "bring a range: a few low-priced pieces that sell themselves, your main ones, and one or two showpieces that draw "
+     "people in. A full, tidy table at standing height, prices on everything, cards taken, business cards in every "
+     "bag, and you talking about how you made it. Afterward, tell me how it went and what sold."),
+    (r"\b(?:email|mailing) list\b|\bnewsletter\b",
+     "An email list and newsletter: a free plan on an email service (Mailchimp, MailerLite, Buttondown or similar), a "
+     "sign-up sheet at the booth and a link on your page, and only people who said yes. Send about every week or two, "
+     "short: what's ready now, a photo from the homestead, one story or tip, and where and when to buy. Write it like a "
+     "letter to a regular customer; the people who open it are your best buyers."),
+    (r"\b(?:market|promot\w*|advertis\w*|grow)\b[^?]*\b(?:on )?(?:instagram|facebook|social media|tiktok)\b|\binstagram\b[^?]*\bfarm\b",
+     "Marketing on Instagram: post 3 to 5 times a week, real and close up: the work, the animals, the hands, the finished "
+     "goods in good daylight, and you. Tell where and when to buy in every post, use a few local and craft tags, answer "
+     "every comment, and post what's ready the day before a market. Short videos of making something reach the most "
+     "new people. I can make stock photos and draft posts for you to approve: say \"draft a post about\" a product."),
+    (r"\bbusiness cards?\b",
+     "A business card: your farm or shop's name and logo, your name, one line of what you sell, a phone or email, your "
+     "web page or Instagram, and where to find you (the market and day, or the stand's road). A QR code to your page or "
+     "list helps. Keep it simple and readable; put one in every bag."),
+    (r"\bname (?:my|our|a|the) (?:farm|homestead|business|shop|brand)\b|\b(?:farm|business|shop) name\b",
+     "Naming the farm or shop: short, easy to say and spell, and true to you: the land's feature (a creek, a ridge, a "
+     "tree), your family name, an animal, or what you make. Say it aloud, check it's free as a web name and an "
+     "Instagram handle, search your state's business registry and the trademark database so nobody near you has it, "
+     "and avoid a name tied to one product if you'll grow. Once it's chosen, I'll keep it with your brand."),
+    (r"\blogo\b",
+     "A logo: one simple mark that reads small (on a sticker or a card) and in one color: the farm's initial, an animal "
+     "or a tree, with the name in a clean font. Sketch a few by hand first; a free design tool (Canva) or a local "
+     "artist can finish it. Keep the colors and font the same everywhere: labels, signs, cards, posts."),
+    (r"\bproduct photos?\b|\b(?:photos?|pictures?)\b[^?]*\b(?:products?|goods|listings?|things i (?:make|sell))\b",
+     "Product photos: daylight by a window or outside in shade (never direct sun or the flash), a plain background (a "
+     "board, linen, a white sheet), the phone at the item's height, and several shots: the whole piece, a close-up of "
+     "the detail, one in use, and one with something for size. Wipe the lens. Share a photo with me and I'll make a "
+     "clean stock photo of it."),
+    (r"\bsell\w*\b[^?]*\bonline\b|\bonline (?:shop|store)\b",
+     "Selling online from the homestead: Etsy for handmade goods (a ready audience, fees about 10% in all), a simple "
+     "shop of your own (Square Online, Shopify, Big Cartel) for your regulars, and local pickup through Facebook "
+     "groups and Marketplace. Food is the hardest online: most home-kitchen rules don't allow shipping. Good photos, "
+     "honest descriptions and quick replies sell; ship within a few days. I can keep your listings in step across them."),
+    (r"\bship\w*\b[^?]*\b(?:homemade|handmade|goods|products|orders?|soap|candles|crafts|wood)\b|\bpack\w*\b[^?]*\border\b",
+     "Shipping handmade goods: weigh and measure the packed box first and compare the post office's flat-rate boxes, "
+     "ground and the carriers' online rates (bought online, they're cheaper than at the counter); wrap each piece so "
+     "it can't move (paper, cardboard, bubble wrap), double-box anything fragile, add a thank-you card, and charge "
+     "shipping in the price or at cost. Candles may soften in summer heat. Home-kitchen food usually can't be shipped."),
+    (r"\bcustomer\b[^?]*\b(?:complain\w*|unhappy|angry|upset)\b|\bcomplaint\b",
+     "A customer complaint: listen to the end without arguing, say sorry that it happened, and ask what would make it "
+     "right; then fix it fast (replace it, refund it, or redo it), even when it's a little unfair: one happy fix "
+     "brings more customers than the cost. Write down what went wrong so it doesn't happen again. Online, answer in "
+     "public calmly once and take it to a message. I can draft a reply for you to send."),
+    (r"\bdiscount\w*\b|\b(?:sale|deal|bundle)\b[^?]*\bwithout losing\b",
+     "A discount that doesn't lose money: work from your cost, never your price, so you know your floor. Better than a "
+     "cut: a bundle (3 for the price of a little less), a gift with a bigger purchase, a punch card for regulars, or "
+     "end-of-day prices only on what won't keep. A 20% cut on a 50% margin takes away 40% of the profit: you'd need to "
+     "sell much more to stay even. Round prices stay easy at the booth."),
+    (r"\b(?:market|fair|show)(?: day)?\b[^?]*\bworth (?:it|the time|going)\b|\bworth\b[^?]*\b(?:market|fair|show)\b",
+     "Was a market day worth it: take the day's sales, minus the booth fee, the cost of the goods sold, gas, and any "
+     "food, then divide by all the hours (packing, driving, the booth and the unpacking): that's what the day paid you "
+     "an hour. Count what it gives besides (new customers, emails, orders later). Bring the day's sales in and ask "
+     "\"how did the market go?\" for the report, and tell me how it went: I'll keep it with the numbers for next time."),
+    (r"\b(?:track|log|record|keep (?:track of|count of))\w*\b[^?]*\bsales\b|\bsales\b[^?]*\b(?:track|log|record)\w*\b",
+     "Tracking a market day's sales: a card reader keeps the card sales item by item; for cash, a tally sheet with each "
+     "product and a stroke for each sale, or count what you brought and what's left. Bring them to me after: say \"end "
+     "of day:\" and the sales (\"2 spoons 50 cash, walnut bowl 40\"), or bring in the Square export, and I'll give "
+     "the day's report and keep it with the market."),
+    (r"\bhow many\b[^?]*\b(?:items?|pieces?|things|products?|inventory)\b[^?]*\b(?:bring|take)\b",
+     "How much to bring to a fair: enough for a full table at the end of the day (a sparse table stops selling), and "
+     "about 3 to 5 times what you expect to sell of each thing at a first fair; after that, your own numbers. With "
+     "market days kept, I'll say the evening before how many of each usually sell and how many you have on hand."),
+    (r"^(?![^?]*\b(?:licen\w*|permit\w*|legal\w*)\b)[^?]*(?:\bsell\w*\b[^?]*\bfirewood\b|\bfirewood\b[^?]*\bsell\w*\b)",
+     "Selling firewood: sell seasoned wood (split, stacked and dried 6 to 12 months, under 20% moisture), by the cord "
+     "(4 x 4 x 8 ft stacked, 128 cubic feet) or a clearly stated fraction: a \"face cord\" or \"rick\" is only one row "
+     "and many states require cord measures by law. Price from what others nearby charge, more for hardwood and "
+     "delivered and stacked. Many states limit moving firewood (pests): sell it local, and check your state's rules."),
+    (r"^(?![^?]*\b(?:licen\w*|permit\w*|legal\w*)\b)[^?]*(?:\bsell\w*\b[^?]*\bhoney\b|\bhoney\b[^?]*\bsell\w*\b)",
+     "Selling honey: raw honey from your own hives is one of the easiest home foods to sell; many US states exempt small "
+     "beekeepers from a license, but check your state's rules. Strain it, keep it under 18.6% moisture (capped frames), "
+     "jar it in clean glass, and label it: \"Honey\", the net weight, your name and address, and no claim that it "
+     "treats anything. Price like local honey at the market (often more than the store), and offer comb honey too."),
+)
+
 LOCAL = (
     # selling soap (a soap and candle sweep, 2026-12-12: each went to the model): true soap, cosmetic claims, labels
     (r"\b(?:sell|selling)\b[^?]*\b(?:homemade |handmade |my |own )?soaps?\b|\bsoaps?\b[^?]*\b(?:license|legal\w*|"
@@ -660,10 +836,11 @@ RULES = (
 
 
 def money_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for the budget and his country. The rule his words ask about (`LOCAL`, a homestead's rules and
-    permits, first, then `RULES`), or None."""
+    """Pure logic but for the budget and his country. The rule his words ask about (`MARKET`, selling at a farm stand,
+    a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
+    None."""
     said = str(words or "")
-    for pattern, answer in LOCAL + RULES:  # a homestead's rules and permits first (2026-12-12)
+    for pattern, answer in MARKET + LOCAL + RULES:  # selling at a stand or market, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None
