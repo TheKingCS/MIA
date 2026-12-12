@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Poultry sweep (2026-12-12):** 15 of 40 duck, goose, turkey, guinea, quail and game bird questions went to the
+  model, and three ("can ducks eat chicken feed?", how many eggs geese and quail lay) were told "No flock in MIA yet";
+  now all 40 are answered in code, the new ones by core/animal_facts.py's `FOWL` table (after `HORSES`) through one
+  `animal_facts` route. Test: tests/test_poultry_sweep.py.
 - **Tree sweep (2026-12-12):** 31 of 40 felling, planting and tree care questions went to the model; now all 40
   are answered in code: felling and bucking by core/woods_rules.py's new `TREEWORK` (each with the saw gear and
   escape routes, `_SAW`), planting and care by core/land_rules.py's new `TREES`. "When should I prune trees?" stays

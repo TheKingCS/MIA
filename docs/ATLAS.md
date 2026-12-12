@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2472 files, 508,735 lines; 2472 files describe themselves; 26,236 of 26,382 classes and functions are documented.
+2473 files, 508,877 lines; 2473 files describe themselves; 26,238 of 26,384 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,839 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,931 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1145 files, 141,409 lines; 11,220 of 11,288 classes and functions documented
+1146 files, 141,459 lines; 11,222 of 11,290 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1922,6 +1922,7 @@
 - `tests/test_port_scanner.py`: Unit tests for core.port_scanner. Uses a real local TCP server bound to an ephemeral port (socket.bind(("127.0.0.1", 0))) rather than mocking sockets or reaching out to a real remote host — deterministic (no network/internet dependency) while still exercising the real connect_ex() path, not a hand-c
 - `tests/test_portal_pictures.py`: Portal Pictures (core/portal_pictures.py, DEC-0140; the Nexus's portals are the person's stories since DEC-0153): the person puts one of their own paintings in a story's portal in the Nexus, or has MIA paint one for it, and can put it back to the original; each person's Nexus is their own. Uses the 
 - `tests/test_post_queue.py`: Posts drafted (core/post_queue.py; BUSINESS_DESK plan step 7): a build he finished in the last month is a post waiting for him, a recipe counted once however many times it's built, in words from his records only; he marks one posted or skips it, and nothing is posted by MIA; by voice too.
+- `tests/test_poultry_sweep.py`: A poultry sweep (2026-12-12): forty duck, goose, turkey, guinea, quail and game bird questions through whole turns; fifteen had gone to the model, and three ("can ducks eat chicken feed?", how many eggs geese and quail lay) were told "No flock in MIA yet".
 - `tests/test_power_manager.py`: Unit tests for core.power_manager. should_warn_low_battery() is tested directly with constructed PowerStatus objects (pure, deterministic — no psutil or real battery involved). PsutilBatteryBackend/PowerManager are tested against monkeypatched psutil.sensors_battery(), same approach as test_system_h
 - `tests/test_power_module.py`: Unit tests for modules.power.module's pure formatting functions — no Qt event loop needed. Same shape as tests/test_system_health.py's format_system_health test.
 - `tests/test_power_picture.py`: The homestead's power (core/power_picture.py): the essentials a day (his own, else typical and said so), the battery's hours on them, his solar's last 30 days in kWh against them, the generator's line, a load he says kept or taken off, and the questions reaching the tools; and the project picture re

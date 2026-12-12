@@ -4700,6 +4700,16 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # ducks, geese, turkeys, guineas, quail and game birds (a poultry sweep, 2026-12-12: 15 of 40 went to the model,
+    # and three were told "No flock in MIA yet"); core/animal_facts decides (`FOWL`, then its older rows in `STOCK`)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is| are) the best duck breeds?(?: for (?:eggs|meat|laying))?|can ducks? eat chicken feed|why do ducklings need (?:extra )?niacin"
+        r"|how (?:do|can|should) (?:i|we|you) tell (?:a )?(?:male|female|drake|hen) (?:duck )?from (?:a )?(?:male|female|drake|hen|duck)(?: duck)?|how cold can ducks (?:handle|take|stand|tolerate)"
+        r"|what(?:'s| is| are) the best goose breeds?|are geese good (?:guard animals|guards|watch ?dogs)|how many eggs do (?:geese|quail) lay(?: a (?:year|day))?"
+        r"|how (?:long|old) (?:until|before) (?:my )?turkeys are ready to (?:butcher|process)|what(?:'s| is) (?:a )?heritage turkey"
+        r"|how much (?:space|room) do turkeys need|how (?:do|can|should) (?:i|we|you) (?:raise|keep) (?:guinea fowl|guineas|guinea hens|pheasants|peafowl|peacocks)"
+        r"|are guinea(?: fowl|s)? good for ticks|how loud are guinea(?: fowl|s)?|how (?:do|can|should) (?:i|we|you) clip (?:a |my )?ducks?(?:'s|s')? wings"
+        r")\s*[?.!]*\s*$", re.I), True),
     # trees (a tree sweep, 2026-12-12: 31 of 40 went to the model); felling and bucking core/woods_rules (`TREEWORK`),
     # planting and care core/land_rules (`TREES`); a fruit tree's pruning time stays core/orchard
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

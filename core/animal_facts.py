@@ -7,7 +7,9 @@ model, and "how old do pullets start laying?" had reached "why aren't my hens la
 land-grant extension guides, said as typical. A horse sweep (2026-12-12) added `HORSES`, checked before `STOCK`: the
 yearly cost (US figures), hooves and thrush, colic and laminitis (call the vet now), worming, vaccines, teeth, poisonous
 plants, shelter, stalls and bedding, handling, tack, vital signs, body condition, a new horse, trailers, Coggins and
-strangles. The rest:
+strangles. The same sweep day (a poultry sweep) added `FOWL`, after `HORSES`: duck and goose breeds, chicken feed and
+niacin for ducks, telling drakes, cold, guard geese, geese's and quail's laying, turkeys' butcher age, heritage
+turkeys and their space, guineas, pheasants, peafowl, clipping a duck's wing. The rest:
 
 - **Gestation** (`GESTATION`): each animal's days carrying, and with a breeding date said ("she was bred on March
   3", "bred 3/14") the due date and the days left (`due_date`).
@@ -564,6 +566,85 @@ HORSES = (
      "abscessing lymph nodes under the jaw. Call your vet, isolate the horse right away, and keep separate buckets, "
      "tools and clothes; it spreads on hands, water and tack. Most recover in weeks; some stay carriers. New "
      "horses get quarantined for this reason."),
+)
+
+# Ducks, geese, turkeys, guineas, quail and game birds, checked after `HORSES` (a poultry sweep, 2026-12-12: 15 of 40
+# went to the model and three more were answered "No flock in MIA yet").
+FOWL = (
+    (r"\bbest\b[^?]*\bduck breeds?\b|\bduck breeds?\b[^?]*\b(?:best|eggs?|laying)\b",
+     "Duck breeds for eggs: Khaki Campbell and Indian Runner (250 to 300 a year), Welsh Harlequin, Magpie and Ancona "
+     "(200 to 250, calmer, decent meat too). For meat: Pekin (fast, white), Muscovy (lean, quiet, a different "
+     "species), Rouen (slow, big). Saxony and Silver Appleyard do both."),
+    (r"\bducks?\b[^?]*\bchicken feed\b|\bchicken feed\b[^?]*\bducks?\b",
+     "Ducks can eat chicken feed, with two cautions: ducklings need more niacin than chick starter gives (add "
+     "brewer's yeast, about 1 tablespoon per cup of feed, for the first 10 weeks), and medicated chick starter is "
+     "made for chicks (ducks eat more of it; unmedicated is safer). Layer feed is fine for laying ducks, and always "
+     "with water deep enough to dunk their heads."),
+    (r"\bniacin\b",
+     "Ducklings need niacin (vitamin B3) at about two to three times a chick's level for their legs and bones to grow "
+     "right: without it they go weak-legged and bowed. Add brewer's yeast (about 1 tablespoon per cup of feed) or a "
+     "niacin supplement to the water for the first 8 to 10 weeks, or use a waterfowl starter."),
+    (r"\b(?:tell|sex\w*)\b[^?]*\b(?:male|female|drake|hen|sex)\b[^?]*\bducks?\b|\bducks?\b[^?]*\b(?:male|female|drake|boy|girl)\b",
+     "Telling drakes from ducks (most breeds, from about 8 to 12 weeks): the voice: females quack loudly, drakes "
+     "give a raspy, quiet call; drakes grow a curled feather at the tail (the drake feather); drakes of colored "
+     "breeds often have a green head. Muscovies: males are much bigger with more red on the face. Vent sexing for "
+     "ducklings, by someone trained."),
+    (r"\bhow cold\b[^?]*\bducks?\b|\bducks?\b[^?]*\b(?:cold|freez\w*)\b[^?]*\b(?:handle|tolerate|stand)\b",
+     "Ducks handle cold well, down to about 0 F and below with a dry, draft-free shelter and deep straw: their down "
+     "and oil keep them warm. Watch their feet on ice and snow (straw paths help) and keep unfrozen water for "
+     "dunking their heads. Below about 20 F, shut them in at night."),
+    (r"\bbest\b[^?]*\bgoose breeds?\b|\bgoose breeds?\b|\bbreeds? of geese\b",
+     "Goose breeds: Embden and Toulouse for meat (big, calm), African and Chinese for guarding and weeding (loud, "
+     "alert), Pilgrim (calm, the sexes different colors), and Sebastopol for show. Chinese and African lay the most "
+     "eggs."),
+    (r"\bgeese\b[^?]*\b(?:guard|protect\w*|watch)\b|\bguard geese\b",
+     "Geese as guards: they're loud alarms and will chase off hawks, small predators and people, especially Chinese "
+     "and African geese. A pair or a few work best. They don't stop coyotes or dogs, and they can be aggressive to "
+     "visitors and children in spring nesting season."),
+    (r"\bhow many eggs\b[^?]*\bgeese\b|\bgeese\b[^?]*\blay\w*\b",
+     "Geese lay seasonally, in spring: about 20 to 60 eggs a year by breed (Chinese up to 60 or more, Embden and "
+     "Toulouse 20 to 40), starting in their first or second spring. Geese often go broody and are good mothers."),
+    (r"\bhow many eggs\b[^?]*\bquails?\b|\bquails?\b[^?]*\blay\w*\b",
+     "Coturnix quail lay about 250 to 300 small eggs a year, one a day in their prime, starting at only 6 to 8 weeks "
+     "old, with 14 to 16 hours of light. About 4 or 5 quail eggs equal one chicken egg. Bobwhites lay seasonally, far "
+     "fewer."),
+    (r"\b(?:how long|when|age)\b[^?]*\bturkeys?\b[^?]*\b(?:butcher|process\w*|harvest)\w*\b|\bturkeys?\b[^?]*\bready\b",
+     "Turkeys for the table: broad-breasted whites at about 14 to 18 weeks (hens 14 to 16, toms 16 to 20), 15 to 30 "
+     "lb live; heritage breeds about 24 to 28 weeks. Count back from the day you want them. Broad-breasted toms "
+     "kept too long get too heavy for their legs."),
+    (r"\bheritage turkeys?\b|\bheritage\b[^?]*\bturkeys?\b",
+     "A heritage turkey is an older breed that mates naturally, lives long and grows slowly (Bourbon Red, Narragansett, "
+     "Standard Bronze, Royal Palm, Black Spanish): it forages well, flies a bit, and can raise its own poults. "
+     "Broad-breasted whites grow much faster but can't breed without help."),
+    (r"\b(?:space|room)\b[^?]*\bturkeys?\b|\bturkeys?\b[^?]*\b(?:space|room)\b",
+     "Turkeys need room: about 6 to 10 square feet each in a shelter (broad-breasted toms more), with roosts 2 to 3 "
+     "ft high, and 75 to 100 square feet each outdoors. Poults about 1 square foot for the first weeks, more "
+     "as they grow."),
+    (r"\b(?:raise|keep\w*|start)\b[^?]*\bguinea(?:s| fowl| hens)?\b|\bguinea (?:fowl|keets)\b[^?]*\b(?:raise|keep)\b",
+     "Raising guinea fowl: keets in a brooder at 95 F, down 5 F a week, on a 24 to 28% game bird starter, and on "
+     "paper towels at first. Keep them in their coop 4 to 6 weeks so they learn it's home, then let them out a few at "
+     "a time near dusk. They roost in trees if allowed, are hard to catch, and are noisy."),
+    (r"\bguinea(?:s| fowl)?\b[^?]*\bticks?\b|\bticks?\b[^?]*\bguinea\w*\b",
+     "Guinea fowl do eat a lot of ticks, grasshoppers and other bugs as they range: a flock of a dozen can make a "
+     "real difference over an acre or two in a season. They keep at it only if they free-range daily, and they "
+     "don't scratch up gardens as chickens do."),
+    (r"\b(?:loud|noisy|noise)\b[^?]*\bguinea\w*\b|\bguinea\w*\b[^?]*\b(?:loud|noisy|noise)\b",
+     "Guinea fowl are very loud: they shriek at anything new (people, cars, hawks, other animals), which makes them "
+     "good alarms and bad neighbors. Hens make a two-note \"buck-wheat\" call; males only the one-note cry. Not for "
+     "close-in neighborhoods."),
+    (r"\b(?:raise|keep\w*)\b[^?]*\bpheasants?\b",
+     "Raising pheasants: chicks like quail or turkeys (a brooder at 95 F, down 5 F a week, 28% game bird starter), "
+     "then a covered flight pen with plenty of room (about 25 square feet each by 6 weeks, more for adults) and "
+     "cover to hide in, since they peck each other when crowded. Releasing them may need a state permit."),
+    (r"\bpea(?:fowl|cocks?|hens|chicks)\b",
+     "Raising peafowl: big, long-lived (20 years) and loud, especially in spring. Chicks like turkey poults (a 28% "
+     "game bird starter). Adults need a tall pen (at least 100 square feet a bird, 8 ft high) for 6 to 8 weeks so "
+     "they learn home, then they may free-range and roost high in trees. Males' trains need room."),
+    (r"\bclip\w*\b[^?]*\bducks?(?:'s|s')? wings?\b|\bclip\w*\b[^?]*\bwings?\b[^?]*\bducks?\b",
+     "Clipping a duck's wing: most domestic breeds can't fly anyway (Muscovies, Calls and some lighter breeds can). "
+     "Hold the duck calmly, spread one wing, and cut the long primary flight feathers (the outer ten) about halfway, "
+     "well below where the quill turns pink, with sharp scissors. One wing unbalances it. They grow back at the "
+     "next molt."),
 )
 
 STOCK = (
@@ -1401,7 +1482,8 @@ BEES_TWO = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`HORSES`, a horse's care, checked first; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    """Pure logic. The herd's care his words ask (`HORSES`, a horse's care, checked first; then `FOWL`, ducks, geese, turkeys,
+    guineas, quail and game birds; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
@@ -1411,7 +1493,7 @@ def stock_answer(words: str) -> Optional[str]:
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HORSES + STOCK if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in HORSES + FOWL + STOCK if re.search(pattern, said, re.I)), None)
 
 
 def hen_answer(words: str) -> Optional[str]:
