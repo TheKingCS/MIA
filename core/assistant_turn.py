@@ -4700,6 +4700,35 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # plumbing, a second round (a plumbing sweep, 2026-12-11: 24 of 40 went to the model); core/house_fixes decides,
+    # core/water_system an outdoor spigot, core/winter_house frozen pipes
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|should) (?:i|we|you) use (?:a )?(?:drain )?(?:snake|auger)"
+        r"|how (?:do|can) (?:i|we|you) (?:adjust|lower|raise|set) the water level in (?:a |my |the )?toilet(?: tank)?"
+        r"|why is (?:my |the )?toilet(?: tank)? sweating"
+        r"|how (?:do|can) (?:i|we|you) (?:replace|change) (?:a |my |the )?toilet (?:fill valve|ballcock)"
+        r"|how (?:do|can) (?:i|we|you) (?:replace|install|change) (?:a |my |the )?(?:kitchen |bathroom )?(?:sink )?faucet"
+        r"|what(?:'s| is) (?:a )?p[- ]?trap|how (?:do|can) (?:i|we|you) fix (?:a )?(?:leaky|leaking) p[- ]?trap"
+        r"|how (?:do|can) (?:i|we|you) (?:shut|turn) off (?:the )?water to (?:my |the |our )?(?:house|home)"
+        r"|where(?:'s| is) (?:my |the |our )?main water (?:shut ?off|valve)"
+        r"|how (?:do|should) (?:i|we|you) use (?:a )?(?:sharkbite|push[- ]?fit)(?: fittings?)?"
+        r"|what(?:'s| is) the difference between pex[- ]?a and pex[- ]?b"
+        r"|how (?:do|can) (?:i|we|you) fix low hot water pressure|why is (?:my )?hot water pressure (?:low|weak)"
+        r"|why is there no hot water|why (?:don'?t|do) (?:i|we) (?:have|get) no hot water"
+        r"|how long do (?:water heaters|hot water heaters|tank water heaters) last"
+        r"|what size (?:hot )?water heater do (?:i|we) need"
+        r"|should (?:i|we) get (?:a )?tankless(?: water heater)?|(?:is|are) (?:a )?tankless water heaters? worth it"
+        r"|how (?:do|can) (?:i|we|you) (?:fix|stop) water hammer|why (?:are|do) (?:my |the )?pipes (?:bang|banging|knock|knocking)"
+        r"|how (?:do|can) (?:i|we|you) (?:install|replace) (?:a )?(?:new )?shower (?:valve|mixing valve)"
+        r"|how (?:do|can) (?:i|we|you) fix (?:a )?slow[- ]draining (?:sink|tub|bathtub|shower|drain)"
+        r"|how (?:do|should) (?:i|we|you) clean (?:a |my |the )?shower ?head"
+        r"|how (?:do|can) (?:i|we|you) (?:stop|fix) (?:a |my |the )?toilet (?:from )?rocking"
+        r"|what(?:'s| is) (?:a )?backflow preventer"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) fix (?:a |my |the )?running (?:outdoor|outside) "
+                              r"(?:spigot|faucet|tap)\s*[?.!]*\s*$", re.I), True),
+    ("keep_pipes", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) prevent frozen pipes\s*[?.!]*\s*$", re.I),
+     True),
     # heating, cooling and the house's air (a heating and cooling sweep, 2026-12-11: 29 of 40 went to the model);
     # core/house_fixes decides
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

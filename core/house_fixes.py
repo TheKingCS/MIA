@@ -31,7 +31,10 @@ disinfecting without bleach and a cast iron sink (never the pan's answer). A hea
 thermostat settings, an AC not cooling or freezing up, cleaning a condenser and a window unit, sizing a room AC, a
 heat pump, SEER, a lower heating bill, R-values (window and door drafts widened on their older rows), smart thermostats, indoor humidity,
 condensation, cooling without AC, a ceiling fan in winter, a mini-split, heating a garage or a room cheaply and
-radiant floors.
+radiant floors. A plumbing sweep (same day, `PLUMBING`, after those) added a drain snake, a toilet's water level,
+sweating and rocking, a fill valve and flapper, replacing a faucet, a P-trap, the main shutoff (a running outdoor spigot
+widened on core/water_system's leaking-faucet row), push-fit fittings, PEX, low hot water pressure, a water heater's life and size, tankless, a shower valve, cleaning a
+shower head and a backflow preventer (banging pipes and a slow sink widened on their older rows).
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
@@ -230,7 +233,7 @@ RULES = (
      "times. No plunger: a squirt of dish soap and a bucket of hot (not boiling) water poured from waist height, left "
      "15 minutes; then a toilet auger for anything stuck. Never chemical drain cleaner in a toilet. On a septic "
      "system, a toilet that clogs often can mean the tank needs pumping."),
-    (r"\bunclog\w*\b[^?]*\b(?:drains?|sinks?|tubs?|showers?)\b|\b(?:drains?|sinks?|tubs?|showers?)\b[^?]*\b(?:clogged|clog|"
+    (r"\bslow[- ]drain\w* (?:sinks?|tubs?|drains?|showers?|bathtubs?)\b|\bunclog\w*\b[^?]*\b(?:drains?|sinks?|tubs?|showers?)\b|\b(?:drains?|sinks?|tubs?|showers?)\b[^?]*\b(?:clogged|clog|"
      r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*)\b",
      "A clogged drain, gentlest first: pull the stopper and hair out (a cheap plastic barbed strip does a tub or "
      "bathroom sink), then a plunger with the overflow hole covered, then a hand snake (drain auger) down the pipe. "
@@ -251,7 +254,8 @@ RULES = (
      "wait 15 minutes and flush. A sewer smell from a drain that's rarely used is a dry trap: run water in it for a "
      "minute. A sewer smell everywhere can be a blocked vent on the roof or a failed wax ring under a toilet. Rotten-egg "
      "smell from the hot water only is the water heater's anode."),
-    (r"\b(?:click\w*|tick\w*|knock\w*|bang\w*|creak\w*|popp\w*)\b[^?]*\b(?:walls?|pipes?|ceiling|ducts?)\b",
+    (r"\b(?:click\w*|tick\w*|knock\w*|bang\w*|creak\w*|popp\w*)\b[^?]*\b(?:walls?|pipes?|ceiling|ducts?)\b|"
+     r"\bpipes?\b[^?]*\b(?:bang\w*|knock\w*|hammer\w*)\b|\bwater hammer\b",
      "Clicking or ticking in the walls is most often pipes or ducts expanding and shrinking as hot water or warm air "
      "runs (worst when the heat comes on, and harmless); padding where a pipe rubs a stud quiets it. A loud bang when a "
      "tap shuts off is water hammer: a water hammer arrester at that fixture fixes it. Clicking near an outlet or "
@@ -601,6 +605,102 @@ HEATING = (
      "It's slow to warm up, so it wants steady settings rather than big setbacks."),
 )
 
+# plumbing, a second round (a plumbing sweep, 2026-12-11: each went to the model), after HEATING and before RULES
+PLUMBING = (
+    (r"\b(?:use|using|run)\b[^?]*\b(?:drain )?(?:snake|auger)\b|\bdrain (?:snake|auger)\b",
+     "Using a drain snake: pull the stopper or take off the P-trap under a sink (a bucket under it), feed the cable "
+     "in until it stops, tighten the lock, and crank clockwise while pushing gently; when it gives, work it back and "
+     "forth, pull it out slowly (wipe it as it comes, it's filthy), and run hot water. Gloves and goggles, never "
+     "after a chemical drain cleaner, and a toilet auger (not a sink snake) for a toilet so the porcelain isn't "
+     "scratched."),
+    (r"\b(?:water level|float)\b[^?]*\btoilet\b|\btoilet\b[^?]*\b(?:water level|float)\b",
+     "A toilet tank's water level: about an inch below the top of the overflow tube (or at the line marked inside the "
+     "tank). On a modern fill valve, turn the screw on top or squeeze the clip on the float cup and slide it; on an "
+     "old ball float, bend the rod gently or turn its screw. Flush and check; too high runs into the overflow, too low "
+     "gives a weak flush."),
+    (r"\btoilet\b[^?]*\b(?:tank )?(?:sweat\w*|condensation)\b|\b(?:sweat\w*|condensation)\b[^?]*\btoilet\b",
+     "A sweating toilet tank is cold water in a warm, humid room. Run the bath fan during and after showers, lower "
+     "the room's humidity, fit a foam tank liner kit, or put in an anti-sweat valve that mixes in a little hot water. "
+     "A drip tray catches it meanwhile. Check it's not really a leak: dry it and see if water appears at the bolts."),
+    (r"\b(?:replac|chang|install)\w*\b[^?]*\b(?:fill valve|ballcock|flapper)\b|\b(?:fill valve|flapper)\b[^?]*\b(?:replac|"
+     r"chang)\w*\b",
+     "Replacing a toilet fill valve or flapper: shut the supply valve, flush and sponge the tank dry. A flapper unhooks "
+     "from two pegs and its chain; match the size (2 or 3 in) and leave the chain a little slack. A fill valve: undo "
+     "the supply line, the nut under the tank, lift it out, set the new one's height so its critical-level mark is an "
+     "inch above the overflow tube, hand-tighten the nut plus a quarter turn, clip the refill tube to the overflow, "
+     "and turn the water on slowly."),
+    (r"^(?![^?]*\b(?:cartridges?|washers?|aerators?|o[- ]?rings?)\b)[^?]*\b(?:replac|install|chang|put in)\w*\b[^?]*"
+     r"\b(?:kitchen |bathroom |sink )?faucets?\b",
+     "Replacing a faucet: shut the valves under the sink and open the old faucet to drain it, take a photo, undo the "
+     "supply lines and the nuts under the deck (a basin wrench reaches them), and lift it out. Clean the sink, set the "
+     "new faucet with its gasket (or a bead of plumber's putty if it says), tighten from below, connect new braided "
+     "supply lines hand-tight plus a quarter turn, run the water with the aerator off to flush grit, and check for drips "
+     "with a dry paper towel."),
+    (r"\bp[- ]?traps?\b",
+     "A P-trap is the U-shaped bend under a sink or tub: it holds a plug of water that keeps sewer gas out of the "
+     "house. A leaking one: tighten the slip nuts by hand (plastic) or a quarter turn with pliers, and if it still "
+     "drips, take it apart (a bucket under it), clean it, and replace the worn slip washers or the whole trap kit for "
+     "a few dollars. A dry, rarely used trap lets in sewer smell: run water in it."),
+    (r"\b(?:shut|turn)\w* off\b[^?]*\b(?:water|main)\b[^?]*\b(?:house|home|whole)\b|\bmain (?:water )?(?:shut ?off|valve)\b|"
+     r"\bwhere\b[^?]*\b(?:water )?(?:shut ?off|main valve)\b",
+     "The main water shutoff: usually where the water line enters the house, near the water meter or the water "
+     "heater, often in a basement, crawl space, utility room or garage, at the front wall facing the street; on a "
+     "well, after the pressure tank. Turn a round handle clockwise, or a lever a quarter turn across the pipe. There "
+     "is also a valve at the street's meter box, which needs a meter key. Find it and label it before you need it."),
+    (r"\b(?:sharkbite|shark bite|push[- ]?(?:fit|to[- ]connect))\b",
+     "A push-fit (SharkBite) fitting: cut the pipe square with a tubing cutter, deburr the edge inside and out, mark "
+     "the insertion depth with the gauge, and push it straight in until it reaches the mark. It works on copper, PEX "
+     "and CPVC (PEX needs its stiffener, usually inside). Turn the water on and check. They're quick and good for "
+     "repairs, though costly; some codes don't allow them buried in walls."),
+    (r"\bpex[- ]?a\b[^?]*\bpex[- ]?b\b|\bpex[- ]?b\b[^?]*\bpex[- ]?a\b|\b(?:connect|join|crimp|cinch|expand)\w*\b[^?]*\bpex\b",
+     "PEX A and B: PEX-A is the most flexible and joins with expansion fittings (an expansion tool, the strongest "
+     "joint, and a kink can be fixed with a heat gun); PEX-B is stiffer, cheaper and joins with crimp or cinch rings "
+     "over barbed fittings, the usual DIY choice. Crimp: slide the ring on, push the fitting in fully, center the ring "
+     "1/8 to 1/4 in from the pipe's end, and squeeze with the tool; check each with the go/no-go gauge. Keep PEX out of "
+     "sunlight."),
+    (r"\b(?:low|weak|poor)\b[^?]*\bhot water pressure\b|\bhot water\b[^?]*\b(?:low|weak) pressure\b",
+     "Low pressure on the hot side only: sediment in the water heater or its outlet (flush the tank), a partly closed "
+     "valve on the heater's cold inlet or hot outlet, or, at one faucet, a clogged aerator or cartridge. If it's low "
+     "everywhere, hot and cold, it's the house's pressure (a pressure regulator, a well's switch, or old galvanized "
+     "pipe)."),
+    (r"\b(?:how long|life\w*)\b[^?]*\bwater heaters?\b|\bwater heaters?\b[^?]*\b(?:last|life)\b",
+     "A water heater lasts about 8 to 12 years for a tank (gas toward the shorter end), 20 or more for a tankless "
+     "one. Flushing it yearly and changing the anode rod every 3 to 5 years stretches it. Signs it's ending: rusty "
+     "hot water, rumbling, or water around its base; a leaking tank can't be fixed. The date is in the serial number "
+     "on its label."),
+    (r"\b(?:what size|how big)\b[^?]*\bwater heater\b|\bwater heater\b[^?]*\b(?:size|gallons?)\b",
+     "Sizing a tank water heater: about 30 to 40 gallons for 1 to 2 people, 40 to 50 for 3 to 4, 50 to 80 for 5 or "
+     "more, by the first-hour rating on its label (how much hot water it gives in a busy hour). A tankless one is sized "
+     "by flow: add the gallons a minute of the fixtures you'd run at once (a shower about 2) and the temperature rise "
+     "your groundwater needs."),
+    (r"\btankless\b",
+     "Tankless water heaters: endless hot water, about 20 years of life and some savings (more with gas), and no tank "
+     "taking space. But they cost much more to buy and install, gas ones need venting and a big gas line, whole-house "
+     "electric ones need heavy circuits (often 120 to 150 A), there's a wait at the tap, and hard water needs yearly "
+     "descaling. Worth it when you use a lot of hot water or the tank is in a tight spot; a heat pump water heater "
+     "saves more on electric."),
+    (r"\b(?:install|replac|chang)\w*\b[^?]*\bshower (?:valve|mixing valve|faucet)\b",
+     "A new shower valve means opening the wall behind it (or the access panel), shutting off the water, and soldering, "
+     "crimping or push-fitting the new valve body to the supply lines at the right depth for its trim, with a pressure "
+     "balancing or thermostatic valve to prevent scalding. It's a real plumbing job: many places need a permit, and "
+     "a plumber is wise if you haven't sweated pipe. Swapping only the cartridge inside is the easy fix for a drip."),
+    (r"\bclean\w*\b[^?]*\bshower ?heads?\b|\bshower ?heads?\b[^?]*\b(?:clean|clog\w*|scale|calcium)\b",
+     "Cleaning a shower head: tie a plastic bag of white vinegar over it with a rubber band, so the nozzles are under, "
+     "and leave it a few hours or overnight; then run hot water and rub the rubber nozzles with your finger or an old "
+     "toothbrush to push the scale out. For a removable one, soak it in a bowl of vinegar and clean the screen at its "
+     "inlet. Not on gold or brass finishes for long: check the maker."),
+    (r"\btoilet\b[^?]*\b(?:rock\w*|wobbl\w*|loose|moves?)\b",
+     "A rocking toilet: tighten the two nuts at its base a little at a time, alternating (too much cracks the "
+     "porcelain), then slip plastic shims under the low side, cut them off and caulk around the base (leaving the back "
+     "open so a leak shows). If it rocked a long time, the wax ring may be broken: replace it, and check the floor "
+     "around it isn't soft."),
+    (r"\bbackflow\b",
+     "A backflow preventer is a valve that stops dirty water flowing backward into the drinking water: from a sprinkler "
+     "system, a boiler, a hose left in a bucket or a stock tank. Hose bibs need a cheap vacuum breaker; irrigation "
+     "systems need a tested device (many places require a yearly test by a certified tester). Never connect a hose to "
+     "a chemical sprayer or tank without one."),
+)
+
 _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
                         r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
                         r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
@@ -908,7 +1008,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
-    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`) come first after the exclusion."""
+    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`PLUMBING`), come first
+    after the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
@@ -917,7 +1018,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in HEATING + RULES:  # heating and cooling first (a heating and cooling sweep, 2026-12-11)
+    for pattern, answer in HEATING + PLUMBING + RULES:  # heating and cooling, then plumbing, first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None

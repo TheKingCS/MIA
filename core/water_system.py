@@ -8,7 +8,7 @@ pressure switch, the house's gallons a minute, a long water line's pipe size, a 
 well, testing well water, a hose's flow, weak pressure; a shock from the water said first as a ground fault; and,
 from a well and septic sweep (2026-12-11), first: resetting the switch, how a pressure tank works, a pump's life,
 orange water, softeners, sediment filters, frost-free hydrants, check valves, priming a jet pump, what a cistern is, PEX, an
-outdoor faucet, a buried line's leak and winterizing a cabin). A
+outdoor faucet (or one that keeps running, a plumbing sweep, 2026-12-11), a buried line's leak and winterizing a cabin). A
 buried line's depth is core/homestead_estimates'.
 
 Usual figures, said as such; a well's own pump curve and the state's extension guide come first. Read only.
@@ -99,7 +99,7 @@ RULES = (
      "It bends round corners with fewer fittings, tolerates some freezing better than copper, and is cheap and fast "
      "with crimp, clamp or expansion fittings. Keep it out of sunlight (UV ruins it), off a water heater's first 18 "
      "in (use metal there), and away from heat sources. It isn't for outdoor exposed runs or chewed by rodents."),
-    (r"\b(?:leak\w*|drip\w*)\b[^?]*\b(?:outdoor|outside|hose) (?:faucet|spigot|bib|tap)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\bleak\w*\b|\bhose bib\b[^?]*\bleak\w*\b",
+    (r"\b(?:leak\w*|drip\w*|running)\b[^?]*\b(?:outdoor|outside|hose) (?:faucet|spigot|bib|tap)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\b(?:keeps running|won'?t (?:shut|turn) off)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\bleak\w*\b|\bhose bib\b[^?]*\bleak\w*\b",
      "A leaking outdoor faucet: from the spout with the handle closed, a worn washer: shut off its supply inside, "
      "unscrew the stem and replace the washer (and seat if it's pitted). From the handle, the packing nut: tighten "
      "it a quarter turn or rewrap the packing. A frost-free sillcock that leaks inside the wall after a freeze has a "
