@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Compost and soil sweep (2026-12-12):** 31 of 40 compost and soil questions went to the model; now answered in
+  core/crop_growing.py (`SOIL`, checked first: greens to browns, smelly and cold piles, how hot, turning, meat,
+  manure and pet waste, compost tea, worm bins, biochar, hugelkultur, sheet mulching, raising pH, sandy soil,
+  nitrogen, amendments, green manure, sawdust, coffee grounds, humus, organic matter, mycorrhizae, bokashi), with
+  N-P-K and chicken manure on their older rows and wood ash on core/land_rules'. tests/test_compost_soil_sweep.py.
 - **Small engine sweep (2026-12-12):** 20 of 40 small engine questions went to the model; now answered in
   core/equipment_rules.py (`ENGINE`, checked first): chainsaw carburetors, mower oil, air filters, fuel lines,
   starts-then-dies, primer bulbs, compression, flooded engines, riding mower belts, a mower that won't move, jumping

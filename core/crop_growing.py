@@ -18,6 +18,10 @@ a cold frame, winter crops, mulch, drip irrigation and weeds. An indoor growing 
 pothos cuttings, snake plants, succulents, a fiddle leaf fig, grow lights, transplanting seedlings, microgreens, sprouts,
 mushrooms, a Kratky jar, a self-watering pot, overwintering peppers, a Christmas cactus, orchids, aloe, too much sun,
 root rot and potting mix.
+A compost and soil sweep (2026-12-12) puts `SOIL` ahead of both: greens to browns, a smelly or cold pile, how hot,
+turning, meat and manure in compost, pet waste, compost tea, worm bins, biochar, hugelkultur, sheet mulching, raising
+pH, sandy soil, nitrogen, amendments, green manure, sawdust, coffee grounds, humus, organic matter, mycorrhizae,
+bokashi and a cold pile.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -275,6 +279,123 @@ RULES = (
 # bucket of potatoes or a raised bed's fill is answered; each needs its own subject
 # indoors: houseplants, seedlings under lights and growing inside (an indoor growing sweep, 2026-12-11: 30 of 40
 # went to the model); checked before everything else in grow_rule
+# Compost and soil, checked first (a compost and soil sweep, 2026-12-12: 31 of 40 went to the model). The older rows
+# keep making compost, clay, acid soil, how much compost, leaf mold and chicken manure.
+SOIL = (
+    (r"\bratio\b[^?]*\b(?:greens?|browns?)\b|\b(?:greens?|browns?)\b[^?]*\b(?:ratio|to (?:greens?|browns?))\b|\bc:?n ratio\b|"
+     r"\bcarbon to nitrogen\b",
+     "Greens to browns: about 3 parts brown (dry leaves, straw, cardboard, wood chips: carbon) to 1 part green "
+     "(grass clippings, kitchen scraps, coffee grounds, fresh manure: nitrogen) by volume, about 25 to 30 to 1 by "
+     "carbon to nitrogen. Too many greens and it turns slimy and smells; too many browns and it sits cold. Mix "
+     "rather than layer thickly, and keep it as damp as a wrung-out sponge."),
+    (r"\bcompost\b[^?]*\b(?:smell\w*|stink\w*|stinks|odou?r)\b|\b(?:smell\w*|stink\w*)\b[^?]*\bcompost\b",
+     "A smelly compost pile: a rotten-egg or sour smell means it's too wet and packed, with no air; ammonia means too "
+     "many greens. Turn it, mix in plenty of dry browns (shredded leaves, straw, cardboard), and make sure it drains. "
+     "A rotting-meat smell means meat or dairy got in: dig it out. A good pile smells like earth."),
+    (r"\bcompost\b[^?]*\b(?:not|isn'?t|won'?t|never)\b[^?]*\b(?:heat\w*|hot|warm\w*|work\w*|break\w*)\b|\bcold compost\b[^?]*\bwhy\b",
+     "A compost pile that won't heat up: too small (it needs about 3 ft each way, a cubic yard), too dry (wet it like "
+     "a wrung-out sponge), too few greens (add grass clippings, fresh manure or coffee grounds), or pieces too big "
+     "(chop them). Turn it to mix in air. In cold weather it slows; it'll start again in spring."),
+    (r"\bhow hot\b[^?]*\bcompost\b|\bcompost\b[^?]*\b(?:temperature|how hot)\b",
+     "A hot compost pile runs 130 to 160 F in its middle (a long compost thermometer reads it). Held at 131 F or more "
+     "for 3 days in a turned pile (15 days in a windrow, turned 5 times), it kills most weed seeds and pathogens: the "
+     "standard for composting manure. Over 160 F it kills the good microbes too: turn it to cool it."),
+    (r"\bhow often\b[^?]*\bturn\b[^?]*\bcompost\b|\bturn\w*\b[^?]*\bcompost\b[^?]*\bhow often\b",
+     "Turning compost: a hot pile, when its middle drops below about 110 F after peaking, about every 1 to 2 weeks; "
+     "move the outside into the middle. It's done in 1 to 3 months that way. A cold pile needs no turning and takes "
+     "6 to 12 months. Turn it more when it smells (too wet) or stalls."),
+    (r"\bcan (?:i|we|you) compost\b[^?]*\b(?:meat|bones?|fish|dairy|cheese|milk|grease|oil)\b|\b(?:meat|bones|dairy)\b[^?]*\bin (?:the )?compost\b",
+     "Meat, bones, fish, dairy and grease don't go in a home compost pile: they smell, draw rats, raccoons and dogs, "
+     "and a backyard pile rarely gets hot enough to make them safe. Bokashi (a fermenting bucket) takes them, as "
+     "does a sealed digester or a hot, well-managed pile in a rodent-proof bin. Otherwise the trash."),
+    (r"\bcan (?:i|we|you) compost\b[^?]*\b(?:manure|poop|dung)\b|\b(?:manure)\b[^?]*\bin (?:the )?compost\b",
+     "Composting manure: yes, from plant-eaters (cows, horses, goats, sheep, rabbits, chickens), with its bedding: "
+     "it's the best green there is. A hot pile, over 131 F for several days and turned, kills most pathogens and weed "
+     "seeds. Rabbit and goat pellets can go on the garden fresh; others age 6 months. Not dog, cat, pig or human waste "
+     "for food crops. Horse manure can carry broadleaf herbicide (aminopyralid) from treated hay: ask the owner."),
+    (r"\b(?:dog|cat|pet) (?:poop|waste|feces|manure|droppings)\b",
+     "Dog and cat waste doesn't go in a food garden's compost: it can carry roundworms, hookworms and (cat) "
+     "toxoplasmosis, which a home pile won't reliably kill. A separate pet waste digester buried away from the "
+     "garden and the well, or the trash, is the way. Its compost, if any, only around ornamentals."),
+    (r"\bcompost tea\b",
+     "Compost tea: a shovelful of finished compost in a cloth bag soaked in a 5-gallon bucket of water (chlorine-free: "
+     "rainwater, or tap water left out a day), stirred now and then, 1 to 3 days, then strained and used within hours, "
+     "watered onto the soil around plants, diluted to the color of weak tea. Bubbling it with an aquarium pump keeps "
+     "it fresh. Don't spray it on leaves of food you'll eat soon (raw manure compost can carry E. coli)."),
+    (r"\bvermicompost\w*\b|\bworm (?:bins?|farms?|composting)\b",
+     "Vermicomposting is composting with red wiggler worms in a bin: a plastic tote with holes for air and drainage, "
+     "bedding of shredded damp cardboard or newspaper and a handful of soil, about a pound of red wigglers (not "
+     "earthworms from the yard), fed vegetable scraps buried in the bedding a little at a time, kept at 55 to 77 F and "
+     "damp. In 3 to 6 months the castings are the richest compost there is. No meat, dairy, citrus or onions."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bbiochar\b",
+     "Biochar is charcoal made for the soil: wood or crop waste burned with little air until it's charred, then "
+     "\"charged\" by soaking it a few weeks in compost tea, urine or manure (raw char first robs the soil of "
+     "nutrients). Mixed into soil, about 5 to 10% by volume, it holds water and nutrients and houses microbes for "
+     "centuries. Ask \"how do I make biochar?\" for the burn."),
+    (r"\bhugel\w*\b",
+     "Hugelkultur is a raised bed built on rotting wood: logs and branches (alder, apple, birch, maple, oak, poplar, "
+     "willow; not cedar, black walnut, black locust or treated wood) piled 2 to 3 ft high, soaked, topped with "
+     "upside-down sod or grass, then manure or green stuff, then 3 to 6 inches of compost and soil. The wood holds "
+     "water like a sponge and feeds the bed for years. It settles a lot in the first years; the first year it can rob "
+     "nitrogen, so feed it."),
+    (r"\bsheet mulch\w*\b|\blasagn\w* (?:garden\w*|beds?)\b",
+     "Sheet mulching (lasagna gardening) builds a bed with no digging: mow or flatten the weeds, cover with plain "
+     "cardboard (tape and labels off) overlapped 6 inches, soak it, then layer greens and browns (manure, grass "
+     "clippings, leaves, straw) 8 to 12 inches deep, and top with 2 to 3 inches of compost. Plant right into the "
+     "compost, or let it sit a season (best done in fall for spring)."),
+    (r"\b(?:raise|increase|sweeten)\w*\b[^?]*\b(?:soil'?s? )?ph\b|\bph\b[^?]*\b(?:too low|raise|up)\b|\bsoil (?:is )?too acid\w*\b",
+     "Raising soil pH (less acid): test it first; most vegetables like 6.0 to 7.0. Garden lime (ground limestone, or "
+     "dolomite if magnesium is low) is the standard: about 5 to 10 lb per 100 sq ft raises a loam one pH point "
+     "(less for sand, more for clay), worked in, ideally in fall since it acts slowly over months. Wood ash works "
+     "faster: no more than about 5 to 10 lb per 100 sq ft a year. Test again next year; never lime by guess."),
+    (r"\bsandy soil\b|\bsoil\b[^?]*\bsandy\b",
+     "Improving sandy soil: organic matter, as with clay: 2 to 3 inches of compost worked in, then an inch or two a "
+     "year, plus mulch to keep it cool and moist, cover crops, and leaf mold or aged manure. Sand drains and loses "
+     "nutrients fast, so water more often, feed little and often, and drip irrigation helps. Biochar holds water too."),
+    (r"\bwhat does nitrogen do\b|\bnitrogen\b[^?]*\b(?:for plants|do for|deficien\w*|need\w*)\b",
+     "Nitrogen grows leaves and stems: it's in chlorophyll, the green. Too little and older leaves yellow from the "
+     "bottom up and growth is slow; too much and you get lush leaves, few fruits, and soft growth pests love. Sources: "
+     "compost, aged manure, blood meal, fish emulsion, legumes and cover crops, or a fertilizer's first number."),
+    (r"\bwhat(?:'s| is| are)\b[^?]*\bsoil amendments?\b|\bsoil amendments?\b[^?]*\b(?:what|which|best)\b",
+     "A soil amendment changes the soil itself (texture, water-holding, pH), where a fertilizer feeds the plant: "
+     "compost, aged manure, leaf mold, peat or coir, biochar, lime or sulfur for pH, gypsum for some clays, sand only "
+     "in huge amounts. Compost is the one nearly every soil wants; the rest by a soil test."),
+    (r"\bgreen manure\b",
+     "A green manure is a cover crop grown to be turned in or cut and left as mulch, to feed the soil: legumes (crimson "
+     "clover, hairy vetch, field peas) add nitrogen; rye, oats and buckwheat add organic matter and smother weeds. Cut "
+     "or turn it in at flowering, before it goes to seed, and wait 2 to 3 weeks before planting into it."),
+    (r"\bsawdust\b[^?]*\b(?:garden|soil|mulch|compost)\b|\b(?:garden|mulch)\b[^?]*\bsawdust\b",
+     "Sawdust in the garden: fine as a path mulch, or composted with plenty of manure or greens. Dug into the soil "
+     "fresh, it robs nitrogen while it rots (plants yellow), so add a nitrogen source if you do. Never sawdust from "
+     "treated, painted or plywood lumber, and go light with walnut."),
+    (r"\bcoffee grounds?\b",
+     "Coffee grounds in the garden: they're a green (about 2% nitrogen), best composted or scattered thinly and mixed "
+     "in, not in thick layers, which crust and shed water. Used grounds are close to neutral, not very acid. Worms "
+     "love them. Mixed into compost at up to about a quarter of the pile, they're a good boost."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bhumus\b",
+     "Humus is the dark, stable organic matter left when compost and plant remains have fully broken down: it holds "
+     "water and nutrients like a sponge, binds soil into crumbs, and lasts for years. Compost, mulch, cover crops "
+     "and not tilling build it; tilling and bare soil burn it away."),
+    (r"\b(?:increase|build|add|raise|improve)\w*\b[^?]*\borganic matter\b",
+     "Building organic matter: compost an inch or two a year, mulch the beds (leaves, straw, wood chips on paths), "
+     "cover crops over winter, leave roots in the ground, till little or none, and keep the soil covered. A healthy "
+     "garden soil runs about 5% organic matter or more; a soil test reports it."),
+    (r"\bmycorrhiza\w*\b",
+     "Mycorrhizae are fungi that live on plant roots and stretch far into the soil, trading water and phosphorus for "
+     "the plant's sugars. Healthy soil already has them: tilling, bare soil, fungicides and heavy phosphorus "
+     "fertilizer set them back; mulch, cover crops and no-till help. Store inoculants help most in new beds or sterile "
+     "mixes. Brassicas and beets don't use them."),
+    (r"\bbokashi\b",
+     "Bokashi is fermenting food scraps (meat and dairy too) in a sealed bucket with a bran inoculated with microbes: "
+     "a layer of scraps, a sprinkle of bran, pressed down, the lid on, the liquid drained off every few days (diluted "
+     "100 to 1, it's a fertilizer). After 2 weeks full, bury it in the garden or add it to compost, where it breaks "
+     "down in 2 to 4 weeks. It smells sour, not rotten."),
+    (r"\bcold (?:compost\w*|pile)\b",
+     "A cold compost pile is one you add to as you go and don't turn: no work, but it takes 6 to 12 months or more, "
+     "and it doesn't get hot enough to kill weed seeds or disease, so keep those out. Pile it, keep it damp, and "
+     "harvest the finished compost from the bottom."),
+)
+
 INDOOR_HOW = (
     (r"\bwhy (?:are|is) (?:my |the )?(?:house ?plant|indoor plant|plant)(?:'?s)? leaves (?:turning |going )?yellow\b",
      "Yellow leaves on a houseplant: most often too much water. Feel the soil 2 inches down: wet and the pot heavy m"
@@ -515,12 +636,13 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`INDOOR_HOW`, then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
+    """Pure logic. The growing guidance or trouble his words ask about (`SOIL`, compost and soil, then `INDOOR_HOW`,
+    then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in INDOOR_HOW + GARDEN_HOW:  # indoors, then a second garden sweep's rows, first (2026-12-11)
+    for pattern, answer in SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

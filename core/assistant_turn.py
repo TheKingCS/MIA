@@ -4700,6 +4700,35 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # compost and soil (a compost and soil sweep, 2026-12-12: 31 of 40 went to the model); core/crop_growing decides,
+    # core/land_rules wood ash
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) the (?:ratio|mix) of (?:greens? to browns?|browns? to greens?)(?: in compost)?|what(?:'s| is) the c:?n ratio(?: for compost)?"
+        r"|why (?:does|is) (?:my |the )?compost (?:smell(?:ing|y)?|stink(?:ing|s)?)(?: (?:bad|so bad))?"
+        r"|why (?:is|isn'?t|won'?t) (?:my |the )?compost (?:not )?(?:heating up|getting hot|heat up|get hot|breaking down)"
+        r"|how hot should (?:my |the )?compost (?:pile )?get"
+        r"|how often should (?:i|we|you) turn (?:my |the )?compost(?: pile)?"
+        r"|can (?:i|we|you) compost (?:meat|bones|fish|dairy|cheese|grease|manure|horse manure|cow manure|dog poop|cat poop)"
+        r"|is (?:dog|cat|pet) (?:poop|waste|feces) (?:safe|ok|okay|good) (?:to compost|for (?:the )?(?:compost|garden))"
+        r"|how long should (?:chicken|horse|cow|goat) manure (?:age|sit|compost)"
+        r"|how (?:do|can|should) (?:i|we|you) make compost tea|what(?:'s| is) compost tea"
+        r"|what(?:'s| is) vermicompost(?:ing)?|how (?:do|can|should) (?:i|we|you) (?:start|make|set up) a worm (?:bin|farm)"
+        r"|what(?:'s| is) biochar"
+        r"|what(?:'s| is) hugelkultur|how (?:do|can|should) (?:i|we|you) (?:build|make) a hugelkultur(?: bed)?"
+        r"|what(?:'s| is) sheet mulching|how (?:do|can|should) (?:i|we|you) (?:do )?(?:sheet mulch(?:ing)?|lasagna garden(?:ing)?)"
+        r"|how (?:do|can|should) (?:i|we|you) raise (?:the |my )?soil(?:'s)? ph|how (?:do|can|should) (?:i|we|you) make (?:my )?soil less acid(?:ic)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|improve|amend) sandy soil"
+        r"|what does nitrogen do (?:for|to) plants"
+        r"|what(?:'s| is) (?:a )?soil amendment|what(?:'s| is) green manure"
+        r"|is sawdust (?:good|bad|ok|okay) for (?:the |my )?garden"
+        r"|how (?:do|can|should) (?:i|we|you) use coffee grounds in (?:the |my )?garden|are coffee grounds good for (?:the |my )?garden"
+        r"|what(?:'s| is) humus"
+        r"|how (?:do|can|should) (?:i|we|you) (?:increase|build|add|improve) (?:the )?organic matter(?: in (?:my |the )?soil)?"
+        r"|what(?:'s| is| are) mycorrhiza[el]?"
+        r"|what(?:'s| is) bokashi|what(?:'s| is) (?:a )?cold compost(?: pile)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| does) n-?p-?k(?: mean)?)\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) use wood ashe?s? in (?:the |my )?garden)\s*[?.!]*\s*$", re.I), True),
     # small engines (a small engine sweep, 2026-12-12: 20 of 40 went to the model); core/equipment_rules decides
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how (?:do|can|should) (?:i|we|you) (?:adjust|tune) (?:a |my |the )?chain ?saw(?:'s)? carb(?:uretor)?"

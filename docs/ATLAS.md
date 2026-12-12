@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2464 files, 506,865 lines; 2464 files describe themselves; 26,213 of 26,359 classes and functions are documented.
+2465 files, 507,086 lines; 2465 files describe themselves; 26,216 of 26,362 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,565 lines; 12,576 of 12,654 classes and functions documented
+908 files, 280,716 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1137 files, 140,813 lines; 11,197 of 11,265 classes and functions documented
+1138 files, 140,883 lines; 11,200 of 11,268 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1344,6 +1344,7 @@
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
+- `tests/test_compost_soil_sweep.py`: A compost and soil sweep (2026-12-12): forty compost and soil questions through whole turns; thirty-one had gone to the model.
 - `tests/test_computer_files.py`: Her hands on his files (DEC-0305 H1, core/computer_files.py and core/assistant_computer_files_actions.py): where she may reach and what she never touches, the places by name and the folder she's working in, reading framed as outside text, every write, copy and move (one file or all the PDFs at once)
 - `tests/test_condition_watch.py`: "Tell me when..." (core/condition_watch.py, 2026-11-25): his words read in code into a watch on tonight's low, tomorrow's rain, a pantry item, the feed or his supplies; checked each day and said once through the gate (every day it's true when he said "whenever"); kept in his own folder, added and st *(1 undocumented)*
 - `tests/test_config_manager.py`: Unit tests for core.config_manager.ConfigManager.
