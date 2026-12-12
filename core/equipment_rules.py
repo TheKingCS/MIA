@@ -16,6 +16,10 @@ heater; the gas-oil mix by its everyday words. An equipment sweep two (same day,
 hitch, a bush hog's height, a loader, a box blade, a rear blade, tilling, a disc harrow, plowing, cleaning a
 carburetor, restringing a trimmer, a log splitter that won't split and its size, a snowblower starting and not
 throwing, and ethanol-free gas.
+A small engine sweep (2026-12-12) puts `ENGINE` first: a chainsaw's carburetor, a mower's oil, an air filter, a fuel
+line, an engine that starts then dies, a primer bulb, compression, a flooded engine, a riding mower's belt, one that
+won't move, jumping one, its deck height, a log splitter's and a snowblower's upkeep, tiller tines, a generator's oil
+and monthly run, two-stroke against four-stroke, and a leaking carburetor.
 
 The usual practice, said as such; the machine's own manual and a dealer come first. Intervals are
 core/maintenance_said's. Read only.
@@ -31,6 +35,112 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order, the dangerous first; each needs its subject
+# Small engines, checked first (a small engine sweep, 2026-12-12: 20 of 40 went to the model). Each starts safe: the
+# engine off and the spark plug wire off before hands go near a blade, belt or chain.
+ENGINE = (
+    (r"\b(?:adjust|tune|set)\w*\b[^?]*\bchain ?saw\b[^?]*\bcarb\w*\b|\bchain ?saw\b[^?]*\bcarb\w*\b[^?]*\b(?:adjust|tun|set)\w*\b",
+     "Adjusting a chainsaw carburetor: clean the air filter first, warm it up 3 minutes. Screws: H (high speed), L "
+     "(low speed), T or LA (idle). Idle: turn T until the chain stops moving at idle but the engine runs steady. L: "
+     "turn it slowly for the fastest smooth idle and a clean pickup when you hit the throttle, then back a hair rich "
+     "(counterclockwise). H: best set with a tachometer to the maker's top rpm, a little rich; too lean (too high, "
+     "screaming) burns up the engine. Many newer saws have limiter caps or none to turn: then it's a dealer job."),
+    (r"\b(?:what|which) (?:kind of |type of )?oil\b[^?]*\b(?:mower|small engine|tiller|generator|snow ?blower|push mower)\b|"
+     r"\b(?:mower|small engine)\b[^?]*\b(?:what|which) oil\b",
+     "Oil for a four-stroke mower or small engine: SAE 30 for warm weather (above about 40 F) is the classic; 10W-30 "
+     "works across temperatures (it may burn a little more); 5W-30 synthetic for cold starts and generators that work "
+     "hard. About 15 to 20 oz for a push mower, 48 to 64 oz for a riding mower, by the manual and the dipstick. "
+     "Never two-stroke oil in a four-stroke, and never straight motor oil in the gas of a two-stroke."),
+    (r"\b(?:clean|replace|change)\w*\b[^?]*\bair (?:filter|cleaner)\b|\bair (?:filter|cleaner)\b[^?]*\b(?:clean|dirty)\b",
+     "A small engine's air filter: a paper one, tap it on a hard surface to knock the dust out (dirt side down) and "
+     "hold it to light; if you can't see light through it, or it's oily or torn, replace it (never wash paper). A "
+     "foam one: wash it in warm soapy water, rinse, squeeze dry, then work in a little clean engine oil and squeeze "
+     "out the extra. Check it every 25 hours, more in dust. A dirty filter makes it run rich, smoke and lose power."),
+    (r"\b(?:replace|change|fix)\w*\b[^?]*\bfuel lines?\b|\bfuel lines?\b[^?]*\b(?:crack\w*|leak\w*|replace)\b",
+     "Replacing a small engine's fuel line: drain or pinch off the tank, spark plug wire off, no flame near. Note how "
+     "it's routed (a photo), slide the clamps back, twist the old line off, and cut the new line to the same length "
+     "(the same inside diameter, usually 1/4 or 3/16 inch, rated for fuel and ethanol). Push it on fully, clamps "
+     "back, and check for leaks. On a chainsaw or trimmer, the lines inside the tank are pulled out through the hole "
+     "with a hooked wire, and the filter goes back on the end."),
+    (r"\b(?:runs?|starts?)\b[^?]*\bthen (?:dies?|stops?|quits?|stalls?)\b|\b(?:dies|stalls|quits)\b[^?]*\bafter (?:it )?starts?\b",
+     "An engine that starts then dies is almost always starved of fuel: old or stale gas, a clogged carburetor jet or "
+     "fuel filter, a blocked gas cap vent (try it with the cap loose), or a choke left on or stuck. Also a dirty air "
+     "filter. Fresh gas first, then clean the carburetor (ask \"how do I clean a carburetor?\")."),
+    (r"\bprimer bulbs?\b",
+     "A primer bulb is the soft bubble you press to push fuel into the carburetor before a cold start: usually 3 to 5 "
+     "pushes, until you see fuel in it. Don't prime a warm engine. A cracked or stiff bulb that won't fill leaks air "
+     "and won't prime: they're cheap to replace, matched to the carburetor."),
+    (r"\b(?:check|test)\w*\b[^?]*\bcompression\b|\bcompression test\b",
+     "Checking a small engine's compression: a compression gauge in the spark plug hole (plug wire grounded), "
+     "throttle and choke open, pull or crank it 5 to 6 times. Most small four-strokes read about 60 to 90 psi with a "
+     "compression release (some higher); two-strokes 90 to 150. Low means worn rings, a valve or a head gasket. "
+     "Without a gauge: a strong pull that bounces back is good; one that pulls with no resistance is low."),
+    (r"\bflood\w*\b[^?]*\b(?:engine|mower|chain ?saw|trimmer|weed ?eater|generator|tiller)\b|\b(?:engine|mower)\b[^?]*\bflooded\b",
+     "A flooded small engine (smells of gas, won't fire): choke off (open), throttle wide open, and pull it 5 to 10 "
+     "times to clear it; or pull the spark plug, dry it, pull the engine over a few times with the plug out to blow "
+     "the gas out of the cylinder, refit it and start with no choke. Wait 15 minutes if it's soaked."),
+    (r"\b(?:change|replace)\w*\b[^?]*\b(?:riding mower|lawn tractor|deck|drive|mower) belts?\b|\b(?:riding mower|deck) belt\b",
+     "Changing a riding mower's deck belt: engine off, key out, parking brake on, plug wire off. Lower the deck, take "
+     "off the belt covers, and photograph or print the belt's routing diagram (often on a sticker). Pull the idler "
+     "pulley back with a breaker bar to slip the old belt off, route the new one (the exact part number) the same "
+     "way, and let the idler take up the tension. Check the pulleys spin freely without wobble. The drive belt is the "
+     "same idea, usually from underneath with the deck off."),
+    (r"\b(?:riding mower|lawn tractor|zero[- ]turn)\b[^?]*\b(?:won'?t|doesn'?t|not)\b[^?]*\b(?:move|go|drive|pull)\b|"
+     r"\b(?:won'?t|doesn'?t)\b[^?]*\b(?:riding mower|lawn tractor|zero[- ]turn)\b[^?]*\b(?:move|go|drive|pull)\b",
+     "A riding mower that won't move: first the bypass (freewheel) lever on a hydrostatic one, which may be pushed in; "
+     "the parking brake fully off; then the drive belt (worn, broken or off its pulleys), and its tension. On a "
+     "hydrostatic, low or old transmission fluid, or a whine with no movement, means the transaxle. On a zero-turn, "
+     "the two bypass levers at the back and the hydraulic oil."),
+    (r"\bjump\w*\b[^?]*\b(?:riding mower|lawn tractor|mower)\b|\b(?:riding mower|lawn tractor)\b[^?]*\b(?:battery|jump)\b",
+     "Jumping a riding mower: it's a 12 volt battery, so another mower or a car (engine OFF, which is enough and "
+     "keeps from frying the mower's charging) works. Red to the dead battery's +, red to the good +, black to the "
+     "good -, black to bare metal on the mower's frame, away from the battery. Start it, then remove the cables in "
+     "reverse. A battery that keeps dying needs a charger, or a new battery."),
+    (r"\b(?:adjust|raise|lower|level|set)\w*\b[^?]*\bdeck (?:height|heights)\b|\bdeck height\b|\b(?:level|adjust)\w*\b[^?]*\b(?:riding mower|mower) deck\b",
+     "A riding mower's deck height: the lift lever by the seat (or a dial) sets it, usually 1 to 4 inches. Mow most "
+     "grass at 3 to 4 inches, never cutting off more than a third. To level the deck (uneven cut): tires at the right "
+     "pressure on flat ground, measure the blade tips side to side and front to back (the front about 1/8 to 1/4 "
+     "inch lower), and turn the adjusting nuts on the hanger links by the manual."),
+    (r"\b(?:maintain|maintenance|service|take care of)\b[^?]*\blog splitters?\b|\blog splitters?\b[^?]*\b(?:maintenance|maintain)\b",
+     "A log splitter's upkeep: the engine's oil changed each season (the first after 5 hours), the air filter "
+     "checked, and the hydraulic fluid level checked each use and the fluid and filter changed about every 100 hours "
+     "or yearly. Grease the beam and wedge, keep the beam clean, check hoses for cracks and leaks (never feel for a "
+     "leak with a hand: hydraulic fluid under pressure can pierce skin), and keep the tire pressure up."),
+    (r"\b(?:change|replace)\w*\b[^?]*\btiller tines?\b|\btiller tines?\b",
+     "Changing tiller tines: engine off, plug wire off, the tiller tipped back and propped safely. Gloves (they're "
+     "sharp). Note the direction (a photo: the sharp edges lead into the soil) and the order, remove the clevis or "
+     "hitch pin holding each tine assembly on the shaft, slide them off (penetrating oil if rusted on), and put the "
+     "new ones on the same way, left and right sides matched, with new pins."),
+    (r"\b(?:maintain|maintenance|service|take care of|ready)\b[^?]*\bsnow ?blowers?\b|\bsnow ?blowers?\b[^?]*\b(?:maintenance|maintain|ready for winter)\b",
+     "Snowblower upkeep before winter: fresh oil, a new spark plug, fresh gas with stabilizer, check the shear pins "
+     "(and keep spares), the auger and drive belts, and the scraper bar and skid shoes for wear; grease the auger "
+     "shaft and chute. Run it monthly. At winter's end, run it dry or add stabilizer and run it. Never clear a jam "
+     "with hands: engine off, then the clearing tool."),
+    (r"\b(?:change|check)\w*\b[^?]*\bgenerator(?:'s)? oil\b|\bgenerator\b[^?]*\boil change\b",
+     "Changing a generator's oil: the first change after 20 to 25 hours of running (the break-in), then every 50 to "
+     "100 hours or yearly, more in long outages. Run it a few minutes to warm the oil, shut it off, put it level, and "
+     "drain it into a pan; refill to the full mark with the oil the manual names (usually 10W-30 or 5W-30). Check "
+     "the level every 8 hours of running, and never run it indoors or in a garage."),
+    (r"\bhow often\b[^?]*\b(?:run|exercise|start)\b[^?]*\bgenerator\b|\bexercise (?:a |my |the )?generator\b",
+     "Run a portable generator once a month for about 20 to 30 minutes, with a load on it (a heater or a few lights) "
+     "so it warms up, outside and well away from doors and windows. A standby generator exercises itself weekly. "
+     "Keep fresh, stabilized gas in it, or run it dry for storage; check the oil before each run."),
+    (r"\bwhat(?:'s| is)\b[^?]*\b(?:two|2)[- ]?(?:stroke|cycle)\b|\b(?:two|2)[- ]?(?:stroke|cycle) (?:engines?|motors?)\b[^?]*\b(?:what|mean|work)\b",
+     "A two-stroke engine fires every turn of the crank, with no valves and no oil sump: it's light and strong for "
+     "its size (chainsaws, trimmers, leaf blowers), and its oil is mixed into the gas, usually 50:1 (2.6 oz of "
+     "two-stroke oil per gallon). A four-stroke fires every other turn, has valves and its own oil in a crankcase, "
+     "like a car: heavier but quieter, cleaner and easier on fuel. Ask \"how much 2 stroke oil per gallon?\" for the mix."),
+    (r"\b(?:tell|know)\b[^?]*\b(?:two|2)[- ]?(?:stroke|cycle)\b[^?]*\b(?:four|4)[- ]?(?:stroke|cycle)\b",
+     "Telling two-stroke from four-stroke: a four-stroke has an oil fill cap and dipstick on the engine and takes "
+     "straight gas; a two-stroke has no oil fill, and its gas cap or the tank usually says a ratio like 50:1 or \"mix "
+     "fuel\". Most chainsaws, trimmers and blowers are two-stroke; most mowers, tillers and generators four-stroke. "
+     "When unsure, check the manual before fueling: the wrong one ruins the engine."),
+    (r"\bcarb\w*\b[^?]*\bleak\w*\b|\bleak\w*\b[^?]*\bcarb\w*\b|\bgas (?:leaking|leaks)\b[^?]*\b(?:mower|engine)\b",
+     "A carburetor leaking gas is usually a stuck float or needle valve (the float bowl overfills): tap the bowl "
+     "lightly with a screwdriver handle, and if it keeps leaking, clean the carburetor and replace the needle and seat "
+     "or the float bowl gasket. Turn the fuel off between uses if it has a valve. Gas in the oil (the oil level rising, "
+     "smelling of gas) means change the oil too. Fix it before running: a gas leak by a hot engine is a fire."),
+)
+
 RULES = (
     # tractors, implements and small engines, a second round (an equipment sweep, 2026-12-11: each went to the
     # model), first
@@ -401,9 +511,10 @@ RULES = (
 
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The machine's rule of thumb or first steps his words ask about (`RULES`), or None."""
+    """Pure logic. The machine's rule of thumb or first steps his words ask about (`ENGINE`, small engines, first,
+    then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in ENGINE + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

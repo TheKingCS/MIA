@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Small engine sweep (2026-12-12):** 20 of 40 small engine questions went to the model; now answered in
+  core/equipment_rules.py (`ENGINE`, checked first): chainsaw carburetors, mower oil, air filters, fuel lines,
+  starts-then-dies, primer bulbs, compression, flooded engines, riding mower belts, a mower that won't move, jumping
+  one, deck height, log splitter and snowblower upkeep, tiller tines, generator oil and monthly runs, two- against
+  four-stroke, leaking carburetors. tests/test_small_engine_sweep.py.
 - **Land and starting sweep (2026-12-12):** 31 of 40 buying-land, starting-out and farm-business questions went to
   the model; now answered in core/land_rules.py (`BUYING`, first: land checks, perc tests, mineral and water rights,
   easements, surveys, zoning, floods, deed restrictions, raw land, financing, driveway and power costs (US figures

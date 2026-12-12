@@ -4700,6 +4700,28 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # small engines (a small engine sweep, 2026-12-12: 20 of 40 went to the model); core/equipment_rules decides
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:adjust|tune) (?:a |my |the )?chain ?saw(?:'s)? carb(?:uretor)?"
+        r"|what (?:kind of |type of )?oil (?:goes in|does|do i use (?:in|for)|should i use (?:in|for)) (?:a |my |the )?(?:lawn ?mower|mower|riding mower|small engine|tiller|generator|snow ?blower)(?: take| use)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:clean|replace|change) (?:an? |my |the )?air (?:filter|cleaner)(?: on (?:a |my |the )?[a-z ]{3,20})?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:replace|change|fix) (?:a |my |the )?fuel lines?(?: on (?:a |my |the )?[a-z ]{3,20})?"
+        r"|why (?:does|did|do) (?:my |the )?(?:engine|mower|lawn ?mower|chain ?saw|weed ?eater|trimmer|generator|tiller) (?:run|start)s? (?:and |then )+(?:die|stop|quit|stall)s?"
+        r"|what(?:'s| is) (?:a )?primer bulb"
+        r"|how (?:do|can|should) (?:i|we|you) (?:check|test) (?:the )?compression(?: on (?:a |my |the )?[a-z ]{3,20})?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:fix|unflood|clear) (?:a |my |the )?flooded (?:engine|mower|lawn ?mower|chain ?saw|small engine)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:a |my |the )?(?:riding mower|lawn tractor|mower deck|deck|drive) belt"
+        r"|why (?:won'?t|doesn'?t|isn'?t) (?:my |the )?(?:riding mower|lawn tractor|zero[- ]turn)(?: mower)? (?:move|go|drive|moving)"
+        r"|how (?:do|can|should) (?:i|we|you) jump(?: start)? (?:a |my |the )?(?:riding mower|lawn tractor)(?: battery)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:adjust|set|change|level) (?:the )?(?:riding mower |mower )?deck(?: height)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:maintain|service|take care of) (?:a |my |the )?(?:log splitter|snow ?blower)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:change|replace) (?:the )?tiller tines"
+        r"|how (?:do|can|should) (?:i|we|you) (?:change|check) (?:the |my |a )?generator(?:'s)? oil"
+        r"|how often (?:should|do) (?:i|we|you) (?:run|exercise|start) (?:a |my |the )?(?:portable )?generator"
+        r"|what(?:'s| is) a (?:two|2)[- ]?(?:stroke|cycle) engine"
+        r"|how (?:do|can) (?:i|we|you) tell if (?:an |my |the )?engine is (?:a )?(?:two|2)[- ]?(?:stroke|cycle) or (?:a )?(?:four|4)[- ]?(?:stroke|cycle)"
+        r"|how (?:do|can|should) (?:i|we|you) fix (?:a |my |the )?leaking carb(?:uretor)?|why is (?:my |the )?carb(?:uretor)? leaking(?: gas)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # buying land, starting out, and a farm as a business (a land and starting sweep, 2026-12-12: 31 of 40 went to the
     # model); core/land_rules decides the land's, core/money_rules the business's
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

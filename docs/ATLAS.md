@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2463 files, 506,675 lines; 2463 files describe themselves; 26,211 of 26,357 classes and functions are documented.
+2464 files, 506,865 lines; 2464 files describe themselves; 26,213 of 26,359 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,432 lines; 12,576 of 12,654 classes and functions documented
+908 files, 280,565 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1136 files, 140,756 lines; 11,195 of 11,263 classes and functions documented
+1137 files, 140,813 lines; 11,197 of 11,265 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2118,6 +2118,7 @@
 - `tests/test_skills_module.py`: Unit tests for modules.skills.module's pure functions, same style as tests/test_missions_module.py (no Qt event loop, no fixtures).
 - `tests/test_skills_sweep.py`: The skills live sweep's fixes (brainstorm round 19, 2026-11-26): her lessons for tying down a load, the chainsaw and storing roots, and a business's structure (sole proprietor or LLC); "the sheet itself shows" never said; a week-long outage asked ahead; garlic from his first fall frost.
 - `tests/test_slicing.py`: Slicing for his printer (core/slicing.py): the printer read from Bambu Studio's settings, its stock profiles found, the print time and grams read from the G-code's header, a slice run through Bambu's command line (a stand-in here: never the real program in a test), and plain words when Bambu or a pr
+- `tests/test_small_engine_sweep.py`: A small engine sweep (2026-12-12): forty small engine questions through whole turns; twenty had gone to the model.
 - `tests/test_small_stock_sweep.py`: A small stock sweep (2026-12-11): forty questions about rabbits, ducks, turkeys, quail, guineas and geese through whole turns; twenty-eight had gone to the model.
 - `tests/test_smart_closet.py`: Smart Closet (DEC-0162): pieces and outfits, ratings, the day's suggestion worked out in code (weather, occasion, rest, colour), insights, the actions with undo, the page and the voice tools.
 - `tests/test_smart_suggestions.py`: Unit tests for core.smart_suggestions — no Qt, no manager instances, same shape as tests/test_budget_nudges.py.
