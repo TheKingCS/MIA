@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2585 files, 538,399 lines; 2585 files describe themselves; 27,673 of 27,819 classes and functions are documented.
+2586 files, 538,654 lines; 2586 files describe themselves; 27,677 of 27,823 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 303,555 lines; 13,574 of 13,652 classes and functions documented
+949 files, 303,723 lines; 13,574 of 13,652 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -545,7 +545,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A bookkeeping sweep (2026-12-12) put `BOOKS` first of all: a small maker's books, cost of goods, inventory, deductions, mileage, a separate account, a sole proprietor, a DBA, an EIN, Schedule C, a 1099-K
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A shipping sweep (2026-12-12) put `SHIPPING` first of all: shipping a board, fragile pieces, candles, soap, a knife (`_us_rule`), furniture and framed work, the box, pricing shipping, free shipping, the 
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1214 files, 148,335 lines; 11,655 of 11,723 classes and functions documented
+1215 files, 148,422 lines; 11,659 of 11,727 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2206,6 +2206,7 @@
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
+- `tests/test_shipping_sweep.py`: A shipping and packing sweep (2026-12-12): forty questions a maker asks about shipping handmade goods through whole turns; thirty-nine had gone to the model and processing time got canning's answer.
 - `tests/test_shop_sweep.py`: A sweep of shop and machine questions (2026-12-11): forty small-engine, tractor, metalwork and mending questions went through whole turns with a stubbed model; 25 had gone to the model and 2 to a wrong answer ("why is my small engine smoking?" got the emergency floor's house fire, "how do I keep die
 - `tests/test_shop_sweep_two.py`: A shop sweep two (2026-12-11): forty small engine, generator and tractor questions put through whole turns.
 - `tests/test_show_off.py`: Show-off mode (DEC-0031): a tour of MIA on the real profile that never shows money, the journal, memories, health or other people.

@@ -2,7 +2,11 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A bookkeeping sweep
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A shipping sweep
+(2026-12-12) put `SHIPPING` first of all: shipping a board, fragile pieces, candles, soap, a knife (`_us_rule`),
+furniture and framed work, the box, pricing shipping, free shipping, the cheapest way and the Postal Service's
+services (US only, else `_SHIP_ELSE`), labels, weighing, dimensional weight, abroad, insurance, a lost or broken
+parcel, returns, packaging, a thank-you note, processing time, faster, a PO box, reused boxes and supplies. A bookkeeping sweep
 (2026-12-12) put `BOOKS` first of all: a small maker's books, cost of goods, inventory, deductions, mileage, a
 separate account, a sole proprietor, a DBA, an EIN, Schedule C, a 1099-K, Etsy income and sales tax, a hobby, a
 resale certificate, records, depreciation and Section 179 (`_min_item`, its figure in his currency), paying
@@ -182,6 +186,151 @@ def _min_item(context, said: str = "") -> str:
             "Deducting it all now lowers this year's tax; spreading it helps more if your income will rise. If you sell "
             "the tool later, some of that deduction comes back as income. Ask an accountant for a big purchase.")
 
+
+_SHIP_ELSE = ("Your country's post office lists its parcel services, sizes and what may be mailed: compare its rates "
+              "with the couriers' online before you choose.")
+
+
+# Shipping and packing handmade goods (a shipping sweep, 2026-12-12: 39 of 40 went to the model and processing time
+# got canning's), checked before `MARKET`'s one general shipping row. Carriers' prices change, so none is said as
+# fixed; the US Postal Service's services are said only in the US (`_us_rule`, else `_SHIP_ELSE`).
+SHIPPING = (
+    (r"\bship\w*\b[^?]*\b(?:cutting )?boards?\b|\bpack\w*\b[^?]*\bboards?\b[^?]*\bship\w*",
+     "Shipping a cutting board: oil it a day or two before so it isn't tacky, wrap it in kraft paper (or a cloth bag) "
+     "so it doesn't scuff, then a layer of bubble or corrugated wrap, in a box about 2 in bigger all round with paper "
+     "packed in the gaps so it can't slide. Shake the closed box: nothing should move. Boards are heavy, so weigh the "
+     "packed box before you set the shipping price."),
+    (r"\b(?:ship|pack)\w*\b[^?]*\b(?:bowls?|pottery|ceramics?|mugs?|glass|fragile|breakables?)\b"
+     r"|\b(?:bowls?|pottery|ceramics?|mugs?|glass|fragile|breakables?)\b[^?]*\b(?:ship|pack)\w*",
+     "Packing something fragile (a bowl, pottery, glass): wrap it in two or three layers of bubble wrap, stuff any "
+     "hollow with paper, and box it with 2 in of packing all round so it touches no wall. Then double-box: put that box "
+     "in a bigger one with 2 in more padding. Shake it: nothing should move or rattle. Mark it fragile, but pack as if "
+     "nobody will read that, and insure it for what it's worth."),
+    (r"\bship\w*\b[^?]*\bcandles?\b|\bcandles?\b[^?]*\bship\w*",
+     "Shipping candles: wrap the jar in bubble wrap, put the lid on (tape it), and box it with padding so it can't "
+     "move. In summer, wax can soften in a hot truck: use a higher-melt wax, ship early in the week so it doesn't sit "
+     "over a weekend, choose the faster service in heat waves, and tell buyers a little sweating is normal."),
+    (r"\bship\w*\b[^?]*\bsoaps?\b|\bsoaps?\b[^?]*\bship\w*",
+     "Shipping soap: fully cured bars only, each wrapped (paper band, box or shrink wrap) so the scent and labels stay "
+     "clean, packed snug so the corners don't chip; a small padded mailer works for one or two bars, a box for more. "
+     "Soap is heavy for its size, so weigh it packed before setting the shipping price."),
+    (r"\bship\w*\b[^?]*\b(?:knife|knives)\b|\b(?:knife|knives)\b[^?]*\bship\w*|\bmail\w*\b[^?]*\b(?:knife|knives)\b",
+     _us_rule("Shipping a knife (US): the Postal Service allows ordinary fixed blades and folders (switchblades "
+              "and gravity knives only in limited cases): sheath it or wrap the edge with cardboard and tape so it "
+              "can't cut through, pack it snug in a sturdy box (never a soft mailer), and nothing on the outside "
+              "should say knife. Shipping abroad, check that country's rules first; many limit blades.",
+              "Shipping a knife: sheath it or wrap the edge with cardboard and tape so it can't cut through, pack it "
+              "snug in a sturdy box, never a soft mailer. Whether knives may be mailed at all is your post office's "
+              "rule, and each country you ship to has its own.")),
+    (r"\bship\w*\b[^?]*\b(?:furniture|chairs?|tables?|benches?|dressers?|cabinets?|large|big)\b|\bfreight\b",
+     "Shipping furniture or something big: small pieces (a stool, a small chair) can go as a big parcel if it's under "
+     "the carriers' size limit (length plus girth): wrap it in blankets or foam, corner protectors, and a double box "
+     "or a crate. Bigger pieces go by freight (LTL), on a pallet or in a crate, through a freight broker or a "
+     "furniture shipper; get quotes, since it can cost as much as the piece. Many makers offer local delivery or "
+     "pickup for furniture instead, and price shipping on a quote."),
+    (r"\bship\w*\b[^?]*\b(?:framed|frames?|art|prints?|paintings?)\b",
+     "Shipping a framed piece: tape an X of painter's tape across the glass (it holds pieces if it breaks), corner "
+     "protectors on all four corners, cardboard over the face, then bubble wrap, in a box with 2 in of padding all "
+     "round. Bigger or valuable work goes in a double box or a mirror box, insured."),
+    (r"\b(?:what )?box(?:es)? size\b|\bwhat (?:size|kind of) box\b|\bbox\b[^?]*\bfor shipping\b",
+     "The right box: about 2 in bigger than the item on every side, room for padding but no empty space for it to "
+     "shift. Too big costs more (carriers charge by size as well as weight) and lets it move; too tight and a knock "
+     "goes straight to the piece. A few sizes that fit what you make most, bought in bundles, keep it simple."),
+    (r"\bhow much\b[^?]*\bcharge\b[^?]*\bshipping\b|\bshipping\b[^?]*\b(?:price|cost|calculat\w*)\b"
+     r"|\b(?:calculat|figur)\w*\b[^?]*\bshipping\b",
+     "Pricing shipping: pack one of each kind of piece, weigh it and measure the box, and look up the rate to a far "
+     "zone (the farthest you ship) on the carrier's site; that, plus the box and packing, is your shipping cost. "
+     "Charge that at cost, or put part or all of it in the price. Recheck when carriers raise rates (usually once or "
+     "twice a year)."),
+    (r"\bfree shipping\b",
+     "Free shipping: buyers favor it (Etsy also shows free-shipping listings more in the US), but it's never free: "
+     "work your average shipping cost into the price. It suits light, small pieces; for heavy ones (boards, "
+     "furniture) a free-shipping price can look too high, so charge shipping or offer it over a minimum order."),
+    (r"\bcheapest\b[^?]*\bship\w*|\bship\w*\b[^?]*\bcheap(?:er|est|ly)?\b(?!\s+supplies)",
+     _us_rule("The cheapest way to ship small (US): under about a pound, the Postal Service's Ground Advantage, "
+              "bought online (Etsy, Pirate Ship, the carrier's site) at the discounted rate; a padded or poly mailer "
+              "instead of a box when the piece can't break; a flat-rate box only when it's small and heavy. Compare "
+              "rates on the packed weight and size every time.",
+              "The cheapest way to ship small: compare your post office's small-parcel rates with the couriers' "
+              "online, buy the label online (counter rates cost more), and use a padded mailer instead of a box when "
+              "the piece can't break."+" "+_SHIP_ELSE)),
+    (r"\bground advantage\b",
+     _us_rule("USPS Ground Advantage is the Postal Service's everyday parcel service (it replaced First-Class "
+              "Package and Parcel Select Ground in 2023): up to 70 lb, about 2 to 5 days, tracking and some "
+              "insurance included, cheapest for light parcels. Bought online, it's cheaper than at the counter.",
+              _SHIP_ELSE)),
+    (r"\bflat[- ]rate\b",
+     _us_rule("Flat-rate boxes (US Postal Service, Priority Mail): one price whatever the weight (up to 70 lb) or "
+              "distance, and the boxes are free from the post office or usps.com. They pay off for small, heavy "
+              "things going far; for light pieces, Ground Advantage by weight is usually cheaper. Compare both on "
+              "the packed weight.",
+              "Flat-rate boxes are one price whatever the weight, where your post office offers them; they pay off "
+              "for small, heavy things going far. " + _SHIP_ELSE)),
+    (r"\bprint\w*\b[^?]*\b(?:shipping )?labels?\b|\blabel printer\b",
+     "Printing shipping labels at home: buy the label online (Etsy, Pirate Ship, the carrier's site) and print it on "
+     "plain paper, taped on clear, or on half-sheet sticky labels. A thermal label printer (4x6 labels, no ink; Rollo, "
+     "Munbyn, Zebra and others) is worth it once you ship a few a week. A small scale sets the weight exactly."),
+    (r"\bweigh\w*\b[^?]*\b(?:packages?|parcels?|boxes|orders?)\b|\bshipping scale\b",
+     "Weighing packages: a digital shipping or kitchen scale that reads to 0.1 oz and up to about 50 lb, weighing the "
+     "box packed and taped, and rounding up (carriers do). Being a few ounces under costs you postage-due trouble; "
+     "under a pound, an ounce can change the price."),
+    (r"\bdim(?:ensional)? weight\b",
+     "Dimensional weight: carriers charge for a big, light box as if it were heavier, by its size: length x width x "
+     "height divided by a number they set (often 139 or 166 for inches and pounds). You pay whichever is more, that or "
+     "the real weight. A box that fits closer keeps it down."),
+    (r"\bship\w*\b[^?]*\b(?:internationally|international|abroad|overseas|another country|canada)\b"
+     r"|\bcustoms (?:forms?|declaration)\b",
+     "Shipping abroad: a customs form is needed for every parcel (buying the label online fills it in): what's in it, "
+     "its value, and a tariff (HS) code. The buyer may pay duties and taxes on arrival; say so in your listing. Some "
+     "things can't go (alcohol, many seeds and plants, some woods, knives to some countries); check the destination's "
+     "rules. It costs more and takes longer, so price it on a real quote."),
+    (r"\binsur\w*\b[^?]*\b(?:package|parcel|shipment|shipping)\b",
+     "Insuring a package: some services include a little; add more when you buy the label for anything worth more "
+     "than that, for the piece's value. Keep the receipt and photos of the packed piece, since a claim needs proof of "
+     "value and of how it was packed. Pack fragile things well, because poor packing can void a claim."),
+    (r"\b(?:package|parcel|order)\b[^?]*\b(?:lost|never (?:arrived|came|got)|missing|stolen)\b"
+     r"|\bnever got (?:it|their order|the package)\b",
+     "A package that hasn't come: check the tracking first. Shown delivered, ask the buyer to check around the door, "
+     "with neighbors and the mailbox, and wait a day (scans often come early). Stuck in transit, wait the carrier's "
+     "window, then open a missing-mail search or claim. Either way, reply kindly and quickly, and if it's truly lost "
+     "replace or refund it; insurance or Etsy's purchase protection may cover it. I can draft the reply for you to send."),
+    (r"\b(?:arriv|came|got)\w*\b[^?]*\b(?:broken|damaged|cracked|smashed)\b|\b(?:broken|damaged)\b[^?]*\b(?:in shipping|in the mail|arriv\w*)\b",
+     "An item that arrived broken: say sorry, ask the buyer for photos of the piece, the box and the packing (keep it "
+     "all for an insurance claim), then replace or refund it, without arguing. File the claim with the carrier if it "
+     "was insured. Look at how it broke and pack the next one better: more padding, a double box."),
+    (r"\b(?:accept|handle|take|offer|allow)\w*\b[^?]*\b(?:a )?returns?\b(?![^?]*\btax)|\breturn policy\b",
+     "Returns: decide your policy before anyone asks and put it in every listing. Many handmade sellers take returns "
+     "within 14 or 30 days, unused, with the buyer paying return postage; custom and personalized pieces, and things "
+     "like soap and candles once opened, are final sale. Anything that arrived broken or not as described, you fix "
+     "whatever the policy. Write it in plain words, short."),
+    (r"\bpackaging\b[^?]*\b(?:nice|look|pretty|branded|beautiful)\b|\b(?:eco[- ]?friendly|plastic[- ]free|green)\b[^?]*\bpack\w*",
+     "Good packaging that's kind: kraft paper and tissue, string or paper tape, a sticker or stamp with your name, "
+     "and a card. For padding, crinkle paper, shredded paper, honeycomb paper wrap, or recycled boxes and corrugated "
+     "cardboard, all recyclable; avoid foam peanuts. It should look cared for when opened and still protect the piece."),
+    (r"\bthank[- ]you (?:note|card)s?\b",
+     "A thank-you note: yes, it's cheap and buyers remember it. A short handwritten line with their name, how to "
+     "care for the piece, and where to find you again (your shop, a discount code for next time, a review link). Keep "
+     "a stack ready to sign."),
+    (r"^(?![^?]*\b(?:can\w*|jars?|pints?|quarts?|beans|tomato\w*|pressure|water ?bath|altitude)\b)[^?]*\bprocessing time\b",
+     "Processing time is how long you take to make or pack an order before it ships. Set it honestly to what you can "
+     "always keep: 1 to 3 days for pieces in stock, longer (often 1 to 3 weeks) for made-to-order work, and longer "
+     "still before markets and the holidays. Shipping late hurts a shop more than a longer time shown up front."),
+    (r"\bship\w*\b[^?]*\bfaster\b|\bfaster\b[^?]*\bship\w*",
+     "Shipping faster: keep pieces in stock and boxes, padding and labels ready; pack orders the day they come or set "
+     "two shipping days a week; buy labels online and schedule a free pickup instead of the counter; and offer a paid "
+     "faster service at checkout."),
+    (r"\bp\.?o\.? box\b",
+     "Shipping to a PO box: the post office delivers to it, but private carriers (UPS, FedEx) often can't. Use the "
+     "postal service for those orders, or ask the buyer for a street address."),
+    (r"\breus\w*\b[^?]*\bbox(?:es)?\b",
+     "Reusing boxes: fine if they're sturdy, dry and uncrushed. Cover or remove every old label and barcode (a "
+     "carrier can scan the old one), and don't reuse a carrier's own branded boxes for another service. Customers "
+     "rarely mind a clean reused box; some like it."),
+    (r"\b(?:shipping|packing) supplies\b|\bwhere\b[^?]*\b(?:boxes|mailers|bubble wrap)\b",
+     "Shipping supplies cheap: buy boxes and mailers in bundles online (Uline, Amazon, Packola, or wholesale), the "
+     "Postal Service's free Priority Mail boxes for that service, and save boxes and paper from your own deliveries. "
+     "Shops and liquor stores often give boxes away."),
+)
 
 # A small maker's books and taxes (a bookkeeping sweep, 2026-12-12: 36 of 40 went to the model), checked first. The
 # money sense is everyone's; tax rules are said for the US only (`_us_rule`), else `_BOOKS_ELSE`, and a figure that
@@ -1006,12 +1155,12 @@ RULES = (
 
 
 def money_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for the budget and his country. The rule his words ask about (`BOOKS`, a maker's books and
-    taxes, first, then `MARKET`, selling at a farm stand,
+    """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
+    a maker's goods, first, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in BOOKS + MARKET + LOCAL + RULES:  # selling at a stand or market, then a homestead's rules first (2026-12-12)
+    for pattern, answer in SHIPPING + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None

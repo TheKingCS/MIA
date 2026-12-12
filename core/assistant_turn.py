@@ -4014,6 +4014,25 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) sharpen a (?:leather|round|head|skiving) knife|what tools do (?:i|we) need to start leather ?work(?:ing)?"
                               r"|how (?:do|can|should) (?:i|we) (?:stop|keep) leather from stretching"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # shipping and packing handmade goods (a shipping sweep, 2026-12-12: 39 of 40 went to the model and processing time
+    # got canning's); core/money_rules.SHIPPING decides
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) (?:ship|pack|mail) (?:a |an |my |our )?(?:cutting boards?|wooden bowls?|bowls?|pottery|candles?|soaps?|knife|knives|large furniture piece|furniture|chairs?|tables?|framed pieces?|framed (?:art|prints?)|fragile items|fragile things)\b[^?]*"
+                              r"|(?:can|may) (?:i|we|you) (?:mail|ship) (?:a )?knife|what box size should (?:i|we) use for shipping"
+                              r"|how much should (?:i|we) charge for shipping|should (?:i|we) offer free shipping|how (?:do|can|should) (?:i|we) calculate shipping(?: costs?)?"
+                              r"|what(?:'s| is) the cheapest way to ship (?:a )?small (?:package|parcel|box)|what(?:'s| is) (?:usps )?ground advantage"
+                              r"|how (?:do|can|should) (?:i|we) use flat[- ]rate boxes|how (?:do|can|should) (?:i|we) print shipping labels(?: at home)?"
+                              r"|what label printer should (?:i|we) (?:get|buy)|how (?:do|can|should) (?:i|we) weigh (?:packages|parcels)|what(?:'s| is) dimensional weight"
+                              r"|how (?:do|can|should) (?:i|we) ship internationally|do (?:i|we) need a customs form|how (?:do|can|should) (?:i|we) insure a (?:package|parcel)"
+                              r"|what (?:do|should) (?:i|we) do if (?:a|the|an) (?:package|parcel|order) (?:is|was|gets?) (?:lost|missing|stolen)"
+                              r"|what (?:do|should) (?:i|we) do if (?:a|the|an) (?:item|order|piece|package) (?:arrives|arrived|came|comes) (?:broken|damaged)"
+                              r"|how (?:do|can|should) (?:i|we) handle a return|should (?:i|we) accept returns|how (?:do|can|should) (?:i|we) write a return policy"
+                              r"|how (?:do|can|should) (?:i|we) make (?:my|our) packaging look (?:nice|good|better)|what eco[- ]?friendly packing material should (?:i|we) use"
+                              r"|should (?:i|we) include a thank[- ]you (?:note|card)|what(?:'s| is) freight shipping|how long should (?:my |our )?processing time be"
+                              r"|how (?:do|can|should) (?:i|we) ship faster|how (?:do|can|should) (?:i|we) deal with a customer who says (?:they|she|he) never got (?:it|their order)"
+                              r"|how (?:do|can|should) (?:i|we) ship to a p\.?o\.? box|(?:can|should) (?:i|we) reuse boxes(?: for shipping)?"
+                              r"|where can (?:i|we) (?:get|buy|find) cheap shipping supplies"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
