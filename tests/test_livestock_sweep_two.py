@@ -21,7 +21,7 @@ ROUTED = {
     "when can baby rabbits leave their mom?": "Baby rabbits leave",
     "how long does it take to raise a pig to butcher?": "A pig takes about 6 months",
     "how do I keep bees alive in winter?": "Getting bees ready for winter",
-    "what do I feed bees in winter?": "Feeding bees",
+    "what do I feed bees in winter?": "Syrup is for spring",  # winter is fondant, not syrup (a bee sweep three, 2026-12-12)
     "how do I bottle feed a calf?": "Bottle feeding a calf",
     "how much does a horse eat?": "A horse eats about 2%",
     "how often should a horse's hooves be trimmed?": "A horse's hooves",

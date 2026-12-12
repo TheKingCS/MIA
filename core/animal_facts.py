@@ -15,7 +15,9 @@ land-grant extension guides, said as typical:
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
   (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, mastitis and its test, drying off, a milking machine
-and a milk stand (a dairy sweep, 2026-12-12), disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
+and a milk stand (a dairy sweep, 2026-12-12), disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`; `BEES_TWO` first, a bee sweep three 2026-12-12: capped honey, moisture,
+bottling, creamed honey, inspections, the smoker, a laying worker, swarm signs, a mite wash, oxalic acid, wax moths,
+fondant and winter feeding, supers, an excluder, robbing, stings, combining, siting, a waterer; starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
 - **Which animal to get** (`PROFILE`, `compare`, `START_WITH`): what each gives, starting and a year's feed (said
   through core/region.money), the daily work, the room and the catch, side by side in the order he named them; and
@@ -274,7 +276,7 @@ BEES_HOW = (
      "ut 2 to 3 mites per 100 bees. Most hives need it in late summer (August), after the honey's off, so the winter"
      " bees are raised healthy, and often again in late fall or winter when there's no brood (oxalic acid works best"
      " then). Test in spring too. Follow each product's temperature and honey-super rules."),
-    (r"\bwhat is (?:an? )?oxalic acid(?: treatment)?\b|\bhow (?:do|can|should) (?:i|we|you) (?:use|do) oxalic acid\b|\boxalic acid (?:for|on) (?:bees|mites)\b",
+    (r"\btreat\w*\b[^?]*\boxalic\b|\bwhat is (?:an? )?oxalic acid(?: treatment)?\b|\bhow (?:do|can|should) (?:i|we|you) (?:use|do) oxalic acid\b|\boxalic acid (?:for|on) (?:bees|mites)\b",
      "Oxalic acid kills varroa mites on the bees but not in capped brood, so it works best when there's little or no"
      " brood (late fall, winter, or a new package or swarm). Two ways: dribbled in sugar syrup over the bees, or vap"
      "orized into the closed hive with a heated wand. It's harsh on people: vaporizing needs a respirator with acid-"
@@ -1171,6 +1173,97 @@ HENS = (
 )
 
 
+# A bee sweep three (2026-12-12: 19 of 40 went to the model), checked before `BEES_HOW`: capped honey and its water,
+# bottling and creamed honey, an inspection, a laying worker, swarm signs (the smoker, a mite wash and oxalic acid
+# stay the older rows', widened), wax moths, fondant, supers and an excluder, robbing, a sting (an allergic one is an emergency), combining hives,
+# a hive's site and a bee waterer.
+BEES_TWO = (
+    (r"\b(?:tell|know|check)\b[^?]*\bhoney\b[^?]*\bcapped\b|\bcapped honey\b|\bcapp(?:ed|ing)\b[^?]*\bframes?\b",
+     "Capped honey: the bees seal each cell with a white or pale wax cap once its honey is dry enough. A frame is "
+     "ready when it's at least 80 to 90% capped. Shake test for one less capped: hold it flat over the hive and give "
+     "it a sharp shake; if nectar sprinkles out, it's too wet to take. A refractometer reads it for sure (ask "
+     "\"what's honey's moisture?\")."),
+    (r"\b(?:moisture|water)\b[^?]*\bhoney\b|\bhoney\b[^?]*\b(?:moisture|water content|refractometer)\b",
+     "Honey's moisture: 18.6% or less keeps without fermenting (17 to 18% is ideal); over 19% it can ferment in the "
+     "jar. A honey refractometer, about $20 to $40, reads it from a drop. Wet honey can be dried a little in a closed "
+     "room with a dehumidifier before bottling, or kept in the freezer, or made into mead."),
+    (r"\bbottl\w*\b[^?]*\bhoney\b|\bhoney\b[^?]*\b(?:jars?|bottl\w*)\b",
+     "Bottling honey: strain it through a double sieve or nylon cloth into a food-grade bucket with a honey gate, let "
+     "it sit covered 1 to 2 days so the bubbles and wax bits rise, skim, then fill clean, dry jars from the gate. Keep "
+     "it warm (about 80 to 90 F) for easy flow, never over about 110 F. Label it with your name and address and the "
+     "net weight if you sell it (check your state's rules); honey isn't for babies under a year."),
+    (r"\bcreamed honey\b|\bwhipped honey\b|\bspun honey\b",
+     "Creamed honey: liquid honey warmed to about 100 F to melt any crystals, cooled, then mixed with about 10% "
+     "finely crystallized honey (a jar of store creamed honey as the seed), stirred well without whipping in air, "
+     "jarred, and kept at about 57 F (a cool basement or a wine fridge) for 1 to 2 weeks until it sets smooth and "
+     "spreadable."),
+    (r"\bhow (?:do|should|can) (?:i|we|you) (?:inspect|check|go through|open)\b[^?]*\b(?:hives?|bees|colon(?:y|ies))\b|"
+     r"\bhive inspection\b[^?]*\bhow\b",
+     "Inspecting a hive: a warm, calm day mid-morning to afternoon while foragers are out, veil on, a little cool "
+     "smoke at the entrance and under the lid, wait a minute. Work from the side, not in front. Lift out the outer "
+     "frame first, then work through gently, holding each over the box. Look for: eggs (a queen in the last 3 days), "
+     "brood in a solid pattern, stores of honey and pollen, room to grow, queen cells, and signs of disease or mites. "
+     "Keep it under 15 to 20 minutes and put the frames back in order."),
+    (r"\blaying workers?\b|\b(?:multiple|several|many) eggs (?:in|per) (?:a )?cell\b|\beggs on the (?:sides?|walls?)\b",
+     "A laying worker: a hive queenless for weeks lets some workers lay eggs, unfertilized, so they hatch only drones. "
+     "Signs: several eggs in a cell, eggs on the cell sides, and bumpy drone brood in worker cells. A new queen is "
+     "usually rejected. Fixes: shake all the bees out on the ground 100 yards away (the layers can't find the way "
+     "back) and give the box a frame of open brood each week, or combine it with a queenright hive."),
+    (r"\b(?:ready|about|going|getting ready|preparing|signs?)\b[^?]*\bswarm\w*\b|\bswarm cells?\b",
+     "Signs a hive will swarm: queen cells along the bottom edges of frames (swarm cells; ones in the middle of a "
+     "frame are usually supersedure), a crowded hive with every frame full, the queen slimmed and laying less, and "
+     "bees hanging out the front in good weather. Spring to early summer is the time. Act before the cells are capped: "
+     "split the hive (ask \"how do I prevent swarming?\"), give them room, and check every 7 days."),
+    (r"\bwax moths?\b",
+     "Wax moths: their larvae tunnel through comb with webbing, mostly in weak hives and stored comb. A strong hive "
+     "guards its own, so keep colonies strong and the boxes matched to their size. Store drawn comb frozen 48 hours "
+     "first, then airtight, or in the open air and light, which they avoid; paradichlorobenzene (moth crystals, never "
+     "naphthalene) is the only chemical labeled for stored comb, aired out well before use. Bt (B401, Certan) "
+     "sprayed on comb also works."),
+    (r"\bfondant\b|\bsugar (?:bricks?|cakes?|boards?)\b|\bmountain camp\b|\bfeed\w*\b[^?]*\bbees?\b[^?]*\b(?:in|over|during|through) "
+     r"(?:the )?winter\b",
+     "Syrup is for spring and fall: below about 50 F bees can't take it or dry it. In winter, fondant or a sugar brick "
+     "is the emergency food for bees, laid on the top bars over the cluster when stores "
+     "run low: not a replacement for leaving honey. A sugar brick: 4 lb sugar, about 1/2 cup water and a spoon of "
+     "vinegar mixed like wet sand, pressed into a pan and dried. Or bakers' fondant, or dry sugar on newspaper "
+     "(mountain camp). Check by hefting the back of the hive from late winter."),
+    (r"\bhow many (?:honey )?supers\b|\bwhen (?:do|should) (?:i|we) (?:add|put on) (?:a |the )?supers?\b",
+     "Supers: a strong hive in a good flow fills 2 to 3 medium supers; a first-year hive usually none to one. Add one "
+     "when the boxes below are about 7 of 10 frames drawn and full, and another when that one is 7 of 10 full, "
+     "\"top-supering\" each new one above. Take them off at the flow's end, leaving the winter's stores."),
+    (r"\bqueen excluders?\b",
+     "A queen excluder is a grid between the brood boxes and the honey supers that workers fit through but the queen "
+     "doesn't, so no brood is laid in the honey frames. Some keepers use one, others don't (bees can be slow to cross "
+     "it). Put it on only once the supers go on, and take it off for winter, or the queen can be stuck below while "
+     "the cluster moves up."),
+    (r"\brobb(?:ing|ed|ers?)\b",
+     "Robbing: bees from other hives fighting at the entrance, tearing at cappings, wax bits on the landing board, "
+     "loud frantic flying. It's worst in a dearth (late summer). Stop it fast: reduce the entrance to a bee's width or "
+     "two, put a robbing screen on, close any cracks, don't spill syrup or honey near the hives, feed only inside, and "
+     "keep inspections short. A wet sheet over the hive for a day can stop a bad bout."),
+    (r"\b(?:get|got|been|was|i'?m) stung\b|\bbee stings?\b|\bstung by (?:a )?bees?\b",
+     "A bee sting: scrape the stinger out quickly with a fingernail or card, wash it, and a cold pack; swelling of 2 "
+     "to 3 days around it is normal, and an antihistamine eases the itch. Trouble breathing, swelling of the face, "
+     "lips or throat, hives all over, dizziness or vomiting is anaphylaxis, an emergency: use an epinephrine "
+     "auto-injector if they have one and call your emergency number now. Many stings at once need a doctor too."),
+    (r"\bcombin\w*\b[^?]*\b(?:hives?|colon(?:y|ies))\b|\bnewspaper method\b",
+     "Combining two hives (the newspaper method): find and remove the weaker or poorer queen first. Put the queenright "
+     "hive on the bottom, lay a single sheet of newspaper over its top box with a few small slits, and set the other "
+     "hive's boxes on top. In a few days they chew through and mix calmly. Check a week later for eggs. Combine "
+     "only healthy colonies, and in fall rather than late."),
+    (r"\bwhere\b[^?]*\b(?:put|place|site|locate)\b[^?]*\b(?:bee ?hives?|hives|bees)\b|\b(?:bee ?hive|hive) (?:site|location|placement)\b",
+     "Siting a beehive: morning sun (afternoon shade in hot places), out of the wind with a hedge or fence behind, "
+     "level side to side and tipped slightly forward to drain, on a stand 16 to 18 inches up. Water close by, the "
+     "entrance facing away from paths, doors, and the neighbors, and a 6 ft barrier in front sends their flight up "
+     "over people. Not in a low frost pocket. Check local rules on hives and distances."),
+    (r"\bbee (?:waterers?|water(?:ing)?|water source)\b|\bwater\b[^?]*\bfor (?:my |the )?bees\b",
+     "A bee waterer: a shallow pan or birdbath filled with stones, corks, marbles or floating wood so bees can land and "
+     "drink without drowning, or a bucket with a floating board. Set it within about 50 to 100 ft of the hive before "
+     "they find the neighbors' pool or tap, and keep it filled: they need it most on hot days. A little salt or "
+     "chlorine scent often draws them."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
@@ -1195,10 +1288,11 @@ def hen_answer(words: str) -> Optional[str]:
 
 
 def bee_answer(words: str) -> Optional[str]:
-    """Pure logic. Keeping bees as his words ask (`BEES_HOW` first, preventing swarms among them, then `BEES`), or
-    None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in `say`."""
+    """Pure logic. Keeping bees as his words ask (`BEES_TWO` and `BEES_HOW` first, swarm signs and preventing swarms
+    among them, then `BEES`), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
+    `say`."""
     said = str(words or "")
-    first = next((answer for pattern, answer in BEES_HOW if re.search(pattern, said, re.I)), None)
+    first = next((answer for pattern, answer in BEES_TWO + BEES_HOW if re.search(pattern, said, re.I)), None)
     if first:
         return first
     if re.search(r"\bswarm\w*\b", said, re.I):

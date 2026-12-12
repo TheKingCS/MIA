@@ -4700,6 +4700,28 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # bees and honey, two (a bee sweep three, 2026-12-12: 19 of 40 went to the model); core/animal_facts decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can) (?:i|we|you) (?:tell|know) (?:if|when) (?:the |my )?(?:honey|frames?) (?:is|are) capped"
+        r"|what(?:'s| is) (?:the )?(?:moisture|water) content (?:of|in) honey|how much (?:moisture|water) (?:is|should be) in honey"
+        r"|how (?:do|can|should) (?:i|we|you) (?:bottle|jar) (?:my |the |our )?honey"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:creamed|whipped|spun) honey"
+        r"|how (?:do|can|should) (?:i|we|you) (?:inspect|check) (?:a |my |the |our )?(?:bee ?)?hives?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:use|light) (?:a |my |the )?smoker(?: for (?:the )?bees)?"
+        r"|what(?:'s| is| does) (?:a )?laying worker(?: mean)?"
+        r"|how (?:do|can) (?:i|we|you) tell if (?:my |the )?(?:bees|hive) (?:is|are) (?:getting ready|about|going|preparing) to swarm"
+        r"|how (?:do|can|should) (?:i|we|you) do (?:an? )?(?:alcohol wash|sugar roll|mite (?:wash|count))(?: for (?:varroa )?mites)?"
+        r"|how (?:do|can|should) (?:i|we|you) treat (?:for )?(?:varroa|mites) with oxalic(?: acid)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:keep|get rid of) wax moths?(?: out)?"
+        r"|what(?:'s| is) fondant(?: for bees)?"
+        r"|how many (?:honey )?supers (?:do|should) (?:i|we) (?:need|have|use)"
+        r"|what(?:'s| is) a queen excluder"
+        r"|why (?:are|is) (?:my |the )?bees? robbing|how (?:do|can) (?:i|we|you) stop (?:bees )?robbing"
+        r"|what (?:do|should) (?:i|we|you) do (?:if|when) (?:i|you) (?:get|got) stung(?: by (?:a )?bees?)?"
+        r"|how (?:do|can|should) (?:i|we|you) combine (?:two )?(?:hives|colonies)"
+        r"|where (?:should|do|can) (?:i|we) (?:put|place) (?:a |my |the )?(?:bee ?hives?|hives?|bees)"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:a )?(?:bee waterer|water source for (?:my |the )?bees)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # soap, candles, salves and the home apothecary (a home-making sweep, 2026-12-12: 27 of 40 went to the model);
     # core/craft_rules decides
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

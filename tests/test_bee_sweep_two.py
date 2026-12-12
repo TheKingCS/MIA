@@ -32,7 +32,7 @@ ROUTED = {
     "what is an alcohol wash?": "A mite count",
     "when do I treat for mites?": "When to treat",
     "what is oxalic acid treatment?": "Oxalic acid kills",
-    "how do I feed bees in winter?": "Feeding bees sugar",
+    "how do I feed bees in winter?": "Syrup is for spring",  # winter is fondant, not syrup (a bee sweep three, 2026-12-12)
     "what sugar ratio for bee syrup?": "Feeding bees sugar",
     "how much honey do bees need for winter?": "Getting bees ready",
     "why are my bees dying?": "Why a hive",
