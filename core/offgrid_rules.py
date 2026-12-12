@@ -3,7 +3,9 @@ core.offgrid_rules
 ====================
 
 Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the
-model). `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
+model). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae,
+linking, winter), cisterns (building, chlorinating), gravity's pressure, a Berkey-style filter,
+SODIS, testing, TDS, iron, hard water, sulfur, a UV system, dew and boiled pond water. `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said
 where they matter): a composting toilet and humanure, greywater, rainwater for drinking, a wood stove's reach and its
 clearances and installing one, lithium against lead-acid batteries, panels in series or parallel, net metering,
 heating and keeping food cold without the grid, the cords a winter takes, water made safe by sunlight, an
@@ -43,6 +45,95 @@ from core.logger import get_logger
 log = get_logger(__name__)
 
 # (what his words ask, the answer), checked in order; each needs its subject
+# Water to catch, store, move and clean, checked after `POWER` (a water sweep, 2026-12-12: 19 of 40 went to the model,
+# and "how do I install a UV water filter?" got the homemade sand filter).
+WATER = (
+    (r"\b(?:set\w* up|install\w*|put\w* in|start)\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\bset ?up\b",
+     "Setting up a rain barrel: a food-grade barrel (55 gallons is common) with a screened lid, set level on blocks or "
+     "a stand 1 to 2 ft high (for pressure, and room for a watering can) under a downspout. Cut the downspout to feed "
+     "the lid's screen, or fit a diverter. A spigot near the bottom, an overflow near the top piped away from the "
+     "house's foundation. A full barrel weighs about 450 lb: a solid base."),
+    (r"\bfirst[- ]flush\b",
+     "A first-flush diverter sends the first dirty runoff from the roof (bird droppings, dust, pollen) away before "
+     "water reaches the tank: a vertical pipe off the downspout that fills first, with a ball that floats up to seal it, "
+     "then the clean water passes on. About 1 to 2 gallons per 100 square feet of roof. Empty it after each rain."),
+    (r"\balgae\b[^?]*\b(?:rain ?barrel|barrel|cistern|tank)s?\b|\b(?:rain ?barrel|cistern|tank)s?\b[^?]*\balgae\b",
+     "Keeping algae out of a rain barrel: block the light: an opaque, dark barrel (or paint or wrap a clear one), a "
+     "tight lid, and shade. Clean it yearly. For garden water algae does no harm; for drinking water, light-proof "
+     "tanks matter, and treat it anyway."),
+    (r"\b(?:connect|link|join|daisy[- ]chain)\w*\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\b(?:connect|link|together)\w*\b",
+     "Connecting rain barrels: set them level at the same height and join them near the bottom with a short hose or "
+     "pipe and bulkhead fittings, so they fill and drain together; or link the overflow of the first to the top of the "
+     "next, so they fill in turn. The last one's overflow goes away from the house."),
+    (r"\bwinteri[sz]\w*\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\b(?:winter|freez\w*)\b",
+     "Winterizing a rain barrel: before hard freezes, drain it, leave the spigot open, disconnect it from the "
+     "downspout (reattach the downspout extension), and turn it upside down or store it inside. Ice cracks barrels "
+     "and spigots."),
+    (r"\b(?:build|make)\w*\b[^?]*\bcisterns?\b",
+     "Building a cistern: a food-grade poly tank is simplest (above or below ground, rated for burial if buried); "
+     "or a ferrocement or concrete tank. A level, compacted base (a full 1,500 gallon tank weighs over 12,000 lb), a "
+     "first-flush diverter and screen on the inlet, a light-proof tight lid, a vent and overflow screened against "
+     "insects, an outlet a few inches off the floor, and a drain. Never climb into one without someone outside: "
+     "confined spaces can kill."),
+    (r"\bchlorinat\w*\b[^?]*\b(?:cistern|tank)\b|\b(?:cistern|tank)\b[^?]*\bchlorin\w*\b",
+     "Chlorinating a cistern: plain unscented household bleach, about 1/4 cup of 6% bleach per 100 gallons for "
+     "routine treatment (about 0.5 to 1 ppm free chlorine after 30 minutes, checked with pool strips); more (up to 1 "
+     "cup per 100 gallons) to disinfect after cleaning, then let it sit and flush. Mix it in, wait 30 minutes before "
+     "drinking."),
+    (r"\bgravity[- ]?(?:fed|feed)\b|\bgravity\b[^?]*\b(?:water system|pressure)\b|\bpressure\b[^?]*\bgravity\b",
+     "A gravity-fed water system: a tank higher than where the water is used. Every 2.31 ft of height gives 1 psi, so "
+     "a tank 23 ft above the tap gives about 10 psi; a house wants 40 to 60 psi (about 90 to 140 ft of head), so most "
+     "gravity systems feed garden lines, stock troughs or a low-pressure cabin, or a booster pump makes up the rest. "
+     "Larger pipes lose less to friction."),
+    (r"\bhow high\b[^?]*\b(?:water )?tank\b|\btank\b[^?]*\bhow high\b",
+     "How high a water tank needs to be: 2.31 ft of height for every psi you want at the tap. A garden hose and drip "
+     "irrigation work at about 10 to 20 psi (23 to 46 ft up); a shower or house about 40 psi (about 92 ft). A tank on a "
+     "10 ft stand gives only about 4 psi: enough for drip, not a sprinkler."),
+    (r"\bberkey\b|\bgravity (?:water )?filter\b|\bceramic (?:water )?filter\b",
+     "A Berkey-style gravity filter: two food-grade buckets stacked, the top one with ceramic or carbon filter elements "
+     "fitted through holes in its floor and into the bottom one, which has a spigot. Water poured in the top drips "
+     "through. Use certified filter elements (NSF/ANSI 53 or 401); a homemade carbon layer isn't enough for viruses. "
+     "Disinfect too if the source is risky."),
+    (r"\bsodis\b|\bsolar (?:water )?disinfection\b",
+     "SODIS (solar water disinfection): fill clear plastic PET bottles (2 litres or smaller) with clear water, lay them "
+     "on a reflective surface in full sun for 6 hours (2 days if it's cloudy). The sun's UV and heat kill most "
+     "germs. It doesn't work on cloudy water (filter it first) or remove chemicals. A WHO-recognised method."),
+    (r"\btest\w*\b[^?]*\b(?:my |the |well |drinking )?water\b",
+     "Testing your water: once a year for a private well, for coliform bacteria and nitrates at least, and when it "
+     "changes taste, color or smell, after flooding, or a new baby is coming. Your county health department or a "
+     "state-certified lab gives sterile bottles; add arsenic, lead, iron, hardness, pH and others by what's common "
+     "near you. Home strips are only a first look."),
+    (r"\btds\b",
+     "TDS (total dissolved solids) is the minerals and salts in water, in ppm: under 300 is excellent, 300 to 500 is "
+     "fine (the US guideline is under 500), over 1,000 tastes salty. A TDS meter says how much, not what: a lab test "
+     "says whether any of it is harmful."),
+    (r"\biron\b[^?]*\bwater\b|\bwater\b[^?]*\biron\b|\borange stains?\b",
+     "Iron in well water (orange stains, metallic taste): test how much first. Under about 3 ppm, a water softener can "
+     "take it; more needs an iron filter (an air-injection or manganese greensand filter), or a chlorine feed and "
+     "filter for iron bacteria (slimy, reddish). Shock the well if iron bacteria are in it."),
+    (r"\bhard water\b|\bwater softener\b|\bsoft(?:en)?\w*\b[^?]*\bwater\b",
+     "Hard water (calcium and magnesium: scale on fixtures, spots, soap that won't lather): a salt-based ion-exchange "
+     "softener is the usual fix, sized by your hardness (grains per gallon) and household use, with a bypass for "
+     "outdoor and drinking taps if you like. Vinegar dissolves scale on fixtures."),
+    (r"\bsulfur\b|\brotten egg\w*\b",
+     "A rotten egg (sulfur) smell in water is hydrogen sulfide. Only on hot water: the water heater's anode rod "
+     "(replace it with an aluminum-zinc one, and flush the tank). On cold water too: shock-chlorinate the well (it's "
+     "often sulfur bacteria); if it comes back, an aeration system or an oxidizing filter. Test for coliform too."),
+    (r"\b(?:install|put in|set up)\w*\b[^?]*\buv\b|\buv\b[^?]*\b(?:filter|light|lamp|system|steril\w*)\b",
+     "A UV water system: it kills bacteria, viruses and protozoa but only in clear water, so a 5 micron sediment "
+     "filter goes before it (and a softener or iron filter if you need them). Install it on the main line after the "
+     "pressure tank and filters, before any branch, with a bypass, sized for your flow in gallons a minute. Shock the "
+     "plumbing after installing. Replace the lamp yearly and clean the quartz sleeve; a power alarm tells you it's off."),
+    (r"\bcollect\w*\b[^?]*\bdew\b|\bdew\b[^?]*\b(?:collect|drink|water)\b",
+     "Collecting dew: at dawn, wipe it off grass and leaves with a clean cloth (tie cloths round your ankles and walk "
+     "through tall grass) and wring it into a container. A tarp or a car's surface also collects some. Avoid "
+     "poisonous plants and sprayed fields; boil or treat it if you can. It's slow: a cupful takes a while."),
+    (r"\b(?:drink|use)\b[^?]*\bpond water\b|\bpond water\b[^?]*\b(?:drink|boil\w*|safe)\b",
+     "Pond water, boiled: boiling kills germs (a rolling boil for 1 minute, 3 above 6,500 ft), so in an emergency, "
+     "yes. Let it settle and filter it through cloth first. Boiling doesn't remove chemicals (farm runoff, fuel) or "
+     "blue-green algae toxins: skip water that's green-scummed, smells of fuel, or is below a field or road."),
+)
+
 RULES = (
     (r"\b(?:composting toilets?|compost toilets?|bucket toilets?|sawdust toilets?)\b",
      "A composting toilet: waste goes into a bucket or chamber and is covered each time with a carbon material "
@@ -896,14 +987,15 @@ def _inverter_bank(said: str) -> Optional[str]:
 
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
-    his words ask one, else solar, batteries and generators (`POWER`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
+    his words ask one, else solar, batteries and generators (`POWER`), else water caught, stored, moved and
+    cleaned (`WATER`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
         return sums
-    for pattern, answer in POWER:  # solar, batteries and generators first (an off-grid power sweep two, 2026-12-11)
+    for pattern, answer in POWER + WATER:  # solar, batteries and generators first (an off-grid power sweep two, 2026-12-11), then water (a water sweep, 2026-12-12)
         if re.search(pattern, said, re.I):
             return answer
     for pattern, answer in WINTER:  # winter's own first (a winter sweep two, 2026-12-11)

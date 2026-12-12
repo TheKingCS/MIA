@@ -48,7 +48,8 @@ FILTER = re.compile(r"\b(?:(?:sand|gravel|charcoal|biosand|bio-sand|gravity|barr
 MAKING = re.compile(r"\b(?:build|building|make|making|rig|use|using|could|can (?:i|we)|how (?:do|would|should) "
                     r"(?:i|we)|out of|from)\b", re.I)
 NOT_THESE = re.compile(r"\b(?:replace|change|changing|cartridge|brita|berkey|whole[- ]house|fridge|refrigerator|"
-                       r"buy|cost|price|reminder|remind)\b", re.I)
+                       r"buy|cost|price|reminder|remind|uv|ultraviolet|reverse osmosis|ro|softener|iron|sediment)\b",
+                       re.I)  # a bought UV, RO, softener or iron filter is core/offgrid_rules' (a water sweep, 2026-12-12)
 
 STOPS = (
     "A sand filter clears water and takes out much of what makes people sick, but never all of it: boil what it "

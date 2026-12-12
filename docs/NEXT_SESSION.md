@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Water sweep two (2026-12-12):** 19 of 40 rain barrel, cistern, gravity, filter and water quality questions went
+  to the model, and "how do I install a UV water filter?" got the homemade sand filter; now answered in
+  code, the new ones by core/offgrid_rules.py's `WATER` (after `POWER`) through one `offgrid_rule` route, and
+  core/water_filter's `NOT_THESE` stands aside for UV, RO, softener, iron and sediment filters. Rainwater for the
+  garden stays the model's (the 2026-12-02 review), so 39 of 40 are code. Test:
+  tests/test_water_sweep_two.py.
 - **Rabbit sweep (2026-12-12):** 19 of 40 rabbit questions went to the model, and "why did my doe eat her babies?"
   got a goat's pregnancy; now all 40 are answered in code, the new ones by core/animal_facts.py's `RABBITS` (after
   `FOWL`) through one `animal_facts` route; the older doe-and-kits row in `STOCK` now takes "doe" as well as

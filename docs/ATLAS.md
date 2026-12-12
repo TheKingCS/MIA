@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2476 files, 509,403 lines; 2476 files describe themselves; 26,244 of 26,390 classes and functions are documented.
+2477 files, 509,572 lines; 2477 files describe themselves; 26,247 of 26,393 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,278 lines; 12,576 of 12,654 classes and functions documented
+908 files, 282,386 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -534,7 +534,7 @@
 - `core/ocr.py`: Reading text out of photos and scanned pages (2026-09-28), so a phone photo of a paper receipt or a scanned manual/textbook works in the document inbox (core/inbox_manager.py) and the textbook tutor (core/textbook_manager.py).
 - `core/offgrid_cost.py`: "What would it cost to go fully off grid?" added up in code (a sweep, 2026-12-01: it went to the model, which can only guess). Each part is one MIA already works out, priced at typical late-2026 figures and said as typical:
 - `core/offgrid_path.py`: Off-grid water and power, a learning program on core/paths.py's method (docs/future/FULL_VISION_ROADMAP.md, the self-reliance layer's "water and power's own course"; Zac's goal, 2026-12-01: "self sufficiency and off grid living"). Four stages: know what you use, catch and store water, make and store
-- `core/offgrid_rules.py`: Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the model). `offgrid_rule` answers by what his words ask (`RULES`, each needing its subject, safety and local rules said where they matter): a composting toilet and humanure, greywater, rainwa
+- `core/offgrid_rules.py`: Living off grid, the systems and their rules of thumb, in code (an off-grid sweep, 2026-12-02: each went to the model). A water sweep two (2026-12-12) added `WATER`, after `POWER`: rain barrels (set-up, first flush, algae, linking, winter), cisterns (building, chlorinating), gravity's pressure, a Be
 - `core/offgrid_runway.py`: "How long can I go off grid?" (a whole-turn sweep, 2026-12-04: it went to the model): how many days his own stores carry him with no grid and no deliveries, each from what he has logged, and which runs out first. Facts in code; the model only phrases them, and nothing is guessed: a part with nothing
 - `core/offline_library.py`: Her offline library, chosen and fetched (Zac, 2026-11-22: "add as many offline resources as you think would help her to be the most useful offline assistant for all the use cases we have talked about"). The packs are Kiwix ZIM files, read by core/reference_library_manager.py; this module says which 
 - `core/offline_maps.py`: Vector offline maps (build plan step 14; Zac's OK for the outside code, 2026-11-06): an area of OpenStreetMap cut from the Protomaps daily world build into one small file (PMTiles), kept on this PC in `data/maps/`, and drawn by MapLibre on the web's Maps page (`web/vendor/`). Unlike the topo tiles (
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1149 files, 141,638 lines; 11,228 of 11,296 classes and functions documented
+1150 files, 141,699 lines; 11,231 of 11,299 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2273,6 +2273,7 @@
 - `tests/test_water_filter.py`: A gravity sand filter from a drum or a bucket (core/water_filter.py, DEC-0310 S5): its flow worked out in code at a slow sand filter's proper rate; the safety stops said first and always (boil or bleach what it gives; never water with fuel or chemicals; a food-grade container); a bucket's shallow sa
 - `tests/test_water_on_hand.py`: "How many days of water do I have?" is answered both ways it can mean (core/assistant_turn._water_on_hand_reply; live check, 2026-11-25: three tools matched and the model asked for the catchment roof): the pantry's drinking water against his target (core/preparedness.water_lines, the same words "how
 - `tests/test_water_sweep.py`: A sweep of everyday water questions (2026-12-10): rain barrels, tanks, the first flush, bleach for a tank, creek water and shock-chlorinating a well had gone to the model. Each now reaches her own code (core/offgrid_rules.py's rules and roof sums, the bleach tool, the salvaged-parts catalogue), and 
+- `tests/test_water_sweep_two.py`: A water sweep two (2026-12-12): forty rain barrel, cistern, gravity, filter and water quality questions through whole turns; nineteen had gone to the model, and "how do I install a UV water filter?" got the homemade sand filter.
 - `tests/test_watering.py`: "Should I water the garden today?" (core/weather_watch.watering): rain now or likely tomorrow says hold off, a hot dry day says water deeply in the morning, the crops in the ground named, every answer ending with the soil check, no forecast still giving the soil check; tomorrow's words read when the
 - `tests/test_waypoint_actions.py`: Waypoints from the web (core/waypoint_actions.py): added from a tap on the map, taken out from Navigation.
 - `tests/test_waypoint_manager.py`: Unit tests for core.waypoint_manager. haversine_distance_km() initial_bearing_degrees() are checked against real, well-known distances/bearings (New York <-> Los Angeles, London <-> Paris) rather than only synthetic values, so a sign error or unit mistake can't accidentally cancel out and still pass

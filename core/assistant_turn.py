@@ -4700,6 +4700,21 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # water caught, stored, moved and cleaned (a water sweep, 2026-12-12: 19 of 40 went to the model, and a UV filter
+    # got the homemade sand filter); core/offgrid_rules decides (`WATER`)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:set up|install|put in) (?:a )?rain ?barrels?|what(?:'s| is) (?:a )?first[- ]flush(?: diverter)?"
+        r"|how (?:do|can|should) (?:i|we|you) keep (?:mosquitoes|algae) out of (?:a |my |the )?(?:rain ?barrels?|cisterns?|water tanks?)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:connect|link|join) rain ?barrels(?: together)?"
+        r"|how (?:do|can|should) (?:i|we|you) winteri[sz]e (?:a |my |the )?rain ?barrels?|how (?:do|can|should) (?:i|we|you) (?:build|make) (?:a )?cistern|how (?:do|can|should) (?:i|we|you) chlorinate (?:a |my |the )?(?:cistern|water tank)"
+        r"|what(?:'s| is) (?:a )?gravity[- ]?fed water system|how much pressure does gravity (?:give|make)"
+        r"|how high does (?:a |my |the )?water tank need to be|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?berkey(?: style| type)? filter"
+        r"|what(?:'s| is) sodis|how (?:do|can|should) (?:i|we|you) test (?:my |the )?(?:well )?water|what(?:'s| is) (?:a )?good tds(?: level)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:remove|get rid of|get) iron (?:out of|from) (?:my )?(?:well )?water|how (?:do|can|should) (?:i|we|you) (?:fix|treat|soften) hard water"
+        r"|how (?:do|can|should) (?:i|we|you) (?:remove|get rid of|fix) (?:the )?(?:sulfur|rotten egg) smell (?:from|in) (?:my )?water"
+        r"|how (?:do|can|should) (?:i|we|you) (?:install|put in|set up) (?:a )?uv (?:water )?(?:filter|system|light|steri\w*)"
+        r"|how (?:do|can|should) (?:i|we|you) collect dew|can (?:i|we|you) drink pond water if (?:i|we|you) boil it"
+        r")\s*[?.!]*\s*$", re.I), True),
     # rabbits (a rabbit sweep, 2026-12-12: 19 of 40 went to the model, and a doe eating her babies got a goat's
     # pregnancy); core/animal_facts decides (`RABBITS`, then its older rabbit rows in `STOCK`)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
