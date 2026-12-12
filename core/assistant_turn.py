@@ -4185,6 +4185,20 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # welding (a welding sweep, 2026-12-12: 26 of 40 went to the model, and what to wear welding got the closet);
+    # core/craft_rules.WELDING decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"what welder should (?:i|we) (?:buy|get)(?: as a beginner)?|what(?:'s| is) stick welding good for|can (?:i|we) weld without (?:a )?(?:shielding )?gas"
+                              r"|what wire speed and voltage should (?:i|we) use|how (?:do|can|should) (?:i|we) strike an arc with a stick welder"
+                              r"|why are my welds porous|why is my weld spattering(?: so much)?|why won'?t my weld penetrate"
+                              r"|how (?:do|can|should) (?:i|we) weld (?:thick steel|a vertical joint|vertical|overhead|on a generator|a trailer hitch)"
+                              r"|can (?:i|we) weld (?:aluminum|stainless steel|stainless)(?: with a mig welder)?|what welding helmet should (?:i|we) (?:buy|get)"
+                              r"|what shade should my welding lens be|what should (?:i|we) wear (?:when|for|while) welding|(?:is|are) welding fumes dangerous"
+                              r"|how (?:do|can|should) (?:i|we) avoid arc eye|what(?:'s| is) the duty cycle(?: on a welder)?|can (?:i|we) run a welder on a 1[12][05] ?(?:volt|v) outlet"
+                              r"|how (?:do|can|should) (?:i|we) keep metal from warping (?:when|while) welding|how (?:do|can|should) (?:i|we) grind a weld flush"
+                              r"|how (?:do|can|should) (?:i|we) practi[cs]e welding|how (?:do|can|should) (?:i|we) (?:build|make) a welding table"
+                              r"|how (?:do|can|should) (?:i|we) cut metal with an oxy[- ]?acetylene torch"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # epoxy and resin (an epoxy sweep, 2026-12-12: 37 of 40 went to the model, and two got wrong answers in code);
     # core/craft_rules.EPOXY decides
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

@@ -2,8 +2,9 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). An epoxy sweep
-(2026-12-12) put `EPOXY` first of all (river tables, molds, pours, curing, finishing and safety); a 3D printing sweep
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A welding sweep
+(2026-12-12) put `WELDING` first of all (machines, settings, faults, positions, metals, gear, fumes and safety), then
+an epoxy sweep's `EPOXY` (river tables, molds, pours, curing, finishing and safety); a 3D printing sweep
 put `PRINTING` next: bed leveling (auto-calibrating printers do it themselves), the first
 layer, z offset, stringing, warping, PLA's temperature, PLA and PETG, strength, drying and storing filament, infill,
 walls, layer height, supports, brims and rafts, layer shifts, under-extrusion, clogs and nozzles, e-steps,
@@ -124,6 +125,140 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+def _beginner_welder(context) -> str:
+    """A first welder's advice, with prices in his currency."""
+    from core.region import money
+
+    return ("A first welder: a small inverter MIG that also runs flux-core wire, about 140 amps on a 120 V outlet (or a "
+            "dual 120/240 V one to grow into), is the easiest to learn: it welds sheet metal to about 1/4 in steel. Often "
+            f"{money(200, ',.0f')} to {money(600, ',.0f')}. A stick welder is cheaper and better outdoors on dirty farm "
+            "steel; TIG is for later. Add an auto-darkening helmet, leather gloves, a grinder and clamps.")
+
+
+# Welding (a welding sweep, 2026-12-12: 26 of 40 went to the model, and what to wear welding got the closet), checked
+# first: a first welder (`_beginner_welder`), stick, welding without gas, settings, striking an arc, porosity,
+# spatter, penetration, thick steel, vertical and overhead, aluminum and stainless, helmets and shades, what to wear,
+# fumes, arc eye, duty cycle, a 120 V outlet, a generator, warping, grinding a weld, practice, a trailer hitch, a
+# welding table, and cutting with a torch. MIG and TIG, flux core, rods, holes, thin sheet and cast iron stay the
+# older answers'.
+WELDING = (
+    (r"\b(?:what|which)\b[^?]*\bwelder\b[^?]*\b(?:buy|get|beginner|start)\w*\b",
+     _beginner_welder),
+    (r"\bstick weld\w*\b[^?]*\bgood for\b|\bwhat\b[^?]*\bstick weld\w* for\b",
+     "Stick welding is good for outdoor work (wind doesn't blow its shielding away), dirty, rusty or painted farm "
+     "steel, thick steel, and repairs far from power with an engine-drive welder. The machine is cheap and simple. It's "
+     "poor on thin sheet metal, leaves slag to chip off each pass, and takes practice to strike and hold the arc."),
+    (r"\bweld\w*\b[^?]*\bwithout (?:a )?(?:gas|shielding gas|bottle)\b",
+     "Welding without gas: flux-core wire in a MIG welder (switch the polarity to DCEN, electrode negative, as the "
+     "door chart says) or a stick welder. Both make their own shielding from flux, so they work outdoors in a breeze, "
+     "with slag to chip and more spatter than gas MIG."),
+    (r"\bwire speed\b|\bweld\w*\b[^?]*\bvoltage\b[^?]*\b(?:use|set)\b|\bvoltage\b[^?]*\bweld\w*\b",
+     "MIG wire speed and voltage: start from the chart inside the welder's door for your metal's thickness and wire "
+     "size. Voltage sets how hot and wide the bead is; wire speed sets the amps. Tune by sound: a steady sizzle like "
+     "bacon frying is right; popping and spatter means too much wire for the voltage, a hiss and long arc means too "
+     "little. Rule of thumb: about 1 amp for each thousandth of an inch of steel."),
+    (r"\bstrike\b[^?]*\barc\b|\barc\b[^?]*\bstrike\b",
+     "Striking a stick arc: helmet down, then scratch the rod's tip across the metal like striking a match (or tap "
+     "it), lift it to an arc gap about the rod's thickness, and move along at a slight drag angle. If it sticks, twist "
+     "it free; don't pull straight off. Amps: roughly the rod's diameter in thousandths (1/8 in rod, 90 to 130 A)."),
+    (r"\bweld\w*\b[^?]*\bporo(?:us|sity)\b|\bporo(?:us|sity)\b[^?]*\bweld\w*\b",
+     "Porous welds (gas trapped as it froze): with MIG, shielding gas off, empty or too low (about 20 to 30 cubic feet "
+     "an hour), a breeze or fan blowing it away, or the nozzle full of spatter; with any process, dirty, rusty, oily, "
+     "painted or galvanized metal, or damp rods (store 7018 dry). Clean to bright metal and grind the porous bead out "
+     "before welding over it."),
+    (r"\bweld\w*\b[^?]*\bspatter\w*\b|\bspatter\w*\b[^?]*\bweld\w*\b",
+     "Too much weld spatter: wire speed too high for the voltage, the gun held too far off (keep stick-out about 3/8 "
+     "in), wrong polarity (gas MIG is DCEP, electrode positive; flux-core usually DCEN), dirty metal, or a long arc on "
+     "stick. Flux-core always spatters more than gas MIG. Anti-spatter spray keeps it off the nozzle and the work."),
+    (r"\bweld\w*\b[^?]*\bpenetrat\w*\b|\bpenetrat\w*\b[^?]*\bweld\w*\b",
+     "A weld that won't penetrate (sits on top, cold lap): more heat (voltage and wire speed, or amps on stick), slower "
+     "travel, the arc on the leading edge of the puddle, not riding on it, clean metal, and the right polarity. Bevel "
+     "thick edges and leave a gap; a 120 V welder only penetrates so much (about 1/4 in steel with passes)."),
+    (r"\bweld\w*\b[^?]*\bthick\b",
+     "Welding thick steel: bevel the edges (about 30 degrees each, a V), leave a small gap at the root, and weld it in "
+     "several passes: root, fill, cap, cleaning between them. Enough machine: a 120 V welder tops out near 1/4 in; "
+     "thicker wants 240 V or stick. Preheat steel over about 1/2 in thick or high carbon steel, then let it cool slowly."),
+    (r"\bweld\w*\b[^?]*\bvertical\w*\b|\bvertical\w*\b[^?]*\bweld\w*\b",
+     "Welding a vertical joint: thicker steel goes uphill (bottom to top), heat turned down about 10 to 15%, with a "
+     "small side-to-side weave or a triangle, pausing at the edges so the puddle builds a shelf. Thin sheet goes "
+     "downhill, fast. 6011 and 7018 rods both work vertical. Practice on scrap first."),
+    (r"\bweld\w*\b[^?]*\boverhead\b|\boverhead\b[^?]*\bweld\w*\b",
+     "Welding overhead: turn the heat down a little, run short, small beads (a big puddle drips), keep a tight arc, and "
+     "stand to the side, never under the joint. Full gear: leather jacket buttoned up, a leather cap under the "
+     "helmet, gloves over the sleeves, nothing synthetic: falling sparks and slag burn."),
+    (r"\bweld\w*\b[^?]*\balumin(?:um|ium)\b|\balumin(?:um|ium)\b[^?]*\bweld\w*\b",
+     "Welding aluminum with MIG: yes, with 100% argon gas, aluminum wire (4043 or 5356), and a spool gun (or a "
+     "Teflon liner and U-groove rolls, a short cable), pushing the gun. Clean with a stainless brush used only for "
+     "aluminum, run hot and fast. Flux-core can't weld aluminum. TIG is better for thin aluminum."),
+    (r"\bweld\w*\b[^?]*\bstainless\b|\bstainless\b[^?]*\bweld\w*\b",
+     "Welding stainless steel: TIG is best; MIG works with stainless wire (308) and a tri-mix or argon-CO2 gas made for "
+     "stainless; stick with 308 rods, or 309 to join stainless to mild steel. Clean with a stainless-only brush, keep "
+     "heat low (it warps and discolors). The fumes have hexavalent chromium: ventilate well and wear a respirator."),
+    (r"\bweld\w*\b[^?]*\bhelmet\b|\bhelmet\b[^?]*\bweld\w*\b",
+     "A welding helmet: an auto-darkening one with variable shade 9 to 13, at least 2 (better 4) sensors, a quick "
+     "switching speed, rated ANSI Z87.1, battery or solar with a replaceable battery, and a lens big enough to see "
+     "through. Wear safety glasses under it for grinding. A cheap fixed shade 10 lens also works."),
+    (r"\bshade\b[^?]*\b(?:weld\w*|lens)\b|\b(?:weld\w*|lens)\b[^?]*\bshade\b",
+     "Welding lens shade: stick and MIG about 10 to 13 (higher with more amps), TIG about 8 to 13, torch cutting and "
+     "brazing 3 to 6 (never an arc with those). Start darker than you think and go lighter only until you can see the "
+     "puddle clearly."),
+    (r"\bwear\w*\b[^?]*\bweld\w*\b|\bweld\w*\b[^?]*\b(?:wear|clothes|clothing)\b",
+     "What to wear welding: flame-resistant cotton or wool or a leather jacket, long sleeves buttoned at the cuffs and "
+     "collar, jeans without cuffs (they catch sparks), leather boots, leather gauntlet gloves, a cap, safety glasses "
+     "under the helmet, and earplugs (sparks go in ears). Never synthetics like polyester or fleece: they melt into "
+     "skin. Keep a fire extinguisher by you."),
+    (r"\bweld\w*\b[^?]*\bfumes?\b|\bfumes?\b[^?]*\bweld\w*\b",
+     "Welding fumes are harmful: metal oxides that can cause lung damage, manganese that harms nerves, hexavalent "
+     "chromium from stainless (a cancer risk), and zinc from galvanized steel (metal fume fever: flu-like, the night "
+     "after). Weld with air moving the plume away from you, keep your head out of the smoke, and indoors wear a "
+     "respirator with P100 filters. Never weld near brake cleaner or other chlorinated solvents: the arc turns them into "
+     "a poison gas."),
+    (r"\barc eye\b|\bwelder'?s flash\b|\bflash burn\b",
+     "Avoiding arc eye (a sunburn of the eye from the arc's light): helmet down before every strike, safety glasses "
+     "under it, welding screens or curtains for anyone nearby, and skin covered (the arc burns skin too). It shows up "
+     "hours later as gritty, burning, watering eyes; don't rub them; cool compresses and dark rest. Bad pain or a "
+     "change in sight means see a doctor."),
+    (r"\bduty cycle\b",
+     "A welder's duty cycle: the percent of a 10-minute stretch it can weld at a given amps before it must cool. 20% at "
+     "90 A means 2 minutes welding, 8 minutes resting; at lower amps it runs longer. Past it, the thermal cutout trips "
+     "and the welder stops till it cools. Check it in the manual, not just the box's top number."),
+    (r"\bweld\w*\b[^?]*\b(?:120|110|115)[- ]?(?:v|volt)\w*\b|\b(?:120|110|115)[- ]?(?:v|volt)\w*\b[^?]*\bweld\w*\b",
+     "A welder on a 120 V outlet: small MIG, flux-core and stick welders run on a 20-amp household circuit with nothing "
+     "else on it. If you need an extension cord, keep it short and heavy (12 gauge or thicker); a thin, long one "
+     "starves the welder and gets hot. They weld sheet metal to about 1/4 in steel; thicker wants 240 V."),
+    (r"\bweld\w*\b[^?]*\bgenerator\b|\bgenerator\b[^?]*\bweld\w*\b",
+     "Welding on a generator: the generator's running watts (not its peak) must cover the welder's input (often 4,000 "
+     "to 7,000 watts for a 240 V MIG or stick at full power; less for 120 V). Inverter welders want clean power: "
+     "many need an inverter generator or say in the manual which ones work. Run the generator outside, never in a shop "
+     "or garage (carbon monoxide). An engine-drive welder does both jobs."),
+    (r"\bwarp\w*\b[^?]*\bweld\w*\b|\bweld\w*\b[^?]*\bwarp\w*\b",
+     "Keeping metal from warping while welding: clamp it down, tack it at both ends and the middle first, weld in short "
+     "stitches spread out (skip welding) rather than one long bead, alternate sides of a joint, use no more heat than "
+     "you need, and let it cool between passes. Pre-set a joint slightly the opposite way so it pulls straight."),
+    (r"\bgrind\w*\b[^?]*\bweld\w*\b|\bweld\w*\b[^?]*\bgrind\w*\b",
+     "Grinding a weld flush: a flap disc (40 to 60 grit, then 80 to 120) on an angle grinder, held at a shallow angle "
+     "and moving so it doesn't gouge or heat the steel blue; thin sheet needs light passes. Face shield over safety "
+     "glasses, gloves, the guard on, and sparks pointed away from anything that burns."),
+    (r"\bpractice\w*\b[^?]*\bweld\w*\b|\bweld\w*\b[^?]*\bpractice\w*\b|\blearn\w*\b[^?]*\bto weld\b",
+     "Practicing welding: scrap 3/16 to 1/4 in steel plate, cleaned to bright metal. Run straight beads flat till they "
+     "come out even, then T-joints, lap joints, butt joints, then vertical and overhead. Watch the puddle, not the arc. "
+     "Cut a practice weld in half or bend it in a vise to see if it fused. A community college class speeds it up a lot."),
+    (r"\bweld\w*\b[^?]*\b(?:trailer hitch|hitch)\b|\bhitch\b[^?]*\bweld\w*\b",
+     "Welding a trailer hitch: a hitch holds a trailer on the road, so if it fails people can die. If you're still "
+     "learning, use a bolt-on hitch made for the vehicle, or have a certified welder do it. Many vehicle frames must not "
+     "be welded at all (heat-treated steel): follow the hitch maker's instructions. A welded hitch needs full "
+     "penetration on clean steel, a machine with enough power, and an inspection before it pulls anything."),
+    (r"\bwelding table\b|\btable\b[^?]*\bto weld on\b",
+     "A welding table: a steel top (3/16 to 1/2 in plate, thicker stays flat), legs of 2 in square tube about 34 to 36 "
+     "in tall, a lower shelf, and casters if it moves. Tack it up on a flat floor, check it square, weld it in stitches "
+     "to keep it flat. Clamp your ground to the top. Never a wood top: it burns."),
+    (r"\b(?:oxy[- ]?acetylene|cutting torch|torch)\b[^?]*\bcut\w*\b|\bcut\w*\b[^?]*\b(?:oxy[- ]?acetylene|cutting torch)\b",
+     "Cutting with an oxy-acetylene torch: cylinders chained upright, flashback arrestors on both hoses, acetylene "
+     "never above 15 psi, its valve opened no more than a turn and a half. Light the acetylene with a striker, add "
+     "oxygen to a neutral flame, heat the edge cherry red with the preheat flames, then squeeze the cutting oxygen "
+     "lever and move steadily. Shut down in the order your torch's maker gives. Clear anything that burns well back."),
+)
 
 def _river_epoxy(context) -> str:
     """How much epoxy a river table takes, worked in code (cubic inches to gallons), with a price note in his currency."""
@@ -2809,8 +2944,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `EPOXY` (river tables,
-    molds, pours, curing, finishing and epoxy safety) first, then `PRINTING` (3D printing's
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `WELDING` (machines,
+    settings, faults, positions, metals, gear and fumes) first, then `EPOXY` (river tables,
+    molds, pours, curing, finishing and epoxy safety), then `PRINTING` (3D printing's
     setup, filament, fixes, design and selling), then `BOARDS` (making,
     finishing, caring for and selling cutting boards), then `KNIVES` (steel, heat
     treating, grinding, handles, sheaths and selling), then `POTTERY` (throwing,
@@ -2830,7 +2966,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

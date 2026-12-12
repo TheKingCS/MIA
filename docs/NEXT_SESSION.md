@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Welding sweep (2026-12-12):** 40 questions on a first welder, settings, striking an arc, porosity, spatter,
+  penetration, thick steel, vertical and overhead, aluminum, stainless, helmets and shades, clothing, fumes, arc eye,
+  duty cycle, outlets and generators, warping, grinding, practice, a trailer hitch, a welding table and torch cutting,
+  now all in code (`core/craft_rules.WELDING`; 26 had gone to the model, and "what should I wear when welding?" got
+  the closet). The hitch answer points a learner to a bolt-on hitch or a certified welder first.
+  `tests/test_welding_sweep.py`.
 - **Epoxy and resin sweep (2026-12-12):** 40 questions on river tables, deep pours, molds, sealing, bubbles, curing,
   color, coasters, tumblers, sanding, polishing, fumes, skin, leftovers, cracking, yellowing, overheating, UV resin and
   embedding, now all in code (`core/craft_rules.EPOXY`; 37 had gone to the model). Two wrong answers fixed: sealing
