@@ -22,7 +22,11 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
-A soap and candle sweep (2026-12-12) puts `SOAP` before everything: lye's danger and a splash on the skin, a lye
+A woodturning, carving and finishing sweep (2026-12-12) puts `WOODTURN` before everything: a hook knife, drying
+and cracked spoons, a bowl's finish, an end-grain board, walnut, oiling a board, rough-turning and
+drying a bowl, warping, lathe speed, a catch, friction polish, spalted wood, epoxy and CA fills, a glass-smooth
+finish, tung and linseed oil and their rags, time between coats, blotchy stain, a live-edge table and slabs.
+A soap and candle sweep (2026-12-12) puts `SOAP` after it: lye's danger and a splash on the skin, a lye
 calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap and a wax's flash point.
 A home-making sweep (2026-12-12) puts `HOMEMADE` first: hot-process and liquid soap, superfat, trace, lye from wood
 ash, soft and crumbly soap, oils and scent for soap, laundry soap, tunneling candles and candles of beeswax, tallow
@@ -58,6 +62,143 @@ LYE = (" Lye is caustic: goggles, gloves and long sleeves, good air, children an
        "never water into lye; lye in an eye takes 15 minutes of running water and then help.")
 HERBS = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see one "
          "for anything that doesn't clear up.")
+# A woodturning, carving and finishing sweep (2026-12-12: 30 of 40 went to the model, and a spoon's and a bowl's finish
+# got the cutting board's; a spoon's is the older row's), checked first: green spoons and bowls, the lathe, spalted wood, filling cracks, oils and
+# their rags, coats and stain, and slabs.
+WOODTURN = (
+    (r"\bhook knife\b",
+     "Using a hook knife (for a spoon's bowl): hold it with the edge toward you and the blade's back along your fingers, "
+     "and cut by rolling your wrist, the curve scooping across the grain from the rim toward the middle, never "
+     "straight down the grain or it tears. Brace the spoon against your chest or leg, the thumb of the other hand on "
+     "the knife's back for control, and keep the hand holding the spoon out of the blade's path (a cut-resistant "
+     "glove on it). Small, shallow cuts; sharp knife."),
+    (r"\bdr(?:y|ying)\b[^?]*\b(?:green|fresh|wet)?(?: wood)? spoons?\b|\bspoons?\b[^?]*\bdr(?:y|ying)\b",
+     "Drying a green wood spoon: carve it close to its final shape while wet, then let it dry slowly for a few days "
+     "to a week in a paper bag or a box of its own shavings, out of the sun and away from the stove: a spoon dried too "
+     "fast checks. Then the finishing cuts (they come out crisper on dry wood) and the oil once it's fully dry."),
+    (r"\bspoons?\b[^?]*\b(?:crack\w*|split\w*|check\w*)\b|\b(?:crack\w*|split\w*)\b[^?]*\bspoons?\b",
+     "A spoon cracks from the pith (the branch's center: split it out, never carve a spoon with it in), from drying "
+     "too fast (by a stove, in the sun), or from a knot or an old check in the blank. Split the blank through the "
+     "middle, carve it green and dry it slowly in a paper bag. A hairline check can be filled with thin CA glue and "
+     "sanded, but not on a spoon for hot food."),
+    (r"\bfinish\w*\b[^?]*\b(?:wooden |turned |salad |serving )?bowls?\b|\bbowls?\b[^?]*\bfinish\b",
+     "Finishing a wooden bowl: for food (salad, serving), food-grade mineral oil and beeswax (spoon butter), or a curing "
+     "oil (raw linseed, pure tung) left to cure a week or more; any finish is food-safe once fully cured (about 30 "
+     "days), but a hard film can chip from a bowl in use. For a display bowl, any finish: friction polish, wipe-on "
+     "poly, lacquer or oil and wax. Never a vegetable oil (rancid). Rags with linseed or tung oil can catch fire on "
+     "their own as they dry: lay them flat outside."),
+    (r"\bend[- ]grain\b[^?]*\b(?:cutting )?boards?\b",
+     "An end-grain cutting board: rip hardwood (maple, walnut, cherry) into strips the board's thickness plus a little, "
+     "glue them edge to edge with waterproof wood glue (Titebond III), plane flat, crosscut that panel into strips "
+     "1.5 to 2 in wide, turn each on its side so the end grain is up, shift alternate strips for a checkerboard, and "
+     "glue again. Flatten with a router sled or a drum sander (never a planer: end grain tears out and the board can "
+     "shatter), round the edges, sand to 180 to 220, and flood with mineral oil and board butter. Rubber feet keep it "
+     "dry underneath."),
+    (r"\bwalnut\b[^?]*\b(?:cutting boards?|safe|food)\b",
+     "Walnut for cutting boards: yes, it's one of the classics: hard enough, closed-grain, and food-safe once finished "
+     "with mineral oil and board butter. Its dust can irritate skin and lungs while you work it (a mask and dust "
+     "collection), and someone with a serious tree-nut allergy may want to steer clear of it to be careful."),
+    (r"\boften\b[^?]*\b(?:oil|wax|treat)\w*\b[^?]*\b(?:cutting )?boards?\b|\b(?:cutting )?boards?\b[^?]*\boften\b[^?]*\boil\b",
+     "Oiling a cutting board: about once a month in regular use, and whenever it looks pale or dry or water stops "
+     "beading; when new, every day for a week, then weekly for a month. Food-grade mineral oil flooded on, left 20 "
+     "minutes, the rest wiped off, then board butter on top. Wash by hand, dry it standing on edge; never soak it or "
+     "put it in the dishwasher."),
+    (r"\brough[- ]turn\w*\b[^?]*\b(?:dry|drying|take|long)\b|\bhow long\b[^?]*\bbowls?\b[^?]*\bdry\b",
+     "Drying a rough-turned bowl: with walls about a tenth of its diameter (1 in thick for a 10 in bowl), it dries in "
+     "roughly 2 to 6 months, faster small and thin, slower dense or thick. Weigh it and write the weight on it; weigh "
+     "every week or two, and it's dry when the weight stops dropping for two weigh-ins. Then turn it to its final shape "
+     "(it will have gone oval) and finish it."),
+    (r"\brough[- ]turn\w*\b|\bgreen (?:wood )?bowls?\b|\bturn\w*\b[^?]*\bgreen\b[^?]*\bbowls?\b",
+     "Rough-turning a green bowl: mount the blank, true it up, and turn the outside and a tenon or recess for the "
+     "chuck, then reverse it and hollow it, leaving the wall an even thickness about a tenth of the diameter (1 in on a "
+     "10 in bowl), bottom included. Seal the end grain or the whole outside with end-grain sealer or wax, and dry it "
+     "slowly in a paper bag with shavings, out of sun and drafts. After it dries (and goes oval), turn it again to its "
+     "final shape."),
+    (r"\bbowls?\b[^?]*\bwarp\w*\b|\bwarp\w*\b[^?]*\bbowls?\b",
+     "A bowl warps because wood shrinks more around the growth rings than along them, so a green bowl always goes "
+     "oval. To end with a round bowl, rough-turn it green, dry it, then turn it round again. To use the warp, turn it "
+     "thin (about 1/8 to 1/4 in) and even, finish it green and let it move as it dries: a natural-edge or a twice-moved "
+     "look. Even wall thickness keeps either from cracking."),
+    (r"\b(?:speed|rpm)\b[^?]*\blathe\b|\blathe\b[^?]*\b(?:speed|rpm)\b",
+     "Lathe speed for a bowl: a common rule is the blank's diameter in inches times its RPM between about 6,000 and "
+     "9,000, so a 10 in bowl at about 600 to 900 RPM, a 6 in at 1,000 to 1,500. Start a rough or out-of-balance blank "
+     "slow and speed up once it's round; if the lathe shakes, slow down. Stand out of the line of the blank when you "
+     "switch on, with a face shield on."),
+    (r"\bcatch(?:es)?\b[^?]*\blathe\b|\blathe\b[^?]*\bcatch(?:es)?\b|\bwhat(?:'s| is) a catch\b",
+     "A catch on a lathe is the tool's edge digging in with nothing behind it: the wood grabs it and slams it down, "
+     "often with a bang and a gouge in the piece. Prevent it: the bevel rubbing behind the cut, the tool rest close "
+     "and the tool on it before it touches the wood, cutting at or a little above center, the flute turned the way "
+     "of the cut (never flat up on a bowl gouge), and light cuts. A face shield, every time."),
+    (r"\bfriction polish\b",
+     "Friction polish: sand the piece to 320 or finer on the lathe, stop it, wipe on a thin coat with a cloth, then "
+     "with the lathe running fast press the cloth against it so the heat sets it to a shine; a second coat the same "
+     "way. Don't wrap the cloth around a finger (it can catch). It's a shellac finish: quick and glossy on pens, "
+     "bowls for show and small turnings, but it wears with handling and water."),
+    (r"\bspalt\w*\b[^?]*\b(?:safe|dangerous|mask|toxic|health)\b|\b(?:safe|dangerous)\b[^?]*\bspalt\w*\b",
+     "Spalted wood is safe to work with precautions: the fungus's dust and spores can irritate lungs and set off "
+     "allergies or asthma. Wear a real respirator (P100 or at least an N95), run dust collection, work outdoors or "
+     "with air moving, and stop if you get a cough or rash. Someone with a weak immune system or lung disease should "
+     "skip it. The finished, sealed piece is fine to handle."),
+    (r"\bspalt\w*\b",
+     "Spalted wood is wood a fungus has started to decay, leaving dark zone lines and color streaks: beautiful, and "
+     "prized for bowls and boxes. Catch it early, while it's still firm; once it's soft (punky) it needs stabilizing "
+     "with thin CA glue or a wood hardener before turning. Dry it to stop the fungus. Its dust needs a respirator."),
+    (r"\bepoxy\b[^?]*\b(?:crack|fill|void|knot|hole)\w*\b|\b(?:fill|crack|void)\w*\b[^?]*\bepoxy\b",
+     "Filling cracks with epoxy: the wood dry, the crack cleaned out; tape the underside and edges so it can't run out. "
+     "Mix a slow, thin casting or deep-pour epoxy exactly by its ratio (color with a dye or mica powder if you like), "
+     "pour in thin layers a little proud, and pop the bubbles with a heat gun or torch passed quickly over it. Let it "
+     "cure fully (a day to three, per its sheet), then sand or plane it flush. Gloves, and air moving."),
+    (r"\b(?:ca|super) ?glue\b[^?]*\b(?:crack|fill|void|hole)\w*\b|\b(?:crack|fill)\w*\b[^?]*\b(?:ca|super) ?glue\b",
+     "Filling a crack with CA glue: for a hairline crack, thin CA wicks deep; for a wider one, pack it with fine "
+     "sanding dust of the same wood (or coffee grounds or crushed stone for a contrast) and flood thin CA over it, "
+     "a little at a time, then a mist of accelerator. Sand flush once hard. Glasses on, air moving (its fumes sting), "
+     "and keep it off your fingers."),
+    (r"\bglass[- ]?(?:smooth|like)\b|\bmirror (?:finish|smooth)\b|\bsmooth(?:est)? finish\b",
+     "A glass-smooth finish: sand through the grits to 220 (320 on hardwood), wipe with a damp cloth to raise the "
+     "grain, let it dry and sand it again lightly. Thin coats of your finish, each sanded smooth when dry with 320 to "
+     "400 grit (or 0000 steel wool), dust off with a tack cloth; 3 to 6 coats. For the last, wet-sand with 600 to 1,500 "
+     "grit and rub it out with polishing compound, then a coat of paste wax. Dust is the enemy: a clean, still room."),
+    (r"\btung oil\b[^?]*\blinseed\b|\blinseed\b[^?]*\btung oil\b",
+     "Tung oil and linseed oil both cure into the wood. Pure tung oil is more water-resistant, yellows less and "
+     "stays matte, but cures slowly (2 to 3 days a coat). Boiled linseed oil cures faster (a day) thanks to added "
+     "driers and gives an amber glow; raw linseed (flaxseed) has no driers but takes weeks. Many cans called \"tung oil "
+     "finish\" are thinned varnish, not tung oil. Both soak rags that can catch fire."),
+    (r"\b(?:apply|use|put on)\w*\b[^?]*\btung oil\b|\btung oil\b[^?]*\b(?:apply|how)\b",
+     "Applying pure tung oil: the first coats thinned about half with mineral spirits or citrus solvent so they soak "
+     "in; wipe or brush on, let it sit 20 to 30 minutes, wipe off every bit left on the surface, and let it cure 2 to 3 "
+     "days. Sand lightly with 400 grit or 0000 steel wool between coats; 5 or more coats, less thinned each time. Lay "
+     "the rags flat outside to dry: oily rags can catch fire on their own."),
+    (r"\b(?:oily |oil |linseed |tung |finish\w* )rags?\b|\brags?\b[^?]*\b(?:catch fire|combust\w*|fire)\b",
+     "Yes: rags with linseed, tung, Danish or other drying oils can catch fire by themselves, heating as the oil cures, "
+     "even hours later in a pile or a trash can. Lay them flat to dry outdoors, one layer, away from the house, or put "
+     "them in a metal can filled with water with a tight lid, and dispose of them as your town says. Never wad them up "
+     "in the shop."),
+    (r"\b(?:how long|wait)\b[^?]*\b(?:between coats|recoat)\b|\bdry\b[^?]*\bbetween coats\b",
+     "Time between coats, by finish (always check the can): water-based poly 2 to 4 hours; oil-based poly 12 to 24; "
+     "shellac about an hour; lacquer 30 minutes to an hour; boiled linseed a day; pure tung oil 2 to 3 days. Cold or "
+     "humid air slows all of them. It's ready when a light sanding makes powder, not gummy balls."),
+    (r"\bblotch\w*\b",
+     "Blotchy stain: pine, cherry, maple and birch soak stain unevenly. Prevent it with a pre-stain conditioner or a "
+     "thin washcoat of shellac (1 lb cut) before the stain, or use a gel stain, which sits on top; test on scrap first. "
+     "To fix a blotched piece, sand back to bare wood, or even it out with a gel stain or a tinted top coat over a "
+     "sealed surface."),
+    (r"\blive[- ]edge\b",
+     "A live-edge table: a slab dried to 6 to 8% moisture (a meter tells you), then flattened (a router sled), cracks "
+     "stabilized with epoxy or bow-tie butterflies, the bark taken off and the edge cleaned with a wire brush, sanded "
+     "through 220, and finished (oil and wax for a soft look, hardwax oil or poly for a dining table). Attach it to the "
+     "base with slotted holes or figure-8 fasteners so it can move with the seasons."),
+    (r"\bflatten\w*\b[^?]*\bslabs?\b|\bslabs?\b[^?]*\bflatten\w*\b",
+     "Flattening a slab: a router sled: two straight rails either side, the slab shimmed so it can't rock, and a router "
+     "with a wide flattening bit on a sliding carriage, taking 1/16 to 1/8 in a pass until the face is flat; flip it "
+     "and do the other side. Or hand planes and winding sticks, or a shop with a wide-belt sander. Flatten after it's "
+     "dry, or it moves again."),
+    (r"\bdr(?:y|ying)\b[^?]*\bslabs?\b|\bslabs?\b[^?]*\bdr(?:y|ying)\b",
+     "Drying a slab: seal the ends right after it's cut (end-grain sealer or wax), then stack it flat, off the ground, "
+     "with dry stickers every 12 to 16 in, in the shade with air moving and weight on top. The rule of thumb is a year "
+     "per inch of thickness to air-dry (to about 12 to 15%); for furniture, bring it indoors for months or have it "
+     "kiln-dried to 6 to 8%. A moisture meter says when."),
+)
+
 # A soap and candle sweep (2026-12-12: 13 of 40 went to the model, and melt-and-pour, body butter and a wax's flash
 # point got another row's answer), checked first: lye's danger and a splash, a lye calculation, soda ash,
 # melt-and-pour, body butter, beard oil and wax's flash point; goat milk soap's row stays HOMEMADE's.
@@ -951,7 +1092,8 @@ WOOD_HOW = (
      "fruitwoods, sycamore, walnut, beech. Skip oak (open pores hold food and its tannin tastes) and softwoods (resin). "
      "Never yew, laburnum, oleander, or anything in the poison ivy and sumac family; some tropical woods (cocobolo, "
      "rosewoods) cause allergies. Straight grain from a branch or split log, the pith split out."),
-    (r"\b(?:finish|oil|seal)\w*\b (?:a |my |the )?(?:wooden |wood )?(?:spoons?|utensils?|spatulas?|kuksa|bowls? for food)\b",
+    (r"\b(?:finish|oil)\b[^?]*\b(?:on|for) (?:a |my |the )?wooden (?:spoons?|utensils?|spatulas?)\b|"  # a woodturning sweep (2026-12-12)
+     r"\b(?:finish|oil|seal)\w*\b (?:a |my |the )?(?:wooden |wood )?(?:spoons?|utensils?|spatulas?|kuksa|bowls? for food)\b",
      "Finishing a wooden spoon: leave it raw, or use a food-safe oil: food-grade mineral oil, spoon butter, or a "
      "drying oil that cures hard (pure raw linseed, walnut, or pure tung oil, each given weeks to cure before use; "
      "walnut named for nut allergies). Several thin coats, each wiped off after 20 minutes. Not boiled linseed or "
@@ -1126,13 +1268,15 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `SOAP` (lye's danger and a
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `WOODTURN` (green spoons
+    and bowls, the lathe, spalted wood, filling cracks, oils and their rags, coats, stain and slabs) first, then
+    `SOAP` (lye's danger and a
     splash, a lye calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap, a wax's flash point) is
     checked first, then `CLAY` (clay, pots, baskets, ink, paint
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

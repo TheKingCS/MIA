@@ -3915,6 +3915,31 @@ _OWN_TOOLS = (
                               r"|should (?:i|we) sell wholesale or retail|what should (?:i|we) put on (?:my |our )?(?:farm |business )?business card"
                               r"|how many (?:items|pieces|things) should (?:i|we) bring to (?:a |the )?(?:craft fair|fair|market|show)"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # spoons, bowls, the lathe and wood finishes (a woodturning sweep, 2026-12-12: 30 of 40 went to the model);
+    # core/craft_rules.WOODTURN decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"what(?:'s| is) the best wood (?:for|to use for) carv(?:e|ing) spoons|what wood is best for carv(?:e|ing) spoons"
+                              r"|what(?:'s| is)? (?:the |a )?(?:best |good |safe |food[- ]safe )?(?:finish|oil) (?:should (?:i|we) use |(?:do|can) (?:i|we) use |for |to use )?(?:on |for )?(?:a |my |the )?(?:wooden |turned |salad |serving )(?:spoons?|bowls?|utensils?)"
+                              r"|how (?:do|should|can) (?:i|we) use a hook knife|how (?:do|should|can) (?:i|we) dry (?:a |my )?(?:green |fresh )?(?:wood )?spoons?"
+                              r"|why did (?:my|the) (?:spoon|bowl) (?:crack|split)(?: while drying)?"
+                              r"|how often should (?:i|we) oil (?:a |my |the )?(?:cutting )?board"
+                              r"|how (?:do|should|can) (?:i|we) make an end[- ]grain cutting board"
+                              r"|what woods? should (?:i|we) not use for (?:a )?cutting boards?|is walnut (?:safe|good|ok(?:ay)?) for (?:a )?cutting boards?"
+                              r"|how (?:do|should|can) (?:i|we) rough[- ]turn (?:a )?(?:green )?bowl|how long does (?:a )?rough[- ]turned bowl take to dry"
+                              r"|how (?:do|should|can) (?:i|we) (?:stop|keep) (?:a |my )?bowls? from warping"
+                              r"|what speed should (?:my|the) lathe (?:be|run)(?: at)?(?: for (?:a )?bowls?)?"
+                              r"|what(?:'s| is) a catch(?: on (?:a|the) lathe)?|how (?:do|should|can) (?:i|we) sand a turned bowl"
+                              r"|how (?:do|should|can) (?:i|we) (?:apply|use) (?:a )?friction polish"
+                              r"|what(?:'s| is) spalted wood|is spalted wood safe(?: to work(?: with)?)?"
+                              r"|how (?:do|should|can) (?:i|we) fill (?:a )?cracks? (?:in wood )?with (?:epoxy|ca glue|super ?glue)"
+                              r"|how (?:do|should|can) (?:i|we) get a glass[- ]smooth finish(?: on wood)?"
+                              r"|how (?:do|should|can) (?:i|we) apply tung oil|what(?:'s| is) the difference between tung oil and linseed oil"
+                              r"|can (?:linseed|tung|oily|oil|finish(?:ing)?) (?:oil )?rags catch (?:on )?fire"
+                              r"|how (?:do|should|can) (?:i|we) apply wipe[- ]on (?:poly|polyurethane)"
+                              r"|how long should (?:a |the )?finish dry between coats|how (?:do|should|can) (?:i|we) fix blotchy stain"
+                              r"|how (?:do|should|can) (?:i|we) (?:make|build) a live[- ]edge table"
+                              r"|how (?:do|should|can) (?:i|we) (?:flatten|dry) a slab"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
@@ -4251,9 +4276,9 @@ _OWN_TOOLS = (
                               re.I), True),
     ("food_safe_finish", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the |a )?(?:best |good |safe |food[- ]safe )?"
                                     r"(?:finish|oil) (?:for|to use on) (?:a |my |the )?(?:cutting boards?|butcher block|"
-                                    r"chopping boards?|wooden (?:spoons?|bowls?|utensils?))|what (?:finish|oil) (?:should|do|"
+                                    r"chopping boards?)|what (?:finish|oil) (?:should|do|"
                                     r"can) (?:i|we) (?:use|put) on (?:a |my |the )?(?:cutting boards?|butcher block|chopping "
-                                    r"boards?|wooden (?:spoons?|bowls?|utensils?))|how (?:do|should) (?:i|we) (?:finish|oil|"
+                                    r"boards?)|how (?:do|should) (?:i|we) (?:finish|oil|"
                                     r"seal) (?:a |my |the )?(?:cutting boards?|butcher block|chopping boards?))\s*[?.!]*\s*$",
                                     re.I), False),
     ("two_stroke_mix", re.compile(r"^\s*(?:hey mia,? )?(?=[^?]*(?:\b\d{2,3}\s*(?::|to)\s*1\b|\btwo[- ]?stroke|\b2[- ]?"

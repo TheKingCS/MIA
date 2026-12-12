@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Woodturning, carving and finishing sweep (2026-12-12):** 40 questions on spoons, bowls, the lathe, finishes and
+  slabs; 30 had gone to the model and a spoon's and a bowl's finish got the cutting board's. Now 40/40 in code
+  (craft_rules `WOODTURN` first; a spoon's finish is the older WOOD_HOW row, widened; food_safe_finish keeps cutting
+  boards only). Every oil finish keeps its oily-rag fire warning, the lathe's its face shield.
+  `tests/test_woodturning_sweep.py`.
 - **Farm stand and market sweep (2026-12-12):** 40 questions on selling at a stand, a market or a fair, customers
   and marketing; 36 had gone to the model, now 40/40 in code (money_rules `MARKET`, first; the float in his currency;
   honey and firewood leave license questions to the rules rows). Answers point to her own market-day tools (a day's
