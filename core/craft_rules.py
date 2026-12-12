@@ -2,7 +2,12 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A workshop setup sweep
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A studio pottery sweep
+(2026-12-12) put `POTTERY` first of all: centering, throwing a bowl and a mug, handles, trimming, leather-hard and
+bone-dry, drying and its cracks, bisque, cones, earthenware and stoneware, glazing, glaze thickness, crawling,
+crazing and pinholes, making glaze, glaze food safety, loading, timing and costing a kiln firing (`_kiln_cost`, in his
+currency), buying and venting a kiln, wedging, reclaim, slip, underglaze, slabs, raku, pricing and what sells,
+dishwasher-safe ware, a wheel, keeping clay moist and signing. A workshop setup sweep
 (2026-12-12) put `WORKSHOP` first of all: a small shop, first tools, a table saw or bandsaw, dust collection and its
 size, a shop vac, cooling, wiring and outlets (a licensed electrician for the panel), light, the floor, a bench's
 height, organizing, a lumber rack, clamps, a French cleat wall, soundproofing, humidity, a garage shop, mobile bases,
@@ -105,6 +110,176 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+def _kiln_cost(context) -> str:
+    """A kiln firing's power cost, worked from kilowatt-hours with an example rate in his currency (core.region.money)."""
+    from core.region import money
+
+    return ("A kiln firing's cost: the kiln's kilowatts times the hours on, times about half (elements cycle off as "
+            "it climbs), times your power rate. A medium 240-volt kiln (about 10 kW) on a cone 6 glaze firing of 8 to "
+            f"10 hours uses roughly 40 to 50 kWh: at {money(0.15, ',.2f')} a kWh that's about {money(6, ',.0f')} to "
+            f"{money(8, ',.0f')}; a bisque a little less. Your bill has your rate; fire full loads to spread it.")
+
+
+# Studio pottery (a pottery sweep, 2026-12-12: 38 of 40 went to the model), checked first: centering, throwing a
+# bowl and a mug, handles, trimming, leather-hard and bone-dry, drying and its cracks, bisque, cones, earthenware and
+# stoneware, glazing and its thickness and faults, making glaze, glaze food safety, loading and firing a kiln and its
+# cost (`_kiln_cost`), choosing and venting a kiln, wedging, reclaim, slip, underglaze, slabs, raku, pricing, what
+# sells, dishwasher-safe ware, a wheel, keeping clay moist and signing. A coil pot stays the clay sweep's row, and
+# wild clay, pit firing and a warped wooden bowl theirs.
+POTTERY = (
+    (r"\bcenter\w*\b[^?]*\bclay\b|\bclay\b[^?]*\bcenter\w*\b",
+     "Centering clay: wedge it, slap it into a cone on the wheel head's center, wet hands, wheel fast. Cone it up "
+     "(squeeze the sides so it rises) and down (press the top down with the heel of one hand while the other holds "
+     "the side) two or three times, elbows braced on your knees or thighs, steady pressure and slow release. It's "
+     "centered when your hands feel no wobble. It takes practice: a lot of it."),
+    (r"\bthrow\w*\b[^?]*\bbowl\b[^?]*\bwheel\b|\bthrow\w*\b[^?]*\b(?:a )?bowl\b",
+     "Throwing a bowl: center about 1 to 1.5 lb, open it with your thumbs to a rounded floor (not flat) about 1/2 in "
+     "thick, then pull the walls up and out gently in two or three pulls, shaping the curve from inside with a rib. "
+     "Keep the rim a little thicker, compress the floor with a rib or sponge so it doesn't crack, and slow the wheel "
+     "as it widens. Wire it off and leave it to stiffen before trimming a foot."),
+    (r"\bthrow\w*\b[^?]*\bmugs?\b",
+     "Throwing a mug: center about 1 lb, open to a flat floor about 1/4 to 3/8 in thick (compress it), pull the "
+     "walls straight up in three or four pulls to about 1/4 in thick, collar it in slightly, and finish the rim "
+     "round with a chamois. About 4 in tall and 3 in wide holds 10 to 12 oz once fired (clay shrinks about 12%)."),
+    (r"\bpull\w*\b (?:a |the )?handles?\s*[?.!]*$|\bpull\w*\b[^?]*\bhandles?\b[^?]*\b(?:mugs?|cups?|pitchers?|jugs?|clay)\b",
+     "Pulling a handle: a carrot of soft clay held in one hand, the other wet, stroking down with thumb and fingers "
+     "to draw it long and tapering, turning it each stroke so the shape is even; a groove with the thumb adds "
+     "strength and grip. Pull several, curve them over and let them stiffen to soft leather-hard before attaching."),
+    (r"\battach\w*\b[^?]*\bhandles?\b[^?]*\b(?:mugs?|cups?|pitchers?|jugs?|pots?)\b",
+     "Attaching a handle: both the mug and the handle at soft leather-hard. Score both joins and add slip (or "
+     "vinegar), press the top on firmly, curve it, press the bottom on, and blend the joins with a finger or a tool. "
+     "Then dry the mug slowly under plastic for a day or two so the handle and body dry together and don't crack."),
+    (r"\btrim\w*\b (?:a |the |my )?(?:pots?|mugs?|foot ring)\s*[?.!]*$|\btrim\w*\b[^?]*\b(?:pots?|bowls?|mugs?)\b[^?]*\b(?:wheel|leather[- ]hard|clay)\b",
+     "Trimming: at leather-hard, the pot upside down, centered on the wheel and held with clay coils, trim with a "
+     "sharp loop tool at a medium speed: first the bottom flat, then the outer wall, then a foot ring by cutting "
+     "inside it. Tap to hear: a dull thud means thick, a hollow ring thin. Match the floor to the walls' thickness."),
+    (r"\bleather[- ]hard\b",
+     "Leather-hard clay has dried enough to hold its shape and feel cool and firm, like leather, but still carves "
+     "cleanly and joins with slip: the time to trim, attach handles, carve and burnish. Soft leather-hard bends a "
+     "little; hard leather-hard is nearly dry."),
+    (r"\bbone[- ]dry (?:clay|pottery|greenware|pots?)\b|\bbone[- ]dry\b[^?]*\b(?:clay|pottery|greenware)\b",
+     "Bone-dry clay has given up all the water it can in air: lighter in color, room temperature (not cool) on your "
+     "cheek, and fragile. Only bone-dry pots go in for the bisque firing; any water left can steam and burst them."),
+    (r"^(?![^?]*\bbefore firing\b)(?:[^?]*\bhow long\b[^?]*\bpottery\b[^?]*\bdry\b|[^?]*\bdry\w*\b[^?]*\bpottery\b)",
+     "Drying pottery: slowly and evenly, a few days to two weeks by size and weather: under loose plastic for the "
+     "first day or two (longer for handles and big pieces), then uncovered, turned over once the rim is firm so the "
+     "bottom dries too. Bone dry before firing: no longer cool to your cheek."),
+    (r"\b(?:pots?|pottery|greenware|mugs?)\b[^?]*\bcrack\w*\b[^?]*\bdry\w*\b",
+     "A pot cracking while drying: uneven drying (rims and handles dry first and pull), a floor thicker than the "
+     "walls or not compressed (S-cracks in the bottom), joins without slip, or drying too fast in sun or a draft. "
+     "Compress floors, keep walls even, slip your joins, and dry slowly under plastic. A cracked greenware pot goes "
+     "back to reclaim."),
+    (r"\bbisque[- ]?(?:fir\w*|ware)\b",
+     "Bisque firing is the first firing, of bone-dry ware, usually to cone 04 or 06 (about 1,800 to 1,950 F): it "
+     "burns out the organic matter and makes the clay hard but still porous, so it takes glaze. Pieces can touch and "
+     "stack in a bisque. Go slowly at first (candling at low heat) so any water steams out without bursting."),
+    (r"\bwhat cone should (?:i|we) fire\b|\bwhat cone\b[^?]*\b(?:clay|glaze|kiln|stoneware|pottery)\b",
+     "What cone to fire to: your clay's and glaze's rating decides: earthenware at cone 06 to 04 (about 1,830 to "
+     "1,950 F), mid-range stoneware and porcelain at cone 5 to 6 (about 2,170 to 2,230 F), high-fire at cone 10 "
+     "(about 2,350 F). Cone 6 is the common middle: durable ware that most electric kilns reach. Use witness cones."),
+    (r"\bearthenware\b[^?]*\bstoneware\b|\bstoneware\b[^?]*\bearthenware\b",
+     "Earthenware or stoneware: earthenware fires low (cone 06 to 04), stays porous unless glazed, and is softer "
+     "and chips more but shows bright color; stoneware fires hotter (cone 5 to 10), turns dense and nearly "
+     "waterproof, and is stronger for daily dishes. Porcelain is stoneware's fine, white cousin."),
+    (r"\bglaz\w*\b[^?]*\bpottery\b|\bhow (?:do|can|should) (?:i|we) glaze\b",
+     "Glazing pottery: bisqueware clean of dust, wax resist on the foot and the bottom 1/4 in, glaze stirred well "
+     "(sieved if it settled), then dipped (2 to 4 seconds), poured inside first, or brushed in two or three coats. "
+     "Wipe any glaze off the foot: it melts and glues the pot to the kiln shelf. Fire to the glaze's cone."),
+    (r"\bhow thick\b[^?]*\bglaze\b|\bglaze\b[^?]*\bthick\w*\b",
+     "Glaze thickness: about a credit card's to two credit cards' thickness when dry for most dipped glazes; three "
+     "brushed coats. Too thin looks dry and patchy; too thick runs, crawls or blisters. Check by scratching a test "
+     "spot with a pin. A glaze's specific gravity (often 1.4 to 1.5) keeps dipping steady."),
+    (r"\bglaze\b[^?]*\bcrawl\w*\b",
+     "Glaze crawling (it pulls back into beads, leaving bare clay): dust or oil on the bisque, glaze put on too "
+     "thick, or a glaze that shrinks a lot as it dries (lots of clay in it). Wipe bisque with a damp sponge and dry "
+     "it before glazing, apply thinner, and don't handle bisque with greasy hands."),
+    (r"\bglaze\b[^?]*\bcraz(?:e|ed|ing)\b",
+     "Crazing (a web of fine cracks in the glaze): the glaze shrinks more than the clay as it cools. Not safe on "
+     "food surfaces, since the cracks hold bacteria and weaken the pot. Fix it with a glaze that fits the clay "
+     "(more silica, less sodium and potassium), a clay body that fits the glaze, or firing to full maturity."),
+    (r"\bglaze\b[^?]*\bpin ?hol\w*\b",
+     "Glaze pinholing (tiny holes in the fired glaze): gases from the clay escaping late, or dust in the glaze. A "
+     "slower bisque so it burns out fully, a slower glaze firing with a short hold at peak, a slow cool, and glaze "
+     "applied not too thick help. Sometimes the clay itself is the cause."),
+    (r"^(?![^?]*\bash\b)[^?]*\b(?:make|mix)\b[^?]*\b(?:own )?glazes?\b",
+     "Making your own glaze: a tested recipe for your cone (Glazy has thousands), weighed precisely on a gram scale, "
+     "mixed with water, sieved through 80 mesh, and test-fired on tiles before a real pot. Wear a respirator with P100 "
+     "filters when handling dry materials (silica is a lung hazard), wet-clean, and never use lead or barium "
+     "carbonate on food surfaces."),
+    (r"\bglaze\b[^?]*\bfood[- ]safe\b|\bfood[- ]safe\b[^?]*\bglaze\b",
+     "Is a glaze food safe: a commercial glaze labeled food safe, fired to its full cone in your kiln, usually is. "
+     "Homemade or unknown ones: no lead, no barium carbonate or other toxic metals in excess, fully melted and not "
+     "crazed. Test it: a lemon slice on it overnight shouldn't change its color, and a lab leach test is the real "
+     "answer for ware you sell."),
+    (r"\bload\w*\b[^?]*\bkiln\b",
+     "Loading a kiln: bisque pieces can touch and nest; glazed pieces can't touch each other or the walls (leave "
+     "about 1/2 in), bottoms clean of glaze, on kiln-washed shelves set on posts, three posts to a shelf. Similar "
+     "heights on each shelf, thick and thin spread evenly, witness cones where you can see them. Close and fire."),
+    (r"\bhow long\b[^?]*\bkiln\b|\bkiln\b[^?]*\bhow long\b",
+     "A kiln firing's length: a bisque to cone 04 about 8 to 12 hours; a glaze firing to cone 6 about 7 to 10 hours; "
+     "then a day to cool. Don't open it above about 150 F, or the pots can crack from the shock."),
+    (r"\bcost\w*\b[^?]*\bfire\b[^?]*\bkiln\b|\bkiln\b[^?]*\bcost\w*\b",
+     _kiln_cost),
+    (r"^(?![^?]*\bkiln[- ]dried\b)(?:[^?]*\b(?:what|which)\b[^?]*\bkiln\b[^?]*\b(?:buy|get)\b|[^?]*\bbuy\w*\b[^?]*\bkiln\b)",
+     "Which kiln to buy: an electric kiln rated for the cone you'll fire (cone 10 rated if you'll do cone 6 often, "
+     "so it isn't worn out), a size that fills in a week or two of work (about 7 cu ft is common), a digital "
+     "controller, and a 240-volt circuit sized by an electrician. A used kiln is fine if the elements, bricks and "
+     "controller check out. Allow space: 12 in from walls, on a non-flammable floor."),
+    (r"\bvent\w*\b[^?]*\bkiln\b|\bkiln\b[^?]*\bvent\w*\b",
+     "A kiln vent: yes for any kiln indoors or in a garage. Firings give off water, carbon monoxide, sulfur and "
+     "fluorine fumes; a downdraft vent pulls them out through a duct and helps glazes too. Outside air in, never fire "
+     "in a living space, and a carbon monoxide alarm nearby."),
+    (r"\bwedg\w*\b[^?]*\bclay\b",
+     "Wedging clay: kneading it to even its moisture and push out air bubbles (which can burst in the kiln). Ram's "
+     "head: push the clay down and away with the heels of both hands, rock it back, repeat 30 to 50 times; spiral "
+     "wedging turns it as you go. Cut the lump with a wire: no holes means it's ready."),
+    (r"\breclaim\w*\b[^?]*\bclay\b",
+     "Reclaiming clay: let scraps dry bone dry and break them small (dry clay slakes fast), soak them in a bucket of "
+     "water to slurry, pour off the extra water, spread the slurry on plaster bats or canvas until it's stiff enough "
+     "to wedge, then wedge well. Keep each clay body separate."),
+    (r"\bwhat(?:'s| is) slip\b|\bslip\b[^?]*\b(?:pottery|clay)\b",
+     "Slip is clay mixed with water to a cream: it glues pieces together (with scoring), decorates (colored slips, "
+     "brushed or trailed), and smooths surfaces. Make it from your own clay so it shrinks the same."),
+    (r"\bunderglaze\w*\b",
+     "Underglazes are colored slips for painting designs, on greenware or bisque: two or three coats for solid "
+     "color, then a clear glaze over them (most aren't food safe or glossy alone). They stay where you paint them, "
+     "unlike glaze that moves as it melts."),
+    (r"\bslab[- ]?(?:built|building|mugs?|pots?|roller|construction)\b|\bslabs? of clay\b",
+     "Slab building: roll clay to an even thickness (about 1/4 in, with guide sticks or a slab roller), let it stiffen "
+     "a little, cut shapes from paper templates, and join edges by scoring and slipping, with a thin coil pressed into "
+     "the inside seams. A slab mug: a rectangle wrapped round a cylinder (a rolling pin or a PVC pipe wrapped in "
+     "paper), joined, a base attached, then a pulled handle."),
+    (r"\braku\b",
+     "Raku firing: glazed pieces fired fast to about 1,800 F, pulled out red-hot with tongs, and put in a can of "
+     "sawdust or newspaper that bursts into flame, then covered so the smoke blackens bare clay and crackles the "
+     "glaze. Decorative only, never food safe or waterproof. It's outdoors work with fire: leather gloves, a face "
+     "shield, natural fibers, and water nearby."),
+    (r"\bprice\w*\b[^?]*\bpottery\b|\bpottery\b[^?]*\bprice\w*\b",
+     "Pricing pottery: clay, glaze and firing cost per piece, plus your hours (throwing, trimming, glazing, loading) "
+     "at a wage you'd take, plus losses (some pieces crack or warp), then wholesale about twice that and retail about "
+     "twice again. Compare mugs and bowls at markets near you. Sets and matched pieces earn more than singles."),
+    (r"\bpottery\b[^?]*\bsells?\b|\bsells?\b[^?]*\bpottery\b",
+     "What pottery sells: mugs above all, then bowls, plates and small plates in sets, planters, vases, spoon rests and "
+     "ornaments as small gifts. A recognizable glaze and form helps people find your work; useful, comfortable "
+     "pieces at fair prices sell steadily. See what sells at your own markets."),
+    (r"\b(?:dishwasher|microwave)[- ]safe\b[^?]*\b(?:pottery|ceramics?|stoneware|mugs?|glaze)\b|\b(?:pottery|ceramics?|stoneware|mugs?)\b[^?]*\b(?:dishwasher|microwave)[- ]safe\b",
+     "Dishwasher-safe pottery: stoneware or porcelain fired to full maturity (cone 5 to 10) so the clay isn't porous, "
+     "with a durable, well-fitted glaze that isn't crazed, and no metallic lusters or raku. Earthenware and crazed "
+     "glazes soak up water and weaken. Test a few in your own dishwasher before you label them."),
+    (r"\b(?:what|which)\b[^?]*\bwheel\b[^?]*\b(?:buy|get)\b|\bbuy\w*\b[^?]*\bpottery wheel\b",
+     "Which pottery wheel: a quiet, smooth one with enough power for the clay you'll throw (1/3 hp for small work up "
+     "to about 25 lb, 1/2 hp or more for bigger), reversible, with a removable splash pan and a smooth foot pedal. A "
+     "used one in good shape is a fine start. Try a few in a class first."),
+    (r"\bkeep\w*\b[^?]*\bclay\b[^?]*\b(?:moist|wet|soft)\b",
+     "Keeping clay moist: sealed in thick plastic bags (squeeze the air out, double-bag) in a cool place, out of sun "
+     "and frost. Work in progress goes under plastic or in a damp box (a lidded tub with a layer of wet plaster). Clay "
+     "that stiffened: wrap it in a wet towel inside the bag for a day."),
+    (r"\bsign\w*\b[^?]*\bpottery\b|\bpottery\b[^?]*\bsign\w*\b|\bmaker'?s mark\b[^?]*\bpottery\b",
+     "Signing pottery: at leather-hard, scratch your initials or name with a needle tool on the bottom, or press a "
+     "stamp of your maker's mark (a carved clay stamp or a rubber one). Add the year if you like. It shows through "
+     "glaze-free bottoms clearly."),
+)
 
 # Setting up a workshop (a workshop sweep, 2026-12-12: 34 of 40 went to the model, the tools to buy first got the deals
 # tool's "nothing found", and an outfeed table got a dining table's how-to), checked first: a small shop and the
@@ -2032,8 +2207,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `WORKSHOP` (setting up a
-    shop, its tools, dust, power, safety and jigs) first, then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `POTTERY` (throwing,
+    drying, glazing and firing) first, then `WORKSHOP` (setting up a
+    shop, its tools, dust, power, safety and jigs), then `FINISHING` (polyurethane, oils with `_RAGS`, shellac, lacquer, stain, fixes,
     refinishing and food safety), then `LEATHERGOODS` (belts,
     wallets and small goods, dye, stamping and tooling, hardware, glue and care, pricing: `_leather_price`),
     then `JOINERY` (the joints,
@@ -2048,7 +2224,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

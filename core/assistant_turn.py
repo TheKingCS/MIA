@@ -4127,6 +4127,20 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we) tune up a table saw|how (?:do|can|should) (?:i|we) align a table saw blade|how (?:do|can|should) (?:i|we) set up a band ?saw"
                               r"|how (?:do|can|should) (?:i|we) change a band ?saw blade|how (?:do|can|should) (?:i|we) choose a table saw blade"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # studio pottery (a pottery sweep, 2026-12-12: 38 of 40 went to the model); core/craft_rules.POTTERY decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) center clay(?: on the wheel)?|how (?:do|can|should) (?:i|we) throw a (?:bowl|mug)(?: on the wheel)?"
+                              r"|how (?:do|can|should) (?:i|we) pull a handle|how (?:do|can|should) (?:i|we) attach a handle to a (?:mug|cup|pitcher)|how (?:do|can|should) (?:i|we) trim a pot"
+                              r"|what(?:'s| is) (?:leather[- ]hard|bone[- ]dry) clay|how long does pottery take to dry|why did my pot crack (?:while|when) drying"
+                              r"|what(?:'s| is) (?:a )?bisque firing|what cone should (?:i|we) fire to|what(?:'s| is) the difference between earthenware and stoneware"
+                              r"|how (?:do|can|should) (?:i|we) glaze pottery|how thick should (?:the )?glaze be|why is my glaze (?:crawling|crazing)|what(?:'s| is) glaze pinholing"
+                              r"|how (?:do|can|should) (?:i|we) make (?:my )?own glazes?|is my glaze food[- ]safe|how (?:do|can|should) (?:i|we) load a kiln"
+                              r"|how long does a kiln firing take|how much does it cost to fire a kiln|what kiln should (?:i|we) buy|do (?:i|we) need a vent for (?:my|a|the) kiln"
+                              r"|how (?:do|can|should) (?:i|we) (?:wedge|reclaim) clay|what(?:'s| is) slip|how (?:do|can|should) (?:i|we) use underglaze"
+                              r"|what(?:'s| is) a slab[- ]built pot|how (?:do|can|should) (?:i|we) make a slab mug|what(?:'s| is) raku(?: firing)?"
+                              r"|how (?:do|can|should) (?:i|we) price (?:my )?pottery|what pottery sells(?: best)?|how (?:do|can|should) (?:i|we) make pottery dishwasher[- ]safe"
+                              r"|what (?:pottery )?wheel should (?:i|we) buy|how (?:do|can|should) (?:i|we) keep clay moist|how (?:do|can|should) (?:i|we) sign (?:my )?pottery"
+                              r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
