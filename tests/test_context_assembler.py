@@ -181,12 +181,14 @@ def test_skills_growing_declining_dormant(isolated_paths):
     profile = context.profiles.create_profile(name="Alex")
     context.profiles.set_interview_answers(profile.profile_id, ["Maker"], "")
 
-    # A real burst -> Cooking should show up as growing.
+    # A real burst -> Cooking should show up as growing. Today's real date: the XP log drops events 90 days older
+    # than it, so the fixed TODAY's burst aged out on 2026-12-12.
+    today = date.today()
     context.skills.add_skill_xp(profile.profile_id, "baking", 40)
-    context.skills._xp_log[-1].timestamp = (TODAY - timedelta(days=2)).isoformat()
+    context.skills._xp_log[-1].timestamp = (today - timedelta(days=2)).isoformat()
     context.skills._save_xp_log()
 
-    snapshot = assemble_life_state(context, profile.profile_id, TODAY)
+    snapshot = assemble_life_state(context, profile.profile_id, today)
     assert snapshot.skills_growing == ["Cooking"]
     assert snapshot.skills_dormant == ["Maker"]  # stated interest, zero real XP
 
