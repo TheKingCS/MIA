@@ -4704,6 +4704,23 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # fish and plants on one water (an aquaponics sweep, 2026-12-12: 24 of 40 went to the model, and a power cut got
+    # the fridge's answer); core/land_rules decides (`AQUA`, before the pond's rows); the greenhouse course keeps
+    # cycling, pH and feeding
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) the nitrogen cycle(?: in aquaponics)?|how (?:much|many) fish do (?:i|we) need per (?:gallon|liter)"
+        r"|how many plants per fish(?: in aquaponics)?|what(?:'s| is) (?:a )?(?:grow|media) bed(?: aquaponics)?|what(?:'s| is) deep water culture"
+        r"|what(?:'s| is) (?:nft|nutrient film technique)(?: in aquaponics)?|what(?:'s| is) a bell siphon|how (?:do|can|should) (?:i|we|you) (?:build|make) a bell siphon"
+        r"|what(?:'s| is) ammonia toxicity(?: in fish)?|why (?:are|is) (?:my |the )?(?:fish|tilapia|catfish|trout|goldfish|koi) gasping(?: at the (?:surface|top))?"
+        r"|how (?:do|can|should) (?:i|we|you) test (?:the )?water for (?:ammonia|nitrite|nitrate)|what (?:do|should) (?:i|we) feed (?:my )?tilapia"
+        r"|what (?:water )?temperature do tilapia need|how (?:do|can|should) (?:i|we|you) keep (?:my )?fish warm (?:in|through|over) (?:the )?winter"
+        r"|how (?:do|can|should) (?:i|we|you) (?:add|get more) oxygen (?:to|into|in) (?:a |my |the )?(?:fish tank|tank)|what size pump do (?:i|we) need for aquaponics"
+        r"|how often should (?:i|we) (?:cycle|circulate|pump) (?:the )?water in aquaponics|why are my aquaponics plants (?:turning )?yellow"
+        r"|do (?:i|we) need to add iron to aquaponics|how (?:do|can|should) (?:i|we|you) harvest (?:my )?tilapia|how (?:do|can|should) (?:i|we|you) breed tilapia|how (?:do|can|should) (?:i|we|you) make (?:homemade )?fish food|how (?:do|can|should) (?:i|we|you) (?:raise|grow) duckweed(?: for (?:fish|chicken|duck)? ?(?:food|feed))?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:raise|grow|farm) black soldier fl(?:y|ies)(?: larvae)?|what plants grow best in aquaponics|can (?:i|we) grow tomatoes in aquaponics"
+        r"|what (?:to do|do (?:i|we) do|should (?:i|we) do) (?:if|when) the power goes out (?:in|with) (?:my )?aquaponics"
+        r"|how (?:do|can|should) (?:i|we|you) clean (?:a |my |the )?fish tank(?: without killing (?:the |my )?fish)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # keeping clean when the water or the toilet doesn't run (a sanitation sweep, 2026-12-12: 27 of 40 went to the
     # model); core/offgrid_rules decides (`SANITATION`), core/craft_rules the toothpaste and ash lye it already had;
     # lice and scabies stay health questions

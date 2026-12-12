@@ -5,7 +5,11 @@ core.land_rules
 The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12)
 put `TREES` first: planting a tree, staking, pruning cuts and wound paint, a big branch, stump sprouts,
 identifying, growth rates, a windbreak, firewood trees, a hedgerow, coppicing, pollarding, seeds, cuttings, brown
-leaves and deer. `land_rule` answers by what
+leaves and deer. An aquaponics sweep (2026-12-12) put `AQUA` before `POND`: the nitrogen cycle, fish per gallon,
+plants per fish, grow beds, deep water culture, NFT, a bell siphon, ammonia, gasping fish, testing, tilapia's feed,
+warmth, harvest and breeding, oxygen, a pump's size and turnover, yellow plants and iron, fish food, black soldier
+fly larvae, plants and tomatoes, a power cut and a clean tank, never soap or bleach where fish live (a pond's
+aeration and harvest keep the pond sweep's rows). `land_rule` answers by what
 his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter
 cover crops and when they go in, grafting (a tree's spacing and years to fruit are core/orchard's), a swale, a pond's depth and
 its fish, a greenhouse's size, and keeping the harvest (potatoes, sweet potatoes, squash, roots, apples: each its own
@@ -188,6 +192,135 @@ BUYING = (
      "(parts of the rural South, Missouri, Arkansas, Texas and the Mountain West, for example). Search listings for "
      "\"unrestricted\" or \"no HOA\", then confirm with the county planning office and read the deed: an ad's word "
      "isn't enough. Building and septic codes usually still apply, even with no zoning."),
+)
+
+# fish and plants on one water (an aquaponics sweep, 2026-12-12: 24 of 40 went to the model, and "what to do if the
+# power goes out in aquaponics?" got the fridge's answer); checked before `POND`. The greenhouse course's lessons
+# (cycling, pH, feeding) answer theirs first. Never soap or bleach where fish live.
+AQUA = (
+    (r"\bnitrogen cycle\b",
+     "The nitrogen cycle in aquaponics: fish give off ammonia (toxic to them); bacteria living on every wet surface turn "
+     "it into nitrite (also toxic), and other bacteria turn that into nitrate, which plants take up as food. Cycling a "
+     "new system means growing those bacteria first, 4 to 6 weeks, before stocking many fish. Test ammonia, nitrite "
+     "and nitrate weekly while it settles."),
+    (r"\b(?:how many|how much)\b[^?]*\bfish\b[^?]*\b(?:per|a|each) (?:gallon|liter|litre)\b|\bstocking density\b",
+     "Fish per gallon in aquaponics: start light, about 1 lb of grown fish for every 5 to 10 gallons of tank (1 per 10 "
+     "while you learn). So a 275-gallon tote tank grows about 25 to 50 lb of fish at harvest, which means far fewer "
+     "fingerlings than people stock. More fish need more filtration and aeration; too many is the commonest way to "
+     "lose them."),
+    (r"\b(?:how many|ratio)\b[^?]*\bplants?\b[^?]*\bfish\b|\bfish to plants?\b|\bgrow bed\b[^?]*\bratio\b",
+     "Balancing plants and fish: the simple rule is grow bed volume about equal to fish tank volume (1:1, up to 2:1 "
+     "once it's running). Finer: about 40 to 50 grams of fish feed a day for each square yard of leafy greens, 50 to 80 "
+     "for fruiting plants like tomatoes. Rising nitrate means room for more plants; yellowing plants, more fish or "
+     "feed."),
+    (r"\bwhat(?:'s| is)\b[^?]*\b(?:grow bed|media bed)\b|\bmedia bed\b",
+     "A grow bed (media bed) is a container of gravel, expanded clay or lava rock that the fish water floods and drains "
+     "through. Plants root in it and the media is home to the bacteria and the filter that catches solids. 10 to 12 "
+     "in deep, flooded and drained by a timer or a bell siphon. The simplest, most forgiving kind of aquaponics."),
+    (r"\bdeep water culture\b|\bdwc\b|\braft (?:system|beds?|aquaponics)\b",
+     "Deep water culture (rafts): plants sit in holes in foam rafts floating on long troughs of fish water, roots "
+     "hanging in it, with air stones bubbling below. Great for lettuce and leafy greens, and used by commercial "
+     "growers. It needs a separate filter to take out solids and grow bacteria, since there's no media."),
+    (r"\bnft\b|\bnutrient film\b",
+     "NFT (nutrient film technique): plants sit in holes along gently sloped channels or pipes, and a thin stream of "
+     "fish water runs past their roots and back to the tank. Good for lettuce, herbs and strawberries; light, and "
+     "easy to harvest. It needs a good solids filter, and if the pump stops the roots dry fast."),
+    (r"\bbell siphons?\b|\bauto[- ]?siphon\b",
+     "A bell siphon drains a grow bed on its own once it fills, then stops, so the bed floods and drains without a "
+     "timer. A standpipe through the bed's bottom, a wider capped pipe (the bell) over it with notches at its base, "
+     "and a media guard around that. Water rises until it tops the standpipe, the falling water pulls a siphon and "
+     "empties the bed, and air through the notches breaks it. The pump's flow has to be enough to start it and "
+     "less than it drains; tune the standpipe height and the inflow."),
+    (r"\bammonia\b[^?]*\b(?:toxic\w*|poison\w*|level|high|spike)\b|\b(?:toxic\w*|high)\b[^?]*\bammonia\b",
+     "Ammonia is fish waste, and it burns their gills: above about 1 ppm fish suffer, worse in warm water and high pH. "
+     "Signs: gasping at the surface, red gills, lying on the bottom, not eating. Act: stop feeding, change a third of "
+     "the water with dechlorinated water of the same temperature, add aeration, and find why (overfeeding, a dead "
+     "fish, too many fish, a new system not cycled)."),
+    (r"\bfish\b[^?]*\bgasp\w*\b|\bgasp\w*\b[^?]*\bfish\b|\bfish\b[^?]*\bat the (?:surface|top)\b",
+     "Fish gasping at the surface means too little oxygen or poisoned water. Now: add air (an air pump and stone, a "
+     "fountain, splashing water in), stop feeding, and test ammonia and nitrite. Warm water holds less oxygen, so "
+     "heat, a dead pump, an algae die-off or overstocking are the usual causes; in a pond it's worst at dawn on hot, "
+     "still days. Change a third of the water if ammonia or nitrite is high."),
+    (r"\btest\w*\b[^?]*\b(?:ammonia|nitrite|nitrate)\b|\bwater test kit\b",
+     "Testing water for ammonia: a liquid test kit (the freshwater master kits test ammonia, nitrite, nitrate and pH) "
+     "is far more accurate than strips. Fill the tube to the line, add the drops, shake, wait the time, compare the "
+     "color in good light. Ammonia and nitrite should read 0 to 0.5 ppm in a settled system; nitrate rises and the "
+     "plants use it. Test weekly, and any time fish act odd."),
+    (r"\b(?:what|how)\b[^?]*\bfeed\b[^?]*\btilapia\b|\btilapia (?:food|feed)\b",
+     "Feeding tilapia: a floating fish pellet of about 32 to 40% protein (smaller crumbles for fingerlings), as much as "
+     "they clean up in 5 minutes, 2 or 3 times a day. They also eat duckweed, algae, black soldier fly larvae and "
+     "garden greens, which stretch the feed. Feed less when the water's cool; they stop eating below about 60 F. "
+     "Scoop out uneaten food."),
+    (r"\b(?:temperature|temp|warm|cold)\b[^?]*\btilapia\b|\btilapia\b[^?]*\b(?:temperature|temp|warm|cold)\b",
+     "Tilapia are tropical: best at 75 to 85 F, they slow below 70, stop eating near 60, and die around 50 to 55. So "
+     "outdoors in most of the US they're a summer fish, or kept in a heated greenhouse or indoors in winter. Check "
+     "your state's rules: some require a permit to keep live tilapia."),
+    (r"\b(?:keep|stay)\w*\b[^?]*\bfish\b[^?]*\bwarm\b|\bfish\b[^?]*\b(?:in|through|over) (?:the )?winter\b|\bheat\w*\b[^?]*\bfish tank\b",
+     "Keeping fish warm in winter: insulate the tank (foam board around and under it, a cover on top), keep it in the "
+     "greenhouse or indoors, and use an aquarium heater sized at about 3 to 5 watts per gallon with a guard, or a "
+     "water heater loop for big tanks. Or switch to cold-water fish for winter (trout, perch, bluegill) and keep "
+     "tilapia for summer. Plug heaters into a GFCI outlet."),
+    (r"^(?![^?]*\bponds?\b)[^?]*?(?:\b(?:add|more|increase)\b[^?]*\boxygen\b[^?]*\b(?:tank|fish|water)\b|\baerat\w*\b[^?]*\b(?:tank|fish)\b)",
+     "Adding oxygen to a fish tank: an air pump with air stones (the easiest; size the pump to the tank and the depth), "
+     "falling water from the grow bed's return, a fountain or a venturi on the pump outlet. Cooler water holds more "
+     "oxygen. Keep a battery or USB air pump for power cuts: fish die of no oxygen within hours in warm water."),
+    (r"\b(?:what )?size\b[^?]*\bpump\b|\bpump\b[^?]*\b(?:size|big|gph|flow)\b",
+     "Pump size for aquaponics: aim to move the fish tank's whole volume about once an hour. Read the pump's chart at "
+     "your head height (the height from the tank's water to the highest outlet), since flow drops fast with height: a "
+     "pump rated 400 gallons an hour may give 250 at 4 ft. Pick one that gives the tank's volume at your head, with "
+     "some to spare, and a valve to turn it down."),
+    (r"\bhow often\b[^?]*\b(?:cycle|turn ?over|circulat\w*|pump)\b[^?]*\bwater\b|\bturnover rate\b",
+     "How often to cycle the water: the whole fish tank's volume through the grow beds about once an hour, around the "
+     "clock (or flood-and-drain cycles of about 15 minutes in and 45 out). Too slow and ammonia builds; much faster "
+     "only wastes power. Top up evaporation with dechlorinated water."),
+    (r"\b(?:yellow\w*|pale)\b[^?]*\b(?:aquaponic|aquaponics)\b|\baquaponics?\b[^?]*\b(?:plants?|leaves)\b[^?]*\b(?:yellow\w*|pale)\b",
+     "Yellow aquaponics plants: usually iron (new leaves yellow with green veins) or a pH too high to take it up "
+     "(above about 7.2). Bring pH toward 6.8 to 7.0, then add chelated iron (ask \"do I need to add iron to "
+     "aquaponics?\"). Older leaves yellowing first means too little nitrogen: too few fish or too little feed for the "
+     "plants. Potassium and calcium run short too; seaweed or calcium carbonate fix them."),
+    (r"\biron\b[^?]*\baquaponics?\b|\baquaponics?\b[^?]*\biron\b|\bchelated iron\b",
+     "Iron in aquaponics: yes, usually: fish feed gives little, and plants show it as yellow new leaves. Add chelated "
+     "iron (DTPA, or EDDHA if your pH runs high) to about 2 ppm, every few weeks as the plants need it; it's safe for "
+     "fish at that level. Plain iron sulfate locks up at aquaponics' pH, so use the chelated kind."),
+    (r"^(?![^?]*\b(?:without killing|fish tanks?|tanks?)\b)[^?]*?(?:\bharvest\w*\b[^?]*\btilapia\b|\b(?:kill|butcher|dispatch)\w*\b[^?]*\btilapia\b)",
+     "Harvesting tilapia: stop feeding 2 or 3 days first and move them to clean water if you can (it clears the gut "
+     "and any muddy taste). Net them, then kill quickly: put them straight into an ice-water slurry, or a sharp blow "
+     "to the top of the head, then cut the gills to bleed. Scale, gut and fillet, and chill at once. A 1 lb tilapia "
+     "gives about a third of a pound of fillet."),
+    (r"\bbreed\w*\b[^?]*\btilapia\b|\btilapia\b[^?]*\b(?:breed\w*|spawn\w*|fry)\b",
+     "Breeding tilapia: they breed easily once the water stays above about 75 F and days are long. Keep a male with 3 "
+     "or 4 females; the female holds the eggs and then the fry in her mouth for 2 to 3 weeks. Move the fry to their "
+     "own tank or a net when she releases them, or the adults eat them; feed them powdered fish food. Too many fry "
+     "fast is the usual problem. Some states require a permit to keep or breed live tilapia."),
+    (r"\b(?:make|homemade|grow)\w*\b[^?]*\bfish (?:food|feed)\b",
+     "Homemade fish food: the easy ones are grown: duckweed in a shallow tank, black soldier fly larvae from food "
+     "scraps, earthworms or red wigglers from the worm bin, and garden greens. A paste of these, a little fish or meat "
+     "and flour, dried and crumbled, works for small fish. A good commercial pellet still makes the base, since "
+     "homemade food rarely gives fish all they need; stretch it with the grown foods."),
+    (r"\bblack soldier fl(?:y|ies)\b|\bbsf larvae\b|\bbsfl\b",
+     "Black soldier fly larvae: set up a bin (a tote or barrel) with drainage holes, a ramp up the side at about 35 to "
+     "40 degrees into a bucket, and food scraps, spent grain or manure inside. Adult flies (harmless, they don't bite "
+     "or come in the house) lay eggs on cardboard flutes hung over it. The larvae eat the waste, then crawl up the ramp "
+     "to pupate and drop into the bucket: feed for chickens and fish. Keep it warm (70 to 90 F) and damp, not soggy."),
+    (r"\b(?:what|which|best)\b[^?]*\bplants?\b[^?]*\baquaponics?\b|\baquaponics?\b[^?]*\b(?:best|what) (?:plants?|crops?|grows?)\b",
+     "Plants for aquaponics: leafy greens do best (lettuce, kale, chard, bok choy), with herbs (basil, mint, cilantro, "
+     "parsley) and watercress. Once the system is mature and well stocked, fruiting plants work: tomatoes, peppers, "
+     "cucumbers, strawberries. Root crops struggle in rafts but grow in deep media beds. Avoid plants that want acid "
+     "soil (blueberries)."),
+    (r"\btomato\w*\b[^?]*\baquaponics?\b|\baquaponics?\b[^?]*\btomato\w*\b",
+     "Tomatoes in aquaponics: yes, in a media bed at least 12 in deep, once the system has run several months and is "
+     "well stocked (they're hungry), with a trellis and plenty of light. Watch for yellow leaves (iron) and blossom end "
+     "rot (calcium; a little calcium carbonate buffer helps). Hand pollinate indoors by shaking the flower clusters."),
+    (r"\bpower\b[^?]*\b(?:out|outage|fail\w*|cut)\b[^?]*\b(?:aquaponics?|fish|tank|pond)\b|\b(?:aquaponics?|fish tank)\b[^?]*\bpower\b[^?]*\b(?:out|outage)\b",
+     "When the power goes out in aquaponics: oxygen first: run a battery or USB air pump (keep one charged), or stir "
+     "and splash the water by hand every half hour. Stop feeding until power's back (less waste, less oxygen used). "
+     "Fish can go hours without the filter but not without oxygen, least in warm water. A small generator or a 12 V "
+     "air pump on a car battery covers long outages."),
+    (r"\bclean\w*\b[^?]*\bfish tank\b|\bfish tank\b[^?]*\bclean\w*\b|\bwater change\b",
+     "Cleaning a fish tank without killing the fish: never all at once and never with soap or bleach. Change 10 to 20% "
+     "of the water, replacing it with dechlorinated water at the same temperature. Siphon solids from the bottom. In "
+     "aquaponics, leave the grow media and filter mostly alone: the bacteria living there keep the fish alive; rinse a "
+     "clogged filter in tank water, not tap water."),
 )
 
 POND = (
@@ -998,7 +1131,7 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`TREES`, planting and caring for trees, first;
-    `BUYING`, buying land and starting out; `POND`, the
+    `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
     and yard's, then `RULES`), or None; a fruit tree's spacing from its own
@@ -1013,7 +1146,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in TREES + BUYING + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

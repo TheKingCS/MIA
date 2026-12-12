@@ -674,11 +674,14 @@ def _without(pattern: re.Pattern, text: str) -> str:
     return pattern.sub(" ", text)
 
 
-# An animal and no person: the vet's work, not these words ("my dog is choking", "the hens are gasping").
+# An animal and no person: the vet's work, not these words ("my dog is choking", "the hens are gasping", "my fish are
+# gasping at the surface"); anyone named as a person still gets the floor.
 _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|rooster|horse|goat|cow|calf|pig|sheep|"
                      r"lamb|duck|rabbit|bird|birds|chicks?|deer|bull|steer|heifer|cattle|"
                      # a livestock sweep (2026-12-11): the herd said in plural, and the mothers by name
-                     r"goats|cows|pigs|piglets?|rabbits|ducks|ducklings?|turkeys?|ewes?|sows?|mares?|nanny)\b", re.I)
+                     r"goats|cows|pigs|piglets?|rabbits|ducks|ducklings?|turkeys?|ewes?|sows?|mares?|nanny|"
+                     # an aquaponics sweep (2026-12-12): "why are my fish gasping at the surface?" got the person's floor
+                     r"fish|fishes|tilapia|trout|catfish|koi|goldfish|minnows?|crayfish)\b", re.I)
 # An animal giving birth: her own labor, never a person's, whoever asks what to do (a livestock sweep, 2026-12-11:
 # "what do I do when my goat is in labor?" got a person's childbirth steps)
 _ANIMAL_BIRTH = re.compile(_ANIMAL.pattern + r"\s+(?:is |'s |are |keeps )?(?:in labou?r|giving birth|kidding|calving|lambing|"

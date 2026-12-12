@@ -6,7 +6,8 @@ Ready for the power going out (the live sweep, 2026-11-25: "What do I do if the 
 generic list that knew nothing of his own stores): the first things to do, in fixed words from Ready.gov and the
 USDA's food safety guidance, then his own readiness from his records (core/preparedness.say: water against his
 target, days of food from the staples, the generator's days on the fuel he has), then the outage clock for when it
-happens (core/outage.py: "the power went out" starts it) and the drill that practises it.
+happens (core/outage.py: "the power went out" starts it) and the drill that practises it. A power cut in
+aquaponics or a fish tank is the fish's oxygen, not this checklist (`_NOT`, an aquaponics sweep, 2026-12-12).
 
 How: `reply(context, words)` answers the question asked ahead ("what do I do if the power goes out for a week?",
 "if we lose power for a few days...", "how do I prepare for a power outage?", "what do I need for a power outage?": a weather sweep,
@@ -42,7 +43,9 @@ _ASKED = re.compile(r"\bwhat (?:do|should) (?:i|we) (?:need|have|keep) (?:for|in
                     r"(?!.*\b(?:last (?:year|month|week|winter)|ago|remember)\b)", re.I)
 _NOT = re.compile(r"\b(?:bill|bills|rate|rates|company'?s? number|solar panels?|power tools?|power steering|power "
                   r"washer|power supply|power bank|powerpoint|game|show|movie|drill|right now|comes back|came back|still "
-                  r"out|legs?|arms?|scream|sump pump|truck|cabin|inverter|again tonight)\b", re.I)
+                  r"out|legs?|arms?|scream|sump pump|truck|cabin|inverter|again tonight|"
+                  # the fish's oxygen, not the house's checklist (an aquaponics sweep, 2026-12-12: it got the fridge)
+                  r"aquaponics?|fish ?tanks?|aquariums?)\b", re.I)
 
 
 # "how long will food last in the freezer without power?" (a sweep, 2026-12-01: it went to the model)

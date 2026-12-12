@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2484 files, 511,227 lines; 2484 files describe themselves; 26,274 of 26,420 classes and functions are documented.
+2485 files, 511,468 lines; 2485 files describe themselves; 26,278 of 26,424 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 283,461 lines; 12,577 of 12,655 classes and functions documented
+908 files, 283,617 lines; 12,577 of 12,655 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1157 files, 142,279 lines; 11,257 of 11,325 classes and functions documented
+1158 files, 142,364 lines; 11,261 of 11,329 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1248,6 +1248,7 @@
 - `tests/test_appearance.py`: The glass design system's foundation (prompt 24 phase A2, DEC-0183, DEC-0184; web/tokens.css, web/themes.css, core/themes.py, tools/css_colours.py): the five surface tiers exist as tokens with defaults inside their ranges; the glass material draws every tier from its tokens; a theme can set a tier o
 - `tests/test_application_daily_occasions.py`: Unit tests for core.application.MIAApplication._check_daily_occasions() and its per-check exception isolation (2026-09-14 stabilization pass).
 - `tests/test_approval_binding.py`: Tests for approvals bound to the card (WP-02, REQ-SEC-016, core/actions.py): an approval holds only for the card exactly as it was shown; a changed card, another card's binding, or a second approval does nothing.
+- `tests/test_aquaponics_sweep.py`: An aquaponics sweep (2026-12-12): forty aquaponics, tank and fish-raising questions through whole turns; twenty-four had gone to the model, "why are my fish gasping at the surface?" got a person's emergency floor, and a power cut got the fridge's checklist.
 - `tests/test_arduino_labs.py`: Build With Arduino on his Mega or Nanos (core/arduino_path.py, core/boards.py, and the bench, simulator and course page on any board): every check's marker is printed by a lab's sketch and only by its own; each lab wired as built passes its checks in the simulator on the Arduino's 5 V and 10-bit ADC
 - `tests/test_art_studio.py`: MIA paints (DEC-0140, core/art_studio.py): a description becomes a picture on the PC's own image engine (ComfyUI), kept in the person's folder, and can go up as their theme's backdrop or, as a crest, on the Character card. Tested against a stand-in ComfyUI on a local port: the same HTTP calls, a tin
 - `tests/test_asset_parts.py`: Parts per asset (core/asset_parts.py and its voice tools): the parts an asset uses are stated links to the household's inventory and materials, listed with what's on hand, out and low first; adding and removing go through the same actions the asset page uses.
