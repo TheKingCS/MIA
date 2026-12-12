@@ -3623,6 +3623,46 @@ _OWN_TOOLS = (
                                  r"is) the rundown)(?: (?:on|for) today| please)?\s*[?.!]*\s*$", re.I), False),
     # harvest timing, plants for his household, how often upkeep, a wood stove's size (a sweep with the plans checked,
     # 2026-12-01: each went to the model)
+    # growing more from what he has: mushrooms indoors, sprouts, microgreens, grafting, cuttings and seeds (a propagation
+    # sweep, 2026-12-12: 33 of 40 went to the model, "when do I harvest microgreens?" got "which crop?"), before the
+    # harvest's routes; core/land_rules.PROPAGATE decides, core/making_facts the shiitake logs and bags and core/crop_growing growing microgreens, which they already had
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"(?:can|could) (?:i|we|you) grow (?:oyster )?mushrooms (?:on|in|with) (?:used )?coffee grounds"
+                             r"|what(?:'s| is| are) (?:the|this|that) white (?:fuzz|stuff|mold|threads?) on (?:my |the )?mushroom (?:block|bag|logs?|jar|substrate)s?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:make|build) (?:a )?still air box(?: for mushrooms)?"
+                             r"|what (?:humidity|temperature and humidity|conditions) do (?:oyster )?mushrooms need(?: to fruit)?"
+                             r"|how (?:do|can|should) (?:i|we|you) sprout (?:seeds|beans|lentils|alfalfa|broccoli seeds?) in a (?:mason )?jar"
+                             r"|(?:which|what) seeds are (?:good|best|safe) (?:for|to) sprout(?:ing)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my )?sprouts (?:from )?(?:going |getting )?(?:moldy|molding|slimy)"
+                             r"|are (?:raw )?(?:alfalfa |mung bean |bean |broccoli )?sprouts safe(?: to eat)?(?: raw)?"
+                             r"|(?:what|which) microgreens (?:grow (?:the )?fastest|are (?:the )?(?:fastest|easiest|best))"
+                             r"|why are (?:my )?microgreens (?:falling over|flopping|leggy|so tall|dying)"
+                             r"|when (?:do|should) (?:i|we|you) (?:harvest|cut|pick) (?:my )?microgreens"
+                             r"|what(?:'s| is) whip(?: and |-and-| & )tongue grafting"
+                             r"|when is the (?:best )?time to graft (?:my )?(?:fruit|apple|pear) trees"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:collect|cut|take|store|keep) scion ?wood(?: until spring| over winter)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:bud ?graft|chip ?bud) (?:a |my )?(?:peach|plum|cherry|apple|pear)(?: trees?)?"
+                             r"|what rootstock should (?:i|we) (?:use|get|buy|choose) for (?:a |my )?(?:small |dwarf )?(?:apple|pear|peach|cherry|fruit) tree"
+                             r"|how (?:do|can|should) (?:i|we|you) take cuttings (?:from|of) (?:a |my )?fig(?: tree)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:root|propagate) (?:blueberr(?:y|ies)(?: cuttings| bushes)?|blueberry cuttings)"
+                             r"|how (?:do|can|should) (?:i|we|you) propagate grapes(?: from cuttings)?"
+                             r"|what(?:'s| is) air layering"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:divide|split) (?:my )?rhubarb"
+                             r"|how (?:do|can|should) (?:i|we|you) propagate (?:my )?(?:raspberries|blackberries)"
+                             r"|how (?:do|can|should) (?:i|we|you) root (?:a )?willow(?: cuttings?)?"
+                             r"|can (?:i|we|you) use willow water (?:as|for) (?:a )?rooting hormone"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:start|grow) (?:a )?trees? from (?:a )?seeds?"
+                             r"|do apple seeds grow true(?: to type)?"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:stratify|cold stratify) (?:tree |fruit tree |nut )?seeds"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) grow microgreens (?:on a windowsill|in a window|indoors|inside|at home)\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"how (?:do|can|should) (?:i|we|you) inoculate (?:a |my )?logs?(?: with shiitake(?: plugs| spawn)?)?"
+                               r"|what (?:kind of )?wood is best for (?:shiitake|mushroom) logs"
+                               r"|how (?:do|can|should) (?:i|we|you) force(?: fruit)? (?:a |my )?shiitake logs?"
+                               r"|why (?:are|is) (?:my )?mushroom (?:bags?|jars?|blocks?) turning green"
+                               r"|how (?:do|can|should) (?:i|we|you) grow lion'?s mane(?: at home)?"
+                               r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "

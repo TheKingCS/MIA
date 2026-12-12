@@ -2,7 +2,12 @@
 core.land_rules
 =================
 
-The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12)
+The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A propagation sweep (2026-12-12) put
+`PROPAGATE` first: oysters on coffee grounds, white fuzz (mycelium) and what isn't, a still air box, fruiting humidity,
+sprouting in a jar, the seeds for it (never nightshades), moldy sprouts, raw sprouts' risk, microgreens (their light,
+falling over, harvest and the fastest; growing them is core/crop_growing's), whip and tongue and bud grafting, when to graft, collecting and storing scion
+wood, blueberry and willow cuttings, willow water, air layering, dividing rhubarb, raspberry suckers, apple seeds not
+true to type (a tree from seed keeps `TREES`'s row); the safety in each answer (`_NEVER_WILD`, `_RAW_SPROUTS`, `_GRAFT_KNIFE`). A tree sweep (2026-12-12)
 put `TREES` first: planting a tree, staking, pruning cuts and wound paint, a big branch, stump sprouts,
 identifying, growth rates, a windbreak, firewood trees, a hedgerow, coppicing, pollarding, seeds, cuttings, brown
 leaves and deer. An aquaponics sweep (2026-12-12) put `AQUA` before `POND`: the nitrogen cycle, fish per gallon,
@@ -719,6 +724,139 @@ LAWN = (
 )
 
 # Planting and caring for trees, checked first (a tree sweep, 2026-12-12). Fruit trees keep core/orchard.
+# growing more from what he has: mushrooms indoors, sprouts, microgreens, grafting, cuttings, layering and seeds
+# (a propagation sweep, 2026-12-12: 33 of 40 went to the model), checked first; the safety in each answer
+_NEVER_WILD = (" Eat only what you grew from spawn you bought and can name: anything else that comes up on the "
+               "block or the bed, don't eat.")
+_GRAFT_KNIFE = " Cut away from your hand and body with a sharp grafting knife: a dull one slips."
+_RAW_SPROUTS = (" Sprouts grow in the warm, wet conditions germs like: young children, older people, anyone "
+                "pregnant or with a weak immune system should eat them cooked, not raw.")
+PROPAGATE = (
+    (r"\bcoffee grounds?\b[^?]*\bmushrooms?\b|\bmushrooms?\b[^?]*\bcoffee grounds?\b",
+     "Oyster mushrooms on coffee grounds: yes, for a small batch. Use grounds within a day of brewing (they're "
+     "already pasteurized by the hot water), mix in oyster grain spawn at about 1 part spawn to 10 of grounds, pack "
+     "it in a clean bag or bucket with a few small holes, and keep it dark at room temperature. In 2 to 4 weeks it "
+     "turns white all through; then open a hole to the air and light, mist it, and mushrooms come in about a week. "
+     "Grounds alone mold easily: a little straw or cardboard mixed in helps." + _NEVER_WILD),
+    (r"\bwhite (?:fuzz|mold|stuff|threads?)\b[^?]*\b(?:mushroom|block|bag|log|substrate|jar)s?\b",
+     "White fuzz on a mushroom block is almost always the mycelium itself: the mushroom growing through it, and "
+     "what you want to see. Even, cottony or rope-like white is healthy. Worry about green, blue-green, black, pink "
+     "or orange patches, a slimy or sour-smelling block, or fluffy grey fuzz that grows fast and collapses: those "
+     "are molds or bacteria. A spotted block goes outside or in the compost, sealed, not opened indoors." + _NEVER_WILD),
+    (r"\bstill air box\b",
+     "A still air box: a clear plastic tote turned upside down with two arm holes about 4 in across cut in one "
+     "long side (heat a tin can's edge to melt them clean). Wipe it inside with 70% rubbing alcohol, let it settle "
+     "for a few minutes, and work slowly inside it so no air stirs: it keeps falling spores off your jars and bags "
+     "while they're open. Keep flames away from the alcohol, and let it dry before you light anything."),
+    (r"\b(?:humidity|moisture|fresh air|fruiting conditions?)\b[^?]*\bmushrooms?\b|\bmushrooms?\b[^?]*\b(?:humidity|fresh air)\b",
+     "Oyster mushrooms fruiting: high humidity, about 85 to 95%, misting the air (not soaking the mushrooms) "
+     "2 to 3 times a day or using a tent of plastic with holes; plenty of fresh air (long thin stems and small caps "
+     "mean too little); indirect light like a bright room, never direct sun; 55 to 75 F depending on the strain. "
+     "Pick them when the cap edges are still curled down, before they flatten and drop spores." + _NEVER_WILD),
+    (r"\bsprout\w*\b[^?]*\b(?:jar|mason)\b|\b(?:jar|mason)\b[^?]*\bsprout\w*\b",
+     "Sprouting in a jar: 1 to 2 tablespoons of small seed (alfalfa, broccoli) or about 1/2 cup of beans or "
+     "lentils in a clean quart jar; soak in cool water 4 to 12 hours, then drain through a screen or cloth lid. "
+     "Rinse and drain well 2 to 3 times a day, leaving the jar tipped upside down at an angle so it drains and "
+     "breathes, out of direct sun. Ready in 3 to 6 days; a few hours of light at the end greens them. Rinse, dry "
+     "them well and keep them in the fridge, eaten within a few days." + _RAW_SPROUTS),
+    (r"\b(?:which|what|best|good)\b[^?]*\bseeds?\b[^?]*\bsprout\w*\b",
+     "Seeds for sprouting: alfalfa, broccoli, radish, clover, mustard, mung beans, lentils, chickpeas, fenugreek and "
+     "sunflower all sprout well. Buy seed sold for sprouting: garden seed can be treated with fungicide. Never "
+     "sprout tomato, potato, pepper or eggplant seeds (their sprouts are toxic), and cook kidney and other big "
+     "beans' sprouts: raw they carry a lectin that makes people sick." + _RAW_SPROUTS),
+    (r"\bsprout\w*\b[^?]*\b(?:mold\w*|slim\w*|smell\w*|rot\w*)\b",
+     "Keeping sprouts from going moldy: rinse with cool clean water 2 to 3 times a day, drain them really well "
+     "(standing water is the trouble), keep the jar tipped so air moves, out of heat and sun, and start with a "
+     "clean jar each batch. Fine white fuzz on the roots that vanishes when you rinse is root hairs, not mold. "
+     "Sprouts that are slimy, smell sour or have fuzzy grey, green or black patches go in the compost, all of "
+     "them." + _RAW_SPROUTS),
+    (r"\b(?:raw )?sprouts?\b[^?]*\b(?:safe|raw|salmonella|e\.? ?coli|sick)\b",
+     "Raw sprouts carry a real food-poisoning risk: alfalfa, mung bean, clover and radish sprouts have caused "
+     "outbreaks of salmonella and E. coli, because seeds can carry the germs and sprouting's warm wet days grow "
+     "them; rinsing doesn't remove it. Most healthy adults eat them without trouble, but cooking them until hot "
+     "all through is the safe way." + _RAW_SPROUTS),
+    (r"\bmicrogreens?\b[^?]*\b(?:fall\w* over|flop\w*|leggy|tall|thin|stretch\w*|dying|die|wilt\w*)\b",
+     "Microgreens falling over: if they're tall, pale and thin, they're stretching for light: put them in the "
+     "brightest window or 2 to 4 in under a grow light 12 to 16 hours a day. If they collapse at the soil line with "
+     "a pinched, dark stem, it's damping off, a fungus: water from below, don't sow so thick, give them air (a "
+     "small fan), and start the next tray in fresh mix and a cleaned tray."),
+    (r"\b(?:harvest|cut|pick)\w*\b[^?]*\bmicrogreens?\b|\bmicrogreens?\b[^?]*\b(?:harvest|ready|cut)\w*\b",
+     "Harvesting microgreens: most are ready in 7 to 21 days, when the first pair of leaves (the seed leaves) is "
+     "open and before many true leaves come; radish and mustard about 7 to 10 days, peas and sunflower 10 to 14. "
+     "Cut them with clean scissors just above the soil, rinse and dry, and keep them in the fridge for up to a "
+     "week. Most don't regrow: the soil goes to the compost or the chickens."),
+    (r"\bmicrogreens?\b[^?]*\b(?:fast\w*|quick\w*|easiest|best|which|what)\b|\b(?:fast\w*|quick\w*|easiest|best|which)\b[^?]*\bmicrogreens?\b",
+     "Fastest microgreens: radish, mustard, cress and arugula (about 7 to 10 days), broccoli and kale (8 to 12), "
+     "then pea shoots and sunflower (10 to 14, sweet and filling). Basil and cilantro are slow (3 to 4 weeks). Radish "
+     "or broccoli is the best first tray."),
+    (r"\bwhip(?:[- ]and[- ]| ?& ?)tongue\b",
+     "Whip and tongue grafting joins a scion and a rootstock of the same thickness (pencil-thick). Cut each with one "
+     "long smooth slanting cut about 1 to 1.5 in long, then a second cut down into each slant a third of the way "
+     "from its tip (the tongue). Slide them together so the tongues lock and the green layer under the bark lines "
+     "up on at least one side, wrap tightly with grafting tape or a rubber band, and seal the scion's top. It's "
+     "done in late winter or early spring, with dormant scions." + _GRAFT_KNIFE),
+    (r"\b(?:bud(?:ding)? graft\w*|chip bud\w*|t[- ]bud\w*|budding)\b",
+     "Bud grafting (chip or T-budding), for peaches, plums, cherries and apples: in mid to late summer, when the "
+     "bark slips, cut a plump bud from this year's growth of the variety you want with a shield of bark, set it into "
+     "a matching cut low on the rootstock's stem, and wrap it firmly, the bud itself left uncovered or under one "
+     "thin layer of budding tape. After 2 to 3 weeks a green bud means it took; next spring cut the rootstock off "
+     "just above it so the bud grows into the tree." + _GRAFT_KNIFE),
+    (r"\b(?:when|time|month|season)\b[^?]*\bgraft\w*\b|\bgraft\w*\b[^?]*\b(?:when|time|month|season)\b",
+     "When to graft fruit trees: bench grafts (whip and tongue, cleft) in late winter to early spring with dormant "
+     "scions, and on trees in the ground as the rootstock's buds start to swell, before full leaf; budding in mid "
+     "to late summer when the bark slips. Scions must still be dormant when you graft them, so cut them in "
+     "winter and keep them cold." + _GRAFT_KNIFE),
+    (r"\b(?:stor\w*|keep\w*)\b[^?]*\bscions?\b|\bscions?\b[^?]*\b(?:stor\w*|keep\w*)\b",
+     "Storing scion wood until spring: label each bundle, wrap it in a barely damp paper towel or sawdust inside a "
+     "sealed plastic bag, and keep it in the fridge at 32 to 40 F for up to 2 to 3 months. Keep it away from "
+     "apples, bananas and other ripening fruit, whose ethylene gas wakes the buds. Throw out any that dried, "
+     "molded or whose buds started to swell."),
+    (r"\bscions?\b",
+     "Collecting scion wood: in mid to late winter, while the tree is fully dormant, cut pencil-thick shoots of last "
+     "year's growth, 6 to 12 in long, from a healthy tree of the variety you want, from the sunny outside of the "
+     "tree. Skip the fat fruiting buds and the water sprouts. Label them right away and store them cold and moist "
+     "until you graft." + _GRAFT_KNIFE),
+    (r"\bblueberr\w*\b[^?]*\bcuttings?\b|\bcuttings?\b[^?]*\bblueberr\w*\b|\b(?:root|propagat)\w*\b[^?]*\bblueberr\w*\b",
+     "Rooting blueberry cuttings: in early summer, take 4 to 6 in softwood tips from new shoots that are firm but "
+     "still bend; or in late winter take pencil-thick hardwood pieces 4 to 5 in long. Strip the lower leaves, dip "
+     "the bottom in rooting hormone, and set them 2/3 deep in a mix of peat and perlite (blueberries want acid). "
+     "Keep softwood cuttings humid under plastic in bright shade. Roots take 6 to 12 weeks; grow them on a year "
+     "before planting out."),
+    (r"\bair[- ]?layer\w*\b",
+     "Air layering roots a branch while it's still on the plant: on a pencil to finger-thick branch, cut a ring of "
+     "bark about 1 in wide all round and scrape the green layer, dust it with rooting hormone, wrap it in a "
+     "handful of damp sphagnum moss, then wrap that in plastic tied at both ends and foil to keep the sun off. "
+     "Roots show in the moss in 1 to 3 months; then cut the branch off below them and pot it. It works for figs, "
+     "apples, citrus, magnolias and many shrubs."),
+    (r"\b(?:divid\w*|split\w*)\b[^?]*\brhubarb\b|\brhubarb\b[^?]*\b(?:divid\w*|split\w*)\b",
+     "Dividing rhubarb: in early spring as the buds show (or in fall), every 5 to 8 years or when the stalks get "
+     "thin. Dig up the crown, cut it with a sharp spade or knife into pieces each with 1 to 3 buds and a good "
+     "chunk of root, and replant them 3 ft apart with the buds just under the soil, in rich ground. Don't pick from "
+     "the new plants the first year. Only the stalks are food: the leaves are poisonous to people and animals."),
+    (r"\b(?:propagat\w*|more|divid\w*|transplant\w*)\b[^?]*\b(?:raspberr\w*|blackberr\w*)\b",
+     "Propagating raspberries: they do it themselves. In early spring or fall dig the suckers (new canes coming up "
+     "away from the row) with a good piece of root and replant them. Black raspberries and blackberries root at "
+     "their tips: bury a cane's tip 2 to 4 in deep in late summer and dig the new plant next spring. Take them only "
+     "from healthy plants with no virus (mottled, curled leaves), and plant them where no raspberries grew recently."),
+    (r"\bwillow water\b",
+     "Willow water as rooting hormone: yes, it helps. Willow holds natural rooting compounds (and salicylic acid). "
+     "Cut young willow twigs into short pieces, about a cup of them, soak them in a quart or two of water for 1 to "
+     "2 days (or pour boiling water over them and let it cool overnight), then stand your cuttings in it overnight "
+     "or water them with it. It keeps a month or two in the fridge. It's gentler than store powder, not stronger."),
+    (r"\b(?:root\w*|propagat\w*|grow\w*)\b[^?]*\bwillow\b[^?]*\bcuttings?\b|\bwillow cuttings?\b",
+     "Rooting willow: the easiest tree there is. In late winter or early spring cut pencil to thumb-thick pieces "
+     "from last year's growth, 8 to 12 in long (or poles several feet long, for a living fence), and push them "
+     "2/3 into moist ground, right way up (buds pointing up), or stand them in a jar of water until roots show. "
+     "Keep them watered the first summer. Keep willows at least 50 ft from wells, septic lines and pipes: their "
+     "roots go after water."),
+    (r"\btrue to (?:type|variety|seed)\b|\b(?:apple|pear|fruit|peach) (?:seeds?|pips?)\b[^?]*\b(?:grow|same|true)\b",
+     "Apple seeds don't grow true: every seed is a cross between its tree and whatever pollinated it, so the new "
+     "tree's apples will be different and usually small and sour (good for cider or a rootstock, now and then a "
+     "great new one), and a seedling apple takes 6 to 10 years to fruit. To get the same apple, graft it. Peaches "
+     "and apricots come closer to their parents from seed, though still not exact."),
+)
+
+
 TREES = (
     (r"^(?![^?]*\b(?:deep|depth|windbreak|hedge\w*|when|time)\b)[^?]*\bplant (?:a |the )?(?:new )?trees?\b",
      "Planting a tree: dig the hole 2 to 3 times as wide as the root ball but only as deep, so the root flare "
@@ -786,7 +924,7 @@ TREES = (
      "6 to 10 ft up, every few years, so it sprouts a head of straight shoots out of reach of livestock and deer. "
      "Willow, lime, plane and mulberry take it well. Start young and keep the cycle going: a long-neglected "
      "pollard is risky to recut."),
-    (r"\b(?:grow|start)\w*\b[^?]*\btrees?\b[^?]*\bfrom seed\b|\btree seeds?\b",
+    (r"\b(?:grow|start)\w*\b[^?]*\btrees?\b[^?]*\bfrom (?:a )?seeds?\b|\btree seeds?\b",
      "Growing trees from seed: collect ripe seeds in fall; many (oaks, maples, nuts, fruit) need a winter's cold "
      "(stratification): plant them outside in fall in a protected bed, or keep them in damp sand in the fridge 60 to "
      "120 days, then sow in spring. Acorns and nuts go in fresh, before they dry. Screen against squirrels."),
@@ -1130,7 +1268,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`TREES`, planting and caring for trees, first;
+    """Pure logic. The rule of thumb his words ask about (`PROPAGATE`, mushrooms indoors, sprouts, microgreens,
+    grafting, cuttings and seeds, first; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
@@ -1146,7 +1285,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in PROPAGATE + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2569 files, 534,610 lines; 2569 files describe themselves; 27,587 of 27,733 classes and functions are documented.
+2570 files, 534,901 lines; 2570 files describe themselves; 27,594 of 27,740 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 301,101 lines; 13,569 of 13,647 classes and functions documented
+949 files, 301,280 lines; 13,569 of 13,647 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -446,7 +446,7 @@
 - `core/lab_reading_actions.py`: The Lab's changes on the web (DEC-0113 canvas Lab, DEC-0125: the Lab had no phone screen). `lab_reading.add` logs a reading to a series in the Data Logger (core/data_logger_manager.py), joining an existing series whatever its case and starting a new one with its first reading; `lab_reading.delete` t
 - `core/land_need.py`: "How many acres do I need to be self-sufficient?" worked out in code for his household (a live sweep, 2026-12-01: the model said "around 2 acres... a more realistic estimate might be closer to 2 acres"; Zac's goal: self-sufficiency and off-grid living). The land each part takes, added up, each from 
 - `core/land_options.py`: What his land could give him, from what MIA keeps of it (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"). One question ("what could my land give me?", "what can I do with my creek and wind?") goes through each resource she knows and says what it
-- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12) put `TREES` first: planting a tree, staking, pruning cuts and wound paint, a big branch, stump sprouts, identifying, growth rates, a windbreak, firewood trees, a hedgerow, coppicing, poll
+- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A propagation sweep (2026-12-12) put `PROPAGATE` first: oysters on coffee grounds, white fuzz (mycelium) and what isn't, a still air box, fruiting humidity, sprouting in a jar, the seeds for it (never nightshades)
 - `core/land_sums.py`: The land's everyday sums and rules of thumb, in code (a land and field sweep, 2026-12-02: each went to the model):
 - `core/learned.py`: What MIA has learned about him on her own, each habit with its evidence and its own reset (DEC-0282, LS-10, REQ-LS-004). Three kinds today:
 - `core/learned_week.py`: What she learned this week (brainstorm round 16, 2026-11-25): so he sees her getting better, the week in plain words from her own records: what she kept about him (core/user_memory_manager), the skills he taught her (core/taught_skills), and how often he had to fix what she did, area by area (core/c
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1198 files, 147,000 lines; 11,574 of 11,642 classes and functions documented
+1199 files, 147,112 lines; 11,581 of 11,649 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2039,6 +2039,7 @@
 - `tests/test_project_status.py`: "How's the shed coming along?" (core/project_status.py, brainstorm round 19): one project's picture from his records, said in code, only for a project of his; and its whole cost (its money and his hours).
 - `tests/test_project_time.py`: The hours he puts into his projects (core/project_time.py, 2026-11-25): "log 2 hours on the shed build" adds them to that project's time log, undoable, only for a project of his; the hours are read back by project or by day; the time log survives a save and a reload; hours on a project he doesn't ha
 - `tests/test_project_tool.py`: Unit tests for modules.toolbox.tools.project_tool's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).
+- `tests/test_propagation_sweep.py`: A propagation sweep (2026-12-12): forty questions on growing mushrooms indoors, sprouts, microgreens, grafting, cuttings and trees from seed through whole turns; thirty-three had gone to the model.
 - `tests/test_property_module.py`: Unit tests for modules.property.module's pure functions — same style and, deliberately, near-identical cases to tests/test_garage_module.py, since the two modules share the same logic shape and differ only in which Maintenance categories they filter to.
 - `tests/test_property_photo.py`: A property's photo (Q-0014, 2026-11-07): kept in the household's own folder, linked with a name that changes with the file, and never served from outside that folder.
 - `tests/test_property_summary.py`: A property's summary over the last 12 months, with the months of rent logged and the year's pace said as an estimate (core/assistant_tools get_property_summary, the rentals conversation check 2026-11-26: one month's rent had been read as a 0.64% cap rate "doing well").
