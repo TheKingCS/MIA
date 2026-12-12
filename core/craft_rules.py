@@ -22,7 +22,12 @@ selling online (what sells on Etsy, its fees and what a shop makes, in US dollar
 Marketplace), carving a spoon and the woods for carving, spinning, felting and
 starting to knit, sewing a button, a first quilt, a basket, soap without lye, paper, brazing and sweating copper pipe,
 and (a metalwork sweep, 2026-12-11) annealing steel and what a forge is made of.
-A lumber and sawmilling sweep (2026-12-12) puts `LUMBER` before everything: a milling chain, quartersawing and
+A joinery and furniture sweep (2026-12-12) puts `JOINERY` before everything: dovetails, a half lap, box joints,
+rabbets, pocket screws, biscuits, a Domino, a bridle joint, drawboring, the strongest joint, clamps, squeeze-out,
+glue, a tabletop and wood movement, a bookshelf, a table, drawers, a frame-and-panel door, squaring a cabinet, a
+loose chair, a blanket chest, a Shaker box, steam bending, a cut list, milling rough lumber, snipe, table saw safety
+and a tight miter.
+A lumber and sawmilling sweep (2026-12-12) puts `LUMBER` after it: a milling chain, quartersawing and
 flat-sawing, warping and sealed ends, end checks, moisture for furniture, a solar kiln, free wood and tree services,
 figure, crotches and burls, toxic woods, cedar boards, handle wood, bowl and outdoor woods, oak from ash, identifying
 wood, a board foot, a walnut log's worth, selling and storing lumber, powderpost beetles, killing bugs, and kiln- or
@@ -78,6 +83,157 @@ def _walnut_log(context) -> str:
             "a small, crooked or yard tree with metal in it often nothing. Get two or three bids from mills or log "
             "buyers, never sell standing trees on one offer, and tell me the log's diameter and length to scale it.")
 
+
+# A joinery and furniture sweep (2026-12-12: 34 of 40 went to the model), checked first: the joints, glue and
+# clamps, wood movement, furniture builds (sizes and materials are the plans' material_list and cut_list), squaring,
+# chairs, steam bending, milling lumber square and the machines' safety. A mortise and tenon, a dado, a panel
+# glue-up, a workbench, glue's clamp time, jointing and tearout stay the older rows' and the course's.
+JOINERY = (
+    (r"\bdovetail\w*\b",
+     "Hand-cut dovetails, tails first: mark the baseline on both boards with a marking gauge set to the other board's "
+     "thickness; lay out the tails (a 1:6 slope for softwood, 1:8 for hardwood) and saw down to the line on the waste "
+     "side; chop the waste out with a chisel from both faces, half way each. Stand the tail board on the pin board, "
+     "knife around the tails, square the marks down, saw on the waste side and chop. Pare to fit: snug by hand, a few "
+     "taps to close, never forced. Practice on pine first."),
+    (r"\bhalf[- ]lap\b|\blap joint\b",
+     "A half-lap joint: each board cut away to half its thickness where they cross or meet, so they overlap flush: "
+     "strong in glue, simple, and good for frames, a workbench's base, and crossing stretchers. Mark the width from "
+     "the other board, saw the shoulders to half depth, make several kerfs between, chisel out the waste, and pare "
+     "the cheek flat. A router or a dado blade does it fast."),
+    (r"\bbox joints?\b|\bfinger joints?\b",
+     "A box joint (finger joint): square interlocking fingers, strong from all that glue surface. On a table saw, a jig "
+     "on the miter gauge with a key the width of the dado blade: cut a slot, move the board over the key, cut the "
+     "next, and so on; the mating board starts offset by one finger. Test on scrap until it slides together by hand; "
+     "fingers a little proud, sanded flush after."),
+    (r"\brabbet\w*\b|\brebate\b",
+     "A rabbet is a step cut along a board's edge or end: a recess open on two sides, for a cabinet's back panel, a "
+     "drawer's corners, or a box. Cut it with a router and a rabbeting bit, a dado blade on the table saw with a "
+     "sacrificial fence, two passes on the table saw, or a rabbet plane. Glue plus nails or screws make it strong."),
+    (r"\bpocket[- ]?(?:hole|screw)s?\b",
+     "Pocket screws: a jig drills an angled hole into one board's face so a screw pulls it tight to the other. Set the "
+     "jig and the stepped bit's collar for the wood's thickness, clamp the jig, drill, then clamp the joint flat (a "
+     "face clamp) and drive the self-tapping pocket screws: coarse thread for softwood and plywood, fine for hardwood. "
+     "Glue adds strength. Good for face frames, cabinets and quick furniture; hide the holes underneath or behind."),
+    (r"\bbiscuit (?:joiner|joint|slot|cutter)s?\b|\bbiscuits?\b[^?]*\b(?:joint|panel|wood\w*|glue)\b",
+     "A biscuit joiner cuts matching half-moon slots in two edges for a compressed beech biscuit and glue; the biscuit "
+     "swells and locks. Mark across the joint, set the fence for the board's center, plunge each mark, glue slots and "
+     "biscuits, and clamp. It mostly aligns panels and miters; it adds little strength to an edge joint."),
+    (r"\bdomino (?:joiner|tenons?|machine)s?\b|\bfestool domino\b",
+     "A Domino is Festool's joiner: it cuts mortises for loose tenons (flat, rounded hardwood \"dominoes\") in both "
+     "pieces, making a strong, quick mortise-and-tenon joint for frames, tables and chairs. It's costly; a router jig "
+     "or hand-cut mortises and loose tenons do the same thing more slowly."),
+    (r"\bbridle joint\b",
+     "A bridle joint is an open mortise and tenon: one board's end slotted into a fork, the other's end cut to a "
+     "tenon that fills it, both a third of the thickness. Saw both cheeks of each down to the shoulder line, chop "
+     "the fork's waste, and fit it. Strong and easy for frames, table bases and gates; pin it with a dowel for more."),
+    (r"\bdraw[- ]?bor\w*\b",
+     "Drawboring a mortise and tenon: bore through the mortise's cheeks, assemble the joint, mark the hole's center on "
+     "the tenon, take it apart and bore the tenon's hole about 1/16 to 1/8 in closer to the shoulder. Drive a "
+     "tapered hardwood peg through: it pulls the shoulder tight and locks the joint without clamps or glue."),
+    (r"\bstrongest\b[^?]*\bjoints?\b",
+     "The strongest wood joints: a well-fit mortise and tenon (drawbored or wedged), dovetails (against pulling apart), "
+     "and box joints, all from long-grain glue surface. Long grain glued to long grain is stronger than the wood "
+     "itself; end grain glues poorly, so butt joints need screws, dowels or a tenon. Fit matters more than the joint."),
+    (r"\bhow many clamps\b|\bclamps?\b[^?]*\bglue[- ]?ups?\b",
+     "Clamps for a glue-up: one every 6 to 10 inches along the joint, alternated above and below a panel to keep it "
+     "flat, and enough to dry-fit the whole thing first. For a 4 ft panel, about 5 to 7 bar or pipe clamps. Snug, "
+     "not crushing: a thin, even bead of squeeze-out means enough pressure. Cauls (straight boards clamped across) "
+     "keep a panel flat."),
+    (r"\bsqueeze[- ]?out\b|\b(?:excess|dried) glue\b",
+     "Glue squeeze-out: let it skin over to rubbery (about 20 to 30 minutes for wood glue) and scrape or pare it off "
+     "with a chisel; wiping it wet smears it into the grain, where it blocks stain. Dried, scrape or chisel it. Tape "
+     "along inside corners before gluing, or wax the area, and stain will take evenly."),
+    (r"\b(?:what|which|best)\b[^?]*\bglue\b[^?]*\bwood\w*\b|\bwood ?glue\b[^?]*\bbest\b",
+     "Glue for woodworking: yellow PVA wood glue (Titebond Original) for most indoor work; Titebond III for outdoor "
+     "and cutting boards (water-resistant); hide glue for antiques and anything you may take apart (it releases with "
+     "heat and moisture); epoxy for gaps, oily woods and outdoor strength; CA for quick small fixes. Clamp PVA 30 to "
+     "60 minutes, no stress for a day."),
+    (r"\b(?:attach\w*|fasten\w*|secur\w*)\b[^?]*\btable ?top\b|\btable ?top\b[^?]*\b(?:attach\w*|base)\b",
+     "Attaching a tabletop: let it move across its width. Use figure-8 fasteners, wooden buttons in a groove in the "
+     "apron, or Z-clips, or screw through slotted holes in the apron or cleats (the slot across the grain). Fix it "
+     "tight only at the middle; never glue a solid top to the base or screw it tight all around: it cracks."),
+    (r"\bwood movement\b|\b(?:account|allow)\w*\b[^?]*\bmovement\b",
+     "Wood movement: wood swells and shrinks across its width (across the grain) with the seasons' humidity, hardly at "
+     "all along its length; a 12 in wide flat-sawn board can move about 1/8 to 1/4 in. Design for it: panels float in "
+     "grooves, tabletops attach with slotted holes or buttons, cleats across a top use elongated holes, and never "
+     "glue a wide board cross-grain to another. Build with wood at the moisture of its home."),
+    (r"\b(?:build|make)\w*\b[^?]*\bbook ?(?:shel(?:f|ves)|case)\b",
+     "A bookshelf: two sides, shelves in dados (or on shelf pins for adjustable ones), a top, a kick plate, and a "
+     "back of 1/4 in plywood nailed and glued into a rabbet: the back keeps it square. Keep shelf spans under about "
+     "30 to 32 in in 3/4 in plywood or solid wood, or add a front edge strip, so they don't sag under books. Anchor "
+     "a tall one to the wall. Say \"materials for a bookshelf\" and its size and I'll work out the boards and cuts."),
+    (r"^(?![^?]*\b(?:live[- ]edge|picnic|potting|saw|router)\b)[^?]*\b(?:build|make)\w*\b[^?]*\btable\b",
+     "Building a table: four legs, aprons (rails) joined to the legs with mortise and tenons (or pocket screws or "
+     "dowels for a simple one), a top glued up from boards, and corner blocks for rigidity. Dining height is about 29 "
+     "to 30 in, aprons 3 to 4 in deep and set back from the leg's face, the top overhanging 1 to 2 in at the ends. "
+     "Attach the top so it can move (buttons or figure-8s). Say \"cut list:\" and your parts and sizes, and I'll work "
+     "out the boards."),
+    (r"\b(?:make|build|making|building)\b[^?]*\bdrawers?\b",
+     "Making drawers: a box of four sides with a bottom of 1/4 in plywood sliding in a groove 1/2 in up from the "
+     "lower edge; the corners joined with dovetails, a locking rabbet, box joints, or rabbets glued and nailed. Size "
+     "it 1/2 in narrower than the opening for side-mount slides (check the slide's spec), or a hair under for wooden "
+     "runners. Check it square by its diagonals before the glue sets; a false front attached after lets you line it "
+     "up."),
+    (r"\b(?:cabinet door|frame[- ]and[- ]panel|raised panel|shaker door)\b",
+     "A frame-and-panel door: two stiles and two rails joined by stub tenons, cope-and-stick router bits, or mortise "
+     "and tenon, with a groove around the inside holding a panel (flat plywood, or a solid raised panel). A solid "
+     "panel floats: no glue in the groove, a bit of gap for it to swell, and space balls or a dab at the center. Glue "
+     "the frame only, check the diagonals for square, and clamp it flat."),
+    (r"\bsquare\w*\b[^?]*\b(?:cabinet|box|carcass|case|drawer|frame)\b",
+     "Squaring a cabinet: measure both diagonals; equal means square. If they differ, clamp across the long diagonal "
+     "and tighten gently until they match, and leave it clamped while the glue sets. Then fit the back (plywood "
+     "glued and nailed into a rabbet) to lock it square. Start with square-cut parts and dry-fit first."),
+    (r"\b(?:wobbly|loose|rickety|wobbling)\b[^?]*\bchairs?\b|\bchairs?\b[^?]*\b(?:wobbl\w*|loose|joints?)\b",
+     "Fixing a loose or wobbly chair: take the loose joints apart (a rubber mallet, or work them out gently), clean off "
+     "the old glue down to bare wood (it won't bond to new), and reglue with wood glue (hide glue on an antique), "
+     "clamping with a band or rope clamp while it sets a day. A tenon that's gone loose: wrap it in a glued wood "
+     "shaving or veneer to thicken it. Shimming with screws or nails only lasts a while."),
+    (r"\bblanket chest\b|\bhope chest\b|\btoy chest\b",
+     "A blanket chest: four sides joined at the corners (dovetails, box joints, or rabbets glued and screwed), a bottom "
+     "in a groove or on cleats, a top on a piano hinge or two butt hinges with a lid stay. Cedar lines it against "
+     "moths. Usual size about 36 to 42 in long, 18 to 20 in deep and tall. Fit the lid with a little gap, and a "
+     "slow-close lid support if anyone small is around."),
+    (r"\bshaker (?:oval )?box\w*\b",
+     "A Shaker oval box: thin bands (about 1/16 to 1/12 in, cherry or maple) soaked or steamed, wrapped around an oval "
+     "form, the overlapping \"swallowtail\" fingers fastened with copper tacks clinched on an iron pipe, then dried on "
+     "shapers. The top and bottom are oval boards fit while the band is still damp and pegged with wooden pins. "
+     "Buy a set of forms and band patterns to start."),
+    (r"\b(?:what|which|best)\b[^?]*\bwoods?\b[^?]*\bsteam[- ]?bend\w*\b|\bsteam[- ]?bend\w*\b[^?]*\bbest\b[^?]*\bwood\b",
+     "Woods for steam bending: air-dried or green straight-grained hardwoods bend best: white oak, ash, hickory, elm, "
+     "beech, cherry and walnut; red oak less well. Kiln-dried wood bends poorly (the heat set the lignin). The grain "
+     "must run the length of the piece with no knots or runout."),
+    (r"\bsteam[- ]?bend\w*\b|\bbend\w*\b[^?]*\bwood\b[^?]*\bsteam\b",
+     "Steam bending: a steam box (a plywood or PVC pipe box fed by a kettle or wallpaper steamer) at about 212 F, "
+     "about 1 hour per inch of thickness. Have the bending form ready and clamps out; bend it fast (within a minute), "
+     "ideally with a steel strap on the outside of the bend to stop the fibers splitting, and leave it on the form a "
+     "day or more to set, then dry before gluing. Gloves: steam burns."),
+    (r"\b(?:make|write)\b[^?]*\bcut(?:ting)? list\b",
+     "A cut list: every part of the project, one line each, with how many, its name, and its finished thickness, "
+     "width and length (the grain along the length), plus the wood. Draw the project first, add up joinery (tenons "
+     "add length), and group parts by thickness to plan the boards. Say \"cut list:\" with your parts (\"4 legs 1 3/4 "
+     "x 1 3/4 x 29 in, 2 aprons 3/4 x 4 x 48 in\") and I'll work out the boards and sheets to buy."),
+    (r"\b(?:mill|square|flatten|dimension)\w*\b[^?]*\brough (?:lumber|boards?|sawn)\b|\bs4s\b|\bfour[- ]square\b",
+     "Milling rough lumber square (four-square): cut the parts a little oversize first. Joint one face flat on the "
+     "jointer, then one edge square to it; plane the other face parallel to thickness on the planer (both faces in "
+     "turn so it stays balanced); rip the second edge parallel on the table saw; then crosscut to length. Let it rest "
+     "a day before the final passes if it moved."),
+    (r"\bsnipe\b",
+     "Planer snipe (a deeper cut at a board's ends): support the board level going in and coming out (infeed and "
+     "outfeed tables or rollers at the bed's height), lift the board's end slightly as it enters and leaves, feed "
+     "boards butted end to end, and take light final passes. Or plan for it: leave boards a few inches long and cut "
+     "the sniped ends off."),
+    (r"\btable saw\b[^?]*\b(?:safe\w*|safely)\b|\b(?:safe\w*|safely)\b[^?]*\btable saw\b",
+     "Using a table saw safely: the riving knife or splitter on and the blade guard when you can, the blade about "
+     "1/8 in above the wood, a push stick or push block for anything near the blade (closer than 6 in), stand to the "
+     "side of the blade (out of kickback's line), never freehand a cut (rip against the fence, crosscut with the miter "
+     "gauge or a sled, never both together), no gloves or loose sleeves, eye and ear protection, and unplug it to "
+     "change the blade."),
+    (r"\b45\b[^?]*\bmiters?\b|\bmiters?\b[^?]*\b(?:perfect|tight|gap\w*)\b",
+     "A tight 45-degree miter: check the saw's angle with a good square or a test: cut four pieces into a frame, and "
+     "any gap shows double the error. A miter sled or a shooting board with a 45 guide gives the cleanest cuts. Cut "
+     "opposite sides exactly the same length (a stop block), and tune with paper shims. Glue with a band clamp; "
+     "splines or keys make it strong."),
+)
 
 # A lumber and sawmilling sweep (2026-12-12: 34 of 40 went to the model), checked first: sawing, drying and storing
 # lumber, finding wood, figure and burls, woods by use and by danger, identifying wood, a walnut log's worth, selling
@@ -1415,7 +1571,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `LUMBER` (sawing, drying
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `JOINERY` (the joints,
+    glue and clamps, wood movement, furniture builds, squaring, chairs, steam bending, milling and the saw's safety)
+    first, then `LUMBER` (sawing, drying
     and storing lumber, finding wood, figure and burls, woods by use and danger, a walnut log's worth in his currency:
     `_walnut_log`) first, then `WOODTURN` (green spoons
     and bowls, the lathe, spalted wood, filling cracks, oils and their rags, coats, stain and slabs) first, then
@@ -1425,7 +1583,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

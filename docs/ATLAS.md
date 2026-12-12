@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2582 files, 537,618 lines; 2582 files describe themselves; 27,658 of 27,804 classes and functions are documented.
+2583 files, 537,873 lines; 2583 files describe themselves; 27,662 of 27,808 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 303,021 lines; 13,572 of 13,650 classes and functions documented
+949 files, 303,198 lines; 13,572 of 13,650 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1211 files, 148,088 lines; 11,642 of 11,710 classes and functions documented
+1212 files, 148,166 lines; 11,646 of 11,714 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1770,6 +1770,7 @@
 - `tests/test_job_manager.py`: Unit tests for core.job_manager. Isolates _DATA_DIR/_JOBS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. consume_material() total_cost()/produce_product() also need core.material_manager core.product_manager isolated in the same tmp_path, s
 - `tests/test_job_quote.py`: A quote from a job's words (core/job_quote.py; brainstorm round 14): "write a quote for Sarah's 12 by 16 deck" reads the customer and the structure with its size, works the materials out with the calculators, prices what the workshop has prices for (never guessing the rest), and drafts the quote (qu
 - `tests/test_job_steps.py`: A job of several steps shown as a checklist in Talk (core/job_steps.py, DEC-0305 H5): each change in one reply is a step said in her own first sentence, marked done, waiting for his yes (a card went up) or failed (the registry's own words); one change is no checklist; her orb says "Step 2 of 3" whil
+- `tests/test_joinery_sweep.py`: A joinery and furniture sweep (2026-12-12): forty questions on joints, glue-ups, furniture builds and the machines through whole turns; thirty-four had gone to the model.
 - `tests/test_journal_manager.py`: Unit tests for core.journal_manager. Isolates _DATA_DIR/_ENTRIES_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).
 - `tests/test_journal_reflection.py`: The opt-in weekly journal reflection (core/journal_reflection.py): when it's due, the content-free notice, the reflection itself, and that asking for it is a private turn.
 - `tests/test_junk_pile.py`: What he could build with what he's got (core/junk_pile.py, DEC-0310): his parts read from his words and his inventory (each once, with where it was read); the builds he's ready for and one part short of, a part filling one role only and a part two builds share said; his land's say (too little wind, 
