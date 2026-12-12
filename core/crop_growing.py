@@ -297,6 +297,23 @@ RULES = (
 # what a herb is used for is the folk use, said as such, with core/craft_rules.HERBS' doctor line
 _ASK_FIRST = (" Ask a doctor or pharmacist first when pregnant or nursing, for a child, or alongside medicines, and see "
               "one for anything that doesn't clear up.")
+# The seasonal sweep (2026-12-12: each went to the model), checked first: dividing perennials and when manure goes on.
+GARDEN_SEASON = (
+    (r"\b(?:divid\w*|split\w*)\b[^?]*\bperennials?\b|\bperennials?\b[^?]*\b(?:divid\w*|split\w*)\b",
+     "Dividing perennials: every 3 to 5 years, when a clump dies out in the middle or flowers less. Spring bloomers "
+     "(peonies, irises, poppies) in late summer or early fall; summer and fall bloomers (daylilies, hostas, asters, "
+     "mums) in early spring as the shoots show, or in fall 4 to 6 weeks before the ground freezes. Water the day "
+     "before, dig the whole clump, cut or pull it into pieces each with roots and 3 to 5 shoots, replant at the same "
+     "depth and water well. Irises are dug in late summer and their rhizomes cut apart."),
+    (r"\b(?:when|can|should)\b[^?]*\b(?:spread|put|add|use)\w*\b[^?]*\bmanure\b[^?]*\b(?:garden|beds?|soil)\b|"
+     r"\bmanure\b[^?]*\b(?:on|in) (?:the |my |our )?(?:garden|beds?)\b[^?]*\bwhen\b",
+     "Spreading manure on the garden: fresh manure goes on in the fall, after harvest, and is worked in or mulched "
+     "over so it rots by spring; it burns plants and can carry E. coli and salmonella. US organic rules: raw manure "
+     "worked in at least 120 days before harvesting a crop that touches the soil (root crops, greens), 90 days for "
+     "others. Composted manure (hot-composted until it smells of earth) can go on any time, in spring before "
+     "planting. Never dog, cat, or pig manure on food crops; chicken manure is hot, so age or compost it first."),
+)
+
 HERB_GARDEN = (
     (r"\b(?:harvest|pick|cut|gather)\w*\b[^?]*\bchamomile\b|\bchamomile\b[^?]*\b(?:harvest|pick|ready)\w*\b",
      "Harvesting chamomile: pick the flowers when they're fully open, the white petals flat or starting to fold "
@@ -892,14 +909,14 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`HERB_GARDEN`, the kitchen and medicinal herbs,
-    first; `COVER`, under cover and the season's ends,
+    first, after `GARDEN_SEASON` (dividing perennials, manure's timing); `COVER`, under cover and the season's ends,
     then `SOIL`, compost and soil, then `INDOOR_HOW`,
     then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # the herb garden first (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # the herb garden first (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

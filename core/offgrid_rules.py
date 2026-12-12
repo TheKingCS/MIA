@@ -307,7 +307,10 @@ RULES = (
      "pneumonia. Deep, dry bedding (deep litter) makes its own warmth; extra hay keeps ruminants warm from the inside. "
      "Heat lamps start barn and coop fires every winter: if you must add heat (newborns, chicks), use a radiant "
      "panel made for it, secured, away from bedding, on a GFCI."),
-    (r"\bwinteriz\w*\b[^?]*\b(?:house|home|cabin|place)\b|\b(?:house|home|cabin)\b[^?]*\bwinteriz\w*",
+    (r"\bwinteriz\w*\b[^?]*\b(?:house|home|cabin|place)\b|\b(?:house|home|cabin)\b[^?]*\bwinteriz\w*|"
+     # the seasonal sweep (2026-12-12): "what should I check before winter on my house?" went to the model
+     r"\b(?:check|do|get done|look at|inspect)\b[^?]*\bbefore winter\b[^?]*\b(?:house|home|cabin)\b|"
+     r"\b(?:house|home|cabin)\b[^?]*\b(?:check|ready|prepare)\w*\b[^?]*\b(?:before|for) winter\b",
      "Winterizing the house: change the furnace filter and have it serviced, sweep the chimney, shut off and drain "
      "outdoor taps and hoses, insulate pipes in crawl spaces and outside walls, seal drafts at doors and windows "
      "(weatherstripping, caulk, plastic film), clean the gutters, test smoke and carbon monoxide alarms, and know "
@@ -964,6 +967,12 @@ WINTER = (
      "close it off, hang blankets over the doorway and windows, and put everyone there. A wood stove or an indoor-rated "
      "heater with a window cracked and a CO alarm; never a grill, camp stove or generator inside. Layers, hats, and "
      "sleeping bags; a tent pitched in the room holds body heat. Drip the taps elsewhere in the house."),
+    (r"\b(?:winteri[sz]\w*|store|put away)\b[^?]*\b(?:garden )?hoses\b|\b(?:garden )?hoses?\b[^?]*\b(?:winter|freez)\w*\b",
+     "Winterizing garden hoses: before the first hard freeze, unhook them (a hose left on a faucet traps water and "
+     "splits the pipe inside the wall), drain them by laying them out straight on a slope or walking the coil "
+     "overhead, coil them loosely and store them out of the sun and frost: a shed or garage, not left on the ground. "
+     "Shut off and drain the outdoor faucets too, or fit frost-free ones; a hose you need all winter for animals gets "
+     "drained after every use and hung in the barn."),
     (r"\b(?:winteri[sz]\w*|protect\w*|shut\w* off|drain\w*)\b[^?]*\b(?:outdoor|outside|hose|exterior) (?:faucets?|spigots?|bibs?|taps?)\b|"
      r"\bhose ?bibs?\b[^?]*\b(?:freez\w*|winter\w*)\b",
      "Winterizing an outdoor faucet: unhook the hose (a hose left on traps water and splits the pipe). Shut the inside "

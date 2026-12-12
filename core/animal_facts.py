@@ -1568,6 +1568,18 @@ HENS = (
      "flight feathers (the primaries) about halfway, below the end of the shorter feathers over them. Never cut a "
      "blood feather (a new one with a dark, blood-filled shaft): it bleeds badly (cornstarch or flour stops it). It "
      "doesn't hurt, like a haircut, and grows back after the next molt."),
+    # the seasonal sweep (2026-12-12): the flock's winter and a winter waterer went to the model
+    (r"\b(?:winteri[sz]\w*|freez\w*)\b[^?]*\b(?:chicken |hens'? |poultry )?waterers?\b|\bwaterers?\b[^?]*\bwinter\b",
+     WATER_FROZEN),
+    (r"\b(?:what (?:should|do) (?:i|we) do with|how (?:do|should|can) (?:i|we) (?:care for|look after|take care of|keep)) "
+     r"(?:my |the |our )?(?:chickens|hens|flock)\b[^?]*\bwinter\b|\bwinteri[sz]\w* (?:my |the |our |a )?(?:chicken )?"
+     r"coop\b|\bget (?:my |the |our )?(?:chickens|hens|flock|coop) ready for winter\b",
+     "The flock in winter: chickens handle cold well (no heat lamp: they start coop fires, and hens used to heat "
+     "suffer when it fails); what hurts them is damp and drafts. Keep the coop dry with vents up high above the roosts "
+     "but no draft at roost level, deep dry litter, and wide roosts so they cover their toes. Keep their water open (a "
+     "heated base under a metal waterer), give a handful of scratch grains in the evening for warmth overnight, and "
+     "rub petroleum jelly on big combs in deep cold against frostbite. Laying slows with the short days; that's "
+     "normal unless you add morning light."),
 )
 
 
@@ -1625,7 +1637,7 @@ BEES_TWO = (
      "run low: not a replacement for leaving honey. A sugar brick: 4 lb sugar, about 1/2 cup water and a spoon of "
      "vinegar mixed like wet sand, pressed into a pan and dried. Or bakers' fondant, or dry sugar on newspaper "
      "(mountain camp). Check by hefting the back of the hive from late winter."),
-    (r"\bhow many (?:honey )?supers\b|\bwhen (?:do|should) (?:i|we) (?:add|put on) (?:a |the )?supers?\b",
+    (r"\bhow many (?:honey )?supers\b|\bwhen (?:do|should|can) (?:i|we) (?:add|put)\b[^?]*\bsupers?\b",
      "Supers: a strong hive in a good flow fills 2 to 3 medium supers; a first-year hive usually none to one. Add one "
      "when the boxes below are about 7 of 10 frames drawn and full, and another when that one is 7 of 10 full, "
      "\"top-supering\" each new one above. Take them off at the flow's end, leaving the winter's stores."),

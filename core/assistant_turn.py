@@ -1119,8 +1119,18 @@ _PLANT_NOW = re.compile(r"^\s*what (?:should|can|could|do) (?:i|we) (?:plant|sow
 _PLANT_FALL = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could|do) (?:i|we) (?:plant|sow|grow)(?: (?:in|for) "
                          r"(?:the|a|my|our))? (?:fall|autumn)(?: garden)?|what (?:can|should) (?:i|we) (?:plant|sow|grow) "
                          r"(?:this|next) (?:fall|autumn)|what (?:goes|grows) (?:in|well in) a (?:fall|autumn) garden|when "
-                         r"(?:do|should) (?:i|we) (?:plant|start) (?:my|our|a|the) (?:fall|autumn) garden)\s*[?.!]*\s*$",
+                         r"(?:do|should) (?:i|we) (?:plant|start) (?:my|our|a|the) (?:fall|autumn) garden|"
+                         # fall crops (the seasonal sweep, 2026-12-12: they went to the model)
+                         r"when (?:do|should|can) (?:i|we) (?:plant|sow|start) (?:my |our |the )?(?:fall|autumn) (?:crops|"
+                         r"vegetables|veggies|greens|garden)|what (?:can|should) (?:i|we) (?:plant|sow|grow) for (?:fall|"
+                         r"autumn))\s*[?.!]*\s*$",
                          re.I)
+# a month named for planting (the seasonal sweep, 2026-12-12): the spring calendar's, fall's from July to October
+_PLANT_IN_MONTH = re.compile(r"^\s*(?:hey mia,? )?what (?:should|can|could|do) (?:i|we) (?:plant|sow|start|be planting) "
+                             r"(?:in|during|this) (?P<month>january|february|march|april|may|june|july|august|september|"
+                             r"october|november|december)\s*[?.!]*\s*$", re.I)
+_ORDER_SEEDS = re.compile(r"^\s*(?:hey mia,? )?when (?:should|do|can) (?:i|we) (?:order|buy) (?:my |our |the )?(?:garden )?"
+                          r"seeds?(?: for (?:the |next |this )?(?:spring|year|garden))?\s*[?.!]*\s*$", re.I)
 _KIT_ASK = re.compile(r"^\s*(?:what\s+(?:should|would|do i|goes|do you)\s+(?:be\s+|go\s+|i\s+(?:put|pack|have|keep|need)\s+|"
                       r"need\s+|put\s+|pack\s+)?(?:in|into|for)\s+|check\s+|am i missing\s+(?:anything\s+)?(?:from|in|for)?\s*)"
                       r"(?:a|an|my|the|our)?\s*(?:72[- ]?hour|go[- ]?|bug[- ]?out|emergency|disaster|get[- ]home)\s*(?:bag|kit)s?"
@@ -1136,7 +1146,8 @@ def _garden_kit_reply(context, prompt: str):
     Spring and string are crops' words, never a verb ("start spring peas").
     "What should I plant in the spring?" is what's due to plant from his frost (core/planting_now.say_now,
     `_PLANT_NOW`); "what should I plant in the fall?" the fall garden from his first frost (planting_now.say_fall,
-    `_PLANT_FALL`); "when should I plant garlic?" is fall's, from his first frost (planting_now.say_garlic); "my last
+    `_PLANT_FALL`); "what should I plant in March?" that month's (`_PLANT_IN_MONTH`, fall's from July to October);
+    "when should I order seeds?" a month before his first indoor start (planting_now.say_order_seeds); "when should I plant garlic?" is fall's, from his first frost (planting_now.say_garlic); "my last
     frost is April 20" is kept as his frost date (planting_now.keep_frost)."""
     found = _PLANT_WHEN.match(prompt)
     try:
@@ -1145,6 +1156,14 @@ def _garden_kit_reply(context, prompt: str):
         kept = _planting.keep_frost(context, prompt)  # "my last frost is April 20": kept, then what's due from it
         if kept is not None:
             return kept
+        in_month = _PLANT_IN_MONTH.match(prompt)
+        if in_month:  # "what should I plant in March?": that month's (fall's from July to October)
+            month = in_month.group("month").lower()
+            if month in ("july", "august", "september", "october"):
+                return _planting.say_fall(context)
+            return _planting.say_next_month(context, month=month)
+        if _ORDER_SEEDS.match(prompt):  # a month before his first indoor start
+            return _planting.say_order_seeds(context)
         if _PLANT_FALL.match(prompt):  # the fall garden from his first frost (a sweep, 2026-12-01: spring's frost asked)
             return _planting.say_fall(context)
         if _PLANT_NOW.match(prompt):  # "what should I plant in the spring?": what's due from his frost (the live sweep)
@@ -3827,6 +3846,28 @@ _OWN_TOOLS = (
                               r"|what(?:'s| is) a farm (?:tax ?id|ein)(?: number)?"
                               r"|are there (?:any )?grants for (?:small )?(?:farms|farmers|homesteaders|homesteads)"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the seasonal sweep (2026-12-12: each went to the model): the garden's and the house's season, the flock's
+    # winter and the bees' supers
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"when (?:should|do|can) (?:i|we) mulch (?:my |the |our )?(?:garden|beds|vegetables)"
+                             r"|when (?:should|do|can) (?:i|we) (?:divide|split) (?:my |the |our )?perennials"
+                             r"|how (?:do|should|can) (?:i|we) (?:divide|split) (?:my |the |our )?perennials"
+                             r"|when (?:should|do|can) (?:i|we) (?:spread|put|add) (?:the )?manure (?:on|in|to) (?:my |the |our )?(?:garden|beds)"
+                             r"|(?:can|should) (?:i|we) (?:spread|put) (?:fresh )?manure on (?:my |the |our )?garden in (?:the )?(?:spring|fall)"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"how (?:do|should|can) (?:i|we) put (?:my |the |our )?garden to bed(?: for (?:the )?winter)?"
+                                r"|how (?:do|should|can) (?:i|we) winteri[sz]e (?:my |the |our )?(?:garden )?hoses?"
+                                r"|what should (?:i|we) check (?:before winter )?(?:on|in|around) (?:my |the |our )?(?:house|home)(?: before winter)?"
+                                r"|how (?:do|should|can) (?:i|we) get (?:my |the |our )?(?:house|home) ready for winter"
+                                r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"what (?:should|do) (?:i|we) do with (?:my |the |our )?(?:chickens|hens|flock) in (?:the )?winter"
+                                r"|how (?:do|should|can) (?:i|we) (?:care for|look after|take care of) (?:my |the |our )?(?:chickens|hens|flock) in (?:the )?winter"
+                                r"|how (?:do|should|can) (?:i|we) winteri[sz]e (?:a |my |the |our )?(?:chicken )?(?:waterer|coop)"
+                                r"|when (?:should|do|can) (?:i|we) clean (?:out )?(?:my |the |our )?(?:chicken )?coop"
+                                r"|when (?:should|do|can) (?:i|we) (?:add|put)(?: on)? (?:a |the |my )?(?:bees'? |honey )?supers?(?: on)?"
+                                r")\s*[?.!]*\s*$", re.I), True),
     ("harvest_when", re.compile(r"^(?!.*\b(?:pie|soup|casserole|bread|cornbread|oven|stove|cake|sauce|stew|cookies?|"
                                 r"muffins?|roast|store|grocery|market|kids?|up|dinner|supper|salsa|jam|chili from)\b)"
                                 r"\s*(?:hey mia,? )?(?:when (?:do|should|can) (?:i|we) (?:harvest|pick|dig|pull)|how "
@@ -7884,7 +7925,18 @@ _HOMESTEAD_MONTH = re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) (?:be
                               r"property))?|what should (?:i|we) get done(?: (?:on|around) (?:the |my |our )?(?:homestead|farm|"
                               r"place|land|property))?) (?:in|for|before|this) (?P<season>winter|spring|summer|fall|autumn)|"
                               r"how (?:do|should|can) (?:i|we) (?:get|ready) (?:the |my |our )?(?:homestead|farm|place|land|"
-                              r"property) (?:ready )?for (?P<season2>winter|spring|summer|fall))\s*[?.!]*\s*$", re.I)
+                              r"property) (?:ready )?for (?P<season2>winter|spring|summer|fall))\s*[?.!]*\s*$|"
+                              # the seasonal sweep (2026-12-12): a month's garden chores, getting ready for a season,
+                              # and a season's chores asked of a homestead went to the model
+                              r"^\s*(?:hey mia,? )?what (?:garden|yard|homestead|farm) (?:chores|jobs|work|tasks) (?:are there|"
+                              r"should (?:i|we) do|need doing|are due) (?:in|for|during) (?P<month3>january|february|march|"
+                              r"april|may|june|july|august|september|october|november|december)\s*[?.!]*\s*$|"
+                              r"^\s*(?:hey mia,? )?what (?:should|do|must) (?:i|we) (?:need to )?do to (?:get )?(?:ready|prepare|"
+                              r"get ready) (?:the (?:homestead|farm|garden|place) )?for (?P<season3>winter|spring|summer|fall|"
+                              r"autumn)\s*[?.!]*\s*$|"
+                              r"^\s*(?:hey mia,? )?what (?:are (?:the |some )?)?(?P<season4>winter|spring|summer|fall|autumn) "
+                              r"(?:chores|jobs|work|tasks)(?: (?:does|do|should) (?:a|my|the|our) (?:homestead|farm) (?:have|"
+                              r"need|do)| (?:on|for|around) (?:a|my|the|our) (?:homestead|farm))\s*[?.!]*\s*$", re.I)
 _SEASON_MONTH = {"winter": "december", "spring": "april", "summer": "july", "fall": "october", "autumn": "october"}
 # the month before a season, for "before winter" and "ready for spring" (the review: only winter's had been)
 _BEFORE_MONTH = {"winter": "october", "spring": "march", "summer": "may", "fall": "august", "autumn": "august"}
@@ -8025,7 +8077,8 @@ def _own_tool_reply(context, prompt: str):
     (core/project_status.whole_cost), or a machine's costs ("the truck": get_tool_costs), "how's the shed coming along?" that project's picture
     (core/project_status, only for a project his words name whole), "what should I be doing on the homestead this
     month?" (or "in march", or a season on the homestead: "in winter" its month, "before spring" the month before it,
-    "already here" said when it is) that month's items and the
+    "already here" said when it is; "what garden chores are there in December?", "what should I do to get ready for
+    spring?" and "what fall chores does a homestead have?" too) that month's items and the
     season's usual work (core/homestead_year.this_month), "what should be in my truck's
     emergency kit?" Ready.gov's car kit against his records (core/ready_kit.say_vehicle), "what's a good side
     hustle for me?" from what he already sells,
@@ -8713,11 +8766,12 @@ def _own_tool_reply(context, prompt: str):
         from core import homestead_year
 
         try:
-            season = month_asked.group("season") or month_asked.group("season2") or ""
-            month = month_asked.group("month") or month_asked.group("month2") or ""
+            season = (month_asked.group("season") or month_asked.group("season2") or month_asked.group("season3")
+                      or month_asked.group("season4") or "")
+            month = month_asked.group("month") or month_asked.group("month2") or month_asked.group("month3") or ""
             here = ""
             if season:  # "before winter" is the month before; "in winter" winter's (its own month when it's winter now)
-                before = re.search(r"\bbefore\b|\bready for\b", said, re.I)
+                before = re.search(r"\bbefore\b|\bready for\b|\bprepare for\b", said, re.I)
                 month = (_BEFORE_MONTH if before else _SEASON_MONTH)[season.lower()]
                 if datetime.now().month in _IN_SEASON[season.lower()]:
                     month = ""  # this season's own month

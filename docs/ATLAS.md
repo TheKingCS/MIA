@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2577 files, 536,421 lines; 2577 files describe themselves; 27,626 of 27,772 classes and functions are documented.
+2578 files, 536,648 lines; 2578 files describe themselves; 27,638 of 27,784 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 302,243 lines; 13,569 of 13,647 classes and functions documented
+949 files, 302,370 lines; 13,570 of 13,648 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1206 files, 147,669 lines; 11,613 of 11,681 classes and functions documented
+1207 files, 147,769 lines; 11,624 of 11,692 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2168,6 +2168,7 @@
 - `tests/test_script_runner.py`: Unit tests for core.script_runner — genuine subprocess runs, not mocks. Unlike this project's flashing-engine/serial-monitor work (blocked on real hardware this dev sandbox doesn't have), a script's execution needs nothing special: real `bash`/the real Python interpreter are both right here, so thes
 - `tests/test_sealed_stores.py`: Every personal store sealed (WP-04, DEC-0126): each record, log or derived file in the retention registry is sealed whole (SEALED), sealed a line at a time (LINE_SEALED), not anyone's (PUBLIC, with why), or listed as not sealed yet with why (NOT_SEALED_YET), a list that may only shrink, or kept as n
 - `tests/test_search_manager.py`: Unit tests for core.search_manager — no persisted file at all, so no isolation fixture is needed here (unlike most core/ managers).
+- `tests/test_seasonal_sweep.py`: A seasonal chores sweep (2026-12-12): forty questions on the homestead's year through whole turns; twenty-two had gone to the model.
 - `tests/test_seasons.py`: Seasons of memory (build plan step 10, core/seasons.py): a month or a year against the one before, worked out in code from the person's history and memories, phrased by the model from the sheet; each closed month and year kept once in their folder; no money lines for a child.
 - `tests/test_secrets_manager.py`: Unit tests for core.secrets_manager.encrypt_bytes / decrypt_bytes.
 - `tests/test_security_cams.py`: Security (DEC-0033): cameras on the home network only, logins kept apart and never shown, frames from a picture address or an RTSP stream, saved pictures, grown-ups only.

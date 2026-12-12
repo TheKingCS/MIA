@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Seasonal chores sweep (2026-12-12):** 40 questions on the homestead's year; 22 had gone to the model, now 40/40
+  in code. A month's or season's chores reach the homestead year (`_HOMESTEAD_MONTH` widened); "what should I plant
+  in March?" is that month's from his frost (fall garden from July to October); "when should I order seeds?" a month
+  before his first indoor start (`planting_now.say_order_seeds`); fall crops reach the fall garden; dividing
+  perennials and manure's timing (crop_growing `GARDEN_SEASON`), hoses and the house before winter (offgrid_rules),
+  the flock's winter, a winter waterer, cleaning the coop and supers (animal_facts). `tests/test_seasonal_sweep.py`.
 - **Rules and permits sweep (2026-12-12, Claude):** 40 questions on zoning, permits, animals in town, a rooster and the neighbors, and selling at a market or fair; 27 had gone to the model and selling honey and a septic's and solar's permits got "Compliance isn't kept". All 40 answered in code: core/money_rules.LOCAL (checked first; US rules only in the US, else the local office, `_LOCAL_ELSE`) and the egg and meat rows widened. tests/test_rules_permits_sweep.py.
 - **Pantry staples sweep (2026-12-12, Claude):** 40 from-scratch staple questions; 32 went to the model, which keeps plain recipes by design, so only two changed: "how do I render lard?" got the hog's yield and now gets how (core/making_facts, hot fat's fire safety), and homemade mayonnaise's raw egg is answered in code (pasteurized eggs). tests/test_pantry_staples_sweep.py.
 - **Grain sweep (2026-12-12, Claude):** 40 questions on threshing, milling and storing grains, beans and nuts by hand; 28 had gone to the model. All 40 answered in code: core/kitchen_making.GRAIN (after BREW; pickling lime's caution on nixtamal and hominy) and the older rows in land_rules, making_facts, woods_rules and crop_growing. tests/test_grain_sweep.py.

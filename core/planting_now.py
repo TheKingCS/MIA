@@ -5,7 +5,9 @@ core.planting_now
 What to plant now, and when to plant one crop (Jarvis brainstorm, round 5), for crops he hasn't planned yet: "what
 can I plant now?", "when should I plant potatoes?", "is it too late for tomatoes?". The Planner's crop calendar
 (core/garden_plans.py `CROPS`, from US land-grant extension planting calendars) dated from his last spring frost
-(`garden.last_frost`, kept when he plans a garden or says it), never an assumed date: without it, she asks.
+(`garden.last_frost`, kept when he plans a garden or says it), never an assumed date: without it, she asks. Also a
+named month's planting (`say_next_month`), when to order seeds (`say_order_seeds`, a month before the first indoor
+start), seed starting, garlic and the fall garden from his first fall frost.
 
 How: `window(crop, last_frost, today)` (pure) says where today falls for a crop: start indoors, transplant or sow,
 coming up (with its date), or past its spring window. `now(last_frost, today)` lists the crops whose step falls in
@@ -201,16 +203,23 @@ def coming_up(last_frost: date, today: date, many: int = 4) -> list[dict]:
     return sorted(out, key=lambda x: (x["days"], x["name"]))[:many]
 
 
-def say_next_month(context, today: Optional[date] = None) -> str:
+def say_next_month(context, today: Optional[date] = None, month: str = "") -> str:
     """For "what about next month?": the crops whose step falls in next calendar month, each with its date and the
-    days from today; with none, the next ones after it (`coming_up`). His frost date asked for when it isn't set."""
+    days from today; with none, the next ones after it (`coming_up`). His frost date asked for when it isn't set.
+    With a month named ("what should I plant in March?", the seasonal sweep, 2026-12-12), that month instead: this
+    one when it's now, else its next one."""
     import calendar as _cal
 
     today = today or date.today()
     frost = _frost(context, today)
     if frost is None:
         return _ASK
-    y, m = (today.year + 1, 1) if today.month == 12 else (today.year, today.month + 1)
+    names = [_cal.month_name[i].lower() for i in range(1, 13)]
+    if month and month.lower() in names:
+        m = names.index(month.lower()) + 1
+        y = today.year + (1 if m < today.month else 0)
+    else:
+        y, m = (today.year + 1, 1) if today.month == 12 else (today.year, today.month + 1)
     start, end = date(y, m, 1), date(y, m, _cal.monthrange(y, m)[1])
     from core.garden_plans import CROPS
 
@@ -275,6 +284,32 @@ def say_seed_starting(context, today: Optional[date] = None, many: int = 8) -> s
     return (f"Seed starting, from your last frost ({frost:%b} {frost.day}): " + "; ".join(lines)
             + (f", and {len(rows) - many} more" if len(rows) > many else "") + f". The first is {first:%b} "
             f"{first.day}: have the lights, trays and seed-starting mix ready a week before.")
+
+
+def say_order_seeds(context, today: Optional[date] = None) -> str:
+    """For "when should I order seeds?" (the seasonal sweep, 2026-12-12: it went to the model): a month before his
+    first indoor start of the season ahead (`say_seed_starting`'s dates from his last frost), when the catalogs are
+    full and popular kinds haven't sold out; without his frost, the rule and his frost asked for."""
+    from core.garden_plans import CROPS, schedule
+
+    today = today or date.today()
+    frost = _frost(context, today)
+    rule = ("Check what's left from last year first (most seed keeps 2 to 4 years in a cool, dry jar; onion, parsnip "
+            "and spinach only about 1), and order potatoes, onion sets and fruit early too, for spring delivery.")
+    if frost is None:
+        return ("Order seeds in winter, by about a month before your first indoor start, while the catalogs have "
+                "everything; popular kinds sell out by late winter. " + rule + " Tell me your last frost date and "
+                "I'll put a date on it.")
+    starts = sorted(on for on in (schedule(crop, frost)["start_indoors"] for crop in CROPS.values())
+                    if on is not None and on >= today)
+    if not starts:
+        return (f"Your indoor starts are past for this season (last frost {frost:%b} {frost.day}): buy what's still "
+                "to sow straight in the garden now. " + rule)
+    first = starts[0]
+    order_by = first - timedelta(days=30)
+    when = ("now: your first indoor start is " if order_by <= today else f"by about {order_by:%b} {order_by.day}, a "
+            "month before your first indoor start on ")
+    return f"Order seeds {when}{first:%b} {first.day} (from your last frost, {frost:%b} {frost.day}). " + rule
 
 
 def say_garlic(context, today: Optional[date] = None) -> str:
