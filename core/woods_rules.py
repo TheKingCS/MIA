@@ -4,7 +4,11 @@ core.woods_rules
 
 The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A sugarbush and nut sweep (2026-12-12) put `SUGARBUSH` before all: maple sap boiled down, finished,
 filtered, kept and canned, never boiled indoors, other trees to tap, hickory nuts, chestnuts stored and roasted (horse
-chestnuts named poisonous), nuts dried, pecans shelled and nut butter. A tree sweep
+chestnuts named poisonous), nuts dried, pecans shelled and nut butter. A navigation sweep (2026-12-12) put `NAV` after it: declination, a bearing followed, a map oriented,
+triangulating, UTM, latitude and longitude, north by the stars, south below the equator, a watch and a shadow stick,
+a pace count and ranger beads, signals for help (fire, mirror, threes, ground-to-air, a whistle), a trip plan, night
+and fog, handrailing, aiming off, GPS and offline maps, the horizon, time and daylight by the sun, a river crossed
+(or not) and a storm's distance. A tree sweep
 (2026-12-12) put `TREEWORK` next: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead
 or dangerous tree, one near a house, each carrying the saw gear and escape routes (`_SAW`) or an arborist. `woods_rule` answers
 by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter):
@@ -319,6 +323,154 @@ SUGARBUSH = (
      "food processor for 10 to 15 minutes, scraping the sides, through crumbs, a ball, and finally smooth. A pinch of "
      "salt; honey or oil if you like. Keep homemade nut butter in the fridge (no stabilizers, so the oil goes rancid "
      "in weeks at room temperature)."),
+)
+
+# finding your way and being found (a navigation sweep, 2026-12-12: 33 of 40 went to the model); checked after
+# `SUGARBUSH`, before older rows (topo maps, finding north without a compass and being lost keep theirs)
+NAV = (
+    (r"\bwhat(?:'s| is| does)\b[^?]*\b(?:magnetic )?declination\b",
+     "Magnetic declination is the angle between true north (the map's north, toward the pole) and magnetic north (where "
+     "a compass needle points). It depends on where you are, from 0 to 20 degrees or more across North America, east "
+     "or west, and drifts a little each year; the map's margin or a declination website gives yours. Ignore it and "
+     "every degree puts you about 90 ft off per mile. Set it on an adjustable compass once and forget it."),
+    (r"\bfollow\w*\b[^?]*\bbearing\b|\bwalk\w*\b[^?]*\bbearing\b",
+     "Following a bearing: set the bearing on the dial, hold the compass flat in front of you, and turn your whole "
+     "body until the red needle sits in the orienting arrow (\"red in the shed\"). Look along the travel arrow, pick a "
+     "landmark on that line (a tree, a rock), walk to it without looking at the compass, then repeat. Go around "
+     "obstacles by stepping off at right angles, counting paces, and stepping back the same count."),
+    (r"\borient\w*\b[^?]*\bmap\b|\bmap\b[^?]*\borient\w*\b",
+     "Orienting a map: lay it flat, set the compass on it with its edge along a north-south grid line (corrected for "
+     "declination), and turn the map and compass together until the needle sits in the orienting arrow. Now the map "
+     "lines up with the land. Without a compass, turn the map until two landmarks you can see line up with them on "
+     "the map."),
+    (r"\btriangulat\w*\b|\bresection\b|\bfind\w*\b[^?]*\b(?:my|your|our) (?:position|location)\b[^?]*\b(?:map|compass)\b",
+     "Finding your position (triangulating): pick two or three landmarks you can see and find on the map, as far "
+     "apart in direction as you can (ideally 60 to 120 degrees). Take a bearing to each, convert it for declination, "
+     "and add or subtract 180 to get the back bearing. Draw that line on the map from each landmark: where they cross "
+     "is you; three lines make a small triangle, and you're inside it."),
+    (r"\butm\b|\bmgrs\b|\bgrid (?:coordinates?|reference)\b",
+     "Reading UTM coordinates: the map is divided into 1 km squares. Read right first, then up (\"along the hall, then "
+     "up the stairs\"): the easting (the number of the vertical line left of you, plus how far across the square) then "
+     "the northing (the line below you, plus how far up). A roamer on the compass measures within the square. Set "
+     "your GPS to the same datum as the map (often NAD83 or WGS84)."),
+    (r"\b(?:read|understand|use)\w*\b[^?]*\blatitude and longitude\b|\b(?:lat|latitude)\b[^?]*\b(?:long|longitude)\b[^?]*\b(?:read|mean|work)\b",
+     "Latitude and longitude: latitude is how far north or south of the equator (0 to 90 degrees, N or S), longitude "
+     "how far east or west of Greenwich, England (0 to 180, E or W). Written as degrees, minutes and seconds "
+     "(45° 30' 15\" N) or decimal degrees (45.504 N; in the Americas longitude is negative, -122.6). One minute of "
+     "latitude is about a nautical mile (1.15 miles). Say latitude first."),
+    (r"\b(?:north|direction)\b[^?]*\b(?:stars?|polaris|north star|night sky)\b|\b(?:stars?|polaris)\b[^?]*\bnorth\b",
+     "Finding north by the stars: find the Big Dipper, follow the two stars at the end of its cup (the pointers) about "
+     "five times their distance, and you reach Polaris, the North Star, the brightest in that part of the sky and "
+     "within a degree of true north. If the Dipper's low, Cassiopeia (a W) is across from it, with Polaris between. "
+     "Face Polaris: that's north."),
+    (r"\b(?:south|north)\b[^?]*\bsouthern hemisphere\b|\bsouthern cross\b",
+     "Finding south in the southern hemisphere: find the Southern Cross (four bright stars in a kite), run a line "
+     "along its long axis about four and a half times its length, then drop straight down to the horizon: that's "
+     "about south. The two bright Pointer stars beside it help find the right cross. By day, the midday sun is in the "
+     "north there, so your shadow points about south."),
+    (r"\bwatch\b[^?]*\bcompass\b|\b(?:find|tell)\w*\b[^?]*\b(?:north|south|direction)\b[^?]*\bwatch\b",
+     "A watch as a compass (an analog one, or draw one): in the northern hemisphere, point the hour hand at the sun; "
+     "halfway between the hour hand and 12 is south (use 1 o'clock in daylight saving time). In the southern "
+     "hemisphere, point 12 at the sun, and halfway between 12 and the hour hand is north. It's rough, worst near "
+     "midday and in the tropics."),
+    (r"\bshadow[- ]stick\b|\bshadow tip\b",
+     "The shadow-stick method: push a straight stick upright in level, open ground and mark the tip of its shadow with "
+     "a stone. Wait 15 to 30 minutes and mark the new tip. A line from the first stone to the second runs about west "
+     "to east; stand with the first on your left and you face about north (anywhere in the world). Longer waits and "
+     "a taller stick are more exact."),
+    (r"^(?![^?]*\b(?:ranger|beads?)\b)[^?]*?(?:\bpace count\w*\b|\bcount\w*\b[^?]*\bpaces\b|\bestimat\w*\b[^?]*\bdistance\b[^?]*\b(?:walk\w*|hik\w*|foot)\b|\bhow far\b[^?]*\bwalked\b)",
+     "A pace count measures distance on foot: count each time your left foot (or one foot) lands. Walk a measured 100 "
+     "m (or 100 yd) and count: most people take 60 to 70 such paces. Count it again on a slope and in brush, where it "
+     "rises, and with a pack. Keep track with ranger beads or knots. Without counting: about 2 to 3 miles an hour on "
+     "a flat trail, 1 an hour or less in thick brush or climbing (add an hour for each 2,000 ft up)."),
+    (r"\branger beads?\b|\bpace (?:counter|beads?)\b",
+     "Ranger beads (a pace counter): a cord with two groups of beads that slide but hold: 9 below and 4 or 5 above, "
+     "with a knot between. Pull down one lower bead each 100 m (your pace count); after the ninth, the next 100 m pulls "
+     "down an upper bead and resets the lower ones: each upper bead is a kilometer. Paracord and pony beads make one."),
+    (r"\bsignal fire\b",
+     "A signal fire: build it in an open spot visible from the air or a ridge, ready but unlit, with dry tinder under "
+     "it and green boughs or leaves nearby to make white smoke by day (rubber or oil makes black smoke against snow). At "
+     "night a bright flame shows. Three fires in a triangle, about 100 ft apart, is the distress signal. Clear the "
+     "ground around it so it can't spread, and keep it where you can watch it."),
+    (r"\bsignal (?:mirror|with a mirror)\b|\bmirror\b[^?]*\bsignal\w*\b",
+     "A signal mirror: hold it under one eye, stretch your other arm out with two fingers in a V toward the plane or "
+     "searcher, and tilt the mirror until the spot of sunlight falls on your fingers, then flick it across the target. "
+     "Its flash shows for miles. Sweep the horizon even when you can't see anyone. A phone screen, a CD or a polished "
+     "can bottom works too."),
+    (r"^(?![^?]*\b(?:ground[- ]to[- ]air|plane|aircraft|helicopter|mirror|whistle|fire)\b)[^?]*?(?:\bsignal\w*\b[^?]*\b(?:for help|rescue|searchers?)\b|\bhow (?:do|can) (?:i|we) get found\b)",
+     "Signalling for help: threes mean distress anywhere: three whistle blasts, three shots, three fires, three of "
+     "anything. Make yourself big and bright in the open: bright clothing or a tarp spread out, a signal mirror by "
+     "day, a light or fire by night, and a big X or SOS on the ground. Stay in one place once you've signalled, and "
+     "text your emergency number if there's any signal."),
+    (r"\b(?:international|universal) distress signal\b|\bdistress signal\b",
+     "The international distress signal is anything in threes: three whistle blasts, three flashes of light, three "
+     "fires in a triangle, three shots. SOS (... --- ...) by light, whistle or written on the ground, and \"Mayday\" "
+     "said three times on a radio mean the same. A rescuer answers with two."),
+    (r"\bground[- ]to[- ]air\b|\bsignal\w*\b[^?]*\b(?:plane|aircraft|helicopter)\b",
+     "Ground-to-air signals: make them big (letters at least 10 ft long, 3 ft wide) and in contrast: logs or rocks on "
+     "snow, branches on sand, a trench in snow. V means \"need help,\" X \"need medical help,\" an arrow the direction "
+     "you went, and SOS works anywhere. In open ground, away from trees. A plane rocking its wings has seen you."),
+    (r"\bwhistle\b[^?]*\b(?:help|distress|signal|rescue|lost)\b",
+     "A whistle for help: three long, loud blasts, then rest and listen, and repeat. It carries much farther than a "
+     "voice and lasts when your voice is gone. Every person, child or adult, should carry one on a lanyard in the "
+     "woods, and know to blow it and stay put if lost."),
+    (r"\btrip plan\b|\b(?:tell|leave)\b[^?]*\b(?:someone|anyone)\b[^?]*\b(?:where|plan|route)\b",
+     "A trip plan: leave it with someone who'll act: where you're going (trailhead, route and any side trips), who's "
+     "with you, your vehicle and plate, what you're carrying (tent color, food, a satellite messenger), when you'll be "
+     "back, and the time to call for help if you're not (\"if I'm not back by 8 pm, call the sheriff\"). Stick to the "
+     "route, and tell them when you're back."),
+    (r"\bnavigat\w*\b[^?]*\b(?:at night|in the dark)\b|\b(?:at night|in the dark)\b[^?]*\bnavigat\w*\b",
+     "Navigating at night: better not to; you're safer staying put until dawn unless you're on a clear trail. If you "
+     "must: a headlamp and spare batteries, a compass bearing walked to near landmarks, handrails like trails, "
+     "streams and fences, Polaris for north, slower pace and shorter legs, and a pace count. Falls in the dark are the "
+     "danger."),
+    (r"\bnavigat\w*\b[^?]*\b(?:fog|whiteout|cloud|mist)\b|\b(?:fog|whiteout)\b[^?]*\bnavigat\w*\b",
+     "Navigating in fog or a whiteout: trust the compass, not your sense of direction (people walk in circles). Walk a "
+     "bearing in short legs, sending a partner ahead to the edge of sight as the landmark, and keep a pace count. Use "
+     "handrails (a stream, a fence, a ridge) and aim off. On a ridge or near cliffs, stop and wait for it to lift."),
+    (r"\bhandrail\w*\b",
+     "Handrailing is following a long feature you can't miss, a stream, a trail, a fence, a ridge or a power line, "
+     "toward where you're going, instead of walking a bearing through the woods. It's easier and harder to get "
+     "lost. Pair it with a catching feature (a road or river you can't cross without noticing) that tells you you've "
+     "gone too far."),
+    (r"\baiming off\b|\baim(?:ing)? off\b",
+     "Aiming off: when heading for a point on a long line (a bridge on a river, a car on a road), aim deliberately a "
+     "few degrees to one side. When you hit the line, you know which way to turn. Aim straight at it and you won't "
+     "know if you missed left or right."),
+    (r"\bgps\b[^?]*\bwithout (?:cell|service|signal|internet|data)\b|\b(?:phone|gps)\b[^?]*\b(?:no|without) (?:cell )?(?:service|signal)\b",
+     "GPS without cell service: your phone's GPS works with no signal, since it hears satellites, not towers, but "
+     "the map won't load unless you downloaded it first (ask \"how do I download offline maps?\"). Airplane mode with "
+     "location on saves the battery. A handheld GPS needs no service. Carry a spare battery pack, and a paper map and "
+     "compass for when the battery dies."),
+    (r"\b(?:download|save|get)\w*\b[^?]*\boffline maps?\b|\boffline maps?\b",
+     "Offline maps: before you go, while on Wi-Fi, download the area: in Google Maps, search the place, tap your "
+     "profile, then Offline maps and Select your own map; in a hiking app (Gaia, CalTopo, onX, AllTrails and the like) "
+     "download the map layer for your route, topo included. Check it works in airplane mode before you leave. Bring a "
+     "paper map too."),
+    (r"\bhow far\b[^?]*\b(?:horizon|see)\b",
+     "How far you can see to the horizon: about 1.2 × the square root of your eye height in feet gives miles. Standing "
+     "on flat ground or the sea (about 6 ft) it's about 3 miles; from 100 ft up, about 12; from 1,000 ft, about 39. "
+     "Something tall beyond the horizon shows farther, by adding its own distance."),
+    (r"\b(?:tell|know)\w*\b[^?]*\btime\b[^?]*\bsun\b|\bsun ?dial\b",
+     "Telling time by the sun: the sun is highest (due south in the northern hemisphere) at about solar noon, close to "
+     "12 or 1 pm in daylight saving time. A shadow stick works as a sundial: at noon it's shortest. Rough is fine: a "
+     "sun a quarter of the way up from the east horizon is mid-morning, and see \"how many hours of daylight are left "
+     "by hand?\" for the end of the day."),
+    (r"\b(?:daylight|sunlight|light)\b[^?]*\b(?:left|until (?:sunset|dark))\b[^?]*\b(?:hand|fingers?)\b|\b(?:hand|fingers?)\b[^?]*\b(?:sunset|daylight)\b",
+     "Daylight left by hand: stretch your arm out, fingers together and flat, and stack them between the bottom of the "
+     "sun and the horizon. Each finger is about 15 minutes, each hand about an hour. Rough, and less in the far north "
+     "where the sun sets at a slant. Leave time to make camp: start when two hands are left."),
+    (r"\bcross\w*\b[^?]*\b(?:river|creek|stream)s?\b",
+     "Crossing a river: not if it's above your knees and fast, cloudy, rising or has floating debris; wait, find a "
+     "wider, shallower spot (rippled water), or turn back. Moving water knee-deep knocks people down. To cross: unbuckle "
+     "the pack's hip belt and chest strap, keep shoes on, face upstream with a pole or stick as a third leg, shuffle "
+     "sideways moving one point at a time. In a group, link arms. Never cross above a fall or a strainer (logs). Never "
+     "drive into flooded water."),
+    (r"\bhow far\b[^?]*\b(?:storm|lightning|thunder)\b|\b(?:storm|lightning)\b[^?]*\bhow far\b",
+     "How far away a storm is: count the seconds from the lightning flash to the thunder: every 5 seconds is about a "
+     "mile (3 seconds a kilometer). Under 30 seconds (6 miles), you're within reach: get indoors or in a hard-topped "
+     "vehicle, and wait 30 minutes after the last thunder. Caught outside: off peaks and ridges, away from lone trees "
+     "and water, crouch low on your feet, and spread a group apart."),
 )
 
 TREEWORK = (
@@ -948,11 +1100,11 @@ RULES = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`SUGARBUSH`, maple sap and nuts, then `TREEWORK`, felling and bucking, then
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in SUGARBUSH + TREEWORK + FISH + KNOTS + RULES:
+    for pattern, answer in SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

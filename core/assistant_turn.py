@@ -4700,6 +4700,24 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # finding your way and being found (a navigation sweep, 2026-12-12: 33 of 40 went to the model); core/woods_rules
+    # decides (`NAV`; topo maps and contour lines, and not getting lost, keep their older rows)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) (?:magnetic )?declination|how (?:do|can|should) (?:i|we|you) (?:follow|walk) a (?:compass )?bearing|how (?:do|can|should) (?:i|we|you) orient (?:a |the |my )?map"
+        r"|how (?:do|can|should) (?:i|we|you) (?:triangulate|find) (?:my|our) (?:position|location)(?: (?:with|on) (?:a )?(?:map|compass))?|what do contour lines mean"
+        r"|how (?:do|can|should) (?:i|we|you) read (?:utm|grid|mgrs) coordinates|how (?:do|can|should) (?:i|we|you) read latitude and longitude|how (?:do|can|should) (?:i|we|you) find (?:north|direction) (?:with|by|using) the stars"
+        r"|how (?:do|can|should) (?:i|we|you) find (?:south|north) in the southern hemisphere|how (?:do|can|should) (?:i|we|you) use (?:a |my )?watch as a compass|how (?:do|can|should) (?:i|we|you) use the shadow[- ]stick(?: method)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:estimate|measure|tell) (?:the )?distance (?:i've |i have )?(?:walk\w*|hik\w*|on foot)|how (?:do|can|should) (?:i|we|you) (?:count|keep) (?:my )?paces|what(?:'s| is) a pace count"
+        r"|how (?:do|can|should) (?:i|we|you) make (?:a )?(?:ranger beads?|pace counter|ranger bead pace counter)|how (?:do|can|should) (?:i|we|you) signal for help(?: in the woods| when lost)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:make|build) a signal fire|how (?:do|can|should) (?:i|we|you) use a signal mirror|what(?:'s| is) the (?:international |universal )?distress signal"
+        r"|what(?:'s| is| are) the ground[- ]to[- ]air signals?(?: for help)?|how (?:do|can|should) (?:i|we|you) use a whistle (?:for help|to signal)|how (?:do|can|should) (?:i|we|you) avoid getting lost(?: hiking| in the woods)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:leave|make|write) a trip plan|how (?:do|can|should) (?:i|we|you) navigate (?:at night|in the dark|in (?:the )?fog|in a whiteout)"
+        r"|what(?:'s| is) handrailing(?: in navigation)?|what(?:'s| is) aiming off(?: in navigation)?"
+        r"|how (?:do|can|should) (?:i|we|you) use (?:a |my )?(?:gps|phone) without (?:cell )?(?:service|signal)|how (?:do|can|should) (?:i|we|you) (?:download|get|save) offline maps"
+        r"|how far can (?:i|we|you) see to the horizon|how (?:do|can|should) (?:i|we|you) tell (?:the )?time by the sun"
+        r"|how (?:many hours|much) (?:of )?daylight (?:are|is) left by (?:hand|my hand)|how (?:do|can|should) (?:i|we|you) cross a (?:river|creek|stream)(?: safely)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:estimate|tell) how far (?:away )?a (?:storm|thunderstorm|lightning strike) is"
+        r")\s*[?.!]*\s*$", re.I), True),
     # radios, licences, antennas and staying in touch (a radio and communication sweep, 2026-12-12: 36 of 40 went to
     # the model, and a GMRS licence got "Compliance isn't kept"); core/offgrid_rules decides (`RADIO`), shielding
     # electronics from an EMP the woods' Faraday row

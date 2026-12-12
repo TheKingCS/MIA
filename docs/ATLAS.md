@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2480 files, 510,348 lines; 2480 files describe themselves; 26,259 of 26,405 classes and functions are documented.
+2481 files, 510,598 lines; 2481 files describe themselves; 26,262 of 26,408 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 282,897 lines; 12,576 of 12,654 classes and functions documented
+908 files, 283,067 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1153 files, 141,964 lines; 11,243 of 11,311 classes and functions documented
+1154 files, 142,044 lines; 11,246 of 11,314 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1829,6 +1829,7 @@
 - `tests/test_named_tool.py`: The tool a message names in its own words (2026-10-19, the PC model's misses): AssistantActionRegistry.named_action() and core/assistant_chat.settle_on_named_tool(). Pure logic, no model.
 - `tests/test_natural_building_sweep.py`: A natural building sweep (2026-12-12): forty log cabin, cob, straw bale, earth and timber frame questions through whole turns; thirty-four had gone to the model, and "what is the cob mix ratio?" got the two-stroke fuel mix.
 - `tests/test_navigation_module.py`: Unit tests for modules.navigation.module's pure functions. format_sun_moon_summary() is tested against real coordinates (not mocked) since astral itself is the "real dependency" here (offline, deterministic, no network) — same reasoning as test_system_health.py mocking psutil but this module having 
+- `tests/test_navigation_sweep.py`: A navigation sweep (2026-12-12): forty map, compass, finding-north, signalling and getting-home questions through whole turns; thirty-three had gone to the model.
 - `tests/test_navigation_web.py`: Navigation's web screen (core/navigation_web.py): waypoints with grid references, distance and bearing, the sun and the moon; and a waypoint changed with waypoint.edit, on the page and by voice.
 - `tests/test_needs_for.py`: "What do I need for the chili?" (core/assistant_domain_actions.needs_for, the live sweep 2026-11-26): a saved recipe's missing ingredients and the offer to list them; a name that isn't his recipe is the model's. *(1 undocumented)*
 - `tests/test_needs_now.py`: The front of "catch me up" (core/needs_now.py, brainstorm 2.1): the greenhouse's open alerts, tonight's weather against his plans and an update waiting; what the gate is holding; what she did on her own in the last day. *(1 undocumented)*
