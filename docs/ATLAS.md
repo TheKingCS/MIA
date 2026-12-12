@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2471 files, 508,492 lines; 2471 files describe themselves; 26,233 of 26,379 classes and functions are documented.
+2472 files, 508,735 lines; 2472 files describe themselves; 26,236 of 26,382 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 281,672 lines; 12,576 of 12,654 classes and functions documented
+908 files, 281,839 lines; 12,576 of 12,654 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -428,7 +428,7 @@
 - `core/lab_reading_actions.py`: The Lab's changes on the web (DEC-0113 canvas Lab, DEC-0125: the Lab had no phone screen). `lab_reading.add` logs a reading to a series in the Data Logger (core/data_logger_manager.py), joining an existing series whatever its case and starting a new one with its first reading; `lab_reading.delete` t
 - `core/land_need.py`: "How many acres do I need to be self-sufficient?" worked out in code for his household (a live sweep, 2026-12-01: the model said "around 2 acres... a more realistic estimate might be closer to 2 acres"; Zac's goal: self-sufficiency and off-grid living). The land each part takes, added up, each from 
 - `core/land_options.py`: What his land could give him, from what MIA keeps of it (DEC-0310; Zac, 2026-12-10: "be intelligent about how I could use different aspects of my environment"). One question ("what could my land give me?", "what can I do with my creek and wind?") goes through each resource she knows and says what it
-- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). `land_rule` answers by what his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter cover crops and when they go in, grafting (a tree's spacing and y
+- `core/land_rules.py`: The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12) put `TREES` first: planting a tree, staking, pruning cuts and wound paint, a big branch, stump sprouts, identifying, growth rates, a windbreak, firewood trees, a hedgerow, coppicing, poll
 - `core/land_sums.py`: The land's everyday sums and rules of thumb, in code (a land and field sweep, 2026-12-02: each went to the model):
 - `core/learned.py`: What MIA has learned about him on her own, each habit with its evidence and its own reset (DEC-0282, LS-10, REQ-LS-004). Three kinds today:
 - `core/learned_week.py`: What she learned this week (brainstorm round 16, 2026-11-25): so he sees her getting better, the week in plain words from her own records: what she kept about him (core/user_memory_manager), the skills he taught her (core/taught_skills), and how often he had to fix what she did, area by area (core/c
@@ -894,7 +894,7 @@
 - `core/winter_house.py`: The house through a freeze, in code (a winter sweep, 2026-12-02: each went to the model):
 - `core/wood_plans.py`: Furniture and woodworking plans with lettered parts and an exploded drawing (Zac, 2026-11-29, from the Woodsense app: "I would like to see something like this added to MIA": hundreds of practical plans by room, each part lettered A, B, C in an exploded drawing, step by step). Each plan is data, not 
 - `core/wood_sell.py`: "What can I make and sell from wood?" from what MIA knows, in code (a stubbed sweep, 2026-12-01: it went to the model). One answer across the parts that each know some of it, nothing guessed:
-- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter): (a foraging sweep, 2026-12-11, first: a spore print, morels and false mo
+- `core/woods_rules.py`: The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12) put `TREEWORK` first: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead or dangerous tree, one near a house, each carrying the saw gear and escap
 - `core/woodworking.py`: Woodworking, a learning program on core/paths.py's method (DEC-0289; Zac, 2026-11-23: "Woodworking / building"), beside the carpentry apprentice (core/carpentry.py, framing and site work): this one is the bench: sharp tools, reading the wood, joinery and finishing. Stages of lessons with why and wha
 - `core/work_activity.py`: Who did what to the development work, and when (DEC-0068, step 2 of `docs/DEV_ECOSYSTEM_AUDIT.md`): `work/activity.jsonl`, one line per event, only ever added to. Every change `tools/work.py` makes to a task is recorded here, so the history is searchable and a task interrupted halfway can be picked 
 - `core/work_agents.py`: Who can do the development work, and what each may do (DEC-0068/0069, step 3 of `docs/DEV_ECOSYSTEM_AUDIT.md`). Roles live in `work/agents.json`: each is a provider (Claude Code, Ollama, Codex...), a model, a permission tier and the documents it reads first. Roles are configuration; providers are ad
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1144 files, 141,333 lines; 11,217 of 11,285 classes and functions documented
+1145 files, 141,409 lines; 11,220 of 11,288 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2214,6 +2214,7 @@
 - `tests/test_trades.py`: Trade Master's jobs and diagnoses (core/trades.py, core/trade_jobs.py, DEC-0149): every one meets the standard Zac asked MIA be held to ("thorough and complete instructions"), the standard catches what a weak one leaves out, a job's own words call for its stop rules, a diagnosis always ends somewher
 - `tests/test_trail_map_library.py`: Unit tests for core.trail_map_library. Isolates _DATA_DIR/_TRAIL_MAPS_FILE and root_path into a tmp_path, same pattern as test_reference_library_manager.py. urllib.request.urlopen() is monkeypatched for add_from_url() tests — no real network call in this committed suite (see core/map_tile_cache.py's
 - `tests/test_training_session.py`: The live workout session (DEC-0055, core/training_session.py): prescribed from the plan, performed set by set with how each count was made, rest by itself (and thirty more seconds of it, tapped or said), pauses, corrections, counting aloud kept honest, and finishing as one ordinary workout log.
+- `tests/test_tree_sweep.py`: A tree sweep (2026-12-12): forty felling, planting and tree care questions through whole turns; thirty-one had gone to the model.
 - `tests/test_trigger_hygiene.py`: Trigger phrases that fired inside sentences meant for another app (found by laying every tool's phrases over the routing corpus, 2026-11-24): a bought drill isn't clothing, "my own time" isn't whose a tool is, "what depends on selling the lot" isn't an app's record, "add to my notes" and "what's in 
 - `tests/test_trip_detail_dialog.py`: Unit tests for gui.trip_detail_dialog's pure functions, same style as tests/test_navigation_module.py (no Qt event loop, no fixtures).
 - `tests/test_trip_eve.py`: "Before you go" (core/trip_eve.py, 2026-11-25): the afternoon before a planned trip, what isn't packed, tomorrow's weather here and the checks for that kind of trip (telling someone where you're going first), once per trip through the gate; "what do I need for my trip?" reaches it. *(2 undocumented)*

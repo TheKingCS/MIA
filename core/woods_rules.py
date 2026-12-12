@@ -2,7 +2,9 @@
 core.woods_rules
 ==================
 
-The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). `woods_rule` answers
+The woods, the wild and the hunt, in code (a woods sweep, 2026-12-02: each went to the model). A tree sweep
+(2026-12-12) put `TREEWORK` first: the felling notch and hinge, a hung-up tree, limbing, bucking, a widowmaker, a dead
+or dangerous tree, one near a house, each carrying the saw gear and escape routes (`_SAW`) or an arborist. `woods_rule` answers
 by what his words ask (`RULES`, each needing its subject, safety and his state's rules said where they matter):
 (a foraging sweep, 2026-12-11, first: a spore print, morels and false morels, the deadliest Amanitas, chanterelles,
 chicken and hen of the woods, cleaning mushrooms, each ending with an expert in hand (`ID`); the edibility test, nettle,
@@ -239,6 +241,58 @@ KNOTS = (
      "An alpine butterfly makes a fixed loop in the middle of a rope that takes a pull in any direction: wrap the rope "
      "around your hand three times, take the middle wrap over the others to the fingertips, then under all the others "
      "back to your palm, and pull it out as the loop. For a ridgeline's mid-points or isolating a damaged section."),
+)
+
+# Felling and bucking, checked first (a tree sweep, 2026-12-12: 31 of 40 tree questions went to the model). Felling
+# kills more homesteaders than any other job: each answer carries the gear and escape routes (`_SAW`), and anything
+# near a house, a line, or hung up says when to stop and call an arborist.
+_SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, never alone, and two escape routes about "
+        "45 degrees back from the line of fall.")
+TREEWORK = (
+    (r"\bnotch\w*\b[^?]*\b(?:fell\w*|tree)\b|\b(?:face cut|open face|humboldt)\b",
+     "The felling notch (face cut) faces where the tree will fall, about a fifth to a quarter of the way into the "
+     "trunk: a top cut sloping down, then a level bottom cut meeting it exactly (a 70 degree open face, or the "
+     "classic 45). Then the back cut, level, from the other side, an inch or two above the notch's point, stopping to "
+     "leave a hinge about a tenth of the trunk's width. Wedges in the back cut before it closes. " + _SAW),
+    (r"\bhinge\b",
+     "The hinge is the strip of uncut wood between the notch and the back cut, about a tenth of the trunk's width "
+     "thick and the full width across: it steers the tree and holds it to the stump as it falls. Never cut through "
+     "it: a tree with no hinge can fall any way, or jump back off the stump. An uneven hinge (thicker on one side) "
+     "pulls the fall toward the thick side."),
+    (r"\bhung up\b|\bhang[- ]?up\b|\b(?:lodged|stuck)\b[^?]*\btree\b|\btree\b[^?]*\b(?:lodged|stuck|hung)\b",
+     "A hung-up tree is one of the most dangerous things in the woods: never work under it, never fell another tree "
+     "onto it, and never climb it. Pull it down from a distance with a come-along, winch or tractor and a long cable "
+     "(stay out of the cable's line and twice the tree's height away), or roll it off with a cant hook or a "
+     "felling lever at the butt. If you can't, mark it off and call an arborist or logger. " + _SAW),
+    (r"\blimb\w*\b[^?]*\b(?:a |the )?(?:tree|log|trunk)\b|\b(?:de-?limb\w*)\b",
+     "Limbing a downed tree: stand on the uphill side, the trunk between you and the saw, and work from the butt "
+     "toward the top. Cut branches flush with the trunk; watch limbs holding the tree up or bent under load (they "
+     "spring), and cut those last, in small pieces from the tension side. Keep the saw out of the kickback zone "
+     "(the bar's upper tip). " + _SAW),
+    (r"\bbuck\w*\b[^?]*\b(?:a |the )?(?:log|tree)s?\b",
+     "Bucking a log: cut it into lengths from the uphill side. Read the tension: where the log is supported at both "
+     "ends, the top is in compression, so cut a third down from the top, then finish from below; where it hangs "
+     "over the end, cut from below first, then from the top. A wedge keeps the kerf open. Stop before the chain "
+     "hits the dirt. " + _SAW),
+    (r"\bwidow ?makers?\b",
+     "A widowmaker is a dead or broken branch (or a whole top) hanging loose in a tree, ready to fall on whoever's "
+     "under it, often shaken loose by the felling itself. Look up before you start and from every side; if one is "
+     "over your work area, don't fell that tree yourself: call an arborist, or bring it down from a distance."),
+    (r"\b(?:tell|know)\b[^?]*\btree\b[^?]*\b(?:dead|dying)\b|\b(?:is|if)\b[^?]*\btree\b[^?]*\bdead\b",
+     "Telling a dead tree: no leaves in summer (or no buds in winter, the twigs dry and snapping), bark falling off, "
+     "a scratch through the bark showing brown or grey instead of green, fungus on the trunk, and woodpecker "
+     "holes. Dead wood is brittle and falls unpredictably: dead trees are dangerous to fell, a job for a pro "
+     "near anything that matters."),
+    (r"\b(?:tell|know)\b[^?]*\btree\b[^?]*\b(?:dangerous|hazard\w*|safe|fall)\b|\bhazard(?:ous)? tree\b",
+     "Signs a tree is dangerous: a lean that's new or getting worse, cracks or soil heaving around the roots, a "
+     "hollow or rotten trunk, mushrooms at the base, big dead limbs, a split crotch (two trunks with a crack "
+     "between), or bark peeling off. If it can reach a house, a road or a power line, have a certified arborist look "
+     "at it."),
+    (r"\b(?:take|cut|bring)\w* down\b[^?]*\btree\b[^?]*\b(?:near|close to|next to|by)\b|\btree\b[^?]*\bnear (?:my |the )?(?:house|home|power ?lines?)\b",
+     "A tree near a house or power lines isn't a job for felling it whole: hire an insured, certified arborist, who "
+     "takes it down in pieces with ropes. Never work within 10 ft of a power line (the utility clears those for "
+     "free). If you're experienced and it clearly has room to fall away, a pulling rope and a tractor set the "
+     "direction; still, one wrong lean costs a roof."),
 )
 
 RULES = (
@@ -821,11 +875,11 @@ RULES = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FISH`, fishing and trapping, then
-    `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`TREEWORK`, felling and bucking, then
+    `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in FISH + KNOTS + RULES:
+    for pattern, answer in TREEWORK + FISH + KNOTS + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

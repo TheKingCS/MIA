@@ -2,7 +2,10 @@
 core.land_rules
 =================
 
-The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). `land_rule` answers by what
+The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A tree sweep (2026-12-12)
+put `TREES` first: planting a tree, staking, pruning cuts and wound paint, a big branch, stump sprouts,
+identifying, growth rates, a windbreak, firewood trees, a hedgerow, coppicing, pollarding, seeds, cuttings, brown
+leaves and deer. `land_rule` answers by what
 his words ask (`RULES`, each needing its own subject): wood ash on the garden, testing the soil's pH, liming it, winter
 cover crops and when they go in, grafting (a tree's spacing and years to fruit are core/orchard's), a swale, a pond's depth and
 its fish, a greenhouse's size, and keeping the harvest (potatoes, sweet potatoes, squash, roots, apples: each its own
@@ -582,6 +585,95 @@ LAWN = (
      "them, and leave them a year or two for a fine, crumbly mulch. Skip walnut leaves for the garden."),
 )
 
+# Planting and caring for trees, checked first (a tree sweep, 2026-12-12). Fruit trees keep core/orchard.
+TREES = (
+    (r"^(?![^?]*\b(?:deep|depth|windbreak|hedge\w*|when|time)\b)[^?]*\bplant (?:a |the )?(?:new )?trees?\b",
+     "Planting a tree: dig the hole 2 to 3 times as wide as the root ball but only as deep, so the root flare "
+     "(where the trunk widens) sits at or just above the ground. Loosen circling roots, set it straight, backfill "
+     "with the soil you dug out (no amendments), water deeply to settle it, then mulch 2 to 3 inches in a wide ring "
+     "kept off the trunk. Call 811 before you dig."),
+    (r"\bstak\w*\b[^?]*\btrees?\b",
+     "Staking a new tree: usually not needed: trunks grow stronger swaying. Stake only a tall tree with a small root "
+     "ball, a bare-root tree, or in strong wind: two stakes outside the root ball, soft wide straps loose enough "
+     "to let it move, set low on the trunk, and taken off after one growing season."),
+    (r"\b(?:how (?:do|should) (?:i|we|you) )?prune (?:a |the )?trees?\b|\bpruning cut\b|\bproper\b[^?]*\bcut\b[^?]*\b(?:branch|limb)\b",
+     "A proper pruning cut: just outside the branch collar (the swollen ring where the branch joins the trunk), "
+     "never flush with the trunk and never leaving a stub. Dead, damaged, diseased and crossing branches first, "
+     "then thinning, never more than a quarter of the canopy a year. For a limb over about 2 inches, the three-cut "
+     "method. Most trees in late winter while dormant; oaks never from April to July (oak wilt)."),
+    (r"\bpaint\w*\b[^?]*\b(?:pruning )?cuts?\b|\b(?:wound|pruning) (?:dressing|sealer|paint)\b",
+     "Don't paint pruning cuts: wound dressings trap moisture and slow the tree's own sealing. A clean cut just "
+     "outside the collar heals best on its own. The one exception: oaks cut in spring or summer, where a light coat "
+     "of latex paint keeps the beetles carrying oak wilt away."),
+    (r"\b(?:remov|cut)\w*\b[^?]*\b(?:a )?(?:big|large|heavy) (?:branch|limb)\b|\bthree[- ]cut\b",
+     "Removing a big branch (the three-cut method): first, an undercut about a third through, a foot or so out from "
+     "the trunk; second, a top cut a little farther out, all the way through, so the weight drops without "
+     "tearing the bark; third, the stub cut just outside the branch collar. Above head height or over anything that "
+     "matters, rope it down or call an arborist; never cut from a ladder with a chainsaw."),
+    (r"\bstump\b[^?]*\b(?:sprout\w*|suckers?|shoots?)\b|\b(?:sprout\w*|suckers?)\b[^?]*\bstump\b",
+     "Stopping stump sprouts: cut them off as they appear and keep at it (it starves the roots), or paint the fresh "
+     "cut face of the stump within minutes of cutting with a concentrated triclopyr or glyphosate stump killer, "
+     "following the label. Grinding the stump stops most."),
+    (r"\b(?:identify|id|tell what kind of)\b[^?]*\btrees?\b|\bwhat (?:kind of )?tree is (?:this|that)\b",
+     "Identifying a tree: start with the leaves: needles or broad leaves; arranged opposite or alternate on the twig "
+     "(maples, ashes, dogwoods and buckeyes are opposite, \"MAD Buck\"); simple or compound; lobed, toothed or smooth. "
+     "Then bark, buds, fruit or nuts, and shape. A field guide for your region or a tree ID app, and your state "
+     "forestry or extension office."),
+    (r"\boak\b[^?]*\bmaple\b|\bmaple\b[^?]*\boak\b",
+     "Oak or maple: maple leaves grow opposite each other on the twig, with points between the lobes, and its seeds "
+     "are winged helicopters; oak leaves grow alternately, with rounded (white oak) or bristle-tipped (red oak) "
+     "lobes, clustered at the twig's tip, and it bears acorns. In winter, maples' buds are opposite, oaks' clustered "
+     "at the tip."),
+    (r"\bhow fast\b[^?]*\btrees?\b[^?]*\bgrow\b|\b(?:fast(?:est)?[- ]growing|grow\w* fast\w*)\b[^?]*\btrees?\b|\btrees?\b[^?]*\b(?:grow\w* fast\w*|fast(?:est)?)\b",
+     "How fast trees grow: slow ones (oaks, hickories, sugar maple) about a foot a year or less; medium (red maple, "
+     "pines, spruce) 1 to 2 ft; fast (hybrid poplar, willow, silver maple, black locust) 3 to 5 ft or more. For a "
+     "fast windbreak, hybrid poplar or willow for quick cover with a slower conifer row (Norway spruce, white pine, "
+     "Eastern red cedar) behind for the long term."),
+    (r"\b(?:plant\w*|make|build)\b[^?]*\b(?:windbreak|shelterbelt|wind ?block)\b|\bwindbreak\b",
+     "A windbreak: plant it on the side the winter wind comes from (often north and west), 2 to 5 times its mature "
+     "height away from the house or yard you're sheltering. Two to five rows, evergreens (spruce, pine, cedar) on "
+     "the windward side and shrubs or deciduous trees inside, the trees staggered, 8 to 12 ft apart in the row, rows "
+     "16 to 20 ft apart. Weed control and water for the first three years. Your NRCS or conservation district may "
+     "cost-share and sell seedlings."),
+    (r"\b(?:trees?|plant)\b[^?]*\bfor firewood\b|\bfirewood\b[^?]*\b(?:plant|grow)\w*\b",
+     "Trees to plant for firewood: black locust (fast, dense, rot-resistant, coppices), osage orange, honey locust, "
+     "red and silver maple, hybrid poplar and willow (fast but light wood), and oaks and hickories for the long "
+     "game. A woodlot of about an acre or two of hardwood, coppiced in rotation, can heat a well-insulated house."),
+    (r"\bhedgerow\b|\bliving fence\b|\bhedge\b[^?]*\bplant\w*\b|\bplant\w*\b[^?]*\bhedge\b",
+     "A hedgerow: a double staggered row of native shrubs and small trees (hazelnut, elderberry, hawthorn, wild plum, "
+     "serviceberry, dogwood, rose), about 18 inches apart in the row and the rows 18 inches apart, in well-weeded, "
+     "mulched ground, with guards against rabbits and deer. Cut back hard in the first year or two so it thickens at "
+     "the base; it feeds birds and pollinators and stops wind."),
+    (r"\bcoppic\w*\b",
+     "Coppicing: cutting a hardwood near the ground in winter so it regrows many straight stems from the stump, "
+     "harvested again every few years (willow 1 to 3, hazel 7 to 10, oak and ash 15 to 25) for poles, firewood and "
+     "fencing. Cut cleanly, sloping to shed water, a few inches above ground. Protect the regrowth from deer."),
+    (r"\bpollard\w*\b",
+     "Pollarding is coppicing above browsing height: cutting a young tree's branches back to the top of the trunk, "
+     "6 to 10 ft up, every few years, so it sprouts a head of straight shoots out of reach of livestock and deer. "
+     "Willow, lime, plane and mulberry take it well. Start young and keep the cycle going: a long-neglected "
+     "pollard is risky to recut."),
+    (r"\b(?:grow|start)\w*\b[^?]*\btrees?\b[^?]*\bfrom seed\b|\btree seeds?\b",
+     "Growing trees from seed: collect ripe seeds in fall; many (oaks, maples, nuts, fruit) need a winter's cold "
+     "(stratification): plant them outside in fall in a protected bed, or keep them in damp sand in the fridge 60 to "
+     "120 days, then sow in spring. Acorns and nuts go in fresh, before they dry. Screen against squirrels."),
+    (r"\b(?:grow|start|root)\w*\b[^?]*\btrees?\b[^?]*\bcuttings?\b|\bcuttings?\b[^?]*\btrees?\b",
+     "Growing a tree from a cutting: willows and poplars root from a pencil-thick hardwood stick pushed into wet "
+     "ground in late winter; most others from 6 to 8 inch softwood cuttings in early summer: leaves off the bottom "
+     "half, dipped in rooting hormone, set in damp perlite and peat under plastic in shade, kept moist until roots "
+     "form in weeks. Figs, elderberry and grapes root easily."),
+    (r"\b(?:tree'?s?|maple'?s?|oak'?s?) leaves\b[^?]*\b(?:brown|turning|curl\w*|dying|scorch\w*)\b",
+     "Brown leaves on a tree: most often drought or heat (scorched edges first, on the sunny side), or a new tree's "
+     "roots not yet established. Also: too much water, root damage from digging or a mulch volcano, salt from "
+     "roads, or a disease (anthracnose's blotches, oak wilt's fast browning, ash borer's thinning top). Water deeply in "
+     "dry spells; if it spreads fast or the bark is damaged, call an arborist or your extension office."),
+    (r"\b(?:protect|keep|stop)\w*\b[^?]*\b(?:young |new |small )?trees?\b[^?]*\bdeer\b|\bdeer\b[^?]*\b(?:young |new )?trees?\b",
+     "Protecting young trees from deer: a cage of welded wire or fencing 5 ft tall around each one, staked, a foot "
+     "or more out from the trunk; or tree tubes for seedlings; and a plastic spiral or hardware cloth guard against "
+     "bucks rubbing antlers in fall. Repellents work for a while if changed often. Keep them until the leader is "
+     "above about 6 ft."),
+)
+
 RULES = (
     # pasture and clearing land (a fencing and pasture sweep, 2026-12-11: each went to the model), first
     (r"\b(?:rotational|rotate\w*|management[- ]intensive|mob) graz\w*\b|\brotat\w*\b[^?]*\b(?:pastures?|paddocks?)\b",
@@ -905,7 +997,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`BUYING`, buying land and starting out, first; `POND`, the
+    """Pure logic. The rule of thumb his words ask about (`TREES`, planting and caring for trees, first;
+    `BUYING`, buying land and starting out; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
     and yard's, then `RULES`), or None; a fruit tree's spacing from its own
@@ -920,7 +1013,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in BUYING + POND + FIELD + LAWN + RULES:  # buying land, the pond, the field, the lawn first
+    for pattern, answer in TREES + BUYING + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

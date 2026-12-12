@@ -4700,6 +4700,26 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # trees (a tree sweep, 2026-12-12: 31 of 40 went to the model); felling and bucking core/woods_rules (`TREEWORK`),
+    # planting and care core/land_rules (`TREES`); a fruit tree's pruning time stays core/orchard
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) (?:make|cut) (?:a |the )?(?:notch|face cut)(?: to fell a tree| when felling(?: a tree)?)?|what(?:'s| is) (?:a |the )?hinge(?: when felling(?: a tree)?| in felling)?"
+        r"|how (?:do|can|should) (?:i|we|you) get (?:a |the )?tree down (?:that's|that is) (?:hung up|stuck|lodged)|what (?:do|should) (?:i|we) do (?:with|about) (?:a )?hung[- ]up tree"
+        r"|how (?:do|can|should) (?:i|we|you) (?:limb|de-?limb) (?:a |the )?(?:tree|log)|how (?:do|can|should) (?:i|we|you) buck (?:a |the )?(?:log|tree)s?|what(?:'s| is) (?:a )?widow ?maker"
+        r"|how (?:do|can|should) (?:i|we|you) tell if (?:a |the |my )?tree is (?:dead|dying|dangerous|hazardous|going to fall)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:take|cut|bring) down (?:a |the )?tree (?:near|close to|next to) (?:my |the |a )?(?:house|home|power ?lines?)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) plant (?:a |the )?(?:new )?trees?|when(?: is| should i)? (?:the )?(?:best )?(?:time to )?plant trees|when is the best time to plant (?:a )?trees?"
+        r"|how often should (?:i|we) water (?:a |my |the )?new(?:ly planted)? trees?|should (?:i|we) stake (?:a |my |the )?new trees?"
+        r"|how (?:do|can|should) (?:i|we|you) prune (?:a |the )?(?:shade )?trees?|how (?:do|can|should) (?:i|we|you) make (?:a )?proper pruning cut|should (?:i|we) (?:paint|seal) (?:the )?pruning cuts"
+        r"|how (?:do|can|should) (?:i|we|you) (?:remove|cut off) (?:a )?(?:big|large|heavy) (?:branch|limb)|how (?:do|can|should) (?:i|we|you) (?:stop|kill) (?:the )?stump (?:sprouts|suckers|shoots)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:identify|id) (?:a )?trees?|how (?:do|can|should) (?:i|we|you) tell (?:an? )?(?:oak|maple) from (?:an? )?(?:oak|maple)|how fast do trees grow"
+        r"|what trees grow (?:the )?fastest(?: for (?:a )?windbreak)?|how (?:do|can|should) (?:i|we|you) (?:plant|make|build) (?:a )?(?:windbreak|shelterbelt|hedgerow|living fence)"
+        r"|what trees (?:are|would be) good (?:for firewood to plant|to plant for firewood)|how (?:do|can|should) (?:i|we|you) (?:coppice|pollard) trees|what(?:'s| is) (?:coppicing|pollarding)"
+        r"|how (?:do|can|should) (?:i|we|you) grow (?:a )?trees? from (?:seed|a cutting|cuttings)|what(?:'s| is) wrong with my tree(?:'s)? leaves(?: turning brown)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:protect|keep) (?:my )?(?:young |new |small )?trees (?:from|safe from) deer"
+        r")\s*[?.!]*\s*$", re.I), True),
     # horses (a horse sweep, 2026-12-12: 35 of 40 went to the model); core/animal_facts decides (`HORSES`, then its
     # older blanket and fence rows in `STOCK`); colic and founder say call the vet now
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

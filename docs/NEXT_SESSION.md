@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Tree sweep (2026-12-12):** 31 of 40 felling, planting and tree care questions went to the model; now all 40
+  are answered in code: felling and bucking by core/woods_rules.py's new `TREEWORK` (each with the saw gear and
+  escape routes, `_SAW`), planting and care by core/land_rules.py's new `TREES`. "When should I prune trees?" stays
+  core/orchard's prune_when, which answers for his own fruit trees. Test: tests/test_tree_sweep.py.
 - **Horse sweep (2026-12-12):** 35 of 40 horse-keeping questions went to the model; now all 40 are answered in code,
   by core/animal_facts.py's new `HORSES` table (checked before `STOCK`) through one `animal_facts` route; colic and
   laminitis open with "Call your vet now". Test: tests/test_horse_sweep.py.
