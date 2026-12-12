@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Fishing sweep (2026-12-12):** 18 of 40 fishing and trapping questions went to the model; now answered in
+  core/woods_rules.py (`FISH`, checked first): crappie, bluegill, hook sizes, casting, line weight, fishing a pond,
+  trotlines and jug lines, worms, minnows, walking on ice, a coyote trap, skinning a raccoon, stretching a fur,
+  crawfish, gigging frogs (state rules said where they bind). tests/test_fishing_sweep.py.
 - **Bee sweep three (2026-12-12):** 19 of 40 beekeeping and honey questions went to the model; now answered in
   core/animal_facts.py (`BEES_TWO`, before `BEES_HOW`): capped honey and its moisture, bottling, creamed honey,
   inspections, the smoker, laying workers, swarm signs, an alcohol wash, oxalic acid (respirator, the label), wax

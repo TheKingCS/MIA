@@ -4700,6 +4700,24 @@ _OWN_TOOLS = (
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the |a )?skunk smell"
                              r"|how (?:do|can|should) (?:i|we|you) get rid of (?:the )?(?:mice|mouse|rat) (?:smell|odor|droppings)|how (?:do|can|should) (?:i|we|you) clean up (?:mice|mouse|rat) droppings"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # fishing and trapping (a fishing sweep, 2026-12-12: 18 of 40 went to the model); core/woods_rules decides
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how (?:do|can|should) (?:i|we|you) catch (?:crappie|bluegill|bream|sunfish|panfish)"
+        r"|what size hooks? (?:should|do) (?:i|we) use(?: for [a-z ]{3,20})?"
+        r"|how (?:do|can|should) (?:i|we|you) cast (?:a )?(?:spinning|spincast|spin cast|baitcast(?:ing)?) reel"
+        r"|what (?:pound|lb) (?:test )?(?:fishing )?line (?:should|do) (?:i|we) use(?: for [a-z ]{3,20})?"
+        r"|how (?:do|can|should) (?:i|we|you) fish (?:a |my |the |our )?(?:farm )?pond"
+        r"|how (?:do|can|should) (?:i|we|you) (?:set|run) (?:a |up a )?(?:trot ?line|jug ?lines?)"
+        r"|how (?:do|can|should) (?:i|we|you) (?:dig|find|get|catch) (?:for )?(?:worms|nightcrawlers|crawlers)(?: for bait)?"
+        r"|how (?:do|can|should) (?:i|we|you) keep (?:bait |my )?(?:worms|nightcrawlers|crawlers) alive(?: for bait)?"
+        r"|how (?:do|can|should) (?:i|we|you) (?:raise|farm|breed) (?:nightcrawlers|worms|red wigglers)(?: for bait)?"
+        r"|how (?:do|can|should) (?:i|we|you) catch (?:minnows|(?:a )?(?:crawfish|crayfish|crawdads?))"
+        r"|is it safe to walk on (?:the )?ice"
+        r"|what traps? (?:should|do) (?:i|we) use for (?:a )?coyotes?"
+        r"|how (?:do|can|should) (?:i|we|you) skin (?:a )?(?:raccoon|coon|muskrat|fox|possum|opossum)"
+        r"|how (?:do|can|should) (?:i|we|you) stretch (?:a )?(?:fur|pelt|hide)"
+        r"|how (?:do|can|should) (?:i|we|you) gig (?:for )?(?:bull)?frogs"
+        r")\s*[?.!]*\s*$", re.I), True),
     # bees and honey, two (a bee sweep three, 2026-12-12: 19 of 40 went to the model); core/animal_facts decides
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how (?:do|can) (?:i|we|you) (?:tell|know) (?:if|when) (?:the |my )?(?:honey|frames?) (?:is|are) capped"

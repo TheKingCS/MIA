@@ -22,6 +22,9 @@ of all) added a ferro rod, the rule of threes, a survival knife, a quinzhee, wat
 first: skinning a deer, curing venison, setting up a fishing rod, bass and trout, ice thickness and ice fishing,
 keeping fish fresh, cleaning a duck, a trail camera, tracking a hit deer, where to aim, tree stand safety, cleaning and
 storing guns, a deer hide, chronic wasting disease, ticks from a deer and aging a deer by its teeth.
+A fishing sweep (2026-12-12) puts `FISH` first: crappie, bluegill, hook sizes, casting, line weight, a pond, trotlines
+and jug lines, worms dug, kept and raised, minnows, walking on ice, a coyote's trap, skinning a raccoon, stretching a
+fur, crawfish and gigging frogs, each regulated way saying to check the state's rules.
 
 Usual practice, said as such; his state's wildlife agency sets seasons, legal cartridges and traps. Read only.
 """
@@ -38,6 +41,103 @@ log = get_logger(__name__)
 # (what his words ask, the answer), checked in order; each needs its subject
 ID = (" Eat a wild one only when an experienced local forager or a mushroom club has identified it in hand; I'll never "
       "identify one from words or a picture.")  # every wild mushroom answer ends with this
+
+# Fishing and trapping, checked first (a fishing sweep, 2026-12-12: 18 of 40 went to the model). Each says to check
+# the state's rules where they bind (licenses, set lines, gigging, live bait, traps).
+FISH = (
+    (r"\b(?:catch\w*|fish\w*) (?:for )?crappie\b|\bcrappie\b[^?]*\b(?:bait|catch|lures?)\b",
+     "Crappie: they school around brush piles, fallen trees, docks and bridge pilings, shallow (2 to 8 ft) in spring "
+     "when they spawn as the water nears 60 F, deeper in summer and winter. Small minnows under a bobber or a 1/16 to "
+     "1/32 oz jig, light line (4 to 6 lb), a slow retrieve. Their mouths tear easily (\"papermouth\"): set the hook "
+     "gently. Where you find one, stay: there are more."),
+    (r"\b(?:catch\w*|fish\w*) (?:for )?(?:bluegill|bream|sunfish|panfish)\b|\b(?:bluegill|bream|sunfish)\b[^?]*\b(?:bait|catch)\b",
+     "Bluegill (bream): the easiest fish to catch. A small hook (size 8 to 10), a piece of worm or a cricket, a small "
+     "bobber 2 to 4 ft above it, near weeds, docks and shady banks. In late spring they spawn on round beds in "
+     "shallow water and bite at nearly anything. A light rod and 4 to 6 lb line. Good eating, and usually liberal "
+     "limits; check your state's."),
+    (r"\bwhat size hooks?\b|\bhook sizes?\b|\b(?:which|what) hooks?\b[^?]*\b(?:use|for)\b",
+     "Hook sizes run backward below 1 (a size 10 is smaller than a 2) and forward above it (1/0, 2/0, 3/0 get bigger). "
+     "Rough guide: panfish (bluegill, perch) size 8 to 10; crappie and trout 4 to 8; bass 1 to 3/0 (bigger for "
+     "plastic worms); catfish 2/0 to 6/0 (a circle hook for big ones). Match the hook to the bait and the fish's "
+     "mouth; a smaller hook catches more fish, a bigger one fewer small ones."),
+    (r"\bcast\w*\b[^?]*\b(?:spinning|spin cast|spincast|bait ?cast\w*)\b|\bhow (?:do|can|should) (?:i|we|you) cast\b",
+     "Casting a spinning reel: with 8 to 12 inches of line hanging from the rod tip, hold the line against the rod "
+     "with your index finger, open the bail, bring the rod back to about one o'clock, then flick it forward and let "
+     "go of the line with your finger as it passes eleven o'clock. Close the bail by turning the handle. Aim with "
+     "the rod tip. Practice in the yard with a plug, and look behind you for people and branches first."),
+    (r"\b(?:pound|lb) (?:test )?line\b|\bwhat (?:pound|lb|weight) test\b|\b(?:what|which) (?:fishing )?line\b[^?]*\b(?:use|for|should)\b",
+     "Line by the fish: 4 to 6 lb test for panfish and trout, 8 to 12 lb for bass and walleye in open water (15 to "
+     "20 lb or braid in heavy weeds and wood), 15 to 30 lb for catfish, more for big flatheads. Monofilament is the "
+     "easy start; fluorocarbon is near invisible underwater; braid is strong and thin with no stretch. Lighter line "
+     "casts farther and gets more bites, at the cost of losing big fish. Respool once a season."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) fish (?:a |my |the |our )?(?:farm )?ponds?\b|\bpond fishing\b",
+     "Fishing a pond: fish the edges first, where the shallows drop off, and anything that's cover: weed lines, "
+     "fallen trees, docks, the dam's deeper water, and where a stream comes in. Early morning and evening are best; "
+     "on hot days go deeper. Bluegill on worms and a bobber, bass on a plastic worm or a spinnerbait, catfish on the "
+     "bottom with chicken liver at dusk. Walk the bank quietly. On someone's pond, ask first; a public one has the "
+     "state's rules."),
+    (r"\btrot ?lines?\b",
+     "A trotline: a heavy main line strung across the water between two anchors (or a bank and a weight), with short "
+     "drop lines (stagings) and hooks every 3 to 6 ft, baited for catfish (cut bait, liver, live fish), set near the "
+     "bottom and run at least daily. Most states limit the hooks per line, require your name or ID tag on it, a set "
+     "distance from dams, and checking it every 24 hours; some waters ban it. Check your state's rules first."),
+    (r"\bjug (?:lines?|fishing)\b|\bjugging\b",
+     "Jug fishing: sealed plastic jugs or pool noodles, each with a line 2 to 8 ft down to a baited circle hook (cut "
+     "bait for catfish), set out to drift on a lake's flats or anchored. When one bobs, dances or moves off, a fish "
+     "is on. Most states limit the number of jugs, require your name on each, and make you stay with them and pull "
+     "them at day's end. Check your state's rules first, and wear a life jacket in the boat."),
+    (r"\b(?:dig|find|catch|gather|get)\w*\b[^?]*\b(?:worms|nightcrawlers?|crawlers)\b(?![^?]*\b(?:alive|raise|farm|bed)\b)",
+     "Getting worms: dig where the soil is moist and rich, under logs, boards, leaf piles and compost, a shovel's "
+     "depth. Nightcrawlers come up on warm, wet nights after rain: go out with a dim or red light, step softly, and "
+     "grab them fast at the hole end, pulling gently. Or water a patch of lawn well at dusk. Keep them cool and damp."),
+    (r"\b(?:keep|store)\w*\b[^?]*\b(?:worms|nightcrawlers?|crawlers|bait)\b[^?]*\balive\b",
+     "Keeping bait worms alive: in a foam box or container with damp (not wet) bedding (peat, shredded newspaper, or "
+     "the soil they came in), cool, about 40 to 55 F: a fridge in a closed container, labeled (nightcrawlers), or a "
+     "cool basement for red worms. Out of the sun on the water, in a cooler. Take out dead ones daily. They keep "
+     "weeks this way."),
+    (r"\b(?:rais\w*|farm\w*|breed\w*|grow\w*)\b[^?]*\b(?:nightcrawlers?|worms|crawlers|red wigglers?)\b",
+     "Raising worms for bait: red wigglers are the easy ones, in a bin of shredded cardboard, leaves and kitchen "
+     "scraps (no meat or citrus), kept damp and at 55 to 75 F: they breed fast and make compost too. Nightcrawlers "
+     "breed slowly and want cooler soil (50 to 60 F) and deep bedding: a deep box in a cool basement with peat and "
+     "leaves, fed a little cornmeal or leaves. Either way, a few holes for air and no flooding."),
+    (r"\b(?:catch\w*|trap\w*|get)\b[^?]*\bminnows?\b|\bminnow traps?\b",
+     "Catching minnows: a minnow trap (a wire or plastic funnel trap) baited with bread or crackers, set in shallow, "
+     "slow water and checked in a few hours; or a small seine net pulled by two people along a creek's shallows; "
+     "or a tiny hook with bread. Many states limit which species you may keep as bait, how many, and moving live bait "
+     "between waters (to stop disease and invasive fish): check your state's rules. Keep them cool with air."),
+    (r"\b(?:is|are)\b[^?]*\b(?:safe|ok|okay)\b[^?]*\b(?:walk|go|stand|skate)\w*\b[^?]*\bice\b|\bwalk\w* on (?:the )?ice\b",
+     "Walking on ice: only on new, clear, hard ice 4 inches thick or more, checked with a spud bar or an auger every "
+     "few steps (white or cloudy ice is about half as strong). Stay off near inlets, outlets, springs, docks and "
+     "moving water, and off any ice that's slushy, cracked or dark. Never alone: carry ice picks round your neck, a "
+     "rope and a phone. Ask \"how thick does ice need to be?\" for the full rule and what to do if you go through."),
+    (r"\bcoyotes?\b[^?]*\btraps?\b|\btraps?\b[^?]*\bcoyotes?\b",
+     "Trapping coyotes is regulated by your state (a trapping license, a season, and rules on trap type, size and "
+     "checking every 24 hours; some states ban foothold traps or snares). Most trappers use a padded or offset-jaw "
+     "foothold trap, about a #1.75 to #3, set at a dirt hole with lure, bedded firmly and staked or cabled. It's a "
+     "skill to learn from a mentor or a state trapper education course. For a coyote after the stock: guard animals, "
+     "electric fencing and a night pen come first."),
+    (r"\bskin\w*\b[^?]*\b(?:raccoons?|coons?|muskrats?|beavers?|foxe?s?|furbearers?|possums?|opossums?)\b",
+     "Skinning a raccoon (or a fox or muskrat) for the fur: gloves on (raccoons can carry rabies and roundworm). Cut "
+     "around the hind feet and down the back of each hind leg to the vent, peel the hide down over the tail (split "
+     "it and pull the bone), then pull it off inside out like a sock over the body, cutting carefully at the front "
+     "legs, ears, eyes and nose. Then flesh it (scrape off all fat and meat) and stretch it on a board. Raccoon meat "
+     "is eaten in places: cook it well done, to 165 F."),
+    (r"\bstretch\w*\b[^?]*\b(?:fur|pelt|hide|skin)s?\b|\b(?:fur|pelt) (?:stretchers?|boards?)\b",
+     "Stretching a fur: flesh it first (all fat and meat off, the fat wiped dry), then pull it fur side in over a "
+     "stretcher board or wire stretcher sized for the animal, centered and snug but not overstretched, tacked or "
+     "clipped. Dry it in a cool, shady, airy place (not by heat) for a few days until firm, turn it fur side out once "
+     "half dry if your fur buyer wants (foxes, coyotes), then off the board. Fur buyers want them cased this way."),
+    (r"\b(?:catch\w*|trap\w*|get)\b[^?]*\b(?:crawfish|crayfish|crawdads?)\b|\b(?:crawfish|crayfish|crawdad) traps?\b",
+     "Catching crawfish: under rocks in a shallow creek, a small net held downstream while you lift the rock (they "
+     "shoot backward), or a crawfish trap baited with fish heads or chicken, set overnight in slow water. Hold one "
+     "behind the claws. Some states limit crawfish, and moving live ones between waters spreads invasive kinds: check "
+     "your state's rules. Purge them in clean water a few hours, and boil them 3 to 5 minutes."),
+    (r"\bgig\w*\b[^?]*\bfrogs?\b|\bfrog gigging\b|\bcatch\w*\b[^?]*\bbull ?frogs?\b",
+     "Gigging bullfrogs: on a warm, dark summer night, by boat or wading a pond's edge, a bright light freezes the frog "
+     "and its eyes shine; ease the gig (a pronged spear on a long pole) to within a few inches and strike quickly. "
+     "Most states need a fishing or hunting license and set a season and a daily limit: check yours. Wear a life "
+     "jacket in a boat. The hind legs are the meat: skinned, rolled in flour and fried, cooked through."),
+)
 
 RULES = (
     # foraging and wild mushrooms (a foraging sweep, 2026-12-11: each went to the model), first; never a mushroom
@@ -619,10 +719,11 @@ RULES = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`RULES`, the first that matches; a row
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FISH`, fishing and trapping, first,
+    then `RULES`, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in FISH + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

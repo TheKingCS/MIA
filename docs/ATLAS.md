@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2461 files, 506,174 lines; 2461 files describe themselves; 26,202 of 26,348 classes and functions are documented.
+2462 files, 506,353 lines; 2462 files describe themselves; 26,205 of 26,351 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-908 files, 280,086 lines; 12,575 of 12,653 classes and functions documented
+908 files, 280,205 lines; 12,575 of 12,653 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1212,7 +1212,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1134 files, 140,601 lines; 11,187 of 11,255 classes and functions documented
+1135 files, 140,661 lines; 11,190 of 11,258 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1504,6 +1504,7 @@
 - `tests/test_first_aid_floor_never_misses.py`: Every real emergency phrasing the reviews found (2026-11-25, the sixth to ninth) reaches the emergency floor (core/first_aid_floor.detect). Narrowing its words to quiet a false alarm had twice silenced real ones ("grandma fell off the horse and isn't breathing", "dad has collapsed", "she choked at s
 - `tests/test_first_boot.py`: Meeting MIA (core/first_boot.py): each person's own progress, resumable, skippable, in their own name.
 - `tests/test_fishing_path.py`: Fishing basics (core/fishing_path.py, 2026-11-25): the course is registered with its stages and checks; its counted checks read his own catch log (a catch, a species); "what size hook for bass?" and "how do I tie a palomar knot?" are answered from its lessons, never a wall hook or the fish tank. Sol
+- `tests/test_fishing_sweep.py`: A fishing sweep (2026-12-12): forty fishing and trapping questions through whole turns; eighteen had gone to the model.
 - `tests/test_fishing_thread.py`: The fishing conversation check's fixes (2026-11-26): a catch said whole read in code (one 3 pound bass, never three bass), "when's the best time to go back?" after her catch reply, and spending on fishing gear from the expenses that name it.
 - `tests/test_fishing_times.py`: "When's the best time to fish?" (core/fishing_times.py): dawn and dusk around the real sunrise and sunset, the moon overhead and underfoot about twelve and a half hours apart, moonrise and moonset as the minors, the phase said near a new or full moon, the week's best days, his own log's best time, a
 - `tests/test_fitness.py`: A person's fitness plan and logs (core/fitness_manager.py, DEC-0020, H-0026) and recipe nutrition facts (core/nutrition.py). Placeholder numbers only (DEC-0002).
