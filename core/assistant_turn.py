@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # decks, sheds and outdoor building (an outdoor building sweep, 2026-12-13: 23 of 40 went to the model): shop_facts'
+    # `OUTDOOR` and its older pavers and shed foundation rows, and house_fixes' asphalt driveway.
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) attach a ledger board to (?:my|the|our) house|what wood should (?:i|we) use for (?:a|my|the) deck|"
+        r"how do (?:i|we) stain (?:a|my|the) deck|how often should (?:i|we) seal (?:my|the|a) deck|"
+        r"how do (?:i|we) fix a rotten deck board|how do (?:i|we) build deck stairs|"
+        r"how high does a deck railing need to be|how do (?:i|we) level ground for a patio|"
+        r"how much gravel do (?:i|we) need under pavers|how do (?:i|we) build a shed|"
+        r"what foundation should (?:i|we) use for a shed|how do (?:i|we) build a shed floor|how do (?:i|we) build a pergola|"
+        r"how do (?:i|we) build a walkway|how do (?:i|we) build a fire ?pit|how do (?:i|we) build a carport|"
+        r"how do (?:i|we) install a downspout extension|how do (?:i|we) build a dry well|"
+        r"how do (?:i|we) fix standing water in (?:my|the|our) yard|how do (?:i|we) build a ramp|"
+        r"how do (?:i|we) build a porch roof|how do (?:i|we) screen in (?:a|my|the|our) porch"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) seal (?:an|my|the) asphalt driveway\s*[?.!]*\s*$", re.I), True),
     # walls, paint, floors and trim (an interior finishing sweep, 2026-12-13: 25 of 40 went to the model): house_fixes'
     # `INTERIOR`, and its older peeling paint row.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

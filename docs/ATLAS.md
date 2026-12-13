@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2606 files, 543,207 lines; 2606 files describe themselves; 27,779 of 27,925 classes and functions are documented.
+2607 files, 543,399 lines; 2607 files describe themselves; 27,784 of 27,930 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 306,605 lines; 13,584 of 13,662 classes and functions documented
+949 files, 306,724 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1235 files, 150,093 lines; 11,751 of 11,819 classes and functions documented
+1236 files, 150,166 lines; 11,756 of 11,824 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1980,6 +1980,7 @@
 - `tests/test_os_session.py`: FW-03, MIA's own desktop session on MIA OS (DEC-0227, DEC-0278): her runtime writes where her shell finds her (`core/desktop_session.py`), owner-only, and removes it when it stops; the shell (`gui/os_shell.py`) opens her front end when she answers and a recovery page when she doesn't, whose links ac
 - `tests/test_outage.py`: The power outage clock (core/outage.py): when he said it went out read in code, the fridge's 4 hours and the freezer's 24 or 48 said as time left or past, the fish, hens and well only when they apply, and the end said with what to throw out; by voice and from the Power page. And a day without safe w
 - `tests/test_outage_plan.py`: Ready for the power going out (core/outage_plan.py, 2026-11-25): the first things to do in fixed words, then his own readiness from his records, then the drill; never his power bill, a solar panel or a power tool.
+- `tests/test_outdoor_building_sweep.py`: An outdoor building sweep (2026-12-13): forty everyday questions on decks, sheds and outdoor building through whole turns; twenty-three had gone to the model.
 - `tests/test_outdoor_work.py`: "Is it safe to work outside today?" (core/outdoor_work.py): the NWS heat index and wind chill match the Weather Service's own tables, a hot day names its level and cooler hours with the heat-stroke signs, a bitter day the minutes to frostbite, a mild day says so, and the forecast's hours come throug
 - `tests/test_outdoors_sweep.py`: An outdoors sweep (2026-12-11): forty survival and outdoors questions put through whole turns.
 - `tests/test_overdue_said.py`: "What's overdue?" is his whole list's overdue (core/today.overdue_said, the live sweep 2026-11-26: it went to the tax deadlines and said "That's for a grown-up." with no Compliance store), and a missing store is said as that; and "what do I need from the hardware store?" is his projects' open needs,

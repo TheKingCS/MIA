@@ -40,6 +40,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   washed-out drive (a muddy paddock joins the muddy-drive row, a dragging gate the sagging-gate row).
 
 Usual trade figures, said as such; local code has the last word. Read only.
+An outdoor building sweep (2026-12-13) puts `OUTDOOR` first: a deck's ledger, its wood, staining and sealing, a
+rotten board, stairs and railings, leveling for a patio, a shed and its floor, a pergola, a walkway, a fire pit, a
+carport, downspouts, a dry well, standing water, a ramp, a porch roof and screening a porch.
 """
 
 from __future__ import annotations
@@ -410,6 +413,107 @@ NATURAL = (
 # gravel, barbed wire, split rail and privacy fences, keeping hens in, a leaning or rotted post, treated posts' life and
 # the best wood, cattle and hog panels, a temporary fence, a slope, rabbits, and the property line. Fencing for an
 # animal (goats, sheep, horses, pigs, netting) stays core/animal_facts'.
+# Decks, sheds and outdoor building (an outdoor building sweep, 2026-12-13: 23 of 40 went to the model): a deck's ledger,
+# its wood, staining and sealing, a rotten board, stairs and railings, leveling for a patio, building a shed and its
+# floor, a pergola, a walkway, a fire pit, a carport, downspouts, a dry well, standing water, a ramp, a porch roof and
+# screening a porch. Checked first.
+OUTDOOR = (
+    (r"\bledger\b[^?]*\b(?:attach\w*|house|bolt\w*|flash\w*)\b|\b(?:attach\w*|bolt\w*)\b[^?]*\bledger\b",
+     "A deck's ledger is where most decks fail: never nail it. Take off the siding where it goes, flash behind and "
+     "over it (Z-flashing or self-adhered membrane, lapped so water runs out), and fasten it to the house's rim joist "
+     "with 1/2 in through-bolts or structural ledger screws (LedgerLOK, FastenMaster) in a staggered pattern, top and "
+     "bottom, every 16 in or as the screw maker's table says. Never into brick veneer or a cantilever: build a "
+     "free-standing deck instead. Most places need a permit and an inspection."),
+    (r"\bwhat (?:wood|lumber|boards?|decking)\b[^?]*\bdeck\b|\bbest (?:wood|decking|boards?) for (?:a )?deck\b",
+     "Deck wood: pressure-treated pine for the frame (rated ground-contact for posts and anything within 6 in of the "
+     "ground), always. For the boards: treated pine (cheapest, needs sealing), cedar or redwood (naturally resistant, "
+     "softer), tropical hardwood like ipe (very hard and long-lasting, costly, pre-drill), or composite (no sealing, "
+     "costs more, gets hot in sun). Hot-dip galvanized or stainless fasteners with treated wood."),
+    (r"\b(?:stain|seal)\w*\b[^?]*\bdeck\b|\bdeck\b[^?]*\b(?:stain|seal)\w*\b",
+     "Staining or sealing a deck: new treated wood waits until a sprinkle of water soaks in (often a few months). "
+     "Clean it with a deck cleaner (oxygen bleach), rinse, and let it dry 2 days. Two thin coats of a penetrating "
+     "semi-transparent stain or a clear water-repellent sealer, a few boards at a time along their length, in the shade, "
+     "between 50 and 90 F. Reseal when water stops beading: usually every 1 to 3 years (sooner on the sunny side, "
+     "solid stains last longer)."),
+    (r"\b(?:rott\w*|rot|soft|broken|cracked|split)\b[^?]*\bdeck boards?\b|\breplac\w*\b[^?]*\bdeck boards?\b",
+     "Replacing a rotten deck board: check the joist under it with a screwdriver too: if it's soft, sister a new "
+     "treated joist beside it. Pull the old board's screws or nails, lift it out, cut the new one to length (treated "
+     "or matching), seal the cut ends, and fasten it with two deck screws per joist, the same gap as its neighbors."),
+    (r"\b(?:build\w*|make|cut|lay out)\b[^?]*\bdeck (?:stairs|steps)\b|\bstair stringers?\b",
+     "Deck stairs: measure the total rise (deck top to the ground where the stairs land, on a level pad). Divide by "
+     "about 7: that many risers, each equal and at most 7 3/4 in (US code; your code may differ), with treads at least "
+     "10 in deep. Cut stringers from 2x12 treated lumber, one every 16 in (12 in for composite), hung from the deck with "
+     "hangers or a rim, landing on concrete or pavers. A handrail where there are four or more risers."),
+    (r"\bdeck\b[^?]*\b(?:railing|guard ?rail|rail)\b[^?]*\b(?:high|height|tall)\b|\bhow (?:high|tall)\b[^?]*\bdeck (?:railing|guard ?rail|rail)s?\b|\b(?:railing|guard ?rail)\b[^?]*\b(?:high|height|tall)\b[^?]*\bdeck\b",
+     "A deck railing (guard): in the US the residential code wants one when the deck is more than 30 in above the "
+     "ground, at least 36 in high (42 in on commercial buildings and in some towns), with no gap a 4 in ball could pass "
+     "through. Posts bolted through the rim, never just screwed. Other countries' codes differ (often 900 mm to 1.1 m): "
+     "check yours."),
+    (r"\blevel\w*\b[^?]*\b(?:ground|yard|area|dirt)\b[^?]*\b(?:patio|pavers?|pool)\b",
+     "Leveling ground for a patio: stake it out and run a string line with a line level, sloped about 1/4 in "
+     "per foot away from the house for a patio. Strip the sod and topsoil to firm subsoil, cut the high side down "
+     "(don't build up the low side with loose dirt), then add the gravel base in 2 in layers, each compacted with a "
+     "plate compactor, to your string line. A long straightedge and a level finish it."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:build|make|frame) (?:a |my |the )?(?:storage |garden |small )?shed\b(?! (?:floor|roof|foundation|door))",
+     "Building a shed, in order: check the permit rules and setbacks; a level foundation (a gravel pad with skids, "
+     "blocks, or a slab); a floor frame of treated 2x6s at 16 in with 3/4 in plywood; walls framed on the floor and "
+     "tipped up, with a header over the door; rafters or trusses, sheathing, drip edge, underlayment and roofing; "
+     "siding, trim, door and paint. Plans from a book, an extension service or a kit save mistakes."),
+    (r"\b(?:build\w*|frame|make)\b[^?]*\bshed (?:floor|base)\b|\bshed floor\b",
+     "A shed floor: treated 2x6 joists (2x4 for a small shed) at 16 in on center, nailed into a rim with 16d galvanized "
+     "nails, square (equal diagonals), on treated 4x4 or 4x6 skids over a gravel pad or on concrete blocks, leveled. "
+     "Then 3/4 in tongue-and-groove plywood or OSB, glued and screwed. Keep wood off the soil and let air move under it."),
+    (r"\b(?:build\w*|make|put up)\b[^?]*\bpergola\b",
+     "Building a pergola: 6x6 treated or cedar posts set below the frost line in concrete (or on surface brackets "
+     "bolted to footings), plumbed and braced. Two pairs of beams (2x8 or 2x10) bolted to the posts, rafters (2x6 or "
+     "2x8) across them every 12 to 24 in, with the ends cut decoratively, and diagonal knee braces at each post against "
+     "wind sway. A pergola on a deck needs the deck framing checked; a big one, a permit."),
+    (r"\b(?:build\w*|make)\b[^?]*\b(?:walkway|garden path)\b(?![^?]*\b(?:brick|pavers?|concrete)\b)",
+     "A walkway: mark it out (3 ft wide for one, 4 to 5 ft for two side by side), dig out 4 to 6 in, edge it, put down "
+     "landscape fabric, then 3 to 4 in of compacted crushed gravel. Top it with pea gravel or decomposed granite (easy), "
+     "flagstone set in stone dust, or pavers on an inch of sand. Slope it slightly so water runs off the side."),
+    (r"\b(?:build\w*|make)\b[^?]*\bfire ?pit\b",
+     "A fire pit: check your local burn rules first. At least 10 ft (25 ft is safer) from the house, trees, fences and "
+     "overhanging branches, on bare ground away from dry grass. Dig a ring 6 in deep and about 3 to 4 ft across, lay "
+     "gravel for drainage, and build up retaining-wall blocks (fire brick or a steel ring inside: ordinary concrete "
+     "blocks and river rocks can crack or burst from heat). Keep water or an extinguisher by it."),
+    (r"\b(?:build\w*|put up|make)\b[^?]*\bcarport\b",
+     "A carport: a kit (metal, anchored to concrete or ground anchors) is the simplest. A wooden one: 6x6 posts on "
+     "footings below the frost line, a doubled beam, rafters sized for your snow load, roofing, and anchors against "
+     "wind uplift. Most places need a permit, and setbacks from the property line apply. Size: about 12 by 20 ft for "
+     "one car, 20 by 20 for two."),
+    (r"\bdownspout\b[^?]*\b(?:extension|extend\w*|away)\b|\bextend\w*\b[^?]*\bdownspouts?\b",
+     "Extending a downspout: the water should land 4 to 6 ft from the foundation (10 ft is better on clay). A 4 ft "
+     "aluminum extension slips over the elbow and is screwed on; a flip-up hinge kind folds out of the way for mowing. "
+     "Or bury 4 in solid pipe sloped away to a pop-up emitter, a dry well or a rain garden."),
+    (r"\b(?:build\w*|dig|make)\b[^?]*\bdry well\b",
+     "A dry well: call before you dig (811 in the US) and keep it at least 10 ft from the house and away from a septic "
+     "field and well. Dig a hole about 3 to 4 ft wide and deep (more on clay; test that the soil drains: water in the "
+     "hole should drop an inch an hour or more), line it with landscape fabric, set a plastic dry well tank or fill it "
+     "with clean stone, run the downspout to it in solid pipe sloped 1/4 in per foot, and cover with fabric and soil."),
+    (r"\bstanding water\b[^?]*\b(?:yard|lawn|garden)\b|\b(?:yard|lawn)\b[^?]*\b(?:soggy|floods?|flooding|puddl\w*|standing water)\b",
+     "Standing water in a yard: find where it comes from. Downspouts emptying close by: extend them. A low spot: fill "
+     "and regrade it with topsoil so the ground slopes away from the house (6 in over the first 10 ft). Compacted or "
+     "clay soil: core aerate and top-dress with compost. Water that keeps coming: a French drain or a dry well, or a "
+     "rain garden with wet-loving plants. Water against the foundation comes first."),
+    (r"\b(?:build\w*|make)\b(?![^?]*\b(?:trailer|truck|loading|skate\w*|boat)\b)[^?]*\bramps?\b",
+     "A ramp: a slope of 1 in rise for every 12 in of run at most (a wheelchair needs that; gentler is easier), at "
+     "least 36 in wide, a level landing 5 ft long at the top, bottom and every 30 ft, handrails on both sides when it "
+     "rises more than 6 in, and edges that stop a wheel rolling off. Frame it like a deck on footings, with a "
+     "non-slip surface."),
+    (r"\b(?:build\w*|add|put)\b[^?]*\b(?:porch|deck) (?:roof|cover)\b|\broof over (?:a |the |my )?(?:porch|deck|patio)\b",
+     "A porch roof: it ties into the house, so get a permit and often an engineer's or builder's plan. A ledger "
+     "bolted to the house framing and flashed, posts on footings below the frost line, a beam sized for the span and "
+     "your snow load, rafters with hurricane ties, a pitch of at least 3 in 12 for shingles (metal roofing can go "
+     "lower), and flashing where it meets the wall."),
+    (r"\bscreen\w*\b[^?]*\b(?:porch|deck|patio)\b|\bscreened[- ]in porch\b",
+     "Screening in a porch: frame the openings with 2x4s between the posts (a kick plate low down keeps feet out of "
+     "the screen), then fiberglass screen stapled along the frame, pulled tight, with the staples covered by screen "
+     "molding or a spline system (Screen Tight) for easy repairs. A screen door that swings out. Pet-resistant screen "
+     "where dogs or cats go."),
+)
+
+
 FENCING = (
     (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:build|put up|make) a fence\s*[?.!]*\s*$",
      "Building a fence, in order: decide what it keeps in or out (that picks the type and height), find the property "
@@ -1122,11 +1226,11 @@ RULES = (
 
 
 def shop_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`FENCING` first, then `CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
+    """Pure logic. The rule of thumb his words ask about (`OUTDOOR`, decks, sheds and outdoor building, first, then `FENCING`, then `CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
     `ROOF`, roofs and siding, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in FENCING + CONCRETE + NATURAL + ROOF + RULES:
+    for pattern, answer in OUTDOOR + FENCING + CONCRETE + NATURAL + ROOF + RULES:  # outdoor building first (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     return None
