@@ -2,8 +2,9 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A welding sweep
-(2026-12-12) put `WELDING` first of all (machines, settings, faults, positions, metals, gear, fumes and safety), then
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A chainsaw sweep
+(2026-12-13) put `CHAINSAW` first of all (saws, chains, carburetors, felling, limbing, firewood and when to call an
+arborist), then a welding sweep's `WELDING` (machines, settings, faults, positions, metals, gear, fumes and safety), then
 an epoxy sweep's `EPOXY` (river tables, molds, pours, curing, finishing and safety); a 3D printing sweep
 put `PRINTING` next: bed leveling (auto-calibrating printers do it themselves), the first
 layer, z offset, stringing, warping, PLA's temperature, PLA and PETG, strength, drying and storing filament, infill,
@@ -125,6 +126,110 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+def _firewood_saw(context) -> str:
+    """A chainsaw for cutting firewood, with prices in his currency."""
+    from core.region import money
+
+    return ("A chainsaw for firewood: a mid-size gas saw of about 45 to 55 cc with an 18 to 20 in bar cuts most "
+            f"homestead firewood all day (often {money(300, ',.0f')} to {money(550, ',.0f')} for a good one from a "
+            "dealer who'll service it). A battery saw with a 16 in bar suits small trees, limbing and a few cords a year. "
+            "Budget for chaps, a helmet with a face screen and ear muffs, gloves, files and a spare chain.")
+
+
+# Chainsaws and firewood (a chainsaw sweep, 2026-12-13: 20 of 40 went to the model, and a leaning tree got plain
+# felling, which misses the barber chair), checked first: a firewood saw (`_firewood_saw`), file size, crooked cuts,
+# fuel mix, a chain that isn't oiling, the felling notch, chaps, a pinched bar, limbing, cleaning the carburetor, bar
+# length, gas or battery, a new chain, flipping the bar, firewood lengths, a maul, a leaning tree, a dead tree and
+# when to call an arborist. Sharpening, tension, starting, felling, bucking, seasoning, adjusting the carburetor
+# and milling stay the older answers'.
+CHAINSAW = (
+    (r"\b(?:what|which)\b[^?]*\bchainsaw\b[^?]*\b(?:buy|get)\b",
+     _firewood_saw),
+    (r"\bfile\b[^?]*\bchain(?:saw)?\b|\bchain(?:saw)?\b[^?]*\bfile size\b",
+     "The file size for a chainsaw chain is stamped on its drive links or the box, and set by its pitch: most 3/8 in "
+     "low-profile chains take a 5/32 in (4.0 mm) round file, .325 in chains 3/16 in (4.8 mm), full 3/8 in chains 7/32 "
+     "in (5.5 mm). Use a file guide at the angle marked on the cutters (often 30 degrees), and a flat file and depth "
+     "gauge tool for the rakers."),
+    (r"\bchainsaw\b[^?]*\b(?:crooked|curv\w*|pull\w* to one side)\b|\bcuts? crooked\b",
+     "A chainsaw cutting crooked: the cutters on one side are duller or shorter than the other (file every cutter the "
+     "same number of strokes, the same angle), one side hit a rock or dirt, or the bar is worn uneven (dress the rails "
+     "flat with a file and flip it). A new chain on a worn bar still cuts crooked."),
+    (r"\b(?:fuel|gas|oil) mix\b|\bmix\b[^?]*\b(?:chainsaw|two[- ]stroke|2[- ]stroke)\b",
+     "A chainsaw's fuel mix: most modern saws take 50:1 (2.6 fl oz of two-stroke oil to 1 gallon of gas; 20 ml to 1 "
+     "liter), but go by the manual. Fresh gas of 89 octane or more, ethanol-free if you can (or no more than 10% "
+     "ethanol), mixed in a can, not the saw, and used within a month or with a stabilizer. Never straight gas: it "
+     "seizes the engine."),
+    (r"\bchainsaw\b[^?]*\bnot oiling\b|\bchain\b[^?]*\bnot (?:getting )?oil\w*\b|\boiler\b[^?]*\bchainsaw\b",
+     "A chainsaw that isn't oiling the chain: check the bar oil tank's full, clean the oil hole on the bar and the "
+     "groove (sawdust packs them), clean the oil port on the saw's body, check the oil filter in the tank, and turn "
+     "the oiler adjustment up. Test: run it at speed over cardboard; a line of oil should fly off the nose. Still "
+     "nothing: the oil pump or its drive worm needs replacing."),
+    (r"\bfelling notch\b|\bnotch\b[^?]*\b(?:tree|fell\w*)\b|\bface cut\b",
+     "A felling notch (the face cut) points where the tree falls: about a fifth to a quarter of the way into the trunk, "
+     "on the side it will fall, an open-face notch of about 70 degrees or a conventional 45. The back cut comes from "
+     "the other side, level with the notch's point or a little above, and stops short to leave a hinge about a tenth "
+     "of the trunk's width. The hinge steers the fall: never cut through it."),
+    (r"\bchainsaw chaps\b|\bchaps\b",
+     "Chainsaw chaps are leg covers with layers of long, tough fibers: if the moving chain touches them, the fibers "
+     "pull out and jam the sprocket in a split second, stopping the chain before it reaches your leg. Buy chaps rated "
+     "to the standard (UL or EN 381), long enough to reach your boot tops, and replace them once they've been cut."),
+    (r"\bpinch\w*\b[^?]*\b(?:log|bar|chainsaw|saw)\b|\b(?:log|bar|chainsaw|saw)\b[^?]*\bpinch\w*\b|\bbar\b[^?]*\bstuck\b",
+     "A pinched log or stuck bar: stop the saw, never yank it. Lift or lever the log to open the cut, drive a plastic "
+     "felling wedge in the kerf behind the bar, or cut the log from the other side with a second saw or a bow saw to "
+     "free it (stay clear of where it drops). Next time read the tension: cut the compressed side first, a third of the "
+     "way, then finish from the other."),
+    (r"\blimb\w*\b[^?]*\b(?:tree|log|branch\w*)\b",
+     "Limbing a fallen tree: stand on the uphill side with the trunk between you and the saw, work from the base to the "
+     "top, cut branches on the far side with the bar's bottom and keep the trunk between you and the chain. Leave the "
+     "branches it's resting on till last; watch for bent branches under tension, which spring. Never cut with the "
+     "bar's tip, and never above shoulder height."),
+    (r"\bclean\w*\b[^?]*\bcarb\w*\b",
+     "Cleaning a chainsaw's carburetor: drain the fuel, take off the air filter and remove the carb, then open it and "
+     "spray carb cleaner through every passage, the screen and the jets (no wire in the jets); replace the gaskets and "
+     "diaphragms if they're stiff (a rebuild kit). Often the fuel filter in the tank and the fuel line are the real "
+     "fault: replace them while you're in there."),
+    (r"\bhow long\b[^?]*\bchainsaw bar\b|\bbar length\b|\bchainsaw\b[^?]*\bbar\b[^?]*\b(?:long|size)\b",
+     "Chainsaw bar length: a bar about 2 in longer than the thickest wood you'll usually cut. 16 in suits limbing and "
+     "small trees, 18 to 20 in most firewood, 24 in and up big trees on a bigger saw. A shorter bar is lighter, faster "
+     "and safer: don't put a longer bar on a small saw than its manual allows."),
+    (r"\b(?:gas|battery|electric)\b[^?]*\b(?:gas|battery|electric) chainsaw\b|\bchainsaw\b[^?]*\b(?:gas or battery|battery or gas)\b",
+     "Gas or battery chainsaw: battery saws are quiet, start every time, need no fuel mix or carb work, and suit "
+     "limbing, small trees and a few cords a year, but batteries run 20 to 40 minutes of cutting each. Gas saws have "
+     "more power and run all day on a can: better for felling big trees and cutting a winter's firewood. Same safety "
+     "gear for both."),
+    (r"\b(?:replace|change|put on)\b[^?]*\bchain(?:saw)? chain\b|\bnew chain\b[^?]*\bchainsaw\b|\b(?:replace|change)\b[^?]*\bchainsaw chain\b",
+     "Replacing a chainsaw chain: engine off, gloves on. Loosen the bar nuts and slack the tensioner, take off the "
+     "side cover, lift the old chain off. Fit the new one round the sprocket and into the bar's groove with the "
+     "cutters on top facing forward (toward the nose), put the cover on loosely, tension it, then tighten the nuts with "
+     "the nose held up. Match the new chain's pitch, gauge and drive-link count to the bar."),
+    (r"\bflip\w*\b[^?]*\bbar\b",
+     "Flipping a chainsaw bar: each time you change or sharpen the chain, or every few tanks, turn the bar over so the "
+     "rails wear evenly. Clean the groove and oil holes while it's off, file off any burr on the rails, and grease the "
+     "nose sprocket if it has a grease hole."),
+    (r"\bcut\w*\b[^?]*\bfirewood\b[^?]*\blength\b|\bhow long\b[^?]*\bfirewood\b[^?]*\bcut\b|\bfirewood length\b",
+     "Cutting firewood to length: measure your stove's firebox and cut about 3 in shorter (16 in is the common length; "
+     "small stoves take 12 in). Mark the log with a stick cut to length or a measuring guide on the saw, cut on a "
+     "sawbuck or with the log raised so the chain stays out of the dirt, which dulls it at once."),
+    (r"\bmaul\b|\bsplitting axe\b",
+     "A splitting maul or axe: a 6 to 8 lb maul with a wide wedge head splits big, tough rounds (and the back drives "
+     "wedges); a 3 to 5 lb splitting axe is faster and easier on straight-grained wood. A fiberglass or composite "
+     "handle survives an overstrike. Let the head's weight do the work, and aim for cracks already in the round."),
+    (r"\blean\w*\b[^?]*\btree\b|\btree\b[^?]*\blean\w*\b",
+     "A leaning tree is dangerous to fell: a plain back cut can split it up the trunk (a barber chair) and throw the "
+     "butt back at you. Small leaners: a notch on the lean side, then a bore cut through the middle leaving a hinge and "
+     "a back strap, then cut the strap last from the side. Big leaners, a lean toward a building or lines, or any "
+     "doubt: call an arborist. Full gear and two escape routes at 45 degrees behind."),
+    (r"\bdead tree\b",
+     "A dead tree is more dangerous than a live one: dead branches (widowmakers) fall without warning when you cut or "
+     "hit it, and rotten wood doesn't hold a hinge, so it can fall the wrong way. Look up first; if it's near a "
+     "building or lines, big, or hollow, call an arborist. Small and clear: a helmet, no wedge-pounding under dead "
+     "limbs, and a quick fell with good escape routes."),
+    (r"\barborist\b|\btree (?:service|surgeon|company)\b",
+     "Call an arborist when a tree is near a house, lines, a road or a neighbor's property; bigger than your saw's bar "
+     "or your experience; leaning, dead, hollow or split; hung up in another tree; or needs climbing. Hire a certified "
+     "arborist with insurance and get a written quote. Never cut near power lines yourself: call the utility."),
+)
 
 def _beginner_welder(context) -> str:
     """A first welder's advice, with prices in his currency."""
@@ -2901,7 +3006,7 @@ WOOD_HOW = (
      "shading. Never burn painted, stained, treated or pressure-treated wood, MDF or plywood (the glues and chemicals "
      "give off toxic smoke), and work with a fan pulling smoke away. The tip burns skin: rest the pen in its stand, and "
      "unplug it when you step away."),
-    (r"\bmill\w*\b (?:a |my |the )?(?:logs?|trees?)\b (?:(?:in)?to (?:lumber|boards|slabs)|with a chainsaw)\b|\bchainsaw mill\b|\balaskan mill\b",
+    (r"\bmill\w*\b (?:a |my |the )?(?:logs?|trees?)\b (?:(?:in)?to (?:lumber|boards|slabs)|with a chainsaw)\b|\bmill\w* (?:lumber|boards|slabs) with a chainsaw\b|\bchainsaw mill\b|\balaskan mill\b",
      "Milling a log into lumber: a chainsaw mill (an Alaskan) or a bandsaw mill. Raise the log on cradles, screw a "
      "straight rail or ladder on top for the first cut, then run the mill off each flat face. A ripping chain cuts "
      "faster. Chaps, a helmet with a face shield, ear protection, and a second person nearby: logs roll and saws kick. "
@@ -2944,8 +3049,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `WELDING` (machines,
-    settings, faults, positions, metals, gear and fumes) first, then `EPOXY` (river tables,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `CHAINSAW` (saws, chains,
+    felling, limbing, firewood and arborists) first, then `WELDING` (machines,
+    settings, faults, positions, metals, gear and fumes), then `EPOXY` (river tables,
     molds, pours, curing, finishing and epoxy safety), then `PRINTING` (3D printing's
     setup, filament, fixes, design and selling), then `BOARDS` (making,
     finishing, caring for and selling cutting boards), then `KNIVES` (steel, heat
@@ -2966,7 +3072,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

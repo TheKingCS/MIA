@@ -4185,6 +4185,22 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # a chainsaw's carburetor said the other way round (the chainsaw sweep, 2026-12-13); core/equipment_rules.ENGINE
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:adjust|tune) the carburet?or on my chainsaw\s*[?.!]*\s*$", re.I), True),
+    # chainsaws and firewood (a chainsaw sweep, 2026-12-13: 20 of 40 went to the model, and a leaning tree got plain
+    # felling); core/craft_rules.CHAINSAW decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"what chainsaw should (?:i|we) (?:buy|get)(?: for firewood)?|what file size (?:for|do (?:i|we) need for) my chainsaw chain"
+                              r"|why is my chainsaw (?:cutting crooked|not oiling(?: the chain)?)|what (?:fuel|gas) mix does my chainsaw take"
+                              r"|what(?:'s| is) a felling notch|what are chainsaw chaps|how (?:do|can|should) (?:i|we) cut a log that(?:'s| is) pinched"
+                              r"|how (?:do|can|should) (?:i|we) limb a (?:fallen|felled|downed) tree|how (?:do|can|should) (?:i|we) clean (?:a |my |the )?chainsaw carburet?or"
+                              r"|how long should my chainsaw bar be"
+                              r"|what(?:'s| is) the difference between a gas and (?:a )?battery chainsaw|how (?:do|can|should) (?:i|we) (?:replace|change) (?:a |my |the )?chainsaw chain"
+                              r"|how (?:do|can|should) (?:i|we) flip my chainsaw bar|how (?:do|can|should) (?:i|we) mill lumber with a chainsaw"
+                              r"|how (?:do|can|should) (?:i|we) cut firewood to length|what(?:'s| is) the best (?:wood )?splitting maul"
+                              r"|how (?:do|can|should) (?:i|we) (?:cut down|fell) a leaning tree|how (?:do|can|should) (?:i|we) take down a dead tree"
+                              r"|when should (?:i|we) call an arborist"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # welding (a welding sweep, 2026-12-12: 26 of 40 went to the model, and what to wear welding got the closet);
     # core/craft_rules.WELDING decides
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

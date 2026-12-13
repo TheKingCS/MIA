@@ -229,7 +229,7 @@ BIKE = (
 )
 
 ENGINE = (
-    (r"\b(?:adjust|tune|set)\w*\b[^?]*\bchain ?saw\b[^?]*\bcarb\w*\b|\bchain ?saw\b[^?]*\bcarb\w*\b[^?]*\b(?:adjust|tun|set)\w*\b",
+    (r"\b(?:adjust|tune|set)\w*\b[^?]*\bchain ?saw\b[^?]*\bcarb\w*\b|\bchain ?saw\b[^?]*\bcarb\w*\b[^?]*\b(?:adjust|tun|set)\w*\b|\b(?:adjust|tune|set)\w*\b[^?]*\bcarb\w*\b[^?]*\bchain ?saw\b",
      "Adjusting a chainsaw carburetor: clean the air filter first, warm it up 3 minutes. Screws: H (high speed), L "
      "(low speed), T or LA (idle). Idle: turn T until the chain stops moving at idle but the engine runs steady. L: "
      "turn it slowly for the fastest smooth idle and a clean pickup when you hit the throttle, then back a hair rich "

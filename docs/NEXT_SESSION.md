@@ -103,6 +103,13 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Chainsaw and firewood sweep (2026-12-13):** 40 questions on choosing a saw, files, crooked cuts, fuel mix, oiling,
+  the felling notch, chaps, pinched bars, limbing, carburetors, bar length, gas or battery, chains, milling, firewood
+  and dangerous trees; 20 had gone to the model, now all in code (`core/craft_rules.CHAINSAW`). "How do I cut down a
+  leaning tree?" got plain felling; it now warns of the barber chair and says when to call an arborist.
+  `tests/test_chainsaw_sweep.py`. Loose end: four test files (`test_upkeep_missions`, `test_web_more`,
+  `test_web_progress`, `test_web_screens`) set `TODAY = date.today()` at import, so a Windows run that crosses
+  midnight UTC fails six tests (run 49042115656); a rerun on one day passes.
 - **Welding sweep (2026-12-12):** 40 questions on a first welder, settings, striking an arc, porosity, spatter,
   penetration, thick steel, vertical and overhead, aluminum, stainless, helmets and shades, clothing, fumes, arc eye,
   duty cycle, outlets and generators, warping, grinding, practice, a trailer hitch, a welding table and torch cutting,

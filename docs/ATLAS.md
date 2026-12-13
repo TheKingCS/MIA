@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2597 files, 541,466 lines; 2597 files describe themselves; 27,735 of 27,881 classes and functions are documented.
+2598 files, 541,658 lines; 2598 files describe themselves; 27,741 of 27,887 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 305,589 lines; 13,581 of 13,659 classes and functions documented
+949 files, 305,711 lines; 13,582 of 13,660 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -223,7 +223,7 @@
 - `core/council_voices.py`: A voice for every council member (DEC-0082; `docs/COUNCIL_AND_CHRONICLES_REVIEW.md` section 5). Each member in `work/agents.json` has a Kokoro voice (DEC-0051, offline, Apache-2.0); the ones there are placeholders until Zac picks each by ear in the dev window, which plays a sample and saves his choi
 - `core/craft_actions.py`: The crafting recipes' actions (DEC-0030 phase B, core/craft_recipes.py), on the action contract in core/actions.py: every one is proposed in plain words, approved, run, and can be undone.
 - `core/craft_recipes.py`: Crafting recipes (DEC-0030 phase B; DEC-0028 idea 9): a repeatable physical project (a bench, a planter box, a refinished dresser) saved as a recipe, like crafting in an RPG. Nothing is hardcoded: every recipe is the person's own.
-- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A welding sweep (2026-12-12) put `WELDING` first of all (machines, settings, faults, positions, metals, gear, fumes and safety), then an epoxy sweep's `EPOXY` (river tables, molds, pours, curing, finishi
+- `core/craft_rules.py`: The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A chainsaw sweep (2026-12-13) put `CHAINSAW` first of all (saws, chains, carburetors, felling, limbing, firewood and when to call an arborist), then a welding sweep's `WELDING` (machines, settings, fault
 - `core/crafts_path.py`: Homestead crafts, a learning program on core/paths.py's method (DEC-0112; Zac, 2026-11-29: "organize ... Crafting skills ... structure them as missions"): candles, soap and leather, and making them to sell. The selling check passes from the workshop's ledger (`SOURCES["sales"]`: sales since the stag
 - `core/creation_actions.py`: MIA's creations as changes a person approves (DEC-0091; core/actions.py's Propose → Approve → Execute → Record → Undo):
 - `core/creation_maker.py`: MIA making a screen for something nobody built one for (DEC-0088/0091; ACAF's first maker, `docs/ACAF_REVIEW.md` section 3.5). From a need in plain words ("I want to keep track of the seeds I save"):
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1226 files, 149,368 lines; 11,710 of 11,778 classes and functions documented
+1227 files, 149,438 lines; 11,715 of 11,783 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1371,6 +1371,7 @@
 - `tests/test_capture_indicator.py`: REQ-DSK-025 (FW-11): whenever a page of MIA's has the microphone open, the frame shows it, and one press closes it: Talk's recorder and the guitar check register with the frame's indicator, and its Stop closes every stream.
 - `tests/test_carpentry.py`: The Carpentry apprentice program (core/carpentry.py, DEC-0149): a learning path on core/paths.py's method, three stages in an apprentice's order (safety first), every lesson with steps, why and what to watch for, every check verifiable, found by the words someone uses, and a trade specialist for eac
 - `tests/test_catch_log.py`: His catch log (core/catch_log.py): a fish kept in his own history with only what he said, a personal best said the moment it's one, what's been biting from his own catches, the Angler achievement at once, and the page and voice; a placeholder spot and a length copied from the weight are left out. "W
+- `tests/test_chainsaw_sweep.py`: The chainsaw and firewood sweep (2026-12-13): everyday chainsaw, felling and firewood questions answered in code.
 - `tests/test_change_history.py`: The lasting history of MIA's changes (prompt 23's review, UI-3; core/change_history.py): every change is kept with its files' bytes before (sealed, compressed, once per content), so it outlives a restart; "undo what you did this afternoon" puts changes back newest first, each whole or not at all, an *(1 undocumented)*
 - `tests/test_channel_profit.py`: True profit by channel and by event (core/channel_profit.py): Etsy's and the card reader's fees at his rates (the typical ones said as typical), booth fee and gas for an event, materials of what sold, and break-even before applying, against his typical day at that place.
 - `tests/test_character_module.py`: Unit tests for modules.character.module's pure functions, same style as tests/test_household_module.py (no Qt event loop, no fixtures).
