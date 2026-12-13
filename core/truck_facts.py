@@ -22,7 +22,9 @@ Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12
   price_book's settings) or a typical half-ton's, said as such.
 
 Usual figures; the truck's own sticker and manual come first. Read only.
-A driving sweep (2026-12-13) puts `DRIVING` first: brakes failing, hydroplaning, a slide on ice, the battery and oil
+A car care sweep (2026-12-13) adds `CAR_CARE` after everything: washer fluid, a squeal, a dying
+battery, washing and waxing, a frozen windshield, service, brake pads, a burning smell, locked keys. A driving
+sweep (2026-12-13) puts `DRIVING` first: brakes failing, hydroplaning, a slide on ice, the battery and oil
 lights, foggy headlights, after an accident, fog, water on the road, tow straps, winching, a car that won't start,
 when brake pads are worn and saving fuel.
 """
@@ -254,6 +256,59 @@ RULES = (
 
 # Upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model), checked before `RULES` (whose
 # tire change took "how do I put on tire chains?"), so each is as narrow as its route
+# Car upkeep, a second round (a car care sweep, 2026-12-13: 16 of 40 went to the model): washer fluid, a
+# squeal, knowing a battery is dying, washing and waxing, a frozen windshield, how often to service, brake pads, a
+# burning smell and keys locked inside. Checked last, so the older tables' answers stay theirs (shaking brakes, a
+# chip, foggy headlights and worn tires were already there, only narrower: those rows were widened instead).
+CAR_CARE = (
+    (r"\b(?:add|fill|refill|put)\w*\b[^?]*\b(?:windshield )?washer fluid\b",
+     "Adding washer fluid: engine off, hood up, find the reservoir with the windshield-and-spray symbol (usually a "
+     "blue or white cap). Fill to just below the neck with washer fluid (a winter mix where it freezes), never "
+     "plain water in a freeze or coolant. Run the sprayer to check."),
+    (r"\bsqueal\w*\b[^?]*\b(?:car|truck|engine)\b|\b(?:car|truck|engine)\b[^?]*\bsqueal\w*\b",
+     "A squealing car: when you start it or turn the wheel, usually a worn or loose serpentine belt (it squeals more "
+     "when cold or wet); when braking, the pads' wear indicators. A belt that's cracked, glazed or loose should be "
+     "replaced soon: if it breaks, you lose the alternator, power steering and often the water pump."),
+    (r"\b(?:battery)\b[^?]*\b(?:dying|going bad|weak|failing)\b|\b(?:dying|bad|weak) (?:car )?battery\b",
+     "A dying car battery: a slow, labored crank, clicking, dim headlights at start, a battery warning light, or a "
+     "swollen case or corrosion; and age over 3 to 5 years. A parts store will test it free. With a meter, a resting "
+     "battery under about 12.4 V is low, and under 9.6 V while cranking means replace it."),
+    (r"\bwash\w*\b[^?]*\b(?:my |the |a )?(?:car|truck)\b",
+     "Washing a car: in the shade, on a cool surface. Rinse it, then a car-wash soap (never dish soap, which strips "
+     "wax) with a mitt, from the top down, using two buckets (one soapy, one to rinse the mitt). Wheels last with "
+     "their own brush. Rinse and dry with microfiber towels so it doesn't spot."),
+    (r"\bwax\w*\b[^?]*\b(?:my |the |a )?(?:car|truck)\b",
+     "Waxing a car: wash and dry it first, in the shade on a cool surface. A thin coat of wax with a foam pad, one "
+     "panel at a time in small circles, let it haze (a few minutes, by the label), then buff off with a clean "
+     "microfiber. Every 2 to 3 months; a spray sealant lasts longer."),
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\bwindshield\b[^?]*\b(?:freez\w*|frost\w*|ic\w*)\b",
+     "Keeping a windshield from freezing: a windshield cover or a piece of cardboard or a towel under the wipers "
+     "overnight; park facing east or in a garage; wipers lifted off the glass. A spray of 2 parts rubbing alcohol "
+     "to 1 part water the night before also helps."),
+    (r"\b(?:ice|frost)\b[^?]*\boff\b[^?]*\bwindshield\b|\bde-?ic\w*\b[^?]*\bwindshield\b",
+     "Ice off a windshield: start the car with the defroster on high and the air on fresh, let it run a few minutes, "
+     "then a plastic scraper. A spray of 2 parts rubbing alcohol to 1 part water melts it fast. Never hot water "
+     "(it can crack the glass) or a metal scraper."),
+    (r"\bhow often\b[^?]*\b(?:car|truck)\b[^?]*\bservic\w*\b|\b(?:car|truck)\b[^?]*\bservice\b[^?]*\bhow often\b",
+     "How often to service a car: by its owner's manual (the maintenance schedule); for most, an oil change and tire "
+     "rotation every 5,000 to 7,500 miles (or 6 months), a fuller check yearly, and bigger services around 30,000, "
+     "60,000 and 90,000 miles. Severe use (towing, short trips, dust) means sooner."),
+    (r"\bcheck\w*\b[^?]*\bbrake pads?\b|\bbrake pads?\b[^?]*\b(?:worn|need|replace)\w*\b",
+     "Checking brake pads: look through the wheel spokes at the pad pressed against the rotor: under about 1/4 in "
+     "(6 mm) of pad, plan new ones; under 1/8 in, now. Signs: a high squeal (the wear indicator), grinding (metal on "
+     "metal: stop driving it), a longer stop, or a brake light."),
+    (r"\bburning smell\b|\bsmell\w*\b[^?]*\bburn\w*\b[^?]*\b(?:car|truck)\b",
+     "A burning smell from a car: pull over safely and turn it off if there's smoke, a warning light or the gauge is "
+     "hot. Burning rubber: a slipping belt or a hose on something hot; oil: a leak onto the exhaust; sweet: coolant; "
+     "a hot sharp smell: brakes or the clutch; burning plastic: electrical, which needs it stopped. Have it looked at "
+     "before driving far."),
+    (r"\blocked (?:my |the )?keys? in(?:side)?\b|\bkeys? (?:locked )?inside\b[^?]*\b(?:car|truck)\b",
+     "Keys locked in the car: roadside assistance first (your insurance, a motor club or the car's app often cover "
+     "it, and some apps unlock it remotely); a spare key from home; or a locksmith. If a child or pet is inside on a "
+     "hot or cold day, call your emergency number now."),
+)
+
+
 # Driving and the road (a driving sweep, 2026-12-13: 16 of 40 went to the model): brakes failing, hydroplaning, a
 # slide on ice, the battery and oil lights, foggy headlights, after an accident, fog, water on the road, tow straps
 # and winching, a car that won't start, when brake pads are worn and saving fuel. Checked first.
@@ -281,7 +336,7 @@ DRIVING = (
      "without oil wrecks it in minutes. Wait a few minutes, check the dipstick, and add the right oil if it's low. If "
      "it's full or the light stays on, don't drive it: tow it. (A yellow oil light on some cars only means oil "
      "change due.)"),
-    (r"\b(?:foggy|cloudy|yellow\w*|hazy|oxidi[sz]ed)\b[^?]*\bheadlights?\b|\bheadlights?\b[^?]*\b(?:foggy|cloudy|yellow\w*|hazy|restor\w*)\b",
+    (r"\bclean (?:my |the |our )?headlights\b|\b(?:foggy|cloudy|yellow\w*|hazy|oxidi[sz]ed)\b[^?]*\bheadlights?\b|\bheadlights?\b[^?]*\b(?:foggy|cloudy|yellow\w*|hazy|restor\w*)\b",
      "Foggy headlights: a restoration kit is best. Tape around them, wet-sand with 800, then 1500 or 2000, then 3000 "
      "grit (keeping it wet), polish with compound until clear, then seal with the kit's UV clear coat, or they yellow "
      "again in months. Toothpaste or bug spray only clear them for a few weeks."),
@@ -348,7 +403,7 @@ TRUCK_HOW = (
      "means charging; still about 12.6 or less, the alternator, its belt or a fuse isn't charging; over about 15 V the "
      "regulator overcharges. Turn on headlights and fan: it should stay above about 13. Most auto parts stores test "
      "the alternator and battery free."),
-    (r"\bbattery\b[^?]*\b(?:dying|dead|draining|keeps dying|goes dead)\b",
+    (r"^(?![^?]*\b(?:know|tell) if\b)[^?]*\bbattery\b[^?]*\b(?:dying|dead|draining|keeps dying|goes dead)\b",
      "A battery that keeps dying: something left on (a dome, glovebox or trunk light), an old battery (3 to 5 years is "
      "typical; get it load-tested), loose or corroded terminals (clean them bright), an alternator not charging (13.5 "
      "to 14.7 V running), or a draw while parked: a meter in series on the negative cable should read under about 50 "
@@ -396,7 +451,7 @@ TRUCK_HOW = (
      "able ends, set the new one the same way round, hold-down tight so it can't move, then positive on first, negat"
      "ive last. Some cars lose radio presets or need the windows re-taught. The old battery goes back to the store f"
      "or its core charge."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:fix|repair|fill) (?:a |the |my )?(?:rock |stone )?chip (?:in|on) (?:my |the |a )?windshield\b|\bwindshield (?:chip|crack) repair\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:fix|repair|fill) (?:a |the |my )?(?:small )?(?:rock |stone )?chip (?:in|on) (?:my |the |a )?windshield\b|\bwindshield (?:chip|crack) repair\b",
      "A windshield chip: fix it soon, before cold or a bump spreads it, and keep it dry and clean (a piece of clear "
      "tape over it until then). A chip smaller than a quarter, not in the driver's line of sight, can be filled with"
      " a resin kit: clean out loose glass with a pin, fit the applicator, let the resin soak in, cover with the curi"
@@ -419,7 +474,8 @@ TRUCK_HOW = (
      "ack stands; never get under a car held only by a jack. The usual pattern: front tires straight back, rear tire"
      "s cross to the opposite front (directional tires only go straight front to back). Snug the nuts in a star, low"
      "er it, torque them to the manual's figure, recheck after 50 miles, and reset the tire pressures."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:my |the )?tires (?:need|are due|should be)\b|\bhow (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:tire )?tread\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:my |the )?tires (?:need|are due|should be)\b|\bhow (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:tire )?tread\b|"
+     r"\bhow (?:do|can) (?:i|we|you) know if (?:i|we) need new tires\b",
      "When tires need replacing: put a penny in the shallowest groove with Lincoln's head down; if you can see the t"
      "op of his head, they're at 2/32\" and done (a quarter and Washington's head shows 4/32\", worth replacing before"
      " winter or wet roads). The tread-wear bars across the grooves are another sign. Also replace for cracks in the"
@@ -581,7 +637,8 @@ TRUCK_HOW = (
      "water, dry, then put positive back on first and negative last, tight. A thin coat of dielectric grease or "
      "petroleum jelly keeps it off. Keep the crust off your skin and the car's paint."),
     (r"\bwhy (?:does|is) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|pulsat\w*|wobbl\w*) when (?:i |you )?"
-     r"(?:brake|stop|braking|slow down)\b|\b(?:steering wheel|brake pedal) (?:shakes|pulsates|vibrates) when (?:i )?brake\b",
+     r"(?:brake|stop|braking|slow down)\b|\b(?:steering wheel|brake pedal) (?:shakes|pulsates|vibrates) when (?:i )?brake\b|"
+     r"\bwhat does it mean if (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:shakes|vibrates|pulsates) when (?:i )?brak\w*\b",
      "Shaking when you brake is usually warped (unevenly worn) front rotors: you feel it in the steering wheel, or a "
      "pulsing pedal for the rear ones. New or resurfaced rotors with new pads fixes it; lug nuts tightened unevenly "
      "with an impact gun often cause it, so torque them in a star by hand. A sticking caliper (one wheel hot after a "
@@ -592,9 +649,9 @@ TRUCK_HOW = (
 
 def truck_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`DRIVING`, driving and the road, first, then `TRUCK_HOW`, led by a third vehicle sweep's rows
-    from 2026-12-13, then `RULES`), or None."""
+    from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, last), or None."""
     said = str(words or "")
-    for pattern, answer in DRIVING + TRUCK_HOW + RULES:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
+    for pattern, answer in DRIVING + TRUCK_HOW + RULES + CAR_CARE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
         if re.search(pattern, said, re.I):
             return answer
     return None

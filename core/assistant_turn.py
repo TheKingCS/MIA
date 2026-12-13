@@ -4185,6 +4185,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # car upkeep, a second round (a car care sweep, 2026-12-13: 16 of 40 went to the model): truck_facts' `CAR_CARE`.
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) know if (?:i|we) need new tires|how do (?:i|we) check (?:the )?tread depth|"
+        r"how do (?:i|we) (?:add|fill|refill) (?:the )?(?:windshield )?washer fluid|why is (?:my|the|our) (?:car|truck) making a squealing noise|"
+        r"how do (?:i|we) know if (?:my|the|our) (?:car )?battery is dying|how do (?:i|we) clean (?:my|the|our) headlights|"
+        r"what does it mean if (?:my|the|our) (?:car|truck) shakes when braking|how do (?:i|we) (?:wash|wax) (?:my|the|our) (?:car|truck)|"
+        r"how do (?:i|we) keep (?:my|the|our) windshield from freezing|how do (?:i|we) get (?:the )?ice off (?:my|the|our) windshield|"
+        r"how do (?:i|we) fix a (?:small )?(?:rock )?chip in (?:my|the|our) windshield|"
+        r"how often should (?:i|we) get (?:my|the|our) (?:car|truck) serviced|how do (?:i|we) check (?:my|the|our) brake pads|"
+        r"what does a burning smell from (?:my|the|our) (?:car|truck) mean|"
+        r"how do (?:i|we) (?:unlock|get into) (?:my|the|our) (?:car|truck) if (?:i|we) locked (?:my|the|our) keys inside"
+        r")\s*[?.!]*\s*$", re.I), True),
     # dogs and cats, a third round (a pet sweep, 2026-12-13: 14 of 40 went to the model, and feeding a cat got the
     # dog's amounts): animal_facts' `PETS_THREE`, after the emergencies in `PETS`.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
