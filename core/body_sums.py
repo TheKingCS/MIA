@@ -354,7 +354,7 @@ RULES = (
      "tweezers. Tiny ones: tape pressed on and pulled off, or a baking soda paste overnight. Then wash and bandage it. "
      "A doctor for one deep, under a nail, in an eye, or with redness spreading, pus or fever later; a tetanus shot if "
      "yours is over 5 years for a dirty one."),
-    (r"\b(?:quit|stop|cut back on|cut down on|give up|wean off)\b (?:drinking )?(?:caffeine|coffee)\b",
+    (r"^(?![^?]*\b(?:before bed|bedtime|before sleep\w*|at night)\b)[^?]*\b(?:quit|stop|cut back on|cut down on|give up|wean off)\b (?:drinking )?(?:caffeine|coffee)\b",
      "Quitting caffeine: cut back slowly, about a quarter less each week (half-caf, or smaller cups), to avoid the "
      "headaches, tiredness and fog of stopping cold; those peak in 1 to 2 days and pass in about a week. Remember the "
      "hidden caffeine in tea, soda, energy drinks and some pain relievers. Drink water, sleep, and get outside in the "
@@ -534,11 +534,145 @@ EXERCISE = (
 )
 
 
+# Sleep (a sleep sweep, 2026-12-13: 35 of 40 went to the model, and "when should I stop drinking coffee before bed?"
+# got how to quit caffeine): screens, the schedule, tiredness after 8 hours, caffeine and alcohol, the room's
+# temperature, a fan and a hot room, a routine, a racing mind, melatonin, waking earlier and the snooze button,
+# quality and sleep hygiene, weekends, jet lag, position, pillows and mattresses, grinding, a stuffy nose, trouble
+# sleeping, exercise and food, a dark room, white noise, night shift, grogginess, sleep talking, catching up and not
+# being tired. After `RULES` and `EXERCISE`. Loud snoring with gasping, or weeks of bad sleep, is a doctor's.
+SLEEP = (
+    (r"\b(?:phone|screens?|tv|tablet)\b[^?]*\bbefore (?:bed|sleep\w*)\b|\bscreens?\b[^?]*\bsleep\b",
+     "Phones before bed: they keep the mind busy and the light (blue most) tells the brain it's still day, which "
+     "delays sleep. Put screens away 30 to 60 minutes before bed, or at least dim them, use night mode and skip "
+     "anything stressful, and charge the phone outside the bedroom so it isn't the first and last thing you see."),
+    (r"\b(?:fix|reset|change|get back on)\b[^?]*\bsleep (?:schedule|cycle|routine)\b",
+     "Fixing a sleep schedule: pick a wake time and keep it every day, weekends too (that sets the clock more than "
+     "bedtime). Bright light, outdoors if you can, within an hour of waking; dim lights in the evening. Move bedtime "
+     "15 to 30 minutes earlier every few days. No long naps, and no caffeine after noon while you reset."),
+    (r"\btired\b[^?]*\bafter\b[^?]*\b(?:sleep\w*|8 hours|eight hours)\b|\bwhy am i (?:so |always )?tired\b",
+     "Tired after 8 hours: the quality may be poor (alcohol, a late meal, a warm room, a pet or partner waking you), "
+     "the schedule may shift (a different wake time each day), or something like sleep apnea (loud snoring, gasping), "
+     "low iron, thyroid trouble or depression. Keep a steady schedule for two weeks; if you're still tired, see a doctor."),
+    (r"\b(?:caffeine|coffee)\b[^?]*\b(?:affect|sleep|bed)\w*\b",
+     "Caffeine and sleep: it lasts long in the body, about half still there 5 to 6 hours later, so it can make it "
+     "harder to fall asleep and sleep lighter even when you don't notice. Stop coffee, tea, soda and energy drinks "
+     "about 8 hours before bed (early afternoon for most); people sensitive to it, earlier."),
+    (r"\balcohol\b[^?]*\bsleep\b|\b(?:drink\w*|nightcap)\b[^?]*\bhelp\b[^?]*\bsleep\b",
+     "Alcohol and sleep: it makes you sleepy at first, but it breaks up sleep later in the night (more waking, "
+     "less deep and dream sleep, more snoring), so you wake less rested. Finish drinking at least 3 hours before bed, "
+     "and less helps more."),
+    (r"\b(?:best|ideal|good)\b[^?]*\btemperature\b[^?]*\bsleep\w*\b|\btemperature\b[^?]*\bbedroom\b",
+     "The best temperature for sleeping: a cool room, about 60 to 67 F (16 to 19 C) for most adults, with "
+     "breathable bedding. A warm shower an hour before bed also helps, since the body cooling afterward brings sleep."),
+    (r"\bsleep\w*\b[^?]*\bfan\b|\bfan\b[^?]*\bsleep\w*\b",
+     "Sleeping with a fan on: fine for most people, and it helps: it cools you and its steady sound covers noises. "
+     "Point it so it isn't blowing straight on your face all night (it can dry the eyes and throat), and keep it clean, "
+     "since a dusty fan stirs up allergens."),
+    (r"\bhot (?:room|bedroom|night)\b|\bwithout (?:ac|a\.?c\.?|air conditioning)\b",
+     "Sleeping in a hot room without AC: close blinds and windows by day, open them at night with a fan in the window "
+     "blowing out and another drawing cool air in; cotton or linen sheets, a damp sheet or a cool shower before bed, "
+     "a frozen water bottle near your feet, and sleep low (the downstairs or the floor is cooler). Drink water."),
+    (r"\bbedtime routine\b|\broutine\b[^?]*\b(?:before bed|bedtime|sleep)\b",
+     "A bedtime routine: the same steps at the same time, 30 to 60 minutes before bed: lights dimmed, screens away, "
+     "something calm (a shower, reading a paper book, stretching, writing tomorrow's list), then into bed at the "
+     "same time. The body learns the routine means sleep."),
+    (r"\bmind\b[^?]*\b(?:racing|won'?t stop|busy)\b|\bracing (?:mind|thoughts)\b|\bstop (?:thinking|overthinking)\b[^?]*\bnight\b",
+     "A racing mind at night: write down what's on it, and tomorrow's to-do list, an hour before bed so it's parked. In "
+     "bed, slow breathing (in for 4, out for 6 or 8), relaxing each muscle from the feet up, or a boring mental task "
+     "(name an animal for each letter). If you're awake over 20 minutes, get up and read in dim light until sleepy."),
+    (r"\bmelatonin\b",
+     "Melatonin: it shifts the body's clock more than it knocks you out, so it helps most for jet lag and night shift "
+     "or a delayed schedule: a low dose (0.5 to 3 mg) a couple of hours before the bedtime you want. More isn't better. "
+     "Ask a doctor or pharmacist first if you're pregnant, take other medicines, or want it for a child; it's not "
+     "regulated like a drug in the US, so doses vary."),
+    (r"\bwake up earlier\b|\bget up earlier\b|\b(?:wake|get) up\b[^?]*\bearl(?:y|ier)\b",
+     "Waking up earlier: move the alarm 15 minutes earlier every few days, with bedtime moving too, and keep it on "
+     "weekends. Light right away (open the blinds or go outside), the alarm across the room, and something you look "
+     "forward to first. Enough sleep first: an earlier wake time needs an earlier bed."),
+    (r"\bsnooze\b",
+     "Stopping the snooze habit: put the alarm across the room so you have to stand, and get light right away. Set it "
+     "for the time you really need to get up, not earlier (snoozing gives broken, poor sleep). Going to bed early "
+     "enough is what makes it stick."),
+    (r"^(?![^?]*\b(?:white|brown|pink) noise\b)(?:[^?]*\b(?:better|quality|deeper|good)\b[^?]*\bsleep\b|[^?]*\bsleep hygiene\b)",
+     "Better sleep (sleep hygiene): the same wake time every day; light in the morning, dim in the evening; a cool, dark, "
+     "quiet bedroom for sleep only; no caffeine after early afternoon, no alcohol or big meals in the last 3 hours; "
+     "exercise most days, not right before bed; screens away an hour before; and if you can't sleep in 20 minutes, get "
+     "up until sleepy. Snoring with gasping, or weeks of bad sleep: a doctor."),
+    (r"\bsleep(?:ing)? in\b[^?]*\bweekends?\b|\bweekends?\b[^?]*\bsleep(?:ing)? in\b",
+     "Sleeping in on weekends: an hour later is fine, but more shifts your clock (like jet lag) and makes Sunday night "
+     "and Monday morning hard. Keep the wake time within about an hour; if you're short on sleep, a short early-"
+     "afternoon nap or an earlier bedtime is better."),
+    (r"\bjet ?lag\b",
+     "Jet lag: start shifting a few days before by going to bed and waking an hour closer to the new time each day. On "
+     "arrival, live on local time: daylight in the morning when flying east, in the evening when flying west, meals "
+     "at local times, a short nap at most. Melatonin at the new bedtime helps going east. Roughly a day per time zone."),
+    (r"\b(?:best|good)\b[^?]*\bsleep(?:ing)? position\b|\bposition\b[^?]*\bsleep\w*\b",
+     "Sleeping positions: on the side is best for most (less snoring and reflux; the left side for heartburn and in "
+     "pregnancy), with a pillow between the knees. On the back is good for the spine, with a pillow under the knees, "
+     "but worse for snoring. On the stomach strains the neck and lower back."),
+    (r"\breplace\w*\b[^?]*\bpillows?\b|\bpillows?\b[^?]*\b(?:replace|last|old)\b",
+     "Replacing a pillow: about every 1 to 2 years (memory foam and latex up to 3). Fold it in half: if it doesn't "
+     "spring back, or it's lumpy, flat or stained, or you wake with a stiff neck, it's time. A pillow cover and "
+     "washing it helps it last."),
+    (r"\breplace\w*\b[^?]*\bmattress\b|\bmattress\b[^?]*\b(?:replace|last|old)\b",
+     "Replacing a mattress: about every 7 to 10 years. Sooner if it sags or has lumps, you wake stiff or sore and feel "
+     "better elsewhere, or allergies are worse in bed. Rotating it every few months evens the wear."),
+    (r"\b(?:grind\w*|clench\w*)\b[^?]*\bteeth\b",
+     "Grinding teeth at night: a dentist can confirm it and make a night guard, which protects the teeth. Lower stress "
+     "before bed, less caffeine and alcohol, and notice clenching in the day (lips together, teeth apart). Jaw pain, "
+     "headaches or worn teeth: see the dentist; grinding with loud snoring can be sleep apnea."),
+    (r"\bstuffy nose\b|\bcongest\w*\b[^?]*\bsleep\b",
+     "Sleeping with a stuffy nose: raise your head on an extra pillow, run a humidifier, take a hot shower or steam "
+     "before bed, rinse with saline spray or a neti pot (with distilled or boiled water), and try nasal strips. A "
+     "decongestant pill can keep you awake; ask a pharmacist which fits your other medicines."),
+    (r"\b(?:trouble|hard|can'?t)\b[^?]*\b(?:sleep\w*|fall\w* asleep)\b|\binsomnia\b",
+     "Trouble sleeping, the usual causes: stress and worry, an uneven schedule, caffeine or alcohol, screens late, a "
+     "warm or noisy room, naps, pain, and some medicines. Steady wake time, a cool dark room, and getting up if you're "
+     "awake 20 minutes fix most of it. Weeks of it, or it's ruining your days: see a doctor; CBT for insomnia works "
+     "better than sleeping pills."),
+    (r"\bexercis\w*\b[^?]*\bsleep\b|\bsleep\b[^?]*\bexercis\w*\b",
+     "Exercise and sleep: yes, regular exercise helps you fall asleep faster and sleep deeper, especially outdoors "
+     "and in the morning or afternoon. Hard workouts in the last hour or two before bed keep some people up; gentle "
+     "stretching then is fine."),
+    (r"\b(?:eat|food|snack)\b[^?]*\bbefore bed\b|\bbedtime snack\b",
+     "Eating before bed: nothing big within 2 to 3 hours (it can cause reflux and lighter sleep). If you're hungry, a "
+     "small snack: a banana, a little yogurt, a handful of nuts, oatmeal, toast with peanut butter, or warm milk. Skip "
+     "spicy, fatty food, chocolate and a lot of liquid."),
+    (r"\b(?:darker|dark)\b[^?]*\bbedroom\b|\bbedroom\b[^?]*\bdark\w*\b|\bblackout\b",
+     "A darker bedroom: blackout curtains or blinds (or blackout film or foil on the glass for a cheap fix), tape or "
+     "cover small LED lights on chargers and electronics, a towel under the door, and a sleep mask meanwhile."),
+    (r"\bwhite noise\b|\bbrown noise\b|\bpink noise\b",
+     "White noise for sleep: it helps many people by covering sudden sounds (traffic, a partner, neighbors). A fan or "
+     "a machine at a low, steady volume (under about 50 dB, like a quiet conversation), across the room, not at your "
+     "ear. Pink or brown noise, which is deeper, many find more pleasant."),
+    (r"\bnight shifts?\b|\bshift work\b|\bworking nights\b",
+     "Adjusting to night shift: keep the same sleep time even on days off, if you can, or as close as possible. "
+     "Blackout curtains, earplugs or white noise, and the phone silenced; wear dark sunglasses on the way home. Bright "
+     "light at the start of the shift, caffeine early in it only. A short nap before work helps; drowsy driving home "
+     "is the real danger."),
+    (r"\bgroggy\b|\bsleep inertia\b",
+     "Grogginess in the morning: it's normal for 15 to 30 minutes (sleep inertia), worse when an alarm wakes you from "
+     "deep sleep or you're short on sleep. Get light right away, move, drink water, and keep a steady wake time; an "
+     "earlier bedtime helps most. Groggy for hours every day can mean poor sleep: a doctor."),
+    (r"\bsleep ?talk\w*\b|\btalk\w* in (?:my|your|his|her) sleep\b",
+     "Sleep talking: common and harmless. It comes more with stress, too little sleep, alcohol or fever. A steady "
+     "schedule, enough sleep and less alcohol make it rarer. Acting out dreams (hitting, kicking, shouting), sleep "
+     "walking into danger, or it starting late in life: a doctor."),
+    (r"\bcatch up\b[^?]*\bsleep\b|\bsleep debt\b",
+     "Catching up on sleep: partly. A night or two of extra sleep (an hour or two more, or a short nap) helps after a "
+     "short night, but it doesn't undo weeks of too little. The fix is getting enough most nights."),
+    (r"\b(?:not|aren'?t|isn'?t) (?:tired|sleepy)\b",
+     "Getting to sleep when you're not tired: don't lie in bed trying. Keep the same wake time tomorrow, dim the lights "
+     "and do something calm until you feel sleepy, then go to bed. Daylight in the morning and exercise in the day make "
+     "you sleepy at night; long late naps and caffeine do the opposite."),
+)
+
+
 def body_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`, then `EXERCISE`, an exercise sweep's how-tos), or
-    None."""
+    """Pure logic. The rule of thumb his words ask about (`RULES`, then `EXERCISE`, an exercise sweep's how-tos, then
+    `SLEEP`, a sleep sweep's), or None."""
     said = str(words or "")
-    for pattern, answer in RULES + EXERCISE:
+    for pattern, answer in RULES + EXERCISE + SLEEP:
         if re.search(pattern, said, re.I):
             return answer
     return None

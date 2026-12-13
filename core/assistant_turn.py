@@ -4200,6 +4200,24 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # sleep (a sleep sweep, 2026-12-13: 35 of 40 went to the model, and coffee before bed got how to quit caffeine):
+    # body_sums' `SLEEP`, and older rows for waking at night and naps.
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) stop waking up in the middle of the night|is it bad to use (?:my|a) phone before bed|"
+        r"how do (?:i|we) fix (?:my|our) sleep schedule|is napping good for you|why am i tired after sleeping 8 hours|"
+        r"does caffeine affect sleep|when should (?:i|we) stop drinking coffee before bed|does alcohol help you sleep|"
+        r"what(?:'s| is) the best temperature for sleeping|should (?:i|we) sleep with a fan on|"
+        r"how do (?:i|we) sleep in a hot room without (?:ac|air conditioning)|what(?:'s| is) a good bedtime routine|"
+        r"how do (?:i|we) stop my mind (?:from )?racing at night|does melatonin work|how do (?:i|we) wake up earlier|"
+        r"how do (?:i|we) stop hitting snooze|how do (?:i|we) get better quality sleep|what(?:'s| is) sleep hygiene|"
+        r"is it bad to sleep in on weekends|how do (?:i|we) deal with jet lag|what position is best for sleeping|"
+        r"how often should (?:i|we) replace (?:my|our|a) (?:pillow|mattress)|how do (?:i|we) stop grinding my teeth at night|"
+        r"how do (?:i|we) sleep with a stuffy nose|why do (?:i|we) have trouble sleeping|does exercise help you sleep|"
+        r"what should (?:i|we) eat before bed|how do (?:i|we) make (?:my|our|the) bedroom darker|is white noise good for sleep|"
+        r"how do (?:i|we) adjust to (?:the )?night shift|why do (?:i|we) feel groggy in the morning|"
+        r"how do (?:i|we) stop sleep talking|can (?:i|we) catch up on lost sleep|"
+        r"how do (?:i|we) get to sleep when (?:i'?m|we'?re) not tired"
+        r")\s*[?.!]*\s*$", re.I), True),
     # exercise, how to do it (an exercise sweep, 2026-12-13: 32 of 40 went to the model): body_sums' `EXERCISE`, and
     # older rows for push-ups and how many days a week.
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

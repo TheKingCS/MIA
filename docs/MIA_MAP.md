@@ -4,11 +4,11 @@
 
 ## At a glance
 
-- **Architecture** — 1221 Python files across 947 core, 93 modules, 129 gui, 2 server, 50 tools (strict one-way layering; see docs/ARCHITECTURE.md).
+- **Architecture** — 1223 Python files across 949 core, 93 modules, 129 gui, 2 server, 50 tools (strict one-way layering; see docs/ARCHITECTURE.md).
 - **Decisions** — 310 logged (docs/DECISIONS.md); the why behind every part.
 - **Capabilities** — ~793 Assistant tools (docs/ASSISTANT_CAPABILITIES.md).
 - **Improvement loops** — 96 active, 1 processes decided to need none (docs/LOOPS.md).
-- **Knowledge she's written** — 721 dev entries (work/knowledge/).
+- **Knowledge she's written** — 780 dev entries (work/knowledge/).
 - **Night-school learnings** — 0 nights studied.
 - **What she keeps** — 58 personal + 45 household stores, 154 sealed at rest.
 - **How you shape her** — 4 answer-style dimensions she learns from your picks (DEC-0138).
@@ -342,7 +342,7 @@
 
 - **96 improvement loops** watch her processes (docs/LOOPS.md, DEC-0094/0101) — Observe → Measure → Evaluate → Improve → Verify.
 - **Night school** (DEC-0100) — 0 nights spent studying how to build herself; what went right and wrong is written back as knowledge.
-- **Dev-knowledge** — 721 entries 230 lesson, 65 debugging, 30 decision, 14 method, 31 test-procedure, 4 failed-experiment, 339 implementation, 8 security-finding.
+- **Dev-knowledge** — 780 entries 289 lesson, 65 debugging, 30 decision, 14 method, 31 test-procedure, 4 failed-experiment, 339 implementation, 8 security-finding.
 
 ## What she keeps, and how it's protected
 
