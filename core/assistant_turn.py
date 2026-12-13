@@ -4212,6 +4212,26 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # tractors, a third round (a tractor sweep, 2026-12-13: 29 of 40 went to the model): equipment_rules' `TRACTORS`,
+    # the hook-up row, the horsepower wording of the size row, and the older box blade row.
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what horsepower tractor do (?:i|we) need for a homestead|"
+        r"how do (?:i|we) hook up a three point hitch|what(?:'s| is) a category 1 hitch|"
+        r"what(?:'s| is) the difference between 2wd and 4wd tractors|do (?:i|we) need a front loader|"
+        r"what implements should (?:i|we) get first|what(?:'s| is) a box blade used for|"
+        r"what(?:'s| is) a rotary cutter|how do (?:i|we) use a box blade to level a driveway|"
+        r"what(?:'s| is) a tiller vs a disc|"
+        r"how do (?:i|we) keep (?:my|our|the) tractor from tipping over|what(?:'s| is) a rops|"
+        r"should (?:i|we) wear a seatbelt on a tractor|how do (?:i|we) mow a steep hill with a tractor|"
+        r"what(?:'s| is) hydrostatic transmission|how do (?:i|we) store a tractor for winter|"
+        r"what(?:'s| is) a good used tractor brand|what tire pressure for tractor tires|"
+        r"should (?:i|we) fill (?:my|our|the) tractor tires with ballast|what(?:'s| is) a ballast box|"
+        r"can (?:i|we) plow snow with a tractor|what(?:'s| is) a post hole digger attachment|"
+        r"how deep should (?:i|we) plow|what(?:'s| is) a subsoiler|"
+        r"how do (?:i|we) hitch a trailer to a tractor|how fast does a tractor go|"
+        r"do (?:i|we) need a license to drive a tractor on the road|"
+        r"what(?:'s| is) a slow moving vehicle sign|how do (?:i|we) change the hydraulic filter"
+        r")\s*[?.!]*\s*$", re.I), True),
     # garden pests (a garden pest sweep, 2026-12-13: 12 of 40 went to the model): garden_trouble's new rows, its
     # question words widened, and the older cabbage, beneficial insect, neem, DE and squash pollination rows.
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"

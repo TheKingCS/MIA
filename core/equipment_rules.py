@@ -23,7 +23,10 @@ sharpening a brush hog, a riding mower's tire, a tractor tire's patch, a surging
 heater; the gas-oil mix by its everyday words. An equipment sweep two (same day, ahead of all) added a three-point
 hitch, a bush hog's height, a loader, a box blade, a rear blade, tilling, a disc harrow, plowing, cleaning a
 carburetor, restringing a trimmer, a log splitter that won't split and its size, a snowblower starting and not
-throwing, and ethanol-free gas.
+throwing, and ethanol-free gas. A tractor sweep (2026-12-13) added `TRACTORS`, checked last (hitch categories, 2WD
+or 4WD, a loader, first implements, rollovers, ROPS and seatbelts, hills, hydrostatic drive, winter storage, brands,
+tires and ballast, snow, augers, plowing depth, subsoiling, trailers, speed, the road, the hydraulic filter), and
+hooking up an implement ahead of what a three-point hitch is.
 A small engine sweep (2026-12-12) puts `ENGINE` first: a chainsaw's carburetor, a mower's oil, an air filter, a fuel
 line, an engine that starts then dies, a primer bulb, compression, a flooded engine, a riding mower's belt, one that
 won't move, jumping one, its deck height, a log splitter's and a snowblower's upkeep, tiller tines, a generator's oil
@@ -504,6 +507,14 @@ TOOLCARE = (
 RULES = (
     # tractors, implements and small engines, a second round (an equipment sweep, 2026-12-11: each went to the
     # model), first
+    # hooking an implement up, ahead of what the hitch is (a tractor sweep, 2026-12-13)
+    (r"\b(?:hook\w*|hitch\w*|attach\w*|connect\w*|mount\w*) (?:up )?(?:a |an |my |the )?(?:implement|(?:three|3)[- ]point(?: hitch)?)\b|"
+     r"\bhook\w* up\b[^?]*\b(?:three|3)[- ]point\b",
+     "Hooking up to a three-point hitch: engine running at idle, back straight up to the implement with the lower "
+     "arms low. Shut off, set the brake, and attach the left lower arm first (it usually doesn't adjust), then the "
+     "right (its leveling crank lines it up), each with its linch pin. Then the top link, lengthened or shortened "
+     "to fit, pinned. Raise it slowly, level it side to side and front to back, set the check chains or sway blocks, "
+     "and hook up the PTO shaft last, locked on. Nobody between the tractor and the implement while it moves."),
     (r"^(?![^?]*\b(?:weight|lift capacity|how much\b[^?]*\blift|category|cat [0-3])\b)(?:[^?]*\b(?:three|3)[- ]point (?:hitch|linkage)\b)|\bwhat(?:'s| is) (?:a )?(?:3|three) ?pt\b",
      "A three-point hitch is the tractor's rear lifting linkage: two lower arms and a top link that mount an "
      "implement and raise or lower it hydraulically. Category 0 to 1 on small and compact tractors, 2 on mid-size, "
@@ -682,7 +693,7 @@ RULES = (
      "blade shakes the engine apart). Put it back cutting edge toward the grass, bolt tight. Gloves."),
     # the tractor itself sized, never its shed or the truck that pulls it (the review, 2026-12-02)
     (r"^(?![^?]*\b(?:shed|barn|garage|trailer|cover|truck|pull|tow|haul)\b)[^?]*?(?:\b(?:what size|how big(?: of)?(?: a)?|how "
-     r"much horsepower|how many horsepower|what hp) (?:of )?(?:a )?tractor\b|\btractor\b[^?]*\b(?:for|on) (?:\d+|a few|five|"
+     r"much horsepower|how many horsepower|what hp) (?:of )?(?:a )?tractor\b|\b(?:what|how much) (?:horsepower|hp) tractor\b|\btractor\b[^?]*\b(?:for|on) (?:\d+|a few|five|"
      r"ten|twenty) acres?\b)",
      "A tractor by the land and the jobs: up to about 5 acres of mowing and a garden, a subcompact (about 20 to 25 hp) "
      "with a loader; 5 to 20 acres with fencing, hauling and brush, a compact (about 25 to 45 hp, four-wheel drive, a "
@@ -961,13 +972,137 @@ BIKE_TWO = (
 )
 
 
+# Tractors, a third round (a tractor sweep, 2026-12-13: 29 of 40 went to the model): hitch categories, 2WD or
+# 4WD, a loader, first implements, box blades and rotary cutters, rollovers, ROPS and seatbelts, hills,
+# hydrostatic drive, winter storage, brands, tires and ballast, snow, augers, plowing and subsoiling, trailers,
+# speed, the road, and the hydraulic filter. Checked last, so the older rows keep theirs.
+TRACTORS = (
+    (r"\bcategory (?:0|1|one|2|two)\b[^?]*\bhitch\b|\bcat(?:egory)? ?[012] hitch\b",
+     "Three-point hitch categories, by pin size: Category 0 on small subcompacts (about up to 20 hp, 5/8 in "
+     "pins); Category 1, the usual compact and small utility hitch (about 20 to 50 hp: 7/8 in lower pins, 3/4 "
+     "in top pin, lower arms about 26 in apart); Category 2 on bigger tractors (about 40 to 100 hp, 1-1/8 in "
+     "lower pins). An implement has to match, or use bushings to step between them."),
+    (r"\b(?:2|two)[- ]?wd\b[^?]*\b(?:4|four)[- ]?wd\b|\b(?:2|two)[- ]wheel drive\b[^?]*\btractors?\b|\b(?:4|four)[- ]?wd\b[^?]*\btractors?\b",
+     "2WD or 4WD in a tractor: four-wheel drive gives far more traction for loader work, hills, mud and snow, "
+     "and most compact tractors sold now have it. Two-wheel drive is cheaper, turns tighter and does fine "
+     "mowing and pulling on flat, dry ground. With a front loader, get 4WD."),
+    (r"\b(?:do|should)\b[^?]*\b(?:i|we)\b[^?]*\b(?:need|get)\b[^?]*\b(?:a )?(?:front[- ]end |front )?loader\b",
+     "A front loader: on a homestead, it's usually the most used thing on the tractor: moving manure, compost, "
+     "gravel, mulch, firewood and bales, and clearing snow. Get one with the tractor if you can (adding one "
+     "later costs more). Use rear ballast with it, and carry loads low."),
+    (r"\bwhat\b[^?]*\bimplements?\b[^?]*\b(?:first|start|begin\w*|need)\b|\bfirst implements?\b",
+     "First tractor implements: a rotary cutter (brush hog) for pasture and brush, a box blade for grading "
+     "driveways and moving dirt, and the front loader. Then by the jobs you actually have: pallet forks, a "
+     "grapple, a post hole digger, a tiller for a big garden. Borrow or rent the ones you'd use once a year."),
+    (r"\bwhat\b[^?]*\bbox (?:blade|scraper)\b[^?]*\b(?:for|used|do)\b|\bwhat(?:'s| is) a box (?:blade|scraper)\b",
+     "A box blade is a three-sided steel box on the 3-point with a cutting edge and ripper teeth (scarifiers): "
+     "it levels and grades driveways and pads, spreads gravel, fills ruts and holes, and drags dirt short "
+     "distances. Drop the teeth to break up hard ground first, then raise them and drag the material level."),
+    (r"\bwhat(?:'s| is) a (?:rotary cutter|brush ?hog|bush ?hog)\b|\b(?:rotary cutter|brush ?hog|bush ?hog)\b[^?]*\b(?:for|used|do)\b",
+     "A rotary cutter (often called a brush hog, after a brand) is a heavy PTO-driven mower on the 3-point with"
+     " swinging blades: it cuts tall grass, weeds and brush up to about 1 to 2 in thick, for pasture and "
+     "clearing. It throws rocks and sticks: keep its chains or guards on and people far away, and PTO off "
+     "before you get off."),
+    (r"\btiller\b[^?]*\b(?:vs\.?|versus|or)\b[^?]*\bdisc\w*\b|\bdisc\w*\b[^?]*\b(?:vs\.?|versus|or)\b[^?]*\btiller\b",
+     "A tiller or a disc: a PTO tiller's spinning tines make a fine seedbed in one or two passes, best for a "
+     "garden or small plots, but it needs more horsepower per foot of width. A disc harrow is pulled, cuts up "
+     "sod and clods and covers big ground fast, but takes several passes and leaves it rougher. Gardens, a "
+     "tiller; fields, a plow or disc."),
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\btractors?\b[^?]*\b(?:tip\w*|roll\w*|flip\w*)\b|\btractors?\b[^?]*\b(?:tip|roll|flip)\w* over\b",
+     "Keeping a tractor from rolling over: the rollover bar (ROPS) up and the seatbelt on, always. Go straight "
+     "up and down slopes, never across them; stay off steep banks and ditch edges; carry the loader low; use "
+     "rear ballast with a loader. Hitch only to the drawbar, never the top link or axle, or it can flip "
+     "backward. Slow down on turns. If it tips, hold the wheel and stay in the seat under the ROPS."),
+    (r"\bwhat(?:'s| is) (?:a |the )?rops\b|\brops\b[^?]*\btractors?\b",
+     "ROPS is the rollover protective structure: the roll bar or frame over a tractor's seat. With the seatbelt"
+     " on, it keeps you inside a safe zone if the tractor rolls over, which is the most common way tractors "
+     "kill people. Fold it down only to fit under something low, then put it straight back up."),
+    (r"\bseat ?belts?\b[^?]*\btractors?\b|\btractors?\b[^?]*\bseat ?belts?\b",
+     "A seatbelt on a tractor: yes, whenever the rollover bar (ROPS) is up: it holds you inside the bar's "
+     "protection if it rolls. With the ROPS folded down (only to pass under something low), the belt comes off "
+     "too, since being held to a tractor without one is worse."),
+    (r"\bmow\w*\b[^?]*\b(?:steep|hill\w*|slopes?|banks?)\b[^?]*\btractors?\b|\btractors?\b[^?]*\bmow\w*\b[^?]*\b(?:steep|hills?|slopes?)\b",
+     "Mowing a hill with a tractor: go straight up and down, never across. If it's too steep to back up "
+     "comfortably, it's too steep to mow: check your manual's slope limit (often about 15 degrees). Low gear, "
+     "4WD on, wheels set wide, rear ballast, no sudden turns. Mow very steep banks with a walk-behind or a "
+     "string trimmer instead."),
+    (r"\bhydrostatic\b",
+     "A hydrostatic transmission (hydro) drives the tractor with a hydraulic pump and motor instead of gears: "
+     "foot pedals for forward and reverse set the speed, with no clutch. It's easy for loader work and mowing "
+     "around things; a gear drive uses a bit less power and suits long, steady pulling like plowing."),
+    (r"\bstor\w*\b[^?]*\btractors?\b[^?]*\bwinter\b|\bwinteriz\w*\b[^?]*\btractors?\b|\btractors?\b[^?]*\bwinter storage\b",
+     "Storing a tractor for winter: change the oil and filter, grease every fitting, fill the fuel tank with "
+     "stabilizer (winter diesel or an anti-gel for diesel), check the coolant's freeze protection, keep the "
+     "battery on a maintainer or take it inside, set the tire pressures, lower the loader and 3-point, and park"
+     " it under cover with mice kept out."),
+    (r"\b(?:good|best|reliable)\b[^?]*\b(?:used )?tractor brands?\b|\bused tractor\b[^?]*\bbrands?\b|\bbrands?\b[^?]*\btractors?\b",
+     "A used tractor's brand: Kubota, John Deere, Massey Ferguson and New Holland are the usual safe picks, and"
+     " old Fords and Fergusons are simple to fix. A dealer for parts near you matters more than the brand. "
+     "Check the hours, leaks, blue or white smoke, the PTO, the 3-point lifting under load and the loader, and "
+     "bring someone who knows tractors."),
+    (r"\btire pressures?\b[^?]*\btractors?\b|\btractors?\b[^?]*\btire pressures?\b|\b(?:psi|pressure)\b[^?]*\btractor tires?\b",
+     "Tractor tire pressure: go by the tire's sidewall and your manual. Rear ag (lugged) tires commonly run "
+     "about 12 to 18 psi, fronts more; turf and industrial tires and loader work run higher. Use a low-pressure"
+     " gauge, and on liquid-filled tires check with the valve at the top so the fluid doesn't get into the "
+     "gauge."),
+    (r"\b(?:fill|ballast)\w*\b[^?]*\btractor tires?\b|\btractor tires?\b[^?]*\b(?:fill\w*|ballast|liquid)\b|\bliquid ballast\b",
+     "Liquid ballast in tractor tires: it adds weight low and keeps a loader tractor steady and pulling. Beet "
+     "juice (Rim Guard) is the common choice, non-corrosive; calcium chloride is heavy but rusts rims; "
+     "windshield washer fluid works in a pinch. Filled to about 75%, valve at the top. Wheel weights or a "
+     "ballast box do the same job."),
+    (r"\bballast box\b",
+     "A ballast box is a box on the 3-point hitch filled with concrete, stone or weights: it counterweights a "
+     "front loader so the rear wheels stay down and steer and stop well. Use one (or another rear implement or "
+     "weights) whenever you run the loader."),
+    (r"\b(?:plow|push|clear|move)\w*\b[^?]*\bsnow\b[^?]*\btractors?\b|\btractors?\b[^?]*\bsnow\b",
+     "Snow with a tractor: yes: a rear blade, a front blade, the loader bucket or a 3-point snowblower. Chains "
+     "on the rear tires and rear ballast make all the difference. Mark the edges, rocks and drains before the "
+     "snow so you don't catch them."),
+    (r"\bpost hole digger\b|\bauger\b[^?]*\btractors?\b",
+     "A post hole digger is a PTO-driven auger on the 3-point (6 to 12 in bits) that digs fence post holes in "
+     "seconds. It's one of the most dangerous attachments: it can wrap a sleeve or pant leg in an instant. "
+     "Stand clear while it turns, never reach near it, lower it slowly, and stop the PTO when it grabs a rock "
+     "or root."),
+    (r"\bhow deep\b[^?]*\bplow\w*\b|\bplow\w*\b[^?]*\bhow deep\b",
+     "Plowing depth: about 6 to 8 in with a moldboard plow for a garden or field, no deeper than the topsoil, "
+     "so you don't bring up subsoil. Vary it a little each year so a hard plow pan doesn't form; a subsoiler "
+     "breaks one up."),
+    (r"\bsubsoil\w*\b",
+     "A subsoiler (ripper) is a single heavy shank pulled 12 to 24 in deep that breaks up a hardpan without "
+     "turning the soil over: it lets water drain and roots go down. Run it when the soil is dry enough to "
+     "shatter, every few years, and it takes plenty of pull."),
+    (r"\bhitch\w*\b[^?]*\btrailer\b[^?]*\btractors?\b|\btrailer\b[^?]*\b(?:to|behind) (?:a |my |the )?tractor\b",
+     "Hitching a trailer to a tractor: to the drawbar only (or a 3-point receiver hitch set low), with a hitch "
+     "pin and a safety clip, and safety chains. Never hitch to the top link or above the axle: the tractor can "
+     "flip backward. Keep the trailer's weight within what the tractor can stop, and go slow on hills."),
+    (r"\bhow fast\b[^?]*\btractors?\b|\btractors?\b[^?]*\btop speed\b",
+     "A tractor's speed: most compact and utility tractors top out around 10 to 20 mph in their highest road "
+     "gear, big farm tractors about 25 to 30. Anything under 25 mph on a public road needs a slow-moving "
+     "vehicle sign."),
+    (r"\blicen[cs]e\b[^?]*\btractors?\b|\btractors?\b[^?]*\b(?:on|down) the road\b",
+     "Driving a tractor on the road: the rules are set by each state (or country), and many US states don't "
+     "require a driver's license for farm use, but some do, and age limits vary: check with your state's motor "
+     "vehicle office. Either way you need a slow-moving vehicle sign, working lights or flashers, and to stay "
+     "to the right."),
+    (r"\bslow[- ]moving[- ]vehicle\b|\bsmv (?:sign|emblem)\b",
+     "A slow-moving vehicle sign is the orange triangle with a red border: required on the back of anything "
+     "going under 25 mph on a public road, tractors and farm equipment included. Mount it point up, centered or"
+     " a little left, about 2 to 10 ft off the ground, and replace it when it fades."),
+    (r"\b(?:change|replace)\w*\b[^?]*\bhydraulic filters?\b",
+     "Changing a tractor's hydraulic filter: engine off and cool, loader and 3-point down, the area wiped "
+     "clean. Unscrew the old filter into a pan, wipe the base, oil the new filter's gasket, and screw it on "
+     "hand-tight plus about 3/4 turn. Top up with the fluid the manual names, run it, work the hydraulics, "
+     "check for leaks and the level again. Often first at 50 hours, then every 300 to 400: see your manual."),
+)
+
+
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
-    second round of bicycles), or None."""
+    second round of bicycles, then `TRACTORS`, a third round of tractors), or None."""
     said = str(words or "")
-    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO:
+    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
         if re.search(pattern, said, re.I):
             return answer
     return None
