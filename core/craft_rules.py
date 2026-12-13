@@ -2,8 +2,9 @@
 core.craft_rules
 ==================
 
-The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A chainsaw sweep
-(2026-12-13) put `CHAINSAW` first of all (saws, chains, carburetors, felling, limbing, firewood and when to call an
+The homestead's crafts and trades, in code (a crafts sweep, 2026-12-02: each went to the model). A sewing sweep
+(2026-12-13) put `SEWING` first of all (the machine, garments, quilting and quick projects), then a chainsaw sweep's
+`CHAINSAW` (saws, chains, carburetors, felling, limbing, firewood and when to call an
 arborist), then a welding sweep's `WELDING` (machines, settings, faults, positions, metals, gear, fumes and safety), then
 an epoxy sweep's `EPOXY` (river tables, molds, pours, curing, finishing and safety); a 3D printing sweep
 put `PRINTING` next: bed leveling (auto-calibrating printers do it themselves), the first
@@ -126,6 +127,152 @@ def _leather_price(context) -> str:
             "price: say so on the tag. Check what similar handmade belts and wallets sell for at your markets and "
             "online, and ask \"what should I charge for\" a piece and I'll work it out from your costs.")
 
+
+# Sewing and quilting (a sewing sweep, 2026-12-13: 33 of 40 went to the model, and how often to change the needle got
+# "which job on which thing?"), checked first: the bobbin, thread breaking, skipped stitches, bunching, tension,
+# needles, oiling, seam allowance and finishing, sergers, buttons, zippers, buttonholes, patterns and measuring,
+# prewashing, beginners' fabric, quilting from start to binding, batting, quick projects, the rotary cutter, knits,
+# leather, masks and canvas. Threading, straight seams, hems and patches stay the older rows'.
+SEWING = (
+    (r"\bwind\w*\b[^?]*\bbobbin\b",
+     "Winding a bobbin: thread from the spool through the bobbin-winding guide (often a small disc on top), a few turns "
+     "of thread round the empty bobbin by hand, the bobbin on its pin and pushed over to engage, then press the pedal; "
+     "it stops itself when full. Push the pin back to sew. Use the same thread as on top, and only the bobbins made for "
+     "your machine."),
+    (r"\b(?:sewing machine|machine'?s?|top) thread\b[^?]*\bbreak\w*\b|\bthread\b[^?]*\bkeeps? (?:breaking|snapping)\b",
+     "Thread that keeps breaking: rethread the top with the presser foot up (most problems), a new needle of the right "
+     "size and type (a dull or burred one shreds thread), the spool turning freely (a spool cap the right size), top "
+     "tension not too tight, good thread (old or cheap thread breaks), and lint cleared from the bobbin area."),
+    (r"\bskip\w* stitch\w*\b",
+     "A sewing machine skipping stitches: a new needle first (bent or dull is the usual cause), the right type for "
+     "the fabric (ballpoint or stretch for knits, denim for heavy), put in fully up with the flat side to the back, "
+     "rethreaded with the foot up, and the fabric not pulled while sewing. Still skipping: the timing may be off, a shop "
+     "job."),
+    (r"\bthread\b[^?]*\b(?:bunch\w*|nest\w*|loop\w*|tangl\w*)\b[^?]*\b(?:under\w*|bottom|bobbin)\b|\bbird'?s nest\b",
+     "Thread bunching underneath (a bird's nest) is almost always the top thread: it isn't in the tension discs. "
+     "Rethread the top with the presser foot UP so the discs open, then sew with the foot down. Also check the bobbin "
+     "goes in the right way round and hold both threads back for the first few stitches."),
+    (r"\b(?:adjust|set|fix)\w*\b[^?]*\bthread tension\b|\btension\b[^?]*\b(?:sewing|stitch\w*|thread)\b",
+     "Adjusting thread tension: sew a test on two layers of your fabric. Loops of top thread showing underneath: top "
+     "tension too loose, turn the dial up. Bobbin thread pulled up to the top: top tension too tight, turn it down. "
+     "Most machines sew right at about 4; rethread before changing anything, and leave the bobbin case's screw alone."),
+    (r"\bneedle\b[^?]*\b(?:denim|jeans|canvas|leather|knit|stretch)\b|\b(?:what|which)\b[^?]*\bneedle\b[^?]*\bsew\w*\b",
+     "Sewing machine needles by fabric: universal 80/12 for cottons; denim or jeans 90/14 to 110/18 for denim, canvas "
+     "and heavy layers; ballpoint or stretch 75/11 to 90/14 for knits; leather (a wedge point) 90/14 to 110/18 for real "
+     "leather; microtex 70/10 to 80/12 for fine wovens. Bigger number, thicker needle."),
+    (r"\bhow often\b[^?]*\b(?:sewing machine )?needle\b|\b(?:change|replace)\b[^?]*\bsewing machine needle\b",
+     "Changing a sewing machine needle: every 6 to 8 hours of sewing, at the start of each new project, or at once if "
+     "it's bent, dull, skipping or making a popping sound going in. Needles are cheap; most machine trouble starts "
+     "with a worn one."),
+    (r"\boil\w*\b[^?]*\bsewing machine\b|\bsewing machine\b[^?]*\boil\w*\b",
+     "Oiling a sewing machine: unplug it, take out the needle, bobbin and bobbin case, brush out the lint, then a drop "
+     "of sewing machine oil only where the manual shows (often the hook race). Run it slowly a minute on scrap to "
+     "spread it and catch extra oil. Many newer machines need none: check the manual first."),
+    (r"\bseam allowance\b",
+     "Seam allowance: whatever the pattern says, most often 5/8 in for US garment patterns, 1/2 or 3/8 in for many "
+     "others, 1.5 cm in Europe, and 1/4 in for quilting. Keep it even by the guide lines on the throat plate, or a "
+     "piece of tape as a guide."),
+    (r"^(?![^?]*\b(?:drywall|sheetrock|mud|tape|roof|metal|concrete)\b)[^?]*\bfinish\w*\b[^?]*\bseams?\b|\bwithout a serger\b",
+     "Finishing seams without a serger: a zigzag stitch along the raw edge (or an overcast stitch), pinking shears, a "
+     "French seam (sewn twice, raw edges enclosed, best for light fabric), a flat-felled seam (jeans-strong), or "
+     "binding the edges with bias tape. It stops fraying in the wash."),
+    (r"\bwhat(?:'s| is) a serger\b|\bserger\b[^?]*\b(?:need|worth|for)\b",
+     "A serger (an overlocker) sews a seam, trims the edge and wraps it in thread loops in one pass, with 3 to 5 "
+     "threads, the way store-bought clothes are finished. Great for knits and seam finishing; it doesn't replace a "
+     "regular machine (no topstitching or zippers). Threading is fiddly: tie new threads onto the old ones."),
+    (r"\bsew\w*\b[^?]*\bbutton\b(?!hole)|\bbutton\b[^?]*\bsew\w*\b(?![^?]*hole)",
+     "Sewing on a button: double thread knotted, come up from the back where it goes, through the holes 6 to 8 times "
+     "with a pin across the top to leave slack, then pull the pin, wrap the thread round the stitches under the button "
+     "a few times (the shank, so it buttons easily), and knot off at the back."),
+    (r"\b(?:install|sew|put)\w*\b[^?]*\bzipper\b",
+     "Putting in a zipper: baste the seam closed where the zipper goes and press it open, lay the zipper face down on "
+     "the seam allowances centered on the seam, pin, then sew both sides and across the bottom from the right side with "
+     "a zipper foot. Unpick the basting to open it. An invisible zipper has its own foot and goes in before the seam "
+     "is sewn."),
+    (r"\bbuttonholes?\b",
+     "Sewing a buttonhole: mark its length (the button's width plus its thickness), interface the fabric behind it, "
+     "and use the machine's buttonhole foot (put the button in its slider on 1-step machines). Practice on a scrap of the "
+     "same layers. Open it with a seam ripper from the ends toward a pin at the middle so it doesn't cut through."),
+    (r"\bread\w*\b[^?]*\b(?:sewing )?pattern\b",
+     "Reading a sewing pattern: the envelope back gives fabric, yardage and notions by size; pick your size by your "
+     "measurements on the size chart, not store sizes. Inside, the layout chart shows how to place pieces; match the "
+     "grainline arrows to the fabric's straight grain, transfer notches and dots, and follow the step sheet in order."),
+    (r"\b(?:take|measure)\w*\b[^?]*\bmeasurements?\b[^?]*\bsew\w*\b|\bmeasure\b[^?]*\bmyself\b[^?]*\b(?:sew\w*|pattern)\b",
+     "Measurements for sewing: a soft tape, snug not tight, in underwear or close clothes: bust or chest at the "
+     "fullest, waist at the narrowest (your natural waist), hips at the fullest (often 7 to 9 in below the waist), plus "
+     "inseam and back waist length for some patterns. Write them down and pick sizes by them."),
+    (r"\bpre-?wash\w*\b|\bwash\w*\b[^?]*\bfabric\b[^?]*\bbefore\b",
+     "Prewashing fabric: wash and dry it the way you'll wash the finished thing, before cutting, so it shrinks and "
+     "bleeds dye now, not later. Serge or zigzag the cut ends so they don't fray, and press it before cutting. Many "
+     "quilters skip it for precuts; wash a dark red alone or with a color catcher."),
+    (r"\b(?:what|which)\b[^?]*\bfabric\b[^?]*\bbeginners?\b|\bbeginners?\b[^?]*\bfabric\b",
+     "Fabric for a beginner: a medium-weight woven cotton (quilting cotton, cotton poplin, linen-cotton or chambray) "
+     "that doesn't slip or stretch and presses well. Avoid knits, silks, satins, sheers and plaids until you've sewn a few "
+     "things."),
+    (r"\bstart\w* quilting\b|\bquilting\b[^?]*\bbeginners?\b",
+     "Starting quilting: a rotary cutter, a self-healing mat, a 6 by 24 in ruler, a sewing machine with a 1/4 in foot, "
+     "and quilting cotton. Start with a simple quilt of squares or strips (a baby or lap size): cut accurately, sew 1/4 in "
+     "seams, press, assemble the top, then sandwich, quilt straight lines with a walking foot, and bind it."),
+    (r"\bcut\w*\b[^?]*\bfabric\b[^?]*\bquilt\b|\bcut\w*\b[^?]*\bquilt\b",
+     "Cutting fabric for a quilt: press it, fold it selvage to selvage, square up one edge with the ruler, then cut strips "
+     "across the width and cut squares or shapes from the strips. Rotary cutter away from you, ruler held firm, blade "
+     "closed every time you set it down."),
+    (r"\bfat quarter\b",
+     "A fat quarter is a quarter yard of fabric cut fat: about 18 by 22 in (half a yard cut in half across the width), "
+     "rather than a long 9 by 44 in strip. Handy for quilt blocks and small projects; sold singly or in bundles."),
+    (r"\bquilt sandwich\b|\bbaste\w*\b[^?]*\bquilt\b",
+     "A quilt sandwich: the backing face down, taped taut to the floor or a table (about 4 in bigger than the top all "
+     "round), the batting smoothed on it, then the top face up. Baste the layers with safety pins every hand's width, "
+     "or a basting spray, from the middle out, so nothing shifts while you quilt."),
+    (r"\bbind\w*\b[^?]*\bquilt\b",
+     "Binding a quilt: strips 2.25 to 2.5 in wide joined end to end into one long strip, pressed in half lengthwise. "
+     "Sew it to the front edge with the raw edges together, mitering the corners (stop 1/4 in from the corner, fold up "
+     "then down), then fold it to the back and hand-stitch or machine-stitch it down."),
+    (r"\bmachine quilt\w*\b|\bquilt\w*\b[^?]*\b(?:regular|home|domestic) (?:sewing )?machine\b",
+     "Machine quilting on a home machine: a walking foot for straight lines (it feeds all three layers evenly), start in "
+     "the middle and work out, roll the quilt to fit under the arm, longer stitch (3 mm). Free-motion quilting uses a "
+     "darning foot with the feed dogs down: practice on a small sandwich first."),
+    (r"\bhow much fabric\b[^?]*\bquilt\b|\bquilt\b[^?]*\bhow much fabric\b",
+     "Fabric for a quilt, roughly (top plus backing): a baby quilt about 1.5 yd top and 1.5 yd back; a lap or throw "
+     "3 to 4 yd top and 3.5 to 4 yd back; a queen 7 to 9 yd top and 9 yd back (or wide backing), plus about 1/2 to 3/4 yd "
+     "for binding. The pattern's own list wins."),
+    (r"\bbatting\b(?! cage)",
+     "Quilt batting: cotton for a flat, soft, traditional quilt that shrinks a little in the wash (crinkly look); "
+     "cotton-poly blend (80/20) for easy all-round use; polyester for loft and light weight; wool for warmth and puff. "
+     "Check how far apart it can be quilted (on the package)."),
+    (r"\bpillow ?case\b",
+     "A pillowcase (the burrito way): 3/4 yd for the body, 1/4 yd for the cuff, a 3 in strip for trim. Roll the body into "
+     "the cuff and trim, sew, and turn it out so the seams are hidden; then sew the side and bottom with French seams. "
+     "About an hour for a first one."),
+    (r"\b(?:make|sew)\w*\b[^?]*\bcurtains?\b",
+     "Making curtains: measure the window (width x 1.5 to 2 for fullness, length plus hems), hem the sides 1 in double, "
+     "the bottom 2 to 4 in double, and make a rod pocket at the top (fold over enough for the rod plus 1/2 in, sew), or "
+     "use clip rings. Line them for blackout or insulation."),
+    (r"\btote bag\b",
+     "A tote bag: two rectangles of canvas or heavy cotton (about 15 by 17 in), two straps 3 by 24 in folded and "
+     "topstitched, sides and bottom sewn right sides together, corners boxed (pinch and sew across 2 in) for depth, top "
+     "edge hemmed with the straps caught in, then topstitched round."),
+    (r"\brotary cutter\b",
+     "Using a rotary cutter: on a self-healing mat only, fabric pressed flat, a ruler held firmly with fingers away from "
+     "the edge, blade against the ruler, cut away from you in one steady push. Close the blade every time you put it "
+     "down; change it when it skips threads. It's razor sharp: cut-resistant glove on the ruler hand."),
+    (r"\bsew\w*\b[^?]*\b(?:knits?|stretch|jersey)\b",
+     "Sewing knit fabric: a ballpoint or stretch needle, a stretch stitch or narrow zigzag (or a serger), a walking foot "
+     "helps, and don't pull the fabric as it feeds. Lower presser foot pressure if it waves. Twin needles hem knits "
+     "neatly. Stabilize shoulder seams with clear elastic or tape."),
+    (r"\bsew\w*\b[^?]*\bleather\b[^?]*\bmachine\b|\bleather\b[^?]*\bsewing machine\b",
+     "Leather on a home sewing machine: thin leather only (up to about 2 to 3 oz), a leather needle (90/14 to 110/18), "
+     "a Teflon or roller foot so it doesn't stick, long stitches (3.5 to 4 mm), and clips not pins (holes are "
+     "permanent). Thick leather needs a heavy machine or hand stitching."),
+    (r"\b(?:cloth |fabric )?face masks?\b",
+     "A cloth face mask: two layers of tightly woven cotton about 9 by 6 in (a filter pocket if you like), pleated to "
+     "about 3 in tall, with ear elastic or ties sewn into the sides, edges turned and stitched. A wire in the top seam "
+     "fits the nose. Cloth masks catch droplets but aren't a respirator."),
+    (r"\bsew\w*\b[^?]*\bcanvas\b",
+     "Sewing canvas: a denim or jeans needle (100/16 to 110/18), heavy polyester or upholstery thread, a longer stitch "
+     "(3 to 3.5 mm), clips instead of pins, and go slow through thick seams (a hump jumper under the foot helps). Very "
+     "heavy canvas wants an industrial or walking-foot machine."),
+)
 
 def _firewood_saw(context) -> str:
     """A chainsaw for cutting firewood, with prices in his currency."""
@@ -3049,8 +3196,9 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `CHAINSAW` (saws, chains,
-    felling, limbing, firewood and arborists) first, then `WELDING` (machines,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `SEWING` (the machine,
+    garments and quilting) first, then `CHAINSAW` (saws, chains,
+    felling, limbing, firewood and arborists), then `WELDING` (machines,
     settings, faults, positions, metals, gear and fumes), then `EPOXY` (river tables,
     molds, pours, curing, finishing and epoxy safety), then `PRINTING` (3D printing's
     setup, filament, fixes, design and selling), then `BOARDS` (making,
@@ -3072,7 +3220,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # sewing and quilting (a sewing sweep, 2026-12-13: 33 of 40 went to the model); core/craft_rules.SEWING decides
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) wind a bobbin|why does my sewing machine(?:'s)? thread keep breaking|why is my sewing machine skipping stitches"
+                              r"|why is my thread bunching (?:underneath|under|on the bottom)|how (?:do|can|should) (?:i|we) adjust (?:the )?thread tension"
+                              r"|what needle should (?:i|we) use for (?:denim|jeans|knits?|canvas|leather)|how often should (?:i|we) change my sewing machine needle"
+                              r"|how (?:do|can|should) (?:i|we) oil my sewing machine|what seam allowance should (?:i|we) use|how (?:do|can|should) (?:i|we) finish (?:a )?seams? without a serger"
+                              r"|what(?:'s| is) a serger|how (?:do|can|should) (?:i|we) sew (?:a )?button on|how (?:do|can|should) (?:i|we) sew on a button|how (?:do|can|should) (?:i|we) (?:install|put in|sew in) a zipper"
+                              r"|how (?:do|can|should) (?:i|we) sew a buttonhole|how (?:do|can|should) (?:i|we) read a sewing pattern|how (?:do|can|should) (?:i|we) take (?:my )?measurements for sewing"
+                              r"|how (?:do|can|should) (?:i|we) prewash fabric|what fabric is best for (?:a )?beginners?|how (?:do|can|should) (?:i|we) start quilting"
+                              r"|how (?:do|can|should) (?:i|we) cut fabric for a quilt|what(?:'s| is) a fat quarter|how (?:do|can|should) (?:i|we) make a quilt sandwich"
+                              r"|how (?:do|can|should) (?:i|we) bind a quilt|how (?:do|can|should) (?:i|we) machine quilt on a (?:regular|home) sewing machine"
+                              r"|how much fabric do (?:i|we) need for a quilt|what batting should (?:i|we) use|how (?:do|can|should) (?:i|we) (?:sew|make) a (?:pillowcase|tote bag|cloth face mask)"
+                              r"|how (?:do|can|should) (?:i|we) make curtains|how (?:do|can|should) (?:i|we) use a rotary cutter|how (?:do|can|should) (?:i|we) sew with knit fabric"
+                              r"|how (?:do|can|should) (?:i|we) sew leather on a sewing machine|how (?:do|can|should) (?:i|we) sew canvas"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # the orchard (an orchard sweep, 2026-12-13: 14 of 40 went to the model); core/land_rules.ORCHARD and older rows decide
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"what fruit trees (?:grow|will grow|can (?:i|we) grow) in my zone|do (?:i|we) need two apple trees(?: for pollination)?|what(?:'s| is) a pollinator tree"
