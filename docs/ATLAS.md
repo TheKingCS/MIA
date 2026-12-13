@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2646 files, 550,319 lines; 2646 files describe themselves; 27,931 of 28,077 classes and functions are documented.
+2647 files, 550,482 lines; 2647 files describe themselves; 27,936 of 28,082 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,971 lines; 13,586 of 13,664 classes and functions documented
+949 files, 311,069 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -435,7 +435,7 @@
 - `core/kind_grants.py`: "Approve From Now On" (DEC-0215, amended by Zac 2026-11-17: "MIA should offer an approve for now or Approve going forward option"). On a card for a change MIA may make within a grant, the person can approve this once, or approve it from now on: then each time MIA herself proposes that kind of change
 - `core/kitchen_actions.py`: Every change the Kitchen screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py, from the shared table in core/record_actions.py: recipes (add, edit, delete, their ingredients written one per line), the pantry (add, edit, delete), the grocery list (add, check of
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
-- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every plain recipe, stays the model's). A brewing sweep (2026-12-12) put `BRE
+- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CA
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
 - `core/kitchen_swaps.py`: A kitchen's weights and substitutions, in code (a kitchen sweep, 2026-12-02: each went to the model). `cup_weight` answers "how many grams in a cup of flour?" or "how many cups in a pound of sugar?" from `CUP_GRAMS` (the usual weight of a cup of each ingredient, spooned and levelled); `kitchen_swap`
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1275 files, 152,839 lines; 11,901 of 11,969 classes and functions documented
+1276 files, 152,904 lines; 11,906 of 11,974 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1368,6 +1368,7 @@
 - `tests/test_camping_sweep.py`: The camping sweep: everyday camping and hiking questions answered in code.
 - `tests/test_canning_fix.py`: A batch put up with the wrong count, fixed (core/canning_fix.py): the history gains the difference, so the jars he has ever canned are right again, and the jars on hand move by it; a bought can or a count that's already right is refused.
 - `tests/test_canning_shelf.py`: The canning shelf (core/canning_shelf.py): "I put up 7 quarts of tomatoes" adds a dated batch to the pantry, best by a year on, a second batch the same month joins it, and the shelf is read back oldest first with the ones past or nearing a year said first and the never-taste-a-bad-jar line always; b
+- `tests/test_canning_sweep.py`: The canning sweep: everyday canning questions answered in code.
 - `tests/test_canning_times.py`: "How long do I process quarts of green beans?" (core/canning_times.py): the USDA's pressure-canning minutes with the pressure for his altitude (weighted 10 or 15 lb, a dial gauge by thousands of feet), the boiling-water minutes by each food's own altitude column, his altitude from his words or his t
 - `tests/test_capabilities.py`: What MIA can do and how she's built (DEC-0041): the capability map from the code, "can you…?" answered from it (or "not that I can find", never a guess), MIA's own docs searched with the file each answer came from, and a status per capability (DEC-0057: a boundary by design isn't partial, a missing 
 - `tests/test_capability_check.py`: Tests for a capability's four descriptions read as one (DEC-0283, LS-04, core/capability_check.py): the tool, the action kind, the manifest's tier and the effects table must agree.

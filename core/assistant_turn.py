@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # canning, a second round (a canning sweep, 2026-12-13: 12 of 30 went to the model, and green beans' pressure
+    # canner and soup got a lesson's venting step): kitchen_making's `CANNING`; canning chicken stays canning_time's.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) headspace|why did (?:my|our|the) jars break in the canner|"
+        r"should (?:i|we) add lemon juice to canned tomatoes|can (?:i|we) double a jam recipe|"
+        r"what(?:'s| is) pectin|can (?:i|we) use table salt for pickling|what vinegar for pickling|"
+        r"how do (?:i|we) sterilize jars|do (?:i|we) have to sterilize jars|"
+        r"can (?:i|we) stack jars in a pressure canner|how long should canned jars sit before moving|"
+        r"why did liquid leak out of (?:my|our|the) jars|"
+        r"do (?:i|we) need a pressure canner for green beans|can (?:i|we) can soup"
+        r")\s*[?.!]*\s*$", re.I), True),
     # watering the garden (a watering sweep, 2026-12-13: 27 of 30 went to the model): crop_growing's `WATERING`, and
     # the older tomato watering row.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

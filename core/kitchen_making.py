@@ -4,7 +4,10 @@ core.kitchen_making
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
 model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every
-plain recipe, stays the model's). A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
+plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CANNING` first of all: green beans' pressure
+canner, headspace, jars that break, lemon juice in tomatoes, doubling jam, pectin, table salt and vinegar for
+pickling, sterilizing and stacking jars, leaving them to sit, siphoning, soup and crunchy pickles, with the USDA's
+tested times. A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
 kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
 (poisonous to dogs), wild berry and dandelion wine, an airlock, aging wine, wine gone to vinegar, runny yogurt and
 a starter that won't rise. A grain sweep (2026-12-12) put `GRAIN` after it: hulling and rolling oats,
@@ -1794,15 +1797,92 @@ STORAGE = (
 )
 
 
+# Canning, a second round (a canning sweep, 2026-12-13: 12 of 30 went to the model, and green beans in a pressure
+# canner, soup, chicken and crunchy pickles got a lesson's step that didn't answer them): times from the USDA's
+# tested tables, matching core/canning_times. Checked first.
+CANNING = (
+    (r"\b(?:need|have to use|require)\b[^?]*\bpressure canner\b[^?]*\b(?:green |snap |string )?beans\b|\b(?:green |snap |string )?beans\b[^?]*\bneed\b[^?]*\bpressure canner\b",
+     "Green beans: yes, a pressure canner only. They're low-acid, and a water bath never gets hot enough to "
+     "kill the botulism spores. Pints 20 minutes, quarts 25, at 10 lb on a weighted gauge (11 on a dial) up to "
+     "1,000 ft, more above (USDA). Tell me your elevation for yours."),
+    (r"\bwhat(?:'s| is) headspace\b|\bheadspace\b[^?]*\bmean\w*\b",
+     "Headspace is the gap left between the top of the food (or its liquid) and the jar's rim. Too little and "
+     "food boils out under the lid and it won't seal; too much and the air left darkens the food and it may not"
+     " seal either. The usual: jams and jellies 1/4 in, fruit, tomatoes and pickles 1/2 in, pressure-canned "
+     "vegetables and meat 1 in, as the tested recipe says."),
+    (r"\bwhy\b[^?]*\bjars?\b[^?]*\b(?:break|broke|crack\w*|shatter\w*)\b|\bjars?\b[^?]*\b(?:broke|cracked|shattered)\b[^?]*\bcanner\b",
+     "Jars breaking in the canner: usually a sudden temperature change (a hot jar into cold water, or a cold "
+     "jar into boiling water: keep jars hot and the water near their temperature), no rack under them, a nick "
+     "or crack in the jar, old commercial jars (mayonnaise jars) that aren't made for it, or lids screwed down "
+     "too tight. Check each jar's rim and body before filling."),
+    (r"\b(?:lemon juice|citric acid|acid)\b[^?]*\b(?:canned |canning )?tomato\w*\b|\btomato\w*\b[^?]*\b(?:lemon juice|citric acid)\b",
+     "Lemon juice in canned tomatoes: yes, always, even in a pressure canner: tomatoes can sit right at the "
+     "edge of safe acidity. 1 tablespoon of bottled lemon juice per pint, 2 per quart (or 1/4 and 1/2 teaspoon "
+     "of citric acid), in the jar before the tomatoes. Bottled, not fresh, because its acidity is reliable "
+     "(USDA)."),
+    (r"\bdoubl\w*\b[^?]*\b(?:jam|jelly|preserves)\b|\b(?:jam|jelly)\b[^?]*\bdoubl\w*\b",
+     "Doubling a jam recipe: no, not with a cooked pectin jam or jelly: a bigger batch heats unevenly and often"
+     " won't set. Make two batches one after the other. Long-cooked jams without added pectin are a little more"
+     " forgiving, but single batches still set best."),
+    (r"\bwhat(?:'s| is) pectin\b|\bpectin\b[^?]*\b(?:what|how)\b",
+     "Pectin is a natural fiber in fruit that sets into a gel when cooked with the right amounts of sugar and "
+     "acid: that's what makes jam set. Apples, citrus, cranberries and currants have plenty; strawberries, "
+     "peaches and cherries little, so recipes add it, powdered or liquid (not interchangeable). Low- or no-"
+     "sugar pectin is made for jams with less sugar."),
+    (r"\btable salt\b[^?]*\b(?:pickl\w*|can\w*)\b|\b(?:pickl\w*)\b[^?]*\btable salt\b",
+     "Table salt for pickling: no: its iodine can darken pickles and its anti-caking agents cloud the brine. "
+     "Use canning and pickling salt (pure salt). Kosher salt works only if it has no additives, and since its "
+     "grains are bigger, measure it by weight, not by the spoon."),
+    (r"\bwhat\b[^?]*\bvinegar\b[^?]*\bpickl\w*\b|\bvinegar\b[^?]*\bfor pickl\w*\b|\bpickl\w*\b[^?]*\bwhich vinegar\b",
+     "Vinegar for pickling: any with 5% acidity (it says on the label): white distilled for a clear, sharp "
+     "pickle, cider vinegar for a milder one that darkens light foods. Never cut the vinegar or use homemade "
+     "vinegar of unknown strength in a tested recipe: the acid is what keeps it safe."),
+    (r"\b(?:how|do|should|have to|need to)\b[^?]*\bsteriliz\w*\b[^?]*\bjars?\b|\bjars?\b[^?]*\bsteriliz\w*\b",
+     "Sterilizing jars: only needed when the jars are processed for less than 10 minutes (jams and jellies at "
+     "low altitude): boil them 10 minutes, plus a minute for every 1,000 ft. For anything processed 10 minutes "
+     "or more, or pressure canned, wash them in hot soapy water and keep them hot until filling: the processing"
+     " sterilizes them. Lids just get washed."),
+    (r"\bstack\w*\b[^?]*\bjars?\b[^?]*\bcanner\b|\btwo layers\b[^?]*\b(?:jars?|canner)\b",
+     "Stacking jars: in a pressure canner, yes, two layers if it's tall enough and the recipe allows, with a "
+     "rack between the layers and the jars staggered so steam moves around them. In a water bath canner, only "
+     "if the top layer will still be covered by 1 in of water, so usually one layer."),
+    (r"\bhow long\b[^?]*\b(?:jars?|canned)\b[^?]*\b(?:sit|cool|rest|before moving)\b|\bwhen\b[^?]*\bmove\b[^?]*\bjars?\b",
+     "After canning, leave the jars undisturbed for 12 to 24 hours on a towel, out of drafts, a little space "
+     "between them. Don't press the lids or tighten the rings while they cool. Then check every seal, take off "
+     "the rings, wipe the jars, label and date them, and store them cool and dark."),
+    (r"\b(?:liquid|water|juice|brine)\b[^?]*\b(?:leak\w*|lost|out of|siphon\w*)\b[^?]*\bjars?\b|\bsiphon\w*\b",
+     "Liquid lost from jars (siphoning): from fast temperature or pressure changes: letting a pressure canner's"
+     " pressure drop too fast, opening it early, or pulling jars straight out of a water bath (turn off the "
+     "heat and wait 5 minutes first). Air bubbles left in and too little headspace add to it. A jar that still "
+     "sealed is safe; food above the liquid may darken, so use those first."),
+    (r"\bcan (?:i|we|you) can\b[^?]*\bsoups?\b|\bcan\w*\b[^?]*\b(?:homemade |vegetable |chicken )?soups?\b|\bsoups?\b[^?]*\bcan\w*\b",
+     "Canning soup: yes, in a pressure canner only. Vegetables, dried beans or peas, meat and broth can go in; "
+     "no flour, cream, milk, rice, pasta, noodles or other thickeners (add them when you heat it to eat). Fill "
+     "jars halfway with the solids, top with broth to 1 in headspace. Pints 60 minutes, quarts 75 (100 with "
+     "seafood), at your altitude's pressure (USDA)."),
+    (r"\bhow\b[^?]*\bcan\b[^?]*\b(?:chicken|poultry|turkey)\b|\bcanning (?:chicken|poultry|turkey)\b",
+     "Canning chicken: in a pressure canner only. Raw or hot pack, with or without bones, no water needed for "
+     "raw pack (it makes its own juice), salt optional, 1 1/4 in headspace. Boneless: pints 75 minutes, quarts "
+     "90; bone-in: pints 65, quarts 75, at 10 lb on a weighted gauge (11 on a dial) up to 1,000 ft, more above "
+     "(USDA). Tell me your elevation for yours."),
+    (r"\b(?:make|keep|get)\b[^?]*\bpickles?\b[^?]*\b(?:crunchy|crisp\w*)\b|\b(?:crunchy|crisp) pickles?\b",
+     "Crunchy pickles: small, fresh cucumbers picked within a day; cut 1/16 in off the blossom end (it holds a "
+     "softening enzyme); soak them in ice water 4 to 5 hours first; add calcium chloride (Pickle Crisp) or a "
+     "few grape, oak or horseradish leaves; and don't overprocess. The tested low-temperature method (a water "
+     "bath held at 180 to 185 F for 30 minutes) keeps them crisper."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (baking's troubles, `BAKING`, first, then the
+    """Pure logic. The preserving or making step his words ask about (canning's second round, `CANNING`, first;
+    baking's troubles, `BAKING`, next, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
     last), or None."""
     said = str(words or "")
-    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

@@ -264,13 +264,18 @@ def _low_acid_bath():
 # a jar gone bad and canning with no pressure canner are core/kitchen_making's own answers (a preservation sweep,
 # 2026-12-10: the canner's lesson had answered "how do I know if canned food is bad" with venting the canner)
 _CANNING_OWN = re.compile(r"\b(?:know|tell)\b[^?]*\b(?:canned|jars?)\b[^?]*\b(?:bad|spoiled|safe|off)\b|\bwithout\b[^?]*"
-                          r"\bpressure canner\b|\bdon'?t have a pressure canner\b", re.I)
+                          r"\bpressure canner\b|\bdon'?t have a pressure canner\b|"
+                          # a canning sweep (2026-12-13): green beans' need, soup and chicken are kitchen_making's
+                          # `CANNING`, with their tested times (the lesson's venting step answered them)
+                          r"\bneed\b[^?]*\bpressure canner\b[^?]*\bbeans\b|\bcan (?:i|we|you) can\b[^?]*\bsoups?\b|"
+                          r"\bhow\b[^?]*\bcan\b[^?]*\b(?:chicken|poultry|turkey)\b", re.I)
 
 
 class _NotTheCanner:
     """The pressure canner's lesson stands aside for a low-acid food's water bath (core/canning_times' no), for a
     tested acid recipe (chili sauce, pepper jelly: a water bath's, never the pressure canner's), and for a jar gone bad
-    or canning without a pressure canner (`_CANNING_OWN`, core/kitchen_making's)."""
+    or canning without a pressure canner, whether green beans need one, canning soup and canning chicken
+    (`_CANNING_OWN`, core/kitchen_making's or core/canning_times')."""
 
     def search(self, text: str) -> bool:
         """Whether the canner's lesson stands aside for these words."""
@@ -293,6 +298,8 @@ NOT_ASKS = {
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
     ("preserving", "canner"): _NotTheCanner(),
     ("preserving", "acid"): _LOW_ACID_BATH,
+    # crunchy pickles are core/kitchen_making's `CANNING` (a canning sweep, 2026-12-13: the lesson's vinegar step took it)
+    ("preserving", "pickle"): re.compile(r"\b(?:crunchy|crisp\w*)\b"),
     # jerky is core/kitchen_sums.jerky_time's, heated to 160 F first; the lesson's drying step is herbs and fruit (a
     # smoking and curing sweep, 2026-12-13: "how do I make jerky?" got it)
     ("preserving", "freeze_dry"): re.compile(r"\bjerky\b"),
