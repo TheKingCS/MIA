@@ -2,8 +2,17 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-13 (home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
+session. Last updated: 2026-12-13 (outdoors, shop and homestead sweeps; home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
 emergencies on her safety floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-13, night): outdoors, shop and homestead sweeps.** Seven more rounds of forty everyday questions,
+all forty answered in code each time: organizing (35 of 40; kids' toys, email, photos, a week's plan and recipes left
+to the model on purpose), the lawn (a second), camping and hiking (woods_rules `CAMP`), bikes (a second, equipment_rules
+`BIKE_TWO`), woodworking (a second, craft_rules `WOOD_THREE`), bees (a fifth, animal_facts `BEES_FOUR`) and chickens (a
+third, `HENS_THREE`). Several sweeps found code answering wrongly, not just misses: "board feet" got cutting-board feet,
+"rooster" matched the roost lesson, rats in the feed got the predators lesson, "a good chicken feed" got "No flock in
+MIA yet"; each was fixed with a test keeping the older row on its own question. Where an older row already had the
+answer, it was widened rather than duplicated.
 
 **Latest (2026-12-13, evening): home, kitchen, pets, body and sleep sweeps.** Nine more rounds of forty everyday
 questions, each passing on Windows: laundry (a second), dogs and cats (a third), car care (a second), houseplants (a
