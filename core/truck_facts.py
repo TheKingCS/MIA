@@ -22,6 +22,9 @@ Hauling and the machines that do it, in code (a truck and tractor sweep, 2026-12
   price_book's settings) or a typical half-ton's, said as such.
 
 Usual figures; the truck's own sticker and manual come first. Read only.
+A driving sweep (2026-12-13) puts `DRIVING` first: brakes failing, hydroplaning, a slide on ice, the battery and oil
+lights, foggy headlights, after an accident, fog, water on the road, tow straps, winching, a car that won't start,
+when brake pads are worn and saving fuel.
 """
 
 from __future__ import annotations
@@ -251,6 +254,77 @@ RULES = (
 
 # Upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model), checked before `RULES` (whose
 # tire change took "how do I put on tire chains?"), so each is as narrow as its route
+# Driving and the road (a driving sweep, 2026-12-13: 16 of 40 went to the model): brakes failing, hydroplaning, a
+# slide on ice, the battery and oil lights, foggy headlights, after an accident, fog, water on the road, tow straps
+# and winching, a car that won't start, when brake pads are worn and saving fuel. Checked first.
+DRIVING = (
+    (r"\bbrakes?\b[^?]*\b(?:fail\w*|go out|gone out|went out|stop working|stopped working|don'?t work)\b",
+     "Brakes failing: pump the pedal hard and fast (it can bring pressure back), downshift to lower gears to slow, "
+     "and pull the parking brake on gradually (yanking it locks the rear wheels and spins you). Hazards on, horn, "
+     "steer for an uphill road, a runaway ramp, or gravel or brush at the side, away from traffic. Once stopped, "
+     "don't drive it: tow it."),
+    (r"\bhydroplan\w*\b",
+     "Hydroplaning: ease off the gas, don't brake hard or jerk the wheel; hold the wheel straight (or steer gently "
+     "where you want to go) until the tires grip again, then brake gently. To avoid it: slow down in heavy rain, keep "
+     "tires inflated with good tread, drive in the tracks of the car ahead, and no cruise control on wet roads."),
+    (r"\b(?:slid\w*|slip\w*|skid\w*|spin\w*(?: out)?)\b[^?]*\bon (?:the )?(?:ice|snow|black ice)\b|\b(?:skid|slide)\b[^?]*\b(?:what do|how do)\b",
+     "Sliding on ice: off the gas, don't slam the brakes; look and steer where you want to go (the back sliding "
+     "right, steer right), gently, and straighten as it comes back. With anti-lock brakes, press firmly and hold; "
+     "without, squeeze gently. Then slower, with three times the gap."),
+    (r"\bbattery (?:warning )?light\b|\bcharging (?:system )?light\b",
+     "The battery light on while driving means the charging system isn't charging: usually the alternator or its "
+     "belt (a broken belt can also stop the water pump: watch the temperature). Turn off the radio, heat fan and other "
+     "loads, and drive straight to a shop or home; you may have only 20 to 30 minutes of battery. Don't shut it off "
+     "until you're there: it may not restart."),
+    (r"\boil (?:pressure )?(?:warning )?light\b",
+     "The oil light (the oil can) means low oil pressure: pull over safely and shut the engine off now: running "
+     "without oil wrecks it in minutes. Wait a few minutes, check the dipstick, and add the right oil if it's low. If "
+     "it's full or the light stays on, don't drive it: tow it. (A yellow oil light on some cars only means oil "
+     "change due.)"),
+    (r"\b(?:foggy|cloudy|yellow\w*|hazy|oxidi[sz]ed)\b[^?]*\bheadlights?\b|\bheadlights?\b[^?]*\b(?:foggy|cloudy|yellow\w*|hazy|restor\w*)\b",
+     "Foggy headlights: a restoration kit is best. Tape around them, wet-sand with 800, then 1500 or 2000, then 3000 "
+     "grit (keeping it wet), polish with compound until clear, then seal with the kit's UV clear coat, or they yellow "
+     "again in months. Toothpaste or bug spray only clear them for a few weeks."),
+    (r"\b(?:after|in|had|have) (?:a |an |the )?(?:car |truck )?(?:accident|crash|wreck|collision)\b|\bwhat (?:do|should) (?:i|we) do\b[^?]*\b(?:accident|crash|wreck|fender bender)\b",
+     "After an accident: stop, hazards on, and check everyone; anyone hurt, call your emergency number. Move the "
+     "cars out of traffic if they're drivable and it's minor, otherwise stay belted in or get well off the road. "
+     "Swap names, numbers, insurance, plates and the vehicles; photograph the scene, damage and the other driver's "
+     "documents; don't admit fault. Report it to the police where the law asks (often any injury or damage over a set "
+     "amount), and call your insurer."),
+    (r"\bdriv\w*\b[^?]*\b(?:in|through) (?:the |thick |heavy )?fog\b|\bfog(?:gy)?\b[^?]*\bdriv\w*\b",
+     "Driving in fog: low beams and fog lights (high beams bounce back and blind you), slow down well, leave a big "
+     "gap, follow the right edge line, and defroster and wipers on. No cruise control. Too thick to see: pull well "
+     "off the road, lights off but hazards on, and wait."),
+    (r"\bdriv\w*\b[^?]*\b(?:through|across|into) (?:high |deep |standing |flood\w* |moving )?water\b|\bflooded (?:road|street|crossing)\b",
+     "Driving through water: don't, if it's moving or you can't see the road: 6 in of moving water can knock a person "
+     "down, a foot can float a car, and 2 ft sweeps away most trucks. Turn around. Standing shallow water you can see "
+     "the bottom of: slowly, in low gear, one car at a time, then dry the brakes by pressing them lightly."),
+    (r"\b(?:tow|recovery|snatch|kinetic) (?:strap|rope)\b",
+     "Using a tow or recovery strap: rated for at least twice the stuck vehicle's weight, fastened to a rated recovery "
+     "point or frame-mounted hook or a hitch receiver with a shackle block, never a tow ball (it can snap off and fly) "
+     "or a bumper. No metal hooks on the strap. A blanket or damper over its middle, everyone 1.5 times its length "
+     "away, and a slow, steady pull (a kinetic rope takes a short run). Agree on signals first."),
+    (r"\bwinch\w*\b",
+     "Winching out: a winch rated about 1.5 times the vehicle's weight, the line pulled out straight, at least 5 "
+     "wraps left on the drum, gloves on. Anchor to a big live tree with a tree saver strap (never the line around the "
+     "tree), or another vehicle, shackled to rated points. A damper or a jacket over the line, everyone out of the "
+     "line's path, and the stuck vehicle in neutral, helping with gentle gas. A snatch block doubles the pull."),
+    (r"\bhow (?:do|can) (?:i|we|you) fix (?:a |my |the )?(?:car|truck|vehicle) that (?:won'?t|wont|doesn'?t) start\b",
+     "A car that won't start: clicking or nothing at all is the battery (or its corroded or loose terminals): clean "
+     "them, then jump it. Cranks slowly: a weak battery or a cold morning. Cranks fine but won't catch: fuel (the "
+     "gauge, the fuel pump's hum when the key turns on) or spark; check for a security light flashing (the key isn't "
+     "recognized). Starts and dies: fuel or the idle air. A check engine light gives a code to read."),
+    (r"\bwhen\b[^?]*\b(?:replace|change)\b[^?]*\bbrake pads?\b|\bhow (?:do|can) (?:i|we|you) (?:know|tell)\b[^?]*\bbrake pads?\b",
+     "Replacing brake pads: when there's about 3 to 4 mm (1/8 in) of pad left, a high squeal from the wear indicator, "
+     "a grinding (metal on metal: now, before it ruins the rotors), a longer stop, or a pulsing pedal. Look through "
+     "the wheel spokes at the pad's thickness against the rotor. Often every 30,000 to 70,000 miles."),
+    (r"\b(?:save|saving|better|improve)\w*\b[^?]*\b(?:gas|fuel|mileage|mpg)\b",
+     "Saving fuel: tires at the door-jamb pressure, smooth starts and stops (looking well ahead), 55 to 65 mph rather "
+     "than 75, no idling over a minute, the roof rack and junk out of the bed, cruise control on flat highways, and "
+     "trips combined (a cold engine burns more). Keep the air filter and oil changes up."),
+)
+
+
 TRUCK_HOW = (
     # a third vehicle sweep (2026-12-13): eleven of forty went to the model
     (r"\bchange\b[^?]*\b(?:car|truck|van|vehicle|pickup)'?s? oil\b|\bchange the oil (?:in|on) (?:my |the |a )?(?:car|truck|van|vehicle|pickup)\b",
@@ -517,10 +591,10 @@ TRUCK_HOW = (
 
 
 def truck_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`TRUCK_HOW` first, led by a third vehicle sweep's rows
+    """Pure logic. The rule of thumb his words ask about (`DRIVING`, driving and the road, first, then `TRUCK_HOW`, led by a third vehicle sweep's rows
     from 2026-12-13, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in TRUCK_HOW + RULES:  # a vehicle sweep's narrow rows first (2026-12-11)
+    for pattern, answer in DRIVING + TRUCK_HOW + RULES:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
         if re.search(pattern, said, re.I):
             return answer
     return None

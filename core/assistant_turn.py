@@ -4185,6 +4185,17 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # driving and the road (a driving sweep, 2026-12-13: 16 of 40 went to the model): truck_facts' `DRIVING` and its
+    # older overheating and windshield rows.
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what do (?:i|we) do if (?:my|the|our) (?:car|truck) overheats|what do (?:i|we) do if (?:my|the) brakes fail|"
+        r"what do (?:i|we) do if (?:i|we) hydroplane|what do (?:i|we) do if (?:i|we) slide on ice|"
+        r"what does the (?:battery|oil) light mean|how do (?:i|we) clean foggy headlights|"
+        r"how do (?:i|we) defrost (?:my|the) windshield fast|what do (?:i|we) do after a car accident|"
+        r"how do (?:i|we) drive in fog|how do (?:i|we) drive through water|how do (?:i|we) use a tow strap|"
+        r"how do (?:i|we) winch a vehicle out|when should (?:i|we) replace (?:my|the) brake pads|"
+        r"how do (?:i|we) fix a car that won'?t start|how do (?:i|we) save gas"
+        r")\s*[?.!]*\s*$", re.I), True),
     # power tools (a power tool sweep, 2026-12-13: 32 of 40 went to the model): craft_rules' `POWER_TOOLS`, its older
     # kickback, grit and workbench rows, and shop_facts' metal cutting.
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
