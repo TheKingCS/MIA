@@ -4200,6 +4200,19 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the lawn, a second round (a lawn sweep, 2026-12-13: 20 of 40 went to the model): land_rules' `LAWN_TWO`, and
+    # older rows for brown patches, lime and leveling.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how often should (?:i|we) mow (?:my|our|the) (?:lawn|grass)|how do (?:i|we) get rid of dandelions|"
+        r"what time of day should (?:i|we) water (?:my |the )?(?:grass|lawn)|why does (?:my|our|the) lawn have brown patches|"
+        r"how do (?:i|we) fix dog (?:urine|pee) spots(?: on (?:the )?(?:grass|lawn))?|how do (?:i|we) make (?:my|our|the) lawn greener|"
+        r"how do (?:i|we) start a lawn from seed|should (?:i|we) lime (?:my|our|the) lawn|how do (?:i|we) level a bumpy lawn|"
+        r"how do (?:i|we) lay sod|how long after seeding can (?:i|we) mow|how do (?:i|we) get rid of mushrooms in (?:my|our|the) lawn|"
+        r"how do (?:i|we) kill weeds without killing (?:the )?grass|how do (?:i|we) prepare (?:my|our|the) lawn for winter|"
+        r"when should (?:i|we) stop mowing in the fall|how do (?:i|we) get rid of ants in (?:my|our|the) lawn|"
+        r"how much grass seed do (?:i|we) need|how do (?:i|we) keep grass from growing in (?:my |the )?flower beds|"
+        r"what(?:'s| is) the best grass for full sun|how do (?:i|we) care for a new lawn"
+        r")\s*[?.!]*\s*$", re.I), True),
     # organizing and decluttering at home (an organizing sweep, 2026-12-13: 39 of 40 went to the model): house_fixes'
     # `ORGANIZE`. Your week, recipes, inbox and photos stay with her own tools and the model.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

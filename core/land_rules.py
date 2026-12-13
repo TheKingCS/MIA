@@ -1610,6 +1610,83 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
                            r"\b[^?]*\b(?:how far apart|spacing|apart)\b", re.I)
 
 
+# The lawn, a second round (a lawn sweep, 2026-12-13: 20 of 40 went to the model): how often to mow, dandelions,
+# when to water, dog spots, a greener lawn, starting one from seed, laying sod, mowing new grass, mushrooms, weeds
+# without killing grass, getting it ready for winter, the last mowing, ants, how much seed, grass creeping into beds,
+# grass for full sun and caring for a new lawn. After `LAWN` and `RULES`, so their answers stay theirs.
+LAWN_TWO = (
+    (r"\bhow often\b[^?]*\bmow\w*\b|\bmow\w*\b[^?]*\bhow often\b",
+     "How often to mow: by growth, not the calendar: never cut more than a third of the blade at once, which means "
+     "about every 5 to 7 days in spring's fast growth and every 10 to 14 in summer heat or drought. Keep it at 3 to "
+     "4 in for cool-season grass, 1 to 2 for warm-season, with a sharp blade."),
+    (r"\bdandelions?\b",
+     "Dandelions: dig them out with a weeder when the soil's moist, getting the whole taproot (a piece left regrows). "
+     "For many, a broadleaf weed killer for lawns (2,4-D or a triclopyr mix, by its label) in fall works best, when "
+     "they pull it down to the roots. A thick lawn mowed tall shades out the seeds; pull flowers before they puff."),
+    (r"\bwhat time\b[^?]*\bwater\w*\b[^?]*\b(?:grass|lawn)\b|\b(?:best|when)\b[^?]*\b(?:time|day)\b[^?]*\bwater\w*\b[^?]*\b(?:grass|lawn)\b",
+     "When to water grass: early morning, about 4 to 10 a.m.: less lost to wind and heat, and the blades dry during the "
+     "day. Evening watering leaves them wet all night and invites fungus. Water deeply, 1 inch a week, in one or two "
+     "soakings, not a little every day."),
+    (r"\bdog (?:urine|pee)\b|\b(?:urine|pee) (?:spots?|burns?)\b",
+     "Dog urine spots: soak the spot with water soon after the dog goes (it dilutes the nitrogen that burns). Dead "
+     "patches: rake out the dead grass, add a little topsoil, reseed or patch with a repair mix, and keep it moist. "
+     "Train the dog to a mulched or gravel spot. Supplements that claim to fix it mostly don't; water does."),
+    (r"\b(?:make|get)\w*\b[^?]*\b(?:lawn|grass)\b[^?]*\bgreener\b|\bgreener (?:lawn|grass)\b",
+     "A greener lawn: feed it at the right time (fall for cool-season grass, late spring for warm), with iron added "
+     "for a quick green; water deeply, 1 inch a week, in the morning; mow tall with a sharp blade (a dull one leaves "
+     "brown, torn tips); leave the clippings; and test the soil for pH and lime or sulfur by its result."),
+    (r"\b(?:start|grow|plant)\w*\b[^?]*\blawn\b[^?]*\bseed\b|\bnew lawn\b[^?]*\bseed\b|\bseed\w*\b[^?]*\bnew lawn\b",
+     "A lawn from seed: early fall for cool-season grass (spring next best), late spring for warm-season. Kill or "
+     "remove the old growth, loosen the top 4 to 6 in, rake level, add starter fertilizer, spread seed at the bag's "
+     "rate in two passes crosswise, rake lightly and roll. Keep the top moist with light watering 2 or 3 times a day "
+     "until it sprouts (1 to 3 weeks), then water less often and deeper."),
+    (r"\b(?:lay|install|put down)\w*\b[^?]*\bsod\b",
+     "Laying sod: prepare the soil like for seed (loosened, level, starter fertilizer), and lay it the day it arrives, "
+     "starting along a straight edge, the seams staggered like bricks and pushed tight. Roll it, then water deeply "
+     "right away (through to the soil under it) and daily for 2 weeks. Stay off it 2 to 3 weeks; mow when it's rooted "
+     "and won't lift."),
+    (r"\bhow long\b[^?]*\bafter\b[^?]*\bseed\w*\b[^?]*\bmow\b|\bmow\w*\b[^?]*\bnew (?:grass|lawn)\b",
+     "Mowing new grass: when it's about a third taller than its mowing height (about 3 to 4 in for most), usually 3 "
+     "to 4 weeks after sprouting. Sharp blade, dry grass and soil firm enough not to rut; take off no more than a third."),
+    (r"\bmushrooms?\b[^?]*\b(?:lawn|yard|grass)\b|\btoadstools?\b",
+     "Mushrooms in a lawn: they come from fungus breaking down buried wood, roots or thatch after wet weather, and they "
+     "don't hurt the grass. Knock them over or mow them, and pick them before kids or pets can eat any (some are "
+     "poisonous). Less watering, aerating and dethatching make fewer."),
+    (r"\b(?:kill|get rid of)\b[^?]*\bweeds\b[^?]*\bwithout\b[^?]*\b(?:grass|lawn)\b",
+     "Killing weeds but not grass: a selective broadleaf weed killer made for lawns (by its label, for your grass type, "
+     "on a calm day above about 60 F), never a non-selective one like glyphosate, which kills grass too. Spot-spray "
+     "rather than blanket. A thick, tall lawn is the long fix; a pre-emergent in spring stops crabgrass."),
+    (r"\b(?:prepare|get|ready)\w*\b[^?]*\blawn\b[^?]*\bwinter\b|\bwinteriz\w*\b[^?]*\blawn\b",
+     "A lawn ready for winter: keep mowing until it stops growing, the last cut a little shorter (about 2 to 2 1/2 in); "
+     "rake or mulch the leaves so they don't smother it; feed cool-season grass in fall; aerate and overseed thin spots "
+     "early in fall; and water until the ground freezes if fall is dry. Store the mower clean and empty."),
+    (r"\bwhen\b[^?]*\bstop mowing\b|\blast mow\w*\b",
+     "When to stop mowing in fall: when the grass stops growing, usually after a few frosts once days stay under about "
+     "50 F (late October to November in much of the US north). Lower the last cut to about 2 to 2 1/2 in to discourage "
+     "snow mold."),
+    (r"\bants?\b[^?]*\b(?:lawn|yard|grass)\b",
+     "Ants in the lawn: most do no harm and even aerate. For mounds you don't want, rake them out and water deeply, "
+     "or pour boiling water on a nest away from grass you want, or use an ant bait (they carry it to the colony). Fire "
+     "ants, which sting: a bait made for them, on the whole yard."),
+    (r"\bhow much\b[^?]*\bgrass seed\b|\bgrass seed\b[^?]*\bhow much\b",
+     "How much grass seed: by the bag's rate for its type, roughly per 1,000 sq ft: tall fescue 6 to 8 lb for a new "
+     "lawn (half for overseeding), Kentucky bluegrass 2 to 3, perennial ryegrass 5 to 8, Bermuda (hulled) 1 to 2. "
+     "Measure the area (length times width) and divide by 1,000."),
+    (r"\bgrass\b[^?]*\b(?:flower ?beds?|garden beds?|beds)\b|\bedging\b[^?]*\bbeds?\b",
+     "Keeping grass out of flower beds: a deep edge (a spade cut 4 to 6 in deep, redone each spring, or a buried "
+     "edging of metal, plastic or stone), cardboard or newspaper under 2 to 3 in of mulch, and pulling runners as they "
+     "cross. Bermuda grass needs a deep barrier."),
+    (r"\bbest grass\b[^?]*\b(?:sun|full sun)\b|\bgrass\b[^?]*\bfull sun\b",
+     "Grass for full sun: in warm climates (the US South), Bermuda and zoysia (both drought-tough) or St. Augustine; in "
+     "cool climates (the North), Kentucky bluegrass, tall fescue and perennial ryegrass, often blended; in between, "
+     "tall fescue or zoysia. Pick by your area's climate and how much you'll water."),
+    (r"\b(?:care|caring) for\b[^?]*\bnew lawn\b|\bnew lawn\b[^?]*\bcare\b",
+     "Caring for a new lawn: keep the top inch moist until it's up (light watering 2 or 3 times a day), then water less "
+     "often and deeper as it roots. Stay off it for 6 to 8 weeks. First mow at about a third taller than its height, "
+     "with a sharp blade. Feed it lightly at about 6 weeks, and no weed killer until it's been mowed 3 or 4 times."),
+)
+
+
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SHRUBS`, trees and shrubs in the yard, first; `ORCHARD`, an
     orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
@@ -1617,7 +1694,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
-    and yard's, then `RULES`), or None; a fruit tree's spacing from its own
+    and yard's, then `RULES`, then `LAWN_TWO`, a lawn sweep's gaps), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -1629,7 +1706,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None
