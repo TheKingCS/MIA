@@ -366,6 +366,13 @@ OUTAGE = (
 
 
 MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; each ends with when it isn't minor
+    (r"^\s*(?:how (?:do|can|should) (?:i|we) |how to )(?:prevent|avoid)\b[^?]*\b(?:heat ?stroke|heat exhaustion|heat illness|overheating)\b",
+     "Preventing heat stroke when you work outside: drink before you're thirsty, about a cup every 15 to 20 minutes, "
+     "with something salty or an electrolyte drink on a long sweaty day; do the heavy work in the morning and "
+     "evening, rest in the shade often, and wear loose, light-colored clothes and a wide hat. Ease into hot work over "
+     "a week or two if you're not used to it, and watch each other. Stop and cool off at the first headache, "
+     "dizziness, cramps or nausea (heat exhaustion). Confusion, hot dry or red skin, or collapse is heat stroke: call "
+     "your emergency number and cool them fast."),
     (r"\b(?:clean\w*|treat\w*|care for|take care of)\b[^?]*\b(?:(?:small|little|minor) cuts?|scrapes?|grazes?|scratch(?:es)?|road rash)\b"
      r"(?![^?]*\b(?:dogs?|cats?|horses?|goats?|chickens?|animal)\b)",
      "A small cut or scrape: wash your hands, rinse it under clean running water for a few minutes and wash around it "

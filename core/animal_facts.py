@@ -3124,6 +3124,28 @@ SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pas
 )
 
 
+SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, ticks on a dog
+    (r"\b(?:bees|hives?|colon(?:y|ies))\b[^?]*\b(?:overheat\w*|heat wave|too hot|in the heat|bearding|cool)\b",
+     "Bees in the heat: bees cooling themselves hang out on the front of the hive in a 'beard' on hot evenings, which "
+     "is normal. Help them with water close by (a shallow pan with stones or floating sticks so they don't drown), "
+     "afternoon shade if the hive sits in full sun, a screened bottom board or a small gap under the lid for air, and "
+     "enough room (add a super before they're crowded). Avoid opening the hive in the heat of the day: combs soften "
+     "and can collapse above about 95 F."),
+    (r"\b(?:barns?|coops?|sheds?|stalls?)\b[^?]*\b(?:cool|cooler|hot|heat)\b(?![^?]*\b(?:heat lamps?|heater)\b)",
+     "Keeping a barn cool: air moving matters most. Open doors and windows on both ends for a cross breeze, vents or "
+     "an open ridge up high to let the hot air out, and fans (barn-rated, with the cords and motors kept clear of dust "
+     "and cobwebs, a common barn-fire start). A light-colored or reflective roof and shade trees on the west side cut "
+     "the sun's heat. Keep bedding dry and clean (wet bedding adds humidity and ammonia), and give the animals cool "
+     "water in the shade, with more troughs in a heat wave."),
+    (r"\bticks?\b[^?]*\b(?:off|away|prevent\w*|keep\w*)\b[^?]*\b(?:dogs?|cats?|pets?)\b|\b(?:dogs?|cats?|pets?)\b[^?]*\bticks?\b[^?]*\b(?:prevent\w*|keep\w*|away)\b",
+     "Keeping ticks off a dog: a vet-prescribed tick preventive (a chew, a topical or a collar) all through tick "
+     "season, year-round where winters are mild, is what works; ask the vet which suits your dog and your area, and "
+     "never put a dog's product on a cat. Check him over after the woods or tall grass (ears, armpits, between the "
+     "toes, under the collar), keep the grass mowed and the brush cut back near the house, and ask about the Lyme "
+     "vaccine where Lyme is common. A tick found: fine tweezers right at the skin, pull straight out."),
+)
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
@@ -3136,7 +3158,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
-    (`SPRING_STOCK`: a hive after winter, spring pasture, lambing), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
+    cool barn, ticks on a dog), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
@@ -3147,7 +3170,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
     if pet:
         return pet
-    for pattern, answer in SPRING_STOCK:  # the stock and bees in spring (a spring sweep, 2026-12-13)
+    for pattern, answer in SPRING_STOCK + SUMMER_STOCK:  # the stock and bees in spring and summer (2026-12-13 sweeps)
         if re.search(pattern, said, re.I):
             return answer
     bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)

@@ -753,6 +753,23 @@ def normalised(prompt: str) -> str:
     return re.sub(r"\b[a-z]+\b", lambda m: _SPOKEN.get(m.group(0), m.group(0)), text)
 
 
+# A question about preventing one, asked ahead of time (a summer sweep, 2026-12-13: "how do I prevent heat stroke
+# working outside?" and "how do I stop my hay from catching fire?" got the emergency's steps): only an opening asking
+# how to prevent or avoid it, or how to keep a named thing from catching fire; never with someone bleeding, choking,
+# dying or drowning now, and never when the words say it's happening or someone's hurt (checked in kinds()).
+_PREVENT_ASKED = re.compile(
+    r"^\s*(?:how (?:do|can|should|could) (?:i|we) |what(?:'s| is) the best way to |ways to |how to )(?:prevent|avoid)\b"
+    r"(?![^?]*\b(?:him|her|them|the baby|my \w+) (?:from )?(?:bleed\w*|chok\w*|dying|drown\w*)\b)"
+    r"|^\s*how (?:do|can|should|could) (?:i|we) (?:stop|keep) (?:my |the |our )?(?:hay|hay ?bales?|barn|house|stove|"
+    r"chimney|dryer|shop|wood ?pile|compost(?: pile)?|clothes|curtains|grill|fryer|garage) (?:\w+ )?from catching fire\b", re.I)
+
+# Words that say one is under way, which keep a prevention question on the floor even said without a pause
+# ("how do I avoid choking I can't breathe", "how do I prevent the fire from spreading the kitchen is on fire").
+_UNDER_WAY = re.compile(r"\b(?:can'?t|cannot|couldn'?t) breathe\b|\bnot breathing\b|\bon fire\b|\bspread\w*\b|"
+                        r"\bsmok(?:e|ing|ey)\b|\bburning\b|\bflames?\b|\bcollaps\w*\b|\bunconscious\b|"
+                        r"\bpassed out\b|\bconfused\b|\bvomit\w*\b|\bseiz\w*\b|\balarm\b", re.I)
+
+
 def kinds(prompt: str) -> list[str]:
     """Pure logic. Every kind of emergency these words say is happening now, most time-critical first ([] for none).
     A drill asked for (core/drills.requested) isn't one, unless the words also say it's happening or real, or an
@@ -765,7 +782,10 @@ def kinds(prompt: str) -> list[str]:
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     The home's own are never quieted by a question's opening or a past clause; a person on fire gets the burn's
     steps first. A question asking how or when to scald a carcass, milk or jars (`_SCALD_WORK`) has those words out,
-    unless it says it's happening or someone's hurt."""
+    unless it says it's happening or someone's hurt. A question asking ahead how to prevent or avoid one, or how to
+    keep a named thing from catching fire (`_PREVENT_ASKED`), asked alone with nothing said after it and no
+    word of one under way (`_UNDER_WAY`: on fire, spreading, can't breathe), is none, unless it says it's happening
+    or someone's hurt."""
     text = normalised(prompt)
     if not text:
         return []
@@ -782,6 +802,10 @@ def kinds(prompt: str) -> list[str]:
         if not found:
             return []
     happening = bool(_HAPPENING.search(text))
+    if _PREVENT_ASKED.search(text) and re.fullmatch(r"[^,.;:!?]*\?*\s*", text) and not happening \
+            and not _UNDER_WAY.search(text) \
+            and not _INJURED.search(text):  # the question alone: nothing said after it ("..., I can't breathe")
+        return []  # "how do I prevent heat stroke?" is asked ahead; "how do I prevent it, he's collapsed" never is
     home = any(k in HOME for k in found)  # "why is my carbon monoxide alarm going off?" is still one (the Fable review)
     if _ABOUT.search(text) and not happening and not home:
         return []
@@ -928,11 +952,14 @@ def teach(prompt: str, where=None) -> Optional[str]:
     when it's real (live check, 2026-11-25: the model refused the tourniquet). None for anything else: one happening
     now is `respond`'s, signs and symptoms are the library's, an animal's is the vet's, and a how-to in other words
     (bleeding the brakes, burning stumps, choking a chainsaw: `_NOT_FIRST_AID`) isn't first aid, unless a person
-    hurt is said beside it (`_INJURED`: "bleeding tractor injuries" is first aid)."""
+    hurt is said beside it (`_INJURED`: "bleeding tractor injuries" is first aid). Preventing one, asked
+    (`_PREVENT_ASKED`: "how do I prevent heat stroke?"), isn't its treatment: None."""
     from core.region import DEFAULT, REGIONS
 
     text = " ".join(str(prompt or "").lower().replace("’", "'").split())
     # an animal named is the vet's, whoever asks ("how do I treat a wound on my horse?": "I" is always a person here)
+    if _PREVENT_ASKED.search(text):  # preventing it is asked, not treating it (a summer sweep, 2026-12-13)
+        return None
     if not _HOWTO.search(text) or detect(text) or _FIGURE.search(text) or _ANIMAL.search(text) \
             or (_NOT_FIRST_AID.search(text) and not _INJURED.search(text)):
         return None

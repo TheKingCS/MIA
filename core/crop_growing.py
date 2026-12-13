@@ -1330,9 +1330,32 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
      "centers turn black)."),
 )
 
+SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes in the heat, compost drying out
+    (r"\b(?:garden|plants|crops|vegetables|beds)\b[^?]*\b(?:drought|dry spell|no rain)\b|\b(?:drought|dry spell)\b[^?]*\b(?:garden|plants|crops|vegetables)\b",
+     "Keeping a garden alive in a drought: water deeply and less often (an inch or so at a time, once or twice a week, "
+     "early in the morning) so roots go down, rather than a little every day. Soaker hoses or drip put it at the "
+     "roots and lose far less than a sprinkler. Mulch 2 to 4 inches deep (straw, leaves, wood chips) to keep the soil "
+     "cool and wet, pull weeds (they drink too), and shade cloth over greens on the worst afternoons. Put water where "
+     "it pays: fruiting tomatoes, peppers, squash and young transplants first; established perennials and anything "
+     "nearly done last. Save gray water from washing up for ornamentals, never on leafy crops you eat raw."),
+    (r"\btomato\w*\b[^?]*\b(?:not|no|won'?t|aren'?t|isn'?t)\b[^?]*\b(?:set\w*|fruit\w*|producing)\b[^?]*\b(?:heat|hot)\b"
+     r"|\b(?:heat|hot)\b[^?]*\btomato\w*\b[^?]*\b(?:not|no|won'?t)\b[^?]*\b(?:set\w*|fruit\w*)\b",
+     "Tomatoes not setting fruit in the heat: above about 90 F by day or 75 F at night the pollen goes sterile and the "
+     "flowers drop; it's the weather, not the plant. They start setting again when it cools. Meanwhile keep them "
+     "evenly watered and mulched, shade cloth (30 to 40%) over them in the afternoon helps, go easy on nitrogen (it "
+     "gives leaves, not fruit), and a gentle shake of the flowering stems mid-morning helps pollen fall. Next year, "
+     "heat-set varieties and cherry tomatoes cope best."),
+    (r"\bcompost\w*\b[^?]*\b(?:dry\w*|drying out|too dry)\b",
+     "Compost drying out: it should feel like a wrung-out sponge; dry, it stops working. Water it as you turn it, "
+     "wetting each layer, and add green, wet material (grass clippings, kitchen scraps, manure). Cover it with a tarp "
+     "or old carpet, or move it to the shade, to keep the water in, and a pile at least 3 ft each way holds moisture "
+     "better than a small one. In a dry climate a pit or a closed bin dries out far less than an open heap."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
-    off and strawberries uncovered, first; `BERRIES`, a berry patch's questions, next;
+    off and strawberries uncovered, and `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
@@ -1343,7 +1366,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SPRING_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

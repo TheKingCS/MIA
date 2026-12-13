@@ -647,11 +647,24 @@ TRUCK_HOW = (
 )
 
 
+SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`)
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\b(?:car|truck|engine|vehicle)\b[^?]*\bfrom overheating\b[^?]*\b(?:summer|heat|hot)\b"
+     r"|\bprevent\w*\b[^?]*\b(?:car|truck|engine)\b[^?]*\boverheating\b",
+     "Keeping a car from overheating in summer: check the coolant level in the overflow tank with the engine cold "
+     "(never open a hot radiator cap), and flush and refill it at the interval in the owner's manual with the right "
+     "type. Look over the hoses for cracks or soft spots and the belt for wear, keep the radiator's front clear of "
+     "bugs and leaves, and listen for the cooling fan coming on after a hot idle. Watch the temperature gauge on long "
+     "climbs and when towing. If it climbs, turn the air conditioning off and the heater on full to pull heat from "
+     "the engine, and pull over if it keeps rising."),
+)
+
+
 def truck_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`DRIVING`, driving and the road, first, then `TRUCK_HOW`, led by a third vehicle sweep's rows
+    """Pure logic. The rule of thumb his words ask about (`SUMMER_CAR`, keeping a car from overheating in summer,
+    first; `DRIVING`, driving and the road, next, then `TRUCK_HOW`, led by a third vehicle sweep's rows
     from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, last), or None."""
     said = str(words or "")
-    for pattern, answer in DRIVING + TRUCK_HOW + RULES + CAR_CARE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
+    for pattern, answer in SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
         if re.search(pattern, said, re.I):
             return answer
     return None

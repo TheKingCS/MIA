@@ -4212,6 +4212,32 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # the homestead in summer (a summer sweep, 2026-12-13: 12 of 30 went to the model, two prevention questions got an
+    # emergency's steps and the watering time got the forecast's): the `SUMMER_*` tables and older rows.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our) garden alive in (?:a|the) drought|why are my tomatoes not setting fruit in the heat|how do (?:i|we) keep (?:my|the|our) compost(?: pile)? from drying out|when is the best time(?: of day)? to water (?:the|my) garden"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our) bees from overheating|how do (?:i|we) keep (?:my|the|our) barn cool|how do (?:i|we) keep ticks off (?:my|the|our) dogs?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) know if (?:the |my )?hay is dry enough to bale|how do (?:i|we) stop (?:my|the|our) hay from catching fire"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our) well from running dry(?: in (?:the )?summer)?|how do (?:i|we) save water on the homestead in a drought"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) store eggs in hot weather"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep mosquitoes away from the house"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our) (?:car|truck) from overheating in (?:the )?summer"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) prevent heat ?stroke(?: when)?(?: working)? outside"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the homestead in spring (a spring sweep, 2026-12-13: 22 of 30 went to the model, two more got winter's answer):
     # the five tools' `SPRING_*` tables and older rows (a cold frame, dividing perennials, gutters, the coop, fruit trees).
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

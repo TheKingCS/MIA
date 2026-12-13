@@ -1583,7 +1583,7 @@ CRITTERS = (
      "Cockroaches: take away food and water: dishes done at night, food in sealed containers, crumbs swept, leaks "
      "fixed. Gel baits in small dots under sinks, behind appliances and in cracks, and boric acid dust in wall voids; "
      "no sprays near the baits. Seal gaps around pipes. A big infestation: a pest control service."),
-    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch)\b",
+    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home)\b(?![^?]*\b(?:bites?|bitten)\b)",
      "Fewer mosquitoes in a yard: tip out standing water weekly (buckets, tires, gutters, plant saucers, birdbaths: "
      "change it twice a week); mosquito dunks (BTi) in rain barrels and ponds, safe for animals; keep grass short; and "
      "a fan on the porch (they're weak fliers). Repellent with DEET, picaridin or oil of lemon eucalyptus on people."),

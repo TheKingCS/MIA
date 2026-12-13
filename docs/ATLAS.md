@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2658 files, 552,121 lines; 2658 files describe themselves; 27,973 of 28,119 classes and functions are documented.
+2659 files, 552,336 lines; 2659 files describe themselves; 27,978 of 28,124 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,924 lines; 13,587 of 13,665 classes and functions documented
+949 files, 312,048 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1287 files, 153,688 lines; 11,942 of 12,010 classes and functions documented
+1288 files, 153,779 lines; 11,947 of 12,015 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1705,6 +1705,7 @@
 - `tests/test_homestead_manager.py`: Unit tests for core.homestead_manager — mirrors tests/test_finance_manager.py's structure exactly (same isolated tmp_path watched folder, same _FakeConfig pattern), since core.homestead_manager is a deliberate sibling of core.finance_manager, not a shared abstraction (see that module's own docstring
 - `tests/test_homestead_month.py`: "What should I be doing on the homestead this month?" (core/homestead_year.this_month, brainstorm round 18): his own month first, then the season's usual work, the flock's only with hens.
 - `tests/test_homestead_spring_sweep.py`: The spring sweep: getting a homestead's garden, stock, bees, machines, fences and house going again, in code.
+- `tests/test_homestead_summer_sweep.py`: The summer sweep: a homestead's garden, stock, bees, house and truck in the heat, in code.
 - `tests/test_homestead_sums.py`: Three homestead sums worked out in code (core/homestead_sums.py; live sweep, 2026-11-25, each had been answered from memory): water to store at a gallon a person a day for the days and people said (or his settings), a generator's hours on the fuel said at his burn rate (or how to tell MIA his rate, 
 - `tests/test_homestead_winter_sweep.py`: The winter sweep: getting a homestead's house, machines, garden and stock through winter, in code.
 - `tests/test_homestead_year.py`: The homestead's year (core/homestead_year.py, brainstorm 4.4): his confirmed garden plans' crop dates and his recurring upkeep, month by month over the next twelve, from his own records (a frequent task once a month, with how many times). *(1 undocumented)*

@@ -1904,6 +1904,11 @@ CANNING = (
 
 
 EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
+    (r"\beggs?\b[^?]*\b(?:hot weather|heat|summer|warm weather)\b",
+     "Eggs in hot weather: collect them at least twice a day, since a hot nest box ages them fast. Unwashed farm eggs "
+     "keep a few weeks on the counter in a cool room, but over about 75 F put them in the fridge, and once washed or "
+     "chilled they stay refrigerated (a cold egg left out sweats, which helps bacteria through the shell). Store "
+     "them pointy end down, away from strong smells, and use the oldest first."),
     (r"\b(?:hard[- ]?boil\w*|boil\w*)\b[^?]*\beggs?\b[^?]*\bpeel\w*\b|\bpeel\w*\b[^?]*\b(?:hard[- ]?boiled |boiled |fresh )?eggs?\b",
      "Fresh eggs peel hard because the white sticks to the shell's membrane. Steam them instead of boiling: an inch "
      "of water at a full boil, eggs straight from the fridge in a steamer basket, lid on, 12 to 13 minutes for hard, "
