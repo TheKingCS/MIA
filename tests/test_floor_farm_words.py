@@ -1,9 +1,9 @@
 """The emergency floor and a farm's everyday words: false alarms out, every real emergency kept.
 
-What it is: the tests for a floor check (2026-12-13) that put 50 everyday homestead sentences holding the floor's
-words through it, after "how do I scald a pig?" had got the first aid for burns.
+What it is: the tests for two floor checks (2026-12-13) that put 100 everyday homestead, shop, kitchen and garden
+sentences holding the floor's words through it, after "how do I scald a pig?" had got the first aid for burns.
 What it does: checks that a stove's fire made, kept or dying down, weeds or pests drowned, a pest named, soap or
-peppers burning the skin, and an animal's trouble asked about ("how do I deal with a heart attack in a cow?", "my baby
+peppers burning the skin, an engine or a lawn choking, food burning in the pan, seedlings drowning, a clutch's smell, and an animal's trouble asked about ("how do I deal with a heart attack in a cow?", "my baby
 goat isn't breathing") leave the floor quiet, and that every real emergency said beside the same words still gets it.
 How: `first_aid_floor.kinds` is called with each sentence; nothing touches the model.
 """
@@ -25,6 +25,13 @@ QUIET = [
     "how do I deal with a heart attack in a cow?",
     "my baby goat isn't breathing",
     "how do I scald a pig?",
+    # a second check: the shop, the kitchen and the garden
+    "my engine keeps choking when cold",
+    "my lawn is choking with weeds",
+    "the toast is burning",
+    "the onions are burning in the pan",
+    "how do I stop my seedlings from drowning?",
+    "my clutch is burning, what does that smell mean?",
 ]
 
 REAL = {
@@ -42,6 +49,17 @@ REAL = {
     "what do I do, my baby isn't breathing": "cpr",
     "I drowned my phone, oh and my son fell in the creek and went under": "drowning",
     "the woodstove fire went out but my son is choking on smoke": "choking",
+    "he's choking on a piece of toast": "choking",
+    "the toast is burning and there's smoke everywhere": "fire",
+    "the onions are burning and the pan is on fire": "fire",
+    "the engine is choking and my dad isn't breathing": "cpr",
+    "my son fell in the garden pond and is drowning": "drowning",
+    "the bread is burning and the oven is on fire": "fire",
+    "he's choking, the lawn mower is still running": "choking",
+    "the lawn is choking with weeds and my dad is choking": "choking",
+    "help, the baby is drowning near the tomatoes": "drowning",
+    "how do I put out a grease fire?": "fire",
+    "I can smell gas in the kitchen": "gas",
 }
 
 

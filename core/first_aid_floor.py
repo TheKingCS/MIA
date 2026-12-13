@@ -605,6 +605,18 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      # a soap, pepper or smoke burning the skin or eyes is a sting, never a house on fire (a floor
                      # check, 2026-12-13: "my soap is burning my skin" got "get out now")
                      r"\b(?:is|are|'s) burning (?:my|his|her|their|the|your|our) (?:skin|eyes?|hands?|mouth|throat|nose|tongue|lips)\b|"
+                     # a machine choking, a lawn choked by weeds, food burning in the pan, plants drowning and a
+                     # clutch's smell (a second floor check, 2026-12-13: each got a person's steps or "get out now");
+                     # only these words come out, so a person, smoke or flames said beside them still count
+                     r"\b(?:engine|motor|mower|lawn ?mower|chainsaw|saw|tiller|generator|car|truck|tractor|carb\w*|"
+                     r"weed ?eater|trimmer|snowblower|atv)s? (?:keeps |is |was |'s )?(?:choking|chokes|choked)\b|"
+                     r"\bchok\w* out\b|\b(?:lawn|garden|grass|beds?|pasture|field|plants?|crops?|trees?)\b[^.?]{0,20}\b"
+                     r"(?:choking|choked) (?:with|by|out)\b|"
+                     r"\b(?:the |my |our )?(?:toast|bread|onions?|garlic|rice|beans|bacon|cookies|pizza|cake|sauce|"
+                     r"dinner|food|caramel|sugar|butter|popcorn|nuts) (?:is |are |'s )?(?:burning|burnt|burned)"
+                     r"(?: (?:in|on) the (?:pan|pot|oven|bottom|stove))?\b|"
+                     r"\b(?:plants?|seedlings?|lawn|roots?|tomatoes|crops?) (?:are |is |'re |keep |from |were )?drown\w*|"
+                     r"\b(?:my |the )?clutch (?:is |'s )?(?:burning|slipping)\b|"
                      # drowning weeds or pests is the garden's (a floor check, 2026-12-13); a person drowning never is
                      r"\bdrown\w*\s+(?:out\s+)?(?:the\s+|my\s+|them\s+in\s+)?(?:weeds?|grass|roots?|seedlings?|fleas|ticks|"
                      r"ants|slugs|larvae|mosquito larvae|grubs|japanese beetles|beetles|bugs|weed seeds?)\b|"
