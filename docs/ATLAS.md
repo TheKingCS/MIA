@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2648 files, 550,608 lines; 2648 files describe themselves; 27,940 of 28,086 classes and functions are documented.
+2649 files, 550,835 lines; 2649 files describe themselves; 27,945 of 28,091 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,136 lines; 13,586 of 13,664 classes and functions documented
+949 files, 311,278 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1277 files, 152,963 lines; 11,910 of 11,978 classes and functions documented
+1278 files, 153,048 lines; 11,914 of 11,982 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1326,6 +1326,7 @@
 - `tests/test_bench_builds.py`: His builds on My Bench (core/bench_builds.py): saved by name (the same name on the same board a new version), kept sealed through atomic writes, listed newest first and by voice; Mark It Built says each Component DB count it changes and the parts he has no record of, then takes them; deleting one.
 - `tests/test_bench_designs.py`: "Build me a ..." on My Bench (core/bench_designs.py): every design passes the bench's own check on the ESP32, the Mega and the Nano; a design lists only the parts its wiring for that board uses (the Arduino's tank gauge has no divider), with what his Component DB has; its sketch is filled in for the
 - `tests/test_benchmarks.py`: The weekly benchmarks (build plan step 5, core/benchmarks.py): graded by code against the run before, kept as grades only (never an answer), read by the answers.* loops.
+- `tests/test_berry_sweep.py`: The berry sweep: everyday questions about a berry patch answered in code.
 - `tests/test_best_customers.py`: Who his best customers are (core/best_customers.py): ranked by what's been paid on their orders (cancelled ones left out), each one's share, the regulars with no order in six months named as gone quiet, a customer with no orders not ranked, nobody with an order still open called quiet, a payment two
 - `tests/test_best_sellers.py`: "What's my best-selling product?" by units sold from the ledger's product sales (core/money_periods.best_sellers, the live sweep 2026-11-26: it had been judged by what's in stock).
 - `tests/test_bicycle_cart_sweep.py`: A bicycle and cart sweep (2026-12-12): forty bike repair, riding, trailer, wheelbarrow and garden cart questions through whole turns; thirty-seven had gone to the model.

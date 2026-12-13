@@ -189,14 +189,15 @@ _PULLED = ("onion", "carrot", "beet", "turnip", "radish", "leek")
 
 def plants_for(context, words: str = "") -> Optional[str]:
     """For "how many tomato plants for a family of 4?": the food plan's plants a person for a year (fresh and put by,
-    core/food_plan.PER_PERSON) for his people, with the yield; None for a crop the plan doesn't count."""
+    core/food_plan.PER_PERSON) for his people, with the yield; a berry the plan doesn't count goes to `_berries_for`,
+    and None for any other crop."""
     from core import food_plan
 
     crops = crops_named(words)
     staples = {s.crop: s for s in food_plan.PER_PERSON}
     crop = next((c for c in crops if c.id in staples), None)
     if crop is None:
-        return None
+        return _berries_for(context, words)
     s = staples[crop.id]
     said_people = food_plan.people_in(words)
     people = food_plan._people(context, said_people)
@@ -213,6 +214,33 @@ def plants_for(context, words: str = "") -> Optional[str]:
     return (f"For {who} for a year: about {fresh + put_by} {plant} plants{kept}; "
             f"about {round((fresh + put_by) * s.yield_lb):,} lb at about {s.yield_lb:g} lb a plant. Plant a few more for "
             "a poor year. Ask \"how much should I plant to feed my family?\" for the whole garden." + ask)
+
+
+_BERRY_PER = (  # plants a person, fresh and to put by too, as US extension guides give them (a berry sweep, 2026-12-13)
+    (r"\bstrawberr\w*", "strawberry plants", 25, 50, "about a quart a plant a year from a June-bearing bed"),
+    (r"\bblueberr\w*", "blueberry bushes", 2, 4, "about 8 to 15 lb a grown highbush bush, once it's 6 to 8 years old"),
+    (r"\braspberr\w*", "ft of raspberry row", 10, 20, "about 1 to 2 lb a foot of row a year"),
+    (r"\bblackberr\w*", "blackberry plants", 2, 4, "about 10 to 20 lb a grown erect plant a year"),
+)
+
+
+def _berries_for(context, words: str = "") -> Optional[str]:
+    """For "how many strawberry plants for a family?": the berry's plants a person (`_BERRY_PER`), to eat fresh and
+    to put up as well, times his people; None for anything else."""
+    from core import food_plan
+
+    said = str(words or "")
+    row = next((r for r in _BERRY_PER if re.search(r[0], said, re.I)), None)
+    if row is None:
+        return None
+    _, unit, fresh, kept, yields = row
+    said_people = food_plan.people_in(said)
+    people = food_plan._people(context, said_people)
+    who = "you" if people == 1 else f"{people} people"
+    ask = (" Say how many you're feeding (\"for 4 people\") to scale it." if said_people is None and people == 1
+           and re.search(r"\b(?:family|us|we|household)\b", said, re.I) else "")
+    return (f"For {who}: about {fresh * people} {unit} to eat fresh, or about {kept * people} to have plenty for jam "
+            f"and freezing too; {yields}. Start a bit bigger: some never take." + ask)
 
 
 def honey_ready(context, words: str = "") -> str:

@@ -4212,6 +4212,20 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a berry patch (a berry sweep, 2026-12-13: 17 of 30 went to the model): crop_growing's `BERRIES`, and the older
+    # raspberry spacing and blueberry pH rows.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"when do (?:i|we) plant strawberries|should (?:i|we) pinch off strawberry flowers the first year|"
+        r"what are strawberry runners|"
+        r"what(?:'s| is) the difference between june[- ]?bearing and everbearing strawberries|"
+        r"why are (?:my|our|the) strawberries small|how do (?:i|we) winterize (?:my|our|the )?strawberries|"
+        r"what(?:'s| is) the difference between summer and fall raspberries|"
+        r"how far apart do (?:i|we) plant raspberries|do raspberries need a trellis|"
+        r"are thornless blackberries good|what (?:soil )?ph do blueberries need|"
+        r"do (?:i|we) need two blueberry bushes|how long until blueberries produce|"
+        r"why are (?:my|our|the) blueberry leaves turning red|when do (?:i|we) pick raspberries|"
+        r"can (?:i|we) grow berries in containers|how do (?:i|we) fertilize blueberries"
+        r")\s*[?.!]*\s*$", re.I), True),
     # critters in the house, a second round (a household pest sweep, 2026-12-13: 15 of 30 went to the model):
     # house_fixes' `CRITTERS_TWO`, and the older bed bug, mouse cleanup, spider, termite, wasp, bat and squirrel rows.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

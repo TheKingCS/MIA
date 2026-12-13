@@ -300,13 +300,24 @@ BRAMBLES = ("Red raspberries, summer-bearing: they fruit on last year's canes, s
             "Burn or bin the old canes: they carry disease.")
 
 
+BLACKBERRIES = ("Pruning blackberries: a cane grows one year and fruits the next, so right after harvest cut every "
+                "cane that fruited to the ground. Erect blackberries: tip the new canes at 3 to 4 ft in summer so they "
+                "branch, then in late winter cut those side branches back to 12 to 18 in and keep the strongest 4 to 6 "
+                "canes a plant. Trailing and semi-erect thornless kinds: let the new canes grow long, tie them along "
+                "the trellis in late winter, and shorten their side shoots to about 12 in. Fall-fruiting (primocane) "
+                "kinds like Prime-Ark: mow to the ground in late winter for a fall crop. Burn or bin the old canes: "
+                "they carry disease.")
+
+
 def prune_when(context, words: str = "", today: Optional[date] = None) -> str:
     """For "when should I prune my apple trees?": the kind his words name (else his trees' kinds), pome fruit while
     dormant in late winter (about 8 to 4 weeks before his last frost) and stone fruit near bloom (about 2 weeks either
     side of it), with dates from his frost when he's set one, and how: dead, damaged and crossing wood first, never
     more than a quarter a year; raspberries and blackberries (never a rose's or a grape's canes) their own, red, black
-    and blackberry each said (`BRAMBLES`)."""
+    and blackberry each said (`BRAMBLES`), and blackberries asked alone just theirs (`BLACKBERRIES`)."""
     today = today or date.today()
+    if re.search(r"\bblackberr\w*\b", str(words or ""), re.I) and not re.search(r"\braspberr\w*", str(words or ""), re.I):
+        return BLACKBERRIES  # blackberries asked alone get their own (a berry sweep, 2026-12-13)
     if re.search(r"\b(?:raspberr\w*|blackberr\w*|brambles?)\b", str(words or ""), re.I):
         return BRAMBLES  # cane fruit, never a tree's (a sweep, 2026-12-02)
     kind = kind_in(without_prune(words))  # the verb "prune" is never the plums' "prunes"

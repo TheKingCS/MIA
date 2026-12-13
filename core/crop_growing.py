@@ -11,7 +11,10 @@ a folk use carries the doctor line (`_ASK_FIRST`). A greenhouse and season sweep
 tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed, watering and pests under cover, a
 walipini, a Chinese solar greenhouse, thermal mass, succession planting, a fall garden, frost-hardy vegetables, a
 wall of water, the Persephone period, a greenhouse business and size, one from old windows, insulating, mold and
-snow on a hoop house (a greenhouse's snow keeps the weather sweep's row). `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
+snow on a hoop house (a greenhouse's snow keeps the weather sweep's row). A berry sweep (2026-12-13) put `BERRIES`
+first: planting strawberries, their first-year flowers, runners, June-bearing against everbearing, small berries,
+winterizing; summer against fall raspberries, a trellis, picking; thornless blackberries; two blueberry bushes, the
+years to a crop, red leaves, feeding them; berries in pots. `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
 tomatoes, peppers, lettuce, beans, corn, zucchini, melons, pumpkins and squash, cucumbers, basil and herbs, kale,
 broccoli, spinach, peas, beets, radishes and sunflowers (a planting sweep, 2026-12-11), carrots, onions from seed, strawberries, blueberries (and their pH), raspberries and asparagus (and
 when to cut it); why carrots fork, peppers won't set, squash flowers fall and seedlings go leggy; and what grows well
@@ -226,8 +229,8 @@ RULES = (
      "Blueberries: acid soil is everything (pH 4.5 to 5.5: ask \"what pH do blueberries need?\"), full sun, plants 4 to "
      "6 ft apart, two or more varieties for better crops (highbush in the north, rabbiteye in the south). Plant at the "
      "depth they grew, mulch 3 to 4 in of pine bark or sawdust, water an inch a week (shallow roots), and pick off the "
-     "flowers the first two years. Net them against birds. Full crops from year 4 to 6, for decades."),
-    (_GROW + r"[^?]*\b(?:raspberr\w*|blackberr\w*)\b",
+     "flowers the first two years. Net them against birds. Full crops at about year 6 to 8, for decades."),
+    (_GROW + r"[^?]*\b(?:raspberr\w*|blackberr\w*)\b|\b(?:how far apart|spacing)\b[^?]*\braspberr\w*\b",
      "Raspberries: plant canes in early spring, 2 to 3 ft apart in rows 6 to 8 ft apart, in full sun and well-drained "
      "soil (never where tomatoes, potatoes or peppers grew: wilt), with a T-trellis or wires to hold them. Mulch, an "
      "inch of water a week, and a little compost each spring. Fall-bearing kinds are the easiest: mow them to the ground "
@@ -1201,8 +1204,94 @@ WATERING = (
 )
 
 
+BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises that the growing rows didn't answer
+    (r"\bwhen\b[^?]*\bplant\w*\b[^?]*\bstrawberr\w*\b",
+     "Planting strawberries: early spring, as soon as the soil can be worked (about 4 weeks before your last frost), "
+     "so they root before the heat; in mild-winter country (the Deep South, low-desert and coastal California) plant "
+     "in fall instead and pick the next spring. Set the crown right at the soil line: buried it rots, high it dries "
+     "out."),
+    (r"\b(?:pinch\w*|pick\w*|remov\w*|cut\w*)\b[^?]*\b(?:flowers?|blossoms?|blooms?)\b[^?]*\bstrawberr\w*\b"
+     r"|\bstrawberr\w*\b[^?]*\b(?:flowers?|blossoms?|blooms?)\b[^?]*\bfirst year\b",
+     "Pinching strawberry flowers the first year: June-bearers, yes, every flower the whole first season, so the plant "
+     "puts it into roots and runners and gives a much bigger crop the next June. Everbearers and day-neutrals: pinch "
+     "the flowers until about early July, then let them fruit for a late-summer and fall crop the same year."),
+    (r"\bstrawberr\w*\b[^?]*\brunners?\b|\brunners?\b[^?]*\bstrawberr\w*\b",
+     "Strawberry runners: the long stems a plant sends out in summer, each rooting a new daughter plant where it "
+     "touches the soil. June-bearers: let enough root to fill the row (a matted row about 18 to 24 in wide, daughters "
+     "6 to 8 in apart) and cut the rest, since a crowded bed gives small berries. Everbearers and day-neutrals make "
+     "few: snip them for bigger berries. Pin a runner into a pot of soil to root a free plant; cut it loose once it's "
+     "rooted, in 3 to 4 weeks."),
+    (r"\bjune[- ]?bear\w*\b[^?]*\b(?:ever[- ]?bear\w*|day[- ]?neutral)\b|\b(?:ever[- ]?bear\w*|day[- ]?neutral)\b[^?]*\bjune[- ]?bear\w*\b",
+     "June-bearing strawberries give one big crop over 2 to 3 weeks in late spring (the best for jam and freezing) "
+     "and make lots of runners. Everbearers give a crop in early summer and another in late summer to fall. "
+     "Day-neutrals fruit on and off all season while it stays under about 85 F, and make few runners. For a lot at "
+     "once, June-bearers; for berries all summer, day-neutrals; many growers plant some of each."),
+    (r"\bwhy\b[^?]*\bstrawberr\w*\b[^?]*\b(?:small|tiny|little|lumpy|deformed|misshapen)\b",
+     "Small strawberries, the usual reasons: an old bed (after 3 to 4 years berries shrink: renovate it or start a new "
+     "one), a crowded row (too many runners left), too little water while the berries swell (an inch a week, more in "
+     "heat), or a hungry bed. Small and lumpy or seedy at the tip means poor pollination (cold or wet weather in bloom, "
+     "few bees) or tarnished plant bugs feeding on the young fruit. The first berry in each cluster is always the "
+     "biggest; later ones are smaller."),
+    (r"\b(?:winteriz\w*|overwinter\w*)\b[^?]*\bstrawberr\w*\b|\b(?:protect\w*|mulch\w*|cover\w*)\b[^?]*\bstrawberr\w*\b[^?]*\bwinter\b"
+     r"|\bstrawberr\w*\b[^?]*\b(?:in|for|over) (?:the )?winter\b",
+     "Winterizing strawberries: wait until a few hard frosts have the plants flattened and dull (often late fall, soil "
+     "near 20s F at night), then cover them with 3 to 4 in of loose straw, not hay (its seeds become weeds). Pull it "
+     "back into the aisles in spring when new leaves start to yellow under it, and keep it close: thrown back over the "
+     "plants on a frosty night it saves the blossoms."),
+    (r"\b(?:summer|june)[- ]?(?:bearing|fruiting)?\b[^?]*\b(?:fall|ever)[- ]?(?:bearing|fruiting)?\b[^?]*\braspberr\w*\b"
+     r"|\b(?:floricane|primocane)\b",
+     "Summer-bearing raspberries (floricane) fruit once, in early summer, on last year's canes: cut those canes out "
+     "after harvest and keep the new ones for next year. Fall-bearing (everbearing, primocane) raspberries fruit in "
+     "late summer to fall on the canes that grew that year: mow everything to the ground in late winter for one big "
+     "fall crop (or leave them for a small early crop too). Fall-bearers are the easiest to grow; summer-bearers give "
+     "berries before the heat."),
+    (r"\braspberr\w*\b[^?]*\b(?:trellis\w*|support\w*|stak\w*|wires?)\b|\b(?:trellis\w*|support\w*|stak\w*)\b[^?]*\braspberr\w*\b",
+     "Raspberries and a trellis: yes for most, since the canes bend to the ground under fruit. The simple one is a "
+     "T-trellis: posts every 15 to 20 ft, a 2 to 3 ft crossbar at about 3 1/2 to 4 ft, and a wire down each side so "
+     "the canes stand between them. Fall-bearers do fine with just a pair of wires either side at about 3 ft. Keep the "
+     "row narrow (about 18 in) so light and air get in."),
+    (r"\bthornless\b[^?]*\bblackberr\w*\b|\bblackberr\w*\b[^?]*\bthornless\b",
+     "Thornless blackberries: yes, today's are as good as thorny ones (Triple Crown, Natchez, Navaho, Ouachita, "
+     "Prime-Ark Freedom), and far easier to pick and prune. The catch is cold: most are hardy only to about zone 6, a "
+     "few (Chester, Triple Crown) to zone 5, so in colder country choose a hardy thorny kind. The semi-erect ones "
+     "sprawl and need a trellis; the erect ones mostly stand alone."),
+    (r"\b(?:two|2|more than one|multiple|another)\b[^?]*\bblueberr\w*\b|\bblueberr\w*\b[^?]*\b(?:pollinat\w*|cross)\b",
+     "Two blueberry bushes: yes, plant at least two varieties of the same type that bloom together. Highbush are partly "
+     "self-fertile, but cross-pollination still gives bigger, earlier and more berries; rabbiteye blueberries need it "
+     "to fruit well. Plant them within about 50 ft of each other (a hedge row is fine) so the bees carry pollen "
+     "between them."),
+    (r"\b(?:how long|how many years|when)\b[^?]*\bblueberr\w*\b[^?]*\b(?:produc\w*|fruit\w*|bear\w*|berries)\b",
+     "Blueberries and time: pick off the flowers for the first year or two so the bush grows. A light crop comes around "
+     "the third year, more each year after, and a full crop at about 6 to 8 years (8 to 15 lb or more a highbush plant) "
+     "for 40 years or longer. Buying 2- or 3-year-old plants saves a year."),
+    (r"\bblueberr\w*\b[^?]*\b(?:leaves|leaf)\b[^?]*\b(?:red|purple|reddish)\b",
+     "Red blueberry leaves: in fall it's normal, their autumn color. Red or purple in spring or summer: cold soil early "
+     "in the season or a short supply of phosphorus (often passes as the soil warms), drought, or a hungry bush, light "
+     "red-yellow with little growth means it needs nitrogen. Red spots or rings on the leaves can be a virus: dig out "
+     "that bush. One cane suddenly red and dying is stem blight or canker: cut it out well below the brown part."),
+    (r"\bwhen\b[^?]*\b(?:pick|harvest)\w*\b[^?]*\b(?:raspberr\w*|blackberr\w*)\b|\bhow\b[^?]*\b(?:raspberr\w*|blackberr\w*)\b[^?]*\b(?:ripe|ready)\b",
+     "Picking raspberries: when they're full color and slip off the core with a gentle pull (if you have to tug, wait a "
+     "day). Pick every 2 or 3 days in the morning once they're dry, into shallow containers so they don't crush, and "
+     "chill them right away; wash only before eating. Black raspberries turn red before black: pick them black. "
+     "Blackberries are ripe when the shine goes dull, a few days after they turn black."),
+    (r"\b(?:berr\w*|strawberr\w*|blueberr\w*|raspberr\w*|blackberr\w*)\b[^?]*\b(?:containers?|pots?|planters?|buckets?)\b",
+     "Berries in containers: yes. Strawberries are easiest: day-neutrals in a pot, window box or hanging basket, about "
+     "3 to a 12 in pot. Blueberries in a 15 to 20 gal pot of acid mix (half peat, half pine bark), a compact kind like "
+     "Top Hat, Northsky or Sunshine Blue, or two for pollination. Raspberries: a dwarf like Raspberry Shortcake in a "
+     "15 gal pot or bigger. Pots dry fast (water daily in heat) and freeze harder than ground: in winter move them to an "
+     "unheated garage or sink them in the soil."),
+    (r"\b(?:fertiliz\w*|feed\w*|fertilizer)\b[^?]*\bblueberr\w*\b|\bblueberr\w*\b[^?]*\b(?:fertiliz\w*|fertilizer)\b",
+     "Fertilizing blueberries: use an ammonium form of nitrogen (ammonium sulfate, or an azalea or rhododendron "
+     "fertilizer), never nitrate, lime or wood ash, and never fresh manure. Split it: half at bud break in spring, half "
+     "about 6 weeks later, nothing after early July. A rough guide is about 1 oz of ammonium sulfate a bush the first "
+     "year, 1 oz more each year, to about 8 oz for a grown bush, spread around the drip line (their roots are shallow "
+     "and burn easily). Cottonseed meal is the organic choice. A soil test every few years keeps the pH right."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`WATERING`, watering the garden, first; `SOIL_BASICS`, compost and soil
+    """Pure logic. The growing guidance or trouble his words ask about (`BERRIES`, a berry patch's questions, first;
+    `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
     first, after `GARDEN_SEASON` (dividing perennials, manure's timing); `COVER`, under cover and the season's ends,
@@ -1212,7 +1301,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):
