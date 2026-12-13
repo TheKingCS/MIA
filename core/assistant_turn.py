@@ -4200,6 +4200,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # outages and emergencies (a preparedness sweep, 2026-12-13: 15 of 40 went to the model): fix_rules' `OUTAGE`, and
+    # the older well backup row.
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep food cold during a power outage|is it safe to use a gas stove for heat|"
+        r"can (?:i|we) use a grill indoors|how do (?:i|we) get water if the power is out and (?:i|we) have a well|"
+        r"how do (?:i|we) make a 72[- ]hour kit|how do (?:i|we) make an evacuation plan|"
+        r"what should (?:i|we) take if (?:i|we) have to evacuate|how do (?:i|we) shut off (?:my|our|the) gas|"
+        r"how do (?:i|we) shut off (?:my|our|the) water main|what do (?:i|we) do after a flood|"
+        r"how do (?:i|we) know if food is safe after a power outage|"
+        r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
+        r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
+        r")\s*[?.!]*\s*$", re.I), True),
     # cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model): animal_facts' `CATTLE_TWO`, older
     # rows widened for calving signs, scours and a beef steer, and the birth, weaning, fencing, milk fever and pinkeye rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

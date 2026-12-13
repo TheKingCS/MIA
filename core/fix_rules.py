@@ -287,10 +287,89 @@ RULES = (
 )
 
 
+# An outage and emergency round (a preparedness sweep, 2026-12-13: 15 of 40 went to the model): food in an outage,
+# no stove or grill for heat or indoors, a 72-hour kit, evacuating, shutting off gas and water, after a flood, medicine
+# and staying cool without power, batteries and earthquakes. After `RULES`; anything urgent names his emergency number.
+OUTAGE = (
+    (r"\bkeep\w*\b[^?]*\bfood\b[^?]*\bcold\b[^?]*\b(?:power|outage|electricity)\b|\bfood cold\b[^?]*\boutage\b",
+     "Keeping food cold in an outage: keep the fridge and freezer shut (a fridge holds about 4 hours, a full "
+     "freezer about 48, a half-full one 24). Group frozen food together, fill empty freezer space with jugs of "
+     "water or ice, and move the fridge's milk, meat and leftovers to a cooler packed with ice or snow in "
+     "sealed bags, kept in the shade. A fridge thermometer tells you: 40 F or below is safe."),
+    (r"\b(?:gas|oven|range|stove)\b[^?]*\bfor heat\b|\bheat\w*\b[^?]*\bwith (?:a |the |my )?(?:gas )?(?:stove|oven)\b",
+     "No: never heat a house with a gas stove or oven. Burners and ovens aren't made to run for hours, and they"
+     " can fill the house with carbon monoxide, which you can't see or smell. Use a heater rated for indoor "
+     "use, a wood stove with its flue, or warm one room with blankets and layers, and keep a working carbon "
+     "monoxide alarm."),
+    (r"\b(?:grill|barbecue|bbq|charcoal|camp stove|propane stove)\b[^?]*\b(?:indoors|inside|in (?:the |my )?(?:house|garage|tent))\b",
+     "No: never use a grill, charcoal, or a camp or propane stove indoors, in a garage, or in a tent, even with"
+     " a door or window open. They make carbon monoxide, which kills quietly in a closed space. Cook outside, "
+     "well away from doors and windows. Headache, dizziness, nausea or sleepiness after one has run inside: get"
+     " everyone into fresh air and call your emergency number."),
+    (r"\b(?:make|build|put together|pack)\w*\b[^?]*\b72[- ]hour (?:kit|bag)\b|\b72[- ]hour (?:kit|bag)\b",
+     "A 72-hour kit, one per person in a backpack: water (a gallon a person a day, or a filter and bottles), 3 "
+     "days of no-cook food, a flashlight or headlamp with spare batteries, a radio (hand-crank or battery), "
+     "first aid and a week of medicines, a phone charger and power bank, cash, copies of IDs and documents, a "
+     "change of clothes and rain gear, a blanket, a whistle, a multitool, hygiene items, and dust masks. Check "
+     "it twice a year."),
+    (r"\b(?:make|plan|create)\w*\b[^?]*\bevacuation plan\b|\bevacuation plan\b",
+     "An evacuation plan: know two ways out of your area (roads can close), a meeting place near home and one "
+     "out of town, and a friend or relative out of the area everyone checks in with. Decide where you'd stay, "
+     "plan for pets and medicines, keep the car's tank at least half full, and keep a go-bag by the door. Sign "
+     "up for your area's emergency alerts, and practice once."),
+    (r"\bwhat\b[^?]*\b(?:take|bring|grab|pack)\b[^?]*\bevacuat\w*\b",
+     "What to take when you evacuate (the five Ps): people and pets; prescriptions, glasses and medical gear; "
+     "papers (IDs, insurance, deeds, bank details, in a waterproof bag or on a drive); personal needs (clothes,"
+     " chargers, cash, your go-bag); and priceless things you can carry. Then go early, and tell your out-of-"
+     "area contact where you're headed."),
+    (r"\bshut\w*\b[^?]*\b(?:my |the )?gas\b(?! (?:can|cap|tank|station|pedal))",
+     "Shutting off the gas at the meter: with a wrench, turn the valve on the pipe a quarter turn so its tab "
+     "sits crosswise to the pipe (off). Do it only if you smell gas, hear it hiss, or are told to. If you smell"
+     " gas, get everyone out first and don't touch switches, phones or anything that sparks inside; call your "
+     "gas company or your emergency number from outside. Once it's off, only the gas company turns it back on."),
+    (r"\bshut\w*\b[^?]*\b(?:my |the )?(?:main )?water(?: main)?\b|\bwater main\b",
+     "Shutting off the water main: find the main valve where the water line comes into the house (a basement "
+     "wall, a crawl space, near the water heater, or a utility closet; on a well, the valve after the pressure "
+     "tank, and switch off the pump's breaker). A wheel valve turns clockwise; a lever turns a quarter turn, "
+     "crosswise to the pipe. Find and label it now, before a burst pipe."),
+    (r"\bafter (?:a |the )?flood\b|\bflood\w*\b[^?]*\bclean\w*\b",
+     "After a flood: return only when officials say it's safe. Don't go into a flooded basement while the power"
+     " might be on, and keep clear of downed lines. Wear boots, gloves and a mask; floodwater carries sewage. "
+     "Photograph everything for insurance, throw out food and anything soft that got wet, dry the house out "
+     "within 48 hours to stop mold (fans, a dehumidifier, open walls), and have the well tested before drinking"
+     " from it."),
+    (r"\b(?:know|tell)\b[^?]*\bfood\b[^?]*\bsafe\b[^?]*\b(?:power|outage)\b|\bfood\b[^?]*\bafter (?:a |the )?(?:power outage|outage)\b",
+     "Is the food safe after an outage? Fridge food kept above 40 F for over 2 hours (meat, fish, milk, eggs, "
+     "leftovers, soft cheese) goes in the trash. Freezer food that still has ice crystals or reads 40 F or "
+     "below can be refrozen or cooked. Never taste to check. When in doubt, throw it out."),
+    (r"\b(?:medicine|medication|insulin|meds)\b[^?]*\b(?:cold|cool)\b[^?]*\b(?:power|outage)\b|\b(?:insulin|medicine)\b[^?]*\bwithout power\b",
+     "Medicine that needs cold in an outage: many, like most insulin, keep at room temperature (under about 86 "
+     "F) for a set time, often about 28 days once out of the fridge: check the label or ask your pharmacist "
+     "now, before an outage. A cooler with ice packs works, the medicine in a sealed bag kept from touching the"
+     " ice directly (it can't freeze). Ask your pharmacist about any that got too warm."),
+    (r"\b(?:stay|keep)\w*\b[^?]*\bcool\b[^?]*\b(?:power|electricity)\b",
+     "Staying cool without power: stay low in the house and in the coolest room, close blinds on the sunny "
+     "side, open windows at night for a cross breeze, drink water often, wet your skin or a cloth and sit in "
+     "the breeze, and take a cool shower. Go to a cooling center or a cool place if it gets too hot. Confusion,"
+     " hot dry skin or fainting is heat stroke: call your emergency number."),
+    (r"\bwhat batteries\b|\bbatteries\b[^?]*\b(?:keep|store|stock)\b|\b(?:keep|store|stock)\b[^?]*\bbatteries\b",
+     "Batteries to keep: AA and AAA for flashlights, radios and headlamps (most of what you'll need), a few 9V "
+     "for alarms, and whatever your devices use (C, D, coin cells for medical devices). Lithium AA and AAA last"
+     " longest in storage (up to 20 years) and in cold. Plus a charged power bank or two for phones. Store them"
+     " cool and dry in their packs, and date them."),
+    (r"\bprepar\w*\b[^?]*\bearthquake\b|\bearthquake\b[^?]*\bprepar\w*\b",
+     "Preparing for an earthquake: strap tall furniture, the water heater and TVs to the wall; move heavy "
+     "things off high shelves and away from beds; know how to shut off the gas and water. Keep shoes and a "
+     "flashlight by the bed, a kit with water and food, and a family plan. In the shaking: drop, cover under a "
+     "sturdy table, and hold on until it stops."),
+)
+
+
 def fix_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The checks or rule his words ask about (`RULES`), or None."""
+    """Pure logic. The checks or rule his words ask about (`RULES`, then `OUTAGE`, an outage and emergency round), or
+    None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in RULES + OUTAGE:
         if re.search(pattern, said, re.I):
             return answer
     return None
