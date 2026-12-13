@@ -1024,7 +1024,8 @@ STOCK = (
      " Strip the infected half out completely several times a day, keep her clean and dry, and call the vet for an a"
      "ntibiotic (often an intramammary tube) and to culture the milk. Throw out milk for the full withdrawal time. A"
      " cold, blue or black udder is gangrenous mastitis: an emergency."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my |the |our )?goats (?:from )?(?:escaping|getting out|jumping (?:the |over the )?fence)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my |the |our )?goats (?:from )?(?:escaping|getting out|jumping (?:the |over the )?fence)\b|"
+     r"\b(?:keep|stop)\w*\b[^?]*\bgoats?\b[^?]*\b(?:escap\w*|getting out)\b",
      "Keeping goats in: they test everything. Woven wire or cattle/goat panels at least 4 feet tall (higher for jump"
      "ers and Nigerians climb), posts tight with no gaps to squeeze through, and a hot wire on the inside at nose he"
      "ight (about 12 inches) and one along the top. Nothing near the fence to climb on. Gates latched with a clip a "
@@ -1603,6 +1604,60 @@ HENS = (
 # selling honey (a mite count, treating and crystallized honey widened `BEES`' older rows instead). Checked first.
 # A third chicken round (a chicken sweep, 2026-12-13: 12 of 40 went to the model): a dust bath, the best layers,
 # collecting eggs, an egg-bound hen and rats in the feed. After `HENS` (whose rows were widened for the rest).
+# Goats, a second round (a goat sweep, 2026-12-13: 18 of 40 went to the model): grain, getting ready for kidding,
+# kids and hay, how many to start with, dairy and meat breeds, minerals and copper (never a sheep's), a temperature,
+# urinary calculi and shelter. After `STOCK`, so the older answers stay theirs.
+GOATS_TWO = (
+    (r"\b(?:do|does|should)\b[^?]*\bgoats?\b[^?]*\b(?:need|get|have)\b[^?]*\bgrain\b|\bgrain\b[^?]*\bgoats?\b",
+     "Grain for goats: most don't need it. Good hay and browse feed a dry doe, a wether or a buck. Grain is for does in "
+     "milk (about 1 lb per 3 lb of milk), the last month of pregnancy, and growing kids, brought up slowly. Too much "
+     "causes bloat and acidosis, and in wethers and bucks it brings urinary stones: keep theirs low or none."),
+    (r"\bprepar\w*\b[^?]*\bkidding\b|\bkidding (?:kit|supplies)\b|\bget\w* ready\b[^?]*\bkidding\b",
+     "Getting ready for kidding: a clean, dry, draft-free kidding pen with fresh straw a week or two before her due date "
+     "(about 150 days from breeding). A CD&T booster about 4 weeks before. The kit: towels, gloves and lube, iodine for "
+     "navels, a bulb syringe, a heat source for chilled kids, colostrum (frozen or a replacer), a bottle and nipple, a "
+     "flashlight, and your vet's number. Trim the hair around her udder and tail."),
+    (r"\bwhen\b[^?]*\b(?:baby goats|goat kids|kids)\b[^?]*\b(?:eat\w*|start\w*)\b[^?]*\b(?:hay|grain|solid)\b",
+     "Kids start nibbling hay and browse at about 1 to 2 weeks old: offer fine, soft hay and fresh water from the start, "
+     "and a little kid starter grain from about 2 weeks. By weaning at 8 to 12 weeks they should eat hay and grain well."),
+    (r"\bhow many goats\b[^?]*\b(?:get|start|buy|keep|have)\b",
+     "How many goats to start with: two at least, since a goat alone frets and cries. Two or three does (or a doe and a "
+     "wether for company) is a good start: enough milk for a household from one or two in milk, and few enough to learn "
+     "on. Each needs about 15 to 20 sq ft of shelter and 200 or more outside."),
+    (r"\b(?:best|good)\b[^?]*\b(?:goat )?breeds?\b[^?]*\bmilk\b|\bdairy goat breeds?\b|\bmilk goat breeds?\b|"
+     r"\bbreeds?\b[^?]*\bgoats?\b[^?]*\b(?:milk|dairy)\b",
+     "Dairy goat breeds: Nubians (rich, high-butterfat milk, loud and floppy-eared), Saanens (the most milk, milder), "
+     "LaManchas (calm, good milkers), Alpines and Oberhaslis (hardy, steady). For a small place, Nigerian Dwarfs give "
+     "less but very rich milk (about 1 to 2 quarts a day) and need less room and feed."),
+    (r"\b(?:best|good)\b[^?]*\b(?:goat )?breeds?\b[^?]*\bmeat\b|\bmeat goat breeds?\b|\bbreeds?\b[^?]*\bgoats?\b[^?]*\bmeat\b",
+     "Meat goat breeds: Boers (the biggest and fastest-growing, the standard), Kikos (hardy, good mothers, need less "
+     "care and worming), Savannas (heat-tolerant), Spanish (rugged browsers) and Myotonic or fainting goats (small, "
+     "meaty). Crosses like Boer x Kiko combine growth and hardiness."),
+    (r"\b(?:do|does)\b[^?]*\bgoats?\b[^?]*\bneed\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\bgoats?\b",
+     "Minerals for goats: a loose mineral made for goats, free choice, always (blocks are too hard for their teeth). "
+     "Goats need more copper and selenium than sheep or cattle, so a goat mineral, not a sheep one. Baking soda free "
+     "choice helps their rumen, and a selenium supplement matters where soils are low in it (ask your vet)."),
+    (r"\bcopper\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\bcopper\b",
+     "Copper for goats: they need far more than sheep, and many areas' soils, hay and water are low in it or tie it up "
+     "(sulfur, iron, molybdenum). Signs of lack: a rough, faded coat (black goats turn rusty), a fishtail (bald tail "
+     "tip), and more worms. A goat mineral free choice; copper oxide boluses if your vet confirms a lack. Never give "
+     "goat minerals or copper to sheep: copper poisons sheep."),
+    (r"\b(?:take|check|read)\w*\b[^?]*\bgoat'?s?\b[^?]*\btemp\w*\b",
+     "Taking a goat's temperature: a digital rectal thermometer with a little lubricant, slid in about an inch with a "
+     "string tied to it, held about a minute with the goat restrained. Normal is about 101.5 to 103.5 F (38.6 to 39.7 C), "
+     "a bit higher in heat or after running. Over 104 F or under 100 F, call your vet."),
+    (r"\burinary calculi\b|\b(?:urinary|bladder|kidney) stones?\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\b(?:urinary|bladder) stones?\b",
+     "Urinary calculi: stones blocking a male goat's urethra (wethers most, and bucks). A goat straining to pee with "
+     "little or nothing coming, crying, tail up, or kicking at his belly is an emergency: a vet now, since a burst "
+     "bladder kills within hours. Prevent it with little or no grain for males, a calcium to phosphorus ratio of about "
+     "2:1 (grass hay, some alfalfa), lots of clean water, loose salt, and waiting to wether until 2 months or older if you can."),
+    (r"\bwhat\b[^?]*\bshelter\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\bshelter\b",
+     "Shelter for goats: three sides and a roof facing away from the prevailing wind is enough in most places: dry and "
+     "draft-free, since goats hate rain and get sick when wet. About 15 to 20 sq ft a goat, with dry bedding, ventilation "
+     "up high, a raised sleeping shelf they like, and hay kept dry."),
+)
+
+
 HENS_THREE = (
     (r"\bdust ?bath\w*\b",
      "A dust bath for chickens: a shallow box or a dug spot about 3 ft across and 8 to 12 in deep, in a dry place out "
@@ -1782,9 +1837,11 @@ def stock_answer(words: str) -> Optional[str]:
     how often to milk goats, a pregnant doe, goat
     fencing, a lone goat, meat rabbits and weaning kits, a bottle calf, a horse's feed and hooves, quail; then a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
-    rabbits' breeding, ducks, turkeys), or None."""
+    rabbits' breeding, ducks, turkeys), then `GOATS_TWO` (grain, kidding, kids and hay, how many, dairy and meat
+    breeds, minerals and copper, a temperature, urinary calculi, shelter), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK + GOATS_TWO if re.search(pattern, said, re.I)),
+                None)
 
 
 def hen_answer(words: str) -> Optional[str]:

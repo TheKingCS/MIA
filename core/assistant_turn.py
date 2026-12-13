@@ -4200,6 +4200,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # goats, a second round (a goat sweep, 2026-12-13: 18 of 40 went to the model): animal_facts' `GOATS_TWO`, the
+    # escaping row widened, and older rows for FAMACHA, a birth, pasteurizing, fencing and winter.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"do goats need grain|how do (?:i|we) check a goat'?s famacha score|how do (?:i|we) prepare for kidding|"
+        r"how do (?:i|we) tell if a goat is in labor|what do (?:i|we) do if a goat has trouble kidding|"
+        r"when do baby goats start eating hay|should (?:i|we) pasteurize goat milk|what fence keeps goats in|"
+        r"how many goats should (?:i|we) get|what breed of goat is best for milk|"
+        r"what breed of goat is best for meat|do goats need minerals|why does (?:my|our|the) goat need copper|"
+        r"how do (?:i|we) take a goat'?s temperature|what(?:'s| is| are) urinary calculi|"
+        r"how do (?:i|we) keep goats warm in winter|how do (?:i|we) stop (?:my|our|the) goat from escaping|"
+        r"what shelter do goats need"
+        r")\s*[?.!]*\s*$", re.I), True),
     # chickens, a third round (a chicken sweep, 2026-12-13: 12 of 40 went to the model, and a rooster, rats in the feed
     # and a good feed got the wrong answers): animal_facts' `HENS_THREE`, and `HENS` rows widened.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
