@@ -4200,6 +4200,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model): animal_facts' `CATTLE_TWO`, older
+    # rows widened for calving signs, scours and a beef steer, and the birth, weaning, fencing, milk fever and pinkeye rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what do cows eat|do cows need grain|how do (?:i|we) know when a cow is in heat|"
+        r"what are the signs a cow is about to calve|what do (?:i|we) do if a cow has trouble calving|"
+        r"when do (?:i|we) wean a calf|what breed of cow is best for a family milk cow|"
+        r"what breed of cow is best for beef|how do (?:i|we) raise a beef steer|what fence keeps cows in|"
+        r"how do (?:i|we) train a cow to an electric fence|what(?:'s| is) milk fever|how do (?:i|we) deworm cattle|"
+        r"do cows need minerals|what(?:'s| is) pinkeye in cattle|what(?:'s| is) scours in calves|"
+        r"do cows need shelter in winter|how do (?:i|we) keep cows cool in summer|"
+        r"how do (?:i|we) trim a cow'?s hooves|what vaccines do cows need|how do (?:i|we) castrate a calf"
+        r")\s*[?.!]*\s*$", re.I), True),
     # ducks, a second round (a duck sweep, 2026-12-13: 21 of 40 went to the model): animal_facts' `DUCKS_TWO`, and
     # older rows for the best layers, niacin, clipping a wing and cleaning the house.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

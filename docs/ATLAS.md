@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2637 files, 548,843 lines; 2637 files describe themselves; 27,897 of 28,043 classes and functions are documented.
+2638 files, 548,992 lines; 2638 files describe themselves; 27,901 of 28,047 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,083 lines; 13,586 of 13,664 classes and functions documented
+949 files, 310,167 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1266 files, 152,251 lines; 11,867 of 11,935 classes and functions documented
+1267 files, 152,316 lines; 11,871 of 11,939 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1378,6 +1378,7 @@
 - `tests/test_car_care_sweep.py`: The car care sweep: everyday car upkeep questions answered in code.
 - `tests/test_carpentry.py`: The Carpentry apprentice program (core/carpentry.py, DEC-0149): a learning path on core/paths.py's method, three stages in an apprentice's order (safety first), every lesson with steps, why and what to watch for, every check verifiable, found by the words someone uses, and a trade specialist for eac
 - `tests/test_catch_log.py`: His catch log (core/catch_log.py): a fish kept in his own history with only what he said, a personal best said the moment it's one, what's been biting from his own catches, the Angler achievement at once, and the page and voice; a placeholder spot and a length copied from the weight are left out. "W
+- `tests/test_cattle_sweep.py`: The cattle sweep: everyday questions about a family cow and beef cattle answered in code.
 - `tests/test_chainsaw_sweep.py`: The chainsaw and firewood sweep (2026-12-13): everyday chainsaw, felling and firewood questions answered in code.
 - `tests/test_change_history.py`: The lasting history of MIA's changes (prompt 23's review, UI-3; core/change_history.py): every change is kept with its files' bytes before (sealed, compressed, once per content), so it outlives a restart; "undo what you did this afternoon" puts changes back newest first, each whole or not at all, an *(1 undocumented)*
 - `tests/test_channel_profit.py`: True profit by channel and by event (core/channel_profit.py): Etsy's and the card reader's fees at his rates (the typical ones said as typical), booth fee and gas for an event, materials of what sold, and break-even before applying, against his typical day at that place.

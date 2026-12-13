@@ -1122,7 +1122,8 @@ STOCK = (
      "w and cold and crowd against her. Farrowing rails (a pipe 8 to 10 inches off the floor and from the wall) or a"
      " farrowing crate give them room to get out from under her; a warm creep area keeps them away from her when the"
      "y're not nursing. Don't use too much loose bedding, and be there for the first days if you can."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when )?(?:a |my |the )?(?:cow|heifer) is (?:about to|going to|ready to|close to) (?:calve|have (?:her|a) calf|give birth)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when )?(?:a |my |the )?(?:cow|heifer) is (?:about to|going to|ready to|close to) (?:calve|have (?:her|a) calf|give birth)\b|"
+     r"\bsigns?\b[^?]*\b(?:cow|heifer)\b[^?]*\b(?:calve|calving)\b",
      "Signs a cow is about to calve: a full, tight udder (bagging up), a swollen, loose vulva, the ligaments either "
      "side of the tail head going soft and sunken (12 to 24 hours), restless, going off alone, tail raised. The wate"
      "r bag, then feet: front feet, soles down, with a nose. Check every few hours. Calving hard over an hour with n"
@@ -1138,7 +1139,8 @@ STOCK = (
      ". Treat early: the vet's long-acting antibiotic injection (oxytetracycline) and a patch glued over the eye to "
      "shut out light and flies; keep her out of the sun. Untreated it can burst the eye. Prevent with fly control (f"
      "ly tags, back rubbers), clipping tall pasture, and a vaccine in problem herds."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent|stop) scours in (?:calves|a calf|goats|kids|lambs)\b|\b(?:my )?calf (?:has|with) (?:scours|diarrhea)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|prevent|stop) scours in (?:calves|a calf|goats|kids|lambs)\b|\b(?:my )?calf (?:has|with) (?:scours|diarrhea)\b|"
+     r"\bwhat(?:'s| is) scours\b|\bscours\b[^?]*\bcal(?:f|ves)\b",
      "Scours (calf diarrhea): it kills by dehydration, so keep the calf drinking: electrolytes by bottle or tube bet"
      "ween milk feedings (keep feeding milk), 2 to 4 quarts of electrolytes a day on top. Keep it warm and dry. Sunk"
      "en eyes, cold mouth, can't stand, or blood in it: the vet now. Prevent with colostrum in the first hours of li"
@@ -1164,7 +1166,8 @@ STOCK = (
      " forward. A solid-sided alley or chute that narrows to the trailer, the trailer backed tight with no gaps, and"
      " well lit inside (they won't walk into the dark). Use a flag or paddle, never shouting or hitting. Feed them i"
      "n the trailer for a week before and they'll walk right on. Never stand where a nervous animal can pin you."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) raise (?:a |my )?(?:steer|beef steer|calf|cow) for (?:beef|meat)\b|\bhow long (?:does it take )?to raise (?:a )?(?:beef )?steer\b|\bhow long (?:does it take )?to raise (?:a )?(?:steer|cow) for (?:beef|meat)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) raise (?:a |my )?(?:steer|beef steer|calf|cow) for (?:beef|meat)\b|\bhow long (?:does it take )?to raise (?:a )?(?:beef )?steer\b|\bhow long (?:does it take )?to raise (?:a )?(?:steer|cow) for (?:beef|meat)\b|"
+     r"\bhow (?:do|can|should) (?:i|we|you) raise (?:a |my )?(?:beef )?steer\b",
      "Raising a steer for beef: buy a weaned steer calf (about 400 to 600 lb) in spring, ideally two so they're not "
      "alone. Grass-fed takes about 18 to 30 months to finish at 1,000 to 1,200 lb; grain-finished, about 14 to 18. P"
      "asture about 1.5 to 2 acres per steer in summer (more on poor land), and about a ton and a half to two tons of"
@@ -1800,6 +1803,74 @@ RABBITS_TWO = (
 )
 
 
+# Cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model, and a family milk cow's breed got
+# the milking answer): each names cattle, so the others keep theirs. Checked just before `STOCK`.
+CATTLE_TWO = (
+    (r"\bwhat do (?:cows|cattle|steers|heifers)\b[^?]*\beat\b|\bwhat\b[^?]*\bfeed\b[^?]*\b(?:my |a |the )?(?:cows?|cattle|steers?)\b",
+     "What cattle eat: grass, mostly: pasture in the growing season and good grass or mixed hay in winter, "
+     "about 2 to 2.5% of their body weight a day in dry matter (about 25 lb of hay for a 1,100 lb cow). Free-"
+     "choice minerals and salt, and clean water always. A milking cow needs better hay or some alfalfa, and "
+     "some grain to hold condition."),
+    (r"\b(?:do|does|should)\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\b(?:need|get|have)\b[^?]*\bgrain\b|\bgrain\b[^?]*\b(?:cows?|cattle|steers?)\b",
+     "Grain for cattle: most don't need it: beef cattle and dry cows do well on good pasture and hay. Grain "
+     "helps a cow in milk hold her condition, a steer finish faster (grass-finished takes longer), and calves "
+     "grow. Bring it up slowly over a couple of weeks and never let them break into the feed: a grain overload "
+     "can kill (bloat, acidosis)."),
+    (r"\b(?:know|tell)\b[^?]*\b(?:cow|heifer)\b[^?]*\bin heat\b|\bsigns?\b[^?]*\b(?:cow|heifer)\b[^?]*\bheat\b",
+     "A cow in heat (every 21 days, lasting about 12 to 18 hours): standing still to be mounted by other cattle"
+     " is the sure sign; also mounting others, restlessness, bawling, a swollen vulva with clear, stringy "
+     "mucus, and a dip in milk. Breed or inseminate about 12 hours after she first stands. Watch morning and "
+     "evening."),
+    (r"\bbreeds?\b[^?]*\b(?:family )?(?:milk|dairy) cows?\b|\b(?:family|dairy|milk) cow breeds?\b|\bbreeds? of cows?\b[^?]*\bmilk\b",
+     "A family milk cow: Jerseys are the favorite (small, gentle, rich milk, about 4 to 6 gallons a day at the "
+     "peak), Guernseys (golden, sweet milk), and Dexters or Miniature Jerseys for a small place (less milk, "
+     "less feed). Holsteins give the most but need a lot of feed. A calm, proven cow that's been hand-milked "
+     "matters more than breed."),
+    (r"\bbreeds?\b[^?]*\b(?:cows?|cattle)\b[^?]*\bbeef\b|\bbeef (?:cattle |cow )?breeds?\b",
+     "Beef cattle breeds: Angus (the standard, marbled, easy calving), Hereford (hardy, docile), and their "
+     "cross, the black baldy; Red Angus, Simmental and Charolais (big, fast-growing); Highland, Galloway and "
+     "Dexter for small or rough places and grass finishing. Calm temperament matters most on a homestead."),
+    (r"\btrain\w*\b[^?]*\b(?:cows?|cattle|calves|steers?|heifers?)\b[^?]*\belectric\b",
+     "Training cattle to an electric fence: in a small, sturdy pen or corral with a hot wire run inside it at "
+     "nose height (about 30 in), for a few days. They touch it, get a shock and learn to respect it. Then move "
+     "them to paddocks with polywire or tape they can see, a strong charger and good grounding."),
+    (r"\b(?:deworm\w*|worming|wormers?)\b[^?]*\b(?:cows?|cattle|calves|steers?)\b|\bworm (?:my |the |our )?(?:cows|cattle|calves|steers)\b",
+     "Worming cattle: worm by need: a fecal egg count from your vet shows which animals and which worms. Young "
+     "stock on pasture carry the most. Use a cattle-labeled wormer (pour-on, injectable or oral) at the dose "
+     "for the weight, rotate pastures, avoid overgrazing, and mind the meat and milk withdrawal times on the "
+     "label."),
+    (r"\b(?:do|does)\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\bneed\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:cows?|cattle)\b",
+     "Minerals for cattle: a loose cattle mineral free choice, year round, plus salt; magnesium in spring on "
+     "lush grass (grass tetany) and selenium where soils are low (ask your vet or extension office about your "
+     "area). Don't feed goat or sheep minerals in place of cattle ones."),
+    (r"\b(?:do|does)\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\bneed\b[^?]*\b(?:shelter|barn)\b|\b(?:cows?|cattle)\b[^?]*\bin (?:the )?winter\b",
+     "Cattle in winter: they handle cold well with a dry coat, wind protection and more feed: a windbreak "
+     "(trees, a three-sided shed) matters more than a barn. About 10% more hay for every 10 F below about 20 F,"
+     " unfrozen water (they need it to eat), and dry bedding for calves. Wet and wind together are what hurt "
+     "them."),
+    (r"\bkeep\w*\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\bcool\b|\b(?:cows?|cattle)\b[^?]*\bheat stress\b",
+     "Keeping cattle cool: shade (trees or a shade cloth), plenty of cool water close by (they drink double in "
+     "heat), air moving, and work them early in the morning, never midday. Black cattle suffer most. Signs of "
+     "heat stress: panting, drooling, bunching, standing in water; open-mouth breathing is an emergency: cool "
+     "them with water and call a vet."),
+    (r"\btrim\w*\b[^?]*\b(?:cow'?s?|cattle|bull'?s?|steer'?s?)\b[^?]*\bhoo(?:f|ves)\b|\b(?:cow|cattle) hoo(?:f|ves)\b",
+     "Trimming a cow's hooves: most cattle on pasture never need it; dairy cows on concrete and older cows "
+     "sometimes do. A professional hoof trimmer with a tilt table or chute does it safely: cattle kick hard, "
+     "and a foot held up by hand is dangerous. Lameness, a long or curled toe, or a hot, swollen foot means "
+     "calling one, or your vet."),
+    (r"\bvaccin\w*\b[^?]*\b(?:cows?|cattle|calves|steers?)\b|\b(?:cows?|cattle|calves)\b[^?]*\bvaccin\w*\b",
+     "Vaccines for cattle: ask your vet for a plan for your area. The usual core is a clostridial (7- or 8-way,"
+     " for blackleg and others) for every animal, and a respiratory one (IBR, BVD, PI3, BRSV); leptospirosis "
+     "and others by risk. Calves first at 2 to 4 months with a booster, then yearly. Follow each label, and "
+     "mind withdrawal times."),
+    (r"\bcastrat\w*\b[^?]*\b(?:a |my |the )?(?:calf|calves|bull calf|bull calves)\b",
+     "Castrating a calf: best in the first few weeks, when it's easiest on the calf: an elastrator band (both "
+     "testicles below the ring, checked) or a knife by an experienced hand or a vet; older calves are a vet's "
+     "job. A clostridial vaccine first, for tetanus; pain relief where your vet advises or your rules require; "
+     "then watch for swelling or infection for two weeks."),
+)
+
+
 PIGS_TWO = (
     (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\beat\b|\bwhat can (?:pigs|hogs) not eat\b|"
      r"\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\b(?:pigs?|hogs?)\b",
@@ -2038,7 +2109,8 @@ BEES_TWO = (
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
     horse's care, next; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
-    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `CATTLE_TWO`, a second
+    cattle round's narrow rows; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
@@ -2051,7 +2123,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 
