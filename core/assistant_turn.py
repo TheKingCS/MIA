@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the kitchen and laundry appliances (an appliance sweep, 2026-12-13: 24 of 40 went to the model): house_fixes'
+    # `APPLIANCES`.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"why is my dishwasher not draining|why are my dishes still dirty after the dishwasher|"
+        r"how do (?:i|we) clean (?:my|the) dishwasher filter|why is my washing machine not spinning|"
+        r"why does my (?:washer|washing machine) smell|why is my (?:washer|washing machine) shaking|"
+        r"why is my dryer taking so long|why is my freezer frosting up|how do (?:i|we) clean (?:the |my )?refrigerator coils|"
+        r"why is my (?:fridge|refrigerator) leaking water|how do (?:i|we) change (?:my|the) (?:fridge|refrigerator) water filter|"
+        r"why is my ice maker not working|why is my oven not heating|why won'?t my gas burner light|"
+        r"why is my microwave not heating|why does my dehumidifier keep stopping|how long do appliances last|"
+        r"should (?:i|we) repair or replace (?:my|the|our) (?:washer|dryer|dishwasher|fridge|refrigerator)|"
+        r"how do (?:i|we) level (?:my|the) washing machine|how do (?:i|we) replace a dryer belt|why does my dryer squeak|"
+        r"how do (?:i|we) defrost (?:my|the) freezer|how do (?:i|we) clean (?:my|the) range hood filter|"
+        r"why does my dishwasher leave (?:a )?white residue"
+        r")\s*[?.!]*\s*$", re.I), True),
     # decks, sheds and outdoor building (an outdoor building sweep, 2026-12-13: 23 of 40 went to the model): shop_facts'
     # `OUTDOOR` and its older pavers and shed foundation rows, and house_fixes' asphalt driveway.
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

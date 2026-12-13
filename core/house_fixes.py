@@ -47,6 +47,9 @@ An interior finishing sweep (2026-12-13) puts `INTERIOR` first after the exclusi
 bathroom board, a ceiling crack, primer, covering a dark color, cabinets, cutting in, a house's outside, stripping house
 paint and lead paint (by country, `_lead_paint`), laminate and vinyl plank, hardwood, tile and a backsplash, baseboard,
 a door, crown molding, a heavy mirror, shelves, a basement wall, a new window, popcorn ceiling and wallpaper.
+An appliance sweep (2026-12-13) adds `APPLIANCES`, checked before the exclusion and never for a hair dryer's or a
+camper's (`_NOT_APPLIANCE`): a dishwasher, a washer, a dryer and its belt, a freezer, fridge coils, leaks, filters and
+the ice maker, an oven, a gas burner, a microwave, a range hood, a dehumidifier, and how long appliances last.
 """
 
 from __future__ import annotations
@@ -1092,6 +1095,125 @@ ELECTRIC = (
      "it, starting with the busiest circuits."),
 )
 
+# The kitchen and laundry appliances (an appliance sweep, 2026-12-13: 24 of 40 went to the model): a dishwasher that
+# won't drain, leaves dishes dirty or a white film, and its filter; a washer that won't spin, smells, shakes or needs
+# leveling, and repair or replace; a slow or squeaking dryer and its belt; a freezer frosting up or to defrost,
+# fridge coils, a leak, its water filter and ice maker; an oven that won't heat, a gas burner that won't light, a
+# microwave that won't heat, a range hood filter, a dehumidifier that stops, and how long appliances last. Checked
+# before the exclusion (which keeps a fridge's or oven's words off the house's rows); a fridge or freezer warm or
+# noisy is core/home_trouble's, first.
+APPLIANCES = (
+    (r"\bdishwasher\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\bdrain\w*\b|\bwater\b[^?]*\bbottom of (?:the |my )?dishwasher\b",
+     "A dishwasher that won't drain: unplug it or switch off its breaker. Take out the bottom rack, twist out the "
+     "filter at the bottom and clean it (the usual cause), and clear anything in the sump. Check the drain hose isn't "
+     "kinked, and run the garbage disposal (a new disposal's knockout plug, or a clog there, stops it draining). "
+     "Still standing water: the drain pump may be jammed by glass or a seed; then a repair."),
+    (r"\bdish(?:es)?\b[^?]*\b(?:still )?dirty\b[^?]*\bdishwasher\b|\bdishwasher\b[^?]*\b(?:not|isn'?t|doesn'?t) (?:clean\w*|wash\w*)\b",
+     "A dishwasher leaving dishes dirty: clean the filter, then check the spray arms spin freely and their holes are "
+     "clear (pick them out with a toothpick). Run the kitchen tap hot before starting it, don't block the arms with "
+     "big pans, use fresh detergent (pods go stale in damp), and scrape but don't rinse (enzymes need something to "
+     "work on). Run an empty hot cycle with a cup of white vinegar on the top rack monthly."),
+    (r"\bclean\w*\b[^?]*\bdishwasher (?:filter|trap)\b|\bdishwasher filter\b",
+     "Cleaning a dishwasher filter, once a month: pull out the bottom rack, twist the cylinder filter a quarter turn "
+     "and lift it out with the flat mesh under it, rinse both under hot water with a soft brush and a drop of dish "
+     "soap, and lock them back in until they click. Some older machines have a self-cleaning grinder instead."),
+    (r"\bdishwasher\b[^?]*\b(?:white|cloudy|film|residue|spots)\b|\b(?:white|cloudy) (?:film|residue|spots)\b[^?]*\b(?:dishes|glasses)\b",
+     "White film from a dishwasher: usually hard water. Fill the rinse aid, use a detergent with a hard-water "
+     "additive or a booster like citric acid, and run an empty cycle with a cup of vinegar to clear the machine. A "
+     "film that wipes off with vinegar is minerals; one that doesn't (etching) is soft water and too much detergent: "
+     "use less."),
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\bspin\w*\b",
+     "A washer that won't spin: most often an unbalanced load (spread it out, or a heavy item alone) or water not "
+     "draining: clean the pump filter (front-loaders, behind a small panel at the bottom front, with a towel down) and "
+     "check the drain hose for a kink. A top-loader's lid switch must click when the lid shuts. Then the drive belt or "
+     "motor coupler: a repair."),
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:smell\w*|stink\w*|musty|mildew\w*|odou?r)\b",
+     "A smelly washer (front-loaders mostly): wipe the door gasket and the folds under it dry after each wash, and "
+     "leave the door and detergent drawer open to dry. Clean the pump filter. Run a hot cleaning cycle monthly with "
+     "washer cleaner or a cup of bleach (never mixed with vinegar). Use HE detergent, and less of it: too much leaves "
+     "the residue mold grows on."),
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:shak\w*|walk\w*|bang\w*|vibrat\w*|jump\w*)\b|\blevel\w*\b[^?]*\b(?:washer|washing machine)\b",
+     "A washer shaking or walking: on a new one, the shipping bolts in the back must be out. Then level it: a level "
+     "on top, front to back and side to side; turn the front feet's legs and tighten their lock nuts; tip it to let a "
+     "top-loader's self-leveling back legs settle. Spread loads evenly, and an anti-vibration pad on a wood floor."),
+    (r"\b(?:repair\w*\b[^?]*\breplac\w*|repair or replace)\b[^?]*\b(?:appliances?|washer|washing machine|dryer|"
+     r"dishwasher|fridge|refrigerator|freezer|stove|range|oven|microwave)\b",
+     "Repair or replace: a rule of thumb is to replace when the repair costs more than half the price of a new one, or "
+     "when it's past about two-thirds of its usual life (washers and dryers 10 to 13 years, dishwashers about 10, "
+     "fridges 12 to 15, ranges 15 or more). Cheap fixes (a belt, a pump filter, a door switch, a heating element) are "
+     "worth doing yourself at any age."),
+    (r"\bdryer\b[^?]*\b(?:taking|takes|take) (?:so |too )?long\b|\bdryer\b[^?]*\b(?:not drying|won'?t dry|doesn'?t dry)\b",
+     "A dryer taking too long: almost always the vent. Clean the lint screen (wash it if it's waxy from dryer "
+     "sheets), then the vent duct from the dryer to the outside wall: a lint-clogged vent is slow and a fire risk. "
+     "Use rigid or semi-rigid metal duct, as short and straight as you can, never plastic foil. Check the outside flap "
+     "opens when it runs. Still slow with a clear vent: the heating element or gas valve coils."),
+    (r"\bdryer\b[^?]*\b(?:squeak\w*|squeal\w*|thump\w*|rumbl\w*|nois\w*)\b",
+     "A squeaking dryer: unplug it. Usually worn drum rollers, the idler pulley or the drum's glides; a thump is a "
+     "flat spot on a roller. Take the front or top off (the model's manual or a repair video), spin each roller by "
+     "hand, and replace any that wobble or squeal; a kit with rollers, belt and idler is cheap."),
+    (r"\b(?:replac\w*|change|fix)\b[^?]*\bdryer belt\b|\bdryer belt\b",
+     "Replacing a dryer belt: unplug it (and shut the gas). Take the top or front panel off, reach under the drum to "
+     "release the idler pulley, and lift the drum out or support it. Put the new belt round the drum ribbed side in, "
+     "then loop it under the idler and around the motor pulley so it's tight. Turn the drum by hand to check before "
+     "closing it up."),
+    (r"\bfreezer\b[^?]*\b(?:frost\w*|ice build ?up|icing up|ice up)\b|\bdefrost\w*\b[^?]*\bfreezer\b",
+     "A freezer frosting up: the door seal (close it on a dollar bill; if it slides out easily, clean or replace the "
+     "gasket), a door left ajar, or warm food going in. A frost-free one frosting at the back has a failed defrost "
+     "heater or timer. To defrost: move the food to coolers, unplug it, prop the door open with towels and a pan "
+     "underneath, a bowl of hot water inside to speed it, never a knife or a heat gun on the coils. Dry it, plug it "
+     "in, and wait until it's 0 F again before reloading."),
+    (r"\bclean\w*\b[^?]*\b(?:fridge|refrigerator|freezer|condenser) coils\b|\b(?:fridge|refrigerator) coils\b",
+     "Cleaning fridge coils, once or twice a year (more with pets): unplug it. The coils are under the front (behind "
+     "the kick plate) or on the back. Brush them with a long coil brush and vacuum the dust; clear the fan blades too. "
+     "Clean coils let it cool with less running, and last longer."),
+    (r"\b(?:fridge|refrigerator)\b[^?]*\b(?:leak\w*|water (?:under|on the floor|in the bottom|inside))\b|\bwater under (?:the |my )?(?:fridge|refrigerator)\b",
+     "A fridge leaking water: inside on the bottom, the defrost drain at the back of the fridge or freezer is "
+     "clogged: thaw it and flush it with warm water and a baster. Under it: the drain pan cracked or out of place, or "
+     "the water line to the ice maker or dispenser leaking at the back (shut its valve). Tilting it slightly back "
+     "(front legs up) helps the doors close and water drain."),
+    (r"\b(?:change|replac\w*)\b[^?]*\b(?:fridge|refrigerator) (?:water )?filter\b|\b(?:fridge|refrigerator) water filter\b",
+     "Changing a fridge water filter, about every 6 months: buy the one for your model (the number's on the old one "
+     "or in the manual). Most twist a quarter turn out from inside the top right, the grille at the bottom, or the "
+     "back; push the new one in and turn until it locks. Run 2 to 4 gallons through the dispenser to clear air and "
+     "carbon dust, and reset the filter light."),
+    (r"\bice maker\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t|stopped)\b",
+     "An ice maker not working: the arm (or switch) must be down or on; the freezer at 0 to 5 F; check for a jam of "
+     "ice at the outlet and break it out. Then the water: a kinked line behind the fridge, its valve shut, or a "
+     "clogged filter (change it). A frozen fill tube: thaw it with a hair dryer on low. A new one takes a day to make "
+     "ice; throw out the first few batches."),
+    (r"\boven\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\b(?:heat\w*|hot|bak\w*|work\w*)\b",
+     "An oven not heating: electric, look at the bake element on the bottom: a break or a bubble means it's burnt "
+     "out (unplug or breaker off, two screws, a new one pushes in); the broiler working but not bake points there too. "
+     "Gas: a glow-bar igniter that glows but doesn't light the gas for over 90 seconds is weak and needs replacing. "
+     "Check it isn't on a delay or Sabbath mode. A smell of gas: off, out, and call the gas company."),
+    (r"\b(?:gas )?burner\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\blight\w*\b|\b(?:won'?t|doesn'?t|not)\b[^?]*\b(?:gas |stove |stovetop )?burner\b[^?]*\blight\b|\bburner (?:keeps )?click\w*\b",
+     "A gas burner that won't light: if you smell gas strongly, turn everything off, open windows, leave, and call "
+     "the gas company from outside. Otherwise: let it cool, take the cap and grate off, make sure the cap sits "
+     "flat, clean the burner ports and the igniter with a dry toothbrush and a pin (no water on the igniter), and dry "
+     "it if it got wet (clicking without lighting is often damp). You can light it with a long match meanwhile."),
+    (r"\bmicrowave\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\b(?:heat\w*|work\w*|warm\w*)\b",
+     "A microwave that runs but won't heat: never open its case: the capacitor inside holds a lethal charge even "
+     "unplugged. Check it isn't on a defrost or low power setting and the door shuts firmly (a door switch fault). "
+     "Otherwise it's the magnetron or diode: for most over-the-counter microwaves, replacing it costs less than the "
+     "repair."),
+    (r"\bclean\w*\b[^?]*\b(?:range ?hood|hood|vent ?hood|exhaust fan) (?:filter|filters)\b|\brange hood filter\b",
+     "Cleaning a range hood filter, monthly if you fry: pop it out, soak it in very hot water with a squirt of dish "
+     "soap and a few spoonfuls of baking soda for 10 to 15 minutes, scrub with a soft brush, rinse and dry. Metal mesh "
+     "and baffle filters can go in the dishwasher; charcoal filters can't be washed: replace them every 3 to 6 months."),
+    (r"\bdehumidifier\b[^?]*\b(?:stop\w*|shut\w* off|turn\w* off|not work\w*|won'?t run|keeps)\b",
+     "A dehumidifier that keeps stopping: the bucket's full or not seated (the float switch), it's reached the "
+     "humidity you set (set 45 to 50 percent), or the coils froze: most stop below about 65 F, so in a cold basement "
+     "pick one rated for low temperatures. Clean its filter, and give it space for air."),
+    (r"\bhow long do (?:appliances|(?:a |my )?(?:washers?|dryers?|dishwashers?|fridges?|refrigerators?|freezers?|stoves?|ranges?|water heaters?)) (?:usually )?last\b",
+     "How long appliances usually last: a fridge 12 to 15 years, a freezer about 15 to 20, a washer and dryer 10 to "
+     "13, a dishwasher about 10, a range or oven 15 or more (gas a little longer), a microwave about 9, a tank water "
+     "heater 8 to 12 (longer flushed yearly). Cleaning coils, vents and filters adds years."),
+)
+
+
+# a dryer, oven or freezer that isn't the kitchen's or laundry's (a hair dryer, a camper's fridge, a grain dryer)
+_NOT_APPLIANCE = re.compile(r"\b(?:hair|blow|grain|food|clothes ?line) dryers?\b|\b(?:car|truck|camper|rv|boat|van|"
+                            r"trailer|dorm|mini|solar|propane|12 ?v(?:olt)?)\b", re.I)
 _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|rv|trailer|boat|oven|fridge|refrigerator|"
                         r"freezer|dishwasher|microwave|generator|inverter|solar|charge controller|brooder|heat lamp|"
                         r"chicks?|coop|hen ?house|greenhouse|barn|stock tank|tank heater|pond|pool|hot tub|dog|cat|"
@@ -1397,7 +1519,8 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
+    said first (`HOT_ELECTRIC`). The kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
     the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
@@ -1405,7 +1528,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
-    for pattern, answer in CLEANING + SEPTIC:
+    appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
+    for pattern, answer in appliances + CLEANING + SEPTIC:  # the appliances first (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):

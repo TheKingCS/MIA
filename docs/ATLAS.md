@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2607 files, 543,399 lines; 2607 files describe themselves; 27,784 of 27,930 classes and functions are documented.
+2608 files, 543,603 lines; 2608 files describe themselves; 27,787 of 27,933 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 306,724 lines; 13,584 of 13,662 classes and functions documented
+949 files, 306,863 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1236 files, 150,166 lines; 11,756 of 11,824 classes and functions documented
+1237 files, 150,231 lines; 11,759 of 11,827 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1290,6 +1290,7 @@
 - `tests/test_app_registry.py`: The Application Registry (DEC-0175, DEC-0178, migration phase M1; core/app_registry.py, apps/*/manifest.json): every MIA-native app has one manifest that matches the published schema; together the manifests claim every tool, action kind, store, job and daily check in the code exactly once, and name 
 - `tests/test_app_scaffold.py`: MIA Forge's scaffold (phase M7, core/app_scaffold.py, tools/new_app.py): from one short description it writes a manifest the Application Registry accepts, a screen on the shared frame, a first test, and the two code edits that list the app; it refuses a bad id, a taken id, an unknown area and a file
 - `tests/test_appearance.py`: The glass design system's foundation (prompt 24 phase A2, DEC-0183, DEC-0184; web/tokens.css, web/themes.css, core/themes.py, tools/css_colours.py): the five surface tiers exist as tokens with defaults inside their ranges; the glass material draws every tier from its tokens; a theme can set a tier o
+- `tests/test_appliance_sweep.py`: An appliance sweep (2026-12-13): forty everyday questions on kitchen and laundry appliances through whole turns; twenty-four had gone to the model.
 - `tests/test_application_daily_occasions.py`: Unit tests for core.application.MIAApplication._check_daily_occasions() and its per-check exception isolation (2026-09-14 stabilization pass).
 - `tests/test_approval_binding.py`: Tests for approvals bound to the card (WP-02, REQ-SEC-016, core/actions.py): an approval holds only for the card exactly as it was shown; a changed card, another card's binding, or a second approval does nothing.
 - `tests/test_aquaponics_sweep.py`: An aquaponics sweep (2026-12-12): forty aquaponics, tank and fish-raising questions through whole turns; twenty-four had gone to the model, "why are my fish gasping at the surface?" got a person's emergency floor, and a power cut got the fridge's checklist.
