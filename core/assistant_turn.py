@@ -4200,6 +4200,24 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # bicycles, a second round (a bike sweep, 2026-12-13: 24 of 40 went to the model, and servicing got the upkeep
+    # tool's question): equipment_rules' `BIKE_TWO`, and older rows for squeaky brakes, oiling, a chain that falls off,
+    # and gears.
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"why are (?:my|our|the) bike brakes squeaking|how do (?:i|we) oil (?:my|our|the) bike chain|"
+        r"(?:my|our|the) bike chain keeps falling off|how do (?:i|we) adjust (?:my|our|the) bike gears|"
+        r"why does (?:my|our|the) bike chain skip|how do (?:i|we) fit a bike helmet|"
+        r"how do (?:i|we) put a chain back on (?:my|our|the) bike|how do (?:i|we) change gears on a bike|"
+        r"how do (?:i|we) ride a bike in the rain|how do (?:i|we) ride a bike safely in traffic|"
+        r"how do (?:i|we) teach an adult to ride a bike|what should (?:i|we) carry on a bike ride|"
+        r"how do (?:i|we) take the front wheel off (?:my|our|the) bike|how do (?:i|we) put a bike on a car rack|"
+        r"how do (?:i|we) clean (?:my|our|the) bike|why is (?:my|our|the) bike so hard to pedal|"
+        r"how do (?:i|we) tighten bike handlebars|how do (?:i|we) wrap handlebar tape|"
+        r"what(?:'re| are) tubeless tires|how do (?:i|we) ride a bike up a hill|"
+        r"how do (?:i|we) use clipless pedals|how do (?:i|we) start bike commuting|"
+        r"what(?:'s| is) a good cadence for cycling|how often should (?:i|we) service (?:my|our|the) bike|"
+        r"how do (?:i|we) check (?:my|our|the) bike before a ride"
+        r")\s*[?.!]*\s*$", re.I), True),
     # camping and hiking (a camping sweep, 2026-12-13: 36 of 40 went to the model): woods_rules' `CAMP`, and older
     # rows for staying warm in winter, ticks and a trip plan.
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

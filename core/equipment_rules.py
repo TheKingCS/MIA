@@ -92,7 +92,8 @@ BIKE = (
      "caliper) out a turn or two to take up the cable; if that isn't enough, loosen the cable's pinch bolt, pull it "
      "tighter and retighten. Center the pads so both hit the rim at once and sit about 1 to 2 mm from it. Frayed "
      "cable or worn pads get replaced, not adjusted." + _BRAKE_TEST),
-    (r"\badjust\w*\b[^?]*\bderailleur\b|\b(?:bike|bicycle) (?:gears?|shifting)\b[^?]*\b(?:skip\w*|slip\w*|won'?t shift)\b",
+    (r"\badjust\w*\b[^?]*\bderailleur\b|\b(?:bike|bicycle) (?:gears?|shifting)\b[^?]*\b(?:skip\w*|slip\w*|won'?t shift)\b|"
+     r"\badjust\w*\b[^?]*\b(?:bike|bicycle) (?:gears?|shifting)\b|\b(?:bike|bicycle) chain\b[^?]*\bskip\w*\b",
      "Adjusting a rear derailleur: shift to the smallest cog. If it's skipping or slow to climb to bigger cogs, turn "
      "the barrel adjuster (where the cable enters the derailleur, or at the shifter) a quarter turn counterclockwise "
      "at a time, shifting up and down between turns, until each click moves one cog cleanly. If it's slow coming "
@@ -869,12 +870,104 @@ RULES = (
 )
 
 
+# Bicycles, a second round (a bike sweep, 2026-12-13: 24 of 40 went to the model): a dropped chain, shifting, a
+# helmet's fit, rain, traffic, an adult learning, a ride's kit, a front wheel, a car rack, washing, a bike that's hard
+# to pedal, handlebars and their tape, tubeless tires, hills, clipless pedals, commuting, cadence, servicing and a
+# check before a ride. After `RULES`, so the older answers stay theirs; anything that takes off a wheel or touches
+# the bars ends with the brake test.
+BIKE_TWO = (
+    (r"\bput\w*\b[^?]*\bchain back on\b|\bchain back on\b[^?]*\b(?:bike|bicycle)\b",
+     "Putting a chain back on: shift to the smallest front ring if you can. Hook the chain onto the rear cog first, "
+     "then lay it over the bottom of the front ring's teeth and turn the pedals slowly forward (by hand, the back wheel "
+     "lifted): it climbs on. Keep fingers away from where the chain meets the rings. If it keeps coming off, the "
+     "derailleur's limit screws need setting."),
+    (r"\bfit\w*\b[^?]*\b(?:bike |bicycle )?helmet\b|\bhelmet\b[^?]*\bfit\b",
+     "Fitting a bike helmet: level on your head, two finger-widths above the eyebrows. Tighten the dial at the back until "
+     "it doesn't rock; the side straps form a V just under each ear; the chin strap snug, one finger fitting under it. "
+     "Replace it after any crash, even with no visible crack."),
+    (r"\b(?:change|shift)\w* gears\b[^?]*\b(?:bike|bicycle)\b|\bhow (?:to|do i) shift\b[^?]*\b(?:bike|bicycle)\b",
+     "Shifting gears on a bike: shift while pedaling lightly, never when stopped or mashing uphill. The left shifter "
+     "changes the front rings (big jumps), the right the back cogs (small steps). Shift to an easier gear before a hill or "
+     "a stop, and avoid crossing the chain (big ring front with the biggest cog back, or small with small)."),
+    (r"\bride\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\brain\b|\bcycling in the rain\b",
+     "Riding in the rain: brakes take longer (start braking earlier and gently, rim brakes most of all), and paint lines, "
+     "metal covers, leaves and the first rain on oily roads are slick: ride upright through turns. Lights front and back "
+     "even by day, fenders and a rain jacket. Dry and oil the chain after."),
+    (r"\bride\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\btraffic\b|\b(?:bike|bicycle)\b[^?]*\bsafe\w*\b[^?]*\b(?:road|street)s?\b",
+     "Riding safely in traffic: ride with traffic, predictably and in a straight line, about a door's width from parked "
+     "cars. Take the lane where it's too narrow to share. Signal turns, make eye contact at junctions, and watch for "
+     "cars turning across your path. Lights front and back, bright clothes, and a helmet. Follow your local "
+     "traffic laws: a bike is a vehicle."),
+    (r"\bteach\w*\b[^?]*\badult\b[^?]*\bride\b|\blearn\w*\b[^?]*\bride a (?:bike|bicycle)\b[^?]*\badult\b",
+     "Teaching an adult to ride: lower the seat so both feet are flat on the ground, take the pedals off (or ignore them) "
+     "on a gentle grassy or paved slope, and scoot and glide until balancing is easy. Then the pedals back on, one pedal "
+     "up to push off, eyes ahead, not down. Practice braking early. A helmet; most adults get it in an hour or two."),
+    (r"\bwhat\b[^?]*\b(?:carry|bring|take)\b[^?]*\b(?:bike|bicycle) rides?\b",
+     "What to carry on a bike ride: water, a spare tube and tire levers, a mini pump or CO2, a multitool, your phone, ID "
+     "and some money, a snack, and lights if you could be out at dusk. A small saddle bag holds the repair kit."),
+    (r"\b(?:take|get)\w*\b[^?]*\b(?:front |back |rear )?wheel off\b[^?]*\b(?:bike|bicycle)\b|\bremov\w*\b[^?]*\b(?:bike|bicycle) wheel\b",
+     "Taking a bike's front wheel off: open the rim brake's quick release if it has one (disc brakes need nothing; don't "
+     "squeeze the lever with the wheel out). Open the quick-release lever or unscrew the thru-axle, or loosen the axle "
+     "nuts, and lift the bike off the wheel. Putting it back: seated fully in the dropouts, the lever closed firmly "
+     "(it should leave a mark on your palm), and the brake closed again." + _BRAKE_TEST),
+    (r"\b(?:put|load|mount)\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\b(?:car |bike )?rack\b",
+     "Putting a bike on a car rack: follow the rack's own instructions and its weight limit. On a hitch or trunk rack, the "
+     "heaviest bike closest to the car, frames padded so they don't rub, the wheels strapped, and every strap tight. Shake "
+     "it before you drive, check it at the first stop, and mind the height of a roof rack at garages and drive-throughs."),
+    (r"\b(?:clean|wash)\w*\b[^?]*\b(?:my |the |a )?(?:bike|bicycle)\b(?!\s*chain)",
+     "Washing a bike: a bucket of warm soapy water and a soft brush or sponge, top to bottom, and a gentle rinse (never a "
+     "pressure washer: it pushes water into the bearings). Degrease the chain and gears with a brush, rinse, dry it all "
+     "with a rag, and oil the chain."),
+    (r"\b(?:bike|bicycle)\b[^?]*\bhard to pedal\b|\bhard to pedal\b",
+     "A bike hard to pedal: tires low (pump them to the pressure on the sidewall), a brake rubbing (spin each wheel: it "
+     "should turn freely), a dry or rusty chain, a wheel not seated straight, the seat too low, or simply too hard a gear. "
+     "If the wheel turns stiffly with the brake open, its hub bearings need a shop."),
+    (r"\btighten\w*\b[^?]*\bhandlebars?\b|\bhandlebars?\b[^?]*\bloose\b",
+     "Tightening handlebars: a bar that twists is held by the stem's front bolts; a stem that turns apart from the wheel "
+     "by the side bolts on the stem (or the top bolt on old quill stems). Line the bar up with the front wheel, then "
+     "tighten bolts evenly, a little at a time in a cross pattern, to the torque printed on the stem (often 4 to 6 Nm on "
+     "carbon). Check the headset doesn't rattle." + _BRAKE_TEST),
+    (r"\bwrap\w*\b[^?]*\bhandlebar tape\b|\bhandlebar tape\b",
+     "Wrapping handlebar tape: start at the bar end, overlapping a third of the tape's width, wrapping outward (away from "
+     "the bike's center) on top, and pulling it snug. Around the brake hoods, a figure eight with the little extra piece "
+     "behind. Finish near the stem with a clean angled cut and the finishing tape, and push the end plugs in."),
+    (r"\btubeless\b",
+     "Tubeless tires: no inner tube; the tire seals to the rim with a rim tape and a valve, and a liquid sealant inside "
+     "closes small punctures as you ride. Lower pressure, fewer flats and better grip; more fuss to set up, and the "
+     "sealant needs topping up every few months. Carry a plug kit and a spare tube for a big cut."),
+    (r"\b(?:ride|bike|cycl\w*)\b[^?]*\bup (?:a )?hills?\b|\bclimb\w*\b[^?]*\bhills?\b[^?]*\b(?:bike|bicycle)\b",
+     "Riding up hills: shift to an easier gear before it gets steep, not halfway up. Keep a steady cadence, sit and "
+     "pedal smoothly, standing only for short steep bits. Breathe, look a little ahead, and don't race the bottom. It "
+     "gets easier fast with regular rides."),
+    (r"\bclipless\b",
+     "Using clipless pedals: set the release tension low to start. Practice clipping in and out on grass or holding a "
+     "wall: the heel twists outward to unclip. Unclip one foot well before every stop, and expect one slow fall; most "
+     "people do. Shoes and cleats must match the pedal system (SPD, Look and so on)."),
+    (r"\b(?:start|begin)\w*\b[^?]*\b(?:bike|bicycle) commut\w*\b|\bcommut\w*\b[^?]*\bby (?:bike|bicycle)\b",
+     "Starting bike commuting: ride the route on a weekend first, choosing quieter streets and bike paths over the "
+     "fastest route. Lights, a lock, fenders and a rack or bag for your things; a change of clothes or a slower pace if "
+     "there's no shower. Start with a day or two a week, and keep a flat kit on the bike."),
+    (r"\bcadence\b",
+     "A good cycling cadence: about 80 to 90 pedal turns a minute for most riders, lower on steep climbs. Spinning an "
+     "easier gear faster is easier on the knees than mashing a hard one; shift to keep the cadence steady."),
+    (r"\bhow often\b[^?]*\bservice\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle) (?:service|tune[- ]?up)\b",
+     "Servicing a bike: a check before each ride, the chain wiped and oiled every 100 to 200 miles, a home look-over "
+     "(brakes, gears, bolts, tire wear) each month, and a full tune-up yearly (or every 1,000 to 2,000 miles): cables, "
+     "bearings, wheels trued and the chain measured."),
+    (r"\bcheck\w*\b[^?]*\b(?:bike|bicycle)\b[^?]*\bbefore (?:a |each |every |my )?rides?\b|\bpre[- ]?ride check\b",
+     "A check before a ride (the ABC): Air, the tires pumped to the pressure on the sidewall; Brakes, both levers "
+     "squeezed hard, pads meeting the rim or rotor; Chain, clean, oiled and shifting. Then the quick releases closed, "
+     "and lift and drop the bike a few inches: nothing should rattle." + _BRAKE_TEST),
+)
+
+
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
-    `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`), or None."""
+    `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
+    second round of bicycles), or None."""
     said = str(words or "")
-    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES:
+    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO:
         if re.search(pattern, said, re.I):
             return answer
     return None

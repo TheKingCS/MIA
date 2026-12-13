@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2628 files, 547,583 lines; 2628 files describe themselves; 27,859 of 28,005 classes and functions are documented.
+2629 files, 547,765 lines; 2629 files describe themselves; 27,862 of 28,008 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 309,412 lines; 13,585 of 13,663 classes and functions documented
+949 files, 309,523 lines; 13,585 of 13,663 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1257 files, 151,662 lines; 11,830 of 11,898 classes and functions documented
+1258 files, 151,733 lines; 11,833 of 11,901 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1328,6 +1328,7 @@
 - `tests/test_best_customers.py`: Who his best customers are (core/best_customers.py): ranked by what's been paid on their orders (cancelled ones left out), each one's share, the regulars with no order in six months named as gone quiet, a customer with no orders not ranked, nobody with an order still open called quiet, a payment two
 - `tests/test_best_sellers.py`: "What's my best-selling product?" by units sold from the ledger's product sales (core/money_periods.best_sellers, the live sweep 2026-11-26: it had been judged by what's in stock).
 - `tests/test_bicycle_cart_sweep.py`: A bicycle and cart sweep (2026-12-12): forty bike repair, riding, trailer, wheelbarrow and garden cart questions through whole turns; thirty-seven had gone to the model.
+- `tests/test_bike_sweep_two.py`: The second bike sweep: everyday bicycle questions answered in code.
 - `tests/test_bleach_for_water.py`: How much bleach makes water safe to drink, by voice (bleach_for_water): the EPA's dose worked out in code (core/eng_calcs.py), the water read in gallons, liters or quarts, the strength when he says it, both common strengths when he doesn't, a strength that isn't for drinking water refused, and "how 
 - `tests/test_bookkeeping_sweep.py`: A bookkeeping and taxes sweep (2026-12-12): forty questions on a small maker's books, deductions, registration and sales tax through whole turns; thirty-six had gone to the model.
 - `tests/test_boot_sound.py`: Unit tests for core.boot_sound — pure synthesis logic, no audio hardware/I/O involved; also the six startup sounds to choose from and the Settings choice that picks one (or Off) (see that module's docstring for why real playback can't be verified in this dev sandbox). write_boot_sound_wav() is exerc
