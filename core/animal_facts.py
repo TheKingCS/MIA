@@ -41,6 +41,8 @@ fondant and winter feeding, supers, an excluder, robbing, stings, combining, sit
   pills, antifreeze, rat poison) and porcupine quills sent to the vet now, never a person's emergency number; cooked
   bones, limping, a cat throwing up, ears, fleas, ticks, feeding, worming, baths, grass, nails, milk for cats, the
   litter box, the cold, a dog chasing chickens, a puppy's shots and house training.
+  A third pet sweep (2026-12-13) adds `PETS_THREE`: training, a cat meeting a dog, the litter box, ticks,
+  peanut butter, vet visits, scooting, dog smell, a bored cat, leaving a dog alone.
   Then everyday care (`PETS_HOW`, a second pet sweep 2026-12-11, after the emergencies): feeding a puppy and a cat,
   crate training, the leash, jumping, come, night barking, ears, teeth, toxic foods, signs of sickness, exercise,
   introductions, warm and cool, digging, socializing, spaying, shots, a kitten's litter, scratching, barn cats,
@@ -2106,7 +2108,7 @@ PETS = (
      "A tick on a dog: fine-tipped tweezers or a tick hook, grasped right at the skin, pulled straight out with steady "
      "pressure, no twisting; clean the spot. No matches, petroleum jelly or nail polish. Watch for weeks: lameness, "
      "fever or not eating can mean Lyme or another tick disease, so tell the vet. A monthly tick preventive helps."),
-    (r"\bhow much\b[^?]*\bfeed\b[^?]*\b" + _PET + r"\b|\bhow much\b[^?]*\b" + _PET + r"\b[^?]*\beat\b",
+    (r"^(?![^?]*\b(?:cats?|kittens?|pupp(?:y|ies)|pups?)\b)(?:[^?]*\bhow much\b[^?]*\bfeed\b[^?]*\b" + _PET + r"\b|[^?]*\bhow much\b[^?]*\b" + _PET + r"\b[^?]*\beat\b)",
      "Feeding a dog: start with the chart on its food bag for its ideal weight, split into two meals, then adjust by "
      "its body: you should feel the ribs easily under a thin layer, with a waist seen from above. Working farm dogs "
      "need more, older and fixed ones less. Treats under 10 percent."),
@@ -2128,7 +2130,7 @@ PETS = (
     (r"\bcats?\b[^?]*\b(?:milk|dairy)\b",
      "Cats and milk: most adult cats are lactose intolerant and get diarrhea from cow's milk. Water is all they need; "
      "lactose-free cat milk is a treat if you want one. Kittens need kitten formula, never cow's milk."),
-    (r"\blitter ?box\b",
+    (r"^(?![^?]*\b(?:use|using|won'?t|outside)\b)[^?]*\blitter ?box\b",
      "The litter box: scoop it every day, and change all the litter and wash the box with mild soap (no ammonia or "
      "strong scents) every 1 to 2 weeks for clumping litter, weekly for clay. One box per cat plus one. A cat going "
      "outside the box, or a male straining with little coming out: the vet."),
@@ -2262,7 +2264,7 @@ PETS_HOW = (
      "ugh to stretch full length) right next to the furniture it uses, with catnip, plus a flat cardboard scratcher."
      " Cover the furniture spot with double-sided tape or foil for a few weeks. Trim its nails, and praise it on the"
      " post. Never declaw; it's amputating the toe ends."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) introduce (?:a )?new (?:cat|kitten)\b|\bhow (?:do|can|should) (?:i|we|you) introduce (?:two )?cats\b",
+    (r"^(?![^?]*\b(?:dog|dogs|puppy)\b)[^?]*(?:\bhow (?:do|can|should) (?:i|we|you) introduce (?:a )?new (?:cat|kitten)\b|\bhow (?:do|can|should) (?:i|we|you) introduce (?:two )?cats\b)",
      "Introducing a new cat: slowly, over 1 to 3 weeks. The new cat starts in its own room with food, water and a bo"
      "x. Swap bedding so they learn each other's smell, feed them on either side of the closed door, then let them s"
      "ee each other through a cracked door or gate. Short supervised visits next, with treats. Hissing is normal; go"
@@ -2310,10 +2312,76 @@ PETS_HOW = (
 )
 
 
+# a third pet sweep (2026-12-13: 14 of 40 went to the model, and "how much should I feed my cat?" got the dog's
+# feeding): training (leash pulling, barking, puppy biting, sit), a cat meeting a dog, a cat missing the litter box,
+# why cats scratch, checking for ticks, peanut butter, how often to see the vet, scooting, dog smell in the house, a
+# bored cat and how long a dog can be left. After PETS and PETS_HOW, so an emergency stays first.
+PETS_THREE = (
+    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bpull\w*\b|\bpull\w* on the leash\b",
+     "Leash pulling: stop the moment the leash goes tight and stand still (or turn and walk the other way); go on "
+     "only when it's slack, and reward with a treat at your side when it walks there. Short, frequent sessions, a "
+     "tired dog first. A front-clip harness helps while it learns; never a choke chain."),
+    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bbark\w*\b",
+     "Barking: find why first: boredom, alerting at the window, fear, or wanting something. More exercise and chew "
+     "toys; block the view it barks at; never reward barking with attention (wait for a few seconds of quiet, then "
+     "praise). Teach \"quiet\": let it bark twice, say quiet, treat when it stops. Yelling sounds like joining in."),
+    (r"\b(?:stop|keep)\b[^?]*\b(?:puppy|pup|dog)\b[^?]*\b(?:bit\w*|nip\w*|mouth\w*)\b",
+     "Puppy biting: normal, and they learn bite control from you. When teeth touch skin, say \"ouch\" and stop play "
+     "for 10 to 20 seconds; give a chew toy instead and praise it for chewing that. Plenty of sleep (overtired puppies "
+     "bite more) and no rough hand play. It mostly passes by 6 months; growling or hard biting at any age, a trainer."),
+    (r"\bteach\w*\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bsit\b",
+     "Teaching sit: hold a treat at its nose and move it slowly up and back over its head; as its bottom goes down, "
+     "say \"yes\" and give the treat. Add the word \"sit\" once it does it every time, then fade the lure to a hand "
+     "signal. A few short sessions a day, always ending on a success."),
+    (r"\bintroduc\w*\b[^?]*\b(?:cat|kitten)\b[^?]*\b(?:dog|puppy)\b|\bintroduc\w*\b[^?]*\b(?:dog|puppy)\b[^?]*\b(?:cat|kitten)\b",
+     "A cat meeting a dog: keep them apart at first, the cat in its own room with food, litter and a hiding place; "
+     "swap their bedding so they learn each other's smell. Then short sightings through a baby gate or a cracked door "
+     "with the dog leashed, treats for both for calm. Let the cat choose to come closer, always with a high escape. "
+     "Takes days to weeks; never let the dog chase."),
+    (r"\b(?:cat|kitten)\b[^?]*\b(?:use|using|go in|peeing outside|missing)\b[^?]*\blitter ?box\b|\blitter ?box\b[^?]*\b(?:won'?t use|not using|outside)\b",
+     "A cat not using the litter box: rule out illness first (a urinary problem can be an emergency in a male that "
+     "strains and can't pee: the vet now). Then: a box per cat plus one, scooped daily, unscented clumping litter, "
+     "big uncovered boxes in quiet spots away from food. Clean accidents with an enzyme cleaner so it doesn't go back."),
+    (r"\bwhy\b[^?]*\b(?:cats?|kittens?)\b[^?]*\bscratch\w*\b",
+     "Why cats scratch: it's natural and needed: it sheds the old claw sheaths, stretches them, and marks territory "
+     "with scent from their paws (that's why they pick a spot everyone sees). You can't stop it, only move it, to a "
+     "tall sturdy post by where it scratches now."),
+    (r"\bcheck\w*\b[^?]*\b" + _PET + r"\b[^?]*\bticks?\b",
+     "Checking a dog for ticks: after every walk in grass or woods, run your fingers slowly through its coat against "
+     "the fur, feeling for small bumps, from head to tail. Look closely between the toes, in and around the ears, "
+     "under the collar, the armpits, the groin and under the tail. Pull any you find with tweezers right at the skin."),
+    (r"\b(?:dogs?|puppy)\b[^?]*\bpeanut butter\b|\bpeanut butter\b[^?]*\b(?:dogs?|puppy)\b",
+     "Peanut butter for dogs: yes, plain peanut butter in small amounts, as long as it has no xylitol (also called "
+     "birch sugar), which can kill a dog: read the label every time. Unsalted is best, and it's fatty, so a spoonful "
+     "is a treat, not a meal."),
+    (r"\bhow often\b[^?]*\b" + _PET + r"\b[^?]*\bvet\b",
+     "Vet visits: puppies and kittens every 3 to 4 weeks until about 16 weeks for their shots; healthy adults once a "
+     "year for a checkup and vaccines; seniors (about 7 and up) every 6 months. Go sooner for any change in eating, "
+     "drinking, peeing, energy or weight."),
+    (r"\bscoot\w*\b",
+     "A dog scooting: usually full anal glands, which a vet or groomer can empty; also worms, an itchy rear from "
+     "allergies, or something stuck in the fur. Look for swelling, redness or worms. If it keeps on, has a lump or "
+     "smell, or licks there a lot, the vet; glands can abscess."),
+    (r"\b(?:dog|pet)\b[^?]*\b(?:smell|odou?r|stink)\b[^?]*\bhouse\b|\b(?:smell|odou?r)\b[^?]*\bhouse\b[^?]*\bdogs?\b",
+     "Dog smell in the house: wash its bedding weekly in hot water, bathe and brush it (a smelly dog can mean ears, "
+     "teeth or skin, so check those), vacuum often with baking soda sprinkled on carpets first, wash throws and "
+     "covers, open windows, and an air purifier with a HEPA and carbon filter. Enzyme cleaner for any accidents."),
+    (r"\b(?:entertain\w*|bored|boredom|play with)\b[^?]*\b(?:cat|kitten)\b|\b(?:cat|kitten)\b[^?]*\b(?:entertain\w*|bored)\b",
+     "Keeping a cat entertained: two or three short play sessions a day with a wand toy, letting it stalk, chase and "
+     "catch (end with a treat, like a real hunt). Puzzle feeders, a window perch with a bird feeder outside, cat trees "
+     "and boxes, and rotating toys so they're new again. Never a laser alone: let it catch something at the end."),
+    (r"\bhow long\b[^?]*\bleave\b[^?]*\b(?:dog|puppy)\b[^?]*\balone\b",
+     "Leaving a dog alone: an adult dog about 4 to 6 hours, 8 at most, with water and a chance to go out; a puppy "
+     "about one hour per month of age (a 3-month-old, about 3 hours). For longer days, a dog walker or a friend at "
+     "midday. Chew toys and a walk before you go help."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
-    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_HOW`), or None."""
+    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_HOW`, then
+    `PETS_THREE`), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS + PETS_HOW if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in PETS + PETS_HOW + PETS_THREE if re.search(pattern, said, re.I)), None)
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:

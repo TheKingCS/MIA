@@ -4185,6 +4185,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # dogs and cats, a third round (a pet sweep, 2026-12-13: 14 of 40 went to the model, and feeding a cat got the
+    # dog's amounts): animal_facts' `PETS_THREE`, after the emergencies in `PETS`.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:get|make) (?:my |our |the )?dog (?:to )?stop pulling on the leash|"
+        r"how do (?:i|we) (?:stop|keep) (?:my |our |the )?(?:dog|puppy) from (?:barking|biting)|"
+        r"how do (?:i|we) teach (?:my |our |the )?dog to sit|how do (?:i|we) introduce a new cat to (?:my|our|the) dog|"
+        r"how do (?:i|we) get (?:my |our |the )?cat to use the litter ?box|why does (?:my |our |the )?cat scratch (?:the )?furniture|"
+        r"how do (?:i|we) check (?:my |our |the )?dog for ticks|can dogs (?:eat|have) peanut butter|"
+        r"how often should (?:my |our |the )?dog go to the vet|why is (?:my |our |the )?dog scooting|"
+        r"how do (?:i|we) get rid of dog smell in the house|how do (?:i|we) keep (?:my |our |the )?cat entertained|"
+        r"how long can (?:i|we) leave (?:my |our |the )?dog alone"
+        r")\s*[?.!]*\s*$", re.I), True),
     # laundry and clothes, a second round (a laundry sweep, 2026-12-13: 23 of 40 went to the model, and deodorant marks
     # got a recipe for making deodorant): house_fixes' `LAUNDRY_TWO`; sewing a button back on is craft_rule's.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
