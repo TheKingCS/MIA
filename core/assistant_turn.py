@@ -4200,6 +4200,24 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # exercise, how to do it (an exercise sweep, 2026-12-13: 32 of 40 went to the model): body_sums' `EXERCISE`, and
+    # older rows for push-ups and how many days a week.
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how many push ?-?ups should (?:i|we) be able to do|how do (?:i|we) do (?:a )?(?:proper )?push ?-?ups?|"
+        r"how do (?:i|we) do (?:a )?squats? (?:correctly|right|properly)|how do (?:i|we) do (?:a )?plank|"
+        r"how long should (?:i|we) hold a plank|how do (?:i|we) (?:avoid|prevent) shin splints|"
+        r"should (?:i|we) stretch before or after (?:a |my )?workout|how many days a week should (?:i|we) work ?out|"
+        r"how many reps should (?:i|we) do to build muscle|should (?:i|we) work ?out when (?:i'?m|we'?re) sore|"
+        r"how do (?:i|we) warm up before lifting|how do (?:i|we) do a deadlift(?: safely)?|"
+        r"how do (?:i|we) strengthen (?:my|our) lower back|how do (?:i|we) build grip strength|"
+        r"what(?:'s| is) a good beginner workout|how do (?:i|we) do a pull ?-?up if (?:i|we) can'?t do one|"
+        r"how do (?:i|we) (?:increase|build|improve) (?:my|our) endurance|what should (?:i|we) eat after a workout|"
+        r"how much water should (?:i|we) drink when exercising|how do (?:i|we) stay motivated to exercise|"
+        r"how do (?:i|we) build abs|what(?:'s| is) hiit|how do (?:i|we) do burpees|how do (?:i|we) do lunges(?: correctly)?|"
+        r"how do (?:i|we) foam roll|how do (?:i|we) prevent knee pain when squatting|how long does it take to build muscle|"
+        r"how do (?:i|we) breathe while running|how do (?:i|we) get rid of a side stitch|what(?:'s| is) a rest day|"
+        r"how do (?:i|we) improve (?:my )?flexibility|how do (?:i|we) do a bodyweight workout at home"
+        r")\s*[?.!]*\s*$", re.I), True),
     # everyday cooking, a third round (a cooking sweep, 2026-12-13: 28 of 40 went to the model, and cooking quinoa
     # got growing it): kitchen_making's `COOKING`, and older rows for rice, a steak and chicken breast.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

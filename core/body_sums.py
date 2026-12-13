@@ -235,7 +235,7 @@ RULES = (
      "A nap of 10 to 20 minutes, before about 3 in the afternoon, gives the lift without the grogginess; past 30 "
      "minutes you wake from deep sleep groggy, and a long late nap costs the night's sleep. If you need one every day "
      "on 7 or more hours a night, that's worth a doctor's look."),
-    (r"\b(?:water|fluids?)\b[^?]*\b(?:drink|need)\b|\b(?:drink|need)\b[^?]*\b(?:water|fluids?)\b",
+    (r"^(?![^?]*\b(?:exercis\w*|work(?:ing)? out|workouts?|running|run|hik\w*|training)\b)(?:[^?]*\b(?:water|fluids?)\b[^?]*\b(?:drink|need)\b|[^?]*\b(?:drink|need)\b[^?]*\b(?:water|fluids?)\b)",
      "About 3.7 liters (15 cups) of fluid a day for a man and 2.7 (11 cups) for a woman, all drinks and food together "
      "(the National Academies' figure); about 80% of that from drinks. Working outside in heat, about a cup every 15 "
      "to 20 minutes, and pale urine is the check. Don't wait for thirst in the heat or the cold."),
@@ -243,8 +243,8 @@ RULES = (
      "Adults need 7 or more hours of sleep a night (the CDC's guidance), most do best at 7 to 9; the same bedtime "
      "and wake time every day helps more than catching up on weekends. Loud snoring or waking tired after enough hours "
      "is worth a doctor's look."),
-    (r"\bhow (?:often|much|many days)\b[^?]*\b(?:work(?:ing)? ?out|exercis\w*|train\w*)\b|\b(?:work(?:ing)? ?out|"
-     r"exercis\w*)\b[^?]*\bhow (?:often|much)\b",
+    (r"^(?![^?]*\b(?:water|fluids?|drink|protein|eat)\b)(?:[^?]*\bhow (?:often|much|many days)\b[^?]*\b(?:work(?:ing)? ?out|exercis\w*|train\w*)\b|[^?]*\b(?:work(?:ing)? ?out|"
+     r"exercis\w*)\b[^?]*\bhow (?:often|much)\b)",
      "The CDC's guidance for adults: at least 150 minutes of moderate activity a week (brisk walking, steady chores) "
      "or 75 of hard (running, splitting wood fast), and strength work for every major muscle group on 2 or more days. "
      "Heavy homestead days count; a rest day after a hard one helps you recover."),
@@ -403,10 +403,142 @@ RULES = (
 )
 
 
+# Exercise, how to do it (an exercise sweep, 2026-12-13: 32 of 40 went to the model): form for a push-up, squat,
+# plank, deadlift, lunge, burpee and pull-up, shin splints, stretching, reps, soreness, warming up, the lower back,
+# grip, a beginner's week, endurance, eating after, water while exercising, motivation, abs, HIIT, foam rolling, knees
+# in a squat, how long muscle takes, breathing and a side stitch, rest days, flexibility and a home workout. Checked
+# after `RULES`, so its answers stay theirs. Sharp pain, chest pain or dizziness means stopping, in every answer
+# that could meet them.
+EXERCISE = (
+    (r"\b(?:proper|correct\w*|good|right)\b[^?]*\bpush[- ]?ups?\b|\bhow (?:do|to)\b[^?]*\bdo (?:a )?(?:proper )?push[- ]?ups?\b",
+     "A push-up: hands a little wider than the shoulders, under them, body in one straight line from head to heels "
+     "(squeeze the glutes and brace the belly, no sagging hips). Lower until the chest is a fist above the floor, elbows "
+     "about 45 degrees from the body, then press up. Too hard: hands on a bench or the wall, or knees down."),
+    (r"\bsquats?\b[^?]*\b(?:correct\w*|proper\w*|right|form)\b|\bhow (?:do|to)\b[^?]*\bdo (?:a )?squats?\b",
+     "A squat: feet shoulder-width, toes turned out a little. Push the hips back and bend the knees together, chest up, "
+     "knees tracking over the toes, weight in the whole foot. Down until the thighs are about level with the floor (or "
+     "as deep as you can with a flat back), then stand by pushing the floor away. A chair behind you to sit to helps learn it."),
+    (r"\bhow long\b[^?]*\bplank\b",
+     "How long to hold a plank: 20 to 30 seconds with good form is a fine start; work up to 60 seconds. Past about 2 "
+     "minutes adds little: make it harder instead (lift a leg or an arm, or a side plank). Stop when the hips sag or the "
+     "back aches."),
+    (r"\b(?:how (?:do|to)\b[^?]*\bdo (?:a )?planks?|planks?\b[^?]*\b(?:form|correct\w*|proper\w*))\b",
+     "A plank: forearms on the floor, elbows under the shoulders, legs straight back on the toes, body in one straight "
+     "line. Squeeze the glutes, brace the belly as if for a punch, keep the neck long (eyes on the floor), and breathe. "
+     "Hold 20 to 30 seconds to start; on the knees if it's too hard."),
+    (r"\bshin splints?\b",
+     "Shin splints: build up running slowly (no more than about 10% more a week), run on softer ground, wear shoes "
+     "that fit and aren't worn out, and strengthen the calves and hips. When they hurt: rest or switch to biking or "
+     "swimming for a week or two, ice 15 minutes a few times a day. Pain in one spot that hurts at rest can be a stress "
+     "fracture: see a doctor."),
+    (r"\bstretch\w*\b[^?]*\b(?:before|after)\b[^?]*\b(?:workouts?|exercis\w*|run\w*|lifting)\b",
+     "Stretching before or after: before, a dynamic warm-up (leg swings, arm circles, walking lunges, easy cardio) for "
+     "5 to 10 minutes; long held stretches before lifting or sprinting can make you weaker for a bit. After, or on "
+     "their own, static stretches held 20 to 30 seconds each, when the muscles are warm."),
+    (r"\bhow many reps\b|\breps?\b[^?]*\b(?:build|gain|grow)\w*\b[^?]*\bmuscle\b",
+     "Reps to build muscle: 6 to 12 reps a set is the classic range, but anything from about 5 to 30 builds muscle if "
+     "the last couple of reps are hard (one or two left in the tank). 3 or 4 sets per exercise, 10 to 20 hard sets a "
+     "week for each muscle, adding weight or reps over time."),
+    (r"\b(?:work ?out|exercis\w*|lift\w*|train\w*)\b[^?]*\bsore\b|\bsore\b[^?]*\b(?:work ?out|exercis\w*|lift\w*)\b",
+     "Working out when sore: yes, for normal soreness (stiff and tender for a day or three): light movement and a "
+     "different muscle group help it pass. Skip hard work on the sore muscles until it eases. Sharp pain, swelling, "
+     "pain in a joint, or dark urine with extreme soreness is not normal: rest and see a doctor."),
+    (r"\bwarm(?:ing)? up\b[^?]*\b(?:lift\w*|weights?|workouts?|exercis\w*)\b|\bhow\b[^?]*\bwarm up\b",
+     "Warming up before lifting: 5 minutes of easy cardio to get warm, then dynamic moves for what you'll train (hip "
+     "circles, bodyweight squats, arm circles, band pull-aparts), then 2 or 3 lighter sets of your first lift, working "
+     "up to the working weight."),
+    (r"\bdeadlifts?\b",
+     "A deadlift: bar over the middle of the foot, feet hip-width. Hinge at the hips to grip it just outside the legs, "
+     "shins to the bar, back flat (chest up, shoulders over the bar), brace the belly hard. Stand by pushing the floor "
+     "away, the bar sliding up the legs, then lower it the same way. Learn it light, filmed from the side; a rounded "
+     "back under load is how backs get hurt."),
+    (r"\bstrengthen\w*\b[^?]*\blower back\b|\blower back\b[^?]*\bstrong\w*\b",
+     "Strengthening the lower back: bird dogs, glute bridges, side planks, dead bugs and back extensions (on the floor "
+     "as \"supermans\"), a few sets of each, 2 or 3 times a week, then hip hinges and deadlifts with good form. Strong "
+     "hips and belly protect the back too. Back pain with numbness, weakness in a leg, or after a fall: a doctor first."),
+    (r"\bgrip strength\b|\b(?:stronger|strengthen\w*|improve)\b[^?]*\bgrip\b",
+     "Grip strength: dead hangs from a bar (work up to a minute), farmer's carries with heavy dumbbells or buckets, "
+     "holding the last rep of deadlifts and rows, towel hangs, and squeezing a grip trainer or a tennis ball. 2 or 3 "
+     "times a week; it grows fast."),
+    (r"\bbeginner\b[^?]*\b(?:workout|routine|program|plan)\b|\b(?:workout|routine)\b[^?]*\bbeginner\b",
+     "A beginner's week: 3 full-body days with a rest day between (Mon, Wed, Fri). Each day: squats, push-ups (on a "
+     "bench if needed), rows (a dumbbell or a band), a hip hinge (glute bridges or a light deadlift), and a plank, 2 to "
+     "3 sets of 8 to 12. Add walking on the other days. Add weight or reps a little each week."),
+    (r"\bpull[- ]?ups?\b",
+     "Working up to a pull-up: dead hangs (shoulders pulled down, 20 to 30 seconds), negatives (jump or step to the top "
+     "and lower yourself as slowly as you can, 3 to 5 reps), inverted rows under a table or a low bar, and band-assisted "
+     "pull-ups. 2 or 3 times a week; most people get their first in 4 to 8 weeks."),
+    (r"\b(?:increase|build|improve)\w*\b[^?]*\b(?:endurance|stamina)\b",
+     "Building endurance: most of your cardio easy (you can talk in full sentences), done often, adding about 10% more "
+     "time a week, with one harder session a week (intervals or a faster tempo). Consistency beats hard days; sleep and "
+     "food let it build."),
+    (r"\b(?:eat|food)\b[^?]*\bafter\b[^?]*\b(?:workout|exercis\w*|lifting|run\w*)\b|\bpost[- ]workout (?:meal|food|snack)\b",
+     "After a workout: within a couple of hours, a meal with protein (about 20 to 40 g: eggs, chicken, Greek yogurt, a "
+     "shake) and carbs to refill (rice, potatoes, fruit, bread), plus water. Chocolate milk works. The total for the day "
+     "matters more than the timing."),
+    (r"\b(?:water|drink)\b[^?]*\b(?:exercis\w*|work(?:ing)? out|workouts?|running|training)\b",
+     "Water while exercising: drink to thirst before you start, then about a cup (7 to 10 oz) every 10 to 20 minutes "
+     "during, more in heat. Over an hour of hard sweating, a sports drink or salty snack replaces salt. Weigh before "
+     "and after: drink about 2 to 3 cups per pound lost. Dizziness, confusion or no sweat in the heat: stop and cool down."),
+    (r"\bmotivat\w*\b[^?]*\b(?:exercis\w*|work ?out|gym|run\w*)\b",
+     "Staying motivated: make it small and set (the same days and time, written down), pick something you like, a "
+     "partner or a class that expects you, and track it so you can see the streak. On bad days, the deal is only 10 "
+     "minutes; you can stop after. Results come in weeks, the habit first."),
+    (r"\b(?:build|get|six[- ]pack)\w*\b[^?]*\babs\b|\babs\b[^?]*\b(?:build|show|visible)\b",
+     "Building abs: train them 2 or 3 times a week (planks, dead bugs, hanging knee raises, cable or band crunches, "
+     "side planks, ab wheel), heavier over time like any muscle. Seeing them is body fat: that comes from eating a "
+     "little less than you burn and the whole body's training, not from crunches."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bhiit\b|\bhiit\b",
+     "HIIT (high-intensity interval training): short hard bursts with rest between, like 30 seconds all-out and 60 "
+     "seconds easy, 6 to 10 times, on a bike, running, a rower or bodyweight moves. About 20 minutes, 1 to 3 times a "
+     "week, not on back-to-back days. Start easier if you're new or have heart trouble (ask your doctor)."),
+    (r"\bburpees?\b",
+     "A burpee: from standing, squat and put your hands on the floor, jump or step the feet back to a plank, (a push-up "
+     "if you like), jump or step the feet back in, then stand and jump with arms up. Step instead of jumping to make it "
+     "easier, and land softly."),
+    (r"\blunges?\b",
+     "A lunge: step forward far enough that both knees bend to about 90 degrees, the front knee over the ankle (not past "
+     "the toes much), back knee just above the floor, torso upright. Push back up through the front heel. Reverse "
+     "lunges (stepping back) are easier on the knees."),
+    (r"\bfoam roll\w*\b",
+     "Foam rolling: roll slowly over a muscle (calves, quads, hamstrings, glutes, upper back), about 30 to 60 seconds "
+     "each, pausing on tender spots for a few breaths. It should feel like pressure, not sharp pain. Not on joints, the "
+     "lower back or the neck. Before a workout or after."),
+    (r"\bknees?\b[^?]*\b(?:squat\w*|lunge\w*)\b|\bsquat\w*\b[^?]*\bknees?\b",
+     "Knee pain when squatting: knees track over the toes (not caving in), hips back first, weight through the whole "
+     "foot, depth only as low as you can with good form, and a warm-up first. Strengthen the hips (bridges, side-lying "
+     "leg raises). Sharp pain, swelling, locking or a knee giving way: stop and see a doctor or physical therapist."),
+    (r"\bhow long\b[^?]*\b(?:build|gain|see)\b[^?]*\bmuscle\b",
+     "How long muscle takes: a beginner feels stronger in 2 to 4 weeks (mostly the nerves learning), sees changes in 6 "
+     "to 12 weeks of steady training, and can gain about 1 to 2 lb of muscle a month in the first year, slower after. "
+     "Enough protein and sleep matter as much as the workouts."),
+    (r"\bbreath\w*\b[^?]*\brun\w*\b",
+     "Breathing while running: through the mouth and nose both, deep into the belly, in a rhythm with your steps (like "
+     "in for 3 steps, out for 2). If you can't speak a sentence, slow down; most running should be that easy."),
+    (r"\bside (?:stitch|cramp)\b|\bstitch\b[^?]*\b(?:side|run\w*)\b",
+     "A side stitch: slow down or walk, breathe deeply and slowly, and press your fingers into the sore spot while "
+     "bending a little toward it; breathing out as the opposite foot lands helps. To avoid them: no big meal or a lot "
+     "to drink in the hour before, and warm up."),
+    (r"\bwhat(?:'s| is)\b[^?]*\brest days?\b|\brest days?\b",
+     "A rest day: a day off hard training so muscles repair and grow (they get stronger between workouts, not during). "
+     "Take 1 or 2 a week, more if you're sore, sleeping poorly or getting weaker. Light walking, stretching or easy "
+     "biking on rest days helps."),
+    (r"\b(?:improve|increase|more|better)\b[^?]*\bflexib\w*\b",
+     "Improving flexibility: stretch most days when warm, holding each stretch 30 to 60 seconds without bouncing, "
+     "easing further as it lets go (mild tension, never pain). Hamstrings, hips, calves, chest and shoulders. Yoga helps, "
+     "and strength training through a full range does too. It takes weeks of steady practice."),
+    (r"\bbodyweight\b[^?]*\b(?:workout|routine)\b|\b(?:workout|exercise)\b[^?]*\bat home\b|\bhome workout\b",
+     "A bodyweight workout at home: a circuit of squats (15), push-ups (8 to 12), lunges (10 each leg), a plank (30 "
+     "seconds), glute bridges (15) and jumping jacks or burpees (30 seconds). Rest a minute, then 2 to 4 rounds. 3 times "
+     "a week; harder over time with more reps, slower lowering, or one-leg versions."),
+)
+
+
 def body_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`), or None."""
+    """Pure logic. The rule of thumb his words ask about (`RULES`, then `EXERCISE`, an exercise sweep's how-tos), or
+    None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in RULES + EXERCISE:
         if re.search(pattern, said, re.I):
             return answer
     return None
