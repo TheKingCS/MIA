@@ -12,7 +12,9 @@ A pest sweep (2026-12-11) added the first rows: squash vine borers, cucumber and
 whiteflies, cutworms, grasshoppers, moles, voles, raccoons in the corn, tomato leaf curl, squash not setting fruit,
 bitter lettuce, damping off, neem, diatomaceous earth, BT, companion planting, beneficial insects, bindweed and weeds
 without chemicals. A garden sweep two (same day): a trouble asked by its name ("what is blossom end rot?"), lettuce
-bolting and peppers that won't turn red.
+bolting and peppers that won't turn red. A garden pest sweep (2026-12-13): early blight, insecticidal soap,
+grubs, holes in beans, crop rotation, ants, earwigs and whether neem is safe, with the question words widened (what's
+making holes, should I use, what are good bugs, what's wrong with).
 
 `trouble(words)` finds the one his words name (`TROUBLES`, checked in order, the most exact first, each needing its
 own subject in the garden; a squash family vine wilting and what's eating the cabbage family were added by a garden
@@ -101,6 +103,10 @@ TROUBLES = (
      "fresh seed-starting mix (never garden soil), water from below and let the top dry between, a fan for air, and "
      "thin crowded ones. A dusting of cinnamon or a layer of sand or vermiculite on top helps. Once a seedling's down, "
      "it won't recover: start fresh."),
+    (r"\bis neem(?: oil)?\b[^?]*\bsafe\b",
+     "Neem oil is one of the gentler sprays: low in toxicity to people, pets and birds, and gone in days. But it can "
+     "harm bees and fish: spray in the evening, never on open flowers, and keep it out of ponds and streams. Rinse "
+     "the produce before eating, test one leaf first, and follow the label of a store product."),
     (r"\bneem\b",
      "A neem oil spray: about 1 to 2 teaspoons of cold-pressed neem oil and 1/2 teaspoon of mild liquid soap per quart "
      "of warm water, shaken well and used the same day. Spray all leaf surfaces, especially underneath, in the evening "
@@ -120,7 +126,7 @@ TROUBLES = (
      "yarrow, buckwheat) that feed the insects eating pests; nasturtiums as a trap crop for aphids; mixing crops so "
      "pests don't find a whole row; and onions or garlic among carrots against carrot fly. Marigolds help with some "
      "soil nematodes only when grown densely. It cuts pests; it doesn't stop them."),
-    (r"\b(?:attract\w*|bring|encourag\w*)\b[^?]*\b(?:beneficial|good) (?:insects|bugs)\b|\b(?:ladybugs|lacewings|pollinators)\b[^?]*\b(?:attract|bring|garden)\w*\b",
+    (r"\b(?:attract\w*|bring|encourag\w*)\b[^?]*\b(?:beneficial|good) (?:insects|bugs)\b|\bwhat are (?:good|beneficial) (?:bugs|insects)\b|\b(?:ladybugs|lacewings|pollinators)\b[^?]*\b(?:attract|bring|garden)\w*\b",
      "Attracting beneficial insects: small flowers blooming spring to fall (alyssum, dill, fennel, yarrow, cilantro "
      "gone to flower, buckwheat, asters), a shallow water dish with stones, some bare ground and leaf litter left for "
      "them to overwinter, and no broad insecticides. Buying ladybugs mostly fly away; growing their food keeps them."),
@@ -186,7 +192,7 @@ TROUBLES = (
      "Japanese beetles: knock them into a bucket of soapy water in the cool morning when they're slow, every day while "
      "they're out. Skip the bag traps near the garden: they draw in more than they catch. Their grubs live in lawns, "
      "so milky spore or beneficial nematodes in the grass cut next year's."),
-    (r"\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b|\bwhat(?:'s| is) eating (?:my |the |our )?(?:cabbages?|"
+    (r"\bholes?\b[^?]*\b(?:cabbages?|broccoli|kale|collards?|cauliflower|brussels sprouts)\b|\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b|\bwhat(?:'s| is) eating (?:my |the |our )?(?:cabbages?|"
      r"broccoli|kale|collards?|cauliflower|brussels sprouts)\b",
      "Cabbage worms (green caterpillars from the little white butterflies): row cover from planting keeps the "
      "butterflies off; otherwise pick them off and look for their tiny yellow eggs under the leaves. Bt kills only "
@@ -222,6 +228,43 @@ TROUBLES = (
      "Groundhogs: a fence 3 to 4 ft tall with the top foot left loose and floppy (they climb), and the bottom buried a "
      "foot or bent out 2 ft; an electric strand 4 to 5 in off the ground outside it stops them. Live-trapping is legal "
      "in some places, not others: check your state's rules."),
+    # a garden pest sweep (2026-12-13: 12 of 40 went to the model): early blight, insecticidal soap, grubs, holes in
+    # beans, crop rotation, ants and earwigs, last so the older rows keep theirs
+    (r"\bearly blight\b",
+     "Early blight is a fungus of tomatoes and potatoes: brown spots with rings like a target, starting on the "
+     "lowest, oldest leaves, which yellow and drop. Pull off spotted leaves as you see them, mulch so soil "
+     "doesn't splash up, water at the base in the morning, give plants air, and rotate: no tomatoes or potatoes"
+     " in that bed for 3 years. A copper or biological fungicide slows it, used as its label says."),
+    (r"\b(?:make|mix)\w*\b[^?]*\binsecticidal soap\b|\binsecticidal soap\b[^?]*\brecipe\b",
+     "Homemade insecticidal soap: about 1 tablespoon of pure liquid castile soap (not dish detergent, which has"
+     " degreasers that burn leaves) per quart of water. Spray soft-bodied pests directly (aphids, whiteflies, "
+     "mites), under the leaves, in the evening; it only works wet on them. Test one leaf and wait a day, and "
+     "repeat every 4 to 7 days. A store-bought one is more reliable."),
+    (r"\bgrubs?\b[^?]*\b(?:garden|beds?|soil|vegetables)\b|\b(?:garden|beds?|soil)\b[^?]*\bgrubs?\b",
+     "White grubs in the garden (the C-shaped larvae of June and Japanese beetles): pick out the ones you dig "
+     "up for the chickens or birds, and turn the soil in fall so birds get them. Beneficial nematodes watered "
+     "into moist soil in late summer kill them safely; milky spore works in lawns against Japanese beetle "
+     "grubs. A few grubs do little harm."),
+    (r"\bbeans?\b[^?]*\bholes\b|\bholes\b[^?]*\bbeans?\b",
+     "Holes in bean leaves, by the culprit: Mexican bean beetles (copper with black spots; yellow spiny larvae "
+     "skeletonizing the undersides) and bean leaf beetles: handpick into soapy water and crush the yellow egg "
+     "clusters; slugs (ragged holes, slime, at night); Japanese beetles (lacy leaves). Row cover until bloom "
+     "keeps beetles off young plants."),
+    (r"\brotat\w*\b[^?]*\bcrops?\b|\bcrop rotation\b",
+     "Rotating crops against disease: group plants by family and move each family to a new bed every year, so a"
+     " bed grows the same family only once every 3 to 4 years: nightshades (tomatoes, peppers, potatoes, "
+     "eggplant), brassicas (cabbage, broccoli, kale), cucurbits (squash, cucumbers, melons), legumes (beans, "
+     "peas), and roots and alliums. Beans after the heavy feeders return some nitrogen."),
+    (r"\bants?\b[^?]*\b(?:garden|beds?|vegetables|plants?)\b",
+     "Ants in the garden: mostly harmless, and they eat other pests, but they farm aphids for their honeydew, "
+     "so a plant full of ants usually has aphids: wash those off and the ants leave. For a nest where it's a "
+     "nuisance, flood it a few times or put down a borax and sugar bait out of reach of pets and children. Fire"
+     " ants are another matter: ask your extension office."),
+    (r"\bearwigs?\b",
+     "Earwigs: they eat other pests and dead matter as well as seedlings and soft fruit. Trap them: a rolled-up"
+     " damp newspaper or a short piece of hose laid out in the evening, emptied into soapy water each morning, "
+     "or a shallow can of vegetable oil with a little soy sauce sunk in the soil. Clear boards and debris where"
+     " they hide by day."),
 )
 _ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
@@ -231,7 +274,12 @@ _ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|tre
                   # a garden sweep two (2026-12-11): what a trouble is, by its name ("what is blossom end rot?")
                   r"what(?:'s| is| are) (?:a |an )?(?=[a-z -]*(?:rot|bugs?|borers?|beetles?|worms?|blight|mildew|bolting)\b)|"
                   # a trouble said as it is ("my squash plants are wilting": a garden sweep, 2026-12-10)
-                  r"(?:are|is|keep) wilting)\b", re.I)
+                  r"(?:are|is|keep) wilting|"
+                  # a garden pest sweep (2026-12-13): holes, whether a remedy is safe or worth using, the good bugs,
+                  # what's wrong with a crop, and rotating against disease
+                  r"what(?:'s| is) making|is (?:neem(?: oil)?|insecticidal soap|bt|sevin) safe|should (?:i|we) use|"
+                  r"what are (?:good|beneficial) (?:bugs|insects)|what(?:'s| is) wrong with|"
+                  r"what(?:'s| is) early blight|how (?:do|can|should) (?:i|we) rotate)\b", re.I)
 
 
 def _whole(pattern: str) -> str:

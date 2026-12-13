@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # garden pests (a garden pest sweep, 2026-12-13: 12 of 40 went to the model): garden_trouble's new rows, its
+    # question words widened, and the older cabbage, beneficial insect, neem, DE and squash pollination rows.
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) making holes in (?:my|our|the) cabbage|what(?:'s| is) early blight|"
+        r"what are good bugs for the garden|is neem oil safe|how do (?:i|we) make insecticidal soap|"
+        r"how do (?:i|we) get rid of grubs in (?:my|our|the) garden|"
+        r"why are (?:my|our|the) bean leaves full of holes|"
+        r"what(?:'s| is) wrong with (?:my|our|the) zucchini, the fruit rots at the end|"
+        r"should (?:i|we) use diatomaceous earth|how do (?:i|we) rotate crops to avoid disease|"
+        r"how do (?:i|we) get rid of ants in (?:my|our|the) garden|how do (?:i|we) get rid of earwigs"
+        r")\s*[?.!]*\s*$", re.I), True),
     # goats, a third round (a goat sweep, 2026-12-13: 11 of 30 went to the model, a goat's grass clippings got the
     # horses' answer and chicken feed the flock's): animal_facts' `GOATS_THREE`, and the older lone goat and dairy rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
