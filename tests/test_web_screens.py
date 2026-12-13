@@ -20,6 +20,14 @@ from tests.engine_world import build_world
 TODAY = date.today()
 
 
+@pytest.fixture(autouse=True)
+def _today_read_again():
+    """Re-reads today before each test, so a run that crosses midnight compares the code's date with today's own,
+    never the date the file was imported on (a Windows run crossing midnight UTC failed on it, 2026-12-13)."""
+    global TODAY
+    TODAY = date.today()
+
+
 @pytest.fixture
 def world(tmp_path, monkeypatch):
     """The shared test world with an action center."""

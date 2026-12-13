@@ -132,9 +132,9 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   the felling notch, chaps, pinched bars, limbing, carburetors, bar length, gas or battery, chains, milling, firewood
   and dangerous trees; 20 had gone to the model, now all in code (`core/craft_rules.CHAINSAW`). "How do I cut down a
   leaning tree?" got plain felling; it now warns of the barber chair and says when to call an arborist.
-  `tests/test_chainsaw_sweep.py`. Loose end: four test files (`test_upkeep_missions`, `test_web_more`,
-  `test_web_progress`, `test_web_screens`) set `TODAY = date.today()` at import, so a Windows run that crosses
-  midnight UTC fails six tests (run 49042115656); a rerun on one day passes.
+  `tests/test_chainsaw_sweep.py`. Four test files (`test_upkeep_missions`, `test_web_more`, `test_web_progress`,
+  `test_web_screens`) set `TODAY = date.today()` at import, so a Windows run crossing midnight UTC failed six tests
+  (run 49042115656); each now re-reads today before every test (an autouse fixture).
 - **Welding sweep (2026-12-12):** 40 questions on a first welder, settings, striking an arc, porosity, spatter,
   penetration, thick steel, vertical and overhead, aluminum, stainless, helmets and shades, clothing, fumes, arc eye,
   duty cycle, outlets and generators, warping, grinding, practice, a trailer hitch, a welding table and torch cutting,

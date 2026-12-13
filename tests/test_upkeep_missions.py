@@ -23,6 +23,14 @@ from core.mission_manager import MissionManager
 TODAY = date.today()
 
 
+@pytest.fixture(autouse=True)
+def _today_read_again():
+    """Re-reads today before each test, so a run that crosses midnight compares the code's date with today's own,
+    never the date the file was imported on (a Windows run crossing midnight UTC failed on it, 2026-12-13)."""
+    global TODAY
+    TODAY = date.today()
+
+
 @pytest.fixture
 def ctx(tmp_path, monkeypatch):
     """Maintenance with a truck (oil due in 3 days), a furnace (filter overdue) and a mower (blades in 40 days), and
