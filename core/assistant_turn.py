@@ -4185,6 +4185,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # fencing (a fencing sweep, 2026-12-13: 23 of 40 went to the model); core/shop_facts.FENCING decides, and an
+    # animal's fence stays core/animal_facts'
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we) (?:build|put up) a fence|should (?:i|we) set (?:my )?fence posts in (?:concrete or gravel|gravel or concrete)"
+                             r"|how (?:do|can|should) (?:i|we) stretch barbed wire|how tall should a fence be for deer|how (?:do|can|should) (?:i|we) build a deer fence(?: for (?:my |the )?garden)?"
+                             r"|why is my gate sagging|how (?:do|can|should) (?:i|we) build a (?:split rail|privacy|cattle panel) fence|how (?:do|can|should) (?:i|we) keep (?:my )?(?:chickens|hens) in a fence"
+                             r"|how (?:do|can|should) (?:i|we) (?:fix|straighten) a leaning fence post|how (?:do|can|should) (?:i|we) replace a rotted fence post"
+                             r"|how long do (?:treated )?fence posts last|what wood is best for fence posts|how (?:do|can|should) (?:i|we) build a (?:hog|cattle) panel trellis"
+                             r"|how (?:do|can|should) (?:i|we) put up a temporary fence|how (?:do|can|should) (?:i|we) build a fence on a (?:slope|hill)"
+                             r"|how (?:do|can|should) (?:i|we) fence (?:a |my |the )?garden from rabbits|how close to the property line can (?:i|we) build a fence"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what fence is best for (?:goats|sheep|horses)|how (?:do|can|should) (?:i|we) use electric (?:poultry )?netting)\s*[?.!]*\s*$", re.I), True),
     # smoking, curing and keeping meat (a smoking and curing sweep, 2026-12-13: 16 of 40 went to the model, and making
     # jerky got the preserving course's herb-drying step); core/kitchen_making.MEAT and core/kitchen_sums decide
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

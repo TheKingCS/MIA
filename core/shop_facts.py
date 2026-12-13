@@ -406,6 +406,82 @@ NATURAL = (
      "the side so a glance misses your feet."),
 )
 
+# Fencing (a fencing sweep, 2026-12-13: 23 of 40 went to the model), checked first: building a fence, concrete or
+# gravel, barbed wire, split rail and privacy fences, keeping hens in, a leaning or rotted post, treated posts' life and
+# the best wood, cattle and hog panels, a temporary fence, a slope, rabbits, and the property line. Fencing for an
+# animal (goats, sheep, horses, pigs, netting) stays core/animal_facts'.
+FENCING = (
+    (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:build|put up|make) a fence\s*[?.!]*\s*$",
+     "Building a fence, in order: decide what it keeps in or out (that picks the type and height), find the property "
+     "line (a survey if in doubt) and call the utility locate line before digging; set and brace the corners and ends "
+     "first (H braces for wire), string a line between them, set line posts along it, then hang the wire, rails or "
+     "boards, then the gates. Ask about a type (woven wire, high tensile, split rail, privacy, electric) for its own "
+     "steps."),
+    (r"\bconcrete or gravel\b|\bgravel or concrete\b|\b(?:concrete|gravel)\b[^?]*\b(?:better|vs|versus)\b[^?]*\bposts?\b",
+     "Concrete or gravel for fence posts: gravel (or tamped soil) lets water drain, so wooden posts rot slower, and "
+     "they're easy to replace; tamp it every few inches. Concrete holds better in loose or sandy soil and for gate and "
+     "corner posts, but a wood post in a concrete cup can rot at the top of the concrete: put gravel under it and slope "
+     "the top away. Metal posts are fine in concrete."),
+    (r"\b(?:stretch|tighten|string|put up|install)\w*\b[^?]*\bbarbed wire\b",
+     "Stretching barbed wire: braced corners first, a wire stretcher or come-along with a grip, heavy leather gloves, "
+     "long sleeves and eye protection. Tie off at one corner, roll the wire out along the line (never off the spool by "
+     "hand), stretch to snug (no sag, not twanging), wrap it round the far post and tie it off, then staple or clip it "
+     "to line posts, bottom strand first. Stand to the side while stretching: a snapped wire whips."),
+    (r"\bsplit[- ]rail\b",
+     "A split rail fence: posts with mortised holes (two or three rails) every 8 to 10 ft, about 2 ft in the ground. Set "
+     "the first post, slide the rails' tapered ends in, set the next post over them, and work along, tamping each hole. "
+     "Rail ends overlap in the mortises. It marks a line and keeps horses or cattle back, but not small animals: add "
+     "welded wire to the inside for dogs or hens."),
+    (r"\bprivacy fence\b",
+     "A privacy fence: 4x4 posts (6x6 for gates) every 6 to 8 ft, about 2 ft deep and set in concrete or tamped gravel, "
+     "with two or three 2x4 rails between them and boards (pickets) nailed or screwed to the rails, a small gap for "
+     "swelling. Check the height your town allows (often 6 ft in back yards) and whether the good side must face out."),
+    (r"\b(?:keep|stop)\b[^?]*\b(?:chickens?|hens?)\b[^?]*\b(?:in|inside)\b[^?]*\bfence\b|\b(?:chickens?|hens?)\b[^?]*\b(?:fly|flying|get) (?:over|out)\b",
+     "Keeping hens in a fence: 4 to 6 ft of welded wire or poultry netting, and clip one wing's flight feathers (it "
+     "doesn't hurt) so light breeds can't fly over. Heavy breeds rarely fly. A covered run stops flyers and hawks; "
+     "electric poultry netting keeps hens in and foxes out. Bury or skirt the bottom against diggers."),
+    (r"\b(?:fix|straighten|repair)\w*\b[^?]*\bleaning\b[^?]*\bpost\b|\bleaning (?:fence )?post\b",
+     "Fixing a leaning fence post: dig beside it on the leaning side, push it plumb, and brace it while you tamp gravel "
+     "or pour concrete in. If it's rotted at the ground, replace it, or bolt a metal post mender (a steel spike driven "
+     "beside it) on. A whole fence leaning means the line posts are too shallow or a brace failed."),
+    (r"\b(?:replace|change)\w*\b[^?]*\brott\w*\b[^?]*\bpost\b|\brott\w* (?:fence )?post\b",
+     "Replacing a rotted fence post: take off or loosen the wire or rails, dig out or jack out the stub (a high-lift jack "
+     "and chain pulls it; break up old concrete with a bar), set the new post as deep as the others in gravel or "
+     "concrete, plumb and in line, and refasten. Use ground-contact rated posts (UC4A or better)."),
+    (r"\bhow long\b[^?]*\b(?:treated )?(?:fence )?posts?\b[^?]*\blast\b",
+     "Treated fence posts: ground-contact rated posts (UC4A, or UC4B for heavy use) often last 15 to 25 years; ones rated "
+     "only for above ground rot in a few. Untreated pine lasts 2 to 5. Gravel at the base helps; cut ends need a brush-on "
+     "preservative."),
+    (r"\b(?:what|which)\b[^?]*\bwood\b[^?]*\bfence posts?\b|\bbest\b[^?]*\bfence posts?\b",
+     "The best wood for fence posts: black locust and osage orange last 25 years or more untreated (the old farm "
+     "posts), then white oak heartwood and cedar or redwood heartwood (10 to 20). Otherwise pressure-treated pine rated "
+     "for ground contact. Peel the bark and set them in gravel."),
+    (r"\b(?:cattle|livestock|stock) panel\w*\b[^?]*\bfence\b|\bfence\b[^?]*\b(?:cattle|livestock|stock) panels?\b",
+     "A cattle panel fence: 16 ft by 50 in welded rod panels, wired or clipped to T-posts about every 8 ft (or wood "
+     "posts), overlapping one square at the ends. Strong, quick and movable: good for pens, small paddocks and goats "
+     "(hog panels, with smaller squares at the bottom, keep kids and piglets in). No stretching or bracing needed."),
+    (r"\b(?:hog|cattle) panel\b[^?]*\btrellis\b|\btrellis\b[^?]*\b(?:hog|cattle) panel\b",
+     "A hog or cattle panel trellis (an arch): two T-posts or rebar stakes at each corner of the span (about 5 to 6 ft "
+     "wide), bend the 16 ft panel into an arch between them and wire its ends to the stakes. Plant climbers (beans, "
+     "cucumbers, squash, gourds) along both sides. Gloves: the cut ends are sharp."),
+    (r"\btemporary fenc\w*\b|\bportable fenc\w*\b",
+     "A temporary fence: electric polywire or polytape on step-in posts with a portable charger (solar), or electric "
+     "netting for sheep, goats and poultry, or cattle panels on T-posts. Animals must be trained to electric first (a "
+     "small pen with a strong fence behind the hot wire). Check the voltage with a tester every day."),
+    (r"\bfenc\w*\b[^?]*\b(?:slope|hill|hillside|uneven ground)\b",
+     "A fence on a slope: wire fences follow the ground (contour), and the posts at the bottom of a dip need tying down "
+     "(the wire pulls them up). Board and panel fences step down in level sections (racking for small slopes). Set "
+     "posts plumb, not square to the slope, and brace both ends of each change in direction."),
+    (r"\bfenc\w*\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\b(?:out of|from)\b[^?]*\bgarden\b",
+     "Fencing rabbits out of a garden: chicken wire or 1 in mesh about 2 to 3 ft tall, with the bottom 6 in bent outward "
+     "into an L and buried or pinned, so they can't dig under. Gates closed and gaps under them blocked. A low electric "
+     "strand at about 4 in works too."),
+    (r"\bproperty line\b[^?]*\bfence\b|\bfence\b[^?]*\bproperty line\b",
+     "How close to a property line a fence can go is set by your town or county (some allow on the line, many ask a few "
+     "inches to feet back, and HOAs have rules): call the zoning or building office. Find the line by a survey or its "
+     "corner pins, not an old fence. Built a little inside it, the fence is yours to reach and keep."),
+)
+
 # Roofs and siding, checked after `NATURAL` (a roofing and siding sweep, 2026-12-12: 33 of 40 went to the model). Falls
 # from roofs and ladders kill: every answer that puts him on a roof or a ladder says how to stay on it.
 _FALL = ("Roof work is the commonest fatal fall at home: on anything steeper than about 4:12, a harness tied to a roof "
@@ -1046,11 +1122,11 @@ RULES = (
 
 
 def shop_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
+    """Pure logic. The rule of thumb his words ask about (`FENCING` first, then `CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
     `ROOF`, roofs and siding, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in CONCRETE + NATURAL + ROOF + RULES:
+    for pattern, answer in FENCING + CONCRETE + NATURAL + ROOF + RULES:
         if re.search(pattern, said, re.I):
             return answer
     return None

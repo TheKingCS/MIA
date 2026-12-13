@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Fencing sweep (2026-12-13):** 40 fencing questions, now all in code; 23 had gone to the model. New
+  `core/shop_facts.FENCING` (building a fence, concrete or gravel, barbed wire, split rail, privacy, hens, leaning and
+  rotted posts, post wood and life, cattle and hog panels, temporary fences, slopes, rabbits, the property line); an
+  animal's fence stays `animal_facts`'. Found on the way: `animal_facts.say` would read "split rail fence" as a hive
+  split, "hog panel trellis" as a pig's pregnancy and "rabbits" in a garden as a rabbit's; routes keep them on the
+  shop. `tests/test_fencing_sweep.py`.
 - **Smoking and curing sweep (2026-12-13):** 40 questions on smoking, curing, sausage, brining, butchering and freezing
   meat, now all in code; 16 had gone to the model, and "how do I make jerky?" got the preserving course's step on
   drying herbs (it now goes to `jerky_time`, which heats the meat to 160 F first). New rows lead
