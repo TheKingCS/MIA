@@ -4185,6 +4185,17 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # a second round of cleaning (a cleaning sweep, 2026-12-13: 26 of 40 went to the model): house_fixes'
+    # `CLEANING_TWO`, and craft_rules' water ring on wood.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get rid of (?:soap scum|pet odou?r)|"
+        r"how do (?:i|we) clean (?:a |the |my )?(?:stainless steel appliances|hardwood floors|burnt pot|stained coffee mug|"
+        r"baseboards|ceiling fans|blinds|couch|car seats|walls|stove ?top|garbage can|fridge|bathtub|fireplace|"
+        r"humidifier|vacuum filter|pillows|kettle|inside of (?:my|the) car)|"
+        r"how do (?:i|we) clean vomit out of (?:the )?carpet|how do (?:i|we) get gum out of (?:the )?carpet|"
+        r"how do (?:i|we) deep clean (?:a|the|my) kitchen|how often should (?:i|we) wash (?:my|our|the) sheets"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) remove a water ring from wood\s*[?.!]*\s*$", re.I), True),
     # the grill (a grilling sweep, 2026-12-13: 34 of 40 went to the model): kitchen_making's `GRILL`, its older
     # chimney starter and Dutch oven rows, and house_fixes' cast iron.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

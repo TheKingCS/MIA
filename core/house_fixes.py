@@ -59,6 +59,10 @@ an energy audit, outlets, the water bill and a drip's waste, and pipe insulation
 A wildlife sweep (2026-12-13) adds `CRITTERS` after `ENERGY`: raccoons, squirrels and bats, wasps and carpenter bees,
 snakes, mice in a car, termites, carpenter and fire ants, ticks, fleas, cockroaches, mosquitoes, nesting birds,
 woodpeckers, chipmunks, bears, possums and gophers.
+A second cleaning sweep (2026-12-13) adds `CLEANING_TWO` before `CLEANING`: soap scum, stainless, hardwood, a burnt
+pot, a mug, baseboards, fans, blinds, a couch, pet odor, vomit and gum, a car's inside and seats, walls, a stove top, a
+garbage can, a fridge, a deep-cleaned kitchen, a tub, a fireplace, a humidifier, a vacuum filter, pillows, sheets and
+a kettle.
 """
 
 from __future__ import annotations
@@ -1558,6 +1562,124 @@ CRITTERS = (
 )
 
 
+# A second round of cleaning (a cleaning sweep, 2026-12-13: 26 of 40 went to the model, a ceiling fan's cleaning got
+# installing one and a kettle got the coffee maker): soap scum, stainless steel, hardwood floors, a burnt pot, a
+# stained mug, baseboards, ceiling fans, blinds, a couch, pet odor, vomit and gum in carpet, a car's inside and seats,
+# walls, a stove top, a garbage can, a fridge, a deep-cleaned kitchen, a bathtub, a fireplace, a humidifier, a vacuum
+# filter, pillows, sheets and a kettle. Checked before the exclusion, with `CLEANING`.
+CLEANING_TWO = (
+    (r"\bsoap scum\b",
+     "Soap scum: spray with equal parts hot white vinegar and dish soap, leave 15 to 30 minutes, scrub with a "
+     "non-scratch sponge, and rinse. Heavy buildup: a paste of baking soda and vinegar, or a magic eraser. A squeegee "
+     "after each shower keeps it off. Not vinegar on natural stone (marble, travertine): a stone cleaner."),
+    (r"\bclean\w*\b[^?]*\bstainless(?: steel)?\b",
+     "Cleaning stainless steel: warm water and a drop of dish soap on a microfiber cloth, wiped with the grain, then "
+     "dried. Fingerprints: a little white vinegar, then a few drops of mineral or olive oil buffed in with the grain. "
+     "No steel wool, bleach or abrasive powders."),
+    (r"\bclean\w*\b[^?]*\b(?:hardwood|wood) floors?\b",
+     "Cleaning hardwood floors: sweep or vacuum (no beater bar) first, then a barely damp microfiber mop with a "
+     "hardwood cleaner or a drop of dish soap in water; never soak it, never steam mops, and skip vinegar and oil "
+     "soaps, which dull the finish. Dry any wet spot. Felt pads under furniture, mats at the doors."),
+    (r"\b(?:burnt|burned|scorched)\b[^?]*\b(?:pots?|pans?)\b|\b(?:pots?|pans?)\b[^?]*\b(?:burnt|burned|scorched)\b",
+     "A burnt pot: cover the bottom with water and a cup of vinegar, bring it to a boil, take it off the heat, add 2 "
+     "tablespoons of baking soda (it fizzes), and scrape when it cools. Still stuck: a paste of baking soda and a "
+     "little water overnight, or a dryer sheet soaking in hot water. Bar Keepers Friend for stainless; never "
+     "abrasives on nonstick."),
+    (r"\b(?:stained|tea|coffee)\b[^?]*\bmugs?\b|\bmugs?\b[^?]*\bstain\w*\b",
+     "Coffee or tea stains in a mug: a paste of baking soda and a little water rubbed with a damp cloth, or a "
+     "denture tablet in hot water for an hour, then rinse. A spoonful of salt with a little vinegar scrubs too."),
+    (r"\bclean\w*\b[^?]*\bbaseboards?\b",
+     "Cleaning baseboards: vacuum with the brush attachment first, then wipe with warm water and a drop of dish soap "
+     "on a microfiber cloth (or a magic eraser on scuffs), and dry. A dryer sheet wiped over them afterwards keeps "
+     "dust off a while. A long-handled mop saves the knees."),
+    (r"\bclean\w*\b[^?]*\bceiling fans?\b",
+     "Cleaning a ceiling fan: switch it off. Slide an old pillowcase over each blade and pull it back, so the dust "
+     "falls into the case, not on you. Then wipe each blade with a damp cloth and a little all-purpose cleaner. A "
+     "sturdy step stool, never a chair."),
+    (r"\bclean\w*\b[^?]*\bblinds\b",
+     "Cleaning blinds: close them one way, dust or vacuum with the brush, then the other way. Grimy ones: a sock over "
+     "your hand dipped in equal parts warm water and vinegar, wiping each slat, or take them down and soak them in the "
+     "tub with dish soap, then hang to dry. Fabric and wood blinds: vacuum and spot-clean only."),
+    (r"\bclean\w*\b[^?]*\b(?:couch|sofa|upholstery)\b",
+     "Cleaning a couch: check the tag first: W means water-based cleaner, S solvent only, WS either, X vacuum only. "
+     "Vacuum it all, sprinkle with baking soda for 20 minutes and vacuum again. Spots: a little dish soap in warm "
+     "water (or rubbing alcohol for S), dabbed, never rubbed, tested on a hidden spot."),
+    (r"^(?![^?]*\bskunk\w*\b)[^?]*\b(?:pet|dog|cat) (?:odou?rs?|smells?|urine|pee)\b",
+     "Pet odor: an enzyme cleaner (it breaks down urine; ordinary cleaners don't), soaked in where the smell is and "
+     "left to dry; a black light finds old spots. Wash pet bedding hot weekly, baking soda on carpets and furniture "
+     "overnight then vacuumed, and air the house. Never ammonia: it smells like urine to them."),
+    (r"\b(?:vomit|throw ?up|puke)\b[^?]*\bcarpet\b|\bcarpet\b[^?]*\b(?:vomit|throw ?up|puke)\b",
+     "Vomit on carpet: gloves on, scrape up the solids with a spatula, then cover it thickly with baking soda for 15 "
+     "minutes and vacuum it. Then blot with a cloth and a tablespoon of dish soap and a tablespoon of white vinegar in "
+     "2 cups of warm water, rinse with plain water, and blot dry. An enzyme cleaner takes the last smell."),
+    (r"\bgum\b[^?]*\b(?:carpet|rug|clothes|hair|couch|fabric)\b",
+     "Gum out of carpet or fabric: freeze it with ice in a bag until it's brittle, then chip it off with a spoon or "
+     "butter knife. The rest: a little rubbing alcohol or a dab of peanut butter or oil worked in, then dish soap and "
+     "water to clean the oil out."),
+    (r"\bclean\w*\b[^?]*\b(?:inside of (?:my |the )?(?:car|truck)|(?:car|truck)(?:'s)? (?:inside|interior))\b|\b(?:car|truck) interior\b",
+     "Cleaning a car's inside: everything out, floor mats out and shaken, then vacuum from the top down (seats, "
+     "between them, the floor, the trunk). Wipe the dash, doors and console with a damp microfiber cloth and an "
+     "interior cleaner (no greasy shine products on the wheel or pedals). Glass last with a glass cleaner. Mats "
+     "scrubbed and dried before they go back."),
+    (r"\bclean\w*\b[^?]*\b(?:car|truck) seats?\b|\b(?:car|truck) seats?\b[^?]*\bclean\w*\b",
+     "Cleaning car seats: vacuum first. Cloth: an upholstery cleaner or a little dish soap in warm water, scrubbed "
+     "with a soft brush, then blotted and left to dry with the windows open. Leather: a leather cleaner on a cloth, "
+     "then a conditioner. Test on a hidden spot."),
+    (r"\bclean\w*\b[^?]*\b(?:painted )?walls\b|\bwash\w*\b[^?]*\bwalls\b",
+     "Cleaning walls: dust them first with a dry microfiber mop. Then warm water with a little dish soap, a sponge "
+     "wrung nearly dry, working from the bottom up (drips run clean over clean wall, not over dirty), and rinse. Flat "
+     "paint is delicate: gentle, and test first. A magic eraser for scuffs, lightly."),
+    (r"\bclean\w*\b(?![^?]*\bglass\b)[^?]*\b(?:stove ?top|cooktop|burners|range top)\b",
+     "Cleaning a stove top: cool first. Gas: grates and caps soaking in hot soapy water, the top wiped with dish soap "
+     "and a sponge, baked-on spots under a baking soda paste. Electric coils: wipe them, soak the drip pans. Glass: "
+     "a cooktop cleaner or baking soda and vinegar, then a razor scraper at a low angle for burnt bits."),
+    (r"\bclean\w*\b[^?]*\b(?:garbage|trash) (?:can|bin)s?\b",
+     "Cleaning a garbage can: rinse it out with a hose, then scrub inside with hot water, dish soap and a long brush, "
+     "a cup of vinegar or a little bleach in water for the smell (never both). Dry it upside down in the sun. A "
+     "sprinkle of baking soda in the bottom and bags tied tight keep it fresher."),
+    (r"\bclean\w*\b[^?]*\b(?:fridge|refrigerator)\b(?! coils)",
+     "Cleaning a fridge: everything out (and expired things thrown away), shelves and drawers out to wash in warm "
+     "soapy water, the inside wiped with a solution of 2 tablespoons of baking soda in a quart of warm water (no "
+     "harsh cleaners where food goes), the door gaskets too. Dry before refilling. An open box of baking soda for "
+     "smells."),
+    (r"\bdeep clean\w*\b[^?]*\bkitchen\b",
+     "Deep-cleaning a kitchen, top to bottom: cabinet tops and the range hood filter, then cabinet fronts "
+     "(degreaser), the fridge inside and out, the oven and stove top, the microwave, small appliances, the backsplash "
+     "and counters, the sink and disposal (ice and lemon), the dishwasher filter, and the floor last, edges included. "
+     "One area a day works too."),
+    (r"\bclean\w*\b[^?]*\b(?:bath ?tub|tub)\b",
+     "Cleaning a bathtub: spray it with a bathroom cleaner (or hot vinegar and dish soap for soap scum), leave 10 "
+     "minutes, scrub with a non-scratch sponge, rinse. A baking soda paste for stains. Acrylic and fiberglass: no "
+     "abrasives. A jetted tub: run it with hot water and dishwasher detergent to clear the pipes."),
+    (r"\bclean\w*\b[^?]*\bfireplace\b",
+     "Cleaning a fireplace: the ashes cold (at least 24 hours, better 48), a dust mask, shoveled into a metal can with "
+     "a lid, kept outside away from the house. Sweep, then scrub the firebox brick with a stiff brush and water with a "
+     "little dish soap (or TSP substitute) and rinse lightly. Glass doors: a fireplace glass cleaner or wet ash on a "
+     "paper towel. The chimney swept and inspected yearly."),
+    (r"\bclean\w*\b[^?]*\bhumidifier\b",
+     "Cleaning a humidifier, weekly: unplug it, empty it, fill the tank with white vinegar (or 1 part to 4 of water) "
+     "for 30 minutes to loosen scale, scrub with a soft brush, rinse well, and dry. Use distilled water if you can "
+     "(no white dust), and change the water daily: standing water grows mold and bacteria."),
+    (r"\bclean\w*\b[^?]*\bvacuum(?: cleaner)?(?:'s)? filters?\b|\bvacuum filters?\b",
+     "Cleaning a vacuum filter: unplug it. Foam and washable filters: tap out the dust outside, rinse in cold water "
+     "(no soap unless the maker says), and dry for a full 24 hours before putting back. Paper and HEPA filters marked "
+     "not washable: tap out and replace every 6 to 12 months. Empty the bin before it's full."),
+    (r"\b(?:clean|wash)\w*\b[^?]*\bpillows?\b",
+     "Washing pillows: most down and polyester pillows go in the washer, two at a time for balance, on a gentle warm "
+     "cycle with a little detergent and an extra rinse, then dried on low with dryer or tennis balls until completely "
+     "dry (damp pillows mold). Memory foam: spot clean only, and air it. Every 3 to 6 months; replace every 1 to 2 "
+     "years."),
+    (r"\bhow often\b[^?]*\b(?:wash|change)\b[^?]*\b(?:sheets|bedding|pillowcases)\b",
+     "Washing sheets: once a week (every 3 to 4 days for pillowcases, more if you're ill or sweat a lot), in the "
+     "warmest water the label allows. Pillows every few months, the mattress protector monthly, blankets and "
+     "comforters every few months."),
+    (r"\b(?:clean|descal\w*)\b[^?]*\bkettle\b",
+     "Descaling a kettle: fill it half with equal parts white vinegar and water (or a tablespoon of citric acid in "
+     "water), bring it to a boil, let it sit an hour, then pour out, wipe, and boil plain water once or twice to "
+     "rinse. Monthly in hard water."),
+)
+
+
 # a dryer, oven or freezer that isn't the kitchen's or laundry's (a hair dryer, a camper's fridge, a grain dryer)
 _NOT_APPLIANCE = re.compile(r"\b(?:hair|blow|grain|food|clothes ?line) dryers?\b|\b(?:car|truck|camper|rv|boat|van|"
                             r"trailer|dorm|mini|solar|propane|12 ?v(?:olt)?)\b", re.I)
@@ -1867,7 +1989,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
-    in and around the house (`CRITTERS`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    in and around the house (`CRITTERS`), a second round of cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
@@ -1877,7 +1999,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + CLEANING_TWO + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):
