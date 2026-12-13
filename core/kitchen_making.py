@@ -3,7 +3,8 @@ core.kitchen_making
 =====================
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
-model). A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every
+model). An egg sweep (2026-12-13) puts `EGGS` ahead of all: fresh eggs peeled, eggs frozen, dried (cooked first),
+kept long, and duck eggs. A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every
 plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CANNING` first of all: green beans' pressure
 canner, headspace, jars that break, lemon juice in tomatoes, doubling jam, pectin, table salt and vinegar for
 pickling, sterilizing and stacking jars, leaving them to sit, siphoning, soup and crunchy pickles, with the USDA's
@@ -1902,8 +1903,41 @@ CANNING = (
 )
 
 
+EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
+    (r"\b(?:hard[- ]?boil\w*|boil\w*)\b[^?]*\beggs?\b[^?]*\bpeel\w*\b|\bpeel\w*\b[^?]*\b(?:hard[- ]?boiled |boiled |fresh )?eggs?\b",
+     "Fresh eggs peel hard because the white sticks to the shell's membrane. Steam them instead of boiling: an inch "
+     "of water at a full boil, eggs straight from the fridge in a steamer basket, lid on, 12 to 13 minutes for hard, "
+     "then straight into ice water for 15 minutes. Or lower them into already-boiling water (never a cold start). Crack "
+     "them all over and peel under running water, from the fat end. Week-old eggs peel easier still."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) freeze (?:fresh |raw |extra )?eggs\b",
+     "Freezing eggs: out of the shell, never in it. Beat whole eggs just to blend with a pinch of salt (for savory) or "
+     "1/2 tsp sugar a cup (for baking) so the yolks don't turn gummy, and freeze in muffin tins or ice cube trays (one "
+     "egg is about 3 tbsp), then bag them, labeled. Whites freeze plain; yolks need the salt or sugar. Best within a "
+     "year; thaw in the fridge and cook them thoroughly."),
+    (r"\b(?:dehydrat\w*|dry|drying|powder\w*)\b[^?]*\beggs?\b|\begg powder\b|\bpowdered eggs\b",
+     "Drying eggs at home: the USDA doesn't recommend drying raw eggs at home (it can't get them hot enough to kill "
+     "salmonella). The safer home way is to cook them first: scramble them plain with no fat, dry the crumbles at 145 "
+     "F until hard and brittle, grind, and keep in an airtight jar in the fridge or freezer, using within a few months. "
+     "For long storage, store-bought powdered eggs keep years. Freezing (ask \"how do I freeze eggs?\") keeps far "
+     "better."),
+    (r"^(?![^?]*\b(?:lay\w*|hens?|chickens?|coop|nest\w*|freezing in)\b)[^?]*?\b(?:store|keep|preserv\w*)\b[^?]*\beggs?\b"
+     r"[^?]*\b(?:long|long time|months|year|winter|long-term|long term)\b",  # laying, and eggs in the coop, are the hens'
+     "Keeping eggs a long time: unwashed eggs in the fridge keep 3 months or more; washed ones about 5 weeks. "
+     "Freezing, out of the shell, keeps them a year (ask \"how do I freeze eggs?\"). Water glassing in pickling lime "
+     "is an old method many use for 8 to 12 months, but it isn't tested by the USDA: only clean, unwashed, uncracked "
+     "eggs, and float-test before use. Oiling or mineral-oil coating and pickling are shorter-term, and pickled eggs "
+     "stay in the fridge."),
+    (r"\bduck eggs?\b",
+     "Duck eggs: bigger (about 70 g against a large chicken egg's 50 g), with more yolk and a firmer white, and "
+     "richer. Wonderful for baking (cakes rise higher, custards set richer): use 2 duck eggs for 3 chicken eggs, or "
+     "weigh them. Great fried, scrambled and in pasta. The whites whip but take longer. Cook them firm like chicken "
+     "eggs, and peel boiled ones after a long ice bath (they stick)."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (canning's second round, `CANNING`, first;
+    """Pure logic. The preserving or making step his words ask about (eggs in the kitchen, `EGGS`, first; canning's
+    second round, `CANNING`, next;
     baking's troubles, `BAKING`, next, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
@@ -1911,7 +1945,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
     last), or None."""
     said = str(words or "")
-    for pattern, answer in CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in EGGS + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # eggs (an egg sweep, 2026-12-13: 11 of 30 went to the model): kitchen_making's `EGGS` and its refrigerating
+    # row; animal_facts' egg freshness, washing and `HENS` rows (pale and double yolks, a fertile egg).
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"do (?:farm|fresh|backyard|chicken) eggs need to be refrigerated|"
+        r"how do (?:i|we) freeze (?:fresh )?eggs|why are (?:my|our|the) hard[- ]?boiled eggs hard to peel|"
+        r"how do (?:i|we) hard[- ]?boil fresh eggs so they peel|how do (?:i|we) dehydrate eggs|"
+        r"how do (?:i|we) store eggs for a long time|what can (?:i|we) make with duck eggs"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) do the float test(?: for eggs)?|how do (?:i|we) clean dirty eggs|"
+        r"why are (?:my|our|the) egg yolks pale|is it safe to eat a fertili[sz]ed egg|"
+        r"why do (?:my|our|the) eggs have double yolks"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the orchard, a third round (a fruit tree sweep, 2026-12-13: 10 of 30 went to the model): land_rules' `ORCHARD`
     # (black on apple leaves, splitting fruit, young trees through winter, a pollinator), and the older planting,
     # rootstock, dormant oil, bird netting, apple seed and cider rows.

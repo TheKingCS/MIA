@@ -25,7 +25,7 @@ RHDV2 (reportable), coccidiosis, sore hocks, nails, manure, pasture, angoras, ch
 - **Weaning, weights and space** (`WEANING`, `WEIGHT`, `SPACE`: the young named for its animal, "a calf", "piglets"),
   **a pig's feed** (`PIG_FEED`), **a hen's feed** (`HEN_FEED`; for a number of hens or his own flock, `feed_for`, in pounds and 50 lb bags), **the hens' water in a freeze** (`WATER_FROZEN`), **hens without food or water** (`HENS_WITHOUT`), **whether eggs are still good** (`EGGS_GOOD`), **a swarm of bees** (`BEES_SWARM`), **when to order chicks**
   (`ORDER_CHICKS`), **bees through winter** (`BEES_WINTER`), **the herd's care** (`STOCK`, `stock_answer`: a birth, milking, mastitis and its test, drying off, a milking machine
-and a milk stand (a dairy sweep, 2026-12-12), disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`; `BEES_TWO` first, a bee sweep three 2026-12-12: capped honey, moisture,
+and a milk stand (a dairy sweep, 2026-12-12), disbudding, worms, milk fever, pigs, sheep, rabbits, ducks, turkeys; and a small stock sweep 2026-12-11, first: feeding rabbits, ducks, turkeys, quail and geese, sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers, a limp, angel wing, heat lamps for waterfowl and poults, turkeys laying, blackhead, quail space, guineas, guard geese and predators), **the flock's everyday care** (`HENS`, `hen_answer`, a chicken sweep 2026-12-11: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs (and dirty eggs, farm eggs in the fridge, an egg sweep 2026-12-13, with pale and double yolks and fertile eggs), winter light, pasty butt, grit, oyster shell, clipping a wing), **keeping bees** (`BEES`, `bee_answer`; `BEES_TWO` first, a bee sweep three 2026-12-12: capped honey, moisture,
 bottling, creamed honey, inspections, the smoker, a laying worker, swarm signs, a mite wash, oxalic acid, wax moths,
 fondant and winter feeding, supers, an excluder, robbing, stings, combining, siting, a waterer; starting, mites and a mite count, a queenless hive, syrup, honey without an extractor, wax, plants, how far they fly, hives an acre, bears, the hive's kind, a split), **the fryers does raise a year** (`rabbits_a_year`), **how long a goat milks** (`GOAT_MILKING`), **the coop's cleaning** (`COOP_CLEANING`) and **worming goats by need**
   (`WORMING`: FAMACHA and a fecal egg count, never the calendar), the same evening.
@@ -1408,6 +1408,19 @@ STOCK = (
 # The flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model), each by its subject; the
 # flock's own numbers (feed, laying, life) stay the constants above
 HENS = (
+    # an egg sweep (2026-12-13): pale yolks, double yolks, a fertile egg on the plate
+    (r"\b(?:pale|light|yellow|orange|dark)\b[^?]*\byolks?\b|\byolks?\b[^?]*\b(?:pale|light|so yellow|orange|dark)\b",
+     "Yolk color is the hen's diet: greens, grass, bugs, yellow corn, alfalfa and marigold petals make deep orange "
+     "yolks; a feed based on wheat or white corn with no greens makes pale ones. The egg is just as good. For darker "
+     "yolks, let them range or throw them greens, weeds and garden scraps, or a handful of alfalfa pellets."),
+    (r"\bdouble[- ]?yolk\w*\b|\btwo yolks\b",
+     "Double yolks: two yolks released together, most often from young pullets just starting to lay (their system "
+     "isn't regular yet), some heavy breeds, and hens at the end of a laying season. Harmless and safe to eat. They "
+     "rarely hatch, so leave them out of the incubator."),
+    (r"\b(?:fertil\w*|rooster)\b[^?]*\beggs?\b[^?]*\b(?:safe|eat|eating|taste|different|ok)\b|\b(?:eat|eating)\b[^?]*\bfertil\w* eggs?\b",
+     "Fertile eggs are safe to eat and taste the same. Nothing develops unless the egg is kept warm (about 99 F) under "
+     "a hen or in an incubator: collect daily and keep them cool and they stay just eggs. The small white ring on a "
+     "fertile yolk is the germ; a blood spot is a broken vessel, not a chick."),
     # a second chicken sweep (2026-12-11: each went to the model), before the rows below
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|keep|make) (?:my |the |our )?(?:chickens|hens|flock) (?:to )?lay\w*(?: (?:more )?eggs)? (?:in|through|during|over) (?:the )?winter\b|\bwhy (?:don'?t|do) (?:my )?(?:chickens|hens) (?:not )?lay in (?:the )?winter\b",
      "Hens and winter laying: they slow or stop because days drop below about 14 hours of light, and many molt in fa"
@@ -1556,7 +1569,9 @@ HENS = (
      "are just as good to eat. A rooster protects the flock and keeps order, but he's loud, can be hard on hens (and "
      "people), and many towns that allow hens forbid roosters."),
     (r"\b(?:wash|washing|rinse)\b[^?]*\b(?:fresh |farm )?eggs?\b|\beggs?\b[^?]*\b(?:washed|unwashed)\b|"
-     r"\bclean\w* (?:fresh |farm |chicken |the |my )?eggs\b|\brefrigerat\w*\b[^?]*\bfresh eggs\b|\bfresh eggs\b[^?]*\brefrigerat\w*\b",
+     r"\bclean\w* (?:fresh |farm |chicken |the |my |dirty |muddy )?eggs\b|\bdirty eggs\b|"
+     # farm or backyard eggs and the fridge (an egg sweep, 2026-12-13)
+     r"\brefrigerat\w*\b[^?]*\b(?:fresh|farm|backyard|chicken) eggs\b|\b(?:fresh|farm|backyard|chicken) eggs\b[^?]*\brefrigerat\w*\b",
      "Fresh eggs: unwashed, they keep their bloom, a coating that seals out bacteria, and stay good on the counter about "
      "2 weeks (longer in the fridge). Wash only right before using, or wash dirty ones with water warmer than the egg "
      "(at least 20 F warmer, never cold, which pulls bacteria in), dry them, and refrigerate them from then on. Clean "
