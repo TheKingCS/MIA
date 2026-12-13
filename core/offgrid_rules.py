@@ -463,6 +463,13 @@ RULES = (
      "and stabilizer, and clean the carburetor (or just its main jet). Next: a dirty air filter, low oil, or a sticky "
      "governor linkage. On an eco-throttle with almost no load some hunting is normal; put a load on it and see. "
      "Work on it only off and cool, with the plug wire pulled."),
+    # wiring a panel to a battery (an electrical sweep, 2026-12-13: it went to the model)
+    (r"\b(?:wire|connect|hook)\w*\b[^?]*\bsolar panels?\b[^?]*\bbatter(?:y|ies)\b",
+     "Wiring a solar panel to a battery: always through a charge controller sized for the panel's amps (and its "
+     "voltage), never panel straight to battery. Order: controller to the battery first (with a fuse on the positive "
+     "wire right at the battery, sized for the wire), then the panel to the controller (cover the panel or work in the "
+     "dark: it's live in light), then loads to the controller's load terminals or the battery through their own "
+     "fuses. Wire thick enough for the amps and length; red positive, black negative, and check polarity twice."),
     (r"\bpwm\b[^?]*\bmppt\b|\bmppt\b[^?]*\bpwm\b",
      "PWM against MPPT charge controllers: a PWM controller connects the panel straight to the battery, so the panel "
      "works at the battery's voltage and wastes the rest; it's cheap and fine for a small 12 V panel matched to a "
@@ -1277,7 +1284,7 @@ POWER = (
      "Watts to amps: amps = watts divided by volts. A 1,200 W heater draws 10 A at 120 V, but 100 A from a 12 V "
      "battery through an inverter (plus about 10% for the inverter's losses). Watts = volts times amps, so the same "
      "power at a higher voltage needs fewer amps and thinner wire."),
-    (r"\bwhat(?:'s| is| are) (?:a |an )?(?:manual |automatic )?(?:transfer switch|interlock)",
+    (r"\bwhat(?:'s| is| are) (?:a |an )?(?:manual |automatic |generator |breaker )?(?:transfer switch|interlock)",
      "A transfer switch connects a generator to chosen house circuits while cutting them off from the grid, so "
      "the generator can never feed power back down the line (which can kill a lineworker and burn out the "
      "generator when power returns). A manual one is a small panel of switches; an automatic one starts a standby "

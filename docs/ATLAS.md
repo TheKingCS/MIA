@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2600 files, 542,003 lines; 2600 files describe themselves; 27,750 of 27,896 classes and functions are documented.
+2600 files, 542,115 lines; 2600 files describe themselves; 27,752 of 27,898 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 305,904 lines; 13,582 of 13,660 classes and functions documented
+949 files, 305,995 lines; 13,582 of 13,660 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1229 files, 149,590 lines; 11,724 of 11,792 classes and functions documented
+1229 files, 149,611 lines; 11,726 of 11,794 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1509,7 +1509,7 @@
 - `tests/test_eighty_seventh_sweep.py`: A money sweep (2026-12-02): after she prices something in code (a structure's build cost, or the cost of what one of her answers sized: the hay, the rabbits), "save up for that" starts a savings goal for it (core/follow_on.savings_args through core/assistant_turn._then_reply and add_savings_goal): t
 - `tests/test_eighty_sixth_sweep.py`: A feed and buying sweep (2026-12-02): "how much feed do 10 chickens eat a month?" had been one hen's figures and "how much will 3 pigs eat to butcher weight?" the model's; now a flock's feed is worked out for the number said, or his own hens (core/animal_facts.feed_for), in pounds and 50 lb bags, an
 - `tests/test_eighty_third_sweep.py`: An equipment sweep (2026-12-02): a tractor's size and attachments, implement and PTO horsepower, a 3-point hitch's lift, greasing, a diesel's white smoke, cold starts and bleeding, gas or diesel, storing a mower, a mower blade, bar oil, transmission fluid, a check engine light, an oil change, a serp
-- `tests/test_electrical_sweep.py`: An electrical sweep (2026-12-11): forty home wiring, outlet, breaker and smoke alarm questions through whole turns; twenty-three had gone to the model.
+- `tests/test_electrical_sweep.py`: The electrical sweep (2026-12-13): everyday home wiring questions answered in code.
 - `tests/test_email_drafts.py`: Email drafts (core/email_drafts.py, core/mail_send.py, core/assistant_email_actions.py), 2026-10-01: MIA writes, the person sends (only by pressing Send), copies, or opens their mail app.
 - `tests/test_email_extract.py`: Pulling real-world facts out of email (core/email_extract.py, DEC-0133): an order confirmation becomes a purchase, an auto-care receipt a service, a utility email a bill with its due date, a protection-plan notice a warranty reminder — each secret-free. A card or account number in a message never su
 - `tests/test_email_inbox.py`: Parsing raw messages into the shape the extractor wants (core/email_inbox.py, DEC-0133): the decoded sender and subject, and the text/plain body in preference to HTML. Pure — no IMAP server (fetch_recent is the thin live wrapper around this).

@@ -4185,6 +4185,19 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # home wiring (an electrical sweep, 2026-12-13: 16 of 40 went to the model, and a GFCI, a three-way switch, a dimmer
+    # and a 240 V outlet got the wrong job); core/house_fixes.WIRING, core/shop_facts, core/offgrid_rules decide
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"how (?:do|can|should) (?:i|we) (?:run|add) a new circuit|how (?:do|can|should) (?:i|we) (?:install|add) a sub ?panel|how (?:do|can|should) (?:i|we) use a (?:non[- ]contact )?voltage tester"
+                             r"|what(?:'s| is) a tripped gfci|how deep (?:do|should) (?:i|we) bury (?:electrical )?(?:wire|cable|conduit)"
+                             r"|what (?:wire|cable) (?:do|should) (?:i|we) use underground|how (?:do|can|should) (?:i|we) install (?:outdoor|outside|landscape) lighting"
+                             r"|how (?:do|can|should) (?:i|we) install a motion (?:sensor|detector) light|how (?:do|can|should) (?:i|we) install a doorbell"
+                             r"|do (?:i|we) need a permit for (?:electrical|wiring) work|when should (?:i|we) call an electrician"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) wire an outlet in (?:my |the )?barn\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) an interlock kit|how (?:do|can|should) (?:i|we) wire a solar panel to (?:a |my |the )?battery)\s*[?.!]*\s*$", re.I), True),
+    ("wire_for_amps", re.compile(r"^\s*(?:hey mia,? )?what size breaker (?:for|do (?:i|we) need for) (?:a )?1[024] gauge wire\s*[?.!]*\s*$", re.I), True),
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) size a generator(?: for (?:my |the )?house)?\s*[?.!]*\s*$", re.I), True),
     # a truck's upkeep, a third round (a vehicle sweep, 2026-12-13: 11 of 40 went to the model);
     # core/truck_facts.TRUCK_HOW decides
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

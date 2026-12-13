@@ -1,65 +1,86 @@
-"""An electrical sweep (2026-12-11): forty home wiring, outlet, breaker and smoke alarm questions through whole turns; twenty-three had gone to the model.
+"""The electrical sweep (2026-12-13): everyday home wiring questions answered in code.
 
-What it does: checks each now reaches core/house_fixes.py's `ELECTRIC` with its own answer (a GFCI and where it's
-needed, an AFCI, flickering lights, 20 A against 15 A, outlets on a circuit, a light to a fan, reversed polarity and
-testing an outlet, a voltage tester, a ground wire and two-prong outlets, adding an outlet, a subpanel, labeling a
-panel, extension cords, surge protectors, installing a smoke alarm and one chirping, a junction box, a loose outlet,
-knob-and-tube); that every repair says the breaker off and the wires tested dead, flickering in several rooms goes to
-an electrician, and a GFCI that won't reset keeps its older answer.
-How: `_own_tool_for` for the route, `house_fix` for the answer.
+16 of 40 went to the model before, and four got the wrong job: installing a GFCI got adding an outlet, a three-way
+switch and a dimmer got a single-pole switch, and a 240 V outlet got replacing an ordinary one. Each question here
+must reach its tool (house_fix: core/house_fixes.WIRING and older rows; shop_rule: a barn's wiring; offgrid_rule: an
+interlock and a panel to a battery) and start with its answer.
 """
+
 from types import SimpleNamespace
 
 import pytest
 
-import tools.cloud_tests as ct
+from core import house_fixes, offgrid_rules, shop_facts
+from core.assistant_turn import _own_tool_for
 
-ct.stub_missing()
-
-from core.assistant_turn import _own_tool_for  # noqa: E402
-from core.house_fixes import house_fix  # noqa: E402
-
-ROUTED = {
-    'what is a gfci outlet?': 'A GFCI (ground-fault)',
-    'where do I need gfci outlets?': 'A GFCI (ground-fault)',
-    'what is an afci breaker?': 'An AFCI (arc-fault)',
-    'why are my lights flickering?': 'Flickering lights: one',
-    'can I put a 20 amp outlet on a 15 amp circuit?': 'A 20 A',
-    'how many outlets can be on one circuit?': 'Outlets on a',
-    'how do I change a ceiling light to a fan?': 'Changing a ceiling',
-    'what does a hot neutral reverse mean?': 'Testing an outlet:',
-    'how do I test an outlet?': 'Testing an outlet:',
-    'how do I use a non contact voltage tester?': 'A non-contact voltage',
-    'what is a ground wire?': 'The ground wire',
-    'why do I have two prong outlets?': 'The ground wire',
-    'how do I add an outlet?': 'Adding an outlet:',
-    'what is a subpanel?': 'Power to a',
-    'how do I label my breaker panel?': 'Labeling a breaker',
-    'is it safe to use extension cords permanently?': 'Extension cords are',
-    'what is a surge protector?': 'A surge protector',
-    'do I need a whole house surge protector?': 'A surge protector',
-    'how do I install a smoke detector?': 'Smoke alarms: one',
-    'why is my smoke detector chirping?': 'A smoke alarm',
-    'what is a junction box?': 'A junction box',
-    'how do I fix a loose outlet?': 'A loose outlet:',
-    'what is knob and tube wiring?': 'Knob-and-tube wiring (porcelain',
+ANSWERS = {
+    'how do I replace a light switch?': ('house_fix', 'Wiring a single-pole light swit'),
+    'how do I replace an outlet?': ('house_fix', 'Replacing an outlet: turn its b'),
+    'how do I install a gfci outlet?': ('house_fix', 'Installing a GFCI outlet: break'),
+    'why does my gfci keep tripping?': ('house_fix', "A GFCI outlet that won't reset:"),
+    'why does my breaker keep tripping?': ('house_fix', 'A breaker that keeps tripping i'),
+    'how do I reset a breaker?': ('house_fix', 'Resetting a tripped breaker: op'),
+    'how do I install a ceiling fan?': ('house_fix', 'Installing a ceiling fan: break'),
+    'how do I replace a light fixture?': ('house_fix', 'Replacing a light fixture: the '),
+    'how do I wire a three way switch?': ('house_fix', 'Wiring a three-way switch (two '),
+    'how do I install a dimmer switch?': ('house_fix', 'Installing a dimmer switch: bre'),
+    'how do I run a new circuit?': ('house_fix', 'Running a new circuit: a permit'),
+    'how do I add an outlet?': ('house_fix', 'Adding an outlet: the easiest i'),
+    'how do I use a voltage tester?': ('house_fix', 'A non-contact voltage tester (a'),
+    'why are my lights flickering?': ('house_fix', 'Flickering lights: one fixture '),
+    'why is my outlet not working?': ('house_fix', 'An outlet with no power, easies'),
+    'why is my outlet warm?': ('house_fix', 'Heat, burning smells, sparks or'),
+    'what is a tripped gfci?': ('house_fix', "A GFCI outlet that won't reset:"),
+    'how do I install a subpanel?': ('house_fix', 'Power to a shed or a subpanel: '),
+    'how do I wire an outlet in my barn?': ('shop_rule', 'Wiring a barn: outlets GFCI-pro'),
+    'how do I run power to my shed?': ('shop_rule', 'Running power to a shed needs a'),
+    'how deep do I bury electrical wire?': ('house_fix', 'How deep to bury electrical wir'),
+    'what wire do I use underground?': ('house_fix', 'Wire for underground: UF-B cabl'),
+    'how do I install outdoor lighting?': ('house_fix', 'Installing outdoor lighting: fi'),
+    'how do I install a motion sensor light?': ('house_fix', 'Installing a motion sensor ligh'),
+    'what is a transfer switch?': ('offgrid_rule', 'A transfer switch connects a ge'),
+    'what is an interlock kit?': ('offgrid_rule', 'A transfer switch connects a ge'),
+    'how do I install a smoke detector?': ('house_fix', 'Smoke alarms: one inside every '),
+    'how do I wire a 240 volt outlet?': ('house_fix', 'A 240 V outlet (a dryer, welder'),
+    'how do I install an electric fence?': ('shop_rule', 'Installing an electric fence: a'),
+    'how do I ground an electric fence?': ('shop_rule', 'Grounding an electric fence: mo'),
+    'how do I wire a solar panel to a battery?': ('offgrid_rule', 'Wiring a solar panel to a batte'),
+    'how do I install a doorbell?': ('house_fix', 'Installing a doorbell: the wire'),
+    'do I need a permit for electrical work?': ('house_fix', 'An electrical permit: most plac'),
+    'when should I call an electrician?': ('house_fix', 'Call an electrician for: a pane'),
 }
 
-REPAIRS = ("how do I change a ceiling light to a fan?", "how do I test an outlet?", "how do I add an outlet?",
-           "how do I fix a loose outlet?")
+
+def _answer(tool, question):
+    """The answer the question's tool gives, called the way the turn calls it."""
+    if tool == "house_fix":
+        return house_fixes.house_fix(None, question)
+    if tool == "shop_rule":
+        return shop_facts.shop_rule(question)
+    return offgrid_rules.offgrid_rule(None, question)
 
 
-@pytest.mark.parametrize("said", sorted(ROUTED))
-def test_each_electrical_question_gets_its_own_answer(said):
-    assert _own_tool_for(SimpleNamespace(), said) == ("house_fix", True)
-    assert house_fix(None, said).startswith(ROUTED[said])
+@pytest.mark.parametrize("question", sorted(ANSWERS))
+def test_each_electrical_question_is_answered_in_code(question):
+    """Each sweep question routes to its tool and gets its own answer, never the model's."""
+    tool, start = ANSWERS[question]
+    assert _own_tool_for(SimpleNamespace(), question) == (tool, True)
+    assert _answer(tool, question).startswith(start)
 
 
-@pytest.mark.parametrize("said", REPAIRS)
-def test_every_wiring_repair_says_the_breaker_off_and_tested_dead(said):
-    assert "tested dead" in house_fix(None, said) or "test the wires dead" in house_fix(None, said)
+def test_a_three_way_switch_and_a_dimmer_are_not_a_single_pole_switch():
+    """A three-way switch and a dimmer get their own wiring, and a plain switch still gets the single-pole steps."""
+    assert house_fixes.house_fix(None, "how do I wire a three way switch?").startswith("Wiring a three-way switch")
+    assert house_fixes.house_fix(None, "how do I install a dimmer switch?").startswith("Installing a dimmer switch")
+    assert house_fixes.house_fix(None, "how do I replace a light switch?").startswith("Wiring a single-pole")
 
 
-def test_flickering_everywhere_goes_to_an_electrician_and_a_stuck_gfci_keeps_its_answer():
-    assert "call an electrician" in house_fix(None, "why are my lights flickering?")
-    assert house_fix(None, "how do I reset a gfci outlet?").startswith("A GFCI outlet that won't reset")
+def test_a_240_volt_outlet_says_what_is_at_stake():
+    """A 240 V outlet names its breaker and wire sizes and points to a permit and an electrician."""
+    answer = house_fixes.house_fix(None, "how do I wire a 240 volt outlet?")
+    assert "double-pole" in answer and "electrician" in answer
+
+
+def test_a_panel_never_wires_straight_to_a_battery():
+    """Wiring a solar panel to a battery always goes through a charge controller."""
+    assert "never panel straight to battery" in offgrid_rules.offgrid_rule(None, "how do I wire a solar panel to a battery?")

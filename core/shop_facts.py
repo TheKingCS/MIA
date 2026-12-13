@@ -540,6 +540,12 @@ ROOF = (
 )
 
 RULES = (
+    # wiring a barn (an electrical sweep, 2026-12-13: it went to the model); power run to one stays the shed row's
+    (r"\b(?:outlet|lights?)\b[^?]*\b(?:barn|stall|coop|stable)\b|\b(?:barn|stall|coop|stable)\b[^?]*\b(?:outlet|wir\w*)\b",
+     "Wiring a barn: outlets GFCI-protected, in weatherproof (in-use) covers, wire in conduit or out of reach of "
+     "animals and rodents (they chew it), and boxes sealed against dust (dust and cobwebs in barns start fires). Lights "
+     "in sealed fixtures, no heat lamps on extension cords. A barn on its own building needs its own subpanel or "
+     "disconnect, fed by a buried line: permit and electrician."),
     # welding and metalwork, a second round (a metalwork sweep, 2026-12-11: each went to the model), first
     (r"\bwhat(?:'s| is)\b[^?]*\bflux[- ]?core(?: welding| wire)?\b|\bflux[- ]?core\b[^?]*\b(?:work|how|good|need gas)\b",
      "Flux-core welding is MIG without a gas bottle: the wire is hollow and full of flux that makes its own "

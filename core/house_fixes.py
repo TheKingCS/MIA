@@ -754,6 +754,71 @@ PLUMBING = (
      "a chemical sprayer or tank without one."),
 )
 
+# More wiring (an electrical sweep, 2026-12-13: 16 of 40 went to the model, a GFCI's install got adding an outlet, a
+# three-way switch and a dimmer got a single-pole switch, and a 240 V outlet got replacing an ordinary one), checked
+# before `ELECTRIC`: a GFCI, a three-way switch, a dimmer, a 240 V outlet, a new circuit, burying
+# wire and the wire to bury, outdoor and motion lights, a doorbell, a permit, and when to call an electrician. A barn's
+# wiring is the shop's (core/shop_facts.RULES): the house's exclusion leaves barns out.
+WIRING = (
+    (r"\binstall\w*\b[^?]*\bgfci\b|\b(?:put in|replace|wire)\w*\b[^?]*\bgfci (?:outlet|receptacle)\b",
+     "Installing a GFCI outlet: breaker off and tested dead. Find which cable brings power in (the line: test it with "
+     "the breaker on, carefully, then off again) and put it on the GFCI's LINE terminals (black to brass, white to "
+     "silver, bare to green). Wires going on to other outlets go on LOAD, and those outlets get GFCI protection too; "
+     "with nothing on LOAD, leave its tape on. Power on, press TEST then RESET. Needed in kitchens, baths, garages, "
+     "outdoors, basements and barns."),
+    (r"\bthree[- ]way switch\w*\b|\b3[- ]way switch\w*\b",
+     "Wiring a three-way switch (two switches for one light): breaker off and tested dead. Each three-way switch has a "
+     "dark COMMON screw and two lighter TRAVELER screws. At the first switch, the incoming hot goes on COMMON; at the "
+     "second, the wire to the light goes on COMMON; the two travelers (usually the red and black of a 3-wire cable) "
+     "join the traveler screws of both switches. Whites join through to the light, grounds to every switch. Before "
+     "taking an old one off, tape-label which wire was on COMMON."),
+    (r"\bdimmer\b",
+     "Installing a dimmer switch: breaker off and tested dead. Buy a dimmer rated for the bulbs (LED-compatible for "
+     "LEDs) and the watts, single-pole or three-way to match. Take the old switch out, connect the dimmer's wires to "
+     "the same wires (for single-pole, either black lead to either black wire; the dimmer's green to ground; a neutral "
+     "lead, if it has one, to the white bundle), with wire nuts. Fold the wires in, screw it in, power on and test."),
+    (r"\b240[- ]?(?:v|volt)\w*\b[^?]*\b(?:outlet|receptacle|circuit)\b|\b(?:outlet|receptacle)\b[^?]*\b240[- ]?(?:v|volt)\w*\b",
+     "A 240 V outlet (a dryer, welder, range or shop tool) needs a double-pole breaker and wire sized for its amps "
+     "(30 A on 10 gauge, 50 A on 6), and the receptacle type that matches the plug (a NEMA number like 6-50 or 14-30). "
+     "Two hots go on the brass screws, ground to green, and a neutral only on a 4-wire 14- receptacle. It's a fatal "
+     "voltage and a fire risk if undersized: in most places it needs a permit, and an electrician is the safe choice."),
+    (r"\b(?:run|add|install)\w*\b[^?]*\bnew circuit\b|\bnew circuit\b[^?]*\b(?:run|add|install)\w*\b",
+     "Running a new circuit: a permit in most places and the panel's main off (the service wires above it stay live). "
+     "Breaker sized to the wire (15 A on 14 gauge, 20 A on 12), AFCI or GFCI where code asks, cable stapled within 8 "
+     "in of each box and every 4.5 ft, boxes big enough for the wires in them. Hot to the breaker, white to the neutral "
+     "bar, bare to ground. If you haven't worked in a panel before, this is an electrician's job."),
+    (r"\bhow deep\b[^?]*\b(?:bury|burie|wire|cable|conduit)\w*\b|\bbury\w*\b[^?]*\b(?:wire|cable|conduit)\b[^?]*\bdeep\b",
+     "How deep to bury electrical wire (US code, residential): direct-burial cable (UF-B) 24 in; PVC conduit 18 in; "
+     "rigid metal conduit 6 in; a 120 V, 20 A or less GFCI-protected circuit 12 in. Deeper under driveways. Call your "
+     "utility locate line before digging, and lay warning tape about a foot above. Local code may differ."),
+    (r"\b(?:what|which)\b[^?]*\b(?:wire|cable)\b[^?]*\b(?:underground|buried|bury)\b|\bunderground (?:wire|cable)\b",
+     "Wire for underground: UF-B cable, rated for direct burial, buried 24 in; or THWN wire pulled through gray PVC "
+     "electrical conduit (18 in deep), easier to replace later and better protected. Never ordinary indoor NM (Romex) "
+     "underground, even in conduit: conduit fills with water. Bring it up in conduit where it leaves the ground."),
+    (r"\binstall\w*\b[^?]*\b(?:outdoor|outside|landscape|porch|yard) light\w*\b",
+     "Installing outdoor lighting: fixtures rated for wet locations, on a GFCI-protected circuit, in a weatherproof box "
+     "sealed around the edge (caulk the top and sides, leave the bottom open to drain). Low-voltage landscape lights "
+     "are the easy way: a transformer plugged into an outdoor outlet and cable laid shallow. Line voltage runs need "
+     "buried cable at code depth."),
+    (r"\bmotion (?:sensor|detector|activated) light\w*\b",
+     "Installing a motion sensor light: breaker off and tested dead, the old fixture off, the new one's black to black, "
+     "white to white, ground to ground, on a sealed weatherproof box. Aim the sensor across the path people walk (it "
+     "senses side-to-side best), set the timer and range, and test at dusk. Solar motion lights need no wiring."),
+    (r"\bdoorbell\b",
+     "Installing a doorbell: the wired kind runs on 10 to 24 V from a small transformer (often near the panel or the "
+     "chime). Breaker off to change the transformer; the button and chime wires are low voltage. Button wires to the "
+     "chime's FRONT and TRANS terminals; a video doorbell needs the transformer's voltage it asks for (often 16 to 24 V). "
+     "Or a battery wireless doorbell: no wiring."),
+    (r"\bpermit\b[^?]*\belectric\w*\b|\belectric\w*\b[^?]*\bpermit\b",
+     "An electrical permit: most places need one for new circuits, a panel or subpanel, a service change, wiring a "
+     "new building or addition, and often a generator hookup; replacing a switch, outlet or light like for like usually "
+     "doesn't. Rules differ by county: call the building department. Unpermitted work can void insurance."),
+    (r"\b(?:call|hire|need)\w*\b[^?]*\belectrician\b",
+     "Call an electrician for: a panel, service or subpanel, new circuits, aluminum wiring, a burning smell, scorched "
+     "or warm outlets, breakers that trip as soon as they're reset, anything after water got in, a generator hookup, "
+     "or any job you'd have to guess at. Electricity kills and starts fires; a guess isn't worth it."),
+)
+
 # the house's wiring, a second round (an electrical sweep, 2026-12-11: each went to the model), after PLUMBING and
 # before RULES: what a part is and when to call, never wiring past what a homeowner may do
 DEAD = "Breaker off, and test the wires dead with a non-contact tester (check the tester on a live outlet first)."
@@ -1178,7 +1243,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
-    the wiring (`ELECTRIC`) come first after the exclusion."""
+    the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
@@ -1187,7 +1252,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in HEATING + FIXTURES + PLUMBING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
+    for pattern, answer in HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None
