@@ -4212,6 +4212,25 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # watering the garden (a watering sweep, 2026-12-13: 27 of 30 went to the model): crop_growing's `WATERING`, and
+    # the older tomato watering row.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what time of day should (?:i|we) water|is drip irrigation worth it|"
+        r"what(?:'s| is) a soaker hose|soaker hose vs drip irrigation|"
+        r"how long should (?:i|we) run (?:my|our|the) drip system|"
+        r"how do (?:i|we) know if (?:my|our|the) plants need water|can you overwater a garden|"
+        r"how do (?:i|we) water tomatoes|how deep should (?:i|we) water|"
+        r"should (?:i|we) water in the rain|how do (?:i|we) water seedlings|"
+        r"what(?:'s| is) a rain barrel good for|"
+        r"can (?:i|we) water (?:my|our|the) garden with a rain barrel|"
+        r"is rain barrel water safe for vegetables|how do (?:i|we) water a garden on a timer|"
+        r"what(?:'s| is) an ollas|how do (?:i|we) water raised beds|how much water do squash need|"
+        r"how do (?:i|we) save water in the garden|does mulch help hold water|"
+        r"why are (?:my|our|the) plants wilting in the afternoon|should (?:i|we) water before a frost|"
+        r"how do (?:i|we) water when (?:i'm|we're) away on vacation|"
+        r"what pressure does drip irrigation need|do (?:i|we) need a pressure regulator for drip|"
+        r"how do (?:i|we) winterize a drip system|how often should (?:i|we) water container plants"
+        r")\s*[?.!]*\s*$", re.I), True),
     # tractors, a third round (a tractor sweep, 2026-12-13: 29 of 40 went to the model): equipment_rules' `TRACTORS`,
     # the hook-up row, the horsepower wording of the size row, and the older box blade row.
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

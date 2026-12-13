@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2645 files, 550,109 lines; 2645 files describe themselves; 27,928 of 28,074 classes and functions are documented.
+2646 files, 550,319 lines; 2646 files describe themselves; 27,931 of 28,077 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,831 lines; 13,586 of 13,664 classes and functions documented
+949 files, 310,971 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1274 files, 152,769 lines; 11,898 of 11,966 classes and functions documented
+1275 files, 152,839 lines; 11,901 of 11,969 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2434,6 +2434,7 @@
 - `tests/test_water_sweep.py`: A sweep of everyday water questions (2026-12-10): rain barrels, tanks, the first flush, bleach for a tank, creek water and shock-chlorinating a well had gone to the model. Each now reaches her own code (core/offgrid_rules.py's rules and roof sums, the bleach tool, the salvaged-parts catalogue), and 
 - `tests/test_water_sweep_two.py`: A water sweep two (2026-12-12): forty rain barrel, cistern, gravity, filter and water quality questions through whole turns; nineteen had gone to the model, and "how do I install a UV water filter?" got the homemade sand filter.
 - `tests/test_watering.py`: "Should I water the garden today?" (core/weather_watch.watering): rain now or likely tomorrow says hold off, a hot dry day says water deeply in the morning, the crops in the ground named, every answer ending with the soil check, no forecast still giving the soil check; tomorrow's words read when the
+- `tests/test_watering_sweep.py`: The watering sweep: everyday garden watering questions answered in code.
 - `tests/test_waypoint_actions.py`: Waypoints from the web (core/waypoint_actions.py): added from a tap on the map, taken out from Navigation.
 - `tests/test_waypoint_manager.py`: Unit tests for core.waypoint_manager. haversine_distance_km() initial_bearing_degrees() are checked against real, well-known distances/bearings (New York <-> Los Angeles, London <-> Paris) rather than only synthetic values, so a sign error or unit mistake can't accidentally cancel out and still pass
 - `tests/test_waypoint_map_canvas.py`: Unit tests for gui.widgets.waypoint_map_canvas's project_waypoints() — pure math, no Qt/QWidget instantiation needed. See that module's own docstring for why this is a schematic layout, not a real map projection.

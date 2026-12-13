@@ -26,6 +26,9 @@ a cold frame, winter crops, mulch, drip irrigation and weeds. An indoor growing 
 pothos cuttings, snake plants, succulents, a fiddle leaf fig, grow lights, transplanting seedlings, microgreens, sprouts,
 mushrooms, a Kratky jar, a self-watering pot, overwintering peppers, a Christmas cactus, orchids, aloe, too much sun,
 root rot and potting mix.
+A watering sweep (2026-12-13) puts `WATERING` first of all: the time of day, drip and soaker hoses, run times,
+how deep, overwatering, rain, seedlings, rain barrels, timers, ollas, raised beds, squash, saving water, mulch,
+afternoon wilting, frost, being away, drip pressure and winterizing, and containers.
 A compost and soil sweep (2026-12-12) puts `SOIL` ahead of both: greens to browns, a smelly or cold pile, how hot,
 turning, meat and manure in compost, pet waste, compost tea, worm bins, biochar, hugelkultur, sheet mulching, raising
 pH, sandy soil, nitrogen, amendments, green manure, sawdust, coffee grounds, humus, organic matter, mycorrhizae,
@@ -1081,8 +1084,126 @@ INDOOR_TWO = (
 )
 
 
+# Watering the garden (a watering sweep, 2026-12-13: 27 of 30 went to the model, and drip's run time, pressure and
+# winterizing got its setup): the time of day, drip and soaker hoses, how long and how deep, overwatering, rain,
+# seedlings, rain barrels, timers, ollas, raised beds, squash, saving water, mulch, afternoon wilting, frost, being
+# away, pressure and containers. Checked first.
+WATERING = (
+    (r"\bwhat time\b[^?]*\bwater\b|\bwhen\b[^?]*\bday\b[^?]*\bwater\b|\bbest time to water\b",
+     "The best time to water is early morning: less is lost to evaporation, and the leaves dry quickly, which "
+     "keeps fungus down. Evening is second best, at the soil, not the leaves. Watering at midday doesn't hurt "
+     "plants, it just wastes more water."),
+    (r"\bdrip irrigation\b[^?]*\bworth\b|\bis drip\b[^?]*\bworth\b",
+     "Drip irrigation is worth it for beds and rows you water all summer: it uses about 30 to 50% less water "
+     "than a sprinkler, puts it at the roots, keeps the leaves dry (less disease), and runs on a timer. A basic"
+     " kit for a few beds costs little; skip it only for a tiny garden you hand-water anyway."),
+    (r"\bsoaker hoses?\b[^?]*\b(?:vs\.?|versus|or)\b[^?]*\bdrip\b|\bdrip\b[^?]*\b(?:vs\.?|versus|or)\b[^?]*\bsoaker\b",
+     "Soaker hose or drip: a soaker hose is cheap and simple, but waters unevenly on runs over about 100 ft or "
+     "on a slope, clogs, and lasts a few seasons. Drip costs more and takes more parts, but waters evenly, lets"
+     " you set how much each plant gets, and lasts for years. A soaker hose for a few straight beds; drip for a"
+     " bigger garden."),
+    (r"\bwhat(?:'s| is) a soaker hose\b|\bsoaker hoses?\b[^?]*\b(?:work|how|use)\b",
+     "A soaker hose is a porous hose that weeps water all along its length, laid along the plants, often under "
+     "mulch. It runs at low pressure (about 10 psi: open the spigot only partway, or use a regulator), waters "
+     "slowly at the roots, and costs little. Run it until the soil is wet about 6 in down."),
+    (r"\bhow long\b[^?]*\b(?:run|leave)\b[^?]*\bdrip\b|\bdrip\b[^?]*\bhow long\b",
+     "How long to run drip: by the emitters' rate. An inch of water over a square foot is about 0.6 gallons, so"
+     " a plant with a 1 gallon an hour emitter covering about 2 square feet needs about 1.2 hours a week for an"
+     " inch. Commonly 30 to 60 minutes, 2 or 3 times a week, more in heat. Then dig down 6 in after a run: "
+     "moist that deep is right."),
+    (r"\b(?:know|tell)\b[^?]*\bplants?\b[^?]*\bneed\w*\b[^?]*\bwater\b|\bwhen to water\b",
+     "Knowing when plants need water: push a finger 1 to 2 in into the soil: dry there, water; damp, wait. "
+     "Plants drooping in the morning are thirsty; drooping in an afternoon's heat often isn't (see if they perk"
+     " up by evening). Pots: lift them; a light pot is dry."),
+    (r"\b(?:can|could)\b[^?]*\bover[- ]?water\w*\b[^?]*\b(?:garden|vegetables|beds?)\b|\bover[- ]?water\w*\b[^?]*\b(?:garden|vegetables)\b",
+     "Overwatering: yes, it happens: soggy soil drowns roots, and they rot. Signs: yellowing lower leaves, "
+     "wilting even though the soil is wet, mold or fungus gnats. Water deeply but less often, let the top inch "
+     "dry between, and make sure beds and pots drain."),
+    (r"\bhow deep\b[^?]*\bwater\b|\bwater\w*\b[^?]*\bhow deep\b",
+     "How deep to water: wet the soil 6 to 8 in down for most vegetables, where their roots are; about an inch "
+     "of water does that in loam. Deep and less often grows deep roots; a little every day keeps them shallow "
+     "and thirsty. Check with a trowel an hour after watering."),
+    (r"\bwater\w*\b[^?]*\b(?:in|after|when it) (?:the )?rain\w*\b|\bshould\b[^?]*\bwater\b[^?]*\brain\w*\b",
+     "Watering when it rains: usually skip it if the week's rain comes to about an inch (a rain gauge or a can "
+     "in the garden tells you); a light shower under 1/4 in barely counts. Pots, plants under eaves and raised "
+     "beds may still need water."),
+    (r"\bwater\w*\b[^?]*\bseedlings?\b|\bseedlings?\b[^?]*\bwater\w*\b",
+     "Watering seedlings: gently, with a fine rose, a mister or from below (set the tray in water for 20 to 30 "
+     "minutes), keeping the soil evenly moist, never soggy (soggy brings damping off). Transplants: water them "
+     "in well, then daily for the first week until they root."),
+    (r"\bwhat\b[^?]*\brain barrels?\b[^?]*\bgood for\b|\bwhy\b[^?]*\brain barrels?\b|\bwhat(?:'s| is) a rain barrel\b",
+     "A rain barrel catches roof water from a downspout for the garden: an inch of rain on a 1,000 square foot "
+     "roof is about 600 gallons, so one storm can fill several. Screen the top against mosquitoes, run the "
+     "overflow away from the house's foundation, and check your local rules (a few places limit collecting it)."),
+    (r"^(?![^?]*\b(?:safe|ok|okay)\b)[^?]*?(?:\b(?:water|use)\b[^?]*\b(?:garden|plants?|vegetables|beds?)\b[^?]*\brain barrels?\b|\brain barrels?\b[^?]*\b(?:to )?water\b)",
+     "Watering from a rain barrel: yes. A barrel's gravity pressure is low, so use a watering can, a soaker "
+     "hose or a low-pressure drip kit, and raise the barrel on blocks: each foot higher adds about 0.43 psi. "
+     "Use the water within a week or two and keep the lid screened."),
+    (r"\brain barrel water\b[^?]*\b(?:safe|ok|okay)\b|\b(?:safe|ok)\b[^?]*\brain barrel\b",
+     "Rain barrel water on vegetables: generally fine for watering the soil. Roofs collect bird droppings and "
+     "some roof materials shed chemicals, so water at the soil rather than over leaves, rinse produce well, and"
+     " don't use it on leafy greens close to harvest if you're unsure. Never drink it untreated."),
+    (r"\btimer\b[^?]*\b(?:garden|water\w*|drip|hose)\b|\b(?:garden|water\w*|drip)\b[^?]*\btimer\b",
+     "Watering on a timer: a battery hose timer on the spigot, then a backflow preventer, and for drip a filter"
+     " and pressure regulator. Set it for early morning, deep and every few days rather than a little daily, "
+     "and change it with the weather (or add a rain sensor). Check it weekly: batteries die and lines get "
+     "kicked."),
+    (r"\bollas?\b",
+     "An olla is an unglazed clay pot buried up to its neck beside the plants and kept full of water: the water"
+     " seeps slowly through the clay to the roots around it, about as wide as twice the pot. Fill it every few "
+     "days, keep a lid on it, and it saves a lot of water. A terracotta pot with its hole plugged and a saucer "
+     "for a lid works."),
+    (r"\bwater\w*\b[^?]*\braised beds?\b|\braised beds?\b[^?]*\bwater\w*\b",
+     "Watering raised beds: they drain and dry faster than the ground, so check them more often. Drip line or a"
+     " soaker hose snaked across the bed every 12 in or so, on a timer, waters evenly; about 1 to 1.5 in a week"
+     " in summer heat. A layer of mulch helps a lot."),
+    (r"\bhow much water\b[^?]*\b(?:squash|zucchini|pumpkins?|cucumbers?|melons?)\b",
+     "Squash and their kin (zucchini, pumpkins, cucumbers, melons): about 1 to 2 in of water a week, more once "
+     "they're fruiting and in heat, given deep at the base. Keep the leaves dry against powdery mildew, and "
+     "mulch to keep the soil evenly moist (uneven water makes bitter cucumbers)."),
+    (r"\b(?:save|saving|conserv\w*|less)\b[^?]*\bwater\b[^?]*\b(?:garden|plants?|beds?)\b",
+     "Saving water in the garden: mulch 2 to 3 in deep; drip or soaker hoses at the roots instead of "
+     "sprinklers; water early morning, deep and less often; build soil with compost (it holds water); catch "
+     "rain in barrels; group plants by thirst; keep weeds down; shade cloth in the worst heat."),
+    (r"\bmulch\b[^?]*\b(?:hold|keep|retain|save)\w*\b[^?]*\b(?:water|moisture)\b",
+     "Mulch holds water: yes, 2 to 3 in of straw, shredded leaves, grass clippings (thin, dry layers) or wood "
+     "chips cut evaporation a great deal, keep the soil cooler and evenly moist, and smother weeds. Water well "
+     "first, then mulch, and keep it an inch off stems."),
+    (r"\bwilt\w*\b[^?]*\b(?:afternoon|midday|heat|hot)\b|\b(?:afternoon|midday)\b[^?]*\bwilt\w*\b",
+     "Plants wilting in the afternoon: in hot sun many (squash, cucumbers, tomatoes) droop to save water and "
+     "recover by evening: normal if the soil is moist. Still wilted the next morning means water. Wilted in wet"
+     " soil may be root trouble, a vine borer in squash, or a wilt disease."),
+    (r"\bwater\w*\b[^?]*\bbefore\b[^?]*\bfrost\b|\bfrost\b[^?]*\bwater\w*\b",
+     "Water before a frost: yes: moist soil holds more heat and gives it off through the night, so water during"
+     " the day ahead of it. Then cover tender plants with sheets or row cover to the ground before dark, and "
+     "don't wet the leaves in the evening."),
+    (r"\bwater\w*\b[^?]*\b(?:garden|beds?|vegetables)\b[^?]*\b(?:away|vacation|holiday|gone|trip)\b|"
+     r"\bwater when (?:i'm|we're|i am|we are) (?:away|gone|on vacation)\b",
+     "Watering while you're away: drip or a soaker hose on a timer is best. Before you go, water deeply and add"
+     " thick mulch; group pots in the shade, on trays, or with a wick into a bucket of water; ollas help too. "
+     "For more than a few days, a neighbor checking once is worth it."),
+    (r"\bwhat\b[^?]*\bpressure\b[^?]*\bdrip\b|\bdrip\b[^?]*\bpressure\b",
+     "Drip pressure: most drip systems run at about 10 to 30 psi (25 is typical), while household water runs 40"
+     " to 80, so you need a pressure regulator unless your emitters are rated for full pressure. A soaker hose "
+     "wants about 10 psi. A rain barrel's gravity feed is far lower: use a low-pressure kit."),
+    (r"\bpressure regulator\b",
+     "A pressure regulator for drip: yes, on household or city water: it drops the 40 to 80 psi to the 10 to 30"
+     " drip wants, so fittings don't blow off and emitters water evenly. Put it after the backflow preventer "
+     "and the filter. Not needed on a gravity-fed rain barrel."),
+    (r"\bwinteriz\w*\b[^?]*\b(?:drip|irrigation|soaker)\b|\b(?:drip|irrigation)\b[^?]*\bwinter\b",
+     "Winterizing drip: before the hard freeze, shut off the water, take the timer, filter, regulator and "
+     "backflow preventer inside, open the end caps and drain the lines (or blow them out with low-pressure "
+     "air), and leave the ends open. The poly tubing itself can stay out once drained."),
+    (r"\bhow often\b[^?]*\bwater\b[^?]*\b(?:containers?|pots?|potted)\b|\b(?:containers?|pots?)\b[^?]*\bhow often\b[^?]*\bwater\b",
+     "Watering containers: often daily in summer heat for small pots, every few days for big ones: check with a"
+     " finger an inch down. Water until it runs out the bottom. Terracotta and small pots dry fastest; group "
+     "them, use bigger pots, and add mulch on top to stretch it."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`SOIL_BASICS`, compost and soil basics, first;
+    """Pure logic. The growing guidance or trouble his words ask about (`WATERING`, watering the garden, first; `SOIL_BASICS`, compost and soil
+    basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
     first, after `GARDEN_SEASON` (dividing perennials, manure's timing); `COVER`, under cover and the season's ends,
     then `SOIL`, compost and soil, then `INDOOR_HOW`,
@@ -1091,7 +1212,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

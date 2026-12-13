@@ -67,7 +67,8 @@ def test_tomatoes_a_root_cellar_and_a_used_tractor():
 def test_what_the_review_found():
     """Big counts said plainly and a week when asked; how long they lay, when they stop, eggs asked, a cage or a recipe
     never the feed's or the start's; counts in words; hives an acre never honey or clover; "need to start" only
-    starting; seedlings never the grown plant's; a frost line or a well never the cellar's depth."""
+    starting; seedlings never the grown plant's (watering them is their own answer since a watering sweep,
+    2026-12-13); a frost line or a well never the cellar's depth."""
     said = lambda w: livestock_sums.lay_rate(E(), w)  # noqa: E731
     assert said("how much do 1000 ducks eat").startswith("1000 ducks eat about 330 to 400 lb of feed a day")
     assert "3.15 to 3.85 lb a week" in said("how much do 10 quail eat a week")
@@ -83,6 +84,7 @@ def test_what_the_review_found():
                   "what do I need to keep bees in winter"):
         assert not more_sums.hives_for_honey(E(), words).startswith(("Bees forage", "Starting 2 hives")), words
     assert crop_growing.grow_rule(E(), "why are my tomato seedlings leggy after feeding").startswith("Leggy seedlings")
-    assert crop_growing.grow_rule(E(), "how often should I water tomato seedlings") is None
+    # never the grown tomato's watering; since a watering sweep (2026-12-13) the seedlings' own answer
+    assert crop_growing.grow_rule(E(), "how often should I water tomato seedlings").startswith("Watering seedlings")
     for words in ("how deep is the frost line for my root cellar", "what's the depth of my well near the root cellar"):
         assert land_rules.land_rule(E(), words) is None, words
