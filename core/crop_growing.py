@@ -261,7 +261,7 @@ RULES = (
      "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
      "rain or heat. Hand-pollinate in the morning: pick a male flower, peel its petals and dab its pollen onto the "
      "female's center. Plant flowers nearby for bees and skip insecticides while they bloom."),
-    (r"\b(?:seedlings?|starts|transplants)\b[^?]*\b(?:leggy|stretch\w*|tall and thin|spindly|floppy)\b|\bleggy\b",
+    (r"\b(?:seedlings?|starts|transplants)\b[^?]*\b(?:leggy|stretch\w*|tall and thin|spindly|floppy)\b|^(?![^?]*\b(?:houseplants?|plant|pothos|succulents?|indoor)\b)[^?]*\bleggy\b",
      "Leggy seedlings want more light: a shop light or LED grow light 2 to 4 in above them, on 14 to 16 hours a day, "
      "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
      "across them daily or run a fan to make them sturdy, and don't start them too early. Bury leggy tomatoes deeper at "
@@ -972,17 +972,126 @@ _NOT_GROWING = re.compile(r"\b(?:business|sell\w*|profit|money|sauce|farm|market
 _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|asparagus)"
 
 
+# Houseplants, a second round (a houseplant sweep, 2026-12-13: 25 of 40 went to the model): brown tips, when to
+# repot, potting soil, mealybugs, easy and low-light plants, a pothos, peace lily, monstera, jade, spider plant,
+# rubber plant and poinsettia, watering succulents and rooting them, an overwatered plant, misting and humidity,
+# feeding, leggy growth, watering while away, plants safe for cats, dusty leaves and tap water. Checked last, so the
+# older rows keep what they answered.
+INDOOR_TWO = (
+    (r"\bbrown (?:leaf )?tips\b|\btips\b[^?]*\b(?:leaves|leaf)\b[^?]*\bbrown\b",
+     "Brown leaf tips: most often dry air or uneven watering (dry, then soaked); also salt and fluoride build-up from "
+     "tap water and fertilizer. Water deeply when the top inch or two is dry, until it runs out the bottom, flush the "
+     "pot with plain water every few months, and raise the humidity for tropicals. Trim the brown tips with clean "
+     "scissors, following the leaf's shape; they won't turn green again."),
+    (r"\b(?:know|tell)\b[^?]*\b(?:needs?|time to be|ready to be)\b[^?]*\brepot\w*\b|\bwhen\b[^?]*\brepot\b",
+     "When a plant needs repotting: roots coming out of the drainage hole or circling the top, water running straight "
+     "through, the soil drying out in a day or two, or it lifting out as a solid block of roots. Most need it every 1 "
+     "to 2 years, in spring; go up only 1 to 2 inches in pot size."),
+    (r"\b(?:best|what|which)\b[^?]*\b(?:soil|potting mix)\b[^?]*\b(?:houseplants?|indoor plants?|potted plants?)\b",
+     "Soil for houseplants: a bagged indoor potting mix (peat or coir with perlite), never garden soil (it packs down "
+     "and brings pests). Add a third perlite or bark for aroids like monstera and pothos; cactus mix for succulents; "
+     "orchid bark for orchids. Always a pot with a drainage hole."),
+    (r"\bmealy ?bugs?\b",
+     "Mealybugs (white cottony fluff in leaf joints): isolate the plant. Dab each one with a cotton swab dipped in "
+     "rubbing alcohol, then spray the whole plant with insecticidal soap or neem oil, under the leaves too, every 5 to "
+     "7 days for a few weeks. Check the roots and nearby plants; a bad case, throw it out."),
+    (r"\b(?:easy|easiest|hard to kill|low[- ]maintenance|beginner)\b[^?]*\b(?:houseplants?|indoor plants?)\b|\b(?:houseplants?|indoor plants?)\b[^?]*\beasy\b",
+     "Easy houseplants: snake plant, ZZ plant, pothos, spider plant, cast iron plant, Chinese evergreen, philodendron "
+     "and rubber plant; aloe and jade for a sunny window. Most deaths are overwatering, so a pot with a hole and "
+     "watering only when the top inch or two is dry matters more than the plant."),
+    (r"\blow light\b[^?]*\b(?:houseplants?|plants?)\b|\b(?:houseplants?|plants?)\b[^?]*\blow light\b",
+     "Houseplants for low light: ZZ plant, snake plant, pothos, heartleaf philodendron, cast iron plant, Chinese "
+     "evergreen and peace lily. Low light still means a window in the room; they grow slowly there, so water them "
+     "less. No plant lives in a room with no window; a small LED grow light fixes that."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\bpothos\b",
+     "A pothos: very easy. Bright, indirect light is best (it holds on in low light, with smaller leaves and less "
+     "variegation). Water when the top 2 inches are dry; drooping means thirsty, yellow leaves too wet. Feed monthly "
+     "in spring and summer, trim long vines to make it bushier, and root the cuttings in water."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\bpeace lil(?:y|ies)\b",
+     "A peace lily: medium to low, indirect light (no direct sun). It droops dramatically when thirsty and perks up "
+     "within hours of watering: water when the top inch is dry or it starts to droop. Likes humidity and warmth, "
+     "filtered or rested water (brown tips from fluoride), and feeding monthly in summer. Poisonous to cats and dogs."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\bmonsteras?\b",
+     "A monstera: bright, indirect light (it splits its leaves with more light), chunky soil (potting mix with bark and "
+     "perlite), water when the top 2 to 3 inches are dry, and a moss pole or stake to climb as it grows. Feed monthly "
+     "in spring and summer, wipe the big leaves, and keep it from cold drafts. Poisonous to pets."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\bjade(?: plants?)?\b",
+     "A jade plant: as much sun as you can (a south or west window), cactus mix in a pot with a hole, and water only "
+     "when the soil is completely dry (every 2 to 3 weeks; less in winter). Wrinkled leaves mean thirsty, soft yellow "
+     "ones too wet. Feed a few times in summer. Mildly poisonous to pets."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\bspider plants?\b",
+     "A spider plant: easy. Bright, indirect light, water when the top inch is dry, and room temperature. Brown tips "
+     "come from fluoride and salts in tap water, so use rain or filtered water if they bother you. Its babies "
+     "(spiderettes) root easily in water or soil. Safe for cats and dogs."),
+    (r"\b(?:care for|take care of|grow)\b[^?]*\brubber (?:plants?|trees?)\b",
+     "A rubber plant: bright, indirect light (some morning sun is fine), water when the top 2 inches are dry (it drops "
+     "leaves if soaked or moved), and wipe the big leaves monthly. Pinch or cut the top to make it branch; the white "
+     "sap irritates skin and is mildly poisonous to pets."),
+    (r"\b(?:care for|take care of|keep)\b[^?]*\bpoinsettias?\b",
+     "A poinsettia: a bright spot without drafts, away from heat vents and cold windows, at 60 to 70 F. Water when the "
+     "top is dry to the touch, through a hole (take off the foil sleeve or poke holes in it so it doesn't sit in "
+     "water). It lasts through the holidays and well into winter; getting it to color again next year takes 14 hours "
+     "of total darkness a night from October. Only mildly irritating to pets, not deadly."),
+    (r"\bhow often\b[^?]*\bwater\b[^?]*\bsucculents?\b|\bwater\w*\b[^?]*\bsucculents?\b[^?]*\bhow often\b",
+     "Watering succulents: soak and dry: water deeply until it runs out the bottom, then not again until the soil is "
+     "dry all the way through: about every 1 to 2 weeks in summer, every 3 to 4 in winter. Never a mister or little "
+     "sips, and never a pot without a hole. Wrinkled leaves are thirsty; mushy, see-through ones are rotting."),
+    (r"\bpropagat\w*\b[^?]*\bsucculents?\b|\bsucculents?\b[^?]*\b(?:from (?:a )?leaf|cuttings?)\b",
+     "Propagating succulents: twist off a whole, healthy leaf (or cut a stem piece), let it dry out of the sun for "
+     "2 to 3 days until the end calluses, then lay it on dry cactus mix in bright, indirect light. Mist or water "
+     "lightly only once roots appear (a couple of weeks); a tiny plant grows from the end over a month or two."),
+    (r"\bsave\b[^?]*\boverwatered\b|\boverwatered (?:plant|houseplant)\b",
+     "Saving an overwatered plant: stop watering, move it out of direct sun, and tip it out of the pot to look. If the "
+     "roots are firm and white, let the soil dry, then water less. Mushy, dark, smelly roots: cut them off with clean "
+     "scissors, repot in fresh, dry mix in a pot with a hole, and water lightly only when the top inch is dry."),
+    (r"\bmist\w*\b[^?]*\b(?:houseplants?|plants?)\b",
+     "Misting houseplants: it raises the humidity for only a few minutes, so it does little, and wet leaves in still "
+     "air can spread fungus. Better: group plants together, a pebble tray with water under the pot, or a humidifier. "
+     "Ferns, calatheas and air plants enjoy it; never mist fuzzy leaves or succulents."),
+    (r"\b(?:increase|raise|more)\b[^?]*\bhumidity\b[^?]*\bplants?\b|\bhumidity\b[^?]*\b(?:houseplants?|plants?)\b",
+     "More humidity for plants: a humidifier nearby is the best; grouping plants together; a tray of pebbles with water "
+     "just below the pot's base; or a bathroom or kitchen with enough light. Keep them away from heat vents and "
+     "radiators, which dry the air most in winter."),
+    (r"\bfertiliz\w*\b[^?]*\b(?:houseplants?|indoor plants?)\b|\bfeed\w*\b[^?]*\bhouseplants?\b",
+     "Feeding houseplants: a balanced liquid houseplant fertilizer at half strength, about once a month from spring to "
+     "early fall while they're growing. Little or none in winter, when they rest (and never a dry or freshly repotted "
+     "plant). White crust on the soil means too much: flush the pot with plain water."),
+    (r"\b(?:houseplants?|plant|pothos)\b[^?]*\bleggy\b|\bleggy\b[^?]*\b(?:houseplants?|plant)\b",
+     "A leggy houseplant: it's reaching for light: long bare stems with leaves far apart. Move it closer to a bright "
+     "window or add a grow light, and turn it a quarter turn every week. Cut the long stems back just above a leaf "
+     "node to make it bushier; most root the cuttings in water to fill the pot."),
+    (r"\bwater\w*\b[^?]*\bplants?\b[^?]*\b(?:vacation|away|gone|trip)\b|\b(?:vacation|away)\b[^?]*\bwater\w*\b[^?]*\bplants?\b",
+     "Watering plants while you're away: water them well the day before and move them out of direct sun. For a week "
+     "or two: group them in a bathtub on wet towels; a wick (a cotton string from a jug of water into the soil); "
+     "self-watering spikes or an upside-down water bottle; or clear plastic bags over small pots. Succulents need "
+     "nothing for 2 weeks; longer, ask a neighbor."),
+    (r"\b(?:houseplants?|plants?)\b[^?]*\bsafe for (?:cats|dogs|pets)\b|\b(?:cat|dog|pet)[- ](?:safe|friendly) (?:houseplants?|plants?)\b",
+     "Houseplants safe for cats (and dogs): spider plant, Boston fern, calathea, parlor palm, areca palm, African "
+     "violet, peperomia, haworthia, ponytail palm, polka dot plant and most orchids. Keep away: lilies (deadly to "
+     "cats, even the pollen), pothos, philodendron, monstera, peace lily, snake plant, aloe, jade and sago palm."),
+    (r"\bclean\w*\b[^?]*\b(?:houseplant|plant)s?(?:'s)? leaves\b|\bdust\w*\b[^?]*\bplant leaves\b",
+     "Cleaning houseplant leaves: wipe each leaf with a soft, damp cloth, supporting it from below; or give the plant "
+     "a lukewarm shower and let it drip dry. A drop of mild dish soap in the water for sticky or dirty leaves. No leaf "
+     "shine, oil or milk, which clog the pores. Fuzzy leaves: a soft brush instead."),
+    (r"\btap water\b[^?]*\b(?:houseplants?|plants?)\b|\b(?:houseplants?|plants?)\b[^?]*\btap water\b",
+     "Tap water for houseplants: fine for most. Let it sit out overnight so it reaches room temperature and the "
+     "chlorine escapes (chloramine doesn't, but plants mostly cope). Softened water has salt: use a tap before the "
+     "softener. Spider plants, peace lilies, calatheas and dracaenas brown at the tips from fluoride; give them rain "
+     "or filtered water."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SOIL_BASICS`, compost and soil basics, first;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
     first, after `GARDEN_SEASON` (dividing perennials, manure's timing); `COVER`, under cover and the season's ends,
     then `SOIL`, compost and soil, then `INDOOR_HOW`,
-    then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
+    then `GARDEN_HOW`, then `INDOOR_TWO`, a second houseplant sweep's gaps, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

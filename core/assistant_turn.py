@@ -4185,6 +4185,20 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # houseplants, a second round (a houseplant sweep, 2026-12-13: 25 of 40 went to the model): crop_growing's
+    # `INDOOR_TWO`, checked after the older houseplant rows.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"why are the tips of my plant'?s leaves brown|how do (?:i|we) know if (?:my|the) plant needs repotting|"
+        r"what is the best soil for houseplants|how do (?:i|we) get rid of mealy ?bugs|what houseplants are easy to care for|"
+        r"what houseplants do well in low light|how do (?:i|we) (?:care for|take care of) (?:a |an |my |the )?"
+        r"(?:pothos|peace lily|monstera|poinsettia|jade plant|spider plant|rubber plant)|"
+        r"how often should (?:i|we) water (?:a |my )?succulents?|how do (?:i|we) propagate succulents|"
+        r"how do (?:i|we) save an overwatered plant|should (?:i|we) mist (?:my )?houseplants|"
+        r"how do (?:i|we) increase humidity for (?:my )?plants|should (?:i|we) fertilize houseplants in winter|"
+        r"how often should (?:i|we) fertilize (?:my )?houseplants|why is my plant leggy|"
+        r"how do (?:i|we) water (?:my )?plants while on vacation|what houseplants are safe for (?:cats|dogs|pets)|"
+        r"how do (?:i|we) clean houseplant leaves|can (?:i|we) use tap water for (?:my )?houseplants"
+        r")\s*[?.!]*\s*$", re.I), True),
     # car upkeep, a second round (a car care sweep, 2026-12-13: 16 of 40 went to the model): truck_facts' `CAR_CARE`.
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) know if (?:i|we) need new tires|how do (?:i|we) check (?:the )?tread depth|"
