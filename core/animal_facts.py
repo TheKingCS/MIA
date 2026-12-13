@@ -594,7 +594,8 @@ HORSES = (
      "pulse at the fetlock. Causes: too much rich grass or grain, obesity and metabolic disease, a retained "
      "placenta, hard ground. Take it off grass and grain, stand it in deep soft bedding or sand, and cold-hose or ice "
      "the feet while you wait."),
-    (r"\b(?:grass|lawn|mower|mowed) clippings\b",
+    # horses only: a goat's clippings are `GOATS_THREE`'s (a goat sweep, 2026-12-13, got the horses' answer)
+    (r"^(?![^?]*\b(?:goats?|sheep|cows?|cattle|chickens?|hens?|rabbits?|pigs?|ducks?|geese)\b)[^?]*\b(?:grass|lawn|mower|mowed) clippings\b",
      "Never feed horses grass clippings: they ferment fast into a wet, packed mass that causes choke, colic and "
      "laminitis, and can carry mold or toxic plants. Compost them instead. Grazing grass is fine; it's the cut "
      "pile that's dangerous."),
@@ -1247,7 +1248,8 @@ STOCK = (
      "fits through: woven field wire with small openings, cattle panels, or 4 by 4 in no-climb wire, on posts every 8 "
      "to 10 ft. A strand of electric inside at nose height stops leaning and climbing. Keep anything they can stand on "
      "away from the fence; horned goats get stuck in 4 by 6 in wire."),
-    (r"\bcan (?:a |my |one )?goats? (?:live|be kept|stay) (?:alone|by (?:it|him|her)self|on (?:its|their) own)\b|\b(?:one|a single) goat\b[^?]*\b(?:alone|lonely|ok)\b|\bhow many goats\b[^?]*\b(?:least|minimum|start)\b",
+    (r"\bcan (?:a |my |one )?goats? (?:live|be kept|stay) (?:alone|by (?:it|him|her)self|on (?:its|their) own)\b|\b(?:one|a single) goat\b[^?]*\b(?:alone|lonely|ok)\b|\bhow many goats\b[^?]*\b(?:least|minimum|start)\b|"
+     r"\bgoats?\b[^?]*\bneed\b[^?]*\b(?:a )?(?:companion|friend|buddy)s?\b",
      "Goats can't live alone: they're herd animals, and a lone goat cries, frets and gets into trouble. Keep at least "
      "two: two does, or a doe and a wether (a castrated male), which is a cheap, calm companion. A sheep or other "
      "animal is a poor substitute."),
@@ -1629,7 +1631,7 @@ GOATS_TWO = (
      "wether for company) is a good start: enough milk for a household from one or two in milk, and few enough to learn "
      "on. Each needs about 15 to 20 sq ft of shelter and 200 or more outside."),
     (r"\b(?:best|good)\b[^?]*\b(?:goat )?breeds?\b[^?]*\bmilk\b|\bdairy goat breeds?\b|\bmilk goat breeds?\b|"
-     r"\bbreeds?\b[^?]*\bgoats?\b[^?]*\b(?:milk|dairy)\b",
+     r"\bbreeds?\b[^?]*\bgoats?\b[^?]*\b(?:milk|dairy)\b|\b(?:good|best) goats?\b[^?]*\bmilk\b",
      "Dairy goat breeds: Nubians (rich, high-butterfat milk, loud and floppy-eared), Saanens (the most milk, milder), "
      "LaManchas (calm, good milkers), Alpines and Oberhaslis (hardy, steady). For a small place, Nigerian Dwarfs give "
      "less but very rich milk (about 1 to 2 quarts a day) and need less room and feed."),
@@ -1800,6 +1802,60 @@ RABBITS_TWO = (
      "A rabbit losing fur: molting (in patches, two to four times a year, normal: brush it out); a doe pulling fur to "
      "line a nest (she may be pregnant); fur mites (dandruff-like flakes) or ringworm; or rabbits barbering each other "
      "from boredom or dominance. Bald, scabby or red skin, or loss with itching, needs a vet."),
+)
+
+
+# Goats, a third round (a goat sweep, 2026-12-13: 11 of 30 went to the model, a goat's grass clippings got the
+# horses' answer and chicken feed the flock's): each names a goat, a buck, a buckling, a wether, CL or disbudding.
+# Checked just after `PREDATORS`, before the horses' rows.
+GOATS_THREE = (
+    (r"\b(?:can|should)\b[^?]*\bgoats?\b[^?]*\beat\b[^?]*\b(?:grass|lawn|mower) clippings\b|\b(?:grass|lawn) clippings\b[^?]*\bgoats?\b",
+     "Grass clippings for goats: no: piled clippings heat, ferment and mold within hours and can cause bloat, "
+     "and they may carry lawn chemicals or poisonous plants mowed in. Let them graze or browse growing plants, "
+     "and dry hay."),
+    (r"\bgoats?\b[^?]*\beat\b[^?]*\b(?:chicken|layer|poultry) (?:feed|pellets|crumbles)\b|\b(?:chicken|layer) feed\b[^?]*\bgoats?\b",
+     "Chicken feed for goats: no: layer feed's calcium is far too high for goats and brings urinary stones in "
+     "bucks and wethers, and it isn't balanced for a rumen. A mouthful stolen does no harm, but a goat that "
+     "broke into a bag and gorged can get grain overload and bloat: call your vet."),
+    (r"\bshould\b[^?]*\bdisbud\w*\b|\bdisbud\w*\b[^?]*\b(?:or not|worth it|necessary|need to)\b",
+     "Disbudding is your choice, with good reasons both ways. Horned goats can hurt each other, kids and "
+     "people, and get their heads stuck in fences; most shows and many buyers want disbudded dairy goats. But "
+     "it hurts, and horns help goats shed heat in hot places. If you do it, it's at 3 to 14 days old, by your "
+     "vet or an experienced hand, with pain relief. Don't keep horned and hornless goats together."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bCL\b[^?]*\bgoats?\b|\bcaseous lymphadenitis\b|\b(?:CL|abscess\w*)\b[^?]*\bgoats?\b",
+     "CL (caseous lymphadenitis) is a bacterial disease of goats and sheep: hard lumps on the lymph nodes of "
+     "the jaw, neck, shoulder or flank that burst with thick, cheesy pus. The pus spreads it to the herd and it"
+     " can't be cured, so a goat with a lump goes apart and your vet decides about lancing or culling. Ask for "
+     "a blood test before buying a goat."),
+    (r"\bhow long\b[^?]*\bgoats?\b[^?]*\bin heat\b|\bgoats?\b[^?]*\bheat\b[^?]*\bhow long\b",
+     "A doe's heat lasts about 12 to 48 hours (about a day), every 18 to 24 days, mostly in fall and winter for"
+     " most breeds (Nigerians and Nubians can cycle all year). Signs: flagging her tail, yelling, a red, "
+     "swollen vulva with clear mucus, and hanging by the buck's fence."),
+    (r"\bwhen\b[^?]*\bbuckl?ings?\b[^?]*\bbreed\b|\bbuckl?ings?\b[^?]*\b(?:fertile|breed)\b",
+     "Bucklings can breed far earlier than people think: from about 3 months, and some at 7 to 8 weeks. "
+     "Separate them from their dam and sisters by 2 to 3 months. Use one lightly from about 7 to 8 months, and "
+     "fully from a year."),
+    (r"\b(?:keep|stop)\b[^?]*\bbucks?\b[^?]*\b(?:smell\w*|stink\w*)\b|\bbucks?\b[^?]*\b(?:smell|stink)\b",
+     "A buck's smell can't be stopped: in rut (mostly fall) he sprays urine on his own face and beard on "
+     "purpose. Keep him well away from the milking does and the milk (it taints it), wear coveralls and gloves "
+     "to handle him, and wash your hands with dish soap or a little vinegar. A wether doesn't smell."),
+    (r"\bshould\b[^?]*\bwether\b|\bwether\w*\b[^?]*\b(?:or not|worth it)\b",
+     "Wethering: if he isn't going to be a herd sire, yes: bucks smell, get pushy in rut and need their own "
+     "pen, while wethers make calm pets, companions and meat. Banding is done in the first weeks, but waiting "
+     "until about 2 to 3 months lets the urinary tract grow wider and lowers the risk of urinary stones; your "
+     "vet can advise and do it."),
+    (r"\bwhy\b[^?]*\bgoats?\b[^?]*\b(?:yell\w*|scream\w*|crying|bleat\w*|so loud|noisy)\b",
+     "A yelling goat is usually hungry (feeding time), lonely (alone, or a buddy out of sight), in heat, or a "
+     "kid being weaned, and Nubians are just loud. Check it isn't stuck, hurt or without water, and that it has"
+     " company; a sudden change in its voice with other signs of illness means calling your vet."),
+    (r"\btrim\w*\b[^?]*\bgoat'?s?\b[^?]*\bbeard\b|\bgoat'?s? beard\b",
+     "Trimming a goat's beard: it isn't needed, but a comb and sharp scissors or clippers shape it, with the "
+     "goat on a stand. A buck's beard smells in rut (he sprays it), so trimming it shorter helps a little; wear"
+     " gloves."),
+    (r"\b(?:teach|train)\w*\b[^?]*\bgoats?\b[^?]*\b(?:lead|walk on a leash|leash)\b",
+     "Teaching a goat to lead: a collar or halter, short sessions, best while young. Stand beside it, keep a "
+     "little steady pressure on the lead, and release it the moment it steps forward, with a treat; never drag "
+     "it. Ten minutes a day for a week or two and most walk along."),
 )
 
 
@@ -2341,7 +2397,9 @@ BEES_TWO = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
+    """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `GOATS_THREE`, a third goat round's
+    narrow rows (clippings, chicken feed, disbudding or not, CL, heat, bucklings, a buck's smell, wethering, yelling,
+    a beard, leading); `HORSES`, a
     horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL_TWO`, a second round of turkeys, quail, guineas and geese, and `FOWL`, ducks, geese, turkeys,
     guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_TWO`, a second sheep round's
     narrow rows; then `CATTLE_TWO`, a second
@@ -2358,7 +2416,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 

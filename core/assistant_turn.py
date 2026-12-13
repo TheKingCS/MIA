@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # goats, a third round (a goat sweep, 2026-12-13: 11 of 30 went to the model, a goat's grass clippings got the
+    # horses' answer and chicken feed the flock's): animal_facts' `GOATS_THREE`, and the older lone goat and dairy rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"should (?:i|we) disbud (?:my|our|the) goats|what(?:'s| is) cl in goats|"
+        r"how long is a goat in heat|when can a buckling breed|"
+        r"how do (?:i|we) keep a buck from smelling|should (?:i|we) wether (?:my|our|the) goat|"
+        r"why is (?:my|our|the) goat yelling|how do (?:i|we) trim a goat'?s beard|"
+        r"do goats need a companion|how do (?:i|we) teach a goat to lead|"
+        r"what(?:'s| is) a good goat for milk|can goats eat grass clippings|can goats eat chicken feed"
+        r")\s*[?.!]*\s*$", re.I), True),
     # turkeys, quail, guineas and geese, a second round (a poultry sweep, 2026-12-13: 21 of 40 went to the model, and
     # a poult's temperature got poultry's cooking one): animal_facts' `FOWL_TWO` and the older heritage, guinea and
     # goose breed rows.

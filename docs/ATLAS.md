@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2642 files, 549,639 lines; 2642 files describe themselves; 27,918 of 28,064 classes and functions are documented.
+2643 files, 549,759 lines; 2643 files describe themselves; 27,921 of 28,067 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,543 lines; 13,586 of 13,664 classes and functions documented
+949 files, 310,611 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1271 files, 152,587 lines; 11,888 of 11,956 classes and functions documented
+1272 files, 152,639 lines; 11,891 of 11,959 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1642,6 +1642,7 @@
 - `tests/test_glasses_screens.py`: The numbers on an app's glasses screen, a vehicle's own page, "I Made This", Home's line and its tone, and the live workout's one big number (the canvas's GlassesHome and GlassesTraining, DEC-0113).
 - `tests/test_glasses_voice.py`: Talking to MIA through the glasses (core/glasses_voice.py): "open Kitchen" switches the glasses to that app, anything else is a Talk turn, and the glasses hear about it through their feed. A phone linked to the home computer sends the words there first. "What am I looking at?" asks the phone for a p
 - `tests/test_goat_sheep_sweep.py`: A goat and sheep sweep (2026-12-11): forty goat and sheep questions through whole turns; twenty-two had gone to the model.
+- `tests/test_goat_sweep_three.py`: The third goat sweep: everyday goat questions answered in code.
 - `tests/test_goat_sweep_two.py`: The second goat sweep: everyday goat questions answered in code.
 - `tests/test_good_news.py`: Good News Radio (DEC-0096, core/good_news.py): good news judged in code, each story saying how it's known (confirmed by two outlets, from the source itself, or one outlet, each with its tag), its caveats kept, four personalities, on only when switched on, and stories called misleading counted by sou
 - `tests/test_goods_price.py`: "How do I price my jam?" from his own Workshop recipe (core/goods_price.py, a live sweep 2026-12-01): a jar's cost from the recipe's priced lines and his time over the jars a batch makes, the price that covers it in person and on Etsy at his margin, and his own price's real margin; with no recipe, h
