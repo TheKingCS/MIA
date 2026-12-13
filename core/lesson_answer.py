@@ -171,7 +171,7 @@ ASKS: dict[tuple, re.Pattern] = {
     ("chickens", "space"): re.compile(r"\b(?:big|large)\b.{0,25}\b(?:chicken\s+coop|coop|chicken\s+run)\b(?!.{0,15}"
                                       r"\b(?:budget|project|cost)\b)|\bnest(?:ing)?\s+box\w*\b(?!.*\b(?:owls?|"
                                       r"bluebirds?|wrens?|bats?|songbirds?)\b)|\broost\w*\b(?=.*\b(?:chickens?|hens?|"
-                                      r"coop)\b)|\bbuild\s+(?:a\s+)?(?:chicken\s+)?coop\b|\b(?:space|room)\b.{0,20}\b"
+                                      r"coop)\b)(?<!\brooster)(?<!\broosters)|\bbuild\s+(?:a\s+)?(?:chicken\s+)?coop\b|\b(?:space|room)\b.{0,20}\b"
                                       r"(?:chickens?|hens)\b|\bhow many (?:chickens|hens)\b.{0,20}\bcoop\b|\bvent\w*\s+"
                                       r"(?:a\s+|the\s+|my\s+)?(?:chicken\s+)?coop\b|\b(?:too )?cold\b.{0,25}\b(?:hens?|"
                                       r"coop|flock|(?:my|our|the|for) chickens)\b|\bfrostbite\b|\b(?:heat lamp|heater)\b"
@@ -285,6 +285,8 @@ NOT_ASKS = {
     # joints without screws are core/craft_rules' `WOOD_THREE`; the lesson opens with a butt joint with screws (a
     # woodworking sweep, 2026-12-13)
     ("woodworking", "joints"): re.compile(r"\bwithout (?:screws|nails|metal|fasteners|hardware)\b"),
+    # rats in the feed are core/animal_facts' `HENS_THREE` (a chicken sweep, 2026-12-13: the predators lesson took it)
+    ("chickens", "predators"): re.compile(r"\b(?:rats?|mice|mouse)\b[^?]*\bfeed\b"),
     # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
     ("preserving", "canner"): _NotTheCanner(),

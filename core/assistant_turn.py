@@ -4200,6 +4200,17 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # chickens, a third round (a chicken sweep, 2026-12-13: 12 of 40 went to the model, and a rooster, rats in the feed
+    # and a good feed got the wrong answers): animal_facts' `HENS_THREE`, and `HENS` rows widened.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) tell a rooster from a hen|how do (?:i|we) keep rats out of the chicken feed|"
+        r"what(?:'s| is) a good chicken feed|how do (?:i|we) make a dust bath for chickens|"
+        r"what can chickens not eat|can chickens eat kitchen scraps|do (?:my|our|the) chickens need oyster shell|"
+        r"why is (?:my|our|the) chicken'?s egg soft|how do (?:i|we) clean eggs|"
+        r"do (?:i|we) need to refrigerate fresh eggs|how do (?:i|we) free range chickens safely|"
+        r"what breed of chicken lays the most eggs|how do (?:i|we) collect eggs|"
+        r"how many hours of light do hens need to lay|how do (?:i|we) treat a chicken with an egg bound"
+        r")\s*[?.!]*\s*$", re.I), True),
     # bees, a fourth round (a beekeeping sweep, 2026-12-13: 10 of 40 went to the model): animal_facts' `BEES_FOUR`,
     # older rows widened for a mite count, treating and crystallized honey, and the swarm, syrup and sting answers.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

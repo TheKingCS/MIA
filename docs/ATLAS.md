@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2631 files, 548,002 lines; 2631 files describe themselves; 27,870 of 28,016 classes and functions are documented.
+2632 files, 548,115 lines; 2632 files describe themselves; 27,874 of 28,020 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 309,634 lines; 13,585 of 13,663 classes and functions documented
+949 files, 309,686 lines; 13,585 of 13,663 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1260 files, 151,859 lines; 11,841 of 11,909 classes and functions documented
+1261 files, 151,920 lines; 11,845 of 11,913 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1388,6 +1388,7 @@
 - `tests/test_chat_redo.py`: Talk's Edit and Regenerate (core/chat_redo.py, server/app.py's /api/talk/redo): the latest exchange taken back and asked again, on the same or edited words, only when that turn changed nothing; a change, a card, a fixed reply or a journal session keeps it from being asked twice.
 - `tests/test_chat_titles.py`: A new chat named by her model from its first exchange (core/chat_titles.py): the answer cleaned to one short line, asked only for a chat still under its first name with one message of his and nothing private, put on only if he hasn't renamed it meanwhile; through the server, the name arrives after t
 - `tests/test_chicken_sweep.py`: A chicken sweep (2026-12-11): forty everyday flock questions went through whole turns with a stubbed model; 21 had gone to the model. Each now reaches core/animal_facts (the new HENS rows, checked after the herd's: what they eat and scraps, bumblefoot, egg eating, heat lamps, the heat, new birds, ch
+- `tests/test_chicken_sweep_three.py`: The third chicken sweep: everyday chicken questions answered in code.
 - `tests/test_chicken_sweep_two.py`: A second chicken sweep (2026-12-11): forty chicken questions through whole turns; eighteen had gone to the model.
 - `tests/test_child_accounts.py`: Child accounts (core/child_accounts.py), 2026-10-01: a parent looks after a child's MIA; grown-up apps and tools say "ask a parent", the Assistant is told it's talking with a child, and the safety floor also asks the child to tell an adult.
 - `tests/test_chronicle.py`: The Chronicle (DEC-0028): each week (and year) told as a story from what really happened. Never made up, never a failure. And the game layer threads: the homestead (eggs once a day), music and wins.

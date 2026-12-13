@@ -1408,7 +1408,8 @@ HENS = (
      " dawn so they go to roost at natural dusk), keep their feed at 16 percent layer feed, and fresh unfrozen water"
      ". Many keepers let them rest instead; it may help them lay longer over their lives. Young pullets often lay th"
      "rough their first winter."),
-    (r"\bwhy (?:are|is) (?:my |the |our )?(?:eggs?|egg ?shells?) (?:so )?(?:thin|soft|weak|brittle)(?:[- ]shell(?:ed|s)?)?\b|\bthin[- ]shelled eggs\b|\bsoft[- ]shelled eggs\b",
+    (r"\bwhy (?:are|is) (?:my |the |our )?(?:eggs?|egg ?shells?) (?:so )?(?:thin|soft|weak|brittle)(?:[- ]shell(?:ed|s)?)?\b|\bthin[- ]shelled eggs\b|\bsoft[- ]shelled eggs\b|"
+     r"\b(?:chicken'?s?|hen'?s?)\b[^?]*\beggs?\b[^?]*\b(?:soft|thin|weak)\b",
      "Thin or soft shells: usually not enough calcium. Layer feed (about 4 percent calcium) as most of the diet, wit"
      "h oyster shell or crushed baked eggshells in a separate dish for them to take as they need. Too many treats or"
      " scratch dilutes the feed. Other causes: heat, stress, old hens, an early pullet egg, or an illness if a whole"
@@ -1464,12 +1465,14 @@ HENS = (
      "Roosting bars: 2 to 4 feet off the floor (lower for heavy breeds), higher than the nest boxes so they don't sl"
      "eep in the nests, and about 12 inches apart and from the wall if stepped. A 2x4 with the wide side up lets the"
      "m cover their toes in winter. About 8 to 10 inches of bar per bird."),
-    (r"\b(?:can|should) (?:(?:i|we|my|the) )?(?:let (?:my |the )?)?(?:chickens|hens) free ?range\b|\bis it (?:ok|okay|safe) to (?:let (?:my )?(?:chickens|hens) )?free ?range\b|\bshould (?:my )?(?:chickens|hens) free ?range\b",
+    (r"\b(?:can|should) (?:(?:i|we|my|the) )?(?:let (?:my |the )?)?(?:chickens|hens) free ?range\b|\bis it (?:ok|okay|safe) to (?:let (?:my )?(?:chickens|hens) )?free ?range\b|\bshould (?:my )?(?:chickens|hens) free ?range\b|"
+     r"\bhow (?:do|can|should) (?:i|we|you) free[- ]?range\b",
      "Free ranging: yes, it cuts feed costs, and they eat bugs and greens and are happier. The cost is predators (ha"
      "wks by day, foxes and dogs), eggs laid in hidden spots, and a scratched-up garden. Let them out after they've "
      "laid in the morning, have them home in the coop by dusk (they go in on their own once they know it), and give "
      "them cover to hide under. Fence the garden, or use a movable run if losses get high."),
-    (r"\bwhat (?:should|shouldn'?t|can'?t|not to) (?:(?:i|we) )?(?:not )?(?:feed|give) (?:my |the )?(?:chickens|hens|flock)\b|\bwhat (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens)\b",
+    (r"\bwhat (?:should|shouldn'?t|can'?t|not to) (?:(?:i|we) )?(?:not )?(?:feed|give) (?:my |the )?(?:chickens|hens|flock)\b|\bwhat (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens)\b|"
+     r"\bwhat can(?:'t| ?not)? (?:chickens|hens) (?:not )?eat\b",
      "What not to feed chickens: raw or dried beans (toxic until cooked), avocado skin and pit, green potato skins a"
      "nd potato leaves, chocolate, moldy or rotten food, very salty or greasy food, and apple seeds or fruit pits in"
      " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
@@ -1480,13 +1483,15 @@ HENS = (
      "and heat lamps cause many coop fires. What they need: a dry, draft-free coop with ventilation up high (moisture, "
      "not cold, gives frostbite), roosts wide enough to cover their toes, deep litter, water kept from freezing (a heated "
      "base rated for it), and a little scratch grain in the evening."),
-    (r"\bwhat (?:do|should|can) (?:i )?(?:feed )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:eat|be fed)\b|\bwhat (?:should|do) (?:i|we) feed (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b",
+    (r"\bwhat (?:do|should|can) (?:i )?(?:feed )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:eat|be fed)\b|\bwhat (?:should|do) (?:i|we) feed (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b|"
+     r"\bwhat(?:'s| is) (?:a )?(?:good|the best) (?:chicken|layer|hen) feed\b",
      "What chickens eat: a complete layer feed (16% protein) as most of it, free choice, from about 18 weeks or the "
      "first egg; chick starter before that. Oyster shell in its own dish for calcium, and grit if they don't range. "
      "Treats and scraps under 10% of what they eat, or eggs and health suffer. Clean water always: a hen drinks about a "
      "pint a day, more in heat."),
     (r"\b(?:what|which)\b[^?]*\b(?:scraps|leftovers|treats|kitchen waste)\b[^?]*\b(?:feed|give)\b[^?]*\b(?:chickens?|hens?|flock|birds|layers|pullets)\b|"
-     r"\b(?:scraps|treats)\b[^?]*\b(?:for|to) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b",
+     r"\b(?:scraps|treats)\b[^?]*\b(?:for|to) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets)\b|"
+     r"\bcan (?:chickens|hens)\b[^?]*\beat\b[^?]*\b(?:scraps|leftovers|kitchen)\b",
      "Scraps for chickens: most greens, vegetable trimmings, fruit, squash and pumpkin, cooked rice, pasta and beans, "
      "plain bread in small amounts, mealworms. Never: avocado skin and pit, raw dried beans, green potato peels, moldy "
      "or rotten food, very salty or sugary food, chocolate, coffee grounds. Under 10% of what they eat, so the feed "
@@ -1523,7 +1528,8 @@ HENS = (
      "about 50 F (heavier breeds handle a bit cooler). Before then, short visits on warm days, supervised. Move them to "
      "a coop that's predator-tight, with a heat source turned down week by week until they don't need one."),
     (r"\b(?:tell|know|sex|sexing)\b[^?]*\b(?:chicks?|pullets?|cockerels?)\b[^?]*\b(?:rooster|cockerel|male|hen|female|boy|girl)\b|"
-     r"\b(?:is|tell if) (?:my |a |the )?chick (?:is )?a rooster\b",
+     r"\b(?:is|tell if) (?:my |a |the )?chick (?:is )?a rooster\b|"
+     r"\btell\b[^?]*\brooster\b[^?]*\bhens?\b|\btell\b[^?]*\bhens?\b[^?]*\brooster\b",
      "Telling a cockerel from a pullet: sex-link breeds tell you at hatch by color. Otherwise you can't be sure until "
      "about 6 to 8 weeks: cockerels grow combs and wattles bigger and redder sooner, stand taller with thicker legs, and "
      "act bolder. At 12 to 16 weeks the hackle and saddle feathers settle it: long and pointed on a rooster, round on a "
@@ -1542,13 +1548,15 @@ HENS = (
      "No: hens lay eggs without a rooster. A rooster only makes them fertile, for hatching chicks. Without one, the eggs "
      "are just as good to eat. A rooster protects the flock and keeps order, but he's loud, can be hard on hens (and "
      "people), and many towns that allow hens forbid roosters."),
-    (r"\b(?:wash|washing|rinse)\b[^?]*\b(?:fresh |farm )?eggs?\b|\beggs?\b[^?]*\b(?:washed|unwashed)\b",
+    (r"\b(?:wash|washing|rinse)\b[^?]*\b(?:fresh |farm )?eggs?\b|\beggs?\b[^?]*\b(?:washed|unwashed)\b|"
+     r"\bclean\w* (?:fresh |farm |chicken |the |my )?eggs\b|\brefrigerat\w*\b[^?]*\bfresh eggs\b|\bfresh eggs\b[^?]*\brefrigerat\w*\b",
      "Fresh eggs: unwashed, they keep their bloom, a coating that seals out bacteria, and stay good on the counter about "
      "2 weeks (longer in the fridge). Wash only right before using, or wash dirty ones with water warmer than the egg "
      "(at least 20 F warmer, never cold, which pulls bacteria in), dry them, and refrigerate them from then on. Clean "
      "nests mean fewer dirty eggs. US stores sell washed eggs, which must stay cold."),
     (r"\b(?:add|adding|use|using|give|giving)\b (?:a |extra |supplemental |artificial )?(?:light|lighting|lights)\b[^?]*\b"
-     r"(?:laying|layers|(?:chickens?|hens?|flock|birds|layers|pullets)|coop|winter)\b|\blight\b[^?]*\bwinter laying\b",
+     r"(?:laying|layers|(?:chickens?|hens?|flock|birds|layers|pullets)|coop|winter)\b|\blight\b[^?]*\bwinter laying\b|"
+     r"\bhow many hours of (?:day)?light\b[^?]*\b(?:hens?|chickens?|lay\w*)\b",
      "Lights for winter laying: hens need about 14 to 16 hours of light a day to lay well. Add light in the morning, on a "
      "timer, so they go to roost with the natural dusk (a sudden dark leaves them off the roost). A warm-white LED, "
      "secured well away from bedding, never a heat lamp. It's your choice: many let hens rest over winter, which may "
@@ -1593,6 +1601,36 @@ HENS = (
 # a hive's site and a bee waterer.
 # A fourth round (a second beekeeping sweep, 2026-12-13: 10 of 40 went to the model): brood, drones and workers, and
 # selling honey (a mite count, treating and crystallized honey widened `BEES`' older rows instead). Checked first.
+# A third chicken round (a chicken sweep, 2026-12-13: 12 of 40 went to the model): a dust bath, the best layers,
+# collecting eggs, an egg-bound hen and rats in the feed. After `HENS` (whose rows were widened for the rest).
+HENS_THREE = (
+    (r"\bdust ?bath\w*\b",
+     "A dust bath for chickens: a shallow box or a dug spot about 3 ft across and 8 to 12 in deep, in a dry place out "
+     "of the rain, filled with loose dry dirt or sand, with some wood ash mixed in if you like. They roll in it to "
+     "clean their feathers and smother mites and lice. Keep it dry, and skip diatomaceous earth piled heavy (the dust "
+     "is hard on lungs)."),
+    (r"\bbreeds?\b[^?]*\blays? (?:the )?most eggs\b|\bbest (?:egg[- ])?lay(?:ing|er)s?\b[^?]*\bbreeds?\b|\bbest (?:chicken )?breeds? for eggs\b",
+     "The best laying breeds: White Leghorns (about 280 to 320 white eggs a year), ISA Browns and other red sex-links "
+     "(about 300 brown), Golden Comets, Australorps (about 250, and cold-hardy), Rhode Island Reds and Plymouth Rocks "
+     "(about 250, hardy, calmer). Hybrids lay most but for fewer years; heritage breeds lay longer and handle cold."),
+    (r"\b(?:collect|gather)\w*\b[^?]*\beggs\b",
+     "Collecting eggs: at least once a day, twice in hot or freezing weather, so they don't crack, freeze or get eaten. "
+     "Gently reach under a sitting hen (or wait till she leaves), and toss out cracked ones. Leave dirty ones unwashed "
+     "until you use them; mark the date on the carton. A clean nest box with fresh bedding keeps them clean."),
+    (r"\begg[- ]bound\b",
+     "An egg-bound hen strains with her tail down, sits puffed and wobbly, and stops eating, and it can kill her in a "
+     "day or two. Bring her inside and soak her rear in a warm (not hot) bath for 15 to 20 minutes, then dry her and "
+     "keep her quiet and warm in a dark crate; a little lubricant (petroleum jelly) on the vent, and calcium (a crushed "
+     "calcium tablet or a little calcium in water) can help. If no egg comes within a few hours, or you can see the "
+     "egg, a vet who treats poultry. Never break the egg inside her."),
+    (r"\b(?:rats?|mice|mouse)\b[^?]*\b(?:chicken |hens'? |layer )?feed\b|\bfeed\b[^?]*\b(?:rats?|mice)\b",
+     "Rats and mice in the chicken feed: store it in a galvanized can with a tight lid, and take the feeder in at night "
+     "or use a treadle feeder that opens only for a hen's weight. Sweep up spilled feed and scraps by dusk. Snap traps "
+     "set inside a box or tube with a small hole so the hens can't reach them, checked daily; no poison near a flock "
+     "(hens, cats and owls eat the poisoned rats). Collect eggs daily: rats take them too."),
+)
+
+
 BEES_FOUR = (
     (r"\bwhat(?:'s| is) (?:the )?brood\b|\bbrood\b[^?]*\bmean\b",
      "Brood is the young bees: eggs (like tiny grains of rice standing in the cells), larvae (white curled grubs in "
@@ -1753,9 +1791,10 @@ def hen_answer(words: str) -> Optional[str]:
     """Pure logic. The flock's everyday care his words ask (`HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
     hen, scaly leg, worming, coccidiosis, pecking, roosts, free ranging, what not to feed) and no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
-    light, pasty butt, grit, oyster shell, clipping a wing), or None."""
+    light, pasty butt, grit, oyster shell, clipping a wing), then `HENS_THREE` (a dust bath, the best layers, collecting
+    eggs, an egg-bound hen, rats in the feed), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HENS if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in HENS + HENS_THREE if re.search(pattern, said, re.I)), None)
 
 
 def bee_answer(words: str) -> Optional[str]:
