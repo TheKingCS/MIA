@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # walls, paint, floors and trim (an interior finishing sweep, 2026-12-13: 25 of 40 went to the model): house_fixes'
+    # `INTERIOR`, and its older peeling paint row.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) tape and mud drywall|what drywall should (?:i|we) use in (?:a|the|my) bathroom|"
+        r"how do (?:i|we) fix (?:a|the) crack in (?:the|my) ceiling|do (?:i|we) need (?:a )?primer before painting|"
+        r"how do (?:i|we) paint over (?:a )?dark colou?r|how do (?:i|we) paint (?:my |the )?kitchen cabinets|"
+        r"how do (?:i|we) paint trim without tape|how do (?:i|we) keep paint from peeling in the bathroom|"
+        r"how do (?:i|we) paint the outside of (?:my|the|our) house|how do (?:i|we) strip old paint|"
+        r"how do (?:i|we) test for lead paint|how do (?:i|we) install (?:laminate|vinyl plank) flooring|"
+        r"how do (?:i|we) refinish (?:my |the )?hardwood floors|how do (?:i|we) lay tile|"
+        r"how do (?:i|we) install a tile backsplash|how do (?:i|we) install baseboards?|how do (?:i|we) hang a door|"
+        r"how do (?:i|we) install crown molding|how do (?:i|we) hang a heavy mirror|how do (?:i|we) hang shelves|"
+        r"how do (?:i|we) insulate a basement wall|how do (?:i|we) replace a window|"
+        r"how do (?:i|we) fix (?:a |the |my )?popcorn ceiling|how do (?:i|we) remove wallpaper"
+        r")\s*[?.!]*\s*$", re.I), True),
     # compost and soil (a compost and soil sweep, 2026-12-13: 19 of 40 went to the model): `SOIL_BASICS` and the soil
     # rows in crop_growing, fall cover crops and no-till in land_rules.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

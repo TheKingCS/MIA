@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2605 files, 542,974 lines; 2605 files describe themselves; 27,774 of 27,920 classes and functions are documented.
+2606 files, 543,207 lines; 2606 files describe themselves; 27,779 of 27,925 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 306,451 lines; 13,583 of 13,661 classes and functions documented
+949 files, 306,605 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1234 files, 150,014 lines; 11,747 of 11,815 classes and functions documented
+1235 files, 150,093 lines; 11,751 of 11,819 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1769,6 +1769,7 @@
 - `tests/test_intent_manager.py`: Unit tests for core.intent_manager. Isolates _DATA_DIR/_INTENTS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_project_manager.py's isolated_paths.
 - `tests/test_intent_tool.py`: Unit tests for modules.toolbox.tools.intent_tool's pure functions, same style as tests/test_project_tool.py (no Qt event loop, no fixtures).
 - `tests/test_interface_sounds.py`: WP-06 (DEC-0240, REQ-VIS-023, REQ-VIS-026, REQ-VIS-012): interface sounds come from her orb's real changes of state, each with its visual twin (the orb's state and words), all off with the one sound setting, and never the alarm's; while a local model generates, auto glass drops to light effects and 
+- `tests/test_interior_finishing_sweep.py`: An interior finishing sweep (2026-12-13): forty everyday questions on walls, paint, floors and trim through whole turns; twenty-five had gone to the model.
 - `tests/test_interview_form.py`: Unit tests for gui.widgets.interview_form's pure functions, same style as every other *_module.py test file in this project (no Qt event loop, no fixtures).
 - `tests/test_inventions.py`: Homestead tech from his own ideas (core/inventions.py, core/tech_blocks.py): a sketch's words become building blocks with cheaper choices and the questions to decide; a design's parts are priced, its pins safe with Wi-Fi on and never used twice, its power budgeted, and its firmware whole (every pin 
 - `tests/test_inventory_manager.py`: Unit tests for core.inventory_manager. Isolates _DATA_DIR/_ITEMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths).

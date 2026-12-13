@@ -43,6 +43,10 @@ alarms placed and chirping, a junction box, a loose outlet and knob-and-tube.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
+An interior finishing sweep (2026-12-13) puts `INTERIOR` first after the exclusion: taping drywall,
+bathroom board, a ceiling crack, primer, covering a dark color, cabinets, cutting in, a house's outside, stripping house
+paint and lead paint (by country, `_lead_paint`), laminate and vinyl plank, hardwood, tile and a backsplash, baseboard,
+a door, crown molding, a heavy mirror, shelves, a basement wall, a new window, popcorn ceiling and wallpaper.
 """
 
 from __future__ import annotations
@@ -779,6 +783,141 @@ def _bury_depth(context) -> str:
 # before `ELECTRIC`: a GFCI, a three-way switch, a dimmer, a 240 V outlet, a new circuit, burying
 # wire and the wire to bury, outdoor and motion lights, a doorbell, a permit, and when to call an electrician. A barn's
 # wiring is the shop's (core/shop_facts.RULES): the house's exclusion leaves barns out.
+def _lead_paint(context) -> str:
+    """The lead paint answer: the year lead house paint was banned in the US when he lives there, else his
+    country's own (it differs), with the same testing and safe-work rule either way."""
+    from core.region import country_of
+    try:
+        country = country_of(context)
+    except Exception:  # no context (a test, a bare call): the default
+        country = "US"
+    when = ("A house built before 1978 (the US ban) may have lead paint under newer coats. "
+            if country == "US" else
+            "A house painted before your country banned lead house paint (often the 1970s or 1980s) may have it under "
+            "newer coats. ")
+    return (when + "Test before you sand, scrape or strip: a lead test swab from the hardware store (the "
+            "EPA-recognized kind where you can) gives a quick answer, or send paint chips to a lab, or hire a certified "
+            "inspector for a whole house. If it's lead: never dry-sand, power-sand, burn or heat-gun it; mist it and "
+            "scrape wet, plastic sheeting down, a P100 respirator, and HEPA-vacuum and wet-wipe the cleanup. Keep "
+            "children and pregnant people away from the work. Painting over sound lead paint is often the safest choice.")
+
+
+# Walls, paint, floors and trim (an interior finishing sweep, 2026-12-13: 25 of 40 went to the model): taping drywall,
+# bathroom board, a ceiling crack, primer, covering a dark color, cabinets, cutting in trim, the outside of the house,
+# stripping house paint, lead paint, laminate and vinyl plank, refinishing hardwood, tile and a backsplash, baseboard,
+# hanging a door, crown molding, a heavy mirror, shelves, a basement wall's insulation, a new window, popcorn ceiling
+# and wallpaper. Checked first after the exclusion.
+INTERIOR = (
+    (r"\b(?:tape|mud|finish)\w*\b[^?]*\bdrywall\b|\bdrywall\b[^?]*\b(?:tape|mud|joint compound)\b",
+     "Taping and mudding drywall: bed paper tape in a thin coat of joint compound over each seam (mesh tape with "
+     "setting compound is easier for beginners), squeeze it flat with a 6 in knife, and cover the screw heads. Let it "
+     "dry, then a second coat with a 10 in knife, feathered wider; then a third with a 12 in. Sand lightly between "
+     "with a 120 to 150 grit sponge, prime, then paint. Thin coats and patience beat one thick coat."),
+    (r"\b(?:drywall|sheetrock|board)\b[^?]*\b(?:bathroom|shower|tub)\b|\b(?:green ?board|cement ?board|moisture[- ]resistant drywall)\b",
+     "Drywall in a bathroom: moisture-resistant (green or purple board, or mold-resistant paper-faced) for the walls and "
+     "ceiling, never inside a shower or around a tub where water hits it: there, cement board (or foam board) with a "
+     "waterproofing membrane under the tile. Good fan ventilation matters as much as the board."),
+    (r"\bcrack\w*\b[^?]*\bceiling\b|\bceiling\b[^?]*\bcrack\w*\b",
+     "A crack in the ceiling: a hairline crack along a seam is the drywall tape loosening, cosmetic: cut out loose "
+     "tape, re-tape with mesh and setting compound, feather it, prime and paint. A crack that is wide, growing, "
+     "sagging, or with a water stain needs its cause found first: a leak above, or a truss or joist problem (call a "
+     "builder or structural engineer)."),
+    (r"\b(?:do|should) (?:i|we|you) (?:need|use) (?:a )?primer\b|\bwhen (?:do|should) (?:i|we|you) (?:use )?prime\w*\b|\bprimer before paint\w*\b",
+     "Primer: yes for new drywall or bare wood, patched spots, stains (water, smoke, marker: a stain-blocking primer), "
+     "glossy surfaces, going from oil to latex, and big color changes. Not needed repainting a clean, sound wall in a "
+     "similar color: two coats of a paint-and-primer will do."),
+    (r"\bpaint\w*\b[^?]*\bover (?:a )?dark\w*\b|\bcover\w*\b[^?]*\bdark (?:paint|colou?r|wall)\b",
+     "Painting over a dark color: wash the wall, then one coat of a good primer, tinted gray (or toward the new "
+     "color), then two coats of the new paint. Without primer, a light color over dark can take three or four coats."),
+    (r"\bpaint\w*\b[^?]*\b(?:kitchen )?cabinets?\b",
+     "Painting cabinets: take the doors and drawer fronts off (label them and the hinges), degrease everything "
+     "(TSP substitute or a degreaser), scuff-sand with 220 grit, wipe clean, then a bonding primer. Two thin coats of "
+     "a cabinet enamel (urethane-modified alkyd or acrylic), lightly sanded between, sprayed or with a fine foam roller "
+     "and good brush. Let it cure a week or more before heavy use."),
+    (r"\bpaint\w*\b[^?]*\btrim\b[^?]*\bwithout (?:painter'?s )?tape\b|\bcut\w* in\b[^?]*\b(?:trim|paint|edge|ceiling)\b",
+     "Cutting in without tape: a good 2 to 2.5 in angled brush, loaded only on the bottom third, tapped not wiped. "
+     "Start a little away from the edge, then draw the brush slowly along it, letting the bristles fan to the line. "
+     "Work in short sections, keep a wet edge, and keep a damp rag for slips. Steady hands and a good brush beat tape."),
+    (r"\bpaint\w*\b[^?]*\b(?:outside|exterior)\b[^?]*\b(?:house|home|siding)\b|\bpaint\w*\b[^?]*\b(?:my |the )?(?:house'?s )?siding\b",
+     "Painting a house's outside: wash it (a garden sprayer and house wash, or a gentle pressure washer), let it dry, "
+     "scrape loose paint, sand edges, test for lead first on an older house, fix rot, caulk gaps, prime bare wood, then "
+     "two coats of 100 percent acrylic exterior paint. Work from top to bottom, in the shade, between 50 and 90 F, "
+     "with no rain due for a day. Ladders on firm, level ground; stay off ladders in wind."),
+    (r"\bstrip\w*\b[^?]*\b(?:old )?paint\b[^?]*\b(?:house|wall|siding|trim|door|window)\b|\bstrip\w* (?:old )?paint\b(?![^?]*\b(?:furniture|table|chair|dresser)\b)",
+     lambda context: ("Stripping old house paint: " + _lead_paint(context)
+                      + " Without lead: scrape loose paint, then a chemical stripper (a slower, safer citrus or "
+                        "soy kind), an infrared or carefully used heat gun, or sanding with dust collection.")),
+    (r"\blead (?:based )?paint\b",
+     _lead_paint),
+    (r"\b(?:install|lay|put down)\w*\b[^?]*\b(?:laminate|vinyl plank|lvp|luxury vinyl|floating floor)\w*\b",
+     "Laying laminate or vinyl plank: the floor flat within about 3/16 in over 10 ft, clean and dry; acclimate the "
+     "boxes for 48 hours. Underlayment (unless the planks have it) and a vapor barrier over concrete. Start along the "
+     "longest straight wall with a 1/4 to 3/8 in gap at every wall (spacers), click the rows together, staggering the "
+     "end joints at least 6 to 12 in. Undercut the door jambs, and baseboard or quarter round covers the gap. Vinyl "
+     "plank is waterproof (kitchens, baths, basements); laminate isn't."),
+    (r"\brefinish\w*\b[^?]*\b(?:hardwood|wood) floors?\b|\bsand\w*\b[^?]*\b(?:hardwood|wood) floors?\b",
+     "Refinishing hardwood floors: a dull but sound finish just needs a screen and recoat (buff, vacuum, one coat). "
+     "Deep scratches or bare wood: sand with a rented drum or orbital sander, 36 or 40 grit, then 60, then 100, with "
+     "the grain, keeping the drum moving; an edger for the sides. Vacuum and tack, stain if you like, then three "
+     "coats of polyurethane (water-based dries fast and stays clear). Check the wood's thickness first: an engineered "
+     "floor may take only one sanding."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:lay|install|set|put down) (?:floor |wall )?tiles?\b|\btile (?:a|the) (?:floor|wall)\b",
+     "Laying tile: a solid, flat base (cement board screwed down on a floor, an uncoupling membrane over concrete). "
+     "Dry-lay a line from the room's center so the edge cuts are at least half a tile. Spread thinset with the notched "
+     "trowel the tile calls for, comb it in one direction, set the tile with a little twist, and use spacers; check "
+     "it's level as you go. Let it set a day, grout (sanded for gaps over 1/8 in), wipe the haze with a damp sponge, "
+     "and seal cement grout after a few days."),
+    (r"\b(?:install|put up|tile)\w*\b[^?]*\bbacksplash\b|\bbacksplash\b[^?]*\b(?:install|tile|put up)\b",
+     "A tile backsplash: power off and outlet covers off (outlet box extenders bring the outlets out to the tile). "
+     "Clean and scuff the wall, mark a level line (don't trust the countertop), and start from the center or a "
+     "focal point. Mastic or thinset with a small notched trowel, spacers, and a 1/8 in gap at the counter left for "
+     "caulk, not grout. Grout after a day, then caulk the counter joint and the corners."),
+    (r"\b(?:install|put up|put on|nail)\w*\b[^?]*\bbaseboards?\b",
+     "Installing baseboard: find and mark the studs; measure each wall. Inside corners coped (cut the profile with a "
+     "coping saw to fit over the other piece) or mitered at 45; outside corners mitered at 45. Long walls joined with "
+     "a scarf joint over a stud. Nail with 2 in finish nails into the studs and the bottom plate, fill the holes, caulk "
+     "the top edge, and paint."),
+    (r"\bhang\w* (?:a |an |the )?(?:new )?(?:interior |exterior |prehung |pre-hung )?door\b|\binstall\w* (?:a |an )?(?:new )?(?:interior |prehung |pre-hung )door\b",
+     "Hanging a door: a prehung door is easiest. Check the rough opening (about 2 in wider and 2.5 in taller than the "
+     "door). Set it in, shim behind the hinges first so the hinge side is plumb, nail through the shims, then shim the "
+     "latch side for an even 1/8 in gap all round. Check it opens and closes, put one long screw through a top hinge "
+     "into the stud, then trim off the shims and put up the casing."),
+    (r"\b(?:install|put up|cut|hang)\w*\b[^?]*\bcrown mou?lding\b",
+     "Crown molding: cut it upside down and backwards on a miter saw (the saw's table is the ceiling, its fence the "
+     "wall), with the spring angle held by a stop block, or use compound settings; cope the inside corners. Find the "
+     "studs and ceiling joists; nail into both (a nailer, 2 in brads), glue the outside corners, then fill, caulk and "
+     "paint. Practice on scraps first."),
+    (r"\bhang\w*\b[^?]*\bheavy (?:mirror|picture|art|frame|tv|shelf)\b",
+     "Hanging something heavy: into a stud with wood screws when you can. Between studs in drywall: toggle bolts "
+     "(snap toggles hold 50 lb or more each in 1/2 in drywall); never plastic anchors for weight. A French cleat (two "
+     "45-degree strips) spreads a mirror's weight and keeps it level. Use two points, check the mirror's own hanging "
+     "hardware, and keep heavy mirrors off the wall above a bed."),
+    (r"\bhang\w*\b[^?]*\bshel(?:f|ves)\b|\b(?:put up|install)\w*\b[^?]*\bshel(?:f|ves)\b",
+     "Hanging shelves: find the studs, and screw the brackets or standards into them with 2.5 in screws, level. "
+     "Floating shelves need a bracket screwed to at least two studs. Between studs, snap toggles for light loads "
+     "only. Books weigh a lot: span no more than about 32 in for 3/4 in plywood or pine before it sags."),
+    (r"\binsulat\w*\b[^?]*\bbasement (?:walls?|foundation)\b",
+     "Insulating a basement wall: fix water first (gutters, grading); a wet wall rots anything you put on it. Then "
+     "rigid foam board (XPS or foil-faced polyiso, 1 to 2 in) glued tight to the concrete with the seams taped (it's "
+     "the vapor barrier too), then a stud wall in front, with no plastic sheeting. Never fiberglass straight against "
+     "the concrete: it traps moisture and molds."),
+    (r"\breplac\w* (?:a |an |the |my |old |that )?windows?\b(?! (?:screens?|glass|panes?|seals?|latch\w*|cranks?|locks?|sills?|well))|\binstall\w*\b[^?]*\b(?:new |replacement )windows?\b",
+     "Replacing a window: an insert (replacement) window fits inside the old frame if it's sound: measure the "
+     "opening's width and height in three places and order to the smallest. Take out the old sash and stops, set the "
+     "new one in on shims, level and plumb, screw it through the side jambs, fill the gap with low-expansion foam, "
+     "and caulk outside. A rotted frame needs a full new-construction window, flashed into the wall's weather barrier."),
+    (r"\bpopcorn ceiling\b|\bacoustic ceiling\b|\bcottage cheese ceiling\b",
+     "A popcorn ceiling: test it for asbestos first (common in ceilings sprayed before the mid-1980s; send a sample to "
+     "a lab). If it's clear: plastic over everything, spray a small area with water, wait 15 minutes and scrape with a "
+     "wide knife, then skim coat, prime and paint. If it has asbestos: leave it, or paint over it, or hire an "
+     "abatement contractor. A small patch: popcorn patch in a can."),
+    (r"\b(?:remov|strip|take off|get off)\w*\b[^?]*\bwallpaper\b",
+     "Removing wallpaper: try peeling a corner (strippable kinds come off dry). Otherwise score it with a scoring "
+     "tool, soak it with hot water and a little fabric softener or a wallpaper remover (or a steamer), wait 15 "
+     "minutes, and scrape gently with a wide knife. Wash off all the old paste, let it dry, then prime before painting."),
+)
+
+
 WIRING = (
     (r"\binstall\w*\b[^?]*\bgfci\b|\b(?:put in|replace|wire)\w*\b[^?]*\bgfci (?:outlet|receptacle)\b",
      "Installing a GFCI outlet: breaker off and tested dead. Find which cable brings power in (the line: test it with "
@@ -1260,7 +1399,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
-    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
+    cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
     the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
     context, for a rule that differs by country (`_bury_depth`)."""
     said = str(words or "")
@@ -1271,7 +1410,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
+    for pattern, answer in INTERIOR + HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # walls, paint and floors first (2026-12-13), heating, plumbing, then wiring
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_bury_depth`)
     return None
