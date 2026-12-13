@@ -365,11 +365,83 @@ OUTAGE = (
 )
 
 
+MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; each ends with when it isn't minor
+    (r"\b(?:clean\w*|treat\w*|care for|take care of)\b[^?]*\b(?:(?:small|little|minor) cuts?|scrapes?|grazes?|scratch(?:es)?|road rash)\b"
+     r"(?![^?]*\b(?:dogs?|cats?|horses?|goats?|chickens?|animal)\b)",
+     "A small cut or scrape: wash your hands, rinse it under clean running water for a few minutes and wash around it "
+     "with soap (not in it), and pick out any grit with tweezers wiped in alcohol. Press with a clean cloth if it's "
+     "bleeding. A thin layer of petroleum jelly keeps it moist and heals it faster, then a bandage, changed daily. A "
+     "tetanus shot if yours is over 5 years old and it was dirty. See a doctor if it gapes, won't stop bleeding after "
+     "10 minutes of pressure, has dirt you can't get out, or shows infection."),
+    (r"\bheadaches?\b[^?]*\b(?:without (?:medicine|meds|pills)|naturally|home remed\w*)\b|\b(?:natural|home)\b[^?]*\bheadaches?\b",
+     "A headache without medicine: drink a big glass of water (thirst is a common cause) and eat something if you've "
+     "skipped a meal; lie down in a dark, quiet room; a cold pack on the forehead or a warm one on the back of the "
+     "neck; a little coffee or tea helps some; loosen tight shoulders and stretch your neck; sleep. Call your "
+     "emergency number for the worst headache of your life coming on suddenly, or one with a stiff neck and fever, "
+     "confusion, weakness, or after a hit to the head."),
+    (r"\bmosquito bites?\b|\bbug bites?\b|\binsect bites?\b",
+     "Mosquito and bug bites: wash them, hold something cold on them, then hydrocortisone 1% cream or calamine, and "
+     "an antihistamine by mouth for many bites; don't scratch them open. See a doctor for redness that spreads, "
+     "streaks or warms, fever or body aches in the days after, or a bullseye rash (that's a tick's)."),
+    (r"\bchiggers?\b",
+     "Chigger bites: shower and scrub with soap and warm water as soon as you can (they're tiny mites clinging to the "
+     "skin; they don't burrow), and wash those clothes hot. The itch peaks in a day or two and lasts a week or more: "
+     "hydrocortisone 1%, calamine, cool compresses, an antihistamine by mouth at night. Next time: permethrin on "
+     "clothes, repellent on the skin, pants tucked into socks. See a doctor if bites look infected."),
+    (r"\bfish ?hooks?\b[^?]*\b(?:out|remov\w*|stuck|in (?:my|his|her|your))\b|\bremov\w*\b[^?]*\bfish ?hooks?\b",
+     "A fish hook in the skin: if only the point is in, back it out. With the barb buried (and not near an eye, a "
+     "joint or a tendon): the string-yank way: loop fishing line around the bend, press the hook's eye down against "
+     "the skin, and yank the line sharply parallel to the skin; or push the point on through, cut the barb off with "
+     "pliers, and back the hook out. Wash it well. Leave it in and see a doctor for an eye or face, a deep hook, or a "
+     "joint, and get a tetanus shot if yours is over 5 years old."),
+    (r"^(?![^?]*\bback\b)[^?]*?\b(?:pulled|strained|torn) (?:a )?(?:muscle|hamstring|calf|groin|shoulder)\b|\bmuscle (?:strain|pull)\b",
+     "A pulled muscle: rest it from what hurts (gentle movement, not bed rest), ice 15 to 20 minutes every 2 to 3 "
+     "hours for the first 2 days (a cloth between), a snug wrap, and keep it raised. Ibuprofen or acetaminophen as "
+     "the label says. After 2 or 3 days, warmth and gentle stretching. Most heal in 2 to 6 weeks. See a doctor for a "
+     "pop when it happened, a big bruise or dent, weakness, numbness, or one that isn't better in a week or two."),
+    (r"\bjammed (?:a |my |his |her )?(?:finger|thumb|toe)s?\b|\b(?:finger|thumb)s?\b[^?]*\bjammed\b",
+     "A jammed finger: ice it (in a cloth) 15 minutes at a time and keep it raised; buddy tape it to the finger next "
+     "to it, with gauze between, for comfort; move it gently after a day or two so it doesn't stiffen. See a doctor if "
+     "it's crooked, you can't straighten the tip (a mallet finger needs a splint for weeks), it's badly swollen or "
+     "numb, or it isn't better in a week: it may be broken."),
+    (r"\bheat rash\b|\bprickly heat\b",
+     "Heat rash: cool off and stop sweating: a cool shower, loose cotton clothes, a fan, and let the skin air-dry. "
+     "Skip heavy creams and ointments (they block the sweat ducts); calamine helps the itch. It clears in a few days "
+     "once you're cool. See a doctor if it lasts more than a few days or looks infected (pus, fever)."),
+    (r"\bbruises?\b[^?]*\b(?:heal|faster|go away|quicker)\b|\bbruis\w*\b[^?]*\bhow\b",
+     "A bruise: ice it in a cloth for 15 to 20 minutes a few times a day for the first day or two, and keep it raised; "
+     "after that, warm compresses help the body clear it. It goes purple, green, then yellow over about 2 weeks. See "
+     "a doctor for a big, swelling, very painful bruise, bruises that come with no reason, or a fall while on a blood "
+     "thinner."),
+    (r"\bingrown (?:toe)?nails?\b",
+     "An ingrown toenail: soak the foot in warm, soapy water 15 minutes 3 or 4 times a day, then gently lift the nail's "
+     "edge and tuck a wisp of cotton or dental floss under it; roomy shoes; cut nails straight across, never rounded or "
+     "short. See a doctor for pus, spreading redness or a red streak, and first of all if you have diabetes or poor "
+     "circulation: never home surgery then."),
+    (r"\bstiff neck\b|\bneck (?:is )?(?:stiff|sore|crick)\b|\bcrick in (?:my|the) neck\b",
+     "A stiff neck: keep moving it gently through its range, warmth (a hot shower or heating pad) or ice, whichever "
+     "helps, ibuprofen or acetaminophen as the label says, and a pillow that keeps the neck level. It usually eases in "
+     "a few days. Call your emergency number for a stiff neck with fever and headache, or after an injury; see a "
+     "doctor for numbness or weakness in an arm."),
+    (r"\b(?:dog|cat) bites?\b[^?]*\b(?:myself|me|my (?:hand|arm|leg|finger))\b|\b(?:clean|treat)\w*\b[^?]*\b(?:dog|cat) bites?\b"
+     r"(?![^?]*\b(?:on|to) (?:my|the) (?:dog|cat|goat|horse|chicken)\b)",
+     "A dog or cat bite on you: wash it under running water with soap for 5 minutes, press to stop the bleeding, an "
+     "antibiotic ointment and a clean bandage. See a doctor the same day for any bite that broke the skin (cat bites "
+     "infect very often, and the doctor decides on antibiotics, tetanus and rabies). Find out the animal's rabies "
+     "shots, and report a stray's or a stranger's dog's bite to animal control."),
+    (r"\bspider bites?\b|\bbit(?:ten)? by a spider\b",
+     "A spider bite: most are harmless: wash it, a cool compress, keep it raised, and an antihistamine for the itch. "
+     "Watch for a black widow's (pain spreading from the bite, cramps, sweating) or a brown recluse's (a blister that "
+     "turns dark and becomes a spreading sore over days): call your poison control center or see a doctor at once. "
+     "See a doctor too for spreading redness, red streaks or fever."),
+)
+
+
 def fix_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The checks or rule his words ask about (`RULES`, then `OUTAGE`, an outage and emergency round), or
-    None."""
+    """Pure logic. The checks or rule his words ask about (`MINOR_TWO`, a second round of minor first aid, first;
+    `RULES`, then `OUTAGE`, an outage and emergency round), or None."""
     said = str(words or "")
-    for pattern, answer in RULES + OUTAGE:
+    for pattern, answer in MINOR_TWO + RULES + OUTAGE:
         if re.search(pattern, said, re.I):
             return answer
     return None

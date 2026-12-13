@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # minor first aid, a second round (a minor first-aid sweep, 2026-12-13: 14 of 30 went to the model): fix_rules'
+    # `MINOR_TWO`, each answer ending with when it isn't minor, and the older poison ivy and first aid kit rows.
+    # Emergencies never reach these: the safety floors answer first.
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) clean a (?:small |little |minor )?cut|what helps poison ivy|"
+        r"what do (?:i|we) do for a jammed (?:finger|thumb)|how do (?:i|we) get rid of a headache without medicine|"
+        r"how do (?:i|we) treat (?:a )?mosquito bites?|how do (?:i|we) treat a scrape|"
+        r"what(?:'s| is) in a basic first aid kit|how do (?:i|we) treat chigger bites|"
+        r"how do (?:i|we) get a fish ?hook out of (?:my|his|her|your) (?:finger|hand|thumb|arm|leg)|"
+        r"how do (?:i|we) treat a pulled muscle|what do (?:i|we) do for heat rash|what helps a bruise heal faster|"
+        r"how do (?:i|we) treat an ingrown toenail|what do (?:i|we) do for a stiff neck|"
+        r"how do (?:i|we) clean a dog bite on (?:myself|me)|how do (?:i|we) treat a spider bite"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the homestead in winter (a winter sweep, 2026-12-13: 13 of 30 went to the model): house_fixes'
     # `WINTER_HOUSE` and its drafty window row; equipment_rules' `WINTER_GEAR`; crop_growing's `GARDEN_SEASON`; the
     # outdoor faucet's offgrid row; hay for the winter (which asks for the animals).

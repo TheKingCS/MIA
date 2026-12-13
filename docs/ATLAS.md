@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2656 files, 551,755 lines; 2656 files describe themselves; 27,966 of 28,112 classes and functions are documented.
+2657 files, 551,904 lines; 2657 files describe themselves; 27,970 of 28,116 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,695 lines; 13,587 of 13,665 classes and functions documented
+949 files, 311,780 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1285 files, 153,551 lines; 11,935 of 12,003 classes and functions documented
+1286 files, 153,615 lines; 11,939 of 12,007 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1927,6 +1927,7 @@
 - `tests/test_mia_voice.py`: MIA's voice (DEC-0029, docs/design/MIA_VOICE.md): what she writes on her own never guilts the person (DEC-0014).
 - `tests/test_migration.py`: FW-07a (REQ-CMP-002/003, REQ-IMP-009): the move's manifest records every store's count and a hash of what it holds (so a store re-sealed under a new key still matches), a sample of his files and his programs with their answers on MIA OS; comparing before and after names whatever didn't come across, 
 - `tests/test_minor_first_aid_sweep.py`: A sweep of minor first-aid questions (2026-12-10): a splinter, a sting, cleaning a cut, stitches, poison ivy, a tick, a sprain, a nosebleed, a blister, sunburn, an infected cut, a fish hook, a smashed finger, a pulled back, chapped hands, icing and tetanus had gone to the model. Each now reaches cor
+- `tests/test_minor_first_aid_sweep_two.py`: The second minor first-aid sweep: small cuts, bites, strains and rashes answered in code.
 - `tests/test_mission_insights.py`: Unit tests for core.mission_insights — isolates _DATA_DIR for mission/insight files into a tmp_path scratch area, same monkeypatch pattern as test_maintenance_insights.py's own isolated_paths.
 - `tests/test_mission_manager.py`: Unit tests for core.mission_manager. Isolates _DATA_DIR/_MISSIONS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_expedition_manager.py's isolated_paths. objective_progress()'s trip_duration_hours resolution also needs core.trip_manager isolated, same pattern as test_memory_manag
 - `tests/test_mission_patterns.py`: Unit tests for core.mission_patterns — isolates _DATA_DIR for mission/insight/profile files into a tmp_path scratch area, same monkeypatch pattern as test_mission_insights.py's own isolated_paths.
