@@ -25,7 +25,8 @@ def test_each_question_reaches_its_answer_and_a_fence_post_does_not():
     for words, name in (("how deep should I plant potatoes?", "planting_depth"),
                         ("how deep do I plant onion sets?", "planting_depth"),
                         ("how do I know when my honey is ready to harvest?", "honey_ready"),
-                        ("how long do canned goods last?", "canned_life"),
+                        # store-bought cans are kitchen_making's STORAGE (a food storage sweep, 2026-12-13)
+                        ("how long do canned goods last?", "making_food"),
                         ("how long do my jars of beans keep?", "canned_life")):
         assert _route(words) == name, words
     assert _route("how deep should I plant a fence post?") != "planting_depth"
