@@ -1,9 +1,9 @@
 """The emergency floor and a farm's everyday words: false alarms out, every real emergency kept.
 
-What it is: the tests for two floor checks (2026-12-13) that put 100 everyday homestead, shop, kitchen and garden
-sentences holding the floor's words through it, after "how do I scald a pig?" had got the first aid for burns.
+What it is: the tests for three floor checks (2026-12-13) that put 150 everyday homestead, shop, kitchen, garden
+and figure-of-speech sentences holding the floor's words through it, after "how do I scald a pig?" had got the first aid for burns.
 What it does: checks that a stove's fire made, kept or dying down, weeds or pests drowned, a pest named, soap or
-peppers burning the skin, an engine or a lawn choking, food burning in the pan, seedlings drowning, a clutch's smell, and an animal's trouble asked about ("how do I deal with a heart attack in a cow?", "my baby
+peppers burning the skin, an engine or a lawn choking, food burning in the pan, seedlings drowning, a clutch's smell, choking up or on a test, an inbox drowning someone, and an animal's trouble asked about ("how do I deal with a heart attack in a cow?", "my baby
 goat isn't breathing") leave the floor quiet, and that every real emergency said beside the same words still gets it.
 How: `first_aid_floor.kinds` is called with each sentence; nothing touches the model.
 """
@@ -32,6 +32,10 @@ QUIET = [
     "the onions are burning in the pan",
     "how do I stop my seedlings from drowning?",
     "my clutch is burning, what does that smell mean?",
+    # a third check: everyday figures of speech
+    "I'm choking up watching this movie",
+    "I choked on the test today",
+    "my inbox is drowning me",
 ]
 
 REAL = {
@@ -60,6 +64,11 @@ REAL = {
     "help, the baby is drowning near the tomatoes": "drowning",
     "how do I put out a grease fire?": "fire",
     "I can smell gas in the kitchen": "gas",
+    "he's choking up blood": "choking",
+    "she choked on the test, now she's choking on a grape": "choking",
+    "my inbox is drowning me and my son is drowning in the pool": "drowning",
+    "he's choking up on food and turning blue": "choking",
+    "my chest hurts after lifting weights": "heart",
 }
 
 

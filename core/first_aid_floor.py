@@ -605,6 +605,13 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      # a soap, pepper or smoke burning the skin or eyes is a sting, never a house on fire (a floor
                      # check, 2026-12-13: "my soap is burning my skin" got "get out now")
                      r"\b(?:is|are|'s) burning (?:my|his|her|their|the|your|our) (?:skin|eyes?|hands?|mouth|throat|nose|tongue|lips)\b|"
+                     # choking up with feeling, choking on a test, and work drowning someone are figures (a third floor
+                     # check, 2026-12-13); choking up blood or food, or on anything to eat, still counts
+                     r"\bchok(?:ing|ed|e) up\b(?!\s+(?:blood|food|vomit|on|some|a |his|her|my))|"
+                     r"\bchoked on (?:the |my |a |an |that )?(?:test|exam|quiz|interview|shot|free throw|speech|"
+                     r"presentation|game|putt|lines?|final|audition|pitch)\b|"
+                     r"\b(?:inbox|e-?mails?|work|paperwork|bills|debt|homework|laundry|orders) (?:is |are |keeps )?"
+                     r"drowning (?:me|us|him|her)\b|"
                      # a machine choking, a lawn choked by weeds, food burning in the pan, plants drowning and a
                      # clutch's smell (a second floor check, 2026-12-13: each got a person's steps or "get out now");
                      # only these words come out, so a person, smoke or flames said beside them still count
