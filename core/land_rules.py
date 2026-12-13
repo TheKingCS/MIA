@@ -1720,8 +1720,34 @@ LAWN_TWO = (
 )
 
 
+SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first
+    (r"\bfrost[- ]?heav\w*\b|\bposts?\b[^?]*\b(?:heav\w*|pushed up|popped up|lifted)\b[^?]*\bfrost\b|\bfrost\b[^?]*\bposts?\b[^?]*\b(?:heav\w*|pushed up|popped up|lifted)\b",
+     "A post heaved by frost: wait until the ground has thawed, then dig around it and drive or reset it deeper. Frost "
+     "lifts posts whose foot sits above the frost line, and concrete that mushrooms out at the surface gives it a lip "
+     "to push on. Set the post below your frost depth (the local building office has the figure), with a few inches "
+     "of gravel under its foot and the hole backfilled with gravel or soil tamped in thin layers so water drains "
+     "away; if you use concrete, keep its top below ground or sloped away from the post. A post in tamped gravel "
+     "heaves less than one in concrete in clay."),
+    (r"\bfenc\w*\b[^?]*\b(?:after (?:the )?winter|in (?:the )?spring|this spring)\b|\b(?:walk|check)\w*\b[^?]*\bfence ?lines?\b",
+     "Checking fences after winter: walk every line before the stock goes out. Push on each post for rot at the "
+     "ground and frost heave, and look for trees and limbs down on the wire, sagging or broken wire, popped staples "
+     "or clips, and washouts under the fence at low spots and creek crossings. On an electric fence, clear weeds and "
+     "branches touching it, replace cracked insulators, and test the voltage at the far end: most farm guides want "
+     "at least 2,000 to 3,000 volts for cattle and more for sheep and goats. Tighten wire once the ground has thawed "
+     "and firmed up."),
+    (r"\bmud\w*\b[^?]*\b(?:barns?|paddocks?|gates?|barnyards?|feeders?|waterers?|water troughs?|lots?|pens?|sacrifice areas?)\b"
+     r"|\b(?:barns?|paddocks?|barnyards?|gates?)\b[^?]*\bmud\w*\b",
+     "Mud around the barn: first move the water off it, with gutters and downspouts on the barn led away, the ground "
+     "sloped away, and a swale or ditch uphill to catch runoff. Then make a hard surface where the animals stand and "
+     "walk most (the gate, the feeder, the waterer): scrape off the muck, lay geotextile fabric, 4 to 6 inches of "
+     "large crushed rock, then 2 to 3 inches of fine gravel or screenings, compacted; these heavy-use pads are what "
+     "extension offices recommend. Move feeders and waterers you can't pad, keep the animals in one sacrifice lot in "
+     "wet spells so the pasture isn't churned, and wood chips help in a pinch."),
+)
+
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`SHRUBS`, trees and shrubs in the yard, first; `ORCHARD`, an
+    """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post
+    and mud at the barn, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
     orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
@@ -1739,7 +1765,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SPRING_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

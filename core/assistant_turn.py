@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # the homestead in spring (a spring sweep, 2026-12-13: 22 of 30 went to the model, two more got winter's answer):
+    # the five tools' `SPRING_*` tables and older rows (a cold frame, dividing perennials, gutters, the coop, fruit trees).
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get (?:my|the|our) (?:garden )?(?:garden|beds?|raised beds?) ready (?:in|for) (?:the )?spring|when (?:do|should) (?:i|we) take (?:the |my )?row covers? off|how do (?:i|we) start a cold frame in (?:early )?spring|how do (?:i|we) divide perennials in (?:the )?spring|when (?:do|should) (?:i|we) uncover (?:my|the) strawberr(?:y|ies)(?: plants)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) clean out (?:the|my|our) (?:chicken )?coop in (?:the )?spring|when (?:do|should) (?:i|we) put (?:the |my )?(?:bees'? )?(?:honey )?supers on|how do (?:i|we) check (?:my|the|our) (?:hives?|bees) after (?:the )?winter|when should (?:i|we) put (?:my|the|our) (?:cows|cattle|sheep|goats|horses) (?:out )?on (?:the )?pasture|how do (?:i|we) prepare for lambing|what do (?:i|we) need for kidding(?: season)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get (?:my|the) (?:lawn ?mower|mower) running after (?:the )?winter|how do (?:i|we) de-?winterize (?:my|the|a|our) (?:camper|rv|travel trailer)|how do (?:i|we) get (?:my|the) tiller ready for spring"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) check (?:my|the|our) fences? after (?:the )?winter|how do (?:i|we) fix frost heave in a fence post|how do (?:i|we) get rid of (?:the )?mud around (?:the|my|our) barn|when should (?:i|we) fertilize (?:my )?fruit trees"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) spring clean (?:my|the|our) house|how do (?:i|we) clean (?:the|my) gutters in (?:the )?spring|how do (?:i|we) turn the outdoor water back on|how do (?:i|we) check the roof after (?:the )?winter"
+        r")\s*[?.!]*\s*$", re.I), True),
     # minor first aid, a second round (a minor first-aid sweep, 2026-12-13: 14 of 30 went to the model): fix_rules'
     # `MINOR_TWO`, each answer ending with when it isn't minor, and the older poison ivy and first aid kit rows.
     # Emergencies never reach these: the safety floors answer first.

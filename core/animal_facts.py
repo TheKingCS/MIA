@@ -1633,7 +1633,8 @@ GOATS_TWO = (
      "Grain for goats: most don't need it. Good hay and browse feed a dry doe, a wether or a buck. Grain is for does in "
      "milk (about 1 lb per 3 lb of milk), the last month of pregnancy, and growing kids, brought up slowly. Too much "
      "causes bloat and acidosis, and in wethers and bucks it brings urinary stones: keep theirs low or none."),
-    (r"\bprepar\w*\b[^?]*\bkidding\b|\bkidding (?:kit|supplies)\b|\bget\w* ready\b[^?]*\bkidding\b",
+    (r"\bprepar\w*\b[^?]*\bkidding\b|\bkidding (?:kit|supplies)\b|\bget\w* ready\b[^?]*\bkidding\b"
+     r"|\bwhat do (?:i|we) need for kidding\b(?![^?]*\b(?:stuck|help|now|labou?r|pushing)\b)",
      "Getting ready for kidding: a clean, dry, draft-free kidding pen with fresh straw a week or two before her due date "
      "(about 150 days from breeding). A CD&T booster about 4 weeks before. The kit: towels, gloves and lube, iodine for "
      "navels, a bulb syringe, a heat source for chilled kids, colostrum (frozen or a replacer), a bottle and nipple, a "
@@ -3094,6 +3095,35 @@ def pet_answer(words: str) -> Optional[str]:
     return next((answer for pattern, answer in PETS + PETS_HOW + PETS_THREE if re.search(pattern, said, re.I)), None)
 
 
+SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pasture, lambing (supers and kidding: older rows)
+    (r"\b(?:hives?|bees|colon(?:y|ies))\b[^?]*\b(?:after (?:the )?winter|in (?:the )?spring|this spring)\b|\bspring\b[^?]*\b(?:inspect\w*|check\w*)\b[^?]*\b(?:hives?|bees)\b",
+     "The first check of a hive after winter: a calm day about 55 to 60 F or warmer, and keep it short so the brood "
+     "doesn't chill. Heft the back first: light means feed now (fondant or dry sugar while it's cold, 1 to 1 syrup "
+     "once they fly every day). Look for a laying queen (eggs and young brood in a compact patch), how many frames of "
+     "bees, honey and pollen stores, and damp or mold. Clear dead bees off the bottom board and the entrance, take "
+     "off the winter wrap as it warms, and check mites with an alcohol wash or sugar roll so you can treat before the "
+     "supers go on. A dead hive: close it up against robbers and wax moths, and look for why (dead bees head-first in "
+     "the cells near no honey is starvation; few bees and spotty brood is often mites)."),
+    (r"\bwhen\b[^?]*\b(?:cows?|cattle|herd|steers?|heifers?|stock|livestock|sheep|ewes|goats?|horses?|animals)\b[^?]*\b(?:on(?:to)?|to) (?:the )?(?:spring )?(?:pasture|grass)\b"
+     r"|\bwhen\b[^?]*\bturn\w* (?:them |the \w+ )?out\b[^?]*\b(?:pasture|grass)\b",
+     "Putting stock out on spring pasture: wait until the grass is about 6 to 8 inches tall (grazed shorter early, it "
+     "stays behind all year) and the ground is firm enough not to be torn up by hooves. Change them over across 1 to "
+     "2 weeks: a full feed of hay before they go out, a few hours of grazing at first, then longer, against bloat and "
+     "grass tetany (the staggers cows get from low magnesium on lush spring grass; a high-magnesium mineral before and "
+     "during turnout helps). Horses on lush grass risk laminitis, so limit them the same way. Move them on before any "
+     "paddock is grazed below 3 to 4 inches."),
+    (r"\bprepar\w*\b[^?]*\blambing\b|\bget\w* ready\b[^?]*\blambing\b|\blambing (?:kit|supplies|jugs?)\b"
+     r"|\bwhat do (?:i|we) need for lambing\b(?![^?]*\b(?:stuck|help|now|labou?r|pushing)\b)",
+     "Getting ready for lambing: a month before, give the ewes their CD&T booster so the lambs get immunity in the "
+     "colostrum, trim the wool around the udder and tail, and raise their feed over the last 4 to 6 weeks (thin or "
+     "fat ewes carrying twins get pregnancy toxemia). Set up clean, dry, draft-free jugs about 5 by 5 ft and a kit: "
+     "gloves and lube, 7% iodine for navels, towels, colostrum or frozen colostrum, a bottle and a stomach tube, a "
+     "lambing rope, a heat lamp only if clamped securely (they start barn fires), and your vet's number. Normal is "
+     "the water bag, then two front feet and a nose within about an hour of hard pushing; longer, a leg back or the "
+     "tail first, means help or the vet."),
+)
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
@@ -3105,7 +3135,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
-    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
+    (`SPRING_STOCK`: a hive after winter, spring pasture, lambing), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
@@ -3116,6 +3147,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
     if pet:
         return pet
+    for pattern, answer in SPRING_STOCK:  # the stock and bees in spring (a spring sweep, 2026-12-13)
+        if re.search(pattern, said, re.I):
+            return answer
     bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)
     if bees:
         return bees

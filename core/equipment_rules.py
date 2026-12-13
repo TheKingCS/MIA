@@ -3,7 +3,7 @@ core.equipment_rules
 ======================
 
 The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A winter sweep
-(2026-12-13) put `WINTER_GEAR` ahead of all: a camper, a boat, a car battery in the cold, a generator. A bicycle and cart sweep
+(2026-12-13) put `WINTER_GEAR` ahead of all, and a spring sweep (2026-12-13) `SPRING_GEAR` (a mower, tiller or camper out of storage) ahead of that: a camper, a boat, a car battery in the cold, a generator. A bicycle and cart sweep
 (2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on the rim, a valve, tire pressure, brakes adjusted,
 squeaking and their pads (each ending with a test before riding, `_BRAKE_TEST`), a derailleur, a chain's care, wear and
 replacing, truing, spokes, a bent rim, seat height, a bike's size, squeaks, a tool kit, a trailer, groceries, a lock,
@@ -1097,6 +1097,25 @@ TRACTORS = (
 )
 
 
+SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`
+    (r"\b(?:mowers?|tillers?|rototillers?|small engines?|weed ?eaters?|string trimmers?)\b[^?]*\b(?:after (?:the )?winter|for spring|in (?:the )?spring|this spring)\b"
+     r"|\b(?:after (?:the )?winter|in (?:the )?spring|for spring)\b[^?]*\b(?:mowers?|tillers?|rototillers?)\b",
+     "Getting a mower or tiller going in spring: disconnect the spark plug wire first, before touching a blade or "
+     "tines. Drain gas left in it over winter without stabilizer (stale gas is the usual reason it won't start) and "
+     "fill with fresh, fit a new spark plug or clean and gap the old one, clean or replace the air filter, and change "
+     "the oil. Sharpen or replace the mower blade; on a tiller check the tines and the gearbox oil if it has a fill "
+     "plug. Grease the fittings and check the belts. Still won't start on fresh gas with a good spark: the "
+     "carburetor is gummed, so clean its bowl and jet or fit a new one."),
+    (r"\b(?:de-?winteriz\w*)\b|\b(?:camper|rv|travel trailer|motorhome|fifth wheel)\b[^?]*\b(?:in (?:the )?spring|for spring|after (?:the )?winter|out of storage)\b",
+     "De-winterizing a camper: set the water heater bypass back to normal and run fresh water through every faucet, "
+     "the shower and the toilet, hot and cold, until the antifreeze is gone. Sanitize the fresh tank and lines with "
+     "about 1/4 cup of household bleach per 15 gallons, let it stand 4 to 12 hours, then drain and flush until there's "
+     "no bleach smell. Put the water heater's drain plug or anode back and fill the heater before turning it on (run "
+     "empty, its element burns out). Then look for leaks, charge or put back the batteries, check the propane joints "
+     "with soapy water, test the smoke, carbon monoxide and propane alarms, check the tires' pressure and age, and "
+     "look over the roof seals for cracks."),
+)
+
 WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in the cold, the generator, checked first
     (r"\bwinteriz\w*\b[^?]*\b(?:camper|rv|travel trailer|motorhome|fifth wheel|pop-?up)\b|\b(?:camper|rv|travel trailer)\b[^?]*\bwinter\w*\b",
      "Winterizing a camper: drain the fresh, gray and black tanks (dump and flush the black first), open the low-point "
@@ -1127,13 +1146,14 @@ WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in t
 
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The machine's rule of thumb or first steps his words ask about (`WINTER_GEAR`, a camper, a boat,
-    a battery in the cold and the generator for winter, first; `BIKE`, bicycles and carts, then
+    """Pure logic. The machine's rule of thumb or first steps his words ask about (`SPRING_GEAR`, a mower, tiller or
+    camper out of winter storage, first; `WINTER_GEAR`, a camper, a boat,
+    a battery in the cold and the generator for winter, next; `BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
     second round of bicycles, then `TRACTORS`, a third round of tractors), or None."""
     said = str(words or "")
-    for pattern, answer in WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
+    for pattern, answer in SPRING_GEAR + WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
         if re.search(pattern, said, re.I):
             return answer
     return None

@@ -1309,8 +1309,30 @@ BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises tha
 )
 
 
+SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off, strawberries uncovered; checked first
+    (r"\b(?:garden|beds?|raised beds?|plots?)\b[^?]*\b(?:ready|prep\w*)\b[^?]*\bspring\b|\bspring\b[^?]*\b(?:ready|prep\w*)\b[^?]*\b(?:garden|beds?)\b",
+     "Getting garden beds ready in spring: wait until the soil crumbles when you squeeze a handful, since working it "
+     "wet ruins its structure for the year. Pull back the mulch, cut down or turn in a cover crop 2 to 3 weeks before "
+     "planting, pull the weeds, spread 1 to 2 inches of compost and loosen it with a fork rather than tilling deep. A "
+     "soil test every few years says what lime or fertilizer it needs. Fix the edges and paths, set up the watering, "
+     "and plan what goes where, moving each crop family away from last year's spot."),
+    (r"\b(?:take|taking|remove|removing|pull|pulling|uncover)\b[^?]*\brow covers?\b|\brow covers?\b[^?]*\b(?:off|come off)\b",
+     "Taking row covers off: cover kept on for frost comes off once your last frost has passed and the nights stay "
+     "mild; take it off on a cloudy day so the plants don't scorch. On squash, cucumbers and melons, take it off when "
+     "the first female flowers open (a tiny fruit behind the flower) so bees can pollinate. Insect cover on cabbage "
+     "family, carrots or greens can stay all season since they don't need bees, but lift it on hot days: it runs "
+     "warmer underneath and bolts lettuce and spinach."),
+    (r"\b(?:uncover\w*|unmulch\w*|take (?:the )?(?:straw|mulch) off|remov\w* (?:the )?(?:straw|mulch))\b[^?]*\bstrawberr\w*\b"
+     r"|\bstrawberr\w*\b[^?]*\b(?:uncover\w*|mulch off|straw off)\b",
+     "Uncovering strawberries: pull the winter straw off when new leaves start growing under it and turn pale, "
+     "usually in early spring as the soil thaws. Rake it into the paths rather than away: it keeps the berries clean "
+     "later, and can go back over the plants on a frost night once they bloom, since frost kills open flowers (their "
+     "centers turn black)."),
+)
+
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`BERRIES`, a berry patch's questions, first;
+    """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
+    off and strawberries uncovered, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
@@ -1321,7 +1343,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SPRING_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

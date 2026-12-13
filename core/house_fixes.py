@@ -3,7 +3,7 @@ core.house_fixes
 ==================
 
 The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). A winter sweep (2026-12-13)
-put `WINTER_HOUSE` first: drafts under doors, ice on the steps, salt on concrete. `house_fix` answers by what
+put `WINTER_HOUSE` first (after a spring sweep's `SPRING_HOUSE`, 2026-12-13: spring cleaning, the roof, outdoor water back on): drafts under doors, ice on the steps, salt on concrete. `house_fix` answers by what
 his words ask (`RULES`, each needing its own subject, with the danger said first where there is one): a running or
 weak toilet, a clogged drain or toilet, a dripping faucet, a tripped or tripping breaker, a GFCI that won't reset, a
 hole in drywall, a squeaky or sticking door, a water heater with no hot water, a pilot light, a furnace that won't
@@ -475,6 +475,30 @@ RULES = (
 # disposal of a dead goat had each got a house answer)
 # septic, a second round (a well and septic sweep, 2026-12-11: each went to the model): checked before `_NOT_HOUSE`,
 # which keeps "septic field" out of the house's own fixes
+SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on
+    (r"\bspring[- ]?clean\w*\b(?![^?]*\b(?:coops?|barns?|campers?|rv|hives?|garage|shop)\b)",
+     "Spring cleaning, a room at a time, top to bottom: ceiling fans, light fixtures and high shelves first, then "
+     "windows and screens, walls and baseboards, and the floors last. Once a year pull out the furniture and "
+     "appliances to clean behind them, wash the curtains and bedding, turn the mattress, clean the oven, the "
+     "fridge's coils and the dryer vent, and change the furnace filter. Test the smoke and carbon monoxide alarms "
+     "while you're at it, and declutter as you go: a box to give away and a bag for the trash."),
+    (r"\broofs?\b[^?]*\b(?:after (?:the )?winter|in (?:the )?spring|this spring)\b|\b(?:after (?:the )?winter|in (?:the )?spring)\b[^?]*\broofs?\b",
+     "Checking the roof after winter: from the ground first, with binoculars, for missing, cracked or curled shingles, "
+     "lifted flashing at the chimney, vents and skylights, sagging lines and moss, and granules piled in the gutters "
+     "or at the downspouts. Then in the attic on a sunny day: light through the boards, stains, damp insulation or "
+     "mold mean a leak, often from an ice dam. Clear the gutters. Use a ladder only on a dry, calm day with someone "
+     "holding it; walking a steep or wet roof is a roofer's job, since falls from roofs are a common way people get "
+     "badly hurt."),
+    (r"\b(?:outdoor|outside|garden|hose)\b[^?]*\b(?:water|faucets?|spigots?|hose bibs?)\b[^?]*\bback on\b"
+     r"|\bturn\w* on\b[^?]*\b(?:outdoor|outside) (?:water|faucets?|spigots?|hose bibs?)\b",
+     "Turning the outdoor water back on, once nights stay above freezing: close the outdoor faucet's drain cap or "
+     "the bleed screw on the inside valve, open the shutoff inside (usually in the basement or crawlspace where the "
+     "pipe goes through the wall) slowly, then open the faucet outside until the air spits out and it runs smoothly. "
+     "Watch the valve and the pipe inside for drips for a few minutes: a pipe split in a freeze often leaks only once "
+     "the water is back on, and a frost-free faucet split inside the wall shows up as a damp spot or wet floor when "
+     "you run it."),
+)
+
 WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
     (r"\bdrafts?\b[^?]*\b(?:under|bottom of|around) (?:the |a |my )?doors?\b|\bdoors?\b[^?]*\b(?:drafty|drafts?|cold air)\b",
      "Drafts under a door: a door sweep screwed to the bottom of the door (adjust it to just brush the threshold), or "
@@ -2328,7 +2352,8 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). The house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
+    the outdoor water back on), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
@@ -2341,7 +2366,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
