@@ -4185,6 +4185,15 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # keeping bees, a third round (a beekeeping sweep, 2026-12-13: 11 of 40 went to the model);
+    # core/animal_facts.BEES_TWO decides
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                r"what (?:kind of )?hive should (?:i|we) start with|when should (?:i|we) order (?:my )?bees"
+                                r"|what (?:do|should) (?:i|we) look for in a hive inspection|what does capped brood look like"
+                                r"|what ratio of sugar syrup should (?:i|we) (?:use|feed)|when should (?:i|we) feed (?:my |the )?bees|how (?:do|can|should) (?:i|we) winter (?:my |the )?bees"
+                                r"|how (?:do|can|should) (?:i|we) extract honey|how (?:do|can|should) (?:i|we) keep (?:my )?bees from robbing"
+                                r"|what should (?:i|we) burn in (?:my |a )?bee smoker|what (?:protective )?gear do (?:i|we) need for (?:bees|beekeeping)"
+                                r")\s*[?.!]*\s*$", re.I), True),
     # plumbing (a plumbing sweep, 2026-12-13: 13 of 40 went to the model, and "where is my water shut off valve?"
     # looked in his inventory); core/house_fixes.FIXTURES and core/water_system.RULES decide
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

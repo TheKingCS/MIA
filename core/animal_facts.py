@@ -1588,6 +1588,41 @@ HENS = (
 # stay the older rows', widened), wax moths, fondant, supers and an excluder, robbing, a sting (an allergic one is an emergency), combining hives,
 # a hive's site and a bee waterer.
 BEES_TWO = (
+    # a third round (a beekeeping sweep, 2026-12-13: these went to the model): ordering bees, what an inspection
+    # looks for, capped brood, the syrup's ratio, extracting honey, a bee smoker's fuel and the gear to wear
+    (r"\b(?:when|where)\b[^?]*\b(?:order|buy|get)\b[^?]*\bbees\b|\border\w*\b[^?]*\b(?:package|nuc)\w*\b",
+     "Ordering bees: order packages or nucs in winter, often December to February, for pickup in April or May; good "
+     "local suppliers sell out early. Local nucs or bees from a nearby beekeeper are usually best adapted to your "
+     "area. Have the hive built, painted and in place before they arrive."),
+    (r"\b(?:look|check)\w*\b[^?]*\bfor\b[^?]*\b(?:hive )?inspection\b|\binspection\b[^?]*\blook\w* for\b|\bwhat\b[^?]*\blook for\b[^?]*\bhive\b",
+     "A hive inspection looks for: eggs (one standing in the bottom of each cell means a queen laid in the last 3 "
+     "days), larvae and capped brood in a solid pattern, enough honey and pollen stored, room to grow (add a box at "
+     "about 7 of 10 frames full), queen cells along the bottom (swarm plans), and anything wrong: spotty brood, sunken "
+     "or greasy caps, mites on bees, beetles, wax moth webbing. Note it each time, and close up within about 15 to 20 "
+     "minutes."),
+    (r"\bcapped brood\b|\bbrood\b[^?]*\blook\w* like\b",
+     "Capped brood: tan or light brown wax caps, slightly domed, over cells in a solid patch in the middle of the frame, "
+     "ringed by uncapped larvae, then pollen and honey at the edges. Worker brood is flat-domed; drone brood stands up "
+     "like bullets, often along the bottom. Sunken, greasy or holed caps and a very spotty pattern mean disease or a "
+     "failing queen: look closer, and ask the local bee inspector."),
+    (r"\bratio of (?:sugar )?syrup\b",
+     "Sugar syrup for bees: 1:1 (sugar to water, by weight or volume) in spring to build up and draw comb, like a nectar "
+     "flow; 2:1 in fall to store for winter. Plain white sugar dissolved in hot water, cooled before feeding; never "
+     "brown sugar, molasses or honey from another hive. In cold weather, fondant or dry sugar instead."),
+    (r"^(?![^?]*\bwithout\b)(?:[^?]*\bextract\w*\b[^?]*\bhoney\b|[^?]*\bhoney\b[^?]*\bextract\w*\b)",
+     "Extracting honey: capped frames off the hive (a fume board or bee escape clears the bees), indoors where bees "
+     "can't reach. Slice the caps off with an uncapping knife or fork over a tub, put the frames in the extractor, spin "
+     "slowly then faster, flip them and spin the other side. Strain through a double sieve into a bucket with a gate, "
+     "let it settle a day, then bottle. Give the wet frames back to the bees to clean. Clubs often lend an extractor."),
+    (r"\b(?:burn|fuel)\b[^?]*\b(?:bee smoker|smoker\b[^?]*\b(?:bees|hive))\b|\bbee smoker\b[^?]*\b(?:burn|fuel)\b",
+     "Bee smoker fuel: anything that smolders cool: dry pine needles, burlap (untreated), wood shavings, cotton rags, "
+     "dried grass or pellet fuel made for smokers. Light a little paper at the bottom, add fuel, puff till it smokes "
+     "cool white, pack more on top. Never synthetics, treated wood or anything with chemicals: it harms the bees."),
+    (r"\b(?:protective )?(?:gear|suit|clothing|veil)\b[^?]*\bbees?\b|\bbee ?(?:suit|veil|gloves)\b|\bbees?\b[^?]*\b(?:protective )?(?:gear|suit)\b",
+     "Beekeeping gear: a veil at the least (a hooded jacket or a full suit is easier for a beginner), gloves (leather "
+     "or nitrile; many go bare-handed later), light-colored clothes, long pants tucked into boots or socks, and a hive "
+     "tool and smoker. Bees go for dark, fuzzy things and the face. If anyone in the house is allergic to stings, an "
+     "epinephrine auto-injector nearby."),
     (r"\b(?:tell|know|check)\b[^?]*\bhoney\b[^?]*\bcapped\b|\bcapped honey\b|\bcapp(?:ed|ing)\b[^?]*\bframes?\b",
      "Capped honey: the bees seal each cell with a white or pale wax cap once its honey is dry enough. A frame is "
      "ready when it's at least 80 to 90% capped. Shake test for one less capped: hold it flat over the hive and give "
@@ -1700,7 +1735,8 @@ def hen_answer(words: str) -> Optional[str]:
 
 
 def bee_answer(words: str) -> Optional[str]:
-    """Pure logic. Keeping bees as his words ask (`BEES_TWO` and `BEES_HOW` first, swarm signs and preventing swarms
+    """Pure logic. Keeping bees as his words ask (`BEES_TWO`, its third round of rows from a 2026-12-13 sweep
+    leading it, and `BEES_HOW` first, swarm signs and preventing swarms
     among them, then `BEES`), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
     `say`."""
     said = str(words or "")

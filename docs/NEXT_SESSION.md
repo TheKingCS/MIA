@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Fourth bee sweep (2026-12-13):** 40 beekeeping questions, now all in code; 11 had gone to the model (ordering
+  bees, what an inspection looks for, capped brood, the syrup ratio, wintering, extracting honey, a bee smoker's fuel,
+  protective gear). New rows lead `core/animal_facts.BEES_TWO`. A plain "smoker" is left alone (it may be for meat).
+  `tests/test_bee_sweep_four.py`.
 - **Plumbing sweep (2026-12-13):** 40 everyday plumbing questions, now all in code: 13 had gone to the model, "where is
   my water shut off valve?" said it wasn't in his inventory (`_WHERE_IS` now leaves the house's shutoff, panel,
   meter and septic tank alone), and installing a garbage disposal got the jammed one's fix. New rows in
