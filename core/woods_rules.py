@@ -1099,12 +1099,153 @@ RULES = (
 )
 
 
+# Camping and hiking (a camping sweep, 2026-12-13: 36 of 40 went to the model): a campsite, a tent, what to bring,
+# food and bears, a day hike's pack, blisters, boots, water, packing a backpack and its weight, a sleeping bag's
+# rating and a pad, rain, mosquitoes, a bathroom in the woods, Leave No Trace, cooking and dishes, a phone's charge,
+# poison ivy, uphill, trekking poles, planning a backpacking trip, a tent's care, dry feet, car camping, a dog, the
+# ten essentials, heat, a mile's time and finding a trail. After `RULES`, so the older answers stay theirs.
+CAMP = (
+    (r"\b(?:pick|choose|find)\w*\b[^?]*\bcamp ?site\b",
+     "Picking a campsite: flat, high-ish ground that won't pool rain (not a dip or a dry streambed), at least 200 ft "
+     "from water, with shade and wind cover. Look up for dead branches (\"widowmakers\") and away from game trails and "
+     "ant nests. On a durable spot already used, in parks the marked sites."),
+    (r"\b(?:set|put|pitch)\w* up\b[^?]*\btent\b|\bpitch\w*\b[^?]*\btent\b",
+     "Setting up a tent: practice once at home. Clear the spot of rocks and sticks, lay the footprint or a tarp no "
+     "bigger than the tent, then the tent on it with the door away from the wind. Poles into the sleeves or clips, "
+     "stake the corners at 45 degrees, leaning away from the tent, then the rainfly, tight, and the guy lines out."),
+    (r"\b(?:what|things)\b[^?]*\b(?:bring|pack|take)\b[^?]*\bcamping\b|\bcamping (?:checklist|list|gear)\b",
+     "Camping checklist: tent, stakes and a footprint; sleeping bag and pad; a pillow; headlamp and spare batteries; "
+     "stove, fuel, lighter, pot, utensils and a cooler; water and a way to treat it; food in a bear-safe box; layers "
+     "and rain gear; first aid; sunscreen and bug spray; a knife; trash bags; toilet paper and a trowel; a map; and "
+     "chairs. Check the site's fire and food rules."),
+    (r"\b(?:keep|store|protect)\w*\b[^?]*\bfood\b[^?]*\bbears?\b|\bbear[- ](?:canister|box|proof)\b",
+     "Food and bears: cook and store food at least 200 ft from the tent (downwind), and never keep food, trash or "
+     "anything scented (toothpaste, deodorant) in the tent. Use the site's bear box, a hard-sided car with windows "
+     "shut where allowed, a bear canister, or a hung bag. Clean up every crumb."),
+    (r"\b(?:pack|bring|carry)\b[^?]*\bday hike\b",
+     "A day hike's pack: water (about half a liter per hour, more in heat), food and snacks, a map and a phone with the "
+     "route downloaded, a headlamp, a rain jacket and a warm layer, sun protection, a small first-aid kit with "
+     "blister care, a knife, a fire starter, and an emergency blanket. Tell someone where you're going."),
+    (r"\bblisters?\b",
+     "Preventing blisters: boots that fit, broken in; wool or synthetic socks (never cotton), with liners if you're "
+     "prone; dry feet (change socks when they're wet). At the first hot spot, stop and cover it with moleskin, tape or "
+     "a blister bandage. A blister: leave it whole if you can; drain a big one with a clean needle at the edge and cover it."),
+    (r"\b(?:choose|pick|buy|find)\w*\b[^?]*\bhiking (?:boots|shoes)\b",
+     "Choosing hiking boots: try them on in the afternoon (feet swell) with your hiking socks. A thumb's width in front "
+     "of the toes, a snug heel that doesn't lift, no pinching. Trail runners for light loads and good trails; "
+     "mid boots for ankle support and rougher ground; waterproof for wet and cold, breathable mesh for heat."),
+    (r"\bbreak\w* in\b[^?]*\b(?:boots|shoes)\b",
+     "Breaking in hiking boots: wear them around the house, then on walks, then short hikes, over 1 to 3 weeks, with "
+     "your hiking socks. Lace them snug at the ankle. Hot spots tell you where to tape or adjust the lacing. Never new "
+     "boots on a long hike."),
+    (r"\bhow much water\b[^?]*\b(?:hike|hiking|trail)\b",
+     "Water for a hike: about half a liter (16 oz) per hour of moderate hiking, up to a liter an hour in heat or on "
+     "steep climbs. Carry it all for short hikes; for long ones, a filter or tablets and the water sources on your "
+     "map. Drink before you're thirsty, and salty snacks in heat."),
+    (r"\bpack\w*\b[^?]*\b(?:backpack|pack)\b|\bhow (?:to|do i) load (?:a |my )?pack\b",
+     "Packing a backpack: the sleeping bag at the bottom; the heaviest things (food, water, stove) in the middle, close "
+     "to your back; lighter gear around them; the rain jacket, map, snacks, water and first aid in the top and pockets. "
+     "Tighten the straps, the hip belt carrying most of the weight."),
+    (r"\bhow heavy\b[^?]*\b(?:backpack|pack)\b|\b(?:backpack|pack) weight\b",
+     "How heavy a backpack: about 20% of your body weight at most for a multi-day trip (10% for a day pack). Lighter is "
+     "easier on knees and back: cut duplicates, and the big three (pack, shelter, sleep system) matter most."),
+    (r"\bsleeping bag\b[^?]*\b(?:rating|temperature|warm)\b",
+     "A sleeping bag's rating: the \"comfort\" rating, not the lower \"limit\" one, should be about 10 F below the "
+     "coldest night you expect. Down is lighter, synthetic stays warmer when wet. A good pad matters as much: the "
+     "ground takes heat fast."),
+    (r"\b(?:choose|pick)\w*\b[^?]*\bsleeping pad\b|\bsleeping pad\b",
+     "Choosing a sleeping pad: by its R-value (insulation from the ground): about 2 for summer, 3 to 4 for three "
+     "seasons, 5 or more for winter (two pads stack). Foam is cheap and can't pop; air pads are comfier and pack small; "
+     "self-inflating are in between."),
+    (r"\b(?:stay|keep)\w*\b[^?]*\bdry\b[^?]*\b(?:camping|tent|rain)\b|\bcamping in the rain\b",
+     "Camping in the rain: pitch on high ground with the door away from the wind, the rainfly tight and not touching "
+     "the tent, and a footprint no bigger than the floor (bigger collects water). A tarp over the cooking area, gear in "
+     "dry bags, wet clothes out of the tent, and dry sleep clothes kept for the bag only."),
+    (r"\bmosquito\w*\b|\b(?:bugs|insects)\b[^?]*\bcamping\b",
+     "Keeping mosquitoes away: repellent with DEET, picaridin or oil of lemon eucalyptus on skin, permethrin on clothes "
+     "and the tent, long sleeves at dusk and dawn, a breezy campsite away from still water, and a closed tent door. "
+     "Smoke helps a little; citronella candles little."),
+    (r"\bbathroom\b[^?]*\b(?:woods|outdoors|camping|trail)\b|\b(?:poop|pee)\b[^?]*\b(?:woods|outdoors)\b|\bcathole\b",
+     "Going to the bathroom in the woods: 200 ft (about 70 steps) from water, trails and camp. For poop, dig a cathole 6 "
+     "to 8 in deep with a trowel, use it, and cover and disguise it; pack out the toilet paper in a bag (or use the "
+     "site's toilet). Pee on rocks or bare ground, away from water."),
+    (r"\bleave no trace\b",
+     "Leave No Trace, seven principles: plan ahead and prepare; travel and camp on durable surfaces; dispose of waste "
+     "properly (pack it in, pack it out); leave what you find; keep campfires small and where allowed; respect "
+     "wildlife (never feed it); and be considerate of other visitors."),
+    (r"\bcook\w*\b[^?]*\bcamping\b|\bcamp (?:cooking|stove|meals)\b",
+     "Cooking while camping: a camp stove is the easiest (boil water for meals, coffee and dishes), cooking at least "
+     "200 ft from the tent in bear country. Plan simple meals (foil packets on coals, one-pot pasta, eggs and bacon in "
+     "a skillet), prep and chop at home, and keep raw meat cold and separate in the cooler."),
+    (r"\b(?:clean|wash)\w*\b[^?]*\bdishes\b[^?]*\bcamping\b|\bcamping\b[^?]*\bdishes\b",
+     "Washing dishes camping: scrape food into the trash first, then wash with hot water and a drop of biodegradable "
+     "soap in a basin, 200 ft from any water, rinse, and strain the gray water and scatter it widely (pack out the bits). "
+     "Let them air-dry. Never wash in a stream or lake."),
+    (r"\b(?:phone|devices?)\b[^?]*\bcharged?\b[^?]*\bcamping\b|\bcharg\w*\b[^?]*\bcamping\b",
+     "Keeping a phone charged camping: airplane mode or low-power mode, brightness down, the route downloaded; a power "
+     "bank (10,000 mAh charges most phones 2 to 3 times); a small solar panel for long trips; the car's charger at a car "
+     "camp. Keep it warm in your sleeping bag on cold nights."),
+    (r"\bpoison (?:ivy|oak|sumac)\b",
+     "Avoiding poison ivy: \"leaves of three, let it be\" (three leaflets, the middle on a longer stem; a hairy vine on "
+     "trees). Long sleeves and pants, and wash skin with soap and cool water within an hour of contact, then the "
+     "clothes and gear (the oil lingers). Never burn it: the smoke harms lungs. A spreading rash on the face or trouble "
+     "breathing: a doctor."),
+    (r"\buphill\b|\bhik\w*\b[^?]*\b(?:hills?|climbs?)\b[^?]*\btired\b",
+     "Hiking uphill without wearing out: shorter steps at a pace you can keep talking at, a steady rhythm instead of "
+     "bursts, rest-steps on steep pitches (pause a moment with the back leg straight), trekking poles, and snacks and "
+     "water before you're hungry or thirsty. Leg strength at home helps most."),
+    (r"\btrekking poles?\b|\bhiking poles?\b",
+     "Using trekking poles: adjust them so your elbows are at 90 degrees on flat ground, shorter going up and longer "
+     "going down. Hands up through the straps, planting each pole with the opposite foot. They save the knees most on "
+     "descents."),
+    (r"\bplan\w*\b[^?]*\bbackpacking trip\b",
+     "Planning a backpacking trip: pick a route within your fitness (start with 5 to 8 miles a day), check permits, "
+     "campsites, water sources and the weather, and share the plan with someone. Make a gear and food list (about 1.5 "
+     "to 2 lb of food a day), shake down the pack weight, and test the gear on an overnight first."),
+    (r"\bstor\w*\b[^?]*\btent\b",
+     "Storing a tent: completely dry first (set it up at home if it came back damp, or it mildews), clean of dirt. Store "
+     "it loosely in a big cotton bag or bin in a cool, dry place, not compressed in its stuff sack, with the poles "
+     "assembled loosely or folded."),
+    (r"\bclean\w*\b[^?]*\btent\b",
+     "Cleaning a tent: shake out the dirt, then sponge it by hand with cool water and a little mild soap (or a tent "
+     "cleaner), never a washing machine or dryer. Rinse and set it up to dry completely in the shade. Mildew: a mix of "
+     "enzyme cleaner, then re-waterproof the fly."),
+    (r"\bfeet dry\b|\bdry feet\b|\bwet feet\b",
+     "Keeping feet dry hiking: waterproof boots or gaiters in rain and snow; wool socks, with a spare pair to change "
+     "into at lunch; trail runners that dry fast for creek crossings in warm weather. Air your feet at breaks. Wet, cold "
+     "feet for hours risk trench foot: dry them each night."),
+    (r"\bcar camping\b",
+     "Car camping: camping at a site you drive right up to (a campground or dispersed site), so you can bring heavier "
+     "comfort gear: a big tent, a cooler, chairs, a two-burner stove and real bedding. The easiest way to start camping."),
+    (r"\bcamp\w*\b[^?]*\bwith (?:a |my )?dogs?\b|\bdogs?\b[^?]*\bcamping\b",
+     "Camping with a dog: check that the campground or trail allows dogs, and keep it leashed (wildlife, other people). "
+     "Bring its food, water and a bowl, a bed or pad, a light for its collar, poop bags, and tick prevention. Never leave "
+     "it alone at the site or in a hot car; watch for heat and sore paws."),
+    (r"\bten essentials\b|\b10 essentials\b",
+     "The ten essentials: navigation (map, compass, GPS); a headlamp; sun protection; first aid; a knife; fire (matches, "
+     "lighter, starter); shelter (an emergency blanket or bivy); extra food; extra water; and extra clothes. Carried on "
+     "every hike, even a short one."),
+    (r"\b(?:stay|keep)\w*\b[^?]*\bcool\b[^?]*\bhik\w*\b|\bhik\w*\b[^?]*\bheat\b",
+     "Hiking in the heat: start at dawn, rest in shade, wear light loose clothes and a hat, and drink often (a liter an "
+     "hour) with salty snacks. Wet a bandana for the neck. Turn back early. Heat exhaustion (heavy sweat, dizziness, "
+     "nausea): stop, shade, cool and drink. Hot skin, confusion or no sweat is heat stroke: call your emergency number "
+     "and cool them fast."),
+    (r"\bhow long\b[^?]*\bhike a mile\b|\bmile\b[^?]*\bhik\w*\b[^?]*\bhow long\b",
+     "How long a mile takes hiking: about 20 to 30 minutes on flat, easy trail; add about 30 minutes for every 1,000 ft "
+     "of climbing (Naismith's rule), and more with a heavy pack or rough ground."),
+    (r"\bfind\w*\b[^?]*\bhiking trails?\b|\bgood (?:hiking )?trails?\b",
+     "Finding a hiking trail: AllTrails or a local hiking club's site, your state or national park's website, and the "
+     "local ranger station. Look at the distance, elevation gain and recent reviews (conditions change). Start with "
+     "shorter loops under 5 miles and under 1,000 ft of climbing."),
+)
+
+
 def woods_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
-    `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, the first that matches; a row
+    `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES:
+    for pattern, answer in SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP:
         if re.search(pattern, said, re.I):
             return answer
     return None

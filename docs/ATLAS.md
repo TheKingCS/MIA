@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2627 files, 547,339 lines; 2627 files describe themselves; 27,855 of 28,001 classes and functions are documented.
+2628 files, 547,583 lines; 2628 files describe themselves; 27,859 of 28,005 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 309,250 lines; 13,585 of 13,663 classes and functions documented
+949 files, 309,412 lines; 13,585 of 13,663 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1256 files, 151,580 lines; 11,826 of 11,894 classes and functions documented
+1257 files, 151,662 lines; 11,830 of 11,898 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1363,6 +1363,7 @@
 - `tests/test_calendar_move.py`: "Actually, make it Sunday" (core/calendar_move.py): the event his words name, else (no title said) the newest, moved to a weekday, "tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said; and a title not on the calendar moves nothing.
 - `tests/test_calendar_view.py`: The Calendar (Zac, 2026-10-16: "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses"): core/calendar_view.py fills it from everything with a date, sorted Past Due / Due Today / Due Soon; your own events are actions.
 - `tests/test_camera_voice.py`: The Security cameras by voice (DEC-0125, core/assistant_camera_actions.py): which cameras there are and whether each last worked, and saving a camera's picture through the screen's own Save Picture.
+- `tests/test_camping_sweep.py`: The camping sweep: everyday camping and hiking questions answered in code.
 - `tests/test_canning_fix.py`: A batch put up with the wrong count, fixed (core/canning_fix.py): the history gains the difference, so the jars he has ever canned are right again, and the jars on hand move by it; a bought can or a count that's already right is refused.
 - `tests/test_canning_shelf.py`: The canning shelf (core/canning_shelf.py): "I put up 7 quarts of tomatoes" adds a dated batch to the pantry, best by a year on, a second batch the same month joins it, and the shelf is read back oldest first with the ones past or nearing a year said first and the never-taste-a-bad-jar line always; b
 - `tests/test_canning_times.py`: "How long do I process quarts of green beans?" (core/canning_times.py): the USDA's pressure-canning minutes with the pressure for his altitude (weighted 10 or 15 lb, a dial gauge by thousands of feet), the boiling-water minutes by each food's own altitude column, his altitude from his words or his t

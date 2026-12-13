@@ -4200,6 +4200,27 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # camping and hiking (a camping sweep, 2026-12-13: 36 of 40 went to the model): woods_rules' `CAMP`, and older
+    # rows for staying warm in winter, ticks and a trip plan.
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) pick a campsite|how do (?:i|we) set up a tent|"
+        r"how do (?:i|we) stay warm camping in the cold|what should (?:i|we) bring camping|"
+        r"how do (?:i|we) keep food safe from bears|what should (?:i|we) pack for a day hike|"
+        r"how do (?:i|we) prevent blisters when hiking|how do (?:i|we) choose hiking boots|"
+        r"how do (?:i|we) break in hiking boots|how much water should (?:i|we) bring on a hike|"
+        r"how do (?:i|we) pack a backpack|how heavy should (?:my|our) backpack be|"
+        r"what sleeping bag rating do (?:i|we) need|how do (?:i|we) stay dry camping in the rain|"
+        r"how do (?:i|we) keep mosquitoes away while camping|how do (?:i|we) go to the bathroom in the woods|"
+        r"what(?:'s| is) leave no trace|how do (?:i|we) cook while camping|"
+        r"how do (?:i|we) clean dishes while camping|how do (?:i|we) choose a sleeping pad|"
+        r"how do (?:i|we) keep (?:my|our) phone charged while camping|how do (?:i|we) avoid ticks when hiking|"
+        r"how do (?:i|we) avoid poison ivy|how do (?:i|we) hike uphill without getting tired|"
+        r"how do (?:i|we) use trekking poles|how do (?:i|we) plan a backpacking trip|how do (?:i|we) store a tent|"
+        r"how do (?:i|we) clean a tent|how do (?:i|we) keep (?:my|our) feet dry hiking|what(?:'s| is) car camping|"
+        r"how do (?:i|we) camp with a dog|what(?:'re| are) the ten essentials|"
+        r"how do (?:i|we) tell someone (?:my|our) hiking plan|how do (?:i|we) stay cool hiking in the heat|"
+        r"how long does it take to hike a mile|how do (?:i|we) find a good hiking trail"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the lawn, a second round (a lawn sweep, 2026-12-13: 20 of 40 went to the model): land_rules' `LAWN_TWO`, and
     # older rows for brown patches, lime and leveling.
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
