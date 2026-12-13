@@ -29,7 +29,9 @@ root rot and potting mix.
 A compost and soil sweep (2026-12-12) puts `SOIL` ahead of both: greens to browns, a smelly or cold pile, how hot,
 turning, meat and manure in compost, pet waste, compost tea, worm bins, biochar, hugelkultur, sheet mulching, raising
 pH, sandy soil, nitrogen, amendments, green manure, sawdust, coffee grounds, humus, organic matter, mycorrhizae,
-bokashi and a cold pile.
+bokashi and a cold pile. A second (2026-12-13) puts `SOIL_BASICS` ahead of everything: what goes in compost and what
+stays out, how long manure ages, worm castings and which worms, composting in winter, healthy soil, what mulch does,
+compacted soil, yellowing plants and when soil needs nitrogen.
 
 The usual guidance, said as such; his frost dates and the Planner's beds (core/garden_plans) give his own timing, and
 a crop's days and depth are core/garden_facts'. Read only.
@@ -553,6 +555,69 @@ COVER = (
      "roof loaded with heavy snow: it can collapse."),
 )
 
+# Compost and soil basics (a compost and soil sweep, 2026-12-13: 19 of 40 went to the model): what goes in a
+# compost pile and what doesn't, how long manure ages, worm castings and which worms, composting in winter, building
+# healthy soil, what mulch does, compacted soil, plants yellowing and telling when soil needs nitrogen. Checked first.
+SOIL_BASICS = (
+    (r"\bwhat (?:can|should|do) (?:i|we|you) (?:put|throw|add) in (?:my |a |the )?compost\w*\b|"
+     r"\bwhat (?:can|should) go in (?:my |a |the )?compost\w*\b|\bwhat (?:is|'s) compostable\b",
+     "What goes in compost: greens (nitrogen): vegetable and fruit scraps, coffee grounds and filters, tea leaves, "
+     "grass clippings, garden trimmings, and manure from plant-eaters (chickens, rabbits, goats, horses, cows). "
+     "Browns (carbon): dry leaves, straw, shredded cardboard and plain paper, wood chips and sawdust from untreated "
+     "wood, and eggshells. Aim for about 3 parts brown to 1 part green, chopped small, damp as a wrung-out sponge."),
+    (r"\bwhat (?:should|shouldn'?t|can'?t|cannot|not to)\b[^?]*\b(?:go|put|add)\b[^?]*\bcompost\w*\b|"
+     r"\bwhat (?:not|never) to compost\b|\bwhat can'?t (?:i|we|you) compost\b",
+     "What stays out of compost: meat, fish, bones, dairy and grease (smell and rats); dog and cat waste (parasites); "
+     "diseased plants and weeds gone to seed (unless the pile runs hot); treated or painted wood and its sawdust; "
+     "glossy or coated paper; coal ash; and plants sprayed with a persistent herbicide (clopyralid and aminopyralid "
+     "pass through compost and manure and kill tomatoes and beans)."),
+    (r"\bhow long\b(?![^?]*\bchicken\b)[^?]*\bmanure\b[^?]*\b(?:age|aged|sit|rot|compost\w*|before)\b|\bhow (?:aged|old) should manure be\b",
+     "Ageing manure: hot-compost it (131 F or more for days, turned), or let it sit 6 months to a year, until it's "
+     "dark, crumbly and smells like earth. Fresh manure burns plants and can carry E. coli and salmonella. A common "
+     "food-safety rule (the US organic standard) is raw manure at least 120 days before harvesting crops that touch "
+     "the soil, like carrots, lettuce and strawberries, and 90 days for the rest."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|get|harvest|collect) worm castings\b|\bworm castings\b[^?]*\b(?:make|harvest)\b|"
+     r"\bwhat (?:kind of |type of )?worms?\b[^?]*\b(?:best|good|use)\b[^?]*\bcompost\w*\b|\bbest worms? for compost\w*\b",
+     "Worm castings come from a worm bin: red wigglers (Eisenia fetida), the best composting worm, not garden "
+     "earthworms, which burrow and won't live in a bin. A tote with air and drain holes, damp shredded cardboard and "
+     "leaves for bedding, scraps buried a little at a time (no meat, dairy, citrus or onion), kept at 55 to 77 F. In "
+     "3 to 6 months, push everything to one side and add fresh bedding and food to the other: the worms move over, "
+     "and you scoop out the castings."),
+    (r"\bcompost\w*\b[^?]*\bin (?:the )?winter\b|\bwinter compost\w*\b|\bcompost\w*\b[^?]*\b(?:freez\w*|cold weather)\b",
+     "Composting in winter: a pile slows or stops below freezing, and that's fine: keep adding scraps (frozen layers "
+     "with browns between) and it starts again in spring. To keep it working, make it big (a cubic yard or more), "
+     "insulate it with straw bales or bags of leaves round it, cover it against snow and rain, and turn it less. A "
+     "worm bin moves indoors, to a garage or basement that stays above freezing."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:build|make|get|have) (?:healthy|good|better|living|rich) soil\b|"
+     r"\bhow (?:do|can|should) (?:i|we|you) (?:improve|build up) (?:my |the )?(?:garden )?soil\b",
+     "Building healthy soil: feed it organic matter every year (an inch or two of compost), keep it covered (mulch or "
+     "cover crops; bare soil washes and bakes), disturb it as little as you can (no-till or light digging), keep "
+     "living roots in it as long as you can, never walk on the beds or work it wet, and test it every few years for "
+     "pH and nutrients rather than guessing. Earthworms are the sign it's working."),
+    (r"\bwhat (?:is|does|'s) mulch (?:good for|for|do)\b|\bwhy (?:should|do) (?:i|we|you) mulch\b|\bwhat does mulch\w* do\b",
+     "Mulch keeps the soil under it moist (half the watering), cool in summer and warmer in winter, smothers weeds, "
+     "stops rain splashing soil (and disease) up onto leaves, and feeds the soil as it rots. Straw, shredded leaves, "
+     "wood chips, grass clippings or compost, 2 to 4 inches deep, pulled back an inch or two from stems and trunks."),
+    (r"\b(?:fix|loosen|improve|break up|help)\w*\b[^?]*\bcompact\w* (?:soil|ground|clay|dirt)\b|\bcompact\w* (?:soil|ground)\b[^?]*\b(?:fix|what|how)\b",
+     "Fixing compacted soil: loosen it once, deeply, with a broadfork or digging fork (rock it, don't turn it), when "
+     "it's moist but not wet; work in 2 to 3 inches of compost; then keep it from packing again: permanent paths and "
+     "beds you never step on, mulch, and cover crops with deep roots (daikon radish, cereal rye, clover). Core aerate "
+     "a lawn. Never work clay wet."),
+    (r"\bwhy (?:are|is) (?:my |the )?(?:garden |vegetable )?plants? (?:turning |going |getting )?yellow\w*\b|"
+     r"\bwhy (?:are|do) (?:my |the )?(?:garden |vegetable )?plants? (?:keep )?turn\w* yellow\b",
+     "Plants yellowing: look at where. The oldest, lowest leaves first, all over: too little nitrogen (feed them). "
+     "New leaves yellow with green veins: iron or manganese, often from a pH too high. Yellow with wilting in wet "
+     "soil: overwatering or poor drainage, the most common cause; in dry soil, too little water. Yellow spots or "
+     "blotches spreading: a disease or pests (look under the leaves). And a few bottom leaves yellowing is normal."),
+    (r"\bhow (?:do|can) (?:i|we|you) (?:know|tell)\b[^?]*\b(?:soil|plants?|garden)\b[^?]*\bneeds? (?:more )?nitrogen\b|"
+     r"\b(?:does|do) (?:my |the )?(?:soil|garden|plants?) need (?:more )?nitrogen\b",
+     "Telling when soil needs nitrogen: the plants show it first: pale green or yellow older leaves (lowest first), "
+     "slow, spindly growth and small leaves. A soil test kit or a lab test (through your local extension or "
+     "agriculture office) gives the numbers. Fix it with compost, aged manure, blood meal, fish emulsion or a "
+     "legume cover crop; nitrogen washes out, so feed through the season rather than all at once."),
+)
+
+
 SOIL = (
     (r"\bratio\b[^?]*\b(?:greens?|browns?)\b|\b(?:greens?|browns?)\b[^?]*\b(?:ratio|to (?:greens?|browns?))\b|\bc:?n ratio\b|"
      r"\bcarbon to nitrogen\b",
@@ -908,7 +973,8 @@ _CROPS = r"\b(potato|tomato|pepper|carrot|onion|strawberr|blueberr|raspberr|aspa
 
 
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`HERB_GARDEN`, the kitchen and medicinal herbs,
+    """Pure logic. The growing guidance or trouble his words ask about (`SOIL_BASICS`, compost and soil basics, first;
+    then `HERB_GARDEN`, the kitchen and medicinal herbs,
     first, after `GARDEN_SEASON` (dividing perennials, manure's timing); `COVER`, under cover and the season's ends,
     then `SOIL`, compost and soil, then `INDOOR_HOW`,
     then `GARDEN_HOW` first, then `RULES`, the first that matches; a row with
@@ -916,7 +982,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # the herb garden first (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

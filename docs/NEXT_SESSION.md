@@ -103,6 +103,7 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Second compost and soil sweep (2026-12-13):** 40 everyday compost and soil questions; 19 had gone to the model, now all 40 answer in code. New `SOIL_BASICS` in core/crop_growing.py (what goes in compost and what stays out, how long manure ages, worm castings and which worms, composting in winter, healthy soil, what mulch does, compacted soil, yellowing plants, when soil needs nitrogen), routes for the older soil rows and land_rules' fall cover crop and no-till. The manure-age row leaves chicken manure to its own. tests/test_compost_soil_sweep_two.py.
 - **Sewing sweep (2026-12-13):** 40 sewing machine, garment and quilting questions, now all in code; 33 had gone to
   the model. New `core/craft_rules.SEWING`, fenced so a chainsaw's tension, drywall seams and a batting cage stay
   out, and narrowed so the mending sweep's zipper and quilt answers stay theirs. `tests/test_sewing_sweep.py`.

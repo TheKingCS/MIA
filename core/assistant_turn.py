@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # compost and soil (a compost and soil sweep, 2026-12-13: 19 of 40 went to the model): `SOIL_BASICS` and the soil
+    # rows in crop_growing, fall cover crops and no-till in land_rules.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what (?:can|should) (?:i|we) put in (?:my |the )?compost|what should not go in (?:my |the )?compost|"
+        r"what is the carbon to nitrogen ratio for compost|how do (?:i|we) compost chicken manure|"
+        r"how long should manure age(?: before using it)?|how do (?:i|we) make worm castings|"
+        r"what worms are best for composting|how do (?:i|we) compost in (?:the )?winter|"
+        r"how do (?:i|we) build healthy soil|how do (?:i|we) (?:build|make) a lasagna garden|"
+        r"how do (?:i|we) add organic matter to (?:my |the )?soil|what is mulch good for|"
+        r"what mulch should (?:i|we) use in (?:my |the )?garden|is cardboard good for sheet mulching|"
+        r"how do (?:i|we) fix compacted soil|why are my plants (?:turning )?yellow|"
+        r"how do (?:i|we) know if (?:my |the )?soil needs nitrogen"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what cover crop should (?:i|we) plant in (?:the )?fall|"
+        r"what is no[ -]?till gardening)\s*[?.!]*\s*$", re.I), True),
     # sewing and quilting (a sewing sweep, 2026-12-13: 33 of 40 went to the model); core/craft_rules.SEWING decides
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                               r"how (?:do|can|should) (?:i|we) wind a bobbin|why does my sewing machine(?:'s)? thread keep breaking|why is my sewing machine skipping stitches"
