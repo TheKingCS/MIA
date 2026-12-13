@@ -4200,6 +4200,20 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # organizing and decluttering at home (an organizing sweep, 2026-12-13: 39 of 40 went to the model): house_fixes'
+    # `ORGANIZE`. Your week, recipes, inbox and photos stay with her own tools and the model.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:start decluttering|declutter (?:my|the|a) closet)|"
+        r"how do (?:i|we) organi[sz]e (?:my |the |a |our )?(?:garage|small kitchen|pantry|desk|home office|bathroom|linen closet|"
+        r"junk drawer|small bedroom|car|shoes|spices|chest freezer|cables|paperwork(?: at home)?|tools in (?:a|the|my) shed)|"
+        r"how do (?:i|we) organi[sz]e under the sink|how long should (?:i|we) keep tax records|what papers should (?:i|we) keep|"
+        r"how do (?:i|we) keep (?:my|our|the) house clean every day|how do (?:i|we) make a cleaning schedule|"
+        r"how do (?:i|we) get motivated to clean|how do (?:i|we) fold clothes to save space|"
+        r"how do (?:i|we) store (?:seasonal|holiday|christmas) decorations|how do (?:i|we) get rid of stuff (?:i|we) don'?t need|"
+        r"where can (?:i|we) donate (?:old )?clothes|how do (?:i|we) sell things (?:i|we) don'?t need|"
+        r"how do (?:i|we) make more space in a small (?:house|home|apartment)|how do (?:i|we) stop clutter from building up|"
+        r"how do (?:i|we) pack for a move|how do (?:i|we) label moving boxes|what(?:'s| is) the kon ?mari method"
+        r")\s*[?.!]*\s*$", re.I), True),
     # sleep (a sleep sweep, 2026-12-13: 35 of 40 went to the model, and coffee before bed got how to quit caffeine):
     # body_sums' `SLEEP`, and older rows for waking at night and naps.
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

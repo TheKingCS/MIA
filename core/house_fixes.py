@@ -1565,6 +1565,170 @@ CRITTERS = (
 )
 
 
+def _tax_records(context) -> str:
+    """How long to keep tax records: the IRS's rule when he lives in the US, else his tax agency's (it differs), with
+    the same what-to-keep either way."""
+    from core.region import country_of
+    try:
+        country = country_of(context)
+    except Exception:  # no context (a test, a bare call): the default
+        country = "US"
+    rule = ("Keeping tax records (the IRS): 3 years from the date you filed for most returns; 6 years if income was "
+            "underreported by more than a quarter; 7 for a bad debt or worthless security claim; and records for a "
+            "house or investments until 3 years after you sell it and report the sale. "
+            if country == "US" else
+            "Keeping tax records: your country's tax agency sets how long (often 4 to 7 years after the year it covers); "
+            "check its website. ")
+    return rule + ("Keep returns themselves for good, plus W-2s or pay statements, 1099s, receipts for deductions and "
+                   "anything showing what you paid for property. Scanned copies count; a fireproof box or encrypted "
+                   "backup for the originals.")
+
+
+# Organizing and decluttering at home (an organizing sweep, 2026-12-13: 39 of 40 went to the model): starting,
+# closets, the garage, a small kitchen, the pantry, under the sink, a desk and a home office, paperwork and what to
+# keep, tax records (a country's own), cables, a junk drawer, the bathroom, a linen closet, daily tidying and a cleaning
+# schedule, motivation, folding, seasonal decorations, a shed's tools, a chest freezer, spices, letting go, donating and
+# selling, a small bedroom and a small house, the car, keeping clutter away, shoes, packing and labeling for a move,
+# and KonMari. Your week, recipes, inbox and photos stay with her own tools and the model. Checked before the
+# exclusion, with the cleaning rows.
+ORGANIZE = (
+    (r"\b(?:start|begin)\w*\b[^?]*\bdeclutter\w*\b|\bdeclutter\w*\b[^?]*\b(?:start|where to begin)\b|^\s*(?:hey mia,? )?how do (?:i|we) declutter\s*[?.!]*\s*$",
+     "Starting to declutter: one small spot at a time (a drawer, a shelf), 15 to 30 minutes, so it's done today. Take "
+     "everything out, then sort into keep, donate or sell, trash, and belongs elsewhere. Keep only what you use or love "
+     "and have room for; bag donations and put them in the car right away. Easy rooms first, photos and keepsakes last."),
+    (r"\bdeclutter\w*\b[^?]*\bcloset\b|\bcloset\b[^?]*\bdeclutter\w*\b",
+     "Decluttering a closet: take everything out. Keep what fits, you've worn in the last year and like wearing; "
+     "donate or sell the rest, toss what's stained or broken. Turn all hangers backward, and flip each one when you "
+     "wear it: in 6 months, the backward ones show what you don't wear. Same hangers, sorted by type and color."),
+    (r"\borgani[sz]\w*\b[^?]*\bgarage\b",
+     "Organizing a garage: empty it on a dry weekend and sort into keep, donate, sell and trash. Get things off the "
+     "floor: wall shelving, pegboard or slatwall for tools, ceiling racks for seasonal bins, hooks for bikes, ladders and "
+     "hoses. Zones by use (car care, garden, tools, sports, storage), clear labeled bins, heavy things low. Chemicals "
+     "high and away from heat."),
+    (r"\borgani[sz]\w*\b[^?]*\b(?:small )?kitchen\b",
+     "Organizing a small kitchen: clear the counters of anything not used daily; keep things where you use them (pots by "
+     "the stove, cups by the sink). Use the walls and doors: a magnetic knife strip, rails and hooks, a pot rack, racks "
+     "on the cabinet doors, shelf risers and a lazy Susan in corners. One of each tool; donate the duplicates."),
+    (r"\borgani[sz]\w*\b[^?]*\bpantry\b",
+     "Organizing a pantry: empty it, toss what's expired, wipe the shelves. Group like with like (baking, breakfast, "
+     "canned, snacks, pasta and grains), the everyday things at eye level, heavy and bulk ones low. Clear containers for "
+     "flour, sugar and cereal, labeled with the date; risers for cans; oldest in front."),
+    (r"\borgani[sz]\w*\b[^?]*\bunder (?:the |my |a )?(?:kitchen |bathroom )?sink\b",
+     "Organizing under the sink: empty it and check for leaks or damp first. A tray or mat to catch drips, a two-tier "
+     "sliding organizer that fits around the pipes, a tension rod to hang spray bottles, and door hooks for gloves and "
+     "brushes. Keep only cleaning supplies you use; a child lock if little ones visit."),
+    (r"\borgani[sz]\w*\b[^?]*\b(?:desk|home office|office)\b",
+     "Organizing a desk or home office: only today's work on the desk; drawers for supplies, a tray for incoming paper, "
+     "and a shelf or file for the rest. Cables clipped and bundled. A small closing routine at the end of the day: clear "
+     "the desk, file the paper, set tomorrow's first task. Good light and the screen at eye level."),
+    (r"\borgani[sz]\w*\b[^?]*\b(?:paperwork|papers|documents|mail)\b",
+     "Organizing paperwork: one inbox for all incoming paper, sorted weekly into act now, file and shred. A simple file "
+     "box with folders: home, car, medical, taxes (by year), insurance, bank and bills, warranties. Vital papers (birth "
+     "certificates, passports, deeds, wills) in a fireproof box. Go paperless where you can and scan what you keep long."),
+    (r"\bhow long\b[^?]*\b(?:keep|save)\b[^?]*\btax\b|\btax (?:records|returns|papers)\b[^?]*\bkeep\b",
+     _tax_records),
+    (r"\bwhat (?:papers|documents|records)\b[^?]*\bkeep\b|\b(?:papers|documents)\b[^?]*\b(?:keep|throw (?:away|out)|shred)\b",
+     "Papers to keep: forever, birth and marriage certificates, passports, Social Security cards, wills, deeds and car "
+     "titles, and tax returns; while it lasts, insurance policies, warranties and receipts for big things, loan papers "
+     "and the car's records; about a year, bank and pay statements (after checking them against the year-end ones); "
+     "a month, receipts once they match the statement. Shred anything with account numbers or your ID."),
+    (r"\borgani[sz]\w*\b[^?]*\b(?:cables|cords|wires)\b|\bcable management\b",
+     "Organizing cables: unplug and label each (bread-bag tags or masking tape), bundle the extra length with Velcro "
+     "ties, run them along the desk's back with adhesive clips or a cable tray under it, and hide the power strip in a "
+     "box. Spare cables: coiled, tied, in a labeled bin; recycle the ones that fit nothing you own."),
+    (r"\bjunk drawer\b",
+     "A junk drawer: empty it, toss the broken and unknown, move what belongs elsewhere, and keep only small everyday "
+     "things (tape, scissors, pens, batteries, a tape measure, rubber bands). Small trays or boxes keep each kind in its "
+     "place. Clear it out every few months."),
+    (r"\borgani[sz]\w*\b[^?]*\bbathroom\b",
+     "Organizing a bathroom: toss expired medicine (a pharmacy take-back) and old makeup and products. Daily things in "
+     "reach; extras in a labeled bin. Over-the-toilet shelves, drawer dividers, a caddy in the shower, hooks on the back "
+     "of the door, and a tray on the counter for what lives there."),
+    (r"\blinen closet\b|\borgani[sz]\w*\b[^?]*\b(?:towels|sheets|linens)\b",
+     "A linen closet: two sets of sheets per bed and two or three towels per person; donate or give the rest to an "
+     "animal shelter. Store each sheet set folded inside its own pillowcase; towels by size, stacked spine out; labels "
+     "on the shelves."),
+    (r"\bkeep\w*\b[^?]*\bhouse\b[^?]*\bclean\b|\bclean\w*\b[^?]*\bevery day\b|\bdaily (?:cleaning|tidy\w*)\b",
+     "Keeping a house clean every day: small habits: make the bed, wipe the kitchen and run or empty the dishwasher "
+     "after dinner, a quick bathroom wipe in the morning, and a 10 to 15-minute reset in the evening putting things back. "
+     "One load of laundry start to finish. A bigger chore each day by a schedule."),
+    (r"\bcleaning (?:schedule|routine|plan|chart)\b",
+     "A cleaning schedule: daily, the dishes, kitchen counters, a quick tidy and the bed; weekly, one room or chore a "
+     "day (Monday bathrooms, Tuesday dusting, Wednesday floors, Thursday sheets and towels, Friday the fridge and trash); "
+     "monthly, the oven, baseboards, windows and vents; twice a year, deep cleaning and the closets. Write it where you'll see it."),
+    (r"\bmotivat\w*\b[^?]*\bclean\w*\b",
+     "Getting motivated to clean: set a timer for 15 minutes and stop when it rings; put on music or a podcast; start "
+     "with the most visible spot for a quick win; and pair it with something you do every day (a load of laundry with the "
+     "morning coffee). Done is better than perfect."),
+    (r"\bfold\w*\b[^?]*\b(?:save space|space|drawers?)\b",
+     "Folding to save space: file-fold shirts, pants and pajamas into small rectangles and stand them upright in the "
+     "drawer like files, so you see everything. Roll t-shirts and underwear for travel or small drawers; socks in pairs, "
+     "folded, not balled. Bins or dividers keep them standing."),
+    (r"\bstor\w*\b[^?]*\b(?:seasonal |holiday |christmas )?decorations\b",
+     "Storing seasonal decorations: sort and toss broken ones first. Clear plastic bins with lids, labeled by holiday "
+     "and room; ornaments in egg cartons or divided boxes; lights wrapped around cardboard; wreaths in a wreath bag. "
+     "Store high or in the garage, the next holiday's in front."),
+    (r"\borgani[sz]\w*\b[^?]*\btools?\b[^?]*\b(?:shed|garage|workshop)\b|\btools?\b[^?]*\bshed\b[^?]*\borgani[sz]\w*\b",
+     "Organizing tools in a shed: get them off the floor. Pegboard or slatwall for hand tools (trace their outlines "
+     "to see what's missing), wall racks for long-handled garden tools, a shelf for power tools in their cases, small "
+     "parts in labeled clear drawers, and a hook for the hose. Most-used by the door."),
+    (r"\bchest freezer\b",
+     "Organizing a chest freezer: baskets or reusable shopping bags by kind (beef, chicken, vegetables, bread), each a "
+     "color, so you can lift a layer out. Freeze food flat in labeled bags with the date, stacked like files. Keep a list "
+     "on the lid of what's in it and cross off as you go; defrost when ice gets a quarter inch thick."),
+    (r"\borgani[sz]\w*\b[^?]*\bspices?\b",
+     "Organizing spices: toss what's lost its smell. Same-size jars, labeled on the lid and the side, alphabetical or by "
+     "use (baking, everyday, ethnic). A drawer insert, a tiered shelf, a door rack or a lazy Susan; away from the stove's "
+     "heat."),
+    (r"\bget rid of\b[^?]*\b(?:stuff|things|clutter|junk)\b|\blet(?:ting)? go of\b[^?]*\b(?:stuff|things)\b",
+     "Getting rid of things you don't need: a donate box always open, and anything you haven't used in a year (outside "
+     "seasonal and emergency things) goes in it. Sell the valuable (online marketplaces), donate the usable, recycle "
+     "electronics and toss the broken. Keepsakes: keep a few and photograph the rest. Take the box out the same day."),
+    (r"\bdonat\w*\b[^?]*\b(?:clothes|clothing|furniture|stuff)\b",
+     "Donating clothes: thrift stores (Goodwill, the Salvation Army, local charity shops), shelters, churches and "
+     "clothing drives, women's shelters for work clothes, and buy-nothing groups online. Worn or stained clothes: a "
+     "textile recycling bin. Ask for a receipt if you itemize taxes."),
+    (r"\bsell\w*\b[^?]*\b(?:things|stuff|items|clutter)\b",
+     "Selling things you don't need: Facebook Marketplace or Craigslist for furniture and bigger things (local pickup), "
+     "eBay or Mercari for things to ship, consignment shops for clothes and furniture, and a yard sale for lots of small "
+     "things. Clean it, good photos in daylight, an honest description, and price by looking at what sold. Meet in public "
+     "for local sales."),
+    (r"\borgani[sz]\w*\b[^?]*\bsmall bedroom\b|\bsmall bedroom\b",
+     "A small bedroom: a bed with drawers or bins under it (risers help), wall shelves above the desk or bed, hooks on "
+     "the back of the door, a tall narrow dresser, and a mirror to make it feel bigger. Keep the floor clear; only what "
+     "belongs there in the room."),
+    (r"\b(?:more|make)\b[^?]*\bspace\b[^?]*\b(?:small )?(?:house|home|apartment)\b|\bsmall (?:house|home|apartment)\b[^?]*\bspace\b",
+     "More space in a small house: declutter first (the cheapest square feet). Then go vertical (tall shelves, wall "
+     "hooks, over-door racks), use furniture that stores (a storage ottoman, a bed with drawers, a bench with bins), "
+     "fold-down tables, and under-bed and under-stair storage. Light colors and mirrors make it feel bigger."),
+    (r"\borgani[sz]\w*\b[^?]*\b(?:my |the )?car\b",
+     "Organizing a car: empty the trash every time you get gas. A small trash can, a back-seat organizer, a trunk "
+     "organizer or crate for groceries, and a glove box with only the registration, insurance, manual, a pen and a "
+     "tire gauge. An emergency kit: jumper cables, a flashlight, first aid, water and a blanket."),
+    (r"\b(?:stop|keep|prevent)\w*\b[^?]*\bclutter\b",
+     "Keeping clutter from building up: a home for everything, and put it there each time; one in, one out for clothes, "
+     "toys and kitchen things; deal with mail the day it comes; a 10-minute reset every evening; a donate box always "
+     "open; and think before buying (do I have a place for it?)."),
+    (r"\borgani[sz]\w*\b[^?]*\bshoes\b|\bshoe (?:storage|rack)\b",
+     "Organizing shoes: keep only what you wear. Daily pairs on a rack by the door, the rest on shelves or in clear "
+     "boxes in the closet (an over-door organizer for flats and sneakers), seasonal ones stored away. Boots stay upright "
+     "with a rolled magazine or boot shaper inside."),
+    (r"\bpack\w*\b[^?]*\b(?:move|moving)\b|\bmoving\b[^?]*\bpack\w*\b",
+     "Packing for a move: declutter first (less to pack and pay to move). Start 3 to 4 weeks out with what you don't use "
+     "(books, seasonal), a room at a time. Heavy things in small boxes, light in big ones; no box over about 50 lb; fill "
+     "gaps with towels or paper. Pack an open-first box (sheets, toiletries, chargers, medicine, tools, a few dishes) and "
+     "keep important papers and valuables with you."),
+    (r"\blabel\w*\b[^?]*\b(?:moving )?boxes\b",
+     "Labeling moving boxes: on the top and two sides, the room it goes to and what's inside (\"Kitchen: pots and "
+     "pans\"), a color for each room (tape or stickers, with the same color on the new room's door), \"fragile\" or "
+     "\"this side up\" where needed, and a number with a list on your phone of what's in each."),
+    (r"\bkon ?mari\b|\bmarie kondo\b",
+     "The KonMari method (Marie Kondo): declutter by category, not room, in order: clothes, books, papers, miscellaneous, "
+     "then sentimental items. Gather every item of a category in one place, hold each one and keep only what \"sparks "
+     "joy\", thanking the rest as you let them go. Then give everything a home. Clothes file-folded upright."),
+)
+
+
 # Laundry and clothes, a second round (a laundry sweep, 2026-12-13: 23 of 40 went to the model, and deodorant marks
 # got a recipe for making deodorant): rust and paint stains, deodorant marks, fading jeans, a weighted blanket,
 # static, whites, workout clothes, smelly and stiff towels, how much detergent, cold water, the care symbols, a hat,
@@ -2091,8 +2255,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
-    `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
-    additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
+    `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
+    additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
     the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
     context, for a rule that differs by country (`_bury_depth`)."""
@@ -2100,9 +2264,9 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
-            return answer
+            return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
         return None
     for pattern, answer in INTERIOR + HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # walls, paint and floors first (2026-12-13), heating, plumbing, then wiring

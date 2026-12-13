@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2625 files, 546,935 lines; 2625 files describe themselves; 27,848 of 27,994 classes and functions are documented.
+2626 files, 547,191 lines; 2626 files describe themselves; 27,852 of 27,998 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 308,982 lines; 13,584 of 13,662 classes and functions documented
+949 files, 309,160 lines; 13,585 of 13,663 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1254 files, 151,444 lines; 11,820 of 11,888 classes and functions documented
+1255 files, 151,522 lines; 11,823 of 11,891 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1989,6 +1989,7 @@
 - `tests/test_orchard.py`: The orchard (core/orchard.py): his fruit trees read from Maintenance by the fruit in their names, the year's work dated from his last spring frost (stone fruit pruned near bloom, dormant oil before bud break, thinning, harvest by each kind's days from bloom, fall cleanup), a kind alone without its p
 - `tests/test_orchard_sweep.py`: The orchard sweep (2026-12-13): everyday fruit tree and berry questions answered in code.
 - `tests/test_orchard_sweep_two.py`: An orchard sweep two (2026-12-11): forty fruit tree, berry and grape questions put through whole turns.
+- `tests/test_organizing_sweep.py`: The organizing sweep: everyday questions about organizing and decluttering at home answered in code.
 - `tests/test_os_image.py`: FW-01's checks on how the MIA OS image is made (DEC-0263, DEC-0279; `docs/mia_os/MIA_OS_FINAL_IMPLEMENTATION_ROADMAP.md` §4): the base pinned by digest, MIA's Python packages hash-locked and the locks covering `requirements.txt`, the reference PC's model set in the image, the GPU bench measuring tha
 - `tests/test_os_session.py`: FW-03, MIA's own desktop session on MIA OS (DEC-0227, DEC-0278): her runtime writes where her shell finds her (`core/desktop_session.py`), owner-only, and removes it when it stops; the shell (`gui/os_shell.py`) opens her front end when she answers and a recovery page when she doesn't, whose links ac
 - `tests/test_outage.py`: The power outage clock (core/outage.py): when he said it went out read in code, the fridge's 4 hours and the freezer's 24 or 48 said as time left or past, the fish, hens and well only when they apply, and the end said with what to throw out; by voice and from the Power page. And a day without safe w
