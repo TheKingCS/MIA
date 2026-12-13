@@ -4,7 +4,7 @@ core.making_facts
 
 Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the
 model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a
-wine cap bed, forcing shiitake, lion's mane, a green (Trichoderma) bag, milling flour, choosing a mill, storing
+wine cap bed, mushrooms in a basement (a side-project sweep, 2026-12-13), forcing shiitake, lion's mane, a green (Trichoderma) bag, milling flour, choosing a mill, storing
 wheat berries, cornmeal (pellagra named), whole wheat flour's keeping and oat flour. A seed saving sweep
 (2026-12-12) put `SEEDS` next, ahead of `RULES`: fermenting tomato seed, biennials, corn,
 sunflowers, herbs and flowers, heirloom, open-pollinated and hybrid seed, crossing and isolation, storing, drying,
@@ -103,6 +103,12 @@ GROWN = (
      "to 2 hours (a pot or barrel over a burner, outdoors), drain and cool it to room temperature, then pack it into "
      "bags or buckets with holes, layered with about 10% grain spawn. Or a cold lime soak: hydrated lime in water "
      "overnight, then drained (wear gloves and eye protection; lime burns). Fruits in 2 to 4 weeks."),
+    (r"\bmushrooms?\b[^?]*\b(?:basement|cellar|closet|garage)\b|\b(?:basement|cellar)\b[^?]*\bmushrooms?\b",
+     "Mushrooms in a basement: yes, a cool basement suits them, since most fruit at about 55 to 70 F. They need "
+     "humidity (80 to 90%), fresh air and some light to fruit: a shelf in a plastic tent or a clear tote with holes "
+     "(a \"shotgun fruiting chamber\") and a mister, or a humidifier on a timer, plus a small fan for fresh air and "
+     "a lamp on 12 hours a day. Oysters on straw or bags are the easiest start. Watch for mold on the walls, and keep "
+     "fruiting oysters out of rooms where people sleep: they shed clouds of spores that can bother the lungs."),
     (r"\bwine ?caps?\b|\bmushroom beds?\b|\bking stropharia\b",
      "A wine cap mushroom bed: in spring, on shady or part-shade ground (garden paths and between vegetables are "
      "classic), lay fresh hardwood wood chips 3 to 4 in deep, crumble sawdust spawn over it, add another layer of chips "

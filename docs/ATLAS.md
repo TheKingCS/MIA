@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2649 files, 550,835 lines; 2649 files describe themselves; 27,945 of 28,091 classes and functions are documented.
+2650 files, 550,945 lines; 2650 files describe themselves; 27,949 of 28,095 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,278 lines; 13,587 of 13,665 classes and functions documented
+949 files, 311,312 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -495,7 +495,7 @@
 - `core/maker_spoken.py`: The maker business's records he keeps by saying them, read in code (a day test, docs/HANDOFFS/H-0105: her answers said "say 'the walnut bowl cures for 30 days'" and seven more like it, with no voice tool to do them, against DEC-0125's both ways on every device). Each reader turns his sentence into t
 - `core/maker_store.py`: The small household store the maker extras share (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6): cure and dry timers, customer requests, profit settings, the booth sign-up list, debriefs, wood lineage, experiments, classes, consignment, the brand kit and the hours guard each keep their own JSON f
 - `core/maker_trends.py`: The trend radar (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Product development"): the seasons that sell his kinds of goods, with the lead time to make stock for each, and World Intelligence watches it can propose for rising interest.
-- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a wine cap bed, forcing shiitake, lion's mane, a green (Trichoderma) bag, milling f
+- `core/making_facts.py`: Making things from the homestead: the usual figures, in code (a producing sweep, 2026-12-02: each went to the model). A mushroom and grain sweep (2026-12-12) put `GROWN` first: mushroom grow bags, grain spawn, straw, a wine cap bed, mushrooms in a basement (a side-project sweep, 2026-12-13), forcing
 - `core/map_share_actions.py`: Showing MIA's places on TAK apps on the local network (build plan step 14, DEC-0099; `docs/MAPS_AND_COMMS.md`), through the action contract (core/actions.py): `map.tak_share` sends each waypoint once as a Cursor on Target event over UDP multicast with a one-hop limit, so it never leaves the network 
 - `core/map_tile_cache.py`: Disk-backed cache for real basemap tiles — the actual "offline maps" imagery gui/widgets/tile_map_view.py renders, unlike gui/widgets/waypoint_map_canvas.py's schematic waypoint plot (which has no basemap imagery at all, by design — see that module's docstring).
 - `core/map_tile_math.py`: Pure Web Mercator "slippy map" tile-numbering math — the same addressing scheme every standard XYZ/ArcGIS tile provider uses (OSM, USGS National Map, etc.), documented publicly as the OSM wiki's "Slippy map tilenames" formulas. Kept separate from core/map_tile_cache.py (which adds real network I/O/d
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1278 files, 153,048 lines; 11,914 of 11,982 classes and functions documented
+1279 files, 153,124 lines; 11,918 of 11,986 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2265,6 +2265,7 @@
 - `tests/test_show_source.py`: "Show me where it says that" (core/show_source.py, brainstorm 3.2): the sources her library lookups named are kept for the person for a while, and asking to see one opens it on the Knowledge page (refs with spaces kept whole, PDF pages as numbered); with nothing read lately, or words that name a top
 - `tests/test_shrub_sweep.py`: A tree and shrub sweep (2026-12-13): forty everyday questions on yard trees and shrubs through whole turns; twenty-six had gone to the model, and pruning shrubs or hydrangeas asked "which fruit?".
 - `tests/test_side_hustle.py`: "What's a good side hustle for me?" (core/side_hustle.py, the live sweep 2026-11-26): ideas from what he already sells, keeps, learns and owns, each with its next step; nothing guessed.
+- `tests/test_side_project_sweep.py`: The homestead side-project sweep: maple sugaring, growing mushrooms and nut trees answered in code.
 - `tests/test_sight.py`: Sight (build plan step 15, core/sight.py): a photo and a question, answered on the PC: reading tries Tesseract first (its words are exactly what's printed), the vision model's judgment is said as one, a person is never identified, and only the kind and timing of each look are kept. And a part in a p
 - `tests/test_sign_in_guard.py`: Sign-in protection (core/sign_in_guard.py, docs/SECURITY.md): the wait after wrong passwords doubles and is capped, old failures are forgotten, a success clears the account; sessions end when idle or old; and account passwords are hashed at OWASP's count, older hashes upgraded on the next right pass
 - `tests/test_sixtieth_sweep.py`: A truck and tractor sweep (2026-12-02): a trailer's tongue weight, a truck's towing and payload, gravel and firewood by the load, hitch balls, trailer tires, greasing a tractor, jump-starting and a small engine's oil (core/truck_facts); and a fresh review of the shop's facts: grit only for wood or d

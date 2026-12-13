@@ -255,9 +255,13 @@ KNOTS = (
 _SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, never alone, and two escape routes about "
         "45 degrees back from the line of fall.")
 # maple sap boiled, finished, filtered and kept, and nuts gathered, dried and cracked (a sugarbush and nut sweep,
-# 2026-12-12: each went to the model); checked first, before tapping's and acorns' older rows (a birch keeps the
+# 2026-12-12: each went to the model), and a maple's size to tap and cloudy syrup (a side-project sweep, 2026-12-13); checked first, before tapping's and acorns' older rows (a birch keeps the
 # foraging sweep's row)
 SUGARBUSH = (
+    (r"\b(?:how big|how old|what size|how (?:wide|thick|large))\b[^?]*\b(?:maple|tree)\b[^?]*\btap\w*\b",
+     "A maple is big enough to tap at about 10 in across at chest height (about 31 in around the trunk), often 30 to "
+     "40 years old: 10 to 17 in takes one tap, 18 to 24 in two, 25 in and up three. Skip a smaller tree, and skip one "
+     "that's sick, damaged or stressed by drought. Measure about 4 1/2 ft up."),
     (r"\b(?:boil|cook|evaporat)\w*\b[^?]*\bindoors?\b|\bindoors?\b[^?]*\bboil\w*\b[^?]*\bsap\b|\bboil\w* sap (?:in|on) (?:the |my )?(?:kitchen|stove)\b",
      "Boiling sap indoors: not the main boil. A gallon of syrup drives about 39 gallons of water into the air as steam, "
      "enough to peel paint and wallpaper and grow mold. Boil outdoors or in an open shed (a sugar shack), and bring "
@@ -274,7 +278,7 @@ SUGARBUSH = (
      "boil plain water first to find your number, since it moves with the weather and height). Other signs: it "
      "\"aprons\" (sheets off a spoon instead of dripping), and a syrup hydrometer floats to the red line, 66 to 67 "
      "Brix. Under-boiled syrup ferments in the jar; over-boiled crystallizes."),
-    (r"\bfilter\w*\b[^?]*\b(?:maple )?syrup\b|\bsugar sand\b|\bniter\b",
+    (r"\bfilter\w*\b[^?]*\b(?:maple )?syrup\b|\bsugar sand\b|\bniter\b|\bsyrup\b[^?]*\b(?:cloudy|gritty|sandy|murky|hazy)\b",
      "Filtering maple syrup: filter it hot, about 180 F, through a thick wool or synthetic (Orlon) syrup filter, with a "
      "paper or felt pre-filter inside it to catch the most. The cloudy grit it removes is sugar sand (niter), minerals "
      "from the sap: harmless but gritty. A coffee filter clogs at once. Wash the filter in hot water only, never soap. "

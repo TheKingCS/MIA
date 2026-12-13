@@ -4212,6 +4212,22 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sugarbush, mushroom and nut tree round (a homestead side-project sweep, 2026-12-13: 8 of 30 went to the model
+    # and cloudy syrup got the sap sums): woods_rules' tapping, tree size, boiling, sap, other trees and filtering
+    # rows; making_facts' basement and wine cap rows; land_rules' walnut planting row.
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) tap (?:my |our |the )?maple trees|"
+        r"how big does a maple(?: tree)? (?:need|have) to be (?:to|before (?:i|we)) tap(?: it)?|"
+        r"how do (?:i|we) boil (?:maple )?sap into syrup|how long does (?:maple )?sap keep(?: before boiling)?|"
+        r"can (?:i|we) tap (?:other trees|trees) besides (?:sugar )?maples?|"
+        r"why is (?:my|our|the) maple syrup cloudy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"can (?:i|we) grow mushrooms in (?:my|our|the) basement|how do (?:i|we) grow wine ?cap mushrooms"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) plant (?:black )?walnut trees"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a berry patch (a berry sweep, 2026-12-13: 17 of 30 went to the model): crop_growing's `BERRIES`, and the older
     # raspberry spacing and blueberry pH rows.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

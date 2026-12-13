@@ -5,7 +5,7 @@ core.land_rules
 The land's rules of thumb, in code (a land sweep, 2026-12-02: each went to the model). A perennials sweep (2026-12-12) put `PERENNIAL`
 after it: a strawberry bed renovated, asparagus planted and picked, rhubarb's leaves (poisonous), its stopping and
 its flowers, horseradish (its fumes), artichokes, ginger, cranberries, hardy kiwi and a barren one, pawpaws and
-persimmons grown and ripe, mulberries, hazelnuts, black walnuts gathered and juglone, pecans, chestnuts,
+persimmons grown and ripe, mulberries, hazelnuts, walnut trees planted (a side-project sweep, 2026-12-13), black walnuts gathered and juglone, pecans, chestnuts,
 gooseberries, currants, honeyberries, serviceberries, sea buckthorn, aronia (not chokecherry), the easiest
 perennial vegetables, sunchokes kept in, walking onions and a food forest. A propagation sweep (2026-12-12) put
 `PROPAGATE` first: oysters on coffee grounds, white fuzz (mycelium) and what isn't, a still air box, fruiting humidity,
@@ -1118,6 +1118,14 @@ PERENNIAL = (
      "Growing hazelnuts: shrubs 10 to 15 ft tall, hardy to about -30 F for American and hybrid kinds. Plant at least "
      "two different varieties for pollination, 10 to 15 ft apart, in sun and well-drained soil. They fruit from 3 to "
      "5 years. Eastern filbert blight kills European kinds in the East: choose resistant varieties there."),
+    (r"^(?![^?]*\b(?:under|near|beside|around|next to|by)\b)[^?]*?(?:\b(?:plant\w*|grow\w*|start\w*)\b[^?]*\bwalnut "
+     r"(?:trees?|seedlings?)\b|\bwalnut trees?\b[^?]*\bplant\w*\b)",
+     "Planting walnut trees: black walnuts are easiest from the nut. In fall, plant fresh nuts (husk on or off) 2 to 3 "
+     "in deep where the tree will stay, since they grow a long taproot and hate moving, with hardware cloth over the "
+     "spot against squirrels; they sprout in spring after the winter's cold. Bare-root seedlings or grafted English "
+     "(Persian) walnuts go in early spring. Full sun and deep, well-drained soil, 30 to 50 ft apart, and well away from "
+     "the garden: their roots give off juglone (ask \"what won't grow under a walnut?\"). Nuts come in about 8 to 12 "
+     "years from a seedling, 4 to 7 from a grafted tree."),
     (r"\b(?:harvest|gather|pick)\w*\b[^?]*\bblack walnuts?\b|\bblack walnuts?\b[^?]*\bharvest\w*\b",
      "Harvesting black walnuts: gather them in fall as soon as they drop, when the husks are still green to yellow "
      "and a thumb dents them, before they turn black and mushy (that darkens and spoils the nutmeat). Wear gloves: "
