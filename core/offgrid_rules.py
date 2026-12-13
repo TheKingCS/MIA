@@ -327,7 +327,8 @@ RULES = (
      r"(?:fire ?wood|wood) is (?:dry|seasoned)\b",
      "Firewood dry enough to burn: a moisture meter on a freshly split face reads under 20 percent. Without one: the "
      "ends are grey and cracked, two pieces knocked together ring sharply instead of thudding, it feels light for its "
-     "size, and the bark comes off easily. In the stove, wet wood hisses, steams and smokes, and builds creosote."),
+     "size, and the bark comes off easily. In the stove, wet wood hisses, steams and smokes, and builds creosote. "
+     "Lumber to build with needs drier: about 6 to 8 percent for indoor furniture, 9 to 14 for outdoor work."),
     (r"\bwhat(?:'s| is) (?:a |one )?(?:full )?cord(?: of (?:fire ?)?wood)?\b|\bhow big is a cord\b",
      "A cord of firewood: a stack 4 feet high, 4 feet deep and 8 feet long, 128 cubic feet, tightly stacked. A face "
      "cord or rick is one row 4 feet high by 8 feet long, as deep as the pieces are long: with 16-inch pieces, about "

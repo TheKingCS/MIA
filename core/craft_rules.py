@@ -1009,7 +1009,7 @@ BOARDS = (
      "Cutting board handles: routed finger grips on the ends (a cove bit set about 1/2 in deep, routed on the "
      "underside of each end) or a cut-out handle (drill both ends of a slot, jigsaw between, round over the edges). "
      "Paddle boards get a handle shaped from the board itself on the bandsaw."),
-    (r"\bfeet\b[^?]*\b(?:cutting )?board\b|\b(?:cutting )?board\b[^?]*\bfeet\b",
+    (r"^(?![^?]*\bboard[- ]f(?:ee|oo)t\b)(?:[^?]*\bfeet\b[^?]*\b(?:cutting )?board\b|[^?]*\b(?:cutting )?board\b[^?]*\bfeet\b)",
      "Feet on a cutting board: rubber feet screwed into the underside near each corner (stainless screws, holes "
      "pre-drilled), so the board sits still, dries underneath and doesn't warp. Boards with feet are used on one side "
      "only; many buyers prefer them on end-grain boards."),
@@ -2235,7 +2235,7 @@ WOODTURN = (
      "days. Sand lightly with 400 grit or 0000 steel wool between coats; 5 or more coats, less thinned each time. Lay "
      "the rags flat outside to dry: oily rags can catch fire on their own."),
     (r"\b(?:oily |oil |linseed |tung |finish\w* )rags?\b|\brags?\b[^?]*\b(?:catch fire|combust\w*|fire)\b",
-     "Yes: rags with linseed, tung, Danish or other drying oils can catch fire by themselves, heating as the oil cures, "
+     "Oily rags can catch fire by themselves: rags with linseed, tung, Danish or other drying oils heat as the oil cures, "
      "even hours later in a pile or a trash can. Lay them flat to dry outdoors, one layer, away from the house, or put "
      "them in a metal can filled with water with a tight lid, and dispose of them as your town says. Never wad them up "
      "in the shop."),
@@ -3196,7 +3196,7 @@ WOOD_HOW = (
      "wax), and put it in a paper bag with its shavings in a cool spot out of sun and drafts. Weigh it and write it on "
      "it each week; when the weight stops dropping it's dry, often 3 to 6 months. Then turn it to final shape. Faster: "
      "a 24-hour soak in denatured alcohol, then wrapped and dried (keep the alcohol away from flames)."),
-    (r"\b(?:stop|keep|prevent)\w*\b (?:my |the )?(?:wood|logs?|lumber|boards?|slabs?|rounds?|cookies)\b[^?]*\b(?:crack\w*|"
+    (r"^(?![^?]*\b(?:screw|nail)\w*\b)[^?]*\b(?:stop|keep|prevent)\w*\b (?:my |the )?(?:wood|logs?|lumber|boards?|slabs?|rounds?|cookies)\b[^?]*\b(?:crack\w*|"
      r"split\w*|check\w*)\b",
      "Keeping wood from cracking: seal the ends within hours of cutting (end grain loses water ten times faster) with "
      "a wax end sealer like Anchorseal, melted paraffin, or two coats of latex paint. Split or saw out the pith. Stack "
@@ -3332,6 +3332,65 @@ def _quilt_prices(context) -> str:
             f"sell high). Long-arm quilting by someone else runs about {m(0.02)} to {m(0.03)} a square inch.")
 
 
+# Woodworking, a third round (a woodworking sweep, 2026-12-13: 18 of 40 went to the model): a finish's drying time,
+# clamp time, nail holes, a crack, drying green wood, hardwood and softwood, flattening with a plane, board feet,
+# stripping an old finish, cutting plywood, splitting at a screw and joints without screws. After `RULES`, so the
+# older answers stay theirs.
+WOOD_THREE = (
+    (r"\bhow long\b[^?]*\bpoly(?:urethane)?\b[^?]*\b(?:dry|cure)\b",
+     "Polyurethane's drying time: oil-based is dry to the touch in 6 to 8 hours and ready to recoat in about 24; "
+     "water-based dries in 1 to 2 hours and recoats in 2 to 4. Both take far longer to cure hard: about 7 days for light "
+     "use and 30 days before heavy use or a rug on a floor. Cold and humid air slow it; read the can."),
+    (r"\bhow long\b[^?]*\b(?:wood )?glue\b[^?]*\bclamp\w*\b|\bclamp\w*\b[^?]*\bhow long\b[^?]*\bglue\b",
+     "Clamping wood glue: 30 to 60 minutes in the clamps for ordinary yellow (PVA) glue, longer when it's cold; no "
+     "stress on the joint for 24 hours. Polyurethane glue needs 1 to 2 hours clamped, epoxy by its label. Don't "
+     "over-tighten: firm, even pressure with a thin bead of squeeze-out is right."),
+    (r"\bfill\w*\b[^?]*\bnail holes?\b",
+     "Filling nail holes in wood: set the nail just below the surface with a nail set, press in wood filler (stainable "
+     "for a stained piece) with a putty knife, slightly proud, let it dry and sand it flush. On finished wood, a wax "
+     "filler stick in a matching color, rubbed in and buffed."),
+    (r"\b(?:fix|repair|fill)\w*\b[^?]*\bcrack\w*\b[^?]*\bwood\b|\bwood\b[^?]*\bcrack\w*\b[^?]*\b(?:fix|repair|fill)\b",
+     "Fixing a crack in wood: a hairline one, thin CA glue or wood glue worked in and clamped. A wider one, epoxy "
+     "(tinted, or clear) or a mix of glue and fine sanding dust from the same wood, slightly overfilled and sanded flush. "
+     "A crack that keeps moving: a butterfly key (a bowtie inlay) across it."),
+    (r"\bdr(?:y|ying)\b[^?]*\bgreen (?:wood|lumber|boards?)\b|\bgreen (?:wood|lumber)\b[^?]*\bdr(?:y|ying)\b",
+     "Drying green wood: seal the ends right away (wax or end-grain sealer) so they don't split, then sticker the "
+     "boards (stack them with even dry sticks between, every 16 to 24 in) off the ground, out of sun and rain, with air "
+     "moving, and weight on top. Roughly a year per inch of thickness outdoors, then weeks indoors before building; a "
+     "moisture meter says when (about 6 to 8 percent for indoor furniture)."),
+    (r"\b(?:difference|differ)\w*\b[^?]*\bhardwood\b[^?]*\bsoftwood\b|\bhardwood (?:vs\.?|or|and) softwood\b",
+     "Hardwood and softwood: hardwood comes from broad-leaved trees that drop their leaves (oak, maple, walnut, cherry), "
+     "softwood from conifers (pine, fir, cedar, spruce). Most hardwoods are harder and pricier, for furniture and "
+     "floors; softwoods are cheaper and lighter, for framing and outdoor builds. It's botany, not hardness: balsa is a "
+     "hardwood."),
+    (r"\bflatten\w*\b[^?]*\bboards?\b[^?]*\bhand ?plane\b|\bhand ?plane\b[^?]*\bflatten\w*\b",
+     "Flattening a board with a hand plane: find the high spots with a straightedge and winding sticks. Plane across "
+     "the grain or diagonally with a jack or scrub plane to knock them down, then with the grain to smooth, checking "
+     "corner to corner. Pencil scribbles show where the plane has cut. Then the other face parallel."),
+    (r"\bboard[- ]f(?:ee|oo)t\b",
+     "Board feet: thickness in inches times width in inches times length in inches, divided by 144 (or with length in "
+     "feet, divided by 12). A board 1 in thick, 6 in wide and 8 ft long is 1 x 6 x 8 / 12 = 4 board feet. Rough lumber "
+     "is measured at its rough thickness (a 4/4 board is 1 in)."),
+    (r"\b(?:remov|strip)\w*\b[^?]*\b(?:old )?(?:finish|varnish|paint|stain)\b[^?]*\bwood\b|\bstrip\w*\b[^?]*\bfurniture\b",
+     "Removing an old finish: a chemical stripper (gel clings best) brushed on thick, left as the label says, then the "
+     "softened finish scraped off with a plastic scraper and the corners cleaned with steel wool; neutralize as the "
+     "label says, let it dry, then sand. Outdoors or with good airflow, with gloves and eye protection. Old paint may "
+     "contain lead: test it before sanding or scraping."),
+    (r"\b(?:cut|cutting)\b[^?]*\bplywood\b",
+     "Cutting plywood without splintering: the good face down for a circular saw (up for a table saw), a sharp "
+     "fine-tooth blade, painter's tape or a scored knife line along the cut, and the sheet supported on both sides so the "
+     "cut can't pinch or the offcut drop. A clamped straightedge for a straight line."),
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\bwood\b[^?]*\bsplit\w*\b[^?]*\b(?:screw|nail)\w*\b|\bsplit\w*\b[^?]*\bwhen (?:i |you )?(?:screw|nail)\w*\b",
+     "Keeping wood from splitting at a screw: drill a pilot hole (about the screw's core width; wider in hardwood), "
+     "plus a clearance hole the screw's full width through the top piece. Stay 3/4 in or more from an end, and don't "
+     "overdrive. For nails, blunt the tip with a hammer tap, or drill a pilot near the end."),
+    (r"\b(?:wood )?joints?\b[^?]*\bwithout (?:screws|nails|metal|fasteners|hardware)\b",
+     "Joints without screws: glue alone holds a long-grain edge joint (a tabletop's boards); for frames, a mortise and "
+     "tenon (pegged through for strength); for boxes and drawers, dovetails or box joints; for shelves, a dado. Dowels, "
+     "biscuits and loose tenons are quicker ways to align and strengthen a glued joint."),
+)
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
     `RULES`: an answer, or a function of his context for one with money in it), or None. `POWER_TOOLS` (saws, drills, grinders,
@@ -3356,9 +3415,10 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     splash, a lye calculation, soda ash, melt-and-pour, body butter, beard oil, pricing soap, a wax's flash point) is
     checked first, then `CLAY` (clay, pots, baskets, ink, paint
     and brooms), then `FIBER` (fleece to
-    cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
+    cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary); `WOOD_THREE`,
+    a third round of woodworking, is checked last."""
     said = str(words or "")
-    for pattern, answer in POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

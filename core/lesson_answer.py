@@ -282,6 +282,9 @@ class _NotTheCanner:
 
 _LOW_ACID_BATH = _low_acid_bath()
 NOT_ASKS = {
+    # joints without screws are core/craft_rules' `WOOD_THREE`; the lesson opens with a butt joint with screws (a
+    # woodworking sweep, 2026-12-13)
+    ("woodworking", "joints"): re.compile(r"\bwithout (?:screws|nails|metal|fasteners|hardware)\b"),
     # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
     ("preserving", "canner"): _NotTheCanner(),

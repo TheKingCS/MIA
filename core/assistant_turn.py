@@ -4200,6 +4200,22 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # woodworking, a third round (a woodworking sweep, 2026-12-13: 18 of 40 went to the model, and "joints without
+    # screws" got the lesson's butt joint with screws): craft_rules' `WOOD_THREE`, and older rows for sanding, blotchy
+    # stain, milling, bowls, warping, wood burning and shop safety.
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) sand wood smoothly|how do (?:i|we) keep pine from blotching when (?:i|we) stain it|"
+        r"how long does polyurethane take to dry|how long should wood glue clamp|"
+        r"how do (?:i|we) fill nail holes in wood|how do (?:i|we) fix a crack in wood|"
+        r"how do (?:i|we) dry green wood|what(?:'s| is) the difference between hardwood and softwood|"
+        r"how do (?:i|we) flatten a board with a hand plane|how do (?:i|we) measure board feet|"
+        r"how do (?:i|we) square up rough lumber|how do (?:i|we) finish a wooden bowl|"
+        r"how do (?:i|we) prevent wood from warping|how do (?:i|we) remove old finish from wood|"
+        r"how do (?:i|we) make wood joints without screws|"
+        r"how do (?:i|we) keep wood from splitting when (?:i|we) screw it|"
+        r"what(?:'s| is) the best way to cut plywood|how do (?:i|we) make a wood burning design|"
+        r"what safety gear do (?:i|we) need for woodworking"
+        r")\s*[?.!]*\s*$", re.I), True),
     # bicycles, a second round (a bike sweep, 2026-12-13: 24 of 40 went to the model, and servicing got the upkeep
     # tool's question): equipment_rules' `BIKE_TWO`, and older rows for squeaky brakes, oiling, a chain that falls off,
     # and gears.

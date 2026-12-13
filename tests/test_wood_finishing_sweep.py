@@ -56,7 +56,7 @@ FINISHING = {
     'how do I remove water rings from wood?': 'White water rings are moisture ',
     'how do I fix a scratch in a wood finish?': 'A scratch in a wood finish: if ',
     'how do I apply wax to wood?': 'Waxing wood: a paste wax over a',
-    'how do I dispose of oily rags?': 'Yes: rags with linseed, tung, D',
+    'how do I dispose of oily rags?': 'Oily rags can catch fire by them',
     'what finish is food safe?': 'Food-safe finishes: almost ever',
 }
 

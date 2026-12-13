@@ -45,7 +45,7 @@ WOOD = {
     'how do I get a glass smooth finish on wood?': 'A glass-smooth finish: sand thr',
     'how do I apply tung oil?': 'Applying pure tung oil: the fir',
     'what is the difference between tung oil and linseed oil?': 'Tung oil and linseed oil both c',
-    'can linseed oil rags catch fire?': 'Yes: rags with linseed, tung, D',
+    'can linseed oil rags catch fire?': 'Oily rags can catch fire by them',
     'how do I apply wipe on polyurethane?': 'Applying polyurethane: a clean,',
     'how long should finish dry between coats?': 'Time between coats, by finish (',
     'how do I fix blotchy stain?': 'Blotchy stain: pine, cherry, ma',
