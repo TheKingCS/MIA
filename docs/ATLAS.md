@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2613 files, 544,579 lines; 2613 files describe themselves; 27,805 of 27,951 classes and functions are documented.
+2614 files, 544,839 lines; 2614 files describe themselves; 27,810 of 27,956 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 307,498 lines; 13,584 of 13,662 classes and functions documented
+949 files, 307,671 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1242 files, 150,572 lines; 11,777 of 11,845 classes and functions documented
+1243 files, 150,659 lines; 11,782 of 11,850 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1642,6 +1642,7 @@
 - `tests/test_greenhouse_season_sweep.py`: A greenhouse and season sweep (2026-12-12): forty cold frame, tunnel, greenhouse, frost and fall garden questions through whole turns; twenty-seven had gone to the model, and a greenhouse from old windows got a sliding glass door's panel.
 - `tests/test_greenhouse_secret.py`: The greenhouse node's email password, from the vault to the node (core/greenhouse_provision.py, DEC-0150: "secrets from the vault and never typed by a model"): found in the person's own unlocked vault, never unlocked by MIA, sent only on "yes, send it", over standard input (never in the command or a
 - `tests/test_greenhouse_setup.py`: The greenhouse's setup as one sequence (core/greenhouse_setup.py, DEC-0150): "let's set up the greenhouse" and "what's next?" say the step you're on, with its device, what it needs and what to say; each step is done from what's recorded (a job finished, the MCU flashed, the node pushed, PlatformIO f
+- `tests/test_grilling_sweep.py`: A grilling sweep (2026-12-13): forty everyday grilling and outdoor cooking questions through whole turns; thirty-four had gone to the model and medium-rare steak got the raw-meat warning.
 - `tests/test_grow_lab.py`: The grow lab (DEC-0030 phase D): batches, harvests and losses, readings against the person's own ranges (only ever a warning), experiments that compare batches, all undoable; and a planting's stage from what's known.
 - `tests/test_guitar.py`: Guitar, the first program on MIA's learning paths (core/guitar.py, core/guitar_ear.py, DEC-0111): her ear hears notes and chords right (and wrong ones as wrong), the program is sound (every shape makes its chord's notes), and the path runs end to end by voice: start, practise, checks counted, said a
 - `tests/test_guitar_thread.py`: The guitar conversation check's fixes (2026-11-26): "I practiced for 30 minutes today" is a session on his course (it had only been noted), "what should I work on next?" after her course reply is its next step (never a project).

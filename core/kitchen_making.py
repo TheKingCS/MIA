@@ -47,6 +47,9 @@ mushrooms.
 
 USDA's and the National Center for Home Food Preservation's practice, said as such; never a guess at a cure's dose.
 Read only.
+A grilling sweep (2026-12-13) puts `GRILL` first: lighting and controlling charcoal, two zones, grates, propane,
+steak, burgers, chicken, chops, fish, vegetables, corn, marks, flipping, resting, the reverse sear, smoke on gas,
+pizza, kebabs, sticking, flare-ups, ribs, a sauce and a rub, marinating, storing charcoal, never in a garage.
 """
 
 from __future__ import annotations
@@ -1060,6 +1063,150 @@ FIRE = (
      "grey-ashed: pour them out carefully with a heat glove. No lighter fluid needed. " + _CO),
 )
 
+# The grill (a grilling sweep, 2026-12-13: 34 of 40 went to the model): lighting charcoal and how long it burns, two
+# zones and a kettle's temperature, cleaning and seasoning grates, propane (how full, hooking up, a burner that won't
+# light), steak, burgers, chicken, pork chops, fish, vegetables, corn, grill marks, flipping, resting, the reverse
+# sear, smoke on a gas grill, pizza, kebabs, sticking, flare-ups, ribs, a sauce and a rub, marinating, storing
+# charcoal, and never grilling in a garage. Checked first.
+GRILL = (
+    (r"\blight\w*\b[^?]*\bcharcoal\b|\bcharcoal grill\b[^?]*\blight\w*\b|\bstart\w*\b[^?]*\bcharcoal\b",
+     "Lighting a charcoal grill: a chimney starter is best: fill it with charcoal, two sheets of crumpled newspaper "
+     "or a fire starter cube under it, light it, and in 15 to 20 minutes the top coals are ashed over: pour them in. "
+     "No lighter fluid needed (if you use it, let it burn off completely before cooking, and never add it to lit "
+     "coals). Vents open for air."),
+    (r"\bhow long\b[^?]*\bcharcoal\b[^?]*\b(?:burn|heat|before)\b|\bcharcoal\b[^?]*\bready\b",
+     "Charcoal is ready when the coals are covered in gray-white ash, about 15 to 20 minutes in a chimney (25 to 30 "
+     "in a pile). Spread them, put the grate on, and let it heat 5 to 10 minutes more. The hand test: hold your palm "
+     "5 in above the grate: 2 seconds is high heat, 5 medium, 8 low."),
+    (r"\btwo[- ]zone\b|\b(?:direct|indirect) (?:heat|grilling|cooking)\b",
+     "Two-zone grilling: coals banked on one side (or the burners on under only half a gas grill), nothing under the "
+     "other side. Sear over the hot side, then move the food to the cool side with the lid on to finish through. It "
+     "saves thick meat, chicken pieces and sausages from burning outside before they're done, and gives a safe spot "
+     "during flare-ups."),
+    (r"\b(?:control|adjust|regulat|lower|raise)\w*\b[^?]*\btemperature\b[^?]*\b(?:charcoal|kettle|weber)\b|\bcharcoal (?:grill )?vents?\b",
+     "Controlling a charcoal grill: the vents. The bottom vent feeds air (more open, hotter); the top vent lets it "
+     "out (keep it at least half open, over the food on the cool side to draw smoke across it). Close them down a "
+     "little at a time and wait 10 minutes to see. More coals or fewer, and the lid on, do the rest."),
+    (r"^(?![^?]*\b(?:truck|car|vehicle|jeep|radiator)\b)[^?]*(?:\bclean\w*\b[^?]*\bgrill(?: grates?|s)?\b|\bgrill grates?\b[^?]*\bclean\w*\b)",
+     "Cleaning a grill grate: heat it up for 10 to 15 minutes, then scrub with a grill brush, a scraper, or a ball of "
+     "foil held in tongs. Check the grate after using a wire brush: loose bristles can end up in food (a coil or "
+     "scraper brush avoids it). Oil it lightly with a paper towel in tongs. Empty the ash and grease tray regularly: "
+     "built-up grease starts fires."),
+    (r"\bseason\w*\b[^?]*\b(?:new )?grill\b",
+     "Seasoning a new grill: wash the grates with warm soapy water, rinse and dry, coat them thinly with a high "
+     "smoke point oil (canola, vegetable, peanut), then run the grill on high for 15 to 20 minutes (lid closed) until "
+     "the oil stops smoking. Burns off the factory coatings and starts a non-stick layer."),
+    (r"\bpropane tank\b[^?]*\b(?:empty|full|left|how much)\b|\bhow much propane\b",
+     "How much propane is left: pour a cup of hot water down the side of the tank, then run your hand down it: the "
+     "tank turns cool where the propane level is. Or weigh it: the tare weight (TW) is stamped on the collar; a "
+     "standard 20 lb tank weighs about 17 lb empty, 37 full. An inline gauge or scale saves guessing."),
+    (r"\b(?:hook|connect|attach)\w*\b[^?]*\bpropane tank\b|\bpropane tank\b[^?]*\b(?:hook|connect)\b",
+     "Hooking up a propane tank: all grill knobs off, tank valve shut. Set the tank in its holder, screw the "
+     "regulator's coupling on clockwise by hand (no wrench), then open the tank valve slowly. Check for leaks: brush "
+     "soapy water on the connection: growing bubbles mean a leak: shut it, reconnect, test again. Then light it with "
+     "the lid open."),
+    (r"\bgas grill\b[^?]*\b(?:won'?t|not|doesn'?t)\b[^?]*\blight\w*\b|\b(?:won'?t|not|doesn'?t)\b[^?]*\bgas grill\b[^?]*\blight\b",
+     "A gas grill that won't light: lid open, knobs off, then: is there propane (weigh it)? Close the tank, unhook it, "
+     "and reset the regulator (turn the knobs on for a minute, off, reconnect, open the tank slowly: a tripped safety "
+     "valve gives only a tiny flame). Check the igniter's battery and that it sparks; light it with a long match "
+     "through the match hole meanwhile. A strong gas smell: tank off, wait, and don't light it."),
+    (r"\bgrill\w*\b[^?]*\bsteaks?\b|\bsteaks?\b[^?]*\bon the grill\b",
+     "Grilling a steak: out of the fridge 30 minutes, patted dry, salted generously (an hour ahead is better). A very "
+     "hot grate, oiled. Sear 3 to 5 minutes a side for a 1 in steak, turning once, then move it to the cool side if "
+     "it's thick. Take it off 5 F below your target: 125 F rare, 130 to 135 medium-rare, 140 medium (the USDA's safe "
+     "line is 145 with a 3 minute rest). Rest 5 minutes and slice across the grain."),
+    (r"\b(?:grill\w*|how long)\b[^?]*\b(?:burgers?|hamburgers?|patt(?:y|ies))\b",
+     "Grilling burgers: 80/20 beef, patties 3/4 in thick and a little wider than the bun, with a thumbprint dent in "
+     "the middle so they don't puff. Salt just before. Medium-high heat, 4 to 5 minutes a side, flipped once, no "
+     "pressing (the juice goes). Cooked to 160 F in the middle for ground meat, by thermometer."),
+    (r"\bgrill\w*\b[^?]*\bchicken\b",
+     "Grilling chicken without drying it out: brine or marinate it, pound breasts to an even thickness, and use two "
+     "zones: sear over the heat, then finish on the cool side with the lid on. Pull it at 160 F (thighs can go to "
+     "175 for tenderness), and rest 5 minutes: it rises to 165. Thighs on the bone are the most forgiving. Sauce only "
+     "at the end: sugar burns."),
+    (r"\bgrill\w*\b[^?]*\bpork chops?\b",
+     "Grilling pork chops: 1 to 1.5 in thick, bone-in if you can, brined or seasoned ahead. Sear over medium-high "
+     "about 4 minutes a side, then the cool side until 140 F inside; off the grill, rest 3 to 5 minutes to 145 "
+     "(a hint of pink is safe at 145)."),
+    (r"\bgrill\w*\b[^?]*\b(?:fish|salmon|trout|tuna|cod|halibut|swordfish|tilapia|catfish)\b",
+     "Grilling fish without sticking: a clean, very hot, well-oiled grate, and the fish patted dry and oiled too. "
+     "Firm fish (salmon, tuna, swordfish, halibut) straight on, skin side down first; leave it alone until it "
+     "releases on its own (3 to 4 minutes), then turn once. Delicate fish in a grill basket, on a cedar plank, or in "
+     "foil. Done at 145 F or when it flakes."),
+    (r"\bgrill\w*\b[^?]*\b(?:vegetables|veggies|zucchini|peppers|onions|asparagus|mushrooms|eggplant|potatoes)\b",
+     "Grilling vegetables: cut into thick slices or planks (not small pieces that fall through), toss with oil and "
+     "salt, and grill over medium-high: zucchini and peppers 3 to 5 minutes a side, onions and eggplant a little "
+     "longer, potatoes par-boiled first. Small things on skewers or in a grill basket. A splash of vinegar or lemon "
+     "and herbs after."),
+    (r"\bgrill\w*\b[^?]*\bcorn\b|\bcorn\b[^?]*\bon the grill\b",
+     "Grilling corn on the cob: husked, brushed with oil or butter and salted, over medium-high for 10 to 12 minutes, "
+     "turned every couple of minutes until spotted brown. Or in its husk (soaked 15 minutes, silk pulled), 15 to 20 "
+     "minutes, for steamed sweet corn with a little smoke."),
+    (r"\bgrill marks?\b",
+     "Grill marks: a very hot, clean, oiled grate, the food patted dry, and left untouched for 2 to 3 minutes; then "
+     "rotate it 45 degrees for crosshatching, and flip. Moving it early smears the marks and tears the meat."),
+    (r"\b(?:when|how (?:often|many times))\b[^?]*\bflip\w*\b[^?]*\b(?:burgers?|patt(?:y|ies)|steaks?|meat|chicken|fish|chops?|food)\b",
+     "When to flip: when the food releases from the grate on its own (forced, it tears) and the underside is "
+     "browned: on a burger, when juices bead on top, about 4 to 5 minutes. Flip once for marks; flipping more often "
+     "cooks thick meat more evenly, if you're not after marks."),
+    (r"\b(?:how long|should)\b[^?]*\brest\w*\b[^?]*\b(?:meat|steak|chicken|roast|pork|brisket|turkey)\b|\brest\w*\b[^?]*\bmeat\b[^?]*\bafter\b",
+     "Resting meat: steaks, chops and chicken pieces 5 minutes, a roast or whole chicken 10 to 20, a turkey or "
+     "brisket 30 to an hour, loosely tented with foil. The juices settle back so they stay in when you slice, and the "
+     "inside rises another 3 to 10 F: take it off a little early."),
+    (r"\breverse sear\w*\b",
+     "Reverse searing a thick steak (1.5 in or more): salt it, cook it slowly on the grill's cool side (or a 250 F "
+     "oven) until 10 to 15 F below your target (about 115 F for medium-rare), then sear it over the hottest heat "
+     "about a minute a side. Even pink edge to edge, a dark crust, and little resting needed."),
+    (r"\bwood chips?\b[^?]*\bgas grill\b|\bsmok\w*\b[^?]*\bon a gas grill\b",
+     "Wood chips on a gas grill: a smoker box, or a foil pouch with holes poked in the top, of dry chips (soaking only "
+     "delays the smoke), set over a burner on high until it smokes, then that burner low and the food on the unlit "
+     "side, lid shut. Hickory and mesquite for beef and pork, apple and cherry for chicken and fish. Add more every "
+     "30 to 45 minutes."),
+    (r"\bgrill\w*\b[^?]*\bpizza\b|\bpizza\b[^?]*\bon the grill\b",
+     "Grilling pizza: a thin, stretched dough brushed with oil, laid on a hot oiled grate (or a pizza stone preheated "
+     "on the grill for 20 minutes). Grill 2 to 3 minutes until it firms and marks, flip it, add light toppings fast "
+     "on the cooked side, close the lid, and cook 3 to 5 minutes until the cheese melts. Toppings precooked."),
+    (r"\bkebabs?\b|\bkabobs?\b|\bskewers?\b",
+     "Kebabs: meat in even 1 to 1.5 in cubes, marinated a few hours; vegetables on their own skewers (they cook at "
+     "different speeds). Wooden skewers soaked 30 minutes, or flat metal ones so food doesn't spin. Leave a little "
+     "space between pieces. Medium-high heat, turned every few minutes: 8 to 12 minutes for chicken and beef."),
+    (r"\b(?:keep|stop|prevent)\w*\b[^?]*\bstick\w*\b[^?]*\bgrill\b|\bstick\w*\b[^?]*\bto the grill\b",
+     "Keeping food from sticking: a clean grate, preheated hot for 10 to 15 minutes, then oiled with a paper towel in "
+     "tongs; the food patted dry and oiled itself; and left alone until it releases on its own. Fish and delicate food "
+     "on a plank, in a basket or foil."),
+    (r"\bflare[- ]?ups?\b",
+     "Grill flare-ups: move the food to the cool side or a spot without flames until they die down; close the lid "
+     "and vents to starve them of air. Trim excess fat, don't drip oil from a marinade, and keep the grease tray "
+     "clean. Never water on a grease fire in a grill: a lid, baking soda or an extinguisher. A fire that keeps "
+     "growing: burners and tank off, and step back."),
+    (r"\bribs?\b[^?]*\b(?:gas grill|grill)\b",
+     "Ribs on a gas grill: pull off the membrane, rub them, then indirect heat: burners on at one side, ribs on the "
+     "other, lid shut at 250 to 275 F, a smoker box of wood if you like. About 4 to 5 hours for spare ribs, 3 to 4 for "
+     "baby backs, until they bend and crack on the surface when lifted (about 195 to 203 F). Sauce in the last 20 "
+     "minutes."),
+    (r"\b(?:make|making)\b[^?]*\b(?:barbecue|bbq) sauce\b",
+     "Barbecue sauce: simmer 1 cup ketchup, 1/4 cup cider vinegar, 1/4 cup brown sugar, 2 tablespoons molasses or "
+     "honey, 1 tablespoon Worcestershire, 1 teaspoon each mustard, garlic and onion powder, smoked paprika and black "
+     "pepper, for 10 to 15 minutes. Kept in the fridge about 2 weeks. Brush on only at the end: the sugar burns."),
+    (r"\bdry rub\b|\b(?:make|making)\b[^?]*\brub\b[^?]*\b(?:meat|ribs|brisket|pork|chicken|bbq|barbecue|steaks?|beef|smok\w*|grill\w*)\b",
+     "A dry rub: 2 parts brown sugar, 2 parts paprika (smoked for depth), 1 part each salt and black pepper, and a "
+     "half part each garlic powder, onion powder and chili powder; cayenne to taste. Pat it on the meat an hour (or "
+     "overnight) before cooking. Less sugar for hot grilling, where it burns. Keeps months in a jar."),
+    (r"\bhow long\b[^?]*\bmarinat\w*\b|\bmarinat\w*\b[^?]*\bhow long\b",
+     "How long to marinate: chicken 2 to 12 hours (no more than 2 with lots of citrus or vinegar, or it goes "
+     "mushy); beef and pork 2 to 24 hours; fish and shrimp 15 to 30 minutes. Always in the fridge, never on the "
+     "counter, and never reuse a raw meat marinade as sauce unless it's boiled first."),
+    (r"\bstor\w*\b[^?]*\bcharcoal\b",
+     "Storing charcoal: dry, in its bag inside a lidded metal or plastic bin, off a concrete floor, away from heat "
+     "and from lighter fluid. Damp charcoal is hard to light. Ashes: cold for 48 hours, in a metal can with a lid, "
+     "never in a paper bag or plastic bin."),
+    (r"\bgrill\w*\b[^?]*\b(?:garage|indoors|inside|carport|porch|tent)\b|\b(?:garage|indoors)\b[^?]*\bgrill\w*\b",
+     "Never grill in a garage, a tent, a carport or indoors, even with the door open: charcoal and gas grills give off "
+     "carbon monoxide, which kills without a smell. Grill outside, at least 10 ft from the house and under nothing "
+     "that burns (eaves, branches)."),
+)
+
+
 MEAT = (
     # a smoking and curing sweep (2026-12-13: 16 of 40 went to the model): the stall, a pork shoulder's heat, a sausage's
     # fat, brining a turkey and dry brining a chicken, curing a belly, bacon's keeping, salami, prosciutto and wrapping
@@ -1342,12 +1489,12 @@ DAIRY = (
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (brewing and fermenting's troubles and times in
+    """Pure logic. The preserving or making step his words ask about (the grill, `GRILL`, first; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # brewing's troubles first (2026-12-12)
+    for pattern, answer in GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

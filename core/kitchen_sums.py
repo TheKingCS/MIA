@@ -73,14 +73,21 @@ SAFE_TEMPS = (
      "whole cuts of beef, pork, lamb or veal (steaks, chops, roasts, brisket, ribs)",
      "145 F with a 3 minute rest (brisket, ribs and shoulder are safe there, tender only at 195 to 205)"),
 )
+_DONENESS = re.compile(r"\b(?:medium[- ]rare|medium[- ]well|well[- ]done)\b|\brare\b[^?]*\b(?:steak|beef|lamb|roast)\b|"
+                       r"\b(?:steak|beef|lamb|roast)\b[^?]*\b(?:rare|medium)\b", re.I)
 _RAW = re.compile(r"\b(?:tartare|carpaccio|sushi|sashimi|ceviche|raw|rare)\b", re.I)
 
 
 def safe_temp(context, words: str = "") -> Optional[str]:
     """For "what temperature is chicken done?": the USDA's safe minimum internal temperature for the food his words
     name (`SAFE_TEMPS`, the most exact first: stuffed, ground poultry and game before their kinds), measured in the
-    thickest part; a dish eaten raw said as having none; the whole table when no food is named."""
+    thickest part; a steak's doneness (`_DONENESS`: "medium rare" isn't raw) by its temperatures; a dish eaten raw said
+    as having none; the whole table when no food is named."""
     said = str(words or "")
+    if _DONENESS.search(said):  # "medium rare" is a doneness, not raw (a grilling sweep, 2026-12-13)
+        return ("Steak doneness by the thermometer, in the thickest part: rare 125 F, medium-rare 130 to 135, medium "
+                "140 to 145, medium-well 150, well done 160. Take it off about 5 F early and rest it 5 minutes. The "
+                "USDA's safe line for whole cuts is 145 F with a 3 minute rest; ground meat always 160.")
     if _RAW.search(said):
         return ("Eaten raw (tartare, sushi, carpaccio), there's no safe temperature: the risk is the meat's or fish's "
                 "own, so only the freshest from a source you trust, kept cold, and never for small children, the "

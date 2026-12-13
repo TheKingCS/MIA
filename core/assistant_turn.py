@@ -4185,6 +4185,25 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the grill (a grilling sweep, 2026-12-13: 34 of 40 went to the model): kitchen_making's `GRILL`, its older
+    # chimney starter and Dutch oven rows, and house_fixes' cast iron.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) light a charcoal grill|how do (?:i|we) use a chimney starter|"
+        r"how long should (?:i|we) let (?:the )?charcoal burn before cooking|how do (?:i|we) set up two zone grilling|"
+        r"how do (?:i|we) control the temperature on a charcoal grill|how do (?:i|we) clean a grill grate|"
+        r"how do (?:i|we) season a new grill|how do (?:i|we) know when (?:my|the) propane tank is empty|"
+        r"how do (?:i|we) hook up a propane tank to (?:my|the) grill|why won'?t my gas grill light|"
+        r"how do (?:i|we) grill (?:a steak|pork chops|vegetables|corn on the cob|pizza)|how long do (?:i|we) grill burgers|"
+        r"how do (?:i|we) grill chicken without drying it out|how do (?:i|we) grill fish without it sticking|"
+        r"how do (?:i|we) make grill marks|when should (?:i|we) flip a burger|"
+        r"how long should (?:i|we) rest meat after grilling|how do (?:i|we) reverse sear a steak|"
+        r"how do (?:i|we) use wood chips on a gas grill|how many coals do (?:i|we) need for a dutch oven|"
+        r"how do (?:i|we) make kebabs|how do (?:i|we) keep food from sticking to the grill|"
+        r"how do (?:i|we) deal with grill flare ups|how do (?:i|we) cook ribs on a gas grill|"
+        r"how do (?:i|we) make (?:barbecue|bbq) sauce|how do (?:i|we) make a dry rub|how long should (?:i|we) marinate chicken|"
+        r"how do (?:i|we) store charcoal|is it safe to grill in the garage"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) clean a cast iron skillet after camping\s*[?.!]*\s*$", re.I), True),
     # critters in and around the house (a wildlife sweep, 2026-12-13: 26 of 40 went to the model, fire and carpenter
     # ants got "ants inside"): house_fixes' `CRITTERS`; coyotes are core/animal_facts' predators.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
