@@ -310,6 +310,9 @@ NOT_ASKS = {
     ("gardening", "dry_store"): re.compile(r"\bsweet\s*potato\w*|\bseed potato\w*|\b(?:cooked|roasted|mashed|baked|fried|"
                                            r"boiled)\b|\b(?:soup|salad|recipe|fridge|refrigerator|freezer|leftovers?|dinner|"
                                            r"casserole)\b|\bbugs?\b|\bborers?\b|"
+                                           # storing onions in the kitchen is kitchen_making's STORAGE (a food storage
+                                           # sweep, 2026-12-13: the lesson opened on drying herbs)
+                                           r"^\s*(?:hey mia,? )?how do (?:i|we) store onions\s*[?.!]*\s*$|"
                                            # a root cellar's own temperature is core/kitchen_sums.root_cellar's (2026-12-02)
                                            r"\b(?:temperature|temp|humidity|how (?:cold|warm|humid))\b[^?]*\broot cellar\b|"
                                            # one crop's keeping is core/land_rules' (a sweep, 2026-12-02: "store

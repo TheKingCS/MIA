@@ -61,8 +61,9 @@ def test_the_budget_and_cutting_back():
 
 def test_the_twenty_second_reviews_cases():
     """"At" only a store's capitalised name (never a time, an event or the door), the store beside what it was for;
-    a debt never by a lone "s"; an extra a month kept for the one debt named; a yeasted flatbread, a cheese kept and
-    splitting the bill are never these rows (a fresh review of bee0f298 and 03991a3c)."""
+    a debt never by a lone "s"; an extra a month kept for the one debt named; a yeasted flatbread and splitting the
+    bill are never these rows, and a cheese kept gets the food storage sweep's own answer, never a cheese-making row
+    (a fresh review of bee0f298 and 03991a3c; 2026-12-13)."""
     from core import kitchen_making, woods_rules
 
     ran = []
@@ -79,8 +80,9 @@ def test_the_twenty_second_reviews_cases():
     budget = E(debt_payoff_priority=lambda: [E(debt=d) for d in _debts()])
     more = debt_math.say_one_paid_off(E(budget=budget), "my truck", date(2026, 12, 3), extra=200.0)
     assert "With $200.00 more a month: paid off in " in more
-    for said in ("how do I make flatbread with yeast", "how do I make cheese last longer"):
-        assert kitchen_making.making_food(None, said) is None, said
+    assert kitchen_making.making_food(None, "how do I make flatbread with yeast") is None
+    # keeping cheese is the food storage sweep's own answer (2026-12-13), never a cheese-making row
+    assert kitchen_making.making_food(None, "how do I make cheese last longer").startswith("Storing cheese")
     assert woods_rules.woods_rule(None, "what's the best way to split the bill?") is None
     for said in ("how do I make money?", "how do I make friends?"):
         assert not any(n == "making_food" and p.search(said) for n, p, _w in assistant_turn._OWN_TOOLS), said

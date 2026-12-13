@@ -897,7 +897,7 @@ GRAIN = (
      "For a few, shell them by hand. For more, put the dry pods in a feed sack or pillowcase and walk on it or beat "
      "it with a stick, or flail them on a tarp; then pour the beans from one bucket to another in a breeze or in "
      "front of a fan to blow off the chaff. Let them dry another week or two before storing."),
-    (r"\bstor\w*\b[^?]*\b(?:dry|dried)? ?beans\b|\bbeans\b[^?]*\bstor\w*\b|\bbeans\b[^?]*\blong[- ]term\b",
+    (r"^(?![^?]*\b(?:coffee|cocoa|cacao|vanilla|jelly) beans?\b)(?:[^?]*\bstor\w*\b[^?]*\b(?:dry|dried)? ?beans\b|[^?]*\bbeans\b[^?]*\bstor\w*\b|[^?]*\bbeans\b[^?]*\blong[- ]term\b)",
      "Storing dry beans: dry them until a bean shatters when hit with a hammer, then freeze them for 3 to 4 days (or "
      "a week in a cold winter) to kill weevil eggs. Keep them in glass jars or food-grade buckets with tight lids, "
      "or Mylar bags with oxygen absorbers, cool, dark and dry. They're safe for many years but get harder to cook "
@@ -1682,14 +1682,127 @@ COOKING = (
 )
 
 
+# Keeping food, the fridge and the pantry (a food storage sweep, 2026-12-13: 28 of 40 went to the model, "how do I
+# store onions?" got a course lesson on drying herbs, and store-bought cans got only home-canned jars): eggs, herbs,
+# lettuce, bananas, tomatoes, onions and garlic (and with potatoes), milk, butter, freezing bread, cooked chicken,
+# condiments and ketchup, cheese, wine, berries, avocados, cans and dented ones, date labels, the fridge's
+# and freezer's temperatures, organizing it, deli meat, spices and coffee. Checked last.
+STORAGE = (
+    (r"\beggs?\b[^?]*\b(?:need to be|have to be|should)\b[^?]*\brefrigerat\w*\b|\brefrigerat\w*\b[^?]*\beggs\b",
+     "Refrigerating eggs: store-bought eggs in the US, yes: they're washed, which removes the natural coating, so "
+     "keep them at 40 F or below (and once cold, keep them cold: sweating eggs let bacteria in). Unwashed eggs from "
+     "your own hens keep a couple of weeks on a cool counter, or 3 months or more in the fridge."),
+    (r"\bstor\w*\b[^?]*\b(?:fresh )?herbs\b|\bkeep\w*\b[^?]*\bfresh herbs\b",
+     "Storing fresh herbs: soft ones (parsley, cilantro, mint, dill) like flowers: trim the stems and stand them in a "
+     "jar of water, a bag loosely over the top, in the fridge (basil on the counter, never cold). Woody ones "
+     "(rosemary, thyme, sage, oregano) wrapped in a barely damp paper towel in a bag in the fridge. 1 to 2 weeks."),
+    (r"\blettuce\b[^?]*\b(?:fresh|last|longer|wilt\w*)\b|\b(?:keep|store)\w*\b[^?]*\b(?:lettuce|salad greens)\b",
+     "Keeping lettuce fresh: wash and dry it well (a salad spinner), then store it in a container or bag lined with "
+     "paper towels to soak up moisture, in the crisper drawer, away from apples and bananas (their ethylene browns it). "
+     "Whole heads keep longer than cut leaves; wilted lettuce crisps up in ice water for 15 minutes."),
+    (r"\b(?:stor\w*|keep\w*)\b[^?]*\bbananas?\b",
+     "Storing bananas: at room temperature, away from other fruit (they ripen it), hung on a hook or with the stems "
+     "wrapped in plastic to slow them down. Once ripe, the fridge keeps the inside good for days more (the peel goes "
+     "black). Too ripe: peel and freeze for smoothies and banana bread."),
+    (r"\btomato(?:es)?\b[^?]*\b(?:fridge|refrigerat\w*)\b|\b(?:fridge|refrigerat\w*)\b[^?]*\btomato(?:es)?\b",
+     "Tomatoes and the fridge: keep whole tomatoes on the counter, stem side down, out of the sun, until ripe; cold "
+     "dulls their flavor and makes them mealy. Once fully ripe, the fridge holds them a few days more (let them warm "
+     "up before eating). Cut tomatoes go in the fridge."),
+    (r"\bpotato(?:es)?\b[^?]*\bonions?\b[^?]*\btogether\b|\bonions?\b[^?]*\bpotato(?:es)?\b[^?]*\btogether\b",
+     "Potatoes and onions together: no. Onions give off gas and moisture that make potatoes sprout and spoil sooner, "
+     "and damp potatoes rot onions. Keep potatoes cool, dark and humid; onions cool, dry and airy, a few feet apart "
+     "or in different rooms."),
+    (r"\bstor\w*\b[^?]*\bonions?\b",
+     "Storing onions: whole dry onions somewhere cool, dark, dry and airy (a mesh bag, basket or old pantyhose with a "
+     "knot between each), not in plastic or the fridge, and away from potatoes: 1 to 3 months, longer for good keepers "
+     "cured from the garden. Sweet onions spoil sooner, so the fridge for those, each wrapped in paper. Cut onions in "
+     "a sealed container in the fridge, a week."),
+    (r"\bstor\w*\b[^?]*\bgarlic\b",
+     "Storing garlic: whole heads in a cool, dark, dry, airy spot (a mesh bag or a basket), not the fridge (it sprouts) "
+     "and not plastic: 3 to 6 months. Once a head is broken, use the cloves within about 10 days. Peeled cloves in "
+     "the fridge, sealed, a week; garlic in oil only in the fridge and for 4 days (botulism)."),
+    (r"\bhow long\b[^?]*\bmilk\b|\bmilk\b[^?]*\bhow long\b",
+     "Milk after opening: about 5 to 7 days in the fridge, often a few days past the date on the carton if it's kept "
+     "at 40 F or below and back in the fridge right after pouring (not on the door, the warmest spot). Ultra-"
+     "pasteurized milk lasts longer unopened. Sour smell or lumps: out."),
+    (r"\bbutter\b[^?]*\b(?:counter|room temperature|out)\b",
+     "Butter on the counter: salted butter keeps 1 to 2 weeks at room temperature (under about 70 F) in a covered "
+     "dish or a butter bell, out of the light; unsalted only a few days. The rest in the fridge for months or the "
+     "freezer for up to a year."),
+    (r"\bfreez\w*\b[^?]*\bbread\b|\bbread\b[^?]*\bfreez\w*\b",
+     "Freezing bread: yes, and it's the best way to keep it more than a few days. Slice it first, wrap it tightly in "
+     "plastic and then a freezer bag, and freeze up to 3 months. Toast slices straight from frozen, or thaw a loaf on "
+     "the counter in its wrap, then a few minutes in a hot oven to crisp. Never the fridge: it goes stale fastest."),
+    (r"\bhow long\b[^?]*\bcooked (?:chicken|meat|turkey|beef|pork)\b|\bcooked (?:chicken|meat|turkey)\b[^?]*\bhow long\b",
+     "Cooked chicken or meat in the fridge: 3 to 4 days, in a shallow covered container, put away within 2 hours of "
+     "cooking (1 hour on a hot day). Freeze it for 2 to 6 months. Reheat to 165 F, steaming all through."),
+    (r"\bcondiments?\b|\bketchup\b|\bmustard\b[^?]*\b(?:fridge|refrigerat\w*|last)\b|\bmayo(?:nnaise)?\b[^?]*\b(?:fridge|refrigerat\w*|last|out)\b",
+     "Opened condiments, in the fridge: ketchup about 6 months (it's acidic, so a few weeks out is fine, but it keeps "
+     "its quality cold), mustard a year, mayonnaise 2 months (always cold: never left out over 2 hours), salad dressing "
+     "1 to 3 months, salsa 1 to 2 weeks, jam 6 months to a year, soy and hot sauce don't need it. Mold or an off smell: out."),
+    (r"\bstor\w*\b[^?]*\bcheese\b|\bcheese\b[^?]*\b(?:keep|last|fresh)\b",
+     "Storing cheese: wrap it in wax or parchment paper (or cheese paper), then loosely in a bag, so it breathes but "
+     "doesn't dry out, in the crisper or cheese drawer. Hard cheeses keep 3 to 4 weeks opened (cut away mold an inch "
+     "around and below); soft ones 1 to 2 weeks (moldy soft cheese goes out). Plastic wrap only for a day or two."),
+    (r"\bhow long\b[^?]*\bopened wine\b|\bopened wine\b|\bwine\b[^?]*\bafter opening\b",
+     "Opened wine: re-cork or cap it and keep it in the fridge (reds too): light whites and rosé 3 to 5 days, reds 3 to "
+     "5, full-bodied reds and fortified like port longer, sparkling 1 to 3 days with a stopper. It isn't unsafe after; "
+     "it turns flat or vinegary. Leftover wine freezes well in an ice cube tray for cooking."),
+    (r"\bstor\w*\b[^?]*\bberries\b|\b(?:strawberries|berries)\b[^?]*\b(?:mold\w*|fresh|last)\b",
+     "Storing berries: don't wash them until you eat them. Pick out any soft or moldy ones, then store them in a "
+     "paper-towel-lined container, loosely covered, in the fridge. To keep them longer, a quick bath in 1 part vinegar "
+     "to 3 parts water, rinsed and dried completely, slows mold by days. Strawberries keep 3 to 7 days."),
+    (r"\bstor\w*\b[^?]*\bavocados?\b",
+     "Storing avocados: hard ones on the counter until they give to gentle pressure (a paper bag with a banana speeds "
+     "it), then the fridge holds them ripe for 3 to 5 more days. A cut half: keep the pit in, lemon juice on the face, "
+     "wrapped tight, in the fridge."),
+    (r"\bhow long\b[^?]*\bcanned (?:goods|food|foods)\b|\bcanned (?:goods|food)\b[^?]*\b(?:last|expire|good)\b",
+     "Canned goods: store-bought cans keep their best quality 1 to 2 years for acidic foods (tomatoes, fruit, pickles) "
+     "and 2 to 5 years for low-acid ones (vegetables, meat, soup, beans), and are safe well past the date if the can is "
+     "sound and kept cool and dry. Home-canned jars: best within a year. Any bulging, leaking, rusted-through or "
+     "spurting can or jar: throw it out unopened."),
+    (r"\bdented cans?\b|\bcans?\b[^?]*\bdent\w*\b",
+     "Dented cans: a small dent on the side is fine. Throw out any can with a sharp dent or a dent on the seam or rim "
+     "(top or bottom edge), or one that's bulging, leaking, rusted through or spurts when opened: those can let in "
+     "bacteria, including botulism. Don't taste it to check."),
+    (r"\bbest (?:by|before)\b|\buse[- ]by\b|\bsell[- ]by\b|\bexpiration dates?\b",
+     "Date labels: \"best by\" or \"best before\" is about quality: food is usually still safe after, if stored well. "
+     "\"Sell by\" is for the store. \"Use by\" is the last day for best quality, and the one to follow for infant formula. "
+     "Go by smell, look and how it was kept; deli meat, raw meat and leftovers go by days in the fridge, not the label."),
+    (r"\bhow cold\b[^?]*\bfridge\b|\bfridge\b[^?]*\btemperature\b|\btemperature\b[^?]*\b(?:fridge|refrigerator)\b|\bhow cold\b[^?]*\brefrigerator\b",
+     "The fridge: 40 F (4 C) or below; 37 F (3 C) is a good setting. A cheap fridge thermometer on a middle shelf tells "
+     "you, since the dial's numbers aren't degrees. The freezer at 0 F (-18 C)."),
+    (r"\bhow cold\b[^?]*\bfreezer\b|\bfreezer\b[^?]*\btemperature\b|\btemperature\b[^?]*\bfreezer\b",
+     "The freezer: 0 F (-18 C) or below, which stops bacteria and keeps food's quality; a thermometer inside tells you. "
+     "A full freezer holds its cold better (jugs of water fill gaps). The fridge at 40 F or below."),
+    (r"\borganiz\w*\b[^?]*\b(?:fridge|refrigerator)\b",
+     "Organizing a fridge, by temperature: ready-to-eat food and leftovers on the top shelves; dairy and eggs in the "
+     "middle (not the door, the warmest spot, which is for condiments and juice); raw meat on the bottom shelf in a "
+     "tray so it can't drip on anything; vegetables in the humid crisper, fruit in the low-humidity one. Oldest in front."),
+    (r"\bdeli meats?\b|\blunch ?meats?\b|\bcold cuts\b",
+     "Deli meat: sliced at the counter, 3 to 5 days in the fridge; a sealed package, up to 2 weeks unopened (by its "
+     "date), then 3 to 5 days once opened. Slimy, sour or off-color: out. Pregnant people and older adults heat it "
+     "until steaming (listeria)."),
+    (r"\bspices?\b[^?]*\b(?:last|go bad|expire|old)\b|\bhow long\b[^?]*\bspices?\b",
+     "Spices: they don't spoil but lose flavor. Ground spices are best within 1 to 2 years, whole spices 3 to 4, dried "
+     "herbs 1 to 3. Check by rubbing a pinch: faint color and little smell mean replace it. Keep them away from the "
+     "stove's heat and the light, tightly closed."),
+    (r"\bstor\w*\b[^?]*\bcoffee\b|\bcoffee (?:beans|grounds)\b[^?]*\b(?:fresh|keep|last)\b",
+     "Storing coffee: whole beans in an airtight, opaque container at room temperature, away from heat, light and "
+     "moisture; best within 2 to 4 weeks of roasting, ground coffee within a week or two. Not the fridge (it soaks up "
+     "smells and damp). The freezer only for a big batch, in small sealed portions, never thawed and refrozen."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (baking's troubles, `BAKING`, first, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
-    and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, last), or None."""
+    and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
+    last), or None."""
     said = str(words or "")
-    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

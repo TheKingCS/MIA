@@ -3606,6 +3606,21 @@ _OWN_TOOLS = (
                                r"honey is ready(?: to (?:harvest|pull|take))?|when (?:should|do|can) (?:i|we) (?:harvest|"
                                r"pull|take) (?:my |the |our )?honey|is (?:my |the |our )?honey ready(?: to harvest)?)"
                                r"\s*[?.!]*\s*$", re.I), False),
+    # keeping food (a food storage sweep, 2026-12-13: 28 of 40 went to the model, storing onions got a course lesson on
+    # drying herbs, and store-bought cans got only home-canned jars): kitchen_making's `STORAGE`, and older rows for
+    # flour bugs and food left out. Here, ahead of canned_life and offgrid_rule, whose routes
+    # took store-bought cans and storing onions.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"do eggs need to be refrigerated|how do (?:i|we) store (?:fresh herbs|bananas|onions|garlic|cheese|berries|avocados|coffee(?: beans)?)|"
+        r"how do (?:i|we) keep lettuce fresh(?: longer)?|should tomatoes go in the fridge|"
+        r"can (?:i|we) store potatoes and onions together|how long does milk last(?: after opening)?|"
+        r"how long does butter last on the counter|can (?:i|we) freeze bread|how long does cooked chicken last in the fridge|"
+        r"how long do opened condiments last|does ketchup need to be refrigerated|how do (?:i|we) keep bugs out of flour|"
+        r"how long does opened wine last|how do (?:i|we) keep strawberries from molding|how long do canned goods last|"
+        r"are dented cans safe|what(?:'s| is) the difference between best by and use by|"
+        r"how cold should (?:my|the) (?:fridge|refrigerator|freezer) be|how do (?:i|we) organi[sz]e (?:my|the) fridge|"
+        r"how long can food sit out|how long does deli meat last|how long do spices last"
+        r")\s*[?.!]*\s*$", re.I), True),
     ("canned_life", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|does|will|can) (?:my |the |our )?(?:home[- ]?)?(?:canned|"
                                r"jarred) (?:goods|foods?|vegetables|veggies|tomatoes|tomato sauce|salsa|meat|beef|venison|chicken|pork|beans|green beans|corn|peas|carrots|beets|potatoes|soup|stock|broth|chili|fruit|peaches|pears|apples|applesauce|jam|jelly|pickles|relish|peppers|pumpkin|squash) (?:last|keep|stay good|be good)(?: for)?|how long (?:do|does|will|can) (?:my |"
                                r"the |our )?(?:home[- ]?canned|canned) (?:goods|food|foods) (?:last|keep|stay good|be good)|how long "
