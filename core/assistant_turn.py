@@ -4200,6 +4200,20 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # rabbits, a second round (a rabbit sweep, 2026-12-13: 16 of 40 went to the model, a nest box got the hens' lesson
+    # and kits' eyes the gestation answer): animal_facts' `RABBITS_TWO`, and older rows for winter, ear mites,
+    # a colony, chickens and kits' eyes.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what vegetables can rabbits eat|what can rabbits not eat|"
+        r"how much pellet food should (?:i|we) give (?:my|our|the) rabbit|"
+        r"should (?:i|we) keep rabbits in a hutch or colony|can rabbits live outside in winter|"
+        r"when can (?:i|we) breed (?:my|our|the) rabbit again|what breed of rabbit is best for meat|"
+        r"how long does it take to raise meat rabbits|how do (?:i|we) treat ear mites in rabbits|"
+        r"what(?:'s| is) wry neck in rabbits|why does (?:my|our|the) rabbit have a wet bottom|"
+        r"how do (?:i|we) keep flies off (?:my|our|the) rabbits|how do (?:i|we) clean a rabbit hutch|"
+        r"can rabbits live with chickens|how do (?:i|we) handle a rabbit|why is (?:my|our|the) rabbit losing fur|"
+        r"how do (?:i|we) make a nest box for rabbits|when do baby rabbits open their eyes"
+        r")\s*[?.!]*\s*$", re.I), True),
     # pigs, a second round (a pig sweep, 2026-12-13: 16 of 40 went to the model, and a pig's shot got the cow's): animal_facts'
     # `PIGS_TWO`, and older rows widened for moving a pig and its butcher weight.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

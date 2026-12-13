@@ -774,7 +774,7 @@ RABBITS = (
      "Rabbits handle cold far better than heat: healthy adults are fine to about 0 F or below if they're out of wind, "
      "rain and drafts, with deep hay to burrow in. Cover the hutch's windward sides (leave air), check water often "
      "(a heated bottle or two bottles swapped), and give kits a well-bedded nest box, moved indoors in deep cold."),
-    (r"\bkits?\b[^?]*\beyes\b|\beyes\b[^?]*\bkits?\b",
+    (r"\bkits?\b[^?]*\beyes\b|\beyes\b[^?]*\bkits?\b|\bbaby rabbits?\b[^?]*\beyes\b|\b(?:bunnies|bunny)\b[^?]*\beyes\b",
      "Kits open their eyes at about 10 to 12 days, start leaving the nest box at about 3 weeks, nibble pellets and hay "
      "then, and are weaned at 6 to 8 weeks."),
     (r"\bwhen\b[^?]*\bnest box\b|\bnest box\b[^?]*\bwhen\b",
@@ -1662,6 +1662,67 @@ GOATS_TWO = (
 # Pigs, a second round (a pig sweep, 2026-12-13: 16 of 40 went to the model): what not to feed, an electric fence,
 # a wallow, iron for piglets, pasture, loading, shelter, smell, pigs with chickens, a feeder pig, heat stress, grass,
 # manure, a shot and how many to raise. After `GOATS_TWO`, so the older answers stay theirs.
+# Rabbits, a second round (a rabbit sweep, 2026-12-13: 16 of 40 went to the model, and a nest box got the hens'):
+# greens, what not to feed, pellets, rebreeding, meat breeds and how long to raise them, a nest box, wry neck, a wet
+# bottom, flies, cleaning a hutch, handling and fur loss. Checked just before `RABBITS`, its rows narrow.
+RABBITS_TWO = (
+    (r"\bwhat\b[^?]*\b(?:vegetables|veggies|greens)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\beat\b[^?]*\b(?:vegetables|veggies|greens)\b",
+     "Greens for rabbits: about a packed cup a day per 2 lb of rabbit, several kinds: romaine and other dark lettuces "
+     "(not iceberg), cilantro, parsley, basil, dill, carrot tops, dandelion, kale and bok choy in moderation. Carrots and "
+     "fruit are treats, a tablespoon or two. Bring in any new green slowly, one at a time, over a week."),
+    (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\brabbits?\b[^?]*\beat\b|\bwhat can rabbits not eat\b|"
+     r"\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\brabbits?\b|\bpoisonous to rabbits\b",
+     "What rabbits shouldn't eat: iceberg lettuce, avocado, chocolate, onions, garlic and leeks, potatoes and their "
+     "leaves, rhubarb, tomato and pepper leaves, raw beans, bread, crackers, cereal and other starchy or sugary food, "
+     "and many houseplants and garden ornamentals (lilies, foxglove, yew, oleander). When unsure, leave it out."),
+    (r"\bhow much\b[^?]*\bpellet\w*\b[^?]*\b(?:rabbits?|bunny)\b",
+     "Pellets for a rabbit: for a pet or a resting adult, about 1/4 cup a day per 5 lb of weight, with unlimited hay; "
+     "for meat rabbits and working does, about 1 oz per pound of body weight a day; free choice for growing kits and a "
+     "nursing doe. Fresh pellets: over 6 months old they lose vitamins."),
+    (r"\bwhen\b[^?]*\b(?:re)?breed\w*\b[^?]*\b(?:rabbit|doe rabbit)\b[^?]*\bagain\b|\brebreed\w*\b[^?]*\brabbits?\b",
+     "Rebreeding a rabbit: on a homestead, most breed a meat doe again when her kits are about 4 to 6 weeks old, so "
+     "she rests between litters: about 4 to 5 litters a year. Breeding back sooner (as early as 2 weeks) gets more "
+     "litters but wears a doe out faster. Watch her condition: a thin doe waits."),
+    (r"\bbreeds? of rabbits?\b[^?]*\bmeat\b|\b(?:best|good)\b[^?]*\brabbits? breeds?\b[^?]*\bmeat\b|\bmeat rabbit breeds?\b",
+     "Meat rabbit breeds: New Zealand Whites and Californians are the standard (fast-growing, about 5 lb at 8 to 10 "
+     "weeks, good mothers), and their crosses. Also Champagne d'Argent, Silver Fox, Rex (meat and fine pelts), American "
+     "Chinchilla and Palomino. Pick healthy stock from a breeder with growth records."),
+    (r"\bhow long\b[^?]*\b(?:raise|grow)\b[^?]*\bmeat rabbits?\b",
+     "Raising meat rabbits: about 31 days' pregnancy, then 8 to 12 weeks to fryer weight (about 5 lb live, 2.5 lb "
+     "dressed), so roughly 3 to 3.5 months from breeding to butcher. Roasters are kept to about 6 months."),
+    (r"\b(?:make|build)\w*\b[^?]*\bnest box\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bnest box\b(?!.*\bwhen\b)",
+     "A nest box for a rabbit: a wooden box about 10 by 18 in and 10 in high for a medium doe, with a front lip about "
+     "4 to 6 in high so the kits can't crawl out, and a partial top for shelter. Fill it with clean straw or hay; she "
+     "pulls fur to line it. Put it in on about day 27 or 28 after breeding; take it out at about 3 to 4 weeks."),
+    (r"\bwry ?neck\b|\bhead tilt\b",
+     "Wry neck (head tilt) in rabbits: the head turns to one side and the rabbit rolls or circles. It comes from an "
+     "inner-ear infection or the E. cuniculi parasite, sometimes a stroke: see a vet who treats rabbits promptly, since "
+     "early treatment works best. Keep it in a small padded pen so it can't hurt itself, and help it eat and drink."),
+    (r"\bwet (?:bottom|butt|rear)\b|\burine scald\b|\bdirty (?:bottom|butt)\b",
+     "A rabbit's wet or dirty bottom: urine scald, or soft droppings (cecotropes) it isn't eating, usually from too many "
+     "pellets or treats and too little hay, being overweight, sore teeth or joints, or a bladder problem. Clean it "
+     "gently with warm water and dry it well, cut back pellets and give unlimited hay, and see a vet. Check daily: a "
+     "dirty bottom draws flies (flystrike)."),
+    (r"\b(?:keep|stop)\w*\b[^?]*\bfl(?:y|ies)\b[^?]*\brabbits?\b|\bfly ?strike\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b|"
+     r"\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\bfly ?strike\b",
+     "Keeping flies off rabbits: flystrike (flies laying eggs on a dirty bottom or wound, then maggots) can kill in a "
+     "day. Keep the hutch clean and dry, droppings and wet bedding out daily, bottoms clean, fly screens or fly traps "
+     "nearby, and check each rabbit's rear twice a day in warm weather. Any maggot is an emergency: a vet now."),
+    (r"\bclean\w*\b[^?]*\b(?:rabbit )?hutch\b|\bclean\w*\b[^?]*\brabbit (?:cage|pen)\b",
+     "Cleaning a rabbit hutch: daily, take out droppings, wet bedding and old food; weekly, a full clean, scraping the "
+     "floor and trays, then a white vinegar wash (it cuts the urine scale), rinsed and dried before fresh bedding goes "
+     "in. Wire floors: brush and burn off fur. Rabbits use one corner: a litter tray there saves work."),
+    (r"\b(?:handle|hold|pick up|carry)\w*\b[^?]*\brabbits?\b",
+     "Handling a rabbit: one hand under its chest behind the front legs, the other under its rump, lifting together "
+     "and holding it close against you, its feet tucked. Always support the back legs: a kick can break its back. "
+     "Never lift by the ears or scruff alone. Hold it facing your elbow so it can tuck its head."),
+    (r"\brabbits?\b[^?]*\b(?:losing|lost) (?:its |her |his )?fur\b|\bfur loss\b[^?]*\brabbits?\b|\bbald (?:spots?|patch\w*)\b[^?]*\brabbits?\b",
+     "A rabbit losing fur: molting (in patches, two to four times a year, normal: brush it out); a doe pulling fur to "
+     "line a nest (she may be pregnant); fur mites (dandruff-like flakes) or ringworm; or rabbits barbering each other "
+     "from boredom or dominance. Bald, scabby or red skin, or loss with itching, needs a vet."),
+)
+
+
 PIGS_TWO = (
     (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\beat\b|\bwhat can (?:pigs|hogs) not eat\b|"
      r"\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\b(?:pigs?|hogs?)\b",
@@ -1900,7 +1961,7 @@ BEES_TWO = (
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
     horse's care, next; then `FOWL`, ducks, geese, turkeys,
-    guineas, quail and game birds; then `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
+    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
     worming, a sow's heat and farrowing, piglets, calving signs, bloat, pinkeye, scours, shots, winter water, loading, a
@@ -1913,7 +1974,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS_TWO + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 

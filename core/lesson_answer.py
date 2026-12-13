@@ -285,6 +285,8 @@ NOT_ASKS = {
     # joints without screws are core/craft_rules' `WOOD_THREE`; the lesson opens with a butt joint with screws (a
     # woodworking sweep, 2026-12-13)
     ("woodworking", "joints"): re.compile(r"\bwithout (?:screws|nails|metal|fasteners|hardware)\b"),
+    # a rabbit's nest box is core/animal_facts' `RABBITS_TWO` (a rabbit sweep, 2026-12-13: the hens' lesson took it)
+    ("chickens", "space"): re.compile(r"\b(?:rabbits?|doe|kindling|kits?|bunn(?:y|ies))\b"),
     # rats in the feed are core/animal_facts' `HENS_THREE` (a chicken sweep, 2026-12-13: the predators lesson took it)
     ("chickens", "predators"): re.compile(r"\b(?:rats?|mice|mouse)\b[^?]*\bfeed\b"),
     # a water bath asked of a low-acid food is core/canning_times' plain "No" first, for botulism (a sweep, 2026-12-02:
