@@ -87,7 +87,10 @@ And (a mending sweep, 2026-12-11, `MEND_HOW`, checked before them) patching clot
 zipper, threading and unjamming a sewing machine, a straight seam, a ripped seam, waterproofing boots and a jacket, a
 tent's hole, repairing and resoling boots, leather's care, sharpening scissors, a granny square, a rag rug, a snag, an
 unshrunk sweater, a backpack strap, a canvas tarp, a feed sack tote, soap with lye (the safety first), lip balm, a salve
-and cordage from plants.
+and cordage from plants. A second mending sweep (2026-12-13, `MEND_TWO`, checked first): threading a needle, a
+knot in the thread, a backstitch and a running stitch, sewing on a patch, taking in a shirt, canvas, a whole tent's
+repair (a hole keeps the row above), a pocket, sleeves, thread for jeans, a blind hem, a down jacket and work pants'
+knees.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
 A power tool sweep (2026-12-13) puts `POWER_TOOLS` first: saws and blades, a router's feed, drills, drilling concrete
@@ -3025,6 +3028,81 @@ RULES = (
 
 # Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
 # route; safety in the answer (lye's)
+MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed
+    (r"\bthread\w*\b[^?]*\bneedle\b(?![^?]*\bmachine\b)",
+     "Threading a needle: cut the thread at an angle with sharp scissors (never bite or tear it), wet or flatten the "
+     "tip, and hold the needle up against a light or a white background as you push the thread through. A wire needle "
+     "threader makes it easy. Use about an arm's length (18 to 24 in); longer tangles. Double it and knot the ends for "
+     "buttons; leave it single for fine work."),
+    (r"\b(?:tie|make)\b[^?]*\bknot\b[^?]*\bthread\b|\bknot (?:in|at) the end of (?:the |my )?thread\b",
+     "A knot at the end of thread (the quilter's knot): hold the needle, lay the thread's end along it, wrap the thread "
+     "around the needle 3 times, pinch the wraps between thumb and finger, and pull the needle up through them, holding "
+     "the pinch, all the way to the end. It makes a neat knot that doesn't pull through. Or wrap the end once around a "
+     "fingertip, roll it off with your thumb and pull it tight."),
+    (r"\bbackstitch\w*\b",
+     "The backstitch: the strongest hand stitch, and it looks like a machine's. Come up a stitch length (about 1/8 in) "
+     "ahead of where the line starts, go back down at the start, come up a stitch length ahead of the last one, and go "
+     "back down into the end of the previous stitch; repeat. Use it for seams that take strain; a running stitch "
+     "(ask \"how do I sew a straight stitch by hand?\") is for quick, light work."),
+    (r"^(?![^?]*\b(?:leather|machine|canvas|sail)\b)[^?]*?(?:\b(?:straight|running) stitch\w*\b[^?]*\bhand\b|\bsew\w*\b[^?]*\bby hand\b)",
+     "A straight (running) stitch by hand: knot the thread, come up from the back, then weave the needle in and out "
+     "along the line, stitches and gaps even, about 1/8 to 1/4 in, loading a few on the needle at a time. Mark the line "
+     "in chalk to keep it straight, and finish with two small stitches over each other on the back. It's quick but not "
+     "strong: for a seam that takes strain use the backstitch."),
+    (r"\bsew\w*\b[^?]*\bpatch(?:es)? (?:on|onto|to)\b|\b(?:embroidered|iron-on|sew-on|decorative) patch(?:es)?\b",
+     "Sewing on a patch: pin or glue-stick it in place, then whipstitch around the edge with thread matching the patch "
+     "border, small stitches about 1/8 in apart, catching just the patch's edge and the fabric. Keep a hand inside a "
+     "sleeve or pocket so you don't sew it shut. Iron-on patches peel in the wash unless you stitch them too. Leather: a "
+     "leather needle and strong thread, or a shoe repair shop."),
+    (r"\btak\w* in\b[^?]*\b(?:shirt|dress|blouse|pants|jeans|waist|sides?)\b",
+     "Taking in a shirt: put it on inside out and pin the side seams, the same amount each side, from the underarm "
+     "tapering out to the hem (or wherever it should stay loose). Chalk the line, take it off, and sew the new seam, "
+     "blending smoothly into the old one at each end. Try it on before you cut: then trim to about 1/2 in and zigzag or "
+     "overcast the edge. A little more shape in back: two darts."),
+    (r"\b(?:mend|fix|repair|patch)\w*\b[^?]*\b(?:tear|rip|hole)\w*\b[^?]*\b(?:canvas|tarp|duck cloth)\b|\bcanvas\b[^?]*\b(?:tear|rip|hole)\w*\b",
+     "Mending canvas: cut a canvas patch 1 in bigger than the tear all round, round its corners, and set it on the "
+     "inside (both sides for a big one). Sew around it with a heavy needle and polyester or waxed thread, using a "
+     "sailmaker's palm or thimble, with a second row near the tear. For gear that must shed water, glue the patch on "
+     "with a flexible urethane sealer instead, or seal the stitch holes after."),
+    (r"^(?![^?]*\b(?:hole|tear|rip)\w*\b)[^?]*?(?:\b(?:repair|fix|patch|mend)\w*\b[^?]*\btents?\b|\btents?\b[^?]*\b(?:leak\w*|broken pole)\b)",
+     # a hole or tear keeps the mending sweep's own row
+     "Repairing a tent: a small hole or tear, clean it with rubbing alcohol and put a round-cornered repair patch "
+     "(adhesive repair tape) on both sides; seams that leak, seam sealer on the dry tent (silicone sealer for silnylon, "
+     "urethane for coated nylon); torn mesh, a mesh patch; a cracked pole, slide the repair sleeve that came with it "
+     "over the break and tape it; a zipper that won't close, squeeze the slider's back end gently with pliers or fit a "
+     "new slider. Let sealer cure a day before packing."),
+    (r"\b(?:hole|fix|repair|mend)\w*\b[^?]*\bpockets?\b|\bpockets?\b[^?]*\bhole\b",
+     "A hole in a pocket: turn it inside out. Near the bottom, sew straight across just above the hole (twice, or "
+     "zigzag) and trim below: the pocket is a little shorter. Bigger or along the side: sew a patch of pocket fabric or "
+     "plain cotton over it, edges turned under. Worn all over: cut a new pocket bag from the old one as a pattern."),
+    (r"\bshorten\w*\b[^?]*\bsleeves?\b|\bsleeves?\b[^?]*\b(?:too long|shorter|shorten\w*)\b",
+     "Shortening sleeves: a plain sleeve (T-shirt, sweatshirt, a knit) is hemmed like pants: try it on, mark, cut "
+     "leaving a hem allowance, fold and stitch (a stretch or zigzag stitch on knits). A shirt with cuffs: unpick the "
+     "cuff, cut off the extra length from the sleeve, make the pleats again and sew the cuff back on; for an inch or "
+     "less, a tuck sewn inside above the cuff. Suit and coat sleeves with working buttonholes: a tailor."),
+    (r"\bthread\b[^?]*\b(?:jeans|denim)\b|\b(?:jeans|denim)\b[^?]*\bthread\b",
+     "Thread for jeans: all-purpose polyester for the seams, and heavier topstitching or jeans thread (gold or tan) "
+     "for the stitching that shows, in the top only with regular thread in the bobbin, and a longer stitch (3 to 3.5 "
+     "mm). Needle: a denim needle, 90/14 to 100/16, bigger for topstitching thread or thick seams; go slow over the "
+     "humps."),
+    (r"\bblind (?:hem|stitch)\w*\b|\binvisible hem\b",
+     "A blind hem: by hand, fold the hem up and press it, then slip stitch: catch just 1 or 2 threads of the outside "
+     "fabric, then run the needle 1/4 to 1/2 in inside the fold, and repeat, keeping the thread loose so it doesn't "
+     "pucker. By machine, a blind hem foot and stitch: fold the hem back under so only its edge sticks out, and the "
+     "stitch bites the fold every few stitches. Use thread matching the outside."),
+    (r"\b(?:repair|fix|patch|mend)\w*\b[^?]*\b(?:down|puffy|puffer) (?:jacket|coat|vest|sleeping bag)s?\b|\b(?:down|puffer) (?:jacket|coat)\b[^?]*\b(?:hole|tear|rip|leak\w*|feathers)\b",
+     "Repairing a down jacket: push any down poking out back inside (never pull it out: that opens the hole), clean "
+     "the spot with rubbing alcohol, and put a round-cornered nylon repair patch (adhesive repair tape) over it, "
+     "rubbing it down hard; a bigger tear, a patch on the inside too. A feather poking out of the seams: pull it back "
+     "in from the inside. Wash it with a down wash and tumble it dry on low with dryer balls to fluff it."),
+    (r"\b(?:patch|reinforce|fix|repair|mend)\w*\b[^?]*\bknees?\b|\bknees?\b[^?]*\b(?:patch\w*|worn|holes?)\b",
+     "Patching the knees of work pants: cut a patch of heavy canvas or denim 1 in bigger than the worn place all "
+     "round, round the corners, and sew it on the inside (neater) or the outside (tougher), edges turned under, "
+     "around with a zigzag or two rows of straight stitches; open the inseam if the leg is too narrow for the machine. "
+     "Iron-on patches peel off knees: sew them. Best of all, patch the knees before they wear through."),
+)
+
+
 MEND_HOW = (
     (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\b(?:jeans|pants|trousers|overalls|jacket|coat|"
      r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b",
@@ -3392,7 +3470,8 @@ WOOD_THREE = (
 
 
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_TWO`, a mending
+    basket's questions, first; `MEND_HOW`, `WOOD_HOW`, then
     `RULES`: an answer, or a function of his context for one with money in it), or None. `POWER_TOOLS` (saws, drills, grinders,
     sanders, nailers, compressors, batteries and bits) first, then `SEWING` (the machine, garments and quilting), then `CHAINSAW` (saws, chains,
     felling, limbing, firewood and arborists), then `WELDING` (machines,
@@ -3418,7 +3497,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary); `WOOD_THREE`,
     a third round of woodworking, is checked last."""
     said = str(words or "")
-    for pattern, answer in POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2650 files, 550,945 lines; 2650 files describe themselves; 27,949 of 28,095 classes and functions are documented.
+2651 files, 551,106 lines; 2651 files describe themselves; 27,952 of 28,098 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,312 lines; 13,587 of 13,665 classes and functions documented
+949 files, 311,401 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1279 files, 153,124 lines; 11,918 of 11,986 classes and functions documented
+1280 files, 153,196 lines; 11,921 of 11,989 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1914,6 +1914,7 @@
 - `tests/test_memory_provenance.py`: LS-02 (DEC-0281, Prompt 21): his memories say how they're known (where they came from, how, when he confirmed them, when they hold), older ones read as unknown rather than guessed, and the history and links declare the same contract; and Q-112's one-time removal on the phone of the PC's own files th
 - `tests/test_memory_vault.py`: The memory vault (core/memory_vault.py): the phone's camera roll read by fingerprint, sent to the home computer in pieces that resume, checked there, and only ever offered for removal once the computer confirms it holds each file.
 - `tests/test_mending_sweep.py`: A mending sweep (2026-12-11): forty mending, sewing, leather and homemade-goods questions through whole turns.
+- `tests/test_mending_sweep_two.py`: The second mending sweep: a mending basket's everyday questions answered in code.
 - `tests/test_message_kind.py`: Intent before action, watched first: what kind of message it is, sorted in code (core/message_kind.py, T-0009).
 - `tests/test_meta_api.py`: Meta publishing (core/meta_api.py) with Meta stood in for: his own app's keys kept sealed, Facebook Login's state checked once, the Page and its Instagram account found, photos, carousels and Reels published by Meta's published flows, insights read, and TikTok, Marketplace, Etsy or Reddit never publ
 - `tests/test_metalwork_sweep.py`: A metalwork sweep (2026-12-11): forty welding, cutting, drilling and forge questions through whole turns; thirty-one had gone to the model.

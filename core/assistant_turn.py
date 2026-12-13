@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a mending basket (a sewing and mending sweep, 2026-12-13: 14 of 30 went to the model): craft_rules' `MEND_TWO`.
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) thread a needle|how do (?:i|we) sew a straight stitch by hand|what(?:'s| is) a backstitch|"
+        r"how do (?:i|we) sew a patch on (?:a|my|our|the) jacket|how do (?:i|we) take in a shirt|"
+        r"how do (?:i|we) mend a tear in canvas|how do (?:i|we) repair (?:a|my|our|the) tent|"
+        r"how do (?:i|we) fix a hole in (?:a|my|our|the) pocket|how do (?:i|we) shorten sleeves|"
+        r"how do (?:i|we) tie a knot at the end of (?:the |my )?thread|what thread should (?:i|we) use for jeans|"
+        r"how do (?:i|we) sew a blind hem|how do (?:i|we) repair (?:a|my|our|the) down jacket|"
+        r"how do (?:i|we) patch (?:my |our |the )?work pants knees"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sugarbush, mushroom and nut tree round (a homestead side-project sweep, 2026-12-13: 8 of 30 went to the model
     # and cloudy syrup got the sap sums): woods_rules' tapping, tree size, boiling, sap, other trees and filtering
     # rows; making_facts' basement and wine cap rows; land_rules' walnut planting row.
