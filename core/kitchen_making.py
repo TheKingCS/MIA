@@ -922,7 +922,7 @@ GRAIN = (
      "between your hands or agitate it in a bowl or a blender on low with water, rinsing several times until the "
      "water no longer foams. Store-bought quinoa is usually pre-washed but still benefits from a rinse in a fine "
      "sieve. Dry it thoroughly before storing."),
-    (r"\bquinoa\b",
+    (r"^(?![^?]*\b(?:cook\w*|make|boil\w*|rinse)\b)[^?]*\bquinoa\b",
      "Growing quinoa: it likes cool summers (it won't set seed much above 90 F), so sow it in early spring, 1/4 in "
      "deep, 10 to 18 in apart, in full sun and well-drained soil. It looks like its weed cousin lambsquarters, so "
      "mark the rows. Harvest when the leaves drop and the seeds rub off easily (about 90 to 120 days), cut the "
@@ -1572,14 +1572,124 @@ DAIRY = (
 )
 
 
+# Everyday cooking, a third round (a cooking sweep, 2026-12-13: 28 of 40 went to the model, and cooking quinoa got
+# growing it): eggs soft-boiled, poached, scrambled and as an omelet, rice water, quinoa, pasta, a baked potato,
+# mashed potatoes, steamed broccoli, oven bacon, salty soup, deglazing, onions and garlic, a vinaigrette, frozen
+# vegetables, rice and leftovers kept safe, thawing chicken fast, salmon, chicken stock and avocados. Checked last,
+# so the older rows keep what they answered.
+COOKING = (
+    (r"\bsoft[- ]boil\w*\b[^?]*\beggs?\b|\beggs?\b[^?]*\bsoft[- ]boil\w*\b",
+     "Soft-boiled eggs: lower cold eggs into gently boiling water and cook 6 minutes for a runny yolk and set white "
+     "(6 1/2 to 7 for jammy), then straight into ice water for 2 minutes. Tap the top and scoop, or peel."),
+    (r"\bpoach\w*\b[^?]*\beggs?\b",
+     "Poaching an egg: a pan of water at a bare simmer (small bubbles, not boiling), a splash of vinegar. Crack the "
+     "egg into a small cup (a fine sieve first drains the loose white), stir a gentle whirlpool, slide it in, and cook "
+     "3 to 4 minutes until the white is set. Lift out with a slotted spoon."),
+    (r"\bhow much water\b[^?]*\brice\b|\brice\b[^?]*\b(?:water ratio|ratio of water)\b",
+     "Water for rice on the stove: long-grain white, 1 1/2 to 1 3/4 cups water per cup of rice; jasmine 1 1/4 to "
+     "1 1/2; basmati 1 1/2; brown 2 to 2 1/4; short-grain or sushi about 1 1/4. Rinsed rice, a tight lid, the "
+     "lowest simmer. A rice cooker: follow its lines."),
+    (r"\b(?:cook|make|boil)\w*\b[^?]*\bquinoa\b",
+     "Cooking quinoa: rinse 1 cup well in a fine sieve (it washes off the bitter coating), then simmer in 2 cups of "
+     "water or broth with a pinch of salt, covered, for about 15 minutes until the water's gone and the little tails "
+     "show. Off the heat, lid on 5 minutes, then fluff. Makes about 3 cups."),
+    (r"\bhow long\b[^?]*\b(?:cook|boil)\b[^?]*\bpasta\b|\bpasta\b[^?]*\bhow long\b",
+     "Cooking pasta: about 4 to 6 quarts of water per pound, salted well (a tablespoon or two), at a rolling boil. "
+     "Thin pasta 8 to 10 minutes, shapes like penne 10 to 12, fresh pasta 2 to 4; start tasting 2 minutes before the "
+     "box's time, and pull it al dente (tender with a little bite). Save a cup of the water for the sauce."),
+    (r"\bpasta\b[^?]*\b(?:sticking|stick together|sticky)\b|\b(?:keep|stop)\w*\b[^?]*\bpasta\b[^?]*\bstick",
+     "Keeping pasta from sticking: plenty of water at a full boil before it goes in, a good stir in the first 2 minutes "
+     "(that's when it sticks), and no lid. Skip oil in the water; it makes sauce slide off. Sauce it right after "
+     "draining, or toss with a little oil only if it has to wait."),
+    (r"\bbak\w*\b[^?]*\bpotato(?:es)?\b|\bbaked potato\b",
+     "A baked potato: a russet, scrubbed and dried, pricked a few times with a fork, rubbed with oil and coarse salt, "
+     "straight on the oven rack at 400 to 425 F for 45 to 60 minutes, until a knife slides in easily (205 to 210 F "
+     "inside). Split it right away so it doesn't steam."),
+    (r"\bmash\w* potato(?:es)?\b",
+     "Mashed potatoes: peel and cut 2 lb russet or Yukon Gold potatoes in even chunks, start them in cold salted water, "
+     "and simmer 15 to 20 minutes until a fork slides in. Drain well and let them steam dry a minute, then mash with "
+     "4 tablespoons of butter and about 3/4 cup of warm milk or cream, salt and pepper. Never a blender (they go gluey)."),
+    (r"\bsteam\w*\b[^?]*\b(?:broccoli|vegetables|veggies|green beans|carrots|cauliflower)\b",
+     "Steaming vegetables: an inch of water at a boil under a steamer basket, vegetables in, lid on. Broccoli and "
+     "cauliflower florets about 5 to 6 minutes, green beans 5 to 7, sliced carrots 6 to 8, until bright and just "
+     "tender. No basket: a lid and 1/4 cup of water in a skillet works."),
+    (r"\bbacon\b[^?]*\boven\b|\boven\b[^?]*\bbacon\b",
+     "Bacon in the oven: lay it in one layer on a foil- or parchment-lined rimmed sheet pan (on a rack for crisper), "
+     "into a cold oven set to 400 F, and bake 15 to 25 minutes until it's as crisp as you like, no flipping. Drain on "
+     "paper towels; let the grease cool before pouring it off (never down the drain)."),
+    (r"\b(?:too salty|oversalted|over-salted)\b|\bfix\w*\b[^?]*\bsalty\b",
+     "Too much salt: add more of everything else: more unsalted liquid (water or low-sodium broth), more vegetables, "
+     "beans or a cooked grain, or make a second unsalted batch and combine them. A squeeze of lemon, a little vinegar "
+     "or a pinch of sugar makes it taste less salty. A potato soaks up only a little."),
+    (r"\bdeglaz\w*\b",
+     "Deglazing a pan: after searing meat, pour off most of the fat, set the pan back on medium-high, and pour in "
+     "about 1/2 cup of liquid (wine, broth, cider or water). Scrape up the browned bits with a wooden spoon as it "
+     "bubbles, and let it reduce by half; then a knob of butter for a quick pan sauce."),
+    (r"\b(?:onions?)\b[^?]*\b(?:without crying|cry\w*|tears?)\b|\b(?:cry\w*|tears)\b[^?]*\bonions?\b",
+     "Cutting an onion without tears: a very sharp knife (crushing releases more of the irritant), the onion chilled "
+     "for 30 minutes first, the root end cut last (it holds the most), and a fan or a vent hood drawing the air away. "
+     "Goggles work too."),
+    (r"\bminc\w*\b[^?]*\bgarlic\b",
+     "Mincing garlic: crush a clove under the flat of the knife to loosen the skin and peel it, slice it thin, then "
+     "rock the knife over the pile until fine, scraping it together as you go. A pinch of salt helps it break down "
+     "into a paste. Or a garlic press, or a microplane grater."),
+    (r"\bvinaigrette\b|\bsalad dressing\b",
+     "A vinaigrette: 3 parts oil to 1 part vinegar or lemon juice, plus a teaspoon of mustard (it holds it together), "
+     "a pinch of salt and pepper, a little honey if you like, and a minced shallot or garlic. Shake in a jar or whisk "
+     "the oil in slowly. Keeps a week or two in the fridge; shake again before using."),
+    (r"\bcook\w*\b[^?]*\bfrozen (?:vegetables|veggies|peas|corn|broccoli|green beans)\b",
+     "Cooking frozen vegetables: straight from frozen, no thawing. Roast them at 425 to 450 F on a hot sheet pan with "
+     "oil and salt, in one layer, 20 to 25 minutes (the best way); sauté over medium-high in a little oil 5 to 7 "
+     "minutes; or steam or microwave with a splash of water, covered, 3 to 5 minutes. Season well after."),
+    (r"\breheat\w*\b[^?]*\brice\b|\brice\b[^?]*\breheat\w*\b|\bleftover rice\b",
+     "Rice kept safe: cooked rice can carry spores (Bacillus cereus) that survive cooking and grow at room temperature, "
+     "so cool it within an hour, keep it in the fridge, and eat it within a day or so. Reheat it once only, until "
+     "steaming hot all through (165 F), with a splash of water and a cover. Rice left out overnight: throw it out."),
+    (r"\bhow long\b[^?]*\bleftovers?\b|\bleftovers?\b[^?]*\bhow long\b",
+     "Leftovers in the fridge: 3 to 4 days for most cooked food (soups, meats, casseroles, pizza, cooked rice a day or "
+     "two), in shallow covered containers, in the fridge within 2 hours of cooking (1 hour if it's over 90 F). Freeze "
+     "what you won't eat in time. When in doubt, throw it out; smell isn't a test."),
+    (r"\bthaw\w*\b[^?]*\b(?:quick\w*|fast)\b|\b(?:quick\w*|fast)\b[^?]*\bthaw\w*\b|\bdefrost\w*\b[^?]*\b(?:quick\w*|fast)\b",
+     "Thawing fast: sealed in a leak-proof bag, in a bowl of cold water (never warm), the water changed every 30 "
+     "minutes: about an hour per pound (chicken breasts, 1 to 2 hours). Or the microwave's defrost, then cook it right "
+     "away. Never on the counter. Small cuts can also go straight from frozen into the oven or pot, about half again "
+     "as long."),
+    (r"\bscrambled eggs?\b",
+     "Fluffy scrambled eggs: whisk the eggs well with a pinch of salt (a splash of milk or water if you like), into a "
+     "pan with butter over medium-low, and push them slowly from the edges with a spatula to make big soft curds. "
+     "Take them off while still a little wet; they finish on the plate."),
+    (r"\bomelet\w*\b|\bomelette\b",
+     "An omelet: 2 to 3 eggs whisked with a pinch of salt, into a nonstick pan with butter over medium. Stir quickly "
+     "for a few seconds, then let it set, lifting the edges so the raw egg runs under. When the top is just set, add "
+     "fillings (cheese, cooked vegetables, ham) to one half, fold, and slide it out."),
+    (r"\bcook\w*\b[^?]*\bsalmon\b|\bsalmon\b[^?]*\b(?:oven|bake|pan)\b",
+     "Cooking salmon: pat it dry, oil and salt it. Oven: 400 F for 12 to 15 minutes for a 1-inch fillet. Pan: skin "
+     "side down in a hot oiled pan for 4 to 5 minutes until the skin is crisp, then flip for 1 to 3. Done at 145 F "
+     "(USDA), or about 125 F if you like it moist and the fish is very fresh; it should just flake."),
+    (r"\b(?:make|making)\b[^?]*\b(?:chicken|turkey) (?:stock|broth)\b",
+     "Making chicken stock: a carcass or 3 lb of bones and wings, an onion, 2 carrots, 2 celery ribs, a bay leaf and "
+     "peppercorns, covered with cold water. Bring it just to a simmer (never a hard boil, which clouds it), skim the "
+     "foam, and simmer gently 3 to 4 hours. Strain, cool quickly, and refrigerate; lift off the fat. Keeps 4 days, or "
+     "months frozen."),
+    (r"\bavocado\w*\b[^?]*\b(?:brown\w*|turning)\b",
+     "Keeping a cut avocado green: leave the pit in, brush the cut side with lemon or lime juice, wrap it tightly in "
+     "plastic touching the flesh, and refrigerate. Guacamole: press plastic wrap onto its surface, or a thin layer of "
+     "water on top, poured off before serving. Any brown layer can be scraped off."),
+    (r"\bripen\w*\b[^?]*\bavocados?\b|\bavocados?\b[^?]*\bripen\w*\b",
+     "Ripening an avocado fast: put it in a paper bag with a banana or apple (their ethylene speeds it up) at room "
+     "temperature: 1 to 3 days. Ripe yields to gentle pressure and the little stem cap comes off green. Once ripe, the "
+     "fridge holds it a few more days. The oven trick softens it but doesn't ripen it."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (baking's troubles, `BAKING`, first, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
-    and cheese in `DAIRY`, then `RULES`), or None."""
+    and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, last), or None."""
     said = str(words or "")
-    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

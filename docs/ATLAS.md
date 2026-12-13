@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2621 files, 546,060 lines; 2621 files describe themselves; 27,834 of 27,980 classes and functions are documented.
+2622 files, 546,258 lines; 2622 files describe themselves; 27,838 of 27,984 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 308,424 lines; 13,584 of 13,662 classes and functions documented
+949 files, 308,549 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1250 files, 151,127 lines; 11,806 of 11,874 classes and functions documented
+1251 files, 151,200 lines; 11,810 of 11,878 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1424,6 +1424,7 @@
 - `tests/test_conversation_state.py`: What a conversation is about (DEC-0052 step 4, core/conversation_state.py): a short follow-up goes back to the last question plan, with both questions; a follow-up to a tool's answer brings that question's tools, and the lookup it runs gets the follow-up's words, never a change. A follow-up that nam
 - `tests/test_cooking_session.py`: Cook mode (DEC-0113, core/cooking_session.py and core/cooking_actions.py): one recipe being cooked per person, step by step, with named timers that keep running across steps, what each step uses, and "I made this" logging the meal through the kitchen's own action; and all of it by voice (core/assist
 - `tests/test_cooking_sweep.py`: A sweep of everyday cooking and keeping questions (2026-12-10): cooked rice kept, thawing a turkey, hard-boiled eggs, freezing milk, bread rising faster, corn on the cob, ground beef in the fridge, brown sugar, gravy, venison, chili left out, refreezing meat, rice per person and a sourdough starter'
+- `tests/test_cooking_sweep_three.py`: The third cooking sweep: everyday cooking questions answered in code.
 - `tests/test_core_runtime.py`: Unit tests for core.core_runtime — headless MIA Core's build_core_context() and its curated Assistant action handlers (_action_*). These are independent copies of core/application.py's own staticmethods (see that module's docstring for why), so this mirrors tests/test_assistant_action_handlers.py's 
 - `tests/test_corrections.py`: Corrections in every area (build plan step 4, core/corrections.py): MIA's changes are watched for three days; the person undoing one, or editing or deleting something of the same kind (the same record when both name it), corrects her, once; the corrections.* loops count them by area. Kinds and ids o
 - `tests/test_council.py`: The council chat (DEC-0077, core/council.py) and usage (DEC-0079, core/dev_usage.py).

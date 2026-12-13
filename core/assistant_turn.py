@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # everyday cooking, a third round (a cooking sweep, 2026-12-13: 28 of 40 went to the model, and cooking quinoa
+    # got growing it): kitchen_making's `COOKING`, and older rows for rice, a steak and chicken breast.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:make )?(?:soft[- ]boiled eggs|poach an egg)|how do (?:i|we) cook rice on the stove|"
+        r"how much water (?:for|do i use for) rice|how do (?:i|we) cook quinoa|how long do (?:i|we) (?:cook|boil) pasta|"
+        r"how do (?:i|we) keep pasta from sticking|how do (?:i|we) cook a steak in a pan|"
+        r"how do (?:i|we) cook (?:a )?chicken breasts? so (?:it'?s|they'?re) not dry|how do (?:i|we) bake a potato|"
+        r"how do (?:i|we) make mashed potatoes|how do (?:i|we) steam broccoli|how do (?:i|we) cook bacon in the oven|"
+        r"how do (?:i|we) fix (?:a )?soup that(?:'s| is) too salty|how do (?:i|we) deglaze a pan|"
+        r"how do (?:i|we) (?:chop|cut) an onion without crying|how do (?:i|we) mince garlic|how do (?:i|we) make a vinaigrette|"
+        r"how do (?:i|we) cook frozen vegetables|how do (?:i|we) reheat rice safely|how long do leftovers last in the fridge|"
+        r"how do (?:i|we) thaw chicken quickly|how do (?:i|we) make scrambled eggs fluffy|how do (?:i|we) make an omelet(?:te)?|"
+        r"how do (?:i|we) cook salmon|how do (?:i|we) make chicken stock|how do (?:i|we) keep (?:an )?avocados? from turning brown|"
+        r"how do (?:i|we) ripen an avocado fast"
+        r")\s*[?.!]*\s*$", re.I), True),
     # houseplants, a second round (a houseplant sweep, 2026-12-13: 25 of 40 went to the model): crop_growing's
     # `INDOOR_TWO`, checked after the older houseplant rows.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
