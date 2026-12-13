@@ -1353,9 +1353,33 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
 )
 
 
+FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs, beans dried on the vine
+    (r"\b(?:garden|beds?)\b[^?]*\bready\b[^?]*\b(?:fall|autumn)\b|\b(?:fall|autumn)\b[^?]*\b(?:garden|beds?)\b[^?]*\bready\b",
+     "Getting the garden ready for fall: about 6 to 10 weeks before your first frost, sow the cool crops that "
+     "finish in the cold (spinach, lettuce, kale, radishes, turnips, peas, carrots) where summer crops are done. Pull "
+     "spent and diseased plants (diseased ones in the trash, not the compost), keep picking what's still bearing, and "
+     "have row cover or old sheets ready for the first frost nights. Sow a cover crop on beds you won't replant, and "
+     "save seed from your best open-pollinated plants before they go."),
+    (r"\b(?:tulips?|daffodils?|crocus\w*|hyacinths?|alliums?|spring[- ]flowering bulbs|spring bulbs)\b[^?]*\b(?:plant\w*|go in|put in)\b"
+     r"|\b(?:plant\w*|put in)\b[^?]*\b(?:tulips?|daffodils?|crocus\w*|hyacinths?|spring[- ]flowering bulbs|spring bulbs)\b",
+     "Spring bulbs (tulips, daffodils, crocus, hyacinths) go in in fall, once the soil has cooled below about 60 F "
+     "and roughly 6 weeks before the ground freezes, so they root first. Plant them pointy end up, about three times "
+     "as deep as the bulb is tall (6 to 8 inches for tulips and daffodils), in well-drained soil and sun, in clumps "
+     "rather than rows. Water them in. Squirrels and voles eat tulips and crocus but leave daffodils alone; chicken "
+     "wire over the bed keeps squirrels from digging them."),
+    (r"\bdry\w*\b[^?]*\bbeans?\b[^?]*\b(?:on the vine|on the plant|vines?|plants?)\b|\bdry beans?\b[^?]*\b(?:harvest\w*|pick\w*|when)\b",
+     "Drying beans on the vine: leave the pods on the plant until they're brown, dry and papery and the beans rattle "
+     "inside, and a bean is too hard to dent with a fingernail. If rain or frost is coming first, pull the whole "
+     "plants and hang them upside down somewhere airy and dry to finish. Shell them by hand, or in a sack you stomp "
+     "on, then winnow the chaff in a breeze. Dry the shelled beans a week or two more, then freeze them for 2 to 3 "
+     "days to kill any weevils before storing them airtight."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
-    off and strawberries uncovered, and `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, first; `BERRIES`, a berry patch's questions, next;
+    off and strawberries uncovered, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs
+    and beans dried on the vine, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,
@@ -1366,7 +1390,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

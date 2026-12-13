@@ -387,7 +387,7 @@ RULES = (
      "are around a chimney, vent pipes (cracked rubber boots), skylights and valleys, and missing or lifted shingles. "
      "A tarp over it until a dry day; roofing cement and a new shingle or boot for a small spot. Work on a roof only "
      "dry, with a harness on a steep one, or call a roofer."),
-    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
+    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?|fall|autumn)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
      r"\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
      r"(?! (?:the|a|my) (?:letter|essay|email|paper))|\binsulat\w*\b[^?]*\bwindows?\b",  # insulating them (2026-12-13)
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
@@ -497,6 +497,16 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "Watch the valve and the pipe inside for drips for a few minutes: a pipe split in a freeze often leaks only once "
      "the water is back on, and a frost-free faucet split inside the wall shows up as a damp spot or wet floor when "
      "you run it."),
+)
+
+FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
+    (r"\b(?:furnace|boiler|heat pump|heating system)\b[^?]*\b(?:before (?:the )?winter|for (?:the )?winter|in (?:the )?fall|for fall|tune[- ]?up|check\w*)\b",
+     "Checking the furnace before winter: change the filter (and every 1 to 3 months through the season), clear "
+     "anything stored within 3 ft of it, make sure the vents and returns in the rooms aren't blocked, and test the "
+     "carbon monoxide and smoke alarms. Turn it on before the first cold night: a burning-dust smell the first hour "
+     "is normal; a smell of gas, soot, or a flame that's yellow instead of blue is not. A yearly service by a heating "
+     "technician (burner, heat exchanger cracks, the flue) is worth it for gas, oil and propane. Smell gas: leave the "
+     "house and call the gas company from outside."),
 )
 
 WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
@@ -2353,7 +2363,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
-    the outdoor water back on), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    the outdoor water back on), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
@@ -2366,7 +2376,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):

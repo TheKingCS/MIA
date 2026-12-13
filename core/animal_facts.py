@@ -1336,7 +1336,7 @@ STOCK = (
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
     (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|"
-     r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b",
+     r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b|\bwhen\b[^?]*\b(?:butcher|slaughter|process)\w*\b[^?]*\b(?:pigs?|hogs?)\b",
      "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
      "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "
      "heritage breeds a few months longer."),
@@ -3146,6 +3146,30 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 )
 
 
+FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out
+    (r"^(?![^?]*\b(?:waterers?|water|fountains?|feeders?|eggs?)\b)[^?]*?(?:\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:for|through|ready for|into) (?:the )?winter\b"
+     r"|\bwinteriz\w*\b[^?]*\b(?:chickens?|coop|flock)\b)",
+     "Getting chickens ready for winter: a dry coop out of the wind, with vents up high above the roosts; damp air, "
+     "not cold, is what gives frostbite, so never seal it tight. Cold-hardy breeds don't need heat, and a heat lamp "
+     "is a common cause of coop fires. Deep litter (fresh shavings or straw added on top) keeps the floor warm. "
+     "Water freezes: a heated base or two waterers swapped morning and evening. A little scratch grain in the "
+     "evening helps them through cold nights, and wide roosts let them cover their toes. Laying slows with the short "
+     "days and the molt; a light on a timer to about 14 hours keeps it up, if you want that."),
+    (r"\bcull\w*\b[^?]*\b(?:hens?|chickens?|layers?)\b|\b(?:hens?|chickens?)\b[^?]*\b(?:stopped|quit|not) laying\b[^?]*\b(?:cull|keep|stew|butcher)\w*\b",
+     "When to cull a hen: most lay well for 2 to 3 years, then less each year. A hen still laying has a big, red, "
+     "waxy comb, a wide, moist vent, and pubic bones (two points either side of the vent) three fingers or more "
+     "apart; one that's quit has a small, pale, dry comb and vent, and the bones two fingers or less apart. Check in "
+     "late fall, but not during the molt, when good layers look like quitters too. A sick or injured hen that won't "
+     "mend comes out sooner. An old hen makes good stock or stew, slow-cooked."),
+    (r"\b(?:take|pull|remove|taking)\b[^?]*\b(?:rams?|bucks?|billy)\b[^?]*\bout\b|\b(?:rams?|bucks?)\b[^?]*\b(?:in with|put in|stay in|leave in)\b",
+     "The ram in and out: a ewe comes into heat about every 17 days, so 34 days with the ram covers two heats and 51 "
+     "days three; a tight lambing season means taking him out at about 35 to 40 days. Lambs come about 147 days (5 "
+     "months) after he goes in, so put him in 5 months before you want lambs (late fall for spring lambs). A ram "
+     "harness's crayon marks the ewes he's bred, and changing the color after 17 days shows who came back into "
+     "heat. For goats it's the same idea: a 21-day cycle and about 150 days to kidding."),
+)
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
@@ -3159,7 +3183,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
     (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
-    cool barn, ticks on a dog), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
@@ -3170,7 +3194,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
     if pet:
         return pet
-    for pattern, answer in SPRING_STOCK + SUMMER_STOCK:  # the stock and bees in spring and summer (2026-12-13 sweeps)
+    for pattern, answer in SPRING_STOCK + SUMMER_STOCK + FALL_STOCK:  # the stock and bees by season (2026-12-13 sweeps)
         if re.search(pattern, said, re.I):
             return answer
     bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)

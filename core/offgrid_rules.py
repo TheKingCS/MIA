@@ -963,6 +963,14 @@ SANITATION = (
 )
 
 WINTER = (
+    # draining irrigation lines before the freeze (a fall sweep, 2026-12-13)
+    (r"\b(?:drain\w*|blow\w* out|winteriz\w*)\b[^?]*\b(?:irrigation|drip|sprinkler)\b|\b(?:irrigation|drip|sprinkler)\b[^?]*\b(?:drain\w*|blow\w* out|winteriz\w*)\b",
+     "Draining irrigation lines before the freeze: shut the water off at the supply, open "
+     "the drain valves or the end caps at the low points and let it run out, and pull filters, pressure regulators "
+     "and timers to store inside. Drip tubing on the surface can stay out once it's drained, with its ends open. A "
+     "buried sprinkler system needs blowing out with compressed air at low pressure (about 40 to 50 psi for poly "
+     "pipe), zone by zone, and a backflow preventer drained and insulated; a landscaper does it if you have no "
+     "big compressor. Wear eye protection when blowing out lines."),
     (r"\b(?:propane|kerosene|gas|buddy|camp|patio|space)\b[^?]*\bheaters?\b[^?]*\b(?:indoors?|inside|in the house|in a tent|"
      r"in the garage|safe)\b|\b(?:safe|indoors?|inside)\b[^?]*\b(?:propane|kerosene) heaters?\b",
      "Propane or kerosene heaters indoors: only ones made and labeled for indoor use (like the Mr. Heater Buddy), with "

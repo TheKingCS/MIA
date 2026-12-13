@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2659 files, 552,336 lines; 2659 files describe themselves; 27,978 of 28,124 classes and functions are documented.
+2660 files, 552,518 lines; 2660 files describe themselves; 27,981 of 28,127 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 312,048 lines; 13,587 of 13,665 classes and functions documented
+949 files, 312,159 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1288 files, 153,779 lines; 11,947 of 12,015 classes and functions documented
+1289 files, 153,850 lines; 11,950 of 12,018 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1700,6 +1700,7 @@
 - `tests/test_homestead_asks.py`: A second live sweep's questions, answered in code (2026-12-01): what to build next is structures, never courses (core/self_reliance.build_next); getting started off-grid with no money is the cheapest-first order with his own next steps (getting_started); what's using the most power is his loads by k
 - `tests/test_homestead_costs.py`: Finance #2, homestead builds and tools: expense tags, build budgets, tool cost of ownership (core/homestead_costs.py), the Assistant tools (core/assistant_homestead_actions.py), the maintenance-cost hook, and the Budget tab's formatting.
 - `tests/test_homestead_estimates.py`: A sixth live sweep's questions, worked out in code (core/homestead_estimates.py, 2026-12-01): canning plants, a generator's and a battery's size from his loads, a wood stove's cords a winter, a propane tank, his hens in winter, a pig, a well and chickens on an acre; and his words reach each.
+- `tests/test_homestead_fall_sweep.py`: The fall sweep: a homestead's garden, stock, land, house and woodpile made ready for winter, in code.
 - `tests/test_homestead_goods.py`: Homestead goods (DEC-0036): batches in kitchen units, stock with a made date and a sell-by, sold oldest first, leftovers tossed as a loss, a market day's tally read from the books, the Builds tab's Sell First and Best Earner (DEC-0113), and cups against pounds for materials on the density table.
 - `tests/test_homestead_health.py`: The homestead's health in one line (core/homestead_health.py, 2026-11-25): its days of water, food, feed and fuel, the lowest first, what isn't counted said; "how's the homestead?" reaches it; the morning briefing names what's low.
 - `tests/test_homestead_manager.py`: Unit tests for core.homestead_manager — mirrors tests/test_finance_manager.py's structure exactly (same isolated tmp_path watched folder, same _FakeConfig pattern), since core.homestead_manager is a deliberate sibling of core.finance_manager, not a shared abstraction (see that module's own docstring

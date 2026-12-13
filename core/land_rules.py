@@ -1744,10 +1744,26 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
      "extension offices recommend. Move feeders and waterers you can't pad, keep the animals in one sacrifice lot in "
      "wet spells so the pasture isn't churned, and wood chips help in a pinch."),
 )
+FALL_LAND = (  # a fall sweep (2026-12-13): seed potatoes kept, hay put up for winter
+    (r"\bseed potato\w*\b[^?]*\b(?:stor\w*|keep\w*|over winter)\b|\b(?:stor\w*|keep\w*)\b[^?]*\bseed potato\w*\b",
+     "Keeping seed potatoes: pick sound, egg-sized ones from plants that grew well and weren't diseased, cure them "
+     "like eating potatoes, then keep them dark, cool (about 38 to 40 F) and humid, away from apples. About 2 to 4 "
+     "weeks before planting, bring them into light at 50 to 60 F so they grow short, stubby green sprouts "
+     "(chitting). Grocery potatoes are often treated against sprouting and can carry disease; certified seed "
+     "potatoes are the safe start, and saving your own works for a few years."),
+    (r"\bput\w* up hay\b|\bhay\b[^?]*\b(?:for|through) (?:the )?winter\b(?![^?]*\bhow much\b)",
+     "Putting up hay for winter: buy or cut it in summer, when it's cheapest and the choice is best, and ask to see "
+     "and smell it: green, leafy, sweet-smelling, no dust, mold or weeds. A cow eats about 2 to 2.5% of her weight a "
+     "day, a horse 1.5 to 2.5%, a goat or sheep 3 to 4%; add 10 to 20% for waste and a late spring. Store it dry, off "
+     "the ground on pallets, under a roof or a good tarp, with air around it. Never stack hay put up wet (it heats "
+     "and can catch fire): check a new stack's temperature for the first two weeks, and above about 150 F, call the "
+     "fire department before moving it."),
+)
+
 
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post
-    and mud at the barn, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
+    and mud at the barn, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
     orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
@@ -1765,7 +1781,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SPRING_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

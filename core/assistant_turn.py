@@ -4212,6 +4212,26 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # the homestead in fall (a fall sweep, 2026-12-13: 17 of 30 went to the model, butchering pigs got the meat birds'):
+    # the `FALL_*` tables and older rows (leaves, the chimney, hoses, carrots in the ground).
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get (?:my|the|our) garden ready for (?:fall|autumn)|when should (?:i|we) plant (?:tulip|daffodil|spring) bulbs|how do (?:i|we) dry beans on the vine"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) know when to cull a hen|how do (?:i|we) (?:prepare|get) (?:my|the|our) (?:chickens|hens|flock)(?: ready)? for winter|when should (?:i|we) take (?:my|the|our) rams? out|when should (?:i|we) butcher (?:my|the|our) (?:pigs|hogs)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) collect leaves for compost|how do (?:i|we) store carrots in the ground|how do (?:i|we) store seed potatoes|how do (?:i|we) rake and use fallen leaves|how do (?:i|we) put up hay for winter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) clean (?:my|the|our) chimney before winter|how do (?:i|we) check (?:my|the|our) furnace before winter|how do (?:i|we) seal (?:my|the|our) windows for (?:fall|autumn|winter)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) store (?:my|the|our) hoses for winter|how do (?:i|we) drain (?:my|the|our) irrigation lines"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"when should (?:i|we) get (?:my|the|our) firewood in"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the homestead in summer (a summer sweep, 2026-12-13: 12 of 30 went to the model, two prevention questions got an
     # emergency's steps and the watering time got the forecast's): the `SUMMER_*` tables and older rows.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

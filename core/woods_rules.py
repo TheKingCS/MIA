@@ -257,6 +257,15 @@ _SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, nev
 # maple sap boiled, finished, filtered and kept, and nuts gathered, dried and cracked (a sugarbush and nut sweep,
 # 2026-12-12: each went to the model), and a maple's size to tap and cloudy syrup (a side-project sweep, 2026-12-13); checked first, before tapping's and acorns' older rows (a birch keeps the
 # foraging sweep's row)
+FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in
+    (r"\bwhen\b[^?]*\b(?:get|bring|have|stack)\w*\b[^?]*\bfirewood\b[^?]*\b(?:in|ready|stacked|under cover)\b",
+     "Getting firewood in: cut and split it by spring so it dries 6 to 12 months (oak more like two years); dry wood "
+     "has cracked ends, is lighter, and sounds hollow knocked together, and a moisture meter reads under 20%. Have the "
+     "winter's wood stacked under cover before the fall rains, off the ground on pallets with the sides open to the "
+     "wind, at least 20 to 30 ft from the house against fire and bugs. Bring in a few days' worth at a time to a "
+     "rack near the stove, never against it."),
+)
+
 SUGARBUSH = (
     (r"\b(?:how big|how old|what size|how (?:wide|thick|large))\b[^?]*\b(?:maple|tree)\b[^?]*\btap\w*\b",
      "A maple is big enough to tap at about 10 in across at chest height (about 31 in around the trunk), often 30 to "
@@ -1245,11 +1254,11 @@ CAMP = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP:
+    for pattern, answer in FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP:
         if re.search(pattern, said, re.I):
             return answer
     return None
