@@ -4185,6 +4185,22 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the house's safety (a home safety sweep, 2026-12-13: 22 of 40 went to the model, and a fire escape plan, cameras'
+    # places and a space heater's cord got the wrong answers): house_fixes' `SAFETY`.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how often should (?:i|we) test (?:my|the|our) smoke (?:detectors|alarms)|where should (?:i|we) put smoke (?:detectors|alarms)|"
+        r"how long do smoke (?:detectors|alarms) last|what kind of fire extinguisher do (?:i|we) need for the kitchen|"
+        r"how do (?:i|we) use a fire extinguisher|how often should (?:i|we) check (?:my|the|our) fire extinguisher|"
+        r"how do (?:i|we) make a fire escape plan|what should be in a home first aid kit|how do (?:i|we) rekey a lock|"
+        r"how do (?:i|we) install a deadbolt|how do (?:i|we) make (?:my|the|our) (?:front |back )?door more secure|"
+        r"where should (?:i|we) put security cameras|how do (?:i|we) secure a sliding glass door|"
+        r"how do (?:i|we) childproof (?:the |my |our )?cabinets|how far should a space heater be from things|"
+        r"is it safe to use an extension cord with a space heater|what do (?:i|we) do if (?:my|the|our) house floods|"
+        r"how do (?:i|we) prepare (?:my|the|our) house for a hurricane|how do (?:i|we) test (?:my|the|our) house for radon|"
+        r"how do (?:i|we) turn off the gas to (?:my|the|our) house|how do (?:i|we) make (?:my|the|our) stairs safer|"
+        r"how do (?:i|we) prevent slips in the bathroom|how do (?:i|we) store chemicals safely|"
+        r"how do (?:i|we) dispose of old (?:paint|batteries)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the kitchen and laundry appliances (an appliance sweep, 2026-12-13: 24 of 40 went to the model): house_fixes'
     # `APPLIANCES`.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

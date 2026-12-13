@@ -50,6 +50,9 @@ a door, crown molding, a heavy mirror, shelves, a basement wall, a new window, p
 An appliance sweep (2026-12-13) adds `APPLIANCES`, checked before the exclusion and never for a hair dryer's or a
 camper's (`_NOT_APPLIANCE`): a dishwasher, a washer, a dryer and its belt, a freezer, fridge coils, leaks, filters and
 the ice maker, an oven, a gas burner, a microwave, a range hood, a dehumidifier, and how long appliances last.
+A home safety sweep (2026-12-13) adds `SAFETY`, checked first: smoke alarms, fire extinguishers, an escape plan, a
+first aid kit, locks and doors, cameras, a sliding door, childproofing, a space heater, a flood, a hurricane, radon,
+the gas shutoff, stairs, bathroom slips, chemicals, and old paint and batteries.
 """
 
 from __future__ import annotations
@@ -1211,6 +1214,128 @@ APPLIANCES = (
 )
 
 
+# The house's safety (a home safety sweep, 2026-12-13: 22 of 40 went to the model, a fire escape plan got a bushcraft
+# lesson on making fire, security cameras got "there are no cameras", and a space heater's extension cord got a tool's
+# cord gauge): smoke alarms' testing, places and life, fire extinguishers, an escape plan, a first aid kit, locks and
+# doors, cameras, a sliding door, childproofing, a space heater's distance and cord, a flood, a hurricane, radon, the
+# gas shutoff, stairs, bathroom slips, chemicals, and getting rid of paint and batteries. Checked before the
+# exclusion. A fire, smoke, gas or carbon monoxide happening is the emergency floor's, before any of this.
+SAFETY = (
+    (r"\bhow often\b[^?]*\b(?:test|check)\b[^?]*\bsmoke (?:alarms?|detectors?)\b|\b(?:test|check)\w* (?:my |the )?smoke (?:alarms?|detectors?)\b",
+     "Smoke alarms: press the test button once a month (it should sound loudly), change batteries once a year unless "
+     "it's a sealed 10-year kind, vacuum the vents, and replace the whole alarm at 10 years old (the date is on the "
+     "back). Interconnected alarms (one sounds, all sound) are worth it."),
+    (r"\bwhere\b[^?]*\b(?:put|place|install|mount)\b[^?]*\bsmoke (?:alarms?|detectors?)\b|\bsmoke (?:alarms?|detectors?)\b[^?]*\bwhere\b",
+     "Where smoke alarms go: inside every bedroom, outside each sleeping area (the hallway), and on every floor "
+     "including the basement (at the bottom of the stairs). On the ceiling, or high on a wall within 12 in of it; not "
+     "within 10 ft of the stove (false alarms), nor by a bathroom door, a window, a fan or a vent."),
+    (r"\bhow long (?:do|does|will) (?:a |my |the )?smoke (?:alarms?|detectors?) last\b|\bwhen\b[^?]*\breplace\b[^?]*\bsmoke (?:alarms?|detectors?)\b",
+     "Smoke alarms last about 10 years: replace the whole unit then (the date is on the back), whatever the battery. "
+     "Carbon monoxide alarms last 5 to 10 years, by the maker. Many beep at the end of life with a pattern different "
+     "from the low-battery chirp."),
+    (r"\b(?:what|which) (?:kind|type|class) of (?:fire )?extinguisher\b|\bbest (?:fire )?extinguisher\b",
+     "Fire extinguishers: an ABC dry chemical one (at least 2-A:10-B:C, about 5 lb) covers most of a house, one per "
+     "floor, by an exit, plus one in the garage and the shop. For a kitchen, an ABC one near (not beside) the stove; "
+     "for a deep fryer, a class K (class F in Europe and Australia). Never water on a grease or electrical fire."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:fire )?extinguisher\b",
+     "Using a fire extinguisher: only on a small fire, with your exit behind you; if it's spreading, get out and "
+     "call. PASS: Pull the pin, Aim at the base of the fire (not the flames), Squeeze the handle, Sweep side to side. "
+     "Stand 6 to 8 ft back. Most empty in 10 to 20 seconds. When it's out, watch for it relighting, and get out if it "
+     "doesn't go out."),
+    (r"\bhow often\b[^?]*\b(?:check|inspect|replace)\b[^?]*\b(?:fire )?extinguishers?\b|\bextinguishers?\b[^?]*\b(?:expire|last)\b",
+     "Checking a fire extinguisher, monthly: the gauge needle in the green, the pin and tamper seal in place, no dents, "
+     "rust or a clogged nozzle. Turn a dry chemical one upside down and shake it a few times a year so the powder "
+     "doesn't pack. Replace a disposable one after about 12 years or any use; rechargeable ones get serviced."),
+    (r"\b(?:make|plan|have)\b[^?]*\b(?:fire )?escape plan\b|\bfire (?:escape|evacuation) plan\b",
+     "A fire escape plan: draw the house, two ways out of every room (a door and a window; an escape ladder for "
+     "upstairs bedrooms), a meeting place outside in front (a tree, a mailbox), and who helps whom (children, the "
+     "elderly, pets last). Practice it twice a year, at night once, crawling low. Once out, stay out, and call your "
+     "emergency number from outside."),
+    (r"\bwhat (?:should|goes|do (?:i|we) need)\b[^?]*\b(?:home |house |family )?first aid kit\b|\bfirst aid kit\b[^?]*\b(?:what|list)\b",
+     "A home first aid kit: adhesive bandages in sizes, gauze pads and rolls, medical tape, an elastic wrap, "
+     "antiseptic wipes, an antibiotic ointment, tweezers, scissors, gloves, a thermometer, an instant cold pack, "
+     "pain and fever reliever, an antihistamine, hydrocortisone cream, burn gel, a CPR face shield, a tourniquet, "
+     "your own medicines and a list of them, and emergency numbers. Check the dates twice a year."),
+    (r"\brekey\w*\b",
+     "Rekeying a lock: buy a rekey kit for its brand (Kwikset, Schlage), with the right key. Take the cylinder out, "
+     "push it out of its housing with the follower tool so the pins stay put, dump the old pins, put the new key in, "
+     "and drop in the pins the kit's chart gives for its cuts until they're all flush with the top. Many Kwikset "
+     "SmartKey locks rekey with just the tool and the new key. A locksmith does it for little."),
+    (r"\binstall\w*\b[^?]*\bdeadbolt\b|\bput (?:in|on) (?:a )?deadbolt\b",
+     "Installing a deadbolt: use the template in the box: a 2 1/8 in hole through the door (hole saw, from both "
+     "sides to stop splitting) and a 1 in hole in the edge for the bolt, chisel the faceplate flush, then mark and "
+     "drill the strike in the jamb. Use 3 in screws through the strike plate into the stud: that's what stops a kick."),
+    (r"\b(?:make|making)\b[^?]*\bdoors?\b[^?]*\b(?:more )?secure\b|\b(?:secure|reinforce)\w* (?:my |the |a )?(?:front |back )?doors?\b",
+     "Making a door more secure: a grade 1 or 2 deadbolt with a full 1 in throw; 3 in screws in the strike plate and "
+     "hinges, into the stud; a steel strike reinforcement plate or jamb kit; a solid-core or metal door; a wide-angle "
+     "peephole or video doorbell; and lights outside on a motion sensor. Most break-ins are a kicked door, splitting "
+     "the jamb at the strike."),
+    (r"\bwhere\b[^?]*\b(?:put|place|install|mount)\b[^?]*\bsecurity cameras?\b|\bsecurity cameras?\b[^?]*\bwhere\b",
+     "Where security cameras go: the front door (most break-ins), the back and side doors, the driveway and garage, "
+     "and ground-floor windows out of sight of the street. About 8 to 10 ft high, out of reach, angled down, not into "
+     "the sun; one inside covering the main hallway. Don't aim them into a neighbor's windows or yard, and check "
+     "your local rules on recording sound."),
+    (r"\bsecur\w*\b[^?]*\bsliding (?:glass )?doors?\b|\bsliding (?:glass )?doors?\b[^?]*\b(?:secure|lock|safe)\b",
+     "Securing a sliding door: a bar or a cut dowel in the bottom track, a secondary lock (a pin through both frames, "
+     "or a foot lock), screws in the top track so it can't be lifted out, security film on the glass, and a sensor "
+     "on an alarm. Close the curtains at night."),
+    (r"\bchild ?proof\w*\b|\bbaby ?proof\w*\b",
+     "Childproofing: latches on the cabinets with cleaners, medicines and knives (or move them up high), outlet covers, "
+     "gates at the top and bottom of stairs, furniture and TVs strapped to the wall, cords for blinds out of reach, "
+     "the water heater at 120 F, the toilet lid locked, and the poison control number posted. Get down at a child's "
+     "height and look around."),
+    (r"\bhow far\b[^?]*\bspace heaters?\b|\bspace heaters?\b[^?]*\b(?:how far|distance|clearance)\b",
+     "A space heater: 3 ft from anything that burns (curtains, bedding, furniture, paper), on a hard level floor, "
+     "never left on asleep or out of the room, with tip-over and overheat shutoff, a testing lab's mark, and away from "
+     "where people walk."),
+    (r"\bspace heaters?\b[^?]*\b(?:extension cords?|power strips?)\b|\b(?:extension cords?|power strips?)\b[^?]*\bspace heaters?\b",
+     "A space heater never goes on an extension cord or power strip: it draws up to 12.5 amps and can melt one and "
+     "start a fire. Plug it straight into a wall outlet, with nothing else big on that circuit, and feel the plug: "
+     "warm means a loose outlet: stop using it."),
+    (r"\bwhat (?:do|should) (?:i|we) do\b[^?]*\b(?:house|home|basement) (?:floods?|flooded|is flooding)\b|\bafter (?:a|the) flood\b",
+     "If the house floods: never walk through water near outlets or the panel; switch the power off at the breaker "
+     "only from somewhere dry, else call the power company. Get out if the water's rising. Afterwards: photographs for "
+     "insurance before cleaning, boots and gloves (flood water carries sewage), everything wet out within 48 hours to "
+     "stop mold, drywall and insulation cut out above the waterline, an electrician before the power goes back on."),
+    (r"\bprepar\w*\b[^?]*\bhurricane\b|\bhurricane\b[^?]*\b(?:prepar\w*|ready)\b",
+     "Getting ready for a hurricane: know your evacuation zone and route, and go when told. Water (a gallon a person a "
+     "day for a week), food, medicines, flashlights, batteries, a radio, cash, fuel and a full tank. Board or shutter "
+     "the windows, bring in or tie down everything outside, clear the gutters, trim dead branches, move valuables up, "
+     "photograph the house for insurance. A generator outside only, 20 ft from windows."),
+    (r"\bradon\b",
+     "Testing for radon: a short-term test kit (2 to 7 days) from a hardware store or your health department, set on "
+     "the lowest lived-in floor, doors and windows shut, then mailed to its lab. The US acts at 4 pCi/L (about 150 "
+     "Bq/m3); the World Health Organization suggests 100 Bq/m3. A high result: a long-term test, then a mitigation "
+     "system (a fan drawing air from under the slab), usually a contractor's day's work."),
+    (r"\b(?:turn|shut)\w* off (?:the |my )?gas\b|\bgas shut ?off\b|\bgas (?:meter )?valve\b",
+     "Turning off the gas: at the meter, the valve on the pipe coming up from the ground; a quarter turn with a "
+     "12 in wrench so the tab is crosswise to the pipe is off. Only if you smell gas and can do it on the way out; "
+     "if the smell is strong, just leave and call the gas company from outside. Never turn it back on yourself: the "
+     "gas company relights the pilots. Keep a wrench by the meter."),
+    (r"\b(?:make|making)\b[^?]*\bstairs?\b[^?]*\bsafer\b|\bstairs?\b[^?]*\b(?:safe|safety|slip\w*)\b",
+     "Safer stairs: a handrail on both sides, solid enough to hold a fall, running the full length; bright light with "
+     "a switch at the top and bottom; non-slip treads or tape; nothing stored on them; loose carpet fixed; and a "
+     "contrasting strip on each step's edge for failing eyes."),
+    (r"\b(?:prevent|stop|avoid)\w*\b[^?]*\b(?:slip\w*|falls?)\b[^?]*\b(?:bathroom|shower|tub)\b|\bbathroom\b[^?]*\bslip\w*\b",
+     "Stopping falls in the bathroom: non-slip strips or a mat in the tub or shower, grab bars screwed into studs (a "
+     "towel bar isn't one), a rug with a rubber back, a night light, a shower chair or a handheld shower for anyone "
+     "unsteady, and water wiped up straight away."),
+    (r"\bstor\w*\b[^?]*\b(?:chemicals|cleaners|cleaning products|pesticides|poisons)\b(?! for)",
+     "Storing chemicals: in their own labeled containers (never a drink bottle), up high or locked away from children "
+     "and pets, cool and dry, bleach and ammonia or acids kept apart, pool chemicals and fuels away from each other "
+     "and the house, and lids tight. Keep the poison control number posted."),
+    (r"\b(?:dispos\w*|get rid|throw\w* (?:out|away))\b[^?]*\b(?:old |leftover )?paint\b",
+     "Getting rid of old paint: latex (water-based) can usually dry out (lid off, or mix in kitty litter or a paint "
+     "hardener) and go in the household trash with the lid off. Oil paint, stains and thinners are hazardous waste: "
+     "take them to your area's hazardous waste day or drop-off. Better still, give usable paint away."),
+    (r"\b(?:dispos\w*|get rid|throw\w* (?:out|away)|recycl\w*)\b[^?]*\b(?:old |dead |used )?batter(?:y|ies)\b",
+     "Getting rid of old batteries: lithium-ion (phones, laptops, tools) and button cells never go in the trash: "
+     "they start fires in garbage trucks. Tape their ends and take them to a battery drop-off (hardware and "
+     "electronics stores have them). Car and lead-acid batteries go back to where you buy one. Plain alkaline AA "
+     "and AAA can go in the trash in many places; recycling is better."),
+)
+
+
 # a dryer, oven or freezer that isn't the kitchen's or laundry's (a hair dryer, a camper's fridge, a grain dryer)
 _NOT_APPLIANCE = re.compile(r"\b(?:hair|blow|grain|food|clothes ?line) dryers?\b|\b(?:car|truck|camper|rv|boat|van|"
                             r"trailer|dorm|mini|solar|propane|12 ?v(?:olt)?)\b", re.I)
@@ -1519,7 +1644,7 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). The kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
@@ -1529,7 +1654,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in appliances + CLEANING + SEPTIC:  # the appliances first (2026-12-13)
+    for pattern, answer in SAFETY + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):
