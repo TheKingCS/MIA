@@ -2,8 +2,19 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-13 (house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
+session. Last updated: 2026-12-13 (home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
 emergencies on her safety floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-13, evening): home, kitchen, pets, body and sleep sweeps.** Nine more rounds of forty everyday
+questions, each passing on Windows: laundry (a second), dogs and cats (a third), car care (a second), houseplants (a
+second), cooking (a third), food storage, exercise and sleep, plus the second baking round. New tables: house_fixes
+`LAUNDRY_TWO`; animal_facts `PETS_THREE`; truck_facts `CAR_CARE` (checked last, older rows widened instead of
+duplicated); crop_growing `INDOOR_TWO`; kitchen_making `COOKING` and `STORAGE`; body_sums `EXERCISE` and `SLEEP`.
+Wrong answers fixed: deodorant marks (a deodorant recipe), feeding a cat (the dog's amounts), a leggy houseplant (grow
+lights for seedlings), cooking quinoa (growing it), storing onions (a lesson on drying herbs), store-bought cans (only
+home-canned jars), coffee beans (dry beans), water while exercising (the daily amount), and coffee before bed (quitting
+caffeine). Lessons logged in `work/knowledge/`: new routes aren't checked first (find what wins with `_OWN_TOOLS`),
+widen an older row before duplicating it, and two wide rows can take one question in turn.
 
 **Latest (2026-12-13, later): house, yard, kitchen and road sweeps.** Thirteen more rounds of forty everyday
 questions, each passing on Windows: compost and soil (a second), walls, paint and floors, decks and sheds, kitchen and
