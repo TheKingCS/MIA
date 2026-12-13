@@ -3,7 +3,8 @@
 16 of 40 went to the model before, and four got the wrong job: installing a GFCI got adding an outlet, a three-way
 switch and a dimmer got a single-pole switch, and a 240 V outlet got replacing an ordinary one. Each question here
 must reach its tool (house_fix: core/house_fixes.WIRING and older rows; shop_rule: a barn's wiring; offgrid_rule: an
-interlock and a panel to a battery) and start with its answer.
+interlock and a panel to a battery) and start with its answer. Wire burial depths are the US code's only where his
+country is the US.
 """
 
 from types import SimpleNamespace
