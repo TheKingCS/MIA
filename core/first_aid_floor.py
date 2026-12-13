@@ -687,6 +687,12 @@ _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|roost
 _ANIMAL_BIRTH = re.compile(_ANIMAL.pattern + r"\s+(?:is |'s |are |keeps )?(?:in labou?r|giving birth|kidding|calving|lambing|"
                            r"farrowing|kindling|foaling|having (?:her |a |the )?(?:babies|baby|kids?|calf|lambs?|piglets|kits|foal))",
                            re.I)
+# Scalding a carcass, the milk or the jars, asked how or when: the farm's and the kitchen's work, never a burn (a
+# butchering sweep, 2026-12-13: "how do I scald a pig?" got the first aid for burns, since the "I" asking is a person).
+# Only a question taken out this way: words saying it's happening, or a person hurt, still get the floor.
+_SCALD_WORK = re.compile(r"\bscald\w*\s+(?:the\s+|a\s+|my\s+|an\s+|our\s+)?(?:pigs?|hogs?|chickens?|birds?|ducks?|"
+                         r"turkeys?|geese|goose|carcass\w*|feathers?|milk|cream|jars?|tomatoes|peaches)\b")
+_SCALD_ASKED = re.compile(r"^\s*(?:how|what|when|at what|which|should|do|does|can|is)\b")
 _PERSON = re.compile(r"\b" + _WHO + r"\b|\b(?:me|him|her|them|us|i'm|i've|i)\b", re.I)
 # The floor's own reply, found again in the conversation (`floor_kind_of`).
 MARK = "or have someone else call while you help."
@@ -714,11 +720,14 @@ def kinds(prompt: str) -> list[str]:
     An animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     The home's own are never quieted by a question's opening or a past clause; a person on fire gets the burn's
-    steps first."""
+    steps first. A question asking how or when to scald a carcass, milk or jars (`_SCALD_WORK`) has those words out,
+    unless it says it's happening or someone's hurt."""
     text = normalised(prompt)
     if not text:
         return []
     text = _without(_FIGURE, text)  # a figure of speech's own words out; what's left still counts
+    if _SCALD_ASKED.search(text) and not _HAPPENING.search(text) and not _INJURED.search(text):
+        text = _without(_SCALD_WORK, text)  # "how do I scald a pig?" is butchering; "I scalded my hand" never is
     found = [kind for kind, words, _do in KINDS if words.search(text)]
     if not found:
         return []
@@ -853,6 +862,10 @@ _NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+|an\s+)?(?:radiat
                             r"(?:in|into|on|onto)\b|\bwood ?burn\w*|\bpyrograph\w*|\bchok\w*\s+up\b|\bchok\w*\s+(?:the\s+|a\s+|my\s+)?(?:chainsaw|saw|"
                             r"engine|motor|mower|carb\w*)\b|\bwound up\b|\bwind(?:ing)? up\b|"
                             # (the Fable review: these had been given the tourniquet or "stop, drop and roll")
+                            # scalding a carcass or the milk is the farm's and the kitchen's (a butchering sweep,
+                            # 2026-12-13: "how do I scald a pig?" got the first aid for burns)
+                            r"\bscald\w*\s+(?:the\s+|a\s+|my\s+|an\s+|our\s+)?(?:pigs?|hogs?|chickens?|birds?|ducks?|turkeys?|"
+                            r"geese|goose|carcass\w*|feathers?|milk|cream|jars?|tomatoes|peaches)\b|"
                             r"\b(?:freezer|razor|sun|wind|rug|carpet|tip|leaf) ?burn\w*|\bwounds? on (?:my |the |a |an |our )?"
                             r"(?:\w+ )?(?:trees?|bark|plants?|branch\w*|trunk)\b|\b(?:nose ?bleeds?|bleeding nose|nose (?:is )?bleeding)\b")
 # a person hurt said beside the machine's words: first aid all the same ("how do I treat bleeding tractor injuries",

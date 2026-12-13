@@ -20,7 +20,8 @@ thickening, a roux, caramelized onions and roasted vegetables (plain recipes sta
 sweep, 2026-12-11; and a fire cooking sweep, 2026-12-12, `FIRE`, checked before all: rusty cast iron, soap on it, a
 Dutch oven over coals, a campfire, a cooking fire and its wood, a wood cookstove, a pit oven, a reflector oven, a haybox,
 bannock, hardtack, johnnycakes, plank fish, a spit, cowboy coffee, foil packets, a smokehouse, cold and hot smoking,
-smoking woods, a steady smoker and a charcoal chimney, carbon monoxide named; and a butchering sweep, 2026-12-12, `MEAT`, then: scalding and resting a bird, a hog
+smoking woods, a steady smoker and a charcoal chimney, carbon monoxide named; and a butchering sweep, 2026-12-12, `MEAT`, then (and a second, 2026-12-13, its first rows:
+plucking a bird, ground venison and the fat it wants, meat kept cold while it's cut): scalding and resting a bird, a hog
 butchered and scraped, hanging weight, fat in sausage, stuffing casings, curing a ham, curing salt and its dose,
 vacuum sealing, grinding, beef's and a hog's cuts, head cheese, a turkey, a duck, a goat, corned beef, pemmican,
 curing without a fridge (cold weather) and pastrami; and a dairy sweep, 2026-12-12, `DAIRY`, after `MEAT`: raw milk's
@@ -1295,6 +1296,34 @@ GRILL = (
 
 
 MEAT = (
+    # a butchering sweep (2026-12-13): plucking, grinding venison and its fat, and the meat kept cold
+    (r"^(?![^?]*\bscald\w*\b)[^?]*?(?:\bpluck\w*\b[^?]*\b(?:chickens?|birds?|ducks?|turkeys?|poultry|hens?|roosters?)\b|"
+     r"\b(?:chickens?|ducks?|turkeys?)\b[^?]*\bpluck\w*\b)",  # scalding one for plucking keeps the scalding row
+     "Plucking a chicken: scald it first (water at 145 to 150 F for 30 to 60 seconds, until a wing feather pulls out "
+     "easily: ask \"what temperature to scald a chicken?\"), then pluck right away while it's warm. Pull the feathers "
+     "the way they grow, a few at a time, with a rolling, rubbing push of the thumb on the body; the big wing and tail "
+     "feathers one at a time, firmly. Pinfeathers come out with a dull knife's edge against the thumb, and the fine "
+     "hairs singe off over a flame. A drum plucker does a bird in under a minute if you raise many. Ducks need hotter, "
+     "longer water and often paraffin wax for their down."),
+    (r"\b(?:fat|tallow|pork|suet|bacon)\b[^?]*\b(?:venison|deer)\b[^?]*\b(?:burger|ground|grind\w*|sausage)\b|"
+     r"\b(?:venison|deer)\b[^?]*\b(?:burger|ground|grind\w*)\b[^?]*\b(?:fat|tallow|pork|suet)\b",
+     "Fat for venison burger: deer fat tastes waxy, so trim it all off and add another: pork fat (fatback or "
+     "shoulder trimmings) for the mildest, juiciest burger, or beef fat (suet or trimmings) for a beefier one. Most "
+     "go 10 to 20% added fat by weight (1 lb of fat to 4 to 9 lb of venison); 20% holds together on a grill, 10% suits "
+     "chili and sauces. Bacon ends work too, at about 10% (they bring salt and smoke)."),
+    (r"\b(?:make|grind\w*)\b[^?]*\b(?:ground venison|venison burger|deer burger|ground deer)\b",  # "grind venison" keeps the grinding row
+     "Grinding venison: trim off all the deer fat, silver skin, tendons and any bloodshot meat (they make it gamey and "
+     "gristly), and cut it into 1 to 2 in cubes. Get the meat, and the grinder's head, auger and plate, nearly frozen: "
+     "it grinds clean instead of smearing. Mix in any added fat (ask \"what fat do I add to venison burger?\"), grind "
+     "once through a coarse plate, then again through a fine one. Pack it in 1 lb portions, vacuum-sealed or wrapped "
+     "tight, labeled and dated, and freeze at 0 F. Cook it to 160 F."),
+    (r"\b(?:keep|stay|cold|chill\w*|cool)\b[^?]*\bmeat\b[^?]*\b(?:process\w*|butcher\w*|cutting|cut up|grind\w*)\b|"
+     r"\b(?:process\w*|butcher\w*)\b[^?]*\bmeat\b[^?]*\b(?:cold|chill\w*)\b",
+     "Keeping meat cold while you process it: under 40 F the whole time. Work in batches: keep the rest in the "
+     "fridge, a chest freezer turned to fridge or a cooler with ice (meat in sealed bags, never sitting in the "
+     "meltwater). Cut in a cold room or garage if the weather's under 40 F, set the tray on ice, and keep grinder parts "
+     "in the freezer. Two hours at room temperature is the limit, one over 90 F. Wash your hands and the boards between "
+     "kinds of meat."),
     # a smoking and curing sweep (2026-12-13: 16 of 40 went to the model): the stall, a pork shoulder's heat, a sausage's
     # fat, brining a turkey and dry brining a chicken, curing a belly, bacon's keeping, salami, prosciutto and wrapping
     # meat for the freezer

@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # butchering at home (a butchering sweep, 2026-12-13: 6 of 30 went to the model, and "how do I scald a pig?" got
+    # the first aid for burns until the floor left a how-to's scalding out): kitchen_making's `MEAT`, and the
+    # whetstone row for a skinning knife.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) pluck a chicken|how do (?:i|we) process a deer (?:myself|ourselves)|"
+        r"how do (?:i|we) make ground venison|what fat (?:do|should) (?:i|we) add to venison burger|"
+        r"how do (?:i|we) keep meat cold while processing|how do (?:i|we) scald a (?:pig|hog)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) sharpen a skinning knife"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a mending basket (a sewing and mending sweep, 2026-12-13: 14 of 30 went to the model): craft_rules' `MEND_TWO`.
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) thread a needle|how do (?:i|we) sew a straight stitch by hand|what(?:'s| is) a backstitch|"
