@@ -92,6 +92,8 @@ def test_what_their_words_also_mean_is_left_alone(words):
 
 
 def test_the_older_lessons_keep_their_questions():
+    """The older lessons keep what they teach (curing onions for storage); storing onions and potatoes in the kitchen
+    went to their own tables (2026-12-02, 2026-12-13)."""
     assert lesson_answer.find("how do I cure onions for storage") == ("gardening", "dry_store")
     # storing onions in the kitchen is core/kitchen_making's STORAGE now (a food storage sweep, 2026-12-13)
     assert lesson_answer.find("how do I store onions") is None
