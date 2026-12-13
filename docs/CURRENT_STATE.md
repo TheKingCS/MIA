@@ -15,8 +15,8 @@ wood for epoxy (got an oiling step that stops epoxy bonding), what to wear weldi
 dimmer and a 240 V outlet (single-pole or ordinary outlet steps), and making jerky (a herb-drying lesson step). Two
 questions wait on Zac: whether MIA should answer computer and phone help herself, starting with scam emails and
 texts, and whether fish stay on the first-aid floor's animals. Four test files that fixed today's date at import
-(a Windows run crossing midnight UTC failed six tests) now re-read it before each test. Loose end: wire burial
-depths are US code only.
+(a Windows run crossing midnight UTC failed six tests) now re-read it before each test, and wire burial depths
+follow his country (the US code's only in the US).
 
 **Latest (2026-12-10): a survival resource (DEC-0310) and a day of sweeps.** Salvage builds: her parts catalogue
 (core/salvage_parts.py), the water, wind, solar-heat, pedal, rocket, filter, creek and ram sums in code, what his

@@ -112,7 +112,8 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   the wrong job (a GFCI install got adding an outlet, a three-way switch and a dimmer got a single-pole switch, a 240
   V outlet got replacing an ordinary outlet). New `core/house_fixes.WIRING`; a barn's wiring went to
   `core/shop_facts.RULES` (the house rules leave barns out), and a panel-to-battery row to `core/offgrid_rules`.
-  The burial depths are US code: a country-aware version is a loose end. `tests/test_electrical_sweep.py`.
+  The burial depths are the US code's only where his country is the US (`_bury_depth`); elsewhere she points to his
+  country's wiring code. `tests/test_electrical_sweep.py`.
 - **Third vehicle sweep (2026-12-13):** 40 truck upkeep questions, now all in code; 11 had gone to the model (an oil
   change, reading a check engine code, coolant, testing the alternator, a battery that keeps dying, the cabin filter,
   four-wheel drive, trailer lights, rust, washing underneath, when to replace tires). New rows lead

@@ -84,3 +84,23 @@ def test_a_240_volt_outlet_says_what_is_at_stake():
 def test_a_panel_never_wires_straight_to_a_battery():
     """Wiring a solar panel to a battery always goes through a charge controller."""
     assert "never panel straight to battery" in offgrid_rules.offgrid_rule(None, "how do I wire a solar panel to a battery?")
+
+
+def test_burial_depths_are_the_us_codes_only_in_the_us():
+    """The US code's depths are said where his country is the US; elsewhere his own country's wiring code."""
+
+    class _Config:
+        """A device config holding only a country."""
+
+        def __init__(self, country):
+            """Keeps the country it answers for region.country."""
+            self.country = country
+
+        def get(self, key, default=None):
+            """The country for region.country, else the default."""
+            return self.country if key == "region.country" else default
+
+    question = "how deep do I bury electrical wire?"
+    assert "UF-B" in house_fixes.house_fix(SimpleNamespace(config=_Config("US")), question)
+    elsewhere = house_fixes.house_fix(SimpleNamespace(config=_Config("GB")), question)
+    assert "your country's wiring code" in elsewhere and "UF-B" not in elsewhere

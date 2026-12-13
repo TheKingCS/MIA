@@ -754,6 +754,26 @@ PLUMBING = (
      "a chemical sprayer or tank without one."),
 )
 
+def _bury_depth(context) -> str:
+    """How deep to bury electrical wire: the US code's depths where his country is the US, else his own country's
+    wiring code to look up (an electrical sweep, 2026-12-13: the depths are the US code's)."""
+    from core.region import country_of
+
+    try:
+        country = country_of(context)
+    except Exception:  # noqa: BLE001  no settings: the general pointer
+        country = ""
+    if country == "US":
+        return ("How deep to bury electrical wire (US code, residential): direct-burial cable (UF-B) 24 in; PVC conduit "
+                "18 in; rigid metal conduit 6 in; a 120 V, 20 A or less GFCI-protected circuit 12 in. Deeper under "
+                "driveways. Call your utility locate line before digging, and lay warning tape about a foot above. "
+                "Local code may differ.")
+    return ("How deep to bury electrical wire is set by your country's wiring code (the building or electrical "
+            "inspector's office has it): usually about 45 to 60 cm (18 to 24 in) for cable in conduit, deeper under "
+            "driveways, with warning tape above. Have the buried services located before digging, and use cable or "
+            "conduit rated for burial.")
+
+
 # More wiring (an electrical sweep, 2026-12-13: 16 of 40 went to the model, a GFCI's install got adding an outlet, a
 # three-way switch and a dimmer got a single-pole switch, and a 240 V outlet got replacing an ordinary one), checked
 # before `ELECTRIC`: a GFCI, a three-way switch, a dimmer, a 240 V outlet, a new circuit, burying
@@ -788,9 +808,7 @@ WIRING = (
      "in of each box and every 4.5 ft, boxes big enough for the wires in them. Hot to the breaker, white to the neutral "
      "bar, bare to ground. If you haven't worked in a panel before, this is an electrician's job."),
     (r"\bhow deep\b[^?]*\b(?:bury|burie|wire|cable|conduit)\w*\b|\bbury\w*\b[^?]*\b(?:wire|cable|conduit)\b[^?]*\bdeep\b",
-     "How deep to bury electrical wire (US code, residential): direct-burial cable (UF-B) 24 in; PVC conduit 18 in; "
-     "rigid metal conduit 6 in; a 120 V, 20 A or less GFCI-protected circuit 12 in. Deeper under driveways. Call your "
-     "utility locate line before digging, and lay warning tape about a foot above. Local code may differ."),
+     _bury_depth),
     (r"\b(?:what|which)\b[^?]*\b(?:wire|cable)\b[^?]*\b(?:underground|buried|bury)\b|\bunderground (?:wire|cable)\b",
      "Wire for underground: UF-B cable, rated for direct burial, buried 24 in; or THWN wire pulled through gray PVC "
      "electrical conduit (18 in deep), easier to replace later and better protected. Never ordinary indoor NM (Romex) "
@@ -1243,7 +1261,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
-    the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion."""
+    the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
+    context, for a rule that differs by country (`_bury_depth`)."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
@@ -1254,7 +1273,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
         return None
     for pattern, answer in HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
         if re.search(pattern, said, re.I):
-            return answer
+            return answer(context) if callable(answer) else answer  # a country's own rule (`_bury_depth`)
     return None
 
 
