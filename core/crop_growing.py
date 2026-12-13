@@ -11,7 +11,8 @@ a folk use carries the doctor line (`_ASK_FIRST`). A greenhouse and season sweep
 tunnel, row cover, greenhouse plastic, anchoring a hoop house, a hot bed, watering and pests under cover, a
 walipini, a Chinese solar greenhouse, thermal mass, succession planting, a fall garden, frost-hardy vegetables, a
 wall of water, the Persephone period, a greenhouse business and size, one from old windows, insulating, mold and
-snow on a hoop house (a greenhouse's snow keeps the weather sweep's row). A berry sweep (2026-12-13) put `BERRIES`
+snow on a hoop house (a greenhouse's snow keeps the weather sweep's row). A winter sweep (2026-12-13) added garden beds put to bed, perennials in fall and roses to
+`GARDEN_SEASON`. A berry sweep (2026-12-13) put `BERRIES`
 first: planting strawberries, their first-year flowers, runners, June-bearing against everbearing, small berries,
 winterizing; summer against fall raspberries, a trellis, picking; thornless blackberries; two blueberry bushes, the
 years to a crop, red leaves, feeding them; berries in pots. `grow_rule` answers by what his words ask (`RULES`, each needing its crop): how to grow potatoes,
@@ -307,6 +308,25 @@ _ASK_FIRST = (" Ask a doctor or pharmacist first when pregnant or nursing, for a
               "one for anything that doesn't clear up.")
 # The seasonal sweep (2026-12-12: each went to the model), checked first: dividing perennials and when manure goes on.
 GARDEN_SEASON = (
+    # a winter sweep (2026-12-13): beds put to bed, perennials in fall, roses through winter
+    (r"\b(?:winteriz\w*|put\w* (?:the )?(?:garden|beds?) to bed|prepar\w*|ready)\b[^?]*\b(?:garden|beds?|raised beds?)\b[^?]*"
+     r"(?:\bwinter\b|\bfall\b|$)|\bwinteriz\w*\b[^?]*\b(?:garden|beds?)\b",
+     "Putting the garden beds to bed: pull spent crops (bin diseased ones, never compost them), weed, and spread 1 to "
+     "2 in of compost or rotted manure; then cover the soil, never leave it bare: a cover crop sown 4 to 6 weeks "
+     "before frost (winter rye, oats, crimson clover), or 3 to 4 in of shredded leaves or straw. Plant garlic now. "
+     "Drain and coil the hoses, and clean and oil the tools. Leave some seed heads and hollow stems for birds and "
+     "overwintering bees."),
+    (r"\b(?:cut\w* back|prune|trim)\b[^?]*\bperennials?\b|\bperennials?\b[^?]*\b(?:cut\w* back|fall|autumn)\b",
+     "Cutting back perennials in fall: only what's diseased or flopping into mush (peonies, bee balm with mildew, "
+     "hostas, daylilies) needs it. Leave the rest standing until spring: seed heads feed birds, hollow stems shelter "
+     "native bees, and the stalks catch snow that insulates the crowns. Never cut back the tender or borderline ones "
+     "(mums, lavender, Russian sage, butterfly bush) till new growth shows. Clear it all in spring when it's warm."),
+    (r"\broses?\b[^?]*\bwinter\w*\b|\bwinter\w*\b[^?]*\broses?\b",
+     "Roses through winter: stop feeding by late summer, and stop deadheading in fall so they harden off. After a few "
+     "hard frosts, mound 10 to 12 in of soil or compost over the base (not mulch from the bed: bring it in), and in "
+     "cold zones cover the mound with leaves or straw. Grafted roses: keep the graft union buried in cold country. "
+     "Tie climbers' canes so wind can't whip them. Pull the mound back in spring when the forsythia blooms, then "
+     "prune."),
     (r"\b(?:divid\w*|split\w*)\b[^?]*\bperennials?\b|\bperennials?\b[^?]*\b(?:divid\w*|split\w*)\b",
      "Dividing perennials: every 3 to 5 years, when a clump dies out in the middle or flowers less. Spring bloomers "
      "(peonies, irises, poppies) in late summer or early fall; summer and fall bloomers (daylilies, hostas, asters, "

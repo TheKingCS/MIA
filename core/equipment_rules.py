@@ -2,7 +2,8 @@
 core.equipment_rules
 ======================
 
-The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A bicycle and cart sweep
+The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A winter sweep
+(2026-12-13) put `WINTER_GEAR` ahead of all: a camper, a boat, a car battery in the cold, a generator. A bicycle and cart sweep
 (2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on the rim, a valve, tire pressure, brakes adjusted,
 squeaking and their pads (each ending with a test before riding, `_BRAKE_TEST`), a derailleur, a chain's care, wear and
 replacing, truing, spokes, a bent rim, seat height, a bike's size, squeaks, a tool kit, a trailer, groceries, a lock,
@@ -1096,13 +1097,43 @@ TRACTORS = (
 )
 
 
+WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in the cold, the generator, checked first
+    (r"\bwinteriz\w*\b[^?]*\b(?:camper|rv|travel trailer|motorhome|fifth wheel|pop-?up)\b|\b(?:camper|rv|travel trailer)\b[^?]*\bwinter\w*\b",
+     "Winterizing a camper: drain the fresh, gray and black tanks (dump and flush the black first), open the low-point "
+     "drains and every faucet, and drain the water heater (power off, cold, then the plug or anode out). Then put the "
+     "water heater on bypass and either blow the lines out with compressed air (under about 40 psi) or pump pink RV "
+     "antifreeze through until it runs pink at every faucet, toilet and the outside shower, and pour a cup down each "
+     "drain. Battery out or on a maintainer, propane off, food out, rodent-proof the gaps, and a cover that breathes."),
+    (r"\bwinteriz\w*\b[^?]*\bboats?\b|\bboats?\b[^?]*\b(?:winteriz\w*|for (?:the )?winter|over ?winter)\b",
+     "Winterizing a boat: fill the tank about 95% with stabilizer and run it through; change the engine oil and "
+     "filter while warm, and the lower unit gear oil (milky oil means water got in); fog the cylinders; flush the "
+     "cooling system and drain it (or pump in non-toxic antifreeze) so no water freezes in the block; grease the "
+     "fittings; battery out or on a maintainer; clean, dry and cover it, and store it off the water and slightly "
+     "bow-up so rain drains. Your engine's manual has its own steps."),
+    (r"^(?![^?]*\b(?:solar|bank|household|aa|aaa|lithium|power station|phone|laptop)\b)[^?]*?\b(?:car |truck |vehicle )?"
+     r"batter(?:y|ies)\b[^?]*\b(?:cold|winter|freez\w*)\b",
+     "A car battery and the cold: a battery has about a third less power at freezing and half at 0 F, while the "
+     "engine needs more to turn, so a weak one fails on the first cold morning. Have it load tested in the fall "
+     "(free at parts stores) and replace one over 4 or 5 years old; clean the terminals; keep it charged with a "
+     "battery maintainer (trickle charger) if the vehicle sits or only takes short trips; a block heater eases the "
+     "load. A fully charged battery won't freeze until about -70 F; a dead one can freeze near 20 F."),
+    (r"\bgenerators?\b[^?]*\b(?:winter|cold|ready|storm season)\b|\b(?:winter|cold)\b[^?]*\bgenerators?\b",
+     "Getting a generator ready for winter: fresh fuel with stabilizer (or run it dry for storage), an oil change to "
+     "the weight the manual gives for the cold (often 5W-30), a clean air filter and spark plug, and a test run under "
+     "load once a month. Keep a battery start on a maintainer. Run it only outdoors, 20 ft from the house with the "
+     "exhaust away from doors and windows (carbon monoxide kills), under a canopy or cover made for it in snow, never "
+     "in the garage. A transfer switch or interlock, never a backfeed cord."),
+)
+
+
 def equipment_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The machine's rule of thumb or first steps his words ask about (`BIKE`, bicycles and carts, then
+    """Pure logic. The machine's rule of thumb or first steps his words ask about (`WINTER_GEAR`, a camper, a boat,
+    a battery in the cold and the generator for winter, first; `BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
     second round of bicycles, then `TRACTORS`, a third round of tractors), or None."""
     said = str(words or "")
-    for pattern, answer in BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
+    for pattern, answer in WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
         if re.search(pattern, said, re.I):
             return answer
     return None

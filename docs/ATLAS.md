@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2655 files, 551,589 lines; 2655 files describe themselves; 27,963 of 28,109 classes and functions are documented.
+2656 files, 551,755 lines; 2656 files describe themselves; 27,966 of 28,112 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,597 lines; 13,587 of 13,665 classes and functions documented
+949 files, 311,695 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -293,7 +293,7 @@
 - `core/enterprise_sums.py`: What a homestead enterprise usually brings in, less its usual costs, in code (a money sweep, 2026-12-02: "how much can I make raising pigs?", "...from honey?", "...with meat chickens?", "how much does hay sell for?" each went to the model, which can only guess). `enterprise(context, words)` says the
 - `core/environment.py`: The real-vs-fictional boundary (DEC-0137): *shared intelligence, not shared authority.* MIA reuses the same primitives — entities, events, goals, progression — across real domains (missions, the garage, the homestead) and fictional ones (Living Worlds). This module is the one guarantee that keeps th
 - `core/equipment_actions.py`: Every change the Garage, Property, Greenhouse and Maintenance screens can make (2026-10-06, DEC-0017), as action kinds on the contract in core/actions.py, from one table (core/record_actions.py): assets (add, edit, delete), maintenance tasks (add, edit, delete), and logging a reading, on a task's me
-- `core/equipment_rules.py`: The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A bicycle and cart sweep (2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on the rim, a valve, tire pressure, brakes adjusted, squeaking and their pads (each ending with a test before riding, `_B
+- `core/equipment_rules.py`: The homestead's machines, in code (an equipment sweep, 2026-12-02: each went to the model). A winter sweep (2026-12-13) put `WINTER_GEAR` ahead of all: a camper, a boat, a car battery in the cold, a generator. A bicycle and cart sweep (2026-12-12) put `BIKE` first: a flat, a patched tube, a tire on 
 - `core/esp32_lab.py`: The lab bench for Build With ESP32 (core/esp32_path.py; the standard is docs/future/INTERACTIVE_LABS_PLAN.md): MIA builds a lab's sketch, flashes it to his board on his yes, and reads what the board says to check the lab.
 - `core/esp32_path.py`: Build With ESP32, MIA's first interactive lab course (Zac, 2026-11-25: "an interactive environment made for learning how to build with esp32's ... this could be used as a standard for other teaching areas"; the standard is docs/future/INTERACTIVE_LABS_PLAN.md). A learning path (core/paths.py: stages
 - `core/esp32_sim.py`: The ESP32 lab simulator (docs/future/INTERACTIVE_LABS_PLAN.md, step 3; Zac, 2026-11-25: build and test the hardware in a simulator, and MIA walking him through building alongside it). Pure logic: no board, no network, nothing kept.
@@ -400,7 +400,7 @@
 - `core/homestead_sums.py`: Three everyday homestead sums worked out in code, never from the model's memory (live sweep, 2026-11-25: each was answered from memory, "around 2 chickens" for a dozen eggs a week among them):
 - `core/homestead_year.py`: The homestead's year at a glance (Jarvis brainstorm 4.4; Zac, 2026-11-23: "homestead skills"): the next twelve months, month by month, from his own records, never a generic calendar:
 - `core/hourly_earnings.py`: What his work really makes an hour (Jarvis brainstorm round 7, 2026-11-24; his businesses): "what do I really make an hour?", "is the workshop worth my time?". The jobs, the ledger and the materials read together.
-- `core/house_fixes.py`: The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). `house_fix` answers by what his words ask (`RULES`, each needing its own subject, with the danger said first where there is one): a running or weak toilet, a clogged drain or toilet, a dripping faucet, a tripped
+- `core/house_fixes.py`: The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). A winter sweep (2026-12-13) put `WINTER_HOUSE` first: drafts under doors, ice on the steps, salt on concrete. `house_fix` answers by what his words ask (`RULES`, each needing its own subject, with the danger sai
 - `core/house_sums.py`: A house's and a yard's everyday materials sums and rules of thumb, in code (a house and garage sweep, 2026-12-02: each went to the model, and "how many sheets of drywall for a 12 by 12 room?" had been answered as a stud wall):
 - `core/household_manager.py`: Households (2026-10-01, docs/ROADMAP.md "People and ownership"): MIA is built for anyone, so nothing is shared between people unless they choose it. Every new account starts in a household of its own. Two people share the household things (calendar, kitchen, budget, maintenance, builds, inventory, t
 - `core/household_routines.py`: The Household's web screen (web/household.html; the design canvas's Household, DEC-0113): the household's routines (recurring-mission templates in the "Household" category: laundry, dishes, the trash), each with its current occurrence (today's, or this week's for a weekly one), how far along it is a
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1284 files, 153,483 lines; 11,932 of 12,000 classes and functions documented
+1285 files, 153,551 lines; 11,935 of 12,003 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1705,6 +1705,7 @@
 - `tests/test_homestead_manager.py`: Unit tests for core.homestead_manager — mirrors tests/test_finance_manager.py's structure exactly (same isolated tmp_path watched folder, same _FakeConfig pattern), since core.homestead_manager is a deliberate sibling of core.finance_manager, not a shared abstraction (see that module's own docstring
 - `tests/test_homestead_month.py`: "What should I be doing on the homestead this month?" (core/homestead_year.this_month, brainstorm round 18): his own month first, then the season's usual work, the flock's only with hens.
 - `tests/test_homestead_sums.py`: Three homestead sums worked out in code (core/homestead_sums.py; live sweep, 2026-11-25, each had been answered from memory): water to store at a gallon a person a day for the days and people said (or his settings), a generator's hours on the fuel said at his burn rate (or how to tell MIA his rate, 
+- `tests/test_homestead_winter_sweep.py`: The winter sweep: getting a homestead's house, machines, garden and stock through winter, in code.
 - `tests/test_homestead_year.py`: The homestead's year (core/homestead_year.py, brainstorm 4.4): his confirmed garden plans' crop dates and his recurring upkeep, month by month over the next twelve, from his own records (a frequent task once a month, with how many times). *(1 undocumented)*
 - `tests/test_horse_sweep.py`: A horse sweep (2026-12-12): forty horse-keeping questions through whole turns; thirty-five had gone to the model.
 - `tests/test_horse_sweep_two.py`: The second horse sweep: everyday horse questions answered in code.

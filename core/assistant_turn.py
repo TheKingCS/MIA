@@ -4212,6 +4212,29 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # the homestead in winter (a winter sweep, 2026-12-13: 13 of 30 went to the model): house_fixes'
+    # `WINTER_HOUSE` and its drafty window row; equipment_rules' `WINTER_GEAR`; crop_growing's `GARDEN_SEASON`; the
+    # outdoor faucet's offgrid row; hay for the winter (which asks for the animals).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) insulate (?:my|our|the) windows(?: cheaply)?|how do (?:i|we) stop drafts under (?:the |my |our )?doors?|"
+        r"how do (?:i|we) keep ice off (?:my|our|the) (?:steps|stairs|porch|walkway|driveway)|"
+        r"is (?:rock )?salt safe for (?:my |our |the )?concrete"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) winterize (?:a|my|our|the) (?:camper|rv|travel trailer|boat)|"
+        r"how do (?:i|we) keep (?:my|our|the) car battery from dying in the cold|"
+        r"how do (?:i|we) (?:keep|get) (?:my|our|the) generator ready for winter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) winterize (?:my|our|the) garden(?: beds)?|should (?:i|we) cut back (?:my |our |the )?perennials in the fall|"
+        r"how do (?:i|we) protect (?:my |our |the )?rose(?: bushe)?s in winter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) winterize (?:a|my|our|the) (?:garden )?hose (?:spigot|bib|faucet)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("hay_needed", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how much hay do (?:i|we) need for (?:the )?winter"
+        r")\s*[?.!]*\s*$", re.I), True),
     # eggs (an egg sweep, 2026-12-13: 11 of 30 went to the model): kitchen_making's `EGGS` and its refrigerating
     # row; animal_facts' egg freshness, washing and `HENS` rows (pale and double yolks, a fertile egg).
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

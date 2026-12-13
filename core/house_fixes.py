@@ -2,7 +2,8 @@
 core.house_fixes
 ==================
 
-The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). `house_fix` answers by what
+The house's everyday fixes, in code (a house sweep, 2026-12-02: each went to the model). A winter sweep (2026-12-13)
+put `WINTER_HOUSE` first: drafts under doors, ice on the steps, salt on concrete. `house_fix` answers by what
 his words ask (`RULES`, each needing its own subject, with the danger said first where there is one): a running or
 weak toilet, a clogged drain or toilet, a dripping faucet, a tripped or tripping breaker, a GFCI that won't reset, a
 hole in drywall, a squeaky or sticking door, a water heater with no hot water, a pilot light, a furnace that won't
@@ -388,7 +389,7 @@ RULES = (
      "dry, with a harness on a steep one, or call a roofer."),
     (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
      r"\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
-     r"(?! (?:the|a|my) (?:letter|essay|email|paper))",
+     r"(?! (?:the|a|my) (?:letter|essay|email|paper))|\binsulat\w*\b[^?]*\bwindows?\b",  # insulating them (2026-12-13)
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
      "the trim and the siding and inside around the trim; weatherstripping (foam or V-strip) where the sash closes; "
      "rope caulk on cracks you won't open till spring. For winter, a shrink-film kit inside the frame stops most of "
@@ -474,6 +475,28 @@ RULES = (
 # disposal of a dead goat had each got a house answer)
 # septic, a second round (a well and septic sweep, 2026-12-11: each went to the model): checked before `_NOT_HOUSE`,
 # which keeps "septic field" out of the house's own fixes
+WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
+    (r"\bdrafts?\b[^?]*\b(?:under|bottom of|around) (?:the |a |my )?doors?\b|\bdoors?\b[^?]*\b(?:drafty|drafts?|cold air)\b",
+     "Drafts under a door: a door sweep screwed to the bottom of the door (adjust it to just brush the threshold), or "
+     "raise an adjustable threshold to meet it; new weatherstripping (foam or V-strip, or a kerf-in seal) around the "
+     "jamb where you can see daylight; a fabric draft stopper laid against it for a quick fix. Hold a lit incense "
+     "stick along the edges to find what's left."),
+    (r"^(?![^?]*\b(?:roof|gutters?|dams?|windshield|car|truck)\b)[^?]*?\b(?:ice|icy|slippery)\b[^?]*\b(?:steps?|stairs?|porch|"
+     r"walk\w*|driveway|sidewalk|deck|path)\b|\b(?:de-?ice|melt ice)\b[^?]*\b(?:steps?|stairs?|porch|walk\w*|driveway)\b",
+     "Keeping ice off the steps: shovel before it's packed down, then spread an ice melt before the storm or right "
+     "after: calcium chloride or magnesium chloride work far colder (to about -20 F) than rock salt (about 15 F) and "
+     "are easier on concrete and plants. Sand, kitty litter or wood ash give grip without melting. A rubber mat or "
+     "stair treads, and a handrail, for the steps everyone uses. Fix the gutter or downspout that drips there."),
+    (r"\b(?:rock salt|salt|ice melt\w*|de-?icer)\b[^?]*\b(?:concrete|driveway|sidewalk|pavers?|steps?)\b[^?]*\b(?:safe|damage|hurt|bad|ok|ruin)\w*\b|"
+     r"\b(?:safe|damage|hurt|bad|ok|ruin)\w*\b[^?]*\b(?:rock salt|ice melt\w*)\b[^?]*\bconcrete\b|"
+     r"\b(?:rock salt|ice melt\w*|de-?icer)\b[^?]*\b(?:safe|ok|bad)\b[^?]*\b(?:concrete|driveway|pavers?)\b",
+     "Rock salt and concrete: salt itself doesn't eat sound concrete, but it lets more water soak in and freeze and "
+     "thaw, which flakes the surface (spalling), worst on concrete under a year old or poorly finished. Don't salt new "
+     "concrete its first winter; use sand for grip. Calcium magnesium acetate (CMA) is the gentlest, calcium chloride "
+     "next; a sealer every few years protects a driveway. Salt is hard on plants, pets' paws and metal too."),
+)
+
+
 SEPTIC = (
     (r"\b(?:what(?:'s| is) (?:a |the )?(?:leach|drain|septic) field|how (?:does|do) (?:a |the )?(?:leach|drain) field work)\b",
      "A leach field (drain field) is the second half of a septic system: perforated pipes in gravel trenches under the "
@@ -2305,7 +2328,8 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
+    said first (`HOT_ELECTRIC`). The house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
@@ -2317,7 +2341,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
