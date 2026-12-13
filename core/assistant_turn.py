@@ -4212,6 +4212,22 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # turkeys, quail, guineas and geese, a second round (a poultry sweep, 2026-12-13: 21 of 40 went to the model, and
+    # a poult's temperature got poultry's cooking one): animal_facts' `FOWL_TWO` and the older heritage, guinea and
+    # goose breed rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how long does it take to raise a turkey|what(?:'s| is) the best turkey breed for a homestead|"
+        r"what are heritage turkeys|how do (?:i|we) keep turkey poults warm|"
+        r"why are (?:my|our|the) turkey poults dying|can turkeys fly|"
+        r"how big does a broad breasted turkey get|what age do you butcher a turkey|"
+        r"can quail live outside in winter|how do (?:i|we) tell male from female quail|"
+        r"what are guinea fowl good for|do guinea fowl eat ticks|are guineas loud|"
+        r"how do (?:i|we) keep guineas from wandering off|when do guineas lay eggs|"
+        r"how much space do geese need|can geese live with chickens|"
+        r"what(?:'s| is) the best goose breed for meat|do geese need a pond|"
+        r"how do (?:i|we) tell a male goose from a female|can (?:i|we) eat turkey eggs|"
+        r"what temperature do turkey poults need"
+        r")\s*[?.!]*\s*$", re.I), True),
     # horses, a second round (a horse sweep, 2026-12-13: 16 of 40 went to the model): animal_facts' `HORSES_TWO`, the
     # clippings row widened to lawn clippings, and the older farrier, colic, vital signs, condition and grooming rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -7112,7 +7128,10 @@ _OWN_TOOLS = (
     # the kitchen's figures (core/kitchen_sums, a sweep 2026-12-02); a safe temperature only with a food it knows
     ("safe_temp", re.compile(r"^(?!.*\b(?:smoke|smoker|smoking|oven|fry|fryer|oil|dehydrat\w*|can|canner|canning|freezer|"
                              r"fridge|outside|weather|water|room|house|coop|brooder|incubat\w*|hatch\w*|stor(?:e|ed|age|"
-                             r"ing)|kept|keep|thaw\w*|defrost\w*|winter|summer|cold|heat lamp|grill set|set (?:the|my))\b)"
+                             r"ing)|kept|keep|thaw\w*|defrost\w*|winter|summer|cold|heat lamp|grill set|set (?:the|my)|"
+                             # a baby bird is the brooder's, never the cook's (a poultry sweep, 2026-12-13: "what
+                             # temperature do turkey poults need?" got poultry's 165 F)
+                             r"poults?|chicks?|keets?|ducklings?|goslings?)\b)"
                              # "roasted at", "cook a chicken at": an oven's setting, never the meat's own (the review)
                              r"(?!.*\b(?:roast(?:ed)?|bak(?:e|ed)|cook(?:ed)?|grill(?:ed)?|broil(?:ed)?)\b[^?]*\bat\s*[?.!]*\s*$)"
                              r"\s*(?:hey mia,? )?(?:what (?:internal "

@@ -1803,6 +1803,81 @@ RABBITS_TWO = (
 )
 
 
+# Turkeys, quail, guineas and geese, a second round (a poultry sweep, 2026-12-13: 21 of 40 went to the model): each
+# names its bird or its young. Checked just before `FOWL`.
+FOWL_TWO = (
+    (r"\bhow long\b[^?]*\b(?:to|does it take to) raise\b[^?]*\bturkeys?\b",
+     "Raising a turkey to butcher: broad-breasted turkeys take about 14 to 20 weeks (hens about 16, toms about "
+     "18 to 20); heritage breeds take about 24 to 28 weeks (6 to 7 months). Start poults in spring for a fall "
+     "table."),
+    (r"\bbest\b[^?]*\bturkey breeds?\b|\bturkey breeds?\b[^?]*\b(?:best|homestead)\b|\bbreeds? of turkeys?\b",
+     "Turkey breeds: heritage breeds (Bourbon Red, Narragansett, Standard Bronze, Royal Palm for a small one) "
+     "forage, fly, mate naturally and raise their own poults, so you can keep a breeding flock. Broad Breasted "
+     "White or Bronze give the most meat fastest, but they can't mate naturally and get leg trouble if kept "
+     "long: raise them for the table only."),
+    (r"\bkeep\w*\b[^?]*\b(?:turkey )?poults?\b[^?]*\bwarm\b|\btemperature\b[^?]*\b(?:turkey )?poults?\b|\bpoults?\b[^?]*\btemperature\b",
+     "Keeping turkey poults warm: a brooder at 95 F at their level the first week, 5 F less each week until "
+     "about 70 F or they're feathered (6 to 8 weeks). Watch them: huddled under the heat they're cold, crowded "
+     "at the edges they're hot. No drafts, dry bedding, and a heat lamp fastened two ways (they start fires) or"
+     " a heat plate."),
+    (r"\bwhy\b[^?]*\b(?:turkey )?poults?\b[^?]*\bdying\b|\b(?:turkey )?poults?\b[^?]*\b(?:keep )?dying\b",
+     "Poults dying: the usual cause is starve-out: they don't find food and water at first, so dip each beak in"
+     " the water and sprinkle feed on paper. Then chilling, overheating or wet bedding, feed below 26 to 28% "
+     "protein (chick starter is too low), pasty butt, coccidiosis, and blackhead from chickens. For several "
+     "deaths, your vet or state lab can test one."),
+    (r"\bcan\b[^?]*\bturkeys?\b[^?]*\bfly\b|\bturkeys?\b[^?]*\bfly\w*\b",
+     "Turkeys and flying: heritage turkeys fly well, over a 6 ft fence and up into trees to roost. Clip the "
+     "long feathers of one wing (it doesn't hurt) or cover their run. Broad-breasted turkeys grow too heavy to "
+     "fly."),
+    (r"\bhow big\b[^?]*\bbroad[- ]breasted\b|\bbroad[- ]breasted\b[^?]*\b(?:size|weigh\w*|big)\b",
+     "A broad-breasted turkey: toms reach about 35 to 45 lb live at 18 to 20 weeks, hens about 16 to 25 lb at "
+     "14 to 16 weeks; dressed about 80% of that. Left longer they get too heavy for their legs, so butcher on "
+     "time."),
+    (r"\b(?:age|old|when)\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bbutcher\w*\b[^?]*\bturkeys?\b[^?]*\b(?:age|old|when)\b",
+     "Butchering a turkey: broad-breasted at about 14 to 20 weeks (hens earlier, toms later), heritage at about"
+     " 24 to 28 weeks, when they've filled out. Take feed away 12 hours before, but not water."),
+    (r"\bquail\b[^?]*\b(?:outside|outdoors)\b[^?]*\bwinter\b|\bquail\b[^?]*\bin (?:the )?(?:winter|cold)\b",
+     "Quail in winter: Coturnix handle cold down to about freezing if they're dry and out of the wind: a "
+     "covered, draft-free hutch with three closed sides, deep dry bedding and water that doesn't freeze. In "
+     "hard cold (below about 20 F) give them more shelter or bring them in. They need 14 hours of light to keep"
+     " laying."),
+    (r"\b(?:tell|sex\w*)\b[^?]*\b(?:male|female|boys?|girls?|hens?|roosters?|cocks?)\b[^?]*\bquail\b|\bquail\b[^?]*\b(?:male|female)\b",
+     "Telling quail apart (Coturnix): at about 3 to 4 weeks, males of the wild color have a plain rusty-brown "
+     "breast, females a pale breast speckled with black spots. Grown males crow and have a foam gland above the"
+     " vent that gives a white foam when pressed. Other colors are sexed by the vent."),
+    (r"\bwhat\b[^?]*\bguinea(?:s| fowl| hens?)?\b[^?]*\bgood for\b|\bwhy\b[^?]*\bguinea(?:s| fowl)\b",
+     "Guinea fowl are good for: eating ticks, grasshoppers and other bugs over a wide range; raising the alarm "
+     "at hawks, snakes and strangers; small, rich eggs; and lean meat. The cost: they're loud, roam far, and "
+     "don't take to being penned."),
+    (r"\bkeep\w*\b[^?]*\bguinea(?:s| fowl| hens)?\b[^?]*\b(?:wander\w*|leav\w*|running off|run away|home)\b",
+     "Keeping guineas home: keep them shut in their coop for 4 to 6 weeks first (or raise them there from "
+     "keets), so they learn it's home. Then let them out an hour or two before dusk, with feed in the coop to "
+     "bring them back. Hand-raised with chickens, they stay closer. Some still roost in trees."),
+    (r"\bwhen\b[^?]*\bguinea(?:s| fowl| hens)?\b[^?]*\blay\w*\b",
+     "Guineas lay from about 26 to 30 weeks old, in the warm season only: spring to early fall, often 80 to 100"
+     " eggs a year. They hide nests outdoors, so keep them in until midmorning and the eggs end up in the coop."),
+    (r"\bhow much (?:space|room)\b[^?]*\bgeese\b|\bspace\b[^?]*\bgeese\b",
+     "Space for geese: about 10 square feet each in their shelter, and pasture outside: an acre of good grass "
+     "carries about 20 to 40 geese. They graze most of their food in the growing season."),
+    (r"\bgeese\b[^?]*\b(?:with|and) chickens\b|\bchickens\b[^?]*\b(?:with|and) geese\b",
+     "Geese with chickens: usually fine: they share pasture and a barn. Geese are bigger and can bully, and a "
+     "gander turns aggressive in spring, so give them their own space and feeder, and keep the geese's water "
+     "where it won't turn the hens' coop wet."),
+    (r"\b(?:do|does)\b[^?]*\bgeese\b[^?]*\bneed\b[^?]*\b(?:a )?(?:pond|water|swim\w*)\b",
+     "Geese and a pond: they don't need one, but they need water deep enough to dunk their whole head (to clean"
+     " eyes and nostrils) every day, and a tub or small pool to bathe in keeps them healthy. Heavy breeds mate "
+     "better in water."),
+    (r"\b(?:tell|sex\w*)\b[^?]*\b(?:male|female|gander|boy|girl)\b[^?]*\bgoose\b|\b(?:male|female) goose\b|\bgander\b[^?]*\bgoose\b",
+     "Telling a gander from a goose: in autosexing breeds (Pilgrim, Shetland) the ganders are white and the "
+     "geese gray. Otherwise, a gander is bigger with a longer, thicker neck, stands taller and has a higher-"
+     "pitched call; a goose has a deeper, lower honk. Goslings are vent-sexed, best by someone who's done it."),
+    (r"\bcan\b[^?]*\beat\b[^?]*\bturkey eggs?\b|\bturkey eggs?\b[^?]*\b(?:eat\w*|taste)\b",
+     "Turkey eggs: yes, they're good to eat, cooked like chicken eggs: bigger (about 1.5 chicken eggs), with a "
+     "thicker shell and a rich yolk. Few are sold because a turkey lays only about 80 to 100 a year, so most go"
+     " to hatching."),
+)
+
+
 # Horses, a second round (a horse sweep, 2026-12-13: 16 of 40 went to the model): each names a horse, a pony, a
 # gelding, a halter, rain rot or a quick-release knot. Checked just after `HORSES`.
 HORSES_TWO = (
@@ -2267,7 +2342,7 @@ BEES_TWO = (
 
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
-    horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
+    horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL_TWO`, a second round of turkeys, quail, guineas and geese, and `FOWL`, ducks, geese, turkeys,
     guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_TWO`, a second sheep round's
     narrow rows; then `CATTLE_TWO`, a second
     cattle round's narrow rows; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
@@ -2283,7 +2358,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + HORSES_TWO + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 

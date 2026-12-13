@@ -362,7 +362,8 @@ def _lb(value: float) -> str:
 
 
 def lay_rate(context, words: str = "") -> str:
-    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week, and how they come (`LAYS`); a bird's
+    """For "how many eggs does a duck lay?": a bird's eggs a year, about a week (only for a bird laying 3 or more a
+    week at best: a turkey's, goose's or guinea's come in a season), and how they come (`LAYS`); a bird's
     feed, quail for a family and when they start laying are `bird_feed`'s (a sweep, 2026-12-02); for a
     flock counted ("12 hens") its eggs a week, dozens and a day; a day's share when asked by the day; typical figures,
     never his flock's (his own are get_eggs')."""
@@ -378,8 +379,11 @@ def lay_rate(context, words: str = "") -> str:
     if best is None:
         return "Which bird? I know a duck's, a hen's, quail's, a turkey's, a goose's and a guinea's."
     _pattern, (low, high), note = LAYS[best]
-    said_out = (f"A laying {best} gives about {low} to {high} eggs a year, about {low / 52:.0f} to {high / 52:.0f} a "
-                f"week: {note}. Typical figures from hatcheries and extension guides.")
+    # a week's share only when it's a few or more: a turkey's or goose's few a year read "about 2 to 2 a week" (a sweep,
+    # 2026-12-13), and theirs come in a season, not spread over the year
+    weekly = f", about {low / 52:.0f} to {high / 52:.0f} a week" if high / 52 >= 3 else ""
+    said_out = (f"A laying {best} gives about {low} to {high} eggs a year{weekly}: {note}. Typical figures from "
+                f"hatcheries and extension guides.")
     flock = re.search(r"\b(\d{1,4})\s+(?:laying\s+)?(?:\w+\s+)?(?:ducks?|hens?|chickens?|quail|coturnix|turkeys?|geese|"
                       r"guineas?|birds?|layers)\b", said, re.I)
     if flock and int(flock.group(1)) > 1:

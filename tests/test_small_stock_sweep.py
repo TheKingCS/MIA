@@ -3,7 +3,8 @@
 What it does: checks each now reaches core/animal_facts.py with its own answer (`STOCK` first: feeding each kind,
 sexing rabbits and ducks, GI stasis, rabbits in the heat, a colony, meat breeds, ducks in winter and the best layers,
 a limp, angel wing, heat lamps, turkeys laying, turkeys with chickens, blackhead, quail space, guineas, guard geese,
-predators; and the older profiles, space table, breeding and turkey answers), that none of them is a gestation or
+predators; and the older profiles, space table, breeding and turkey answers; how long to raise a turkey is `FOWL_TWO`'s
+butcher-age answer since a poultry sweep, 2026-12-13), that none of them is a gestation or
 "which animal?", that GI stasis is called an emergency, and that feeding a rabbit to a dog isn't the rabbit's own
 feeding. How: `_own_tool_for` for the route, `say` for the answer.
 """
@@ -40,7 +41,8 @@ ROUTED = {
     "what do turkeys eat?": "Feeding turkeys: poults",
     "can turkeys live with chickens?": "Turkeys with chickens:",
     "what is blackhead in turkeys?": "Blackhead (histomoniasis) is",
-    "how long to raise a turkey for meat?": "Raising turkeys: poults",
+    # how long, asked outright, gets the butcher-age answer (a poultry sweep, 2026-12-13)
+    "how long to raise a turkey for meat?": "Raising a turkey to butcher: br",
     "how much space do quail need?": "Quail (Coturnix) need",
     "what do quail eat?": "Feeding quail: a",
     "how many guinea fowl should I get?": "Guinea fowl: get",
