@@ -2,8 +2,21 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-13 (crafts, trades and homestead sweeps; earlier: salvage builds, the farm
+session. Last updated: 2026-12-13 (house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
 emergencies on her safety floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-13, later): house, yard, kitchen and road sweeps.** Thirteen more rounds of forty everyday
+questions, each passing on Windows: compost and soil (a second), walls, paint and floors, decks and sheds, kitchen and
+laundry appliances, home safety, power tools, driving and roadside, energy and water bills, critters around the
+house, grilling, cleaning (a third), yard trees and shrubs, and baking (a second; whole recipes stay the model's).
+New tables: crop_growing `SOIL_BASICS`; house_fixes `INTERIOR`, `APPLIANCES`, `SAFETY`, `ENERGY`, `CRITTERS`,
+`CLEANING_TWO`; shop_facts `OUTDOOR`; craft_rules `POWER_TOOLS`; truck_facts `DRIVING`; kitchen_making `GRILL` and
+`BAKING`; land_rules `SHRUBS`. Wrong answers fixed include a fire escape plan (a fire-making lesson), camera placement
+("no cameras"), a space heater on an extension cord (a tool cord's gauge), medium-rare steak (the raw-meat warning),
+pruning shrubs ("which fruit?"), and cleaning a ceiling fan (installing one). Lead paint's ban year follows the
+country. The emergency floor still answers carbon monoxide detector placement, preventing a chimney fire and checking
+for a gas leak with get out and call: its accepted false alarm, left wide. The route corpus test
+(tests/test_code_routes_corpus.py) now runs with every sweep: a Windows run caught it after the fire pit was routed.
 
 **Latest (2026-12-12 to 13): crafts, trades and homestead sweeps.** Forty everyday questions at a time, put through
 whole turns on throwaway data, each miss answered in code and each sweep tested (tests/test_*_sweep.py) and passing
