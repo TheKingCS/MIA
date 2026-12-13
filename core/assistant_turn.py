@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # trees and shrubs in the yard (a tree and shrub sweep, 2026-12-13: 26 of 40 went to the model, and pruning shrubs
+    # or hydrangeas asked "which fruit?"): land_rules' `SHRUBS` and its older pruning and branch rows. Before
+    # prune_when, which is a fruit tree's.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"when should (?:i|we) prune (?:my |the )?(?:shrubs|hydrangeas)|how do (?:i|we) trim (?:my |the )?boxwoods|"
+        r"how do (?:i|we) prune (?:my |the |a )?(?:roses|lilacs|crepe myrtle)|how do (?:i|we) trim an overgrown bush|"
+        r"why is my tree losing leaves in summer|how do (?:i|we) save a dying tree|how do (?:i|we) remove a small tree|"
+        r"how do (?:i|we) get rid of tree roots in (?:my|the|our) yard|how close can (?:i|we) plant a tree to (?:my|the|our) house|"
+        r"what trees grow fast for shade|what trees are good for privacy|how do (?:i|we) plant a privacy hedge|"
+        r"how far apart should (?:i|we) plant arborvitae|how do (?:i|we) transplant a shrub|"
+        r"when is the best time to plant shrubs|how do (?:i|we) fertilize (?:my )?trees|how do (?:i|we) wrap a tree for winter|"
+        r"how do (?:i|we) fix a split tree trunk|what is this fungus on my tree|how do (?:i|we) get rid of (?:bagworms|ivy on a tree)|"
+        r"how do (?:i|we) trim a tree branch safely|how do (?:i|we) cut down a small tree|should (?:i|we) paint a tree wound|"
+        r"how do (?:i|we) care for a weeping willow"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a second round of cleaning (a cleaning sweep, 2026-12-13: 26 of 40 went to the model): house_fixes'
     # `CLEANING_TWO`, and craft_rules' water ring on wood.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

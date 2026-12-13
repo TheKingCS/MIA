@@ -51,6 +51,10 @@ land without restrictions.
 
 Usual figures, said as such; a soil test, his county extension office and a tree's own rootstock come first. Read
 only.
+A tree and shrub sweep (2026-12-13) puts `SHRUBS` first: boxwoods, hydrangeas, roses, lilacs, crepe myrtles,
+overgrown bushes, summer leaf drop, a dying tree, small trees and roots, distance from the house, fast shade and
+privacy trees, arborvitae, moving and planting shrubs, feeding and wrapping trees, a split trunk, fungus, bagworms,
+ivy, felling a small tree, wound paint and weeping willows.
 """
 
 from __future__ import annotations
@@ -726,6 +730,125 @@ LAWN = (
      "Mix about 3 parts leaves to 1 part greens (grass clippings, kitchen scraps, manure), keep the pile as damp as a "
      "wrung-out sponge, and turn it every few weeks. Or make leaf mold: pile shredded leaves alone in a wire ring, wet "
      "them, and leave them a year or two for a fine, crumbly mulch. Skip walnut leaves for the garden."),
+)
+
+# Trees and shrubs in the yard (a tree and shrub sweep, 2026-12-13: 26 of 40 went to the model, and "when should I
+# prune shrubs/hydrangeas?" asked which fruit): boxwoods, hydrangeas, roses, lilacs, crepe myrtles, an overgrown bush,
+# leaves dropping in summer, a dying tree, removing a small tree and roots, how close to the house, fast shade and
+# privacy trees, a privacy hedge, arborvitae spacing, moving a shrub and when to plant one, feeding and wrapping trees,
+# a split trunk, fungus, bagworms, ivy, felling a small tree, wound paint and a weeping willow. Checked first.
+SHRUBS = (
+    (r"\b(?:trim\w*|prun\w*|shap\w*)\b[^?]*\bboxwoods?\b",
+     "Trimming boxwoods: late spring after the new growth hardens, and again in midsummer if you like it formal; "
+     "never after late summer (new growth gets frost-burned). Shear lightly, a little wider at the bottom than the "
+     "top so light reaches the base. Every few years, thin by cutting a few branches deep inside to let light in."),
+    (r"\bhydrangeas?\b",
+     "Pruning hydrangeas depends on the kind. Bigleaf and oakleaf (blue or pink mopheads, lacecaps) bloom on last "
+     "year's wood: prune just after flowering, only dead stems and spent heads, never in fall or spring or you cut off "
+     "the buds. Panicle and smooth (Limelight, Annabelle) bloom on new wood: cut back in late winter, by a third or "
+     "to 18 in. Not sure: in spring, cut only what's dead."),
+    (r"\bprun\w*\b[^?]*\broses?\b|\broses?\b[^?]*\bprun\w*\b",
+     "Pruning roses: in late winter or early spring as the buds swell (when forsythia blooms). Dead, damaged and "
+     "crossing canes out first, then open the middle; cut hybrid teas back to 12 to 24 in, each cut 1/4 in above an "
+     "outward-facing bud, slanted. Shrub and landscape roses: shear back by a third. Climbers: only the side shoots, "
+     "after flowering. Deadhead all summer, and stop in early fall."),
+    (r"\bprun\w*\b[^?]*\blilacs?\b|\blilacs?\b[^?]*\bprun\w*\b",
+     "Pruning lilacs: right after they flower (they set next year's buds by midsummer). Deadhead, then each year "
+     "cut a third of the oldest, thickest stems to the ground; in three years the whole bush is renewed. A badly "
+     "overgrown one can be cut to a foot high in late winter: no flowers for a year or two, then a full bush."),
+    (r"\bcrepe myrtles?\b|\bcrape myrtles?\b",
+     "Pruning a crepe myrtle: late winter. Take out suckers at the base, crossing and inward branches, and seed heads "
+     "within reach; leave the main trunks. Never top it (\"crepe murder\"): it leaves knobby stubs and weak shoots. "
+     "Too big for its spot: pick a smaller variety."),
+    (r"\b(?:trim\w*|prun\w*|cut\w*)\b[^?]*\bovergrown (?:bush|shrub|hedge)\w*\b|\bovergrown (?:bush|shrub|hedge)\w*\b",
+     "An overgrown shrub: renew it over three years: each late winter (after flowering for spring bloomers), cut a "
+     "third of the oldest stems to the ground; it fills in from the base. Tough ones (privet, forsythia, dogwood, "
+     "lilac, spirea) can be cut to 6 to 12 in at once. Evergreens like boxwood and yew take it slowly; junipers "
+     "and arborvitae won't regrow from bare wood."),
+    (r"\b(?:tree|maple|oak|birch)\b[^?]*\b(?:losing|dropping|shedding)\b[^?]*\bleaves\b[^?]*\b(?:summer|july|august|june)\b|\bleaves\b[^?]*\b(?:falling|dropping)\b[^?]*\bsummer\b",
+     "A tree dropping leaves in summer: most often drought stress: it sheds leaves to save water. Water deeply, "
+     "about 10 gallons per inch of trunk width, every week or two in dry spells, and mulch the root zone. Spots or "
+     "holes on the leaves mean a fungus or insects; leaves dropping on one side only, or with peeling bark or mushrooms "
+     "at the base, the roots or trunk: an arborist."),
+    (r"\b(?:save|saving|help)\b[^?]*\b(?:dying|sick|struggling|declining)\b[^?]*\btrees?\b|\b(?:dying|sick) trees?\b",
+     "Saving a dying tree: find the cause first: drought (water deeply weekly), soil piled or paved over its roots "
+     "(clear it), mulch heaped against the trunk (pull it back), lawn mower or trimmer wounds, girdling roots at the "
+     "base, or disease and pests (check the leaves and bark). Mulch the root zone, cut dead branches, and don't "
+     "fertilize a stressed tree. A big tree near the house, cracks, or fungus at the base: a certified arborist."),
+    (r"\b(?:remove|get rid of|dig (?:up|out))\b[^?]*\bsmall trees?\b|\bsmall trees?\b[^?]*\b(?:remove|dig)\b",
+     "Removing a small tree (trunk under about 4 in): cut it at waist height so the trunk is a lever, dig around "
+     "the root ball with a spade and cut the roots with loppers or a mattock, then rock it out. Smaller: a weed "
+     "wrench pulls it. Fill the hole. Call your utility locate number before digging near lines."),
+    (r"\btree roots?\b[^?]*\b(?:yard|lawn|get rid|remove|kill)\b|\b(?:get rid|remove|kill)\w*\b[^?]*\btree roots?\b",
+     "Tree roots in a yard: on a living tree, don't cut big roots (over 2 in) within its drip line: it can kill or "
+     "topple the tree. Cover surface roots with 2 to 3 in of mulch instead of soil, or a shade bed. After a tree's "
+     "removed, its roots rot in a few years; grind the stump and shallow roots, or cut and dig out the ones in the way."),
+    (r"\bhow (?:close|near|far)\b[^?]*\btrees?\b[^?]*\b(?:house|home|foundation|building)\b",
+     "How close to plant a tree to a house: at least half its mature spread away, so its branches clear the roof: a "
+     "small tree (under 30 ft) 10 to 15 ft, a medium one 15 to 20 ft, a large shade tree 20 ft or more, and farther from "
+     "septic fields, sewer lines and power lines. Thirsty roots of willows and silver maples go after pipes: keep them "
+     "50 ft away."),
+    (r"\b(?:fast|quick)\w*\b[^?]*\b(?:shade )?trees?\b[^?]*\bshade\b|\bshade trees?\b[^?]*\bfast\b|\btrees?\b[^?]*\bfast\b[^?]*\bshade\b",
+     "Fast shade trees (2 ft or more a year): red maple, tulip poplar, river birch, hybrid poplar, northern "
+     "catalpa, London plane, and the oaks pin and willow oak. Avoid silver maple, Bradford pear and hybrid poplar "
+     "near the house: weak wood and short lives. Check what's hardy in your zone and suits your soil."),
+    (r"\b(?:trees?|shrubs?|plants?|bushes)\b[^?]*\bprivacy\b|\bprivacy\b[^?]*\b(?:trees?|hedge|screen|shrubs?)\b",
+     "Privacy trees and hedges: evergreen ones: Green Giant arborvitae (fast, 3 ft a year, deer resistant), "
+     "American arborvitae for narrow spots, Norway or white spruce and white pine for space, eastern red cedar for dry "
+     "ground, holly and cherry laurel where it's mild. Plant a staggered double row for a fast screen, spaced to their "
+     "mature width (Green Giants 5 to 6 ft), and mix kinds so one disease doesn't take them all."),
+    (r"\barborvitae\b[^?]*\b(?:apart|spacing|space)\b|\bhow far apart\b[^?]*\barborvitae\b",
+     "Spacing arborvitae: Emerald Green 2 to 3 ft apart (center to center) for a solid hedge, Green Giant 5 to 6 ft "
+     "(they get 12 to 20 ft wide), American 3 to 4 ft; in a staggered double row, a little wider. At least 3 to 4 ft "
+     "from a fence or house so air moves and you can reach them."),
+    (r"\btransplant\w*\b[^?]*\b(?:shrubs?|bush(?:es)?)\b|\bmov\w*\b[^?]*\b(?:shrubs?|bush(?:es)?)\b",
+     "Moving a shrub: in early spring or fall, on a cool cloudy day. Water it well the day before, tie it in, dig a "
+     "root ball about a foot wide for every inch of stem thickness, lift it on a tarp, and replant at the same depth "
+     "in a hole twice as wide. Water deeply, mulch, and keep it watered through its first year."),
+    (r"\bwhen\b[^?]*\bplant\b[^?]*\b(?:shrubs?|bush(?:es)?|hedges?)\b",
+     "The best time to plant shrubs: fall, 6 weeks or more before the ground freezes (warm soil grows "
+     "roots, cool air spares the leaves), or early spring. Container plants can go in any time you can water them "
+     "through summer. Bare-root only while dormant."),
+    (r"^(?![^?]*\b(?:fruit|apple|pear|peach|plum|cherry|citrus|nut)\b)[^?]*(?:\bfertiliz\w*\b[^?]*\btrees?\b|\bfeed\w*\b[^?]*\btrees?\b)",
+     "Fertilizing trees: most yard trees need none: their roots share the lawn's feeding and fallen leaves. Feed only "
+     "when a soil test or pale, small leaves say so, in early spring or fall, spread over the whole root zone (out "
+     "past the drip line), never right at the trunk. Never feed a stressed or newly planted tree; mulch helps more."),
+    (r"\bwrap\w*\b[^?]*\btrees?\b[^?]*\bwinter\b|\btree wrap\b",
+     "Wrapping a tree for winter: only young thin-barked trees (maple, linden, fruit trees) in their first few "
+     "winters, against sunscald: wrap paper tree wrap from the ground up to the first branches in late fall, "
+     "overlapping a third, and take it off in spring. A white plastic guard or hardware cloth keeps off rabbits and "
+     "voles. Burlap screens shield evergreens from winter wind and salt."),
+    (r"\bsplit\w*\b[^?]*\b(?:tree|trunk)\b|\b(?:tree|trunk)\b[^?]*\bsplit\w*\b",
+     "A split tree trunk: a split where the trunk forks (a weak crotch) can fail and fall; keep people and cars clear "
+     "and call a certified arborist, who may cable and brace it or advise removal. A young tree with a small, fresh "
+     "split can be bolted through by an arborist. Never wrap or tie it tight; a big split on a big tree near the house "
+     "is a priority."),
+    (r"\bfung\w*\b[^?]*\btrees?\b|\btrees?\b[^?]*\b(?:fung\w*|mushrooms?|conks?|shelf)\b",
+     "Fungus on a tree: on the leaves (spots, powdery mildew), it's cosmetic: rake up the leaves. Shelf fungi (conks) "
+     "or mushrooms on the trunk or at the base mean rot inside the wood or roots: the tree may be weaker than it "
+     "looks. A big tree near anything: have a certified arborist check it. Lichen (crusty gray-green patches) is "
+     "harmless."),
+    (r"\bbagworms?\b",
+     "Bagworms (little brown bags hanging on arborvitae, juniper and spruce): pick the bags off by hand from fall to "
+     "spring before they hatch (each holds hundreds of eggs) and drop them in soapy water or bin them. In early "
+     "summer, when the new bags are under 1/2 in, spray Bt (Bacillus thuringiensis), safe for most else."),
+    (r"\bivy\b[^?]*\btrees?\b|\btrees?\b[^?]*\bivy\b",
+     "Ivy on a tree: cut every vine at about shoulder height and again at the ground, and pull the vines away from "
+     "the trunk in a ring a few feet wide at the base (\"life saver\" cut). Leave the upper vines to die and fall "
+     "off; pulling them tears the bark. Keep the ring clear. Gloves: poison ivy looks similar (three leaflets)."),
+    (r"\b(?:cut\w*|fell\w*) down\b[^?]*\bsmall trees?\b|\bfell\w*\b[^?]*\bsmall trees?\b",
+     "Felling a small tree (under about 6 in): check where it will fall and that it's clear twice its height, plan "
+     "two escape routes at 45 degrees back, and wear a helmet, eye and ear protection and chaps with a chainsaw. Cut "
+     "a notch on the falling side a third through, then the back cut a little higher, leaving a hinge; step away. "
+     "Anything leaning, near a house, a line or bigger: a professional."),
+    (r"\b(?:paint|seal|tar)\w*\b[^?]*\b(?:tree )?(?:wounds?|cuts?)\b[^?]*\btrees?\b|\btree (?:wound|cut) (?:paint|sealer|dressing)\b|\bpaint\w*\b[^?]*\btree wounds?\b",
+     "Painting a tree wound: no: research shows sealers trap moisture and decay. A clean cut just outside the branch "
+     "collar heals best on its own. The exception: oaks pruned in spring and summer where oak wilt is around: a quick "
+     "coat of latex paint keeps the beetles off; better still, prune oaks in winter."),
+    (r"\bweeping willows?\b",
+     "A weeping willow: full sun and plenty of water: they love wet ground (good for a soggy spot). At least 50 ft "
+     "from the house, septic, sewer and water lines: their roots seek water. Prune dead and crossing branches in late "
+     "winter, and lift the lower branches as it grows. Fast but short-lived (about 30 years) with brittle wood."),
 )
 
 # The orchard (an orchard sweep, 2026-12-13: 14 of 40 went to the model, worms in apples got storing them, and curling
@@ -1488,7 +1611,8 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`ORCHARD`, an orchard sweep's rows, first; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
+    """Pure logic. The rule of thumb his words ask about (`SHRUBS`, trees and shrubs in the yard, first; `ORCHARD`, an
+    orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
@@ -1505,7 +1629,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None
