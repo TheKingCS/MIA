@@ -149,7 +149,7 @@ def microgreens_income(words: str = "") -> str:
 
 
 def say(context, words: str = "") -> str:
-    """The good's typical ranges, each said price first ("$8.00 to $12.00 a loaf"), its note, his own product's price
+    """The good's typical ranges, each said price first ("$8 to $12 a loaf"; cents only when a price has them), its note, his own product's price
     by that name, and the cost-floor question; what growing microgreens brings when his words ask that."""
     from core.region import money
 
@@ -159,7 +159,13 @@ def say(context, words: str = "") -> str:
     if name == "microgreens" and re.search(r"\b(?:make|earn|net|profit\w*|worth it|side)\b", str(words or ""), re.I):
         return microgreens_income(words)
     _pattern, units, note = GOODS[name]
-    lines = "; ".join(f"{money(low)} to {money(high)} {unit}" for unit, low, high in units)  # "$8.00 to $12.00 a loaf"
+    # whole dollars without cents ("$150 to $350 a meat kid", not "$150.00", a goat sweep, 2026-12-13); cents kept
+    # when either end has them ("$2.50 to $4.00 a pint")
+    def pair(low, high):
+        """Pure logic. A range as money, cents only when either end needs them."""
+        spec = ",.0f" if float(low).is_integer() and float(high).is_integer() else ",.2f"
+        return f"{money(low, spec)} to {money(high, spec)}"
+    lines = "; ".join(f"{pair(low, high)} {unit}" for unit, low, high in units)  # "$8 to $12 a loaf"
     verb = "sell" if name.endswith("s") else "sells"  # "Eggs usually sell", "Honey usually sells"
     out = f"{name.capitalize()} usually {verb} for about {lines}" + (f": {note}" if note else "") + "."
     products = getattr(context, "products", None)
