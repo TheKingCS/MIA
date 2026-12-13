@@ -286,6 +286,9 @@ NOT_ASKS = {
     # the pressure canner's lesson had answered "can I water bath green beans?" without saying no)
     ("preserving", "canner"): _NotTheCanner(),
     ("preserving", "acid"): _LOW_ACID_BATH,
+    # jerky is core/kitchen_sums.jerky_time's, heated to 160 F first; the lesson's drying step is herbs and fruit (a
+    # smoking and curing sweep, 2026-12-13: "how do I make jerky?" got it)
+    ("preserving", "freeze_dry"): re.compile(r"\bjerky\b"),
     # how much feed is the chickens course's feed lesson, with its amount a day (a sweep, 2026-12-01)
     ("gardening", "flock_care"): re.compile(r"\bhow much\b.{0,30}\b(?:feed|eat)\b"),
     ("chickens", "feed"): re.compile(r"\b(?:safe to eat|cook\w*|left out|leftovers?|kids|recipe|reheat\w*|raw|dinner)\b"),

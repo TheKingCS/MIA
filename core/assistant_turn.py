@@ -4185,6 +4185,17 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # smoking, curing and keeping meat (a smoking and curing sweep, 2026-12-13: 16 of 40 went to the model, and making
+    # jerky got the preserving course's herb-drying step); core/kitchen_making.MEAT and core/kitchen_sums decide
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                               r"what wood should (?:i|we) use for smoking(?: meat)?|what temperature should (?:i|we) smoke (?:a )?pork (?:shoulder|butt) at"
+                               r"|what(?:'s| is) the stall(?: when smoking(?: meat)?)?|how much curing salt (?:do|should) (?:i|we) use|what(?:'s| is) the fat ratio for sausage"
+                               r"|how (?:do|can|should) (?:i|we) cold smoke cheese|is cold smoking meat safe|how (?:do|can|should) (?:i|we) (?:brine|dry brine) a (?:turkey|chicken)"
+                               r"|how (?:do|can|should) (?:i|we) cure a pork belly|how long does homemade bacon (?:last|keep)|how (?:do|can|should) (?:i|we) make salami"
+                               r"|can (?:i|we) make prosciutto at home|how (?:do|can|should) (?:i|we) (?:dry )?age beef at home|how (?:do|can|should) (?:i|we) (?:package|wrap) meat for the freezer"
+                               r"|how (?:do|can|should) (?:i|we) keep (?:a |my |the )?smoker(?:'s)? temperature steady"
+                               r")\s*[?.!]*\s*$", re.I), True),
+    ("jerky_time", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) make (?:beef |venison |deer )?jerky(?: safely)?\s*[?.!]*\s*$", re.I), True),
     # home wiring (an electrical sweep, 2026-12-13: 16 of 40 went to the model, and a GFCI, a three-way switch, a dimmer
     # and a 240 V outlet got the wrong job); core/house_fixes.WIRING, core/shop_facts, core/offgrid_rules decide
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

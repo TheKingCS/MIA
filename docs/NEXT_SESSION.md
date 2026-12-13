@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Smoking and curing sweep (2026-12-13):** 40 questions on smoking, curing, sausage, brining, butchering and freezing
+  meat, now all in code; 16 had gone to the model, and "how do I make jerky?" got the preserving course's step on
+  drying herbs (it now goes to `jerky_time`, which heats the meat to 160 F first). New rows lead
+  `core/kitchen_making.MEAT`: the stall, a pork shoulder's heat, sausage fat, brining a turkey, dry brining,
+  curing a belly, bacon's keeping, salami, prosciutto, freezer wrapping. `tests/test_smoking_curing_sweep.py`.
 - **Electrical sweep (2026-12-13):** 40 home wiring questions, now all in code; 16 had gone to the model, and four got
   the wrong job (a GFCI install got adding an outlet, a three-way switch and a dimmer got a single-pole switch, a 240
   V outlet got replacing an ordinary outlet). New `core/house_fixes.WIRING`; a barn's wiring went to

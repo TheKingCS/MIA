@@ -1061,6 +1061,53 @@ FIRE = (
 )
 
 MEAT = (
+    # a smoking and curing sweep (2026-12-13: 16 of 40 went to the model): the stall, a pork shoulder's heat, a sausage's
+    # fat, brining a turkey and dry brining a chicken, curing a belly, bacon's keeping, salami, prosciutto and wrapping
+    # meat for the freezer
+    (r"\bthe stall\b|\bstall\w*\b[^?]*\b(?:smok\w*|brisket|pork|butt|shoulder)\b",
+     "The stall: a big cut's inside temperature stops rising for hours around 150 to 170 F, because moisture evaporating "
+     "off the surface cools it as fast as the smoker heats it. Wait it out, or wrap it in butcher paper or foil (the "
+     "Texas crutch) once the bark is set to push through faster. Keep the smoker steady; don't turn the heat way up."),
+    (r"\btemperature\b[^?]*\bsmoke\b[^?]*\b(?:pork shoulder|pork butt|boston butt)\b|\b(?:pork shoulder|pork butt)\b[^?]*\bsmoke\w*\b[^?]*\btemperature\b",
+     "Smoking a pork shoulder: the smoker at 225 to 250 F, about 1.5 to 2 hours a pound, until the inside reads about "
+     "195 to 205 F and a probe slides in like butter (for pulling). Rest it wrapped an hour, then pull. Safe from 145 F, "
+     "but it only turns tender past 190."),
+    (r"\bfat (?:ratio|content|percent\w*)\b[^?]*\bsausage\b|\bsausage\b[^?]*\bfat (?:ratio|content|percent\w*)\b|\bhow much fat\b[^?]*\bsausage\b",
+     "Fat for sausage: about 25 to 30% fat by weight (a 70:30 or 75:25 lean to fat); pork shoulder alone is close. Lean "
+     "venison or beef needs pork fat (back fat is best) added: about 3 lb venison to 1 lb pork fat. Under about 20% "
+     "it's dry and crumbly. Keep the meat and fat near freezing while grinding so the fat doesn't smear."),
+    (r"\bbrin\w*\b[^?]*\bturkey\b|\bturkey\b[^?]*\bbrin\w*\b",
+     "Brining a turkey (wet): 1 cup kosher salt (about 3/4 cup table salt) per gallon of water, sugar and herbs if you "
+     "like, enough to cover the bird, cold: under 40 F the whole time (a cooler with ice, or the fridge), about 1 hour "
+     "a pound, no more than 24 hours. Rinse, pat dry, and air-dry in the fridge for crisp skin. Never brine a "
+     "pre-salted (kosher or self-basting) turkey."),
+    (r"\bdry[- ]brin\w*\b",
+     "Dry brining a chicken: about 1/2 to 3/4 teaspoon of kosher salt a pound (2 to 3 teaspoons for a 4 lb bird), "
+     "rubbed all over and under the skin, then the bird uncovered in the fridge on a rack for 12 to 48 hours. The salt draws "
+     "juice out then back in; the dry skin crisps. No rinsing: cook it as is, to 165 F in the thigh."),
+    (r"\bcur\w*\b[^?]*\bpork belly\b|\bpork belly\b[^?]*\bcur\w*\b",
+     "Curing a pork belly (for bacon): skin off, weighed, then an equilibrium dry cure: 2.5% of its weight in kosher "
+     "salt, 0.25% curing salt #1 (pink salt), about 1% sugar, rubbed on all over, in a zip bag in the fridge (36 to 40 F) "
+     "for about 7 days, turned daily. Rinse, dry uncovered a day, then smoke or roast to 150 F inside. Weigh the curing "
+     "salt: too much nitrite is poisonous."),
+    (r"\bhow long\b[^?]*\b(?:homemade )?bacon\b[^?]*\b(?:last|keep|good)\b",
+     "Homemade bacon keeps about 1 to 2 weeks in the fridge, wrapped, once cured and smoked; slice and freeze what you "
+     "won't use in that time (vacuum-sealed, 3 to 6 months at 0 F). Bacon cured without curing salt keeps like fresh "
+     "pork: a few days. Throw out any that smells sour or turns slimy."),
+    (r"\bsalami\b|\bdry[- ]cur\w*\b[^?]*\bsausage\b|\bfermented sausage\b",
+     "Salami is a fermented, dry-cured sausage, and it needs care: curing salt #2 (sodium nitrite and nitrate) by exact "
+     "weight, a starter culture to sour it fast (that's what keeps botulism and other germs back), then drying in a "
+     "chamber at about 55 F and 75 to 80% humidity until it loses 30 to 35% of its weight. Follow a tested recipe "
+     "(Marianski, Ruhlman) and a scale to the gram; don't improvise this one."),
+    (r"\bprosciutto\b|\bdry[- ]cur\w*\b[^?]*\bham\b",
+     "Prosciutto at home is possible but slow and exacting: a fresh ham leg salted for about 1 day per kilo under cold "
+     "(34 to 40 F), then hung to dry and age at about 55 to 60 F and 70 to 80% humidity for 9 to 18 months, the cut face "
+     "sealed with lard. It needs steady cold weather or a curing chamber and a tested recipe. Start with something "
+     "smaller (a coppa or bresaola) to learn."),
+    (r"\b(?:package|wrap|pack)\w*\b[^?]*\bmeat\b[^?]*\bfreez\w*\b|\bfreezer (?:paper|wrap)\b",
+     "Wrapping meat for the freezer: vacuum-sealed is best (no air, no freezer burn, about a year or more); otherwise "
+     "plastic wrap tight against the meat then freezer paper (shiny side in), taped, or a freezer bag with the air "
+     "pressed out. Flat, meal-sized packs freeze and thaw fast. Label with the cut and date, and freeze at 0 F or below."),
     (r"\b(?:what|which) (?:temp\w*|heat)\b[^?]*\bscald\w*\b[^?]*\b(?:chickens?|birds?|poultry|turkeys?)\b|\bscald\w*\b"
      r"[^?]*\b(?:chickens?|birds?|poultry)\b[^?]*\b(?:temp\w*|how hot|for plucking)\b|\bhow (?:do|should|can) (?:i|we|you) "
      r"scald (?:a |my |the )?(?:chickens?|birds?)\b",
@@ -1296,7 +1343,8 @@ DAIRY = (
 
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (brewing and fermenting's troubles and times in
-    `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT`, then milk
+    `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
+    smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
     for pattern, answer in BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # brewing's troubles first (2026-12-12)
