@@ -4200,6 +4200,18 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # ducks, a second round (a duck sweep, 2026-12-13: 21 of 40 went to the model): animal_facts' `DUCKS_TWO`, and
+    # older rows for the best layers, niacin, clipping a wing and cleaning the house.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what breed of duck lays the most eggs|do ducks need a coop|do ducks need niacin|"
+        r"what temperature do ducklings need|when can ducklings swim|when can ducklings go outside|"
+        r"how many drakes per duck|how do (?:i|we) keep duck water clean|how do (?:i|we) clip a duck'?s wing|"
+        r"can ducks fly away|what can ducks not eat|how do (?:i|we) get (?:my|our|the) ducks to go in at night|"
+        r"are duck eggs better than chicken eggs|can (?:i|we) eat duck eggs|"
+        r"how do (?:i|we) keep ducks out of (?:my|our|the) garden|are ducks good for slug control|"
+        r"what bedding is best for ducks|how often should (?:i|we) clean the duck house|do ducks need grit|"
+        r"why is (?:my|our|the) duck sneezing|how do (?:i|we) give (?:my|our|the) ducks a bath"
+        r")\s*[?.!]*\s*$", re.I), True),
     # rabbits, a second round (a rabbit sweep, 2026-12-13: 16 of 40 went to the model, a nest box got the hens' lesson
     # and kits' eyes the gestation answer): animal_facts' `RABBITS_TWO`, and older rows for winter, ear mites,
     # a colony, chickens and kits' eyes.

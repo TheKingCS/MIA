@@ -1665,6 +1665,83 @@ GOATS_TWO = (
 # Rabbits, a second round (a rabbit sweep, 2026-12-13: 16 of 40 went to the model, and a nest box got the hens'):
 # greens, what not to feed, pellets, rebreeding, meat breeds and how long to raise them, a nest box, wry neck, a wet
 # bottom, flies, cleaning a hutch, handling and fur loss. Checked just before `RABBITS`, its rows narrow.
+# Ducks, a second round (a duck sweep, 2026-12-13: 21 of 40 went to the model, and duck water, ducks in the garden and
+# grit got the wrong rows): each names a duck, so other birds keep theirs. Checked before `FOWL`.
+DUCKS_TWO = (
+    (r"\b(?:do|does)\b[^?]*\bducks?\b[^?]*\bneed\b[^?]*\b(?:a )?(?:coop|house|shelter)\b",
+     "A house for ducks: yes, a dry, predator-proof one to shut them in at night: about 4 to 6 sq ft a duck, "
+     "low to the ground with a wide door and a ramp no steeper than a gentle slope (ducks don't roost or climb "
+     "well), 1/2 in hardware cloth over vents, and good ventilation, since ducks put out a lot of moisture. "
+     "Keep their water outside it."),
+    (r"\btemp\w*\b[^?]*\bducklings?\b|\bducklings?\b[^?]*\btemp\w*\b|\bhow warm\b[^?]*\bducklings?\b",
+     "Ducklings' temperature: about 90 F under the heat the first week, then 5 F less each week until about 4 "
+     "to 6 weeks, when they're feathering and it matches the outside. They need heat for less time than chicks."
+     " Watch them: huddled is cold, spread out and panting is hot. A heat plate is safer than a lamp."),
+    (r"\bwhen\b[^?]*\bducklings?\b[^?]*\bswim\w*\b|\bducklings?\b[^?]*\bswim\w*\b",
+     "Ducklings swimming: brooder ducklings have no waterproofing oil until they feather at about 4 to 5 weeks "
+     "(a mother duck oils hers), so they chill and can drown. From about a week old, short supervised swims in "
+     "a shallow dish of warm water with a way out, then dry them and back under the heat. Never unattended, "
+     "never cold water."),
+    (r"\bwhen\b[^?]*\bducklings?\b[^?]*\b(?:go|move|put)\b[^?]*\b(?:outside|out)\b",
+     "Ducklings can go outside full time at about 6 to 8 weeks, once they're fully feathered and the nights "
+     "stay above about 50 F; on warm days from about 2 to 3 weeks for a few supervised hours, with shade and "
+     "shelter from hawks."),
+    (r"\bhow many (?:drakes|males)\b[^?]*\bducks?\b|\b(?:drake|male) (?:to|per) (?:duck|hen|female)s?\b",
+     "Drakes to ducks: one drake for every 4 to 6 ducks at most, or none (ducks lay without one). Too many "
+     "drakes overmate the females, pulling feathers and injuring them, even drowning them in a pond. Extra "
+     "drakes can live together in a bachelor group away from the ducks."),
+    (r"\b(?:keep|clean)\w*\b[^?]*\bducks?'?\b[^?]*\bwater\b[^?]*\bclean\b|\bduck water\b[^?]*\bclean\b",
+     "Keeping duck water clean: ducks muddy it in minutes, so set waterers on a wire platform or a bed of "
+     "gravel over a drain, outside the house. Deep enough to dunk the whole head (eyes and nostrils), changed "
+     "daily; a kiddie pool emptied every day or two onto the garden. A spigot or hose nearby saves hours."),
+    (r"\bcan ducks?\b[^?]*\bfly\b|\b(?:do|will)\b[^?]*\bducks?\b[^?]*\bfly (?:away|off)\b",
+     "Can ducks fly? Most domestic breeds (Pekins, Rouens, Runners, Khaki Campbells) are too heavy to fly more "
+     "than a flutter. Mallards, Call ducks and Muscovies can fly well, and young, light ducks sometimes do: "
+     "clip one wing's flight feathers, or keep them in a covered run."),
+    (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\bducks?\b[^?]*\beat\b|\bwhat can ducks not eat\b|\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\bducks?\b",
+     "What ducks shouldn't eat: bread and crackers beyond a bite (they fill up on them and miss nutrition; "
+     "angel wing in young ducks), avocado, chocolate, onions, raw or dried beans, moldy or spoiled food, salty "
+     "snacks, and anything sugary. Lettuce, peas, chopped greens, worms and slugs are good treats."),
+    (r"\b(?:get|make)\b[^?]*\bducks?\b[^?]*\b(?:go in|go inside|go to bed|in at night)\b|\bducks?\b[^?]*\bwon'?t go in\b",
+     "Getting ducks in at night: make it routine at the same time each evening, with a treat or their feed "
+     "waiting inside and a light on. Walk slowly behind them, arms or a long stick held out wide to guide (they"
+     " move as a group), never chasing. A few evenings of this and most go in on their own."),
+    (r"\bduck eggs?\b[^?]*\bbetter\b|\bduck eggs? (?:vs\.?|or|and) chicken eggs?\b|\bdifference\b[^?]*\bduck eggs?\b",
+     "Duck eggs and chicken eggs: a duck egg is about 30 to 50% bigger, with a larger, richer yolk, more fat "
+     "and protein, and a thicker shell, so it keeps longer. They're prized for baking (cakes rise higher). Some"
+     " people allergic to chicken eggs can eat duck eggs, and the reverse; check with a doctor first."),
+    (r"\bcan (?:i|we|you)\b[^?]*\beat duck eggs\b|\bare duck eggs (?:safe|ok|okay|good) to eat\b",
+     "Duck eggs: yes, eat them like chicken eggs. Cook them until the white is firm and the yolk set, since a "
+     "duck egg's porous shell and wet nests can carry salmonella. Collect them daily, wash dirty ones in water "
+     "warmer than the egg just before use, and refrigerate them."),
+    (r"\b(?:keep|stop)\w*\b[^?]*\bducks?\b[^?]*\b(?:out of|from)\b[^?]*\bgarden\b",
+     "Keeping ducks out of a garden: a fence about 2 ft high is usually enough (most ducks don't fly), or "
+     "poultry netting. They eat seedlings and tender greens and trample beds, so keep them out until plants are"
+     " established, then let them in under watch to clear slugs and bugs."),
+    (r"\bducks?\b[^?]*\bslugs?\b|\bslugs?\b[^?]*\bducks?\b",
+     "Ducks and slugs: yes, ducks are among the best slug control there is, Indian Runners and Khaki Campbells "
+     "most of all, and they scratch less than chickens. Let them through the garden once plants are big enough "
+     "not to be eaten, mornings when slugs are out, and keep them off seedling beds."),
+    (r"\bbedding\b[^?]*\bducks?\b|\bducks?\b[^?]*\bbedding\b",
+     "Bedding for ducks: straw or pine shavings, deep, since ducks make a wet house. Never hay (it molds and "
+     "carries aspergillosis) or cedar shavings. Fork out wet spots often, add fresh on top, and keep their "
+     "water outside."),
+    (r"\b(?:do|does)\b[^?]*\bducks?\b[^?]*\bneed\b[^?]*\bgrit\b|\bgrit\b[^?]*\bducks?\b",
+     "Grit for ducks: yes, ducks need insoluble grit to grind food in the gizzard, chick-sized for ducklings "
+     "and coarser for adults, free choice in its own dish (ranging ducks find some). Layers need oyster shell "
+     "separately for calcium."),
+    (r"\bducks?\b[^?]*\bsneez\w*\b",
+     "A duck sneezing: a few sneezes after dunking its head are normal, clearing water from its nostrils, so "
+     "make sure water is deep enough to wash them. Constant sneezing with discharge, crusty nostrils, bubbles "
+     "at the eyes, or labored breathing is a respiratory infection or mold (check for moldy bedding or feed): "
+     "separate it and see a vet who treats poultry."),
+    (r"\b(?:give|bath\w*)\b[^?]*\bducks?\b[^?]*\bbath\b|\bbath\w*\b[^?]*\bducks?\b",
+     "A bath for ducks: they bathe themselves given a kiddie pool or tub deep enough to dunk and splash, "
+     "cleaned every day or two. A dirty or sick duck can bathe in a tub of lukewarm water indoors, supervised, "
+     "then dry off somewhere warm. Don't use soap: it strips the waterproofing oil."),
+)
+
+
 RABBITS_TWO = (
     (r"\bwhat\b[^?]*\b(?:vegetables|veggies|greens)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\beat\b[^?]*\b(?:vegetables|veggies|greens)\b",
      "Greens for rabbits: about a packed cup a day per 2 lb of rabbit, several kinds: romaine and other dark lettuces "
@@ -1960,7 +2037,7 @@ BEES_TWO = (
 
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
-    horse's care, next; then `FOWL`, ducks, geese, turkeys,
+    horse's care, next; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
     guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
@@ -1974,7 +2051,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS_TWO + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 
