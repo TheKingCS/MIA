@@ -103,6 +103,12 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Plumbing sweep (2026-12-13):** 40 everyday plumbing questions, now all in code: 13 had gone to the model, "where is
+  my water shut off valve?" said it wasn't in his inventory (`_WHERE_IS` now leaves the house's shutoff, panel,
+  meter and septic tank alone), and installing a garbage disposal got the jammed one's fix. New rows in
+  `core/house_fixes.FIXTURES` (wax ring, SharkBite, PVC glue, shower head and valve, P-trap, hot water running out,
+  calling a plumber) and `core/water_system.RULES` (outdoor faucet, well pressure tank and switch).
+  `tests/test_plumbing_sweep.py`.
 - **Chainsaw and firewood sweep (2026-12-13):** 40 questions on choosing a saw, files, crooked cuts, fuel mix, oiling,
   the felling notch, chaps, pinched bars, limbing, carburetors, bar length, gas or battery, chains, milling, firewood
   and dangerous trees; 20 had gone to the model, now all in code (`core/craft_rules.CHAINSAW`). "How do I cut down a

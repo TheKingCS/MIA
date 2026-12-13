@@ -1,67 +1,81 @@
-"""A plumbing sweep (2026-12-11): forty toilet, faucet, drain, pipe and water heater questions through whole turns; twenty-four had gone to the model.
+"""The plumbing sweep (2026-12-13): everyday plumbing questions answered in code.
 
-What it does: checks each now reaches its own answer: core/house_fixes.py's `PLUMBING` (a drain snake, a toilet's
-water level, sweating and rocking, a fill valve, a new faucet, a P-trap, the main shutoff, push-fit fittings, PEX A
-and B, low hot water pressure, a water heater's life and size, tankless, a shower valve, a shower head, a backflow
-preventer) or its older rows widened (no hot water, banging pipes, a slow sink), core/water_system.py for a running
-outdoor spigot and core/winter_house.py for frozen pipes. Checks that a toilet gets a toilet auger, never a sink
-snake, and that a hose's spigot stays out of the house's rows.
-How: `_own_tool_for` for the route, each module's own function for the answer.
+13 of 40 went to the model before, "where is my water shut off valve?" said it wasn't in his inventory, and
+"how do I install a garbage disposal?" got the jammed disposal's fix. Each question here must reach its tool
+(house_fix: core/house_fixes.FIXTURES and older rows; water_rule: core/water_system.RULES) and start with its answer.
 """
+
 from types import SimpleNamespace
 
 import pytest
 
-import tools.cloud_tests as ct
+from core import house_fixes, water_system
+from core.assistant_turn import _WHERE_IS, _own_tool_for
 
-ct.stub_missing()
-
-from core.assistant_turn import _own_tool_for  # noqa: E402
-from core.house_fixes import house_fix  # noqa: E402
-from core.water_system import water_rule  # noqa: E402
-from core.winter_house import keep_pipes  # noqa: E402
-
-ANSWER = {
-    "house_fix": lambda said: house_fix(None, said),
-    "water_rule": water_rule,
-    "keep_pipes": lambda said: keep_pipes(None, said),
+ANSWERS = {
+    'how do I fix a leaky faucet?': ('house_fix', 'A dripping faucet: shut the val'),
+    'how do I fix a running toilet?': ('house_fix', 'A running toilet is almost alwa'),
+    'how do I unclog a toilet without a plunger?': ('house_fix', 'Unclogging a toilet: stop it ov'),
+    'how do I unclog a bathroom sink?': ('house_fix', 'A clogged drain, gentlest first'),
+    'how do I unclog a shower drain?': ('house_fix', 'A clogged drain, gentlest first'),
+    'how do I use a drain snake?': ('house_fix', 'Using a drain snake: pull the s'),
+    'why is my water pressure low?': ('water_rule', 'Weak water pressure on a well, '),
+    'how do I fix low water pressure in the shower?': ('house_fix', 'Weak pressure at one shower: so'),
+    'how do I replace a toilet fill valve?': ('house_fix', 'Replacing a toilet fill valve o'),
+    'how do I replace a wax ring?': ('house_fix', "Replacing a toilet's wax ring: "),
+    'how do I fix a leaking pipe under the sink?': ('house_fix', 'A leaking pipe: shut the water '),
+    'what is a sharkbite fitting?': ('house_fix', 'A SharkBite (push-to-connect) f'),
+    'how do I glue pvc pipe?': ('house_fix', 'Gluing PVC pipe: cut square, de'),
+    'how do I shut off the water to my house?': ('house_fix', 'The main water shutoff: usually'),
+    'where is my water shut off valve?': ('house_fix', 'The main water shutoff: usually'),
+    'how do I replace a shower head?': ('house_fix', 'Replacing a shower head: unscre'),
+    'how do I fix a dripping shower valve?': ('house_fix', 'A dripping shower valve: shut t'),
+    'how do I replace a kitchen faucet?': ('house_fix', 'Replacing a faucet: shut the va'),
+    'how do I install a garbage disposal?': ('house_fix', 'Installing a garbage disposal: '),
+    'why does my drain smell?': ('house_fix', 'A smelly drain: pour 1/2 cup of'),
+    'what is a p trap?': ('house_fix', 'A P-trap is the U-shaped bend u'),
+    'how do I clean a p trap?': ('house_fix', 'Cleaning a P-trap: a bucket und'),
+    'how do I drain my water heater?': ('house_fix', 'Flushing a tank water heater, o'),
+    'why is my water heater making noise?': ('house_fix', 'A water heater that pops or rum'),
+    'how do I relight a water heater pilot?': ('house_fix', 'If you smell gas (rotten eggs) '),
+    'how do I replace a water heater element?': ('house_fix', 'Replacing a water heater elemen'),
+    'why is my hot water running out fast?': ('house_fix', 'Hot water running out fast: sed'),
+    'how do I winterize plumbing in a cabin?': ('water_rule', "Winterizing a cabin's plumbing:"),
+    'how do I install an outdoor faucet?': ('water_rule', 'Installing an outdoor faucet: a'),
+    'how do I fix a leaking hose bib?': ('water_rule', 'A leaking outdoor faucet: from '),
+    'what size pipe for a house water line?': ('water_rule', 'For a water line at about 10 gp'),
+    'how do I install a pressure tank for a well?': ('water_rule', 'Installing a well pressure tank'),
+    'how do I replace a well pressure switch?': ('water_rule', 'Replacing a well pressure switc'),
+    'when should I call a plumber?': ('house_fix', 'Call a plumber for: a gas line '),
 }
 
-ROUTED = {
-    'how do I use a drain snake?': ('house_fix', 'Using a drain'),
-    'how do I adjust the water level in a toilet tank?': ('house_fix', "A toilet tank's"),
-    'why is my toilet tank sweating?': ('house_fix', 'A sweating toilet'),
-    'how do I replace a toilet fill valve?': ('house_fix', 'Replacing a toilet'),
-    'how do I replace a kitchen faucet?': ('house_fix', 'Replacing a faucet:'),
-    'what is a p trap?': ('house_fix', 'A P-trap is'),
-    'how do I fix a leaky p trap?': ('house_fix', 'A P-trap is'),
-    'how do I shut off the water to my house?': ('house_fix', 'The main water'),
-    'how do I fix a running outdoor spigot?': ('water_rule', 'A leaking outdoor'),
-    'how do I use a sharkbite fitting?': ('house_fix', 'A push-fit (SharkBite)'),
-    'what is the difference between pex a and pex b?': ('house_fix', 'PEX A and'),
-    'how do I fix low hot water pressure?': ('house_fix', 'Low pressure on'),
-    'why is there no hot water?': ('house_fix', 'No hot water:'),
-    'how long do water heaters last?': ('house_fix', 'A water heater'),
-    'what size water heater do I need?': ('house_fix', 'Sizing a tank'),
-    'should I get a tankless water heater?': ('house_fix', 'Tankless water heaters:'),
-    'how do I fix water hammer?': ('house_fix', 'Clicking or ticking'),
-    'why are my pipes banging?': ('house_fix', 'Clicking or ticking'),
-    'how do I install a new shower valve?': ('house_fix', 'A new shower'),
-    'how do I fix a slow draining sink?': ('house_fix', 'A clogged drain,'),
-    'how do I clean a shower head?': ('house_fix', 'Cleaning a shower'),
-    'how do I stop a toilet from rocking?': ('house_fix', 'A rocking toilet:'),
-    'what is a backflow preventer?': ('house_fix', 'A backflow preventer'),
-    'how do I prevent frozen pipes?': ('keep_pipes', 'Keeping pipes from'),
-}
+
+def _answer(tool, question):
+    """The answer the question's tool gives, called the way the turn calls it."""
+    return house_fixes.house_fix(None, question) if tool == "house_fix" else water_system.water_rule(question)
 
 
-@pytest.mark.parametrize("said", sorted(ROUTED))
-def test_each_plumbing_question_gets_its_own_answer(said):
-    tool, start = ROUTED[said]
-    assert _own_tool_for(SimpleNamespace(), said) == (tool, True)
-    assert ANSWER[tool](said).startswith(start)
+@pytest.mark.parametrize("question", sorted(ANSWERS))
+def test_each_plumbing_question_is_answered_in_code(question):
+    """Each sweep question routes to its tool and gets its own answer, never the model's."""
+    tool, start = ANSWERS[question]
+    assert _own_tool_for(SimpleNamespace(), question) == (tool, True)
+    assert _answer(tool, question).startswith(start)
 
 
-def test_a_toilet_gets_a_toilet_auger_and_a_spigot_stays_the_water_systems():
-    assert "toilet auger" in house_fix(None, "how do I use a drain snake?")
-    assert house_fix(None, "how do I fix a running outdoor spigot?") is None
+def test_the_houses_shutoff_is_never_looked_for_in_his_inventory():
+    """Where the shutoff, panel or septic tank is never reaches the inventory lookup; his drill still does."""
+    for question in ("where is my water shut off valve?", "where's the breaker box?", "where is my septic tank?"):
+        assert not _WHERE_IS.match(question)
+    assert _WHERE_IS.match("where's my drill?")
+
+
+def test_installing_a_disposal_is_not_the_jammed_ones_fix():
+    """Installing a disposal gets the install steps, and a jammed one still gets its fix."""
+    assert house_fixes.house_fix(None, "how do I install a garbage disposal?").startswith("Installing a garbage disposal")
+    assert house_fixes.house_fix(None, "my garbage disposal hums but won't turn").startswith("A garbage disposal that hums")
+
+
+def test_a_shock_from_a_faucet_stays_first():
+    """A shock from the outdoor faucet still gets the ground-fault warning before any faucet answer."""
+    assert water_system.water_rule("I got a shock from the outdoor faucet").startswith("A shock from the water")

@@ -610,6 +610,54 @@ HEATING = (
      "It's slow to warm up, so it wants steady settings rather than big setbacks."),
 )
 
+# More plumbing (a plumbing sweep, 2026-12-13: 13 of 40 went to the model, "where is my water shut off valve?" looked in
+# his inventory, and installing a garbage disposal got the jammed one's fix), checked before `PLUMBING`: installing a
+# disposal, a wax ring, push-to-connect fittings, gluing PVC, a shower head, a dripping shower valve, cleaning a P-trap,
+# hot water that runs out, and when to call a plumber. Outdoor faucets, a cabin's winterizing and a well's
+# pressure tank and switch are the water system's (core/water_system.py).
+FIXTURES = (
+    (r"\binstall\w*\b[^?]*\b(?:garbage )?disposal\b|\b(?:garbage )?disposal\b[^?]*\binstall\w*\b",
+     "Installing a garbage disposal: power off at the breaker, the old one or the sink strainer out. Fit the new mounting "
+     "ring in the sink with plumber's putty under the flange, hang the disposal and turn its ring till it locks. If it "
+     "drains a dishwasher, knock the plug out of its inlet first. Connect the drain to the P-trap, wire it (or plug it "
+     "into a switched outlet), run water and check every joint for leaks."),
+    (r"\bwax ring\b|\btoilet\b[^?]*\b(?:rock\w*|leak\w* at the (?:base|floor))\b",
+     "Replacing a toilet's wax ring: shut the water, flush and sponge the tank and bowl dry, disconnect the supply line, "
+     "take off the nuts at the base, and lift the toilet straight up. Scrape off the old wax, check the flange isn't "
+     "broken (a repair ring fixes it), set the new ring on the flange (wax or a wax-free foam one), lower the toilet "
+     "straight down onto the bolts, press it down, and tighten the nuts evenly and gently: too tight cracks the china."),
+    (r"\bshark ?bite\b|\bpush[- ]to[- ]connect\b|\bpush[- ]fit\b",
+     "A SharkBite (push-to-connect) fitting joins copper, PEX or CPVC without solder or tools: cut the pipe square, "
+     "deburr it, mark the insertion depth, and push it in to the mark. A release tool takes it off. Good for repairs "
+     "and tight spots; they cost more than crimp fittings, and some codes don't allow them buried or behind walls."),
+    (r"\bglue\w*\b[^?]*\b(?:pvc|abs|cpvc)\b|\b(?:pvc|abs|cpvc)\b[^?]*\b(?:glue|cement)\w*\b",
+     "Gluing PVC pipe: cut square, deburr inside and out, dry-fit and mark it. Purple primer on the pipe end and inside "
+     "the fitting, then PVC cement on both, push it in with a quarter turn and hold it 30 seconds so it doesn't push "
+     "back out. Let it cure before water (often 2 hours for drains, longer for pressure and in cold). ABS uses its own "
+     "cement, no primer. Good airflow: the fumes are strong."),
+    (r"\b(?:replace|change|install)\w*\b[^?]*\bshower ?head\b",
+     "Replacing a shower head: unscrew the old one counterclockwise (a wrench with a rag over it to protect the finish), "
+     "clean the arm's threads, wrap them with 2 or 3 turns of plumber's tape clockwise, and screw the new one on hand "
+     "tight plus a little more. Run it and check for drips at the joint."),
+    (r"\bshower\b[^?]*\b(?:valve|faucet|handle)\b[^?]*\bdrip\w*\b|\bdrip\w*\b[^?]*\bshower (?:valve|faucet|handle|cartridge)\b",
+     "A dripping shower valve: shut the water at the house main (or the valve's own stops), take off the handle and trim, "
+     "and pull the cartridge (note its make; a cartridge puller helps on stuck ones). Take it to the store to match, or "
+     "replace its seals or washers on an older two-handle valve. Grease the new O-rings with silicone plumber's grease."),
+    (r"\bclean\w*\b[^?]*\bp[- ]?trap\b|\bp[- ]?trap\b[^?]*\bclean\w*\b",
+     "Cleaning a P-trap: a bucket underneath, unscrew the two slip nuts by hand (or with channel locks), take the trap "
+     "off and empty it, scrub it out with a bottle brush, check the washers, and put it back hand tight plus a quarter "
+     "turn. Run water and check for drips."),
+    (r"\bhot water\b[^?]*\b(?:runs? out|running out)\b",
+     "Hot water running out fast: sediment filling the tank (flush it), a failed lower element on an electric heater "
+     "(only the top heats, so a third of the tank), a broken dip tube (cold water mixing at the top), the thermostat set "
+     "low, or simply a tank too small for the house. Test elements with a meter, power off."),
+    (r"\b(?:call|hire|need)\w*\b[^?]*\bplumber\b",
+     "Call a plumber for: a gas line or a smell of gas (get out and call the gas company first), a sewer backup or a main "
+     "line clog, water you can't shut off, a burst pipe inside a wall, new lines that need a permit, a water heater "
+     "replacement where code needs it, or no water at all on a well you can't trace. Shut the water off first while you "
+     "wait."),
+)
+
 # plumbing, a second round (a plumbing sweep, 2026-12-11: each went to the model), after HEATING and before RULES
 PLUMBING = (
     (r"\b(?:use|using|run)\b[^?]*\b(?:drain )?(?:snake|auger)\b|\bdrain (?:snake|auger)\b",
@@ -1129,7 +1177,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). Cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
-    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`PLUMBING`), then
+    cleaning, and a septic field is the house's. Heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
     the wiring (`ELECTRIC`) come first after the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
@@ -1139,7 +1187,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
             return answer
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in HEATING + PLUMBING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
+    for pattern, answer in HEATING + FIXTURES + PLUMBING + ELECTRIC + RULES:  # heating, plumbing, then wiring first (2026-12-11)
         if re.search(pattern, said, re.I):
             return answer
     return None

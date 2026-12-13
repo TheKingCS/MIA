@@ -34,6 +34,24 @@ RULES = (
      "well pump's breaker, and have an electrician find it before anyone touches the pump, the pressure switch or wet "
      "fixtures again."),
     # a well and plumbing sweep (2026-12-11: each went to the model), first: each needs its own subject
+    # installing a well's pressure tank or replacing its switch (a plumbing sweep, 2026-12-13: they got the
+    # switch's settings)
+    (r"\b(?:install|replace|put in|add)\w*\b[^?]*\bpressure tank\b",
+     "Installing a well pressure tank: power off to the pump, drain the system. Set the tank's air charge (empty) to 2 "
+     "psi below the pressure switch's cut-in (a 40/60 switch: 38 psi), then plumb it in after the check valve with a "
+     "tank tee carrying the pressure switch, gauge, drain and relief valve. Fill slowly and check for leaks. Bigger "
+     "tanks mean the pump starts less often and lasts longer."),
+    (r"\b(?:install|replace|change|put in)\w*\b[^?]*\bpressure switch\b",
+     "Replacing a well pressure switch: power off at the breaker and tested dead (it's 240 V), drain the pressure to zero, "
+     "note or photograph the wiring, disconnect it and unscrew the switch from its nipple (clean or replace the small "
+     "pipe, which often clogs). Fit the same range (30/50 or 40/60), wire it as before, power on and watch it cut in and "
+     "out at the right pressures."),
+    # installing an outdoor faucet (a plumbing sweep, 2026-12-13: it went to the model)
+    (r"\b(?:install|add|put in)\w*\b[^?]*\b(?:outdoor|outside) (?:faucet|spigot|tap)\b|\binstall\w*\b[^?]*\b(?:frost[- ]free )?(?:hose bib|sillcock|spigot)\b",
+     "Installing an outdoor faucet: a frost-free sillcock long enough to reach inside the heated wall, tilted slightly "
+     "down to drain, with a built-in vacuum breaker. Tee off a cold line inside, add a shutoff valve on that branch, run "
+     "the pipe to the sillcock, seal the hole outside, and screw the flange to the siding. Shut the water and drain the "
+     "line first."),
     (r"\breset\w*\b[^?]*\bpressure switch\b|\bpressure switch\b[^?]*\breset\w*\b|\b(?:low[- ]pressure )?cut[- ]?off lever\b",
      "Resetting a well pump's pressure switch: many have a low-pressure cutoff lever on the side, which trips when "
      "pressure falls below about 10 psi (a dry well, a big leak, a failing pump). Hold the lever up (to \"start\") "

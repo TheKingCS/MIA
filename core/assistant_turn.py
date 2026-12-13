@@ -4185,6 +4185,19 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # plumbing (a plumbing sweep, 2026-12-13: 13 of 40 went to the model, and "where is my water shut off valve?"
+    # looked in his inventory); core/house_fixes.FIXTURES and core/water_system.RULES decide
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"where(?:'s| is) (?:my|the) (?:main )?water shut ?off(?: valve)?|how (?:do|can|should) (?:i|we) replace (?:a |the )?(?:toilet'?s? )?wax ring"
+                             r"|what(?:'s| is) a shark ?bite(?: fitting)?|how (?:do|can|should) (?:i|we) glue pvc(?: pipe)?|how (?:do|can|should) (?:i|we) (?:replace|change) (?:a |my |the )?shower ?head"
+                             r"|how (?:do|can|should) (?:i|we) fix a dripping shower (?:valve|faucet)|how (?:do|can|should) (?:i|we) clean (?:a |my |the )?p[- ]?trap"
+                             r"|why is my hot water running out(?: so)? fast|when should (?:i|we) call a plumber"
+                             r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) (?:install|add|put in) (?:an |a )?(?:outdoor|outside) (?:faucet|spigot|tap)"
+                              r"|how (?:do|can|should) (?:i|we) fix a leaking hose bib|how (?:do|can|should) (?:i|we) winteri[sz]e (?:the )?plumbing in (?:a |my |the )?cabin"
+                              r"|how (?:do|can|should) (?:i|we) install a pressure tank(?: for (?:a |my |the )?well)?|how (?:do|can|should) (?:i|we) replace (?:a |my |the )?(?:well )?pressure switch"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # a chainsaw's carburetor said the other way round (the chainsaw sweep, 2026-12-13); core/equipment_rules.ENGINE
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:adjust|tune) the carburet?or on my chainsaw\s*[?.!]*\s*$", re.I), True),
     # chainsaws and firewood (a chainsaw sweep, 2026-12-13: 20 of 40 went to the model, and a leaning tree got plain
@@ -9782,7 +9795,9 @@ _HOW_MANY_HAVE = re.compile(r"^\s*how many (?!days\b|weeks\b|months\b|hours\b|ye
 _HOW_MUCH_HAVE = re.compile(r"^\s*(?:hey mia,? )?how (?:much|many) (?!days\b|weeks\b|months\b|hours\b|years\b|time\b|money\b|"
                             r"cash\b|debt\b|water\b|feed\b|firewood\b|wood\b|food\b|fuel\b|gas\b)(?P<what>[\w' -]+?) "
                             r"(?:do|have) (?:i|we) (?:have|got|got left|left)(?: in stock| on hand| left)?\s*\??\s*$", re.I)
-_WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|our) (?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
+# the house's own shutoff, panel, meter and septic tank are never a thing he keeps (a plumbing sweep, 2026-12-13:
+# "where is my water shut off valve?" said it wasn't in his inventory)
+_WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|our) (?!(?:main )?(?:water )?shut ?off\b|(?:main )?water valve\b|breaker box\b|(?:electrical|breaker|main) panel\b|fuse box\b|septic tank\b|water meter\b)(?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
                        re.I)
 # "do I have a table saw?", "do we have any wood glue?": what his stores hold of it, only when one does (a whole-turn
 # sweep, 2026-12-03: it went to the model); never an appointment, a reason or a minute
