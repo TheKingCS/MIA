@@ -4185,6 +4185,20 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # critters in and around the house (a wildlife sweep, 2026-12-13: 26 of 40 went to the model, fire and carpenter
+    # ants got "ants inside"): house_fixes' `CRITTERS`; coyotes are core/animal_facts' predators.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get rid of (?:raccoons|possums|chipmunks|gophers|termites|cockroaches|carpenter bees|hornets|"
+        r"carpenter ants|fire ants|a wasp nest|yellow jackets in the ground|bats in (?:my|the|our) attic|"
+        r"ticks in (?:my|the|our) yard|fleas in (?:my|the|our) house|mosquitoes in (?:my|the|our) yard|"
+        r"woodpeckers on (?:my|the|our) house)|"
+        r"how do (?:i|we) keep raccoons out of (?:my|the|our) trash|how do (?:i|we) get squirrels out of (?:my|the|our) attic|"
+        r"how do (?:i|we) get a bat out of (?:my|the|our) house|how do (?:i|we) keep snakes away from (?:my|the|our) house|"
+        r"what do (?:i|we) do if (?:i|we) find a snake in (?:my|the|our) house|how do (?:i|we) tell if a snake is venomous|"
+        r"how do (?:i|we) keep mice out of (?:my|the|our) car|how do (?:i|we) tell if (?:i|we) have termites|"
+        r"how do (?:i|we) keep birds from nesting on (?:my|the|our) porch|how do (?:i|we) keep bears away from (?:my|the|our) house"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) keep coyotes away\s*[?.!]*\s*$", re.I), True),
     # using less energy and water (an energy sweep, 2026-12-13: 25 of 40 went to the model): house_fixes' `ENERGY` and
     # its older heat pump row.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

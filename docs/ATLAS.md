@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2612 files, 544,383 lines; 2612 files describe themselves; 27,801 of 27,947 classes and functions are documented.
+2613 files, 544,579 lines; 2613 files describe themselves; 27,805 of 27,951 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 307,376 lines; 13,584 of 13,662 classes and functions documented
+949 files, 307,498 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1241 files, 150,498 lines; 11,773 of 11,841 classes and functions documented
+1242 files, 150,572 lines; 11,777 of 11,845 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2462,6 +2462,7 @@
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
 - `tests/test_why_graph.py`: Slice B, "Remember Why": the reason chain on Intents, the evidence builder (core/why_graph.py), the tools (core/assistant_why_actions.py), and the Perspective path. Checks facts and structure, never wording.
+- `tests/test_wildlife_sweep.py`: A wildlife sweep (2026-12-13): forty everyday questions on critters in and around the house through whole turns; twenty-six had gone to the model and two got the wrong answer.
 - `tests/test_win_controls.py`: Her hands inside a program in the Windows app (core/win_controls.py, DEC-0309 W3): UI Automation's controls read in mia-atspi's shape and role names, structural ones walked through, a password field's text never read or typed, nothing done to a control that changed since she read it; and, on Windows
 - `tests/test_win_windows.py`: Her hands on his windows in the Windows app (core/win_windows.py, DEC-0309 W3): which of Windows' windows are the taskbar's, the halves of a work area, and each action as the Windows calls it makes (through a stand-in), plus, on Windows itself (the Windows CI), a real window of the test's own listed
 - `tests/test_windows_desktop.py`: MIA as a Windows app (core/windows_desktop.py, gui/windows_tray.py, the web view's page_address): whether the tray runs, the "Ask MIA" hotkey as RegisterHotKey reads it, the sign-in start's command and its Run entry (through a stand-in registry), the pure parts of the tray (which notifications pop, 

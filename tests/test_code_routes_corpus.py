@@ -36,7 +36,10 @@ EVERYDAY = (
     "what's the weather tomorrow?", "I started the tomato seeds today",
     "the fire pit project is going well", "how much feed is left?", "the goats got out again",
     "how do i tell if my dog has mites", "what should i do about head lice", "how do I clean the water tank",
-    "how do I build a fire pit", "how do I water the tomatoes?",
+    # ("how do I build a fire pit" is kept in code now, shop_facts' OUTDOOR row with its burn rules and distances: an
+    # outdoor building sweep, 2026-12-13; tests/test_outdoor_building_sweep.py. The fire-making lesson still never
+    # takes it: tests/test_review_sweep_6.py)
+    "how do I water the tomatoes?",
     # the business and money
     "I sold 3 cutting boards today", "Sarah paid her deposit", "what did I make this month?",
     "how much margin did the shop make?", "send Sarah her quote", "how much do I owe on the truck?",

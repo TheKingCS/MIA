@@ -56,6 +56,9 @@ the gas shutoff, stairs, bathroom slips, chemicals, and old paint and batteries.
 An energy sweep (2026-12-13) adds `ENERGY` after `SAFETY`: thermostats, air leaks, windows, vents, fans, LEDs, the
 biggest users, the water heater, heat pumps, solar's first questions, the meter, phantom loads, curtains, the attic,
 an energy audit, outlets, the water bill and a drip's waste, and pipe insulation.
+A wildlife sweep (2026-12-13) adds `CRITTERS` after `ENERGY`: raccoons, squirrels and bats, wasps and carpenter bees,
+snakes, mice in a car, termites, carpenter and fire ants, ticks, fleas, cockroaches, mosquitoes, nesting birds,
+woodpeckers, chipmunks, bears, possums and gophers.
 """
 
 from __future__ import annotations
@@ -1451,6 +1454,110 @@ ENERGY = (
 )
 
 
+# Critters in and around the house (a wildlife sweep, 2026-12-13: 26 of 40 went to the model, and fire ants and
+# carpenter ants got "ants inside"): raccoons, squirrels and bats in the attic, wasps, yellow jackets, hornets and
+# carpenter bees, snakes, mice in a car, termites, carpenter and fire ants, ticks, fleas, cockroaches, mosquitoes,
+# nesting birds, woodpeckers, chipmunks, bears, possums and gophers. Checked before the exclusion (which keeps a car's
+# or a cat's words off the house's rows). Livestock predators are core/animal_facts'.
+CRITTERS = (
+    (r"\braccoons?\b(?![^?]*\b(?:chickens?|hens?|coop|ducks?|poultry|birds|livestock|corn|sweet corn)\b)",
+     "Raccoons: take away what draws them: trash in cans with locking lids or bungee cords (or kept in the garage "
+     "until pickup day), no pet food outside, bird feeders in at night, fallen fruit picked up, compost in a closed bin. "
+     "Close gaps into the attic, chimney (a cap) and under the porch with hardware cloth. In an attic with young in "
+     "spring, wait until they leave or call a wildlife removal service. Never corner one; they can carry rabies."),
+    (r"\bsquirrels?\b[^?]*\b(?:attic|roof|walls?|house|soffit|eaves|chimney)\b",
+     "Squirrels in the attic: find their hole (chewed soffit, roof vent, gable vent). In spring there may be young: "
+     "wait until they're grown, or call a wildlife service. Put a one-way exclusion door over the hole for a few days "
+     "until nothing's going in, then close it with hardware cloth or metal flashing, and close every other gap. Trim "
+     "branches 6 to 8 ft back from the roof."),
+    (r"^(?![^?]*\b(?:baseball|softball|cricket|wiffle)\b)[^?]*\bbats?\b[^?]*\b(?:house|home|room|bedroom|attic|walls?|roof|chimney|inside)\b",
+     "A bat in the house: close interior doors, open a window or outside door in that room, turn off the lights, and "
+     "let it fly out. If it lands, put a box over it, slide card under, and release it outside. Never touch it "
+     "bare-handed. If it was in a room with someone asleep, a child, or anyone who can't say whether they were "
+     "touched, keep it (safely) and call your health department about rabies. Bats in the attic: many are protected; "
+     "seal them out with one-way exclusion devices only after the young can fly (late summer to fall)."),
+    (r"\b(?:wasps?|hornets?|paper wasps?|yellow ?jackets?)\b(?! (?:sting|stung|bite))",
+     "Wasps, hornets and yellow jackets: leave a nest alone if it's out of the way; they die off in fall. To remove "
+     "one: at night (they're all home and slow), long sleeves, gloves and a face cover, a wasp and hornet spray that "
+     "reaches 15 to 20 ft, then leave and check the next day. Yellow jackets in a ground hole: dust or spray into the "
+     "hole at night, never block it or pour gasoline. A big nest, one in a wall, or anyone allergic: a pest control "
+     "service. A sting with swelling of the face or trouble breathing is an emergency."),
+    (r"\bcarpenter bees?\b",
+     "Carpenter bees drill neat round 1/2 in holes in bare wood (eaves, decks, fascia). Puff an insecticide dust "
+     "into each hole in spring or late summer (or wait until fall), then plug the holes with wood dowels or caulk "
+     "and paint or stain the wood: they avoid painted wood. Males hover and bluff but can't sting. Bee traps help."),
+    (r"^(?![^?]*\b(?:drains?|toilets?|pipes?|plumb\w*|sinks?|tubs?|augers?|plants?|cameras?|lines?|cords?)\b)[^?]*(?:"
+     r"\bsnakes?\b[^?]*\b(?:house|home|yard|garage|basement|porch|away)\b|\bsnakes?\b[^?]*\b(?:venomous|poisonous)\b|\b(?:venomous|poisonous) snakes?\b)",
+     "Snakes: treat any snake you can't name as venomous, and keep back (a snake strikes about half its length). "
+     "One in the house: keep pets and children out, close the room, and open an outside door; or sweep it gently "
+     "into a bin with a broom, or call animal control. You can't reliably tell a venomous one by eye pattern or head "
+     "shape: learn your area's few venomous kinds from a local guide. To keep them away: cut grass short, remove wood "
+     "and rock piles near the house, seal gaps under doors and foundations, and control mice. A bite: keep still and "
+     "calm, the limb at heart level, and call your emergency number."),
+    (r"\b(?:mice|mouse|rats?|rodents?)\b[^?]*\b(?:car|truck|engine|vehicle)\b",
+     "Keeping mice out of a car: no food or wrappers inside, the car moved or driven often, and the hood propped open "
+     "overnight (they like the warm dark engine bay). Peppermint oil, dryer sheets or a rodent repellent tape on the "
+     "wires help a little; snap traps around the tires work better. Check the cabin air filter for nests, and the "
+     "wiring: they chew soy-based insulation."),
+    (r"\btermites?\b",
+     "Termites: look for mud tubes (pencil-wide) up the foundation, wood that sounds hollow or crumbles, discarded "
+     "wings by windows in spring, and tiny pellets (drywood termites). If you see signs, get a pest control "
+     "inspection: treatment is a soil barrier (liquid termiticide) or bait stations, a job for a licensed company. "
+     "Prevent them: no wood touching soil, firewood away from the house, gutters and grading keeping the foundation "
+     "dry, and a yearly inspection where they're common."),
+    (r"\bcarpenter ants?\b",
+     "Carpenter ants: big black ants and little piles of sawdust (frass) mean a nest in damp wood. Find and fix the "
+     "moisture (a leak, a rotted sill), replace the soft wood, and use slow-acting bait (sweet and protein) along "
+     "their trails so they carry it back; follow them at night to find the nest and dust it. Keep branches off the "
+     "house and firewood away from it."),
+    (r"\bfire ants?\b",
+     "Fire ants: a broadcast bait spread over the whole yard in spring or fall (when they're foraging, ground warm, "
+     "no rain due), then a mound treatment for any that remain; the bait is carried to the queen. Don't disturb a mound "
+     "first. Boiling water kills one mound but kills grass too. Stings: wash, cold pack; swelling of the face or "
+     "trouble breathing is an emergency."),
+    (r"\bticks?\b[^?]*\b(?:yard|lawn|property)\b",
+     "Fewer ticks in a yard: keep the grass short, clear leaf litter and brush, a 3 ft strip of wood chips or gravel "
+     "between the lawn and the woods, no wood piles near the house, and fence out deer. Chickens and guinea fowl eat "
+     "them. A yard spray in late spring helps. Check yourself, children and pets after time outside, and shower."),
+    (r"\bfleas?\b[^?]*\b(?:house|home|carpet|rugs?|bed)\b",
+     "Fleas in the house: treat every pet with a vet's flea product first, the same day. Vacuum daily for two weeks "
+     "(floors, rugs, furniture, under cushions) and throw the bag out; wash pet bedding hot; then a flea spray with an "
+     "insect growth regulator for carpets. Eggs keep hatching for weeks, so keep at it for a month."),
+    (r"\b(?:cockroach\w*|roaches)\b",
+     "Cockroaches: take away food and water: dishes done at night, food in sealed containers, crumbs swept, leaks "
+     "fixed. Gel baits in small dots under sinks, behind appliances and in cracks, and boric acid dust in wall voids; "
+     "no sprays near the baits. Seal gaps around pipes. A big infestation: a pest control service."),
+    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch)\b",
+     "Fewer mosquitoes in a yard: tip out standing water weekly (buckets, tires, gutters, plant saucers, birdbaths: "
+     "change it twice a week); mosquito dunks (BTi) in rain barrels and ponds, safe for animals; keep grass short; and "
+     "a fan on the porch (they're weak fliers). Repellent with DEET, picaridin or oil of lemon eucalyptus on people."),
+    (r"\bbirds?\b[^?]*\bnest\w*\b[^?]*\b(?:porch|house|eaves|light|gutter|roof)\b",
+     "Keeping birds from nesting on a porch: remove nests before any eggs (in many places active nests of wild birds "
+     "are protected), then block the spot: netting, a sloped board, or bird spikes on ledges, and keep at it in "
+     "spring. Shiny tape or a fake owl helps a little. Once there are eggs, wait until the young have flown."),
+    (r"\bwoodpeckers?\b",
+     "Woodpeckers on the house: they drum to call or dig for insects (check for carpenter bees or ants in the "
+     "siding), so treat the insects and fill the holes. Hang bird netting from the eaves over the spot, or shiny "
+     "tape or pinwheels; a suet feeder away from the house can draw them off. Many are protected: scare, never harm."),
+    (r"\bchipmunks?\b",
+     "Chipmunks: take the bird feeder away or catch the seed, keep plantings, wood and rock piles away from the "
+     "foundation, and put L-shaped hardware cloth under patios and walls. Live traps baited with peanut butter work "
+     "where it's legal to release them; a bucket trap where it isn't. They rarely do real harm."),
+    (r"\bbears?\b[^?]*\b(?:away|out|house|yard|property|trash|garbage|feeders?)\b(?![^?]*\b(?:see|meet|encounter)\b)",
+     "Keeping bears away: no food outside: trash in a bear-resistant can or the garage until pickup, bird feeders "
+     "down from spring to late fall, grills cleaned, pet food in, compost without meat or fish, fallen fruit picked up. "
+     "An electric fence around chickens, bees and the garden. Never feed one: a fed bear becomes a problem bear."),
+    (r"\b(?:possums?|opossums?)\b(?![^?]*\b(?:chickens?|hens?|coop|eggs?)\b)",
+     "Possums: they're harmless and eat ticks and slugs, and move on in a few days. Take away what draws them (pet "
+     "food, trash, fallen fruit) and close gaps under porches and sheds with hardware cloth after they've left for the "
+     "night (sprinkle flour at the hole: tracks going out mean it's empty)."),
+    (r"\bgophers?\b",
+     "Pocket gophers (fan-shaped mounds, plugged holes): trapping works best: find the main tunnel with a probe "
+     "between the mound and the next, and set two traps facing opposite ways, covered. Line raised beds and new tree "
+     "planting holes with 1/2 in hardware cloth. Repellents and flooding rarely work."),
+)
+
+
 # a dryer, oven or freezer that isn't the kitchen's or laundry's (a hair dryer, a camper's fridge, a grain dryer)
 _NOT_APPLIANCE = re.compile(r"\b(?:hair|blow|grain|food|clothes ?line) dryers?\b|\b(?:car|truck|camper|rv|boat|van|"
                             r"trailer|dorm|mini|solar|propane|12 ?v(?:olt)?)\b", re.I)
@@ -1759,7 +1866,8 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
+    in and around the house (`CRITTERS`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
@@ -1769,7 +1877,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):
