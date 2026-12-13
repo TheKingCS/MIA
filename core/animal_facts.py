@@ -319,7 +319,8 @@ BEES_HOW = (
      " slightly warm so it flows (a warm room, never over about 105 F or it loses its flavor and enzymes). Let it st"
      "and a day for bubbles and wax to rise, skim, then bottle from the bottom. Keep everything dry; water ferments "
      "honey."),
-    (r"\bwhy (?:did|does|is) (?:my |the )?honey (?:crystalliz\w*|harden\w*|go(?:ne)? (?:hard|solid|grainy)|turn\w* (?:hard|solid|grainy|white))\b|\bhow (?:do|can|should) (?:i|we|you) (?:fix|decrystallize|soften|melt) (?:crystallized |hard )?honey\b",
+    (r"\bwhy (?:did|does|is) (?:my |the )?honey (?:crystalliz\w*|harden\w*|go(?:ne)? (?:hard|solid|grainy)|turn\w* (?:hard|solid|grainy|white))\b|\bhow (?:do|can|should) (?:i|we|you) (?:fix|decrystallize|soften|melt) (?:crystallized |hard )?honey\b|"
+     r"\b(?:keep|stop|prevent)\w*\b[^?]*\bhoney\b[^?]*\bcrystal\w*\b",
      "Crystallized honey is still good: real honey crystallizes over time, faster when cool and from some flowers (c"
      "anola, clover). To soften it, set the jar in warm water (not over about 110 F) and stir until clear; don't mic"
      "rowave it. Store it at room temperature, not the fridge. Some people prefer it creamed."),
@@ -364,14 +365,15 @@ BEES = (
      "Site them in morning sun, out of the wind, near water and away from paths. Expect no honey the first year. "
      "Check your town's and state's rules (some require registering hives). Anyone allergic to stings sees a doctor "
      "about an epinephrine plan first. Ask \"how much does it cost to start a beehive?\" for the costs."),
-    (r"\b(?:mite count|count\w* (?:the )?mites|alcohol wash|sugar roll)\b",
+    (r"\b(?:mite count|count\w* (?:the )?mites|alcohol wash|sugar roll)\b|\b(?:check|test|monitor)\w*\b[^?]*\bvarroa\b",
      "A mite count (an alcohol wash, the most accurate): take about half a cup of bees (about 300) off a brood frame, "
      "never the queen (find her, or check the frame first), into a jar with rubbing alcohol or windshield washer "
      "fluid; shake it hard for a minute and pour it through a mesh into a white tray, and count the mites. Divide by "
      "3 for mites per 100 bees. A sugar roll does the same without killing them: powdered sugar instead, roll it two "
      "minutes, and shake the mites out through a mesh lid. About 2 to 3 per 100 in summer and fall means treat. Count "
      "monthly from spring to fall."),
-    (r"\b(?:varroa|mites?)\b[^?]*\b(?:bees?|hives?|treat\w*|get rid|control\w*|kill\w*)\b|\b(?:treat\w*|get rid of)\b[^?]*\bvarroa\b",
+    (r"\b(?:varroa|mites?)\b[^?]*\b(?:bees?|hives?|treat\w*|get rid|control\w*|kill\w*)\b|\b(?:treat\w*|get rid of)\b[^?]*\bvarroa\b|"
+     r"\btreat\w*\b[^?]*\b(?:bees?|hives?)\b[^?]*\bmites?\b",
      "Varroa mites kill more colonies than anything else, so plan to manage them: count first (ask \"how do I do a "
      "mite count?\") and treat when they pass about 2 to 3 mites per 100 bees in summer and fall. Treatments, each by "
      "its label's temperatures and timing: oxalic acid (best when there's little or no brood), formic acid (works "
@@ -1589,6 +1591,26 @@ HENS = (
 # bottling and creamed honey, an inspection, a laying worker, swarm signs (the smoker, a mite wash and oxalic acid
 # stay the older rows', widened), wax moths, fondant, supers and an excluder, robbing, a sting (an allergic one is an emergency), combining hives,
 # a hive's site and a bee waterer.
+# A fourth round (a second beekeeping sweep, 2026-12-13: 10 of 40 went to the model): brood, drones and workers, and
+# selling honey (a mite count, treating and crystallized honey widened `BEES`' older rows instead). Checked first.
+BEES_FOUR = (
+    (r"\bwhat(?:'s| is) (?:the )?brood\b|\bbrood\b[^?]*\bmean\b",
+     "Brood is the young bees: eggs (like tiny grains of rice standing in the cells), larvae (white curled grubs in "
+     "milky food) and pupae under tan wax caps. A good brood pattern is solid, with few empty cells; spotty brood, "
+     "sunken or greasy caps, or a bad smell can mean a failing queen or disease."),
+    (r"\b(?:tell|know)\b[^?]*\bdrones?\b[^?]*\bworkers?\b|\bdrones? (?:vs\.?|or|and) workers?\b|\bwhat(?:'s| is| are) (?:a )?drones?\b",
+     "Drones and workers: drones are the males, stockier with huge eyes that meet at the top of the head and a blunt "
+     "rear; they have no stinger and do no work but mating. Workers are the smaller females that do everything else. "
+     "Drone brood has bullet-shaped, domed caps that stick up above the flat worker caps."),
+    (r"\b(?:can|how (?:do|can|should))\b[^?]*\bsell\w*\b[^?]*\bhoney\b|\bselling honey\b",
+     "Selling honey: in many places a small beekeeper can sell honey from home or at a market under simple rules, but "
+     "they depend on where you live, so check your local food authority (in the US, your state's cottage food or "
+     "agriculture department). A label usually needs the word honey, the net weight, and your name and address. Use "
+     "clean food-grade jars, keep it under 18.6% moisture so it doesn't ferment, and never sell honey from hives "
+     "treated with a product the label says not to use with supers on."),
+)
+
+
 BEES_TWO = (
     # a third round (a beekeeping sweep, 2026-12-13: these went to the model): ordering bees, what an inspection
     # looks for, capped brood, the syrup's ratio, extracting honey, a bee smoker's fuel and the gear to wear
@@ -1737,12 +1759,12 @@ def hen_answer(words: str) -> Optional[str]:
 
 
 def bee_answer(words: str) -> Optional[str]:
-    """Pure logic. Keeping bees as his words ask (`BEES_TWO`, its third round of rows from a 2026-12-13 sweep
-    leading it, and `BEES_HOW` first, swarm signs and preventing swarms
+    """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
+    selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
     among them, then `BEES`), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
     `say`."""
     said = str(words or "")
-    first = next((answer for pattern, answer in BEES_TWO + BEES_HOW if re.search(pattern, said, re.I)), None)
+    first = next((answer for pattern, answer in BEES_FOUR + BEES_TWO + BEES_HOW if re.search(pattern, said, re.I)), None)
     if first:
         return first
     if re.search(r"\bswarm\w*\b", said, re.I):

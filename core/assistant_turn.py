@@ -4200,6 +4200,15 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # bees, a fourth round (a beekeeping sweep, 2026-12-13: 10 of 40 went to the model): animal_facts' `BEES_FOUR`,
+    # older rows widened for a mite count, treating and crystallized honey, and the swarm, syrup and sting answers.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what do (?:i|we) do if (?:my|our|the) bees swarm|how do (?:i|we) check for varroa mites|"
+        r"how do (?:i|we) treat (?:my|our|the) hive for mites|"
+        r"when should (?:i|we) feed (?:my|our|the) bees sugar water|how do (?:i|we) make sugar syrup for bees|"
+        r"how do (?:i|we) keep honey from crystallizing|what does a bee sting allergy look like|"
+        r"what(?:'s| is) brood|how do (?:i|we) tell drones from workers|can (?:i|we) sell (?:my|our|the) honey"
+        r")\s*[?.!]*\s*$", re.I), True),
     # woodworking, a third round (a woodworking sweep, 2026-12-13: 18 of 40 went to the model, and "joints without
     # screws" got the lesson's butt joint with screws): craft_rules' `WOOD_THREE`, and older rows for sanding, blotchy
     # stain, milling, bowls, warping, wood burning and shop safety.

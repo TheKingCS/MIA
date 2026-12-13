@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2630 files, 547,920 lines; 2630 files describe themselves; 27,867 of 28,013 classes and functions are documented.
+2631 files, 548,002 lines; 2631 files describe themselves; 27,870 of 28,016 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 309,603 lines; 13,585 of 13,663 classes and functions documented
+949 files, 309,634 lines; 13,585 of 13,663 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1259 files, 151,808 lines; 11,838 of 11,906 classes and functions documented
+1260 files, 151,859 lines; 11,841 of 11,909 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1319,6 +1319,7 @@
 - `tests/test_baking_sweep.py`: A baking sweep (2026-12-11): forty baking questions through whole turns; thirty-three had gone to the model.
 - `tests/test_baking_sweep_two.py`: A second baking sweep (2026-12-13): forty everyday baking questions through whole turns; thirty-one had gone to the model.
 - `tests/test_bee_orchard_sweep.py`: A sweep of bee and orchard questions (2026-12-11): forty went through whole turns with a stubbed model; 30 had gone to the model (19 of the 20 about bees). Each now reaches code: keeping bees in core/animal_facts (`bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without
+- `tests/test_bee_sweep_five.py`: The fifth bee sweep: everyday beekeeping questions answered in code.
 - `tests/test_bee_sweep_four.py`: The fourth bee sweep (2026-12-13): everyday beekeeping questions answered in code.
 - `tests/test_bee_sweep_three.py`: A bee sweep three (2026-12-12): forty beekeeping and honey questions through whole turns; nineteen had gone to the model.
 - `tests/test_bee_sweep_two.py`: A second bee sweep (2026-12-11): forty beekeeping questions through whole turns; twenty-eight had gone to the model.
