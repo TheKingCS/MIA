@@ -4185,6 +4185,21 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # using less energy and water (an energy sweep, 2026-12-13: 25 of 40 went to the model): house_fixes' `ENERGY` and
+    # its older heat pump row.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"is a (?:programmable|smart) thermostat worth it|how do (?:i|we) find air leaks in (?:my|the|our) house|"
+        r"how do (?:i|we) seal around (?:the )?windows|should (?:i|we) close vents in unused rooms|are ceiling fans worth it|"
+        r"do led bulbs save money|what uses the most electricity in a house|is it cheaper to leave the heat on all day|"
+        r"how do (?:i|we) insulate (?:my|the|our) water heater|what temperature should (?:my|the|our) water heater be set at|"
+        r"is a heat pump worth it|how does a heat pump work|should (?:i|we) get solar panels|"
+        r"how do (?:i|we) read (?:my|the|our) electric meter|how do (?:i|we) find phantom power loads|"
+        r"should (?:i|we) unplug things when not in use|are thermal curtains worth it|"
+        r"how do (?:i|we) make (?:my|the|our) attic more efficient|what is an energy audit|"
+        r"should (?:i|we) replace (?:my|our|the) old windows|how do (?:i|we) insulate an outlet|"
+        r"does closing (?:the )?curtains keep heat in|how do (?:i|we) reduce (?:my|the|our) water bill|"
+        r"how much water does a dripping faucet waste|how do (?:i|we) insulate hot water pipes"
+        r")\s*[?.!]*\s*$", re.I), True),
     # driving and the road (a driving sweep, 2026-12-13: 16 of 40 went to the model): truck_facts' `DRIVING` and its
     # older overheating and windshield rows.
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

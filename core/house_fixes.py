@@ -53,6 +53,9 @@ the ice maker, an oven, a gas burner, a microwave, a range hood, a dehumidifier,
 A home safety sweep (2026-12-13) adds `SAFETY`, checked first: smoke alarms, fire extinguishers, an escape plan, a
 first aid kit, locks and doors, cameras, a sliding door, childproofing, a space heater, a flood, a hurricane, radon,
 the gas shutoff, stairs, bathroom slips, chemicals, and old paint and batteries.
+An energy sweep (2026-12-13) adds `ENERGY` after `SAFETY`: thermostats, air leaks, windows, vents, fans, LEDs, the
+biggest users, the water heater, heat pumps, solar's first questions, the meter, phantom loads, curtains, the attic,
+an energy audit, outlets, the water bill and a drip's waste, and pipe insulation.
 """
 
 from __future__ import annotations
@@ -1336,6 +1339,118 @@ SAFETY = (
 )
 
 
+# Using less energy and water (an energy sweep, 2026-12-13: 25 of 40 went to the model, air leaks got finding a water
+# leak and "are ceiling fans worth it?" installing one): a programmable thermostat, air leaks, sealing windows, closed
+# vents, ceiling fans, LEDs, the biggest users, heat left on, the water heater's blanket and setting, heat pumps,
+# solar's first questions, the meter, phantom loads, unplugging, curtains, the attic, an energy audit, old windows,
+# outlets, the water bill, a drip's waste and pipe insulation. Checked before the exclusion (which keeps "solar" off
+# the house's rows).
+ENERGY = (
+    (r"\bprogrammable thermostat\b|\bsmart thermostat\b[^?]*\b(?:worth|save)\b",
+     "A programmable or smart thermostat is worth it if you use its schedule: setting the heat back 7 to 10 F for 8 "
+     "hours a day (asleep or out) saves up to about 10 percent a year on heating and cooling. With a heat pump, use "
+     "small setbacks (a big one can bring on the costly backup heat)."),
+    (r"\b(?:find|finding|detect|locat)\w*\b[^?]*\b(?:air leaks?|drafts?)\b|\bair leaks?\b[^?]*\b(?:house|home)\b",
+     "Finding air leaks: on a cold, windy day, hold a lit incense stick or a damp hand around windows, doors, outlets "
+     "on outside walls, the attic hatch, plumbing and wiring holes, the fireplace damper and baseboards; the smoke "
+     "streams in at a leak. A cheap infrared thermometer finds cold spots. The biggest leaks are usually in the attic "
+     "floor and basement rim joists. A blower door test (an energy audit) finds them all."),
+    (r"\bseal\w*\b[^?]*\baround (?:the |my )?windows?\b|\bcaulk\w*\b[^?]*\bwindows?\b",
+     "Sealing around windows: outside, cut out cracked caulk and run exterior silicone or polyurethane caulk where the "
+     "trim meets the siding (leave the bottom weep holes open). Inside, take the trim off and fill the gap between the "
+     "window and the framing with low-expansion window foam, or caulk the trim to the wall. Weatherstrip the sashes; "
+     "shrink film for winter on old single panes."),
+    (r"\bclos\w*\b[^?]*\bvents?\b[^?]*\b(?:unused|empty|spare|rooms?)\b",
+     "Closing vents in unused rooms: usually not: a central furnace or AC moves the same air either way, so closed "
+     "vents raise duct pressure, push more air out of leaky ducts, and can freeze an AC coil or overheat a furnace. "
+     "Shut no more than about one in five, and keep the door open. Sealing the ducts saves more."),
+    (r"\bceiling fans?\b[^?]*\b(?:worth|save|saving|cost|efficient)\b",
+     "Ceiling fans are worth it: a fan uses about as much as a light bulb, and its breeze feels about 4 F cooler, so "
+     "you can set the AC higher. They cool people, not rooms: turn them off when you leave. In winter, slow and "
+     "reversed, they push warm air down from the ceiling."),
+    (r"\b(?:led|leds|led bulbs?|led lights?)\b[^?]*\b(?:save|worth|cost|cheaper)\b",
+     "LED bulbs save money: they use about 75 to 85 percent less power than old bulbs and last 15 to 25 times longer. "
+     "A 9 W LED gives the light of a 60 W bulb. Start with the lights on the most hours."),
+    (r"\bwhat\b[^?]*\b(?:uses?|draws?|costs?)\b[^?]*\bmost (?:electricity|power|energy)\b",
+     "What uses the most electricity in most houses: heating and cooling (often half the bill), then the water "
+     "heater, then the clothes dryer, the fridge and freezers, the oven and stove, and lighting; a well pump, a hot "
+     "tub, a heated shop or a pool pump can top the list where there is one. A plug-in watt meter or a whole-house "
+     "monitor shows yours."),
+    (r"\b(?:cheaper|better|save)\b[^?]*\b(?:leave|keep)\b[^?]*\bheat\w* on\b|\bheat\w* on all day\b",
+     "Leaving the heat on all day isn't cheaper: a house loses heat faster the warmer it is inside, so a lower "
+     "setting while you're out or asleep saves energy, even with the warm-up. The exception is a heat pump: use small "
+     "setbacks, since a big one can bring on the electric backup heat. And never so low that pipes freeze."),
+    (r"\binsulat\w*\b[^?]*\bwater heater\b|\bwater heater (?:blanket|jacket)\b",
+     "Insulating a water heater: worth it on an older tank that feels warm to the touch (a newer one is well "
+     "insulated). A fitted blanket, cut to keep the controls, the label and the pressure relief valve uncovered; on a "
+     "gas heater, never cover the top or the burner door. Insulate the first 6 ft of the hot and cold pipes too."),
+    (r"\bwhat temperature\b[^?]*\bwater heater\b|\bwater heater\b[^?]*\b(?:temperature|set (?:at|to))\b",
+     "Water heater temperature: 120 F (about 50 C) is the usual setting: hot enough for washing and safer against "
+     "scalding, and each 10 F lower saves 3 to 5 percent. Many health bodies advise storing at 140 F (60 C) against "
+     "Legionella, with mixing valves at the taps, for anyone elderly, ill or immune-weakened. Check it with a "
+     "thermometer at the tap nearest the heater."),
+    (r"\bheat pump\b[^?]*\b(?:worth|save|cost|good idea|should)\b|\bshould (?:i|we) get a heat pump\b",
+     "A heat pump is worth it in most climates: it moves heat rather than making it, so it gives 2 to 4 units of "
+     "heat for each unit of electricity, and it's the air conditioner too. Cold-climate models heat well below 0 F. "
+     "It pays best replacing electric, oil or propane heat, or with old AC due anyway; ask about rebates and tax "
+     "credits, and get the house sealed first so a smaller one will do."),
+    (r"^(?![^?]*\b(?:greenhouse|barn|shed|camper|rv|boat|cabin|pump|fence|coop|trailer)\b)[^?]*(?:"
+     r"\bshould (?:i|we) (?:get|buy|put (?:up|in)|install|go) (?:solar|solar panels?)\b|\bsolar panels?\b[^?]*\bworth\b)",
+     "Whether solar pays: a sunny, unshaded roof or yard facing south (north in the southern hemisphere), a roof "
+     "with 10 or more years left, your power price, and what your utility pays for power you send back (net "
+     "metering), plus any rebates. Sizing starts from the kWh on your bill (ask \"how many solar panels do I need?\"). "
+     "Get two or three quotes; off grid needs batteries, and grid-tied systems shut off in an outage without them."),
+    (r"\bread\w*\b[^?]*\b(?:electric|power|electricity) meter\b",
+     "Reading an electric meter: a digital one shows the total kWh (it may cycle through screens: the total is the "
+     "one without decimals or labeled kWh). An older dial meter: read the dials left to right, each the number the "
+     "hand has just passed (they alternate direction). Write it down, read again a week later: the difference is that "
+     "week's use."),
+    (r"\bphantom\b|\bvampire (?:power|loads?|draw)\b|\bstandby power\b",
+     "Phantom loads: things drawing power while off (TVs, game consoles, cable boxes, chargers, computers). Find them "
+     "with a plug-in watt meter, or by reading the meter with everything off at night. Put the worst on a power "
+     "strip or smart plug to switch off; they can be 5 to 10 percent of a bill."),
+    (r"\bshould (?:i|we) unplug\b|\bunplug\w*\b[^?]*\b(?:save|not in use)\b",
+     "Unplugging: worth it for things that draw power while off: TVs and entertainment centers, game consoles, "
+     "desktop computers, chargers, and anything with a glowing light or a remote (a power strip makes it one switch). "
+     "Not worth it for lamps, toasters and the like with plain on/off switches."),
+    (r"\b(?:thermal|insulated|blackout) (?:curtains|drapes)\b|\b(?:clos\w*|draw\w*)\b[^?]*\b(?:curtains|blinds|drapes)\b[^?]*\bheat\b",
+     "Curtains do keep heat in: closed at night in winter, insulated or thermal curtains cut a window's heat loss by "
+     "about a quarter or more, best floor-length and close to the wall at the top. Open them on sunny winter days to "
+     "let the sun in, and close them on summer days against it."),
+    (r"\battic\b[^?]*\b(?:efficient|efficiency|energy)\b",
+     "A more efficient attic: seal the air leaks in its floor first (around lights, pipes, wires, the chimney with "
+     "metal and fire caulk, the hatch weatherstripped and insulated), then insulation to about R-49 to R-60 in cold "
+     "climates, baffles to keep the soffit vents open, and ventilation working. Ducts in the attic: sealed and "
+     "wrapped."),
+    (r"\benergy (?:audit|assessment)\b",
+     "An energy audit: a trained auditor tests the house (a blower door that finds air leaks, an infrared camera for "
+     "missing insulation, checks of the furnace, ducts and water heater) and gives a list of fixes, cheapest payback "
+     "first. Many utilities offer one free or cheap. A do-it-yourself version: the air leak hunt, the attic's "
+     "insulation depth, and the bill's use by month."),
+    (r"\bshould (?:i|we) replace (?:my |our |the )?(?:old )?windows\b|\b(?:new|replac\w*) windows\b[^?]*\bworth\b",
+     "Replacing old windows rarely pays back on energy alone (it can take decades). Seal and weatherstrip them, add "
+     "storm windows or interior inserts, and use curtains first. Replace when they're rotten, broken, painted shut, "
+     "single-pane in a cold climate, or you're remodeling anyway: then double-pane low-E."),
+    (r"\binsulat\w*\b[^?]*\b(?:outlets?|switch(?:es)?|receptacles?)\b",
+     "Insulating outlets on outside walls: switch the breaker off, take off the cover plate, press a foam gasket on "
+     "(cut to fit the outlet or switch), and screw the plate back. Child-safety plugs in unused outlets stop more "
+     "draft. A big gap around the box: fill it with fire-rated caulk or low-expansion foam."),
+    (r"\b(?:reduce|lower|cut|save on)\b[^?]*\bwater bill\b",
+     "Lowering a water bill: fix leaks first (a running toilet can waste 200 gallons a day; check with food coloring "
+     "in the tank), low-flow shower heads and faucet aerators, full loads in the washer and dishwasher, shorter "
+     "showers, watering the garden early in the morning with drip lines, and a rain barrel for the garden. Read the "
+     "meter with nothing running: if it moves, there's a leak."),
+    (r"\bhow much water\b[^?]*\bdrip\w*\b|\bdrip\w*\b[^?]*\b(?:waste|wastes|wasting)\b",
+     "A dripping faucet wastes more than it seems: one drip a second is about 3,000 gallons (11,000 liters) a year. "
+     "It's usually a worn washer or cartridge, a cheap fix (ask \"how do I fix a dripping faucet?\")."),
+    (r"\binsulat\w*\b[^?]*\b(?:hot water |water |copper |pex )?pipes?\b(?![^?]*\bfreez\w*\b)",
+     "Insulating hot water pipes: foam pipe sleeves sized to the pipe (1/2 or 3/4 in), slit side down, joints taped, "
+     "mitered at corners; at least the first 6 ft from the water heater, and every run you can reach in a basement "
+     "or crawl space. Keep foam 6 in from a gas heater's flue (use fiberglass wrap there). Hot water arrives faster "
+     "and a few degrees warmer."),
+)
+
+
 # a dryer, oven or freezer that isn't the kitchen's or laundry's (a hair dryer, a camper's fridge, a grain dryer)
 _NOT_APPLIANCE = re.compile(r"\b(?:hair|blow|grain|food|clothes ?line) dryers?\b|\b(?:car|truck|camper|rv|boat|van|"
                             r"trailer|dorm|mini|solar|propane|12 ?v(?:olt)?)\b", re.I)
@@ -1644,7 +1759,7 @@ CLEANING = (
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
-    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
@@ -1654,7 +1769,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + appliances + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):
