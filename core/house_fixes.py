@@ -63,6 +63,9 @@ A second cleaning sweep (2026-12-13) adds `CLEANING_TWO` before `CLEANING`: soap
 pot, a mug, baseboards, fans, blinds, a couch, pet odor, vomit and gum, a car's inside and seats, walls, a stove top, a
 garbage can, a fridge, a deep-cleaned kitchen, a tub, a fireplace, a humidifier, a vacuum filter, pillows, sheets and
 a kettle.
+A second laundry sweep (2026-12-13) adds `LAUNDRY_TWO` before the cleaning rows: rust, paint and deodorant marks,
+fading jeans, a weighted blanket, static, whites, workout clothes, towels, detergent, cold water, care symbols, a hat,
+sneakers, pilling, a no-sew hem, a fitted sheet, winter clothes, moths and washing by hand.
 """
 
 from __future__ import annotations
@@ -1562,6 +1565,103 @@ CRITTERS = (
 )
 
 
+# Laundry and clothes, a second round (a laundry sweep, 2026-12-13: 23 of 40 went to the model, and deodorant marks
+# got a recipe for making deodorant): rust and paint stains, deodorant marks, fading jeans, a weighted blanket,
+# static, whites, workout clothes, smelly and stiff towels, how much detergent, cold water, the care symbols, a hat,
+# sneakers, pilling, a no-sew hem, a fitted sheet, storing winter clothes, moths and washing by hand. Checked before
+# the exclusion, with the cleaning rows.
+LAUNDRY_TWO = (
+    (r"\brust (?:stains?|marks?)\b[^?]*\b(?:clothes|shirt|fabric|laundry|jeans|whites?)\b|\brust\b[^?]*\bout of (?:clothes|fabric)\b",
+     "Rust stains on clothes: never bleach (it sets rust). Lemon juice and salt rubbed in, laid in the sun for an "
+     "hour or two, then washed; or a rust remover made for fabric (oxalic acid kind, like Whink), following its "
+     "label. Check the stain's gone before drying."),
+    (r"\bpaint\b[^?]*\b(?:out of|off)\b[^?]*\b(?:clothes|shirt|jeans|fabric|pants)\b",
+     "Paint on clothes: act while it's wet. Latex (water-based): scrape off the excess, flush from the back with warm "
+     "water, then dish soap worked in and rinsed; dried latex softens with rubbing alcohol. Oil-based: blot, then "
+     "paint thinner or turpentine on the back (test first, ventilate), then dish soap and wash. Don't dry it until "
+     "it's gone."),
+    (r"\bdeodorant (?:marks?|stains?|streaks?)\b|\bdeodorant\b[^?]*\boff (?:my |the )?(?:clothes|shirt|dress)\b",
+     "Deodorant marks: rub the white streak with a dry sock, a nylon stocking, a foam dryer sheet or the clothing's "
+     "own fabric; a baby wipe for stubborn ones. Built-up stains wash out with a soak in white vinegar and water "
+     "(1 to 4) for an hour. Let deodorant dry before dressing."),
+    (r"\bjeans\b[^?]*\b(?:fad\w*|keep (?:the )?colou?r|bleed\w*)\b|\b(?:fad\w*)\b[^?]*\bjeans\b",
+     "Keeping jeans from fading: wash them less (spot clean between), inside out, in cold water, on a gentle cycle "
+     "with a detergent for darks, then hang to dry out of direct sun. A cup of white vinegar in the first wash or two "
+     "helps set the dye."),
+    (r"\bweighted blankets?\b",
+     "Washing a weighted blanket: read its tag. Most have a removable cover: wash that alone, cold, gentle. The "
+     "insert: under about 15 lb, a large front-loader on gentle with cold water and mild detergent, then dry flat or "
+     "on low (heavier ones need a laundromat machine or spot cleaning). Glass bead fills take low heat; plastic "
+     "pellets, no heat."),
+    (r"\bstatic\b[^?]*\b(?:clothes|laundry|dryer|cling)\b|\bstatic cling\b",
+     "Static in clothes: take things out of the dryer while very slightly damp (overdrying causes it), dry synthetics "
+     "on low or hang them, use wool dryer balls or a ball of foil in the dryer, or a dryer sheet. A quick fix: a metal "
+     "hanger run over the clothes, or a little lotion on your hands."),
+    (r"\bkeep\w*\b[^?]*\bwhites? white\b|\bdingy whites\b",
+     "Keeping whites white: wash them only with whites, in the warmest water the label allows, with an oxygen "
+     "bleach (like OxiClean) added; dry in the sun when you can (it bleaches). Don't overload the machine or "
+     "overdose detergent (both leave them gray). Dingy ones: soak overnight in hot water with oxygen bleach."),
+    (r"\bwash\w*\b[^?]*\b(?:workout|gym|athletic|exercise|running) (?:clothes|gear|shirts?)\b",
+     "Washing workout clothes: soon after use (sweat sitting breeds smell), inside out, cold or warm on gentle, with "
+     "a sport detergent or a half cup of white vinegar in the rinse. No fabric softener and no high heat: they "
+     "clog and ruin the stretch and wicking. Hang them to dry."),
+    (r"\b(?:smell\w*|stink\w*|musty|mildew\w*)\b[^?]*\btowels?\b|\btowels?\b[^?]*\b(?:smell\w*|stink\w*|musty)\b",
+     "Smelly towels: wash them hot with a cup of white vinegar and no detergent, then again hot with half a cup of "
+     "baking soda (separately, not mixed), then dry completely. After that, less detergent, no softener, and hang them "
+     "spread out to dry between uses. Never leave wet towels in the washer."),
+    (r"\btowels?\b[^?]*\b(?:not absorbent|don'?t absorb|stiff|scratchy|rough)\b",
+     "Towels that won't absorb: fabric softener and dryer sheets coat the fibers: stop using them. Strip them with "
+     "a hot wash with a cup of vinegar, then another with half a cup of baking soda, and use less detergent from now "
+     "on. Wool dryer balls fluff them."),
+    (r"\bhow much (?:laundry )?detergent\b",
+     "How much detergent: less than the cap's line suggests: for a normal load in a high-efficiency machine about "
+     "1 to 2 tablespoons of liquid (a pod for a full load); more only for very dirty loads or hard water. Too much "
+     "leaves residue, stiffness, smell and dull colors, and is hard on the machine."),
+    (r"^(?![^?]*\b(?:dishes|dish|car|truck|hair|face|hands|vegetables|produce|chicken|meat|rice)\b)(?:[^?]*\b(?:wash|washing)\b[^?]*\bcold water\b|[^?]*\bcold water\b[^?]*\b(?:wash|laundry)\b)",
+     "Washing in cold water: yes, for most loads: today's detergents work in cold, it saves most of a wash's energy, "
+     "and colors last longer and shrink less. Use warm or hot for sheets, towels, underwear, very dirty or greasy "
+     "work clothes, and illness in the house."),
+    (r"\blaundry (?:symbols?|tags?|labels?)\b|\bcare (?:symbols?|labels?)\b",
+     "Laundry symbols: a tub is washing (dots for heat: one cold, two warm, three hot; a hand for hand wash; a line "
+     "underneath for gentle, two for very gentle); a triangle is bleach (an empty one any, striped non-chlorine only, "
+     "crossed none); a square with a circle is tumble dry (dots for heat); a plain square with lines, line or flat dry; "
+     "an iron with dots for heat; a circle is dry cleaning. An X over any means don't."),
+    (r"\b(?:wash|clean)\w*\b[^?]*\b(?:a |my |the )?(?:hats?|baseball caps?|ball caps?)\b",
+     "Washing a hat: a cotton or polyester cap by hand in a sink of cool water with a little detergent, scrubbing "
+     "the sweatband with a soft toothbrush, rinsed, then dried on a bowl or a towel roll to keep its shape. Wool or "
+     "cardboard-brimmed hats: spot clean only. Never a dryer."),
+    (r"\bclean\w*\b[^?]*\b(?:sneakers|tennis shoes|running shoes|trainers|canvas shoes|white shoes)\b",
+     "Cleaning sneakers: laces and insoles out; brush off dry dirt; scrub with warm water and a little dish soap or "
+     "laundry detergent and a soft brush (a magic eraser on white rubber soles). Canvas ones can go in the washer in "
+     "a pillowcase on cold and gentle. Stuff with paper and air dry, never in the dryer."),
+    (r"\bpill(?:ing|s|ed)\b[^?]*\b(?:sweaters?|clothes|fabric|shirts?)\b|\b(?:sweaters?|fabric)\b[^?]*\bpill(?:ing|s)\b",
+     "Pilling: a fabric shaver (lint shaver) or a sweater comb, on the garment laid flat; a disposable razor run "
+     "lightly works too. To prevent it: wash inside out on gentle, with like fabrics, and air dry."),
+    (r"\bhem\w*\b[^?]*\bwithout sewing\b|\bno[- ]sew hem\b|\bhem tape\b",
+     "Hemming without sewing: iron-on fusible hem tape (Stitch Witchery). Fold the hem up to the length you want "
+     "and press it, slip the tape inside the fold, and press with a hot iron and a damp cloth for 10 seconds a spot, "
+     "following the package. Fabric glue works for a quick fix. It holds through washing, though a sewn hem lasts "
+     "longer."),
+    (r"\bfold\w*\b[^?]*\bfitted sheets?\b",
+     "Folding a fitted sheet: hold it inside out by two adjacent corners, a hand in each; tuck one corner into the "
+     "other, then do the same with the other two corners, so you hold two stacked corners in each hand. Lay it flat, "
+     "fold the elastic edges in to make a rectangle, then fold it like a flat sheet."),
+    (r"\bstor\w*\b[^?]*\b(?:winter|summer|seasonal|out of season) clothes\b",
+     "Storing winter clothes: wash or dry clean everything first (stains and body oils draw moths and set in). Store "
+     "them in breathable cotton bags or plastic bins with lids, with cedar blocks or lavender, in a cool, dry, dark "
+     "place (not an attic or damp basement). Fold sweaters; hang coats in breathable covers. No vacuum bags for down "
+     "or wool long term."),
+    (r"\bmoths?\b[^?]*\b(?:closet|clothes|wool|sweaters?|drawers?)\b|\bclothes moths?\b",
+     "Clothes moths: empty the closet, vacuum it (corners, baseboards, under shelves) and throw the bag away. Wash "
+     "everything hot or dry clean it; freeze what can't be washed for 72 hours. Store wool in sealed bins, use cedar "
+     "and pheromone traps to catch males and see if they're gone. Larvae eat wool, silk and fur, especially soiled."),
+    (r"^(?![^?]*\b(?:car|truck|dishes|dish|hands|boat|bike|windows?)\b)[^?]*\bhand ?wash\w*\b",
+     "Washing by hand: a clean sink or basin of cool or lukewarm water with a little gentle detergent (a teaspoon or "
+     "so), the clothes submerged and gently squeezed through for a few minutes, soaked up to 30 minutes, then rinsed "
+     "in clean water until no suds. Press water out (never wring), roll in a towel, and dry flat or hung."),
+)
+
+
 # A second round of cleaning (a cleaning sweep, 2026-12-13: 26 of 40 went to the model, a ceiling fan's cleaning got
 # installing one and a kettle got the coffee maker): soap scum, stainless steel, hardwood floors, a burnt pot, a
 # stained mug, baseboards, ceiling fans, blinds, a couch, pet odor, vomit and gum in carpet, a car's inside and seats,
@@ -1989,7 +2089,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
-    in and around the house (`CRITTERS`), a second round of cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
+    in and around the house (`CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`) and the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
@@ -1999,7 +2100,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + CLEANING_TWO + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_HOUSE.search(said):

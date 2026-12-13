@@ -4185,6 +4185,19 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # laundry and clothes, a second round (a laundry sweep, 2026-12-13: 23 of 40 went to the model, and deodorant marks
+    # got a recipe for making deodorant): house_fixes' `LAUNDRY_TWO`; sewing a button back on is craft_rule's.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:get|remove) (?:sweat stains|rust stains|paint|deodorant marks|static|smell|pilling) "
+        r"(?:out of|off|from) (?:my |the |a )?(?:shirts?|clothes|towels?|sweaters?)|"
+        r"how do (?:i|we) keep (?:my )?(?:jeans from fading|whites white)|"
+        r"how do (?:i|we) wash (?:a |my |the )?(?:weighted blanket|workout clothes|hat)|why are my towels not absorbent|"
+        r"how much detergent should (?:i|we) use|can (?:i|we) wash clothes in cold water|what do laundry symbols mean|"
+        r"how do (?:i|we) clean (?:my )?sneakers|how do (?:i|we) hem pants without sewing|how do (?:i|we) fold a fitted sheet|"
+        r"how do (?:i|we) store (?:my )?winter clothes|how do (?:i|we) get rid of moths in (?:my|the) closet|"
+        r"how do (?:i|we) hand ?wash clothes"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) sew a button (?:back )?on\s*[?.!]*\s*$", re.I), True),
     # baking's troubles and techniques (a second baking sweep, 2026-12-13: 31 of 40 went to the model; whole recipes
     # stay the model's): kitchen_making's `BAKING`.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
