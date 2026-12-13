@@ -853,8 +853,30 @@ SHRUBS = (
 
 # The orchard (an orchard sweep, 2026-12-13: 14 of 40 went to the model, worms in apples got storing them, and curling
 # peach leaves got a drought's brown leaves), checked first: fruit for his zone, a pollinator tree, picking apples,
-# codling moth and the worms in apples, peach leaf curl, and figs where winters are cold.
+# codling moth and the worms in apples, peach leaf curl, and figs where winters are cold; and (a fruit tree sweep,
+# 2026-12-13) black on apple leaves, fruit splitting and young trees through winter.
 ORCHARD = (
+    # a fruit tree sweep (2026-12-13): black on apple leaves, peaches splitting, young trees through winter
+    (r"\bblack\b[^?]*\b(?:apple|pear|crabapple)\b[^?]*\bleaves\b|\b(?:apple|pear) (?:tree )?leaves\b[^?]*\bblack\b|"
+     r"\bsooty mold\b",  # apple scab asked by name keeps its own row
+     "Black on apple leaves is usually apple scab: olive-green to black velvety spots in spring that blotch the "
+     "leaves and leave corky black spots on the fruit, and leaves dropping by midsummer. It overwinters on fallen "
+     "leaves: rake them up or mow them in fall, prune for open air, and plant scab-resistant varieties (Liberty, "
+     "Enterprise, Freedom, Pristine). Sprays (sulfur, or captan) only prevent, from green tip through bloom every 7 to "
+     "10 days in wet weather. A black film that wipes off is sooty mold, growing on the honeydew of aphids or scale: "
+     "deal with the insects and it goes."),
+    (r"\b(?:peach|peaches|nectarines?|plums?|cherr\w*|apples?)\b[^?]*\b(?:split\w*|crack\w*)\b|\bsplit pits?\b",
+     "Fruit splitting: uneven water. After dry weather a heavy rain swells the fruit faster than its skin can stretch "
+     "(cherries and plums worst, right before picking), and peaches can also split at the pit when fruit sizes up too "
+     "fast early on. Water deeply every week or two in dry spells, mulch to even out the soil's moisture, and thin "
+     "heavy crops. Pick ripe fruit before a forecast rain. Cracked fruit rots and draws wasps: pick it up."),
+    (r"^(?![^?]*\b(?:deer|rabbits?|voles?|mice)\b)[^?]*?(?:\b(?:protect|winteriz\w*|wrap\w*|guard\w*|prepar\w*)\b[^?]*\b(?:young |new |fruit |baby )?(?:fruit )?trees?\b[^?]*\bwinter\b|"
+     r"\bwinter\b[^?]*\b(?:young|new) (?:fruit )?trees?\b|\bsunscald\b|\bwhite (?:paint|wash)\b[^?]*\btrees?\b)",  # deer and gnawers keep theirs
+     "Young fruit trees through winter: a cylinder of 1/4 in hardware cloth around the trunk, 2 in out and 2 ft high, "
+     "pushed into the soil (voles and rabbits girdle trunks under snow); paint the trunk with white latex paint thinned "
+     "half with water, or a light-colored tree guard, against sunscald on cold sunny days; pull mulch back a few inches "
+     "from the trunk; water deeply before the ground freezes. A deer cage where deer roam. Don't prune or feed late in "
+     "summer: soft new growth freezes."),
     (r"\b(?:what|which)\b[^?]*\bfruit (?:trees?|bushes)\b[^?]*\b(?:zone|grow here|my area|my climate)\b",
      "Fruit trees by hardiness zone, roughly: apples, pears, plums and sour cherries in zones 3 or 4 to 8 (cold-hardy "
      "varieties lower); peaches and sweet cherries 5 to 8; apricots 4 to 8 but bloom early and lose to frost; figs 7 to "
@@ -1011,7 +1033,8 @@ PROPAGATE = (
      "2/3 into moist ground, right way up (buds pointing up), or stand them in a jar of water until roots show. "
      "Keep them watered the first summer. Keep willows at least 50 ft from wells, septic lines and pipes: their "
      "roots go after water."),
-    (r"\btrue to (?:type|variety|seed)\b|\b(?:apple|pear|fruit|peach) (?:seeds?|pips?)\b[^?]*\b(?:grow|same|true)\b",
+    (r"\btrue to (?:type|variety|seed)\b|\b(?:apple|pear|fruit|peach) (?:seeds?|pips?)\b[^?]*\b(?:grow|same|true)\b|"
+     r"\b(?:apple|pear|peach) trees?\b[^?]*\bfrom (?:a |the )?(?:seeds?|pips?|cores?)\b",
      "Apple seeds don't grow true: every seed is a cross between its tree and whatever pollinated it, so the new "
      "tree's apples will be different and usually small and sour (good for cider or a rootstock, now and then a "
      "great new one), and a seedling apple takes 6 to 10 years to fruit. To get the same apple, graft it. Peaches "
@@ -1572,7 +1595,9 @@ RULES = (
      "frosted), American persimmons, pawpaws, hardy kiwi, and figs only with winter protection. Choose varieties by "
      "chill hours and disease resistance; your extension office's fruit list for your area is the best guide."),
     (r"\b(?:apple|pear|cherry|plum|fruit)\s+trees?\b[^?]*\b(?:pollinat\w*|cross[- ]pollinat\w*|another tree|two trees|self[- ]"
-     r"(?:fertile|pollinat\w*))\b|\bpollinat\w*\b[^?]*\b(?:apple|pear|cherry|plum)\s+trees?\b",
+     r"(?:fertile|pollinat\w*))\b|\bpollinat\w*\b[^?]*\b(?:apple|pear|cherry|plum)\s+trees?\b|"
+     # "do I need two apple trees to get fruit?" (a fruit tree sweep, 2026-12-13)
+     r"\bneed\b[^?]*\b(?:two|2|another|a second)\b[^?]*\b(?:apple|pear|plum|cherry|fruit)\s+trees?\b",
      "Most apple trees need a pollinator: another apple variety (or a crabapple) blooming at the same time, within "
      "about 50 to 100 ft, with bees around. A few are partly self-fertile, but even they crop better with a partner. "
      "Triploid varieties (Jonagold, Mutsu, Gravenstein) make poor pollen, so they need two others. Most pears and "

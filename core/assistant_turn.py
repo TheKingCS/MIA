@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # the orchard, a third round (a fruit tree sweep, 2026-12-13: 10 of 30 went to the model): land_rules' `ORCHARD`
+    # (black on apple leaves, splitting fruit, young trees through winter, a pollinator), and the older planting,
+    # rootstock, dormant oil, bird netting, apple seed and cider rows.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) plant an? (?:apple|fruit|pear|peach) tree|"
+        r"what(?:'s| is) the best rootstock for an? (?:small )?orchard|"
+        r"do (?:i|we) need two apple trees(?: to get fruit)?|what(?:'s| is) that black stuff on (?:my|our|the) apple leaves|"
+        r"when do (?:i|we) spray dormant oil|why are (?:my|our|the) peaches splitting|"
+        r"how do (?:i|we) keep birds out of (?:my|our|the) cherry trees?|"
+        r"how do (?:i|we) protect young fruit trees in winter|can (?:i|we) grow an apple tree from (?:a )?seeds?|"
+        r"how do (?:i|we) make cider from (?:my|our|the) apples"
+        r")\s*[?.!]*\s*$", re.I), True),
     # butchering at home (a butchering sweep, 2026-12-13: 6 of 30 went to the model, and "how do I scald a pig?" got
     # the first aid for burns until the floor left a how-to's scalding out): kitchen_making's `MEAT`, and the
     # whetstone row for a skinning knife.
