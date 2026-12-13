@@ -59,6 +59,8 @@ an energy audit, outlets, the water bill and a drip's waste, and pipe insulation
 A wildlife sweep (2026-12-13) adds `CRITTERS` after `ENERGY`: raccoons, squirrels and bats, wasps and carpenter bees,
 snakes, mice in a car, termites, carpenter and fire ants, ticks, fleas, cockroaches, mosquitoes, nesting birds,
 woodpeckers, chipmunks, bears, possums and gophers.
+A household pest sweep (2026-12-13) adds `CRITTERS_TWO` just before it: rats (never at the chickens' feed), pantry
+moths, silverfish, house flies, the best mouse trap, ladybugs, drain flies, centipedes and keeping bugs out.
 A second cleaning sweep (2026-12-13) adds `CLEANING_TWO` before `CLEANING`: soap scum, stainless, hardwood, a burnt
 pot, a mug, baseboards, fans, blinds, a couch, pet odor, vomit and gum, a car's inside and seats, walls, a stove top, a
 garbage can, a fridge, a deep-cleaned kitchen, a tub, a fireplace, a humidifier, a vacuum filter, pillows, sheets and
@@ -1565,6 +1567,57 @@ CRITTERS = (
 )
 
 
+# Critters in the house, a second round (a household pest sweep, 2026-12-13: 15 of 30 went to the model, and rats got
+# the mice answer): rats, pantry moths, silverfish, house flies, the best mouse trap, ladybugs, drain flies,
+# centipedes and keeping bugs out. Checked just before `CRITTERS`.
+CRITTERS_TWO = (
+    (r"^(?![^?]*\b(?:chickens?|hens?|coop|feed|pet rats?|my rat)\b)[^?]*?\b(?:get rid of|keep|kill|trap|catch|stop)\w*\b[^?]*\brats?\b",
+     "Rats: they need bigger measures than mice. Seal holes with hardware cloth, metal flashing or concrete "
+     "(they chew through foam and steel wool alone): a rat fits through a quarter-sized gap. Take away food: "
+     "bird seed, pet and chicken feed in metal cans, compost closed, woodpiles off the ground. Set rat-size "
+     "snap traps along walls, trigger toward the wall, baited with peanut butter, several at once. Skip poison "
+     "where pets, owls or children could reach it or a dead rat. A big infestation is a pest control company's "
+     "job."),
+    (r"\bpantry moths?\b|\b(?:moths?|bugs|weevils)\b[^?]*\b(?:pantry|flour|rice|cereal|grains?)\b",
+     "Pantry moths: throw out anything with webbing, larvae or holes (check flour, grains, cereal, nuts, dried "
+     "fruit, pet food and birdseed). Vacuum the shelves and every crack, wipe them with soapy water or vinegar,"
+     " and store food in glass or tight plastic containers. Freezing new flour and grains for 4 days kills "
+     "eggs. A pheromone trap shows whether they're gone."),
+    (r"\bsilverfish\b",
+     "Silverfish: they live on damp and paper. Dry the house out: a dehumidifier to under 50%, leaks fixed, the"
+     " bathroom and basement aired. Clear out old cardboard, papers and books from damp places, seal cracks "
+     "along baseboards, and set sticky traps. Food-grade diatomaceous earth, dusted dry into cracks, finishes "
+     "them."),
+    (r"\bhouse ?flies\b|\b(?:flies)\b[^?]*\b(?:in|inside) (?:my |the |our )?(?:house|home|kitchen)\b",
+     "House flies: they breed in garbage, compost and manure outside, so keep trash cans closed and emptied, "
+     "manure and compost away from the house, and pet waste picked up. Keep screens whole and doors shut, wipe "
+     "up food, and use fly strips, a swatter or a fly trap baited outside, away from the door."),
+    (r"\bbest\b[^?]*\bmouse ?traps?\b|\bmouse ?traps?\b[^?]*\b(?:best|work|which)\b|\bwhat\b[^?]*\bmouse ?traps?\b",
+     "The best mouse trap: the plain wooden snap trap: cheap, quick and sure. Set several along walls where you"
+     " see droppings, trigger end toward the wall, baited with a dab of peanut butter. Enclosed snap traps or "
+     "electric traps are safer around pets and children. Skip glue traps (cruel and slow) and poison indoors "
+     "(they die in the walls). Live traps work only if you release them miles away."),
+    (r"\b(?:lady ?bugs?|ladybirds?|asian lady beetles?)\b[^?]*\b(?:house|home|inside|indoors|windows?)\b|\b(?:get rid of|keep)\b[^?]*\b(?:lady ?bugs?|asian lady beetles?)\b",
+     "Ladybugs in the house (usually Asian lady beetles, coming in to winter): vacuum them up (a stocking "
+     "inside the hose lets you empty them outside); don't crush them, they stain and smell. They don't breed "
+     "indoors. Seal gaps around windows, doors, siding and vents in late summer to keep the next ones out."),
+    (r"\bdrain (?:flies|fly|gnats?)\b|\b(?:flies|gnats)\b[^?]*\b(?:drains?|sinks?|showers?)\b",
+     "Drain flies: they breed in the slime inside a drain. Find which drain (tape over each overnight; flies "
+     "stuck on the tape show it), then scrub inside it with a stiff drain brush, flush with very hot water, and"
+     " use an enzyme drain cleaner for a week. Fix any leak or standing water they could breed in. Bleach alone"
+     " flows past the slime."),
+    (r"\bcentipedes?\b",
+     "House centipedes: they're harmless to people and eat other bugs, but they mean damp. Run a dehumidifier "
+     "in the basement, fix leaks, clear clutter and boxes off the floor, seal cracks and gaps by the "
+     "foundation, and set sticky traps. Fewer other bugs means fewer centipedes."),
+    (r"\b(?:keep|stop)\b[^?]*\b(?:bugs|insects|pests)\b[^?]*\b(?:out|from coming in)\b[^?]*\b(?:house|home)\b|\bbug[- ]?proof\b[^?]*\b(?:house|home)\b",
+     "Keeping bugs out of the house: seal the gaps (caulk around windows, pipes and wires, door sweeps, "
+     "weatherstripping, whole screens), keep it dry (fix leaks, a dehumidifier in the basement), keep food "
+     "sealed and crumbs and trash cleaned up, and keep firewood, mulch and shrubs back from the walls. Yellow "
+     "bug lights by the doors draw fewer insects."),
+)
+
+
 def _tax_records(context) -> str:
     """How long to keep tax records: the IRS's rule when he lives in the US, else his tax agency's (it differs), with
     the same what-to-keep either way."""
@@ -2253,7 +2306,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
-    in and around the house (`CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
@@ -2264,7 +2317,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SAFETY + ENERGY + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):

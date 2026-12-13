@@ -4212,6 +4212,20 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # critters in the house, a second round (a household pest sweep, 2026-12-13: 15 of 30 went to the model):
+    # house_fixes' `CRITTERS_TWO`, and the older bed bug, mouse cleanup, spider, termite, wasp, bat and squirrel rows.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) know if (?:i|we) have bed bugs|how do (?:i|we) get rid of pantry moths|"
+        r"how do (?:i|we) get rid of silverfish|how do (?:i|we) get rid of house flies|"
+        r"what(?:'s| is) the best mouse trap|are mouse droppings dangerous|"
+        r"how do (?:i|we) get rid of spiders in (?:my|our|the) house|"
+        r"how do (?:i|we) get rid of ladybugs in (?:my|our|the) house|"
+        r"how do (?:i|we) know if (?:i|we) have termites|how do (?:i|we) get rid of wasps|"
+        r"how do (?:i|we) get rid of a bat in (?:my|our|the) house|"
+        r"how do (?:i|we) get rid of squirrels in (?:my|our|the) attic|"
+        r"how do (?:i|we) get rid of drain flies|how do (?:i|we) get rid of centipedes|"
+        r"how do (?:i|we) keep bugs out of (?:my|our|the) house"
+        r")\s*[?.!]*\s*$", re.I), True),
     # canning, a second round (a canning sweep, 2026-12-13: 12 of 30 went to the model, and green beans' pressure
     # canner and soup got a lesson's venting step): kitchen_making's `CANNING`; canning chicken stays canning_time's.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
