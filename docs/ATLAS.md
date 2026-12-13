@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2633 files, 548,240 lines; 2633 files describe themselves; 27,877 of 28,023 classes and functions are documented.
+2634 files, 548,397 lines; 2634 files describe themselves; 27,884 of 28,030 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 309,755 lines; 13,585 of 13,663 classes and functions documented
+949 files, 309,833 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1262 files, 151,976 lines; 11,848 of 11,916 classes and functions documented
+1263 files, 152,055 lines; 11,854 of 11,922 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1684,6 +1684,7 @@
 - `tests/test_home_systems_sweep.py`: A sweep of the house's systems (2026-12-11): forty septic, water heater, well, furnace, chimney, plumbing and electrical questions went through whole turns with a stubbed model; 20 had gone to the model. Each now reaches core/house_fixes (what never goes in a septic system, finding the tank and its 
 - `tests/test_home_trouble.py`: The house's trouble in fixed words (core/home_trouble.py, 2026-11-25): a burst pipe starts with the main shutoff, a frozen one with the faucet open and never a flame, a flooded basement with the power; a question about the topic, or a pipe that isn't his house's, is never one; no water from the well
 - `tests/test_home_urgent.py`: The home's urgent water troubles in fixed words (core/home_urgent.py): a burst pipe gets the water off first (a sink's own valve, else the main), a frozen one the faucet open and never a flame, a flooding basement the wiring first; none opens with an emergency call the way a fire does; other words w
+- `tests/test_home_water_sweep.py`: The home water sweep: everyday questions about a house's water answered in code.
 - `tests/test_homeostasis.py`: MIA easing off her own work (the Living System doctrine's homeostasis, DEC-0173; core/homeostasis.py, core/scheduler.py): deferrable jobs wait while the computer is busy, on a low battery, offline (the online ones) or nearly out of disk (the heavy ones), essential jobs never do; a waiting job is tri
 - `tests/test_homestead_asks.py`: A second live sweep's questions, answered in code (2026-12-01): what to build next is structures, never courses (core/self_reliance.build_next); getting started off-grid with no money is the cheapest-first order with his own next steps (getting_started); what's using the most power is his loads by k
 - `tests/test_homestead_costs.py`: Finance #2, homestead builds and tools: expense tags, build budgets, tool cost of ownership (core/homestead_costs.py), the Assistant tools (core/assistant_homestead_actions.py), the maintenance-cost hook, and the Budget tab's formatting.

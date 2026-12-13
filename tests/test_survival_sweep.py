@@ -37,8 +37,9 @@ ROUTED = [
     ("how long can chickens go without food?", "animal_facts"),
 ]
 
+# "how deep is my well?" became water_rule's in the home water sweep (2026-12-13), with his kept water level first
 AWAY = [("how do I keep my pipes from freezing this winter?", "keep_pipes"), ("can I run my generator for 8 hours?", None),
-        ("how do I charge my phone?", None), ("how deep is my well?", None), ("how much food did we eat last month?", None),
+        ("how do I charge my phone?", None), ("how deep is my well?", "water_rule"), ("how much food did we eat last month?", None),
         ("how do I cook rice?", "making_food"), ("how long does gasoline last?", "generator_runtime"),
         ("how deep do I plant garlic?", "planting_depth")]
 

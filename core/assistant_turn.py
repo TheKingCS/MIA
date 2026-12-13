@@ -4200,6 +4200,15 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # water at home, a second round (a home water sweep, 2026-12-13: 10 of 40 went to the model): water_system's
+    # `RULES_TWO`, and the older softener row.
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get rid of iron in well water|how do (?:i|we) know if (?:my|our|the) well is going dry|"
+        r"how deep is (?:my|our|the) well|what(?:'s| is) a berkey filter|do water filters remove viruses|"
+        r"what(?:'s| is) a water softener|how do (?:i|we) know if (?:i|we) have hard water|"
+        r"how much water does (?:my|our|the) household use|how do (?:i|we) save water at home|"
+        r"why does (?:my|our|the) well pump keep turning on"
+        r")\s*[?.!]*\s*$", re.I), True),
     # goats, a second round (a goat sweep, 2026-12-13: 18 of 40 went to the model): animal_facts' `GOATS_TWO`, the
     # escaping row widened, and older rows for FAMACHA, a birth, pasteurizing, fencing and winter.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

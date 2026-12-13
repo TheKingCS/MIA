@@ -8,8 +8,11 @@ pressure switch, the house's gallons a minute, a long water line's pipe size, a 
 well, testing well water, a hose's flow, weak pressure; a shock from the water said first as a ground fault; and,
 from a well and septic sweep (2026-12-11), first: resetting the switch, how a pressure tank works, a pump's life,
 orange water, softeners, sediment filters, frost-free hydrants, check valves, priming a jet pump, what a cistern is, PEX, an
-outdoor faucet (or one that keeps running, a plumbing sweep, 2026-12-11), a buried line's leak and winterizing a cabin). A
-buried line's depth is core/homestead_estimates'.
+outdoor faucet (or one that keeps running, a plumbing sweep, 2026-12-11), a buried line's leak and winterizing a cabin),
+then `RULES_TWO` (a home water sweep, 2026-12-13: iron, a well running low, its depth, gravity filters and viruses,
+hard water, a household's use and saving it, a pump that keeps turning on). `answer`, which the tool calls, says his
+own well's water level first when he asks its depth and has told MIA. A buried line's depth is
+core/homestead_estimates'.
 
 Usual figures, said as such; a well's own pump curve and the state's extension guide come first. Read only.
 """
@@ -194,17 +197,83 @@ RULES = (
 )
 
 
+# A second round (a home water sweep, 2026-12-13: 10 of 40 went to the model): iron, a well running low, its depth,
+# gravity filters and viruses, hard water, how much a household uses and saving it, and a pump that keeps running.
+# After `RULES`, so the older answers stay theirs.
+RULES_TWO = (
+    (r"\b(?:get rid of|remov\w*|filter\w*|treat\w*)\b[^?]*\biron\b[^?]*\b(?:well|water)\b|\biron (?:filter|removal)\b",
+     "Iron in well water: test first, for iron, manganese, pH and iron bacteria, since the fix depends on them. Small "
+     "amounts of dissolved iron (clear water that rusts on standing) a water softener can take; more needs an "
+     "oxidizing filter (air injection, or a greensand or birm filter) after a sediment filter. Slimy orange buildup in "
+     "the toilet tank is iron bacteria: shock the well with chlorine first."),
+    (r"\b(?:well)\b[^?]*\b(?:going|running|gone|run) (?:dry|low)\b|\b(?:know|tell)\b[^?]*\bwell\b[^?]*\bdry\b",
+     "A well running low: sputtering faucets and air in the lines, cloudy or sandy water, the pump running longer to "
+     "refill the tank, and pressure fading through long use, worst late in a dry summer. Spread out heavy use (laundry, "
+     "watering) and fix leaks; a well contractor can measure the water level and the recovery rate and say whether to "
+     "lower the pump, deepen the well, or add storage."),
+    (r"\bhow deep\b[^?]*\b(?:" + _WELL + r")|\b(?:" + _WELL + r")[^?]*\bhow deep\b|\bdepth of\b[^?]*\b(?:" + _WELL + r")",
+     "A well's depth: the driller's well log has it (total depth, the casing and the water level), often on file with "
+     "the agency that permits wells where you live, or in the house's papers. A well contractor can measure it with a "
+     "sounder. Don't drop anything down a well: it can foul the pump and the water."),
+    (r"\bberkey\b|\bgravity (?:water )?filters?\b",
+     "A Berkey is a brand of gravity water filter: water in the top chamber drips through filter elements to the "
+     "bottom one, with no power. Look for any filter's independent certification (NSF/ANSI 53 or 401 for what it "
+     "removes) rather than a brand's claims. Most gravity filters don't reliably remove viruses: boil or disinfect "
+     "untreated water too."),
+    (r"\b(?:do|does|can|will)\b[^?]*\bfilters?\b[^?]*\bviruses?\b|\bviruses?\b[^?]*\bfilters?\b",
+     "Water filters and viruses: most portable and household filters (pores about 0.1 to 0.2 micron) remove bacteria "
+     "and protozoa but not viruses, which are far smaller. A purifier rated for viruses, UV treatment, chlorine or "
+     "iodine, or a rolling boil for 1 minute (3 above 6,500 ft) handles them. Filter cloudy water first, then disinfect."),
+    (r"\b(?:know|tell|test)\b[^?]*\bhard water\b|\bdo i have hard water\b",
+     "Hard water: white crusty scale on faucets and kettles, spots on dishes, soap and shampoo that won't lather, and "
+     "stiff laundry. Test strips (or a lab test) give it in grains per gallon or ppm: over about 7 gpg (120 ppm) is "
+     "hard, over 10.5 (180 ppm) very hard. A softener fixes it; vinegar cleans the scale."),
+    (r"\bhow much water\b[^?]*\b(?:household|family|house|home|person)\b[^?]*\buse\b|\bwater use\b[^?]*\b(?:household|home)\b",
+     "How much water a household uses: in the US, roughly 80 to 100 gallons (300 to 380 liters) a person a day indoors, "
+     "less in most other countries; toilets, showers and laundry use the most. Your water bill, or the meter read 24 "
+     "hours apart, gives your own figure; on a well, a meter on the line from the pressure tank."),
+    (r"\b(?:save|saving|conserv\w*|use less)\b[^?]*\bwater\b[^?]*\b(?:home|house|household)\b|\bsave water\b",
+     "Saving water at home: fix leaks first (a running toilet wastes hundreds of gallons a day: a few drops of food "
+     "coloring in the tank shows it), low-flow showerheads and faucet aerators, shorter showers, full loads only in the "
+     "washer and dishwasher, and the tap off while brushing. Outside: water in the early morning, mulch, and collect "
+     "rainwater for the garden."),
+    (r"\b(?:well )?pump\b[^?]*\b(?:keeps? (?:turning|kicking|coming|cycling) on|short[- ]cycl\w*|turns? on and off)\b",
+     "A well pump that keeps turning on (short cycling): usually a waterlogged pressure tank, its air charge lost. With "
+     "the pump's breaker off and the tank drained, its air valve should read about 2 psi below the pump's cut-in "
+     "pressure; set it with a tire pump, or replace a tank that spits water from the valve (a burst bladder). Also "
+     "check for a leak or a dripping fixture, and a failing check valve. Leave wiring and the pressure switch to an "
+     "electrician or a pump contractor."),
+)
+
+
 def water_rule(words: str) -> Optional[str]:
-    """Pure logic. The water-system figure his words ask about (`RULES`), or None."""
+    """Pure logic. The water-system figure his words ask about (`RULES`, then `RULES_TWO`, a home water sweep's second
+    round), or None."""
     said = str(words or "")
-    for pattern, answer in RULES:
+    for pattern, answer in RULES + RULES_TWO:
         if re.search(pattern, said, re.I):
             return answer
     return None
 
 
+def answer(context, words: str = "") -> Optional[str]:
+    """Nearly pure. `water_rule`'s answer, with his own well's water level (core/improvise.land_records, from what he
+    told MIA) said first when the question is his well's depth and the level is known; or None."""
+    said = str(words or "")
+    found = water_rule(said)
+    if found and found.startswith("A well's depth:"):
+        from core import improvise
+
+        level = improvise.land_records(context).get("well_depth_ft")
+        if level:
+            found = (f"You told me the water in your well sits about {level:g} ft down; the well itself goes deeper. "
+                     + found)
+    return found
+
+
 def register_water_system_actions(registry) -> None:
-    """Registers water_rule (the Garage's, in its maintenance domain): read only."""
+    """Registers water_rule (the Garage's, in its maintenance domain): read only; it answers through `answer`, so his
+    well's kept water level comes first in a depth answer."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -214,7 +283,7 @@ def register_water_system_actions(registry) -> None:
                     "pressure.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
-        handler=lambda c, a: water_rule(str(a.get("question") or "")) or (
+        handler=lambda c, a: answer(c, str(a.get("question") or "")) or (
             "Which part? I know pressure tanks and switches, the house's gpm, pipe size for a long line, well pumps, "
             "shocking and testing a well, a hose's flow and weak pressure."),
         prompt_arg="question", trigger_phrases=("pressure tank", "pressure switch", "shock my well")))
