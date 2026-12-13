@@ -252,6 +252,62 @@ RULES = (
 # Upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model), checked before `RULES` (whose
 # tire change took "how do I put on tire chains?"), so each is as narrow as its route
 TRUCK_HOW = (
+    # a third vehicle sweep (2026-12-13): eleven of forty went to the model
+    (r"\bchange\b[^?]*\b(?:car|truck|van|vehicle|pickup)'?s? oil\b|\bchange the oil (?:in|on) (?:my |the |a )?(?:car|truck|van|vehicle|pickup)\b",
+     "Changing a truck's oil: engine warm (not hot), parked level, park brake on, wheels blocked; ramps or jack stands, "
+     "never only a jack. Drain pan under the plug, loosen it with the right wrench, let it drain, then a new crush "
+     "washer and the plug snug (the torque in the manual). Off with the filter (a filter wrench), a film of new oil on "
+     "the new one's gasket, on hand tight plus 3/4 turn. Fill with the oil and amount on the cap or in the manual, run "
+     "it a minute, check for leaks, recheck the dipstick. Old oil goes to an auto parts store, never the ground."),
+    (r"\bread\w*\b[^?]*\b(?:check engine|engine|obd|trouble) codes?\b|\b(?:obd2?|obd[- ]ii) (?:scanner|reader)\b",
+     "Reading a check engine code: an OBD-II scanner (often cheap, and many auto parts stores read it free) plugs into "
+     "the port under the dash near the steering column. Key on, read the code (P0420, P0300...), then look it up for "
+     "your make: the code points to a system, not always the bad part. A flashing light is a misfire: drive gently "
+     "and get it looked at soon. Clearing the code doesn't fix it."),
+    (r"\b(?:change|flush|replace|drain)\w*\b[^?]*\b(?:coolant|antifreeze)\b",
+     "Changing coolant: engine cold (never open a hot radiator: it scalds). Drain from the petcock or lower hose into "
+     "a pan, close it, and refill with the coolant type the manual names (colors don't tell you; mixing types gels), "
+     "premixed 50/50 or mixed with distilled water. Bleed the air out (run it with the heater on and the cap off or a "
+     "bleed screw open) and top up. Old coolant is sweet and kills pets: keep it covered and take it to a recycler."),
+    (r"\btest\w*\b[^?]*\balternator\b",
+     "Testing an alternator with a multimeter: battery about 12.6 V engine off. Start it: 13.5 to 14.7 V at the battery "
+     "means charging; still about 12.6 or less, the alternator, its belt or a fuse isn't charging; over about 15 V the "
+     "regulator overcharges. Turn on headlights and fan: it should stay above about 13. Most auto parts stores test "
+     "the alternator and battery free."),
+    (r"\bbattery\b[^?]*\b(?:dying|dead|draining|keeps dying|goes dead)\b",
+     "A battery that keeps dying: something left on (a dome, glovebox or trunk light), an old battery (3 to 5 years is "
+     "typical; get it load-tested), loose or corroded terminals (clean them bright), an alternator not charging (13.5 "
+     "to 14.7 V running), or a draw while parked: a meter in series on the negative cable should read under about 50 "
+     "milliamps after the truck sleeps; pull fuses one at a time to find the circuit."),
+    (r"\bcabin (?:air )?filter\b",
+     "Changing the cabin air filter: usually behind the glovebox: empty it, unclip its stops or the damper arm so it "
+     "swings down, unclip the filter's cover, slide the old filter out, and put the new one in with its airflow arrow "
+     "pointing the way the old one did (often down). Every 15,000 to 30,000 miles, or sooner on dusty roads."),
+    (r"\b(?:use|engage|when)\b[^?]*\b(?:four[- ]wheel drive|4wd|4x4|4 ?hi|4 ?lo)\b|\b(?:4h|4l)\b[^?]*\b(?:when|use)\b",
+     "Using four-wheel drive: 2H for ordinary roads. 4H on snow, ice, mud, gravel or sand at road speeds (most say "
+     "under about 55 mph), never on dry pavement on a part-time system: the axles bind and it damages the drivetrain. 4L "
+     "for slow, hard going: deep mud or snow, steep grades, pulling a stuck vehicle or a heavy load, under about 10 "
+     "mph, shifted in at a stop in neutral. Your manual says how your system shifts."),
+    (r"\bwir\w*\b[^?]*\btrailer lights?\b|\btrailer lights?\b[^?]*\b(?:wir\w*|not working|don'?t work)\b",
+     "Wiring trailer lights (a 4-pin flat plug): white is ground, brown the tail and running lights, yellow the left "
+     "turn and brake, green the right. Most trouble is the ground: run the white wire to clean bare metal on the frame "
+     "with a ring terminal. Use heat-shrink butt connectors, loom the wires along the frame, and test with a plug "
+     "tester. A 7-way plug adds brakes (blue), reverse and 12 V power."),
+    (r"\b(?:fix|repair|stop|treat)\w*\b[^?]*\brust\b[^?]*\b(?:truck|car|vehicle|body|fender|bed)\b|\brust\b[^?]*\bon my (?:truck|car)\b",
+     "Fixing rust on a truck: surface rust: sand or wire-wheel to bright metal past the rust, a rust converter on what's "
+     "left in pits, then primer, paint and clear. Bubbled paint means it's worse underneath: grind it all out. Rusted "
+     "through: cut out the bad metal and weld or bond in a patch, or have a body shop do it. Frame rust that flakes or "
+     "has holes is a safety problem: have it inspected before you tow or haul."),
+    (r"\bwash\w*\b[^?]*\b(?:under|underside|undercarriage)\b",
+     "Washing under a truck: after salted roads, rinse the underside, wheel wells and frame rails with a hose, a "
+     "pressure washer held at a low angle, or an undercarriage sprayer you roll under. Get inside the frame rails and "
+     "behind the bumpers where salt and mud sit. Do it on a mild day so it dries, and look for rust and leaks while "
+     "you're under there."),
+    (r"\bwhen\b[^?]*\breplace\b[^?]*\btires?\b",
+     "When to replace tires: tread at 2/32 in is the legal minimum in many places (a penny's top of Lincoln's head "
+     "shows), but at 4/32 in (a quarter's top of Washington's head) wet and snow grip falls off, so replace then. "
+     "Also replace at 6 to 10 years old whatever the tread (the date is on the sidewall), or for sidewall cracks, "
+     "bulges, cords showing or a puncture in the sidewall."),
     # a second vehicle sweep (2026-12-11): sixteen of forty went to the model
     (r"\bhow (?:do|can|should) (?:i|we|you) check (?:my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:engine )?oil\b(?:\s*level)?\s*[?.!]*\s*$",
      "Checking the oil: on level ground, engine off for 5 minutes (or cold). Pull the dipstick (usually a yellow or "
@@ -461,7 +517,8 @@ TRUCK_HOW = (
 
 
 def truck_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`TRUCK_HOW` first, then `RULES`), or None."""
+    """Pure logic. The rule of thumb his words ask about (`TRUCK_HOW` first, led by a third vehicle sweep's rows
+    from 2026-12-13, then `RULES`), or None."""
     said = str(words or "")
     for pattern, answer in TRUCK_HOW + RULES:  # a vehicle sweep's narrow rows first (2026-12-11)
         if re.search(pattern, said, re.I):

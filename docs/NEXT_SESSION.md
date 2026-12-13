@@ -103,6 +103,11 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Third vehicle sweep (2026-12-13):** 40 truck upkeep questions, now all in code; 11 had gone to the model (an oil
+  change, reading a check engine code, coolant, testing the alternator, a battery that keeps dying, the cabin filter,
+  four-wheel drive, trailer lights, rust, washing underneath, when to replace tires). New rows lead
+  `core/truck_facts.TRUCK_HOW`. "How do I change the air filter?" still gets a small engine's filter: ambiguous, left.
+  `tests/test_vehicle_sweep_three.py`.
 - **Fourth bee sweep (2026-12-13):** 40 beekeeping questions, now all in code; 11 had gone to the model (ordering
   bees, what an inspection looks for, capped brood, the syrup ratio, wintering, extracting honey, a bee smoker's fuel,
   protective gear). New rows lead `core/animal_facts.BEES_TWO`. A plain "smoker" is left alone (it may be for meat).

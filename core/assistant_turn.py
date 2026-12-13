@@ -4185,6 +4185,16 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # a truck's upkeep, a third round (a vehicle sweep, 2026-12-13: 11 of 40 went to the model);
+    # core/truck_facts.TRUCK_HOW decides
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how (?:do|can|should) (?:i|we) change (?:my |the )?(?:car|truck|van|pickup)'?s? oil|how (?:do|can|should) (?:i|we) change the oil (?:in|on) (?:my |the )?(?:car|truck|van|pickup)"
+                              r"|how (?:do|can|should) (?:i|we) read (?:a |the |my )?check engine code|how (?:do|can|should) (?:i|we) (?:change|flush) (?:my |the )?(?:coolant|antifreeze)"
+                              r"|how (?:do|can|should) (?:i|we) test (?:my |the |an )?alternator|why (?:is|does) my (?:car |truck )?battery (?:dying|keep dying|keeps dying)"
+                              r"|how (?:do|can|should) (?:i|we) (?:change|replace) the cabin (?:air )?filter|how (?:do|can|should) (?:i|we) use (?:my )?four[- ]wheel drive"
+                              r"|how (?:do|can|should) (?:i|we) wire (?:my |the )?trailer lights|how (?:do|can|should) (?:i|we) fix rust on my (?:car|truck)"
+                              r"|how (?:do|can|should) (?:i|we) wash under my (?:car|truck)|when should (?:i|we) replace my tires"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # keeping bees, a third round (a beekeeping sweep, 2026-12-13: 11 of 40 went to the model);
     # core/animal_facts.BEES_TWO decides
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
