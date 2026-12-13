@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2652 files, 551,232 lines; 2652 files describe themselves; 27,955 of 28,101 classes and functions are documented.
+2653 files, 551,312 lines; 2653 files describe themselves; 27,957 of 28,103 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 311,454 lines; 13,587 of 13,665 classes and functions documented
+949 files, 311,479 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1281 files, 153,269 lines; 11,924 of 11,992 classes and functions documented
+1282 files, 153,324 lines; 11,926 of 11,994 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1602,6 +1602,7 @@
 - `tests/test_fitness.py`: A person's fitness plan and logs (core/fitness_manager.py, DEC-0020, H-0026) and recipe nutrition facts (core/nutrition.py). Placeholder numbers only (DEC-0002).
 - `tests/test_fitness_missions.py`: The fitness plan as missions (core/fitness_missions.py, DEC-0020, H-0026): made once per day and week from the plan, kept in step with the logs (the logs are the truth), ticked through the logs, completing themselves, and letting a missed day go quietly (DEC-0014). Placeholder plan values.
 - `tests/test_flock_and_harvests.py`: DEC-0037: chickens (eggs, feed, birds; cartons into goods, eggs into the bakery), Grow Lab harvests into stock, goods added by hand, and the starter recipes.
+- `tests/test_floor_farm_words.py`: The emergency floor and a farm's everyday words: false alarms out, every real emergency kept.
 - `tests/test_flow_loops.py`: The flow loops Night School's teacher drafted (T-0047, core/loops.py): actions that broke or were turned down, email drafts thrown away or left open, unprompted messages dismissed or expired. Each reads records the person already keeps; an action's record carries its kind only, never what was in it.
 - `tests/test_focus_presets.py`: Each person's Apps screen (core/focus_presets.py) and MIA's setup questions (gui/onboarding_dialog.py), 2026-10-01.
 - `tests/test_follow_on.py`: What comes after one of her code answers, from that answer (core/follow_on.py and core/assistant_turn._then_reply, an eleventh live sweep in one conversation, 2026-12-01): "how much would that cost?" after the hay, the rabbits, the fruit trees or the hives is its cost; "make it a project" after a st

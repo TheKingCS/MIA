@@ -590,10 +590,24 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|best way to|should (?:i|we)|(?:i|we) (?:just )?)(?:build|start|light|lit|"
                      # said as done or asked whether to (a false-alarm check, 2026-12-10: "I lit a fire in the wood stove",
                      # "should I start a fire in the woodstove tonight?")
-                     r"started|built|get|got)(?:ing)? "
+                     # making, keeping or restarting one too (a floor check, 2026-12-13: "how do I make a fire in the
+                     # woodstove?" got "get out now")
+                     r"started|built|get|got|make|making|made|keep|keeping|kept|restart)(?:ing)? "
                      r"(?:a |the )?fire (?:going )?in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|fire ?pit|"
                      r"furnace|boiler|smoker|firebox)\b(?!.*\b(?:spread|out of control|smoke|flames?|floor|wall|ceiling|rug|"
                      r"carpet|caught|burning (?:up|down)|won'?t go out|can'?t (?:put|get)|help|alarm|everywhere|house|room))|"
+                     # a stove's fire dying down is heating's trouble (a floor check, 2026-12-13: "the fire in my woodstove
+                     # went out" got "get out now"); smoke, flames or a room said beside it still count
+                     r"\bfire in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|furnace|boiler|smoker|firebox)\b"
+                     r"(?:,? (?:keeps|kept|always))? (?:went|goes|going|keeps going|dies|died|dying) (?:out|down)\b(?!.*\b(?:spread|"
+                     r"out of control|smoke|flames?|floor|wall|ceiling|rug|carpet|caught|burning (?:up|down)|help|alarm|"
+                     r"everywhere|house|room))|"
+                     # a soap, pepper or smoke burning the skin or eyes is a sting, never a house on fire (a floor
+                     # check, 2026-12-13: "my soap is burning my skin" got "get out now")
+                     r"\b(?:is|are|'s) burning (?:my|his|her|their|the|your|our) (?:skin|eyes?|hands?|mouth|throat|nose|tongue|lips)\b|"
+                     # drowning weeds or pests is the garden's (a floor check, 2026-12-13); a person drowning never is
+                     r"\bdrown\w*\s+(?:out\s+)?(?:the\s+|my\s+|them\s+in\s+)?(?:weeds?|grass|roots?|seedlings?|fleas|ticks|"
+                     r"ants|slugs|larvae|mosquito larvae|grubs|japanese beetles|beetles|bugs|weed seeds?)\b|"
                      # getting ready for a wildfire, the whole question and nothing else, is planning (a preparedness
                      # sweep, 2026-12-11: "how do I prepare for a wildfire?" got "get out now"); a fire near, coming
                      # or seen, or anything said beside it, still counts
@@ -681,7 +695,17 @@ _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|roost
                      # a livestock sweep (2026-12-11): the herd said in plural, and the mothers by name
                      r"goats|cows|pigs|piglets?|rabbits|ducks|ducklings?|turkeys?|ewes?|sows?|mares?|nanny|"
                      # an aquaponics sweep (2026-12-12): "why are my fish gasping at the surface?" got the person's floor
-                     r"fish|fishes|tilapia|trout|catfish|koi|goldfish|minnows?|crayfish)\b", re.I)
+                     r"fish|fishes|tilapia|trout|catfish|koi|goldfish|minnows?|crayfish|"
+                     # the pests a homestead fights (a floor check, 2026-12-13: "how do I drown a woodchuck in its
+                     # burrow?" got the drowning steps), and the young said in plural
+                     r"woodchucks?|groundhogs?|gophers?|moles?|voles?|rats?|mice|squirrels?|raccoons?|possums?|"
+                     r"opossums?|skunks?|lambs|calves|kids? goats?|baby goats?|foals?)\b", re.I)
+# The one asking ("how do I", "what should I do"), and "baby" said of an animal: never a person hurt beside it (a floor
+# check, 2026-12-13: "how do I deal with a heart attack in a cow?" and "my baby goat isn't breathing" got a person's
+# steps, the asker's "I" and the kid's "baby" counted as people)
+_ASKER = re.compile(r"^\s*(?:how (?:do|can|should|would|could) (?:i|we)|what (?:do|should|can|would) (?:i|we) do"
+                    r"(?: (?:if|when|for|about))?)\b|\bbaby (?=(?:goats?|lambs?|calf|calves|chicks?|ducks?|pigs?|bunn(?:y|ies)|"
+                    r"rabbits?|birds?|cows?|horses?|deer|squirrels?|animals?)\b)", re.I)
 # An animal giving birth: her own labor, never a person's, whoever asks what to do (a livestock sweep, 2026-12-11:
 # "what do I do when my goat is in labor?" got a person's childbirth steps)
 _ANIMAL_BIRTH = re.compile(_ANIMAL.pattern + r"\s+(?:is |'s |are |keeps )?(?:in labou?r|giving birth|kidding|calving|lambing|"
@@ -717,7 +741,8 @@ def kinds(prompt: str) -> list[str]:
     turns the floor off.
     A figure of speech or a past clause takes out only its own words, and the rest is checked again (the Fable
     review, 2026-11-25); the words are `normalised` first ("hes", "im", "wont").
-    An animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
+    An animal named, with no person but the one asking (`_ASKER`: "how do I", a "baby goat"), is the vet's; an
+    animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     The home's own are never quieted by a question's opening or a past clause; a person on fire gets the burn's
     steps first. A question asking how or when to scald a carcass, milk or jars (`_SCALD_WORK`) has those words out,
@@ -731,7 +756,7 @@ def kinds(prompt: str) -> list[str]:
     found = [kind for kind, words, _do in KINDS if words.search(text)]
     if not found:
         return []
-    if _ANIMAL.search(text) and not _PERSON.search(text) and not any(k in HOME for k in found):
+    if _ANIMAL.search(text) and not _PERSON.search(_without(_ASKER, text)) and not any(k in HOME for k in found):
         return []
     if "labor" in found and _ANIMAL_BIRTH.search(text):  # her own labor, never a person's
         found = [k for k in found if k != "labor"]
