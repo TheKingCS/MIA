@@ -594,7 +594,7 @@ HORSES = (
      "pulse at the fetlock. Causes: too much rich grass or grain, obesity and metabolic disease, a retained "
      "placenta, hard ground. Take it off grass and grain, stand it in deep soft bedding or sand, and cold-hose or ice "
      "the feet while you wait."),
-    (r"\bgrass clippings\b",
+    (r"\b(?:grass|lawn|mower|mowed) clippings\b",
      "Never feed horses grass clippings: they ferment fast into a wet, packed mass that causes choke, colic and "
      "laminitis, and can carry mold or toxic plants. Compost them instead. Grazing grass is fine; it's the cut "
      "pile that's dangerous."),
@@ -1803,6 +1803,55 @@ RABBITS_TWO = (
 )
 
 
+# Horses, a second round (a horse sweep, 2026-12-13: 16 of 40 went to the model): each names a horse, a pony, a
+# gelding, a halter, rain rot or a quick-release knot. Checked just after `HORSES`.
+HORSES_TWO = (
+    (r"\b(?:does|do)\b[^?]*\b(?:horses?|pon(?:y|ies))\b[^?]*\bneed\b[^?]*\bshoes?\b|\bshould\b[^?]*\bshoe\b[^?]*\b(?:horse|pony)\b",
+     "Shoes for a horse: many do fine barefoot with a trim every 6 to 8 weeks. Shoes help a horse working hard "
+     "on rocky or paved ground, one with thin or weak hooves, or one needing corrective shoeing. Ask your "
+     "farrier, who sees the feet; shoes are reset every 6 to 8 weeks."),
+    (r"\b(?:do|does)\b[^?]*\b(?:horses?|pon(?:y|ies))\b[^?]*\bneed\b[^?]*\bsalt\b|\bsalt\b[^?]*\b(?:horses?|pon(?:y|ies))\b",
+     "Salt for horses: yes, always: a plain white salt block or loose salt free choice (about 1 to 2 oz a day, "
+     "more when they sweat), with clean water beside it. A mineral block or a ration balancer covers the rest "
+     "if their hay is short of something."),
+    (r"\b(?:horses?|pon(?:y|ies))\b[^?]*\b(?:live|kept|keep|be) alone\b|\b(?:one|a single|just one) horse\b[^?]*\balone\b|\blone horse\b",
+     "A horse alone: it can, but it's hard on it: horses are herd animals, and a lone one is often stressed, "
+     "calls and paces, and may try to get out. Another horse is best; a pony or a donkey is a good companion, "
+     "and a goat sometimes helps."),
+    (r"\bbarbed wire\b[^?]*\b(?:horses?|pon(?:y|ies))\b|\b(?:horses?|pon(?:y|ies))\b[^?]*\bbarbed wire\b",
+     "Barbed wire and horses: no: it's the worst fence for horses. They panic when caught and the barbs tear "
+     "deep cuts in legs and chests. Use board, vinyl, no-climb woven wire or wide electric tape they can see."),
+    (r"\bclean\w*\b[^?]*\b(?:horse'?s?|gelding'?s?)\b[^?]*\bsheath\b|\bsheath cleaning\b",
+     "Cleaning a gelding's sheath: once or twice a year is usually enough (many vets do it while the horse is "
+     "sedated for teeth). With a gloved hand, warm water and a mild sheath cleaner, loosen and wipe out the "
+     "waxy buildup, check the tip of the penis for a hard \"bean\" and ease it out, then rinse well. Stand by his"
+     " shoulder, never behind, and stop if he objects."),
+    (r"\bhow\b[^?]*\blead\w*\b[^?]*\b(?:a |my |the )?(?:horse|pony)\b",
+     "Leading a horse: walk at its left shoulder, the lead rope in your right hand about a foot below the "
+     "halter, the spare rope folded in your left hand. Never wrap the rope around your hand or body. Walk "
+     "beside it, not in front, and turn it away from you so it can't step on you."),
+    (r"\bquick[- ]release knot\b",
+     "A quick-release knot holds under a pull but comes undone with one tug on the tail end. Pass the rope "
+     "around the post or through the ring, make a loop with the tail end, push a fold (bight) of the tail "
+     "through that loop, and snug it by pulling the side going to the horse. For a horse that unties itself, "
+     "pass the tail through the bight. To release, pull the tail."),
+    (r"\bhow\b[^?]*\bput\b[^?]*\bhalter\b|\bhalter\w*\b[^?]*\b(?:a |my |the )?(?:horse|pony)\b",
+     "Putting on a halter: stand at the horse's left shoulder, slip the lead rope over its neck to hold it, "
+     "slide the noseband over its nose, bring the crown strap behind its ears and buckle or tie it on the left."
+     " The noseband sits about two fingers below the cheekbone, loose enough for two fingers. Never leave a "
+     "plain halter on in the field: use a breakaway one."),
+    (r"\bbest\b[^?]*\bhorse\b[^?]*\bbeginners?\b|\bbeginners?\b[^?]*\bhorse\b|\bfirst horse\b",
+     "A horse for a beginner: an older, calm, well-trained horse that's done it all (often 12 to 20 years old, "
+     "often a gelding), never a young or green one: a green horse and a green rider teach each other bad "
+     "habits. Ride it several times before buying, have a vet check it, and keep lessons going."),
+    (r"\brain ?rot\b",
+     "Rain rot is a bacterial skin infection from wet weather: crusty scabs with tufts of hair, mostly on the "
+     "back and rump. Get the horse dry and keep it dry, gently loosen the scabs, wash with an antibacterial "
+     "(chlorhexidine) shampoo and dry it well, and don't share brushes or blankets. Call your vet if it spreads"
+     " or doesn't clear in a couple of weeks."),
+)
+
+
 # Sheep, a second round (a sheep sweep, 2026-12-13: 25 of 40 went to the model, and a sheep's hooves got the
 # goats' answer): each names sheep, a ewe, a lamb, a ram or foot rot, so the others keep theirs. Checked just
 # before `CATTLE_TWO`. Fencing and wool keep their older rows (the wool row now takes "the wool").
@@ -2218,7 +2267,7 @@ BEES_TWO = (
 
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
-    horse's care, next; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
+    horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
     guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_TWO`, a second sheep round's
     narrow rows; then `CATTLE_TWO`, a second
     cattle round's narrow rows; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
@@ -2234,7 +2283,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + HORSES_TWO + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 

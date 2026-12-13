@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2640 files, 549,340 lines; 2640 files describe themselves; 27,909 of 28,055 classes and functions are documented.
+2641 files, 549,461 lines; 2641 files describe themselves; 27,913 of 28,059 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,384 lines; 13,586 of 13,664 classes and functions documented
+949 files, 310,445 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1269 files, 152,447 lines; 11,879 of 11,947 classes and functions documented
+1270 files, 152,507 lines; 11,883 of 11,951 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1698,6 +1698,7 @@
 - `tests/test_homestead_sums.py`: Three homestead sums worked out in code (core/homestead_sums.py; live sweep, 2026-11-25, each had been answered from memory): water to store at a gallon a person a day for the days and people said (or his settings), a generator's hours on the fuel said at his burn rate (or how to tell MIA his rate, 
 - `tests/test_homestead_year.py`: The homestead's year (core/homestead_year.py, brainstorm 4.4): his confirmed garden plans' crop dates and his recurring upkeep, month by month over the next twelve, from his own records (a frequent task once a month, with how many times). *(1 undocumented)*
 - `tests/test_horse_sweep.py`: A horse sweep (2026-12-12): forty horse-keeping questions through whole turns; thirty-five had gone to the model.
+- `tests/test_horse_sweep_two.py`: The second horse sweep: everyday horse questions answered in code.
 - `tests/test_hourly_earnings.py`: What his work really makes an hour (core/hourly_earnings.py): finished jobs' revenue less materials and expenses over their hours, added up by hours, the best and lowest named, a finished job with no sale linked counted apart and never as zero, a batch sold later from stock counted for the job that 
 - `tests/test_house_calc.py`: A house's shell worked out in code (core/build_calcs.house, Zac 2026-11-28: "help me build houses ... materials ... to industry standard"), from the calculators that were there, with insulation by IECC 2021's climate zones.
 - `tests/test_house_sweep.py`: A sweep of everyday home-repair questions (2026-12-10): a breaker tripping, a water heater that isn't getting hot, a smelly sink, clicking in the walls, finding a stud, bleeding a radiator and a well pump that won't stop had gone to the model. Each now reaches core/house_fixes.py, with its safety li

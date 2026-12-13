@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # horses, a second round (a horse sweep, 2026-12-13: 16 of 40 went to the model): animal_facts' `HORSES_TWO`, the
+    # clippings row widened to lawn clippings, and the older farrier, colic, vital signs, condition and grooming rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how often should a farrier trim (?:my|our|the) horse'?s hooves|"
+        r"does (?:my|our|the) horse need shoes|what(?:'s| is) colic|"
+        r"what(?:'s| is) a horse'?s normal heart rate|do horses need salt|can a horse live alone|"
+        r"is barbed wire safe for horses|how do (?:i|we) know if (?:my|our|the) horse is too thin|"
+        r"can horses eat lawn clippings|how do (?:i|we) clean a horse'?s sheath|"
+        r"how do (?:i|we) lead a horse|what(?:'s| is) a quick release knot|"
+        r"how often should (?:i|we) groom (?:my|our|the) horse|how do (?:i|we) put on a halter|"
+        r"what(?:'s| is) the best horse for a beginner|what(?:'s| is) rain rot"
+        r")\s*[?.!]*\s*$", re.I), True),
     # sheep, a second round (a sheep sweep, 2026-12-13: 25 of 40 went to the model, and a sheep's hooves got the
     # goats' answer): animal_facts' `SHEEP_TWO`, and the older fencing and wool rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
