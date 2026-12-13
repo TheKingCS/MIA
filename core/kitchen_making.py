@@ -50,6 +50,9 @@ Read only.
 A grilling sweep (2026-12-13) puts `GRILL` first: lighting and controlling charcoal, two zones, grates, propane,
 steak, burgers, chicken, chops, fish, vegetables, corn, marks, flipping, resting, the reverse sear, smoke on gas,
 pizza, kebabs, sticking, flare-ups, ribs, a sauce and a rub, marinating, storing charcoal, never in a garage.
+A second baking sweep (2026-12-13) puts `BAKING` first, troubles and techniques only (whole recipes stay the
+model's): cookies, a dry or sticking cake, runny frosting, a soggy crust, pancakes, muffins, brownies, butter, flour,
+soda and powder, a cracked cheesecake, whipped cream, chocolate, caramel and how long cookies keep.
 """
 
 from __future__ import annotations
@@ -1063,6 +1066,87 @@ FIRE = (
      "grey-ashed: pour them out carefully with a heat glove. No lighter fluid needed. " + _CO),
 )
 
+# Baking's troubles and techniques, a second round (a baking sweep, 2026-12-13: 31 of 40 went to the model; whole
+# recipes stay the model's, as the first baking sweep decided): flat, hard and chewy cookies, a dry cake, a cake
+# sticking, runny frosting, a soggy crust, fluffy pancakes, dense muffins, fudgy brownies, softening butter, measuring
+# flour, baking soda against powder, a cracked cheesecake, whipped cream, melting chocolate, caramel and how long
+# cookies keep. Checked first.
+BAKING = (
+    (r"\bcookies?\b[^?]*\bflat\b",
+     "Flat cookies: butter too soft or melted (use it cool, just soft enough to dent), too little flour (spoon and "
+     "level it, or weigh it), a hot or greased pan (cool pans, parchment), or old baking soda. Chill the dough 30 "
+     "minutes to an hour before baking: the biggest fix."),
+    (r"\bcookies?\b[^?]*\b(?:hard|dry|crunchy|tough)\b",
+     "Hard cookies: overbaked (take them out when the edges set and the middle still looks soft: they firm up on the "
+     "pan), too much flour, or too much mixing after the flour went in. More brown sugar than white keeps them soft. "
+     "Stored with a slice of bread in the tin, they soften again."),
+    (r"\bchewy cookies?\b|\bcookies?\b[^?]*\bchewy\b",
+     "Chewy cookies: more brown sugar than white, melted butter, an extra egg yolk, bread flour for part of the "
+     "flour, the dough chilled, and taken out while the middles still look slightly underdone. Cool them on the pan "
+     "5 minutes."),
+    (r"\bcakes?\b[^?]*\bdry\b",
+     "A dry cake: overbaked (start checking 5 to 10 minutes early; done when a toothpick has a few moist crumbs), "
+     "too much flour (spoon and level, or weigh it), or an oven running hot (an oven thermometer tells). Brush the "
+     "layers with a simple syrup to rescue one, and wrap them while still a little warm."),
+    (r"\bcakes?\b[^?]*\bstick\w*\b|\bstick\w*\b[^?]*\bcake pan\b",
+     "Keeping a cake from sticking: grease the pan with butter or shortening, line the bottom with a circle of "
+     "parchment, grease that too, and dust with flour (cocoa for chocolate cakes), tapping out the extra. Cool it in "
+     "the pan 10 to 15 minutes, run a knife round the edge, then turn it out. Bundt pans: grease every crease."),
+    (r"\b(?:frosting|icing|buttercream)\b[^?]*\b(?:runny|thin|too soft|melting|soupy)\b",
+     "Runny frosting: too much liquid or warm butter. Chill it 15 to 30 minutes and beat again; then add powdered "
+     "sugar a few spoonfuls at a time until it holds. Cream cheese frosting: beat the butter and cheese cold and "
+     "briefly, since overbeating thins it. Frost only a fully cooled cake."),
+    (r"\bsoggy\b[^?]*\b(?:pie )?crust\b|\bcrust\b[^?]*\bsoggy\b|\bsoggy bottom\b",
+     "A soggy pie crust: blind bake it partly first for wet fillings (custard, pumpkin, quiche), bake on the lowest "
+     "rack or on a preheated baking sheet or stone, use a glass or metal pan (not ceramic), brush the bottom with egg "
+     "white before filling, and thicken fruit fillings well (cornstarch or tapioca), letting them sit to drain."),
+    (r"\bpancakes?\b[^?]*\b(?:fluffy|light|thick|flat)\b",
+     "Fluffy pancakes: fresh baking powder, the batter mixed only until the flour disappears (lumps are fine: "
+     "overmixing makes them flat and tough), rested 10 minutes, buttermilk with a little baking soda, and a medium "
+     "griddle (flip when bubbles pop and stay open). Whipping the egg whites separately makes them lighter still."),
+    (r"\bmuffins?\b[^?]*\b(?:dense|heavy|tough|flat|tunnels?)\b",
+     "Dense muffins: overmixed batter (stir the wet into the dry only until just combined, lumps and all), old "
+     "baking powder or soda, or too much flour. Fill the cups three-quarters, start at 425 F for 5 minutes for a tall "
+     "dome, then drop to 350 to finish."),
+    (r"\bbrownies?\b[^?]*\b(?:fudgy|gooey|chewy|cakey)\b",
+     "Fudgy brownies: more fat and chocolate, less flour, no or little leavening, melted butter rather than creamed, "
+     "and taken out when a toothpick has moist crumbs (not clean). Cool completely before cutting. Cakey ones are the "
+     "reverse: creamed butter, more flour and an egg more."),
+    (r"\bsoft\w*\b[^?]*\bbutter\b[^?]*\b(?:quick\w*|fast)\b|\b(?:quick\w*|fast)\b[^?]*\bsoft\w*\b[^?]*\bbutter\b",
+     "Softening butter fast: cut it into small cubes (15 to 20 minutes), grate it cold, or put a warm glass over it "
+     "(a glass heated with hot water, dried, and set upside down over the stick). The microwave melts the middle: "
+     "only in 5 second bursts on low if you must. Soft means it dents with a finger but holds its shape."),
+    (r"\bmeasur\w*\b[^?]*\bflour\b",
+     "Measuring flour: weigh it (all-purpose is about 120 to 125 g a cup). Without a scale, stir it to loosen, "
+     "spoon it into the cup without packing, and level with a knife. Scooping with the cup packs in up to a quarter "
+     "more: the usual cause of dry, tough baking."),
+    (r"\b(?:difference|vs|versus)\b[^?]*\bbaking (?:soda|powder)\b|\bbaking soda\b[^?]*\b(?:and|or|vs)\b[^?]*\bbaking powder\b",
+     "Baking soda and baking powder: soda is pure bicarbonate: it needs an acid in the recipe (buttermilk, yogurt, "
+     "brown sugar, lemon, cocoa) to rise, and about 3 to 4 times stronger. Powder is soda with its own acid built in, "
+     "so it rises with any liquid. Some recipes use both. To check either is fresh: soda fizzes in vinegar, powder in "
+     "hot water."),
+    (r"\bcheesecakes?\b[^?]*\bcrack\w*\b|\bcrack\w*\b[^?]*\bcheesecakes?\b",
+     "A cracked cheesecake: overbaked, overbeaten (air bubbles rise and burst: mix on low), or cooled too fast. Bake "
+     "in a water bath at a low heat (325 F), take it out while the middle still wobbles, cool it in the oven with the "
+     "door ajar for an hour, and run a knife round the edge so it can shrink freely. A crack hides under topping."),
+    (r"\b(?:make|whip)\w*\b[^?]*\bwhipped cream\b|\bwhip\w*\b[^?]*\bcream\b",
+     "Whipped cream: cold heavy cream (36 percent fat or more) in a cold bowl, whisked or beaten on medium-high "
+     "until it thickens, then a tablespoon or two of powdered sugar and a little vanilla per cup, beaten to soft or "
+     "stiff peaks. Stop there: past that it turns grainy and then to butter (a splash of cold cream rescues it)."),
+    (r"\bmelt\w*\b[^?]*\bchocolate\b",
+     "Melting chocolate: chopped small, in a bowl over a pan of barely simmering water (the bowl not touching the "
+     "water), stirred until smooth; or the microwave at half power in 20 to 30 second bursts, stirred between. Keep "
+     "every drop of water out: one drop makes it seize into a paste (a spoonful of hot cream or oil can save it)."),
+    (r"\b(?:make|making)\b[^?]*\bcaramel\b|\bcaramel\b[^?]*\b(?:burn\w*|crystal\w*|grainy)\b",
+     "Caramel: sugar and a little water in a heavy pan over medium heat, swirled (not stirred) until it turns amber; "
+     "brush the sides with a wet pastry brush to stop crystals. Off the heat, whisk in warm cream (it spits and "
+     "boils up: long sleeves, stand back), then butter and salt. Molten sugar burns badly: keep children away and a "
+     "bowl of cold water near for your hand."),
+    (r"\bhow long\b[^?]*\bcookies?\b[^?]*\b(?:last|keep|good|stay fresh)\b",
+     "How long cookies keep: most, in an airtight tin at room temperature, about a week (soft ones 3 to 5 days); "
+     "frozen, baked or as dough balls, 3 months. Cream cheese or custard-filled ones in the fridge."),
+)
+
 # The grill (a grilling sweep, 2026-12-13: 34 of 40 went to the model): lighting charcoal and how long it burns, two
 # zones and a kettle's temperature, cleaning and seasoning grates, propane (how full, hooking up, a burner that won't
 # light), steak, burgers, chicken, pork chops, fish, vegetables, corn, grill marks, flipping, resting, the reverse
@@ -1489,12 +1573,13 @@ DAIRY = (
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (the grill, `GRILL`, first; then brewing and fermenting's troubles and times in
+    """Pure logic. The preserving or making step his words ask about (baking's troubles, `BAKING`, first, then the
+    grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`), or None."""
     said = str(words or "")
-    for pattern, answer in GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

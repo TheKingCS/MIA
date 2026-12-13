@@ -4185,6 +4185,16 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # baking's troubles and techniques (a second baking sweep, 2026-12-13: 31 of 40 went to the model; whole recipes
+    # stay the model's): kitchen_making's `BAKING`.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"why are my cookies (?:flat|hard)|how do (?:i|we) make chewy cookies|why is my cake dry|"
+        r"how do (?:i|we) keep a cake from sticking to the pan|why is my frosting runny|"
+        r"how do (?:i|we) keep my pie crust from getting soggy|how do (?:i|we) make pancakes fluffy|why are my muffins dense|"
+        r"how do (?:i|we) make brownies fudgy|how do (?:i|we) soften butter quickly|how do (?:i|we) measure flour correctly|"
+        r"what is the difference between baking soda and baking powder|why did my cheesecake crack|"
+        r"how do (?:i|we) make whipped cream|how do (?:i|we) melt chocolate|how do (?:i|we) make caramel|how long do cookies last"
+        r")\s*[?.!]*\s*$", re.I), True),
     # trees and shrubs in the yard (a tree and shrub sweep, 2026-12-13: 26 of 40 went to the model, and pruning shrubs
     # or hydrangeas asked "which fruit?"): land_rules' `SHRUBS` and its older pruning and branch rows. Before
     # prune_when, which is a fruit tree's.

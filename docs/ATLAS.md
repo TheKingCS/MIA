@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2616 files, 545,245 lines; 2616 files describe themselves; 27,816 of 27,962 classes and functions are documented.
+2617 files, 545,411 lines; 2617 files describe themselves; 27,819 of 27,965 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 307,943 lines; 13,584 of 13,662 classes and functions documented
+949 files, 308,038 lines; 13,584 of 13,662 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1245 files, 150,793 lines; 11,788 of 11,856 classes and functions documented
+1246 files, 150,864 lines; 11,791 of 11,859 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1317,6 +1317,7 @@
 - `tests/test_background_jobs.py`: MIA's scheduled jobs without the window (core/background_jobs.py, DEC-0155): the ten jobs and 43 daily checks are pinned so none is lost on the way to MIA OS; they run with no Qt; and the desktop app runs the very same ones.
 - `tests/test_backup_manager.py`: Unit tests for core.backup_manager. Isolates _CONFIG_FILE/_DATA_DIR into a tmp_path scratch area (same monkeypatch pattern as test_config_manager.py) so these tests never touch the real config/config.json or data/ directory. Also a restore that waits for the next start (schedule_restore, then apply_
 - `tests/test_baking_sweep.py`: A baking sweep (2026-12-11): forty baking questions through whole turns; thirty-three had gone to the model.
+- `tests/test_baking_sweep_two.py`: A second baking sweep (2026-12-13): forty everyday baking questions through whole turns; thirty-one had gone to the model.
 - `tests/test_bee_orchard_sweep.py`: A sweep of bee and orchard questions (2026-12-11): forty went through whole turns with a stubbed model; 30 had gone to the model (19 of the 20 about bees). Each now reaches code: keeping bees in core/animal_facts (`bee_answer`: starting, mites and a mite count, a queenless hive, syrup, honey without
 - `tests/test_bee_sweep_four.py`: The fourth bee sweep (2026-12-13): everyday beekeeping questions answered in code.
 - `tests/test_bee_sweep_three.py`: A bee sweep three (2026-12-12): forty beekeeping and honey questions through whole turns; nineteen had gone to the model.
