@@ -4212,6 +4212,21 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # sheep, a second round (a sheep sweep, 2026-12-13: 25 of 40 went to the model, and a sheep's hooves got the
+    # goats' answer): animal_facts' `SHEEP_TWO`, and the older fencing and wool rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what do sheep eat|when should (?:i|we) shear (?:my|our|the) sheep|"
+        r"what(?:'s| is) the best sheep breed for meat|what are hair sheep|"
+        r"how do (?:i|we) know (?:my|our|the) ewe is about to lamb|"
+        r"what do (?:i|we) do if a lamb is rejected|how much milk replacer does a bottle lamb need|"
+        r"when do (?:i|we) dock lamb tails|can sheep eat goat feed|why is copper bad for sheep|"
+        r"what minerals do sheep need|what(?:'s| is) foot rot in sheep|how do (?:i|we) treat foot rot|"
+        r"what does a sheep'?s normal temperature run|do (?:i|we) need a guardian dog for sheep|"
+        r"what fence works for sheep|can sheep and goats live together|can sheep be kept alone|"
+        r"how do (?:i|we) catch a sheep|what age to butcher a lamb|what do (?:i|we) do with the wool|"
+        r"how do (?:i|we) flush ewes before breeding|when do (?:i|we) put the ram in|"
+        r"how many ewes per ram|do sheep need shelter in winter|how do (?:i|we) trim sheep hooves"
+        r")\s*[?.!]*\s*$", re.I), True),
     # cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model): animal_facts' `CATTLE_TWO`, older
     # rows widened for calving signs, scours and a beef steer, and the birth, weaning, fencing, milk fever and pinkeye rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

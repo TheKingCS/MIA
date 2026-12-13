@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2639 files, 549,144 lines; 2639 files describe themselves; 27,905 of 28,051 classes and functions are documented.
+2640 files, 549,340 lines; 2640 files describe themselves; 27,909 of 28,055 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 310,258 lines; 13,586 of 13,664 classes and functions documented
+949 files, 310,384 lines; 13,586 of 13,664 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1268 files, 152,377 lines; 11,875 of 11,943 classes and functions documented
+1269 files, 152,447 lines; 11,879 of 11,947 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2248,6 +2248,7 @@
 - `tests/test_seventy_sixth_sweep.py`: A house sweep (2026-12-02): the everyday fixes (core/house_fixes: a toilet running, weak or clogged, a clogged drain, a dripping faucet, a tripped or tripping breaker, a GFCI, drywall, a squeaky or sticking door, a water heater, a pilot light, a furnace, a roof leak, a drafty window, mold, mice, ant
 - `tests/test_seventy_third_sweep.py`: A sweep of the body and the road (2026-12-02): a healthy heart rate, normal blood pressure (with its crisis said), steps a day, rest between sets, push-ups, starting to run and sleeping better (core/body_sums.body_rule), a flat tire (core/truck_facts) and checking tire pressure (core/house_sums), an
 - `tests/test_sewing_sweep.py`: The sewing sweep (2026-12-13): everyday sewing machine, garment and quilting questions answered in code.
+- `tests/test_sheep_sweep.py`: The sheep sweep: everyday sheep questions answered in code.
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
 - `tests/test_shipping_sweep.py`: A shipping and packing sweep (2026-12-12): forty questions a maker asks about shipping handmade goods through whole turns; thirty-nine had gone to the model and processing time got canning's answer.

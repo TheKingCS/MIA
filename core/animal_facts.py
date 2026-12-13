@@ -1035,7 +1035,7 @@ STOCK = (
      "e the sheep can reach them: goat minerals have copper that poisons sheep, so put the goats' minerals up high o"
      "r separate them at feeding. Rams and bucks may fight, and goats can bully. They share worms, so a combined wor"
      "ming plan."),
-    (r"\bwhat (?:do|can|should) (?:i|we) do with (?:raw|fresh|my) (?:wool|fleece)\b|\bhow (?:do|can|should) (?:i|we|you) (?:clean|wash|scour) (?:raw wool|(?:a |my |the |raw )?fleece)\b",
+    (r"\bwhat (?:do|can|should) (?:i|we) do with (?:raw|fresh|my|the|our) (?:wool|fleece)\b|\bhow (?:do|can|should) (?:i|we|you) (?:clean|wash|scour) (?:raw wool|(?:a |my |the |raw )?fleece)\b",
      "Raw wool: first skirt it: spread the fleece and pull off dirty, matted edges, belly wool and bits with hay in "
      "them. Wash it in small batches in very hot water (140 F or more) with plenty of dish soap, letting it soak 20 "
      "to 30 minutes without stirring or agitating (that felts it), then lift it, drain, and rinse in water of the sa"
@@ -1803,6 +1803,116 @@ RABBITS_TWO = (
 )
 
 
+# Sheep, a second round (a sheep sweep, 2026-12-13: 25 of 40 went to the model, and a sheep's hooves got the
+# goats' answer): each names sheep, a ewe, a lamb, a ram or foot rot, so the others keep theirs. Checked just
+# before `CATTLE_TWO`. Fencing and wool keep their older rows (the wool row now takes "the wool").
+SHEEP_TWO = (
+    (r"\bwhat do sheep eat\b|\bwhat\b[^?]*\bfeed\b[^?]*\b(?:my |a |the )?sheep\b",
+     "What sheep eat: grass and other pasture plants in the growing season, and good grass hay in winter, about"
+     " 2 to 4% of their body weight a day (about 4 lb of hay for a 150 lb ewe). A loose sheep mineral with no "
+     "added copper, free choice, and clean water always. Grain only for ewes late in pregnancy or nursing "
+     "twins, and lambs being finished, brought up slowly."),
+    (r"\bwhen\b[^?]*\bshear\w*\b[^?]*\bsheep\b|\bsheep\b[^?]*\bshear\w*\b[^?]*\bwhen\b",
+     "Shearing sheep: once a year, in spring, before the heat and before or a few weeks ahead of lambing (shorn"
+     " ewes seek shelter and lamb indoors). Some long-wool breeds are shorn twice. Hair sheep shed and never "
+     "need it. Most people hire a shearer: keep the sheep dry and off feed overnight, and have a clean floor "
+     "for the fleeces."),
+    (r"\btrim\w*\b[^?]*\bsheep'?s?\b[^?]*\bhoo(?:f|ves)\b|\bsheep hoo(?:f|ves)\b",
+     "Trimming sheep hooves: check them every few months, more on soft wet ground. Set the sheep on its rump, "
+     "leaning back against your legs, and it goes still. With hoof shears, clean out the dirt, cut the "
+     "overgrown wall level with the sole, and trim the toe back; stop at pink. A foul smell or raw tissue "
+     "between the toes is foot rot: disinfect your shears between sheep."),
+    (r"\bbest\b[^?]*\bsheep breeds?\b[^?]*\bmeat\b|\bsheep breeds?\b[^?]*\bmeat\b|\bmeat sheep breeds?\b|\bbreeds? of sheep\b[^?]*\bmeat\b",
+     "Meat sheep breeds: Suffolk and Hampshire (big, fast-growing), Dorset (can lamb out of season), and Texel "
+     "(heavy muscling). Hair breeds that need no shearing: Katahdin and Dorper, both popular on small places, "
+     "Katahdin hardier against worms. Healthy, calm stock from a local breeder matters more than the breed."),
+    (r"\bwhat(?:'s| is| are) hair sheep\b|\bhair sheep\b[^?]*\b(?:are|mean|differ\w*)\b",
+     "Hair sheep grow hair instead of wool and shed it every spring, so they never need shearing, docking or "
+     "crutching: Katahdin, Dorper, St. Croix and Barbados Blackbelly. They're raised for meat, handle heat "
+     "well, and Katahdin and St. Croix resist worms better than most wool breeds."),
+    (r"\b(?:know|tell|signs?)\b[^?]*\b(?:ewe|sheep)\b[^?]*\b(?:about to |going to |ready to |close to )?lamb(?:ing)?\b",
+     "Signs a ewe is close to lambing: her udder fills and the teats go tight, the hollows by her tailhead "
+     "sink, her vulva swells, and she goes off alone, paws the ground, gets up and lies down, and stops eating."
+     " Once she strains hard and the water bag shows, a lamb should come within about an hour. Pushing hard for"
+     " 30 to 60 minutes with no progress, or a leg or head only, means calling your vet or an experienced "
+     "shepherd."),
+    (r"\b(?:rejected|orphan\w*)\b[^?]*\blambs?\b|\blambs?\b[^?]*\b(?:rejected|won't (?:nurse|take))\b|\bewe\b[^?]*\breject\w*\b",
+     "A rejected lamb: first make sure it gets colostrum in its first few hours (from the ewe held still, or "
+     "frozen or replacer). Pen the ewe and lamb together in a small jug for a few days and hold her to let it "
+     "nurse several times a day; rubbing the lamb with her own birth fluids helps. If she still won't take it, "
+     "raise it as a bottle lamb on lamb milk replacer, never calf replacer."),
+    (r"\bmilk replacer\b[^?]*\b(?:bottle )?lambs?\b|\b(?:bottle )?lambs?\b[^?]*\bmilk replacer\b|\bhow much\b[^?]*\bbottle lambs?\b",
+     "Feeding a bottle lamb: colostrum first, about 10% of its weight in its first 24 hours. Then lamb milk "
+     "replacer, mixed as the bag says, warm, about 15 to 20% of its weight a day split into feedings: 4 to 6 a "
+     "day the first week, then 3 or 4. Offer hay, creep feed and water from a week old, and wean at about 6 to "
+     "8 weeks once it eats well. Overfeeding causes scours and bloat."),
+    (r"\bwhen\b[^?]*\bdock\w*\b[^?]*\blambs?'? tails?\b|\bdock\w*\b[^?]*\blambs?\b|\blamb'?s? tails?\b",
+     "Docking lambs' tails: in the first week or two, once the lamb has nursed and bonded, with an elastrator "
+     "band. Leave enough tail to cover the vulva or anus: docking too short causes rectal prolapse. Lambs get "
+     "tetanus protection from a ewe vaccinated with CD&T before lambing. Hair sheep usually aren't docked."),
+    (r"\bsheep\b[^?]*\beat\b[^?]*\bgoat (?:feed|minerals?)\b|\bgoat (?:feed|minerals?)\b[^?]*\bsheep\b",
+     "Goat feed for sheep: often no: goat feed and minerals usually have copper added, and copper builds up in "
+     "a sheep's liver until it poisons them. Read the label: feed sheep feed, or a feed labeled for both sheep "
+     "and goats with no added copper."),
+    (r"\bcopper\b[^?]*\bsheep\b|\bsheep\b[^?]*\bcopper\b",
+     "Copper and sheep: sheep store copper in their liver and can't get rid of it well, so it builds up for "
+     "months, then floods out at once (often after stress), destroying their blood: yellow gums, dark urine, "
+     "sudden death. Keep sheep off goat, cattle, horse and pig feed and minerals, and copper-rich fertilizer on"
+     " their pasture. A sick sheep with those signs needs a vet now."),
+    (r"\bminerals?\b[^?]*\bsheep\b|\bsheep\b[^?]*\bminerals?\b",
+     "Minerals for sheep: a loose mineral made for sheep (no added copper), free choice year round, plus salt. "
+     "Selenium matters where soils are low (much of the Northeast, Northwest and Great Lakes in the US): ask "
+     "your vet or extension office about your area. Never goat or cattle minerals."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bfoot ?rot\b|\bfoot ?rot\b[^?]*\bsheep\b[^?]*\?$",
+     "Foot rot in sheep: a contagious bacterial infection between the toes and under the hoof wall, spread on "
+     "wet ground. Signs: limping, grazing on their knees, a foul smell, and raw, under-run hoof. It spreads "
+     "through a flock, so treat it early."),
+    (r"\b(?:treat|cure|get rid of)\w*\b[^?]*\bfoot ?rot\b",
+     "Treating foot rot: pull the lame ones out, and trim away loose, under-run horn so the air reaches it "
+     "(disinfect shears between sheep and burn the trimmings). Stand them in a zinc sulfate footbath, then on "
+     "dry ground. Your vet can give an antibiotic shot for bad cases, and there's a vaccine. Cull a sheep that "
+     "keeps getting it: it carries it."),
+    (r"\bsheep'?s?\b[^?]*\b(?:normal )?temperature\b|\btemperature\b[^?]*\bsheep\b",
+     "A sheep's normal temperature is about 102 to 103 F (38.9 to 39.4 C), up to about 103.5 F in heat. Take it"
+     " rectally with a digital thermometer. Over 104 F is a fever, and under 100 F is as serious: call your "
+     "vet."),
+    (r"\bguardian (?:dog|animal)s?\b[^?]*\bsheep\b|\bsheep\b[^?]*\bguardian\b",
+     "A guardian for sheep: not required, but coyotes and dogs kill a lot of sheep. A livestock guardian dog "
+     "(Great Pyrenees, Anatolian, Maremma), raised with sheep, is the strongest protection; a donkey or llama "
+     "also works for a small flock. Without one, pen them near the house at night and use good fencing."),
+    (r"\bsheep and goats\b[^?]*\b(?:together|live|share)\b|\bgoats and sheep\b[^?]*\b(?:together|live|share)\b",
+     "Sheep and goats together: yes, usually: they like each other's company and eat different plants (sheep "
+     "graze, goats browse). Watch three things: copper (feed sheep-safe minerals and feed, and give goats "
+     "theirs where sheep can't get it), shared worms, and goats bullying at the feeder. Keep rams and bucks "
+     "apart from both."),
+    (r"\bsheep\b[^?]*\b(?:kept|keep|live) alone\b|\b(?:one|a single|just one) sheep\b",
+     "A sheep alone: no: sheep are flock animals and a lone one is stressed, calls, and tries to break out. "
+     "Keep at least three. A goat or another companion is a poor second best."),
+    (r"\bcatch\w*\b[^?]*\bsheep\b",
+     "Catching a sheep: move the flock slowly into a small pen or corner with a bucket of grain, never chase "
+     "one in the open. Then hold it with one hand under its jaw and the other on its rump or tailhead, backing "
+     "it into a corner. Never grab the wool (it bruises the meat and hurts), the legs or the horns."),
+    (r"\b(?:age|old)\b[^?]*\bbutcher\w*\b[^?]*\blambs?\b|\bbutcher\w*\b[^?]*\blambs?\b[^?]*\b(?:age|old|when)\b",
+     "Butchering a lamb: usually at 6 to 12 months, at about 100 to 140 lb live. Under a year it's lamb; a year"
+     " to two is hogget, and older is mutton, stronger and best for slow cooking."),
+    (r"\bflush\w*\b[^?]*\bewes?\b",
+     "Flushing ewes: better feed for 2 to 3 weeks before and into breeding: fresh pasture or about 1/2 to 1 lb "
+     "of grain a day. It raises the number of eggs released, so more twins. It works best on thin to moderate "
+     "ewes, not fat ones."),
+    (r"\bwhen\b[^?]*\b(?:put|turn) (?:the |a )?rams? (?:in|out|with)\b|\bwhen\b[^?]*\b(?:breed|bred)\b[^?]*\b(?:sheep|ewes?)\b",
+     "When to put the ram in: count back 147 days (about 5 months) from when you want lambs: in October for "
+     "March lambs. Most breeds only cycle in fall, as the days shorten. Leave him in about 34 days (two 17-day "
+     "cycles); a marking harness shows which ewes he bred, and when."),
+    (r"\bhow many ewes\b[^?]*\b(?:per|for|to|with) (?:a |one )?rams?\b|\bewes? per ram\b",
+     "Ewes to a ram: a mature ram covers about 35 to 50 ewes in a season on pasture, a ram lamb about 15 to 25."
+     " Check he's sound and fit before breeding."),
+    (r"^(?![^?]*\bhay\b)(?:\b(?:do|does)\b[^?]*\bsheep\b[^?]*\bneed\b[^?]*\bshelter\b|\bsheep\b[^?]*\bin (?:the )?winter\b|\bshelter\b[^?]*\bsheep\b)",
+     "Sheep in winter: wool sheep handle cold well; what hurts them is wind and wet, so give a three-sided shed"
+     " or windbreak and dry bedding. More hay in cold weather, unfrozen water, and a barn for lambing in "
+     "winter. Hair sheep need a bit more shelter."),
+)
+
+
 # Cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model, and a family milk cow's breed got
 # the milking answer): each names cattle, so the others keep theirs. Checked just before `STOCK`.
 CATTLE_TWO = (
@@ -2109,7 +2219,8 @@ BEES_TWO = (
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `HORSES`, a
     horse's care, next; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL`, ducks, geese, turkeys,
-    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `CATTLE_TWO`, a second
+    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_TWO`, a second sheep round's
+    narrow rows; then `CATTLE_TWO`, a second
     cattle round's narrow rows; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
     wool, fly strike, docking, a bottle lamb, pregnancy toxemia, sheep breeds, weaning kids), then pigs and cattle (feed, scraps, fences, heat, sickness,
@@ -2123,7 +2234,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + HORSES + DUCKS_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 
