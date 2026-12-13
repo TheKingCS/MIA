@@ -1147,7 +1147,7 @@ STOCK = (
      "Signs a cow is sick: off feed, not chewing her cud, standing apart, head low, ears drooping, a dull coat, a sw"
      "ollen left side (bloat), diarrhea, coughing or fast breathing, limping, a drop in milk, or a fever (normal is "
      "about 101.5 F). A downer cow, bloat, hard breathing or calving trouble: call the vet now."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep|pig) (?:a )?(?:shot|injection|vaccine)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep) (?:a )?(?:shot|injection|vaccine)\b",
      "Giving a shot to a cow, goat or sheep: read the label for the route (under the skin, SC, or into the muscle, I"
      "M) and dose by weight. Restrain it (a chute or headgate for cattle; a stanchion or someone holding a goat). Gi"
      "ve it in the neck, in the triangle in front of the shoulder (never the hind leg or rump; it damages the meat)."
@@ -1180,7 +1180,7 @@ STOCK = (
      "age breeds do better on pasture and forage: Large Black, Gloucestershire Old Spot, Berkshire (great meat), Tam"
      "worth (hardy, active, bacon), Hereford, and the smaller, grazing American Guinea Hog and KuneKune. Heritage br"
      "eeds grow slower but are gentler on land and good mothers."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:move|herd|drive|catch) (?:my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:move|herd|drive|catch) (?:a |my |the |our )?(?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs)\b",
      "Moving pigs: they're hard to push and easy to lead. A bucket of feed they follow, a hog board or sorting panel"
      " held low beside you to steer (they go where they can't see a wall), and patience. Train them to come to a rat"
      "tle of the bucket. Never grab a pig's tail; lift small ones by a back leg. For loading, feed them in the trail"
@@ -1330,7 +1330,8 @@ STOCK = (
      "A feeder pig grown from about 40 lb to a butcher weight of about 250 to 280 lb eats roughly 600 to 800 lb of "
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
-    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b",
+    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|"
+     r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b",
      "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
      "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "
      "heritage breeds a few months longer."),
@@ -1658,6 +1659,76 @@ GOATS_TWO = (
 )
 
 
+# Pigs, a second round (a pig sweep, 2026-12-13: 16 of 40 went to the model): what not to feed, an electric fence,
+# a wallow, iron for piglets, pasture, loading, shelter, smell, pigs with chickens, a feeder pig, heat stress, grass,
+# manure, a shot and how many to raise. After `GOATS_TWO`, so the older answers stay theirs.
+PIGS_TWO = (
+    (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\beat\b|\bwhat can (?:pigs|hogs) not eat\b|"
+     r"\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\b(?:pigs?|hogs?)\b",
+     "What pigs shouldn't eat: meat, or food that touched meat, which in many places is against the law to feed pigs "
+     "because it spreads swine diseases (check your own rules); moldy or spoiled food; green or sprouted raw potatoes; "
+     "avocado skins and pits; very salty food; chocolate, coffee grounds and alcohol; and raw beans. Fruit, vegetables, "
+     "garden waste, bread and dairy are fine as a side to a complete feed."),
+    (r"\btrain\w*\b[^?]*\b(?:pigs?|hogs?|piglets?)\b[^?]*\belectric\b|\b(?:pigs?|hogs?)\b[^?]*\belectric fence\b",
+     "Training pigs to an electric fence: in a small pen with a solid fence behind the hot wire, for a few days to a "
+     "week, wires at about nose height (6 and 12 in for feeders). They touch it with their noses, get a shock and "
+     "back away, learning it. A strong charger and good grounding; keep weeds off the wire. Then out to the paddock."),
+    (r"\bwallow\b",
+     "A wallow: pigs can't sweat, so a muddy wallow is how they cool off, and the mud also shields their skin from sun "
+     "and bugs. Dig a shallow spot in shade and keep it wet in hot weather (over about 75 to 80 F), or use a kiddie "
+     "pool or a sprinkler. Move it now and then so the ground doesn't sour."),
+    (r"\biron\b[^?]*\bpiglets?\b|\bpiglets?\b[^?]*\biron\b",
+     "Iron for piglets: piglets raised indoors on concrete need an iron shot (about 100 to 200 mg iron dextran) at 2 "
+     "to 4 days old, or they get anemic, since sow's milk is low in iron. Piglets on dirt or pasture root up enough "
+     "iron and usually don't; a shovel of clean soil in an indoor pen helps. Ask your vet."),
+    (r"\b(?:raise|raising|keep|keeping)\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\bpasture\b|\bpastur\w* pigs\b|\bpigs? on pasture\b",
+     "Pigs on pasture: yes, they do well, and pasture cuts feed costs by about 10 to 30% (they still need a complete "
+     "feed: grass alone isn't enough). Rotate them through paddocks with electric fence every week or two before they "
+     "root it bare, give shade, a wallow and water, and plan to reseed. Ten pigs an acre or fewer."),
+    (r"\bload\w*\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\btrailer\b",
+     "Loading a pig into a trailer: feed them in the trailer for a few days first, so they walk in on their own. On the "
+     "day, skip the morning feed, lure with a bucket of feed, and push slowly from behind with a sorting board (a "
+     "panel), never pulling the ears or tail. A low ramp with good footing, and someone to close the gate."),
+    (r"\bwhat\b[^?]*\bshelter\b[^?]*\b(?:pigs?|hogs?)\b|\bpig (?:shelter|house|hut)\b",
+     "Shelter for pigs: a dry, draft-free hut with a roof and three sides, out of the wind, with deep straw to burrow "
+     "into in cold weather, about 8 to 10 sq ft a pig. Shade in summer matters as much: they burn and get heat stress. "
+     "A pallet or hoop hut works; keep the bedding dry."),
+    (r"\b(?:keep|reduce|stop|control|get rid of|cut)\w*\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\b(?:smell|odor|stink\w*)\b|"
+     r"\b(?:keep|reduce|stop|control|get rid of|cut)\w*\b[^?]*\b(?:smell|odor|stink\w*)\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Keeping pig smell down: give them room (a crowded, wet pen smells most), rotate on pasture, deep carbon bedding "
+     "(straw, wood chips) added often, a dry sleeping area, and spilled feed cleaned up. Pigs keep a separate toilet "
+     "corner; clean that area. Locate the pen downwind from the house and neighbors."),
+    (r"\b(?:pigs?|hogs?)\b[^?]*\b(?:live|together|with)\b[^?]*\bchickens?\b|\bchickens?\b[^?]*\bwith (?:pigs?|hogs?)\b",
+     "Pigs and chickens together: it's risky. Pigs will catch and eat chickens, chicks and eggs, and they share some "
+     "diseases and parasites. Keep them in separate pens; hens can follow pigs through a pasture later to scratch "
+     "through it."),
+    (r"\bwhat(?:'s| is) (?:a )?feeder pigs?\b",
+     "A feeder pig is a young pig, weaned at about 8 weeks and 30 to 50 lb, bought to raise for meat. You grow it about "
+     "4 to 5 months to a butcher weight of about 250 to 280 lb. The easiest way to start with pigs: no breeding stock."),
+    (r"\b(?:signs?|symptoms?)\b[^?]*\bheat stress\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bheat stress\b|\boverheat\w*\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Heat stress in pigs: fast, open-mouthed breathing, panting, lying flat, drooling, wobbling, and refusing to eat. "
+     "Cool them now: shade, water sprayed on the legs and belly (not ice water over the back), a wallow and moving air; "
+     "move them gently. A pig that collapses, foams or stops responding needs a vet. Pigs can't sweat: trouble starts "
+     "above about 80 F."),
+    (r"\bcan (?:pigs|hogs)\b[^?]*\beat\b[^?]*\bgrass\b|\bgrass\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Pigs and grass: yes, they graze, more than people think, and grass and clover are good for them, but they can't "
+     "live on it the way cattle can: give a complete pig feed too. Grazing breeds like Kunekune and American Guinea "
+     "Hogs do best on grass."),
+    (r"\b(?:pig|hog)\b[^?]*\bmanure\b|\bmanure\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Pig manure: compost it before it goes on a garden, since raw pig manure carries parasites and germs that can "
+     "reach people. Hot compost (131 to 140 F for several days, turned) with plenty of bedding, aged 6 months or more; "
+     "keep it off root and leafy crops eaten raw within 120 days of harvest. It's rich in nitrogen and phosphorus."),
+    (r"\bgive\b[^?]*\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\b(?:shot|injection|vaccine)\b",
+     "Giving a pig a shot: read the label for the route and dose by weight. Into the muscle (IM) goes in the neck, just "
+     "behind and below the ear, never the ham (it scars the meat); under the skin (SC) in the loose skin behind the "
+     "ear or the flank. A short 1 in needle for piglets, 1.5 in for grown pigs, a clean needle each pig, and mind "
+     "the withdrawal time before butcher. Have help: pigs squeal and fight."),
+    (r"\bhow many (?:pigs|hogs)\b[^?]*\b(?:raise|get|start|buy|keep)\b",
+     "How many pigs to raise: two at least, since a pig alone frets and grows slower. Two feeders is a good start: one "
+     "for you and one to sell or share, about 130 lb of pork each, and the work is nearly the same as one."),
+)
+
+
 HENS_THREE = (
     (r"\bdust ?bath\w*\b",
      "A dust bath for chickens: a shallow box or a dug spot about 3 ft across and 8 to 12 in deep, in a dry place out "
@@ -1838,9 +1909,12 @@ def stock_answer(words: str) -> Optional[str]:
     fencing, a lone goat, meat rabbits and weaning kits, a bottle calf, a horse's feed and hooves, quail; then a birth, milking, disbudding, worms and FAMACHA, a calf's
     halter, milk fever, pasteurizing, pigs to butcher, pens, rooting, castrating, sheep's shearing and sickness,
     rabbits' breeding, ducks, turkeys), then `GOATS_TWO` (grain, kidding, kids and hay, how many, dairy and meat
-    breeds, minerals and copper, a temperature, urinary calculi, shelter), or None."""
+    breeds, minerals and copper, a temperature, urinary calculi, shelter), then `PIGS_TWO` (what not to feed, an
+    electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
+    manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK + GOATS_TWO if re.search(pattern, said, re.I)),
+    return next((answer for pattern, answer in PREDATORS + HORSES + FOWL + RABBITS + STOCK + GOATS_TWO + PIGS_TWO
+                 if re.search(pattern, said, re.I)),
                 None)
 
 

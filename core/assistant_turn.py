@@ -4200,6 +4200,16 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # pigs, a second round (a pig sweep, 2026-12-13: 16 of 40 went to the model, and a pig's shot got the cow's): animal_facts'
+    # `PIGS_TWO`, and older rows widened for moving a pig and its butcher weight.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what can pigs not eat|what weight do you butcher a pig at|"
+        r"how do (?:i|we) train pigs to an electric fence|do pigs need a wallow|how do (?:i|we) castrate a piglet|"
+        r"do piglets need iron shots|should (?:i|we) raise pigs on pasture|how do (?:i|we) move a pig|"
+        r"how do (?:i|we) load a pig into a trailer|what shelter do pigs need|how do (?:i|we) keep pig smell down|"
+        r"can pigs live with chickens|what(?:'s| is) a feeder pig|what(?:'re| are) signs of heat stress in pigs|"
+        r"can pigs eat grass|what do (?:i|we) do with pig manure"
+        r")\s*[?.!]*\s*$", re.I), True),
     # water at home, a second round (a home water sweep, 2026-12-13: 10 of 40 went to the model): water_system's
     # `RULES_TWO`, and the older softener row.
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

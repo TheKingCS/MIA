@@ -1,8 +1,8 @@
 """A pig and cattle sweep (2026-12-11): forty pig and cattle questions through whole turns; twenty-seven had gone to the
 model.
 
-What it does: checks each now reaches core/animal_facts.py (`STOCK`'s new first rows, and the older answers for how
-many pigs, milking and a birth) with its own answer, never a gestation figure (feeding pigs, scraps, fencing, heat,
+What it does: checks each now reaches core/animal_facts.py (`STOCK`'s new first rows, the older answers for milking and
+a birth, and how many pigs, which a pig sweep (2026-12-13) gave its own answer in `PIGS_TWO`) with its own answer, never a gestation figure (feeding pigs, scraps, fencing, heat,
 sickness, worming, a sow's heat, farrowing, piglets' warmth and crushing, calving signs, bloat, pinkeye, scours, a sick
 cow, a shot, water in winter, loading cattle, a beef steer, homestead breeds, moving pigs, pigs in winter), and that
 the law on meat scraps and bloat's emergency are said. How: `_own_tool_for` for the route, `say` for the answer.
@@ -43,7 +43,7 @@ ROUTED = {
     "what breed of pig is best for a homestead?": "Pigs for a",
     "how do I move pigs?": "Moving pigs: they're",
     "do pigs need shelter in winter?": "Pigs in winter:",
-    "how many pigs should I raise?": "Pigs: about 130",
+    "how many pigs should I raise?": "How many pigs to raise: two",
     "how do I milk a cow by hand?": "Milking a goat",
     "how do I help a cow calving?": "A goat, ewe"
 }
