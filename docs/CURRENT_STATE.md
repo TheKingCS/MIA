@@ -2,8 +2,20 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-10 (salvage builds, survival and homestead sweeps, the farm emergencies on her safety
-floor, the business tools' day test), by claude.*
+session. Last updated: 2026-12-13 (crafts, trades and homestead sweeps; earlier: salvage builds, the farm
+emergencies on her safety floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-12 to 13): crafts, trades and homestead sweeps.** Forty everyday questions at a time, put through
+whole turns on throwaway data, each miss answered in code and each sweep tested (tests/test_*_sweep.py) and passing
+on Windows: leather goods, shipping, online shops, maker business, content, wood finishing, workshop, pottery, knives,
+cutting boards, 3D printing, epoxy and resin, welding, chainsaws and firewood, plumbing, bees (a fourth round), truck
+upkeep (a third), home wiring, and smoking and curing meat. Wrong answers found and fixed on the way include sealing
+wood for epoxy (got an oiling step that stops epoxy bonding), what to wear welding (the closet), a leaning tree
+(plain felling, no barber-chair warning), the water shutoff (looked for in his inventory), a three-way switch, a
+dimmer and a 240 V outlet (single-pole or ordinary outlet steps), and making jerky (a herb-drying lesson step). Two
+questions wait on Zac: whether MIA should answer computer and phone help herself, starting with scam emails and
+texts, and whether fish stay on the first-aid floor's animals. Loose ends: four test files fix today's date at
+import, so a Windows run that crosses midnight UTC fails six tests; wire burial depths are US code only.
 
 **Latest (2026-12-10): a survival resource (DEC-0310) and a day of sweeps.** Salvage builds: her parts catalogue
 (core/salvage_parts.py), the water, wind, solar-heat, pedal, rocket, filter, creek and ram sums in code, what his
