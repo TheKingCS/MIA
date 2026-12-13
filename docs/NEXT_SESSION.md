@@ -103,6 +103,10 @@ the dry season, a sealed box at its eye and a lab test before drinking ("teach m
   lawn's aerating row no longer takes a pond), feeding, raising catfish, tilapia, trout, crawfish and koi, aquaponics,
   water tests, weeds and grass carp, leaks, liners, ice, herons (never harmed), stock tank ponds, swimming, spillways,
   duckweed, fertilizing, size, a backyard pond, harvesting. Try "what causes a fish kill in a pond".
+- **Orchard sweep (2026-12-13):** 40 fruit tree and berry questions, now all in code; 14 had gone to the model,
+  "how do I keep worms out of my apples?" got storing apples, and curling peach leaves got a drought's brown leaves.
+  New `core/land_rules.ORCHARD` (fruit for a zone, pollinator trees, picking apples, codling moth, peach leaf curl,
+  figs in the cold). `tests/test_orchard_sweep.py`.
 - **Fencing sweep (2026-12-13):** 40 fencing questions, now all in code; 23 had gone to the model. New
   `core/shop_facts.FENCING` (building a fence, concrete or gravel, barbed wire, split rail, privacy, hens, leaning and
   rotted posts, post wood and life, cattle and hog panels, temporary fences, slopes, rabbits, the property line); an

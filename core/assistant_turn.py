@@ -4185,6 +4185,15 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # the orchard (an orchard sweep, 2026-12-13: 14 of 40 went to the model); core/land_rules.ORCHARD and older rows decide
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"what fruit trees (?:grow|will grow|can (?:i|we) grow) in my zone|do (?:i|we) need two apple trees(?: for pollination)?|what(?:'s| is) a pollinator tree"
+                             r"|what(?:'s| is) a rootstock|when (?:do|should) (?:i|we) pick (?:my )?apples|how (?:do|can|should) (?:i|we) (?:stop|prevent|treat) apple scab"
+                             r"|what(?:'s| is) (?:a )?codling moth|how (?:do|can|should) (?:i|we) keep worms out of (?:my )?apples|when should (?:i|we) spray dormant oil"
+                             r"|how (?:do|can|should) (?:i|we) protect (?:my )?fruit trees from rabbits|how much water does a (?:young|new) fruit tree need"
+                             r"|why (?:is|are) my peach tree(?:'s)? leaves curling|how (?:do|can|should) (?:i|we) (?:treat|stop|prevent) peach leaf curl"
+                             r"|how (?:do|can|should) (?:i|we) grow figs in a cold climate"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # fencing (a fencing sweep, 2026-12-13: 23 of 40 went to the model); core/shop_facts.FENCING decides, and an
     # animal's fence stays core/animal_facts'
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

@@ -728,6 +728,40 @@ LAWN = (
      "them, and leave them a year or two for a fine, crumbly mulch. Skip walnut leaves for the garden."),
 )
 
+# The orchard (an orchard sweep, 2026-12-13: 14 of 40 went to the model, worms in apples got storing them, and curling
+# peach leaves got a drought's brown leaves), checked first: fruit for his zone, a pollinator tree, picking apples,
+# codling moth and the worms in apples, peach leaf curl, and figs where winters are cold.
+ORCHARD = (
+    (r"\b(?:what|which)\b[^?]*\bfruit (?:trees?|bushes)\b[^?]*\b(?:zone|grow here|my area|my climate)\b",
+     "Fruit trees by hardiness zone, roughly: apples, pears, plums and sour cherries in zones 3 or 4 to 8 (cold-hardy "
+     "varieties lower); peaches and sweet cherries 5 to 8; apricots 4 to 8 but bloom early and lose to frost; figs 7 to "
+     "10 (8 and up in the ground); citrus 9 and up. Varieties matter as much as fruit: pick ones rated for your zone and "
+     "your chill hours, and ask the county extension office's list for your area."),
+    (r"\bpollinator tree\b|\bwhat\b[^?]*\bpollin\w*\b[^?]*\b(?:tree|variety|partner)\b",
+     "A pollinator tree is a second variety of the same fruit, blooming at the same time, planted within about 50 to "
+     "100 ft so bees carry pollen between them. Most apples, pears, sweet cherries and Japanese plums need one; a "
+     "crabapple pollinates apples. Peaches, sour cherries, apricots and many European plums are self-fruitful. "
+     "Nurseries list pollination groups."),
+    (r"\bwhen\b[^?]*\b(?:pick|harvest)\b[^?]*\bapples?\b|\bapples?\b[^?]*\bready to (?:pick|harvest)\b",
+     "Picking apples: when the background color (under the red) turns from green to yellow, the seeds are brown, the "
+     "flesh tastes sweet, and an apple lifted and twisted upward comes off the spur easily. A few dropping on their own "
+     "is a sign. Early varieties ripen in late summer, keepers into October; pick keepers a little firm."),
+    (r"\bcodling moth\b|\bworms?\b[^?]*\b(?:apples?|pears?)\b|\b(?:apples?|pears?)\b[^?]*\bworms?\b",
+     "Codling moth is the worm in the apple: a moth lays eggs on the young fruit after bloom and the larva tunnels to the "
+     "core. Control: thin fruit and bag the keepers (paper or nylon footies) when they're marble-size; pheromone traps "
+     "to time sprays; kaolin clay or a spinosad spray at egg-hatch, by the label; and pick up fallen fruit so larvae "
+     "don't overwinter. Cardboard bands on the trunk catch larvae to destroy."),
+    (r"\bpeach\b[^?]*\b(?:leaf curl|leaves curl\w*|curl\w*)\b|\bleaf curl\b",
+     "Peach leaf curl: red, puckered, curling leaves in spring, from a fungus. Nothing cures it once leaves show it: "
+     "the tree usually puts out new leaves. Prevent it with one copper or lime sulfur spray while fully dormant in late "
+     "fall after leaf drop or late winter before the buds swell, by the label. Rake up the fallen leaves. Some "
+     "varieties resist it."),
+    (r"\bfigs?\b[^?]*\b(?:cold|winter|zone [5-7]|freez\w*)\b",
+     "Figs where winters are cold: a hardy variety (Chicago Hardy, Celeste, Brown Turkey), the warmest spot by a "
+     "south wall, and in zone 6 or 7 wrap or bury it for winter, or grow it in a big pot moved into a cool garage once "
+     "it's dormant (water once a month). Hardy figs die back in hard cold and fruit on new wood the same year."),
+)
+
 # Planting and caring for trees, checked first (a tree sweep, 2026-12-12). Fruit trees keep core/orchard.
 # growing more from what he has: mushrooms indoors, sprouts, microgreens, grafting, cuttings, layering and seeds
 # (a propagation sweep, 2026-12-12: 33 of 40 went to the model), checked first; the safety in each answer
@@ -1454,7 +1488,7 @@ _TREE_SPACING = re.compile(r"\b(?:how far apart|spacing|space)\b[^?]*\b(?:apple|
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`PROPAGATE`, mushrooms indoors, sprouts, microgreens,
+    """Pure logic. The rule of thumb his words ask about (`ORCHARD`, an orchard sweep's rows, first; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
@@ -1471,7 +1505,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None
