@@ -4185,6 +4185,24 @@ _OWN_TOOLS = (
                               r"|can (?:i|we) print outdoors? parts|how (?:do|can|should) (?:i|we) print (?:with )?(?:tpu|asa)|how (?:do|can|should) (?:i|we) sell 3d prints"
                               r"|can (?:i|we) sell prints of other people'?s designs"
                               r")\s*[?.!]*\s*$", re.I), True),
+    # power tools (a power tool sweep, 2026-12-13: 32 of 40 went to the model): craft_rules' `POWER_TOOLS`, its older
+    # kickback, grit and workbench rows, and shop_facts' metal cutting.
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) cut a straight line with a circular saw|what blade should (?:i|we) use to cut plywood|"
+        r"how do (?:i|we) change a circular saw blade|how do (?:i|we) use a miter saw|how do (?:i|we) cut a 45 degree angle|"
+        r"how do (?:i|we) use a jig ?saw|how do (?:i|we) cut a circle in wood|how do (?:i|we) use a router|"
+        r"which way do (?:i|we) feed a router|what is kickback on a table saw|how do (?:i|we) use a drill driver|"
+        r"what is the difference between a drill and an impact driver|how do (?:i|we) drill into (?:concrete|tile)|"
+        r"how do (?:i|we) drill a straight hole|how do (?:i|we) use an angle grinder safely|"
+        r"how do (?:i|we) use an oscillating tool|how do (?:i|we) use a reciprocating saw|"
+        r"what sandpaper grit should (?:i|we) use|how do (?:i|we) use an orbital sander|how do (?:i|we) use a nail gun|"
+        r"what size air compressor do (?:i|we) need|how do (?:i|we) drain (?:my|the|an) air compressor|"
+        r"how do (?:i|we) use a belt sander|how do (?:i|we) use a planer|"
+        r"how do (?:i|we) take care of cordless tool batteries|what power tools should a beginner buy|"
+        r"how do (?:i|we) use a hole saw|how do (?:i|we) use a spade bit|how do (?:i|we) countersink a screw|"
+        r"how do (?:i|we) set up a workbench"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?how do (?:i|we) use a chop saw to cut metal\s*[?.!]*\s*$", re.I), True),
     # the house's safety (a home safety sweep, 2026-12-13: 22 of 40 went to the model, and a fire escape plan, cameras'
     # places and a space heater's cord got the wrong answers): house_fixes' `SAFETY`.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

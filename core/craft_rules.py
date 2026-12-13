@@ -90,6 +90,9 @@ unshrunk sweater, a backpack strap, a canvas tarp, a feed sack tote, soap with l
 and cordage from plants.
 
 The usual practice, said as such; the guild, the class and the tool's manual come next. Read only.
+A power tool sweep (2026-12-13) puts `POWER_TOOLS` first: saws and blades, a router's feed, drills, drilling concrete
+and tile, the grinder, oscillating tool and reciprocating saw, sanders, a planer, a nail gun, a compressor, cordless
+batteries, a beginner's tools, hole saws, spade bits and countersinking.
 """
 
 from __future__ import annotations
@@ -133,6 +136,141 @@ def _leather_price(context) -> str:
 # needles, oiling, seam allowance and finishing, sergers, buttons, zippers, buttonholes, patterns and measuring,
 # prewashing, beginners' fabric, quilting from start to binding, batting, quick projects, the rotary cutter, knits,
 # leather, masks and canvas. Threading, straight seams, hems and patches stay the older rows'.
+# Power tools (a power tool sweep, 2026-12-13: 32 of 40 went to the model): a circular saw's straight cut, blade and
+# blade change, a miter saw and a 45, a jigsaw and a circle, a router and its feed, the drill and impact driver,
+# drilling concrete, tile and straight, the angle grinder, oscillating tool and reciprocating saw, orbital and belt
+# sanders, a planer, a nail gun, an air compressor's size and draining, cordless batteries, a beginner's first tools,
+# hole saws, spade bits and countersinking. Checked first.
+POWER_TOOLS = (
+    (r"\bstraight\b[^?]*\bcircular saw\b|\bcircular saw\b[^?]*\bstraight\b",
+     "A straight cut with a circular saw: clamp a straightedge (a factory edge of plywood, a level, or a track) as a "
+     "fence, offset by the distance from the blade to the edge of the saw's base. Set the blade 1/4 in below the "
+     "wood, support both sides so the cut doesn't pinch, keep the cord clear, and let the saw reach full speed before "
+     "the cut. A homemade cutting guide (a 1/4 in base with a fence screwed on, trimmed by the saw) makes it exact."),
+    (r"\bwhat (?:blade|saw blade)\b[^?]*\bplywood\b|\bblade for (?:cutting )?plywood\b",
+     "A blade for plywood: fine-toothed, 60 to 80 teeth on a 10 in table or miter saw, or 40 or more (or a plywood "
+     "blade) on a 7 1/4 in circular saw, for less splintering. Score the line or put painter's tape over it; the good "
+     "face goes down on a circular saw (it cuts on the up stroke) and up on a table saw."),
+    (r"\b(?:change|replac\w*|swap)\b[^?]*\b(?:circular |skill ?)saw blade\b|\bcircular saw\b[^?]*\b(?:new|change) blade\b",
+     "Changing a circular saw blade: unplug it or pull the battery. Press the arbor lock (or wedge the blade in "
+     "scrap), loosen the arbor bolt with the saw's wrench (on most saws, turn it the way the blade spins), lift the "
+     "guard, and take out the outer washer and blade. The new one goes on with its teeth pointing up at the front "
+     "and the arrow matching the saw's arrow; washer, bolt snug, lock released, guard checked to spring back."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:compound |sliding )?miter saw\b",
+     "Using a miter saw: wood held flat against the fence and table (clamp short pieces; never hold within 6 in of "
+     "the blade), let it reach full speed, lower it slowly through, and let it stop before lifting. Set angles on the "
+     "miter scale (left and right) and bevel. Mark on the waste side of the line, and cut a test piece first. Safety "
+     "glasses and hearing protection; long boards supported at the far end."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) cut a 45(?: |-)?degree angle\b|\b45 (?:degree )?angle\b",
+     "Cutting a 45: on a miter saw, swing it to the 45 stop and lock it; on a circular saw, a speed square held "
+     "against the board's edge guides it at 45; on a table saw, the miter gauge at 45 (or the blade tilted for a "
+     "bevel). Test on scrap: two pieces should make a true 90 with a square. For trim, cut a hair long and sneak up."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?jig ?saw\b",
+     "Using a jigsaw: the right blade (fine teeth for clean cuts and curves, coarse for fast, a metal blade for "
+     "metal), the wood clamped with the line overhanging, the shoe flat on the wood, full speed before the blade "
+     "touches, and let it cut at its pace: pushing bends the blade. For tight curves, relief cuts first. It cuts on "
+     "the up stroke: good face down."),
+    (r"\bcut\w*\b[^?]*\b(?:a )?circles?\b[^?]*\b(?:wood|plywood|board)\b|\bcircle in (?:wood|plywood)\b",
+     "Cutting a circle in wood: small (up to about 6 in), a hole saw in a drill. Larger: draw it with a compass or a "
+     "string and pencil, drill a starter hole inside the line, and cut with a jigsaw, staying on the waste side, then "
+     "sand to the line. Cleanest: a router on a circle jig (a strip of plywood pinned at the center), several shallow "
+     "passes, or a band saw."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:wood )?router\b(?! table)|\bfeed\b[^?]*\brouter\b|\brouter\b[^?]*\b(?:direction|which way)\b",
+     "Using a router: unplugged to change bits, the bit at least 3/4 of its shank in the collet. Clamp the work, set "
+     "a shallow depth (take deep cuts in passes of 1/4 in or less), full speed before touching, and feed against the "
+     "bit's spin: handheld, move it left to right along an edge facing you, counterclockwise around the outside of a "
+     "piece and clockwise inside. Feeding the wrong way (climb cutting) makes it grab and run. Glasses and ears on."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:drill driver|drill|cordless drill)\b(?![^?]*\b(?:press|bit|concrete|tile|metal)\b)",
+     "Using a drill driver: the collar's numbers are the clutch: low for small screws (it slips before stripping "
+     "them), higher for bigger ones; the drill symbol for drilling. Speed 1 for driving screws, 2 for drilling. Chuck "
+     "the bit tight, hold it straight with your hand behind it, and let it do the work. A pilot hole stops wood "
+     "splitting near an end."),
+    (r"\b(?:difference|vs|versus)\b[^?]*\bimpact (?:driver|drill)\b|\bimpact driver\b[^?]*\b(?:or|vs|versus)\b[^?]*\bdrill\b",
+     "A drill vs an impact driver: a drill has a clutch and a chuck for round bits, for drilling and careful driving. "
+     "An impact driver hammers in quick bursts as it turns, so it drives long screws and lag bolts with little "
+     "effort, taking 1/4 in hex bits; no clutch, so it can snap small screws or strip them. Most people own both: "
+     "drill with one, drive with the other."),
+    (r"\bdrill\w*\b[^?]*\b(?:into |in |through )?(?:concrete|brick|block|masonry|stone)\b(?! (?:screws?|anchors?))",
+     "Drilling into concrete or brick: a hammer drill (or a rotary hammer for big holes) on hammer mode, a carbide "
+     "masonry bit the size the anchor asks for, and a depth stop or tape flag. Start slowly, then full speed with "
+     "steady pressure, pulling out now and then to clear dust; blow or vacuum the hole before the anchor. Glasses and "
+     "a dust mask: concrete dust has silica. Hitting rebar: stop, move over."),
+    (r"\bdrill\w*\b[^?]*\b(?:into |in |through )?(?:a )?(?:ceramic |porcelain |glass )?tiles?\b",
+     "Drilling into tile: a diamond bit (porcelain) or a carbide tile bit (ceramic), never hammer mode. Masking tape "
+     "over the spot stops it wandering; start at an angle to bite, then upright, slow speed, light pressure, keeping "
+     "it wet (a spray bottle). Through the tile, switch to the masonry or wood bit for the wall behind. Not within an "
+     "inch of the tile's edge."),
+    (r"\bdrill\w*\b[^?]*\bstraight (?:holes?)?\b|\bstraight holes?\b[^?]*\bdrill\b",
+     "Drilling a straight hole: a drill guide or a drill press for exact work; otherwise stand a speed square or a "
+     "block with a squared edge beside the bit and sight from two directions at 90 degrees (or have someone watch "
+     "from the side). Start with a small pilot or a center punch mark, keep the drill's body in line, and let the bit "
+     "cut. A drilled block of hardwood makes a reusable guide."),
+    (r"\b(?:angle )?grinder\b[^?]*\b(?:safe\w*|safety)\b|\buse (?:an |a |the )?angle grinder\b(?![^?]*\b(?:cut|metal)\b)",
+     "An angle grinder safely: the guard on, always, between you and the wheel; a wheel rated at least the "
+     "grinder's rpm and for the job (cut-off, grinding, flap), never a cut-off wheel for grinding on its face. A face "
+     "shield over safety glasses, gloves, ears, and no loose clothes. Both hands, the side handle in; stand to one "
+     "side as it starts and let it reach speed. Sparks away from anything that burns, and a fire watch after."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:an |a |the )?oscillating (?:multi[- ]?)?tool\b|\bmulti[- ]?tool\b[^?]*\bhow\b",
+     "Using an oscillating tool: the blade for the job (wood, bi-metal for nails, carbide for grout, a sanding pad or "
+     "a scraper), locked in. Low speed to start the cut, rock gently, and let the blade's teeth work, no forcing; for a "
+     "plunge cut, rock in slowly. It's for flush cuts, door jambs, grout, notches and cutting in place: the tool for "
+     "where nothing else fits."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:reciprocating saw|sawzall)\b",
+     "Using a reciprocating saw: the right blade (wood with nails, metal, pruning), the shoe pressed firmly against "
+     "the work so the saw doesn't buck, both hands, and full speed once it's in the cut. Check behind walls for wires "
+     "and pipes first. It's for demolition and rough cuts: through nails, pipe and branches, not for neat work."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:an |a |the )?(?:random )?orbit(?:al)? sander\b",
+     "Using an orbital sander: hook-and-loop paper lined up with the dust holes, the dust bag or a vacuum on. Turn it "
+     "on resting on the wood, let its own weight do the work (pressing leaves swirls), move it slowly, about an inch a "
+     "second, overlapping. Work up the grits without skipping more than one (80, 120, 180), and wipe the dust between. "
+     "Off before lifting."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?belt sander\b",
+     "Using a belt sander: it removes a lot fast, for flattening and stripping, not finishing. The belt's arrow "
+     "matching the tool's, tracking set so it runs centered, the dust bag on. Start it above the wood, set it down "
+     "flat, keep it moving with the grain, never tip it or stop in one spot (it gouges). Hold on: it pulls forward. "
+     "Then an orbital sander to finish."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:thickness |bench ?top |hand )?planer\b(?![^?]*\bsnipe\b)",
+     "Using a thickness planer: one face flat first (a jointer or a sled), that face down. Feed with the grain "
+     "running downhill from the front, take 1/32 to 1/16 in a pass, flip end for end, and plane both faces evenly so "
+     "it stays balanced. No boards shorter than about 12 in, no nails, no painted wood. Snipe at the ends: support the "
+     "board level going in and out. Ears and dust collection: it's loud and makes a pile of chips."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:nail ?gun|brad nailer|framing nailer|finish nailer)\b",
+     "Using a nail gun: glasses on, the sequential (single-shot) trigger rather than the bump trigger, which fires "
+     "on any contact and causes most injuries. Keep the off hand well away from the nose and never brace behind the "
+     "wood. The nose pressed flat and square, depth set on scrap, and disconnect the air or battery to clear a jam. "
+     "Never point it at anyone."),
+    (r"\bwhat size\b[^?]*\b(?:air )?compressor\b|\b(?:air )?compressor\b[^?]*\b(?:size|cfm|how big)\b",
+     "Sizing an air compressor by the tool's air use (cfm at 90 psi), with a third more to spare: nailers and "
+     "staplers need about 1 to 2 cfm (a 2 to 6 gallon pancake), an impact wrench 4 to 5, a die grinder or a sander 5 "
+     "to 8 (and a 20 to 60 gallon tank), a paint sprayer 8 to 12, sandblasting more. Tank size only sets how long it "
+     "runs before refilling: read the cfm."),
+    (r"\bdrain\w*\b[^?]*\b(?:air )?compressor\b|\bcompressor\b[^?]*\bdrain\b",
+     "Draining an air compressor, after every use: let the pressure drop (or bleed it off below about 10 psi), then "
+     "open the drain valve at the tank's bottom and let the water and air hiss out, tipping it to empty. Close it. "
+     "Water left in rusts the tank from inside, and a rusted tank can burst."),
+    (r"\b(?:cordless (?:tool )?|lithium |tool )batter(?:y|ies)\b[^?]*\b(?:care|last|store|storage|charge|maintain)\b|\b(?:care|look after)\b[^?]*\b(?:cordless|tool) batter(?:y|ies)\b",
+     "Cordless tool batteries: store them indoors, cool and dry (never in a hot truck or a freezing shed), at about "
+     "half charge if they'll sit for months; let a hot battery cool before charging; don't run them flat every time. "
+     "A damaged, swollen or wet battery goes to recycling, never back on the charger. Stick to one brand's batteries."),
+    (r"\bwhat (?:power )?tools\b[^?]*\bbeginner\b|\bfirst (?:power )?tools\b|\bbeginner\b[^?]*\bpower tools\b",
+     "A beginner's first power tools: a cordless drill and impact driver set (one battery brand), a circular saw, a "
+     "random orbital sander, and a jigsaw; then a miter saw for square cuts. Plus a tape, a speed square, clamps, "
+     "safety glasses and ear protection. A table saw and router come later, once the basics are second nature."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?hole saw\b",
+     "Using a hole saw: the right size on its arbor, the pilot bit sticking out past the teeth. Low speed (big ones "
+     "turn slowly), the pilot in first, then saw until the pilot comes through the back, and finish from the other "
+     "side for a clean hole. Clear the sawdust often; pry the plug out through the slots. Hold on: it can twist hard."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) use (?:a |an |the )?(?:spade|paddle) bit\b",
+     "Using a spade bit: its point on the center mark, start slowly until the edges bite, then full speed with the "
+     "drill straight. Stop when the point pokes through and finish from the back so it doesn't blow out. It's fast "
+     "and rough, for holes for wires and pipes; a Forstner bit cuts clean, flat-bottomed holes."),
+    (r"\bcountersink\w*\b",
+     "Countersinking a screw: a countersink bit (one with a pilot drill and a cone, sized to the screw, 6, 8 or 10) "
+     "drills the pilot hole and the cone in one, so the screw's flat head sits flush. Set the stop collar for depth, "
+     "or drill until the cone's edge is just a little wider than the head. Counterbore deeper for a wood plug."),
+)
+
+
 SEWING = (
     (r"\bwind\w*\b[^?]*\bbobbin\b",
      "Winding a bobbin: thread from the spool through the bobbin-winding guide (often a small disc on top), a few turns "
@@ -3196,8 +3334,8 @@ def _quilt_prices(context) -> str:
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_HOW`, `WOOD_HOW`, then
-    `RULES`: an answer, or a function of his context for one with money in it), or None. `SEWING` (the machine,
-    garments and quilting) first, then `CHAINSAW` (saws, chains,
+    `RULES`: an answer, or a function of his context for one with money in it), or None. `POWER_TOOLS` (saws, drills, grinders,
+    sanders, nailers, compressors, batteries and bits) first, then `SEWING` (the machine, garments and quilting), then `CHAINSAW` (saws, chains,
     felling, limbing, firewood and arborists), then `WELDING` (machines,
     settings, faults, positions, metals, gear and fumes), then `EPOXY` (river tables,
     molds, pours, curing, finishing and epoxy safety), then `PRINTING` (3D printing's
@@ -3220,7 +3358,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary)."""
     said = str(words or "")
-    for pattern, answer in SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
