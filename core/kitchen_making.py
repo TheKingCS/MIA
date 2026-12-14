@@ -277,7 +277,8 @@ RULES = (
      "with foil or parchment and fill to the top with pie weights, dry beans or rice. Bake at 400 F for 15 to 20 min"
      "utes, lift out the weights, then 5 to 10 more for a partly baked crust (filling to be baked) or 15 more until "
      "golden for a fully baked one."),
-    (r"\bwhy (?:did|does) (?:my |the )?cake (?:sink|fall|collapse)\w*(?: in the (?:middle|center))?\b",
+    (r"\bwhy (?:did|does) (?:my |the )?cake (?:sink|fall|collapse)\w*(?: in the (?:middle|center))?\b|"
+     r"^\s*(?:my|our|the) cake (?:sank|sunk|fell|collapsed|caved in)\b",
      "A cake that sinks: usually underbaked, or the oven door opened early, so the center fell before it set. Other "
      "causes: too much baking powder or soda (it rises fast then collapses), batter overbeaten, an oven running cool"
      " (an oven thermometer tells), or high altitude. Bake until a toothpick comes out clean and the top springs bac"
@@ -318,7 +319,8 @@ RULES = (
      "Chewy cookies: more brown sugar than white, melted butter, an extra egg yolk, a little cornstarch, and bread f"
      "lour or less flour overall. Bake until the edges are set but the middle still looks a bit underdone, and let t"
      "hem finish on the hot pan. Store them with a slice of bread in the container."),
-    (r"\bwhy (?:are|do|did) (?:my |the )?cookies (?:keep )?(?:spread\w*|go flat|flatten\w*|come out flat)\b",
+    (r"\bwhy (?:are|do|did) (?:my |the )?cookies (?:keep )?(?:spread\w*|go flat|flatten\w*|come out flat)\b|"
+     r"^\s*(?:my|our|the) cookies (?:spread|keep spreading|went flat|came out flat|are flat)\b",
      "Cookies that spread: butter too soft or melted, a warm pan (let it cool between batches), too little flour (sp"
      "oon it into the cup and level it), or greased pans. Chill the dough 30 minutes to an hour before baking, and c"
      "heck your oven isn't running cool."),
@@ -372,7 +374,8 @@ RULES = (
      "cup flour and 1/4 cup water). On the counter, feed once or twice a day; it's ready to bake with when it doubles in "
      "4 to 8 hours and smells pleasantly sour. In the fridge, feed it once a week. Liquid on top (hooch) is hunger: pour "
      "it off and feed. Pink or orange streaks: throw it out."),
-    (r"\bthicken\w*\b[^?]*\b(?:soup|stew|sauce|gravy|chili)\b",
+    (r"\bthicken\w*\b[^?]*\b(?:soup|stew|sauce|gravy|chili)\b|\b(?:soup|stew|sauce|gravy|chili)\b[^?]*\btoo (?:thin|runny|"
+     r"watery)\b",
      "Thickening soup or stew: a slurry (1 tablespoon of cornstarch stirred into 2 of cold water, whisked in and simmered "
      "a minute), a roux (equal butter and flour cooked together), mashing some of the potatoes or beans in the pot, or "
      "simmering it uncovered to reduce. Add a little at a time; it thickens more as it cools."),
@@ -485,7 +488,7 @@ RULES = (
      "Brown sugar soft: an airtight container with a slice of bread, a few apple slices or a terra cotta sugar saver "
      "(soaked 20 minutes) inside. Already hard: a damp paper towel over it in the microwave 20 to 30 seconds, or "
      "overnight with a slice of bread in a sealed bag."),
-    (r"^(?![^?]*\b(?:sausage|biscuits? and|country|sawmill|milk) gravy\b)[^?]*\b(?:make|making)\b[^?]*\bgravy\b|\bgravy\b[^?]*\b(?:make|from drippings|lumpy)\b",
+    (r"^(?![^?]*\b(?:sausage|biscuits? and|country|sawmill|milk) gravy\b)[^?]*\b(?:make|making)\b[^?]*\bgravy\b|\bgravy\b[^?]*\b(?:make|from drippings)\b",  # lumpy gravy: COOKING's own row (2026-12-14)
      "Gravy from drippings: for each cup of gravy, 2 tablespoons of fat and 2 of flour, whisked in the pan over medium "
      "heat a minute or two (longer and browner for a darker gravy), then a cup of broth or the pan juices whisked in "
      "slowly. Simmer until it thickens, scraping up the browned bits, and season. Lumpy: strain it or whisk hard."),
@@ -1647,6 +1650,63 @@ DAIRY = (
 # so the older rows keep what they answered.
 COOKING = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a twentieth mixed sweep (2026-12-14): kitchen mishaps said as they are, each went to the model
+    (r"\bgravy\b[^?]*\blump\w*\b|\blump\w*\b[^?]*\bgravy\b",
+     "Lumpy gravy: whisk it hard off the heat, then pour it through a fine strainer, pressing the lumps; or blend it "
+     "smooth with a stick blender. Next time: whisk the flour into the fat to a paste and cook it a minute before the "
+     "liquid goes in, a little at a time, or shake the flour with cold water in a jar first."),
+    (r"\brice\b[^?]*\b(?:mushy|gummy|soggy|sticky|wet)\b",
+     "Mushy rice: too much water or cooked too long. Spread it on a sheet pan to steam off and cool, and use it for "
+     "fried rice or rice pudding. A little wet only: lid off, lowest heat, a few minutes, or a towel under the lid. "
+     "Next time: rinse it, measure the water (about 1 1/2 cups per cup of long-grain white), and let it rest 10 "
+     "minutes off the heat before lifting the lid."),
+    (r"\beggs?\b[^?]*\b(?:stuck|stick\w*) to the (?:pan|skillet)\b",
+     "Eggs sticking: the pan too hot or too cold, or not enough fat. Heat the pan on medium, add butter or oil until it "
+     "shimmers or the butter foams, then the eggs; leave them a few seconds before moving them. Nonstick or a well "
+     "seasoned cast iron pan helps. For the stuck pan, soak it in hot water a few minutes and it lifts off."),
+    (r"\bcheese sauce\b[^?]*\b(?:grainy|gritty|lumpy|broke|split|curdled|oily)\b",
+     "A grainy cheese sauce: the heat was too high, or a dry aged cheese was used. Take it off the heat, add a splash "
+     "of warm milk and a squeeze of lemon, and whisk hard (or a stick blender). Next time: shred the cheese yourself "
+     "(pre-shredded has starch that clumps), add it off the heat a handful at a time, and a slice of American or a "
+     "pinch of sodium citrate keeps it smooth."),
+    (r"\bchocolate\b[^?]*\b(?:seized|seizing|grainy|clumped|clumpy|went hard)\b",
+     "Seized chocolate (thick and grainy after a drop of water touched it): stir in boiling water a teaspoon at a time, "
+     "or warm cream or oil, until it's smooth again. It's fine for sauces, ganache, frosting or baking, not for "
+     "dipping or tempering. Next time: a dry bowl and spoon, and melt it gently over barely simmering water."),
+    (r"\b(?:soup|chili|stew|curry|sauce)\b[^?]*\btoo (?:spicy|hot)\b",
+     "Too spicy: add more of everything else (broth, tomatoes, beans, potatoes) to dilute it, or stir in something "
+     "rich and cooling: sour cream, yogurt, cream, coconut milk or a little peanut butter. A squeeze of lime or a "
+     "pinch of sugar takes the edge off. Serve it over rice or with bread, and sour cream on top."),
+    (r"\b(?:dried )?beans\b[^?]*\b(?:still hard|won'?t soften|not softening|still crunchy)\b",
+     "Beans still hard after cooking: old beans (over a year) may never soften, and hard water, salt or acid early on "
+     "(tomatoes, vinegar) slow them down. Keep simmering, covered by water, and add a pinch of baking soda (1/4 tsp per "
+     "pound); a pressure cooker finishes them. Next time: fresh beans, soak overnight, and add tomatoes at the end."),
+    (r"\bmeringue\b[^?]*\b(?:weep\w*|beads?|beading|watery|syrup)\b",
+     "A weeping meringue: beads of syrup on top are overcooked meringue or undissolved sugar; a puddle under it is "
+     "undercooked, or it went onto a cool filling. Next time: add the sugar slowly once soft peaks form and beat until "
+     "it feels smooth between your fingers, spread it onto the hot filling all the way to the crust, and add a little "
+     "cornstarch."),
+    (r"\b(?:roast|pork loin|turkey|chicken breast|brisket)\b[^?]*\b(?:dry|dried out|tough and dry)\b",
+     "A dry roast: slice it thin across the grain, and serve it with pan juices or a gravy, or reheat the slices "
+     "gently in a little broth. Next time: pull it 5 to 10 degrees before its target with a thermometer (it keeps "
+     "cooking while it rests), rest it 15 minutes under foil, and a brine or salt the night before keeps it juicy."),
+    (r"\bdough\b[^?]*\btoo (?:sticky|wet)\b|\bdough\b[^?]*\b(?:sticks? to everything|sticking to my hands)\b",
+     "Dough too sticky: knead a few minutes before adding flour, it often firms up; then add flour a spoonful at a "
+     "time. Oil or wet your hands instead of flouring them, and use a bench scraper. A rest of 20 minutes covered lets "
+     "the flour soak it up. Some doughs (ciabatta, focaccia) are meant to be sticky."),
+    (r"\bchicken\b[^?]*\bskin\b[^?]*\b(?:isn'?t|not|never|won'?t) (?:get )?crisp\w*\b|\bchicken\b[^?]*\bskin\b[^?]*\b(?:soggy|rubbery|flabby)\b",
+     "Chicken skin that won't crisp: dry it well with paper towels (or uncovered in the fridge overnight), salt it, "
+     "and roast hot, 425 F, on a rack so air gets under it. A thin rub of baking powder mixed with the salt helps. For "
+     "now: a few minutes under the broiler, watched closely."),
+    (r"\bmuffins?\b[^?]*\b(?:dry|crumbly|tough)\b",
+     "Dry muffins: overbaked or overmixed, or too much flour. Pull them when a toothpick comes out with a few moist "
+     "crumbs, stir the batter only until the flour disappears (lumps are fine), and spoon the flour into the cup and "
+     "level it, don't scoop. Sour cream or yogurt in the batter keeps them moist. Dry ones: split, butter and toast "
+     "them."),
+    (r"\bbutter\b[^?]*\b(?:won'?t|isn'?t|not) (?:cream|creaming|fluff\w*)\b",
+     "Butter that won't cream: it's too cold or too warm. It should be about 65 F, cool but leaving a dent when you "
+     "press it. Too cold: cut it into small pieces and wait 15 minutes, or warm the bowl a little; too soft or melted: "
+     "chill it 10 minutes. Beat with the sugar 3 to 5 minutes until it's pale and fluffy."),
     (r"\btoo much yeast\b",
      "Too much yeast: the dough rises fast and can taste yeasty or collapse. Slow it with cool water or the fridge, "
      "shape it when it's doubled rather than waiting longer, and bake as soon as it's ready. Or double the flour, "
@@ -1678,7 +1738,7 @@ COOKING = (
      "Cooking pasta: about 4 to 6 quarts of water per pound, salted well (a tablespoon or two), at a rolling boil. "
      "Thin pasta 8 to 10 minutes, shapes like penne 10 to 12, fresh pasta 2 to 4; start tasting 2 minutes before the "
      "box's time, and pull it al dente (tender with a little bite). Save a cup of the water for the sauce."),
-    (r"\bpasta\b[^?]*\b(?:sticking|stick together|sticky)\b|\b(?:keep|stop)\w*\b[^?]*\bpasta\b[^?]*\bstick",
+    (r"\bpasta\b[^?]*\b(?:sticking|stick together|stuck together|sticky)\b|\b(?:keep|stop)\w*\b[^?]*\bpasta\b[^?]*\bstick",
      "Keeping pasta from sticking: plenty of water at a full boil before it goes in, a good stir in the first 2 minutes "
      "(that's when it sticks), and no lid. Skip oil in the water; it makes sauce slide off. Sauce it right after "
      "draining, or toss with a little oil only if it has to wait."),
