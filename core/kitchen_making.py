@@ -8,7 +8,10 @@ kept long, and duck eggs. A pantry staples sweep (2026-12-12) added homemade may
 plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CANNING` first of all: green beans' pressure
 canner, headspace, jars that break, lemon juice in tomatoes, doubling jam, pectin, table salt and vinegar for
 pickling, sterilizing and stacking jars, leaving them to sit, siphoning, soup and crunchy pickles, with the USDA's
-tested times. A thirty-third mixed sweep
+tested times. A thirty-eighth mixed sweep
+(2026-12-14) put food storage's troubles at the top of `FOOD_SAFE`: a jar's lost seal, a freezer without power, a
+floating egg, rancid oil and flour, sprouting onions, soft potatoes and apples, limp vegetables, stored squash, old
+beans, bananas, chewy dried food, stale coffee. A thirty-third mixed sweep
 (2026-12-14) put everyday troubles at the top of `COOKING`: crunchy rice, dry chicken, rubbery eggs, a broken
 sauce, soggy fries, undercooked meat, gluey potatoes, a bland stew, a curdled custard. A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
 kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
@@ -1959,7 +1962,7 @@ STORAGE = (
      "and 2 to 5 years for low-acid ones (vegetables, meat, soup, beans), and are safe well past the date if the can is "
      "sound and kept cool and dry. Home-canned jars: best within a year. Any bulging, leaking, rusted-through or "
      "spurting can or jar: throw it out unopened."),
-    (r"\bdented cans?\b|\bcans?\b[^?]*\bdent\w*\b",
+    (r"\bdented cans?\b|\bcans?\b[^?]*\bdent\w*\b|\bcanned (?:food|goods|beans|soup|vegetables) (?:is|are) dented\b",
      "Dented cans: a small dent on the side is fine. Throw out any can with a sharp dent or a dent on the seam or rim "
      "(top or bottom edge), or one that's bulging, leaking, rusted through or spurts when opened: those can let in "
      "bacteria, including botulism. Don't taste it to check."),
@@ -2110,6 +2113,76 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
     # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep); a canner's lid that won't
     # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh); tough meat (an eighth);
     # food going bad said as it is (a thirteenth, 2026-12-14), botulism's signs first
+    # a thirty-eighth mixed sweep (2026-12-14): food kept and stored, its troubles said as they are (USDA guidance)
+    (r"\b(?:jars?|lids?)\b[^?]*\b(?:lost (?:its|their|the) seals?|came unsealed|unsealed on the shelf)\b",  # bulging and
+     # popped lids stay the thirteenth and twenty-seventh sweeps' rows
+     "A jar that lost its seal on the shelf: don't taste it or open it near food. A lid that's come loose or "
+     "bulges after storing means something grew inside, and home-canned low-acid food (vegetables, meat, beans) can "
+     "carry botulism, which you can't see or smell. Bag it, throw it out in the trash, and wash anything it leaked "
+     "on with bleach solution (1/4 cup bleach to 2 cups water). A jar that didn't seal within a day of canning is "
+     "different: reprocess it or refrigerate it."),
+    (r"\b(?:freezer|fridge|refrigerator)\b[^?]*\b(?:lost power|went off|was off|stopped working|died|unplugged|"
+     r"is (?:off|warm|thawing))\b|\bpower (?:went|was|is) out\b[^?]*\b(?:freezer|fridge|food)\b",
+     "A freezer without power: keep the door shut. A full freezer holds about 48 hours, a half-full one about 24. "
+     "Food that still has ice crystals or is at 40 F or below can be refrozen (some texture lost). Meat, fish, "
+     "milk, cooked food and anything that's been above 40 F for over 2 hours goes. A fridge keeps food about 4 hours "
+     "shut. Use a thermometer, never taste to check. When in doubt, throw it out."),
+    (r"\beggs?\b[^?]*\b(?:float\w*|stands? up)\b(?![^?]*\b(?:canned|tomatoes)\b)",
+     "An egg that floats: it's older, since the air cell grows as it ages, not necessarily bad. Sinks and lies "
+     "flat: fresh. Stands up: older, best hard-boiled or baked. Floats: crack it into a separate bowl and smell it. "
+     "Any sulfur smell or odd color, throw it out. Cracked or slimy shells go too. Store eggs in the fridge, pointy "
+     "end down."),
+    (r"\b(?:oil|olive oil|nuts?|walnuts?|pecans?|crackers?|chips?|flour|whole wheat|cornmeal)\b[^?]*\b(?:smells? "
+     r"(?:off|rancid|bad|funny|like paint|stale)|tastes? (?:rancid|off|bitter|stale)|(?:is|are|went|gone) rancid)\b",
+     "Rancid oil, nuts or flour: a smell like paint, crayons or old nuts, and a bitter taste. It won't make you sick "
+     "quickly but tastes bad and isn't good for you: throw it out. Keep oils cool and dark, sealed, and buy what you "
+     "use in a few months. Whole grain flour, nuts and cornmeal keep months longer in the fridge or freezer; white "
+     "flour keeps about a year in the pantry."),
+    (r"\b(?:onions?|shallots?)\b[^?]*\bsprout\w*\b(?![^?]*\b(?:garden|bed|planted|ground)\b)",
+     "Sprouting onions: still fine to eat, though softer and milder, the green shoot is edible like a scallion. "
+     "Cut away any soft or moldy part. They sprout from warmth, light and moisture: keep them cool, dark, dry and "
+     "airy (a mesh bag, never plastic), away from potatoes, which make each other spoil. Or plant a sprouted one for "
+     "green onions."),
+    (r"^(?![^?]*\b(?:yet|enough|boil\w*|cook\w*|bak\w*|done|fork|mash\w*|roast\w*)\b)[^?]*\bpotato(?:es)?\b[^?]*\b(?:soft|squishy|wrinkl\w*|shrivel\w*|rubbery)\b",
+     "Soft potatoes: a little soft and wrinkled from losing water is still fine to cook. Throw them out if mushy, "
+     "wet, smelly or moldy, and cut away green parts and sprouts (they hold solanine; very green ones go). Store in "
+     "the dark at 45 to 50 F with some humidity, in a paper or burlap bag, never in the fridge (it turns their "
+     "starch to sugar) or next to onions."),
+    (r"^(?![^?]*\b(?:yet|enough|boil\w*|cook\w*|bak\w*|done|fork|mash\w*|roast\w*)\b)[^?]*\b(?:apples?|pears?)\b[^?]*\b(?:going soft|soft|mealy|wrinkl\w*|shrivel\w*)\b",
+     "Apples going soft: they keep best cold, about 32 to 40 F, in the fridge's crisper or a cold cellar, in a "
+     "perforated bag. Keep them away from other produce, since the ethylene they give off ripens it, and sort out "
+     "any bruised one: one bad apple really does spoil the rest. Soft ones: applesauce, apple butter, pie or "
+     "baking."),
+    (r"^(?![^?]*\b(?:garden|plants?|growing|in the ground|bed|seedlings?)\b)[^?]*\b(?:carrots?|celery|lettuce|herbs?|parsley|cilantro|basil|greens|kale|radishes?|asparagus|broccoli)\b[^?]*\b"
+     r"(?:limp|wilt\w*|floppy|rubbery|bendy)\b(?![^?]*\b(?:garden|plants?|growing|in the ground|bed)\b)",
+     "Limp vegetables: they've lost water, not gone bad. Trim the ends and stand them in ice water 20 to 30 minutes "
+     "(carrots and celery an hour or two) and they crisp back up. Keep greens wrapped in a damp towel in a bag, "
+     "carrots and celery in water in the fridge. Herbs like parsley and cilantro go stem-down in a glass of water "
+     "with a bag over them in the fridge; basil the same, on the counter."),
+    (r"\b(?:winter )?squash\b[^?]*\b(?:rott\w*|soft spots?|moldy|mold)\b[^?]*\b(?:storage|stored|basement|cellar|pantry)\b|"
+     r"\b(?:stored|storage) (?:squash|pumpkins?)\b[^?]*\b(?:rott\w*|soft)\b",
+     "Squash rotting in storage: cure it first (10 days at 80 to 85 F after picking, acorn squash excepted), keep "
+     "about an inch of stem on, and store at 50 to 55 F, dry, not touching, never on concrete. Wipe the skins with "
+     "dilute bleach (1 part to 10) before storing. Check weekly: use any with a soft spot right away, cutting it out "
+     "well past the spot, and throw out moldy or leaking ones."),
+    (r"\b(?:dried |dry )?beans\b[^?]*\b(?:old|years? old|ancient|expired|won'?t cook|never soften)\b",
+     "Old dried beans: they don't spoil, but after about 1 to 2 years they lose moisture and may never soften. "
+     "Soak them overnight with a teaspoon of baking soda per quart (helps them soften), then simmer longer, or "
+     "pressure cook them. Still hard after hours: grind them into bean flour, or use them as pie weights. Store "
+     "beans airtight, cool and dark."),
+    (r"\bbananas?\b[^?]*\b(?:ripening too fast|ripen too fast|going brown|turning brown|overripe|spotty)\b",
+     "Bananas ripening too fast: separate them from the bunch, wrap the stems in plastic wrap, keep them away from "
+     "other fruit, and once ripe put them in the fridge (the skin goes dark, the inside stays good for days). "
+     "Overripe ones: peel and freeze them for smoothies or banana bread, which is better with brown bananas."),
+    (r"\b(?:dehydrated|dried) (?:food|fruit|apples?|jerky|vegetables?)\b[^?]*\b(?:chewy|leathery|sticky|soft|moist|bendy)\b",
+     "Chewy dehydrated food: it isn't dry enough to keep. Fruit should be leathery with no moisture squeezed from "
+     "it, vegetables brittle, jerky bendy but cracking. Put it back in at 125 to 135 F until it is. Then condition "
+     "it: loosely in a jar for a week, shaken daily; any moisture on the glass means more drying. Store airtight, "
+     "cool and dark."),
+    (r"\b(?:coffee|coffee beans)\b[^?]*\b(?:stale|tastes? flat|lost (?:its )?flavor|old)\b",
+     "Stale coffee: whole beans stay fresh about 2 to 4 weeks after roasting, ground coffee about 1 to 2 weeks once "
+     "opened. Keep it airtight, dark and at room temperature (the fridge adds moisture and odors); freeze only "
+     "extra sealed bags. Grind just before brewing. Stale coffee is safe: use it for cold brew or in baking."),
     (r"\b(?:canned|canning|home ?canned|jar|jars|can|lid|lids)\b[^?]*\b(?:bulg\w*|swollen|swelling|popped up|domed|"
      r"spurt\w*|leaking|foamy|fizz\w*|spoiled|cloudy|smells? (?:off|bad|funny|sour|wrong))\b|\b(?:bulging|swollen) "
      r"(?:can|cans|jar|jars|lid|lids)\b",

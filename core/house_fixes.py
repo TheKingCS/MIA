@@ -2022,7 +2022,8 @@ CRITTERS_TWO = (
      "snap traps along walls, trigger toward the wall, baited with peanut butter, several at once. Skip poison "
      "where pets, owls or children could reach it or a dead rat. A big infestation is a pest control company's "
      "job."),
-    (r"\bpantry moths?\b|\b(?:moths?|bugs|weevils)\b[^?]*\b(?:pantry|flour|rice|cereal|grains?)\b",
+    (r"\bpantry moths?\b|\b(?:moths?|bugs|weevils)\b[^?]*\b(?:pantry|flour|rice|cereal|grains?)\b|"
+     r"\bpantry\b[^?]*\b(?:has|have|got|is full of) (?:moths?|bugs|weevils|webbing)\b",
      "Pantry moths: throw out anything with webbing, larvae or holes (check flour, grains, cereal, nuts, dried "
      "fruit, pet food and birdseed). Vacuum the shelves and every crack, wipe them with soapy water or vinegar,"
      " and store food in glass or tight plastic containers. Freezing new flour and grains for 4 days kills "

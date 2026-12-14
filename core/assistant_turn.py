@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-eighth mixed day (food kept and stored, its troubles said as they are, 2026-12-14: 25 of 30 went to the
+    # model): kitchen_making's new FOOD_SAFE rows and older ones; pantry moths and a frosting freezer stay house_fixes'.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there are (?:bugs|weevils) in (?:my|our|the) (?:flour|rice|oats|pantry)|(?:my|our|the) (?:rice|flour|oats) (?:has|have) (?:weevils|bugs)|(?:my|our|the) onions are sprouting|(?:my|our|the) potatoes are (?:soft|squishy|wrinkly)|(?:my|our|the) (?:meat|chicken|steak|food) has freezer burn|(?:my|our|the) bread is moldy|(?:my|our|the) apples are (?:going soft|soft|mealy)|(?:my|our|the) (?:carrots|celery|lettuce|herbs) (?:are|is) (?:limp|wilted|wilting)|(?:my|our|the) (?:winter )?squash is rotting in storage|(?:my|our|the) jars? (?:lost|have lost|has lost) (?:their|its) seals?|(?:my|our|the) brown sugar is (?:hard|rock hard)|(?:my|our|the) flour smells (?:off|funny|rancid)|(?:my|our|the) oil smells (?:rancid|off)|(?:my|our|the) eggs are floating|(?:my|our|the) cheese has mold|(?:my|our|the) dried beans are old|(?:my|our|the) canned (?:food|goods) (?:is|are) dented|(?:my|our|the) bananas are ripening too fast|(?:my|our|the) freezer lost power|(?:my|our|the) (?:dehydrated|dried) (?:food|fruit) is chewy|(?:my|our|the) coffee is stale"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) pantry has moths|(?:my|our|the) freezer is frosting up"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-seventh mixed day (decks, sheds, barns and outbuildings said as they are, 2026-12-14: 22 of 30 went
     # to the model, and a shed door got the sliding barn door's answer): shop_facts' new OUTDOOR rows, land_rules for
     # a gate and a washing drive, crop_growing for a hoop house in snow, house_fixes for a railing.
