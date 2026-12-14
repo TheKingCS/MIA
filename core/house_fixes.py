@@ -44,6 +44,8 @@ alarms placed and chirping, a junction box, a loose outlet and knob-and-tube.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
+A thirty-sixth mixed sweep (2026-12-14) puts plumbing troubles at the top of `FIXTURES`: a loose toilet seat, a
+gurgling drain, a faucet handle, a dripping shower, a sink sprayer, sweating pipes, an outside faucet.
 A thirtieth mixed sweep (2026-12-14) adds heating and electrical troubles to the top of `HEATING`: a blank
 thermostat, a heat pump or AC, vents, a boiler, a dry house, a space heater, an attic fan, a dehumidifier, a
 wobbling fan, a bulb burning out and a doorbell.
@@ -537,7 +539,8 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "wipes, grease, paint or medicines, and go easy on bleach and the disposal); keep vehicles, animals and trees "
      "off the drain field. Warning signs: slow drains everywhere, gurgling, a sewage smell, or soggy, bright green "
      "grass over the field."),
-    (r"\b(?:sewer|sewage|drains?)\b[^?]*\b(?:backing up|backed up|coming up)\b",
+    (r"\b(?:sewer|sewage|drains?)\b[^?]*\b(?:backing up|backed up|coming up)\b|"
+     r"\bwater\b[^?]*\b(?:backing up|backs up|coming up)\b[^?]*\b(?:tub|shower|floor drain|basement drain|toilet)\b",
      "Sewage backing up: stop using water now (no flushing, showers, laundry or dishwasher), since everything you run "
      "comes up at the lowest drain. Keep people and pets away from it: it carries germs, so gloves and boots if you "
      "must go near. If it's near outlets or appliances, shut the power to that area off at the panel only if you're "
@@ -1043,6 +1046,44 @@ HEATING = (
 # hot water that runs out, and when to call a plumber. Outdoor faucets, a cabin's winterizing and a well's
 # pressure tank and switch are the water system's (core/water_system.py).
 FIXTURES = (
+    # a thirty-sixth mixed sweep (2026-12-14): plumbing troubles said as they are (went to the model, or a seat got the rocking toilet's answer)
+    (r"\btoilet seat\b[^?]*\b(?:loose|wobbl\w*|slid\w*|shift\w*|moves?|keeps moving)\b",
+     "A loose toilet seat: pop open the little caps at the back of the seat, hold the nut under the bowl (or it may "
+     "be a plastic wing nut) and tighten the bolt with a screwdriver, snug, not hard, since the china cracks. Ones "
+     "that keep loosening: rubber washers or a seat with top-tightening, expanding bolts. If the whole toilet rocks, "
+     "that's the floor bolts and the wax ring, not the seat."),
+    (r"\b(?:drains?|sinks?|toilets?|tub|shower)\b[^?]*\b(?:gurgl\w*|glug\w*)\b",
+     "A gurgling drain: air being pulled through the trap because the water can't flow freely. One drain: a partial "
+     "clog below it, so clear it (a plunger or a drain snake). A toilet gurgling when the sink or tub drains: the "
+     "vent on the roof blocked (leaves, a nest, ice) or a clog further down the line. Gurgling at every drain, or "
+     "water coming up in the lowest one: the main line or the septic, so stop using water and call a plumber."),
+    (r"\b(?:faucet|tap|sink)\b[^?]*\bhandle\b[^?]*\b(?:loose|wobbl\w*|spins?|spinning|fell off|came off)\b|"
+     r"\b(?:loose|wobbly) (?:faucet|tap) handle\b",
+     "A loose faucet handle: pry off the little cap on top or the front (a flat screwdriver), tighten the screw "
+     "under it, or on many kitchen faucets a small hex set screw on the side (an Allen key). A handle that spins "
+     "without turning the water off has stripped splines on it or the stem: take the handle to a hardware store "
+     "to match it, and shut the valves under the sink if it won't turn off."),
+    (r"\b(?:shower|shower ?head|tub spout|tub faucet|bath faucet)\b[^?]*\b(?:drip\w*|leak\w*|won'?t (?:stop|shut off))\b",
+     "A dripping shower: a little after you turn it off is water draining from the head, which is normal for a "
+     "minute. A steady drip is a worn cartridge or washer in the valve: shut the water (a valve behind an access "
+     "panel, or the main), pull the handle and trim, and replace the cartridge, matched by its brand and model "
+     "(take the old one to the store). A tub spout that drips with the shower on: a new diverter spout."),
+    (r"\b(?:sink|kitchen|faucet|side) sprayers?\b[^?]*\b(?:doesn'?t|won'?t|isn'?t|not|weak|barely|stopped)\b",
+     "A kitchen sink sprayer not working: unscrew its head and clean the aerator or screen (soak it in vinegar). Weak "
+     "or nothing: the hose kinked or pinched under the sink, or on older faucets the diverter valve inside the faucet "
+     "is stuck with scale. On a pull-down faucet, check the quick-connect under the sink is clicked in and the hose's "
+     "weight slides freely. A leaking hose: a new hose matched to the faucet."),
+    (r"\b(?:pipes?|water lines?|cold water pipes?)\b[^?]*\b(?:sweat\w*|dripping with condensation|condensation)\b",
+     "Sweating pipes: cold water pipes in warm, humid air, the same as a cold glass. Wrap them in foam pipe "
+     "insulation (slit tubes, taped at the seams), and dry the air with a dehumidifier in a basement or crawl space "
+     "(under about 50%). A pipe that's wet with no condensation anywhere else, or wet in dry weather, is a leak: "
+     "feel along it for where the water starts."),
+    (r"\b(?:outside|outdoor|garden|hose) (?:faucet|spigot|tap)\b[^?]*\b(?:leak\w*|drip\w*)\b|\bhose bibb?\b[^?]*\b(?:leak\w*|drip\w*)\b|"
+     r"\bspigot\b[^?]*\b(?:leak\w*|drip\w*)\b",
+     "A leaking outside faucet: dripping at the handle is the packing nut under it: tighten it a quarter turn. "
+     "Dripping from the spout when off: a new washer on the stem (shut its inside valve first). Water inside the "
+     "wall or basement when you run a hose, after a frost: the pipe split from freezing, shut it off and replace it "
+     "with a frost-free sillcock, sloped down to drain. Always take the hose off before a freeze."),
     (r"\binstall\w*\b[^?]*\b(?:garbage )?disposal\b|\b(?:garbage )?disposal\b[^?]*\binstall\w*\b",
      "Installing a garbage disposal: power off at the breaker, the old one or the sink strainer out. Fit the new mounting "
      "ring in the sink with plumber's putty under the flange, hang the disposal and turn its ring till it locks. If it "

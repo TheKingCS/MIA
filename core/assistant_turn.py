@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-sixth mixed day (plumbing troubles said as they are, 2026-12-14: 8 of 30 went to the model, and a
+    # loose toilet seat got the rocking toilet's answer): core/house_fixes.py's house_fix, new FIXTURES rows.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:drain|sink|toilet) is gurgling|(?:my|our|the) (?:faucet|tap) handle is loose|(?:my|our|the) shower (?:is dripping|keeps dripping|won'?t stop dripping)|(?:my|our|the) hot water runs out (?:fast|quickly|too fast)|(?:my|our|the) (?:sink|kitchen) sprayer (?:doesn'?t|won'?t) work|(?:my|our|the) p-?trap is leaking|(?:my|our|the) pipes are sweating|(?:my|our|the) water is backing up (?:in|into) the (?:tub|shower|bathtub)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-fifth mixed day (crop troubles said as they are, 2026-12-14: 23 of 30 went to the model, garden_trouble
     # hearing only "my ..."): garden_trouble's rows; bitter cucumbers and a smelly pile stay crop_growing's.
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
