@@ -179,7 +179,7 @@ RULES = (
      "the subfloor, or screw a block alongside. From above: find the joist, then drive a trim-head screw (or a squeak-fix "
      "kit's breakaway screw) through the carpet or the board into it, and fill the hole on hardwood. Talc or powdered "
      "graphite worked into the joints quiets a board rubbing its neighbor."),
-    (r"\bclean\w*\b[^?]*\bgutters?\b|\bgutters?\b[^?]*\bclean\w*\b",
+    (r"\bclean\w*\b[^?]*\bgutters?\b|\bgutters?\b[^?]*\b(?:clean\w*|overflow\w*|spill\w* over)\b",  # overflowing: a sixth mixed sweep
      "Cleaning gutters, in spring and late fall: a sturdy ladder on level ground at a 4 to 1 angle, someone holding it, "
      "never leaning out past the rails, and never near power lines. Scoop the debris into a bucket, then flush with a "
      "hose from the far end toward the downspout; a clogged downspout clears with the hose from the bottom or a plumber's "
@@ -372,7 +372,8 @@ RULES = (
      "wait 5 minutes for gas to clear, turn it to PILOT, hold the knob down and press the igniter (or hold a long "
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
      "won't stay lit, the thermocouple is the usual part; a gas line or valve is a pro's."),
-    (r"\bfurnace\b[^?]*\b(?:not (?:turning on|working|coming on|heating)|won'?t (?:turn on|start|come on|heat)|no heat)\b|"
+    (r"\bfurnace\b[^?]*\b(?:not (?:turning on|working|coming on|heating|kicking on)|won'?t (?:turn on|start|come on|heat|kick "
+     r"on)|no heat)\b|"  # "kick on" (a sixth mixed sweep, 2026-12-14)
      r"\bwon'?t (?:my |the |our )?furnace (?:turn on|start|come on|heat|kick on)\b|"
      r"\b(?:house|home|my place)\b[^?]*\bno heat\b|\bno heat\b[^?]*\b(?:in|at) (?:the |my |our )?(?:house|home)\b",
      "A furnace that won't come on, in order: the thermostat (set to HEAT, a few degrees above the room, fresh "
@@ -478,7 +479,23 @@ RULES = (
 SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on; a
     # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
     # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout; a third: a wobbly table, the stove's
-    # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks
+    # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks; a
+    # sixth: a garage door that won't close, one faucet's low pressure
+    (r"\bgarage doors?\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:close|shut|go down|stay (?:down|closed))\b"
+     r"|\bgarage doors?\b[^?]*\b(?:goes|comes|bounces|reverses) back up\b",
+     "A garage door that won't close (it starts down, then goes back up, or the opener's light blinks): it's almost "
+     "always the safety sensors, the two little eyes a few inches up each side of the door. Check nothing's in the "
+     "way, wipe their lenses, and line them up so both lights glow steady (a bumped one blinks or goes dark); tighten "
+     "the bracket. Closes from the wall button held down but not the remote: same thing. If it still reverses, the "
+     "close-force or travel limit on the opener needs setting (its manual). A broken spring (a loud bang, a gap in "
+     "the coil above the door, the door suddenly heavy): don't run it or lift it, and call a garage door company, "
+     "since those springs hold enough force to kill."),
+    (r"^(?![^?]*\b(?:shower|hot water|whole house|everywhere|well)\b)[^?]*?(?:\b(?:faucet|tap|sink)\b[^?]*\b(?:low|weak|"
+     r"poor|bad|no)\b[^?]*\bpressure\b|\b(?:low|weak|poor) (?:water )?pressure\b[^?]*\b(?:faucet|tap|sink)\b)",
+     "Low pressure at one faucet: unscrew the aerator on the spout's tip (pliers wrapped in a rag) and rinse out the "
+     "grit, or soak it in vinegar overnight; that's the usual fix. Still low: check both shutoff valves under the sink "
+     "are fully open, then the cartridge (shut the valves, take the handle off and pull it: grit sits under it). Low "
+     "on hot only, at every tap: the water heater (flush it). Low everywhere: the house's pressure, not the faucet."),
     (r"^(?![^?]*\b(?:base|floor|wax ring|running|runs|keeps? running|ghost|flush\w*|clog\w*)\b)[^?]*"
      r"(?:\b(?:leak\w*|leaky|dripp\w*)\b[^?]*\btoilets?\b|\btoilets?\b[^?]*\b(?:leak\w*|leaky|dripp\w*)\b)",
      "A leaky toilet, by where the water is: put a few drops of food coloring in the tank and wait 20 minutes. Color "

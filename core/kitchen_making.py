@@ -1912,7 +1912,21 @@ CANNING = (
 
 
 FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
-    # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep)
+    # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep); a canner's lid that won't
+    # open, sourdough too sour (a sixth)
+    (r"\b(?:pressure )?canner'?s?\b[^?]*\blid\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t)\b[^?]*\b(?:open|come off|budge|turn)\b"
+     r"|\b(?:stuck|jammed)\b[^?]*\bcanner\b[^?]*\blid\b|\bcanner\b[^?]*\blid\b[^?]*\bstuck\b",
+     "A pressure canner lid that won't open: never force it, there may still be pressure inside. Turn the heat off "
+     "and let it cool on its own until the gauge reads zero and the air vent or lock has dropped, then wait 10 more "
+     "minutes, take the weight off, and try again. Still stuck: a vacuum has formed as it cooled, so lift the weight "
+     "or open the petcock to let air in and it'll turn. Never cool it with water or a cold cloth (it spoils the jars "
+     "and can warp the canner), and if a lid often sticks, a thin film of cooking oil on its gasket helps."),
+    (r"\bsourdough\b[^?]*\b(?:too (?:sour|tangy|acidic)|less sour|sourer)\b|\b(?:less|more) sour\b[^?]*\bsourdough\b",
+     "Sourdough too sour: use the starter at its peak (doubled and domed, 4 to 8 hours after feeding), not after it "
+     "falls; feed it more often and at a bigger ratio (1 part starter to 5 of flour and water); keep it and the dough "
+     "warmer (75 to 80 F favors the yeast, cooler favors the acid), use less starter in the dough, and skip the long "
+     "cold rise in the fridge, which is what builds the tang. Whole wheat and rye make it sourer, so lean on white "
+     "flour. For more sour, do the opposite."),
     (r"\b(?:stor\w*|keep\w*)\b[^?]*\bhoney\b(?![^?]*\b(?:bees?|hives?|supers?)\b)|\bhoney\b[^?]*\b(?:go bad|expire|crystalli\w*|shelf life)\b",
      "Storing honey: tightly closed, at room temperature, out of the sun; never the fridge, which crystallizes it "
      "faster. Sealed, it keeps for years. Crystallized honey isn't spoiled: set the jar in warm water (under about "

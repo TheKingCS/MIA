@@ -4212,6 +4212,35 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixth mixed day (a mixed sweep, 2026-12-14: 22 of 30 problems said as they are went to the model, and a garage
+    # door got a house door's answer): new rows, and older ones that hear a problem said as it is.
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:wood ?stove|stove) smokes when (?:i|we) open the door"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) bread didn'?t rise|(?:my|our|the) jam didn'?t set|(?:my|our|the) pickles are (?:soft|mushy)|(?:my|our|the) yogurt is (?:runny|thin)|(?:my|our|the) pressure canner(?:'s)? lid won'?t (?:open|come off)|(?:my|our|the) sourdough is too sour"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:dog|cat) has fleas|(?:my|our|the) cat is throwing up hairballs|(?:my|our|the) goat isn'?t eating|(?:my|our|the) (?:chickens|hens) are pecking each other"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) seedlings are (?:leggy|stretched)|(?:my|our|the) compost (?:smells bad|stinks)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) hay is moldy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tomatoes have yellow leaves|(?:my|our|the) (?:zucchini|squash|tomatoes) (?:are|is) rotting on the (?:end|bottom)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:lawn ?mower|mower) smokes|(?:my|our|the) axe (?:handle|head) is loose"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:truck|car) won'?t start in the cold"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) furnace won'?t kick on|(?:my|our|the) gutters are overflowing|(?:my|our|the) (?:kitchen |bathroom )?faucet has low (?:water )?pressure|(?:my|our|the) garage door won'?t close"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifth mixed day (a mixed sweep, 2026-12-14: 5 of 30 went to the model): new rows, and a swarm kept from happening.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) fix (?:a|my|the|our) leaky toilet"

@@ -647,7 +647,16 @@ TRUCK_HOW = (
 )
 
 
-SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`)
+SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`);
+    # one that won't start in the cold (a sixth mixed sweep, 2026-12-14)
+    (r"\b(?:car|truck|engine|it|van|suv|jeep)\b[^?]*\b(?:won'?t|doesn'?t|will not|hard to) start\b[^?]*\b(?:in the |when it'?s )?"
+     r"(?:cold|winter|freezing|below zero)\b",
+     "A car or truck that won't start in the cold: it's nearly always the battery, which loses a third of its power "
+     "at freezing and more below. Slow cranking or clicking: jump it or charge it, then have it tested (most parts "
+     "stores do it free); one over 4 or 5 years old is usually done. Cranks fine but won't catch: fuel or (in a "
+     "diesel) the glow plugs: let them cycle twice before cranking, and use winter diesel or an anti-gel additive. "
+     "Crank 10 seconds at most, with a minute's rest between. To keep it from happening: a block heater or battery "
+     "warmer plugged in overnight, thinner oil (the winter weight in the manual), and the tank kept over half full."),
     (r"\b(?:keep|stop|prevent)\w*\b[^?]*\b(?:car|truck|engine|vehicle)\b[^?]*\bfrom overheating\b[^?]*\b(?:summer|heat|hot)\b"
      r"|\bprevent\w*\b[^?]*\b(?:car|truck|engine)\b[^?]*\boverheating\b",
      "Keeping a car from overheating in summer: check the coolant level in the overflow tank with the engine cold "

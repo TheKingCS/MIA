@@ -1475,7 +1475,8 @@ HENS = (
      "leepy, not eating, and bloody or watery droppings; it kills fast. Treat the whole group with amprolium (Corid)"
      " in the water by the label, right away. Prevent with dry, clean litter, clean water, medicated chick starter ("
      "or vaccinated chicks, not both) and letting them meet soil in small doses as they grow."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:from )?(?:pecking|picking on|bullying|attacking) (?:each other|one another|another hen|the new ones|a hen)\b|\bwhy (?:are|do) (?:my )?(?:chickens|hens) peck(?:ing)? each other\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:from )?(?:pecking|picking on|bullying|attacking) (?:each other|one another|another hen|the new ones|a hen)\b|\bwhy (?:are|do) (?:my )?(?:chickens|hens) peck(?:ing)? each other\b"
+     r"|^\s*(?:my|our) (?:chickens|hens) (?:are|keep) peck\w* (?:each other|one another)\b",  # said as it is (a sixth mixed sweep)
      "Chickens pecking each other: some pecking order is normal, but blood starts real trouble; they're drawn to red"
      ". Separate a bleeding bird until healed, and treat the wound with a spray that's blue or tinted (blu-kote) so "
      "it's hidden. Then fix the cause: crowding (4 sq ft each inside, 10 outside), boredom (scratch, a cabbage to pe"
@@ -3149,7 +3150,15 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
     # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
     # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth);
-    # telling whether a hen is laying (a fifth)
+    # telling whether a hen is laying (a fifth); a goat or sheep off its feed (a sixth)
+    (r"\b(?:goats?|sheep|ewes?|does?|bucks?|wethers?|lambs?|kids?)\b[^?]*\b(?:isn'?t|aren'?t|not|won'?t|stopped|quit) eating\b"
+     r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b",
+     "A goat or sheep off its feed is the first sign of most illness, so look today. Take her temperature (rectal: "
+     "normal is about 101.5 to 103.5 F); check she's chewing cud, her left side isn't swollen tight like a drum (bloat: "
+     "call the vet now), her gums and inner eyelids are pink not pale (pale means worms, barber pole: a FAMACHA check "
+     "and a fecal), and she's passing normal pellets. Think back: new feed, too much grain, a plant she got into, a "
+     "pregnant doe near kidding (ketosis), or a buck's urinary stone (straining to pee: an emergency). A fever, "
+     "bloat, straining, or still off feed tomorrow: call the vet. Meanwhile, fresh water and good hay, no grain."),
     (r"\bhow (?:do|can) (?:i|we|you) tell (?:if|whether|which) (?:a |my |the |this |that )?(?:hens?|chickens?)\b[^?]*\b(?:is|are) laying\b",
      "Telling whether a hen is laying: a layer's comb and wattles are large, bright red and soft; a non-layer's are "
      "small, pale and dry. Her vent is large, moist and oval in a layer, small, dry and puckered in one that isn't. "

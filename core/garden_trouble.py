@@ -152,7 +152,8 @@ TROUBLES = (
      "evenly, mulch to keep the soil moist, and pick ones that are starting to blush before a heavy rain to ripen "
      "indoors. Split fruit is fine to eat if you get to it before it molds."),
     (r"(?![^?]*\b(?:jackets?|pear|inside|cherry|varieties|variety|sungold)\b)(?:\btomato(?:es)? (?:leaves|plants?)\b[^?]*"
-     r"\byellow\w*\b|\byellow\w* (?:leaves|plants?)\b[^?]*\btomato|\byellow\w*\b[^?]*\btomato (?:leaves|plants?)\b)",
+     r"\byellow\w*\b|\byellow\w* (?:leaves|plants?)\b[^?]*\btomato|\byellow\w*\b[^?]*\btomato (?:leaves|plants?)\b"
+     r"|\btomato(?:es| plants)? (?:have|has|got|are getting) yellow\w* leaves\b)",
      "Yellowing tomato leaves, by where it starts: the lowest leaves yellowing with brown spots or rings is usually "
      "early blight or septoria leaf spot, so pull those leaves, mulch so soil doesn't splash up, water at the base in "
      "the morning and give them room. The whole plant pale is hungry for nitrogen. Yellow and wilting in wet ground is "
@@ -266,7 +267,8 @@ TROUBLES = (
      "or a shallow can of vegetable oil with a little soy sauce sunk in the soil. Clear boards and debris where"
      " they hide by day."),
 )
-_ASK = re.compile(r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
+_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is (a sixth mixed sweep, 2026-12-14)
+                  r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
                   r"earth safe|how (?:do|can|should) (?:i|we|you) (?:make|use|attract|mix)|why won'?t|"
@@ -305,7 +307,8 @@ def _whole(pattern: str) -> str:
 def trouble(words: str) -> Optional[str]:
     """Pure logic. The garden trouble his words name (`TROUBLES`, each row's exclusion over the whole question:
     `_whole`) when they ask what to do about it or why; None for anything else (another pest, a pet rabbit, an
-    aquarium's snails, or a question that isn't about dealing with one; a wilting plant said as it is counts)."""
+    aquarium's snails, or a question that isn't about dealing with one); a trouble said as it is counts ("my
+    zucchini are rotting on the end", a wilting plant)."""
     said = str(words or "")
     if not _ASK.search(said):
         return None

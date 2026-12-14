@@ -456,7 +456,8 @@ TOOLCARE = (
      "if it's stuck, never near anything flammable), shape the new handle's end with a rasp to fill the socket "
      "snugly with the grain in line with the blade, tap it in, drill through and fit a new rivet or a bolt with a "
      "lock nut. Oil the wood."),
-    (r"\bloose\b[^?]*\b(?:hammer|sledge ?hammer|axe|hatchet|maul) ?head\b|\b(?:hammer|axe) head\b[^?]*\bloose\b",
+    (r"\bloose\b[^?]*\b(?:hammer|sledge ?hammer|axe|hatchet|maul) ?head\b|\b(?:hammer|axe) head\b[^?]*\bloose\b"
+     r"|\b(?:hammer|axe|hatchet|maul)'?s? handle\b[^?]*\bloose\b",  # its handle loose (a sixth mixed sweep, 2026-12-14)
      "A loose hammer head: drive a steel wedge across the old wooden one, or a new wood wedge with glue if it's "
      "missing. A soak in water only swells it for a while. If the handle is cracked or the head still moves, "
      "replace the handle: a flying head can kill. Don't use it until it's fixed."),
@@ -1109,7 +1110,15 @@ TRACTORS = (
 )
 
 
-SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`
+SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`; a mower
+    # smoking (a sixth mixed sweep, 2026-12-14)
+    (r"^(?![^?]*\bwhite smoke\b)[^?]*?\b(?:lawn ?mowers?|mowers?|weed ?eaters?|string trimmers?|tillers?)\b[^?]*\bsmok\w*\b",
+     "A mower smoking, by the color: blue or white puffs right after it was tipped on its side (or overfilled) is oil "
+     "in the cylinder or on the muffler, and burns off in a few minutes; tip it with the spark plug up next time, and "
+     "check the dipstick isn't over full. Blue smoke that never stops means worn rings or a valve: a shop job, or a "
+     "new mower. Black smoke is too much fuel: a dirty air filter (clean or replace it), the choke left on, or the "
+     "carburetor. Smoke from under the deck with a burning smell: grass packed on the muffler or a belt slipping, so "
+     "stop it, pull the plug wire, and clean it out once it's cool."),
     (r"\b(?:mowers?|tillers?|rototillers?|small engines?|weed ?eaters?|string trimmers?)\b[^?]*\b(?:after (?:the )?winter|for spring|in (?:the )?spring|this spring)\b"
      r"|\b(?:after (?:the )?winter|in (?:the )?spring|for spring)\b[^?]*\b(?:mowers?|tillers?|rototillers?)\b",
      "Getting a mower or tiller going in spring: disconnect the spark plug wire first, before touching a blade or "
