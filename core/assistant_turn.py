@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirtieth mixed day (heating, cooling and the electrics' troubles said as they are, 2026-12-14: 18 of 30 went
+    # to the model, and a bulb burning out or a furnace's burning dust got the fire floor): core/house_fixes.py's house_fix.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:ac|a/?c|air conditioner) is freezing up|(?:my|our|the) thermostat is (?:blank|dead)|(?:my|our|the) heat pump is blowing (?:cold|cool) air|(?:my|our|the) lights are flickering|(?:my|our|the) (?:ac|a/?c|air conditioner) is leaking water(?: inside| in the house)?|(?:my|our|the) house is (?:too|so|really) humid|(?:my|our|the) baseboard heater is (?:clicking|ticking)|(?:my|our|the) smoke (?:detector|alarm) (?:keeps|is) chirping|(?:my|our|the) ceiling fan (?:wobbles|is wobbling|is wobbly|shakes|is shaking)|(?:my|our|the) vents (?:aren'?t|are not) blowing much air|(?:my|our|the) upstairs is (?:too|so|really) hot|(?:my|our|the) boiler is (?:making banging noises|banging)|(?:my|our|the) house is (?:so |really |too )?dry in (?:the )?winter|(?:my|our|the) (?:ac|a/?c|air conditioner) is making a (?:loud |weird |strange )?noise|(?:my|our|the) space heater keeps (?:shutting|turning) off|(?:my|our|the) attic fan (?:isn'?t|is not) working|(?:my|our|the) dehumidifier (?:isn'?t|is not) collecting (?:any )?water|(?:my|our|the) doorbell (?:doesn'?t|does not|won'?t) work|(?:my|our|the) (?:light )?bulbs? keeps? burning out|(?:my|our|the) furnace smells like burning dust"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-ninth mixed day (water troubles said as they are, 2026-12-14: 21 of 30 went to the model):
     # core/water_system.py's water_rule; hard water stays offgrid_rule's.
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

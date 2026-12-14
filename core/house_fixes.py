@@ -44,6 +44,9 @@ alarms placed and chirping, a junction box, a loose outlet and knob-and-tube.
 
 The usual first fixes, said as such; a gas smell is core/first_aid_floor's (get out), and wiring past the breaker,
 gas lines and a roof's height are a pro's. Read only.
+A thirtieth mixed sweep (2026-12-14) adds heating and electrical troubles to the top of `HEATING`: a blank
+thermostat, a heat pump or AC, vents, a boiler, a dry house, a space heater, an attic fan, a dehumidifier, a
+wobbling fan, a bulb burning out and a doorbell.
 An interior finishing sweep (2026-12-13) puts `INTERIOR` first after the exclusion: taping drywall,
 bathroom board, a ceiling crack, primer, covering a dark color, cabinets, cutting in, a house's outside, stripping house
 paint and lead paint (by country, `_lead_paint`), laminate and vinyl plank, hardwood, tile and a backsplash, baseboard,
@@ -810,6 +813,102 @@ SEPTIC = (
 # heating, cooling and keeping the house's air (a heating and cooling sweep, 2026-12-11: each went to the model),
 # checked after `_NOT_HOUSE` (a car's AC is the truck's) and before RULES
 HEATING = (
+    # a thirtieth mixed sweep (2026-12-14): heating, cooling and the electrics' everyday troubles
+    (r"\bthermostat\b[^?]*\b(?:is |went |gone |screen is |display is )?(?:blank|dead|black)\b|"
+     r"\bthermostat\b[^?]*\b(?:won't|will not|doesn't|does not) (?:turn on|light up|come on)\b",
+     "A blank thermostat: first its batteries (many keep their own AA or AAA even when wired). Then the furnace's "
+     "power: the switch on or near it (it looks like a light switch), its breaker, and the door on the blower "
+     "compartment pushed fully shut, since a safety switch there cuts power. A wired one with no batteries can go "
+     "blank when the furnace's low-voltage fuse blows (a small fuse on its control board) or the AC's drain pan "
+     "float switch trips on a backed-up drain. Still blank: the thermostat or its wiring, an HVAC call."),
+    (r"\bheat pump\b[^?]*\b(?:blow\w*|blasting|putting out|giv\w* off) (?:cold|cool) air\b|"
+     r"\b(?:cold|cool) air\b[^?]*\bheat pump\b",
+     "A heat pump blowing cool air: on a cold day its air is warm, not hot (about 90 F), so it can feel cool on your "
+     "hand; check the thermostat says HEAT and that the house is warming. Every hour or so it defrosts for a few "
+     "minutes, blowing cooler air while the outside unit steams: normal. Cold air that keeps up: a dirty filter, the "
+     "outside unit blocked by snow, ice or leaves (clear it gently, never chip ice off with anything sharp), or its "
+     "breaker off with only the backup heat or nothing running. Iced solid for hours or never warm: an HVAC call."),
+    (r"\b(?:ac|a/c|air condition\w*)\b[^?]*\bleak\w*\b[^?]*\b(?:inside|in the house|indoors|ceiling|floor|closet)\b|"
+     r"\bwater\b[^?]*\b(?:around|under|by|near) (?:the|my|our) (?:ac|a/c|air handler|furnace)\b",
+     "An AC leaking water inside: it's usually the condensate drain clogged with algae, so the pan overflows. Turn "
+     "the AC off, mop up, then find the drain line (a PVC pipe from the indoor unit) and clear it: a wet-dry vacuum on "
+     "its outside end for a minute, then a cup of vinegar poured in at the access tee. Also check a dirty filter or a "
+     "frozen coil (melting ice drips too) and that the drain pan isn't cracked. A pump on the line that hums but won't "
+     "drain needs cleaning or replacing."),
+    (r"\bbaseboard (?:heater|heat)s?\b[^?]*\b(?:click\w*|tick\w*|ping\w*|crack\w*|nois\w*|loud)\b",
+     "A baseboard heater clicking: a tick as it warms and cools is the metal expanding, and normal. A loud click "
+     "now and then is its thermostat or a limit switch turning it on and off. Make sure the fins aren't bent or "
+     "touching the cover, and that it's level and secure on the wall. Dust and anything within a foot of it (curtains, "
+     "furniture) out of the way, power off at the breaker before cleaning. Buzzing, a hot smell or sparks: leave the "
+     "breaker off and call an electrician."),
+    (r"\b(?:ceiling fans?|(?:the|my|our) fan(?! belt| blade on))\b[^?]*\b(?:wobbl\w*|shak\w*|sway\w*|rock\w*)\b|"
+     r"\bwobbly (?:ceiling )?fan\b",
+     "A wobbling ceiling fan: turn it off and tighten every screw, the blades to their brackets, the brackets to the "
+     "motor, and the canopy up top. Measure from each blade's tip to the ceiling: one off is a bent bracket, bend it "
+     "back gently. Then a balancing kit (a clip slid along one blade at a time until it steadies, then a weight stuck "
+     "on there). Wipe the dust off too, it adds weight. A wobble from a loose box or mount: breaker off, it needs a "
+     "fan-rated box screwed to a joist or brace."),
+    (r"\b(?:vents?|registers?)\b[^?]*\b(?:not|isn't|aren't|barely|hardly|weak)\b[^?]*\b(?:blow\w*|air|flow)\b|"
+     r"\b(?:weak|low|poor) air ?flow\b",
+     "Weak air from the vents, easiest first: a dirty filter (the usual cause), vents closed or blocked by furniture "
+     "and rugs, and the return grilles clear. On cooling, a frozen coil chokes the air: fan only for a few hours to "
+     "thaw. Then the ducts: a disconnected or crushed run in the attic or crawl space, and on one room only, its "
+     "damper turned shut. A blower that hums and barely turns, or air weak everywhere with a clean filter: an HVAC call."),
+    (r"\b(?:upstairs|second floor|top floor|bedrooms?)\b[^?]*\b(?:too|so|really|way|very|unbearably) (?:hot|warm)\b",
+     "An upstairs that's too hot: heat rises, so a little warmer is normal. Close some downstairs vents part way to "
+     "push more air up, run the fan on (not auto) to mix the house, and keep the upstairs returns clear. Blinds closed "
+     "on sunny windows, and check the attic: 10 to 14 inches of insulation, vents not blocked. Still 5 F or more "
+     "warmer: a ductless mini-split upstairs, or an HVAC tech to check the ducts and whether it needs zoning."),
+    (r"\bboiler\b[^?]*\b(?:bang\w*|knock\w*|kettl\w*|rumbl\w*|nois\w*|loud)\b",
+     "A banging boiler: in a hot-water system, often air (bleed the radiators), low pressure (12 to 15 psi cold on "
+     "its gauge, top it up at the fill valve), or scale on the heat exchanger making it kettle, which wants a flush "
+     "and descale. In steam heat, water hammer: pipes sagging so water pools (re-pitch them back to the boiler) or "
+     "a radiator tilted wrong. Pressure over 30 psi, water from the relief valve, or a hot smell: turn it off and "
+     "call a heating tech."),
+    (r"\b(?:house|home|air|room)\b[^?]*\b(?:is|feels|gets|getting|so|too|really|very) dry\b[^?]*\b(?:winter|heat\w*|cold)\b|"
+     r"\b(?:winter|heat\w*)\b[^?]*\b(?:house|home|air)\b[^?]*\b(?:is|feels|gets|getting|so|too|really|very) dry\b",
+     "A dry house in winter: aim for 30 to 40% indoors on a hygrometer (lower when it's very cold out, or windows "
+     "fog and drip). A humidifier, cleaned weekly and filled with distilled water in hard water areas; a pot of "
+     "water on the woodstove; drying laundry inside; houseplants. Seal drafts too: cold outside air leaking in is "
+     "what dries a house. Windows streaming with water or mold in the corners: too much, turn it down."),
+    (r"\b(?:ac|a/c|air condition\w*|heat pump|outside unit|condenser)\b[^?]*\b(?:loud|nois\w*|bang\w*|rattl\w*|"
+     r"buzz\w*|hum\w*|squeal\w*|grind\w*|scream\w*)\b",
+     "A noisy AC: rattling is usually a loose panel, a twig in the outside unit's fan, or a loose screw (power off at "
+     "the outdoor disconnect before you look). A hum without the fan turning is often a failed capacitor. Squealing "
+     "or grinding is the fan motor's bearings, and buzzing that won't stop can be a contactor or electrical fault. "
+     "Banging or clanking, or a scream: turn it off now, it can be a loose part inside the compressor or a pressure "
+     "problem, an HVAC call."),
+    (r"\bspace heaters?\b[^?]*\b(?:keeps? |is )?(?:shut\w* off|turn\w* off|cut\w* out|stop\w*)\b",
+     "A space heater shutting itself off: that's its safety switches. A tip-over switch (stand it on a hard, level "
+     "floor, not a rug), or overheating: dust in its grilles (unplug, let it cool, vacuum them) or something within "
+     "3 ft of it blocking the air. Plug it straight into a wall outlet, never an extension cord or power strip, and "
+     "nothing else on that circuit. If the plug or outlet is hot, unplug it and stop using that outlet. Still "
+     "shutting off: replace it, since that's the switch that stops a fire."),
+    (r"\b(?:attic|whole house|gable|roof) fans?\b[^?]*\b(?:isn't|is not|won't|doesn't|does not|not|stopped|quit)\b",
+     "An attic fan that's stopped: most run on a thermostat set to about 100 to 110 F, so on a mild day it won't "
+     "come on. Turn its thermostat (in the attic, by the fan) down to test it. If it still won't run, check its "
+     "breaker or switch, and spin the blade by hand with the power off: stiff or grinding means a seized motor. A "
+     "solar one needs its panel clean and facing the sun. A motor that hums but won't turn: replace the motor or the "
+     "fan."),
+    (r"\bdehumidifiers?\b[^?]*\b(?:isn't|is not|not|won't|doesn't|does not|stopped)\b[^?]*\b(?:collect\w*|fill\w*|"
+     r"pick\w* up|pull\w*|work\w*)\b",
+     "A dehumidifier not collecting water: first the room, since below about 40 to 45% humidity there's little to "
+     "pull. Set it lower than the room's humidity, and keep the room above 65 F, since a cold room ices its coil "
+     "(frost on the coils means warm the room or use one rated for basements). Clean the filter and keep it away "
+     "from walls. If the fan runs but the coils stay room temperature, the compressor isn't starting: a repair or a "
+     "new one."),
+    (r"\b(?:light ?)?bulbs?\b[^?]*\b(?:keeps? |always |constantly )?burn(?:ing|s|ed|t)? out\b",
+     "A bulb that keeps burning out: in a ceiling light, heat trapped in an enclosed globe kills bulbs (use LEDs "
+     "rated for enclosed fixtures, and nothing over the fixture's wattage). Vibration from a ceiling fan or a door "
+     "slamming does too, and a loose bulb flickers and fails. With the breaker off, see the brass tab in the socket "
+     "touches the bulb's base (pry it up a hair). On every light in the house, or bulbs bright then dim: an electrician "
+     "should check the voltage."),
+    (r"\bdoorbell\b[^?]*\b(?:isn't|is not|won't|doesn't|does not|not|stopped|quit|dead|broke\w*)\b",
+     "A doorbell that doesn't work: a wireless one needs a battery in its button and its chime plugged in or fresh "
+     "batteries. A wired one: take the button off (two screws) and touch its two wires together with a screwdriver; "
+     "if it chimes, the button's bad. No chime: check the chime's wires are tight, then the transformer (on a junction "
+     "box near the panel or furnace) with a meter for 10 to 24 V. No voltage: its breaker, then a new transformer. A "
+     "video doorbell often needs a 16 V or stronger one."),
     (r"\bmerv\b|\b(?:what|which)\b[^?]*\b(?:furnace|air|hvac) filters?\b[^?]*\b(?:use|buy|best|get)\b",
      "Furnace filters: MERV 8 to 11 suits most homes, catching dust, pollen and pet dander without choking the air "
      "flow; MERV 13 helps with allergies or smoke if your system can push air through it (check the furnace's "

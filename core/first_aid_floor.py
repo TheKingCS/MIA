@@ -675,6 +675,12 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      r"(?: (?:in|on) the (?:pan|pot|oven|bottom|stove))?\b|"
                      r"\b(?:plants?|seedlings?|lawn|roots?|tomatoes|crops?) (?:are |is |'re |keep |from |were )?drown\w*|"
                      r"\b(?:my |the )?clutch (?:is |'s )?(?:burning|slipping)\b|"
+                     # a bulb or fuse burning out has died, and a heater's first run burns off dust (a thirtieth mixed
+                     # sweep, 2026-12-14: "the light bulb keeps burning out" and "the furnace smells like burning dust"
+                     # got "get out now"); only these words come out, so smoke, flames or sparks beside them still count
+                     r"\b(?:light ?)?(?:bulbs?|fuses?) (?:keeps? |is |are |just )?burn(?:ing|s|ed|t)? out\b|"
+                     r"\b(?:furnace|heater|heat|heat pump|baseboard|radiator|boiler|vents?)\b[^.?]{0,20}\b(?:smells?|smelling) "
+                     r"(?:like|of) burn(?:ing|t|ed) dust\b(?![^.?]{0,40}\b(?:smoke|smoking|flames?|fire|sparks?|sparking|plastic|electrical|wires?)\b)|"
                      # drowning weeds or pests is the garden's (a floor check, 2026-12-13); a person drowning never is
                      r"\bdrown\w*\s+(?:out\s+)?(?:the\s+|my\s+|them\s+in\s+)?(?:weeds?|grass|roots?|seedlings?|fleas|ticks|"
                      r"ants|slugs|larvae|mosquito larvae|grubs|japanese beetles|beetles|bugs|weed seeds?)\b|"
