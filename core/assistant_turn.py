@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-fourth mixed day (wood stove and firewood troubles said as they are, 2026-12-14: 24 of 30 went to the
+    # model): offgrid_rules' WINTER and older rows; wet, hissing wood stays woods_rules' and a chainsaw
+    # cutting crooked craft_rules'. A stove burning too hot,
+    # smoke smelled in the house and a smoldering fire stay the floor's or the model's: no route.
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fire|wood ?stove) (?:won'?t|will not) stay lit|(?:my|our|the) chimney is (?:drafting|drawing) (?:poorly|badly)|(?:my|our|the) fire keeps going out overnight|(?:my|our|the) gasket on (?:the|my) (?:wood ?)?stove door is (?:loose|worn)|(?:my|our|the) creosote is building up|(?:my|our|the) wood ?stove (?:smells|stinks)|(?:my|our|the) (?:fire ?wood|wood ?pile) has bugs|(?:my|our|the) pellet stove (?:won'?t|will not) (?:light|start)|(?:my|our|the) pellet stove keeps (?:shutting|turning) off|(?:my|our|the) fireplace is drafty|(?:my|our|the) damper is stuck|(?:my|our|the) stove ?pipe is rusty|(?:my|our|the) ash pan is full|(?:my|our|the) (?:wood|firewood) (?:won'?t|will not) split|(?:my|our|the) (?:fire ?wood|wood) is moldy|(?:my|our|the) chimney cap blew off|(?:my|our|the) (?:wood ?)?stove is rattling|(?:my|our|the) fire burns too fast|(?:my|our|the) (?:wood ?stove|stove) fan stopped(?: working| spinning)?|(?:my|our|the) (?:splitting )?maul is stuck(?: in the (?:round|log))?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fire ?wood|wood) is (?:hissing|wet|too wet|green)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) chainsaw is cutting crooked"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-third mixed day (everyday cooking troubles said as they are, 2026-12-14: 13 of 30 went to the model):
     # core/kitchen_making.py's making_food (its new COOKING rows and the older ones).
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

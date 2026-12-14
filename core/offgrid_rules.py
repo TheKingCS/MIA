@@ -28,7 +28,9 @@ fills are worked out from the roof he names (`_roof_sums`).
 And (a weather sweep, 2026-12-10) the seasons: frost cover, the garden and the homestead ready for winter, animals
 in a heat wave, a warm barn (never a heat lamp), winterizing the house and snow on a greenhouse. And (a sweep of firewood and wood heat, 2026-12-10) firewood
 dry enough, a cord, burning pine, splitting and stacking, creosote, lighting a wood stove, a stove kept going all night,
-black stove glass (and a second round, 2026-12-11: a maul, the damper, stove pipe heat, ashes, a hearth pad, the door
+black stove glass (a thirty-fourth mixed sweep, 2026-12-14, adds wood heat's troubles to `WINTER`: a fire that
+won't stay lit, draft, a pellet stove, a damper, stove pipe rust, splitting, moldy wood, a chimney cap, a rattle, a
+stove fan; and a second round, 2026-12-11: a maul, the damper, stove pipe heat, ashes, a hearth pad, the door
 gasket, a catalytic stove, pallets, cooking on it, firewood indoors without bugs),
 and the extension cord a power tool needs. And (a power sweep, 2026-12-10) a generator's burn and surging, a space heater on a power station, PWM against MPPT,
 wiring a 12 V light, charging a car battery from solar and wire from the panels; the amps an inverter draws and the
@@ -422,7 +424,8 @@ RULES = (
      "air has to move through. Cross-stacked ends hold the rows up. Keep it at least 20 to 30 feet from the house so "
      "it doesn't bring termites and fire close."),
     (r"\bwhat(?:'s| is) creosote\b|\bcreosote\b[^?]*\b(?:prevent|stop|avoid|less|build ?up|dangerous)\b"
-     r"|\b(?:chimney|flue|stove ?pipe)\b[^?]*\b(?:has|have|got|full of|lot of|lots of) (?:some |a lot of )?creosote\b",  # a seventh mixed sweep
+     r"|\b(?:chimney|flue|stove ?pipe)\b[^?]*\b(?:has|have|got|full of|lot of|lots of) (?:some |a lot of )?creosote\b"
+     r"|\bcreosote (?:is )?(?:building|built) up\b",  # a seventh mixed sweep
      "Creosote: tar from wood smoke that condenses in a cool chimney, the cause of most chimney fires. It builds fast "
      "from wet wood, smouldering low fires and an oversized or cold flue. Less of it: dry wood under 20 percent, a hot "
      "fire for 15 to 20 minutes after each load, and no all-night smoulder with the air shut down. Have the chimney "
@@ -472,7 +475,8 @@ RULES = (
      "the scale on the thermometer you have. A stove top thermometer reads the stove itself, often good at 400 to 700 F."),
     (r"\b(?:(?:wood ?stove|stove|fireplace) )?ash(?:es)?\b[^?]*\b(?:dispose|empty|store|get rid|clean out)\b|"
      r"\bwhat (?:do|should|can) (?:i|we|you) do with (?:the |my |our )?(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
-     r"\b(?:empty|dispose|clean out|get rid of|store)\w*\b[^?]*\b(?:wood ?stove |stove |fireplace )?ash(?:es)?\b",
+     r"\b(?:empty|dispose|clean out|get rid of|store)\w*\b[^?]*\b(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
+     r"\b(?:ash pan|ash drawer|ash bin|ash box)\b[^?]*\b(?:is |'s )?full\b",
      "Wood stove ashes: let the stove burn down, shovel them into a metal can with a tight metal lid (never plastic, a "
      "box or a bag), set on bare ground or concrete outside, at least 10 ft from the house, the deck and the woodpile. "
      "Coals stay live for days, so wait at least four days before dumping or spreading them. Leave an inch of ash on "
@@ -508,7 +512,8 @@ RULES = (
      "Bake inside the firebox only in a covered Dutch oven on a bed of coals, or with a stove top oven. Keep pot "
      "handles turned in and children away."),
     (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:inside|indoors|in the house|in the basement|in the garage)\b[^?]*\b(?:bugs?|insects?|termites?|ants?|spiders?)\b|"
-     r"\b(?:bugs?|insects?|termites?)\b[^?]*\b(?:fire ?wood|wood ?pile)\b",
+     r"\b(?:bugs?|insects?|termites?)\b[^?]*\b(?:fire ?wood|wood ?pile)\b|"
+     r"\b(?:fire ?wood|wood ?pile)\b[^?]*\b(?:has|have|got|is full of|full of) (?:bugs|beetles|insects|ants)\b",
      "Keeping bugs out of the house with firewood: keep the main pile outside, at least 20 to 30 ft from the house and "
      "off the ground, and bring in only a day or two's worth at a time, in a rack or a tote. Knock each piece before "
      "bringing it in, and burn it in that time rather than storing it indoors, where the warmth wakes the insects up. "
@@ -1037,6 +1042,90 @@ SANITATION = (
 
 WINTER = (
     # a propane tank in the cold (a mixed sweep, 2026-12-14); solar batteries flat by morning (a seventh)
+    # a thirty-fourth mixed sweep (2026-12-14): wood stove and firewood troubles said as they are, each went to the model
+    (r"\b(?:fire|wood ?stove|stove|fireplace)\b[^?]*\b(?:won'?t|will not|doesn'?t|can'?t) (?:stay lit|keep going|stay going)\b|"
+     r"\bfire (?:keeps|is) (?:dying|going out)\b(?![^?]*\bovernight\b)",
+     "A fire that won't stay lit: wet wood first (it should be under 20% on a meter, cracked at the ends, and sound "
+     "hollow knocked together). Then air: open the stove's air control fully until it's going, and the damper. "
+     "Build it with more small stuff: paper, a good handful of finger-thin kindling, then wrist-thick, then splits, "
+     "loosely so air gets through, and add bigger wood only once the small is burning hard. A cold flue pulls badly: "
+     "warm it with a twist of burning paper held up in the pipe first."),
+    (r"\b(?:chimney|flue|stove|wood ?stove|fireplace)\b[^?]*\b(?:draft\w* (?:poorly|badly)|won'?t draft|doesn'?t draft|"
+     r"poor draft|bad draft|no draft|isn'?t drafting)\b",
+     "A chimney drafting poorly: a cold flue (warm it with burning paper up the pipe), a tight house (crack a window "
+     "near the stove when lighting, or an outside air kit), or a blocked flue: creosote, a bird's nest or a clogged "
+     "cap screen, so have it swept and inspected. A chimney too short (at least 3 ft above the roof and 2 ft "
+     "higher than anything within 10 ft), or one on an outside wall that stays cold, pulls poorly too. Smoke in the "
+     "house you can't clear: open windows, let it burn down, and carbon monoxide alarms on every floor."),
+    (r"\bfireplace\b[^?]*\b(?:drafty|cold air|letting (?:in )?cold|draft coming)\b",
+     "A drafty fireplace: close the damper whenever there's no fire (check it seals: hold a lit incense stick up to "
+     "it). A damper that won't seal: a top-sealing damper at the chimney cap, or an inflatable chimney balloon in "
+     "the flue (always take it out before a fire). Glass doors cut it too. An unused fireplace: an insulated cover, "
+     "or a wood or pellet insert, which turns it into real heat instead of a hole in the house."),
+    (r"\b(?:wood ?stove|wood burning stove|fireplace|chimney)\b[^?]*\b(?:smells?|stinks?)\b(?![^?]*\b(?:gas|propane|rotten eggs?)\b)",
+     "A wood stove that smells: the first fires in a new stove burn off its paint (open windows, a few hot fires, "
+     "it passes). A smoky or tarry smell when it isn't lit, especially in summer or humid weather, is creosote in "
+     "the chimney, so have it swept; a cap stops rain making it worse. Dust burning on the stove top and pets' hair "
+     "smell too. Smoke smell while it burns is a draft problem. A rotten egg smell is gas, not the stove: get out "
+     "and call from outside."),
+    (r"\bpellet stove\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t) (?:light|ignite|start|come on)\b",
+     "A pellet stove that won't light: the hopper's pellets and lid shut (a switch there stops it), the burn pot "
+     "scraped clean of ash and clinkers so the igniter's air holes are open, and the ash pan in place. Then dry "
+     "pellets (damp ones swell and crumble), the door gasket sealing, and power to it. It may run through a cycle "
+     "and lock out after a failed start: let it reset per the manual. Still nothing: the igniter or the feed auger, "
+     "a dealer's repair."),
+    (r"\bpellet stove\b[^?]*\b(?:keeps? |is )?(?:shut\w* (?:off|down)|turn\w* off|going out|cuts? out)\b",
+     "A pellet stove shutting off: most often dirty. Clean the burn pot, the heat exchanger tubes (the rod or "
+     "scraper), the ash traps and the exhaust vent, since a vacuum switch shuts it off when the air won't flow. "
+     "Then the pellets: wet or poor ones with lots of fines bridge in the hopper or clog the pot. A low hopper and "
+     "a tripped high-limit switch (it overheated: let it cool, find why) do too. A clogged vent can leak carbon "
+     "monoxide: an alarm near it."),
+    (r"\bdamper\b[^?]*\b(?:stuck|won'?t (?:open|close|move|budge)|jammed|seized)\b",
+     "A stuck damper: the stove or fireplace cold. Often it's rust or creosote: work the handle back and forth "
+     "gently, a little penetrating oil on the pivot where you can reach it, and a light tap with a rubber mallet. "
+     "Look up with a flashlight for a fallen brick or a nest. Don't force it hard: a broken damper plate can fall "
+     "shut. If it won't open, never light a fire: a chimney sweep can free it or fit a new one."),
+    (r"\bstove ?pipe\b[^?]*\b(?:rust\w*|corrod\w*|holes?|thin|flaking)\b",
+     "A rusty stove pipe: surface rust on the outside, wire brush and stove paint. Rust from inside, flaking, thin "
+     "spots, holes, or a pipe that's been through a chimney fire: replace it before the next fire, since single-wall "
+     "pipe is cheap and a hole lets smoke and sparks out. Rust usually means condensation from cool fires and "
+     "wet wood, or rain down the chimney: a cap, and hotter, drier fires."),
+    (r"\b(?:wood|rounds?|logs?|firewood|oak|elm)\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t get it to) split\b(?![^?]*\bsplitter\b)",
+     "Wood that won't split: split it frozen (it pops apart in the cold) or well seasoned, not green and wet. Read the "
+     "round: aim at the checks (cracks) on the end, and split from the edge in, taking slabs off the sides rather "
+     "than the middle. Knots, crotches and stringy woods (elm, sweetgum) fight back: a wedge driven into a check, then "
+     "a second, or noodle it with a chainsaw. A maul, not an axe, and safety glasses and boots."),
+    (r"\b(?:maul|axe|ax|wedge)\b[^?]*\b(?:stuck|wedged|jammed)\b",
+     "A maul stuck in a round: don't pound the handle or the head with a sledge. Drive a wedge into the crack "
+     "beside it, or a second one, until it lets go, or roll the round over and split it from the other side. Never "
+     "lift the round on the maul and slam it down overhead. Next time, go for a check on the end, and a maul with "
+     "a wide wedge head sticks less than an axe."),
+    (r"\b(?:fire ?wood|wood ?pile|logs?)\b[^?]*\b(?:moldy|mouldy|has mold|has mould|white fuzz|fungus)\b",
+     "Moldy firewood: surface mold on wood that got wet is common and burns off; let it dry, bark side up, in the "
+     "sun and wind, then burn it outside the house's air (carry it straight to the stove). Bring in only a day or "
+     "two's worth at a time. Soft, punky, crumbling wood is rotten, gives little heat and smokes: burn it outdoors "
+     "or compost it. Stack it off the ground, top covered, sides open, so it doesn't happen again."),
+    (r"\bchimney cap\b[^?]*\b(?:blew off|fell off|came off|missing|gone|broke\w*)\b",
+     "A chimney cap that blew off: don't burn until it's back if you can help it, since rain will soak the flue and "
+     "rust a metal liner, and birds and animals get in. Look in the yard for it; if it isn't damaged, a stainless "
+     "replacement or the old one, screwed or clamped firmly. On a steep or high roof, or with no harness, that's a "
+     "chimney sweep's or roofer's job."),
+    (r"\b(?:wood ?stove|stove|stove ?pipe)\b[^?]*\b(?:rattl\w*|ticking|clanking|banging|popping)\b",
+     "A wood stove rattling or ticking: ticking and pinging as it heats and cools is the metal expanding, and "
+     "normal. A rattle is often a loose baffle or fire bricks inside (cold, check they're seated), a loose pipe "
+     "joint or damper, or the door's latch. Tighten the pipe screws. A roar and a rattling pipe, or a pipe glowing "
+     "red, is a chimney fire: close the air and the door, get everyone out and call your emergency number."),
+    (r"\b(?:fire|wood ?stove|stove|wood)\b[^?]*\b(?:burns?|burning|goes) (?:too fast|way too fast|up too fast|so fast)\b",
+     "A fire burning too fast: too much air. Once it's going well, turn the air control down in steps (most stoves "
+     "run best about a third to half open), and keep the door shut and its gasket sealing. Dense hardwood (oak, "
+     "maple, hickory) burns longer than pine, and bigger splits packed tightly burn slower. Too strong a draft from a "
+     "tall chimney: a pipe damper. Never so low that it smolders, which builds creosote."),
+    (r"\b(?:wood ?stove |stove (?:top )?|heat (?:powered )?|eco ?)fan\b[^?]*\b(?:stopped|won'?t (?:spin|turn)|isn'?t "
+     r"(?:spinning|turning|working)|not (?:spinning|working))\b",
+     "A stove top fan that stopped: they turn only when the stove's top is hot enough (often 150 to 200 F at its "
+     "base) and slow or stop when the room is warm. Check it sits flat on a clean spot. Spin it by hand: stiff or "
+     "noisy means the motor's bearings are worn, and a motor is a cheap part. Never above about 650 F: it melts "
+     "the motor. A blade bent or touching the guard: bend it back gently."),
     (r"\b(?:solar |battery )?(?:batter(?:y|ies)|bank)\b[^?]*\b(?:die|dies|dead|flat|empty|run down|runs? out)\b[^?]*\b(?:overnight|by morning|at night|every night)\b|"
      r"\bsolar batter(?:y|ies)\b[^?]*\b(?:dying|draining|die|drain|going dead|running down) (?:fast|quick\w*|too fast|early)\b",  # a twenty-first
      "Solar batteries flat by morning, the usual causes: the loads at night are bigger than you think (add up each "
