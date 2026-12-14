@@ -65,6 +65,78 @@ _ICE_SAFE = (" Ice safety: 4 in of clear, solid ice to walk on, never alone, wit
 _COLD_RULE = (" Perishables (meat, milk, cooked food, cut produce) above 40 F for more than 2 hours go, and never "
               "taste to check.")
 COLD = (
+    # a twenty-first mixed sweep (2026-12-14): off-grid troubles said as they are, each went to the model
+    (r"\b(?:fire ?wood|wood|logs?|kindling|fire)\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:catch|light|start|burn|take)\w*\b",
+     "Firewood that won't catch: it's wet, or there isn't enough small stuff under it. Split a few pieces thin (the "
+     "inside of a wet log is often dry), build up from paper or a fire starter to pencil-thin kindling, then thumb-thick, "
+     "then the splits, with air gaps between, and open the air control all the way until it's going well. Warm a cold "
+     "flue first with a twist of burning paper held up the stovepipe. Wood that hisses or bubbles at the ends needs "
+     "another season to dry."),
+    (r"\b(?:house|home|cabin|room)\b[^?]*\b(?:cold|chilly|freezing)\b[^?]*\b(?:stove|fire|woodstove)\b[^?]*\b(?:going|lit|running|burning|on)\b",
+     "A cold house with the stove going: the usual reasons, in order: wet wood (it spends its heat boiling water off), "
+     "a stove too small for the space, the heat trapped in one room (a small fan pushing cool air low toward the stove "
+     "moves the warm air out better than blowing warm air away), and drafts: cold air leaking in at doors, windows, "
+     "the sill and the attic hatch. Burn dry wood hot, then turn it down, and keep doors open between rooms."),
+    (r"\binverter\b[^?]*\b(?:keeps? (?:shutting|turning|cutting) (?:off|out|down)|shuts? (?:off|down)|tripping|beeping|"
+     r"won'?t stay on)\b",
+     "An inverter that keeps shutting off is protecting itself, and its light or code says from what: low battery "
+     "voltage (charge the batteries; under load a weak bank sags below the cutoff), overload (too much running at once, "
+     "or a motor's startup surge: a well pump or a fridge can draw 3 to 7 times its running watts), or overheating "
+     "(clear its vents, give it shade and air). Loose or thin battery cables cause low-voltage shutdowns too: check "
+     "them warm to the touch."),
+    (r"\b(?:solar )?panels?\b[^?]*\b(?:covered (?:in|with)|under|full of) snow\b|\bsnow\b[^?]*\b(?:on|off) (?:the |my |our )?(?:solar )?panels?\b",
+     "Snow on the solar panels: tilted panels usually shed it within a day or two of sun, and a dark panel warms "
+     "and slides it off. If you clear them, do it from the ground with a soft roof rake or a foam snow broom, never "
+     "metal or a shovel (it scratches the glass), and never climb on a snowy roof. Leave the frame's ice alone: hot "
+     "water on cold glass can crack it."),
+    (r"\bcharge controller\b[^?]*\b(?:error|code|fault|flashing|blinking|red light)\b",
+     "A charge controller error: its manual has the code, and most are one of these: battery voltage too high or "
+     "too low (the wrong battery type or voltage set in its menu), the panels' voltage over its limit (too many in "
+     "series, worst on a cold, sunny morning), overheating, or a reversed or loose wire. Write down the code, and if "
+     "you reset it, disconnect the panels first, then the battery, and reconnect the battery first."),
+    (r"\b(?:water )?filter\b[^?]*\b(?:clogged|plugged|slow|barely flowing)\b",
+     "A clogged water filter: a cartridge filter is replaced, not cleaned (sediment ones every few months on a well, "
+     "sooner if the water is dirty: a pressure drop is the sign). A ceramic gravity filter is scrubbed with a "
+     "scrubbing pad under clean water until the flow comes back, and replaced when it's worn thin. A sand filter is "
+     "backwashed. Put a coarser sediment filter ahead of it if it clogs fast."),
+    (r"\bapples?\b[^?]*\b(?:rotting|rotten|going bad|spoiling)\b[^?]*\b(?:storage|stored|cellar|basement|boxes?)\b",
+     "Apples rotting in storage: one bad apple does spread it, so sort them now and pull any soft, bruised or spotted "
+     "ones to use first. Keep them cold (about 32 to 40 F) and humid, wrapped singly in newspaper or not touching, and "
+     "away from potatoes and other produce (apples give off ethylene that sprouts potatoes and ages the rest). Late "
+     "keepers (Fuji, Granny Smith, Arkansas Black) last; early ones don't."),
+    (r"\bsmokehouse\b[^?]*\b(?:too hot|hot|overheating)\b|\bsmoker\b[^?]*\btoo hot\b",
+     "A smokehouse too hot: cold smoking needs it under about 90 F (cheese, fish, cured bacon), hot smoking about 225 "
+     "F. Damp the fire down (less wood, more smoldering chips or sawdust, the firebox draft closed down), open the top "
+     "vent, and lengthen the pipe from the firebox if it's always too hot. Smoke cold-smoked meat only after it's "
+     "properly cured."),
+    (r"\bdehydrat\w*\b[^?]*\b(?:sticky|tacky|still soft|not dry|leathery)\b|\b(?:sticky|tacky)\b[^?]*\bdehydrat\w*\b",
+     "Dehydrated food still sticky: it isn't dry yet, or the air is too humid. Give it more time (fruit should be "
+     "leathery with no beads of moisture when squeezed, vegetables brittle), slice thinner and evenly, and don't "
+     "crowd the trays. Then condition it: fill jars two-thirds, shake daily for a week, and back in the dehydrator if "
+     "any moisture shows."),
+    (r"\bcanned (?:goods|food|jars?|vegetables)\b[^?]*\b(?:froze|frozen|freezing)\b|\b(?:jars?|cans)\b[^?]*\bfroze\b",
+     "Canned goods that froze: check each one. A seal that's still tight, no cracks or bulging, and no leaking: it's "
+     "safe, though the texture may be softer. A broken seal, a cracked jar, a bulging can, or one that leaked or "
+     "spurts when opened: throw it out without tasting. Store them where it stays above freezing."),
+    (r"\bwind (?:turbine|generator)\b[^?]*\b(?:noisy|loud|whining|grinding|vibrat\w*|shaking)\b",
+     "A noisy wind turbine: a whine at speed is normal; a new grinding, knocking or shaking isn't. Stop it (brake it "
+     "or short the leads if it's made to be) and lower or inspect it from the ground: a blade chipped, loose or iced "
+     "(out of balance), loose bolts at the hub or the tower, a worn yaw bearing or tail. Don't climb a tower with "
+     "the rotor free to spin."),
+    (r"\b(?:log )?splitter\b[^?]*\b(?:won'?t|doesn'?t|can'?t|isn'?t) (?:split|go through|cut)\b",
+     "A splitter that won't split a round: knotty or stringy wood (elm, gum) may never split cleanly: turn the round "
+     "and come at it on a crack or from the edge, not through a knot. Then the splitter: hydraulic fluid low or cold "
+     "(let it warm up), the engine at full throttle, the wedge sharp, and the relief valve's pressure. Never hold the "
+     "round or reach in while the ram moves."),
+    (r"\boutho?use\b[^?]*\b(?:smells?|stinks?|odou?r)\b|\b(?:privy|composting toilet)\b[^?]*\b(?:smells?|stinks?)\b",
+     "A smelly outhouse or composting toilet: it needs more carbon and more air. Add a scoop of sawdust, wood "
+     "ashes, peat or dry leaves after every use, keep urine out where you can (it makes most of the smell), put a "
+     "vent pipe from the pit up past the roof (painted black, it draws better), and a screened gap at the top of the "
+     "walls. Lime on the pile helps too."),
+    (r"\b(?:woodpile|firewood|wood pile)\b[^?]*\btermites?\b|\btermites?\b[^?]*\b(?:woodpile|firewood|wood pile)\b",
+     "Termites in the woodpile: burn that wood first, and keep the rest off the ground (on pallets or rails) and at "
+     "least 20 ft from the house, never stacked against it. Never bring infested wood inside to store. Look over the "
+     "house's foundation for mud tubes (pencil-wide), and if you find any, call a pest company."),
     (r"\bice ?house\b",
      "An ice house keeps ice from winter into summer by insulation and drainage, not by depth: a small shed or a pit "
      "on well-drained ground in shade, with a raised floor of poles or gravel so meltwater runs away, and a roof "
@@ -965,7 +1037,8 @@ SANITATION = (
 
 WINTER = (
     # a propane tank in the cold (a mixed sweep, 2026-12-14); solar batteries flat by morning (a seventh)
-    (r"\b(?:solar |battery )?(?:batter(?:y|ies)|bank)\b[^?]*\b(?:die|dies|dead|flat|empty|run down|runs? out)\b[^?]*\b(?:overnight|by morning|at night|every night)\b",
+    (r"\b(?:solar |battery )?(?:batter(?:y|ies)|bank)\b[^?]*\b(?:die|dies|dead|flat|empty|run down|runs? out)\b[^?]*\b(?:overnight|by morning|at night|every night)\b|"
+     r"\bsolar batter(?:y|ies)\b[^?]*\b(?:dying|draining|die|drain|going dead|running down) (?:fast|quick\w*|too fast|early)\b",  # a twenty-first
      "Solar batteries flat by morning, the usual causes: the loads at night are bigger than you think (add up each "
      "device's watts times its hours, and look for a fridge, a well pump, an inverter left on with nothing running, "
      "which can draw 20 to 50 W by itself); the panels aren't filling them in the day (short winter days, shade, dirty "
