@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirteenth mixed day (kitchen and food going bad, 2026-12-14: 22 of 30 went to the model; a home-canned jar
+    # bulging reached nothing, "how long can cooked chicken stay in the fridge?" got canning chicken, and a ferment's
+    # mold got a damp house's. "I cut myself with the knife but it's small" stays the safety floor's, on purpose).
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:one of )?(?:my|our|the) (?:home )?canned (?:jars?|beans|green beans|tomatoes|corn) (?:is|are) (?:bulging|swollen|leaking)|the lid on (?:my|our|the) (?:home )?canned \w+(?: \w+)? popped up|(?:my|our|the) home canned (?:green beans|beans|corn|tomatoes|meat) smells? (?:off|bad|funny)|i left the (?:chicken|meat|food|rice|leftovers|pizza|soup) out overnight|(?:my|our|the) milk smells (?:sour|off|bad)|(?:my|our|the) (?:meat|chicken|steak|ground beef) in the fridge is slimy|(?:my|our|the) rice sat out all day|i found mold on the bread|there'?s mold on (?:my|our|the) (?:jam|jelly)|(?:my|our|the) sourdough starter has pink streaks|(?:my|our|the) (?:sauerkraut|kimchi|pickles) (?:has|have) (?:a )?(?:white film|fuzzy mold|mold)(?: on (?:it|top))?|(?:my|our|the) pressure canner gauge (?:isn'?t|is not) (?:moving|rising)|(?:my|our|the) pressure canner is hissing(?: from the lid)?|(?:my|our|the) jars broke in the canner|(?:my|our|the) oil is smoking(?: in the pan)?|i burned my hand on the (?:stove|pan|oven) a little|(?:my|our|the) oven is smoking|(?:my|our|the) venison (?:smells|tastes) gamey|(?:my|our|the) honey (?:crystallized|is crystallized|is hard)|(?:my|our|the) cheese has mold on it|(?:my|our|the) chicken is pink inside|how long can cooked chicken (?:stay|last|keep) in the fridge"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) eggs float in water"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twelfth mixed day (urgent machinery problems, 2026-12-14: 20 of 30 went to the model, and a post hole digger
     # stuck got what one is, a stuck tractor a car's getting-unstuck steps; "my tractor is red" stays the model's).
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

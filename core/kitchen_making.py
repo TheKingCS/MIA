@@ -967,7 +967,22 @@ GRAIN = (
 
 
 FIRE = (
-    # sticky cast iron (a seventh mixed sweep, 2026-12-14)
+    # sticky cast iron (a seventh mixed sweep, 2026-12-14); oil smoking, an oven smoking, a small burn on the hand (a
+    # thirteenth)
+    (r"\b(?:oil|grease|butter)\b[^?]*\b(?:is |'s )?smoking\b(?![^?]*\b(?:fire|flames?)\b)",
+     "Oil smoking in the pan: turn the heat off and slide the pan off the burner; don't move it far or add water. "
+     "Smoking oil is close to catching fire. If it does catch: a lid on it and the heat off, never water. Wipe it "
+     "out and start again with oil for high heat (avocado, peanut, canola, lard), and heat it until it shimmers."),
+    (r"\boven\b[^?]*\b(?:is |'s )?smoking\b|\bsmoke (?:is )?coming (?:from|out of) the oven\b",
+     "An oven smoking: keep the door shut and turn it off. Food or grease burned on the bottom is the usual cause; "
+     "smoke with flames inside: keep the door shut, it starves the fire. Once cool, scrape the bottom and wipe it, "
+     "and use a sheet pan under anything that drips. A new oven smokes once burning off its factory coating."),
+    (r"\b(?:burned|burnt|scalded)\b[^?]*\b(?:hand|finger|fingers|arm|wrist|thumb)\b[^?]*\b(?:a little|a bit|slightly|small|"
+     r"minor|on the (?:stove|pan|oven|grill|kettle))\b",
+     "A small burn: hold it under cool running water for 20 minutes, not ice. Take off rings and anything tight "
+     "first, before it swells. Then cover it loosely with clean plastic wrap or a non-stick dressing; no butter, oil "
+     "or toothpaste. Don't pop blisters. A burn bigger than your palm, on the face, hands' joints or groin, or white, "
+     "leathery or numb needs a doctor."),
     (r"\bcast ?iron\b[^?]*\b(?:sticky|tacky|gummy)\b|\b(?:sticky|tacky|gummy)\b[^?]*\bcast ?iron\b",
      "Sticky cast iron is too much oil that didn't fully cure. Bake it upside down at 450 to 500 F for an hour (foil "
      "on the rack below) and let it cool in the oven: that usually sets it hard. Still gummy: scrub it with hot "
@@ -1904,7 +1919,8 @@ CANNING = (
      "no flour, cream, milk, rice, pasta, noodles or other thickeners (add them when you heat it to eat). Fill "
      "jars halfway with the solids, top with broth to 1 in headspace. Pints 60 minutes, quarts 75 (100 with "
      "seafood), at your altitude's pressure (USDA)."),
-    (r"\bhow\b[^?]*\bcan\b[^?]*\b(?:chicken|poultry|turkey)\b|\bcanning (?:chicken|poultry|turkey)\b",
+    (r"\bhow\b[^?]*\bcan\b(?! (?:i|you|we|it|they|cooked|raw|leftovers?|they) (?:stay|last|keep|be)\b)(?! (?:stay|last|keep|"
+     r"be|sit)\b)[^?]*\b(?:chicken|poultry|turkey)\b(?![^?]*\b(?:stay|last|keep|sit)\b)|\bcanning (?:chicken|poultry|turkey)\b",
      "Canning chicken: in a pressure canner only. Raw or hot pack, with or without bones, no water needed for "
      "raw pack (it makes its own juice), salt optional, 1 1/4 in headspace. Boneless: pints 75 minutes, quarts "
      "90; bone-in: pints 65, quarts 75, at 10 lb on a weighted gauge (11 on a dial) up to 1,000 ft, more above "
@@ -1919,7 +1935,56 @@ CANNING = (
 
 FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
     # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep); a canner's lid that won't
-    # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh); tough meat (an eighth)
+    # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh); tough meat (an eighth);
+    # food going bad said as it is (a thirteenth, 2026-12-14), botulism's signs first
+    (r"\b(?:canned|canning|home ?canned|jar|jars|can|lid|lids)\b[^?]*\b(?:bulg\w*|swollen|swelling|popped up|domed|"
+     r"spurt\w*|leaking|foamy|fizz\w*|spoiled|cloudy|smells? (?:off|bad|funny|sour|wrong))\b|\b(?:bulging|swollen) "
+     r"(?:can|cans|jar|jars|lid|lids)\b",
+     "A bulging lid, a seal that popped up, spurting liquid, foam or an off smell in a home-canned jar can be "
+     "botulism, which you can't always see or smell. Don't taste it, not even a little. Put the jar, lid and all, "
+     "in a heavy garbage bag, sealed, in the trash out of reach of people and animals. If it leaked or opened, "
+     "wear gloves, wipe it up with a bleach solution (1 part bleach to 5 parts water) left on 30 minutes, and wash "
+     "your hands. If anyone ate from it: double vision, drooping eyelids or trouble swallowing is an emergency."),
+    (r"\b(?:venison|deer meat|deer|elk|moose)\b[^?]*\b(?:gamey|gamy|tastes? (?:wild|strong|livery)|smells? (?:gamey|strong))\b",
+     "Gamey venison is mostly the fat and the silver skin: trim every bit off, since deer fat tastes strong. Soak the "
+     "meat overnight in the fridge in buttermilk or salted water, cook steaks only to medium-rare, and braise the "
+     "tough cuts low and slow. Gamey from the start often means it wasn't cooled fast in the field: next deer, gut "
+     "it quickly and get the hide off and the carcass cold within hours."),
+    (r"\bhoney\b[^?]*\b(?:crystalli[sz]\w*|hard|grainy|solid|sugared|set up)\b",
+     "Crystallized honey is still good: it's natural, and raw honey does it fastest. Set the jar in a pot of warm "
+     "water (not over about 110 F, to keep it raw) and stir now and then until it's clear; a glass jar, never the "
+     "microwave in plastic. Or spread it as creamed honey."),
+    (r"\b(?:meat|chicken|pork|beef|steak|fish|turkey|ground beef|hamburger|deli meat)\b[^?]*\b(?:slimy|sticky|tacky|smells? "
+     r"(?:off|bad|sour|funny)|turned (?:gray|grey|green))\b",
+     "Slimy, sticky or sour-smelling meat has spoiled: throw it out, even before its date, and don't rinse or cook "
+     "it to save it (cooking doesn't undo the toxins). Gray on the inside of ground beef is only air missing it and "
+     "is fine; slime or a sour smell is not."),
+    (r"\b(?:chicken|turkey|poultry|pork)\b[^?]*\b(?:is |was |looks? |still )?pink (?:inside|in the middle|near the bone)\b",
+     "Pink chicken isn't the test, the thermometer is: 165 F in the thickest part, not touching bone, and it's done "
+     "even if a little pink near the bone (young birds do that). Under 165 F, back in until it gets there. Pork is "
+     "done at 145 F with a 3 minute rest, and pink is normal then."),
+    (r"\bmilk\b[^?]*\b(?:smells? (?:sour|off|bad|funny)|tastes? (?:sour|off)|curdled|chunky|lumpy)\b",
+     "Milk that smells sour or has lumps has gone off: pour it out. Pasteurized milk that's only just turned is "
+     "safe to bake with (pancakes, biscuits) if it smells sour but not rotten. Raw milk that's soured is clabber, "
+     "not spoiled, if it was kept clean and cold. Keep milk at the back of the fridge, not in the door."),
+    (r"\b(?:jam|jelly|jams|jellies|preserves|syrup)\b[^?]*\bmold\w*\b|\bmold\w*\b[^?]*\b(?:jam|jelly|preserves)\b",
+     "Mold on jam or jelly: throw out the whole jar. Scooping the mold off isn't safe anymore: molds can make toxins "
+     "that spread through soft, wet food (USDA). Next time, process jars in a water bath, and keep an open jar in "
+     "the fridge and use a clean spoon each time."),
+    (r"\bsourdough\b[^?]*\b(?:pink|orange|red)\b",
+     "Pink, orange or red streaks in a sourdough starter are bacteria, not yeast: throw it all out, jar too or wash "
+     "the jar well, and start fresh (or from a dried backup). Gray liquid on top (hooch) is only hunger: stir it in "
+     "or pour it off and feed it. Fuzzy mold also means start over."),
+    (r"\b(?:sauerkraut|kraut|kimchi)\b[^?]*\b(?:white film|film|scum|kahm|fuzz\w*|mold\w*)\b",
+     "On a ferment: a flat white film on top is kahm yeast, harmless: skim it off, and keep the vegetables under the "
+     "brine. Fuzzy mold (raised, blue, green, black or pink) means throw the batch out. Slimy or mushy, or a rotten "
+     "smell, too: it got too warm or too little salt (about 2 percent of the weight). Sour and crunchy is right."),
+    (r"\bpressure canner\b[^?]*\b(?:gauge (?:isn'?t|not|won'?t) (?:moving|rising|going up)|hissing|steam (?:leaking|"
+     r"coming) (?:from|out of|around) the lid|leak\w*|won'?t (?:build|come up to) pressure)\b",
+     "A pressure canner not coming up to pressure or hissing from the lid: turn off the heat, let it come down on "
+     "its own, and don't open it with pressure in it. Then check the gasket (dry, cracked or stretched: replace it), "
+     "that the lid is locked the right way, and the vent pipe is clear. Vent steam 10 minutes before putting the "
+     "weight on. Jars that lost pressure in the middle of the time get reprocessed within 24 hours, or put in the fridge."),
     (r"^(?![^?]*\b(?:venison|deer|elk|pie|crust)\b)[^?]*?(?:\b(?:meat|steak|roast|beef|pork|chicken)\b[^?]*\b(?:is |was |came out |turned out )?(?:tough|chewy)\b"
      r"|\b(?:tender\w*|make)\b[^?]*\btough (?:meat|cuts?|steaks?)\b)",
      "Tough meat, by the cut: tender cuts (steaks, chops, breasts) go tough when overcooked, so pull them at the "
@@ -2067,7 +2132,8 @@ EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first;
+    """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
+    a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; canning's
     second round, `CANNING`, next;
     baking's troubles, `BAKING`, next, then the
