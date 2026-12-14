@@ -4212,6 +4212,21 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-seventh mixed day (decks, sheds, barns and outbuildings said as they are, 2026-12-14: 22 of 30 went
+    # to the model, and a shed door got the sliding barn door's answer): shop_facts' new OUTDOOR rows, land_rules for
+    # a gate and a washing drive, crop_growing for a hoop house in snow, house_fixes for a railing.
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fence )?post (?:rotted|is rotted|is rotting)|(?:my|our|the) deck boards are (?:loose|lifting)|(?:my|our|the) deck is (?:rotting|rotten)|(?:my|our|the) deck (?:nails|screws) are popping(?: up)?|(?:my|our|the) (?:shed|barn|coop) floor is (?:rotting|rotten|soft)|(?:my|our|the) shed door (?:won'?t|will not) (?:close|shut|latch)|(?:my|our|the) (?:barn |sliding )?door (?:is|came|fell) off the track|(?:my|our|the) woven wire is sagging|(?:my|our|the) barbed wire is (?:loose|sagging)|(?:my|our|the) deck is splintering|(?:my|our|the) deck stain is peeling|(?:my|our|the) culvert is (?:clogged|blocked)|(?:my|our|the) retaining wall is (?:leaning|bulging)|(?:my|our|the) concrete is cracking|(?:my|our|the) (?:barn|shed|metal) roof is rusting|(?:my|our|the) (?:chicken )?coop door is stuck|(?:my|our|the) (?:greenhouse|hoop house) plastic is (?:torn|ripped)|(?:my|our|the) porch steps are (?:wobbly|loose)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) gate (?:won'?t|will not) latch|(?:my|our|the) gravel (?:driveway|drive|road|lane) is washing out"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) hoop ?house is collapsing in the snow"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:stair |porch )?railing is loose"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-sixth mixed day (plumbing troubles said as they are, 2026-12-14: 8 of 30 went to the model, and a
     # loose toilet seat got the rocking toilet's answer): core/house_fixes.py's house_fix, new FIXTURES rows.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

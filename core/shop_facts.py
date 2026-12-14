@@ -18,6 +18,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   earth-sheltered houses, lime and earthen plaster, timber frames and pegging, sod roofs, shakes, thatch, pole barn
   posts, a rocket mass heater (a CO alarm and the inspector's or insurer's okay), a cob oven, earthen floors, wattle
   and daub. A house to live in goes through the building department.
+- **Outbuildings' troubles** (the top of `OUTDOOR`; a thirty-seventh mixed sweep, 2026-12-14): loose, rotting,
+  popping or splintering deck boards, a rotting shed floor, a shed or barn door, sagging woven wire, a clogged
+  culvert, a leaning retaining wall, a rusting barn roof, a coop door, torn greenhouse plastic, wobbly porch steps.
 - **Roofs and siding** (`ROOF`, after `NATURAL`; a roofing and siding sweep, 2026-12-12): metal roofing screws and
   metal over shingles, shingling, squares, pitch, drip edge, ice and water shield, underlayment, flashing, a leaking
   skylight, ridge and soffit vents, gutters, fascia, vinyl, board and batten and T1-11 siding, house wrap, painting
@@ -180,6 +183,7 @@ CONCRETE = (
      "it with insulated blankets or straw under plastic for 3 to 7 days. Below about 40 F it barely gains strength, "
      "and below 25 F it's best to wait, or tent and heat it (vent any heater's fumes)."),
     (r"\b(?:fix|repair|fill|patch|seal)\w*\b[^?]*\bcrack\w*\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\bcrack\w*\b[^?]*\b(?:fix|repair|fill)\w*\b|"
+     r"\b(?:concrete|slab|patio|sidewalk|driveway)\b (?:is |keeps )?(?:cracking|cracked)\b(?![^?]*\b(?:wide|inch|growing|bulg\w*|lean\w*)\b)|"
      r"\b(?:patch|repair|resurface)\w*\b[^?]*\bconcrete (?:floor|slab|step|steps|driveway|walk)\b",
      "Fixing concrete cracks: clean out the crack with a wire brush and a vacuum. Thin cracks under 1/4 inch: a "
      "concrete crack sealant or caulk (polyurethane flexes). Wider: undercut it slightly, wet it, and pack in a "
@@ -420,6 +424,78 @@ NATURAL = (
 # floor, a pergola, a walkway, a fire pit, a carport, downspouts, a dry well, standing water, a ramp, a porch roof and
 # screening a porch. Checked first.
 OUTDOOR = (
+    # a thirty-seventh mixed sweep (2026-12-14): decks, sheds, barns and outbuildings' troubles said as they are
+    (r"\bdeck ?boards?\b[^?]*\b(?:loose|wobbl\w*|lifting|moving|bouncy|rocking)\b",
+     "Loose deck boards: drive each one down with exterior deck screws (two per joist, about 3/4 in in from each "
+     "edge), not more nails, since nails work back out. A board that's cupped or split: replace it. If the board "
+     "flexes between joists or the joist under it is soft (a screwdriver sinks in), that joist needs sistering or "
+     "replacing first."),
+    (r"\bdeck\b[^?]*\b(?:rott\w*|soft spots?|spongy)\b",
+     "A rotting deck: push a screwdriver into the boards, joists, beams and posts, especially where water sits and "
+     "where the ledger meets the house. Soft boards: replace them. Soft joists, beams, posts or the ledger, or the "
+     "deck bounces or pulls away from the house: stay off it and get it inspected, since a deck failing at the "
+     "ledger collapses all at once. Keep it sealed, the boards spaced for drainage, and leaves swept off."),
+    (r"\bdeck\b[^?]*\b(?:nails?|screws?)\b[^?]*\b(?:popp\w*|sticking up|backing out|coming up|working (?:up|out))\b|"
+     r"\b(?:popped|popping|raised) (?:deck )?nails\b[^?]*\bdeck\b",
+     "Deck nails popping up: the wood swells and shrinks with the weather and works smooth nails out. Pull each one "
+     "(a cat's paw) and drive an exterior deck screw beside it into the joist; hammering them back in only lasts a "
+     "season. Fill the old hole or leave it. Coated or stainless screws, and a sealer to slow the movement."),
+    (r"\bdeck\b[^?]*\b(?:splinter\w*|rough|slivers?|cracking)\b",
+     "A splintering deck: dry weathered wood. Sand the rough boards (a pole sander or orbital sander, 60 to 80 grit, "
+     "with the grain), pull out the bad splinters, and seal it with a penetrating deck stain or water repellent, "
+     "which keeps them down. Boards splintering badly or split along their length: flip them over or replace them."),
+    (r"\b(?:shed|barn|coop) floor\b[^?]*\b(?:rott\w*|soft|spongy|giving way|sagging)\b",
+     "A rotting shed floor: find the wet first, usually the floor sitting on the ground, a roof or door leak, or no "
+     "air under it. Cut out the soft plywood between joists and screw in new exterior or treated plywood on blocking. "
+     "Soft joists: sister treated ones alongside. Then get it off the ground (blocks or gravel under the skids, "
+     "a few inches of air), and a drip edge and gutters so water runs away."),
+    (r"\b(?:shed|outbuilding|garage) doors?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|shut|latch|open)\b|"
+     r"\b(?:shed|outbuilding) doors?\b[^?]*\b(?:sticks?|sticking|dragg\w*|sagg\w*)\b",
+     "A shed door that won't close: usually the shed racked or settled, or the hinges sagged. Tighten or replace the "
+     "hinge screws with longer ones into the frame. Check it's level: shim under the low corner of the floor. A "
+     "dragging door: a diagonal brace on the door from the bottom hinge corner up to the latch side holds it "
+     "square, and plane the edge that rubs. For a sliding door, see the track."),
+    (r"\b(?:barn |sliding )?doors?\b[^?]*\boff (?:the |its )?(?:track|rail|rollers?)\b|\b(?:came|jumped|fell) off (?:the |its )?track\b",
+     "A barn door off its track: get help, they're heavy. Lift it back onto the track with the rollers seated, "
+     "then find why it came off: a missing end stop, a bent track, worn rollers, or the floor guide at the bottom "
+     "gone or loose, which lets it swing out. Fit an anti-jump block or the floor guide, tighten the track's bolts "
+     "into solid wood, and clean and grease the rollers."),
+    (r"\bwoven wire\b[^?]*\b(?:sag\w*|loose|slack|bowing)\b|\b(?:field|sheep|goat|horse) fence\b[^?]*\b(?:sag\w*|slack)\b",
+     "Sagging woven wire: tighten from a solid, braced corner. Unstaple a section, pull it with a stretcher bar and "
+     "come-along, and staple it back, angled with the wire not across it. Kinks between posts tighten with crimps "
+     "(a tightener tool on the line wires). Sagging at one corner means the brace moved: re-set it first. Tie the "
+     "bottom down between posts where animals push under."),
+    (r"\bculverts?\b[^?]*\b(?:clogg\w*|blocked|plugged|full|backing up|overflow\w*)\b",
+     "A clogged culvert: clear it in dry weather. Rake debris out of both ends, then push a long pole or flush it "
+     "with a hose or a pump from the high end; a plumber's snake or a chain pulled through for packed mud. Never "
+     "go in or reach into a culvert with water running, it can pin you. Then a trash rack or rocks at the inlet "
+     "and clear it after each storm."),
+    (r"\bretaining walls?\b[^?]*\b(?:lean\w*|bulg\w*|tilt\w*|bowing|falling|cracking|moving)\b",
+     "A leaning retaining wall: it's losing to the soil behind it, usually from water pressure (no drainage or a "
+     "clogged drain) or too little setback for its height. Keep people, vehicles and anything heavy off the ground "
+     "above it and out from in front of it. A small garden wall can be taken down and rebuilt with gravel and a "
+     "drain behind. Over about 3 ft, holding up a drive or a building, or moving fast: an engineer, soon."),
+    (r"\b(?:barn|shed|metal) roof\b[^?]*\b(?:rust\w*|corrod\w*)\b|\brust(?:ed|y) (?:metal |barn )?roof\b",
+     "A rusting metal roof: wire brush or grind the rust to sound metal, wash it, then a rust-inhibiting metal "
+     "primer and a roof coating or paint made for metal roofs. Replace the screws whose washers have cracked (a size "
+     "up if the holes are loose). Rusted through: a patch of the same metal with sealant, or replace those panels. "
+     "Roof work is high: a harness, or a roofer."),
+    (r"\b(?:chicken |hen |coop |pop ?)doors?\b[^?]*\b(?:stuck|sticks?|won'?t (?:open|close|slide))\b|\bcoop door\b[^?]*\bstuck\b",
+     "A stuck coop door: a sliding one is usually swelled wood or debris in its track: clean the track, sand or plane "
+     "the edges, and rub on candle wax or dry graphite (never oil, it gathers dust). Hinged doors sag: longer "
+     "screws in the hinges. An automatic door: the track clear, the string not tangled, and the battery and its light "
+     "sensor clean. A predator gets in an unclosed door the one night it sticks: check it at dusk."),
+    (r"\b(?:greenhouse|hoop ?house|high tunnel|poly ?tunnel)\b[^?]*\b(?:plastic|poly|film|cover)\b[^?]*\b(?:torn|tear|ripped|holes?)\b|"
+     r"\b(?:torn|ripped) (?:greenhouse|hoop house) (?:plastic|poly|film)\b",
+     "Torn greenhouse plastic: patch it the same day before wind makes it worse. Clean and dry both sides, then "
+     "greenhouse repair tape (UV-proof, not duct tape) on both sides of the tear, an inch or two past it. Round off "
+     "the patch's corners so they don't lift. A long tear or brittle old film: replace it on a calm, mild day so it "
+     "stretches tight, and pad any sharp edges on the frame it rubs."),
+    (r"\b(?:porch|deck|outside|front|back) (?:steps?|stairs)\b[^?]*\b(?:wobbl\w*|loose|shaky|rocking|sagging)\b",
+     "Wobbly porch steps: find what moves. Loose treads: screw them to the stringers. Stringers loose at the top: "
+     "lag or bolt them to the deck or a ledger with joist hangers. Sinking or soft at the bottom: the stringers "
+     "should sit on a concrete pad or treated blocking, not dirt, and a soft stringer is rot: replace it. Until "
+     "then, use another door: a step giving way is a bad fall."),
     (r"\bledger\b[^?]*\b(?:attach\w*|house|bolt\w*|flash\w*)\b|\b(?:attach\w*|bolt\w*)\b[^?]*\bledger\b",
      "A deck's ledger is where most decks fail: never nail it. Take off the siding where it goes, flash behind and "
      "over it (Z-flashing or self-adhered membrane, lapped so water runs out), and fasten it to the house's rim joist "
@@ -528,7 +604,8 @@ FENCING = (
      "they're easy to replace; tamp it every few inches. Concrete holds better in loose or sandy soil and for gate and "
      "corner posts, but a wood post in a concrete cup can rot at the top of the concrete: put gravel under it and slope "
      "the top away. Metal posts are fine in concrete."),
-    (r"\b(?:stretch|tighten|string|put up|install)\w*\b[^?]*\bbarbed wire\b",
+    (r"\b(?:stretch|tighten|string|put up|install)\w*\b[^?]*\bbarbed wire\b|"
+     r"\bbarbed wire\b[^?]*\b(?:is |are )?(?:loose|sagging|slack|saggy)\b",
      "Stretching barbed wire: braced corners first, a wire stretcher or come-along with a grip, heavy leather gloves, "
      "long sleeves and eye protection. Tie off at one corner, roll the wire out along the line (never off the spool by "
      "hand), stretch to snug (no sag, not twanging), wrap it round the far post and tie it off, then staple or clip it "
@@ -550,7 +627,8 @@ FENCING = (
      "Fixing a leaning fence post: dig beside it on the leaning side, push it plumb, and brace it while you tamp gravel "
      "or pour concrete in. If it's rotted at the ground, replace it, or bolt a metal post mender (a steel spike driven "
      "beside it) on. A whole fence leaning means the line posts are too shallow or a brace failed."),
-    (r"\b(?:replace|change)\w*\b[^?]*\brott\w*\b[^?]*\bpost\b|\brott\w* (?:fence )?post\b",
+    (r"\b(?:replace|change)\w*\b[^?]*\brott\w*\b[^?]*\bpost\b|\brott\w* (?:fence )?post\b|"
+     r"\b(?:fence )?posts? (?:is |are |has |have )?rott(?:ed|ing|en)\b",
      "Replacing a rotted fence post: take off or loosen the wire or rails, dig out or jack out the stub (a high-lift jack "
      "and chain pulls it; break up old concrete with a bar), set the new post as deep as the others in gravel or "
      "concrete, plumb and in line, and refasten. Use ground-contact rated posts (UC4A or better)."),

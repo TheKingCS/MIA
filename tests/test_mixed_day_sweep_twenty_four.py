@@ -61,7 +61,8 @@ ROUTED = {
     'the pressure washer has no pressure': ('equipment_rule', 'A pressure washer with no pres'),
     'the mower blade is dull': ('equipment_rule', 'Sharpening a mower blade: pull'),
     'the lawn is full of dandelions': ('land_rule', 'Dandelions in a lawn: dig them'),
-    "the shed door won't close": ('house_fix', 'A sliding barn door stuck: loo'),
+    # a shed's own door since the thirty-seventh sweep (2026-12-14), no longer the sliding barn door's answer
+    "the shed door won't close": ('shop_rule', "A shed door that won't close: "),
 }
 
 # everyday sentences near the new routes, none a yard trouble
