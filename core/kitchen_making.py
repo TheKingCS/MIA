@@ -267,7 +267,8 @@ RULES = (
      "Flat biscuits: the butter got warm (keep it and the buttermilk cold, and work fast), the dough was handled too"
      " much, the baking powder was old (it should fizz in hot water), or you twisted the cutter (press straight down"
      "). Bake them touching each other in a hot oven, 425 to 450 F, so they push each other up."),
-    (r"\bwhy (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)\b|\bwhy did (?:my |the )?pie crust shrink\b",
+    (r"\bwhy (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)\b|\bwhy did (?:my |the )?pie crust shrink\b|"
+     r"\b(?:my |the )?pie crust (?:is|was|came out) (?:so |too |really )?(?:tough|hard|chewy)\b",
      "A tough pie crust comes from too much water or too much handling, which builds gluten. Keep everything cold, c"
      "ut the fat in until pea-sized pieces remain, add ice water a tablespoon at a time just until it holds when squ"
      "eezed, and rest it in the fridge at least an hour before rolling. Shrinking is the same gluten pulling back: r"
@@ -788,7 +789,8 @@ BREW = (
      "hydrometer reads steady for a few days. Then rack it off the sediment and age it: drinkable at 3 to 6 months, "
      "much better at 6 to 12, and strong sweet meads keep improving for years. Bottle only when it's clear and the "
      "reading hasn't moved for 2 weeks, or bottles can burst."),
-    (r"\bscoby\b[^?]*\b(?:black|mold\w*|fuzzy|fuzz|green|blue|spots?)\b",
+    (r"\bscoby\b[^?]*\b(?:black|mold\w*|fuzzy|fuzz|green|blue|spots?)\b|"
+     r"\bkombucha\b[^?]*\b(?:has |got )?(?:white|black|green|blue|fuzzy) (?:spots?|fuzz|patches)\b",
      "A black or fuzzy kombucha scoby: dry, fuzzy spots of blue, green, black or white on top are mold: throw out "
      "the scoby and the whole batch, clean the jar, and start again. A scoby that's dark brown, stringy, has brown "
      "threads hanging below or is lumpy is normal yeast. A scoby that's black all over is old and worn out: "
@@ -803,7 +805,8 @@ BREW = (
      "Fizzy kombucha: a second ferment. When the first batch tastes right, bottle it in swing-top bottles with "
      "about a teaspoon of sugar, or a little juice or fruit, per 16 oz, filled to an inch from the top, and leave "
      "it 2 to 4 days at room temperature, then chill it." + _BOTTLE_BURST),
-    (r"\bvinegar mother\b|\bmother of vinegar\b|\bmother\b[^?]*\bvinegar\b",
+    (r"\bvinegar mother\b|\bmother of vinegar\b|\bmother\b[^?]*\bvinegar\b|"
+     r"\bvinegar\b[^?]*\b(?:slimy|jelly|jellyfish|gooey) (?:blob|thing|disk|disc|layer|mass)\b",
      "A vinegar mother is the slimy, jelly-like mat of acetic acid bacteria that turns alcohol into vinegar. It "
      "grows on its own in raw, unpasteurized vinegar (the strands in raw cider vinegar) or on wine or cider left "
      "open to air. Add a piece, or a cup of raw vinegar, to hard cider or wine to start a batch; keep it covered "
@@ -854,7 +857,7 @@ BREW = (
      "(keep it at 105 to 115 F); the starter was old or a sweetened kind; or it was stirred or moved while setting. "
      "Give it longer: 8 to 12 hours sets firmer. Ultra-pasteurized milk often sets thin. Strain it through cloth for "
      "thick, Greek-style yogurt."),
-    (r"\bstarter\b[^?]*\b(?:not rising|won'?t rise|isn'?t rising|doesn'?t rise|no bubbles|not bubbl\w*|flat|dead|sluggish)\b",
+    (r"\bstarter\b[^?]*\b(?:not rising|won'?t rise|isn'?t rising|doesn'?t rise|no bubbles|not bubbl\w*|isn'?t bubbl\w*|stopped bubbl\w*|flat|dead|sluggish)\b",
      "A sourdough starter that won't rise: in the first week, a burst of bubbles on day 2 to 3 then nothing is "
      "normal (that's other bacteria dying back): keep feeding. Then: keep it warmer (75 to 80 F, an oven with the "
      "light on); feed it equal weights of flour and water once or twice a day, throwing out all but a few spoonfuls "
@@ -1940,6 +1943,43 @@ STORAGE = (
 # canner, soup, chicken and crunchy pickles got a lesson's step that didn't answer them): times from the USDA's
 # tested tables, matching core/canning_times. Checked first.
 CANNING = (
+    # a twenty-seventh mixed sweep (2026-12-14): canning, baking and making troubles said as they are
+    (r"\bpickles?\b[^?]*\b(?:hollow|holes? in the (?:middle|center))\b",
+     "Hollow pickles: the cucumbers sat too long between picking and pickling (pickle within 24 hours), grew unevenly "
+     "in dry weather, or were too big. They're safe to eat. Pick them small, keep them cold, and a hollow one floats "
+     "in water, so sort those out for relish."),
+    (r"\b(?:canned |home[- ]canned )?tomatoes?\b[^?]*\b(?:separated|separating|floating|float)\b",
+     "Canned tomatoes separating (the fruit floats, the juice sits at the bottom): it's the enzymes in raw-packed or "
+     "overripe tomatoes, not spoilage, and they're safe if they sealed. Heating them before packing (a hot pack) or "
+     "using paste tomatoes keeps them together; just stir the jar when you open it."),
+    (r"\b(?:canning )?lids?\b[^?]*\b(?:buckled|buckling|bent|warped)\b",
+     "Buckled canning lids: the bands were screwed on too tight, so air couldn't vent while processing. Turn bands only "
+     "fingertip tight. A buckled lid often hasn't really sealed: check it, and refrigerate and eat any jar that "
+     "didn't, or reprocess within 24 hours with a new lid."),
+    (r"\b(?:liquid|juice|brine|syrup)\b[^?]*\b(?:missing|lost|low|siphon\w*)\b[^?]*\bjars?\b|\bjars?\b[^?]*\b(?:lost|losing) (?:liquid|juice|brine)\b",
+     "Jars losing liquid (siphoning): usually from a sudden pressure or temperature change at the end, too little "
+     "headspace, or air left in. Sealed jars are safe even half full, though the food above the liquid may darken: eat "
+     "those first. Next time let the canner cool down on its own and wait 5 to 10 minutes before lifting jars out."),
+    (r"\bjelly\b[^?]*\b(?:cloudy|murky|hazy)\b",
+     "Cloudy jelly: the juice was squeezed through the bag (let it drip on its own), the fruit was underripe, or it "
+     "set too fast while being poured. Skim foam off before ladling and pour quickly. It's safe, just not clear."),
+    (r"\bjars?\b[^?]*\bwhite (?:film|residue|haze|stuff) on the outside\b|\bwhite (?:film|residue)\b[^?]*\bon (?:the )?(?:outside of )?(?:the |my )?jars?\b",
+     "White film on the outside of jars: minerals from hard water in the canner. It's harmless: wipe them with a cloth "
+     "dipped in vinegar. A splash of vinegar in the canner water next time stops it. A white film inside a jar of "
+     "food that wasn't there before is a different thing: check the seal and the smell, and toss it if in doubt."),
+    (r"\bbread\b[^?]*\b(?:gummy|doughy|raw|wet) (?:in the |inside|in the center|in the middle)\b|\bbread\b[^?]*\b(?:gummy|doughy)\b",
+     "Gummy bread in the middle: underbaked, or cut while hot. Bake until it's 190 to 200 F inside (an instant-read "
+     "thermometer; it sounds hollow when tapped on the bottom), and let it cool at least an hour before slicing, "
+     "since it keeps cooking as it cools. Too much water or too little rise does it too."),
+    (r"\bbread\b[^?]*\bcrust\b[^?]*\b(?:too )?(?:hard|thick|tough)\b|\b(?:softer|soft) (?:bread )?crust\b",
+     "A bread crust too hard: brush the top with melted butter or milk as it comes out, cool it under a towel, or "
+     "store it in a bag once cool. Bake at a slightly lower heat, and leave out the steam pan (steam makes a crisp, "
+     "thick crust). Milk or a spoon of butter in the dough softens it."),
+    (r"\bcheese\b[^?]*\b(?:didn'?t|won'?t|wouldn'?t|did not|not) (?:curdle|set|form a curd|make a curd)\b|\b(?:milk|curd)\b[^?]*\bwon'?t (?:curdle|set)\b",
+     "Cheese milk that won't curdle: ultra-pasteurized milk (UHT, often store organic) won't make a curd, so use plain "
+     "pasteurized or raw milk; add calcium chloride to store milk (about 1/4 tsp per gallon, diluted); check the milk "
+     "was at the recipe's temperature and the rennet is fresh and wasn't mixed with chlorinated water. Wait the full "
+     "set time before you stir."),
     (r"\b(?:need|have to use|require)\b[^?]*\bpressure canner\b[^?]*\b(?:green |snap |string )?beans\b|\b(?:green |snap |string )?beans\b[^?]*\bneed\b[^?]*\bpressure canner\b",
      "Green beans: yes, a pressure canner only. They're low-acid, and a water bath never gets hot enough to "
      "kill the botulism spores. Pints 20 minutes, quarts 25, at 10 lb on a weighted gauge (11 on a dial) up to "
