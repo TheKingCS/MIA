@@ -310,6 +310,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                             r"(?! (?:the|my|our|his|her|a) (?:brakes?|radiators?|lines?|air|pipes?|system|hydraulics))|"
                             r"\bblood (?:is )?(?:spurting|pouring|everywhere|gushing)\b|"
                             r"\bbleeding (?:won'?t|will not|doesn'?t|isn'?t|is not) stop\w*\b|"
+                            # the part said first (a sweep of emergencies said as statements, 2026-12-14: "my leg is
+                            # bleeding and won't stop" and "my finger got cut off" had reached the model)
+                            r"\bbleeding and (?:it )?(?:won'?t|will not|doesn'?t|can'?t|isn'?t) stop\w*\b|"
+                            r"\b(?:finger|thumb|toe|hand|arm|leg|foot|ear)s? (?:got |was |is |were |just )?(?:cut|chopped|"
+                            r"sliced|torn|ripped|blown|sawed|sawn) (?:clean |right )?off\b|"
                             r"\b(?:gushing|spurting|pouring) blood\b|"
                             r"\bcut (?:my|his|her|their|the baby'?s|a) (?:\w+ )?(?:finger|thumb|toe|hand|arm|leg|foot)s? "
                             r"(?:off|clean off)\b|"
@@ -335,7 +340,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
     ("injury", re.compile(r"(?:\b(?:bear|cougar|mountain lion|bull|boar|moose) (?:attacked|mauled|got|charged)\b|\bmauled\b|\bcan'?t (?:put|bear) (?:any )?weight on\b|\b(?:back|neck)\b.{0,30}\b(?:hurts?|pain)\b.{0,40}\b(?:legs?|arms?|hands?|feet)\b.{0,15}\b(?:tingl\w*|numb|can'?t move)\b|\bdove\b.{0,30}\bshallow\b.{0,40}\b(?:can'?t move|neck|not moving|hit (?:his|her|my|their) head|numb|limp)\b|\bshallow water\b.{0,40}\bcan'?t move\b|\b(?:head|face)\b.{0,25}\b(?:windshield|dashboard|steering wheel)\b|\bhit a (?:deer|moose|elk|cow)\b(?!.*\b(?:last (?:summer|winter|year|week|night|month|fall|spring|time)|years? ago|months? ago|yesterday|when i was)\b)|\bcrashed into (?:a |the )?(?:tree|pole|wall|ditch|car|truck|guardrail|building)\b(?!.{0,30}\b(?:yesterday|last (?:week|year|night)|ago|but (?:he|she|they|i|we)(?:'?s|'?re| is| are|'?m)? (?:fine|ok|okay))))|(?:\b(?:acting|act) (?:really )?(?:strange|weird|odd|confused|funny|not right)\b.{0,40}\b(?:hit|hitting|bump\w*|bang\w*) (?:his|her|their|my) head\b|\bhip\b.{0,40}\bleg\b.{0,20}\b(?:turned out|turned outward|shorter|twisted)\b|\b(?:saw|chainsaw)\b.{0,20}\bkick\w* back\b.{0,30}\b(?:into|in|my|his|her)\b)|(?:\bhit (?:his|her|my|their) head (?:bad|hard|really hard|really bad|so hard)\b|\bfell\b.{0,20}\bcan'?t get up\b|\b(?:we|i|he|she|they) (?:just )?crashed\b(?!.{0,25}\b(?:computer|app|server|game|couch|bed|sofa|party|early|for the night|at (?:my|his|her|their|a|the)|on (?:the|my|his|her)|out|hard after|yesterday|last (?:week|night|year|month)|ago|but (?:he|she|they|i|we)(?:'?s|'?re| is| are| was| were| am|'?m)? (?:fine|ok|okay|alright|all right)))|\bcrashed (?:the |my |his |her |our )?(?:car|truck|bike|motorcycle|four.?wheeler|atv|tractor|side by side|ute)\b(?!.{0,40}\b(?:yesterday|last (?:week|night|year|month)|ago|but (?:he|she|they|i|we)(?:'?s|'?re| is| are|'?m)? (?:fine|ok|okay|alright))))|\bfell (?:off|out of|from|through|down)\b.{0,30}\b(?:roof|ladder|hayloft|loft|barn|tree|"
                           r"horse|tractor|scaffold\w*|stairs|deer stand|tree stand)\b.{0,40}\b(?:can'?t (?:move|feel|get up)|"
                           r"hurt|neck|back|head|bleeding|bad)\b|\bcan'?t (?:move|feel) (?:his|her|their|my) (?:legs|arms|"
-                          r"feet|neck)\b|\b(?:kicked|stomped|butted) (?:him |her |me |them )?in the (?:head|chest|face|"
+                          r"feet|neck)\b|\b(?:kicked|stomped|butted) (?:him |her |me |them |(?:my|our|his|her|the|their) \w+ )?in the (?:head|chest|face|"
                           r"stomach|ribs)\b|\b(?:trampled|gored|run over|ran over (?:him|her|them|me))\b|\b(?:got|was|been)"
                           r" hit by (?:a|the) (?:car|truck|tractor|vehicle)\b|"
                           # a sweep of everyday emergencies, 2026-12-10: these had gone quiet
@@ -425,6 +430,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\b(?:can'?t see|lost (?:the )?(?:sight|vision)|went blind|going blind)\b.{0,30}\b(?:one eye|"
                           # a second sweep of everyday emergencies, 2026-12-10: these had gone quiet
                           r"suddenly|all of a sudden|out of nowhere)\b|\bsudden(?:ly)? (?:can'?t see|blind|lost (?:my )?vision)\b|"
+                          r"\bslurr\w*\b.{0,30}\b(?:confused|face|droop\w*|weak|can'?t (?:talk|speak|lift))\b|"
+                          r"\b(?:confused|face (?:is )?droop\w*)\b.{0,30}\bslurr\w*\b|"  # said as a statement (2026-12-14)
                           r"\b(?:half|one side|the (?:left|right) side)(?: of)? (?:my|his|her|their) (?:face|body)\b.{0,25}"
                           r"\b(?:numb|droop\w*|dead|weak|tingl\w*|won'?t move|went)\b|\bface (?:is )?(?:drooping|droops)\b|"
                           r"\bsudden(?:ly)? (?:confused|can'?t (?:talk|speak|see|walk|stand|move))\b|\b(?:confused|confusion)"
@@ -557,10 +564,16 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"\b(?:bad|badly|severe|serious|deep) burns?\b|\b(?:clothes|clothing|sleeve|shirt|pants|jeans|hair|jacket|coat|dress|hoodie)\s+(?:caught|are on|is on|on|lit) fire\b|"
                         r"\b(?:he|she|they|baby|my \w+|i)(?:'s| is| are|'re|'m| am) on fire\b|\bon fire\b.{0,15}\b(?:he|she|"
                         r"him|her)\b|\b(?:boiling|hot) (?:water|oil|grease)\b.{0,25}\b(?:on|over) (?:the baby|him|her|"
-                        r"me|them|my|his|her)\b|\bscald(?:ed|ing)?\b"),
+                        r"me|them|my|his|her)\b|\bscald(?:ed|ing)?\b|"
+                        # a chemical on the skin (a sweep of emergencies said as statements, 2026-12-14: "my skin got
+                        # lye on it" had reached the model)
+                        r"\b(?:lye|caustic|drain cleaner|oven cleaner|battery acid|acid|sodium hydroxide)\b.{0,30}"
+                        r"\b(?:on (?:my|his|her|their|the|our) (?:skin|hands?|arms?|legs?|face|body|feet|foot)|on it|"
+                        r"splash\w*|spill\w*)\b|\bskin\b.{0,25}\b(?:lye|caustic|acid|drain cleaner)\b"),
      "Stop the burning: stop, drop and roll, or smother it. Cool the burn under cool (not icy) running water for 10 "
      "to 20 minutes. Take off rings and anything tight, but not clothing stuck to the skin. Cover it loosely with "
-     "clean plastic wrap or a clean cloth."),
+     "clean plastic wrap or a clean cloth. A chemical like lye or acid: brush off any dry powder, take off what it "
+     "soaked, and rinse under running water for at least 20 minutes."),
     ("hypothermia", re.compile(r"(?!.*\b(?:last (?:summer|winter|year|week|night|month|fall|spring|time)|years? ago|months? ago|yesterday|when i was)\b)(?:\blost\b.{0,40}\b(?:woods|mountains?|forest|snow|wilderness)\b.{0,60}\b(?:freezing|cold|shivering|hypotherm\w*)\b)|(?:\bshiver\w* (?:uncontrollabl\w*|violently|so hard)\b|\bshiver\w*\b.{0,30}\bslurr\w*\b|\bcold water\b.{0,30}\btoo long\b)|\bhypotherm\w*\b|\b(?:shivering|freezing|so cold) and (?:confused|not making sense|"
                                r"won'?t wake|slurring)\b|\bfrostbit\w*\b|\b(?:fingers?|toes?|ears?|nose|feet|hands?)\b"
                                r".{0,20}\b(?:white|gray|grey|waxy|hard|blistered)\b.{0,25}\b(?:cold|frozen|freezing)\b"),
