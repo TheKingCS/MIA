@@ -293,7 +293,8 @@ BEES_HOW = (
      " brood (late fall, winter, or a new package or swarm). Two ways: dribbled in sugar syrup over the bees, or vap"
      "orized into the closed hive with a heated wand. It's harsh on people: vaporizing needs a respirator with acid-"
      "gas cartridges, goggles and gloves, and standing upwind. Use a registered product, by its label."),
-    (r"\bwhy (?:are|is) (?:my |the )?(?:bees|hive|colony) dying\b|\bwhy did (?:my |the )?(?:bees|hive|colony) die\b",
+    (r"\bwhy (?:are|is) (?:my |the )?(?:bees|hive|colony) dying\b|\bwhy did (?:my |the )?(?:bees|hive|colony) die\b|"
+     r"^\s*(?:hey mia,? )?(?:my|our|the) (?:bees|hive|colony) (?:is|are) dying\b",
      "Why a hive dies, most often: varroa mites and the viruses they carry (a mite count tells; bees with crumpled w"
      "ings are a sign), starvation (dead bees head-first in cells near empty comb, often in late winter), a lost que"
      "en, moisture in winter, or pesticides (a sudden pile of dead bees at the entrance in summer). Look at the broo"
@@ -337,12 +338,14 @@ BEES_HOW = (
      "colony keeps them out: don't give a small colony more boxes than it can guard. Store spare comb frozen for 48 "
      "hours, then in a cool, light, airy place or sealed, or treat with B401 (a Bt product). Cut out and freeze dama"
      "ged comb."),
-    (r"\bwhat (?:is|are) (?:a |the )?small hive beetles?\b|\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|control|trap) small hive beetles?\b",
+    (r"\bwhat (?:is|are) (?:a |the )?small hive beetles?\b|\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|control|trap) small hive beetles?\b|"
+     r"\bsmall hive beetles?\b[^?]*\b(?:in|on|all over) (?:the |my )?(?:hive|frames?|comb)\b",
      "Small hive beetle: a small dark beetle that runs from light; its larvae slime and ferment honey and comb. Stro"
      "ng colonies keep it in check. Use beetle traps between frames (oil traps or swiffer pads), keep the hive in th"
      "e sun, don't leave too much space, and clean up spilled honey. A slimed hive with fermented honey should be cl"
      "eaned out and the frames frozen."),
-    (r"\bwhat is (?:american |european )?foulbrood\b|\bafb\b|\bfoul ?brood\b",
+    (r"\bwhat is (?:american |european )?foulbrood\b|\bafb\b|\bfoul ?brood\b|"
+     r"\b(?:hive|brood|colony)\b[^?]*\bsmells? (?:sour|rotten|foul|like rotten meat|bad)\b",
      "Foulbrood: American foulbrood (AFB) is a bacterial disease of bee larvae, deadly and very contagious: a spotty"
      " brood pattern, sunken, dark, greasy or perforated cappings, a foul smell, and the rope test (a matchstick pul"
      "ls a brown, ropey thread from a dead larva). It's reportable to your state's apiary inspector in most states, "
@@ -2277,6 +2280,94 @@ HENS_THREE = (
 
 
 BEES_FOUR = (
+    # a twenty-eighth mixed sweep (2026-12-14): bee troubles said as they are
+    (r"\b(?:bees|hive|colony)\b[^?]*\b(?:aggressive|mean|angry|defensive|hot)\b(?![^?]*\b(?:weather|day|summer)\b)",
+     "Bees turned aggressive: check the cause first: a hive that's queenless, being robbed, bothered by a skunk or "
+     "bear at night, or a dearth (no nectar coming in) gets defensive. Work them on a warm, sunny midday with a lit "
+     "smoker, slow and from the side, and in a full suit. A hive that stays hot for weeks can be requeened with a gentle "
+     "queen. Keep people and animals away from the entrance meanwhile."),
+    (r"\b(?:lots of |a pile of |many )?dead bees\b[^?]*\b(?:in front of|outside|at|by|below) (?:the |my )?(?:hive|entrance)\b",
+     "Dead bees in front of the hive: a few every day is normal (old bees, and the undertakers carry them out). A pile "
+     "after a cold snap in winter is the ones that died inside. Lots at once, twitching or with tongues out, in warm "
+     "weather, is usually a pesticide kill: note what was sprayed nearby. Deformed wings point to mites; fighting at "
+     "the entrance is robbing."),
+    (r"\bbees\b[^?]*\b(?:aren'?t|won'?t|not|isn'?t) (?:drawing|building|making) (?:out )?(?:comb|wax|the foundation)\b",
+     "Bees not drawing comb: they only make wax with a nectar flow on or syrup coming in, and enough young bees. Feed "
+     "1:1 syrup, put the new frames between drawn ones in the brood box, and make sure plastic foundation is waxed "
+     "(roll more beeswax on). Too much empty space too soon slows them: add boxes when 7 or 8 frames are in use."),
+    (r"\bhoney\b[^?]*\b(?:isn'?t|aren'?t|not|never) (?:capped|getting capped|sealed)\b|\buncapped honey\b",
+     "Honey not capped: the bees cap it once it's dried to about 18% water, so wait. Uncapped honey that drips when you "
+     "shake the frame is too wet to harvest: it'll ferment. A frame 80% capped is usually fine; a refractometer tells "
+     "for sure. In a dearth they sometimes never cap the last of it: leave it to them for winter."),
+    (r"\b(?:the |my )?hive\b[^?]*\b(?:is |feels )?(?:too )?light\b(?![^?]*\b(?:bulb|on)\b)",
+     "A light hive: heft the back of the box; light in fall or late winter means they may starve. Feed now: 2:1 syrup "
+     "in fall while it's warm enough for them to take it (above about 50 F), fondant, a candy board or dry sugar on "
+     "newspaper over the frames in cold weather. A full winter hive weighs about 80 to 100 lb in the north."),
+    (r"\bqueen\b[^?]*\blaying (?:only )?drones\b|\bdrone[- ]laying (?:queen|hive)\b|\b(?:lots of|all) drone brood\b|\bbullet brood\b",
+     "Only drones hatching (raised bullet-shaped cappings on worker cells): a failing queen out of sperm, or laying "
+     "workers. Several eggs in a cell, on the cell walls: laying workers. Neat single eggs but all drone brood: the "
+     "queen. Replace her with a new mated queen; laying workers are hard to requeen, so shake the bees out a distance "
+     "from the hive or combine them with a queenright one."),
+    (r"\bbees\b[^?]*\b(?:are )?(?:making|building|have|drawing) (?:queen cells|swarm cells|supersedure cells|queen cups)\b|\bqueen cells\b[^?]*\b(?:in|on) (?:the |my )?(?:hive|frames?)\b",
+     "Queen cells: where they are tells you why. Along the bottom of the frames, many of them, in spring: swarm cells, "
+     "so the hive is about to swarm: split it (move the old queen and a few frames to a new box) or add room. One to "
+     "three in the middle of a frame: supersedure, replacing a failing queen: leave them. Empty queen cups are normal."),
+    (r"\bbrood\b[^?]*\b(?:pattern )?(?:is )?(?:spotty|patchy|scattered)\b|\bspotty brood\b",
+     "A spotty brood pattern: a failing or poorly mated queen, varroa (check mites now), inbreeding, a dearth, or a "
+     "brood disease. Look at the cappings: sunken, greasy, holed and smelly cappings can be foulbrood, which must be "
+     "reported; chalky white mummies are chalkbrood. A young queen's first week can look spotty and then fill in."),
+    (r"\bframes?\b[^?]*\b(?:stuck|glued|won'?t come out)\b",
+     "Frames stuck together: the bees glue everything with propolis. Pry with a hive tool at the ends of the top bars, "
+     "loosen the frame next to the wall first and lift it out, then slide the rest apart. Scrape propolis and burr "
+     "comb off the top bars and ledges each visit, and space frames evenly so they don't build between them."),
+    (r"\bhoney\b[^?]*\b(?:too wet|too runny|too much (?:water|moisture)|watery|high moisture)\b",
+     "Honey too wet (over about 18.5% water) will ferment. Before harvest leave the frames to be capped. Harvested "
+     "already: set the buckets or frames in a small room with a dehumidifier and a fan for a few days, stirring, until "
+     "a refractometer reads 18% or under. Or keep it in the fridge and use it first."),
+    (r"\bbees\b[^?]*\b(?:aren'?t|won'?t|not|never) (?:using|going (?:up )?into|moving (?:up )?into|working) (?:the )?(?:super|supers|honey super|top box)\b",
+     "Bees not moving into the super: no nectar flow (they store when it's on), a queen excluder they won't cross "
+     "(take it off until they start), or bare foundation they won't draw. Bait them: move a frame of honey or drawn "
+     "comb up into the super, or spray the foundation with syrup. Add a super when the box below is 7 to 8 frames full."),
+    (r"\bbees\b[^?]*\b(?:flying in circles|hovering in front|swarming around the front|playing in front)\b",
+     "Bees hovering and flying in circles in front of the hive, facing it, on a warm afternoon: orientation flights, "
+     "young bees learning where home is. It's normal and healthy. Wild flying, fighting and bees wrestling at the "
+     "entrance is robbing: reduce the entrance."),
+    (r"\b(?:comb|wax)\b[^?]*\b(?:in|on|under) (?:the )?(?:lid|inner cover|top cover|roof)\b|\bburr comb\b|\bbrace comb\b",
+     "Comb in the lid or between frames (burr comb): the bees fill any space bigger than about 3/8 in. Close the gap: "
+     "an inner cover the right way up, the right number of frames pushed together, no missing frame. Scrape it off "
+     "each visit and keep the wax, or give them a new super sooner: it means they need room."),
+    (r"\bants?\b[^?]*\b(?:in|on|all over|into) (?:the |my )?(?:hive|beehive|bee hive)\b|\b(?:hive|beehive)\b[^?]*\bfull of ants\b",
+     "Ants in a hive: a strong hive keeps them out of the brood, so they mostly live under the lid. Raise the hive on "
+     "a stand with each leg in a can of oil or water, or a ring of cinnamon or diatomaceous earth round it, and keep "
+     "grass off the stand. Never spray ant poison near the bees."),
+    (r"\bbees\b[^?]*\b(?:are |keep )?fanning (?:at|by|in front of) (?:the )?(?:entrance|hive|front)\b",
+     "Bees fanning at the entrance: on a hot day or a nectar flow, they're cooling the hive and drying honey, normal. "
+     "Fanning with their rear ends up is them spreading the scent that calls others home, also normal (after a "
+     "swarm moves in or a box is opened). Help in heat with shade and water close by."),
+    (r"\bbees\b[^?]*\b(?:drinking|getting water) (?:from|in|at) (?:the |my |our |a |the neighbor'?s )?(?:pool|hot tub|birdbath|dog bowl|trough)\b",
+     "Bees drinking from a pool or a neighbor's water: give them their own closer, before they learn the pool: a "
+     "shallow pan or bucket with stones, sticks or corks to land on, ideally a little salty or smelly (they like it), "
+     "set out early in spring. Once they've learned a source they keep using it, so start in the first warm week."),
+    (r"\bhoney\b[^?]*\b(?:fermented|fermenting|foamy|smells? sour|tastes? sour|bubbling)\b",
+     "Fermented honey (foamy, sour or yeasty smelling): it was too wet. It's not harmful, but it won't keep and tastes "
+     "off. Use it for cooking or baking soon, turn it into mead, or feed it back to the bees only if it's from your "
+     "own disease-free hives. Harvest only capped honey next time."),
+    (r"\bbees\b[^?]*\bcrawling (?:on|in|around) (?:the )?(?:ground|grass)\b|\bbees\b[^?]*\bcan'?t fly\b|\bbees\b[^?]*\b(?:k-?wing|deformed wings)\b",
+     "Bees crawling on the ground, unable to fly: often viruses carried by varroa (deformed wings, shaking, hairless "
+     "black bees), nosema (dysentery spotting on the front), tracheal mites (wings held out like a K), a pesticide, or "
+     "old bees chilled. Do a mite check now and treat if high; send a sample to your state's bee lab if it's many."),
+    (r"\b(?:hive|beehive)\b[^?]*\b(?:got |was |has been )?(?:knocked over|tipped over|fell over|blown over|knocked down)\b",
+     "A hive knocked over: suit up, smoke, and put it back together right away, box by box, frames upright in the same "
+     "order, then close it. The bees will go back in. Look for the queen or eggs a week later. Bears knock hives over "
+     "and come back: an electric fence. Strap hives down against wind."),
+    (r"\bbees\b[^?]*\b(?:aren'?t|not|won'?t|stopped) flying\b|\bno bees (?:flying|coming out)\b",
+     "Bees not flying: below about 50 to 55 F, in rain or wind, they stay in, which is normal. On a warm, still day "
+     "with nothing coming out, lift the lid and look: a dead or starved colony, or one that absconded. Put your ear to "
+     "the side in winter: a hum means they're alive."),
+    (r"\bchalk ?brood\b|\bchalky (?:white )?(?:mummies|larvae|bodies)\b",
+     "Chalkbrood: a fungus that turns larvae into chalky white or gray mummies, often seen on the landing board. It's "
+     "worst in cool, damp springs and weak hives, and rarely kills a colony. Give them ventilation and sun, keep it "
+     "strong, replace old dark comb, and requeen if it keeps coming back: hygienic queens clean it out."),
     (r"\bwhat(?:'s| is) (?:the )?brood\b|\bbrood\b[^?]*\bmean\b",
      "Brood is the young bees: eggs (like tiny grains of rice standing in the cells), larvae (white curled grubs in "
      "milky food) and pupae under tan wax caps. A good brood pattern is solid, with few empty cells; spotty brood, "

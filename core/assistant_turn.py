@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-eighth mixed day (bee troubles said as they are, 2026-12-14: 29 of 30 went to the model): animal_facts'
+    # BEES_FOUR and the older bee rows.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) bees are (?:aggressive|mean|angry|defensive)|(?:my|our|the) (?:hive|colony) is queenless|(?:my|our|the) bees are robbing (?:the other|another|my other) hive|there are (?:small hive )?beetles in (?:my|our|the) hive|(?:my|our|the) bees are bearding(?: on the front)?|(?:my|our|the) (?:hive|brood) smells (?:sour|rotten|bad)|there are (?:a lot of |lots of )?dead bees (?:in front of|outside) (?:my|our|the) hive|(?:my|our|the) bees aren'?t drawing (?:out )?comb|(?:my|our|the) honey isn'?t capped|(?:my|our|the) bees swarmed|(?:my|our|the) hive is (?:too )?light|there are wax moths in (?:my|our|the) (?:frames|hive|comb)|(?:my|our|the) queen is laying (?:only )?drones|(?:my|our|the) bees are making queen cells|(?:my|our|the) brood pattern is spotty|(?:my|our|the) (?:bees|hive|colony) (?:is|are) dying|(?:my|our|the) frames are stuck together|(?:my|our|the) honey is too wet|(?:my|our|the) bees aren'?t using the super|(?:my|our|the) bees are flying in circles|there are (?:varroa )?mites on (?:my|our|the) bees|(?:my|our|the) bees are building comb in the lid|(?:my|our|the) hive is full of ants|(?:my|our|the) bees are fanning at the entrance|(?:my|our|the) bees are drinking from (?:my|our|the) (?:pool|hot tub|birdbath)|(?:my|our|the) honey (?:has )?fermented|(?:my|our|the) bees are crawling on the ground|(?:my|our|the) hive got knocked over|(?:my|our|the) bees aren'?t flying|(?:my|our|the) hive has chalkbrood"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-seventh mixed day (canning, baking and making troubles said as they are, 2026-12-14: 21 of 30 went to
     # the model): core/kitchen_making.py's making_food; a lid popped up later gets the botulism signs (FOOD_SAFE).
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
