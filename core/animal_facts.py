@@ -979,7 +979,8 @@ STOCK = (
      "ent of their weight a day, 4 to 5 lb for a full-size goat). Loose goat minerals (with copper, never sheep mine"
      "rals) and baking soda free-choice, clean water always. Grain only for milkers, late-pregnant does and growing "
      "kids; bucks and wethers need little or none (too much causes urinary stones in males). Change feed slowly."),
-    (r"\bwhy (?:is|does) (?:my |the |a )?(?:goat|sheep|lamb|kid) (?:keep )?cough\w*\b",
+    (r"\bwhy (?:is|does) (?:my |the |a )?(?:goat|sheep|lamb|kid) (?:keep )?cough\w*\b|"
+     r"\b(?:my |the |a )?(?:goat|sheep|lamb)s? (?:is|are|keeps?) coughing\b",
      "A coughing goat or sheep: dusty hay or bedding is the common harmless cause (a few coughs at feeding). With fe"
      "ver (over about 103.5 F), runny nose, fast breathing or off feed, it's likely pneumonia: a vet and antibiotics"
      " soon, especially in kids. A long dry cough with weight loss may be lungworm (a fecal test). Good ventilation "
@@ -995,7 +996,8 @@ STOCK = (
      " lamb suddenly. Prevention is the CD&T vaccine: kids and lambs at about 4 to 6 weeks with a booster 3 to 4 wee"
      "ks later, and adults once a year (does and ewes a month before birth to protect the young). Treatment is antit"
      "oxin from the vet, fast."),
-    (r"\bwhy (?:is|are) (?:my |the |a )?(?:goats?|sheep) (?:losing|lose) (?:hair|its hair|their hair|fur|wool)\b",
+    (r"\bwhy (?:is|are) (?:my |the |a )?(?:goats?|sheep) (?:losing|lose) (?:hair|its hair|their hair|fur|wool)\b|"
+     r"\b(?:goats?|sheep|does|bucks?)\b[^?]*\b(?:has|have|got) (?:lice|mites)\b",
      "A goat losing hair: often lice or mites (itching, rubbing, a rough coat in winter), or a copper or zinc defici"
      "ency (a fishtail bald tip on the tail, a faded coat, bald around the eyes: loose goat minerals with copper). A"
      "lso ringworm (round, crusty patches; catching to people) or normal shedding in spring. Look closely in the hai"
@@ -1046,7 +1048,8 @@ STOCK = (
      "them. Wash it in small batches in very hot water (140 F or more) with plenty of dish soap, letting it soak 20 "
      "to 30 minutes without stirring or agitating (that felts it), then lift it, drain, and rinse in water of the sa"
      "me temperature. Dry it flat in the shade. Then card it for spinning or felting, or sell it."),
-    (r"\bwhat is fly ?strike\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop|treat) fly ?strike\b|\bfly ?strike in (?:sheep|lambs|rabbits)\b",
+    (r"\bwhat is fly ?strike\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop|treat) fly ?strike\b|\bfly ?strike in (?:sheep|lambs|rabbits)\b|"
+     r"\b(?:sheep|lambs?|ewes?|rams?|rabbits?)\b[^?]*\b(?:has|have|got) maggots\b|\bmaggots (?:on|in) (?:my |the |a )?(?:sheep|lambs?|ewes?|rabbits?)\b",
      "Fly strike: blowflies lay eggs in wet, dirty wool (often around the tail) and the maggots eat into the living "
      "animal; it can kill within days. Signs: a sheep rubbing, twitching its tail, off alone, a damp, smelly patch. "
      "Shear the area, remove every maggot, clean it, and treat with a fly strike product; call the vet if deep. Prev"
@@ -1523,7 +1526,8 @@ HENS = (
      "plain bread in small amounts, mealworms. Never: avocado skin and pit, raw dried beans, green potato peels, moldy "
      "or rotten food, very salty or sugary food, chocolate, coffee grounds. Under 10% of what they eat, so the feed "
      "stays the main meal. (Check your local rules: some places bar feeding meat scraps to poultry.)"),
-    (r"\bbumble ?foot\b",
+    (r"\bbumble ?foot\b|"
+     r"\b(?:chickens?|hens?|roosters?)\b[^?]*\b(?:has|have|got) (?:a )?swollen (?:foot|feet|toe|pad)\b|\b(?:chicken'?s|hen'?s) (?:foot|feet|toe|pad) is swollen\b",
      "Bumblefoot is a staph infection in a chicken's foot pad, from a cut or a hard landing: a swollen pad, often with a "
      "round black scab, and limping. Early: soak the foot in warm water with Epsom salt 10 minutes, dry it, put on an "
      "antiseptic spray and wrap it, and keep her on soft bedding. A hard core under the scab needs it removed: a vet's "
@@ -1831,6 +1835,75 @@ RABBITS_TWO = (
 # Goats, a third round (a goat sweep, 2026-12-13: 11 of 30 went to the model, a goat's grass clippings got the
 # horses' answer and chicken feed the flock's): each names a goat, a buck, a buckling, a wether, CL or disbudding.
 # Checked just after `PREDATORS`, before the horses' rows.
+# The herd's and the flock's troubles said as they are (a thirty-second mixed sweep, 2026-12-14: each went to the
+# model), checked first in `stock_answer` after `PREDATORS`; each names its animal, so another's keeps its answer.
+STOCK_THREE = (
+    (r"\b(?:goats?|bucks?|sheep|ewes?|lambs?|rams?)\b[^?]*\b(?:is |are )?(?:limp\w*|lame)\b",
+     "A lame goat or sheep: catch it and look at the foot. Overgrown hoof walls folding under: trim them back level. "
+     "Red, wet skin between the toes is scald; a gray, rotten-smelling hoof separating is foot rot: trim away the dead "
+     "horn, a zinc or copper sulfate foot bath, and keep that one apart on dry ground. Also a stone or thorn, an "
+     "abscess (heat, swelling, pus: a vet may need to open it), or a hurt leg higher up. Not putting the foot down at "
+     "all, a fever, or several lame at once: call the vet."),
+    (r"\bcows?\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not) (?:let(?:ting)? (?:her )?(?:milk )?down|let down)\b|"
+     r"\b(?:won'?t|not) let (?:her )?milk down\b",
+     "A cow that won't let her milk down: let-down follows calm and routine. Same time, same place, same person; a "
+     "little feed in front of her, quiet, and a minute or two of washing and massaging the teats with warm water "
+     "before you start (that's what starts it). Fear, a new milker, a dog barking, or a sore udder hold it back. "
+     "Letting the calf nurse a moment first often starts it. A hot, hard quarter or clots: check for mastitis."),
+    (r"\b(?:cows?|heifers?|cattle)\b[^?]*\b(?:has|have|got) mastitis\b|\bmastitis in (?:a |my |the )?(?:cows?|heifers?)\b",
+     "Mastitis in a cow: a hot, hard or swollen quarter, flakes, clots or watery milk, and with a bad case a fever "
+     "and going off feed. Strip a squirt from each quarter onto a dark cup to see it, and a CMT paddle test finds a "
+     "mild one. Milk the sore quarter out often, every few hours, and call the vet for the right treatment (and how "
+     "long to throw away the milk). A cow down, shivering or with a cold, blue quarter is an emergency: call now. "
+     "Clean, dry bedding, a teat dip after milking and milking fully keep it away."),
+    (r"\bcalf\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not|can'?t) (?:nurse|nursing|suck\w*|drink\w*)\b",
+     "A calf that won't nurse: the first hours matter most, it needs colostrum within 6 hours (2 to 4 quarts by "
+     "12 hours). Check it's warm (a cold calf can't suck: dry it and warm it first), help it find the teat, and "
+     "check the cow has milk and her teats aren't too big or sore. Still not sucking: milk her out or use colostrum "
+     "replacer and feed it by bottle, or by tube if you've been shown how. Weak, cold or not up within a few hours: "
+     "call the vet."),
+    (r"\b(?:pigs?|hogs?|sows?|piglets?|gilts?|boars?)\b[^?]*\b(?:is |are |keeps? )?cough\w*\b",
+     "A coughing pig: a few coughs at feeding are often dust (wet the feed a little, keep bedding clean). A cough "
+     "with a fever (normal about 101.5 to 103 F), fast breathing, going off feed or several sick is pneumonia, and "
+     "needs the vet. A dry cough in young pigs on pasture can be lungworm (a fecal test, then worming). Draughts and "
+     "ammonia in a closed pen cause much of it: fresh air without wind on them, dry bedding."),
+    (r"\b(?:pigs?|hogs?|sows?|boars?|gilts?|barrows?)\b[^?]*\b(?:are |keep |keeps )?fight\w*\b",
+     "Pigs fighting: some shoving sorts out the pecking order and settles in a few days. Mixing strangers is the "
+     "usual trigger: put them together on neutral ground, with plenty of room, feed scattered wide and more than "
+     "one feeder and waterer, and somewhere to get away. Boredom and crowding too: straw, a pile of dirt to root, "
+     "about 10 sq ft each indoors. Wounds that bleed or a pig that can't get away: pull it out, a board between "
+     "them to separate, never your legs or hands."),
+    (r"\bhorses?\b[^?]*\b(?:won'?t|will not|isn'?t|not|stopped|doesn'?t) (?:eat\w*|graz\w*)\b|\bhorse is off (?:its|his|her) feed\b",
+     "A horse off its feed can be colic: watch for pawing, looking at its side, rolling, sweating, no manure, and "
+     "listen for gut sounds on both flanks. Take its temperature (normal about 99 to 101 F) and its pulse. Any of "
+     "those signs, a fever, or not eating for more than a few hours: call the vet now, and take away the feed "
+     "until they've seen it. Otherwise check its teeth (dropping feed, quidding), fresh water, and moldy or new hay."),
+    (r"\b(?:goats?|bucks?|sheep|ewes?|lambs?)'?s? (?:eyes?|eyelids?|gums?) (?:are |is |look )?(?:pale|white)\b|"
+     r"\bpale (?:eyelids?|gums?)\b[^?]*\b(?:goats?|sheep)\b",
+     "Pale eyelids in a goat or sheep are anemia, and nearly always barber pole worm. Pull down the lower lid: red is "
+     "fine, pink is a warning, white is an emergency (a FAMACHA card scores it 1 to 5). Deworm the pale ones with a "
+     "wormer that still works on your farm (a fecal egg count tells you), and a vet for a very pale or weak one: "
+     "it may need iron, B12 or a transfusion. Also look at the rest of the herd, and move them to clean pasture."),
+    (r"\b(?:lambs?|goat kids?|newborn (?:lambs?|kids?)|bottle kids?)\b[^?]*\b(?:is |are |seems? )?(?:weak|floppy|cold|chilled|can'?t stand)\b",
+     "A weak lamb or kid: feel inside its mouth. Cold means chilled: warm it first (a warm room, a box with a heat "
+     "lamp hung safely, or in warm water in a bag) before any milk, since a cold one can't digest it. Warm but "
+     "weak: colostrum, about 10% of its weight in the first day in small feeds, by bottle or tube if you've been "
+     "shown how. Help it to the teat once it's up. Still weak after warming and feeding, or under a day old and "
+     "cold: call the vet now."),
+    (r"\b(?:chickens?|hens?|roosters?|pullets?)'?s? comb (?:is |looks |has gone |turned )?(?:pale|white|pink)\b|"
+     r"\bpale comb\b",
+     "A pale comb: a hen that's stopped laying (a molt, short days, broodiness) goes pale and is fine. Pale with a "
+     "hunched bird, weight loss or a dirty vent: look for mites and lice at night along the vent and under the wings, "
+     "worms (a fecal test), or a hidden illness. A pale, droopy comb in a laying hen can be egg binding or an "
+     "internal laying problem. Pale and dark purple, or a sick bird: separate it and call a vet who sees poultry."),
+    (r"\b(?:turkeys?|chickens?|hens?|quail|guineas?|geese|goose)\b[^?]*\b(?:is |are |keeps? )?sneez\w*\b",
+     "A sneezing bird: a sneeze now and then is dust. Sneezing with bubbles in the eye, a swollen face, a runny nose "
+     "or rattly breathing is a respiratory infection, which spreads: separate it at once, keep it warm and draft-free, "
+     "clean the waterers, and check the rest. Mycoplasma and similar bugs linger in a flock, so a vet or your state "
+     "poultry lab can test a sick bird. Dusty or ammonia air in the coop causes it too: more airflow, dry bedding."),
+)
+
+
 GOATS_THREE = (
     (r"\b(?:can|should)\b[^?]*\bgoats?\b[^?]*\beat\b[^?]*\b(?:grass|lawn|mower) clippings\b|\b(?:grass|lawn) clippings\b[^?]*\bgoats?\b",
      "Grass clippings for goats: no: piled clippings heat, ferment and mold within hours and can cause bloat, "
@@ -2508,7 +2581,8 @@ BEES_TWO = (
 
 
 def stock_answer(words: str) -> Optional[str]:
-    """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; `GOATS_THREE`, a third goat round's
+    """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
+    troubles said as they are; `GOATS_THREE`, a third goat round's
     narrow rows (clippings, chicken feed, disbudding or not, CL, heat, bucklings, a buck's smell, wethering, yelling,
     a beard, leading); `HORSES`, a
     horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL_TWO`, a second round of turkeys, quail, guineas and geese, and `FOWL`, ducks, geese, turkeys,
@@ -2527,7 +2601,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 

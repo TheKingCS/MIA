@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-second mixed day (the herd's and flock's troubles said as they are, 2026-12-14: 17 of 30 went to the
+    # model): animal_facts' STOCK_THREE and the older stock and hen rows; a goat kid's scours stays animal_care's.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:goat|sheep|ewe|lamb|buck) is (?:limping|lame)|(?:my|our|the) (?:sheep|lamb|ewe) has maggots|(?:my|our|the) cow (?:won'?t|will not) let (?:her milk down|down her milk)|(?:my|our|the) cow has mastitis|(?:my|our|the) calf (?:won'?t|will not) nurse|(?:my|our|the) (?:pig|hog|sow) is coughing|(?:my|our|the) pigs are fighting|(?:my|our|the) (?:chicken|hen) has a swollen foot|(?:my|our|the) (?:chickens?|hens?) (?:has|have) mites|(?:my|our|the) goats? (?:has|have) lice|(?:my|our|the) horse (?:won'?t|will not) eat|(?:my|our|the) rabbit has sore hocks|(?:my|our|the) (?:goat|sheep)'?s eyes are pale|(?:my|our|the) lamb is weak|(?:my|our|the) (?:chicken|hen)'?s comb is pale|(?:my|our|the) turkey is sneezing"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) goat kid has scours"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-first mixed day (shop and tool troubles said as they are, 2026-12-14: 17 of 30 went to the model):
     # core/shop_facts.py's shop_rule, and craft_rules for a finish, a miter, a weld and a splitting board.
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
