@@ -254,7 +254,7 @@ RULES = (
      "and tape it to the one beside it with a little padding between. Get it X-rayed in a day or two: a crooked or "
      "unstable break heals wrong without a splint. Get it seen today if it's bent out of line, the skin is broken over "
      "it, or the tip is cold, pale, numb or turning dark purple (its blood may be cut off)."),
-    (r"\b(?:smash\w*|crush\w*|slamm\w*|jamm\w*|hit)\b[^?]*\b(?:finger|thumb|toe)\b",
+    (r"\b(?:smash\w*|crush\w*|slamm\w*|jamm\w*|hit|stubb\w*)\b[^?]*\b(?:finger|thumb|toe)\b",
      "A smashed finger: ice it (in a cloth) and keep it raised. Blood pooling under the nail that throbs can be let "
      "out by a doctor, which eases the pain fast. Get it seen if it's bent or won't straighten, you can't bend it, "
      "the nail is torn off or the skin split, or it's numb: those can be a break or need stitches."),
@@ -272,7 +272,8 @@ RULES = (
      "for the first day or two. Never ice straight on skin, or longer than 20 minutes: it can burn. After that, heat "
      "often helps stiff muscles more. Get it seen if the swelling or pain is getting worse, or isn't better in a "
      "few days."),
-    (r"\btetanus\b|\brusty nail\b|\bstepped on a nail\b",
+    (r"\btetanus\b|\brusty nail\b|\bstepped on a nail\b|\bcut\b[^?]*\b(?:fence wire|barbed wire|rusty|wire fence|"
+     r"sheet metal|tin)\b",
      "A nail or rusty metal wound: let it bleed a little, wash it well with soap and water, and cover it. Get a "
      "tetanus booster if it's dirty or deep and your last shot was over 5 years ago, or you don't know when it was "
      "(10 years for a clean, minor cut). A nail through a shoe into the foot should be seen: it can carry infection "
@@ -365,7 +366,35 @@ OUTAGE = (
 )
 
 
-MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; each ends with when it isn't minor
+MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; each ends with when it isn't minor; said as
+    # it is (a fourteenth mixed sweep, 2026-12-14): a bump on the head, something in the eye, a bitten tongue, a rash
+    # from hay, a burn from a hot pipe
+    (r"\b(?:bump|knot|goose ?egg|lump)\b[^?]*\bhead\b|\b(?:hit|bumped|banged|smacked) my head\b",
+     "A bump on the head: a cold pack in a cloth, 15 to 20 minutes, and rest. Watch it for the next day, and have "
+     "someone check on you: vomiting more than once, a headache getting worse, confusion, very sleepy or hard to "
+     "wake, one pupil bigger than the other, slurred words, weakness or a seizure is an emergency. A blood thinner "
+     "or over 65: get it checked even if you feel fine."),
+    (r"^(?![^?]*\b(?:metal|steel|sliver of|chemical|bleach|lye|acid|cleaner|stuck in)\b)[^?]*\b(?:sawdust|dust|dirt|"
+     r"sand|grit|pepper|eyelash|bug|something|soap|shampoo|hay|chaff|grass)\b[^?]*\bin (?:my|his|her|their|the) eyes?\b",
+     "Something in your eye: don't rub it. Blink a lot, pull the upper lid out over the lower one, and flush it with "
+     "clean water or saline for a few minutes (a cup or a sink tap, eye open). Pepper or soap: keep rinsing until "
+     "the sting eases. Still feeling it after flushing, a scratchy pain that won't stop, blurry sight, or anything "
+     "metal or stuck in it: an eye doctor or urgent care today."),
+    (r"\bbit (?:my|his|her) (?:tongue|lip|cheek)\b",
+     "A bitten tongue or lip: press a clean cloth on it for 10 minutes, then something cold (an ice cube or a "
+     "popsicle). Rinse with salt water after meals while it heals, a few days. A gaping cut, one through the lip's "
+     "edge, or bleeding past 15 minutes of pressure needs stitches."),
+    (r"\brash\b[^?]*\b(?:hay|straw|grass|weeds|plants?|gloves|wool|sawdust|cedar)\b",
+     "A rash from hay or plants: wash the skin with soap and cool water and change clothes; dust and mold in hay "
+     "itch, and some plants irritate. Then a cool compress, hydrocortisone 1% or calamine, and an antihistamine for "
+     "the itch. Long sleeves and gloves next time. Blisters in lines is poison ivy's; spreading redness, warmth, "
+     "fever, or hives with trouble breathing need a doctor (the last one is an emergency)."),
+    (r"\b(?:burned|burnt) (?:my \w+ )?(?:on|by) (?:the |a )?(?:exhaust(?: pipe)?|muffler|tailpipe|pipe|engine|grill|stove|"
+     r"iron|woodstove|wood stove|kettle|pan)\b",
+     "A small burn: hold it under cool running water for 20 minutes, not ice, and take off rings or a watch near it "
+     "before it swells. Then cover it loosely with plastic wrap or a non-stick dressing; no butter, oil or "
+     "toothpaste, and don't pop blisters. A burn bigger than your palm, on the face, hands' joints or groin, or "
+     "white, leathery or numb needs a doctor."),
     (r"^\s*(?:how (?:do|can|should) (?:i|we) |how to )(?:prevent|avoid)\b[^?]*\b(?:heat ?stroke|heat exhaustion|heat illness|overheating)\b",
      "Preventing heat stroke when you work outside: drink before you're thirsty, about a cup every 15 to 20 minutes, "
      "with something salty or an electrolyte drink on a long sweaty day; do the heavy work in the morning and "
@@ -373,7 +402,8 @@ MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; ea
      "a week or two if you're not used to it, and watch each other. Stop and cool off at the first headache, "
      "dizziness, cramps or nausea (heat exhaustion). Confusion, hot dry or red skin, or collapse is heat stroke: call "
      "your emergency number and cool them fast."),
-    (r"\b(?:clean\w*|treat\w*|care for|take care of)\b[^?]*\b(?:(?:small|little|minor) cuts?|scrapes?|grazes?|scratch(?:es)?|road rash)\b"
+    (r"^\s*(?:hey mia,? )?i (?:just )?(?:scraped|skinned|grazed) (?:my|both) (?:knees?|elbows?|hands?|arms?|legs?|shins?)\b|"
+     r"\b(?:clean\w*|treat\w*|care for|take care of)\b[^?]*\b(?:(?:small|little|minor) cuts?|scrapes?|grazes?|scratch(?:es)?|road rash)\b"
      r"(?![^?]*\b(?:dogs?|cats?|horses?|goats?|chickens?|animal)\b)",
      "A small cut or scrape: wash your hands, rinse it under clean running water for a few minutes and wash around it "
      "with soap (not in it), and pick out any grit with tweezers wiped in alcohol. Press with a clean cloth if it's "

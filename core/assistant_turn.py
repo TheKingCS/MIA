@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fourteenth mixed day (minor injuries said as they are, 2026-12-14: 24 of 30 went to the model, and "I got a
+    # nosebleed that won't stop" and "I got into poison ivy" were kept as done, "Noted": core/did_it.py's _HURT).
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i got stung by a (?:bee|wasp|hornet|yellow ?jacket)|i got into (?:some )?poison (?:ivy|oak|sumac)|i have a splinter in (?:my|his|her) (?:finger|hand|thumb|foot|palm)|i got a (?:bad )?sunburn|i (?:twisted|rolled|sprained) (?:my|his|her) (?:ankle|wrist|knee)|i think i sprained (?:my|his|her) (?:ankle|wrist|knee)|i have a blister on (?:my|his|her) (?:heel|foot|hand|toe)|i smashed (?:my|his|her) (?:thumb|finger|toe)(?: with (?:a|the) hammer)?|i got a fish ?hook in (?:my|his|her) (?:finger|hand|thumb|arm)|i (?:got|have) a nosebleed(?: that won'?t stop)?|i have a bump on (?:my|his|her) head(?: from the \w+)?|i got (?:sawdust|dust|dirt|sand|pepper|something|an eyelash|soap) in (?:my|his|her) eye|i got bit by a spider|i pulled a muscle in (?:my|his|her) back|i got a rash from the (?:hay|straw|grass)|i have a cut on (?:my|his|her) (?:hand|arm|leg|finger) from the (?:fence wire|barbed wire|fence)|i scraped (?:my|his|her) (?:knee|elbow|hand)|i have chigger bites(?: all over)?|i bit (?:my|his|her) (?:tongue|lip)|i stubbed (?:my|his|her) toe(?: and it'?s (?:purple|black|swollen))?|i got (?:mosquito|bug) bites(?: everywhere| all over)?|i got burned (?:by|on) the (?:exhaust(?: pipe)?|muffler|stove|grill)|i have a (?:wasp|bee) sting(?: and (?:my|his|her) (?:arm|hand|leg) is swelling)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i have a tick on (?:my|his|her) (?:leg|arm|back|neck|head|side|stomach)|i have a (?:bad |terrible )?headache|i have a sore throat"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirteenth mixed day (kitchen and food going bad, 2026-12-14: 22 of 30 went to the model; a home-canned jar
     # bulging reached nothing, "how long can cooked chicken stay in the fridge?" got canning chicken, and a ferment's
     # mold got a damp house's. "I cut myself with the knife but it's small" stays the safety floor's, on purpose).
@@ -9533,7 +9541,8 @@ def _own_tool_reply(context, prompt: str):
     solar do I need?" (size_solar), "how are my hobbies going?" this month across them (core/hobby_progress), "what does
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
-    kit, except the maker business's own whole-sentence commands ("log 3 hours on the business today"); the maker's
+    kit, except the maker business's own whole-sentence commands ("log 3 hours on the business today"), and a hurt to
+    the body said with "I got" ("I got stung by a bee": core/did_it's `_HURT`), which goes on to its first aid; the maker's
     everyday sentences (core/maker_said: a hold, a day's sales, posts, hours, requests, events) come before the rest, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
     (add_grocery_item, never the pantry; only for groceries: food and household words, or what's in
     his pantry or on his list, never "out of the woods", "out of hope" or "out of diesel": `_groceries`), "do you remember what I told
@@ -10357,9 +10366,13 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't make the job a mission")
             return None
-    if _COMMAND_FIRST.match(said):
+    from core.did_it import _HURT
+
+    if _COMMAND_FIRST.match(said) and not _HURT.search(said.lower()):
         # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis; only the maker's
-        # own whole-sentence commands ("log 3 hours on the business today", core/maker_said) are answered here
+        # own whole-sentence commands ("log 3 hours on the business today", core/maker_said) are answered here; a hurt
+        # to the body said with "I got" goes on to its first aid (a fourteenth mixed sweep, 2026-12-14: "I got stung
+        # by a bee" reached only the maker's commands)
         from core import maker_said
 
         return maker_said.said(context, said)

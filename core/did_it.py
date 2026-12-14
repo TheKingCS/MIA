@@ -18,7 +18,7 @@ A message that's only what they did is answered here (`reply`). One that also as
 usual, and afterwards the activities are kept and the one offer made (`offer_after`), never counting a routine
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
 private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects),
-never "I didn't", and never a hurt to the body ("I got bit by a black widow"). "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
+never "I didn't", and never a hurt to the body ("I got bit by a black widow", "I got a nosebleed"). "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
 feed the fish?" too (`last_did`), and "how many books have I read this year?" from the books he said he finished
 (`books_said`).
 """
@@ -57,7 +57,13 @@ _HURT = re.compile(r"\bgot (?:bit|bitten|stung|hurt|injured|cut|burn\w*|shocked|
                    r"poisoned|knocked|run over|stepped on|attacked|mauled|gored|trampled|crushed|caught)\b|\b(?:in|into) "
                    r"(?:my|his|her|their|the) (?:eyes?|ears?|nose|throat|mouth)\b|\b(?:fish ?hook|hook|splinter|nail|glass|"
                    r"thorn)\b.{0,25}\b(?:in|through|into) (?:my|his|her|their)\b|\bgot (?:a|an) (?:concussion|infection|"
-                   r"rash|burn|cut|bite|sting|fever|tick)\b")
+                   r"rash|burn|cut|bite|sting|fever|tick)\b|"
+                   # minor injuries said as they are (a fourteenth mixed sweep, 2026-12-14: "I got a nosebleed that
+                   # won't stop" and "I got into poison ivy" were kept as done, "Noted")
+                   r"\bgot (?:a |an |some )?(?:bad |nasty |little |big |small |terrible |awful )?(?:sunburn|nosebleed|"
+                   r"bloody nose|blister|bruise|sprain|rash|welts?|hives|headache|migraine|cramp|splinter|"
+                   r"sliver|(?:\w+ )?bites|stings)\b|\bgot into (?:some )?(?:poison ivy|poison oak|poison sumac|nettles?|"
+                   r"a (?:wasp|bee|hornet)s? nest)\b")
 _YES = re.compile(r"^\s*(?:yes|yeah|yep|yup|sure|ok(?:ay)?|please|do it|go ahead|track it|count it|make it one|"
                   r"yes please)[.!\s]*$", re.I)
 _COUNTING = frozenset({"times", "time", "days", "day", "week", "weeks", "minutes", "hours"})

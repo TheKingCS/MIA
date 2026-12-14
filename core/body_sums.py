@@ -364,7 +364,8 @@ RULES = (
      "sparkling water with a splash of juice or lemon, unsweetened iced tea, or water with fruit in it. Don't keep it "
      "in the house, and drink a glass of water when the craving hits. Diet soda can be a step down. Your taste for "
      "sweet fades in a few weeks."),
-    (r"\b(?:get rid of|remove|take off|pull off|pull out|get out|get off)\b (?:a |the )?ticks?\b",
+    (r"\b(?:get rid of|remove|take off|pull off|pull out|get out|get off)\b (?:a |the )?ticks?\b|\b(?:have|got|found) (?:a "
+     r"|another )?ticks? (?:on|in|stuck in|attached to|embedded in|biting) (?:me|my)\b|\bthere'?s a tick (?:on|in) (?:me|my)\b",
      "Removing a tick (the CDC's way): fine-tipped tweezers, grabbing it as close to the skin as you can, and pulling "
      "straight up with steady pressure, no twisting or jerking. If mouthparts stay in, take them out if easy, else leave "
      "them. Clean the bite and your hands with rubbing alcohol or soap. Never use heat, nail polish or petroleum jelly. "
