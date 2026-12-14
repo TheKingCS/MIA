@@ -82,12 +82,17 @@ def safe_temp(context, words: str = "") -> Optional[str]:
     """For "what temperature is chicken done?": the USDA's safe minimum internal temperature for the food his words
     name (`SAFE_TEMPS`, the most exact first: stuffed, ground poultry and game before their kinds), measured in the
     thickest part; a steak's doneness (`_DONENESS`: "medium rare" isn't raw) by its temperatures; a dish eaten raw said
-    as having none; the whole table when no food is named."""
+    as having none, but rare or pink game (venison, elk) is its doneness, kitchen_making's own row; the whole table when
+    no food is named."""
     said = str(words or "")
     if _DONENESS.search(said):  # "medium rare" is a doneness, not raw (a grilling sweep, 2026-12-13)
         return ("Steak doneness by the thermometer, in the thickest part: rare 125 F, medium-rare 130 to 135, medium "
                 "140 to 145, medium-well 150, well done 160. Take it off about 5 F early and rest it 5 minutes. The "
                 "USDA's safe line for whole cuts is 145 F with a 3 minute rest; ground meat always 160.")
+    if re.search(r"\b(?:rare|pink|medium[- ]rare)\b", said, re.I) and re.search(r"\b(?:venison|deer|elk|moose|game)\b", said, re.I):
+        from core.kitchen_making import making_food  # rare game is a doneness, never raw (a food safety sweep, 2026-12-14)
+
+        return making_food(context, said)
     if _RAW.search(said):
         return ("Eaten raw (tartare, sushi, carpaccio), there's no safe temperature: the risk is the meat's or fish's "
                 "own, so only the freshest from a source you trust, kept cold, and never for small children, the "

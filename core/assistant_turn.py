@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # food safety (a food safety sweep, 2026-12-14: 23 of 30 went to the model): kitchen_making's `FOOD_SAFE` and older rows,
+    # the freezer's times and the safe temperatures.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"is it safe to eat (?:chicken|meat|food|pizza|rice) left out overnight|how long can cooked rice sit out|is it safe to eat moldy cheese(?: if (?:i|we) cut the mold off)?|how do (?:i|we) thaw a turkey(?: safely)?|is it safe to eat raw cookie dough|how long can (?:milk|mayonnaise|mayo) (?:sit|be left) out|can (?:i|we) eat eggs past the (?:expiration|sell[- ]by|best[- ]by) date|how do (?:i|we) know if (?:meat|chicken|beef|pork) (?:has gone|is|went) bad|how long is canned food good(?: for)?|what(?:'s| is) the danger zone(?: for food)?|can (?:i|we) eat bread with (?:a little|some|a bit of) mold on it|how long does raw chicken last in the fridge|how do (?:i|we) cool a (?:big|large) pot of (?:soup|stew|chili) quickly|is it safe to reheat rice|can (?:i|we) eat potatoes with green spots|is sprouted garlic safe(?: to eat)?|how do (?:i|we) wash (?:vegetables|produce|fruit)(?: properly)?|should (?:i|we) wash raw chicken(?: before cooking)?|is it safe to eat rare venison|how long does homemade bread last"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("freezer_life", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how long is (?:deer meat|venison) good in the freezer"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("safe_temp", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"is pink pork safe(?: to eat)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # the homestead in fall (a fall sweep, 2026-12-13: 17 of 30 went to the model, butchering pigs got the meat birds'):
     # the `FALL_*` tables and older rows (leaves, the chimney, hoses, carrots in the ground).
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

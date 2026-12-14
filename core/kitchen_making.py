@@ -1903,6 +1903,73 @@ CANNING = (
 )
 
 
+FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA)
+    (r"\bdanger zone\b",
+     "The danger zone for food is 40 to 140 F, where bacteria double in as little as 20 minutes. Keep cold food at 40 "
+     "F or below and hot food at 140 F or above; perishable food shouldn't sit in between more than 2 hours, or 1 "
+     "hour above 90 F (a hot car, a summer picnic). Past that, throw it out: reheating doesn't undo the toxins some "
+     "bacteria leave."),
+    (r"\b(?:milk|mayo\w*|mayonnaise|cream|yogurt)\b[^?]*\b(?:sit|sat|left|stay|be) out\b|\b(?:left|sat|sitting) out\b[^?]*\b(?:milk|mayo\w*)\b",
+     "Milk, mayonnaise and other perishables out of the fridge: 2 hours at room temperature, 1 hour above 90 F, then "
+     "throw them out. A jar of store-bought mayonnaise is acidic and not the usual culprit, but salads and sandwiches "
+     "made with it are, so they go by the same 2 hours."),
+    (r"\bmold\w*\b[^?]*\bcheese\b|\bcheese\b[^?]*\bmold\w*\b",
+     "Mold on cheese: hard and semi-hard cheese (cheddar, Swiss, Parmesan) is fine with the mold cut away, at least 1 "
+     "inch around and below it, keeping the knife out of the mold. Soft cheese (cottage, cream, ricotta, brie) and "
+     "shredded or sliced cheese go in the trash, since mold spreads through them unseen. Cheese made with mold (blue, "
+     "brie's rind) is meant to have its own."),
+    (r"^(?![^?]*\b(?:stor\w*|keep\w*|prevent\w*|stop\w*|doesn'?t|won'?t|from)\b)[^?]*?(?:\bmold\w*\b[^?]*\b(?:bread|loaf|buns?|rolls?)\b|\b(?:bread|loaf)\b[^?]*\bmold\w*\b)",
+     "Moldy bread: throw out the whole loaf, not just the spot. Bread is soft and porous, so the mold's roots reach "
+     "well past what you can see, and some molds make toxins. Don't sniff it, either (the spores bother the lungs). "
+     "Kept in the freezer, bread doesn't mold."),
+    (r"\b(?:raw|uncooked)\b[^?]*\b(?:cookie )?dough\b|\b(?:cookie|cake|brownie) (?:dough|batter)\b[^?]*\b(?:safe|eat|raw)\b",
+     "Raw cookie dough isn't safe to eat: raw flour can carry E. coli (it's never cooked before it reaches you) and "
+     "raw eggs can carry salmonella. Dough meant for eating raw uses heat-treated flour (bake it on a sheet to 160 F, "
+     "or buy it) and pasteurized eggs or none."),
+    (r"\b(?:meat|beef|pork|chicken|steak|hamburger|ground beef)\b[^?]*\b(?:gone bad|go(?:ne)? off|spoiled|is bad|still good)\b"
+     r"|\bhow (?:do|can) (?:i|you) (?:tell|know)\b[^?]*\b(?:meat|chicken|beef|pork)\b[^?]*\b(?:bad|spoiled|off)\b",
+     "Meat gone bad: a sour or rotten smell, a slimy or sticky feel, and dull gray, green or brown patches on the "
+     "outside. Ground beef going gray inside is only no air and is fine; the outside turning is what counts. Go by "
+     "how long and how cold it's been kept too: raw ground meat and poultry 1 to 2 days in the fridge, steaks and "
+     "roasts 3 to 5. Some bacteria that make you sick don't smell, so when in doubt, throw it out."),
+    (r"\b(?:cool|chill)\w*\b[^?]*\b(?:big|large|huge|whole) (?:pot|batch|pan)\b|\b(?:pot|batch) of (?:soup|stew|chili|stock|beans)\b[^?]*\b(?:cool|chill)\w*\b",
+     "Cooling a big pot quickly: split it into shallow containers (2 inches deep or less), or set the pot in a sink "
+     "of ice water and stir it, then into the fridge uncovered until cold. The rule is from 140 F to 70 F within 2 "
+     "hours and on to 40 F within 4 more; a big hot pot straight in the fridge stays warm in the middle for hours, "
+     "and leaving it out overnight to cool is how soup grows bacteria."),
+    (r"\bpotato\w*\b[^?]*\b(?:green|sprout\w*)\b",
+     "Green potatoes: the green comes with solanine, which is bitter and can upset your stomach. Peel and cut away "
+     "all the green and any sprouts or eyes generously, and the rest is fine. A potato green all through or that "
+     "tastes bitter goes out. Store them dark to keep them from greening."),
+    (r"\bsprout\w*\b[^?]*\bgarlic\b|\bgarlic\b[^?]*\bsprout\w*\b",
+     "Sprouted garlic is safe to eat. The green shoot tastes bitter, so cut the clove in half and pull it out; the "
+     "clove itself is fine as long as it's firm. Soft, shriveled or moldy cloves go out. Or plant them: each sprouted "
+     "clove grows a head."),
+    (r"\bwash\w*\b[^?]*\b(?:vegetables|veggies|produce|fruits?)\b",
+     "Washing produce: under cool running water, rubbing it with your hands, and a clean brush for firm skins "
+     "(potatoes, melons, carrots), even ones you'll peel, since the knife carries dirt in. No soap or bleach (the "
+     "skin soaks it up), and produce washes aren't needed. Pull off the outer leaves of lettuce and cabbage, wash "
+     "just before eating rather than before storing, and dry with a clean towel."),
+    (r"\bwash\w*\b[^?]*\braw (?:chicken|poultry|turkey|meat)\b|\braw (?:chicken|poultry|turkey|meat)\b[^?]*\bwash\w*\b",
+     "Don't wash raw chicken or other meat: the splashing spreads its bacteria around the sink and counter, and "
+     "cooking it to 165 F is what kills them. Pat it dry with a paper towel if you want a crisp skin, then wash your "
+     "hands, and clean the sink and anything it touched."),
+    (r"\b(?:rare|pink|medium[- ]rare)\b[^?]*\b(?:venison|deer|elk|moose|game)\b|\b(?:venison|deer|elk)\b[^?]*\b(?:rare|pink|medium[- ]rare)\b",
+     "Rare venison: the USDA's safe temperature for whole cuts of venison is 145 F with a 3-minute rest (medium), and "
+     "160 F for ground venison; rare, about 125 to 130 F, is below it. Many hunters eat it rare, and the risk comes "
+     "from the field dressing and from parasites like toxoplasma, which freezing first lowers but doesn't remove. "
+     "Where chronic wasting disease is found, have the deer tested and never eat one that tests positive: cooking "
+     "doesn't destroy it."),
+    (r"\bhome ?made bread\b[^?]*\b(?:last|keep|good)\b|\bhow long\b[^?]*\bhome ?made bread\b",
+     "Homemade bread keeps 2 to 3 days at room temperature, wrapped in a cloth or paper bag (plastic softens the "
+     "crust and molds it sooner). The fridge makes it stale faster. For longer, slice it once it's cool and freeze it "
+     "in a bag, up to about 3 months; toast slices straight from frozen."),
+    (r"\beggs?\b[^?]*\b(?:past|after) (?:the )?(?:expiration|expiry|sell[- ]by|best[- ]by|date)\b",
+     "Eggs past the date on the carton: kept in the fridge, they're good about 3 to 5 weeks from when you bought them "
+     "(USDA); the carton's date is for quality. Crack each into a bowl first: an off smell or a strange color means "
+     "out. The float test (old eggs float) shows age, not safety."),
+)
+
 EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
     (r"\beggs?\b[^?]*\b(?:hot weather|heat|summer|warm weather)\b",
      "Eggs in hot weather: collect them at least twice a day, since a hot nest box ages them fast. Unwashed farm eggs "
@@ -1941,7 +2008,8 @@ EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
 
 
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (eggs in the kitchen, `EGGS`, first; canning's
+    """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first;
+    eggs in the kitchen, `EGGS`, next; canning's
     second round, `CANNING`, next;
     baking's troubles, `BAKING`, next, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
@@ -1950,7 +2018,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
     last), or None."""
     said = str(words or "")
-    for pattern, answer in EGGS + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None
