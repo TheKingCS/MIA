@@ -155,7 +155,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"^\s*(?:help\W*)?fire\b|\b(?:house|garage|kitchen|barn|shop|brush|grass|chimney|grease|"
                         r"electrical|car|truck|wood ?stove|attic|basement|field|wild) ?fire\b|\bfire in (?:the |my |our )?\w+|"
                         r"\b(?:we|i) (?:have|got) a fire\b|\bthere'?s (?:a )?fire\b|\bthe fire is (?:spreading|growing|"
-                        r"getting bigger|out of control|in the)\b|\bcan'?t (?:put|get) (?:the |it )?(?:fire )?out\b|"
+                        r"getting bigger|out of control|in the)\b|\bcan'?t put (?:the |it )?(?:fire )?out\b|\bcan'?t get (?:it|the fire|the flames) out\b|"
                         r"\b(?:smell|smells|see|seeing) (?:smoke|flames|something burning)\b|\b(?:full of|filling (?:up )?"
                         r"with) smoke\b|\bsmoke (?:is )?(?:coming|pouring|rising) (?:out|from|through)\b|\bsmoke alarms?\b"
                         r".{0,25}\b(?:going off|went off|beeping|won'?t stop|screaming|sounding)\b|\bsomething(?:'s| is)? "
@@ -229,7 +229,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "there for a few seconds; through clothes is fine. Keep them lying down with legs raised, or sitting up if "
      "breathing is easier. A second dose may be needed if they're no better after 5 to 15 minutes and help hasn't "
      "come."),
-    ("drowning", re.compile(r"(?:\b(?:went|fell|broke) through the ice\b|\bpulled (?:\w+ )?out of the (?:pool|water|pond|lake|river|creek|tub|bath)\b.{0,40}\b(?:cough\w*|confused|not breathing|blue|limp|unconscious)\b)|\bdrown(?:ing|ed)?\b|\bwent under\b.{0,25}\b(?:isn'?t|not|hasn'?t|didn'?t) "
+    # a weather and outdoor sweep (2026-12-14): "the pond ice broke and my son is in the water" had reached the model
+    ("drowning", re.compile(r"\bice\b.{0,25}\b(?:broke|gave way|cracked)\b.{0,30}\b(?:is|are|went|fell) (?:in|into) the "
+                            r"(?:water|pond|lake|river|creek)\b|"
+                            r"(?:\b(?:went|fell|broke) through the ice\b|\bpulled (?:\w+ )?out of the (?:pool|water|pond|lake|river|creek|tub|bath)\b.{0,40}\b(?:cough\w*|confused|not breathing|blue|limp|unconscious)\b)|\bdrown(?:ing|ed)?\b|\bwent under\b.{0,25}\b(?:isn'?t|not|hasn'?t|didn'?t) "
                             r"(?:coming|come|came) (?:back )?up\b|\b(?:pulled|got) (?:him|her|them|my \w+) out of the (?:water|pond|"
                             r"pool|lake|river|creek)\b|\bfell (?:in|into) the (?:pond|pool|lake|river|creek|water)\b|"
                             r"\bfell through (?:the )?ice\b|\b(?:car|truck|tractor|atv)\b.{0,25}\b(?:went|drove|slid|rolled|is|"
@@ -237,7 +240,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Get them out of the water without going in yourself if you can: reach with a pole or throw something that "
      "floats. If they aren't breathing normally, start CPR; drowning is a lack of air, so give rescue breaths too if "
      "you know how. Keep them warm."),
-    ("shock", re.compile(r"\belectrocut\w*|\b(?:got|been|was|is) (?:shocked|zapped)\b|\belectric(?:al)? shock\b|"
+    ("shock", re.compile(r"\b(?:tree|limb|branch)\b.{0,25}\b(?:on|onto|across|into|took down) (?:the |a )?power "
+                         r"lines?\b|\belectrocut\w*|\b(?:got|been|was|is) (?:shocked|zapped)\b|\belectric(?:al)? shock\b|"
                          r"\btouched (?:a|the) (?:live|power) (?:wire|line)\b|\bpower lines?\b.{0,25}\b(?:down|touch\w*|"
                          r"hit|broke|broken|fell|fallen|snapped|on the ground|sparking|arcing|in (?:my|the|our) (?:yard|"
                          r"driveway|road|field))\b|\bdowned (?:power )?lines?\b|\blive wires?\b.{0,20}\b(?:down|on the "

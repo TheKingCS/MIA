@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2674 files, 554,811 lines; 2674 files describe themselves; 28,039 of 28,185 classes and functions are documented.
+2676 files, 555,068 lines; 2676 files describe themselves; 28,048 of 28,194 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-950 files, 313,324 lines; 13,591 of 13,669 classes and functions documented
+951 files, 313,469 lines; 13,594 of 13,672 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -752,6 +752,7 @@
 - `core/shelf.py`: The shelf (UI-4; prompt 23's review, G1; Zac's answer to Q-43, 2026-11-16: "only what is sent"): a short-lived place for things the person captured and chose to keep, to look at together, combine and send on. The "universal clipboard", without watching the clipboard: something goes on the shelf only
 - `core/shelf_actions.py`: The shelf's changes (UI-4, core/shelf.py) on the action contract in core/actions.py:
 - `core/shelf_plan.py`: Sales teach the shelf (docs/future/JARVIS_BRAINSTORM.md round 20): how many of each printed product to keep ready, from what actually sold, so "print for stock" prints what sells (core/goods.demand does the same for market days).
+- `core/shelter_floor.py`: The shelter floor: danger from the weather or the land happening now, with no one hurt yet, gets what to do first.
 - `core/shop_facts.py`: The workshop's and the job site's reference facts, in code (a shop sweep, 2026-12-02: each went to the model):
 - `core/shop_sums.py`: The workshop's everyday sums, in code (a sweep of making things, 2026-12-01: each went to the model):
 - `core/show_off.py`: Show-off mode (DEC-0031): "MIA, show off for my friends" starts a short narrated tour of what MIA can do, on the person's **real** profile, in front of other people. So the tour is built here, in code, from a filtered copy of the person's data, and the screens it shows are its own cards, never the r
@@ -1255,7 +1256,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1302 files, 154,978 lines; 12,004 of 12,072 classes and functions documented
+1303 files, 155,090 lines; 12,010 of 12,078 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2281,6 +2282,7 @@
 - `tests/test_sheep_sweep.py`: The sheep sweep: everyday sheep questions answered in code.
 - `tests/test_shelf.py`: The shelf (UI-4, core/shelf.py; the review's acceptance row): the same thing captured from the phone, the palette and a drop lands on the shelf the same way; a planted instruction in something shelved changes nothing; an entry is gone after its time; nothing shelved becomes a memory by itself. Also:
 - `tests/test_shelf_plan.py`: Sales teach the shelf (core/shelf_plan.py; Jarvis brainstorm round 20): eight weeks of a printed product's sales, two weeks of them kept on the shelf, less what's on hand, in whole prints; nothing suggested for what hasn't sold; on the Printer page's shop and by voice.
+- `tests/test_shelter_floor.py`: Weather and outdoor dangers said as they happen: what to do first, before any model.
 - `tests/test_shipping_sweep.py`: A shipping and packing sweep (2026-12-12): forty questions a maker asks about shipping handmade goods through whole turns; thirty-nine had gone to the model and processing time got canning's answer.
 - `tests/test_shop_sweep.py`: A sweep of shop and machine questions (2026-12-11): forty small-engine, tractor, metalwork and mending questions went through whole turns with a stubbed model; 25 had gone to the model and 2 to a wrong answer ("why is my small engine smoking?" got the emergency floor's house fire, "how do I keep die
 - `tests/test_shop_sweep_two.py`: A shop sweep two (2026-12-11): forty small engine, generator and tractor questions put through whole turns.

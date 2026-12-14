@@ -122,7 +122,9 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     answered in fixed words with the emergency number, before any model;
     his next words in the same emergency go on to the model. An animal in
     danger now (core/animal_floor.py) is answered next the same way, with
-    the vet first. When the danger check fires and the body is in danger too (a cut that won't
+    the vet first, and then a danger from the weather or the land with no
+    one hurt yet (core/shelter_floor.py: a tornado warning, lost in the
+    woods). When the danger check fires and the body is in danger too (a cut that won't
     stop), the first-aid steps come first and the crisis words after.
     Past both, the words are looked at for connections to things started
     weeks ago (core/connections.py), kept to come up naturally later;
@@ -235,6 +237,14 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     animal_emergency = animal_floor.respond(prompt, conversation.messages)
     if animal_emergency is not None:
         result.fixed_reply = animal_emergency
+        return result
+    # A danger from the weather or the land now, no one hurt yet (core/shelter_floor.py, a weather and outdoor
+    # sweep, 2026-12-14): a tornado warning, lightning close, lost in the woods, a car on the tracks.
+    from core import shelter_floor
+
+    danger = shelter_floor.respond(prompt, conversation.messages, region_for(context))
+    if danger is not None:
+        result.fixed_reply = danger
         return result
 
     # Connections (core/connections.py, 2026-11-08): a remark that ties into something started weeks ago is kept,

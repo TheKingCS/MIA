@@ -8,9 +8,8 @@ The reply opens with the vet (`VET_FIRST`) and then the first thing to do for th
 the first that fits is said). A question asked ahead ("how do I treat bloat?", "what is colic?") is never one: those
 go on to their own answers. A person hurt beside the animal is the person floor's, which runs first in a turn.
 An emergency of a kind in `_OWN_KINDS` the animals' own answers already cover and send to the vet (a dog's grapes, a
-goat's bloat: `_own_answer`)
-gets that fuller answer instead. `respond(words, history)` is the same, but None when the reply was already said in this conversation, so the next
-words in the same emergency go on to the model.
+goat's bloat: `_own_answer`) gets that fuller answer instead. `respond(words, history)` is the same, but None when
+the reply was already said in this conversation, so the next words in the same emergency go on to the model.
 How: pure logic, regexes over the words lowercased; the animals are the person floor's `_ANIMAL` words. Every
 reply's advice follows common veterinary first aid (AVMA's and the state extension services'), and none gives a
 drug or a dose: those are the vet's.
