@@ -4,8 +4,8 @@ What it is: the tests for a beekeeping sweep (2026-12-13), in which 10 of 40 eve
 the model.
 What it does: checks each of those questions now has a route to animal_facts and the answer recorded (`BEES_FOUR`
 for brood, drones and selling honey; older rows widened for a mite count, treating and crystallized honey; and the
-swarm, syrup and sting answers), that "mites" with no bees or hive named still asks which animal, and that the sting
-answer names anaphylaxis and the person's emergency number.
+swarm, syrup and sting answers), that "mites" with no animal named still asks which animal and hens' mites get the
+chickens' answer (since a seventh mixed sweep, 2026-12-14), never varroa's, and that the sting answer names anaphylaxis and the person's emergency number.
 How: `_own_tool_for` picks the tool and `animal_facts.say` is called with the question; nothing touches the model.
 """
 
@@ -38,10 +38,16 @@ def test_each_beekeeping_question_goes_to_its_own_answer(question):
     assert animal_facts.say(SimpleNamespace(), question).startswith(ROUTED[question])
 
 
-@pytest.mark.parametrize("question", ["how do I treat for mites?", "how do I check my hens for mites?"])
+@pytest.mark.parametrize("question", ["how do I treat for mites?"])
 def test_mites_without_bees_named_still_ask_which_animal(question):
     """Hens and goats get mites too, so the bee rows need varroa, bees or a hive named."""
     assert animal_facts.say(SimpleNamespace(), question).startswith("Which animal?")
+
+
+def test_mites_on_hens_get_the_chickens_answer_never_the_bees():
+    """Hens' mites have their own answer since a seventh mixed sweep (2026-12-14), and it's never varroa's."""
+    answer = animal_facts.say(SimpleNamespace(), "how do I check my hens for mites?")
+    assert answer.startswith("Mites or lice on chickens") and "varroa" not in answer.lower()
 
 
 def test_a_sting_allergy_names_anaphylaxis_and_the_emergency_number():

@@ -395,7 +395,22 @@ RIGGING = (
 # Hand tools and sharpening, checked after `RIGGING` (a hand tools sweep, 2026-12-12: 26 of 40 went to the model).
 # The axe, knife and shovel's sharpening and an axe's handle keep their older rows (core/woods_rules, `RULES` below).
 TOOLCARE = (
-    # keeping tools from rusting in a shed (a mixed sweep, 2026-12-14)
+    # keeping tools from rusting in a shed (a mixed sweep, 2026-12-14); a knife that won't hold an edge, a tool battery
+    # that won't charge (a seventh)
+    (r"\bknife\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t) (?:hold|keep|stay) (?:an |its |a )?(?:edge|sharp)\b"
+     r"|\bknife\b[^?]*\b(?:dulls?|goes dull|gets dull) (?:so |too )?(?:fast|quickly)\b",
+     "A knife that won't hold an edge: most often the edge was never fully sharpened. A wire edge (burr) left on it "
+     "folds over on first use; finish by stropping on leather or cardboard, a few light alternating strokes. Hold "
+     "one steady angle (about 20 degrees a side for a working knife; too thin an edge rolls). Cut on wood or plastic, "
+     "never on glass, stone or a plate, and hone it lightly on a steel before each use. If it still dulls in minutes, "
+     "it's soft steel, and no sharpening fixes that."),
+    (r"\b(?:drill|tool|saw|impact|cordless|power tool)'?s? batter(?:y|ies)\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t|not) "
+     r"(?:charge|charging|hold a charge|take a charge)\b",
+     "A cordless tool battery that won't charge: read the charger's light (the code on its label or manual: a "
+     "blinking light often means too hot or too cold, so let it sit indoors at room temperature an hour). Clean the "
+     "contacts on the battery and charger. A lithium pack drained flat and stored can drop too low for the charger "
+     "to wake it; some chargers recover it if left on, and a pack that won't is done. Swollen, cracked, hot or "
+     "smelling: stop, keep it outside on concrete, and take it to battery recycling, never the trash."),
     (r"^(?![^?]*\b(?:off|remove|removing|clean\w*|get rid)\b)[^?]*?(?:\btools?\b[^?]*\bfrom rust\w*\b|\b(?:keep|prevent|stop)\w*\b[^?]*\brust\w*\b[^?]*\btools?\b)",
      "Keeping tools from rusting: wipe them clean and dry after each use and give them a light coat of oil (a rag "
      "with 3-in-1 or boiled linseed oil, or a bucket of sand mixed with a little oil to plunge shovels and hoes into). "

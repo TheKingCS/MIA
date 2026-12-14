@@ -247,6 +247,13 @@ RULES_TWO = (
 
 
 WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, bleach, a spring box, the well itself; first
+    # a rain barrel overflowing (a seventh mixed sweep, 2026-12-14)
+    (r"\brain ?barrels?\b[^?]*\b(?:overflow\w*|spill\w* over|fills? up too fast|too full)\b",
+     "A rain barrel that overflows: an inch of rain on 1,000 sq ft of roof is about 600 gallons, so every barrel "
+     "fills fast. Fit an overflow port near the top with a hose leading the extra at least 6 ft from the house "
+     "(overflow at the foundation means a wet basement), or link a second barrel to it, side by side with a short "
+     "hose between their overflow ports. A downspout diverter sends water to the barrel only until it's full, then "
+     "back down the spout. Keep a fine screen on the top for mosquitoes."),
     (r"\bwater ?logged\b|\bpressure tank\b[^?]*\b(?:full of water|lost (?:its )?air|no air|bladder)\b",
      "A waterlogged pressure tank (the pump clicks on and off every few seconds, the tank sounds full when you knock "
      "on it): turn the pump's breaker off, open a faucet to drain the system to zero, and check the tank's air at "

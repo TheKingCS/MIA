@@ -349,7 +349,8 @@ RULES = (
      "spot, in single rows with the bark side up, a few inches between rows. Cover only the top, never the sides: "
      "air has to move through. Cross-stacked ends hold the rows up. Keep it at least 20 to 30 feet from the house so "
      "it doesn't bring termites and fire close."),
-    (r"\bwhat(?:'s| is) creosote\b|\bcreosote\b[^?]*\b(?:prevent|stop|avoid|less|build ?up|dangerous)\b",
+    (r"\bwhat(?:'s| is) creosote\b|\bcreosote\b[^?]*\b(?:prevent|stop|avoid|less|build ?up|dangerous)\b"
+     r"|\b(?:chimney|flue|stove ?pipe)\b[^?]*\b(?:has|have|got|full of|lot of|lots of) (?:some |a lot of )?creosote\b",  # a seventh mixed sweep
      "Creosote: tar from wood smoke that condenses in a cool chimney, the cause of most chimney fires. It builds fast "
      "from wet wood, smouldering low fires and an oversized or cold flue. Less of it: dry wood under 20 percent, a hot "
      "fire for 15 to 20 minutes after each load, and no all-night smoulder with the air shut down. Have the chimney "
@@ -963,7 +964,14 @@ SANITATION = (
 )
 
 WINTER = (
-    # a propane tank in the cold (a mixed sweep, 2026-12-14)
+    # a propane tank in the cold (a mixed sweep, 2026-12-14); solar batteries flat by morning (a seventh)
+    (r"\b(?:solar |battery )?(?:batter(?:y|ies)|bank)\b[^?]*\b(?:die|dies|dead|flat|empty|run down|runs? out)\b[^?]*\b(?:overnight|by morning|at night|every night)\b",
+     "Solar batteries flat by morning, the usual causes: the loads at night are bigger than you think (add up each "
+     "device's watts times its hours, and look for a fridge, a well pump, an inverter left on with nothing running, "
+     "which can draw 20 to 50 W by itself); the panels aren't filling them in the day (short winter days, shade, dirty "
+     "panels: check the charge controller reaches absorb or float by afternoon); or the batteries are worn (lead-acid "
+     "past a few years, or ones run below half too often hold far less). Fix the cause: cut night loads, add panels, "
+     "or replace the bank; and set the inverter's low-voltage cutoff so it never drains lead-acid below about 50%."),
     (r"\bpropane (?:tanks?|bottles?|cylinders?)\b[^?]*\b(?:freez\w*|frost\w*|icing|in the cold)\b|\bpropane\b[^?]*\b(?:freezing up|frosting up|frozen)\b",
      "A propane tank in the cold: propane boils off as gas less in the cold, so the pressure drops and a small tank "
      "frosts over and can't keep up. Keep it at least 30% full in winter, clear snow off it so the sun can reach it, "

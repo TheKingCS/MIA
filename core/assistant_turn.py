@@ -4212,6 +4212,38 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventh mixed day (a mixed sweep, 2026-12-14: 24 of 30 problems said as they are went to the model, and fog
+    # between a window's panes got the humid-room answer): new rows, and older ones heard.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:chickens|hens) have (?:mites|lice)|(?:my|our|the) rabbit (?:isn'?t|is not) eating|(?:my|our|the) horse is (?:limping|lame)|(?:my|our|the) bees are robbing(?: each other)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) garlic is sprouting|(?:my|our|the) potatoes are turning green|(?:my|our|the) canning jars didn'?t seal|(?:my|our|the) cheese is too crumbly|(?:my|our|the) butter won'?t come(?: together)?|(?:my|our|the) cast iron (?:pan |skillet )?is sticky"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) lettuce is bolting|(?:my|our|the) peppers aren'?t turning red"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) cucumbers taste bitter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) apples have worms|(?:my|our|the) pond is green"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) onions are rotting in storage|(?:my|our|the) roof has ice dams|(?:my|our|the) chimney has creosote|(?:my|our|the) solar batteries (?:die|are dead|go flat) overnight"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) knife won'?t hold an edge|(?:my|our|the) (?:drill|tool) battery won'?t charge"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) basement is damp|(?:my|our|the) window is foggy between the panes"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) rain barrel overflows"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fire)?wood is too wet to burn"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixth mixed day (a mixed sweep, 2026-12-14: 22 of 30 problems said as they are went to the model, and a garage
     # door got a house door's answer): new rows, and older ones that hear a problem said as it is.
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

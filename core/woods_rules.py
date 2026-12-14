@@ -257,7 +257,16 @@ _SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, nev
 # maple sap boiled, finished, filtered and kept, and nuts gathered, dried and cracked (a sugarbush and nut sweep,
 # 2026-12-12: each went to the model), and a maple's size to tap and cloudy syrup (a side-project sweep, 2026-12-13); checked first, before tapping's and acorns' older rows (a birch keeps the
 # foraging sweep's row)
-FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (a mixed sweep, 2026-12-14)
+FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (a mixed sweep, 2026-12-14); wood too
+    # wet to burn (a seventh)
+    (r"^(?![^?]*\b(?:keep|cover|store|stack|kindling|from getting)\b)[^?]*?\b(?:fire ?wood|wood|logs?)\b[^?]*"
+     r"\b(?:too wet|(?:is|are|still) (?:wet|green)|unseasoned|hiss\w*|sizzl\w*|won'?t burn|doesn'?t burn)\b",
+     "Wood too wet to burn well: it hisses, smokes, gives little heat and coats the chimney in creosote. Check it: a "
+     "moisture meter on a freshly split face reads under 20% when it's ready; seasoned wood is lighter, cracked at "
+     "the ends and rings when two pieces knock. For now: split it small, stand it near (not against) the stove a "
+     "day ahead, and mix it into a hot fire of dry wood rather than burning it alone, never smouldering with the air "
+     "shut down. For next year: split, stack off the ground in the sun and wind, top covered, sides open, 6 to 12 "
+     "months (oak about two years)."),
     (r"\b(?:split\w*|make|making|cut\w*)\b[^?]*\bkindling\b|\bkindling\b[^?]*\b(?:split\w*|best way|make)\b",
      "Splitting kindling: straight-grained, dry softwood (pine, cedar, spruce) or a knot-free piece of hardwood, cut "
      "about a foot long. Stand it on a block and split it with a hatchet, tapping the hatchet in and then striking the "

@@ -846,7 +846,8 @@ STOCK = (
      "genital opening. A buck shows a round tube (a circle with a hole), a doe a slit (a V or a line) that points "
      "toward the tail. Easiest at about 8 weeks; on older bucks the testicles are plain. Kits are hard to tell before "
      "about 4 to 6 weeks: check again before you sell or separate them."),
-    (r"\b(?:gi|gut|gastrointestinal) stasis\b|\b(?:rabbit|bunny)\b[^?]*\b(?:no poop|not pooping|stopped pooping|bloat\w*)\b",
+    (r"\b(?:gi|gut|gastrointestinal) stasis\b|\b(?:rabbit|bunny)\b[^?]*\b(?:no poop|not pooping|stopped pooping|bloat\w*)\b"
+     r"|\b(?:rabbit|bunny)\b[^?]*\b(?:isn'?t|is not|not|stopped|won'?t|quit) eating\b",  # a rabbit not eating (a seventh mixed sweep)
      "GI stasis is a rabbit's gut slowing or stopping: it stops eating and pooping (or the droppings shrink), sits "
      "hunched and may grind its teeth in pain. It's an emergency: a rabbit can die within a day or two. Call a vet "
      "who sees rabbits now. While you reach one: keep it warm, offer hay, fresh greens and water, and encourage it to "
@@ -3150,7 +3151,22 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
     # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
     # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth);
-    # telling whether a hen is laying (a fifth); a goat or sheep off its feed (a sixth)
+    # telling whether a hen is laying (a fifth); a goat or sheep off its feed (a sixth); a horse limping, mites on
+    # chickens (a seventh)
+    (r"\b(?:horses?|ponies|pony|mares?|geldings?|donkeys?|mules?)\b[^?]*\b(?:limp\w*|lame|won'?t put weight|favou?ring)\b",
+     "A horse limping: first look at the foot. Pick it out and check for a stone, a nail or a cut; feel the hoof for "
+     "heat and the pulse at the back of the fetlock (a strong, bounding pulse means pain in the foot). A hot foot "
+     "with a strong pulse that came on suddenly is most often a hoof abscess: the farrier or vet opens and drains it "
+     "and it's sound in days. Call the vet the same day if it won't put weight on the leg at all, there's swelling "
+     "up the leg, a wound near a joint, or it rocks back on its heels with hot front feet (laminitis: call now and "
+     "keep it off grass). Rest it in a stall or small pen until you know."),
+    (r"\b(?:chickens?|hens?|flock|birds|coop|roosters?)\b[^?]*\b(?:mites?|lice|louse)\b|\b(?:mites?|lice)\b[^?]*\b(?:chickens?|hens?|coop)\b",
+     "Mites or lice on chickens: check a few birds at night with a flashlight, under the wings and around the vent "
+     "(red mites hide in the coop's cracks by day and feed at night; northern fowl mites and lice stay on the bird). "
+     "Treat every bird, not just the ones you saw, with a poultry dust or spray labeled for them (permethrin is "
+     "common; read the label for any egg withdrawal), and repeat in 7 to 10 days to catch the hatch. Clean out all "
+     "the bedding, spray or dust the roosts, nest boxes and cracks, and give them a dust bath with dry dirt and a "
+     "little wood ash. Check monthly after."),
     (r"\b(?:goats?|sheep|ewes?|does?|bucks?|wethers?|lambs?|kids?)\b[^?]*\b(?:isn'?t|aren'?t|not|won'?t|stopped|quit) eating\b"
      r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b",
      "A goat or sheep off its feed is the first sign of most illness, so look today. Take her temperature (rectal: "

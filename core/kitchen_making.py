@@ -967,6 +967,12 @@ GRAIN = (
 
 
 FIRE = (
+    # sticky cast iron (a seventh mixed sweep, 2026-12-14)
+    (r"\bcast ?iron\b[^?]*\b(?:sticky|tacky|gummy)\b|\b(?:sticky|tacky|gummy)\b[^?]*\bcast ?iron\b",
+     "Sticky cast iron is too much oil that didn't fully cure. Bake it upside down at 450 to 500 F for an hour (foil "
+     "on the rack below) and let it cool in the oven: that usually sets it hard. Still gummy: scrub it with hot "
+     "water and a stiff brush or steel wool, dry it on the burner, and re-season with a very thin coat, wiped off "
+     "until it looks dry, then baked again. Use less oil each time."),
     # seasoning cast iron (a fourth mixed sweep, 2026-12-14), before the rust and soap rows, which keep their questions
     (r"^(?![^?]*\b(?:rust\w*|soap\w*|grill|grates?)\b)[^?]*(?:\bseason\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\bseason\w*\b)",
      "Seasoning cast iron: wash and dry it fully (a minute on the burner drives the last water out), then rub a very "
@@ -1913,7 +1919,20 @@ CANNING = (
 
 FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
     # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep); a canner's lid that won't
-    # open, sourdough too sour (a sixth)
+    # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh)
+    (r"\b(?:cheese|cheddar|curds?)\b[^?]*\b(?:too )?(?:crumbly|crumbles|dry and crumbly)\b",
+     "Crumbly homemade cheese, the usual causes: too much acid before pressing (the culture left too long or too "
+     "warm, so the curd dries and breaks), curds cut too small or cooked too hot or too long, too much salt, or too "
+     "little pressing weight. Next time: shorten the ripening, cut the curd to the size the recipe says, heat slowly "
+     "(about 2 degrees every 5 minutes), and press at the full weight. A crumbly one is still good to eat: crumble it "
+     "on salads or melt it."),
+    (r"\bbutter\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t|not) (?:come|come together|form|separate|turn)\b"
+     r"|\bcream\b[^?]*\bwon'?t (?:turn (?:in)?to|become) butter\b",
+     "Butter that won't come: the cream's temperature is the usual cause. About 55 to 60 F is right; too cold and it "
+     "only whips, too warm and it turns greasy and won't gather (set the jar in cool water for a while). Fill the jar "
+     "or churn no more than half full so it can slosh, and keep going: it often stays whipped cream for a long time, "
+     "then breaks into grains all at once. Cream from a cow late in her milking, or very fresh cream, can take much "
+     "longer; letting it ripen a day at cool room temperature helps."),
     (r"\b(?:pressure )?canner'?s?\b[^?]*\blid\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t)\b[^?]*\b(?:open|come off|budge|turn)\b"
      r"|\b(?:stuck|jammed)\b[^?]*\bcanner\b[^?]*\blid\b|\bcanner\b[^?]*\blid\b[^?]*\bstuck\b",
      "A pressure canner lid that won't open: never force it, there may still be pressure inside. Turn the heat off "

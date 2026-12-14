@@ -480,7 +480,14 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
     # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout; a third: a wobbly table, the stove's
     # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks; a
-    # sixth: a garage door that won't close, one faucet's low pressure
+    # sixth: a garage door that won't close, one faucet's low pressure; a seventh: fog between a window's panes
+    (r"\b(?:fog\w*|cloud\w*|condensation|moisture|haz\w*|wet)\b[^?]*\bbetween (?:the )?(?:panes|glass)\b",
+     "Fog between a window's panes means the seal of the double-glazed unit has failed: the insulating gas has "
+     "leaked out and damp air got in, so it won't clear by wiping or by lowering the room's humidity. It's a cold "
+     "spot more than an emergency. The fix is a new sealed glass unit (an insulated glass unit, IGU) fitted into the "
+     "old frame: a glass shop measures and makes it, far cheaper than a new window; check the window's warranty "
+     "first, as seals are often covered for 10 to 20 years. Defogging services drill and dry it, but the seal stays "
+     "broken."),
     (r"\bgarage doors?\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:close|shut|go down|stay (?:down|closed))\b"
      r"|\bgarage doors?\b[^?]*\b(?:goes|comes|bounces|reverses) back up\b",
      "A garage door that won't close (it starts down, then goes back up, or the opener's light blinks): it's almost "
@@ -724,7 +731,8 @@ HEATING = (
      "fans, check that the dryer vents outside, fix leaks and grade water away, and run the AC (it dehumidifies). A "
      "dehumidifier helps a basement over about 60%, sized by pints a day (35 to 50 for a damp basement) with its hose "
      "to a drain."),
-    (r"\bcondensation\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:condensation|sweat\w*|foggy|wet inside)\b",
+    (r"^(?![^?]*\bbetween (?:the )?(?:panes|glass)\b)[^?]*?(?:\bcondensation\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:condensation|"
+     r"sweat\w*|foggy|wet inside)\b)",  # between the panes is a failed seal (a seventh mixed sweep, 2026-12-14)
      "Condensation on windows means the air inside is too humid for the cold glass. Lower the humidity (bath and "
      "kitchen fans, fewer houseplants and open pots, no drying laundry inside, a dehumidifier), keep air moving over "
      "the glass (blinds open a little, a ceiling fan), and add a storm window or film so the inner pane is warmer. "
