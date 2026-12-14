@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-third mixed day (laundry and mending said as they are, 2026-12-14: 28 of 30 went to the model).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:shirt|jeans|pants|clothes|dress|hoodie) shrank(?: in the (?:wash|dryer))?|there'?s (?:a )?(?:grease|oil) stain on (?:my|our|the) (?:shirt|sweater|jeans|pants|clothes|dress|hoodie|jacket|coat|sheets?|tablecloth|towels?)|(?:my|our|the) whites (?:turned|went|came out) (?:pink|blue|gr[ae]y)|(?:my|our|the) (?:sweater|sweaters|clothes) (?:is|are) pilling|(?:my|our|the) towels smell (?:musty|sour|bad)|there'?s (?:blood|candle wax|wax|ink|sap|pitch) on (?:my|our|the) (?:shirt|sweater|jeans|pants|clothes|dress|hoodie|jacket|coat|sheets?|tablecloth|towels?)|(?:my|our|the) clothes come out (?:of the dryer )?wrinkled|(?:my|our|the) (?:wool )?sweater (?:got )?felted|(?:my|our|the) (?:washer|washing machine|dryer) leaves lint on everything|there'?s mildew on (?:my|our|the) shower curtain|(?:my|our|the) (?:clothes|laundry) (?:is|are) full of static|(?:my|our|the) dryer sheets leave (?:spots|stains|marks)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there'?s a hole in (?:my|our|the) socks?|(?:the|a) button (?:fell|came|popped) off (?:my|our|the) (?:coat|shirt|jacket|pants|jeans)|(?:my|our|the) sewing machine keeps skipping stitches|(?:my|our|the) thread keeps (?:breaking|snapping)|(?:my|our|the) bobbin thread is (?:tangled|bunching up)|(?:my|our|the) boots are leaking|(?:my|our|the) (?:jacket |coat |pants )?zipper (?:split open|came apart|is stuck)|(?:my|our|the) leather boots are (?:cracking|cracked|dried out)|the hem came down on (?:my|our|the) (?:pants|jeans|skirt|dress)|(?:my|our|the) work gloves are worn through|(?:my|our|the) (?:jeans|pants) (?:are|is) too long|(?:my|our|the) (?:rain )?jacket isn'?t waterproof any ?more|the elastic is (?:shot|gone) (?:on|in) (?:my|our|the) (?:pants|shorts)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-second mixed day (everyday car troubles said as they are, 2026-12-14: 21 of 30 went to the model,
     # and "the car is burning oil" got the fire floor; "the truck smells like gas" keeps the floor, a fuel leak).
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

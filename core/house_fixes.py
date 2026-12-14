@@ -2081,6 +2081,37 @@ ORGANIZE = (
 # sneakers, pilling, a no-sew hem, a fitted sheet, storing winter clothes, moths and washing by hand. Checked before
 # the exclusion, with the cleaning rows.
 LAUNDRY_TWO = (
+    # a twenty-third mixed sweep (2026-12-14): laundry troubles said as they are
+    # a wool sweater that shrank is craft_rules' unshrinking row, never this one
+    (r"\b(?:shirt|jeans|pants|clothes|dress|hoodie)\b[^?]*\bshr[au]nk\b(?![^?]*\b(?:sweater|wool)\b)",
+     "Clothes that shrank: cotton can often be stretched back. Soak it 30 minutes in lukewarm water with a "
+     "big squirt of hair conditioner or baby shampoo, press the water out without wringing, then gently stretch it to "
+     "size and let it dry flat (pinned or weighted). Next time cold water and low heat or hang to dry; a shrunk "
+     "synthetic won't come back."),
+    (r"\bwhites?\b[^?]*\b(?:turned|went|came out|are) (?:pink|blue|grey|gray|dingy)\b",
+     "Whites that picked up color from a red or a new dark: don't dry them, the heat sets it. Rewash right away in "
+     "cold with a color run remover (or an oxygen bleach soak for a few hours, chlorine bleach for all-cotton whites "
+     "only). Keep new darks and reds apart for their first few washes."),
+    (r"\b(?:wool|sweater)\b[^?]*\bfelted\b",
+     "A wool sweater felted: the fibers have locked, so it won't fully come back, but a soak in lukewarm water with "
+     "hair conditioner, then gentle stretching while damp and drying flat, can win back a size. Otherwise it's good "
+     "felt for mittens, a hat or pot holders. Wool washes cold on a wool cycle or by hand, and dries flat."),
+    (r"\b(?:washer|washing machine|dryer)\b[^?]*\blint (?:on|all over) everything\b|\blint all over (?:my |the )?(?:clothes|laundry)\b",
+     "Lint all over the laundry: wash towels and fleece apart from darks, don't overload, clean the dryer's lint "
+     "screen every load (and the washer's filter if it has one, often behind a small door at the bottom front). A "
+     "half cup of white vinegar in the rinse loosens lint, and a short tumble with no heat takes it off after."),
+    (r"\bmildew on (?:the |my |a )?shower curtain\b|\bshower curtain\b[^?]*\b(?:mildew\w*|moldy|mold)\b",
+     "A mildewed shower curtain or liner: wash it in the machine on warm with a couple of towels (they scrub it), "
+     "detergent and a half cup of baking soda, then a half cup of vinegar in the rinse; hang it back to dry spread "
+     "out. Spread it wide after each shower and run the fan, and it stays clean longer."),
+    (r"\bclothes\b[^?]*\bcome out (?:of the dryer )?wrinkled\b",
+     "Clothes coming out wrinkled: take them out as soon as the dryer stops and hang or fold them warm. Don't "
+     "overload it, and use permanent press for shirts (it cools down at the end). Wrinkled already: toss them back in "
+     "with a damp towel for 10 minutes."),
+    (r"\bdryer sheets?\b[^?]*\b(?:spots?|stains?|marks?)\b",
+     "Greasy spots from dryer sheets: the softener melted onto the clothes, usually on a hot load that wasn't full. "
+     "Rub the spot with a bar of soap or dish soap and rewash warm. Use them on a fuller load and lower heat, or "
+     "switch to wool dryer balls."),
     (r"\brust (?:stains?|marks?)\b[^?]*\b(?:clothes|shirt|fabric|laundry|jeans|whites?)\b|\brust\b[^?]*\bout of (?:clothes|fabric)\b",
      "Rust stains on clothes: never bleach (it sets rust). Lemon juice and salt rubbed in, laid in the sun for an "
      "hour or two, then washed; or a rust remover made for fabric (oxalic acid kind, like Whink), following its "
@@ -2103,7 +2134,7 @@ LAUNDRY_TWO = (
      "insert: under about 15 lb, a large front-loader on gentle with cold water and mild detergent, then dry flat or "
      "on low (heavier ones need a laundromat machine or spot cleaning). Glass bead fills take low heat; plastic "
      "pellets, no heat."),
-    (r"\bstatic\b[^?]*\b(?:clothes|laundry|dryer|cling)\b|\bstatic cling\b",
+    (r"\bstatic\b[^?]*\b(?:clothes|laundry|dryer|cling)\b|\bstatic cling\b|\b(?:clothes|laundry)\b[^?]*\bfull of static\b",
      "Static in clothes: take things out of the dryer while very slightly damp (overdrying causes it), dry synthetics "
      "on low or hang them, use wool dryer balls or a ball of foil in the dryer, or a dryer sheet. A quick fix: a metal "
      "hanger run over the clothes, or a little lotion on your hands."),
@@ -2327,7 +2358,8 @@ CLEANING = (
      " 5 minutes, and wash in warm water; a soak in an oxygen bleach solution for older stains. On carpet, blot, the"
      "n a mix of dish soap, white vinegar and warm water, blot and rinse. In mugs, scrub with a paste of baking soda"
      " and water."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) ink (?:out of|from|off) (?:a |my |the )?(?:shirt|clothes|pants|jeans|fabric|couch)\b|\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a )?(?:pen|ink) stains?\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) ink (?:out of|from|off) (?:a |my |the )?(?:shirt|clothes|pants|jeans|fabric|couch)\b|\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:a )?(?:pen|ink) stains?\b|"
+     r"\b(?:ink|pen) (?:on|all over) (?:my |the |a )?(?:shirt|clothes|pants|jeans|couch)\b",
      "Ink on fabric: lay the stain face down on a paper towel and dab the back with rubbing alcohol (or hand sanitiz"
      "er) on a cloth, moving the towel to a clean spot as the ink lifts. Then rub in liquid detergent and wash in th"
      "e warmest water the label allows. Test the alcohol on a hidden seam first. Don't dry it until it's gone."),
@@ -2473,7 +2505,8 @@ CLEANING = (
      "towels, bag it and put it in the outside trash. Mop and disinfect the area, wash bedding or cloth hot, then wash "
      "your gloved hands, take the gloves off, and wash again. The smell lingers in what they soaked: wash or throw it "
      "out, and an enzyme cleaner helps. Then seal the way in (ask \"how do I keep mice out of my house?\")."),
-    (r"\b(?:blood|bloodstains?)\b[^?]*\b(?:out of|off|from|stain)\b|\bget (?:a )?blood(?: stain)? out\b",
+    (r"\b(?:blood|bloodstains?)\b[^?]*\b(?:out of|off|from|stain)\b|\bget (?:a )?blood(?: stain)? out\b|"
+     r"\bblood on (?:the |my |a )?(?:sheets?|shirt|clothes|pants|jeans|pillow\w*|towels?|mattress|sweater)\b",
      "Blood out of fabric: cold water only, never hot (heat sets it). Rinse it from the back of the stain under cold "
      "running water, then rub in a little dish soap or salt paste, or dab 3% hydrogen peroxide on it (test a hidden "
      "spot first on colors: it can bleach), and rinse. Dried, soak it in cold water with an enzyme detergent for an hour "
@@ -2587,7 +2620,8 @@ CLEANING = (
      "with a kettle of hot (not boiling, for PVC) water. Pull the stopper and clean the hair and gunk off it. A sink that "
      "smells of sewer: a drain that's rarely used has a dry trap (run water in it), or a vent problem. A garbage disposal: "
      "ice and coarse salt, then citrus peel. Rotten-egg smell that isn't the drain: treat it as gas and get out."),
-    (r"\b(?:candle )?wax\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:fabric|carpet|clothes|shirt|tablecloth|rug|couch)\b",
+    (r"\b(?:candle )?wax\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:fabric|carpet|clothes|shirt|tablecloth|rug|couch)\b|"
+     r"\b(?:candle )?wax on (?:the |my |a )?(?:fabric|carpet|clothes|shirt|tablecloth|rug|couch)\b",
      "Candle wax off fabric: let it harden (an ice cube in a bag speeds it), then scrape off what you can with a dull "
      "knife. Lay a paper bag or plain paper towel over the rest and run a warm (not hot) iron over it, moving the paper "
      "to a clean spot as it soaks up the wax. A colored candle's dye left behind: rubbing alcohol dabbed on, then wash. "

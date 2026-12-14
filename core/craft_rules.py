@@ -289,7 +289,8 @@ SEWING = (
      "the fabric (ballpoint or stretch for knits, denim for heavy), put in fully up with the flat side to the back, "
      "rethreaded with the foot up, and the fabric not pulled while sewing. Still skipping: the timing may be off, a shop "
      "job."),
-    (r"\bthread\b[^?]*\b(?:bunch\w*|nest\w*|loop\w*|tangl\w*)\b[^?]*\b(?:under\w*|bottom|bobbin)\b|\bbird'?s nest\b",
+    (r"\bthread\b[^?]*\b(?:bunch\w*|nest\w*|loop\w*|tangl\w*)\b[^?]*\b(?:under\w*|bottom|bobbin)\b|\bbird'?s nest\b|"
+     r"\bbobbin thread\b[^?]*\b(?:tangl\w*|bunch\w*|nest\w*|loop\w*)\b",
      "Thread bunching underneath (a bird's nest) is almost always the top thread: it isn't in the tension discs. "
      "Rethread the top with the presser foot UP so the discs open, then sew with the foot down. Also check the bobbin "
      "goes in the right way round and hold both threads back for the first few stitches."),
@@ -321,7 +322,7 @@ SEWING = (
      "A serger (an overlocker) sews a seam, trims the edge and wraps it in thread loops in one pass, with 3 to 5 "
      "threads, the way store-bought clothes are finished. Great for knits and seam finishing; it doesn't replace a "
      "regular machine (no topstitching or zippers). Threading is fiddly: tie new threads onto the old ones."),
-    (r"\bsew\w*\b[^?]*\bbutton\b(?!hole)|\bbutton\b[^?]*\bsew\w*\b(?![^?]*hole)",
+    (r"\bsew\w*\b[^?]*\bbutton\b(?!hole)|\bbutton\b[^?]*\bsew\w*\b(?![^?]*hole)|\bbutton (?:fell|came|popped) off\b",
      "Sewing on a button: double thread knotted, come up from the back where it goes, through the holes 6 to 8 times "
      "with a pin across the top to leave slack, then pull the pin, wrap the thread round the stitches under the button "
      "a few times (the shank, so it buttons easily), and knot off at the back."),
@@ -3149,6 +3150,16 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
 
 
 MEND_HOW = (
+    # a twenty-third mixed sweep (2026-12-14): mending said as it is
+    (r"\belastic\b[^?]*\b(?:shot|gone|stretched out|worn out|dead|loose)\b|\breplac\w*\b[^?]*\belastic\b",
+     "Worn-out elastic in a waistband: snip a couple of stitches inside the casing, pin new elastic (the same width) "
+     "to the old, and pull the old out so it draws the new through. Size it snug round your waist less an inch or "
+     "two, overlap the ends an inch and zigzag them, then stitch the opening shut. A sewn-in waistband: sew new "
+     "elastic inside, stretching it as you go."),
+    (r"\b(?:work |leather )?gloves\b[^?]*\b(?:worn through|have holes?|holes? in)\b",
+     "Work gloves worn through: leather ones patch well, a scrap of leather glued (contact cement) and stitched over "
+     "the hole with waxed thread or a glover's needle; a worn fingertip can be cut off and a new tip sewn on. Rub in "
+     "a leather conditioner to keep them soft. Cheap cloth or coated gloves aren't worth it: replace them."),
     (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\b(?:jeans|pants|trousers|overalls|jacket|coat|"
      r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b"
      r"|\b(?:jeans|pants|overalls|coveralls)\b[^?]*\b(?:ripped|tore|torn|has a hole|have a hole|wore through)\b",  # an eighth mixed sweep
@@ -3157,12 +3168,14 @@ MEND_HOW = (
      "it, then stitch around the edge, and on a machine run rows of straight stitches back and forth across the worn "
      "area to reinforce it. An iron-on patch, stitched round its edge too, is the quick way. Gloves: leather patches "
      "sewn with waxed thread and a glover's needle."),
-    (r"\bdarn\w*\b|\b(?:fix|mend|patch|repair)\w*\b[^?]*\bhole\w*\b[^?]*\b(?:socks?|sweaters?|wool)\b",
+    (r"\bdarn\w*\b|\b(?:fix|mend|patch|repair)\w*\b[^?]*\bhole\w*\b[^?]*\b(?:socks?|sweaters?|wool)\b|"
+     r"\bholes? in (?:my |the |a )?(?:socks?|sweaters?)\b",
      "Darning a sock or sweater: wool yarn like the garment's and a blunt darning needle, with a darning egg (or a "
      "lightbulb or orange) inside. Run lines of stitches across the hole, catching good fabric beyond it, then weave "
      "lines the other way over and under them, like a little loom, until it's filled. Keep it loose so it doesn't "
      "pucker."),
-    (r"\bhem\w*\b[^?]*\b(?:pants|jeans|trousers|skirt|dress|curtains?)\b|\b(?:shorten\w*)\b[^?]*\b(?:pants|jeans|trousers)\b",
+    (r"\bhem\w*\b[^?]*\b(?:pants|jeans|trousers|skirt|dress|curtains?)\b|\b(?:shorten\w*)\b[^?]*\b(?:pants|jeans|trousers)\b|"
+     r"\b(?:pants|jeans|trousers) (?:are|is) too long\b",
      "Hemming pants: put them on with the shoes you'll wear, and pin the length you want. Off, measure that all round, "
      "cut leaving 1 1/2 in, fold up 1/2 in and press, then fold up 1 in more and press. Stitch near the inner fold by "
      "machine, or by hand with a blind hem stitch so it doesn't show. For jeans, keep the original hem by folding it up, "
@@ -3194,7 +3207,8 @@ MEND_HOW = (
      "Waterproofing boots: clean and dry them first. Smooth leather, a wax (Sno-Seal, beeswax blends) warmed in with a "
      "hairdryer and worked into the seams and welt; oiled leather, the maker's oil; suede and fabric boots, a spray "
      "made for them. Let it soak in overnight. Redo it when water stops beading. Wax darkens light leather."),
-    (r"\bwaterproof\w*\b[^?]*\b(?:jacket|coat|rain ?gear|gore[- ]?tex)\b|\b(?:re-?proof\w*)\b",
+    (r"\bwaterproof\w*\b[^?]*\b(?:jacket|coat|rain ?gear|gore[- ]?tex)\b|\b(?:re-?proof\w*)\b|"
+     r"\b(?:jacket|coat|rain ?gear)\b[^?]*\b(?:isn'?t|is not|not|no longer) waterproof\b",
      "Re-waterproofing a jacket: wash it first with a tech wash (regular detergent strips the coating), then a "
      "wash-in or spray-on DWR treatment, and a low tumble dry or warm iron to set it: heat brings an old finish back "
      "too. Waxed cotton gets rewaxed by rubbing in bar wax and warming it with a hairdryer."),
@@ -3202,12 +3216,14 @@ MEND_HOW = (
      "Fixing a hole in a tent: clean and dry the spot, then a repair tape for the fabric (Tenacious Tape and the like), "
      "rounded at the corners, on both sides if you can. A bigger tear: seam grip or a tent repair kit's patch glued on. "
      "Mesh gets a mesh patch. Seal the seams with seam sealer while you're at it."),
-    (r"\b(?:repair\w*|fix\w*|resol\w*|re-?sol\w*)\b[^?]*\b(?:boots?|shoes?)\b|\b(?:boots?)\b[^?]*\b(?:sole|resol\w*)\b",
+    (r"\b(?:repair\w*|fix\w*|resol\w*|re-?sol\w*)\b[^?]*\b(?:boots?|shoes?)\b|\b(?:boots?)\b[^?]*\b(?:sole|resol\w*)\b|"
+     r"\b(?:boots?|shoes?) (?:is |are )?leak\w*\b",
      "Repairing boots: a sole coming loose, a contact cement or shoe adhesive (Shoe Goo, Barge) on both clean surfaces, "
      "clamped overnight. Stitching undone: waxed thread and two needles through the old holes. Worn-through soles on "
      "welted boots (stitched round the edge, like work boots) can be resoled by a cobbler, often for a third of new "
      "boots' price; glued boots usually can't."),
-    (r"\b(?:clean\w*|condition\w*)\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:clean\w*|condition\w*)\b",
+    (r"\b(?:clean\w*|condition\w*)\b[^?]*\bleather\b|\bleather\b[^?]*\b(?:clean\w*|condition\w*)\b|"
+     r"\bleather\b[^?]*\b(?:is |are )?(?:cracking|cracked|dried out|drying out)\b",
      "Cleaning and conditioning leather: brush off dirt, then wipe with a damp cloth and a little saddle soap, worked "
      "into a lather and wiped off. Let it dry slowly away from heat. Then a thin coat of conditioner (neatsfoot oil, "
      "mink oil, or a leather balm), rubbed in and buffed after an hour. Test on a hidden spot first; oil darkens it. Not "
