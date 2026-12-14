@@ -648,7 +648,13 @@ TRUCK_HOW = (
 
 
 SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`);
-    # one that won't start in the cold (a sixth mixed sweep, 2026-12-14)
+    # one that won't start in the cold (a sixth mixed sweep, 2026-12-14); a tire losing air (an eighth)
+    (r"\b(?:tires?|tyres?)\b[^?]*\b(?:keeps? losing air|losing air|slow leak|keeps? going flat|goes flat|leaks? air|keeps? leaking)\b",
+     "A tire that keeps losing air: fill it, then spray or brush soapy water over the tread, the sidewalls, the "
+     "valve stem and around the rim's edge, and watch for bubbles. A nail or screw in the tread: a tire shop plugs "
+     "and patches it from inside for little (never in the sidewall or the shoulder, which means a new tire). Bubbles "
+     "at the valve: a new valve core (a few dollars). At the rim: corrosion on the bead, which the shop cleans and "
+     "reseals. Until then, check the pressure cold each morning; driving on a low tire overheats and ruins it."),
     (r"\b(?:car|truck|engine|it|van|suv|jeep)\b[^?]*\b(?:won'?t|doesn'?t|will not|hard to) start\b[^?]*\b(?:in the |when it'?s )?"
      r"(?:cold|winter|freezing|below zero)\b",
      "A car or truck that won't start in the cold: it's nearly always the battery, which loses a third of its power "

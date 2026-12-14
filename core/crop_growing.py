@@ -1330,7 +1330,29 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
      "centers turn black)."),
 )
 
-SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes in the heat, compost drying out
+SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes in the heat, compost drying out; corn
+    # not filled out, strawberries rotting, raspberry canes dying back, seeds that didn't come up (an eighth mixed sweep)
+    (r"\bcorn\b[^?]*\b(?:didn'?t|doesn'?t|won'?t|not) fill(?:ed)?(?: out| in)?\b|\b(?:missing|gaps? in the) kernels\b|\bcorn\b[^?]*\bkernels?\b[^?]*\bmissing\b",
+     "Corn ears that didn't fill out were poorly pollinated: each kernel needs its own silk to catch pollen falling "
+     "from the tassels. Corn planted in a single long row gets little; plant blocks at least 4 rows wide. Heat over "
+     "about 95 F or drought at tasseling also kills pollen, so water well then. For a small patch, shake the tassels "
+     "over the silks in the morning a few days running. Empty tips can also mean too little nitrogen or water late."),
+    (r"\bstrawberr(?:y|ies)\b[^?]*\b(?:rot\w*|moldy|mouldy|gray fuzz|grey fuzz|mushy)\b",
+     "Strawberries rotting on the plant, usually gray mold (botrytis), worst in wet weather: pick every day and "
+     "throw out any rotting berry (don't leave it in the bed), mulch with straw so fruit doesn't sit on wet soil, "
+     "water the soil in the morning not the leaves, and thin the plants so air moves. Slugs leave holes, not fuzz: "
+     "beer traps or a ring of grit. Move the bed every 3 or 4 years; old beds hold the disease."),
+    (r"\braspberr(?:y|ies)\b[^?]*\b(?:dying|die back|dieback|dead canes|canes (?:are )?dying|wilting)\b",
+     "Raspberry canes dying back: first, it may be normal. A cane fruits in its second year (a floricane) and then "
+     "dies; cut those to the ground after harvest. Canes dying in their first year: cane blight or spur blight "
+     "(purple-brown patches on the canes, often from pruning wounds; cut them out below the damage, thin for air, "
+     "prune in dry weather), cane borers (a wilted tip with two rings of punctures: cut 6 in below), or wet roots "
+     "(root rot: they want raised beds or well-drained soil)."),
+    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|never) (?:come up|sprout|germinat\w*|grow)\b",
+     "Seeds that didn't come up, the usual causes: soil too cold (beans, squash and corn rot below about 60 F), too "
+     "deep (plant about twice the seed's width), the soil dried out while they sprouted (keep it evenly moist), "
+     "a crust they couldn't push through, old seed (do a paper towel test: 10 seeds rolled in a damp towel for a "
+     "week), or something ate them (birds, mice, slugs, cutworms). Replant now; most of a season is still ahead."),
     (r"\b(?:garden|plants|crops|vegetables|beds)\b[^?]*\b(?:drought|dry spell|no rain)\b|\b(?:drought|dry spell)\b[^?]*\b(?:garden|plants|crops|vegetables)\b",
      "Keeping a garden alive in a drought: water deeply and less often (an inch or so at a time, once or twice a week, "
      "early in the morning) so roots go down, rather than a little every day. Soaker hoses or drip put it at the "

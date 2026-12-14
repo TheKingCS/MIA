@@ -1027,7 +1027,8 @@ STOCK = (
      "ntibiotic (often an intramammary tube) and to culture the milk. Throw out milk for the full withdrawal time. A"
      " cold, blue or black udder is gangrenous mastitis: an emergency."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my |the |our )?goats (?:from )?(?:escaping|getting out|jumping (?:the |over the )?fence)\b|"
-     r"\b(?:keep|stop)\w*\b[^?]*\bgoats?\b[^?]*\b(?:escap\w*|getting out)\b",
+     r"\b(?:keep|stop)\w*\b[^?]*\bgoats?\b[^?]*\b(?:escap\w*|getting out)\b"
+     r"|^\s*(?:my|our) goats? (?:keeps?|are|is) (?:escaping|getting out)\b",  # said as it is (an eighth mixed sweep)
      "Keeping goats in: they test everything. Woven wire or cattle/goat panels at least 4 feet tall (higher for jump"
      "ers and Nigerians climb), posts tight with no gaps to squeeze through, and a hot wire on the inside at nose he"
      "ight (about 12 inches) and one along the top. Nothing near the fence to climb on. Gates latched with a clip a "
@@ -1430,7 +1431,8 @@ HENS = (
      ". Many keepers let them rest instead; it may help them lay longer over their lives. Young pullets often lay th"
      "rough their first winter."),
     (r"\bwhy (?:are|is) (?:my |the |our )?(?:eggs?|egg ?shells?) (?:so )?(?:thin|soft|weak|brittle)(?:[- ]shell(?:ed|s)?)?\b|\bthin[- ]shelled eggs\b|\bsoft[- ]shelled eggs\b|"
-     r"\b(?:chicken'?s?|hen'?s?)\b[^?]*\beggs?\b[^?]*\b(?:soft|thin|weak)\b",
+     r"\b(?:chicken'?s?|hen'?s?)\b[^?]*\beggs?\b[^?]*\b(?:soft|thin|weak)\b"
+     r"|^\s*(?:my|our|the) eggs (?:have|are getting) (?:thin|soft|weak) shells\b",  # said as it is (an eighth mixed sweep)
      "Thin or soft shells: usually not enough calcium. Layer feed (about 4 percent calcium) as most of the diet, wit"
      "h oyster shell or crushed baked eggshells in a separate dish for them to take as they need. Too many treats or"
      " scratch dilutes the feed. Other causes: heat, stress, old hens, an early pullet egg, or an illness if a whole"
@@ -2065,7 +2067,7 @@ SHEEP_TWO = (
      "Foot rot in sheep: a contagious bacterial infection between the toes and under the hoof wall, spread on "
      "wet ground. Signs: limping, grazing on their knees, a foul smell, and raw, under-run hoof. It spreads "
      "through a flock, so treat it early."),
-    (r"\b(?:treat|cure|get rid of)\w*\b[^?]*\bfoot ?rot\b",
+    (r"\b(?:treat|cure|get rid of)\w*\b[^?]*\bfoot ?rot\b|^\s*(?:my|our) (?:sheep|goats?|ewes?) (?:has|have|got) foot ?rot\b",
      "Treating foot rot: pull the lame ones out, and trim away loose, under-run horn so the air reaches it "
      "(disinfect shears between sheep and burn the trimmings). Stand them in a zinc sulfate footbath, then on "
      "dry ground. Your vet can give an antibiotic shot for bad cases, and there's a vaccine. Cull a sheep that "
@@ -2946,7 +2948,8 @@ PETS_HOW = (
      "r hand for 7 seconds it's too hot for paws), a kiddie pool or wet towel. Never leave it in a parked car, even "
      "for minutes. Heavy panting, drooling, stumbling or vomiting is heatstroke: cool it with cool (not ice) water, "
      "especially belly and paws, and get it to a vet."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:to stop |from )?dig\w*\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:to stop |from )?dig\w*\b"
+     r"|^\s*(?:my|our) (?:dog|puppy|pup) (?:keeps|is|won'?t stop) digg?\w*\b",  # said as it is (an eighth mixed sweep)
      "Stopping digging: most dogs dig from boredom, heat or to chase something underground. More exercise and toys, "
      "a shaded cool spot, and a sandbox of its own with toys buried in it that it's praised for using. Fill holes an"
      "d bury some of its own droppings or chicken wire just under the surface where it digs. Along a fence, it may b"
@@ -3152,7 +3155,19 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
     # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
     # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth);
     # telling whether a hen is laying (a fifth); a goat or sheep off its feed (a sixth); a horse limping, mites on
-    # chickens (a seventh)
+    # chickens (a seventh); chicks huddled, a rooster that attacks (an eighth)
+    (r"\bchicks?\b[^?]*\b(?:huddl\w*|piled up|piling up|crowding)\b|\bchicks?\b[^?]*\b(?:panting|spread out|away from) (?:the )?(?:lamp|heat)\b",
+     "Chicks tell you the heat: huddled together under the lamp and peeping loudly means too cold (lower the lamp an "
+     "inch or two, or block a draft); crowded at the far edges, panting with wings held out means too hot (raise it); "
+     "spread out evenly, eating, sleeping in little piles at the edge of the warm circle is right. About 95 F under "
+     "the heat the first week, then 5 degrees less each week until they're feathered at about 6 weeks. A heat lamp "
+     "must be clamped and wired so it can't fall: they start barn fires. A heat plate is safer."),
+    (r"\broosters?\b[^?]*\b(?:attack\w*|flog\w*|charg\w*|spur\w*|chas\w*|aggressive|mean)\b|\b(?:aggressive|mean) roosters?\b",
+     "A rooster that attacks people: wear long pants and boots, and don't back away or run, which teaches him he "
+     "won. Don't hand-feed or play with a young cockerel; people he isn't afraid of become rivals. Some people hold "
+     "him firmly and carry him around the run for a few minutes daily, which helps some birds. Many never change, "
+     "and his spurs can cut deep, so if he goes for children or keeps it up, rehome or cull him: a calm rooster, or "
+     "none at all, is easier, and hens lay fine without one."),
     (r"\b(?:horses?|ponies|pony|mares?|geldings?|donkeys?|mules?)\b[^?]*\b(?:limp\w*|lame|won'?t put weight|favou?ring)\b",
      "A horse limping: first look at the foot. Pick it out and check for a stone, a nail or a cut; feel the hoof for "
      "heat and the pulse at the back of the fetlock (a strong, bounding pulse means pain in the foot). A hot foot "

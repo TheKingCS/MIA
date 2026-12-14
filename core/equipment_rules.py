@@ -1126,7 +1126,14 @@ TRACTORS = (
 
 
 SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`; a mower
-    # smoking (a sixth mixed sweep, 2026-12-14)
+    # smoking (a sixth mixed sweep, 2026-12-14); a tractor that won't start, not said to be in the cold (an eighth)
+    (r"^(?![^?]*\b(?:cold|winter|freez\w*|below zero)\b)[^?]*?\btractors?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:start|crank|turn over)\b",
+     "A tractor that won't start, in order: the safety switches (in neutral, the clutch pushed in, the PTO off, "
+     "someone in the seat; a bad seat or clutch switch stops it cranking); the battery and its cables (clean, "
+     "tight, over about 12.4 V; a slow crank is the battery); the fuel (enough of it, a clogged filter, water in it, "
+     "and on a diesel, air in the lines after running dry: bleed them at the filter and injection pump); and on a "
+     "diesel, the glow plugs or grid heater (wait for the light). Never jump the starter across its terminals with "
+     "it in gear: a tractor that starts in gear runs over people."),
     (r"^(?![^?]*\bwhite smoke\b)[^?]*?\b(?:lawn ?mowers?|mowers?|weed ?eaters?|string trimmers?|tillers?)\b[^?]*\bsmok\w*\b",
      "A mower smoking, by the color: blue or white puffs right after it was tipped on its side (or overfilled) is oil "
      "in the cylinder or on the muffler, and burns off in a few minutes; tip it with the spark plug up next time, and "

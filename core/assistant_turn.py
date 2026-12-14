@@ -4212,6 +4212,32 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighth mixed day (a mixed sweep, 2026-12-14: 28 of 30 problems said as they are went to the model; "my saw blade
+    # is dull" stays the model's, since a hand saw's answer would be wrong for a chainsaw or a circular saw).
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) dog keeps digging(?: holes)?|(?:my|our|the) cat won'?t use the litter ?box|(?:my|our|the) goats keep escaping|(?:my|our|the) pigs are rooting up the (?:pasture|yard|field)|(?:my|our|the) sheep have foot ?rot|(?:my|our|the) duck has a limp|(?:my|our|the) chicks are huddled(?: (?:under|by) the (?:lamp|heat))?|(?:my|our|the) eggs have thin shells|(?:my|our|the) rooster (?:is|keeps) attacking (?:me|us)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) carrots are forked|(?:my|our|the) corn didn'?t fill out|(?:my|our|the) strawberries are rotting|(?:my|our|the) raspberries are dying back|(?:my|our|the) seeds didn'?t come up"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) beans have holes in the leaves"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) fruit tree has no fruit"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) bread is too dense|(?:my|our|the) meat (?:is|was) tough"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) soap won'?t harden|(?:my|our|the) candles? (?:are|is) tunneling|(?:my|our|the) zipper is stuck|(?:my|our|the) cutting board is cracked|(?:my|our|the) (?:wool )?sweater shrank|(?:my|our|the) jeans ripped(?: at the knee)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tractor won'?t start"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:tire|tyre) keeps losing air|(?:my|our|the) headlights are (?:foggy|cloudy|yellow)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventh mixed day (a mixed sweep, 2026-12-14: 24 of 30 problems said as they are went to the model, and fog
     # between a window's panes got the humid-room answer): new rows, and older ones heard.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

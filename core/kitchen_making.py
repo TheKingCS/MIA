@@ -1919,7 +1919,14 @@ CANNING = (
 
 FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
     # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep); a canner's lid that won't
-    # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh)
+    # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh); tough meat (an eighth)
+    (r"^(?![^?]*\b(?:venison|deer|elk|pie|crust)\b)[^?]*?(?:\b(?:meat|steak|roast|beef|pork|chicken)\b[^?]*\b(?:is |was |came out |turned out )?(?:tough|chewy)\b"
+     r"|\b(?:tender\w*|make)\b[^?]*\btough (?:meat|cuts?|steaks?)\b)",
+     "Tough meat, by the cut: tender cuts (steaks, chops, breasts) go tough when overcooked, so pull them at the "
+     "safe temperature with a thermometer and rest them 5 to 10 minutes. Working cuts (chuck, shoulder, brisket, "
+     "shanks, an old hen) need the opposite: low and slow, braised or stewed covered with liquid at a bare simmer "
+     "for hours until it pulls apart; in between they're tough. Slice across the grain, thin. A marinade with some "
+     "acid, salting a day ahead, or a pressure cooker helps a tough cut; letting meat age a few days does too."),
     (r"\b(?:cheese|cheddar|curds?)\b[^?]*\b(?:too )?(?:crumbly|crumbles|dry and crumbly)\b",
      "Crumbly homemade cheese, the usual causes: too much acid before pressing (the culture left too long or too "
      "warm, so the curd dries and breaks), curds cut too small or cooked too hot or too long, too much salt, or too "

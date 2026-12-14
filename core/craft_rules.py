@@ -3144,7 +3144,8 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
 
 MEND_HOW = (
     (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\b(?:jeans|pants|trousers|overalls|jacket|coat|"
-     r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b",
+     r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b"
+     r"|\b(?:jeans|pants|overalls|coveralls)\b[^?]*\b(?:ripped|tore|torn|has a hole|have a hole|wore through)\b",  # an eighth mixed sweep
      "Patching clothes: trim loose threads, then cut a patch of sturdy matching fabric (denim for jeans, canvas for work "
      "clothes) an inch bigger than the hole all round. Inside the garment for a neat look, outside for a tough one. Pin "
      "it, then stitch around the edge, and on a machine run rows of straight stitches back and forth across the worn "
@@ -3222,7 +3223,7 @@ MEND_HOW = (
      "A snag in a sweater: never cut it. Gently stretch the fabric around it to ease the extra yarn back into the "
      "stitches, then push the loop to the inside with a crochet hook or a needle threader, and knot it there if it's "
      "long."),
-    (r"\b(?:unshrink\w*|shrunk|shrank)\b[^?]*\b(?:sweater|wool)\b|\b(?:shrink|stretch)\w*\b[^?]*\b(?:sweater|wool)\b[^?]*\bback\b",
+    (r"\b(?:unshrink\w*|shrunk|shrank)\b[^?]*\b(?:sweater|wool)\b|\b(?:sweater|wool \w+)\b[^?]*\b(?:shrunk|shrank)\b|\b(?:shrink|stretch)\w*\b[^?]*\b(?:sweater|wool)\b[^?]*\bback\b",
      "Unshrinking a wool sweater: soak it 30 minutes in lukewarm water with a good squirt of hair conditioner or baby "
      "shampoo (it relaxes the fibers). Don't rinse: press the water out in a towel, then gently stretch it to size and "
      "lay it flat to dry, pinned or weighted. Felted wool won't fully come back."),

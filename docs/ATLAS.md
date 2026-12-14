@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2669 files, 553,875 lines; 2669 files describe themselves; 28,012 of 28,158 classes and functions are documented.
+2670 files, 554,061 lines; 2670 files describe themselves; 28,016 of 28,162 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 312,853 lines; 13,587 of 13,665 classes and functions documented
+949 files, 312,937 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1298 files, 154,513 lines; 11,981 of 12,049 classes and functions documented
+1299 files, 154,615 lines; 11,985 of 12,053 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1939,6 +1939,7 @@
 - `tests/test_mission_trophies.py`: A mission's rewards beyond XP and its objectives counted from records (core/mission_trophies.py, the game layer's step 2): a structure, song or skill earned once on completion and kept in the history, a recipe unlocked, and "put up 20 jars" counted from the jars logged after it was set, said ready t
 - `tests/test_missions_module.py`: Unit tests for modules.missions.module's pure functions, same style as tests/test_expeditions_module.py (no Qt event loop, no fixtures).
 - `tests/test_mixed_day_sweep.py`: The mixed day sweep: 30 everyday questions from all over a homestead day, each to its own answer, in code.
+- `tests/test_mixed_day_sweep_eight.py`: The eighth mixed day sweep: 30 more homestead problems said as they are, 29 of them to their own answers.
 - `tests/test_mixed_day_sweep_five.py`: The fifth mixed day sweep: 30 more everyday homestead questions, the five the model had each given its own answer.
 - `tests/test_mixed_day_sweep_four.py`: The fourth mixed day sweep: 30 more everyday homestead questions, the five the model had each given its own answer.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.
