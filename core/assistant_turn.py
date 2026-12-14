@@ -4212,6 +4212,10 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventeenth mixed day (house troubles said as they are, 2026-12-14: 13 of 30 went to the model).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?:'s| is) (?:a )?(?:weird |bad |funny |strange )?(?:smell|odou?r|stink) in (?:my|our|the) (?:fridge|refrigerator|freezer)|(?:my|our|the) (?:shower|tub|bathtub|bathroom sink|kitchen sink|sink) drain is (?:really |so |very )?slow|there(?:'s| is) mo(?:ld|ldew) in (?:my|our|the) (?:bathroom|shower|basement|kitchen|closet)|there(?:'s| is) no hot water|(?:my|our|the) (?:washing machine|washer) (?:won'?t|doesn'?t|isn'?t) drain(?:ing)?|(?:my|our|the) dishwasher (?:left|leaves) (?:spots|film|white spots|a film) on the (?:glasses|dishes)|there are ants in (?:my|our|the) (?:kitchen|house|bathroom|pantry)|there(?:'s| is) a (?:mouse|rat) in (?:my|our|the) (?:house|kitchen|basement|garage|pantry)|there(?:'s| is) a crack in (?:my|our|the) (?:ceiling|wall|drywall)|(?:my|our|the) water pressure is (?:low|weak|bad)|(?:my|our|the) pipes are (?:banging|knocking|rattling)|there(?:'s| is) (?:frost|ice) on the inside of (?:my|our|the) windows|(?:my|our|the) (?:porch|deck|front|back) (?:steps|stairs) are (?:rotten|rotting|soft)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixteenth mixed day (garden troubles said as they are, 2026-12-14: 25 of 30 went to the model, and "I
     # planted too early and it froze" was kept as done, "Noted": core/did_it.py's _TROUBLE).
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"

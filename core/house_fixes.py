@@ -265,7 +265,7 @@ RULES = (
      "15 minutes; then a toilet auger for anything stuck. Never chemical drain cleaner in a toilet. On a septic "
      "system, a toilet that clogs often can mean the tank needs pumping."),
     (r"\bslow[- ]drain\w* (?:sinks?|tubs?|drains?|showers?|bathtubs?)\b|\bunclog\w*\b[^?]*\b(?:drains?|sinks?|tubs?|showers?)\b|\b(?:drains?|sinks?|tubs?|showers?)\b[^?]*\b(?:clogged|clog|"
-     r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*)\b",
+     r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*|(?:is|are) (?:really |so |very )?slow)\b",
      "A clogged drain, gentlest first: pull the stopper and hair out (a cheap plastic barbed strip does a tub or "
      "bathroom sink), then a plunger with the overflow hole covered, then a hand snake (drain auger) down the pipe. "
      "Under a sink, a bucket under the P-trap and unscrew it to clean it out. Very hot tap water and dish soap help "
@@ -486,6 +486,25 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # (urgent household problems, 2026-12-14): a sewer backing up, a furnace that booms, a dishwasher leaking, a garage
     # door's spring snapped, a chimney leaking, a freezer or fridge that died, a water heater's relief valve dripping
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a seventeenth mixed sweep (2026-12-14): house troubles said as they are
+    (r"\b(?:fridge|refrigerator|freezer)\b[^?]*\b(?:smells?|stinks?|odou?r)\b|\b(?:smell|stink|odou?r)\b[^?]*\bin (?:the |my |our )?(?:fridge|refrigerator|freezer)\b",
+     "A smelly fridge: take everything out and throw away what's off (check the back of every shelf and the crisper "
+     "drawers, where things hide). Wash the shelves and drawers in warm water with a spoon of baking soda per quart, "
+     "and wipe the door gaskets. Empty and wash the drip pan underneath if you can reach it. Leave an open box of "
+     "baking soda or a bowl of dry coffee grounds inside. A smell that comes back with nothing spoiled is often the "
+     "drain hole at the back blocked: flush it with warm water."),
+    (r"\b(?:washing machine|washer)\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) drain\w*\b|\b(?:water|clothes)\b[^?]*\bleft in "
+     r"(?:the )?(?:washing machine|washer)\b",
+     "A washer that won't drain: unplug it first. Most front-loaders have a coin trap or drain filter behind a small "
+     "panel at the bottom front: put towels and a shallow pan down and unscrew it slowly (socks and coins are the usual "
+     "jam). Then check the drain hose for a kink or clog, and that the standpipe it goes into isn't blocked. If the "
+     "pump hums but nothing moves it's jammed or failed; a top-loader that won't drain or spin can be its lid switch."),
+    (r"\b(?:porch|deck|front|back) (?:steps?|stairs?|boards?)\b[^?]*\b(?:rott\w*|soft|spongy|rotting|broken)\b",
+     "Rotten porch steps: block them off until fixed, a soft tread gives way underfoot. Poke the wood with a "
+     "screwdriver: where it sinks in, it's rot. A rotten tread alone: replace it with pressure-treated lumber, screwed "
+     "down. Rot in the stringers (the notched boards under the treads) or where they rest on the ground means "
+     "replacing them too, set on concrete or gravel off the soil. Find the water causing it, often a gutter or a "
+     "downspout dumping on them."),
     (r"\bconcrete\b[^?]*\b(?:flaking|spalling|chipping|pitting|crumbling|scaling)\b",
      "Concrete flaking after salt is scaling: rock salt drives freeze and thaw damage into the surface, worst while "
      "it's young. Stop using rock salt there (sand for grip, or calcium magnesium acetate), and never a fertilizer or "
@@ -862,7 +881,7 @@ HEATING = (
      "dehumidifier helps a basement over about 60%, sized by pints a day (35 to 50 for a damp basement) with its hose "
      "to a drain."),
     (r"^(?![^?]*\bbetween (?:the )?(?:panes|glass)\b)[^?]*?(?:\bcondensation\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:condensation|"
-     r"sweat\w*|foggy|wet inside)\b)",  # between the panes is a failed seal (a seventh mixed sweep, 2026-12-14)
+     r"sweat\w*|foggy|wet inside)\b|\b(?:frost|ice)\b[^?]*\b(?:inside|on the inside) (?:of )?(?:the |my |our )?windows?\b)",  # between the panes is a failed seal (a seventh mixed sweep, 2026-12-14)
      "Condensation on windows means the air inside is too humid for the cold glass. Lower the humidity (bath and "
      "kitchen fans, fewer houseplants and open pots, no drying laundry inside, a dehumidifier), keep air moving over "
      "the glass (blinds open a little, a ceiling fan), and add a storm window or film so the inner pane is warmer. "
