@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2685 files, 556,682 lines; 2685 files describe themselves; 28,097 of 28,243 classes and functions are documented.
+2686 files, 556,869 lines; 2686 files describe themselves; 28,101 of 28,247 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-951 files, 314,195 lines; 13,594 of 13,672 classes and functions documented
+951 files, 314,297 lines; 13,594 of 13,672 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1256,7 +1256,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1312 files, 155,978 lines; 12,059 of 12,127 classes and functions documented
+1313 files, 156,063 lines; 12,063 of 12,131 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1951,6 +1951,7 @@
 - `tests/test_mixed_day_sweep_four.py`: The fourth mixed day sweep: 30 more everyday homestead questions, the five the model had each given its own answer.
 - `tests/test_mixed_day_sweep_fourteen.py`: The fourteenth mixed day sweep: 30 minor injuries said as they are, each to its first aid, none kept as done.
 - `tests/test_mixed_day_sweep_nine.py`: The ninth mixed day sweep: 30 household problems said as they are, each to its own answer, and a gas smell heard.
+- `tests/test_mixed_day_sweep_nineteen.py`: The nineteenth mixed day sweep: 30 shop troubles said as they are, each to its answer.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.
 - `tests/test_mixed_day_sweep_seventeen.py`: The seventeenth mixed day sweep: 30 house troubles said as they are, each to its answer.
 - `tests/test_mixed_day_sweep_six.py`: The sixth mixed day sweep: 30 homestead problems said as they are ("my jam didn't set"), each to its own answer.

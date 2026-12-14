@@ -3371,7 +3371,8 @@ WOOD_HOW = (
      "dry, sand lightly with 320, wipe the dust, and repeat for 3 coats. It's hard to the touch in a day but fully "
      "cured in about 30 days. Oil-based: good airflow and a respirator with organic vapor cartridges, no flames, and "
      "oily rags laid flat to dry outside or kept in water in a closed metal can (they can catch fire)."),
-    (r"\b(?:fix|stop|prevent|avoid)\w*\b (?:the )?tear[- ]?out\b|\btear[- ]?out\b",
+    (r"\b(?:fix|stop|prevent|avoid)\w*\b (?:the )?tear[- ]?out\b|\btear[- ]?out\b|\b(?:router|planer|jointer|saw|bit)\b[^?]*"
+     r"\btearing (?:out|up|chunks)\b",  # said as it is (a nineteenth mixed sweep, 2026-12-14)
      "Tearout, the fixes: a sharp blade first. Cut with the grain (read which way the fibers run up out of the board), "
      "take lighter cuts, skew the plane, and set the chipbreaker close and the mouth tight. Where the grain reverses, "
      "a card scraper takes it smooth. On a saw, a zero-clearance insert or blue tape on the cut line; on a router or "

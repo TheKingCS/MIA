@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a nineteenth mixed day (shop troubles said as they are, 2026-12-14: 28 of 30 went to the model).
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:drill )?bits? (?:keeps?|is|are) slipping|(?:my|our|the) (?:saw|saw blade|blade) is burning the (?:wood|boards?)|(?:my|our|the) chisels? (?:is|are) (?:dull|blunt)|(?:my|our|the) glue (?:joint|joints|line|up) (?:failed|broke|came apart|let go)|(?:my|our|the) band ?saw blades? keeps? breaking|(?:my|our|the) welds keep cracking|(?:my|our|the) welder keeps (?:sputtering|popping|spattering)|(?:my|our|the) screw (?:head )?(?:stripped|is stripped)|(?:my|our|the) bolt is rusted (?:on|tight|stuck)|(?:my|our|the) table saw (?:is|keeps) binding|(?:my|our|the) epoxy (?:didn'?t|did not|won'?t) (?:cure|set|harden)|(?:my|our|the) air hose is leaking|(?:my|our|the) vise is (?:loose|wobbly)|the sanding left swirl(?: marks)?|(?:my|our|the) (?:board|top|panel) is (?:cupped|cupping|bowed)|(?:my|our|the) (?:polyurethane|poly|finish|varnish) has bubbles|(?:my|our|the) nail ?gun keeps jamming|(?:my|our|the) (?:bench |angle )?grinder is (?:vibrating|shaking|wobbling)|(?:my|our|the) (?:3d )?prints? (?:won'?t|doesn'?t|isn'?t) (?:stick|sticking) to the (?:bed|plate)|the shop is too cold to glue(?: up)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) stain came out blotchy|(?:my|our|the) router is tearing out the (?:edge|wood|grain)|(?:my|our|the) planer is leaving snipe|(?:my|our|the) finish is (?:sticky|tacky)|the wood split when i (?:screwed|nailed) (?:it|into it)|(?:my|our|the) miter joints have gaps|(?:my|our|the) (?:3d )?prints? (?:is|are) warping"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) cordless (?:drill |tool |saw )?battery won'?t charge"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighteenth mixed day (stock troubles said as they are, 2026-12-14: 19 of 30 went to the model, and "the
     # sheep have foot rot" got a ewe's gestation: core/animal_facts.say's last answer for an animal named). "The
     # goats got out again" stays news for the model (tests/test_code_routes_corpus.py).

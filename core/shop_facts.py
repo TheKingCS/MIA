@@ -721,6 +721,97 @@ ROOF = (
 
 RULES = (
     # wiring a barn (an electrical sweep, 2026-12-13: it went to the model); power run to one stays the shed row's
+    # a nineteenth mixed sweep (2026-12-14): shop troubles said as they are, each went to the model
+    (r"\b(?:drill )?bits?\b[^?]*\b(?:slipping|slips|spinning in the chuck|keeps? slipping)\b|\bchuck\b[^?]*\bslip\w*\b",
+     "A drill bit slipping in the chuck: tighten a keyless chuck hard with the drill in its lowest gear (or hold the "
+     "collar and pulse the trigger), tighten a keyed chuck at all three holes, and make sure the bit is seated deep "
+     "and centered. A round shank in a big bit or hard material slips anyway: a bit with flats or a hex shank grips. "
+     "Bits that keep loosening on an old drill can be a worn chuck: they're replaceable."),
+    (r"\b(?:saw|blade)\b[^?]*\b(?:burning|burns|scorching)\b[^?]*\b(?:wood|boards?|cuts?|edges?)\b",
+     "A saw burning the wood: a dull or pitch-caked blade (clean it with blade cleaner or simple green, or sharpen or "
+     "replace it), feeding too slowly or stopping mid-cut, a fence or blade out of parallel (the back of the blade "
+     "rubbing), or the wrong blade (a crosscut blade ripping thick hardwood). Cherry and maple burn easily: feed "
+     "steadily, and a light pass on the jointer or a sanding takes the marks off."),
+    (r"\bglue[- ]?(?:joint|line|up)s?\b[^?]*\b(?:failed|broke|came apart|let go|popped|cracked)\b",
+     "A glue joint that let go: look at the surfaces. Bare wood with little glue on it is a starved joint (too much "
+     "clamp pressure, or too little glue: a thin film should squeeze out in beads). Glue in a dry skin is open time "
+     "passed before clamping. Glue on oily woods (teak, rosewood) or over finish won't hold: wipe with acetone first. "
+     "Too cold (under about 50 F) and PVA won't bond. Scrape both faces clean to bare wood, re-glue and clamp for an "
+     "hour, a day before stress."),
+    (r"\bband ?saw blades?\b[^?]*\b(?:breaking|breaks|snapping|snaps|keeps? breaking)\b",
+     "A bandsaw blade that keeps breaking: too much tension (set it to the gauge or the flutter test, and release it "
+     "when the saw's done for the day), guides set too tight or the thrust bearing touching all the time, curves too "
+     "tight for the blade's width, forcing the feed, or a blade too thick for the wheels. A break at the weld is a "
+     "poor weld: return it."),
+    (r"\bwelds?\b[^?]*\b(?:cracking|cracked|cracks|keep cracking)\b",
+     "Welds cracking: a crack down the middle as it cools is usually too fast a cool on thick or high-carbon steel "
+     "(preheat it, about 300 to 400 F for cast or thick stock, and let it cool slowly in sand or a blanket), too small "
+     "a bead for the joint, or a concave bead: fill the crater at the end. Dirty, painted or galvanized metal cracks "
+     "and pits too: grind to bright metal. Cast iron needs nickel rod and peening."),
+    (r"\bwelder\b[^?]*\b(?:sputter\w*|popping|spatter\w*|keeps? cutting out)\b",
+     "A sputtering welder: the ground clamp first (clean, bright metal, close to the weld); then for MIG the wire "
+     "speed and voltage matched to each other and the stick-out about 3/8 in, a clean tip of the right size, the gas "
+     "on (15 to 25 cfh, no draft), and flux core run electrode negative. For stick, damp rods (store them dry, 7018 "
+     "especially) and too long an arc."),
+    (r"\b(?:table saw|blade)\b[^?]*\b(?:binding|binds|pinching|pinches|stalls?|grab\w*)\b",
+     "A table saw binding is the warning before a kickback: stop feeding, turn the saw off and let the blade stop "
+     "before you back the board out. Then: use the riving knife or splitter, every cut; check the fence is parallel "
+     "to the blade or opening slightly at the back; a board with tension in it (it closes on the blade) needs a wedge "
+     "in the kerf or ripping oversize. Never freehand without the fence or a miter gauge, and stand to the side."),
+    (r"\bepoxy\b[^?]*\b(?:didn'?t|did not|won'?t|isn'?t|not) (?:cure|set|harden)\w*\b|\bepoxy\b[^?]*\b(?:sticky|tacky|soft|gummy)\b",
+     "Epoxy that didn't cure: almost always the ratio or the mix. Measure by volume or weight as its label says (not "
+     "by eye), stir 2 to 3 minutes scraping the sides and bottom, and pour into a second cup to stir again. Cold slows "
+     "or stops it (keep it and the work above about 70 F). Scrape off what's soft, wipe with acetone, and pour again; "
+     "tacky in spots only means poorly mixed: a fresh coat over it after a light sanding."),
+    (r"\bair (?:hose|line|fitting|coupler)s?\b[^?]*\b(?:leak\w*|hissing)\b",
+     "A leaking air hose: find it with soapy water (it bubbles). At a fitting, wrap the male threads with thread "
+     "tape (3 or 4 turns, with the threads) and tighten; a coupler that leaks when connected needs its O-ring or the "
+     "coupler replaced; a split near the end, cut the hose back and fit a new end with a crimp or barb fitting. A "
+     "hose cracked along its length: replace it."),
+    (r"\bvise\b[^?]*\b(?:loose|wobbl\w*|moves?|slipping)\b",
+     "A loose vise: tighten the mounting bolts first (through-bolts with washers, not lag screws, into a solid bench "
+     "top). Play in the jaw is the screw and nut: clean and grease the screw, and tighten or shim the guide bars if it "
+     "has them. A swivel base that turns: tighten its lock handles, and clean grease off the swivel face."),
+    (r"\bswirl(?:s| marks)?\b|\bsanding\b[^?]*\b(?:marks|scratches)\b",
+     "Swirl marks from sanding: from skipping grits, or the sander pushed down or moved too fast. Go back one grit "
+     "below the scratches and work up every grit (80, 120, 150, 180) with no skipping, let the sander's weight do it, "
+     "move slowly, and vacuum between grits so loose grit doesn't scratch. Wipe with mineral spirits to see them "
+     "before you finish; a final hand sanding with the grain at the last grit hides them."),
+    (r"\b(?:board|plank|panel|top)\b[^?]*\b(?:cupped|cupping|bowed|warped)\b",
+     "A cupped board: let it sit to the shop's humidity first, a week or two, stickered so air reaches both faces. "
+     "Then, for a slightly cupped one: dampen the hollow face and lay it hollow-side down in the sun or with weight "
+     "on it for a day. To flatten for good: rip it in two along the cup and re-glue, or joint and plane it flat (it "
+     "comes out thinner). Finish both faces the same so it doesn't cup again."),
+    (r"\b(?:polyurethane|poly|finish|varnish)\b[^?]*\b(?:bubbles|bubbly|bubbling)\b",
+     "Bubbles in polyurethane: stir it, never shake it; brush it on in long strokes and don't go back over it once "
+     "it's laying flat; thin the first coat a little (about 10 percent mineral spirits for oil, water for water-based) "
+     "and don't work it in heat or sun. Dried bubbles: sand them flat with 320 once it's cured, wipe off the dust, and "
+     "put on a thin coat."),
+    (r"\bnail ?guns?\b[^?]*\b(?:jam\w*|stuck)\b|\b(?:brad|finish) nailer\b[^?]*\b(?:jam\w*|stuck)\b",
+     "A nail gun that keeps jamming: disconnect the air (or take out the battery) before you clear it. Then: the "
+     "right nails for the gun (gauge, length, collation angle), a few drops of air tool oil each day for pneumatics, "
+     "the pressure in its range (often 70 to 120 psi), and a worn driver blade or bumper. Nails bent in hard knots jam "
+     "it too: shoot beside them."),
+    (r"\bgrinder\b[^?]*\b(?:vibrat\w*|shak\w*|wobbl\w*)\b",
+     "A grinder vibrating: turn it off and unplug it now, a wheel can burst. Check the wheel for cracks (a ring test: "
+     "tap it lightly, a dull thud means cracked: throw it out), that it's rated for the grinder's speed and seated with "
+     "its blotters and flanges, and dress a bench wheel true with a dressing tool. A new wheel still shaking: a bent "
+     "shaft or worn bearings."),
+    (r"\b(?:print|prints|first layer|filament)\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:stick\w*|adher\w*)\b",
+     "A print that won't stick to the bed: clean the plate with dish soap and water or isopropyl alcohol (fingerprints "
+     "are the usual cause), level the bed and set the nozzle closer on the first layer (it should squish slightly), "
+     "the right bed temperature (PLA about 55 to 60 C, PETG 70 to 80), slow the first layer, and add a brim. A glue "
+     "stick helps on glass or worn plates."),
+    (r"\b(?:too cold|cold)\b[^?]*\b(?:to glue|for glue|glue up)\b|\bglue\b[^?]*\btoo cold\b",
+     "Most wood glue needs about 50 F or warmer (the wood, the glue and the air), and stays weak below that: check "
+     "its label's minimum. Warm the glue and the boards inside first, glue up in a warm room or under a heat lamp, and "
+     "clamp longer, overnight. Epoxy cures down to about 50 F too, slowly; for cold work use one made for it or a "
+     "polyurethane glue."),
+    (r"\bchisels?\b[^?]*\b(?:dull|blunt|won'?t cut)\b",
+     "A dull chisel: flatten the back on a coarse stone first (just the first inch), then hone the bevel at about 25 "
+     "to 30 degrees on 1000 then 6000 grit (a honing guide keeps the angle), until a burr forms along the whole edge, "
+     "and take the burr off on the finest stone and a leather strop. A few strokes on the strop between cuts keeps "
+     "it sharp."),
     (r"\b(?:outlet|lights?)\b[^?]*\b(?:barn|stall|coop|stable)\b|\b(?:barn|stall|coop|stable)\b[^?]*\b(?:outlet|wir\w*)\b",
      "Wiring a barn: outlets GFCI-protected, in weatherproof (in-use) covers, wire in conduit or out of reach of "
      "animals and rodents (they chew it), and boxes sealed against dust (dust and cobwebs in barns start fires). Lights "
