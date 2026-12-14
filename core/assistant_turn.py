@@ -4212,6 +4212,32 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifteenth mixed day (troubles said like things done, 2026-12-14: all 30 went to the model, and "I put
+    # diesel in my gas truck" or "I put my back out" had been kept as done, "Noted": core/did_it.py's _TROUBLE).
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i (?:put|threw) my back out|i did something to my (?:knee|back|shoulder)|i (?:put|laid) my hand on the electric fence|i (?:touched|grabbed) the electric fence|i bought a (?:used )?(?:chainsaw|mower|generator|tiller|weed ?eater) and it won'?t start"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i (?:put|pumped) diesel in my gas (?:truck|car)|i (?:put|pumped) (?:gas|gasoline|unleaded) in my diesel(?: truck| car)?|i put new tires on and the (?:truck|car) (?:shakes|is shaking|vibrates)|i did the oil change and (?:now )?it'?s leaking|i (?:packed|greased|repacked) the wheel bearings and they'?re (?:hot|smoking)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i put the wrong (?:fuel|gas|oil) in (?:my|our|the) (?:generator|mower|lawn ?mower|chainsaw|tiller|weed ?eater|log splitter)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i put too much salt in the (?:soup|stew|chili|sauce|beans)|i added too much yeast|i did the canning and the jars (?:didn'?t|did not|won'?t) seal|i put a frozen turkey in the (?:turkey )?fryer|i bought a pressure canner and i'?m (?:scared|afraid|nervous) to use it"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i bought (?:a goat|goats) and (?:she'?s|he'?s|they'?re) not eating|i bought chicks and they'?re dying|i added a rooster and (?:now )?the hens are bald|i (?:got|found) a tick on my (?:dog|cat)|i put my chickens in the new coop and they won'?t go in"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i put too much fertilizer on the (?:garden|lawn|yard|beds)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i put salt on the (?:steps|driveway|sidewalk|walk) and the concrete is (?:flaking|chipping|crumbling)|i need to get the water out of my basement|i bought a (?:house|home|place) with a septic (?:tank|system)|i need to know if (?:this|a) snake is venomous"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i added (?:the )?lye to the water and it'?s getting (?:hot|warm)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fourteenth mixed day (minor injuries said as they are, 2026-12-14: 24 of 30 went to the model, and "I got a
     # nosebleed that won't stop" and "I got into poison ivy" were kept as done, "Noted": core/did_it.py's _HURT).
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -9542,7 +9568,8 @@ def _own_tool_reply(context, prompt: str):
     my week look like?" the week with its look-ahead (get_week); a sentence that opens as a command or a statement
     ("remind me to ...", "add ...", "I put ...": `_COMMAND_FIRST`) never gets her own tools' answers or the vehicle's
     kit, except the maker business's own whole-sentence commands ("log 3 hours on the business today"), and a hurt to
-    the body said with "I got" ("I got stung by a bee": core/did_it's `_HURT`), which goes on to its first aid; the maker's
+    the body said with "I got" ("I got stung by a bee": core/did_it's `_HURT`), which goes on to its first aid, and a
+    trouble said like a thing done ("I put diesel in my gas truck": did_it's `_TROUBLE` after `_TROUBLE_LEAD`); the maker's
     everyday sentences (core/maker_said: a hold, a day's sales, posts, hours, requests, events) come before the rest, and "should I pay X or Y first?" only when X and Y are two of his debts (the cross-route review); "we're out of milk" the grocery list
     (add_grocery_item, never the pantry; only for groceries: food and household words, or what's in
     his pantry or on his list, never "out of the woods", "out of hope" or "out of diesel": `_groceries`), "do you remember what I told
@@ -10366,9 +10393,11 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't make the job a mission")
             return None
-    from core.did_it import _HURT
+    from core.did_it import _HURT, _TROUBLE, _TROUBLE_LEAD
 
-    if _COMMAND_FIRST.match(said) and not _HURT.search(said.lower()):
+    low = said.lower()
+    if _COMMAND_FIRST.match(said) and not _HURT.search(low) and \
+            not (_TROUBLE_LEAD.match(low) and _TROUBLE.search(low)):
         # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis; only the maker's
         # own whole-sentence commands ("log 3 hours on the business today", core/maker_said) are answered here; a hurt
         # to the body said with "I got" goes on to its first aid (a fourteenth mixed sweep, 2026-12-14: "I got stung

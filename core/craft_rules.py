@@ -2272,6 +2272,12 @@ WOODTURN = (
 # point got another row's answer), checked first: lye's danger and a splash, a lye calculation, soda ash,
 # melt-and-pour, body butter, beard oil and wax's flash point; goat milk soap's row stays HOMEMADE's.
 SOAP = (
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\blye\b[^?]*\b(?:hot|heat\w*|warm\w*|steam\w*|fum\w*|boil\w*)\b",
+     "Lye getting hot in the water is normal: it can come near boiling on its own. Stir with stainless steel or "
+     "heat-safe plastic, outside or by an open window, and don't breathe the fumes for the first minute. Always lye "
+     "into water, never water onto lye (it can erupt). Let it cool to about 100 to 120°F before it goes into the "
+     "oils. On the skin: rinse under running water for 15 minutes; in an eye: rinse and call poison control."),
     (r"\blye\b[^?]*\b(?:on|in|got|splash\w*|spill\w*)\b[^?]*\b(?:skin|hands?|arms?|eyes?|face)\b|\blye burns?\b",
      "Lye on the skin: take off anything it soaked and rinse the skin under cool running water for 15 to 20 minutes "
      "(never vinegar: it adds heat). In the eyes: rinse with running water for 15 minutes, holding the lids open, and "

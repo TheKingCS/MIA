@@ -29,6 +29,15 @@ _ASKED_AHEAD = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should|would|cou
 
 # (kind, the words that say it, what to do). Most urgent first; the first that fits is said.
 KINDS: list[tuple] = [
+    # cleaners mixed, said like a thing done ("I put bleach and ammonia together": a fifteenth mixed sweep,
+    # 2026-12-14); anyone already coughing is the person floor's poison
+    ("fumes", re.compile(r"\b(?:mixed|put|poured|added|combined)\b.{0,25}\bbleach\b.{0,25}\b(?:ammonia|vinegar|"
+                         r"toilet bowl cleaner|rubbing alcohol|acid)\b|\b(?:mixed|put|poured|added|combined)\b.{0,15}"
+                         r"\b(?:ammonia|vinegar|toilet bowl cleaner|rubbing alcohol)\b.{0,25}\bbleach\b"),
+     "Leave the room now with everyone and any pets, and shut the door behind you. Open windows from outside, or once "
+     "you're out, and don't go back to clean it up until the air has cleared. Bleach with ammonia or an acid (vinegar, "
+     "toilet bowl cleaner) makes a gas that burns the lungs: anyone coughing, wheezing or with burning eyes goes to "
+     "fresh air and you call poison control; trouble breathing or chest pain, call {emergency}."),
     ("tracks", re.compile(r"\b(?:stalled|stuck|stopped|broke down|died)\b.{0,20}\b(?:on|across) the (?:railroad |rail |"
                           r"train )?tracks\b|\bstuck on (?:a|the) (?:railroad |rail )?crossing\b"),
      "Get everyone out of the car now and away from the tracks, even if no train is in sight. Walk toward the way a "

@@ -311,7 +311,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                              r"\b(?:trouble|hard time|struggling|having a hard time) breathing\b|\bhard to breathe\b"),
      "Sit them upright, leaning a little forward, and keep them calm. If they have a rescue inhaler, help them use it "
      "as it's prescribed. Loosen anything tight. If their lips go blue or they can't speak, tell the operator."),
-    ("bleeding", re.compile(r"(?:\bshot (?:himself|herself|myself|themselves)\b|\b(?:accidentally|got) shot\b|\b(?:cut|bite|bit|wound|gash|deep)\b.{0,20}\bgaping\b|\bgaping (?:wound|cut|gash|bite)\b)|(?:\b(?:cut|blood|wound|bleed\w*|wrist|leg|arm|neck|artery|thigh|hand)\b.{0,40}\bspurt\w*|\bspurt\w* blood\b|\bblood (?:is )?(?:pumping|pulsing)\b)|(?:\bblood (?:won'?t|will not|doesn'?t|isn'?t|is not) stop\w*|\bcut (?:bad|badly|deep|real bad|really bad|so bad)\b)|\b(?:won'?t|will not|can'?t|doesn'?t|isn'?t|not) stop(?:ping)? bleeding\b|"
+    ("bleeding", re.compile(r"\bi (?:need|have|got) to stop (?:the|this|his|her|my|their) bleeding(?=\s*[.!?]*\s*$)|"
+                            r"(?:\bshot (?:himself|herself|myself|themselves)\b|\b(?:accidentally|got) shot\b|\b(?:cut|bite|bit|wound|gash|deep)\b.{0,20}\bgaping\b|\bgaping (?:wound|cut|gash|bite)\b)|(?:\b(?:cut|blood|wound|bleed\w*|wrist|leg|arm|neck|artery|thigh|hand)\b.{0,40}\bspurt\w*|\bspurt\w* blood\b|\bblood (?:is )?(?:pumping|pulsing)\b)|(?:\bblood (?:won'?t|will not|doesn'?t|isn'?t|is not) stop\w*|\bcut (?:bad|badly|deep|real bad|really bad|so bad)\b)|\b(?:won'?t|will not|can'?t|doesn'?t|isn'?t|not) stop(?:ping)? bleeding\b|"
                             r"\bbleeding (?:really |so |very )?(?:a lot|badly|bad|heavily|everywhere|out|hard)\b|"
                             r"\b(?:he|she|they|i|baby|it)(?:'s| is| am| are|'m|'re)? (?:still )?bleeding\b"
                             r"(?! (?:the|my|our|his|her|a) (?:brakes?|radiators?|lines?|air|pipes?|system|hydraulics))|"

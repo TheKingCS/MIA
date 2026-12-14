@@ -650,6 +650,26 @@ TRUCK_HOW = (
 SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`);
     # one that won't start in the cold (a sixth mixed sweep, 2026-12-14); a tire losing air (an eighth); trouble on the
     # road now and its warning signs (urgent car problems, 2026-12-14), the ones while driving first
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\bdiesel in (?:my|the|a|our) (?:gas|gasoline)\b",
+     "Diesel in a gas engine: don't start it, and if it's running, turn it off once it's safe. A splash topped up with "
+     "gas mostly smokes and runs rough, but more than a little won't burn and fouls the plugs and the catalytic "
+     "converter. Tow it, have the tank drained, the lines flushed and fresh gas put in. If you drove on it, tell the "
+     "shop how far."),
+    (r"\b(?:gas|gasoline|unleaded) in (?:my|the|a|our) diesel\b",
+     "Gas in a diesel: don't start it, not even to move it. Gas washes out the lubrication the high-pressure pump and "
+     "injectors depend on, and a few miles can ruin them. Push or tow it, have the tank drained, the fuel system "
+     "flushed and new fuel filters put in. If it was started, turn it off now and tell the shop how long it ran."),
+    (r"\b(?:new tires|tires? (?:put on|rotated|changed|mounted))\b[^?]*\b(?:shak\w*|vibrat\w*|wobbl\w*)\b",
+     "A shake after new tires is usually a wheel out of balance (a weight missed or thrown) or a tire not seated on "
+     "the rim: take it back, it's the shop's to fix. First check every lug nut is tight, since a loose wheel shakes "
+     "too and can come off: if any is loose, don't drive it until they're torqued. A shake that grows fast or a clunk: "
+     "stop and look."),
+    (r"\bwheel bearings?\b[^?]*\b(?:hot|smoking|burning)\b",
+     "A wheel bearing running hot: warm after driving is normal, too hot to hold your hand on (or smoking) isn't. "
+     "After a repack it's usually adjusted too tight, overfilled with grease, or a dragging seal. Let it cool, jack it "
+     "up and spin it: it should turn freely with no play when rocked. Set the nut to the spec, pin it, and feel it "
+     "again after a short drive. Don't drive far on a hot one: a seized bearing can take the wheel off."),
     (r"\b(?:brake pedal|brakes?)\b[^?]*\b(?:went to the floor|goes to the floor|to the floor|failed|gone|went out|"
      r"not working|aren'?t working|stopped working|don'?t work)\b",
      "Brakes gone while driving: pump the pedal hard and fast (it can build pressure back), shift down a gear or to a "

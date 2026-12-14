@@ -1724,6 +1724,11 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # a loose fence post (a mixed sweep, 2026-12-14); a broken fence wire spliced (a fifth mixed sweep, 2026-12-14); a
     # gate that won't close, potholes in a gravel drive (a ninth); an electric fence shorting or weak (urgent household
     # problems, 2026-12-14)
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\btoo much fertiliz\w*|\bover-? ?fertiliz\w*|\bfertilizer burn\w*",
+     "Too much fertilizer: water deeply, an inch or more, and again over the next few days to wash the extra salts "
+     "down past the roots. Scoop up any granules still on top. Brown, burnt leaf edges won't recover, but new growth "
+     "will. Don't feed again for a month or two, and wait a couple of weeks before sowing seed into it."),
     (r"\b(?:electric fence|hot wire|fence charger|energi[sz]er)\b[^?]*\b(?:short\w*|weak|not (?:working|shocking|hot)|"
      r"isn'?t (?:working|shocking|hot)|won'?t shock|doesn'?t shock|ticking|clicking|arcing|snapping)\b",
      "An electric fence shorting or weak: with a fence tester, check the charger's own terminals with the fence "

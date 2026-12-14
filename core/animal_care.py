@@ -45,6 +45,27 @@ _GOAT_WORD = re.compile(r"\b(?:goats?|does|bucks?|nann(?:y|ies)|wethers?|kidding
 # (what his words ask, the answer), checked in order, the urgent first; each needs its animal and its subject
 RULES = (
     # a whole-turn sweep, 2026-12-03: it went to the model
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\bchicks?\b[^?]*\b(?:dying|died|keep dying|are dead|keeps dying)\b",
+     "Chicks dying: check the brooder first, most losses are warmth, water or pasty butt. Warmth: they should spread "
+     "out under and around the heat, not pile up (cold) or crowd the edges panting (hot); about 95°F at chick level "
+     "the first week, 5 less each week. Water: fresh and shallow with marbles in it so none drown, and dip each beak "
+     "once. Pasty butt (droppings stuck over the vent): wipe it off with warm water. Bloody droppings are coccidiosis: "
+     "amprolium in the water. More than a couple dying: call a vet or your county extension."),
+    (r"\bhens?\b[^?]*\bbald\b|\bbald (?:backs?|spots?)\b[^?]*\bhens?\b",
+     "Hens bald on the back and the back of the head after adding a rooster: that's mating, his feet and beak. Fit "
+     "hen saddles on the worst ones, keep about 8 to 10 hens for each rooster, and take any hen with an open cut away "
+     "from the flock until it heals (chickens peck at red). Bald with no rooster: a fall molt, or mites and lice "
+     "(check under the feathers by the vent at night)."),
+    (r"\bticks?\b[^?]*\b(?:on|in) (?:my|the|our|his|her) (?:dog|cat|puppy|kitten)\b",
+     "A tick on your dog: grip it close to the skin with fine tweezers or a tick hook and pull straight out, steady, "
+     "no twisting or burning; wash the spot and your hands. Keep it in a bag with the date. Watch the next few weeks "
+     "for limping, fever, tiredness or not eating and tell the vet if they show, and ask about a tick preventive."),
+    (r"\bchickens?\b[^?]*\b(?:won'?t|don'?t|refuse to) (?:go in|go into|roost in|use)\b",
+     "Chickens that won't go into a new coop: shut them inside it for 2 or 3 days with food and water, so they learn "
+     "it's home; after that they put themselves in at dusk. Until then, lift them in at dusk or lure them with "
+     "scratch. A coop too bright inside, a roost too low or crowded, or mites (check under the roost at night with a "
+     "white cloth) keep them out too."),
     (r"^(?![^?]*\b(?:sick|bleed\w*|bit|bitten|bite|hurt|injur\w*|limp\w*|vomit\w*|snake|poison\w*|ate|eating|dying|"
      r"dead|wound\w*|cut)\b)(?:[^?]*\b(?:best|good|right|which)\b[^?]*\b(?:dogs?|breed)\b[^?]*\b(?:homestead|farm|"
      r"livestock|guard\w*|protect\w*|"

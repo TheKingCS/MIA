@@ -485,6 +485,25 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck; a swelling battery; a tenth
     # (urgent household problems, 2026-12-14): a sewer backing up, a furnace that booms, a dishwasher leaking, a garage
     # door's spring snapped, a chimney leaking, a freezer or fridge that died, a water heater's relief valve dripping
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\bconcrete\b[^?]*\b(?:flaking|spalling|chipping|pitting|crumbling|scaling)\b",
+     "Concrete flaking after salt is scaling: rock salt drives freeze and thaw damage into the surface, worst while "
+     "it's young. Stop using rock salt there (sand for grip, or calcium magnesium acetate), and never a fertilizer or "
+     "ammonium melter. Sweep off what's loose, wash it, let it dry and seal it with a penetrating silane or siloxane "
+     "sealer. Deep spots can be patched with a concrete resurfacer."),
+    (r"\bwater\b[^?]*\b(?:out of|in) (?:my|the|our) basement\b|\bbasement\b[^?]*\b(?:flooded|flooding|full of water)\b",
+     "Water in the basement: stay out of it if it's near outlets, cords, the furnace or the panel until the power to "
+     "the basement is off (at the panel only if you can reach it on dry ground; otherwise call the power company). "
+     "Then a submersible pump or a wet/dry vac, windows open, fans and a dehumidifier; pull wet carpet, boxes and "
+     "drywall within a day or two before mold starts. Find where it came from: a burst pipe (shut the main), a sump "
+     "that stopped, or gutters and grading."),
+    (r"\b(?:bought|moved into|have|got) (?:a |the |our )?(?:new )?(?:house|home|place|property) with (?:a |the )?"
+     r"septic\b|\bfirst time with (?:a )?septic\b",
+     "Living with a septic system: have the tank pumped every 3 to 5 years (find the lid, and ask the last owner for "
+     "the records); spread out laundry and long showers; nothing down the drains but toilet paper and waste (no "
+     "wipes, grease, paint or medicines, and go easy on bleach and the disposal); keep vehicles, animals and trees "
+     "off the drain field. Warning signs: slow drains everywhere, gurgling, a sewage smell, or soggy, bright green "
+     "grass over the field."),
     (r"\b(?:sewer|sewage|drains?)\b[^?]*\b(?:backing up|backed up|coming up)\b",
      "Sewage backing up: stop using water now (no flushing, showers, laundry or dishwasher), since everything you run "
      "comes up at the lowest drain. Keep people and pets away from it: it carries germs, so gloves and boots if you "

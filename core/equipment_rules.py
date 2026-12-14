@@ -1128,6 +1128,18 @@ TRACTORS = (
 SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`; a mower
     # smoking (a sixth mixed sweep, 2026-12-14); a tractor that won't start, not said to be in the cold (an eighth);
     # urgent machinery problems (a twelfth, 2026-12-14), the ones that hurt people first
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\b(?:wrong (?:fuel|gas)|diesel|straight gas|e85)\b[^?]*\bin (?:my|the|our) (?:generator|mower|lawn ?mower|"
+     r"chainsaw|tiller|weed ?eater|trimmer|leaf blower|log splitter|pressure washer)\b",
+     "Wrong fuel in a small engine: don't start it (if it's running, shut it off). Drain the tank and the "
+     "carburetor bowl (most have a drain screw), get rid of that fuel properly, and refill with the right one. Diesel "
+     "in it: change the spark plug too. A two-stroke run on gas with no oil can seize in minutes: if it ran, have it "
+     "checked for compression before trusting it."),
+    (r"\bwrong oil\b[^?]*\b(?:mower|generator|tiller|tractor|engine|chainsaw|splitter|pressure washer)\b",
+     "The wrong oil in a small engine: a different weight (10W-30 for SAE 30) for a short while is fine, change it "
+     "at the next service. Two-stroke oil, gear oil, hydraulic fluid, or it's overfilled: drain it and refill to the "
+     "full mark with what the manual says before running it. Smoke, a knock, or it ran low on oil: stop and get it "
+     "checked."),
     (r"\btractors?\b[^?]*\b(?:leaning|tipping|tilting|sliding|tippy)\b[^?]*\b(?:hill|slope|bank|side ?hill|ditch|grade)\b|"
      r"\btractors?\b[^?]*\b(?:feels? like it'?s going to|about to|going to) (?:tip|roll|flip)\b",
      "A tractor leaning on a slope: don't turn uphill (that's how they roll) and don't jump off. Lower any raised "

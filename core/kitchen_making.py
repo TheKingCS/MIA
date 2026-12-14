@@ -969,6 +969,12 @@ GRAIN = (
 FIRE = (
     # sticky cast iron (a seventh mixed sweep, 2026-12-14); oil smoking, an oven smoking, a small burn on the hand (a
     # thirteenth)
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\b(?:frozen|still frozen|half frozen|partly frozen)\b[^?]*\b(?:turkey|bird|chicken)\b[^?]*\b(?:fryer|hot oil)\b",
+     "A frozen turkey in hot oil can boil over and catch fire. If it's foaming or spilling: turn the burner off at "
+     "the tank, step well back and keep everyone away; don't lift it out or move the pot, and never use water. If the "
+     "oil catches, get away and call your emergency number. Next time: fully thawed (a day for every 4 to 5 pounds in "
+     "the fridge), patted dry, and the burner off while you lower it in."),
     (r"\b(?:oil|grease|butter)\b[^?]*\b(?:is |'s )?smoking\b(?![^?]*\b(?:fire|flames?)\b)",
      "Oil smoking in the pan: turn the heat off and slide the pan off the burner; don't move it far or add water. "
      "Smoking oil is close to catching fire. If it does catch: a lid on it and the heat off, never water. Wipe it "
@@ -1640,6 +1646,24 @@ DAIRY = (
 # vegetables, rice and leftovers kept safe, thawing chicken fast, salmon, chicken stock and avocados. Checked last,
 # so the older rows keep what they answered.
 COOKING = (
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\btoo much salt\b[^?]*\b(?:soup|stew|chili|sauce|broth|beans|gravy)\b|\b(?:soup|stew|chili|sauce|broth|beans|"
+     r"gravy)\b[^?]*\btoo (?:much )?salt(?:y)?\b",
+     "Too much salt in a soup: the only real fix is more of everything else. Add unsalted broth or water, more "
+     "vegetables, beans, rice or pasta, or split the pot and make a second half with no salt. A squeeze of lemon, a "
+     "splash of vinegar or a little cream makes it taste less salty. The potato trick barely works."),
+    (r"\btoo much yeast\b",
+     "Too much yeast: the dough rises fast and can taste yeasty or collapse. Slow it with cool water or the fridge, "
+     "shape it when it's doubled rather than waiting longer, and bake as soon as it's ready. Or double the flour, "
+     "water and salt to bring it back in proportion and make two loaves. Up to twice the yeast mostly just rises "
+     "quicker."),
+    (r"\bpressure canner\b[^?]*\b(?:scared|afraid|nervous|frightened)\b|\b(?:scared|afraid|nervous)\b[^?]*\bpressure "
+     r"canner\b",
+     "A modern pressure canner used by the book is safe: a lid lock keeps it shut under pressure, and an "
+     "overpressure plug is the backup. Read its manual, check the gasket and the vent pipe are clear, and do a first "
+     "run with water in the jars to learn the heat and the gauge. Never open it until the pressure drops to zero on "
+     "its own. Have a dial gauge tested once a year (extension offices often do it free). Start with a tested recipe "
+     "(the USDA guide or a Ball book), like green beans."),
     (r"\bsoft[- ]boil\w*\b[^?]*\beggs?\b|\beggs?\b[^?]*\bsoft[- ]boil\w*\b",
      "Soft-boiled eggs: lower cold eggs into gently boiling water and cook 6 minutes for a runny yolk and set white "
      "(6 1/2 to 7 for jammy), then straight into ice water for 2 minutes. Tap the top and scoop, or peel."),

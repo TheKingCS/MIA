@@ -369,6 +369,18 @@ OUTAGE = (
 MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; each ends with when it isn't minor; said as
     # it is (a fourteenth mixed sweep, 2026-12-14): a bump on the head, something in the eye, a bitten tongue, a rash
     # from hay, a burn from a hot pipe
+    # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    (r"\b(?:touched|grabbed|put (?:my|his|her) hand on|got (?:shocked|zapped|hit) by|shocked by|zapped by)\b[^?]*"
+     r"\belectric fence\b|\belectric fence\b[^?]*\b(?:shocked|zapped|got) (?:me|him|her)\b",
+     "A jolt from an electric fence: a proper fencer's pulse is short and rarely does lasting harm. Sit a minute, look "
+     "for a small burn where you touched it and cool it under running water. Call your emergency number for chest "
+     "pain, a racing or skipping heartbeat, trouble breathing, passing out or confusion, or if you were held on the "
+     "wire or have a pacemaker. A fence wired to house power with no fencer is dangerous: turn it off, get checked."),
+    (r"\b(?:did something to|hurt|tweaked|banged|injured|messed up) (?:my|his|her) knee\b",
+     "A hurt knee: rest it, ice 15 to 20 minutes a few times a day, a compression wrap, and keep it up for the first "
+     "two days; walk on it only as it lets you. See a doctor if it swelled within hours, you heard a pop, it gives way "
+     "or locks, or it isn't better in a week. Can't put weight on it, can't straighten it, or it looks out of place: "
+     "get it seen today."),
     (r"\b(?:bump|knot|goose ?egg|lump)\b[^?]*\bhead\b|\b(?:hit|bumped|banged|smacked) my head\b",
      "A bump on the head: a cold pack in a cloth, 15 to 20 minutes, and rest. Watch it for the next day, and have "
      "someone check on you: vomiting more than once, a headache getting worse, confusion, very sleepy or hard to "
