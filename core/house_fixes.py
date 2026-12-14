@@ -478,7 +478,15 @@ RULES = (
 SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on; a
     # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
     # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout; a third: a wobbly table, the stove's
-    # glass, stains on a work shirt, leveling a shed
+    # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks
+    (r"^(?![^?]*\b(?:base|floor|wax ring|running|runs|keeps? running|ghost|flush\w*|clog\w*)\b)[^?]*"
+     r"(?:\b(?:leak\w*|leaky|dripp\w*)\b[^?]*\btoilets?\b|\btoilets?\b[^?]*\b(?:leak\w*|leaky|dripp\w*)\b)",
+     "A leaky toilet, by where the water is: put a few drops of food coloring in the tank and wait 20 minutes. Color "
+     "in the bowl without flushing: the flapper leaks, so replace it (shut the water, flush, unhook the chain and the "
+     "old one, fit the new to match). Water on the floor at the base: the wax ring, which means lifting the toilet "
+     "and fitting a new one. Drips under the tank: snug the tank bolts a quarter turn at a time (porcelain cracks if "
+     "forced), or replace their rubber washers. At the supply line or its valve: tighten the nut gently, or replace a "
+     "braided line for a few dollars. Shut the valve behind the toilet first for any of it."),
     (r"\b(?:wobbl\w*|rock\w*|uneven)\b[^?]*\b(?:tables?|chairs?|desks?|benches?)\b|\b(?:tables?|chairs?)\b[^?]*\bwobbl\w*\b",
      "A wobbly table: first see whether it's the floor or the table. On a flat floor, a short leg takes an adjustable "
      "glide or a felt pad; on an uneven floor, a folded shim under the short leg. Wobbling at the joints means loose "

@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifth mixed day (a mixed sweep, 2026-12-14: 5 of 30 went to the model): new rows, and a swarm kept from happening.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) fix (?:a|my|the|our) leaky toilet"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) tell if (?:a|my|the) hen is laying|how do (?:i|we) keep (?:my |the |our )?bees from swarming"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) fix (?:a|the|my|our) (?:broken )?fence wire"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:make|build) a chicken tractor"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fourth mixed day (a mixed sweep, 2026-12-14: 5 of 30 went to the model): new rows and two older ones.
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) split (?:a log|logs|rounds|firewood|wood)(?: with a (?:splitting )?maul)?"

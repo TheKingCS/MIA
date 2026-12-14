@@ -3029,7 +3029,15 @@ RULES = (
 # Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
 # route; safety in the answer (lye's)
 MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed;
-    # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third); a bench (a fourth)
+    # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third); a bench (a fourth);
+    # a chicken tractor (a fifth)
+    (r"\b(?:make|build|making|building)\b[^?]*\bchicken tractors?\b",
+     "A chicken tractor (a bottomless pen you move each day to fresh grass): a frame about 10 ft by 6 ft for 4 to 6 "
+     "hens or up to about 12 broilers, of 2x3s or 2x4s (or PVC for a light one), 2 to 3 ft tall, covered in hardware "
+     "cloth (chicken wire keeps chickens in but doesn't keep raccoons out), with a roofed, shaded end holding a roost "
+     "and a nest box, and a door to get at them. Wheels on one end and handles on the other so one person can move "
+     "it. Move it daily before the grass is scratched bare, and on uneven ground check the edges so nothing digs "
+     "under. Light enough to move means it can blow over: stake it in wind."),
     (r"\b(?:make|build|making|building)\b[^?]*\b(?:simple |wooden |garden |outdoor |porch |2x4 )?bench\b(?![^?]*\b(?:grinder|vise|vice|top|press|course)\b)(?!\s*(?:grinder|vise|vice|top|press))",
      "A simple bench from 2x lumber: a seat of two 2x6 boards about 4 ft long, and two legs at each end of 2x4 "
      "about 17 in (seat height about 18 in), each pair joined by a 2x4 crosspiece under the seat and another near "

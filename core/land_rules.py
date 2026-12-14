@@ -1721,7 +1721,14 @@ LAWN_TWO = (
 
 
 SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first;
-    # a loose fence post (a mixed sweep, 2026-12-14)
+    # a loose fence post (a mixed sweep, 2026-12-14); a broken fence wire spliced (a fifth mixed sweep, 2026-12-14)
+    (r"\b(?:fix\w*|splic\w*|repair\w*|mend\w*|join\w*|broken|snapped)\b[^?]*\b(?:fence|barbed|high.tensile|electric fence) wires?\b",
+     "Fixing a broken fence wire: an electric fence's charger off and unplugged first, gloves and eye protection on "
+     "(a cut wire under tension whips). Pull the two ends together with a fence stretcher or come-along, add a short "
+     "piece of new wire if they don't reach, and join them: crimp sleeves with a crimping tool for high-tensile wire, "
+     "or a Western Union splice (overlap about 6 in, then wrap each end tightly around the other wire 5 or 6 turns) "
+     "for barbed or smooth wire. Barbed wire also takes a wire splicing tool or a gripple. Bring it back to tension "
+     "slowly, and for an electric fence check the voltage at the far end once it's on."),
     (r"\bloose\b[^?]*\b(?:fence )?posts?\b|\b(?:fence )?posts?\b[^?]*\b(?:loose|wobbl\w*|leaning|rocks)\b",
      "A loose fence post: dig around it a little, straighten it, and tamp dry gravel or crushed rock in thin layers "
      "with a bar or a 2x4, hard, all the way up; gravel locks it and drains. Rotted at the ground (push a screwdriver "

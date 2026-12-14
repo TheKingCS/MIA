@@ -278,7 +278,7 @@ BEES_HOW = (
      "ood frames with the candy end open (or the cork on for a day or two first). Check after 5 to 7 days that she's"
      " out and laying, and remove any queen cells the bees built meanwhile. Or let them raise their own from eggs, w"
      "hich takes about a month before she lays."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop) (?:my |the )?(?:bees|hives?|colony) (?:from )?swarming\b|\bhow (?:do|can|should) (?:i|we|you) prevent (?:a )?swarms?\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop) swarming\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop|keep) (?:my |the )?(?:bees|hives?|colony) (?:from )?swarming\b|\bhow (?:do|can|should) (?:i|we|you) prevent (?:a )?swarms?\b|\bhow (?:do|can|should) (?:i|we|you) (?:prevent|stop) swarming\b",
      "Preventing swarms: they swarm when crowded in spring. Give room before they need it: add a box or super when 7"
      " of 10 frames are full, and open up the brood nest with empty drawn comb in the middle. Check every 7 to 10 da"
      "ys in spring for queen cells along the bottom of frames. If you find them, split the hive: move the old queen "
@@ -3148,7 +3148,14 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
     # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
-    # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth)
+    # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth);
+    # telling whether a hen is laying (a fifth)
+    (r"\bhow (?:do|can) (?:i|we|you) tell (?:if|whether|which) (?:a |my |the |this |that )?(?:hens?|chickens?)\b[^?]*\b(?:is|are) laying\b",
+     "Telling whether a hen is laying: a layer's comb and wattles are large, bright red and soft; a non-layer's are "
+     "small, pale and dry. Her vent is large, moist and oval in a layer, small, dry and puckered in one that isn't. "
+     "Hold her and feel her pubic bones (the two thin points either side of the vent): two or three fingers apart "
+     "in a layer, about one finger in one that isn't. Yellow breeds also bleach (the beak, then the legs) as they "
+     "lay. To catch the right hen, shut her alone in a crate overnight with a nest, or look for her color of egg."),
     (r"\b(?:trim\w*|rasp\w*|shoe\w*)\b[^?]*\bhorse'?s?'? (?:hoo(?:f|ves)|feet)\b"
      r"|\bhorse'?s?'? (?:hoo(?:f|ves)|feet)\b[^?]*\b(?:trim\w*|rasp\w*|too long)\b",
      "A horse's hooves want a trim every 6 to 8 weeks (sooner in spring growth, later in winter), and most people "
@@ -3228,7 +3235,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
     with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
     water in a freeze, hens left without food or water (`HENS_WITHOUT`), an egg still good (`EGGS_GOOD`), bees swarming
-    (`BEES_SWARM`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
+    (`BEES_SWARM`; keeping or stopping them from swarming goes on to `bee_answer`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
@@ -3317,7 +3324,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
                  re.I) and not re.search(r"\b(?:sell|price|cost|charge|lay\w*|hatch\w*|incubat\w*)\b", said, re.I):
         return EGGS_GOOD
     if re.search(r"\b(?:bees?|hives?)\b[^?]*\bswarm\w*\b|\bswarm\w*\b[^?]*\b(?:bees?|hives?|tree|branch)\b|"
-                 r"\bcatch\w* (?:a |the )?swarm\b", said, re.I):
+                 r"\bcatch\w* (?:a |the )?swarm\b", said, re.I) \
+            and not re.search(r"\b(?:prevent\w*|stop|keep)\b[^?]*\bswarm\w*", said, re.I):  # stopping one: bee_answer
         return BEES_SWARM
     if re.search(r"\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|last|survive|be left|live|manage)\b[^?]*\bwithout (?:any )?"
                  r"(?:food|feed|water)\b", said, re.I):  # a survival sweep, 2026-12-10: it went to the model
