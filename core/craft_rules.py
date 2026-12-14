@@ -1660,7 +1660,8 @@ FINISHING = (
      "filler, tinted to the wood, rubbed across the grain into the pores, the excess scraped off across the grain once "
      "it hazes, dried, then sanded lightly. Or slurry-fill: wet-sand the first coats of oil or shellac so the dust and "
      "finish pack the pores."),
-    (r"\b(?:tacky|sticky|gummy)\b[^?]*\bfinish\b|\bfinish\b[^?]*\b(?:tacky|sticky|not drying|won'?t dry|isn'?t drying)\b",
+    (r"\b(?:tacky|sticky|gummy)\b[^?]*\bfinish\b|\bfinish\b[^?]*\b(?:tacky|sticky|not drying|won'?t dry|isn'?t drying)\b|"
+     r"\b(?:stain|varnish|poly|polyurethane|oil finish)\b[^?]*\b(?:is (?:still )?(?:tacky|sticky|gummy)|not drying|won'?t dry|isn'?t drying)\b",
      "A tacky finish that won't dry: too thick a coat, oil left on the surface, cold or humid air, old finish, or an "
      "oily wood (teak, rosewood, cocobolo). Warm the room and give it more days with airflow. If it's still tacky, "
      "wipe it down with mineral spirits (for oil) to take the excess off, or strip it, and next time apply thinner and "

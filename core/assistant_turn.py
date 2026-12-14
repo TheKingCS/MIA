@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-first mixed day (shop and tool troubles said as they are, 2026-12-14: 17 of 30 went to the model):
+    # core/shop_facts.py's shop_rule, and craft_rules for a finish, a miter, a weld and a splitting board.
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:table )?saw (?:blade )?is burning the wood|(?:my|our|the) band ?saw blade (?:keeps|is) drifting|(?:my|our|the) (?:wood|boards?) (?:is|are) cupping|(?:my|our|the) nail gun (?:is|keeps) jamming|(?:my|our|the) welder keeps sticking the rod|(?:my|our|the) bolt is (?:seized|rusted (?:on|tight|stuck))|(?:my|our|the) shop ?vac (?:lost|has no|has lost) (?:its )?suction|(?:my|our|the) (?:paint )?sprayer is (?:spitting|sputtering)|(?:my|our|the) jointer (?:leaves|is leaving) ridges|(?:my|our|the) lathe is chattering|(?:my|our|the) sandpaper keeps clogging|(?:my|our|the) extension cord is (?:getting )?(?:hot|warm)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:finish|stain) is (?:blotchy|tacky|sticky)|(?:my|our|the) miter (?:cuts|joints) have gaps|my welds are porous|(?:my|our|the) wood is splitting when I (?:screw|nail) (?:it|into it)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirtieth mixed day (heating, cooling and the electrics' troubles said as they are, 2026-12-14: 18 of 30 went
     # to the model, and a bulb burning out or a furnace's burning dust got the fire floor): core/house_fixes.py's house_fix.
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

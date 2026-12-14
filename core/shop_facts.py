@@ -28,7 +28,9 @@ The workshop's and the job site's reference facts, in code (a shop sweep, 2026-1
   MIG against stick, cutting and drilling metal, (a metalwork sweep, 2026-12-11) flux-core, a 120 V welder,
   striking an arc, holes in a weld, a helmet's shade, galvanized (zinc fumes), thin sheet, cast iron, MIG gas and
   settings, undercut, cleaning before welding (never brake cleaner), a welding blanket, grinder discs, a cutting torch,
-  a plasma cutter, a broken bolt, sharpening a drill bit, tools kept from rust, bending steel, tapping threads, a stripped screw, a rusted bolt, a tarp, a rope
+  a plasma cutter, a broken bolt, sharpening a drill bit, (a thirty-first mixed sweep, 2026-12-14) a drifting
+  bandsaw blade, a sticking welding rod, a shop vac, a spitting sprayer, jointer ridges, lathe chatter, clogging
+  sandpaper, a hot extension cord, tools kept from rust, bending steel, tapping threads, a stripped screw, a rusted bolt, a tarp, a rope
   splice, a leaking hose; and building, fencing and the lane (2026-12-11): a post in concrete, woven wire, an H
   brace, an electric fence, concrete by hand, a slab, a shed's foundation, framing, rafters, a metal roof, insulating a
   shed, drywall, a flapper, PEX, power to a shed, a deck, a level floor, stairs, a retaining wall, a gate, a pole barn,
@@ -722,6 +724,51 @@ ROOF = (
 RULES = (
     # wiring a barn (an electrical sweep, 2026-12-13: it went to the model); power run to one stays the shed row's
     # a nineteenth mixed sweep (2026-12-14): shop troubles said as they are, each went to the model
+    # a thirty-first mixed sweep (2026-12-14): shop and tool troubles said as they are, each went to the model
+    (r"\bband ?saw\b[^?]*\b(?:drift\w*|wander\w*|pull\w* (?:to one side|left|right)|won'?t cut straight|cuts? crooked)\b",
+     "A bandsaw blade drifting: a dull or wrongly tensioned blade is the usual cause, so try a sharp one tensioned to "
+     "the saw's scale first. Then track it centered on the upper wheel, set the guides and thrust bearings just "
+     "clear of it, and the fence square to the table. What drift is left: cut a line freehand on scrap, note the "
+     "angle you had to feed at, and set the fence to that. A blade with more set on one side (it hit something) won't "
+     "come right: replace it."),
+    (r"\b(?:welder|welding rods?|electrodes?)\b[^?]*\b(?:stick\w*|freez\w*)\b(?! out)",
+     "A welding rod sticking: too little amperage is the usual cause, so turn it up 10 to 15 amps (about 1 amp per "
+     "thousandth of the rod's diameter: 1/8 in rod about 90 to 130). Strike it like a match and lift it to an arc "
+     "gap about the rod's diameter. Keep rods dry (7018 especially, in a rod oven or sealed can), and the ground "
+     "clamp on clean bare metal near the work. Stuck: let go of the trigger or rock the holder to snap it free, and "
+     "never pull it out with a bare hand, it's hot."),
+    (r"\bshop ?vac\b[^?]*\b(?:los\w* (?:its )?suction|no suction|weak suction|won'?t (?:suck|pick up)|isn'?t (?:sucking|picking up))\b|"
+     r"\b(?:weak|no|lost) suction\b[^?]*\bshop ?vac\b",
+     "A shop vac losing suction: the filter, nearly always: knock it out outside or wash it (a washable one, dried "
+     "fully), and a bag or a cyclone ahead of it for fine dust. Then the tank full, a clog in the hose (drop a "
+     "marble or push a broom handle through), a cracked hose or a loose fitting, and the lid's gasket seated. Wet "
+     "pickup shuts it off by its float: empty it, and swap to a dry filter after."),
+    (r"\b(?:paint |hvlp |airless )?(?:sprayer|spray gun)\b[^?]*\b(?:spit\w*|sputter\w*|blotch\w*|uneven|orange peel|clog\w*)\b",
+     "A paint sprayer spitting: the paint too thick (thin it as the maker says, checking with its viscosity cup), a "
+     "clogged or worn tip (clean it, turn a reversible tip round to blow it out), or air getting in: the pickup "
+     "tube not deep enough in the paint, a loose fluid nozzle, or a dried-up packing. Strain the paint, keep the "
+     "gun 6 to 12 in away and moving before you pull the trigger, and clean it the moment you're done."),
+    (r"\bjointer\b[^?]*\b(?:ridges?|lines?|tracks?|scallop\w*|marks?|snipe|taper\w*)\b",
+     "A jointer leaving ridges: a nick in one knife leaves a raised line on every board, so shift one knife sideways a "
+     "little (on straight knives) or turn that carbide insert. Ripples across the board are feeding too fast. Snipe "
+     "at the end is the outfeed table set below the knives: set it level with them at their top (a straightedge "
+     "on the outfeed table should just touch a knife as you rock it). Dull knives tear and burn: hone or replace."),
+    (r"\blathe\b[^?]*\b(?:chatter\w*|vibrat\w*|shak\w*|catch\w*|dig\w* in)\b",
+     "A lathe chattering: a dull tool, too much overhang past the tool rest (move the rest in close, within about 1/4 "
+     "in of the wood), or a thin piece flexing (support it, a steady rest, or lighter cuts). Tighten the tool rest, "
+     "banjo and tailstock, ride the bevel, and drop the speed for anything out of balance. A catch (a dig in) means "
+     "the edge met the wood above center or without bevel support: stop, stand to the side when you start a piece."),
+    (r"\b(?:sandpaper|sanding (?:disc|discs|belt|belts|paper))\b[^?]*\b(?:clog\w*|load\w* up|gum\w* up|fill\w* up)\b",
+     "Sandpaper clogging: sanding a finish that isn't fully dry (wait, it should powder), resinous wood like pine, or "
+     "too fine a grit too early. Use stearated (no-load) paper for finishes, a crepe rubber cleaning stick on discs "
+     "and belts while they spin, and dust collection or a vacuum. Light pressure; let the paper cut. Once it's glazed, "
+     "change it: a clogged disc burns the wood."),
+    (r"\bextension cords?\b[^?]*\b(?:hot|warm|melt\w*|burn\w*|smok\w*)\b",
+     "An extension cord getting hot: unplug it now. It's too thin for the load (a saw or a heater wants a 12 gauge "
+     "cord, a 16 gauge one is for lamps), too long, coiled up (uncoil it fully), or damaged inside. Feel the plug "
+     "end too: a hot plug is a loose or worn contact. Throw away a cord that's melted, scorched or cracked, and run "
+     "a heater or a big tool straight from the wall. Smoke or a burning smell from it: get out and call your "
+     "emergency number if it doesn't stop once unplugged."),
     (r"\b(?:drill )?bits?\b[^?]*\b(?:slipping|slips|spinning in the chuck|keeps? slipping)\b|\bchuck\b[^?]*\bslip\w*\b",
      "A drill bit slipping in the chuck: tighten a keyless chuck hard with the drill in its lowest gear (or hold the "
      "collar and pulse the trigger), tighten a keyed chuck at all three holes, and make sure the bit is seated deep "
@@ -777,7 +824,7 @@ RULES = (
      "below the scratches and work up every grit (80, 120, 150, 180) with no skipping, let the sander's weight do it, "
      "move slowly, and vacuum between grits so loose grit doesn't scratch. Wipe with mineral spirits to see them "
      "before you finish; a final hand sanding with the grain at the last grit hides them."),
-    (r"\b(?:board|plank|panel|top)\b[^?]*\b(?:cupped|cupping|bowed|warped)\b",
+    (r"\b(?:board|plank|panel|top|wood|lumber|boards)\b[^?]*\b(?:cupped|cupping|bowed|warped)\b",
      "A cupped board: let it sit to the shop's humidity first, a week or two, stickered so air reaches both faces. "
      "Then, for a slightly cupped one: dampen the hollow face and lay it hollow-side down in the sun or with weight "
      "on it for a day. To flatten for good: rip it in two along the cup and re-glue, or joint and plane it flat (it "
