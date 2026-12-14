@@ -246,11 +246,80 @@ RULES_TWO = (
 )
 
 
+WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, bleach, a spring box, the well itself; first
+    (r"\bwater ?logged\b|\bpressure tank\b[^?]*\b(?:full of water|lost (?:its )?air|no air|bladder)\b",
+     "A waterlogged pressure tank (the pump clicks on and off every few seconds, the tank sounds full when you knock "
+     "on it): turn the pump's breaker off, open a faucet to drain the system to zero, and check the tank's air at "
+     "the valve on top with a tire gauge. Set it 2 psi below the pump's cut-in pressure (38 psi for a 40/60 switch). "
+     "If it won't hold air, or water spits from the valve, the bladder has failed and the tank needs replacing. An "
+     "old tank without a bladder (plain steel) needs draining and recharging with air now and then."),
+    (r"\b(?:change|replace|swap)\w*\b[^?]*\b(?:water|well|sediment|carbon|whole[- ]house) filters?\b|\b(?:water|well|sediment) filters?\b[^?]*\b(?:how often|change|replace)\w*\b",
+     "Changing water filters: a sediment cartridge every 3 to 6 months, or sooner when the pressure drops or it's "
+     "brown; a carbon cartridge by the gallons on its label, usually about 6 months; an under-sink filter likewise; "
+     "a UV light's bulb once a year (it dims before it goes out) with its sleeve cleaned. Shut the water off and "
+     "relieve the pressure first, put a new O-ring in or grease it, and write the date on the housing."),
+    (r"\brain ?barrels?\b[^?]*\b(?:stagnant|smell\w*|stink\w*|algae|slimy|fresh|go(?:ing)? bad)\b",
+     "Keeping rain barrel water fresh: an opaque barrel (light grows algae), a tight lid and fine screen on every "
+     "opening so mosquitoes can't breed, and a first-flush diverter or leaf screen at the downspout so roof dirt stays "
+     "out. Use it within a few weeks, and drain and scrub the barrel once a year. Bti mosquito dunks are safe in it "
+     "for plants and animals. Use it for the garden and the animals; for people it needs filtering and treating "
+     "first."),
+    (r"^(?![^?]*\b(?:wells?|cisterns?|tanks?|lines|pipes|spring box|counters?|surfaces?|laundry|clothes|\d+ gallons?)\b)"
+     r"[^?]*?(?:\bbleach\b[^?]*\b(?:water|drink\w*|purif\w*|disinfect\w*)\b|\b(?:water|drink\w*)\b[^?]*\bbleach\b)",
+     "Making water safe with bleach (the EPA's figures): plain, unscented household bleach only, never scented, "
+     "color-safe or with added cleaners. Check the label: for 6% bleach, 8 drops per gallon (about 1/8 teaspoon); for "
+     "8.25%, 6 drops. Double it if the water is cloudy, colored or very cold. Stir and let it stand 30 minutes: it "
+     "should smell faintly of chlorine; if not, add the same again and wait 15 more. Let cloudy water settle and pour "
+     "it through a clean cloth first. Bleach kills germs but doesn't remove chemicals or fuel."),
+    (r"\bspring ?box\w*\b|\b(?:develop|box|cap)\w*\b[^?]*\ba spring\b",
+     "Building a spring box: dig back to where the water comes out of the hill (the eye) and lay clean gravel there "
+     "to collect it, with a concrete, block or food-grade plastic box below the gravel, its tight lid lockable. The "
+     "outlet pipe is a few inches above the bottom (sediment settles), with a screened overflow lower than the "
+     "inflow so water never backs up. Seal the uphill side with clay or concrete and dig a ditch above it to turn "
+     "surface water away, and fence animals out at least 50 ft. Then shock chlorinate it and have the water tested "
+     "before drinking it, and again each year."),
+    (r"\b(?:water|well water|tap water)\b[^?]*\b(?:cloudy|milky|white)\b|\b(?:cloudy|milky)\b[^?]*\bwater\b",
+     "Cloudy water: fill a clear glass and watch. If it clears from the bottom up in a minute or two, it's air bubbles "
+     "and harmless (common after work on the well or in cold weather). If it stays cloudy or settles grit, it's "
+     "sediment: check the sediment filter, and the well may be pulling sand. Cloudy after heavy rain means surface "
+     "water may be getting in: have it tested for bacteria, and boil or use bottled water until it's clear."),
+    (r"\b(?:well|water)\b[^?]*\b(?:contaminated|unsafe|bad to drink|polluted)\b|\b(?:is|know if) my water safe\b",
+     "Knowing whether a well is contaminated: you can't tell by look, taste or smell. Bacteria and nitrates show up "
+     "only in a test, so test every year (coliform bacteria and nitrates; your health department or a certified "
+     "lab sends the bottles) and after a flood, a change in taste, color or smell, work on the well, or a stomach "
+     "illness in the house. Warning signs: a cracked or loose well cap, a casing below the ground, water pooling "
+     "around it, a septic system or barnyard uphill. Until a test comes back clean, boil it or use bottled water."),
+    (r"\bpump ?house\b[^?]*\b(?:winteriz\w*|freez\w*|winter|warm|heat\w*)\b|\b(?:winteriz\w*|freez\w*)\b[^?]*\bpump ?house\b",
+     "Keeping a pump house from freezing: insulate the walls, ceiling and door, seal gaps, and wrap the pipes and "
+     "the pressure tank's lines with foam. Add heat on a thermostat set about 40 F: a heater made for pump houses or "
+     "heat tape rated for the pipe, never a heat lamp near anything that burns. A thermometer that sends a low-"
+     "temperature alert to your phone catches a failed heater before the pipes split. If the house is unused all "
+     "winter, drain the pump, tank and lines instead."),
+    (r"\b(?:drink|safe)\w*\b[^?]*\b(?:hand ?pump|pitcher pump)\b|\b(?:hand ?pump|pitcher pump)\b[^?]*\b(?:drink\w*|safe)\b",
+     "Water from a hand pump is only as safe as the well under it. Shallow wells with an old pitcher pump are often "
+     "contaminated by surface water or a septic system nearby, so have it tested for coliform bacteria and nitrates "
+     "before drinking it and then every year; a pump at a park or trailhead is usually tested and posted. Until "
+     "then, boil it. A hand pump on a deep, tested well is as good as the house's water."),
+    (r"\b(?:check|measure|find|know)\w*\b[^?]*\bwater level\b[^?]*\bwell\b|\bwell'?s? (?:water|static) level\b",
+     "Checking a well's water level: shut the pump's power off at the breaker first (the wires run down the casing), "
+     "let it rest a few hours to recover, then take the cap off and lower an electric water level meter, a well "
+     "sounder, or a weighted tape until it touches water; that depth is the static level. Compare it with the "
+     "driller's log and each season. Put the vermin-proof cap back tight after."),
+    (r"\b(?:sand ?point|driven) wells?\b",
+     "A sand point (driven) well is a pointed screen on steel pipe pounded into sandy ground where water is shallow, "
+     "under about 25 ft, with a pitcher pump or shallow jet pump on top. It's cheap and a homeowner can drive one, "
+     "but shallow water is easily reached by septic systems and runoff: keep it well away from them (your health "
+     "department's distance, often 50 to 100 ft), check whether it's allowed for drinking where you are, and test "
+     "it. Good for the garden and animals either way."),
+)
+
+
 def water_rule(words: str) -> Optional[str]:
-    """Pure logic. The water-system figure his words ask about (`RULES`, then `RULES_TWO`, a home water sweep's second
-    round), or None."""
+    """Pure logic. The water-system figure his words ask about (`WELL_THREE`, a water sweep's third round: the
+    pressure tank, filters, rain barrels, bleach, a spring box, the well itself; first; then `RULES`, then `RULES_TWO`,
+    a home water sweep's second round), or None."""
     said = str(words or "")
-    for pattern, answer in RULES + RULES_TWO:
+    for pattern, answer in WELL_THREE + RULES + RULES_TWO:
         if re.search(pattern, said, re.I):
             return answer
     return None

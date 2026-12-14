@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2661 files, 552,674 lines; 2661 files describe themselves; 27,985 of 28,131 classes and functions are documented.
+2662 files, 552,819 lines; 2662 files describe themselves; 27,989 of 28,135 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 312,243 lines; 13,587 of 13,665 classes and functions documented
+949 files, 312,321 lines; 13,587 of 13,665 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1254,7 +1254,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1290 files, 153,922 lines; 11,954 of 12,022 classes and functions documented
+1291 files, 153,989 lines; 11,958 of 12,026 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2447,6 +2447,7 @@
 - `tests/test_water_filter.py`: A gravity sand filter from a drum or a bucket (core/water_filter.py, DEC-0310 S5): its flow worked out in code at a slow sand filter's proper rate; the safety stops said first and always (boil or bleach what it gives; never water with fuel or chemicals; a food-grade container); a bucket's shallow sa
 - `tests/test_water_on_hand.py`: "How many days of water do I have?" is answered both ways it can mean (core/assistant_turn._water_on_hand_reply; live check, 2026-11-25: three tools matched and the model asked for the catchment roof): the pantry's drinking water against his target (core/preparedness.water_lines, the same words "how
 - `tests/test_water_sweep.py`: A sweep of everyday water questions (2026-12-10): rain barrels, tanks, the first flush, bleach for a tank, creek water and shock-chlorinating a well had gone to the model. Each now reaches her own code (core/offgrid_rules.py's rules and roof sums, the bleach tool, the salvaged-parts catalogue), and 
+- `tests/test_water_sweep_three.py`: The third water sweep: a home's well, tank, filters, rain barrels and drinking water, answered in code.
 - `tests/test_water_sweep_two.py`: A water sweep two (2026-12-12): forty rain barrel, cistern, gravity, filter and water quality questions through whole turns; nineteen had gone to the model, and "how do I install a UV water filter?" got the homemade sand filter.
 - `tests/test_watering.py`: "Should I water the garden today?" (core/weather_watch.watering): rain now or likely tomorrow says hold off, a hot dry day says water deeply in the morning, the crops in the ground named, every answer ending with the soil check, no forecast still giving the soil check; tomorrow's words read when the
 - `tests/test_watering_sweep.py`: The watering sweep: everyday garden watering questions answered in code.

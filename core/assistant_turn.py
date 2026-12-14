@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # water at home (a water sweep, 2026-12-14: 12 of 30 went to the model; a waterlogged tank got the outage's answer,
+    # a water filter the garden's watering and a cycling pump the one that won't stop): water_system's `WELL_THREE` and older rows.
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) fix (?:my|the|our|a) pressure tank that'?s waterlogged|how often should (?:i|we) change (?:my|the|our|a) water filters?|why does (?:my|the|our|a) well pump keep cycling(?: on and off)?|how do (?:i|we) keep rain barrel water from going stagnant|how much bleach do (?:i|we) add to water to make it (?:drinkable|safe)|how do (?:i|we) build a spring box|why is (?:my|the|our|a) water cloudy|how do (?:i|we) know if (?:my|the|our|a) well is contaminated|how much water does a family use a day|how do (?:i|we) winterize (?:my|the|our|a) (?:well )?pump house|can (?:i|we) drink water from a hand pump|how do (?:i|we) check (?:my|the|our|a) well'?s water level|what is a sand point well"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"is hard water bad for you|how do (?:i|we) install a water softener"
+        r")\s*[?.!]*\s*$", re.I), True),
     # food safety (a food safety sweep, 2026-12-14: 23 of 30 went to the model): kitchen_making's `FOOD_SAFE` and older rows,
     # the freezer's times and the safe temperatures.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

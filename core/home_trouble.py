@@ -71,6 +71,7 @@ TROUBLE = (
      "waterlogged pressure tank (check its pre-charge, power off and drained). The pressure switch's box is live: "
      "never opened with the breaker on. A pump down the well, or a well running dry, is a well pro's job."),
     # no water from the well (the ninth live sweep, 2026-12-01: "the well pump quit" got "do you have a backup plan?")
+    # a waterlogged tank still gives water, so it's water_system's fix, not this (a water sweep, 2026-12-14)
     ("well", re.compile(r"^(?!(?!.*\b(?:died|quit|stopped|failed|went out|is out|isn'?t working|not working|won'?t|"
                         r"broke)\b)(?:.*\b(?:backup|back-up|plan|prepare|prep|ready)\b.*\b(?:if|when|in case|ever)\b|"
                         r".*\bin case\b))"
@@ -78,7 +79,7 @@ TROUBLE = (
                         r"\bwell pump)\b.{0,20}\b(?:quit|died|dies|stopped|stops working|isn'?t working|not working|won'?t (?:turn on|run|"
                         r"start|kick on|shut off)|keeps? (?:running|cycling|clicking)|failed|is out|went out)\b|\bno water"
                         r"\b(?!.{0,30}\b(?:froze|frozen|freezing)\b).{0,30}\b(?:well|from the well|in the house|at the "
-                        r"taps?|faucets?)\b|\bpressure tank\b.{0,20}\b(?:waterlogged|empty|not working)\b"),
+                        r"taps?|faucets?)\b|\bpressure tank\b.{0,20}\b(?:empty|not working)\b"),
      "First, fill what you can from the pressure tank's drain and the water heater for drinking and flushing. Then: "
      "check the well pump's breaker (a double breaker, often marked well or pump) and reset it once; if it trips again, "
      "leave it off and call a well pro, it's a short or a seized pump. Look at the pressure gauge by the tank: if it's "
