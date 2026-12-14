@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-ninth mixed day (water troubles said as they are, 2026-12-14: 21 of 30 went to the model):
+    # core/water_system.py's water_rule; hard water stays offgrid_rule's.
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) pressure tank is waterlogged|(?:my|our|the) (?:well )?water is (?:orange|brown|rusty|red)|there'?s (?:sand|grit|sediment) in (?:my|our|the) water|(?:my|our|the) water tastes (?:salty|like salt)|(?:my|our|the) frost[- ]free hydrant is leaking|(?:my|our|the) water softener isn'?t working|(?:my|our|the) water is coming out (?:brown|orange|rusty)|(?:my|our|the) well (?:went|ran|has gone) dry|(?:my|our|the) pump runs but (?:there'?s )?no water|(?:my|our|the) (?:faucet|tap|shower) sputters(?: air)?|(?:my|our|the) water has a metallic taste|(?:my|our|the) rain barrel (?:smells|stinks)|(?:my|our|the) (?:cistern|water tank) is (?:low|almost empty)|(?:my|our|the) spring box is muddy|(?:my|our|the) water bill is (?:high|really high|way up)|(?:my|our|the) pressure switch is clicking|(?:my|our|the) water filter is (?:brown|orange) already|(?:my|our|the) (?:hose bib|spigot|outside faucet) is frozen|(?:my|our|the) water is green in the (?:tank|cistern|barrel)|(?:my|our|the) well water is cloudy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) water is (?:really |so |very )?hard"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) sump pump (?:won'?t stop running|keeps running|runs constantly)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-eighth mixed day (bee troubles said as they are, 2026-12-14: 29 of 30 went to the model): animal_facts'
     # BEES_FOUR and the older bee rows.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

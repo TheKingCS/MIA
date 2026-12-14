@@ -292,7 +292,7 @@ WATER = (
      "Iron in well water (orange stains, metallic taste): test how much first. Under about 3 ppm, a water softener can "
      "take it; more needs an iron filter (an air-injection or manganese greensand filter), or a chlorine feed and "
      "filter for iron bacteria (slimy, reddish). Shock the well if iron bacteria are in it."),
-    (r"\bhard water\b|\bwater softener\b|\bsoft(?:en)?\w*\b[^?]*\bwater\b",
+    (r"\bhard water\b|\bwater softener\b|\bsoft(?:en)?\w*\b[^?]*\bwater\b|\bwater is (?:really |so |very )?hard\b",
      "Hard water (calcium and magnesium: scale on fixtures, spots, soap that won't lather): a salt-based ion-exchange "
      "softener is the usual fix, sized by your hardness (grains per gallon) and household use, with a bypass for "
      "outdoor and drinking taps if you like. Vinegar dissolves scale on fixtures."),

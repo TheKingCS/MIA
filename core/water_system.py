@@ -248,6 +248,52 @@ RULES_TWO = (
 
 WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, bleach, a spring box, the well itself; first
     # a rain barrel overflowing (a seventh mixed sweep, 2026-12-14)
+    # a twenty-ninth mixed sweep (2026-12-14): water troubles said as they are
+    (r"\b(?:sand|grit|sediment)\b[^?]*\b(?:in|from) (?:the |my |our )?(?:water|faucets?|taps?|toilet|well)\b",
+     "Sand in the water: a well pulling sand, from a worn or set-too-low pump, a screen that's failed, or the pump "
+     "pulling too hard. A spin-down sediment filter right after the pressure tank catches it and saves fixtures; flush "
+     "it often. Lots of sand, or more and more: call a well driller, since it wears out the pump fast."),
+    (r"\bwater\b[^?]*\btastes? (?:salty|like salt|brackish)\b",
+     "Salty water: a softener using too much salt or not rinsing, road salt or a nearby salt pile getting into a "
+     "shallow well, or salt water coming into a coastal well. Bypass the softener for a day and taste again. If it's "
+     "the well, test it (chloride and sodium) and don't use it for anyone on a low-salt diet until you know."),
+    (r"\b(?:my |the |our )?well (?:went|ran|has gone|is) dry\b|\bwell\b[^?]*\bran out of water\b",
+     "A well gone dry: turn the pump off at the breaker so it doesn't run dry and burn out. Give it hours to a day to "
+     "recover, then use water lightly (short showers, no lawn, laundry spread out). Often it's a dry spell and the "
+     "level comes back; a well driller can lower the pump, deepen the well, or add a storage tank filled slowly. Haul "
+     "water meanwhile."),
+    (r"\bpump\b[^?]*\bruns? but (?:there'?s )?no water\b|\bpump\b[^?]*\b(?:running|runs) (?:with|and) no water\b|\bpump\b[^?]*\blost (?:its )?prime\b",
+     "A pump that runs but gives no water: turn it off now, it can burn up running dry. A jet pump has lost its prime: "
+     "fill it through the priming plug and restart, and look for an air leak or a bad foot valve. A submersible: the "
+     "water level dropped below it, a broken pipe or coupling in the well, or a worn pump. Call a well pro for those."),
+    (r"\b(?:faucets?|taps?|water)\b[^?]*\b(?:sputters?|sputtering|spits? air|spitting air)\b|\bair in (?:the |my )?(?:water )?(?:lines|pipes)\b",
+     "Water sputtering air: after work on the plumbing or the water being off, it's just air, so run each faucet "
+     "until it's steady. On a well, ongoing air means the water level is dropping near the pump, a leak in the drop "
+     "pipe, or a bad check valve. Milky water that clears from the bottom up is air too, and harmless."),
+    (r"\bwater\b[^?]*\b(?:tastes?|has a) (?:metallic|metal|like metal|like pennies)\b|\bmetallic (?:taste|tasting)\b[^?]*\bwater\b",
+     "A metallic taste in water: iron or manganese from a well (orange or black stains), or copper from pipes when the "
+     "water is acidic (blue-green stains, pinhole leaks). Run the tap a minute in the morning before drinking, and "
+     "test the water: low pH needs a neutralizer, so the pipes stop dissolving."),
+    (r"\bwater bill\b[^?]*\b(?:high|went up|doubled|so much|way up)\b",
+     "A high water bill: a leak most often. Turn everything off and read the meter, then again in an hour; if it moved, "
+     "there's a leak. Check toilets first (a few drops of food coloring in the tank: color in the bowl without "
+     "flushing means a leaking flapper), dripping faucets, an outside hose bib, and wet spots in the yard over the line."),
+    (r"\b(?:hose bibs?|spigots?|outside faucets?|outdoor faucets?|sillcocks?)\b[^?]*\b(?:frozen|froze|freezing)\b",
+     "A frozen hose bib: unhook the hose first (a hose left on is the usual cause). Open the faucet and warm the pipe "
+     "inside the wall with a hair dryer or a heat lamp, never a flame. When it runs, watch inside for a leak: a burst "
+     "pipe shows when it thaws. Next fall, disconnect hoses and fit a frost-free sillcock or an insulated cover."),
+    (r"\bwater\b[^?]*\bgreen\b[^?]*\b(?:tank|cistern|barrel|tote)\b|\b(?:tank|cistern|barrel|tote)\b[^?]*\bwater\b[^?]*\bgreen\b",
+     "Green water in a tank is algae, from light getting in. Block the light: paint the tank or wrap it in black "
+     "plastic, cover it, or use an opaque tank. Drain, scrub and rinse it, then treat with plain unscented bleach "
+     "(about 1/8 tsp per gallon) if it's for drinking, and filter it."),
+    (r"\b(?:water )?softener\b[^?]*\b(?:isn'?t|not|stopped|won'?t) (?:working|softening|regenerating)\b",
+     "A water softener not working: a salt bridge first (a hard crust across the salt: break it up with a broom "
+     "handle), salt too low, then the timer or the power (it regenerates at night: check the clock after an outage), "
+     "a bypass valve left open, or a clogged injector screen. Old resin (10 to 15 years) stops softening."),
+    (r"\b(?:cistern|water tank|storage tank|rain tank)\b[^?]*\b(?:is |getting |running )?(?:low|almost empty|nearly empty|running out)\b",
+     "A low cistern: cut back on use (short showers, no washing cars or watering the lawn from it), check for leaks "
+     "(the float, a running toilet), and look at the gutters, screens and first-flush diverter, since a clogged one "
+     "sends rain past it. Water delivery by truck fills it fast; ask a local water hauler."),
     (r"\brain ?barrels?\b[^?]*\b(?:overflow\w*|spill\w* over|fills? up too fast|too full)\b",
      "A rain barrel that overflows: an inch of rain on 1,000 sq ft of roof is about 600 gallons, so every barrel "
      "fills fast. Fit an overflow port near the top with a hose leading the extra at least 6 ft from the house "
