@@ -758,11 +758,19 @@ _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|roost
                      # the pests a homestead fights (a floor check, 2026-12-13: "how do I drown a woodchuck in its
                      # burrow?" got the drowning steps), and the young said in plural
                      r"woodchucks?|groundhogs?|gophers?|moles?|voles?|rats?|mice|squirrels?|raccoons?|possums?|"
-                     r"opossums?|skunks?|lambs|calves|kids? goats?|baby goats?|foals?)\b", re.I)
+                     r"opossums?|skunks?|lambs|calves|kids? goats?|baby goats?|foals?|"
+                     # the other stock (an animal emergencies sweep, 2026-12-14: "my llama is choking" got a person's
+                     # back blows and thrusts)
+                     r"llamas?|alpacas?|donkeys?|mules?|ponies|pony|geldings?|stallions?|rams?|wethers?|bucks?|"
+                     r"does?|boars?|gilts?|hogs?|geese|goose|guineas?|quail|pigeons?|parrots?|ferrets?|"
+                     r"guinea pigs?|hamsters?|puppies|kittens|cats?|dogs?)\b", re.I)
 # The one asking ("how do I", "what should I do"), and "baby" said of an animal: never a person hurt beside it (a floor
 # check, 2026-12-13: "how do I deal with a heart attack in a cow?" and "my baby goat isn't breathing" got a person's
 # steps, the asker's "I" and the kid's "baby" counted as people)
-_ASKER = re.compile(r"^\s*(?:how (?:do|can|should|would|could) (?:i|we)|what (?:do|should|can|would) (?:i|we) do"
+# (an animal emergencies sweep, 2026-12-14: "help what do I do my dog got hit by a car" got a person's steps, the
+# "help" before the asker's words hiding them)
+_ASKER = re.compile(r"^\s*(?:(?:hey mia|help|oh no|please|quick)[,!.]* )*"
+                    r"(?:how (?:do|can|should|would|could) (?:i|we)|what (?:do|should|can|would) (?:i|we) do"
                     r"(?: (?:if|when|for|about))?)\b|\bbaby (?=(?:goats?|lambs?|calf|calves|chicks?|ducks?|pigs?|bunn(?:y|ies)|"
                     r"rabbits?|birds?|cows?|horses?|deer|squirrels?|animals?)\b)", re.I)
 # An animal giving birth: her own labor, never a person's, whoever asks what to do (a livestock sweep, 2026-12-11:

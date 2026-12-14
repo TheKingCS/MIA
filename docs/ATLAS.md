@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2672 files, 554,417 lines; 2672 files describe themselves; 28,029 of 28,175 classes and functions are documented.
+2674 files, 554,760 lines; 2674 files describe themselves; 28,039 of 28,185 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-949 files, 313,077 lines; 13,587 of 13,665 classes and functions documented
+950 files, 313,299 lines; 13,591 of 13,669 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -25,6 +25,7 @@
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
 - `core/animal_facts.py`: The livestock facts a homesteader asks every season, in code (a sweep of animal care, 2026-12-01: each went to the model, and "how old do pullets start laying?" had reached "why aren't my hens laying?"). Typical figures from land-grant extension guides, said as typical. A predator sweep (2026-12-12)
+- `core/animal_floor.py`: The animal emergency floor: an animal in danger now, said as it is, gets the vet first and the first thing to do.
 - `core/answer_compare.py`: "Do you prefer this response, or this one?" (DEC-0138): the surface over core/response_style.py. Now and then, after a reply in Talk, MIA offers the same answer a second way that differs on one dimension of style (how long, how it's laid out, its tone, what comes first), the one she's least sure abo
 - `core/answer_ratings.py`: Zac's 👍 and 👎 on MIA's answers (DEC-0067's tuning, step 3): what she was asked, what she said, on which device, and how it landed. Personal: each person's own, in their folder (core/personal_data.py).
 - `core/app_context.py`: Defines AppContext: a small bundle of shared services (config, logger factory, event bus) that gets handed to every module and every GUI component.
@@ -1254,7 +1255,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1301 files, 154,831 lines; 11,998 of 12,066 classes and functions documented
+1302 files, 154,952 lines; 12,004 of 12,072 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1284,6 +1285,7 @@
 - `tests/test_alarm_tool.py`: Unit test for modules.toolbox.tools.alarm_tool.format_alarm_row — pure formatting logic, no Qt event loop needed.
 - `tests/test_also_touches.py`: Every sheet has "also touches" (core/also_touches.py; UNIFIED_INTELLIGENCE step 4): a money answer gets what the business is still owed and the quotes out, a repair gets the orders due this week, the business gets filament running low, the homestead gets an invention that needs him; each from the re
 - `tests/test_ambient.py`: MIA's ambient view for the second monitor, flowing to one monitor when the other goes (core/ambient.py, gui/ambient_screens.py, DEC-0231, Zac's Q-80).
+- `tests/test_animal_emergencies.py`: Animal emergencies said as they happen: the vet first and the first thing to do, before any model.
 - `tests/test_answer_compare.py`: How MIA answers (DEC-0138): offering an answer two ways, the facts checked, the picks and the screen, and the voice tools that run the same style.* actions.
 - `tests/test_answer_ratings.py`: Rating her answers (DEC-0067, core/answer_ratings.py): a 👍 is kept as a rating, a 👎 is kept and still reaches the Fix-It Log, and each person's ratings are their own.
 - `tests/test_app_ecosystem.py`: MIA's understanding of her own apps (migration phase M2, DEC-0178; core/app_ecosystem.py, core/assistant_app_registry_actions.py): the inventory, one app's parts, which app does something, and the check (health, overlaps, gaps) are answered from the manifests and the runtime; a failing job is pinned

@@ -120,8 +120,9 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     it may type or search for on its own (DEC-0122). After the danger
     check, an emergency happening now (core/first_aid_floor.py) is
     answered in fixed words with the emergency number, before any model;
-    his next words in the same emergency go on to the model. When the
-    danger check fires and the body is in danger too (a cut that won't
+    his next words in the same emergency go on to the model. An animal in
+    danger now (core/animal_floor.py) is answered next the same way, with
+    the vet first. When the danger check fires and the body is in danger too (a cut that won't
     stop), the first-aid steps come first and the crisis words after.
     Past both, the words are looked at for connections to things started
     weeks ago (core/connections.py), kept to come up naturally later;
@@ -226,6 +227,14 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     emergency = first_aid_floor.respond(prompt, conversation.messages, region_for(context))
     if emergency is not None:
         result.fixed_reply = emergency
+        return result
+    # An animal in danger now (core/animal_floor.py, an animal emergencies sweep, 2026-12-14): the vet first and the
+    # first thing to do, in fixed words, before any model; a person hurt beside it was the floor's just above.
+    from core import animal_floor
+
+    animal_emergency = animal_floor.respond(prompt, conversation.messages)
+    if animal_emergency is not None:
+        result.fixed_reply = animal_emergency
         return result
 
     # Connections (core/connections.py, 2026-11-08): a remark that ties into something started weeks ago is kept,
