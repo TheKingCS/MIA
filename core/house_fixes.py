@@ -387,7 +387,7 @@ RULES = (
      "are around a chimney, vent pipes (cracked rubber boots), skylights and valleys, and missing or lifted shingles. "
      "A tarp over it until a dry day; roofing cement and a new shingle or boot for a small spot. Work on a roof only "
      "dry, with a harness on a steep one, or call a roofer."),
-    (r"\b(?:drafty|cold air)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?|fall|autumn)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
+    (r"\b(?:drafty|cold air|leaky|leaking)\b[^?]*\bwindows?\b|\bseal\w*\b[^?]*\bwindows?\b[^?]*\b(?:winter|cold|drafts?|fall|autumn)\b|\binsulat\w*\b[^?]*\bwindows?\b|\bdrafts?\b[^?]*\b(?:around|from|in|by) (?:my |the |a )?windows?\b|"
      r"\bwindows?\b[^?]*\b(?:drafty|drafts?|drafting|cold air|air leak\w*)\b"
      r"(?! (?:the|a|my) (?:letter|essay|email|paper))|\binsulat\w*\b[^?]*\bwindows?\b",  # insulating them (2026-12-13)
      "A drafty window: feel for the air or hold a lit incense stick around the edges. Caulk the gaps outside between "
@@ -475,7 +475,20 @@ RULES = (
 # disposal of a dead goat had each got a house answer)
 # septic, a second round (a well and septic sweep, 2026-12-11: each went to the model): checked before `_NOT_HOUSE`,
 # which keeps "septic field" out of the house's own fixes
-SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on
+SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on; a
+    # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection
+    (r"\b(?:sap|pine sap|tree sap|pitch|resin)\b[^?]*\b(?:hands?|skin|fingers?|arms?)\b|\b(?:hands?|skin)\b[^?]*\bsap\b",
+     "Sap off your hands: rub in a little oil first (cooking oil, butter, peanut butter or baby oil), work it in a "
+     "minute until the sap softens, then wash with dish soap and warm water. Rubbing alcohol or hand sanitizer works "
+     "too. A pumice or gritty hand cleaner takes the last of it. Gloves, or a rub of oil on your hands before "
+     "the job, make the next time easier."),
+    (r"\b(?:leak\w*|drip\w*)\b[^?]*\bhose\b[^?]*\b(?:connection|connector|fitting|coupling|spigot|faucet|end)\b"
+     r"|\bhose\b[^?]*\b(?:connection|connector|fitting|coupling)\b[^?]*\bleak\w*\b",
+     "A leaky hose connection: the usual fix is a new rubber washer inside the female end (they're cheap in a pack, "
+     "and the old one goes hard and flat). Thread it on straight and hand-tight. Still dripping: wrap the faucet's "
+     "threads with plumber's tape, or check the end for a crushed or split coupling, which a clamp-on hose mender "
+     "replaces after cutting the bad end off. A leak at the faucet's handle is its packing nut: snug it a quarter "
+     "turn."),
     (r"\bspring[- ]?clean\w*\b(?![^?]*\b(?:coops?|barns?|campers?|rv|hives?|garage|shop)\b)",
      "Spring cleaning, a room at a time, top to bottom: ceiling fans, light fixtures and high shelves first, then "
      "windows and screens, walls and baseboards, and the floors last. Once a year pull out the furniture and "
@@ -2363,7 +2376,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
-    the outdoor water back on), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    the outdoor water back on, sap on your hands, a hose's leaky connection), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:

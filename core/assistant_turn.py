@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a mixed day (a mixed sweep, 2026-12-14: 7 of 30 went to the model; sap on hands got a vehicle's, a pallet compost bin
+    # the pallet's wood): the season tables' mixed rows and older ones.
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) the best way to split kindling|how do (?:i|we) split kindling"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) fix (?:my|the|our|a) leaky hose connection|how do (?:i|we) seal (?:my|the|our|a) leaky windows?|how do (?:i|we) get (?:tree |pine )?sap off (?:my|the|our|a)? ?hands"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what(?:'s| is) a good cover crop for clay(?: soil)?|how do (?:i|we) make a compost bin (?:out of|from) pallets"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our|a) knives sharp"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) tell if (?:the |my )?eggs are fertile|how do (?:i|we) trim (?:a|my|the) goat'?s hooves"
+        r")\s*[?.!]*\s*$", re.I), True),
     # water at home (a water sweep, 2026-12-14: 12 of 30 went to the model; a waterlogged tank got the outage's answer,
     # a water filter the garden's watering and a cycling pump the one that won't stop): water_system's `WELL_THREE` and older rows.
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

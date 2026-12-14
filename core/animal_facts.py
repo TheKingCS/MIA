@@ -3146,7 +3146,19 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 )
 
 
-FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out
+FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
+    # telling a fertile egg, trimming a goat's hooves
+    (r"\b(?:tell|know|check)\w*\b[^?]*\beggs?\b[^?]*\bfertile\b|\bfertile\b[^?]*\b(?:or not|how (?:can|do) (?:i|you) tell)\b",
+     "Telling a fertile egg: crack it onto a plate and look at the small white spot on the yolk. Infertile, it's a "
+     "solid, irregular dot; fertile, it's a bullseye, a white ring about 1/8 inch across with a clear center. To tell "
+     "without cracking, set it in the incubator and candle it after 4 to 7 days in a dark room: veins spreading from a "
+     "dark spot mean it's growing; a clear egg was infertile. No rooster, no fertile eggs."),
+    (r"^(?![^?]*\bhow often\b)[^?]*?(?:\b(?:trim|cut|clip)\w*\b[^?]*\b(?:goat|sheep)(?:'?s)? (?:hooves|hoofs|feet)\b|\bhoof trimm\w*\b[^?]*\b(?:goats?|sheep)\b)",
+     "Trimming a goat's hooves: on a milk stand or tied short, with hoof shears and gloves. Pick each foot up like a "
+     "horse's and clean it out. Trim the hoof wall that's folded over the sole until it's level with the sole, then "
+     "the heel and the toe so the bottom is flat and parallel to the hairline. Take thin slices and stop when the sole "
+     "turns pink (blood is close); a little cornstarch or blood stop powder stops a nick. Every 4 to 8 weeks, and look "
+     "for a foul smell or gray, crumbly tissue between the toes, which is foot rot."),
     (r"^(?![^?]*\b(?:waterers?|water|fountains?|feeders?|eggs?)\b)[^?]*?(?:\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:for|through|ready for|into) (?:the )?winter\b"
      r"|\bwinteriz\w*\b[^?]*\b(?:chickens?|coop|flock)\b)",
      "Getting chickens ready for winter: a dry coop out of the wind, with vents up high above the roosts; damp air, "
@@ -3183,7 +3195,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
     (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
-    cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out, telling a fertile egg, trimming a goat's hooves), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()

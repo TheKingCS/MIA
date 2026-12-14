@@ -1353,7 +1353,18 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
 )
 
 
-FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs, beans dried on the vine
+FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs, beans dried on the vine; a mixed sweep
+    # (2026-12-14): a cover crop for clay, a compost bin from pallets
+    (r"\bcover crops?\b[^?]*\bclay\b|\bclay\b[^?]*\bcover crops?\b",
+     "Cover crops for clay soil: deep, strong roots break it up. Daikon or tillage radish drills down and rots in "
+     "place over winter, leaving channels; cereal rye's mass of roots and straw add organic matter; crimson clover or "
+     "hairy vetch add nitrogen. A mix of rye with radish and a clover is a good start. Sow in late summer to early "
+     "fall, cut it down 2 to 3 weeks before planting in spring, and add compost each year as well."),
+    (r"\bcompost\w*\b[^?]*\bpallets?\b|\bpallets?\b[^?]*\bcompost\w*\b",
+     "A compost bin from pallets: four pallets stood on edge in a square, tied at the corners with wire, zip ties or "
+     "screws, with the front one hinged or loose as a gate; two or three bins side by side let you turn from one into "
+     "the next. Use pallets stamped HT (heat-treated), never MB (methyl bromide), and skip painted or stained ones. "
+     "Each holds about a cubic yard, the size that heats up well."),
     (r"\b(?:garden|beds?)\b[^?]*\bready\b[^?]*\b(?:fall|autumn)\b|\b(?:fall|autumn)\b[^?]*\b(?:garden|beds?)\b[^?]*\bready\b",
      "Getting the garden ready for fall: about 6 to 10 weeks before your first frost, sow the cool crops that "
      "finish in the cold (spinach, lettuce, kale, radishes, turnips, peas, carrots) where summer crops are done. Pull "
@@ -1378,8 +1389,8 @@ FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs
 
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
-    off and strawberries uncovered, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs
-    and beans dried on the vine, first; `BERRIES`, a berry patch's questions, next;
+    off and strawberries uncovered, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs,
+    beans dried on the vine, a cover crop for clay and a pallet compost bin, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,

@@ -257,7 +257,13 @@ _SAW = ("Chaps, a helmet with a face screen and ear muffs, boots and gloves, nev
 # maple sap boiled, finished, filtered and kept, and nuts gathered, dried and cracked (a sugarbush and nut sweep,
 # 2026-12-12: each went to the model), and a maple's size to tap and cloudy syrup (a side-project sweep, 2026-12-13); checked first, before tapping's and acorns' older rows (a birch keeps the
 # foraging sweep's row)
-FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in
+FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (a mixed sweep, 2026-12-14)
+    (r"\b(?:split\w*|make|making|cut\w*)\b[^?]*\bkindling\b|\bkindling\b[^?]*\b(?:split\w*|best way|make)\b",
+     "Splitting kindling: straight-grained, dry softwood (pine, cedar, spruce) or a knot-free piece of hardwood, cut "
+     "about a foot long. Stand it on a block and split it with a hatchet, tapping the hatchet in and then striking the "
+     "two down together, or use a kindling splitter (a fixed blade in a ring you strike with a mallet), which keeps "
+     "your hands off the edge. Split it down to thumb thickness and finer, and keep a box of it dry by the stove. "
+     "Never hold the stick with your hand under the blade."),
     (r"\bwhen\b[^?]*\b(?:get|bring|have|stack)\w*\b[^?]*\bfirewood\b[^?]*\b(?:in|ready|stacked|under cover)\b",
      "Getting firewood in: cut and split it by spring so it dries 6 to 12 months (oak more like two years); dry wood "
      "has cracked ends, is lighter, and sounds hollow knocked together, and a moisture meter reads under 20%. Have the "
@@ -1254,7 +1260,7 @@ CAMP = (
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking, the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")

@@ -395,6 +395,12 @@ RIGGING = (
 # Hand tools and sharpening, checked after `RIGGING` (a hand tools sweep, 2026-12-12: 26 of 40 went to the model).
 # The axe, knife and shovel's sharpening and an axe's handle keep their older rows (core/woods_rules, `RULES` below).
 TOOLCARE = (
+    # keeping kitchen knives sharp (a mixed sweep, 2026-12-14)
+    (r"\bkeep\w*\b[^?]*\bknives?\b[^?]*\bsharp\b|\bknives?\b[^?]*\b(?:stay|staying) sharp\b",
+     "Keeping knives sharp: hone them on a steel every few uses (it straightens the edge, and sharpening is only "
+     "needed a few times a year, on a whetstone or a guided sharpener). Cut on wood or plastic, never glass, stone or "
+     "a plate. Hand wash and dry them right away (the dishwasher dulls and chips them), and keep them in a block, on a "
+     "magnetic strip or in edge guards, not loose in a drawer."),
     (r"\bsharpen\w*\b[^?]*\b(?:hand )?plane (?:blade|iron)\b|\bplane iron\b",
      "Sharpening a plane iron: flatten the back on a coarse stone first (only the first inch matters), then hone the "
      "bevel at 25 degrees (a honing guide keeps it steady) through the grits, 1000 to 6000 or so, until a burr forms; "
