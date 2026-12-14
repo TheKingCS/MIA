@@ -8,7 +8,9 @@ kept long, and duck eggs. A pantry staples sweep (2026-12-12) added homemade may
 plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CANNING` first of all: green beans' pressure
 canner, headspace, jars that break, lemon juice in tomatoes, doubling jam, pectin, table salt and vinegar for
 pickling, sterilizing and stacking jars, leaving them to sit, siphoning, soup and crunchy pickles, with the USDA's
-tested times. A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
+tested times. A thirty-third mixed sweep
+(2026-12-14) put everyday troubles at the top of `COOKING`: crunchy rice, dry chicken, rubbery eggs, a broken
+sauce, soggy fries, undercooked meat, gluey potatoes, a bland stew, a curdled custard. A brewing sweep (2026-12-12) put `BREW` first: mead's time and a stuck one, growing and judging a
 kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BURST`), growing and harvesting hops
 (poisonous to dogs), wild berry and dandelion wine, an airlock, aging wine, wine gone to vinegar, runny yogurt and
 a starter that won't rise. A grain sweep (2026-12-12) put `GRAIN` after it: hulling and rolling oats,
@@ -1654,6 +1656,57 @@ DAIRY = (
 COOKING = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twentieth mixed sweep (2026-12-14): kitchen mishaps said as they are, each went to the model
+    # a thirty-third mixed sweep (2026-12-14): everyday cooking troubles said as they are, each went to the model
+    (r"\brice\b[^?]*\b(?:crunchy|hard|undercooked|still raw|not (?:done|cooked)|uncooked)\b",
+     "Crunchy rice: the water ran out before it softened. Add 2 to 4 tablespoons of hot water (or broth), cover "
+     "tightly, and cook on the lowest heat 5 to 10 minutes, then off the heat, still covered, another 10. Wet on "
+     "top but hard is the lid left off or lifted. Next time rinse it, measure (white long grain about 1 1/2 cups "
+     "water to 1 cup rice, brown about 2), and don't lift the lid while it simmers."),
+    (r"\b(?:chicken|turkey|pork|pork chops?|chicken breasts?)\b[^?]*\b(?:is |are |turned out |came out )?(?:dry|tough and dry|"
+     r"stringy)\b(?![^?]*\b(?:rub|brine)\b)",
+     "Dry chicken or pork: it was cooked past done. Use a thermometer and take it off at the safe temperature (165 F "
+     "for chicken and turkey, 145 F for pork chops, then a 3 minute rest), since it climbs a few degrees resting. "
+     "Breasts dry before thighs: pound them even, brine them (1/4 cup salt in 4 cups water, 30 minutes to 2 hours), "
+     "or cook thighs instead. To rescue it now: slice it thin into a warm sauce or broth, or shred it for soup, "
+     "tacos or chicken salad."),
+    (r"\b(?:scrambled )?eggs?\b[^?]*\b(?:rubbery|tough|dry|watery)\b(?![^?]*\b(?:freez\w*|frozen)\b)",
+     "Rubbery eggs: too much heat for too long. Scramble on medium-low, stirring, and take them off while still "
+     "glossy and a little loose, since they set on the plate; a spoon of butter or cream at the end. Watery "
+     "scrambled eggs are overcooked too (the proteins squeeze out water), or salted with wet vegetables in them: "
+     "cook those first. Hard-boiled: off the boil, covered, 10 to 12 minutes, then into ice water."),
+    (r"\b(?:sauce|hollandaise|mayo|mayonnaise|vinaigrette|aioli|butter sauce|emulsion)\b[^?]*\b(?:broke|broken|split|"
+     r"separated|curdled|greasy)\b",
+     "A broken sauce: start over in a clean bowl with a fresh yolk (hollandaise, mayonnaise) or a spoon of warm water "
+     "or mustard, and whisk the broken sauce into it a few drops at a time, then faster as it thickens. A butter "
+     "sauce that split from heat: off the burner, whisk in a splash of cold cream or a cube of cold butter. Keep "
+     "hollandaise warm, not hot, and add fat slowly next time."),
+    (r"\b(?:fries|french fries|chips|potato wedges|hash browns)\b[^?]*\b(?:soggy|limp|not crispy|aren'?t crispy|greasy)\b",
+     "Soggy fries: soak cut potatoes in cold water 30 minutes, then dry them completely. Fry twice: first at about "
+     "325 F until soft but pale, rest them, then at 375 F until golden. Not too many at once, so the oil stays "
+     "hot, and drain on a rack, not paper, salted straight away. Oven fries: toss with oil, spread far apart on a "
+     "hot pan at 425 to 450 F, turned once. Reheat leftovers in a hot oven or air fryer, never the microwave."),
+    (r"\b(?:roast|turkey|chicken|pork|ham|meatloaf|burgers?|meat)\b[^?]*\b(?:undercooked|underdone|raw|pink) (?:in the "
+     r"middle|inside|in the center)\b|\b(?:roast|turkey|chicken|pork|meatloaf|meat)\b[^?]*\b(?:is |was )?(?:undercooked|underdone)\b",
+     "Undercooked meat: put it back in, covered loosely with foil, and check with a thermometer in the thickest part "
+     "(not touching bone): 165 F for poultry and anything stuffed, 160 F for ground meat, 145 F plus a 3 minute rest "
+     "for whole cuts of beef, pork and lamb. Slicing it and finishing the slices in a hot pan is fastest. Already "
+     "carved, or juices from raw poultry on the board: wash the board, knife and hands in hot soapy water."),
+    (r"\b(?:mashed )?potatoes\b[^?]*\b(?:gluey|gummy|pasty|gooey|like glue)\b",
+     "Gluey mashed potatoes: overworked, usually in a blender, food processor or mixer, which bursts the starch. "
+     "There's no undoing it: spread them in a dish, top with cheese and breadcrumbs, and bake as a potato casserole, "
+     "or make potato cakes. Next time: starchy russets or Yukon Golds, mashed by hand or through a ricer, warm milk "
+     "and butter folded in, and stop as soon as they're smooth."),
+    (r"\b(?:stew|soup|chili|sauce|dish|beans|curry|food)\b[^?]*\b(?:is |tastes? )?(?:bland|flat|boring|tasteless|"
+     r"missing something)\b",
+     "A bland stew: salt first, a pinch at a time, tasting between. Then acid, a splash of vinegar or lemon juice, "
+     "which wakes up flavor more than anything. Then depth: a spoon of tomato paste, soy or Worcestershire sauce, "
+     "a little fish sauce, or a bouillon cube. Fresh herbs or black pepper at the end. Next time, brown the meat "
+     "and onions well first: that browning is most of the flavor."),
+    (r"\b(?:custard|pudding|creme anglaise|flan|lemon curd|curd)\b[^?]*\b(?:curdled|lumpy|scrambled|grainy|split)\b",
+     "A curdled custard: get it off the heat and into a cold bowl at once, then blend it with an immersion blender "
+     "or whisk hard, and strain it: a slightly curdled one comes back smooth. Next time, temper the eggs (whisk a "
+     "little hot milk into them first), cook it low, stirring, and stop at 170 to 180 F (it coats a spoon and a "
+     "finger drawn through leaves a line). Baked custard: a water bath and out while the center still wobbles."),
     (r"\bgravy\b[^?]*\blump\w*\b|\blump\w*\b[^?]*\bgravy\b",
      "Lumpy gravy: whisk it hard off the heat, then pour it through a fine strainer, pressing the lumps; or blend it "
      "smooth with a stick blender. Next time: whisk the flour into the fat to a paste and cook it a minute before the "

@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-third mixed day (everyday cooking troubles said as they are, 2026-12-14: 13 of 30 went to the model):
+    # core/kitchen_making.py's making_food (its new COOKING rows and the older ones).
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:soup|stew|chili|sauce|gravy) is (?:too|so|way too) salty|(?:my|our|the) rice is (?:crunchy|hard|undercooked)|(?:my|our|the) cookies (?:spread (?:out )?flat|came out flat|are flat)|(?:my|our|the) (?:chicken|turkey|pork) is (?:dry|so dry|too dry)|(?:my|our|the) pasta is (?:sticky|sticking together|stuck together)|(?:my|our|the) (?:scrambled )?eggs are rubbery|(?:my|our|the) (?:sauce|hollandaise|mayo|mayonnaise) (?:broke|split|separated)|(?:my|our|the) (?:fries|french fries) are soggy|(?:my|our|the) (?:roast|turkey|chicken|meatloaf|pork) is (?:undercooked|underdone|still raw in the middle)|(?:my|our|the) mashed potatoes are (?:gluey|gummy)|(?:my|our|the) (?:stew|soup|chili) is (?:bland|tasteless)|(?:my|our|the) custard (?:curdled|is curdled)|(?:my|our|the) frosting is (?:runny|too runny)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-second mixed day (the herd's and flock's troubles said as they are, 2026-12-14: 17 of 30 went to the
     # model): animal_facts' STOCK_THREE and the older stock and hen rows; a goat kid's scours stays animal_care's.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
