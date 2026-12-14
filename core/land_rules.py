@@ -857,7 +857,72 @@ SHRUBS = (
 # 2026-12-13) black on apple leaves, fruit splitting and young trees through winter.
 ORCHARD = (
     # a fruit tree sweep (2026-12-13): black on apple leaves, peaches splitting, young trees through winter
-    (r"\bblack\b[^?]*\b(?:apple|pear|crabapple)\b[^?]*\bleaves\b|\b(?:apple|pear) (?:tree )?leaves\b[^?]*\bblack\b|"
+    # a twenty-sixth mixed sweep (2026-12-14): orchard and berry troubles said as they are
+    (r"\b(?:apple|pear|fruit) trees?\b[^?]*\b(?:only )?(?:fruits?|bears?|produces?|crops?) every other year\b|\bbiennial bearing\b",
+     "A fruit tree bearing every other year (biennial bearing): a heavy crop one year uses up the buds for the next. "
+     "Break the cycle by thinning hard in the heavy year, 4 to 6 weeks after bloom, to one fruit every 6 to 8 inches, "
+     "and feed and water it well. Some varieties (Honeycrisp, Baldwin) lean that way more than others."),
+    (r"\b(?:apples|pears|peaches|plums|fruit)\b[^?]*\b(?:are |were |is )?(?:so |really |too )?(?:tiny|small|little)\b",
+     "Small fruit on a tree: too many fruit for the leaves to feed, so thin to one every 6 to 8 inches about a month "
+     "after bloom; dry weather while the fruit swells (water deeply every week or two in a drought); a tree too "
+     "crowded or shaded, pruned too little; or poor soil. A young tree's first crops are often small."),
+    (r"\bpears?\b[^?]*\b(?:rott\w*|rot)\b[^?]*\b(?:on the tree|on the branch)\b|\bpears?\b[^?]*\bbrown (?:inside|in the middle|at the core)\b",
+     "Pears rotting on the tree: European pears ripen badly on the tree, going brown and mushy at the core. Pick them "
+     "mature but hard (they lift off with a twist, the seeds dark), chill a few days, then ripen on the counter. Brown "
+     "spots spreading on the skin are a rot fungus: pick off and bin rotting fruit, and clear the fallen ones."),
+    (r"\b(?:cherry|peach|plum|apricot|nectarine) trees?\b[^?]*\b(?:oozing|leaking|bleeding)\b[^?]*\b(?:sap|gum|amber)\b|\b(?:cherry|peach|plum) trees?\b[^?]*\bgumm\w*\b",
+     "A stone fruit tree oozing sap (gummosis): a little after an injury is normal. Look at where it comes from: "
+     "sawdust-like frass mixed in at the base means peach tree borers; sunken, cracked bark with oozing is canker "
+     "(cut out to clean wood in dry weather, prune only when it's dry); widespread oozing after drought or frost is "
+     "stress. Keep the trunk clear of mower and trimmer cuts."),
+    (r"\b(?:peach|plum|cherry|nectarine|apricot) trees?\b[^?]*\bholes? in (?:the |its )?(?:trunk|bark)\b|\bpeach tree borers?\b|\bholes? in (?:the |my )?(?:peach|plum|cherry) (?:tree|trunk)\b",
+     "Holes in a peach or plum trunk: low down near the soil with gummy sap and sawdust is the peach tree borer, a "
+     "grub under the bark. Dig them out with a wire or knife in fall or spring, keep the base clear of grass and mulch, "
+     "and a trunk spray in midsummer where they're bad. Rows of small neat holes higher up are a sapsucker "
+     "(a woodpecker), mostly harmless; a wrap of hardware cloth keeps it off."),
+    (r"\b(?:fruit |apple |pear |young )?trees?\b[^?]*\bsuckers? (?:at|around|from) (?:the )?(?:base|bottom|roots?)\b|\brootstock suckers?\b",
+     "Suckers at the base of a fruit tree come from the rootstock, never the variety you want: cut them off flush at "
+     "the root or trunk as soon as they show, summer is best (pulling them off removes the dormant buds too). Keep "
+     "mulch off the trunk. Lots of them can mean the top is stressed or dying back."),
+    (r"\btent caterpillars?\b|\b(?:webs?|tents?) in (?:the |my )?(?:apple|cherry|fruit|wild cherry)? ?trees?\b",
+     "Tent caterpillars: pull the silk tents out by hand or with a stick on a cool morning or evening, when they're "
+     "all inside, and drop them in soapy water. Bt sprayed on the leaves while they're small kills them safely. A "
+     "healthy tree regrows its leaves; in winter, scrape off the shiny egg masses circling the twigs."),
+    (r"\b(?:young |new |little )trees?\b[^?]*\bleaning\b",
+     "A young tree leaning: straighten it while the ground is soft, after a rain. Drive a stake on the side the wind "
+     "comes from, outside the root ball, and tie the trunk loosely with a wide, soft strap (never wire bare against "
+     "the bark) so it can still sway a little. Take the stake off after a year, or it grows weak."),
+    (r"\bblackberr\w*\b[^?]*\b(?:taking over|everywhere|spreading|out of control)\b|\b(?:get rid of|kill|clear)\b[^?]*\bblackberr\w*\b",
+     "Blackberries taking over: cut the canes to the ground (thick gloves, loppers), then dig out the root crowns, or "
+     "mow the regrowth every few weeks for a season or two until the roots give up. Goats love them. To keep a patch "
+     "for berries, mow a wide path around it and cut out the canes after they fruit."),
+    (r"\bblueberr(?:y|ies)\b[^?]*\b(?:are |were )?(?:so |really |too )?(?:tiny|small|little)\b",
+     "Small blueberries: dry soil while the berries swell (they're shallow-rooted, so water an inch a week and mulch "
+     "with pine needles or bark), soil not acid enough (pH 4.5 to 5.5), too much fruit on old bushes (prune out canes "
+     "older than about 6 years), or a variety that just bears small ones (lowbush)."),
+    (r"\b(?:raspberr\w*|blackberr\w*)\b[^?]*\b(?:crumbly|crumble|fall apart|falling apart)\b",
+     "Crumbly raspberries (they fall apart when picked): poor pollination, often from cold or rain during bloom, or "
+     "a virus (raspberry bushy dwarf) spread by pollen. Fruit that's crumbly year after year on one plant: dig it out "
+     "and plant certified virus-free canes in a fresh spot."),
+    (r"\bfigs?\b[^?]*\b(?:isn'?t|aren'?t|won'?t|not|never) (?:ripening|ripen)\b",
+     "Figs that won't ripen: too little heat or summer (common up north; a warm, sunny wall helps), too much water "
+     "or nitrogen (lush leaves, green fruit), or drought stress. A drop of olive oil on the eye of a nearly full-sized "
+     "fig speeds it. Late figs that don't ripen before frost won't later: pinch the new tips in late summer."),
+    (r"\b(?:raspberr\w*|blackberr\w*)\b[^?]*\b(?:didn'?t|did not|never) come back\b",
+     "Raspberries that didn't come back: winter killed the canes (check for green under the bark), they were cut "
+     "or mowed to the ground (summer-bearing ones fruit on last year's canes), or wet roots rotted them (they need "
+     "drainage). New shoots from the roots in late spring mean they're alive; nothing by early summer, replant in "
+     "a better-drained spot."),
+    (r"\belderberr\w*\b[^?]*\b(?:isn'?t|aren'?t|won'?t|not|no|never) (?:flowering|blooming|fruiting|producing)\b",
+     "An elderberry not flowering: it's young (most bloom in the second or third year), too shaded (it needs at "
+     "least half a day of sun), or pruned wrong (they flower on new and second-year canes, so take out only canes "
+     "3 years old and up). Too much nitrogen gives leaves instead of flowers."),
+    (r"\b(?:lemon|lime|citrus|orange|meyer)\b[^?]*\b(?:dropping|losing|shedding) (?:its |her |all )?(?:the )?leaves\b",
+     "A lemon tree dropping leaves is nearly always a change: moved indoors or out, a draft, a cold window, or "
+     "watering. Water when the top inch or two of soil is dry, then soak it; never let it sit in water. Give it the "
+     "brightest window or a grow light, keep it above about 55 F, and it regrows. Yellow leaves with green veins: "
+     "a citrus fertilizer."),
+    (r"\bblack\b[^?]*\b(?:apple|pear|crabapple)\b[^?]*\bleaves\b|\b(?:apple|pear|crabapple) trees?\b[^?]*\bblack spots? on (?:the |its )?leaves\b|\b(?:apple|pear) (?:tree )?leaves\b[^?]*\bblack\b|"
      r"\bsooty mold\b",  # apple scab asked by name keeps its own row
      "Black on apple leaves is usually apple scab: olive-green to black velvety spots in spring that blotch the "
      "leaves and leave corky black spots on the fruit, and leaves dropping by midsummer. It overwinters on fallen "
@@ -865,7 +930,8 @@ ORCHARD = (
      "Enterprise, Freedom, Pristine). Sprays (sulfur, or captan) only prevent, from green tip through bloom every 7 to "
      "10 days in wet weather. A black film that wipes off is sooty mold, growing on the honeydew of aphids or scale: "
      "deal with the insects and it goes."),
-    (r"\b(?:peach|peaches|nectarines?|plums?|cherr\w*|apples?)\b[^?]*\b(?:split\w*|crack\w*)\b|\bsplit pits?\b",
+    (r"\b(?:peach|peaches|nectarines?|plums?|cherr\w*|apples?)\b[^?]*\b(?:split\w*|crack\w*)\b|\bsplit pits?\b|"
+     r"\bgrapes?\b[^?]*\b(?:split\w*|crack\w*)\b",
      "Fruit splitting: uneven water. After dry weather a heavy rain swells the fruit faster than its skin can stretch "
      "(cherries and plums worst, right before picking), and peaches can also split at the pit when fruit sizes up too "
      "fast early on. Water deeply every week or two in dry spells, mulch to even out the soil's moisture, and thin "
@@ -1430,7 +1496,8 @@ RULES = (
      "Spread the roots (bare-root soaked a few hours first), set the graft union 2 to 3 in above the soil line, backfill "
      "with the native soil (no fertilizer in the hole), and water it in well. Mulch a wide ring, kept off the trunk, a "
      "guard against rabbits and voles, and a stake only in windy spots. Water weekly the first year."),
-    (r"\b(?:apples?|fruit|pears?|peaches|plums)\b[^?]*\b(?:fall\w*|drop\w*)\b[^?]*\b(?:early|off|before)\b|\bjune drop\b",
+    (r"\b(?:apples?|fruit|pears?|peaches|plums)\b[^?]*\b(?:fall\w*|drop\w*)\b[^?]*\b(?:early|off|before)\b|\bjune drop\b|"
+     r"\b(?:apple|pear|peach|plum|cherry|fruit)\s+trees?\b[^?]*\bdropp?(?:ed|ing|s)? (?:all )?(?:of )?(?:its|the|her|their) (?:fruit|apples|pears|peaches|plums|cherries)\b",
      "Fruit falling early: some drop in early summer is the tree thinning itself (\"June drop\") and nothing to worry "
      "about. More than that is usually poor pollination (no pollinator variety or bees), drought stress, too heavy a "
      "set, or pests: apples with a hole or tunnel are codling moth or apple maggot, and those need picking up and "
@@ -1562,7 +1629,8 @@ RULES = (
      "and vents at both ends, and a path down the middle with beds about 3 ft wide on the sides."),
     # the orchard's care (a bee and orchard sweep, 2026-12-11: each went to the model)
     (r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\b(?:not|no|never|won'?t|doesn'?t|isn'?t)\b[^?]*"
-     r"\b(?:fruit\w*|produc\w*|bear\w*|bloom\w*|flower\w*|apples|pears|peaches)\b",
+     r"\b(?:fruit\w*|produc\w*|bear\w*|bloom\w*|flower\w*|apples|pears|peaches)\b|"
+     r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\bdidn'?t (?:fruit|bear|bloom|produce)\b",
      "A fruit tree that won't fruit, the usual reasons in order: too young (apples on standard roots take 6 to 10 "
      "years, dwarfs 2 to 4: ask \"how long until apple trees bear?\"), no pollinator (most apples need another "
      "variety blooming at the same time within about 100 ft; a crabapple counts), too much nitrogen (lush green "
@@ -1609,7 +1677,8 @@ RULES = (
      "middle and spread the roots over it, so the graft union (the bump near the base) sits 2 to 3 inches above the "
      "ground. Backfill with the soil you dug, no fertilizer in the hole, firm it and water it in well. Mulch a wide "
      "ring kept a few inches off the trunk, water weekly the first year, and stake a dwarf."),
-    (r"\bfire ?blight\b",
+    (r"\bfire ?blight\b|"
+     r"\b(?:pear|apple|quince) (?:tree )?(?:looks?|is|leaves (?:look|are)) (?:burnt|burned|scorched|blackened)\b",
      "Fire blight, a bacterial disease of apples and pears (shoots wilt into a shepherd's crook and blacken as if "
      "burned): cut the infected branches out 8 to 12 inches below the dead part, into healthy wood, in dry weather "
      "(best in winter); wipe the pruners with 70% alcohol or 10% bleach between every cut, and burn or bin the "

@@ -269,7 +269,7 @@ TROUBLES = (
      "Slugs: lay boards or overturned melon rinds and scrape off what hides under them each morning, set shallow beer "
      "traps sunk to the rim, and water in the morning, not the evening. Iron phosphate bait is far safer than the old "
      "metaldehyde kind, though keep any bait away from pets; keep mulch back from seedlings."),
-    (r"\bpowdery mildew\b|\bwhite (?:powder|stuff|film)\b[^?]*\bleaves\b",
+    (r"\bpowdery mildew\b|\bwhite (?:powder|stuff|film)\b[^?]*\bleaves\b|\bleaves\b[^?]*\bwhite (?:powder|stuff|film)\b",
      "Powdery mildew (white powder on squash, cucumber and other leaves): give plants room for air, water at the base, "
      "pick off the worst leaves, and grow resistant varieties next time. As a preventive, a spray of 1 part milk to 9 "
      "parts water, or 1 tablespoon of baking soda with a few drops of soap in a gallon, weekly. Sulfur works on many "
@@ -328,7 +328,7 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
-                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|strawberr(?:y|ies)) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "

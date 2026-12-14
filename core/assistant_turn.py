@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-sixth mixed day (orchard and berry troubles said as they are, 2026-12-14: 29 of 30 went to the model).
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:apple|pear|peach|plum|cherry|apricot|fruit|fig|lemon) tree (?:didn'?t|won'?t|doesn'?t) (?:fruit|bear|bloom)(?: this year)?|(?:my|our|the) peach (?:tree )?leaves are curling|(?:my|our|the) (?:apples|pears) have worms(?: in them)?|(?:my|our|the) pears are rotting on the tree|(?:my|our|the) (?:cherry|peach|plum) tree is (?:oozing|leaking) (?:sap|gum)|(?:my|our|the) blueberries are (?:small|tiny)|(?:my|our|the) (?:raspberries|blackberries) are crumbly|(?:my|our|the) (?:grapes|cherries|plums|peaches) (?:split|are splitting|are cracking|cracked)|(?:my|our|the) figs? (?:isn'?t|aren'?t) ripening|(?:my|our|the) (?:apple|pear|peach|plum|cherry|apricot|fruit|fig|lemon) tree dropped all its fruit|(?:my|our|the) (?:apple|pear|peach|plum|cherry|apricot|fruit|fig|lemon) tree has black spots on (?:the|its) leaves|(?:my|our|the) (?:young|new) tree is leaning|(?:the )?deer are eating (?:my|our|the) (?:fruit|apple|young) trees|the bark is split on (?:my|our|the) (?:apple|pear|peach|plum|cherry|apricot|fruit|fig|lemon) tree|(?:my|our|the) blackberries are taking over|(?:my|our|the) (?:apples|pears|peaches|plums) are (?:tiny|small)|(?:my|our|the) (?:peach|plum|cherry) tree has holes in the trunk|(?:my|our|the) (?:fruit |apple |pear )?tree has suckers at the base|(?:my|our|the) (?:pear|apple) tree looks (?:burnt|burned|scorched)|(?:my|our|the) (?:apple|pear|peach|plum|cherry|apricot|fruit|fig|lemon) tree only fruits every other year|(?:my|our|the) (?:raspberries|blackberries) didn'?t come back|(?:my|our|the) (?:fruit |apple |cherry )?tree has tent caterpillars|(?:my|our|the) elderberry (?:isn'?t|is not) (?:flowering|blooming)|(?:the )?rabbits chewed the bark off (?:my|our|the) (?:fruit |apple |young )?trees?|(?:my|our|the) (?:lemon|lime|citrus|orange) tree is dropping (?:its )?leaves"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:grape|squash|cucumber|zucchini|pumpkin) leaves have white powder(?: on them)?|(?:my|our|the) (?:fruit |apple |plum |cherry )?tree is covered in aphids"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) blueberry leaves are turning red"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-fifth mixed day (dog and cat troubles said as they are, 2026-12-14: 24 of 30 went to the model, and
     # "the dog keeps shaking his head" got a dog's gestation: core/animal_facts.say now gives one only when asked).
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
