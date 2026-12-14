@@ -3029,7 +3029,13 @@ RULES = (
 # Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
 # route; safety in the answer (lye's)
 MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed;
-    # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third)
+    # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third); a bench (a fourth)
+    (r"\b(?:make|build|making|building)\b[^?]*\b(?:simple |wooden |garden |outdoor |porch |2x4 )?bench\b(?![^?]*\b(?:grinder|vise|vice|top|press|course)\b)(?!\s*(?:grinder|vise|vice|top|press))",
+     "A simple bench from 2x lumber: a seat of two 2x6 boards about 4 ft long, and two legs at each end of 2x4 "
+     "about 17 in (seat height about 18 in), each pair joined by a 2x4 crosspiece under the seat and another near "
+     "the floor. Glue and screw (3 in exterior screws, two at each joint, holes pre-drilled near ends so they don't "
+     "split), keep it square, and add a long stretcher between the two lower crosspieces so it doesn't rack. Cedar "
+     "or treated lumber outside, a coat of oil or stain, and the edges sanded so nobody gets a splinter."),
     (r"\b(?:clean|wash|scour)\w*\b[^?]*\b(?:fleece|raw wool)\b",
      "Washing a raw fleece: skirt it first (pull off the dung tags, the matted edges and the worst of the hay). Then "
      "small batches in mesh bags in very hot water, about 140 F, with plenty of dish soap or a wool scour, soaked 20 "

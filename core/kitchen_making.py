@@ -967,6 +967,14 @@ GRAIN = (
 
 
 FIRE = (
+    # seasoning cast iron (a fourth mixed sweep, 2026-12-14), before the rust and soap rows, which keep their questions
+    (r"^(?![^?]*\b(?:rust\w*|soap\w*|grill|grates?)\b)[^?]*(?:\bseason\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\bseason\w*\b)",
+     "Seasoning cast iron: wash and dry it fully (a minute on the burner drives the last water out), then rub a very "
+     "thin coat of oil over every surface, inside and out (flaxseed, vegetable shortening or any cooking oil), and "
+     "wipe it off again as if you'd made a mistake: too much oil goes sticky. Bake it upside down at 450 to 500 F for "
+     "an hour, foil on the rack below, and let it cool in the oven. Three or four coats builds a good start. To keep "
+     "it: cook with fat, clean it while warm (hot water and a brush or a little soap), dry it on the heat and wipe in "
+     "a drop of oil. Long simmering of tomatoes or vinegar wears it; re-season if it goes dull or grey."),
     (r"\brust\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\brust\w*\b",
      "Rusty cast iron: scrub the rust off with steel wool or a wire brush (soak it in half vinegar, half water for "
      "an hour or two first if it's heavy, no longer), rinse, dry it on the stove until it's bone dry, then wipe a thin "

@@ -3148,7 +3148,15 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
     # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
-    # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third)
+    # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third); a horse's hooves trimmed (a fourth)
+    (r"\b(?:trim\w*|rasp\w*|shoe\w*)\b[^?]*\bhorse'?s?'? (?:hoo(?:f|ves)|feet)\b"
+     r"|\bhorse'?s?'? (?:hoo(?:f|ves)|feet)\b[^?]*\b(?:trim\w*|rasp\w*|too long)\b",
+     "A horse's hooves want a trim every 6 to 8 weeks (sooner in spring growth, later in winter), and most people "
+     "have a farrier do it: a bad trim can lame a horse. If you learn to do it yourself, learn beside a farrier "
+     "first. The basics: pick and clean the hoof, nip the wall level with hoof nippers working around from heel to "
+     "toe, never into the white line, then rasp it flat and level so the hoof sits square, with a slight round to the "
+     "edge (a mustang roll) so it doesn't chip. Leave the sole and frog alone except for flaky loose bits. Cracks, "
+     "heat, a bad smell (thrush) or lameness: call the farrier or vet."),
     (r"\b(?:burrs?|burdocks?|stickers|foxtails?|sticktights)\b[^?]*\b(?:dogs?|cats?|fur|coat|horse'?s? mane|mane|tail)\b",
      "Burrs out of a coat: work a little coconut oil, cooking oil or detangling spray into the clump to loosen it, "
      "then tease it apart with your fingers and a wide-toothed comb from the outside in, holding the fur at the skin "

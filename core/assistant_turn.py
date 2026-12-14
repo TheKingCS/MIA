@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fourth mixed day (a mixed sweep, 2026-12-14: 5 of 30 went to the model): new rows and two older ones.
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) split (?:a log|logs|rounds|firewood|wood)(?: with a (?:splitting )?maul)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:keep|season) (?:a |my |the |our )?cast iron (?:pan|skillet)(?: seasoned)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) trim (?:a|my|the|our) horse'?s hooves|how do (?:i|we) keep (?:a|my|the|our) dog from chasing (?:the |my |our )?chickens"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) (?:make|build) a (?:simple |wooden |garden )?bench"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a third mixed day (a mixed sweep, 2026-12-14: 18 of 30 went to the model): the season tables' rows and older ones.
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) get burrs out of (?:my|the|our|a) dog'?s fur|how do (?:i|we) clean (?:my|the|our|a) dirty water trough|how do (?:i|we) keep (?:the|my|our) barn cats healthy"
