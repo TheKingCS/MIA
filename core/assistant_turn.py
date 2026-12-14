@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-fifth mixed day (crop troubles said as they are, 2026-12-14: 23 of 30 went to the model, garden_trouble
+    # hearing only "my ..."): garden_trouble's rows; bitter cucumbers and a smelly pile stay crop_growing's.
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tomatoes are (?:splitting|cracking)|(?:my|our|the) tomato leaves are curling|(?:my|our|the) (?:zucchini|squash) (?:are|is) rotting at the (?:end|bottom)|(?:my|our|the) (?:lettuce|spinach) (?:bolted|is bolting)|(?:my|our|the) beans have holes in the leaves|(?:my|our|the) onions are (?:small|tiny)|(?:my|our|the) corn ears (?:aren'?t|are not) (?:filled|filling) out|(?:my|our|the) seedlings (?:fell|are falling) over|(?:my|our|the) radishes are all (?:leaves|tops)|(?:my|our|the) broccoli is (?:flowering|bolting)|(?:my|our|the) garlic leaves are (?:yellow|turning yellow)|(?:my|our|the) (?:cabbage|broccoli|kale) has (?:worms|caterpillars)|(?:my|our|the) peas are (?:yellowing|turning yellow)|(?:my|our|the) pumpkins (?:aren'?t|are not) growing|(?:my|our|the) (?:watermelon|melon) (?:isn'?t|is not) sweet|(?:my|our|the) strawberries are (?:small|tiny)|(?:my|our|the) beets are (?:woody|tough)|(?:my|our|the) compost is (?:slimy|soggy)|(?:my|our|the) raised beds? (?:is|are) drying out|(?:my|our|the) tomatoes have (?:black|brown) spots"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) cucumbers are bitter|(?:my|our|the) compost (?:smells|stinks)(?: like ammonia| bad)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-fourth mixed day (wood stove and firewood troubles said as they are, 2026-12-14: 24 of 30 went to the
     # model): offgrid_rules' WINTER and older rows; wet, hissing wood stays woods_rules' and a chainsaw
     # cutting crooked craft_rules'. A stove burning too hot,

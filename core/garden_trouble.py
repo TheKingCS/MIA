@@ -12,7 +12,10 @@ A pest sweep (2026-12-11) added the first rows: squash vine borers, cucumber and
 whiteflies, cutworms, grasshoppers, moles, voles, raccoons in the corn, tomato leaf curl, squash not setting fruit,
 bitter lettuce, damping off, neem, diatomaceous earth, BT, companion planting, beneficial insects, bindweed and weeds
 without chemicals. A garden sweep two (same day): a trouble asked by its name ("what is blossom end rot?"), lettuce
-bolting and peppers that won't turn red. A garden pest sweep (2026-12-13): early blight, insecticidal soap,
+bolting and peppers that won't turn red. A thirty-fifth mixed sweep (2026-12-14):
+"the tomatoes" heard like "my tomatoes", and small onions, unfilled corn, radishes all leaves, flowering broccoli,
+cabbage worms, yellowing peas, small pumpkins and strawberries, a bland melon, bolting spinach, woody beets, black
+spots on tomatoes, slimy compost and a dry raised bed. A garden pest sweep (2026-12-13): early blight, insecticidal soap,
 grubs, holes in beans, crop rotation, ants, earwigs and whether neem is safe, with the question words widened (what's
 making holes, should I use, what are good bugs, what's wrong with).
 
@@ -37,6 +40,74 @@ _PLANTS = r"(?:garden|beds?|plants?|crops?|seedlings?|lettuce|beans|peas|carrots
 TROUBLES = (
     # a pest sweep (2026-12-11: each went to the model), first; least harmful first, as the course teaches
     # garden troubles said as they are (a sixteenth mixed sweep, 2026-12-14), each went to the model
+    # a thirty-fifth mixed sweep (2026-12-14): crop troubles said as they are, each went to the model
+    (r"\bonions?\b[^?]*\b(?:small|tiny|didn'?t (?:get big|bulb)|won'?t bulb|not bulbing)\b",
+     "Small onions: usually the wrong day-length type for your latitude (short-day onions in the south, long-day in "
+     "the north, intermediate between), planted late, or crowded. Bulbs size up from the number of leaves grown "
+     "before the days trigger bulbing, so plant early, 4 in apart, in loose, rich soil with steady water and some "
+     "nitrogen until bulbing starts. Weeds starve them: keep the row clean."),
+    (r"\bcorn\b[^?]*\b(?:ears?|cobs?)\b[^?]*\b(?:aren'?t|not|isn'?t|half|partly|poorly)\b[^?]*\b(?:filled|full|kernels?)\b|"
+     r"\b(?:missing|gaps? in the) kernels\b",
+     "Corn ears not filled out: poor pollination. Each kernel needs pollen from the tassels to land on its own silk, "
+     "and wind does it, so plant corn in a block at least 4 rows deep, never one long row. Heat over about 95 F or "
+     "drought at silking, or rain washing the pollen off, leave gaps too. In a small patch, shake the tassels over "
+     "the silks in the morning for a few days. Steady water as the silks show."),
+    (r"\bradish(?:es)?\b[^?]*\b(?:all (?:leaves|tops|greens)|no (?:roots?|bulbs?)|won'?t (?:bulb|form)|not forming)\b",
+     "Radishes all leaves: too crowded (thin to 2 in apart), too much nitrogen, too little sun, or too warm: they "
+     "bulb best in cool spring and fall weather and bolt in heat. Sow thinly in loose soil in full sun, keep them "
+     "evenly moist, and pull them at 3 to 4 weeks, before they go woody or split."),
+    (r"\bbroccoli\b[^?]*\b(?:flower\w*|yellow flowers|bolt\w*|going to seed|buttoning)\b",
+     "Broccoli flowering: it was left a little long or got hot. Cut the main head now while the buds are still tight "
+     "(even small), and side shoots will keep coming for weeks. Next time, plant so it heads in cool weather (early "
+     "spring or for fall), and check it every couple of days once it starts. The yellow flowers are edible, and bees "
+     "love them."),
+    (r"\b(?:cabbage|broccoli|kale|collards?|cauliflower|brussels sprouts)\b[^?]*\b(?:has|have|got|full of) "
+     r"(?:green )?(?:worms|caterpillars)\b|\bcabbage ?worms?\b",
+     "Cabbage worms (green caterpillars of the white butterflies): hand-pick them and their yellow eggs under the "
+     "leaves, then spray Bt (Bacillus thuringiensis), which only harms caterpillars, every week or after rain. Floating "
+     "row cover over the crop from planting keeps the butterflies off. Soak harvested heads in salty water for 20 "
+     "minutes to float out hidden ones."),
+    (r"\bpeas?\b[^?]*\b(?:yellow\w*|turning yellow|dying)\b",
+     "Peas yellowing: at the bottom in summer heat, they're finishing, normal once it's hot. Yellow all over early: "
+     "waterlogged soil or root rot (better drainage), or the roots didn't get their nitrogen-fixing bacteria (an "
+     "inoculant at sowing next time). Yellow with wilting in warm weather can be fusarium wilt: pull them and plant "
+     "peas elsewhere for a few years, wilt-resistant kinds."),
+    (r"\b(?:pumpkins?|squash|melons?|watermelons?)\b[^?]*\b(?:aren'?t|not|isn'?t|won'?t|stopped) (?:growing|getting bigger|sizing up)\b",
+     "Pumpkins not growing: little fruits that shrivel weren't pollinated (wait for female flowers, or hand-pollinate "
+     "in the morning). Ones that set but stay small want water, an inch or more a week at the roots, and food: "
+     "compost or a balanced fertilizer when vines run. Too many on a vine stay small: leave 2 or 3 per plant for "
+     "big ones. Vines wilting at the base: look for squash vine borers."),
+    (r"\b(?:watermelons?|melons?|cantaloupes?)\b[^?]*\b(?:isn'?t|aren'?t|not) sweet\b|\bbland (?:water)?melons?\b",
+     "A watermelon that isn't sweet: picked too early (the tendril by the stem dried brown, the ground spot creamy "
+     "yellow, a hollow thump), too much water in the last week or two before picking, or too little sun and heat. "
+     "Cut back watering as they ripen, and keep the leaves healthy: sugar comes from the leaves, so a vine that lost "
+     "its leaves to disease gives bland fruit."),
+    (r"\bstrawberr(?:y|ies)\b[^?]*\b(?:small|tiny|little|getting smaller)\b",
+     "Small strawberries: old plants (beds bear best in their first 2 or 3 years, so renew with runners), crowding "
+     "(thin to about 6 in apart after harvest), dry soil as the berries swell, or poor pollination (lumpy, misshapen "
+     "berries). An inch of water a week, compost, and pinch off runners so the plant puts its energy into fruit."),
+    (r"\b(?:spinach|cilantro|arugula)\b[^?]*\b(?:bolt\w*|going to seed|flowering)\b",
+     "Spinach bolting (sending up a flower stalk): long days and warmth set it off, from late spring. Grow it in "
+     "early spring and fall, in a little shade as it warms, with steady water; slow-bolting kinds help. Once it "
+     "bolts the leaves turn bitter: pick them all now. For summer greens, try New Zealand or Malabar spinach, or "
+     "chard, which don't bolt in heat."),
+    (r"\bbeets?\b[^?]*\b(?:woody|tough|hard|stringy)\b",
+     "Woody beets: left too long, or grown in heat or dry spells. Pull them at 1 1/2 to 3 in across (about 50 to 60 "
+     "days), keep the soil evenly moist, and thin seedlings to 3 to 4 in apart, since each seed gives several. A "
+     "spring and a fall sowing do better than one long summer."),
+    (r"\btomato(?:es)?\b[^?]*\b(?:black|brown) spots?\b|\b(?:black|brown) spots? on (?:my |the )?tomato(?:es)?\b",
+     "Black spots on tomatoes: on the bottom of the fruit, sunken, it's blossom end rot (steady water). Small dark "
+     "spots on the leaves, lower ones first, with rings or yellow around them: early blight or septoria leaf spot; "
+     "pull those leaves, mulch, water at the base, and space plants for air. Dark greasy patches on fruit and "
+     "leaves in cool wet weather: late blight, which spreads fast: pull and bag those plants."),
+    (r"\bcompost\b[^?]*\b(?:slimy|soggy|too wet|mushy|wet and smelly)\b",
+     "Slimy compost: too wet and too much green stuff (grass clippings, kitchen scraps). Mix in dry browns, about "
+     "2 to 3 parts shredded leaves, straw, cardboard or sawdust to 1 part greens, turn it to get air in, and cover "
+     "it from rain. It should feel like a wrung-out sponge."),
+    (r"\braised beds?\b[^?]*\b(?:dry(?:ing)? out|dries out|too dry|drying fast)\b",
+     "A raised bed drying out: they drain fast, so mulch the soil 2 to 3 in deep (straw, shredded leaves), mix in more "
+     "compost (it holds water), and water deeply less often instead of a little daily. A soaker hose or drip line on "
+     "a timer under the mulch is the easy fix. Tall beds in sun and wind dry quickest: in a hot summer, shade cloth."),
     (r"\b(?:tiny|little|small) (?:white|grey|gray|green|black) bugs\b[^?]*\b(?:under|on|all over)\b",
      "Tiny bugs under the leaves: touch the plant. A cloud of white specks flying up is whiteflies; ones that stay "
      "put in clusters (grey-white and waxy on kale and cabbage, green or black on others) are aphids. Both: spray the "
@@ -328,7 +399,11 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
-                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|strawberr(?:y|ies)) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|strawberr(?:y|ies)) |"
+                  # a crop said as "the ..." too (a thirty-fifth mixed sweep, 2026-12-14: "the tomatoes are splitting")
+                  r"the (?:tomato(?:es)?|tomato (?:leaves|plants?)|zucchini|squash(?: vines?)?|cucumbers?|lettuce|"
+                  r"spinach|beans?|peas|carrots|potatoes|onions|corn(?: ears)?|seedlings?|radish(?:es)?|broccoli|garlic(?: "
+                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
@@ -369,7 +444,8 @@ def trouble(words: str) -> Optional[str]:
     """Pure logic. The garden trouble his words name (`TROUBLES`, each row's exclusion over the whole question:
     `_whole`) when they ask what to do about it or why; None for anything else (another pest, a pet rabbit, an
     aquarium's snails, or a question that isn't about dealing with one); a trouble said as it is counts ("my
-    zucchini are rotting on the end", a wilting plant, "there are slugs everywhere", "the deer ate my beans", "I
+    zucchini are rotting on the end", "the tomatoes are splitting", a wilting plant, "there are slugs everywhere",
+    "the deer ate my beans", "I
     planted too early and it froze": `_ASK`)."""
     said = str(words or "")
     if not _ASK.search(said):
