@@ -35,7 +35,7 @@ ROUTED = {
     'I put my back out': ('fix_rule', 'A pulled back muscle: keep mov'),
     'I put diesel in my gas truck': ('truck_rule', "Diesel in a gas engine: don't "),
     'I put gas in my diesel truck': ('truck_rule', "Gas in a diesel: don't start i"),
-    'I put too much salt in the soup': ('making_food', 'Too much salt in a soup: the o'),
+    'I put too much salt in the soup': ('making_food', 'Too much salt: add more of ever'),
     'I put the wrong oil in the mower': ('equipment_rule', 'The wrong oil in a small engin'),
     "I bought a used chainsaw and it won't start": ('fix_rule', "A small engine that won't star"),
     "I bought a goat and she's not eating": ('animal_care', 'A goat off its feed is serious'),

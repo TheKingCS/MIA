@@ -1647,11 +1647,6 @@ DAIRY = (
 # so the older rows keep what they answered.
 COOKING = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
-    (r"\btoo much salt\b[^?]*\b(?:soup|stew|chili|sauce|broth|beans|gravy)\b|\b(?:soup|stew|chili|sauce|broth|beans|"
-     r"gravy)\b[^?]*\btoo (?:much )?salt(?:y)?\b",
-     "Too much salt in a soup: the only real fix is more of everything else. Add unsalted broth or water, more "
-     "vegetables, beans, rice or pasta, or split the pot and make a second half with no salt. A squeeze of lemon, a "
-     "splash of vinegar or a little cream makes it taste less salty. The potato trick barely works."),
     (r"\btoo much yeast\b",
      "Too much yeast: the dough rises fast and can taste yeasty or collapse. Slow it with cool water or the fridge, "
      "shape it when it's doubled rather than waiting longer, and bake as soon as it's ready. Or double the flour, "
@@ -1703,7 +1698,8 @@ COOKING = (
      "Bacon in the oven: lay it in one layer on a foil- or parchment-lined rimmed sheet pan (on a rack for crisper), "
      "into a cold oven set to 400 F, and bake 15 to 25 minutes until it's as crisp as you like, no flipping. Drain on "
      "paper towels; let the grease cool before pouring it off (never down the drain)."),
-    (r"\b(?:too salty|oversalted|over-salted)\b|\bfix\w*\b[^?]*\bsalty\b",
+    (r"\b(?:too salty|oversalted|over-salted)\b|\bfix\w*\b[^?]*\bsalty\b|\btoo much salt in (?:the|my|a) (?:soup|stew|"
+     r"chili|sauce|broth|beans|gravy)\b",  # said like a thing done (a fifteenth mixed sweep, 2026-12-14)
      "Too much salt: add more of everything else: more unsalted liquid (water or low-sodium broth), more vegetables, "
      "beans or a cooked grain, or make a second unsalted batch and combine them. A squeeze of lemon, a little vinegar "
      "or a pinch of sugar makes it taste less salty. A potato soaks up only a little."),
