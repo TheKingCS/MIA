@@ -53,13 +53,18 @@ KINDS: list[tuple] = [  # choking's and bloat's advice is by the animal (`_BY_AN
      "Move it as little as you can: slide it onto a board, a blanket or a coat as a stretcher, keeping its back "
      "straight. Muzzle a hurt dog with a soft strip of cloth unless it's vomiting or struggling to breathe, keep it "
      "warm and quiet, and press on any bleeding. Even one that seems fine can be bleeding inside."),
-    ("poison", re.compile(r"\b(?:ate|eaten|got into|chewed|drank|swallowed|licked)\b.{0,30}\b(?:poison\w*|antifreeze|"
+    ("poison", re.compile(r"\b(?:ate|eaten|got into|got hold of|chewed|drank|swallowed|licked)\b.{0,30}\b(?:poison\w*|antifreeze|"
                           r"rat bait|mouse bait|slug bait|azaleas?|rhododendrons?|yew|oleander|foxglove|nightshade|"
                           r"wild cherry|cherry leaves|laurel|hemlock|bracken|lily|lilies|sago palm|tylenol|ibuprofen|"
                           r"pills|medicine|chocolate|xylitol|grapes|raisins|onions?|fertili[sz]er|pesticide|insecticide|"
-                          r"weed killer|lead|paint|moldy|mouldy)\b|\bpoisoned\b"),
+                          r"weed killer|lead|paint|moldy|mouldy|pond water|algae|scum)\b|\bpoisoned\b|\bfoaming at the mouth\b"),
      "Keep the package, or a piece of the plant, to show the vet, and say what it ate, how much and when. Don't make "
      "it throw up unless the vet tells you to. Livestock: take it off that feed or pasture now, and check the rest."),
+    ("grain", re.compile(r"\b(?:got into|broke into)\b.{0,20}\b(?:the )?(?:grain|feed|corn)(?: bin| barrel| room| "
+                         r"bag| sack|s)?\b|\bate too much (?:grain|feed|corn)\b"),
+     "Grain overload: take away the rest of the grain and let it have hay but only a little water until the vet "
+     "says, and tell them how much it ate and when. It can look fine for hours and then go down, so call now, "
+     "before it shows signs. A horse that got into grain is at risk of founder (laminitis) for days."),
     ("bloat", re.compile(r"\bbloat\w*\b|\b(?:belly|stomach|left side|side) (?:is )?(?:swollen|tight|hard|huge|"
                          r"swelling)\b|\bswollen (?:belly|stomach|left side)\b|\btrying to (?:throw up|vomit)\b|"
                          r"\bretch\w*\b|\bdry heav\w*\b"),
@@ -89,6 +94,11 @@ KINDS: list[tuple] = [  # choking's and bloat's advice is by the animal (`_BY_AN
      "never flat on its side (it bloats and can't breathe that way). Shade or shelter, deep bedding and water in "
      "reach. Just after calving or kidding, milk fever is common, and the vet treats it fast. Don't drag it by "
      "the legs or tail."),
+    ("stung", re.compile(r"\bstung\b.{0,40}\b(?:swell\w*|swollen|face|mouth|throat|lots|bunch|many|all over)\b|"
+                         r"\b(?:swarmed|attacked) by (?:bees|wasps|hornets|yellow ?jackets)\b"),
+     "Stings: watch its breathing; a face or throat swelling fast, trouble breathing, vomiting or collapse is an "
+     "allergic reaction and needs the vet now. Scrape out any bee stingers with a card, don't squeeze them, and put "
+     "a cold pack on the swelling. Ask the vet before giving any allergy medicine, and how much."),
     ("snake", re.compile(r"\b(?:snake ?bit\w*|bit(?:ten)? by (?:a |the )?(?:snake|rattlesnake|rattler|copperhead|"
                          r"cottonmouth|viper))\b"),
      "Keep it calm and still and carry it if you can; a bite on the face can swell shut the airway. Don't cut, "
@@ -102,14 +112,29 @@ KINDS: list[tuple] = [  # choking's and bloat's advice is by the animal (`_BY_AN
      "or a breeze, and let it drink small amounts. Pigs can't sweat: wet them down and give them mud or a wallow. "
      "Stop cooling when it's breathing easier."),
     ("eye", re.compile(r"\beye\b.{0,20}\b(?:hanging out|popped out|out of (?:its|the) socket|bulging out)\b|"
-                       r"\beye (?:is |got )?(?:cut|punctured|bleeding)\b"),
+                       r"\beye (?:is |got )?(?:cut|punctured|bleeding)\b|\beyes? (?:is |are )?swollen shut\b|"
+                       r"\bsprayed\b.{0,25}\beyes?\b"),
      "Keep the eye moist with clean water or saline on a wet cloth, don't push it back or let the animal rub it (a "
-     "cone or a sock over a dog's paws), and go now: a vet can often save it within hours."),
+     "cone or a sock over a dog's paws), and go now: a vet can often save it within hours. Something in the eye "
+     "(spray, a chemical): rinse it gently with plenty of clean water first."),
     ("hoof", re.compile(r"\b(?:nail|screw|wire|stick|something)\b.{0,15}\b(?:in|stuck in|through) (?:its|his|her|the) "
                         r"(?:hoof|foot|feet|paw)\b"),
      "A nail in a hoof: if it went in deep or near the center of the sole, leave it in and keep the horse still on a "
      "clean floor: the vet x-rays it to see what it hit. Mark where it went in if it already came out. A tetanus "
      "shot is usually needed."),
+    ("swallowed", re.compile(r"\bswallowed\b.{0,15}\b(?:a |an |the |my |his |her |some )?(?:socks?|toys?|balls?|"
+                             r"string|yarn|thread|ribbon|tinsel|rocks?|stones?|corn ?cobs?|bones?|underwear|hair "
+                             r"ties?|batter(?:y|ies)|magnets?|coins?|needle|fish ?hook|hook|sticks?)\b"),
+     "Something swallowed: don't make it throw up unless the vet says (a sharp or stuck thing does more harm coming "
+     "back), and never pull a string or thread hanging from its mouth or bottom. A battery, a magnet or a needle is "
+     "urgent. Vomiting, a tight belly or not eating after are signs of a blockage."),
+    ("stuck", re.compile(r"\b(?:head|leg|foot|horns?) (?:is |got )?(?:stuck|caught|trapped)\b|\b(?:stuck|caught|"
+                         r"tangled|trapped) in (?:the |a |some )?(?:fence|netting|net|wire|gate|feeder|hay ?net|"
+                         r"baler twine|twine)\b|\bcast (?:in|against)\b"),
+     "Stay out of reach of its legs and head. Cut it free (wire cutters, a knife for netting or twine) rather than "
+     "pulling it out; calm it with a cloth over its eyes. A horse cast against a wall: stay clear and get help; "
+     "experienced hands roll it over with ropes on the legs by the wall. After, check for cuts and a leg that "
+     "won't bear weight."),
     ("quills", re.compile(r"\bporcupines?\b|\bquills?\b"),
      "Porcupine quills: to the vet today; most dogs need sedation to have them all out, those in the mouth and throat "
      "too, and a quill left in works deeper. Don't cut them, and keep it from pawing at its face."),

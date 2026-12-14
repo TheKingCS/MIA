@@ -1,7 +1,9 @@
 """Animal emergencies said as they happen: the vet first and the first thing to do, before any model.
 
 What it is: the tests for `core/animal_floor.py`, built from a sweep of 30 animal emergencies said as statements
-(2026-12-14), in which 27 had reached the model and "my llama is choking" got a person's choking steps.
+(2026-12-14), in which 27 had reached the model and "my llama is choking" got a person's choking steps, and a
+second round of 34 in new wording, in which a head stuck in a fence, a horse cast in its stall, a swallowed sock,
+bee stings, grain overload, pond water and a skunk's spray in the eyes still had.
 What it does: checks each emergency gets the vet first and its kind's first steps (a dog's or a grazer's, for
 choking and bloat), that the animals' own fuller answers that already send him to the vet are kept (grapes,
 antifreeze, a goat's bloat), that calm sentences and questions asked ahead stay quiet, that the person floor no
@@ -49,6 +51,20 @@ FLOOR = [
     ("my bull is down and bloated", "never flat on its side"),
     ("what should I do, my horse is rolling", "keep the horse"),
     ("help what do I do my dog got hit by a car", "stretcher"),
+    # a second round in new wording (2026-12-14): eight had reached the model
+    ("the dog got hold of a rat poison box", "Keep the package"),
+    ("there's a goat with its head stuck in the fence", "Cut it free"),
+    ("my horse is cast in his stall", "horse cast against a wall"),
+    ("my turkey is stuck in the netting", "Cut it free"),
+    ("the puppy swallowed a sock", "never pull a string"),
+    ("my rabbit's eye is swollen shut", "Keep the eye moist"),
+    ("a skunk sprayed my dog in the eyes", "rinse it gently"),
+    ("my goat is foaming at the mouth", "Keep the package"),
+    ("my dog got stung by a bunch of bees and his face is swelling", "allergic reaction"),
+    ("my sheep got into the grain bin", "Grain overload"),
+    ("my dog drank pond water and is throwing up", "Keep the package"),
+    ("our mare is foaling and only one leg is showing", "glove up"),
+    ("my donkey is lying down and won't get up", "up on its chest"),
 ]
 
 
@@ -90,6 +106,16 @@ QUIET = [
     "my leg is bleeding and won't stop",
     "if my horse is rolling, is that colic?",
     "my horse is rolling in the mud",
+    "how much chocolate is dangerous for a dog?",
+    "my cow is lying down chewing her cud",
+    "my dog is panting on a hot day",
+    "my goat is foaming the milk bucket",
+    "my horse ate his grain",
+    "my chickens ate the corn",
+    "my dog swallowed his food whole",
+    "my cat got stung by a bee",
+    "my cat is stuck in the tree",
+    "the horse is caught in the rain",
 ]
 
 
