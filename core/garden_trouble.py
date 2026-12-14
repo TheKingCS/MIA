@@ -36,7 +36,64 @@ log = get_logger(__name__)
 _PLANTS = r"(?:garden|beds?|plants?|crops?|seedlings?|lettuce|beans|peas|carrots|kale|cabbage|vegetables|veggies|hostas?|apple trees?|fruit trees?|orchard|strawberr\w*|corn|squash|tomato\w*)"
 TROUBLES = (
     # a pest sweep (2026-12-11: each went to the model), first; least harmful first, as the course teaches
-    (r"\bsquash vine borers?\b|\bvine borers?\b",
+    # garden troubles said as they are (a sixteenth mixed sweep, 2026-12-14), each went to the model
+    (r"\b(?:tiny|little|small) (?:white|grey|gray|green|black) bugs\b[^?]*\b(?:under|on|all over)\b",
+     "Tiny bugs under the leaves: touch the plant. A cloud of white specks flying up is whiteflies; ones that stay "
+     "put in clusters (grey-white and waxy on kale and cabbage, green or black on others) are aphids. Both: spray the "
+     "undersides hard with water every few days, pinch off the worst leaves, and leave the ladybugs and lacewings be. "
+     "Still bad after a week: insecticidal soap on the undersides, in the evening, as its label says. Yellow sticky "
+     "cards catch whiteflies."),
+    (r"\bsomething(?:'s| is)? eating (?:my |the |our )?(?:lettuce|greens|spinach|chard|salad)\b",
+     "Something eating the lettuce, by the damage: ragged holes and slime trails are slugs (look at night with a "
+     "light; boards or beer traps, then pick them off); leaves cut clean and whole plants gone low to the ground are "
+     "rabbits (a 2 ft fence of chicken wire, its bottom buried 6 in); plants mowed down to stubs in a day are a "
+     "woodchuck (a fence 3 ft high with a floppy top, buried a foot). Tiny round holes are flea beetles: a row "
+     "cover."),
+    (r"\bsomething\b[^?]*\b(?:dug|digging|dig\w*) (?:up|in)\b|\b(?:holes?|digging) (?:all )?(?:in|over) (?:my|the|our) "
+     r"(?:garden|beds?|lawn)\b",
+     "Something digging in the garden, by the holes: small cone-shaped holes overnight in a lawn or bed are a skunk "
+     "or raccoon after grubs; bulbs and seeds dug up and scattered is squirrels; a soft fresh bed scratched out is a "
+     "cat or chickens. Cover seeded beds with chicken wire or row cover until plants are up, lay sharp sticks or "
+     "netting on the soil, and for skunks and raccoons deal with the grubs (milky spore or beneficial nematodes)."),
+    (r"\bonions?\b[^?]*\b(?:bolt\w*|flower\w*|seed ?stalks?|going to seed)\b",
+     "Onions bolting (a thick seed stalk): it's usually a cold snap after they were planted, or sets that were too "
+     "big. Snap the stalk off, and use those onions first: they won't store, the stalk leaves a hollow core. Next "
+     "year: smaller sets (marble-sized) or transplants, and the right day length for where you are."),
+    (r"\bgarlic\b[^?]*\byellow\w*\b",
+     "Yellow garlic leaves: in late spring the lowest ones yellowing is normal. All of it yellow early is usually "
+     "hunger (a side dressing of nitrogen, like blood meal or fish emulsion, in early spring), too wet a bed, or cold. "
+     "Yellow tips with bulbs rotting or a white fluff at the base is a rot: pull those and don't plant garlic there "
+     "for a few years. Harvest when about half the leaves are brown."),
+    (r"\bworms?\b[^?]*\b(?:corn|ears?)\b|\bcorn ?earworms?\b",
+     "Worms in the corn ears are corn earworms: they come in at the silk tip and eat the tip only. Cut that end off "
+     "and the rest is fine to eat. To prevent: a few drops of mineral oil on the silk once it's wilted at the tips, "
+     "or BT on the silks, every few days while the silks are fresh; varieties with tight husks help."),
+    (r"\bstrawberr\w*\b[^?]*\b(?:eaten|getting eaten|holes?|chewed|bites?|half eaten)\b|\bsomething(?:'s| is)? eating "
+     r"(?:my |the |our )?strawberr\w*",
+     "Strawberries getting eaten, by the damage: shallow holes with slime are slugs (straw under the berries, beer "
+     "traps); pecked holes are birds (netting over hoops, once the fruit sets); whole berries gone are squirrels or "
+     "chipmunks (netting, or a cage of hardware cloth). Pick them as soon as they're red."),
+    (r"\bpeas?\b[^?]*\b(?:turning|going|are) (?:brown|yellow)\b|\bpea (?:vines|plants)\b[^?]*\bbrown\b",
+     "Pea vines turning brown: in summer heat that's peas finishing, they're a cool crop. Pick what's left, and pull "
+     "or cut the vines (leave the roots for the nitrogen). Browning from the base up in cool weather is a root rot "
+     "from wet soil: plant in a well-drained spot next year. A white powder first is powdery mildew."),
+    (r"\bsoil\b[^?]*\b(?:hard|compacted|like concrete|like a brick|crusty|crusted)\b",
+     "Hard, compacted soil: don't work it wet. Loosen it with a garden fork, rocking it in and back, not turning it "
+     "over, then add 2 to 3 in of compost on top and keep it mulched. Stay off the beds (paths to walk on), and over "
+     "time the worms and roots keep it loose. A cover crop over winter helps too."),
+    (r"\b(?:full of|overrun with|covered (?:in|with)|taken over by) weeds\b|\bweeds?\b[^?]*\b(?:taking over|everywhere)\b",
+     "A garden overrun with weeds: one bed at a time, not all of it at once. Pull or hoe after a rain, roots and all, "
+     "before they go to seed, then cover the cleared soil right away with 3 to 4 in of mulch (straw or leaves on "
+     "beds, wood chips on paths), cardboard under it where it's worst, so new ones can't sprout. Hoe the little ones "
+     "weekly on a dry day. A bed you can't get to this year: smother it under cardboard or a tarp for a few weeks."),
+    (r"\b(?:planted|plants?|seedlings?|transplants?|garden|tomatoes|peppers)\b[^?]*\b(?:froze|frozen|got frosted|frost "
+     r"(?:got|killed|hit))\b",
+     "Plants caught by a frost: wait a few days before deciding. Black, mushy leaves are dead, but a stem still firm "
+     "and green can grow back from the base or side shoots. Cut away the dead parts once new growth shows. Tomatoes, "
+     "peppers, squash and beans killed outright need replanting; there's usually still time. Next time: an old "
+     "sheet or a bucket over them on a cold night, and plant them out after your last frost date."),
+    (r"\bsquash vine borers?\b|\bvine borers?\b|\b(?:squash|pumpkin|zucchini|melon) (?:vines?|plants?)\b[^?]*\b(?:dying|"
+     r"wilting|rotting|mushy) (?:from|at) the (?:base|bottom)\b",
      "Squash vine borers: a moth lays eggs at the base of squash and pumpkin stems in early summer, and the grub "
      "tunnels in (sawdust-like frass, then the vine wilts). Cover young plants with row cover until they flower; wrap "
      "the lower stem in foil or nylon; plant a second crop in midsummer after the moths are done; and grow butternut, "
@@ -98,7 +155,7 @@ TROUBLES = (
      "Bitter lettuce: heat and long days make it bolt (send up a stalk), and it turns bitter as it does. Grow it in "
      "spring and fall, in part shade in summer, with steady water, and pick it young. Soaking leaves in cold water an "
      "hour takes some bitterness out."),
-    (r"\bseedlings?\b[^?]*\b(?:dying|dy(?:e|ing)|falling over|keel\w* over|collaps\w*|wilt\w*)\b|\bdamping[- ]off\b",
+    (r"\bseedlings?\b[^?]*\b(?:dying|dy(?:e|ing)|falling over|fell over|flopp?\w*|keel\w* over|collaps\w*|wilt\w*)\b|\bdamping[- ]off\b",
      "Seedlings falling over at the soil line (pinched, dark stems) is damping off, a fungus. Prevent it: clean pots and "
      "fresh seed-starting mix (never garden soil), water from below and let the top dry between, a fan for air, and "
      "thin crowded ones. A dusting of cinnamon or a layer of sand or vermiculite on top helps. Once a seedling's down, "
@@ -268,6 +325,10 @@ TROUBLES = (
      " they hide by day."),
 )
 _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is (a sixth mixed sweep, 2026-12-14)
+                  # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
+                  # my beans", "something dug up my garden", "I planted too early and it froze"
+                  r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
+                  r"birds?|garden|beds?|weeds?) |something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
@@ -308,7 +369,8 @@ def trouble(words: str) -> Optional[str]:
     """Pure logic. The garden trouble his words name (`TROUBLES`, each row's exclusion over the whole question:
     `_whole`) when they ask what to do about it or why; None for anything else (another pest, a pet rabbit, an
     aquarium's snails, or a question that isn't about dealing with one); a trouble said as it is counts ("my
-    zucchini are rotting on the end", a wilting plant)."""
+    zucchini are rotting on the end", a wilting plant, "there are slugs everywhere", "the deer ate my beans", "I
+    planted too early and it froze": `_ASK`)."""
     said = str(words or "")
     if not _ASK.search(said):
         return None

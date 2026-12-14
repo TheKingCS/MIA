@@ -4212,6 +4212,20 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixteenth mixed day (garden troubles said as they are, 2026-12-14: 25 of 30 went to the model, and "I
+    # planted too early and it froze" was kept as done, "Noted": core/did_it.py's _TROUBLE).
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tomato (?:leaves|plants) (?:are|is) (?:turning|going) yellow|(?:my|our|the) tomatoes are (?:splitting|cracking)|there are (?:black|dark|brown) (?:spots|patches) on the (?:bottom|bottoms|ends?) of (?:my|our|the) tomatoes|something(?:'s| is) eating (?:my|our|the) (?:lettuce|greens|spinach|chard|strawberries)|there are (?:tiny|little|small) (?:white|grey|gray|green|black) bugs (?:under|on) (?:my|our|the) (?:kale|cabbage|broccoli|collards?|brussels sprouts|tomato|pepper|squash|bean)(?: plants?| leaves)?|the (?:deer|rabbits?) ate (?:my|our|the) (?:beans|lettuce|peas|tomatoes|corn|garden|hostas|kale)|(?:my|our|the) seedlings (?:fell|are falling|keep falling|flopped) over|there(?:'s| is) (?:a )?white (?:powder|stuff|fuzz) on (?:my|our|the) (?:squash|zucchini|cucumber|pumpkin|melon) leaves|(?:my|our|the) onions are (?:bolting|flowering|going to seed)|(?:my|our|the) garlic(?: leaves)? (?:are|is) (?:turning )?yellow|something (?:dug up|is digging up|keeps digging up|dug holes in) (?:my|our|the) (?:garden|beds?|lawn|yard)|(?:my|our|the) corn has (?:worms|caterpillars) in (?:the|its) ears|(?:my|our|the) strawberries are (?:getting|being) eaten|(?:my|our|the) (?:raised bed |garden )?soil is (?:hard|compacted|like concrete)|the garden is (?:full of|overrun with|covered in) weeds|there are slugs everywhere|(?:my|our|the) peas are turning (?:brown|yellow)|the hornworms are back|(?:my|our|the) (?:pumpkin|squash|zucchini) (?:vines|plants) are dying from the (?:base|bottom)|i planted (?:too early|too soon) and (?:it|they|everything) (?:froze|got frosted)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) peppers (?:aren'?t|are not|won'?t) (?:setting|making) fruit|(?:my|our|the) (?:zucchini|squash) flowers are falling off|(?:my|our|the) blueberry leaves are (?:red|turning red)|(?:my|our|the) compost (?:isn'?t|is not|won'?t) (?:heating up|getting hot)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:apple|pear|peach|plum|cherry) tree has no (?:apples|pears|peaches|plums|cherries|fruit) this year"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) potatoes (?:have|are) (?:green|turning green)(?: skins?)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifteenth mixed day (troubles said like things done, 2026-12-14: all 30 went to the model, and "I put
     # diesel in my gas truck" or "I put my back out" had been kept as done, "Noted": core/did_it.py's _TROUBLE).
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
