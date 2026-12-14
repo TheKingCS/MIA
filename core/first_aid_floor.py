@@ -176,7 +176,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                        r"(?:a |the |our )?gas (?:line|pipe|main)\b|\bgas (?:line|pipe|main) (?:is |was |has )?(?:broken|"
                        r"broke|cut|hit|damaged|leaking|ruptured|burst|split)\b|\bleft the gas on\b|\bgas (?:is )?in the "
                        r"(?:house|kitchen|basement|room)\b|\brotten egg (?:smell|odou?r)\b|\b(?:propane|gas) tank\b.{0,15}"
-                       r"\b(?:leak\w*|hissing)\b"),
+                       r"\b(?:leak\w*|hissing)\b|"
+                       # the gas said to smell, the thing first (a ninth mixed sweep, 2026-12-14: "my propane smells"
+                       # and "my propane tank smells" had reached the model)
+                       r"\b(?:gas|propane)(?: tank| tanks| line| lines| stove| range| oven| heater| water heater| furnace| dryer| fireplace| grill)?"
+                       r" (?:smells?|stinks?|reeks?|smelling|stinking)\b"),
      "Leave now, everyone and the pets, and leave the door open behind you. Don't switch any light or appliance on or "
      "off, don't light anything, and don't use a phone until you're well away outside. Call from outside, and the gas "
      "or propane company's emergency line too. Don't go back in until they say it's safe."),

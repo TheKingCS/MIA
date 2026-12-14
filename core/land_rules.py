@@ -1721,7 +1721,21 @@ LAWN_TWO = (
 
 
 SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first;
-    # a loose fence post (a mixed sweep, 2026-12-14); a broken fence wire spliced (a fifth mixed sweep, 2026-12-14)
+    # a loose fence post (a mixed sweep, 2026-12-14); a broken fence wire spliced (a fifth mixed sweep, 2026-12-14); a
+    # gate that won't close, potholes in a gravel drive (a ninth)
+    (r"\bgates?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|shut|latch|stay (?:closed|shut))\b",
+     "A gate that won't close or latch: see where it catches. Dragging on the ground or hitting the latch low: it has "
+     "sagged, so tighten the hinges, add a diagonal brace (or a turnbuckle and cable) running from low on the hinge "
+     "side to high on the latch side, and lift it back. The hinge post leaning: reset or brace that post (it carries "
+     "the whole gate). The gate square but the latch misses: move the latch or the catch to meet it. Swollen wood in "
+     "wet weather: plane a little off the edge. Frost heave can lift a post in winter; it often settles in spring."),
+    (r"\bpot ?holes?\b|\b(?:gravel|dirt) (?:drive(?:way)?|road|lane)\b[^?]*\b(?:ruts?|rutted|washboard\w*|washing out|washed out)\b",
+     "Potholes in a gravel drive: filling them alone doesn't last; the water that made them does it again. Rake or "
+     "dig each hole out square to firm ground, fill it with crushed gravel with fines (crusher run, 'road base', not "
+     "round pea gravel) in 2 to 3 in layers, tamping each hard, and mound it slightly. Then fix the shape: the drive "
+     "should be crowned higher in the middle so water runs off to the sides, with ditches or a culvert to carry it "
+     "away. Every year or two, grade it with a box blade or a drag. On asphalt: clean the hole out dry and pack in "
+     "cold patch, tamping it hard (driving over it with a car finishes it)."),
     (r"\b(?:fix\w*|splic\w*|repair\w*|mend\w*|join\w*|broken|snapped)\b[^?]*\b(?:fence|barbed|high.tensile|electric fence) wires?\b",
      "Fixing a broken fence wire: an electric fence's charger off and unplugged first, gloves and eye protection on "
      "(a cut wire under tension whips). Pull the two ends together with a fence stretcher or come-along, add a short "
@@ -1729,7 +1743,8 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
      "or a Western Union splice (overlap about 6 in, then wrap each end tightly around the other wire 5 or 6 turns) "
      "for barbed or smooth wire. Barbed wire also takes a wire splicing tool or a gripple. Bring it back to tension "
      "slowly, and for an electric fence check the voltage at the far end once it's on."),
-    (r"\bloose\b[^?]*\b(?:fence )?posts?\b|\b(?:fence )?posts?\b[^?]*\b(?:loose|wobbl\w*|leaning|rocks)\b",
+    (r"\bloose\b[^?]*\b(?:fence )?posts?\b|\b(?:fence )?posts?\b[^?]*\b(?:loose|wobbl\w*|leaning|rocks)\b"
+     r"|\bfences?\b[^?]*\b(?:is |are )?(?:leaning|leans|tipping)\b",  # a fence leaning (a ninth mixed sweep, 2026-12-14)
      "A loose fence post: dig around it a little, straighten it, and tamp dry gravel or crushed rock in thin layers "
      "with a bar or a 2x4, hard, all the way up; gravel locks it and drains. Rotted at the ground (push a screwdriver "
      "in), it needs replacing, or a steel post-repair spike driven beside it and bolted on. A wood post can also be "

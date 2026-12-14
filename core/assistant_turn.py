@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninth mixed day (a mixed sweep, 2026-12-14: 23 of 30 household problems said as they are went to the model, a
+    # slow dryer and an uneven oven got the wrong ones, and "my propane smells" reached no one: the floor now hears it).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) house smells musty|(?:my|our|the) fridge is leaking(?: water)?|(?:my|our|the) washing machine smells|(?:my|our|the) dishwasher leaves spots|(?:my|our|the) smoke alarm keeps chirping|(?:my|our|the) lights flicker|(?:my|our|the) floor squeaks|(?:my|our|the) ceiling has a water stain|(?:my|our|the) paint is peeling|(?:my|our|the) deck is slippery|(?:my|our|the) sump pump keeps running|(?:my|our|the) porch light won'?t turn off|(?:my|our|the) attic is too hot|(?:my|our|the) barn door is stuck|(?:my|our|the) dryer takes forever to dry|(?:my|our|the) oven doesn'?t heat evenly"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) driveway has potholes|(?:my|our|the) mailbox post is leaning|(?:my|our|the) gate won'?t close|(?:my|our|the) fence is leaning"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) generator surges"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) well water is cloudy|(?:my|our|the) hose bib is leaking"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) trailer lights don'?t work"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighth mixed day (a mixed sweep, 2026-12-14: 28 of 30 problems said as they are went to the model; "my saw blade
     # is dull" stays the model's, since a hand saw's answer would be wrong for a chainsaw or a circular saw).
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

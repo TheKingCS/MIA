@@ -480,7 +480,68 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
     # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout; a third: a wobbly table, the stove's
     # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks; a
-    # sixth: a garage door that won't close, one faucet's low pressure; a seventh: fog between a window's panes
+    # sixth: a garage door that won't close, one faucet's low pressure; a seventh: fog between a window's panes; a
+    # ninth: a dryer slow to dry, an oven's hot spots, a musty house, a slippery deck, a light that won't go off, a hot
+    # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck
+    (r"\bdryer\b[^?]*\b(?:takes? (?:forever|too long|so long|two cycles)|(?:doesn'?t|won'?t|not) dry\w*(?: (?:well|all the way))?|slow to dry|still damp)\b",
+     "A dryer slow to dry is nearly always the vent: lint packed in the duct and the outside hood. That's a fire risk "
+     "too, so deal with it now. Clean the lint screen (wash it if it's waxy from dryer sheets), then unplug it (shut "
+     "the gas on a gas one), pull it out and brush the whole duct to the outside, and check the outside flap opens "
+     "when it runs. Replace a crushed foil or plastic duct with rigid metal, as short as you can. If air blows "
+     "strongly outside and it's still slow, it isn't heating fully: a heating element, thermostat or the gas valve."),
+    (r"\boven\b[^?]*\b(?:doesn'?t|won'?t|not) (?:heat|cook|bake) evenly\b|\boven\b[^?]*\b(?:hot spots?|uneven\w*|burns? (?:one side|the bottom))\b",
+     "An oven that bakes unevenly: put an oven thermometer in the middle and compare it to the dial after 20 minutes; "
+     "most ovens can be recalibrated a few degrees in their settings (the manual). Every oven has hot spots, so turn "
+     "the pan halfway through, bake on the middle rack, leave a couple of inches around pans for air, and don't line "
+     "the racks or floor with foil. One side always burns, or it suddenly changed: a failing bake or broil element "
+     "(a bubble or break in it), a bad igniter on gas, or a door seal that's torn."),
+    (r"^(?![^?]*\b(?:basement|crawl ?space|washer|washing machine|towels?|car|truck|fridge|dishwasher)\b)[^?]*?\b(?:house|home|room|"
+     r"closet|cabin|place)\b[^?]*\b(?:smells? musty|musty|smells? (?:like )?mildew|smells? damp)\b",
+     "A musty-smelling house is damp somewhere: mold or mildew growing on something wet. Find it by nose: under "
+     "sinks, behind the toilet, closets on outside walls, the basement or crawl space, carpet, and the window sills. "
+     "Fix the water (a leak, a dryer vented indoors, firewood stored inside, no bath fan), then keep the humidity "
+     "under 50% (a cheap hygrometer tells you; a dehumidifier or fans if it's higher). Clean small moldy patches with "
+     "soap and water and dry them; throw out wet cardboard and anything moldy and soft. Mold bigger than about 10 sq "
+     "ft, or someone getting sick, is a job for a pro."),
+    (r"^(?![^?]*\b(?:ice|icy|snow\w*|frost\w*|sleet)\b)[^?]*?\b(?:deck|porch|patio|steps|boardwalk|ramp)\b[^?]*\b(?:slippery|slick|slimy)\b",
+     "A deck slippery when it isn't icy is algae, moss or mildew growing in damp shade. Scrub it with a deck cleaner "
+     "made with oxygen bleach (sodium percarbonate) and a stiff brush, rinse, and let it dry; a pressure washer on a "
+     "wide fan tip and low pressure only, or it tears the wood. Trim back branches to let in sun and air, and keep "
+     "leaves off it. Once dry, a penetrating stain with a little grit mixed in, or grit strips on the steps, keeps "
+     "feet from sliding."),
+    (r"\b(?:porch|outdoor|outside|yard|security|flood) lights?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:turn off|shut off|go off)\b"
+     r"|\b(?:porch|outdoor|outside|yard) lights?\b[^?]*\b(?:stays? on|on all day)\b",
+     "An outdoor light that won't turn off, by its kind: one with a dusk-to-dawn sensor (a small eye on the fixture "
+     "or bulb) stays on if the eye is dirty, shaded or failed: wipe it, or test it by shining a flashlight on it "
+     "(off) and covering it (on); a new sensor or fixture fixes a failed one. A motion light stuck on: set its "
+     "switch to auto, turn it off at the switch for 30 seconds to reset it, and check the sensitivity dial. A plain "
+     "light on a wall switch that won't go off: the switch has failed; breaker off, then replace the switch."),
+    (r"\battic\b[^?]*\b(?:too hot|so hot|hot|heat\w* up)\b",
+     "A hot attic: in summer it can reach 140 F, which heats the house below and cooks shingles. Ventilate it: air "
+     "should come in low at the soffit vents (check insulation isn't blocking them; baffles keep a channel open) "
+     "and leave high at a ridge vent or gable vents, about 1 sq ft of vent for every 150 sq ft of attic floor. Add "
+     "insulation on the attic floor (R-38 to R-60 in most places) so the heat doesn't come down, and seal gaps around "
+     "lights, pipes and the hatch. A solar or powered attic fan helps only if the soffit vents can feed it."),
+    (r"\b(?:water |brown |yellow )?stains?\b[^?]*\bceiling\b|\bceiling\b[^?]*\b(?:water )?stains?\b",
+     "A water stain on the ceiling means water came through from above: find the source before painting. Under a "
+     "bathroom: the toilet's wax ring, a tub or shower drain, or failed caulk. Under the attic or roof: a roof leak "
+     "(often at flashing, a vent boot or a chimney; look in the attic in a rain with a flashlight), or condensation "
+     "from a bath fan venting into the attic. Under a pipe run: a slow drip. Once it's fixed and dry, a soft or "
+     "sagging spot needs cutting out and patching; a dry, firm one takes a stain-blocking primer (oil or shellac "
+     "based), then ceiling paint. A bulging, water-filled ceiling: breaker off below it, bucket under, and pierce it."),
+    (r"\bsump pump\b[^?]*\b(?:keeps? running|runs? (?:all the time|constantly|nonstop|non-stop)|won'?t (?:stop|shut off)|"
+     r"(?:keeps? )?(?:cycling|turning on and off)|runs? every (?:few )?minutes?)\b",
+     "A sump pump that keeps running: look in the pit. Water still pouring in after rain: a high water table, and it's "
+     "doing its job (have a backup pump or battery backup). Pit empty and it runs: the float switch is stuck up, "
+     "tangled in its cord or on the pit's side; free it (unplug first). It runs, stops, and runs again every minute "
+     "or two: the check valve on the discharge pipe has failed, so water runs back into the pit; replace it. Also "
+     "check the discharge outside isn't frozen or draining right back toward the house."),
+    (r"\b(?:barn|sliding|slider|shed) doors?\b[^?]*\b(?:stuck|sticks|sticking|jammed|won'?t (?:slide|open|close|move)|hard to (?:open|slide))\b",
+     "A sliding barn door stuck: look at the track first. Clean dirt, bird nests and ice out of it, and check it "
+     "hasn't sagged or pulled loose from the wall (tighten or re-anchor it into the framing). Check the rollers turn "
+     "freely (a little dry lubricant or graphite, not grease, which collects dirt), and that the door hasn't swollen "
+     "or dropped so its bottom drags on the floor or the guide; lift it on its hangers' adjusters. In winter, frozen "
+     "ground at the bottom heaves up: clear it and chip away ice."),
     (r"\b(?:fog\w*|cloud\w*|condensation|moisture|haz\w*|wet)\b[^?]*\bbetween (?:the )?(?:panes|glass)\b",
      "Fog between a window's panes means the seal of the double-glazed unit has failed: the insulating gas has "
      "leaked out and damp air got in, so it won't clear by wiping or by lowering the room's humidity. It's a cold "
