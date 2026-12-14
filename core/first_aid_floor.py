@@ -264,7 +264,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                            r"buried|sinking|went in|collapsed|under)\b|\b(?:stuck|trapped|buried|sinking|fell|collapsed) "
                            r"(?:in|into|down) (?:the )?(?:grain|grain bin|silo|manure pit|well|cistern|trench)\b|\b(?:tree|"
                            r"log|limb|branch|wall|beam|load|bales?)\b.{0,15}\b(?:fell|rolled|landed|came down) on (?:him|"
-                           r"her|them|me|my|his|top of)\b"),
+                           r"her|them|me|my|his|top of)\b|"
+                           # fumes from a manure pit, a silo or a septic tank (a sweep of emergencies said as statements, 2026-12-14): its answer keeps rescuers out
+                           r"\b(?:fumes|gas)\b.{0,30}\b(?:manure pit|manure tank|manure lagoon|silo|septic tank)\b|"
+                           r"\b(?:manure pit|manure tank|silo|septic tank)\b.{0,30}\b(?:fumes|passed out|collapsed|overcome)\b"),
      "Stop the machine first: engine off, key out, the PTO off. Don't go into a grain bin, a silo, a manure pit, a "
      "well or a trench after them: the grain, the gas or the walls kill rescuers too; tell the operator so they send "
      "a rescue team, and lower a rope or a ladder if you safely can. Don't try to lift a tractor or a heavy load alone, "
@@ -313,6 +316,8 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                             # the part said first (a sweep of emergencies said as statements, 2026-12-14: "my leg is
                             # bleeding and won't stop" and "my finger got cut off" had reached the model)
                             r"\bbleeding and (?:it )?(?:won'?t|will not|doesn'?t|can'?t|isn'?t) stop\w*\b|"
+                            r"\b(?:fingers?|hand|foot|toes?)\b.{0,15}\b(?:in|under|into) (?:the |a )?(?:mower(?: blade| deck)?|"
+                            r"blade|table saw|saw blade|snow ?blower|chipper|fan)\b|"
                             r"\b(?:finger|thumb|toe|hand|arm|leg|foot|ear)s? (?:got |was |is |were |just )?(?:cut|chopped|"
                             r"sliced|torn|ripped|blown|sawed|sawn) (?:clean |right )?off\b|"
                             r"\b(?:gushing|spurting|pouring) blood\b|"
@@ -449,7 +454,10 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"\bone side (?:of (?:his|her|their|my) (?:face|body) )?(?:is )?(?:numb|weak|drooping)\b"),
      "Note the time it started: the hospital needs it. Keep them lying down with the head a little raised, and give "
      "nothing to eat or drink. If they stop responding and aren't breathing normally, start CPR."),
-    ("heart", re.compile(r"(?:^\W*(?:it'?s|its) (?:my|his|her) heart\W*$)|(?:\b(?:gone|went|turned|looks?|is|he'?s|she'?s) (?:all |really |so )?(?:grey|gray|ashen|pale)\b.{0,20}\b(?:sweaty|clammy)\b)|\bchest (?:is killing me|is crushing|feels crushed|feels like (?:an elephant|something heavy|"
+    ("heart", re.compile(r"(?:^\W*(?:it'?s|its) (?:my|his|her) heart\W*$)|"
+                         # a racing heart with sweat, faintness or the chest (a sweep of emergencies said as statements, 2026-12-14)
+                         r"\bheart (?:is )?(?:racing|pounding)\b(?![^.]{0,20}\bafter (?:my |a |the )?(?:run|workout|exercise|hike|jog)).{0,40}\b(?:sweat\w*|clammy|chest|faint\w*|dizzy|short of "
+                         r"breath|can'?t breathe|pale)\b|(?:\b(?:gone|went|turned|looks?|is|he'?s|she'?s) (?:all |really |so )?(?:grey|gray|ashen|pale)\b.{0,20}\b(?:sweaty|clammy)\b)|\bchest (?:is killing me|is crushing|feels crushed|feels like (?:an elephant|something heavy|"
                          # a third sweep of everyday emergencies, said as speech comes through (2026-12-10): these had gone quiet
                          r"it'?s being))\b|\bsomething(?:'s| is) wrong with (?:my|his|her|their) heart\b|\b(?:i'?m having|i have|having|i got|"
                          r"i'?ve got|he'?s having|she'?s having|with) (?:bad |really bad |sharp )?chest pains?\b|"
@@ -525,6 +533,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"cleaner|lye|chemicals?|weed killer|roundup|pesticide|herbicide|kerosene|paint thinner|"
                           r"windshield fluid)\b|\bate\b.{0,20}\b(?:rat poison|mushrooms? from the yard|pills|poisonous|wild "
                           r"mushrooms?|mushrooms? (?:from|in) the woods)\b|"
+                          # a child eating berries or a plant; someone sprayed with a farm chemical (a sweep of emergencies said as statements, 2026-12-14)
+                          r"\b(?:son|daughter|kid|child|baby|toddler|grandkid|grandson|granddaughter|boy|girl)\b.{0,15}"
+                          r"\b(?:ate|eaten|swallowed|chewed)\b.{0,20}\b(?:berries|leaves|a plant|plants)\b|"
+                          r"\b(?:got|was|were|been|accidentally) (?:sprayed|splashed|soaked|doused)\b.{0,20}\b(?:pesticide|"
+                          r"insecticide|herbicide|weed killer|roundup|chemicals?|fungicide)\b|"
                           # fumes breathed in, bleach mixed with another cleaner above all (a cleaning sweep,
                           # 2026-12-10: "I mixed bleach and vinegar and I feel sick and dizzy" had gone quiet)
                           r"\b(?:mixed|mixing|combined)\b.{0,40}\b(?:bleach|ammonia|chemicals?|cleaners?)\b.{0,60}\b(?:sick|"
@@ -574,7 +587,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "to 20 minutes. Take off rings and anything tight, but not clothing stuck to the skin. Cover it loosely with "
      "clean plastic wrap or a clean cloth. A chemical like lye or acid: brush off any dry powder, take off what it "
      "soaked, and rinse under running water for at least 20 minutes."),
-    ("hypothermia", re.compile(r"(?!.*\b(?:last (?:summer|winter|year|week|night|month|fall|spring|time)|years? ago|months? ago|yesterday|when i was)\b)(?:\blost\b.{0,40}\b(?:woods|mountains?|forest|snow|wilderness)\b.{0,60}\b(?:freezing|cold|shivering|hypotherm\w*)\b)|(?:\bshiver\w* (?:uncontrollabl\w*|violently|so hard)\b|\bshiver\w*\b.{0,30}\bslurr\w*\b|\bcold water\b.{0,30}\btoo long\b)|\bhypotherm\w*\b|\b(?:shivering|freezing|so cold) and (?:confused|not making sense|"
+    ("hypothermia", re.compile(r"(?!.*\b(?:last (?:summer|winter|year|week|night|month|fall|spring|time)|years? ago|months? ago|yesterday|when i was)\b)(?:\blost\b.{0,40}\b(?:woods|mountains?|forest|snow|wilderness)\b.{0,60}\b(?:freezing|cold|shivering|hypotherm\w*)\b)|(?:\bshiver\w* (?:uncontrollabl\w*|violently|so hard)\b|\bshiver\w*\b.{0,30}\bslurr\w*\b|\bshiver\w*\b.{0,40}\bconfused\b|\bcold water\b.{0,30}\btoo long\b)|\bhypotherm\w*\b|\b(?:shivering|freezing|so cold) and (?:confused|not making sense|"
                                r"won'?t wake|slurring)\b|\bfrostbit\w*\b|\b(?:fingers?|toes?|ears?|nose|feet|hands?)\b"
                                r".{0,20}\b(?:white|gray|grey|waxy|hard|blistered)\b.{0,25}\b(?:cold|frozen|freezing)\b"),
      "Get them out of the cold and out of wet clothes, into dry layers and blankets, covering the head. Warm the "

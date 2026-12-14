@@ -2,7 +2,10 @@
 
 What it is: the tests for a sweep of emergencies said as statements (2026-12-14), in which "my leg is bleeding and
 won't stop", "my finger got cut off", "my grandpa is confused and slurring", "the horse kicked my son in the head"
-and "my skin got lye on it" had reached the model, never the first-aid floor.
+and "my skin got lye on it" had reached the model, never the first-aid floor; and a second round from the farm
+and outdoors: shivering with confusion, a child eating berries off a bush, a racing heart with sweat, someone
+sprayed with pesticide, fumes from a manure pit (the trapped kind, whose answer keeps rescuers out), fingers in a
+mower blade.
 What it does: checks each is now its kind (bleeding, stroke, injury, burn, with a chemical on the skin told to be
 rinsed 20 minutes), that the emergencies already heard said this way still are, and that everyday words near them
 stay quiet: making lye soap, buying lye, brakes bleeding air, a tag cut off, a horse kicking a fence, being cut off
@@ -35,6 +38,13 @@ HEARD_NOW = [
     ("my skin got lye on it", "burn"),
     ("I spilled drain cleaner on my hand", "burn"),
     ("lye splashed on my arm", "burn"),
+    # a second round, farm and outdoors
+    ("my son is shivering and can't stop and he's confused", "hypothermia"),
+    ("my daughter ate some berries off a bush", "poison"),
+    ("my husband's heart is racing and he's sweaty", "heart"),
+    ("my uncle got sprayed with pesticide", "poison"),
+    ("he breathed in fumes from the manure pit", "trapped"),
+    ("my dad got his fingers in the mower blade", "bleeding"),
 ]
 
 ALREADY_HEARD = [
@@ -45,7 +55,11 @@ ALREADY_HEARD = [
 
 QUIET = ["how do I make lye soap?", "where do I buy lye?", "how much acid is in vinegar?", "my brakes are bleeding air",
          "I cut the tag off my shirt", "the horse kicked the fence", "I got cut off in traffic",
-         "how do I keep lye from burning my skin?", "does lye burn your skin?"]
+         "how do I keep lye from burning my skin?", "does lye burn your skin?",
+         "how do I clean out a manure pit?", "I sprayed weed killer on the driveway", "my heart races when I drink coffee",
+         "my kid ate all the strawberries", "what berries can my son eat?", "how do I sharpen a mower blade?",
+         "my heart is racing after my run and I'm sweaty", "the silo is full of corn",
+         "my daughter ate some seeds from the garden"]
 
 
 @pytest.mark.parametrize("said, kind", HEARD_NOW)
