@@ -2884,7 +2884,8 @@ PETS_HOW = (
      "Feeding a cat: adults do well on 2 measured meals a day (the bag's amount for its ideal weight, adjusted so yo"
      "u can feel the ribs); kittens 3 to 4 small meals until 6 months, on kitten food. Some wet food helps them drin"
      "k enough. Fresh water always, away from the food bowl; many cats drink more from a fountain."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) crate train (?:my |the |a |our )?(?:dog|puppy|pup)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) crate train (?:my |the |a |our )?(?:dog|puppy|pup)\b|"
+     r"\b(?:dog|puppy|pup) (?:cries|whines|barks|howls|keeps crying) in (?:the |its |his |her )?crate\b",
      "Crate training: a crate just big enough to stand, turn and lie down in. Make it the good place: treats and mea"
      "ls in it, door open at first, a chew toy only for the crate. Close the door for a minute while it eats, then l"
      "onger, and stay nearby, then step away. Let it out only when it's quiet. Never use the crate as punishment, an"
@@ -2893,11 +2894,13 @@ PETS_HOW = (
      "Leash pulling: never let pulling work. The moment the leash goes tight, stop and stand still (or turn and walk"
      " the other way); go on only when it's loose. Reward with a treat at your side when it walks there. Short sessi"
      "ons, before meals, after some play to burn energy. A front-clip harness helps a strong puller while it learns."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:from )?jump\w* (?:up )?on (?:people|me|guests|visitors)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:dog|puppy|pup) (?:from )?jump\w* (?:up )?on (?:people|me|guests|visitors)\b|"
+     r"\b(?:dog|puppy|pup) (?:jumps|keeps jumping) (?:on|up on) (?:people|everyone|guests|visitors|me|us)\b",
      "Jumping up: give it nothing for jumping: turn your back, arms folded, no talking. The moment all four feet are"
      " down, calm praise and a treat at its level. Teach sit as the way to say hello, and have visitors do the same."
      " Everyone in the house has to do it the same way."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:teach|train|get) (?:my |the |a |our )?(?:dog|puppy|pup) to come(?: when (?:called|i call))?\b|\bhow (?:do|can|should) (?:i|we|you) teach (?:a )?recall\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:teach|train|get) (?:my |the |a |our )?(?:dog|puppy|pup) to come(?: when (?:called|i call))?\b|\bhow (?:do|can|should) (?:i|we|you) teach (?:a )?recall\b|"
+     r"\b(?:dog|puppy|pup) (?:won'?t|doesn'?t|will not|never) come (?:when (?:i )?call(?:ed)?|back)\b",
      "Teaching come: start inside with no distractions. Say its name and come in a happy voice once, back away, and "
      "give a great treat and praise when it arrives. Then in the yard on a long line (20 to 30 feet) so you can make"
      " sure it comes. Never call it to scold it or end the fun every time, and never chase it. Practice a few times "
@@ -2975,7 +2978,8 @@ PETS_HOW = (
      "g litter, in a quiet spot away from food. Set the kitten in it after meals, naps and play, and praise. One box"
      " per cat plus one. Scoop daily. Accidents: clean with an enzyme cleaner (so the smell doesn't call it back), n"
      "ever scold."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:cat|kitten) (?:from )?scratch\w* (?:the |my )?(?:furniture|couch|sofa|chair|carpet)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:cat|kitten) (?:from )?scratch\w* (?:the |my )?(?:furniture|couch|sofa|chair|carpet)\b|"
+     r"\b(?:cat|kitten) (?:scratches|keeps scratching|is scratching|shreds|is shredding) (?:the |my |our )?(?:couch|sofa|furniture|chair|carpet|rug)\b",
      "Stopping a cat scratching furniture: give it something better. A tall, sturdy scratching post (sisal, tall eno"
      "ugh to stretch full length) right next to the furniture it uses, with catnip, plus a flat cardboard scratcher."
      " Cover the furniture spot with double-sided tape or foil for a few weeks. Trim its nails, and praise it on the"
@@ -3033,15 +3037,78 @@ PETS_HOW = (
 # why cats scratch, checking for ticks, peanut butter, how often to see the vet, scooting, dog smell in the house, a
 # bored cat and how long a dog can be left. After PETS and PETS_HOW, so an emergency stays first.
 PETS_THREE = (
+    # a twenty-fifth mixed sweep (2026-12-14): dog and cat troubles said as they are
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? scratching|scratch\w* (?:all the time|constantly|a lot|nonstop)|is (?:so |really )?itchy)\b",
+     "A dog that keeps scratching: fleas first, even if you don't see them (comb the base of the tail over a white "
+     "towel for black specks that turn red when wet), then dry skin (winter, too many baths), allergies to food or "
+     "pollen, or a skin infection. Monthly flea prevention for every pet in the house, a fish-oil supplement and an "
+     "oatmeal shampoo help. Raw or bleeding patches, hair loss, a smell, or scratching that keeps it up at night: the "
+     "vet."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? licking|licks?|chews?|is chewing)\b[^?]*\b(?:paws?|feet)\b",
+     "A dog licking its paws: look between the toes and pads for a burr, cut, cracked pad or redness. Constant licking "
+     "is most often allergies (worse in spring and fall, or a food), sometimes boredom or a sore joint. Wipe its feet "
+     "after walks, and a vet for red, swollen, smelly or bleeding paws, a limp, or brown-stained fur from licking."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? shaking (?:his|her|its) head|shakes (?:his|her|its) head|scratch\w* (?:at )?(?:his|her|its) ears?)\b|\b(?:dog|puppy|pup)'?s? ears? (?:smell|stink|are red|is red)\b",
+     "A dog shaking its head or scratching its ears: look inside. Brown wax, redness, a smell or pain means an ear "
+     "infection (yeast or bacteria, often with allergies) or ear mites: the vet, who'll look and give drops. A sudden "
+     "start after a walk can be a grass seed down the ear, a vet visit soon. A floppy, swollen ear flap is a blood "
+     "blister from the shaking."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:has|got|with) (?:diarrh\w*|the runs|loose stools?|runny poop)\b|\bdiarrh\w*\b[^?]*\b(?:dog|puppy|pup)\b",
+     "A dog with diarrhea: a grown dog that's bright and eating can skip a meal or two (water always), then bland "
+     "food, boiled chicken and rice, in small meals for a few days, back to its food slowly. To the vet today: a puppy, "
+     "an old or small dog, blood or black stool, vomiting too, a swollen belly, weakness, or more than a day or two. "
+     "Something eaten (trash, a toy, a toxic plant): call the vet or a pet poison line."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:has|got) (?:really |terrible |bad |awful )?(?:bad|stinky|smelly) breath\b|\bbad breath\b[^?]*\b(?:dog|puppy|cat)\b",
+     "Bad breath in a dog is usually its teeth: tartar and gum disease (look for brown buildup and red gums). Brush "
+     "with dog toothpaste (never people's, it can have xylitol) a few times a week, dental chews help, and a vet "
+     "cleaning for heavy tartar. A sweet or fruity smell, a smell like urine, or red, bleeding gums: the vet."),
+    (r"\b(?:dog|puppy|pup|cat)\b[^?]*\b(?:is )?(?:shedding (?:a lot|like crazy|everywhere|so much)|sheds (?:a lot|everywhere|so much))\b",
+     "Heavy shedding: most dogs and cats blow their coat in spring and fall. Brush a few times a week (an undercoat "
+     "rake for double coats), bathe now and then, and good food with fish oil. Never shave a double-coated dog. "
+     "Bald patches, sores, itching or a dull, dry coat: the vet, for fleas, allergies or a thyroid problem."),
+    (r"\b(?:cat|kitten|dog)\b[^?]*\b(?:is |getting |got )?(?:overweight|fat|too heavy|chubby)\b",
+     "An overweight cat or dog: measure the food (a cup, not a full bowl left out) and feed for the weight you want; "
+     "cut treats to a tenth of the day; more play (a wand toy, short walks). Lose slowly, about 1 to 2% a week: a cat "
+     "that stops eating can get a dangerous liver disease, so never crash-diet one. A vet weigh-in to set the goal."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:scared|afraid|terrified|freaks? out|panics?)\b[^?]*\b(?:thunder\w*|storms?|fireworks?|loud noises?)\b",
+     "A dog scared of thunder or fireworks: a safe spot (a covered crate or a closet with its bed), close the blinds, "
+     "play music or the TV, and stay calm and near; comforting it doesn't make the fear worse. A snug wrap (a "
+     "Thundershirt) helps some. Keep it inside and leashed: scared dogs bolt. Bad panic: ask the vet about medicine "
+     "before storm season."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:chews?|is chewing|keeps chewing|destroys?|is destroying)\b[^?]*\b(?:everything|furniture|shoes|the house|things)\b",
+     "A dog chewing everything: puppies teethe until about 7 months, and grown dogs chew from boredom or being left "
+     "alone. Give it chews it's allowed (rubber toys, a frozen stuffed Kong), swap them in when it grabs something "
+     "wrong, put shoes away, more walks and play, and a crate or a dog-proof room when you're out. Bitter spray on "
+     "what it keeps going for. Chewing only when you leave can be separation anxiety."),
+    (r"\b(?:dog|puppy|pup) (?:smells|stinks|is (?:smelly|stinky))\b(?! (?:something|like (?:a )?skunk))",
+     "A dog that smells: a bath with dog shampoo, then find where it's from. Ears (a yeast smell), teeth (bad "
+     "breath), anal glands (a fishy smell, scooting), skin folds or a skin infection (greasy, red or itchy), or "
+     "something it rolled in. A smell back within days of a bath is usually ears, teeth or skin: the vet. Wash its "
+     "bed too."),
+    (r"\bcat\b[^?]*\b(?:won'?t|doesn'?t|will not|refuses to) use (?:the |her |his |its )?(?:new litter\b|litter\b(?! ?box))",
+     "A cat refusing a new litter: switch slowly, mixing a little more of the new in with the old over a week or two. "
+     "Most cats like fine, unscented clumping litter about 2 inches deep. Keep the old box going beside it if it's a "
+     "new box too. A cat going outside the box altogether can be a urinary problem: the vet, today if a male is "
+     "straining and little comes out."),
+    (r"\bcat\b[^?]*\b(?:is |keeps )?hiding (?:all the time|a lot|constantly|more|under the bed)\b",
+     "A cat hiding all the time: after a move, a new pet or visitors, give it a quiet room and time. A cat that "
+     "suddenly starts hiding is often sick or hurting: check it's eating, drinking, peeing and pooping normally. Not "
+     "eating for a day or more, straining in the box, or breathing hard: the vet."),
+    (r"\bcat\b[^?]*\b(?:won'?t stop|keeps|is always) (?:meowing|yowling|crying)\b[^?]*\bnight\b|\bcat\b[^?]*\b(?:meows|yowls|cries) all night\b",
+     "A cat meowing at night: play hard in the evening (a wand toy until it's tired), then its biggest meal before "
+     "bed, and don't get up for it (feeding or answering teaches it to keep doing it). An unspayed female yowling is "
+     "in heat. An older cat newly crying at night: the vet, for thyroid, blood pressure or confusion."),
     (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bpull\w*\b|\bpull\w* on the leash\b",
      "Leash pulling: stop the moment the leash goes tight and stand still (or turn and walk the other way); go on "
      "only when it's slack, and reward with a treat at your side when it walks there. Short, frequent sessions, a "
      "tired dog first. A front-clip harness helps while it learns; never a choke chain."),
-    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bbark\w*\b",
+    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bbark\w*\b|"
+     r"\b(?:dog|puppy|pup) (?:barks|keeps barking|won'?t stop barking|is barking) at (?:everything|everyone|night|nothing|people|cars)\b",
      "Barking: find why first: boredom, alerting at the window, fear, or wanting something. More exercise and chew "
      "toys; block the view it barks at; never reward barking with attention (wait for a few seconds of quiet, then "
      "praise). Teach \"quiet\": let it bark twice, say quiet, treat when it stops. Yelling sounds like joining in."),
-    (r"\b(?:stop|keep)\b[^?]*\b(?:puppy|pup|dog)\b[^?]*\b(?:bit\w*|nip\w*|mouth\w*)\b",
+    (r"\b(?:stop|keep)\b[^?]*\b(?:puppy|pup|dog)\b[^?]*\b(?:bit\w*|nip\w*|mouth\w*)\b|"
+     r"\b(?:puppy|pup) (?:keeps|won'?t stop|is always) (?:biting|nipping|mouthing)\b",
      "Puppy biting: normal, and they learn bite control from you. When teeth touch skin, say \"ouch\" and stop play "
      "for 10 to 20 seconds; give a chew toy instead and praise it for chewing that. Plenty of sleep (overtired puppies "
      "bite more) and no rough hand play. It mostly passes by 6 months; growling or hard biting at any age, a trainer."),
@@ -3267,6 +3334,13 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
 )
 
 
+# words that ask about carrying young, the only ones that get a gestation's length from `say`
+_ASKS_CARRYING = re.compile(
+    r"\b(?:pregnan\w*|gestat\w*|carr(?:y|ies|ying|ied)|due|bred|breed\w*|expecting|in (?:kid|lamb|calf|foal|pig)|"
+    r"kidd\w*|kindl\w*|farrow\w*|whelp\w*|calv\w*|foal\w*|lambing|freshen\w*|give birth|have (?:her )?(?:babies|young)|"
+    r"how long (?:is|are|does|do|until|till|before)|how many days|when (?:will|is|does|do) (?:she|they|my|the|our))\b", re.I)
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
@@ -3277,7 +3351,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     water in a freeze, hens left without food or water (`HENS_WITHOUT`), an egg still good (`EGGS_GOOD`), bees swarming
     (`BEES_SWARM`; keeping or stopping them from swarming goes on to `bee_answer`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
-    bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
+    bees and the coop go on to their own); a gestation's length only when the words ask about carrying young
+    (`_ASKS_CARRYING`), else "" for an animal named so the model answers ("which animal?" when none is). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
     (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
     cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out, telling a fertile egg, trimming a goat's hooves, a horse that bites, a goat
@@ -3416,7 +3491,11 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         if animal is None:
             return "Which animal? I have " + ", ".join(LIFESPAN) + "."
         return f"A {animal} lives {LIFESPAN[animal][1]}."
-    if re.search(r"\b(?:litters?|how many (?:babies|kids|kits|piglets|lambs|calves|puppies|kittens|young))\b", said, re.I):
+    # a litter box or cat litter is never kittens ("the cat won't use the new litter" got a cat's litter size: a
+    # twenty-fifth mixed sweep, 2026-12-14)
+    if re.search(r"\b(?:litters?|how many (?:babies|kids|kits|piglets|lambs|calves|puppies|kittens|young))\b", said, re.I) \
+            and not re.search(r"\blitter (?:box|boxes|tray|pan|scoop)\b|\b(?:new|cat|clumping|clay|pine|the) litter\b(?! (?:of|size))"
+                              r"|\b(?:use|using|uses|change|scoop|clean) (?:the |her |his |its )?litter\b", said, re.I):
         animal = animal_in(said, {k: GESTATION[k] for k in LITTER})
         young = re.search(r"\b(kids|kits|piglets|lambs|calves|puppies|kittens)\b", said, re.I)
         if animal is None and young:
@@ -3435,9 +3514,14 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
         if animal is None:
             return "Which animal? I have " + ", ".join(BREED_AGE) + "."
         return f"Breed a {animal} {BREED_AGE[animal]}. Breeding one too young stunts her and risks a hard birth."
+    # the last answer, a gestation, only when his words ask about carrying young: "the dog keeps shaking his head" or
+    # "the dog has diarrhea" named an animal and got its gestation (a twenty-fifth mixed sweep, 2026-12-14); now
+    # nothing, so the model answers; with no animal named it still asks which
     animal = animal_in(said, GESTATION)
     if animal is None:
         return "Which animal? I have " + ", ".join(GESTATION) + "."
+    if not _ASKS_CARRYING.search(said):
+        return ""
     (typical, low, high), note = GESTATION[animal][1], GESTATION[animal][2]
     bred = bred_on(said, today)
     if bred:

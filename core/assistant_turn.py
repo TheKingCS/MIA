@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-fifth mixed day (dog and cat troubles said as they are, 2026-12-14: 24 of 30 went to the model, and
+    # "the dog keeps shaking his head" got a dog's gestation: core/animal_facts.say now gives one only when asked).
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:dog|puppy|pup) keeps scratching|(?:my|our|the) (?:cat|kitten) is peeing outside the litter box|(?:my|our|the) (?:dog|puppy|pup) pulls on the leash|(?:my|our|the) (?:dog|puppy|pup) barks at (?:everything|everyone|night|people|cars)|(?:my|our|the) (?:cat|kitten) won'?t stop meowing at night|(?:my|our|the) (?:dog|puppy|pup) chews (?:everything|furniture|shoes)|(?:my|our|the) (?:puppy|pup) keeps biting|(?:my|our|the) (?:cat|kitten) scratches the (?:couch|sofa|furniture)|(?:my|our|the) (?:dog|puppy|pup) has bad breath|(?:my|our|the) (?:dog|cat|puppy|kitten) is shedding (?:a lot|like crazy|everywhere)|(?:my|our|the) (?:cat|dog) is (?:overweight|fat|too heavy)|(?:my|our|the) (?:dog|puppy|pup) jumps on (?:people|everyone|guests)|(?:my|our|the) (?:dog|puppy|pup) is (?:scared|afraid|terrified) of (?:thunder|storms|fireworks)|(?:my|our|the) (?:dog|puppy|pup) eats grass|(?:my|our|the) (?:cat|kitten) has worms|(?:my|our|the) (?:dog|puppy|pup) keeps licking (?:his|her|its) paws|(?:my|our|the) (?:dog|puppy|pup) (?:smells|stinks)|(?:my|our|the) (?:cat|kitten) won'?t use the new litter|(?:my|our|the) (?:dog|puppy|pup) has (?:a tick|ticks|fleas)|(?:my|our|the) (?:puppy|pup|dog) (?:cries|whines) in (?:the|its|his|her) crate|(?:my|our|the) (?:dog|puppy|pup) is limping|(?:my|our|the) (?:cat|kitten) is hiding all the time|(?:my|our|the) (?:dog|puppy|pup) won'?t come when (?:i )?call(?:ed)?|(?:my|our|the) (?:dog|puppy|pup) has diarrh?ea|(?:my|our|the) (?:dog|puppy|pup) keeps shaking (?:his|her|its) head|(?:my|our|the) (?:dog|puppy|pup) is scooting(?: on the floor)?|(?:my|our|the) (?:cat|kitten) is throwing up hairballs"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:dog|puppy|pup) digs under the fence"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-fourth mixed day (yard troubles said as they are, 2026-12-14: 24 of 30 went to the model; "the push
     # mower is smoking" keeps the fire floor on purpose, smoke from an engine can be a grass fire).
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -10620,7 +10628,7 @@ def _own_tool_for(context, said: str):
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
     product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
-    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has, a
+    good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has and words it has an answer for (its "" goes to the model), a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
     name, a learning path's progress only for one he's started (a salvage build
@@ -10929,7 +10937,8 @@ def _own_tool_for(context, said: str):
         if name == "animal_facts":  # only for an animal its tables have ("how long are llamas pregnant?": the model's)
             from core import animal_facts
 
-            if animal_facts.say(context, said).startswith("Which animal?"):
+            _fact = animal_facts.say(context, said)
+            if not _fact or _fact.startswith("Which animal?"):  # "" when it has nothing for those words
                 continue
         if name == "get_energy":  # only when he tracks the source his words name ("propane"); else the model's
             store = getattr(context, "energy", None)
