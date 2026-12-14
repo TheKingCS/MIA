@@ -367,7 +367,7 @@ RULES = (
      "its window and relight it by the label's steps; a pilot that won't stay lit is usually the thermocouple. "
      "Lukewarm only: the thermostat setting (120 F), a failed lower element, or a tank full of sediment (flush it). "
      "Water on the floor around it is a tank that's leaking: shut its cold valve and the power or gas. " + _GAS),
-    (r"\b(?:light|relight\w*)\b[^?]*\bpilot(?: light)?\b|\bpilot (?:light )?(?:is )?(?:out|won'?t (?:light|stay lit))\b",
+    (r"\b(?:light|relight\w*)\b[^?]*\bpilot(?: light)?\b|\bpilot (?:light )?(?:is )?(?:out|won'?t (?:light|stay lit)|keeps going out)\b",
      _GAS + " Relighting a pilot: follow the steps on the label on the appliance. Usually: turn the control to OFF and "
      "wait 5 minutes for gas to clear, turn it to PILOT, hold the knob down and press the igniter (or hold a long "
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
@@ -482,7 +482,50 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks; a
     # sixth: a garage door that won't close, one faucet's low pressure; a seventh: fog between a window's panes; a
     # ninth: a dryer slow to dry, an oven's hot spots, a musty house, a slippery deck, a light that won't go off, a hot
-    # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck; a swelling battery
+    # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck; a swelling battery; a tenth
+    # (urgent household problems, 2026-12-14): a sewer backing up, a furnace that booms, a dishwasher leaking, a garage
+    # door's spring snapped, a chimney leaking, a freezer or fridge that died, a water heater's relief valve dripping
+    (r"\b(?:sewer|sewage|drains?)\b[^?]*\b(?:backing up|backed up|coming up)\b",
+     "Sewage backing up: stop using water now (no flushing, showers, laundry or dishwasher), since everything you run "
+     "comes up at the lowest drain. Keep people and pets away from it: it carries germs, so gloves and boots if you "
+     "must go near. If it's near outlets or appliances, shut the power to that area off at the panel only if you're "
+     "dry. Then a plumber or drain service to clear the main line (often roots or a clog at the cleanout), and on a "
+     "city line, call the city first: a blocked main in the street is theirs. Clean up with bleach water and throw "
+     "out anything soft it soaked."),
+    (r"\b(?:furnace|boiler|heater)\b[^?]*\b(?:boom\w*|bang\w* when it (?:starts|lights|kicks on)|puffs?|whoomp\w*|"
+     r"small explosion)\b",
+     "A furnace that booms as it lights is gas building up before it catches (delayed ignition), and it can crack the "
+     "heat exchanger, which leaks carbon monoxide. Turn it off at its switch now and call a heating technician; "
+     "usually it's dirty burners or a weak igniter. Make sure your carbon monoxide alarm works meanwhile. If you "
+     "smell gas, get out and call the gas company from outside."),
+    (r"\bdishwasher\b[^?]*\b(?:leak\w*|water (?:on|under) the floor|puddle)\b",
+     "A dishwasher leaking: turn it off and shut its water valve (under the sink) and towel up. Under the door is "
+     "usually the door gasket (wipe it, check for tears) or too much or the wrong soap (only dishwasher detergent). "
+     "Under the machine or the floor: the drain hose clamp, the inlet valve or the pump, so pull the kick plate and "
+     "look with a flashlight while it fills. Water under the flooring needs drying out fast to stop mold."),
+    (r"\bgarage door\b[^?]*\bspring\b[^?]*\b(?:snapped|broke|broken|popped|came off)\b",
+     "A garage door with a broken spring: don't use the opener or lift it by hand, since the door is now its full "
+     "weight (often 150 pounds or more) and can drop. Unplug the opener, and if the door's down, leave it down. "
+     "Replacing a torsion spring (the one above the door) is a job for a garage door technician: it's wound under "
+     "enough tension to break bones. Side extension springs need their safety cables, and both are replaced as a pair."),
+    (r"\bchimney\b[^?]*\b(?:leak\w*|water (?:coming|dripping|running))\b",
+     "A chimney letting water in: look from the ground or a safe ladder at, in order, the cap (a missing one lets rain "
+     "straight down), the crown (the concrete top, cracked), the flashing where it meets the roof (lifted or rusted), "
+     "and the brick or mortar (soaks water like a sponge, and needs a breathable masonry sealer once repointed). "
+     "Flashing is the most common. Don't light a fire with water in the flue until it's dry."),
+    (r"\b(?:freezer|fridge|refrigerator)\b[^?]*\b(?:died|quit|stopped (?:working|cold|cooling)|stopped|isn'?t cold|warm)\b"
+     r"[^?]*\b(?:meat|food|everything|overnight|full)\b",
+     "Food in a freezer or fridge that died: keep the door shut; a full freezer holds about 48 hours, half full about 24. Food "
+     "with ice crystals or at 40 F or below can be refrozen. Fridge food above 40 F for more than 2 hours (meat, milk, "
+     "eggs, leftovers, soft cheese) goes in the trash: when in doubt, throw it out. Move meat to a cooler with ice or "
+     "a neighbor's freezer. Then check the plug, the breaker, and that the coils and fan aren't blocked."),
+    (r"\b(?:pressure relief|relief|t ?& ?p|temperature and pressure)\b[^?]*\bvalve\b[^?]*\b(?:drip\w*|leak\w*|"
+     r"running|spraying)\b",
+     "A water heater's relief valve dripping is a safety valve doing its job: the tank is too hot or the pressure too "
+     "high. Never cap or plug it. Turn the temperature down to 120 F. If you have a check valve or a pressure "
+     "regulator, you need an expansion tank (they fail too: tap it, a full one sounds solid). A valve that keeps "
+     "dripping after that is worn and is replaced, a cheap part. Spraying or the tank rumbling hot: turn off its gas "
+     "or power and call a plumber now."),
     (r"\b(?:phone|laptop|tablet|vape|power bank|lithium|tool|drill|e-?bike|scooter)(?:'?s)? batter(?:y|ies)\b[^?]*\b(?:swell\w*|swollen|puff\w*|bulg\w*)\b"
      r"|\b(?:swollen|swelling|puffy|bulging) (?:phone |laptop |lithium )?batter(?:y|ies)\b",
      "A swelling lithium battery can catch fire, so act now. Stop using and charging it, and unplug it. Don't press, "
@@ -1226,7 +1269,7 @@ ELECTRIC = (
      "work (bedrooms, living rooms, kitchens, laundry). A dual-function breaker does both AFCI and GFCI. If one trips "
      "often, unplug things on that circuit one at a time to find a bad cord or device; if it still trips with nothing "
      "plugged in, call an electrician."),
-    (r"\blights?\b[^?]*\bflicker\w*\b|\bflicker\w*\b[^?]*\blights?\b",
+    (r"\b(?:lights?|power)\b[^?]*\bflicker\w*\b|\bflicker\w*\b[^?]*\blights?\b",
      "Flickering lights: one fixture is usually a loose bulb, a bulb near its end, or an LED on a dimmer not made for "
      "it. Lights dimming when a big appliance starts is common and small. But flickering in several rooms, lights that "
      "go bright and dim, or flickering with a buzz, warmth or burning smell is a loose connection or a failing neutral "
@@ -1691,7 +1734,7 @@ CRITTERS = (
      "wait until they're grown, or call a wildlife service. Put a one-way exclusion door over the hole for a few days "
      "until nothing's going in, then close it with hardware cloth or metal flashing, and close every other gap. Trim "
      "branches 6 to 8 ft back from the roof."),
-    (r"^(?![^?]*\b(?:baseball|softball|cricket|wiffle)\b)[^?]*\bbats?\b[^?]*\b(?:house|home|room|bedroom|attic|walls?|roof|chimney|inside)\b",
+    (r"^(?![^?]*\b(?:baseball|softball|cricket|wiffle)\b)[^?]*(?:\bbats?\b[^?]*\b(?:house|home|room|bedroom|attic|walls?|roof|chimney|inside)\b|\b(?:attic|walls?|chimney)\b[^?]*\bbats\b)",
      "A bat in the house: close interior doors, open a window or outside door in that room, turn off the lights, and "
      "let it fly out. If it lands, put a box over it, slide card under, and release it outside. Never touch it "
      "bare-handed. If it was in a room with someone asleep, a child, or anyone who can't say whether they were "

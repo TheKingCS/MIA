@@ -1722,7 +1722,16 @@ LAWN_TWO = (
 
 SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first;
     # a loose fence post (a mixed sweep, 2026-12-14); a broken fence wire spliced (a fifth mixed sweep, 2026-12-14); a
-    # gate that won't close, potholes in a gravel drive (a ninth)
+    # gate that won't close, potholes in a gravel drive (a ninth); an electric fence shorting or weak (urgent household
+    # problems, 2026-12-14)
+    (r"\b(?:electric fence|hot wire|fence charger|energi[sz]er)\b[^?]*\b(?:short\w*|weak|not (?:working|shocking|hot)|"
+     r"isn'?t (?:working|shocking|hot)|won'?t shock|doesn'?t shock|ticking|clicking|arcing|snapping)\b",
+     "An electric fence shorting or weak: with a fence tester, check the charger's own terminals with the fence "
+     "unhooked. Weak there: the charger or its battery or solar panel. Strong there: walk the line, testing as you go, "
+     "and look for a wire touching a post or a metal gate, broken or missing insulators, weeds or branches on the "
+     "wire (it ticks or snaps where it arcs, loudest at night), and a broken splice. Then the ground: 3 rods, 6 to 8 "
+     "ft deep and 10 ft apart, wet soil, tight clamps; a dry ground is the most common weak fence. Unplug it before "
+     "you touch the wire to fix it."),
     (r"\bgates?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|shut|latch|stay (?:closed|shut))\b",
      "A gate that won't close or latch: see where it catches. Dragging on the ground or hitting the latch low: it has "
      "sagged, so tighten the hinges, add a diagonal brace (or a turnbuckle and cable) running from low on the hinge "

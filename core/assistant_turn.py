@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a tenth mixed day (urgent household problems, 2026-12-14: 17 of 30 went to the model; a carbon monoxide alarm
+    # chirping and a smoke alarm with no smoke stay the floor's, since the safer mistake is getting out).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:sewer|drains?) (?:is |are )?backing up(?: into the (?:tub|shower|basement|toilet))?|(?:my|our|the) furnace (?:is making a booming sound|booms|bangs) when it (?:starts|kicks on|lights)|(?:my|our|the) dishwasher is leaking(?: under the floor| on the floor)?|(?:my|our|the) attic has bats(?: in it)?|there are bats in (?:my|our|the) attic|(?:my|our|the) garage door spring (?:snapped|broke)|(?:my|our|the) chimney is leaking(?: water)?|(?:my|our|the) power keeps flickering|(?:my|our|the) freezer died(?: with all (?:my|our) (?:meat|food) in it)?|(?:my|our|the) (?:fridge|refrigerator) stopped (?:cold|working|cooling)(?: overnight)?|(?:my|our|the) (?:water heater )?pilot light keeps going out|(?:my|our|the) water heater pilot light keeps going out|(?:my|our|the) (?:pressure )?relief valve on (?:my|our|the) water heater is (?:dripping|leaking)|there'?s a snake in (?:my|our|the) house|there'?s a bat in (?:my|our|the) (?:bedroom|house|room)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) electric fence is (?:shorting(?: out)?|not working|weak)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) propane tank is frost(?:ed|ing)(?: over)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninth mixed day (a mixed sweep, 2026-12-14: 23 of 30 household problems said as they are went to the model, a
     # slow dryer and an uneven oven got the wrong ones, and "my propane smells" reached no one: the floor now hears it).
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
