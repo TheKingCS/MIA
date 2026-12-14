@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-second mixed day (everyday car troubles said as they are, 2026-12-14: 21 of 30 went to the model,
+    # and "the car is burning oil" got the fire floor; "the truck smells like gas" keeps the floor, a fuel leak).
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup) )?battery keeps dying|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup)'?s? )?(?:ac|a/c|air conditioning) is blowing (?:warm|hot)(?: air)?|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup)'?s? )?heater (?:blows|is blowing) cold(?: air)?|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) pulls to the (?:right|left)|(?:my|our|the) tires are wearing on the (?:edges|outside|inside)|(?:my|our|the) windshield is (?:cracked|chipped)|(?:my|our|the) wipers are (?:streaking|smearing|chattering)|(?:my|our|the) exhaust is (?:loud|really loud|roaring)|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking) at idle|(?:my|our|the) steering wheel is (?:off center|crooked)|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup)(?:'s)? doors? won'?t lock|(?:my|our|the) tailgate won'?t latch|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) won'?t go into (?:four|4) ?(?:wheel drive|wd|x4)|(?:my|our|the) transmission is slipping|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) is burning oil|(?:my|our|the) tire pressure light is on|(?:my|our|the) key is stuck in the ignition|(?:my|our|the) (?:fuel|gas) gauge (?:doesn'?t|isn'?t) work(?:ing)?|(?:my|our|the) horn (?:doesn'?t|isn'?t) work(?:ing)?|(?:my|our|the) radiator is leaking|(?:my|our|the) (?:serpentine |fan )?belt is squealing|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) hesitates when i (?:accelerate|step on (?:it|the gas))|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup) )?window won'?t roll up"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) check engine light is on"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-first mixed day (off-grid troubles said as they are, 2026-12-14: 19 of 30 went to the model; "the
     # power is out" stays the model's, which starts the outage clock with its own tool, core/outage_actions.py).
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

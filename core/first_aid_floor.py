@@ -127,7 +127,13 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
     ("fire", re.compile(r"\bon fire\b|\bin flames\b|\bcaught fire\b|\bcatching fire\b|\bburning (?:down|up)\b|"
                         # anything burning, said any way (Fable's check: "the apartment is burning", "the woods behind
                         # my house are burning" had gone quiet); a figure is _FIGURE's
-                        r"\b(?:is|are|'s|s|was|were) (?:still )?burning\b|\b\w+s burning\b|"
+                        # ...but "the truck is burning oil" is an engine using it up (a twenty-second mixed sweep,
+                        # 2026-12-14), never a fire: only those words
+                        r"\b(?:is|are|'s|s|was|were) (?:still )?burning\b(?! oil\b)|\b\w+s burning\b(?! oil\b)|"
+                        # oil or a pan burning on the stove, said any way ("there's oil burning on the stove" had gone
+                        # quiet: the same sweep)
+                        r"\b(?:oil|grease) (?:is )?burning (?:on|in) (?:the |a |my )?(?:stove|stovetop|pan|pot|skillet|oven|fryer)\b|"
+                        r"\b(?:pan|pot|skillet) (?:is )?burning\b|"
                         r"\bflames?\b.{0,25}\b(?:coming|in the|out of|from|everywhere|shooting|spreading)\b|"
                         r"\b(?:there are|there'?s|i see|we see|see) (?:\w+ )?flames\b|\ba fire (?:started|broke out)\b|"
                         r"\b(?:outlet|plug|cord|wire|wiring|panel|toaster|microwave|dryer|motor|heater|appliance|charger|"

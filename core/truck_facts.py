@@ -600,7 +600,8 @@ TRUCK_HOW = (
      "races, look for pitting or blue heat marks (replace both), push fresh grease into the bearings until it comes "
      "out the top, a new seal, then reassemble: snug the nut while spinning the hub, back it off to finger tight, and "
      "a new cotter pin. A hub too hot to touch after driving means trouble."),
-    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))",
+    (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))|"
+     r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking|vibrates) at idle\b",
      "A shaking truck or car, by when: at highway speed, a tire out of balance or a bent wheel (balance them). When "
      "braking, warped rotors (ask \"why does my car shake when I brake?\"). At idle or stopped, a misfire or a worn "
      "motor mount (a check engine light points to the misfire). When accelerating, a CV axle or U-joint, or a "
@@ -651,6 +652,87 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
     # one that won't start in the cold (a sixth mixed sweep, 2026-12-14); a tire losing air (an eighth); trouble on the
     # road now and its warning signs (urgent car problems, 2026-12-14), the ones while driving first
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a twenty-second mixed sweep (2026-12-14): everyday car troubles said as they are, each went to the model
+    (r"\b(?:heater|heat)\b[^?]*\b(?:blow\w*|blowing|is) (?:cold|cool)\b[^?]*|\bno heat\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b",
+     "A car heater blowing cold: check the coolant first, with the engine cold (low coolant is the usual cause, and "
+     "then find the leak). Then the thermostat stuck open (the temperature gauge stays low and it takes forever to "
+     "warm up), air in the system after a coolant change (bleed it), a heater core clogged (hoses to it both warm "
+     "means it flows), or a blend door actuator clicking behind the dash."),
+    (r"\b(?:ac|a/c|air conditioning|air conditioner)\b[^?]*\b(?:blow\w*|is) (?:warm|hot|not cold)\b",
+     "A car AC blowing warm: with the engine running and the AC on max, look at the compressor's front: the center "
+     "should spin. Not spinning: a blown fuse or relay, or it's low on refrigerant (most common, a slow leak: the "
+     "low-pressure switch stops it). A recharge kit with a gauge can top it up if it's only low, but a leak returns: "
+     "a shop with dye finds it. Also the cabin filter clogged and the condenser in front of the radiator packed with "
+     "bugs."),
+    (r"\btires?\b[^?]*\bwear\w*\b[^?]*\b(?:edges?|outside|inside|shoulders?|unevenly|center|middle)\b",
+     "Tires wearing by where: both edges is too little air; the center is too much; one edge (inside or outside) is "
+     "the alignment (camber or toe), often after a pothole, or worn parts (tie rod ends, ball joints, bushings): "
+     "an alignment check, and the shop looks at the front end. Cupped patches are worn shocks. Rotate them every "
+     "5,000 to 7,500 miles."),
+    (r"\bwindshield\b[^?]*\b(?:cracked|crack|chipped|chip)\b",
+     "A cracked windshield: a chip or a crack under about 6 in can usually be repaired with resin (a kit, or a glass "
+     "shop, often covered free by insurance) before it spreads; tape over it to keep dirt out, and avoid blasting the "
+     "defroster on a cold glass. A long crack, one in the driver's view, or at the edge means replacing it: it's part "
+     "of the roof's strength and the airbags' backstop."),
+    (r"\bwipers?\b[^?]*\b(?:streak\w*|smear\w*|chatter\w*|skipping)\b",
+     "Wipers streaking: clean the rubber edges with a cloth and washer fluid or rubbing alcohol, and the glass with "
+     "glass cleaner (wax, sap and road film cause most of it). Still streaking: the blades are worn or hardened, "
+     "replace them (every 6 to 12 months). Chattering is often a bent arm or a coated windshield."),
+    (r"\b(?:car|truck|van|suv|jeep|pickup|engine|it)(?: is|'s)? (?:burning|burns|using|uses|eating) (?:a lot of |too much )?oil\b",
+     "An engine burning oil: check the level weekly and keep it topped up, since running low does the real damage. "
+     "Blue smoke at startup is usually valve stem seals; blue smoke when you accelerate, worn piston rings; a clogged "
+     "PCV valve (cheap, a few minutes to change) makes it worse. A quart every 1,000 to 2,000 miles is worth "
+     "watching; more than that, or oil on the plugs, is worn rings or a head gasket: a compression test tells. A "
+     "thicker oil or a high-mileage oil slows it."),
+    (r"\bexhaust\b[^?]*\b(?:loud|louder|roaring|rumbling|rattling|noisy)\b",
+     "A loud exhaust is a leak: a rusted-through muffler or pipe, a broken hanger, or a failed gasket or flex pipe "
+     "near the engine. Fix it soon: an exhaust leak under the car can let carbon monoxide into the cabin. Drive with a "
+     "window cracked and the heater on fresh air until then, and never idle it closed up."),
+    (r"\bsteering wheel\b[^?]*\b(?:off center|off-center|crooked|not straight|tilted)\b",
+     "A steering wheel off center while driving straight: the alignment is off, usually after a pothole, a curb, or "
+     "new tie rods; have it aligned. If it also pulls, check the tire pressures first. After an alignment it should "
+     "be straight, ask them to recenter it."),
+    (r"\btransmission\b[^?]*\b(?:slipping|slips|slip)\b|\b(?:revs|rpm)\b[^?]*\b(?:but|and) (?:doesn'?t|won'?t|isn'?t)\b[^?]*\b(?:go|accelerate|move)\b",
+     "A slipping transmission (the engine revs but the truck doesn't speed up, or late, hard shifts): check the "
+     "fluid first, with the engine warm and running in park (most, see the manual): low or burnt-smelling fluid is "
+     "the sign. Top it up with the right type. Don't tow or work it hard until it's checked; a shop can read its codes. "
+     "Slipping that gets worse means it's on its way out."),
+    (r"\bkey\b[^?]*\b(?:stuck|won'?t come out|won'?t turn)\b",
+     "A key stuck in the ignition: make sure it's fully in park (an automatic won't release it otherwise: wiggle the "
+     "shifter), turn the steering wheel a little each way while you turn the key back (the steering lock binds it), "
+     "and check the battery, since some need power to release. A worn key or a dirty cylinder: a shot of graphite "
+     "lock lubricant, never oil."),
+    (r"\bradiator\b[^?]*\b(?:leak\w*|dripping)\b|\bcoolant\b[^?]*\b(?:leak\w*|dripping|puddle)\b",
+     "A radiator leaking: never open the cap on a hot engine. With it cold, find where (green, orange or pink drips, "
+     "and a sweet smell): a hose or clamp is cheap (tighten or replace), the radiator itself or its plastic tanks means "
+     "replacing it. Keep coolant topped up and watch the temperature gauge; a stop-leak only buys time. Coolant is "
+     "poisonous and sweet: wipe up puddles before animals drink it."),
+    (r"\b(?:belt|serpentine belt|fan belt)\b[^?]*\b(?:squeal\w*|squeak\w*|chirp\w*|screech\w*)\b",
+     "A squealing belt: worn, glazed or loose, or a pulley going bad. With the engine off, look at the belt for "
+     "cracks and shine, and push it: more than about 1/2 in of play is loose (most have an automatic tensioner, which "
+     "wears out too). A belt dressing only hides it. A squeal only on cold mornings or wet days is often an old belt: "
+     "replace it, and spin each pulley by hand for roughness."),
+    (r"\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b[^?]*\b(?:hesitat\w*|stumbl\w*|bogs? down|sputter\w*)\b[^?]*\b(?:accelerat\w*|gas|pedal)\b",
+     "Hesitating when you accelerate, the usual causes: a dirty air filter, old spark plugs or wires, a clogged fuel "
+     "filter or a weak fuel pump, a dirty throttle body or mass airflow sensor (clean it with its own spray), or a "
+     "vacuum leak. A check engine light's codes tell most of it: an auto parts store reads them free."),
+    (r"\b(?:fuel|gas) gauge\b[^?]*\b(?:doesn'?t|won'?t|isn'?t|not|stopped) (?:work|working|move|moving|read)\w*\b|\b(?:fuel|gas) gauge\b[^?]*\bstuck\b",
+     "A fuel gauge that doesn't work: usually the sending unit in the tank (its float arm or worn track), sometimes a "
+     "fuse, a bad ground, or the gauge itself. Until it's fixed, reset the trip meter at each fill-up and fill by "
+     "miles, well before you'd run out."),
+    (r"\bhorn\b[^?]*\b(?:doesn'?t|won'?t|isn'?t|not|stopped) (?:work|working|honk|sound)\w*\b",
+     "A horn that doesn't work: check its fuse and relay first (in the fuse box under the hood; swap the relay with "
+     "an identical one to test). Then the horn itself (power straight to it from the battery) and the clock spring "
+     "in the steering wheel, which carries the horn and airbag circuits: that one's a shop job, the airbag is in it."),
+    (r"\b(?:car |truck |power )?window\b[^?]*\b(?:won'?t|doesn'?t|isn'?t) (?:roll|go|come) (?:up|down)\b",
+     "A window that won't roll up: listen as you press the switch. A hum or click means the motor or the regulator "
+     "under it has failed or the cable broke; silence is often the switch, a fuse, or a broken wire in the door hinge. "
+     "Pressing the switch while slamming the door, or pulling the glass up by hand while someone presses it, can get "
+     "it shut; tape or plastic over it for rain until it's fixed."),
+    (r"\b(?:car |truck )?doors?\b[^?]*\b(?:won'?t|doesn'?t|isn'?t) (?:lock|unlock|locking)\b",
+     "A car door that won't lock: one door only with power locks is usually that door's lock actuator (a buzz with no "
+     "movement), or a broken wire where the door hinges. None of them: the fuse or the key fob's battery. Use the key "
+     "in the door, and spray the lock with graphite or a dry lube if it's stiff."),
     (r"\bdiesel in (?:my|the|a|our) (?:gas|gasoline)\b",
      "Diesel in a gas engine: don't start it, and if it's running, turn it off once it's safe. A splash topped up with "
      "gas mostly smokes and runs rough, but more than a little won't burn and fouls the plugs and the catalytic "
@@ -747,7 +829,7 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "and look at the hoses, the radiator, the water pump's weep hole and the heater hoses. Keep it topped up and "
      "watch the temperature gauge until it's fixed. It tastes sweet and kills pets: wash a puddle away."),
     (r"\b(?:4|four)[ -]?(?:wheel[ -]drive|wd|x4)\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:engage|work|kick in|"
-     r"go in)\b",
+     r"go in)\b|\b(?:won'?t|doesn'?t|will not) (?:go|shift) (?:into|in) (?:4|four)[ -]?(?:wheel[ -]drive|wd|x4|low|high)\b",
      "Four-wheel drive that won't engage: stop and shift it with the truck moving slowly in a straight line or "
      "stopped in neutral, as the manual says. Manual locking hubs: both turned to LOCK. Auto hubs or an electric "
      "switch: the 4WD fuse, the actuator on the front axle (a vacuum line cracked, or the motor), and the transfer "
