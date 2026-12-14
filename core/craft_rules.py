@@ -3028,7 +3028,15 @@ RULES = (
 
 # Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
 # route; safety in the answer (lye's)
-MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed
+MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed;
+    # a bird feeder (a mixed sweep, 2026-12-14)
+    (r"\b(?:make|build|making|building)\b[^?]*\bbird ?feeders?\b",
+     "A simple bird feeder: the easiest is a tray: a scrap board about 12 by 12 inches with thin strips around the "
+     "edge and a few holes drilled for drainage, hung by wire from four corners or set on a post. A hopper feeder "
+     "adds a roof and a box of seed with a gap at the bottom. Quick ones: a plastic bottle with holes and dowel perches, "
+     "or a pine cone rolled in peanut butter and seed. Hang it 5 to 10 ft from cover so cats can't ambush, clean it "
+     "every couple of weeks, and black oil sunflower seed feeds the most kinds. Where bears are about, take it in "
+     "spring to fall."),
     (r"\bthread\w*\b[^?]*\bneedle\b(?![^?]*\bmachine\b)",
      "Threading a needle: cut the thread at an angle with sharp scissors (never bite or tear it), wet or flatten the "
      "tip, and hold the needle up against a light or a white background as you push the thread through. A wire needle "
@@ -3471,7 +3479,7 @@ WOOD_THREE = (
 
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_TWO`, a mending
-    basket's questions, first; `MEND_HOW`, `WOOD_HOW`, then
+    basket's questions and a bird feeder, first; `MEND_HOW`, `WOOD_HOW`, then
     `RULES`: an answer, or a function of his context for one with money in it), or None. `POWER_TOOLS` (saws, drills, grinders,
     sanders, nailers, compressors, batteries and bits) first, then `SEWING` (the machine, garments and quilting), then `CHAINSAW` (saws, chains,
     felling, limbing, firewood and arborists), then `WELDING` (machines,

@@ -4212,6 +4212,34 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a second mixed day (a mixed sweep, 2026-12-14: 15 of 30 went to the model): the season tables' rows and older ones.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) store seeds over (?:the )?winter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep bread from going stale|how do (?:i|we) clean (?:my|the|our|a) rusty grill grate"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) clean (?:my|the|our|a) chimney cap|how do (?:i|we) clean muddy boots|how do (?:i|we) unclog (?:my|the|our|a) gutter downspout|how do (?:i|we) get (?:pine )?(?:pitch|sap) off (?:my|the|our|a) clothes"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) fix (?:my|the|our|a) loose fence post"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"what do (?:i|we) feed a bottle calf|how do (?:i|we) stop (?:my|the|our|a) horse from biting|how do (?:i|we) keep (?:my|the|our|a) milk goat in milk"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) make a bird feeder"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("jerky_time", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) make jerky in the oven"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our|a) (?:truck|car) battery charged in (?:the )?winter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep flies off (?:my|the|our|a) porch"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a mixed day (a mixed sweep, 2026-12-14: 7 of 30 went to the model; sap on hands got a vehicle's, a pallet compost bin
     # the pallet's wood): the season tables' mixed rows and older ones.
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

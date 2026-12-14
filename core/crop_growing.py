@@ -1354,7 +1354,13 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
 
 
 FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs, beans dried on the vine; a mixed sweep
-    # (2026-12-14): a cover crop for clay, a compost bin from pallets
+    # (2026-12-14): a cover crop for clay, a compost bin from pallets, seeds kept over winter
+    (r"\b(?:stor\w*|keep\w*|save)\b[^?]*\bseeds?\b[^?]*\b(?:winter|year|next year|long)\b|\bseeds?\b[^?]*\b(?:over|through) (?:the )?winter\b",
+     "Keeping seeds over winter: cool, dark and dry, which matters most. Dry them well, then into paper envelopes "
+     "inside a jar or tin with a packet of silica gel or a spoon of dry rice in a tissue, labeled with the kind and "
+     "year. A cool closet works; the fridge is better in a sealed jar (let it warm before opening so no damp gets "
+     "in); never a hot shed or a damp basement. Most keep 2 to 5 years (onion, parsnip and leek about 1 to 2; "
+     "tomatoes and squash 4 to 6). Do a germination test on a damp paper towel before planting old ones."),
     (r"\bcover crops?\b[^?]*\bclay\b|\bclay\b[^?]*\bcover crops?\b",
      "Cover crops for clay soil: deep, strong roots break it up. Daikon or tillage radish drills down and rots in "
      "place over winter, leaving channels; cereal rye's mass of roots and straw add organic matter; crimson clover or "
@@ -1390,7 +1396,7 @@ FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
     off and strawberries uncovered, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs,
-    beans dried on the vine, a cover crop for clay and a pallet compost bin, first; `BERRIES`, a berry patch's questions, next;
+    beans dried on the vine, a cover crop for clay, a pallet compost bin and seeds kept over winter, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;
     then `HERB_GARDEN`, the kitchen and medicinal herbs,

@@ -3147,7 +3147,19 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 
 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
-    # telling a fertile egg, trimming a goat's hooves
+    # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep)
+    (r"\bhorses?\b[^?]*\b(?:bit(?:es|ing|e)?|nip\w*)\b|\b(?:bit(?:es|ing)|nip\w*)\b[^?]*\bhorses?\b",
+     "A horse that bites: often it's learned from hand-fed treats, so stop those, or give them only in a bucket. When "
+     "he reaches with his teeth, a sharp sound and a quick bump of your elbow or a firm push away, at once, then carry "
+     "on as if nothing happened; never slap his face, which makes him head-shy. Keep your space: he moves out of "
+     "yours, not you out of his. Rule out a cause: pain from saddle fit, his teeth or ulcers makes horses nippy, so "
+     "the vet or a dentist if it's new. A trainer helps with a real biter."),
+    (r"\b(?:keep|keeping)\b[^?]*\b(?:goat|doe|cow)\b[^?]*\bin milk\b|\b(?:goat|doe)\b[^?]*\b(?:milk (?:production|supply)|drying up|milking longer)\b",
+     "Keeping a goat in milk: milk her on a steady schedule, twice a day at the same times (once a day works but she "
+     "makes less), and milk her out fully each time. Feed for it: good alfalfa or mixed hay free choice, a grain "
+     "ration while milking (about a pound per 3 pounds of milk), loose minerals and plenty of clean water, which "
+     "matters most. A doe gives most at 6 to 8 weeks after kidding and tapers over about 10 months; many are bred "
+     "again yearly, but some milk on through a second year without kidding."),
     (r"\b(?:tell|know|check)\w*\b[^?]*\beggs?\b[^?]*\bfertile\b|\bfertile\b[^?]*\b(?:or not|how (?:can|do) (?:i|you) tell)\b",
      "Telling a fertile egg: crack it onto a plate and look at the small white spot on the yolk. Infertile, it's a "
      "solid, irregular dot; fertile, it's a bullseye, a white ring about 1/8 inch across with a clear center. To tell "
@@ -3195,7 +3207,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     bees and the coop go on to their own). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
     (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
-    cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out, telling a fertile egg, trimming a goat's hooves), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out, telling a fertile egg, trimming a goat's hooves, a horse that bites, a goat
+    kept in milk), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()

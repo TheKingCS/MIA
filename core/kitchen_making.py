@@ -1903,7 +1903,13 @@ CANNING = (
 )
 
 
-FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA)
+FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
+    # bread kept from going stale (a mixed sweep, 2026-12-14)
+    (r"\bbread\b[^?]*\b(?:stale|fresh(?:er)?|going hard|dry(?:ing)? out)\b",
+     "Keeping bread from going stale: at room temperature in a bread box, a paper bag or a cloth bag, cut side down "
+     "on the board; plastic keeps it soft but softens the crust and molds sooner. Never the fridge: it goes stale "
+     "fastest there. What you won't eat in 2 or 3 days, slice and freeze, and toast it from frozen. Gone a little "
+     "stale: a few minutes in a hot oven with a splash of water brings it back, or make croutons or crumbs."),
     (r"\bdanger zone\b",
      "The danger zone for food is 40 to 140 F, where bacteria double in as little as 20 minutes. Keep cold food at 40 "
      "F or below and hot food at 140 F or above; perishable food shouldn't sit in between more than 2 hours, or 1 "

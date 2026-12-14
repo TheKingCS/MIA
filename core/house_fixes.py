@@ -476,7 +476,24 @@ RULES = (
 # septic, a second round (a well and septic sweep, 2026-12-11: each went to the model): checked before `_NOT_HOUSE`,
 # which keeps "septic field" out of the house's own fixes
 SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on; a
-    # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection
+    # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
+    # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout
+    (r"\b(?:sap|pine pitch|pitch|resin)\b[^?]*\b(?:clothes|shirt|pants|jeans|jacket|coat|fabric|gloves)\b",
+     "Sap or pitch on clothes: scrape off what you can, then dab rubbing alcohol or hand sanitizer on it with a cloth, "
+     "working from the outside in until it lifts (test a hidden spot on delicate fabric first). Rub a little dish soap "
+     "in and wash it on the warmest the label allows. Check it before drying, since the dryer sets what's left; "
+     "repeat if needed. Hardened pitch lifts more easily after a few minutes in the freezer and a scrape."),
+    (r"\bmud(?:dy)?\b[^?]*\b(?:boots|shoes)\b|\b(?:boots|shoes)\b[^?]*\bmud(?:dy)?\b",
+     "Cleaning muddy boots: let the mud dry, knock it off outside and brush off the rest with a stiff brush, then wipe "
+     "or rinse with a damp cloth or the hose (no soaking for leather). Stuff wet boots with newspaper and let them "
+     "dry at room temperature, never by the stove or a heater, which cracks leather and melts glue. Leather boots "
+     "then get a coat of conditioner or waterproofing; rubber boots just a rinse inside and out."),
+    (r"\b(?:unclog|clear|clean|clogged)\w*\b[^?]*\bdown ?spouts?\b|\bdown ?spouts?\b[^?]*\b(?:clogged|blocked|unclog\w*)\b",
+     "Unclogging a downspout: start at the bottom, pulling off the elbow or extension and pulling out what's there. "
+     "Then run a hose up from the bottom, or down from the top with the nozzle on jet, to push the clog loose; a "
+     "plumber's snake or a long stick works for a stubborn one. Tap along the pipe to hear where it's packed. Clear the "
+     "gutter above it first, and a leaf strainer in the gutter's outlet keeps it from filling again. Ladder steady, "
+     "someone holding it."),
     (r"\b(?:sap|pine sap|tree sap|pitch|resin)\b[^?]*\b(?:hands?|skin|fingers?|arms?)\b|\b(?:hands?|skin)\b[^?]*\bsap\b",
      "Sap off your hands: rub in a little oil first (cooking oil, butter, peanut butter or baby oil), work it in a "
      "minute until the sap softens, then wash with dish soap and warm water. Rubbing alcohol or hand sanitizer works "
@@ -2376,7 +2393,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
-    the outdoor water back on, sap on your hands, a hose's leaky connection), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    the outdoor water back on, sap on your hands, a hose's leaky connection, pitch on clothes, muddy boots, a clogged
+    downspout), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:

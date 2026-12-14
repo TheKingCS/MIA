@@ -1720,7 +1720,13 @@ LAWN_TWO = (
 )
 
 
-SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first
+SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-heaved post, mud at the barn; checked first;
+    # a loose fence post (a mixed sweep, 2026-12-14)
+    (r"\bloose\b[^?]*\b(?:fence )?posts?\b|\b(?:fence )?posts?\b[^?]*\b(?:loose|wobbl\w*|leaning|rocks)\b",
+     "A loose fence post: dig around it a little, straighten it, and tamp dry gravel or crushed rock in thin layers "
+     "with a bar or a 2x4, hard, all the way up; gravel locks it and drains. Rotted at the ground (push a screwdriver "
+     "in), it needs replacing, or a steel post-repair spike driven beside it and bolted on. A wood post can also be "
+     "braced with a short treated stake driven deep beside it and screwed on. On a corner post, check the brace too."),
     (r"\bfrost[- ]?heav\w*\b|\bposts?\b[^?]*\b(?:heav\w*|pushed up|popped up|lifted)\b[^?]*\bfrost\b|\bfrost\b[^?]*\bposts?\b[^?]*\b(?:heav\w*|pushed up|popped up|lifted)\b",
      "A post heaved by frost: wait until the ground has thawed, then dig around it and drive or reset it deeper. Frost "
      "lifts posts whose foot sits above the frost line, and concrete that mushrooms out at the surface gives it a lip "
@@ -1762,8 +1768,8 @@ FALL_LAND = (  # a fall sweep (2026-12-13): seed potatoes kept, hay put up for w
 
 
 def land_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post
-    and mud at the barn, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
+    """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
+    a loose fence post and mud at the barn, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
     orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
