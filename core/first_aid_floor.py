@@ -772,9 +772,11 @@ _ANIMAL = re.compile(r"\b(?:dog|dogs|puppy|cat|cats|kitten|chickens?|hens?|roost
 # check, 2026-12-13: "how do I deal with a heart attack in a cow?" and "my baby goat isn't breathing" got a person's
 # steps, the asker's "I" and the kid's "baby" counted as people)
 # (an animal emergencies sweep, 2026-12-14: "help what do I do my dog got hit by a car" got a person's steps, the
-# "help" before the asker's words hiding them)
+# "help" before the asker's words hiding them; urgent car problems, 2026-12-14: "I hit a deer" got a person's injury
+# steps, the driver's "I" counted as someone hurt)
 _ASKER = re.compile(r"^\s*(?:(?:hey mia|help|oh no|please|quick)[,!.]* )*"
-                    r"(?:how (?:do|can|should|would|could) (?:i|we)|what (?:do|should|can|would) (?:i|we) do"
+                    r"(?:(?:i|we) (?:just )?hit (?=(?:a|an|the) (?:deer|elk|moose|bear|cow|horse|turkey|coyote|raccoon|"
+                    r"animal|dog|cat)(?: with (?:my|our|the) (?:car|truck|van|suv))?\s*[.!?]*\s*$)|how (?:do|can|should|would|could) (?:i|we)|what (?:do|should|can|would) (?:i|we) do"
                     r"(?: (?:if|when|for|about))?)\b|\bbaby (?=(?:goats?|lambs?|calf|calves|chicks?|ducks?|pigs?|bunn(?:y|ies)|"
                     r"rabbits?|birds?|cows?|horses?|deer|squirrels?|animals?)\b)", re.I)
 # An animal giving birth: her own labor, never a person's, whoever asks what to do (a livestock sweep, 2026-12-11:

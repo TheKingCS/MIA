@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eleventh mixed day (urgent car problems, 2026-12-14: 25 of 30 went to the model; "I hit a deer" got a
+    # person's injury steps, the driver's "I" counted as someone hurt).
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) brakes (?:feel|are) (?:spongy|soft|mushy)|(?:my|our|the) brake pedal (?:went|goes) to the floor|(?:my|our|the) brakes (?:failed|went out|stopped working)|(?:my|our|the) steering wheel is shaking at (?:highway speed|high speed|speed)|(?:my|our|the) (?:car|truck) is overheating(?: on the (?:highway|road))?|the temperature gauge is in the red|(?:my|our|the) oil light came on(?: while driving)?|i (?:have|got) a flat tire on the (?:highway|interstate|freeway)|(?:my|our|the) tire blew out|i had a blowout|(?:my|our|the) (?:car|truck) is pulling(?: hard)? to (?:one side|the left|the right)|(?:my|our|the) wipers stopped working(?: in the rain)?|(?:my|our|the) headlights went out(?: while driving)?|(?:my|our|the) (?:car|truck) won'?t go into gear|(?:my|our|the) clutch pedal is stuck to the floor|(?:my|our|the) battery light is on|(?:my|our|the) (?:car|truck) died on the (?:highway|interstate|freeway|road)|(?:my|our|the) hood flew up(?: while driving)?|(?:i|we) (?:just )?hit (?:a|the) deer|there'?s steam coming from under the hood|(?:my|our|the) trailer is swaying|(?:my|our|the) gas pedal is stuck|(?:my|our|the) power steering went out|(?:my|our|the) (?:car|truck) is sliding on (?:the )?ice|(?:my|our|the) (?:car|truck) hydroplaned|(?:my|our|the) (?:car|truck) is leaking green fluid|(?:my|our|the) tailgate won'?t close"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) check engine light is flashing"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a tenth mixed day (urgent household problems, 2026-12-14: 17 of 30 went to the model; a carbon monoxide alarm
     # chirping and a smoke alarm with no smoke stay the floor's, since the safer mistake is getting out).
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"

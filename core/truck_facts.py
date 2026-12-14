@@ -98,7 +98,7 @@ RULES = (
      "loose or corroded terminals, or a weak alternator. A parked tractor or truck that sits for weeks drains on its "
      "own: a battery maintainer (trickle charger) or pulling the negative cable keeps it. A meter across the negative "
      "cable with everything off should read under about 50 mA; more is a draw to hunt down, fuse by fuse."),
-    (r"\boverheat\w*\b|\b(?:temp(?:erature)? gauge)\b[^?]*\b(?:high|hot|red)\b",
+    (r"\boverheat\w*\b|\b(?:temp(?:erature)? gauge)\b[^?]*\b(?:high|hot|red)\b|\bsteam\w*\b[^?]*\b(?:hood|engine|radiator)\b",
      "Overheating: pull over safely and turn the engine off; turning the heater on full hot first takes heat away "
      "while you get off the road. Never open the radiator cap hot: the coolant is under pressure and scalds. Once "
      "it's cool, check the coolant level, look for leaks, a broken belt, and whether the fan runs. Low coolant, a "
@@ -648,7 +648,94 @@ TRUCK_HOW = (
 
 
 SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, asked ahead (one overheating now: `RULES`);
-    # one that won't start in the cold (a sixth mixed sweep, 2026-12-14); a tire losing air (an eighth)
+    # one that won't start in the cold (a sixth mixed sweep, 2026-12-14); a tire losing air (an eighth); trouble on the
+    # road now and its warning signs (urgent car problems, 2026-12-14), the ones while driving first
+    (r"\b(?:brake pedal|brakes?)\b[^?]*\b(?:went to the floor|goes to the floor|to the floor|failed|gone|went out|"
+     r"not working|aren'?t working|stopped working|don'?t work)\b",
+     "Brakes gone while driving: pump the pedal hard and fast (it can build pressure back), shift down a gear or to a "
+     "lower range to slow on the engine, then pull the parking brake on gradually (not all at once, which locks the "
+     "wheels and skids). Hazards and horn on, steer for a shoulder, an uphill or a soft verge. Once stopped, don't "
+     "drive it: tow it. A pedal that sinks slowly is a leaking brake line or master cylinder, also tow only."),
+    (r"\b(?:gas pedal|accelerator|throttle)\b[^?]*\b(?:stuck|jammed|won'?t come up|stuck down)\b",
+     "A stuck gas pedal: shift into neutral now (the engine will roar, that's fine) and brake firmly and steadily; "
+     "don't pump. Steer to the shoulder and stop, then turn the engine off. Don't turn the key to lock while moving "
+     "(the steering locks); a push-button: hold it about 3 seconds. Then check for a floor mat caught under the pedal."),
+    (r"\b(?:tires?|tyres?)\b[^?]*\b(?:blew out|blow ?out|exploded|burst)\b|\bblow ?out\b",
+     "A blowout: hold the wheel firmly and keep it straight; don't brake hard and don't jerk the wheel. Ease off the "
+     "gas (a light touch of gas for a second can steady it), let it slow on its own, then brake gently and steer to "
+     "the shoulder once it's under control. Hazards on, everyone out on the side away from traffic."),
+    (r"\bflat tire\b[^?]*\b(?:highway|interstate|freeway|road|on the way)\b|\b(?:highway|interstate|freeway)\b[^?]*"
+     r"\bflat tire\b",
+     "A flat on the highway: hazards on and get well off the road, onto the shoulder or the next exit, even if it "
+     "ruins the rim. On a busy road with no room, stay in the car with your belt on and call for roadside help or the "
+     "police; don't change a tire on the traffic side. If you change it: parking brake on, wedge a wheel, loosen the "
+     "nuts before jacking, and tighten them in a star pattern."),
+    (r"\btrailer\b[^?]*\b(?:sway\w*|fishtail\w*|wagging|whipping)\b",
+     "Trailer sway: ease off the gas gently and hold the wheel straight; don't brake the truck hard and don't steer "
+     "to correct it. If you have a brake controller, squeeze the trailer brakes alone with its manual lever, which "
+     "pulls the trailer straight. Slow down, pull over, and check the load: too little weight on the tongue (about 10 "
+     "to 15 percent of the trailer's weight) is the usual cause."),
+    (r"\bhood\b[^?]*\b(?:flew up|popped up|came up|blew up|flipped up)\b",
+     "The hood flew up: don't slam the brakes. Look through the gap under it or out your side window, hazards on, "
+     "slow down steadily, and steer to the shoulder. Then latch it, and tie it down if the latch is bent before you "
+     "drive on."),
+    (r"\b(?:car|truck|van|suv|engine|it)\b[^?]*\b(?:died|stalled|quit|cut out|shut off)\b[^?]*\b(?:highway|interstate|"
+     r"freeway|road|while driving|in traffic|on the way)\b",
+     "A car that dies while driving: hazards on, and coast to the shoulder using the momentum you have (steering and "
+     "brakes get heavy without the engine, so push harder). Once stopped, try restarting once in park. Stuck in a "
+     "lane: belt on, stay in the car, and call the police or roadside help; get out only if you can reach safety "
+     "away from traffic."),
+    (r"\bheadlights?\b[^?]*\b(?:went out|go out|went off|died|stopped working|not working|out)\b",
+     "Headlights out while driving: try the high beams and the fog lights, hazards on, slow down, and get off the "
+     "road. Both going at once is usually the headlight fuse or relay, or the switch; a dim flicker before is the "
+     "alternator. Don't drive on at night without them."),
+    (r"\bwipers?\b[^?]*\b(?:stopped|quit|died|not working|won'?t (?:work|move|turn on))\b",
+     "Wipers out in the rain: slow down, hazards on, and pull over somewhere safe until the rain eases. Then the fuse, "
+     "the nut at the base of each arm (loose, so the motor turns but the arm doesn't), or the motor itself. Rain-X "
+     "on the glass helps you limp home."),
+    (r"\bpower steering\b[^?]*\b(?:went out|gone|failed|out|quit|stopped)\b|\bsteering\b[^?]*\b(?:got|went|is) "
+     r"(?:really |very )?(?:heavy|hard|stiff)\b",
+     "Power steering gone: the wheel still works, only heavy, so grip it with both hands, slow down and get off the "
+     "road. Then look at the belt (a broken serpentine belt also stops the alternator and often the water pump: don't "
+     "drive far) and the power steering fluid; a whine before it went is a low reservoir or the pump."),
+    (r"\bbrakes?\b[^?]*\b(?:spongy|soft|mushy|squishy)\b|\b(?:spongy|soft|mushy) (?:brakes?|brake pedal)\b",
+     "Spongy brakes are air or water in the brake fluid, or a leak, so get them fixed before driving much. Check the "
+     "fluid level in the reservoir and look for wet spots inside each wheel. Low fluid with a leak: tow it. No leak: "
+     "bleed the brakes with fresh fluid of the type on the cap (old fluid absorbs water). A pedal that sinks to the "
+     "floor while held is a failing master cylinder."),
+    (r"\b(?:steering wheel|steering|wheel|car|truck)\b[^?]*\b(?:shak\w*|vibrat\w*|wobbl\w*|shimm\w*)\b[^?]*"
+     r"\b(?:highway|speed|50|55|60|65|70|fast)\b",
+     "A steering wheel shaking at highway speed is most often a tire out of balance (a lost weight): a tire shop "
+     "rebalances it for little. Shaking only when braking is warped rotors. A wobble getting worse, or with a clunk, "
+     "is a loose wheel, a bad tie rod or ball joint, or a bubble in a tire: check the lug nuts and the tires now, and "
+     "don't drive fast until it's looked at."),
+    (r"\b(?:car|truck|it)\b[^?]*\bpull\w*\b[^?]*\b(?:to one side|to the (?:left|right)|one way)\b",
+     "A car pulling to one side: check the tire pressures first (a low one pulls toward itself). Pulling only when "
+     "braking is a sticking caliper or a worn brake on one side. Pulling all the time with even tires is the "
+     "alignment. A sudden hard pull is a tire going flat or something broken: stop and look."),
+    (r"\b(?:won'?t|doesn'?t|will not) (?:go|shift) into (?:gear|drive|reverse|park)\b",
+     "A truck that won't go into gear: an automatic, foot hard on the brake (the shift lock needs it), check the "
+     "transmission fluid with it running warm, and look for a red puddle; the brake light switch or a shift cable "
+     "is often it. A manual: the clutch isn't releasing (low clutch fluid, air in it, or a linkage). Don't force it."),
+    (r"\bclutch\b[^?]*\b(?:stuck|stays) (?:to|on|at) the floor\b|\bclutch\b[^?]*\b(?:won'?t come up|went to the floor)\b",
+     "A clutch pedal stuck to the floor: on a hydraulic clutch, check the clutch fluid reservoir (often shared with "
+     "the brakes): low means a leak at the master or slave cylinder. A cable clutch: the cable snapped. You can "
+     "limp home by starting in first gear with the clutch out and shifting by matching revs, but towing is kinder."),
+    (r"\b(?:leak\w*|puddle|dripping)\b[^?]*\b(?:green|orange|pink) (?:fluid|liquid|stuff)\b|\b(?:green|orange|pink) "
+     r"(?:fluid|liquid|puddle)\b[^?]*\b(?:under|leak\w*)\b",
+     "Green, orange or pink fluid under a car is coolant (antifreeze). Check the coolant level with the engine cold, "
+     "and look at the hoses, the radiator, the water pump's weep hole and the heater hoses. Keep it topped up and "
+     "watch the temperature gauge until it's fixed. It tastes sweet and kills pets: wash a puddle away."),
+    (r"\btailgate\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|latch|shut|stay (?:shut|closed))\b",
+     "A tailgate that won't latch: open it and look at both latches at the sides: dirt or ice in them, or a bent "
+     "striker post. Spray them with penetrating oil, work the handle, and adjust the striker bolts if it closes "
+     "short. A handle that feels loose is a broken rod clip inside the gate."),
+    (r"^\s*(?:hey mia,? )?(?:i|we) (?:just )?hit (?:a|an|the) (?:deer|elk|moose|bear|cow|horse|turkey|coyote|raccoon|"
+     r"animal|dog|cat)\b",
+     "Hit an animal: pull over where it's safe, hazards on. Don't go near a hurt deer or large animal: it can kick "
+     "and gore. Call the police (or the non-emergency line), who report it and handle the animal; a dog or cat, "
+     "try to find the owner or call animal control. Check your lights, the hood latch, and look for coolant "
+     "leaking before you drive on, and take photos for your insurance."),
     (r"\b(?:tires?|tyres?)\b[^?]*\b(?:keeps? losing air|losing air|slow leak|keeps? going flat|goes flat|leaks? air|keeps? leaking)\b",
      "A tire that keeps losing air: fill it, then spray or brush soapy water over the tread, the sidewalls, the "
      "valve stem and around the rim's edge, and watch for bubbles. A nail or screw in the tread: a tire shop plugs "
@@ -675,8 +762,8 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
 
 
 def truck_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`SUMMER_CAR`, keeping a car from overheating in summer,
-    first; `DRIVING`, driving and the road, next, then `TRUCK_HOW`, led by a third vehicle sweep's rows
+    """Pure logic. The rule of thumb his words ask about (`SUMMER_CAR`, keeping a car from overheating in summer and
+    trouble on the road now, brakes gone or a blowout, first; `DRIVING`, driving and the road, next, then `TRUCK_HOW`, led by a third vehicle sweep's rows
     from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, last), or None."""
     said = str(words or "")
     for pattern, answer in SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
