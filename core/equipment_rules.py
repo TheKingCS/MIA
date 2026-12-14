@@ -395,6 +395,12 @@ RIGGING = (
 # Hand tools and sharpening, checked after `RIGGING` (a hand tools sweep, 2026-12-12: 26 of 40 went to the model).
 # The axe, knife and shovel's sharpening and an axe's handle keep their older rows (core/woods_rules, `RULES` below).
 TOOLCARE = (
+    # keeping tools from rusting in a shed (a mixed sweep, 2026-12-14)
+    (r"^(?![^?]*\b(?:off|remove|removing|clean\w*|get rid)\b)[^?]*?(?:\btools?\b[^?]*\bfrom rust\w*\b|\b(?:keep|prevent|stop)\w*\b[^?]*\brust\w*\b[^?]*\btools?\b)",
+     "Keeping tools from rusting: wipe them clean and dry after each use and give them a light coat of oil (a rag "
+     "with 3-in-1 or boiled linseed oil, or a bucket of sand mixed with a little oil to plunge shovels and hoes into). "
+     "Hang them off the floor and away from the walls in a damp shed, and keep the shed's air moving. A few bags of "
+     "silica gel or a moisture absorber in a toolbox help, and a rust-inhibiting spray before winter storage."),
     # keeping kitchen knives sharp (a mixed sweep, 2026-12-14)
     (r"\bkeep\w*\b[^?]*\bknives?\b[^?]*\bsharp\b|\bknives?\b[^?]*\b(?:stay|staying) sharp\b",
      "Keeping knives sharp: hone them on a steel every few uses (it straightens the edge, and sharpening is only "

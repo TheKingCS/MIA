@@ -1904,7 +1904,12 @@ CANNING = (
 
 
 FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, checked before everything (USDA and FDA);
-    # bread kept from going stale (a mixed sweep, 2026-12-14)
+    # bread kept from going stale (a mixed sweep, 2026-12-14); honey kept (a third mixed sweep)
+    (r"\b(?:stor\w*|keep\w*)\b[^?]*\bhoney\b(?![^?]*\b(?:bees?|hives?|supers?)\b)|\bhoney\b[^?]*\b(?:go bad|expire|crystalli\w*|shelf life)\b",
+     "Storing honey: tightly closed, at room temperature, out of the sun; never the fridge, which crystallizes it "
+     "faster. Sealed, it keeps for years. Crystallized honey isn't spoiled: set the jar in warm water (under about "
+     "110 F) and stir until it clears; never the microwave. Keep water out, since damp honey can ferment. Never give "
+     "honey to a baby under 1 year old (botulism)."),
     (r"\bbread\b[^?]*\b(?:stale|fresh(?:er)?|going hard|dry(?:ing)? out)\b",
      "Keeping bread from going stale: at room temperature in a bread box, a paper bag or a cloth bag, cut side down "
      "on the board; plastic keeps it soft but softens the crust and molds sooner. Never the fridge: it goes stale "

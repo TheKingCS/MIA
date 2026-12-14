@@ -963,6 +963,13 @@ SANITATION = (
 )
 
 WINTER = (
+    # a propane tank in the cold (a mixed sweep, 2026-12-14)
+    (r"\bpropane (?:tanks?|bottles?|cylinders?)\b[^?]*\b(?:freez\w*|frost\w*|icing|in the cold)\b|\bpropane\b[^?]*\b(?:freezing up|frosting up|frozen)\b",
+     "A propane tank in the cold: propane boils off as gas less in the cold, so the pressure drops and a small tank "
+     "frosts over and can't keep up. Keep it at least 30% full in winter, clear snow off it so the sun can reach it, "
+     "and use a bigger tank, or two tanks together, for a big draw. Never heat a tank with a flame or a heater; "
+     "a tank blanket made for it is the safe way. Frost on the outside only shows the liquid level and that it's "
+     "working hard."),
     # draining irrigation lines before the freeze (a fall sweep, 2026-12-13)
     (r"\b(?:drain\w*|blow\w* out|winteriz\w*)\b[^?]*\b(?:irrigation|drip|sprinkler)\b|\b(?:irrigation|drip|sprinkler)\b[^?]*\b(?:drain\w*|blow\w* out|winteriz\w*)\b",
      "Draining irrigation lines before the freeze: shut the water off at the supply, open "

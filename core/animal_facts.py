@@ -3147,7 +3147,25 @@ SUMMER_STOCK = (  # a summer sweep (2026-12-13): bees in the heat, a cool barn, 
 
 
 FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, the ram out; a mixed sweep (2026-12-14):
-    # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep)
+    # telling a fertile egg, trimming a goat's hooves; a horse that bites and a goat kept in milk (a second mixed sweep);
+    # burrs in a dog's coat, a dirty trough, barn cats kept healthy (a third)
+    (r"\b(?:burrs?|burdocks?|stickers|foxtails?|sticktights)\b[^?]*\b(?:dogs?|cats?|fur|coat|horse'?s? mane|mane|tail)\b",
+     "Burrs out of a coat: work a little coconut oil, cooking oil or detangling spray into the clump to loosen it, "
+     "then tease it apart with your fingers and a wide-toothed comb from the outside in, holding the fur at the skin "
+     "so it doesn't pull. A matted one the comb won't move: cut it out carefully with blunt scissors, the blade flat "
+     "against your fingers between it and the skin. Foxtails in the ears, eyes, nose or between the toes go to the "
+     "vet, since they work their way in."),
+    (r"\b(?:clean\w*|scrub\w*)\b[^?]*\b(?:water )?troughs?\b|\btroughs?\b[^?]*\b(?:algae|green|slimy|dirty)\b",
+     "Cleaning a water trough: tip or drain it, scrub the sides and bottom with a stiff brush, and rinse; for algae, "
+     "scrub with about a cup of bleach in 5 gallons of water, then rinse it out well before refilling. "
+     "Weekly in summer. It stays cleaner in the shade, sized so it's drunk down in a few days, and a few goldfish in a "
+     "big stock tank eat algae and mosquito larvae (never with bleach)."),
+    (r"\bbarn cats?\b|\b(?:farm|outdoor) cats?\b[^?]*\b(?:health\w*|care|vaccin\w*|feed\w*)\b",
+     "Keeping barn cats healthy: spay or neuter them (fewer fights, roaming and kittens, longer lives), rabies "
+     "vaccination plus the core shots, and worming and flea treatment from the vet. Feed them every day, cat food in "
+     "a raised spot the dogs and raccoons can't reach: a fed cat still hunts, and stays put. Fresh water that doesn't "
+     "freeze, and a warm, dry place out of the wind with straw bedding (not hay or blankets, which hold damp). Never "
+     "use rat poison where they hunt."),
     (r"\bhorses?\b[^?]*\b(?:bit(?:es|ing|e)?|nip\w*)\b|\b(?:bit(?:es|ing)|nip\w*)\b[^?]*\bhorses?\b",
      "A horse that bites: often it's learned from hand-fed treats, so stop those, or give them only in a bucket. When "
      "he reaches with his teeth, a sharp sound and a quick bump of your elbow or a firm push away, at once, then carry "
@@ -3208,7 +3226,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     have, left to the model), a dog's or cat's care or emergency (`pet_answer`), the stock and bees in spring
     (`SPRING_STOCK`: a hive after winter, spring pasture, lambing; then `SUMMER_STOCK`: bees in the heat, a
     cool barn, ticks on a dog; then `FALL_STOCK`: hens into winter, culling a hen, the ram in and out, telling a fertile egg, trimming a goat's hooves, a horse that bites, a goat
-    kept in milk), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
+    kept in milk, burrs in a coat, a dirty trough, barn cats kept healthy), the herd's care (`stock_answer`), the flock's everyday care (`hen_answer`) and keeping bees (`bee_answer`: starting,
     mites, a queenless hive, syrup, wax, plants, splits, bears) and a broody hen (`BROODY`). Hens to a rooster
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()

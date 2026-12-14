@@ -4212,6 +4212,28 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a third mixed day (a mixed sweep, 2026-12-14: 18 of 30 went to the model): the season tables' rows and older ones.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get burrs out of (?:my|the|our|a) dog'?s fur|how do (?:i|we) clean (?:my|the|our|a) dirty water trough|how do (?:i|we) keep (?:the|my|our) barn cats healthy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our|a) tools from rusting(?: in the shed)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) clean (?:my|the|our|a) dirty sheep fleece|how do (?:i|we) make a bow saw|how do (?:i|we) make a simple shelf"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) sharpen a pocket ?knife"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) get candle wax off (?:my|the|our|a) tablecloth|how do (?:i|we) fix (?:my|the|our|a) wobbly table|how do (?:i|we) keep (?:my|the|our|a) wood ?stove glass clean|how do (?:i|we) get stains out of (?:my|the|our|a) work shirt|how do (?:i|we) level (?:my|the|our|a) shed|how do (?:i|we) clean the coils on (?:my|the|our|a) fridge"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) keep (?:my|the|our|a) feet warm in the cold|how do (?:i|we) keep (?:my|the|our|a) propane tank from freezing"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"how do (?:i|we) store honey|how do (?:i|we) clean an old cast iron skillet that'?s rusty"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a second mixed day (a mixed sweep, 2026-12-14: 15 of 30 went to the model): the season tables' rows and older ones.
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) store seeds over (?:the )?winter"

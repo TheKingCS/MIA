@@ -3029,7 +3029,24 @@ RULES = (
 # Mending and making (a mending sweep, 2026-12-11: 31 of 40 went to the model), checked first, each as narrow as its
 # route; safety in the answer (lye's)
 MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed;
-    # a bird feeder (a mixed sweep, 2026-12-14)
+    # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third)
+    (r"\b(?:clean|wash|scour)\w*\b[^?]*\b(?:fleece|raw wool)\b",
+     "Washing a raw fleece: skirt it first (pull off the dung tags, the matted edges and the worst of the hay). Then "
+     "small batches in mesh bags in very hot water, about 140 F, with plenty of dish soap or a wool scour, soaked 20 "
+     "minutes without moving it (agitation felts it). Lift it out, refill with water at the same heat, and soak again; "
+     "two washes and two rinses, the temperature never dropping suddenly. Press the water out, never wring, and dry it "
+     "spread on a screen out of direct sun."),
+    (r"\b(?:make|build|making)\b[^?]*\bbow ?saw\b",
+     "Making a bow saw (a frame saw): two uprights about 2 ft long and a crossbar, from straight-grained hardwood "
+     "like ash or oak, the crossbar fitted loosely into a shallow mortise in each upright. The blade (a store-bought "
+     "bow saw or frame saw blade) pins through slots at the bottom ends; at the top, a doubled cord with a stick "
+     "twisted through it (a Spanish windlass) pulls the tops together and tensions the blade. Twist until the blade "
+     "rings when plucked, and rest the stick against the crossbar."),
+    (r"\b(?:make|build|making|put up|hang)\b[^?]*\b(?:simple |wall |wooden )?shel(?:f|ves)\b",
+     "A simple wall shelf: a board (1x8 or 1x10 pine) cut to length, and two metal brackets or wood cleats. Find the "
+     "studs with a stud finder (usually 16 inches apart), mark a level line, and screw the brackets into the studs "
+     "with 2 1/2 inch screws; where there's no stud, use anchors rated for the weight. Set the board on and screw up "
+     "through the brackets. Sand and finish it first. Keep the span between brackets under about 32 inches for books."),
     (r"\b(?:make|build|making|building)\b[^?]*\bbird ?feeders?\b",
      "A simple bird feeder: the easiest is a tray: a scrap board about 12 by 12 inches with thin strips around the "
      "edge and a few holes drilled for drainage, hung by wire from four corners or set on a post. A hopper feeder "

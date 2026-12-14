@@ -477,7 +477,30 @@ RULES = (
 # which keeps "septic field" out of the house's own fixes
 SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after winter, the outdoor water back on; a
     # mixed sweep (2026-12-14): sap on your hands (the older sap row is a vehicle's), a hose's leaky connection; a second
-    # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout
+    # mixed sweep (2026-12-14): pitch on clothes, muddy boots, a clogged downspout; a third: a wobbly table, the stove's
+    # glass, stains on a work shirt, leveling a shed
+    (r"\b(?:wobbl\w*|rock\w*|uneven)\b[^?]*\b(?:tables?|chairs?|desks?|benches?)\b|\b(?:tables?|chairs?)\b[^?]*\bwobbl\w*\b",
+     "A wobbly table: first see whether it's the floor or the table. On a flat floor, a short leg takes an adjustable "
+     "glide or a felt pad; on an uneven floor, a folded shim under the short leg. Wobbling at the joints means loose "
+     "legs: tighten the bolts or corner brackets underneath, or for a glued joint, work wood glue in, clamp it square "
+     "overnight, and add a corner block screwed in for strength."),
+    (r"\b(?:wood ?stove|stove|fireplace|insert)\b[^?]*\bglass\b|\bglass\b[^?]*\b(?:wood ?stove|stove door)\b",
+     "Woodstove glass: clean it cold with a damp paper towel dipped in the fine white ash from the stove, rubbed in "
+     "circles, then wiped clean, which takes the black off without scratching; or a stove glass cleaner. Never "
+     "abrasive pads or water on hot glass. It stays clean with dry wood (under 20%) and a hot fire with the air open: "
+     "black glass every day means wet wood or the air turned down too far, which also builds creosote in the "
+     "chimney."),
+    (r"^(?![^?]*\b(?:grease|oil|sweat|rust|blood|grass|wine|ink|coffee|paint|tar|mud)\b)[^?]*?\bstains? (?:out of|off|from) (?:a |my |the )?(?:work shirts?|work clothes|work pants|overalls)\b",
+     "Stains out of work clothes, by kind, before the dryer sets them: grease and oil, dish soap rubbed in and left 10 "
+     "minutes, then the hottest wash the label allows; grass, an enzyme laundry detergent or a little rubbing "
+     "alcohol; sweat and yellow collars, a paste of baking soda and water or a soak in oxygen bleach; blood, cold "
+     "water only, then hydrogen peroxide on white. Check it's gone before drying, and treat it again if not."),
+    (r"\blevel\w*\b[^?]*\b(?:shed|outbuilding|coop|playhouse)\b|\b(?:shed|coop)\b[^?]*\b(?:not level|out of level|leaning|sinking)\b",
+     "Leveling a shed: find the low corner with a long level or a string line. A small shed on blocks: jack the low "
+     "corner a little (a bottle jack on a board, beside the block), add solid concrete pavers or composite shims on "
+     "the block, then lower it. Doors that bind usually free up once it's level. For a new or sinking shed, the fix is "
+     "a base of 4 inches of compacted gravel a foot wider than the shed, or concrete blocks on firm, dug-down ground, "
+     "never on topsoil."),
     (r"\b(?:sap|pine pitch|pitch|resin)\b[^?]*\b(?:clothes|shirt|pants|jeans|jacket|coat|fabric|gloves)\b",
      "Sap or pitch on clothes: scrape off what you can, then dab rubbing alcohol or hand sanitizer on it with a cloth, "
      "working from the outside in until it lifts (test a hidden spot on delicate fabric first). Rub a little dish soap "
@@ -1267,7 +1290,8 @@ APPLIANCES = (
      "heater or timer. To defrost: move the food to coolers, unplug it, prop the door open with towels and a pan "
      "underneath, a bowl of hot water inside to speed it, never a knife or a heat gun on the coils. Dry it, plug it "
      "in, and wait until it's 0 F again before reloading."),
-    (r"\bclean\w*\b[^?]*\b(?:fridge|refrigerator|freezer|condenser) coils\b|\b(?:fridge|refrigerator) coils\b",
+    (r"\bclean\w*\b[^?]*\b(?:fridge|refrigerator|freezer|condenser) coils\b|\b(?:fridge|refrigerator) coils\b"
+     r"|\bcoils (?:on|of|under|behind) (?:my |the |a |our )?(?:fridge|refrigerator|freezer)\b",
      "Cleaning fridge coils, once or twice a year (more with pets): unplug it. The coils are under the front (behind "
      "the kick plate) or on the back. Brush them with a long coil brush and vacuum the dust; clear the fan blades too. "
      "Clean coils let it cool with less running, and last longer."),
@@ -2394,7 +2418,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
     the outdoor water back on, sap on your hands, a hose's leaky connection, pitch on clothes, muddy boots, a clogged
-    downspout), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    downspout, a wobbly table, the stove's glass, stains on work clothes, leveling a shed), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
