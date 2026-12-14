@@ -726,6 +726,12 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "Green, orange or pink fluid under a car is coolant (antifreeze). Check the coolant level with the engine cold, "
      "and look at the hoses, the radiator, the water pump's weep hole and the heater hoses. Keep it topped up and "
      "watch the temperature gauge until it's fixed. It tastes sweet and kills pets: wash a puddle away."),
+    (r"\b(?:4|four)[ -]?(?:wheel[ -]drive|wd|x4)\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:engage|work|kick in|"
+     r"go in)\b",
+     "Four-wheel drive that won't engage: stop and shift it with the truck moving slowly in a straight line or "
+     "stopped in neutral, as the manual says. Manual locking hubs: both turned to LOCK. Auto hubs or an electric "
+     "switch: the 4WD fuse, the actuator on the front axle (a vacuum line cracked, or the motor), and the transfer "
+     "case motor. A light flashing on the dash means it's trying; drive a few feet in reverse to let it settle."),
     (r"\btailgate\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|latch|shut|stay (?:shut|closed))\b",
      "A tailgate that won't latch: open it and look at both latches at the sides: dirt or ice in them, or a bent "
      "striker post. Spray them with penetrating oil, work the handle, and adjust the striker bolts if it closes "

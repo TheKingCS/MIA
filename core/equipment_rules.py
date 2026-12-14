@@ -1126,7 +1126,92 @@ TRACTORS = (
 
 
 SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, checked before `WINTER_GEAR`; a mower
-    # smoking (a sixth mixed sweep, 2026-12-14); a tractor that won't start, not said to be in the cold (an eighth)
+    # smoking (a sixth mixed sweep, 2026-12-14); a tractor that won't start, not said to be in the cold (an eighth);
+    # urgent machinery problems (a twelfth, 2026-12-14), the ones that hurt people first
+    (r"\btractors?\b[^?]*\b(?:leaning|tipping|tilting|sliding|tippy)\b[^?]*\b(?:hill|slope|bank|side ?hill|ditch|grade)\b|"
+     r"\btractors?\b[^?]*\b(?:feels? like it'?s going to|about to|going to) (?:tip|roll|flip)\b",
+     "A tractor leaning on a slope: don't turn uphill (that's how they roll) and don't jump off. Lower any raised "
+     "loader or implement slowly to the ground, then turn the front downhill gently and drive straight down in low "
+     "gear, or back straight down the way you came. Wear the seatbelt with the roll bar up, always: it's what saves "
+     "you if it goes over. Mow steep banks across the slope only with wide-set wheels, or not at all."),
+    (r"\btractors?\b[^?]*\b(?:stuck|buried|bogged|mired)\b(?! in (?:gear|neutral|park|reverse|first|high|low))",
+     "A tractor stuck: don't chain anything to the rear axle, the seat or the top link and pull forward: the tractor "
+     "flips backward over the hitch in a second, and it kills people every year. Hitch only to the drawbar, set "
+     "low, and pull straight. Back out the way you came first, with the front-wheel drive in and the differential "
+     "lock on. Being pulled out: chain to the front frame or the drawbar of the stuck one, pull slow and steady, "
+     "and everyone stands clear of the chain."),
+    (r"\b(?:baler|chopper|combine|mower|bush ?hog|brush ?hog|rotary cutter|tiller|snow ?blower|auger|grinder|mixer)\b"
+     r"[^?]*\b(?:keeps? (?:jamming|plugging|clogging)|jammed|plugged|clogged)\b",
+     "Before clearing any jam: PTO off, engine off, key in your pocket, and wait for everything to stop turning. "
+     "Most farm hand injuries are someone pulling a jam out with the machine running; a roller stopped by the jam "
+     "lunges once it's free. Then clear it with a stick. A baler that keeps plugging: drive slower or make the "
+     "windrows even, hay too wet or too dry, dull knives, or the shear bolt and the pickup timing."),
+    (r"\b(?:pto|power take ?off)(?: shaft)?\b[^?]*\b(?:wobbl\w*|bent|whipping|vibrat\w*|shaking|guard (?:is )?(?:broken|missing|cracked))\b",
+     "A PTO shaft wobbling or whipping: stop now, PTO off, engine off. A bent shaft or a worn U-joint can come apart "
+     "and fly. Check the shaft is the right length (not bottoming out or nearly pulling apart when you turn), the "
+     "U-joints for play, and the guard spins freely and is whole: a bare shaft wraps clothing and hair at 540 turns "
+     "a minute. Never step over a turning shaft."),
+    (r"\b(?:post ?hole digger|auger)\b[^?]*\b(?:stuck|jammed|caught|won'?t come out)\b",
+     "An auger stuck in the ground: PTO off and engine off first. Don't try to lift it out with the 3-point while "
+     "it's caught: it can pull the tractor's back end up or snap the shaft. Unhook the PTO shaft, then turn the "
+     "auger backward by hand with a big pipe wrench or a bar on the gearbox input, and lift as it comes. Dig around "
+     "it with a spade if it's a root or a rock."),
+    (r"\b(?:grinder|cutoff|cut-off) wheel\b[^?]*\b(?:cracked|chipped|broken|wobbl\w*)\b|\b(?:cracked|chipped) "
+     r"(?:grinding|grinder|cutoff) wheel\b",
+     "A cracked or chipped grinding wheel: don't run it again, even once. It can burst at full speed and throw "
+     "pieces like shrapnel. Unplug it, take the wheel off and throw it away. Before mounting a new one, check its "
+     "speed rating beats the grinder's, ring-test it (tap it hanging: a clear ring is sound, a dull thud is "
+     "cracked), keep the guard on and stand to the side when you start it."),
+    (r"\btable ?saw\b[^?]*\b(?:kick\w* ?back|kicking|threw|throwing|shot)\b",
+     "A table saw kicking back: stop using it until it's set up right. The riving knife or splitter goes on behind "
+     "the blade, every cut. Rip with the fence, crosscut with the miter gauge, never both and never freehand. Stand "
+     "to the side of the blade, not behind it, use a push stick and featherboards, and keep the blade sharp, clean "
+     "and parallel to the miter slot (a fence toed in pinches the wood)."),
+    (r"\btractors?\b[^?]*\bhydraulics?\b[^?]*\b(?:stopped|quit|not working|won'?t (?:work|lift)|slow|weak|dead)\b|"
+     r"\bhydraulics?\b[^?]*\btractors?\b[^?]*\b(?:stopped|quit|not working|won'?t (?:work|lift))\b",
+     "Tractor hydraulics stopped: lower anything raised first, and never work under a loader or implement held up "
+     "by hydraulics alone (block it). Then check the fluid level (most share it with the transmission: check with "
+     "the loader down), a clogged filter (often the cause when it's slow and whines), a leak at a hose or a fitting "
+     "(never feel for it with your hand), and the remote valve lever. Cold fluid is slow until it warms."),
+    (r"\bchain ?saw\b[^?]*\b(?:stuck|pinched|bound|jammed) in\b",
+     "A chainsaw stuck in the log: stop the saw. Don't yank it or try to rev it out. Drive a plastic wedge into the "
+     "cut behind the bar to open it, or lift the log end with a bar, and the saw comes free. A second saw cutting "
+     "nearby frees it too, well away from the stuck one. Next time, read which side is under compression and cut "
+     "that side last, with wedges in the back of the cut."),
+    (r"\bchain ?saw\b[^?]*\b(?:keeps? (?:stalling|dying|cutting out)|stalls|dies (?:when|under))\b",
+     "A chainsaw that keeps stalling: the air filter first (clogged with dust), then the fuel: fresh gas mixed at "
+     "the right ratio, the fuel filter in the tank, a cracked fuel line. Stalling at idle: the idle screw (T or LA) "
+     "turned up a little. Stalling when you cut: a dull chain makes it bog, or the carburetor needs adjusting or "
+     "cleaning, and the spark arrestor screen in the muffler clogged."),
+    (r"\bchain ?saw\b[^?]*\bsmok\w*\b",
+     "A chainsaw smoking: from the bar and chain, it's running dry: check the bar oil tank and that oil flings off "
+     "the tip onto a stump, and clean the oiler hole. From the cut: a dull chain burns rather than cuts (fine dust "
+     "instead of chips). Blue smoke from the exhaust is too much oil in the mix. Stop if it's the bar, or it seizes."),
+    (r"\b(?:mower|deck)\b[^?]*\b(?:vibrat\w*|shak\w*|wobbl\w*)\b",
+     "A mower vibrating: stop the engine and pull the plug wire before you look under. Usually a blade bent or out "
+     "of balance (hit a rock or a stump): balance it on a nail after sharpening, or replace it. Then a spindle "
+     "bearing (wobble in the blade), a worn belt or idler pulley, or grass caked under the deck. Don't keep mowing "
+     "with a hard vibration: a blade can break off."),
+    (r"\btractor\b[^?]*\b(?:tire|tyre)\b[^?]*\b(?:flat|low|leak\w*)\b",
+     "A flat tractor tire: rear tires are often filled with liquid ballast (calcium or beet juice) and weigh a lot, "
+     "and old split-rim wheels can blow apart: call a farm tire service that comes to you. Never inflate a split "
+     "rim without a cage. A front tire or a small one: block the wheels, jack under the axle on solid ground, and "
+     "a tire shop can plug or tube it."),
+    (r"\btractors?\b[^?]*\bbrakes?\b[^?]*\b(?:weak|soft|don'?t (?:hold|stop|work)|won'?t (?:hold|stop))\b",
+     "Tractor brakes weak: on the road, lock the two pedals together so it doesn't swerve. Check the adjustment "
+     "(free play at the pedal; each side is adjusted to match), the brake fluid if it has hydraulic brakes, and "
+     "wet brakes in the axle housing mean the transmission oil is right or contaminated. Don't drive it on a slope "
+     "or with a load until they hold."),
+    (r"\btractors?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:go (?:in|into) )?(?:reverse|back up)\b",
+     "A tractor that won't go in reverse: on a hydrostatic, check the fluid level and the linkage from the pedal "
+     "(a pin out or a rod bent), and that the parking brake is fully released. On a shuttle or gear drive, the "
+     "clutch isn't releasing fully (adjust the free play) or the shift linkage. Grinding means the clutch."),
+    (r"\b(?:air )?compressor\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:build|building|make|making|hold|holding)(?: up)? "
+     r"(?:pressure|air)\b",
+     "An air compressor that won't build pressure: listen for a leak (soapy water on the fittings, the hose and the "
+     "tank drain), and drain the tank (water takes up room). Then the intake filter, and a failed check valve "
+     "(air hissing back out the unloader when it stops) or worn piston rings or reed valves (it runs and runs). "
+     "Never let a tank stay rusty: drain it after each use, and replace one that's rusted through."),
     (r"^(?![^?]*\b(?:cold|winter|freez\w*|below zero)\b)[^?]*?\btractors?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:start|crank|turn over)\b",
      "A tractor that won't start, in order: the safety switches (in neutral, the clutch pushed in, the PTO off, "
      "someone in the seat; a bad seat or clutch switch stops it cranking); the battery and its cables (clean, "
@@ -1190,7 +1275,7 @@ WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in t
 
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`SPRING_GEAR`, a mower, tiller or
-    camper out of winter storage, first; `WINTER_GEAR`, a camper, a boat,
+    camper out of winter storage and urgent trouble, a tractor on a slope or a jam, first; `WINTER_GEAR`, a camper, a boat,
     a battery in the cold and the generator for winter, next; `BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a

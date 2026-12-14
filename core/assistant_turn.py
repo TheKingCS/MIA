@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twelfth mixed day (urgent machinery problems, 2026-12-14: 20 of 30 went to the model, and a post hole digger
+    # stuck got what one is, a stuck tractor a car's getting-unstuck steps; "my tractor is red" stays the model's).
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tractor'?s? hydraulics (?:stopped working|quit|aren'?t working|won'?t lift)|(?:my|our|the) chainsaw keeps stalling|(?:my|our|the) chainsaw is stuck in the (?:log|tree|cut)|(?:my|our|the) tractor is stuck(?: in the (?:mud|snow|ditch))?|(?:my|our|the) tractor is (?:leaning|tipping|sliding) on the (?:hill|slope|bank)|(?:my|our|the) pto shaft is (?:wobbling|bent|whipping)|(?:my|our|the) log splitter is leaking(?: hydraulic fluid| oil)?|(?:my|our|the) baler keeps (?:jamming|plugging)|(?:my|our|the) mower(?: deck)? is vibrating|(?:my|our|the) tractor tire is flat|(?:my|our|the) air compressor won'?t build (?:up )?pressure|(?:my|our|the) grinder wheel is (?:cracked|chipped)|(?:my|our|the) table saw is kicking back|(?:my|our|the) tractor(?:'s)? brakes are weak|(?:my|our|the) chainsaw (?:smokes|is smoking)|(?:my|our|the) fuel line on (?:my|our|the) mower is cracked|(?:my|our|the) post hole digger is stuck(?: in the ground)?|(?:my|our|the) tractor won'?t go in(?:to)? reverse|(?:my|our|the) snowblower won'?t throw snow"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) truck'?s 4 ?(?:wheel drive|wd|x4) won'?t engage|(?:my|our|the) skid steer is leaking oil"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eleventh mixed day (urgent car problems, 2026-12-14: 25 of 30 went to the model; "I hit a deer" got a
     # person's injury steps, the driver's "I" counted as someone hurt).
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
