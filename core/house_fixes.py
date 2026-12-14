@@ -265,7 +265,7 @@ RULES = (
      "15 minutes; then a toilet auger for anything stuck. Never chemical drain cleaner in a toilet. On a septic "
      "system, a toilet that clogs often can mean the tank needs pumping."),
     (r"\bslow[- ]drain\w* (?:sinks?|tubs?|drains?|showers?|bathtubs?)\b|\bunclog\w*\b[^?]*\b(?:drains?|sinks?|tubs?|showers?)\b|\b(?:drains?|sinks?|tubs?|showers?)\b[^?]*\b(?:clogged|clog|"
-     r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*|(?:is|are) (?:really |so |very )?slow)\b",
+     r"backed up|won'?t drain|draining slow\w*|drains? slow\w*|slow (?:to )?drain\w*)\b|\bdrains? (?:is|are) (?:really |so |very )?slow\b(?! to heat)",
      "A clogged drain, gentlest first: pull the stopper and hair out (a cheap plastic barbed strip does a tub or "
      "bathroom sink), then a plunger with the overflow hole covered, then a hand snake (drain auger) down the pipe. "
      "Under a sink, a bucket under the P-trap and unscrew it to clean it out. Very hot tap water and dish soap help "
