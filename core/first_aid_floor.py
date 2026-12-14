@@ -132,8 +132,15 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"\b(?:there are|there'?s|i see|we see|see) (?:\w+ )?flames\b|\ba fire (?:started|broke out)\b|"
                         r"\b(?:outlet|plug|cord|wire|wiring|panel|toaster|microwave|dryer|motor|heater|appliance|charger|"
                         # a battery bank or an inverter smoking (a sweep of homestead trouble, 2026-12-10: no words)
-                        r"batter(?:y|ie)|battery bank|inverter|power station|e-?bike battery)s?"
-                        r" (?:is |are |'s )?smoking\b|\bsmells? (?:like |of )smoke\b|\bsmoke everywhere\b|"
+                        r"batter(?:y|ie)|battery bank|inverter|power station|e-?bike battery|"
+                        # a pump, a cord, a power strip or the panel smoking or melting (a ninth mixed sweep,
+                        # 2026-12-14: "the well pump is smoking" and "the extension cord is melting" had gone quiet)
+                        r"pump|well pump|sump pump|extension cord|power strip|surge protector|fuse box|breaker box|"
+                        r"light fixture|fixture|fan|space heater)s?"
+                        r" (?:is |are |'s )?smoking\b|"
+                        r"\b(?:outlet|plug|cord|extension cord|wire|wiring|power strip|surge protector|switch|breaker|"
+                        r"panel)s? (?:is |are |'s )?(?:melting|melted)\b|"
+                        r"\bsmells? (?:like |of )smoke\b|\bsmoke everywhere\b|"
                         # a vehicle smoking, and a burning smell from an appliance or the wiring (a sweep of everyday
                         # words, 2026-12-10: "my truck is smoking from under the hood" and "the dryer smells like
                         # burning" had gone quiet; a false alarm is the better miss)
@@ -177,6 +184,9 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                        r"broke|cut|hit|damaged|leaking|ruptured|burst|split)\b|\bleft the gas on\b|\bgas (?:is )?in the "
                        r"(?:house|kitchen|basement|room)\b|\brotten egg (?:smell|odou?r)\b|\b(?:propane|gas) tank\b.{0,15}"
                        r"\b(?:leak\w*|hissing)\b|"
+                       # a gas meter, regulator or valve hissing (a ninth mixed sweep, 2026-12-14)
+                       r"\b(?:gas|propane) (?:meter|regulator|valve|line|pipe|tank|bottle|cylinder)s? (?:is |are )?"
+                       r"(?:hissing|leaking)\b|"
                        # the gas said to smell, the thing first (a ninth mixed sweep, 2026-12-14: "my propane smells"
                        # and "my propane tank smells" had reached the model)
                        r"\b(?:gas|propane)(?: tank| tanks| line| lines| stove| range| oven| heater| water heater| furnace| dryer| fireplace| grill)?"

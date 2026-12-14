@@ -7,8 +7,9 @@ What it does: checks each problem has a route and the answer recorded. New rows:
 fire risk), an oven's hot spots, a musty house, a slippery deck that isn't icy, an outdoor light that won't go off,
 a hot attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck, a gate that won't close,
 potholes; a fence leaning heard by the loose post's row. The emergency floor now hears the gas said to smell, the
-thing first ("my propane smells", "the gas stove smells"), and still stays quiet for propane's price and a gas
-station. Nearby questions keep the answers they had.
+thing first ("my propane smells", "the gas stove smells"), a gas meter or regulator hissing, and a pump, a cord or a
+power strip smoking or melting, and still stays quiet for propane's price, a gas station and asking about a melted
+outlet. A swelling phone battery gets its own answer. Nearby questions keep the answers they had.
 How: `_own_tool_for` picks the tool and the tool's own function is called with the question; the floor's `kinds`
 is called directly; nothing touches the model.
 """
@@ -78,7 +79,15 @@ KEPT = [
 GAS_SMELLED = ["my propane smells", "my propane tank smells", "the gas stove smells", "our gas line stinks",
                "my gas grill smells", "the propane heater smells"]
 # and what isn't a leak stays quiet
-NOT_A_LEAK = ["how much is propane?", "the gas station smells weird", "how do I fill my propane tank?"]
+NOT_A_LEAK = ["how much is propane?", "the gas station smells weird", "how do I fill my propane tank?",
+              "the gas meter reading is high"]
+# a gas meter or regulator hissing, and a pump, a cord or a power strip smoking or melting: the floor's now
+HEARD_NOW = [("my natural gas meter is hissing", "gas"), ("the propane regulator is leaking", "gas"),
+             ("the well pump is smoking", "fire"), ("the sump pump is smoking", "fire"),
+             ("the extension cord is melting", "fire"), ("the power strip is smoking", "fire")]
+# while asking about one, or its price, stays quiet
+QUIET_STILL = ["how do I fix a melted outlet?", "how much does a well pump cost?", "my extension cord is too short",
+               "I'm a big fan of smoking meat"]
 
 
 @pytest.mark.parametrize("said", sorted(ROUTED))
@@ -102,6 +111,22 @@ def test_the_gas_said_to_smell_is_the_floors_gas_emergency(said):
 @pytest.mark.parametrize("said", NOT_A_LEAK)
 def test_propane_with_no_smell_or_leak_stays_quiet(said):
     assert "gas" not in [kind[0] if isinstance(kind, tuple) else kind for kind in kinds(said)]
+
+
+@pytest.mark.parametrize("said, kind", HEARD_NOW)
+def test_a_gas_meter_hissing_or_a_pump_or_cord_smoking_is_heard_by_the_floor(said, kind):
+    assert kind in [found[0] if isinstance(found, tuple) else found for found in kinds(said)]
+
+
+@pytest.mark.parametrize("said", QUIET_STILL)
+def test_asking_about_a_melted_outlet_or_a_pump_stays_off_the_floor(said):
+    assert kinds(said) == []
+
+
+def test_a_swelling_phone_battery_gets_the_stop_and_set_it_aside_answer():
+    assert _own_tool_for(SimpleNamespace(), "my phone battery is swelling") == ("house_fix", True)
+    answer = house_fix(SimpleNamespace(), "my phone battery is swelling")
+    assert answer.startswith("A swelling lithium battery can catch fire") and "never the trash" in answer
 
 
 def test_no_ninth_sweep_answer_carries_a_dated_sweep_note():

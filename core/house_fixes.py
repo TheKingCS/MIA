@@ -482,7 +482,14 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # glass, stains on a work shirt, leveling a shed; a fifth (2026-12-14): a leaky toilet, sorted by where it leaks; a
     # sixth: a garage door that won't close, one faucet's low pressure; a seventh: fog between a window's panes; a
     # ninth: a dryer slow to dry, an oven's hot spots, a musty house, a slippery deck, a light that won't go off, a hot
-    # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck
+    # attic, a stain on the ceiling, a sump pump that keeps running, a sliding door stuck; a swelling battery
+    (r"\b(?:phone|laptop|tablet|vape|power bank|lithium|tool|drill|e-?bike|scooter)(?:'?s)? batter(?:y|ies)\b[^?]*\b(?:swell\w*|swollen|puff\w*|bulg\w*)\b"
+     r"|\b(?:swollen|swelling|puffy|bulging) (?:phone |laptop |lithium )?batter(?:y|ies)\b",
+     "A swelling lithium battery can catch fire, so act now. Stop using and charging it, and unplug it. Don't press, "
+     "puncture or try to flatten it. If you can do it safely, set the device on a non-flammable surface away from "
+     "anything that burns (concrete outside, or a metal pan), and keep it out of the bedroom. Then take it to a "
+     "battery recycling drop-off or a repair shop, never the trash. A phone or laptop with a swollen battery needs it "
+     "replaced. If it hisses, smokes or gets hot: get away from it, and call your emergency number if it catches."),
     (r"\bdryer\b[^?]*\b(?:takes? (?:forever|too long|so long|two cycles)|(?:doesn'?t|won'?t|not) dry\w*(?: (?:well|all the way))?|slow to dry|still damp)\b",
      "A dryer slow to dry is nearly always the vent: lint packed in the duct and the outside hood. That's a fire risk "
      "too, so deal with it now. Clean the lint screen (wash it if it's waxy from dryer sheets), then unplug it (shut "
