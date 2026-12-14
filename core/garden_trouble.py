@@ -328,7 +328,7 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
-                  r"birds?|garden|beds?|weeds?) |something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "

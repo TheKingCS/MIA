@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a twenty-fourth mixed day (yard troubles said as they are, 2026-12-14: 24 of 30 went to the model; "the push
+    # mower is smoking" keeps the fire floor on purpose, smoke from an engine can be a grass fire).
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:lawn|grass|yard) (?:has|is getting|is full of) (?:brown|yellow|dead|bare) (?:patches|spots)|(?:my|our|the) (?:grass|lawn|yard) is full of (?:clover|dandelions)|there are mushrooms (?:in|all over) (?:my|our|the) (?:lawn|yard|grass)|(?:my|our|the) sprinklers? (?:isn'?t|aren'?t|doesn'?t|don'?t) reach(?:ing)? the (?:corner|edges?|end|back)|(?:my|our|the) fence posts? (?:is|are) leaning|(?:my|our|the) (?:patio |walkway )?pavers are (?:sinking|sunk|uneven)|there are ants in (?:my|our|the) (?:driveway|sidewalk|patio) cracks|(?:my|our|the) tree is leaning (?:toward|towards|over) (?:my|our|the) (?:house|roof|shed|garage|barn)|(?:my|our|the) stump keeps (?:sprouting|coming back)|(?:my|our|the) grass won'?t grow under (?:my|our|the) trees?|(?:my|our|the) hedge has (?:bare|brown|dead) (?:spots|patches)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:weed ?eater|string trimmer|trimmer|weed ?wacker) line keeps (?:breaking|snapping)|(?:my|our|the) (?:chainsaw )?chain keeps coming off|(?:my|our|the) (?:lawn ?)?mower is leaving (?:strips|stripes|rows) of uncut grass|(?:my|our|the) riding mower won'?t move|(?:my|our|the) pressure washer has (?:no|low) pressure|(?:my|our|the) mower blade is (?:dull|blunt)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) gutters are overflowing|(?:my|our|the) deck boards are (?:cupping|warping|curling)|(?:the )?moss is growing on (?:my|our|the) roof|there'?s a (?:wasp|hornet|yellow ?jacket)s?'? nest under (?:my|our|the) (?:eaves|deck|porch)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the )?(?:moles|voles|gophers) are (?:tearing|digging) up (?:my|our|the) (?:yard|lawn|garden)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) hose is leaking at the (?:spigot|faucet|tap)|(?:my|our|the) (?:yard|backyard) floods when it rains|(?:my|our|the) gate is sagging"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-third mixed day (laundry and mending said as they are, 2026-12-14: 28 of 30 went to the model).
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:my|our|the) (?:shirt|jeans|pants|clothes|dress|hoodie) shrank(?: in the (?:wash|dryer))?|there'?s (?:a )?(?:grease|oil) stain on (?:my|our|the) (?:shirt|sweater|jeans|pants|clothes|dress|hoodie|jacket|coat|sheets?|tablecloth|towels?)|(?:my|our|the) whites (?:turned|went|came out) (?:pink|blue|gr[ae]y)|(?:my|our|the) (?:sweater|sweaters|clothes) (?:is|are) pilling|(?:my|our|the) towels smell (?:musty|sour|bad)|there'?s (?:blood|candle wax|wax|ink|sap|pitch) on (?:my|our|the) (?:shirt|sweater|jeans|pants|clothes|dress|hoodie|jacket|coat|sheets?|tablecloth|towels?)|(?:my|our|the) clothes come out (?:of the dryer )?wrinkled|(?:my|our|the) (?:wool )?sweater (?:got )?felted|(?:my|our|the) (?:washer|washing machine|dryer) leaves lint on everything|there'?s mildew on (?:my|our|the) shower curtain|(?:my|our|the) (?:clothes|laundry) (?:is|are) full of static|(?:my|our|the) dryer sheets leave (?:spots|stains|marks)"

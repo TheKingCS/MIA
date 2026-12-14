@@ -714,7 +714,8 @@ RULES = (
      "ground, shut off the engine and work the levers to release pressure, then find it with a piece of cardboard "
      "held near the lines. Most leaks are a loose fitting (snug it) or a worn hose (replace it with one made to the "
      "same pressure rating, a hydraulic shop crimps them while you wait)."),
-    (r"\b(?:sharpen\w*|replac\w*|chang\w*|remov\w*)\b[^?]*\bmower blades?\b|\bmower blades?\b[^?]*\bsharpen\w*\b",
+    (r"\b(?:sharpen\w*|replac\w*|chang\w*|remov\w*)\b[^?]*\bmower blades?\b|\bmower blades?\b[^?]*\bsharpen\w*\b|"
+     r"\bmower blades? (?:is|are|got) (?:dull|blunt|nicked|bent)\b",
      "Sharpening a mower blade: pull the spark plug wire first (a blade turned by hand can start the engine). Tip a "
      "walk-behind mower with the air filter and carburetor up; block the blade with wood and loosen the bolt "
      "(usually lefty-loosey). File or grind the cutting edges at their original angle (about 30 degrees), the same "
@@ -1129,6 +1130,22 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
     # smoking (a sixth mixed sweep, 2026-12-14); a tractor that won't start, not said to be in the cold (an eighth);
     # urgent machinery problems (a twelfth, 2026-12-14), the ones that hurt people first
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    (r"\b(?:weed ?eater|string trimmer|weed ?wacker|weed whacker|trimmer)(?:'s)? line\b[^?]*\b(?:break\w*|snap\w*)\b|"
+     r"\bline\b[^?]*\b(?:keeps? (?:breaking|snapping))\b[^?]*\b(?:weed ?eater|trimmer)\b",
+     "Trimmer line that keeps breaking: old line goes brittle, so soak the spool in water overnight or buy fresh; use "
+     "the diameter your trimmer's head says (too thin snaps); wind it tight and even, without crossing; and cut with "
+     "the tip of the line, not against fences, rocks or the edge of a walk. A twisted or square line lasts longer."),
+    (r"\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|stripes|rows|tufts|patches) of (?:uncut|long) grass\b|\buncut strips\b",
+     "A mower leaving strips of uncut grass: overlap each pass by a third, slow down in thick grass, and mow it dry. "
+     "Strips on one side: a dull or bent blade (sharpen or replace it), a deck that isn't level (check the tire "
+     "pressures and the height settings on every wheel), or grass packed under the deck. Pull the plug wire before "
+     "reaching under."),
+    (r"\bpressure washer\b[^?]*\b(?:no|low|lost|losing|weak) pressure\b|\bpressure washer\b[^?]*\b(?:pulsing|surging)\b",
+     "A pressure washer with no pressure: the water supply first, a hose with full flow and the inlet screen clean; "
+     "then the nozzle (a clogged tip or the wide soap tip on), air in the pump (run it with the trigger held and no "
+     "nozzle for a minute), and the unloader valve. Pulsing is usually air or a clogged nozzle. A pump that froze "
+     "with water in it may be cracked."),
     (r"\b(?:wrong (?:fuel|gas)|diesel|straight gas|e85)\b[^?]*\bin (?:my|the|our) (?:generator|mower|lawn ?mower|"
      r"chainsaw|tiller|weed ?eater|trimmer|leaf blower|log splitter|pressure washer)\b",
      "Wrong fuel in a small engine: don't start it (if it's running, shut it off). Drain the tank and the "

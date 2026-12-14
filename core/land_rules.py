@@ -688,7 +688,7 @@ LAWN = (
      "the lawn's nitrogen and don't cause thatch. Bag only when the grass is very long or wet (clumps smother it) or "
      "diseased. Bagged clippings make good garden mulch or compost greens, but not from a lawn treated with weed "
      "killer for a few mowings."),
-    (r"\bclover\b[^?]*\b(?:lawn|yard|grass|rid|kill|good|bad)\b|\b(?:rid of|kill\w*)\b[^?]*\bclover\b|\b(?:lawn|yard)\b[^?]*\bclover\b",
+    (r"\bclover\b[^?]*\b(?:lawn|yard|grass|rid|kill|good|bad)\b|\b(?:rid of|kill\w*)\b[^?]*\bclover\b|\b(?:lawn|yard)\b[^?]*\bclover\b|\bgrass\b[^?]*\bfull of clover\b",
      "Clover in a lawn: many keep it on purpose. It fixes its own nitrogen and feeds the grass, stays green in "
      "drought, needs little mowing and feeds bees (mind bare feet). It moves in where the soil is low in nitrogen, so "
      "a fall feeding and mowing tall thin it out; a broadleaf weed killer kills it but also the bees' flowers. "
@@ -1725,6 +1725,33 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # gate that won't close, potholes in a gravel drive (a ninth); an electric fence shorting or weak (urgent household
     # problems, 2026-12-14)
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    (r"\b(?:sprinklers?|sprinkler heads?)\b[^?]*\b(?:isn'?t|aren'?t|doesn'?t|don'?t|won'?t|not) (?:reach\w*|cover\w*|spray\w* far)\b",
+     "A sprinkler that doesn't reach: low water pressure first (other taps or a hose running), then a clogged nozzle "
+     "or screen (unscrew and rinse it), then the adjustment: on a rotor, the screw on top sets the distance (open it "
+     "out); on a spray head, swap the nozzle for one with a longer throw. A head tilted or sunk in grass sprays short."),
+    (r"\b(?:grass|lawn)\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t) grow\b[^?]*\bunder (?:the |a |my |our )?(?:trees?|oak|maple|pine)\b",
+     "Grass under a tree: shade and roots win. Try a shade mix (fine fescues), thin the lower branches to let light "
+     "in, water and feed it more than the open lawn, and mow it higher. In deep shade, give it up for mulch in a wide "
+     "ring (not piled against the trunk) or a shade groundcover like ajuga, vinca or hostas."),
+    (r"\bhedge\b[^?]*\b(?:bare|thin|brown|dead) (?:spots?|patches?|areas?)\b|\bbare spots? in (?:the |my |a )?hedge\b",
+     "Bare spots in a hedge: most often too little light low down, so trim it narrower at the top than the bottom. "
+     "A brown patch can be a dog, road salt, a dead branch or blight: cut the dead wood back to green. Feed and water "
+     "it, and many hedges (privet, yew, boxwood) fill in; conifers like arborvitae don't regrow from bare wood, so "
+     "plant a new one in the gap."),
+    (r"\btree\b[^?]*\bleaning (?:toward|towards|over|on) (?:the |my |our )?(?:house|roof|shed|barn|garage|power ?lines?|road)\b",
+     "A tree leaning toward the house: a lean it has always had and that grew that way is usually fine; a new lean is "
+     "trouble, especially with the soil heaved or cracked on the far side, or roots lifting. Don't cut it yourself: a "
+     "leaning tree can split and swing when felled. Have an arborist look, and keep off that side of the house in a "
+     "storm until they have. Near power lines, call the power company."),
+    (r"\b(?:patio |walkway )?pavers?\b[^?]*\b(?:sinking|sunk|sunken|settl\w*|uneven|heav\w*)\b",
+     "Sunken pavers: pry the low ones out (two flat screwdrivers), add and pack paver base sand under them a little "
+     "high, tap them back with a rubber mallet, and sweep polymeric sand into the joints. A wide area sinking means "
+     "the base underneath washed out: fix the drainage (a downspout dumping there) first."),
+    (r"\bants?\b[^?]*\b(?:driveway|sidewalk|walkway|patio|pavers?)\b[^?]*\b(?:cracks?|joints?)\b|\bants?\b[^?]*\bin the (?:driveway|sidewalk|patio)\b",
+     "Ants in the cracks of a driveway or patio: boiling water poured into the holes, then refill the joints with "
+     "polymeric sand or seal the cracks so they can't move back. A borax bait (borax in sugar water) carried back "
+     "kills the nest; keep it from pets. Outside they're mostly harmless, so the cracks are the real fix."),
     (r"\btoo much fertiliz\w*|\bover-? ?fertiliz\w*|\bfertilizer burn\w*",
      "Too much fertilizer: water deeply, an inch or more, and again over the next few days to wash the extra salts "
      "down past the roots. Scoop up any granules still on top. Brown, burnt leaf edges won't recover, but new growth "

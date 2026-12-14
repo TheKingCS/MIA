@@ -487,6 +487,17 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # door's spring snapped, a chimney leaking, a freezer or fridge that died, a water heater's relief valve dripping
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a seventeenth mixed sweep (2026-12-14): house troubles said as they are
+    # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    (r"\bdeck boards?\b[^?]*\b(?:cupp\w*|cupp?ed|curl\w*|warp\w*)\b",
+     "Cupping deck boards: the underside is wetter than the top, usually from poor airflow under a low deck or a board "
+     "laid bark-side up. Let them dry through a warm spell, then screw them down firmly (two screws at each joist); a "
+     "light sanding flattens a small cup. Badly cupped ones flip or replace. Clear plants and debris from underneath "
+     "and seal all sides of new boards."),
+    (r"\bmoss\b[^?]*\b(?:on|growing on) (?:the |my |our )?roof\b|\broof\b[^?]*\bmoss\b",
+     "Moss on the roof: never pressure-wash shingles, it strips the granules. Spray a moss killer made for roofs (or "
+     "a zinc sulfate mix) on a dry day, wait for it to die, and brush off what's loose gently from the top down. Trim "
+     "branches for more sun, keep the gutters clear, and a strip of zinc or copper along the ridge keeps it off. Work "
+     "from a ladder or with a harness: wet moss is slick."),
     (r"\b(?:fridge|refrigerator|freezer)\b[^?]*\b(?:smells?|stinks?|odou?r)\b|\b(?:smell|stink|odou?r)\b[^?]*\bin (?:the |my |our )?(?:fridge|refrigerator|freezer)\b",
      "A smelly fridge: take everything out and throw away what's off (check the back of every shelf and the crisper "
      "drawers, where things hide). Wash the shelves and drawers in warm water with a spoon of baking soda per quart, "
