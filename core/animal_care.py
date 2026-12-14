@@ -46,6 +46,73 @@ _GOAT_WORD = re.compile(r"\b(?:goats?|does|bucks?|nann(?:y|ies)|wethers?|kidding
 RULES = (
     # a whole-turn sweep, 2026-12-03: it went to the model
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # an eighteenth mixed sweep (2026-12-14): stock troubles said as they are, each went to the model
+    (r"\b(?:goats?|kids?|doe|wethers?)\b[^?]*\b(?:diarrhea|scours|runny (?:poop|droppings)|loose stools?)\b|"
+     r"\b(?:diarrhea|scours)\b[^?]*\b(?:goats?|kids?|doe|wethers?)\b",
+     "Diarrhea (scours) in a goat: check it's drinking, and its temperature (normal about 101.5 to 103.5 F); offer "
+     "fresh water with electrolytes and good grass hay, and hold back grain and rich feed for a day or two. Usual "
+     "causes: a sudden change of feed or too much grain, worms (check the eyelids: pale pink or white is barber pole "
+     "worm, a vet's fecal count tells), or coccidia in kids. A kid with scours, blood in it, a fever, or one that's "
+     "weak or stops eating: call the vet today, they dehydrate fast."),
+    (r"\b(?:chickens?|hens?)\b[^?]*\beat(?:ing|s)? (?:their |the |her )?(?:own )?eggs\b|\begg[- ]eat\w*\b",
+     "Hens eating eggs: find the cause and break the habit fast, it spreads. Collect eggs twice a day or more, add "
+     "nest boxes (one per 4 or 5 hens) and keep them dark with deep bedding so eggs don't crack; check the shells "
+     "are strong (oyster shell on the side); then put ceramic or golf-ball dummy eggs in the nests, or blow out an "
+     "egg and fill it with mustard. Find the culprit by yolk on her beak, and if one hen keeps on, she may have to go."),
+    (r"\bblood\b[^?]*\beggs?\b|\beggs?\b[^?]*\bblood\b",
+     "Blood on the outside of an egg: usually a young pullet just starting to lay, or a big egg, a little tearing; "
+     "it passes. Check the hen's vent for a wound or pecking, and keep an eye that others don't peck at red. Blood "
+     "every day, or a hen straining or with a prolapse (pink tissue out of the vent): separate her and call a vet. A "
+     "blood spot inside the egg is harmless; cut it out and eat the egg."),
+    (r"\b(?:hens?|chickens?)\b[^?]*\b(?:bare|bald|featherless|naked) (?:bottom|butt|rear|vent|behind)\b",
+     "A hen with a bare bottom: look closely in the dark with a light. Mites or lice around the vent (tiny crawling "
+     "specks, eggs at the base of the feathers) are the usual cause: dust every bird and treat the coop, twice, a week "
+     "apart. Other hens pecking it (red, raw skin) means separate her until it heals and cover it with an anti-peck "
+     "spray. In fall it can be a molt, and it grows back."),
+    (r"\bchicks?\b[^?]*\bpeck\w*\b[^?]*\b(?:each other|one another|another)\b|\bchicks?\b[^?]*\bpicking on\b",
+     "Chicks pecking each other: usually too hot, too crowded, too bright, or bored. Raise the lamp or switch to a red "
+     "bulb, give them more room (about half a square foot each at first, more as they grow), and give them something "
+     "to do: a clump of sod, greens on a string, chick grit. Take out any with a wound until it heals (they go for "
+     "red), and check their feed is chick starter, not layer feed."),
+    (r"\b(?:goats?|sheep)'?s?\b[^?]*\b(?:hooves?|feet)\b[^?]*\b(?:overgrown|long|curling|need trimming)\b",
+     "Overgrown hooves: trim them now and then every 4 to 8 weeks. With the goat tied or on a stand, lift the foot, "
+     "clean it out, and pare the hoof wall level with the sole with hoof shears, a little at a time, from heel to toe. "
+     "Stop when the sole looks pink: that's close to blood. Badly overgrown: take it back in two or three trims, a "
+     "couple of weeks apart. Rough ground or rocks to climb on help keep them worn."),
+    (r"\b(?:goats?|doe|nanny)\b[^?]*\bin (?:heat|season)\b",
+     "A doe in heat: tail flagging, bleating, a red, swollen vulva and mounting, for 1 to 2 days about every 21 "
+     "days, mostly in fall. If you want her bred, take her to the buck now (or the buck to her), and mark the date: "
+     "kids come about 150 days later. If not, keep a buck well away; she'll come back in about three weeks."),
+    (r"\b(?:cow|heifer)\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:let|letting)\b[^?]*\b(?:nurse|suckle|feed)\b|"
+     r"\b(?:cow|heifer)\b[^?]*\b(?:rejecting|rejected|kicking) (?:her|the) calf\b",
+     "A cow that won't let her calf nurse: get the calf colostrum within hours of birth, from her (milk her out "
+     "if you can) or a bag of colostrum replacer, then keep them penned together. Tie her or put her in a head gate so "
+     "the calf can suck, a few times a day, and rub the calf with her own milk or birth fluid. Check her udder for "
+     "heat, hardness or sore teats, which make her kick. Still refusing after a day or two: bottle feed and call your "
+     "vet."),
+    (r"\b(?:goats?|sheep|cows?|cattle|pigs?|horses?)\b[^?]*\b(?:got out|keep getting out|escaped|keep escaping)\b",
+     "Animals that keep getting out: walk the whole fence to find the spot (look for wool or hair, a low spot, a "
+     "leaning post, a gate they lift). Goats: a woven field fence 4 ft or more with a hot wire at nose height inside, "
+     "and gate latches they can't open. Check that they aren't hungry or bored, the usual reason they test it, and "
+     "that nothing is chasing them in."),
+    (r"\b(?:water )?(?:trough|tank|waterer|bucket)\b[^?]*\b(?:froze|frozen|freezing)\b",
+     "A frozen trough: break the ice and give fresh water right away (a cow drinks 10 to 20 gallons a day, more when "
+     "it's cold and the feed is dry). To keep it open: a tank heater or a floating de-icer on a GFCI outlet with the "
+     "cord out of reach, a rubber tub (ice pops out), a bigger tank freezes slower, or a ball floating in it. Check it "
+     "twice a day in a cold snap."),
+    (r"\b(?:goats?|horses?)\b[^?]*\b(?:coughing|cough)\b",
+     "A coughing goat or horse: take its temperature (goats 101.5 to 103.5 F, horses about 99 to 101). A cough with "
+     "a fever, a runny nose, fast breathing or off its feed is pneumonia until shown otherwise: call the vet today. "
+     "No fever: dusty hay (wet it or switch to cleaner), lungworm (a vet's fecal test), or a dusty, airless barn (open "
+     "it up). Keep it apart from the others until you know."),
+    (r"\brabbits?\b[^?]*\bfight\w*\b",
+     "Rabbits fighting: separate them now, a bad fight tears ears and does real harm. Adult bucks always fight: house "
+     "each alone. Does can live together only when spayed and bonded; two unspayed does fight over territory. Young "
+     "rabbits get along until about 10 to 12 weeks old, then split them by sex. Check each for bites and wounds."),
+    (r"\b(?:barn )?cats?\b[^?]*\bkeep(?:s)? having kittens\b",
+     "Barn cats that keep having kittens: spay the females (and neuter the toms). Many areas have low-cost or "
+     "free trap-neuter-return programs for barn and farm cats: ask your county's animal shelter. Spayed cats still "
+     "hunt, live longer and fight less, and you won't have the litters to find homes for."),
     (r"\bchicks?\b[^?]*\b(?:dying|died|keep dying|are dead|keeps dying)\b",
      "Chicks dying: check the brooder first, most losses are warmth, water or pasty butt. Warmth: they should spread "
      "out under and around the heat, not pile up (cold) or crowd the edges panting (hot); about 95°F at chick level "

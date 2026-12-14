@@ -2067,7 +2067,7 @@ SHEEP_TWO = (
      "Foot rot in sheep: a contagious bacterial infection between the toes and under the hoof wall, spread on "
      "wet ground. Signs: limping, grazing on their knees, a foul smell, and raw, under-run hoof. It spreads "
      "through a flock, so treat it early."),
-    (r"\b(?:treat|cure|get rid of)\w*\b[^?]*\bfoot ?rot\b|^\s*(?:my|our) (?:sheep|goats?|ewes?) (?:has|have|got) foot ?rot\b",
+    (r"\b(?:treat|cure|get rid of)\w*\b[^?]*\bfoot ?rot\b|^\s*(?:my|our|the) (?:sheep|goats?|ewes?) (?:has|have|got) foot ?rot\b",
      "Treating foot rot: pull the lame ones out, and trim away loose, under-run horn so the air reaches it "
      "(disinfect shears between sheep and burn the trimmings). Stand them in a zinc sulfate footbath, then on "
      "dry ground. Your vet can give an antibiotic shot for bad cases, and there's a vaccine. Cull a sheep that "
