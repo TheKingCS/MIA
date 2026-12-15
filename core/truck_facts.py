@@ -649,7 +649,8 @@ TRUCK_HOW = (
      "washer fluid, lights and heater and defrost working, and a block heater for hard cold, plugged in a few hours "
      "before starting. Keep the tank at least half full and a winter kit inside (ask \"what should I have in my car "
      "for winter?\")."),
-    (r"\bclean\w*\b (?:my |the |a )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery (?:terminals?|posts?|cables?|corrosion)\b",
+    (r"\bclean\w*\b (?:my |the |a )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup) )?battery (?:terminals?|posts?|cables?|corrosion)\b|"
+     r"\bbattery (?:terminals?|posts?|cables?)\b[^?]*\b(?:are |is )?(?:corroded|crusty|green|white)\b",
      "Cleaning battery terminals: engine off, glasses on. Take the negative (-) cable off first, then the positive "
      "(+). Scrub the white or green crust off the posts and clamps with a baking soda paste (a tablespoon to a cup of "
      "water) and an old toothbrush or a terminal brush; it fizzes as it neutralizes the acid. Rinse with a little "

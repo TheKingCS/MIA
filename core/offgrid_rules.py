@@ -1480,6 +1480,91 @@ PREPARE = (
 # solar, batteries and generators, a second round (an off-grid power sweep two, 2026-12-11), checked before
 # WINTER and PREPARE so a battery bank's winter isn't answered as a drawer of AAs
 POWER = (
+    # a fifty-second mixed sweep, 2026-12-15: solar, batteries and generators said as they are
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:drain\w*|dead|empty|flat)\b[^?]*\b(?:overnight|at night|by morning)\b",
+     "Batteries draining overnight: add up what runs at night. The inverter itself draws 20 to 50 watts idling (turn "
+     "it off or use its search mode when nothing's on), and fridges, chargers, phantom loads on TVs and routers, and "
+     "the well pump add up fast. A battery monitor or a clamp meter on the battery cable shows the draw with "
+     "everything off. Then check the bank is getting full each day: if it never reaches absorption, it's undersized or"
+     " the panels are."),
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:low on water|need water|water (?:is )?low|dry cells?|plates? (?:are )?showing)\b",
+     "Flooded batteries low on water: top them up with distilled water only, after a full charge (the level rises as "
+     "they charge), to about 1/8 inch below the fill ring, never over. Plates showing above the water get damaged, so "
+     "fill to just cover them first if they're exposed, then charge. Wear eye protection and gloves: it's acid. Check "
+     "monthly, more often in summer or if they're gassing a lot (overcharging)."),
+    (r"\bgenerators?\b[^?]*\b(?:is |are )?(?:smoking|blowing smoke|puffing smoke|smokes)\b",
+     "A generator smoking: shut it off if it's heavy, and read the color. White smoke that clears is condensation at "
+     "startup; blue-white is oil burning (overfilled oil, tipped on its side, or worn rings); black is too rich (a "
+     "clogged air filter, choke on, or overloaded). Check the oil level and air filter first. Smoke from the body, a "
+     "burning smell or sparks: shut it off, keep away, and have it looked at. Always outdoors, 20 ft from windows."),
+    (r"\bgenerators?\b[^?]*\b(?:won'?t|can'?t|doesn'?t|will not) (?:power|run|start|handle)\b[^?]*\b(?:well pump|pump|air conditioner|ac|furnace)\b",
+     "A generator that won't run the well pump: a pump needs about 2 to 3 times its running watts to start (a 1 hp "
+     "pump runs near 1,000 W but surges to 3,000 or more). Turn everything else off and start the pump first, then add"
+     " loads. A 240-volt pump needs a generator with 240-volt output and the right outlet or a transfer switch, never "
+     "a backfeed cord. A soft starter on the pump lets a smaller generator start it."),
+    (r"\blights?\b[^?]*\bflicker\w*\b[^?]*\b(?:inverter|solar|battery|generator)\b|\b(?:inverter|generator)\b[^?]*\blights?\b[^?]*\bflicker\w*\b",
+     "Lights flickering on an inverter or generator: a cheap modified sine wave inverter makes LEDs and dimmers "
+     "flicker (a pure sine wave one fixes it), so does a battery bank sagging under load (low voltage, loose or "
+     "corroded cables, wire too thin between battery and inverter). Flicker when a big load starts is the voltage "
+     "dipping. On a generator, it's speed hunting: old gas or a dirty carburetor."),
+    (r"\blithium\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) charg\w*\b[^?]*\b(?:cold|winter|freez\w*)\b|\blithium\b[^?]*\bcold\b[^?]*\bcharg\w*\b",
+     "A lithium battery that won't charge in the cold is protecting itself: charging lithium (LiFePO4 too) below about"
+     " 32 F plates lithium inside and ruins it, so its BMS blocks charging. It can still discharge. Keep it in an "
+     "insulated box or a warmer space, or buy a self-heating battery. It charges again once it warms above freezing."),
+    (r"\bsolar (?:output|production|power|panels?)\b[^?]*\b(?:dropped|went down|is (?:way )?down|lower|less|low)\b",
+     "Solar output dropping: compare the same time on a similar sunny day first. Winter sun is lower and shorter, so "
+     "output can halve. Then look for new shade (trees grow), dirt or snow, a loose or corroded connector, a tripped "
+     "breaker or blown fuse on one string, and a charge controller that's full (output drops when the batteries are "
+     "full, which is normal). One panel much lower than the rest: check its connections."),
+    (r"\bwind (?:turbine|generator)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped|doesn'?t) (?:spinning|turning|spin|turn)\b",
+     "A wind turbine that isn't spinning: check the wind first (most need about 7 to 9 mph to start). Many have a "
+     "brake switch that shorts the generator to stop it; make sure it's off. A full battery bank can stop it if the "
+     "controller brakes it or dumps power. If it's stiff by hand (from the ground, never climb a tower while it can "
+     "turn), the bearings or a frozen yaw need service. Ice on the blades stops them too."),
+    (r"\btransfer switch\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:switch|work\w*|transfer|move)\b",
+     "A transfer switch that won't switch: a manual one needs the generator running and up to speed first, and the "
+     "main breaker or utility side off (an interlock blocks it otherwise). An automatic one waits for stable voltage "
+     "and frequency from the generator, so an underpowered or surging generator stops it. Check its breakers and "
+     "fuses. Don't force or bypass it: it's what keeps power from backfeeding the lines and hurting a line worker."),
+    (r"\bbattery (?:monitor|meter|gauge|bank)\b[^?]*\b(?:says|shows|reads|at|is at)\b[^?]*\b(?:50|fifty)\s?(?:%|percent)\b",
+     "A battery bank at 50 percent: for lead-acid, that's the bottom you want to go: below it, they wear out much "
+     "faster, so cut loads now and charge (generator or sun) until it's full, ideally the same day. Lithium (LiFePO4) "
+     "is fine down to 10 or 20 percent. Lead-acid needs a full charge regularly; living at half charge sulfates the "
+     "plates."),
+    (r"\bsolar panels?\b[^?]*\b(?:shaded|in (?:the )?shade|shade)\b|\bpanels? (?:are|is|get|gets|getting) shaded\b",
+     "Panels shaded in the afternoon lose more than you'd think: shade on one cell of a panel cuts the whole panel, "
+     "and in a series string it can drag down the rest. Trim the trees if you can, wire shaded panels on their own "
+     "string or charge controller, or use panels with bypass diodes, microinverters or optimizers. Mostly, the best "
+     "hours are 10 to 3: a little shade outside them costs less."),
+    (r"\b(?:solar|panel|pv|battery) (?:wires?|wiring|cables?)\b[^?]*\b(?:chewed|chewed up|cut|damaged)\b|\b(?:chewed|rodents?|squirrels?)\b[^?]*\bsolar\b",
+     "Chewed solar wire: shut it down before touching it. Cover the panels or wait for dark (panels make voltage in "
+     "any light), turn off the PV disconnect or breaker, then the battery breaker. Replace the damaged section with "
+     "UV-rated PV wire and proper MC4 connectors, not tape, and run it in conduit or wire mesh, with critter guard "
+     "around the panel edges. On a roof or above 48 volts, an electrician is the safe call."),
+    (r"\bgenerators?\b[^?]*\b(?:ran out of|out of|low on|no) oil\b|\bgenerator\b[^?]*\blow oil (?:light|shutoff|shut ?off)\b",
+     "A generator that ran out of oil: most shut off on a low-oil switch before damage. Let it cool, set it level, and"
+     " fill to the full mark with the oil its manual says (often 10W-30); check it every refuel, and change it after "
+     "the first 20 hours, then every 50 to 100. If it ran dry and knocked or seized, don't keep restarting it: the "
+     "engine may be damaged."),
+    (r"\bbatter(?:y|ies)\b[^?]*\b(?:froze|frozen|freezing)\b",
+     "A frozen battery: don't charge or jump it until it thaws, it can burst. Bring it somewhere above freezing and "
+     "let it warm slowly. A bulged or cracked case, or leaking acid, means it's done: recycle it. A full lead-acid "
+     "battery won't freeze until about -70 F; a flat one freezes near 20 F, so keep them charged through winter."),
+    (r"\bsolar\b[^?]*\b(?:breaker|fuse|disconnect)\b[^?]*\b(?:tripped|blew|blown|keeps tripping|off)\b",
+     "A solar breaker that tripped: reset it once. If it trips again, don't keep resetting it: it's an overload or a "
+     "fault. Check for a wire that's chewed, wet or loose (a hot or melted connector), panels wired for more current "
+     "than the breaker, or a failing charge controller. Turn the PV side off before the battery side, and work on DC "
+     "wiring only with the panels covered."),
+    (r"\bpower (?:bank|station)\b[^?]*\b(?:won'?t|isn'?t|not|doesn'?t) (?:charg\w*|hold\w*|turn\w* on)\b",
+     "A power bank or power station that won't charge: try another cable and charger (the cable is the usual fault), "
+     "the right input port and wattage, and a wall outlet before the car. In the cold it may block charging; let it "
+     "warm up. Many need a reset (holding the power button 10 seconds). A swollen, hot or hissing one: stop using it "
+     "and keep it outside away from anything that burns."),
+    (r"\bpropane (?:tank|bottle|cylinder)\b[^?]*\b(?:is |went |ran )?(?:empty|out|dry)\b|\bran out of propane\b|\bout of propane\b",
+     "An empty propane tank: close the tank valve and the appliance controls first. Exchange or refill it (a big "
+     "leased tank: call the supplier, who may need to leak-test the system before refilling). After refilling, open "
+     "the valve slowly, then relight pilots by the appliance's instructions. Smell gas (rotten eggs)? Leave the house "
+     "and call the supplier or fire department from outside."),
     (r"\b(?:pure|true) sine\b|\bmodified sine\b",
      "Pure sine against modified sine inverters: a pure sine inverter makes power as clean as the grid's, so "
      "anything runs on it. A modified sine one is cheaper but its stepped wave makes motors, fridges and fans run "
@@ -1538,7 +1623,7 @@ POWER = (
      "Solar panel angle: about your latitude for the best all year. Tilt steeper, latitude plus about 15 degrees, "
      "for the most in winter (and to shed snow), or flatter, latitude minus 15, for summer. Adjustable mounts "
      "changed twice a year gain about 5%; a roof's own pitch is usually close enough."),
-    (r"\bclean(?:ing)?\b[^?]*\bsolar panels?\b",
+    (r"\bclean(?:ing)?\b[^?]*\bsolar panels?\b|\bsolar panels? (?:are|is|got|get) (?:dirty|dusty|covered in (?:dust|pollen|bird droppings))\b",
      "Cleaning solar panels: rain does most of it, so clean when dust, pollen or bird droppings build up, in the "
      "early morning or evening when they're cool. Plain water and a soft brush or sponge, mild soap if needed; never "
      "a pressure washer, abrasive pads or harsh cleaners. Do it from the ground with a long-handled brush where you "

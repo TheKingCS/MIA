@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-second mixed day (solar, batteries and generators said as they are, 2026-12-15: 22 of 30 went to the
+    # model, three with an answer offgrid_rules had): offgrid_rules' new POWER rows (a night drain, battery water,
+    # shaded panels, a smoking generator, a well pump on a generator, flicker, cold lithium, solar output down, a
+    # wind turbine, a transfer switch, a bank at half, chewed wire, low oil, frozen batteries, a solar breaker, a power
+    # bank, an empty propane tank); dirty panels widen the cleaning row; battery terminals are truck_facts'.
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:batteries|battery bank|battery) (?:are|is) (?:draining|going dead|dying) overnight|(?:my|our|the) inverter keeps beeping|(?:my|our|the) batteries are low on water|(?:my|our|the) solar panels are (?:dirty|dusty)|(?:my|our|the) generator is smoking|(?:my|our|the) generator won'?t (?:power|run) (?:my|our|the) (?:well pump|pump)|(?:my|our|the) lights flicker on (?:my|our|the) inverter|(?:my|our|the) lithium batter(?:y|ies) won'?t charge in the cold|(?:my|our|the) solar (?:output|production) (?:dropped|is down)|(?:my|our|the) wind turbine (?:isn'?t|is not|stopped) spinning|(?:my|our|the) transfer switch won'?t (?:switch|work)|(?:my|our|the) deep cycle batter(?:y|ies) won'?t hold a charge|(?:my|our|the) battery (?:monitor|meter) says (?:50|fifty) percent|(?:my|our|the) (?:solar )?panels are shaded(?: in the afternoon)?|(?:my|our|the) solar (?:wire|wiring|cable) got chewed|(?:my|our|the) inverter (?:shuts|turns) off when (?:my|our|the) microwave (?:starts|comes on)|(?:my|our|the) generator ran out of oil|(?:my|our|the) batteries froze|(?:my|our|the) solar breaker tripped|(?:my|our|the) power (?:bank|station) won'?t charge|(?:my|our|the) propane tank is empty"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) battery terminals are corroded"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-first mixed day (harvest and produce troubles said as they are, 2026-12-15: 19 of 30 went to the model,
     # eight with an answer kitchen_making, garden_trouble or crop_growing had): garden_trouble's new TROUBLES rows
     # (tomatoes not ripening, a huge zucchini, tough beans, corn not sweet, stringy sweet potatoes, a split cabbage,
