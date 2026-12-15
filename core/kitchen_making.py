@@ -691,7 +691,7 @@ RULES = (
      "160 F first): ask \"how long does jerky take?\". Cool and jar them; beads of moisture in the first week mean dry "
      "them more."),
     # a kitchen sweep (2026-12-11: 12 of 40 went to the model), each by its subject, the safety in the answer
-    (r"\b(?:sauerkraut|kraut|kimchi|ferment|fermented \w+)\b[^?]*\b(?:slimy|slime|soft|mushy|pink|moldy|mold)\b",
+    (r"\b(?:sauerkraut|kraut|kimchi|ferment|fermented (?!pickles?\b)\w+)\b[^?]*\b(?:slimy|slime|soft|mushy|pink|moldy|mold)\b",
      "Sauerkraut gone wrong (the National Center for Home Food Preservation's causes): slimy or rotten-smelling kraut "
      "fermented too warm (above 75 F), with too little salt, or not kept under the brine. Throw it out: don't taste "
      "it. Soft kraut: too little or uneven salt, too warm, or air pockets. Pink: yeast, from too much or uneven salt or "
@@ -783,6 +783,18 @@ _BOTTLE_BURST = (" Bottles under pressure can burst and throw glass: use bottles
                  "bottle), fill one plastic soda bottle as a gauge (rock hard means ready), put them in the fridge then, "
                  "and open them over a sink pointed away from faces.")
 BREW = (
+    # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    (r"\b(?:hard cider|cider|wine|mead|beer|brew|ferment\w*)\b[^?]*\b(?:stopped|stuck|stalled|quit) (?:fermenting|bubbling|working)\b|\bstuck ferment\w*\b",
+     "Cider or wine that stopped fermenting: first take a gravity reading with a hydrometer; at about 1.000 or "
+     "below it's done, and the bubbling stopping is normal. Still high, it's stuck: move it somewhere warmer "
+     "(cider and wine yeast like about 60 to 75 F), swirl to lift the yeast, and give it yeast nutrient. If it "
+     "doesn't restart in a few days, pitch a fresh packet of a hardy yeast (like EC-1118) after making a "
+     "starter. An airlock that doesn't bubble can just be a leaky lid."),
+    (r"\b(?:beer|cider|mead|kombucha|soda|ginger beer)\b[^?]*\b(?:is |came out |are )?(?:flat|not carbonated|no fizz|not fizzy)\b",
+     "Flat homebrew in bottles: give it time first, 2 to 3 weeks at room temperature (about 70 F) before "
+     "chilling; cold yeast doesn't carbonate. Then check the priming sugar went in (about 3/4 cup corn sugar "
+     "per 5 gallons, mixed in well), the caps sealed, and there was live yeast left (a very long or very cold "
+     "ferment can leave too little; a pinch of fresh yeast at bottling fixes it)."),
     (r"\bmead\b[^?]*\b(?:stop\w*|stuck|not bubbl\w*|quit\w*|no bubbles)\b|\b(?:stopped|stuck)\b[^?]*\bmead\b",
      "Mead stopped bubbling: first take a hydrometer reading; at 1.000 or below it's simply done. If it's still "
      "sweet and high (a stuck ferment), honey is short of nutrients: stir in yeast nutrient (staggered, a little "
@@ -1106,7 +1118,7 @@ FIRE = (
      "Woods for smoking: hickory and oak for beef and pork (strong), mesquite strongest (short smokes), apple and "
      "cherry mild and sweet for poultry, pork and fish, pecan between, alder for salmon. Chunks for long smokes, chips "
      "for short ones, dry and seasoned. Never softwoods, treated or painted wood."),
-    (r"\b(?:keep|hold|control)\w*\b[^?]*\bsmoker\b[^?]*\btemp\w*\b|\bsmoker\b[^?]*\btemp\w*\b[^?]*\b(?:steady|stable|control)\b",
+    (r"\b(?:keep|hold|control)\w*\b[^?]*\bsmoker\b[^?]*\btemp\w*\b|\bsmoker\b[^?]*\btemp\w*\b[^?]*\b(?:steady|stable|control)\b|\bsmoker\b[^?]*\bwon'?t (?:hold|keep|stay at) (?:a |its |the )?(?:temp\w*|heat)\b",
      "Keeping a smoker steady: control it with the bottom (intake) vent and leave the top vent mostly open; small "
      "changes, then wait 15 minutes. Start with a full basket of unlit charcoal and a few lit coals on top (the minion "
      "method) so it burns slowly for hours. A water pan steadies it, keep the lid shut, shelter it from wind, and "
@@ -1345,7 +1357,31 @@ GRILL = (
 MEAT = (
     # a butchering sweep (2026-12-13): plucking, grinding venison and its fat, and the meat kept cold
     # a forty-sixth mixed sweep, 2026-12-15: game meat troubles said as they are
-    (r"\bjerky\b[^?]*\b(?:too dry|brittle|hard as a rock|too hard|crumbl\w*|breaks)\b",
+    # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    (r"\bjerky\b[^?]*\b(?:came out |is |still |was )?(?:wet|moist|soft|greasy|squishy)\b",
+     "Jerky that came out wet: it isn't done, and wet jerky spoils. Meat jerky has to reach 160 F inside (165 "
+     "for poultry) first, then dry: heat the strips in a 275 F oven until they hit it if your dehydrator can't "
+     "get there, then dry at 145 to 155 F until a piece bends and cracks but doesn't snap. Trim the fat (it "
+     "never dries and goes rancid), slice thinner, pat the marinade off, and leave space between strips. Keep "
+     "it in the fridge until it's right."),
+    (r"\bsmoked (?:meat|brisket|ribs|pork|chicken|fish|turkey|sausage|cheese)\b[^?]*\b(?:bitter|acrid|sooty|tastes like (?:an )?ashtray)\b|\bsmok\w*\b[^?]*\btastes? bitter\b",
+     "Smoked meat tasting bitter: dirty smoke, thick and white, from a smoldering fire or too little air, coats"
+     " it with creosote. Aim for thin blue smoke: a small, hot, clean-burning fire, the vents open (the top one"
+     " always), well-seasoned hardwood (never softwood or green wood), and chunks on hot coals, not soaked "
+     "chips smoldering. Let the fire burn clean before the meat goes on, and don't over-smoke: most of the "
+     "flavor goes in the first few hours."),
+    (r"\b(?:ham|bacon|pork|meat|brisket|corned beef)\b[^?]*\b(?:cure|cured|curing)\b[^?]*\b(?:gray|grey|brown)\b|\b(?:cured|curing) (?:ham|meat|pork)\b[^?]*\b(?:gray|grey|brown)\b",
+     "Cured meat turning gray instead of pink: the pink comes from curing salt (pink salt, sodium nitrite), so "
+     "without it, or with too little, ham and corned beef cook up gray. That's safe if it was kept cold and "
+     "cooked through, but not cured for keeping. With cure in it, gray inside means the cure didn't reach the "
+     "middle: a thick ham needs injecting or weeks in the brine. Weigh the cure exactly (Cure #1 at the rate on"
+     " its label): too much is toxic."),
+    (r"\b(?:sausages?|casings?|links?)\b[^?]*\b(?:burst\w*|split\w*|break\w*|tear\w*|blow\w* out)\b",
+     "Sausage casings bursting: stuffed too tight, so leave them a little loose and twist the links after. "
+     "Prick any air bubbles with a pin. Soak natural casings in warm water first so they stretch. When cooking,"
+     " poach them gently (about 160 to 170 F water, never boiling) or grill over medium heat, not high: casings"
+     " split when the inside boils."),
+    (r"\bjerky\b[^?]*\b(?:too dry|brittle|hard as a rock|too hard|too tough|crumbl\w*|breaks)\b",
      "Jerky too dry: it went too long or too hot. Pull it when a piece bends and cracks but doesn't snap, checking "
      "from about 3 hours at 160 F. Slice a little thicker (1/4 inch), with the grain for chewy or against for tender, "
      "and keep the heat steady. Too-dry jerky is still safe: eat it, or store it sealed so it doesn't get harder."),
@@ -1583,6 +1619,12 @@ MEAT = (
 
 # Milk and cheese, checked after MEAT (a dairy sweep, 2026-12-12: 27 of 40 dairy questions went to the model).
 DAIRY = (
+    # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    (r"\bkefir\b[^?]*\b(?:too sour|too tart|too strong|separat\w*|fizzy|yeasty)\b",
+     "Kefir too sour: it fermented too long or too warm. Strain it sooner (12 to 24 hours at room temperature, "
+     "less in summer), use more milk for the same grains, or let it ferment in a cooler spot. Kefir that "
+     "separates into curds and clear whey is over-fermented: shake it and use it, or start the next batch with "
+     "less time. A second ferment in the fridge mellows it."),
     (r"\b(?:is|are)\b[^?]*\braw milk\b[^?]*\b(?:safe|dangerous|ok|okay)\b|\braw milk\b[^?]*\b(?:safe|risks?|dangers?)\b",
      "Raw milk can carry listeria, E. coli, salmonella and campylobacter even from a clean, healthy animal, so health "
      "agencies advise pasteurizing it; it matters most for pregnant women, babies and small children, older people "
@@ -1922,6 +1964,13 @@ COOKING = (
 # and freezer's temperatures, organizing it, deli meat, spices and coffee. Checked last.
 STORAGE = (
     # a fifty-first mixed sweep, 2026-12-15: harvest kept in the kitchen
+    # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    (r"\b(?:dried|dehydrated|sun[- ]dried) (?:tomatoes|fruit|apples?|peppers|herbs|vegetables|food|mushrooms)\b[^?]*\b(?:mold\w*|fuzz\w*|spoiled)\b",
+     "Dried tomatoes or other dried food getting moldy: it wasn't dry enough, or it took on moisture. Throw out"
+     " anything with mold, the whole jar. Next time dry tomatoes until leathery with no moisture when squeezed "
+     "(other vegetables brittle), then condition them loosely in a jar for a week, shaking daily: drops on the "
+     "glass mean back in the dryer. Store airtight in the dark, and keep tomatoes in oil only in the fridge or "
+     "freezer (garlic or tomatoes in oil at room temperature risk botulism)."),
     (r"\bgreen tomato(?:es)?\b[^?]*\b(?:rott\w*|mold\w*|spoil\w*|going bad)\b",
      "Green tomatoes rotting while they ripen: sort them first, only clean, unbruised ones that had started to turn "
      "pale (fully green, hard ones often rot instead). Ripen them in a single layer, not touching, at 60 to 70 F, out "

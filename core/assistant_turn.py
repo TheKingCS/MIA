@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-eighth mixed day (fermenting, curing, smoking and drying troubles said as they are, 2026-12-15: 21 of 30
+    # went to the model, twelve with an answer kitchen_making or woods_rules had): kitchen_making's new rows (wet
+    # jerky, bitter smoke, a gray cure, bursting casings, sour kefir, a stuck ferment, flat beer, moldy dried food)
+    # and older rows widened. "The wine smells like rotten eggs" gets first_aid_floor's gas leak answer, a question
+    # for Zac.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:sauerkraut|kraut|kimchi) is (?:slimy|soft|mushy|pink)|there(?: are| is|'s|s) (?:a )?white (?:film|scum|layer) on (?:my|our|the) (?:pickles|sauerkraut|kraut|kimchi|ferment)|(?:my|our|the) (?:kimchi|sauerkraut|pickles|soup|stew) (?:is|are) too salty|(?:my|our|the) (?:fermented )?pickles are (?:soft|mushy)|(?:my|our|the) (?:kombucha )?scoby is moldy|(?:my|our|the) kefir is too (?:sour|tart)|(?:my|our|the) jerky (?:is|came out) too (?:tough|dry|hard)|(?:my|our|the) jerky came out (?:wet|soft|greasy)|(?:my|our|the) (?:dried|dehydrated|sun[- ]dried) (?:tomatoes|apples|fruit|peppers) got moldy|(?:my|our|the) smoked (?:meat|brisket|ribs|pork|chicken|fish) tastes bitter|(?:my|our|the) smoker won'?t hold (?:its |a )?(?:temperature|temp|heat)|(?:my|our|the) (?:ham )?cure turned the (?:meat|ham) (?:gray|grey|brown)|(?:my|our|the) sausage casings keep (?:bursting|splitting)|(?:my|our|the) sausage is (?:crumbly|dry)|(?:my|our|the) cheese didn'?t set|(?:my|our|the) (?:hard cider|cider|wine|mead|beer) stopped fermenting|(?:my|our|the) (?:beer|cider|mead|homebrew) is flat|(?:my|our|the) vinegar mother sank|(?:my|our|the) (?:dried )?beans won'?t soften|(?:my|our|the) onions are sprouting(?: in storage)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) maple syrup is cloudy"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-seventh mixed day (tree and woodlot troubles said as they are, 2026-12-15: 24 of 30 went to the model,
     # seven with an answer land_rules, woods_rules, craft_rules or offgrid_rules had): land_rules' new TREES rows and
     # older rows widened (mushrooms on the trunk, sap from the tree, a hedge bare at the bottom, a tree too close to
