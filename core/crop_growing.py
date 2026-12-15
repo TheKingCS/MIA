@@ -781,7 +781,8 @@ INDOOR_HOW = (
      "A drooping plant: feel the soil. Bone dry: water it well and it should perk up within hours. Wet and still dro"
      "oping: the roots are too wet and may be rotting: let it dry out, and if the roots are brown and mushy, see roo"
      "t rot. Also check for a cold draft, a hot window, or a recent move (it may just be settling in)."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|kill|stop|control) (?:fungus|soil) gnats\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|kill|stop|control) (?:fungus|soil) gnats\b|"
+     r"\b(?:fungus|soil) gnats\b[^?]*\b(?:on|in) (?:the |my |our )?(?:seedlings?|plants?|pots?|soil|houseplants?)\b",
      "Fungus gnats: they breed in wet potting soil. Let the top 2 inches dry out between waterings (the larvae die),"
      " water from the bottom for a while, and hang yellow sticky traps to catch the adults. Mosquito bits (BTi) soak"
      "ed in your watering water kill the larvae and are safe for people and pets. A layer of sand on top of the soil"
@@ -1310,6 +1311,99 @@ BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises tha
 
 
 SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off, strawberries uncovered; checked first
+    # a forty-ninth mixed sweep, 2026-12-15: greenhouse and seed-starting troubles said as they are
+    (r"\bseedlings?\b[^?]*\b(?:turning |are |going )?(?:yellow|pale)\b",
+     "Seedlings turning yellow: once they have their first true leaves they've used up the seed's food, so feed them "
+     "weekly with a fertilizer at quarter to half strength (seed starting mix has almost none). Lower leaves yellow "
+     "and soggy mix means too much water: let the top dry between waterings and water from below. Pale and stretching "
+     "means too little light. Old seed leaves (the first two) yellowing and dropping is normal."),
+    (r"\b(?:mold|mould|white fuzz|fuzz)\b[^?]*\b(?:seed starting|seedlings?|seed trays?|potting (?:mix|soil)|soil)\b|\b(?:seed starting (?:mix|soil)|seed trays?|seedlings?)\b[^?]*\b(?:moldy|mouldy|white fuzz)\b",
+     "White fuzz or mold on seed starting mix is too much moisture and too little air: it's on the surface, mostly "
+     "harmless to the seedlings. Take the humidity dome off once they sprout, water from below and only when the top "
+     "is dry, run a small fan on them for air, and scrape it off or sprinkle a little cinnamon. Stems pinching and "
+     "falling over at the soil is damping off, a different thing: those seedlings won't recover."),
+    (r"\bgreenhouse\b[^?]*\b(?:is |gets |getting )?(?:too hot|overheating|over ?heat\w*|cooking|roasting)\b",
+     "A greenhouse getting too hot: most crops stop growing above about 85 to 90 F and are damaged near 100. Open the "
+     "door and vents early on sunny days (even cold ones: a closed greenhouse heats fast), roll up the sides of a hoop"
+     " house, run an exhaust fan with an intake at the other end, and put 30 to 50 percent shade cloth over it in "
+     "summer. Water and damp the floor on hot days. Automatic vent openers need no power."),
+    (r"\bgreenhouse\b[^?]*\b(?:is |gets |getting )?(?:too cold|freezing|froze)\b",
+     "A greenhouse too cold at night: close it up an hour before sunset to hold the day's heat, add thermal mass (dark"
+     " water barrels along the north wall), a second layer of plastic or bubble wrap, and row cover or frost cloth "
+     "over the plants inside (each layer adds a few degrees). For heat, an electric heater with a thermostat on a GFCI"
+     " outlet is safest. A propane or kerosene heater must be one made for greenhouses, vented, with a CO alarm."),
+    (r"\bgreenhouse (?:fan|exhaust fan|vent fan|circulation fan)s?\b[^?]*\b(?:stopped|quit|isn'?t|is not|won'?t|not|died|broke)\b",
+     "A greenhouse fan that stopped: open the door and vents now if it's sunny, since it can overheat in an hour. "
+     "Check the breaker or GFCI, the thermostat setting (and that its probe isn't in the sun), then with the power "
+     "off, whether the blade spins freely; a seized motor or a dead capacitor on a shutter fan is a common, cheap fix."
+     " Clean dust and cobwebs off the shutters so they open."),
+    (r"\bgreenhouse heaters?\b[^?]*\b(?:quit|stopped|died|isn'?t|is not|won'?t|not|went out|broke)\b",
+     "A greenhouse heater that quit on a cold night: cover the plants with row cover or blankets, close everything up,"
+     " and set jugs of hot water among them while you fix it. Electric: the breaker or GFCI, the thermostat, and the "
+     "tip-over switch. Propane: the tank isn't empty or frozen, the pilot and thermocouple. Never run an unvented "
+     "propane, kerosene or charcoal heater in a closed greenhouse you go into: carbon monoxide. Keep heaters clear of "
+     "plastic and dry plants."),
+    (r"\b(?:tomato|pepper|cabbage|broccoli)?\s?seedlings?\b[^?]*\b(?:purple|purplish)\b|\bpurple\b[^?]*\b(?:stems?|undersides?|leaves)\b[^?]*\bseedlings?\b",
+     "Purple tomato seedlings (purple undersides and stems): usually too cold, around 55 F or below, which stops them "
+     "taking up phosphorus. Keep them warmer (65 to 75 F), especially the roots, and feed them a balanced fertilizer "
+     "at half strength. Once they're warm and fed, new leaves come in green. Some varieties are naturally purplish."),
+    (r"\b(?:transplants?|seedlings?|starts)\b[^?]*\b(?:are |is )?(?:wilting|wilted|drooping|droopy|flopping)\b",
+     "Transplants wilting after planting out is transplant shock: water them in well and keep the soil evenly moist "
+     "(not soggy) for the first week, shade them with a sheet, a board or row cover for a couple of days in sun or "
+     "wind, and plant on a cloudy afternoon next time. Harden them off over 7 to 10 days first. Most perk up in a few "
+     "days; wilting at the soil line with a pinched stem is damping off or cutworms."),
+    (r"\b(?:seedlings?|transplants?|starts|plants)\b[^?]*\b(?:got |are |is )?(?:sunburned|sunburnt|sun ?scald\w*|scorched|bleached|white patches)\b",
+     "Seedlings sunburned (white or papery patches on the leaves) went into strong sun before they were hardened off. "
+     "Burned leaves won't recover, but the plant grows new ones: keep them in light shade a few days, then harden them"
+     " off properly, an hour or two of sun the first day and a little more each day over a week. Don't fertilize until"
+     " they're growing again."),
+    (r"\bgrow lights?\b[^?]*\b(?:too close|too near|burn\w*|bleach\w*)\b",
+     "A grow light too close bleaches or burns leaves (pale, white or crispy tops). LED shop lights can sit 2 to 4 "
+     "inches above seedlings, strong LED grow panels 12 to 24 inches (follow the label), fluorescent tubes 2 to 3. "
+     "Hold your hand at leaf level: if it feels warm, raise it. Too far makes them leggy, so keep it just above them "
+     "and raise it as they grow. 14 to 16 hours a day, with darkness at night."),
+    (r"\bheat mats?\b[^?]*\b(?:too hot|overheat\w*|cooking|drying)\b|\bseedling (?:heat )?mats?\b[^?]*\btoo hot\b",
+     "A heat mat too hot: put it on a thermostat controller with the probe in the soil, set for 75 to 80 F for most "
+     "seeds (70 for lettuce and cool crops). Without one, set the tray on a board or folded towel over the mat. Take "
+     "the tray off the mat once most seeds are up: warm roots and a dome together breed damping off and leggy "
+     "seedlings. Never let a mat get wet or run under a dry, empty tray."),
+    (r"\b(?:seed trays?|flats?|cells|seed starting (?:mix|soil)|seedlings?)\b[^?]*\b(?:drying out|dry out|dries out)\b",
+     "Seed trays drying out too fast: until they sprout, keep a humidity dome or plastic wrap on and the mix evenly "
+     "moist. After, water from below: set the tray in an inch of water for 20 minutes until the top darkens, then "
+     "drain. Small cells dry fast under lights and a fan, so check daily, and pot up seedlings that have filled their "
+     "cells. Pre-moisten the mix before filling trays; dry mix sheds water."),
+    (r"\bcold frames?\b[^?]*\b(?:too hot|overheat\w*|cooking|roasting|hot inside)\b",
+     "A cold frame overheats fast: on a sunny day it can pass 100 F even when it's 40 out. Prop the lid open a few "
+     "inches when it's above about 45 F and sunny, wider as it warms, and close it in the afternoon to hold heat for "
+     "the night. A cheap automatic vent opener (no power needed) does it for you. A thermometer inside tells you."),
+    (r"\brow covers?\b[^?]*\b(?:blew off|blown off|blew away|keeps? blowing|won'?t stay)\b",
+     "Row cover that blew off: put it back and weigh the edges down every few feet with sandbags, rocks, boards or "
+     "soil, or hold it with landscape pins or clips on hoops. Leave some slack so the plants can grow and wind doesn't"
+     " rip it. Check that nothing froze or got eaten while it was off."),
+    (r"\bcuttings?\b[^?]*\b(?:aren'?t|are not|not|won'?t|didn'?t) (?:rooting|root|taking)\b|\bcuttings?\b[^?]*\b(?:rotting|rotted|wilting|died)\b",
+     "Cuttings that aren't rooting: take them from fresh, non-flowering growth, 4 to 6 inches with the lower leaves "
+     "off, dipped in rooting hormone, in a light mix (perlite and peat or coir), kept humid under a clear cover or bag"
+     " but not soggy, with bright indirect light and bottom warmth (70 to 75 F). Most softwood cuttings root in 2 to 6"
+     " weeks; hardwood ones take months. Rotting means too wet: more air and drier mix."),
+    (r"\b(?:potting (?:soil|mix)|soil|peat|seed starting (?:mix|soil))\b[^?]*\b(?:hydrophobic|repels water|won'?t (?:absorb|take|soak up) water|water runs (?:off|through))\b",
+     "Hydrophobic potting soil (water beads up or runs straight through): peat and dry mix shed water once dried out. "
+     "Soak the pot in a tub of water for 30 minutes until bubbles stop, or water a little, wait, and water again. A "
+     "drop of dish soap in a gallon of water helps it wet. Pre-moisten new mix before using it, and don't let pots dry"
+     " out completely."),
+    (r"\bhydropon\w*\b[^?]*\broots?\b[^?]*\b(?:brown|slimy|rotting|smell\w*)\b|\broots?\b[^?]*\b(?:brown|slimy)\b[^?]*\bhydropon\w*\b|\b(?:dwc|deep water culture|kratky)\b[^?]*\broots?\b[^?]*\b(?:brown|slimy)\b",
+     "Brown, slimy hydroponic roots are root rot (often pythium): the water's too warm or low on oxygen. Keep the "
+     "reservoir below about 70 F (shade it, add frozen water bottles), run an air pump and stone around the clock, "
+     "change the solution, and clean the reservoir. Cut off mushy roots; white, firm new ones mean it's recovering. "
+     "Brown roots that are firm can be just tea-colored nutrients."),
+    (r"\bgreenhouse doors?\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:close|shut|latch|stay (?:closed|shut))\b",
+     "A greenhouse door that won't close: the frame has usually racked (wind, frost heave or snow), so check it's "
+     "square with a level, tighten or add diagonal bracing, and adjust or shim the hinges. A sliding door: clean the "
+     "track and check the rollers. Meanwhile tie it shut or prop a board across so wind can't catch it and tear the "
+     "plastic."),
+    (r"\bshade cloth\b[^?]*\b(?:ripped|torn|tore|has a hole|blew)\b",
+     "Ripped shade cloth: knitted shade cloth won't run, so a patch of the same cloth zip-tied or sewn on with UV-"
+     "rated thread holds; woven cloth frays, so hem or tape the edges first. Shade cloth tape or greenhouse repair "
+     "tape works for small tears. Fasten it with clips or grommets every 2 to 3 feet so wind doesn't rip it again."),
     (r"\b(?:garden|beds?|raised beds?|plots?)\b[^?]*\b(?:ready|prep\w*)\b[^?]*\bspring\b|\bspring\b[^?]*\b(?:ready|prep\w*)\b[^?]*\b(?:garden|beds?)\b",
      "Getting garden beds ready in spring: wait until the soil crumbles when you squeeze a handful, since working it "
      "wet ruins its structure for the year. Pull back the mulch, cut down or turn in a cover crop 2 to 3 weeks before "
@@ -1348,7 +1442,7 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
      "(purple-brown patches on the canes, often from pruning wounds; cut them out below the damage, thin for air, "
      "prune in dry weather), cane borers (a wilted tip with two rings of punctures: cut 6 in below), or wet roots "
      "(root rot: they want raised beds or well-drained soil)."),
-    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|never) (?:come up|sprout|germinat\w*|grow)\b",
+    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|are not|never) (?:come up|coming up|sprout\w*|germinat\w*|grow\w*)\b",
      "Seeds that didn't come up, the usual causes: soil too cold (beans, squash and corn rot below about 60 F), too "
      "deep (plant about twice the seed's width), the soil dried out while they sprouted (keep it evenly moist), "
      "a crust they couldn't push through, old seed (do a paper towel test: 10 seeds rolled in a damp towel for a "
@@ -1417,7 +1511,7 @@ FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs
 
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
-    off and strawberries uncovered, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs,
+    off and strawberries uncovered, greenhouse and seed-starting troubles said as they are, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs,
     beans dried on the vine, a cover crop for clay, a pallet compost bin and seeds kept over winter, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
     basics, next;

@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-ninth mixed day (greenhouse and seed-starting troubles said as they are, 2026-12-15: 27 of 30 went to
+    # the model, and seedlings got sunburned would have met fix_rules' answer for a person's sunburn): crop_growing's
+    # new SPRING_GARDEN rows and its seeds-not-sprouting row widened; aphids, whiteflies and powdery mildew in the
+    # greenhouse are garden_trouble's. "Is the greenhouse too hot?" stays greenhouse_link's live reading.
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:\w+ )?seeds (?:aren'?t|are not|won'?t|didn'?t) (?:sprouting|sprout|germinate|germinating|come up|coming up)|(?:my|our|the) (?:\w+ )?seedlings are (?:turning )?(?:yellow|pale|purple)|there(?: are| is|'s|s) (?:a |some )?mold on (?:my|our|the) (?:seed starting mix|seed starting soil|soil|seedlings|seed trays?)|there(?: are| is|'s|s) (?:a |some )?fungus gnats(?: on| in) (?:my|our|the) (?:seedlings|plants|pots|soil|houseplants)|(?:my|our|the) greenhouse is (?:too hot|overheating|too cold(?: at night)?)|(?:my|our|the) greenhouse (?:fan|heater) (?:stopped working|quit|died|isn'?t working|broke)|(?:my|our|the) transplants are (?:wilting|drooping)|(?:my|our|the) (?:seedlings|transplants) got sunburn(?:ed|t)|(?:my|our|the) grow lights? (?:is|are) too close|(?:my|our|the) heat mat is too hot|(?:my|our|the) seed trays are drying out(?: too fast)?|(?:my|our|the) greenhouse has condensation(?: dripping)?|(?:my|our|the) cold frame is too hot|(?:my|our|the) row cover blew (?:off|away)|(?:my|our|the) seedlings have white fuzz on the soil|(?:my|our|the) cuttings (?:aren'?t|are not|won'?t) (?:rooting|root)|(?:my|our|the) potting (?:soil|mix) is hydrophobic|(?:my|our|the) hydroponic roots are (?:brown|slimy)|(?:my|our|the) greenhouse door won'?t (?:close|shut)|(?:my|our|the) shade cloth (?:ripped|tore|is ripped|is torn)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?(?:aphids|whiteflies) in (?:my|our|the) greenhouse|(?:my|our|the) plants in (?:my|our|the) greenhouse have powdery mildew"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-eighth mixed day (pests and cleaning said as they are, 2026-12-15: 22 of 30 went to the model, 15 with
     # an answer house_fixes or animal_facts had, and fruit flies met the house fly answer): house_fixes' new rows (mildew
     # in the shower, a stinking trash can) and older rows widened (a dirty oven, spiders, streaky windows, mosquitoes
