@@ -680,7 +680,7 @@ HORSES = (
      "Teaching a horse to lead: a halter and lead rope, you at its shoulder. Ask with light, steady pressure on the "
      "rope and release the instant it steps forward; repeat for stopping and backing. Short sessions, never "
      "wrapping the rope around your hand, and a helmet. A green or pushy horse is worth a trainer's help."),
-    (r"\btie\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\btie\w*\b",
+    (r"^(?!.*\b(?:pull\w* back|sets? back)\b).*(?:\btie\w*\b[^?]*\bhorses?\b|\bhorses?\b[^?]*\btie\w*\b)",
      "Tying a horse safely: at about eye level or higher, to something solid (never a fence board or a gate), "
      "with a quick-release knot or a tie with a breakaway (baling twine loop or a blocker ring), the rope short "
      "enough that it can't get a leg over, about an arm's length. Never tie by the reins."),
@@ -2199,6 +2199,108 @@ FOWL_TWO = (
 # Horses, a second round (a horse sweep, 2026-12-13: 16 of 40 went to the model): each names a horse, a pony, a
 # gelding, a halter, rain rot or a quick-release knot. Checked just after `HORSES`.
 HORSES_TWO = (
+    # an eighty-fifth mixed day (2026-12-15): horses, tack and riding said as they are, each went to the model
+    (r"\bsaddle\b[^?]*\b(?:rub\w*|sores?|white hairs?|pinch\w*|press\w*)\b[^?]*\bwithers\b|\bwithers\b[^?]*\b(?:rub\w*|sores?)\b",
+     "A saddle rubbing the withers sits too low: the tree's too wide for him, or the pad's flattened. Stop riding in it "
+     "until the sore heals. Check the fit: with the saddle on, no pad, girthed, two or three fingers should fit between "
+     "the pommel and the withers with you in it. A wither-relief pad or a shim pad helps a little; a narrower tree "
+     "or a saddle fitter fixes it."),
+    (r"\b(?:girth|cinch)\b[^?]*\b(?:sores?|galls?|rub\w*|raw|bald)\b",
+     "Girth sores (galls): the girth rubs where it's dirty, stiff or too loose. Rest him until it heals, clean it with "
+     "mild soap and keep it dry. Then a clean, soft girth (fleece or neoprene covers help), tightened in stages and "
+     "never pulled up hard all at once; check behind the elbows after every ride."),
+    (r"^(?!.*\b(?:drill|router|driver|screwdriver|auger|spade|forstner|bits)\b).*\bbit\b[^?]*\btoo (?:small|narrow|tight|big|wide)\b",
+     "Bit size: with the bit in his mouth and centered, about a quarter inch (a finger's width less) should show on "
+     "each side. Too small pinches the corners of his lips (rubs or sores there); too big slides and bangs his teeth. "
+     "Measure his mouth with a string or a bit gauge and get the size that fits."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:won'?t|doesn'?t|refuses to) (?:take|accept|open (?:his|her) mouth for) (?:the )?bit\b",
+     "A horse that won't take the bit: warm a cold bit in your hand first, slip your thumb into the gap behind his "
+     "front teeth to open his mouth, and don't bang his teeth with it. Have his teeth checked, since a sore mouth makes "
+     "it worse, and practice: bridle, a treat, take it off, a few times a day."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:pull\w* back|sets? back)\b[^?]*\b(?:tied|tie|when tied|hitching|post)\b",
+     "A horse that pulls back when tied: tie him at eye level or higher to something solid, with a quick-release knot "
+     "or a breakaway tie, never by the bridle. Teach him to give to pressure first with a lead rope on the ground, then "
+     "a tie ring that lets the rope slide (a blocker ring). Don't let him practice it: a panicked horse can flip over."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:threw|thrown|lost|pulled) (?:a |his |her )?shoe\b",
+     "A thrown shoe: look for it and its nails, so they don't end up in a hoof or a tire. Check the hoof for a nail "
+     "still in it or a broken wall, keep him in a soft pen or put a hoof boot on, and call your farrier to reset it. "
+     "Don't ride him on a bare foot used to a shoe. A pulled nail with blood or a limp: call your vet."),
+    (r"\bhoo(?:f|ves)\b[^?]*\b(?:crack\w*|split\w*|chipp\w*)\b",
+     "Cracked hooves: most are surface cracks from dry-and-wet weather or a long trim cycle. Get the farrier out "
+     "every 6 to 8 weeks, keep him out of mud-then-dust swings, and feed a balanced diet (biotin helps some horses, "
+     "slowly over months). A crack that runs up to the hairline, bleeds or makes him lame needs the farrier or vet now."),
+    (r"\b(?:frog|hoo(?:f|ves))\b[^?]*\b(?:smells?|stinks?|black goo|rott\w*)\b",
+     "A smelly frog is thrush: a bacterial infection from standing in wet, dirty footing. Pick the hooves out every "
+     "day, scrub the grooves, and treat with a thrush product (or diluted iodine) worked into the clefts. Keep him on "
+     "dry, clean ground. Deep thrush that reaches sensitive tissue (he flinches or limps) needs the farrier."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\bgirthy\b|\bgirthy\b",
+     "A girthy horse (pins his ears, bites or swells up when you tighten the girth): rule out pain first: ulcers are "
+     "a common cause, then a sore back or a poorly fitting saddle. Tighten slowly, a hole at a time while walking him, "
+     "with a soft girth. If it's new or bad, ask your vet about ulcers."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\bbuck(?:s|ed|ing|er)?\b(?![^?]*\b(?:deer|rut|antlers?|hunting|shot)\b)",
+     "A horse that bucks, especially into the canter: look for pain first: saddle fit, his back, teeth and feet, "
+     "and ulcers. If he's sound, it's often too much energy or confusion about the cue: lunge him first, ask clearly, "
+     "and work on transitions. Sit back, keep his head up and ride forward. A bucker isn't for a beginner: get a trainer."),
+    (r"\b(?:barn|herd) sour\b",
+     "A barn sour horse wants home and his friends. Work him near the barn and rest him away from it, so leaving is "
+     "easy and coming back is work. Ride out a little further each time, never let him rush home (walk the last stretch, "
+     "and turn away from the barn if he speeds up), and don't feed him the moment he comes back."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:won'?t|doesn'?t) (?:stand still )?(?:stand )?for the farrier\b|\b(?:won'?t|doesn'?t) "
+     r"stand for (?:the )?farrier\b",
+     "A horse that won't stand for the farrier: practice between visits, picking up each foot, holding it a little "
+     "longer each time, and tapping the hoof. Trim him in a quiet spot near his friends, with a calm handler at his "
+     "head. Rule out pain in his legs or back. Ask your vet about a mild sedative for the visit if he's dangerous."),
+    (r"\bscratches\b[^?]*\b(?:pasterns?|heels?|fetlocks?)\b|\b(?:horses?|pon(?:y|ies)|mares?|geldings?)\b[^?]*\bscratches\b|\bmud fever\b|\bpastern dermatitis\b",
+     "Scratches (mud fever): scabby, sore skin on the backs of the pasterns from wet and mud. Clip the hair, wash with "
+     "a mild antiseptic scrub, pat completely dry and gently pick off loose scabs; then keep the legs clean and dry, "
+     "with a barrier cream if he can't stay out of mud. Swelling or lameness: call your vet."),
+    (r"\b(?:mane|tail)\b[^?]*\b(?:falling out|rubbed out|thin\w*|missing|bald)\b",
+     "A mane or tail falling out: usually rubbing, from an itch: lice, sweet itch (biting midges), worms or dry skin. "
+     "Look for lice at the roots, deworm on schedule, and use a fly sheet or a midge-proof rug at dusk and dawn. Patchy "
+     "hair loss with scabs elsewhere: have your vet look."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:crib\w*|wind ?suck\w*)\b|\bcribbing\b",
+     "A horse that cribs (grabs a surface and sucks air) learned it from stress and boredom, often with ulcers. More "
+     "turnout with friends, more hay (slow feeders), less grain, and ask your vet about ulcers. A cribbing collar "
+     "stops it, but treat the cause; it rarely goes away fully."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\bweav\w*\b",
+     "A horse weaving in the stall is stressed from confinement: more turnout, a stall with a view of other horses "
+     "(a window or a stall guard), hay in front of him all day, and a stall mirror helps some. Weaving wears his legs "
+     "and feet, so move him outdoors as much as you can."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:dropping weight|losing weight|lost weight|getting thin|too thin|ribby)\b",
+     "A horse losing weight: start with his teeth (sharp points make him drop feed), worms (a fecal egg count), and "
+     "enough forage (about 2% of his weight a day in hay). Older horses may need a senior feed or soaked hay cubes. "
+     "If none of those is it, or he's off his feed, call your vet."),
+    (r"\bsaddle pad\b[^?]*\b(?:slips?|slides?|sliding|slipping)\b",
+     "A saddle pad that slips back: pull it up into the saddle's gullet before girthing so it tents above the withers, "
+     "fasten its billet loops or straps, and use a breastplate if the saddle itself slides back. A pad that won't stay "
+     "put can mean a saddle that doesn't fit."),
+    (r"\bstirrup leathers?\b[^?]*\b(?:stretch\w*|uneven|longer|different)\b",
+     "Stretched stirrup leathers: the one you mount from stretches first. Swap them left and right every few weeks so "
+     "they wear even, and punch a new hole if one is longer. Old, dry or cracked leathers can snap: replace them."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:spook\w*|shy\w*|scared of|afraid of)\b",
+     "A spooky horse: let him look at the scary thing from a distance he can stand still at, and walk closer only as "
+     "he relaxes (licking and chewing, head down). Reward him for standing calm, not for fussing. Daily practice with "
+     "tarps, bags and noise at home makes trail spooks smaller. Stay relaxed yourself, and wear a helmet."),
+    (r"\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:won'?t|doesn'?t) (?:pick|lift|give) (?:up )?(?:his|her|its) (?:feet|foot|hooves|hoof)\b",
+     "A horse that won't pick up his feet: stand at his shoulder facing his tail, run your hand down his leg, and "
+     "squeeze the chestnut or lean slightly into him; the moment he lifts, hold it a second, then set it down gently "
+     "and praise him. Short and every day. If he's suddenly unwilling, a sore leg on the other side may be the reason."),
+    (r"\bblanket\b[^?]*\b(?:rub\w*|bald)\b[^?]*\b(?:shoulders?|withers|chest)\b",
+     "A blanket rubbing his shoulders: it's too big and slides back, or the cut's wrong for his build. Measure him "
+     "(center of chest to the tail) and buy that size; a shoulder guard (a stretchy slinky bib) under it stops the "
+     "rubs. Take it off now and then to check, and give him a day off it on mild days."),
+    (r"\bbot(?: fly)? eggs?\b|\bbots on\b[^?]*\blegs?\b",
+     "Bot fly eggs: the little yellow specks glued to the hairs on his legs and shoulders. Scrape them off with a bot "
+     "knife or a pumice block every few days in late summer and fall; he licks them and they hatch in his mouth. "
+     "Deworm with ivermectin or moxidectin after the first hard frost to kill the larvae in his stomach."),
+    (r"^(?!.*\b(?:trailer|truck|cart|wagon|ball|hay|bale|dough)\b).*\b(?:horses?|pon(?:y|ies)|mares?|geldings?|stallions?|colts?|fill(?:y|ies)|mules?|donkeys?)\b[^?]*\b(?:rolling|rolls|rolled)\b",
+     "Rolling is how a horse scratches and dries off, and a mud roll after a bath is normal. Watch for colic: "
+     "rolling again and again, pawing, looking at his belly, sweating or not eating, or not passing manure. Those mean "
+     "call your vet now, and walk him gently while you wait."),
+    (r"\bfly masks?\b[^?]*\b(?:keeps? (?:coming|falling) off|comes? off|falls? off|won'?t stay)\b",
+     "A fly mask that keeps coming off: horses rub them off on posts or each other. Get the right size (snug but not "
+     "tight under the jaw), with a double hook-and-loop closure and an ear cover, or one that fastens to the halter. "
+     "Check his eyes daily; a mask that rubs makes sores."),
     (r"\b(?:does|do)\b[^?]*\b(?:horses?|pon(?:y|ies))\b[^?]*\bneed\b[^?]*\bshoes?\b|\bshould\b[^?]*\bshoe\b[^?]*\b(?:horse|pony)\b",
      "Shoes for a horse: many do fine barefoot with a trim every 6 to 8 weeks. Shoes help a horse working hard "
      "on rocky or paved ground, one with thin or weak hooves, or one needing corrective shoeing. Ask your "
@@ -3869,7 +3971,7 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "a raised spot the dogs and raccoons can't reach: a fed cat still hunts, and stays put. Fresh water that doesn't "
      "freeze, and a warm, dry place out of the wind with straw bedding (not hay or blankets, which hold damp). Never "
      "use rat poison where they hunt."),
-    (r"\bhorses?\b[^?]*\b(?:bit(?:es|ing|e)?|nip\w*)\b|\b(?:bit(?:es|ing)|nip\w*)\b[^?]*\bhorses?\b",
+    (r"^(?!.*\b(?:the|a|his|her|my) bit\b).*(?:\bhorses?\b[^?]*\b(?:bit(?:es|ing|e)?|nip\w*)\b|\b(?:bit(?:es|ing)|nip\w*)\b[^?]*\bhorses?\b)",
      "A horse that bites: often it's learned from hand-fed treats, so stop those, or give them only in a bucket. When "
      "he reaches with his teeth, a sharp sound and a quick bump of your elbow or a firm push away, at once, then carry "
      "on as if nothing happened; never slap his face, which makes him head-shy. Keep your space: he moves out of "
