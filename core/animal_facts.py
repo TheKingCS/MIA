@@ -806,7 +806,7 @@ RABBITS = (
      "Snuffles is Pasteurella, a bacterial respiratory infection: sneezing, thick white nasal discharge, matted front "
      "paws from wiping. Isolate the rabbit, improve ventilation (ammonia from urine sets it off), and ask a vet about "
      "antibiotics; many stay carriers, so breeders often cull. Keep a clean, airy rabbitry."),
-    (r"\bear mites?\b|\bear canker\b",
+    (r"\bear mites?\b|\bear canker\b|\brabbits?\b[^?]*\b(?:is |keeps? )?shak\w* (?:its|her|his) head\b",
      "Ear mites in rabbits: brown crusty scabs inside the ear, head shaking and scratching. Treat with a vet-advised "
      "ivermectin or selamectin, or oil in the ear to smother them, and never pick the crusts off (it hurts and "
      "bleeds). Treat every rabbit in contact and clean the cages."),
@@ -1499,7 +1499,7 @@ HENS = (
      " in the water by the label, right away. Prevent with dry, clean litter, clean water, medicated chick starter ("
      "or vaccinated chicks, not both) and letting them meet soil in small doses as they grow."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the )?(?:chickens?|hens?|flock|birds|layers|pullets) (?:from )?(?:pecking|picking on|bullying|attacking) (?:each other|one another|another hen|the new ones|a hen)\b|\bwhy (?:are|do) (?:my )?(?:chickens|hens) peck(?:ing)? each other\b"
-     r"|^\s*(?:my|our) (?:chickens|hens) (?:are|keep) peck\w* (?:each other|one another)\b",  # said as it is (a sixth mixed sweep)
+     r"|^\s*(?:my|our|the) (?:chickens|hens) (?:are|keep) peck\w* (?:each other|one another)\b",  # said as it is (a sixth mixed sweep)
      "Chickens pecking each other: some pecking order is normal, but blood starts real trouble; they're drawn to red"
      ". Separate a bleeding bird until healed, and treat the wound with a spray that's blue or tinted (blu-kote) so "
      "it's hidden. Then fix the cause: crowding (4 sq ft each inside, 10 outside), boredom (scratch, a cabbage to pe"
@@ -1594,7 +1594,7 @@ HENS = (
      "are just as good to eat. A rooster protects the flock and keeps order, but he's loud, can be hard on hens (and "
      "people), and many towns that allow hens forbid roosters."),
     (r"\b(?:wash|washing|rinse)\b[^?]*\b(?:fresh |farm )?eggs?\b|\beggs?\b[^?]*\b(?:washed|unwashed)\b|"
-     r"\bclean\w* (?:fresh |farm |chicken |the |my |dirty |muddy )?eggs\b|\bdirty eggs\b|"
+     r"\bclean\w* (?:fresh |farm |chicken |the |my |dirty |muddy )?eggs\b|\bdirty eggs\b|\beggs (?:are|look) (?:dirty|muddy|poopy)\b|"
      # farm or backyard eggs and the fridge (an egg sweep, 2026-12-13)
      r"\brefrigerat\w*\b[^?]*\b(?:fresh|farm|backyard|chicken) eggs\b|\b(?:fresh|farm|backyard|chicken) eggs\b[^?]*\brefrigerat\w*\b",
      "Fresh eggs: unwashed, they keep their bloom, a coating that seals out bacteria, and stay good on the counter about "
@@ -3463,6 +3463,54 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "and it's sound in days. Call the vet the same day if it won't put weight on the leg at all, there's swelling "
      "up the leg, a wound near a joint, or it rocks back on its heels with hot front feet (laminitis: call now and "
      "keep it off grass). Rest it in a stall or small pen until you know."),
+    # a fiftieth mixed sweep, 2026-12-15: chickens, ducks, rabbits and turkeys said as they are
+    (r"\bducks?\b[^?]*\b(?:made|make|making|turned|turn)\b[^?]*\bmud\w*\b|\bducks?\b[^?]*\b(?:pen|run|yard)\b[^?]*\b(?:muddy|mud ?hole|swamp)\b",
+     "Ducks turn any pen to mud: they dabble wherever there's water. Put the waterer and pool on a platform of gravel "
+     "or a pallet over a drained pit (or a wire-topped box), so the splash drains away, and move it every week or two."
+     " Deep wood chips or straw over the rest soak it up, and a run moved to fresh ground, or rested, lets it recover."
+     " Wet, dirty bedding causes bumblefoot and sour smells."),
+    (r"\bducks?\b[^?]*\b(?:aren'?t|are not|not|stopped|quit|won'?t) (?:laying|lay)\b",
+     "Ducks that stopped laying: short days (they slow in fall and winter; a light giving 14 to 16 hours restarts "
+     "them), molt, age (well past two or three years they lay less), stress from a move or a predator, or feed: they "
+     "need a layer ration with niacin and oyster shell, not scratch or bread. Ducks also hide eggs: they lay early in "
+     "the morning, so keep them in until about 9 and look in the bedding and the pond edge."),
+    (r"\brabbits?\b[^?]*\b(?:runny|weepy|watery|crusty|gunky|goopy) eyes?\b|\brabbits?\b[^?]*\beyes?\b[^?]*\b(?:runny|weep\w*|discharge|crust\w*)\b",
+     "A rabbit with runny eyes: wipe them with a clean cloth and saline, and look for a cause. Dust from hay or "
+     "bedding, ammonia from a dirty cage, or a blocked tear duct are common; tooth roots overgrowing into the duct "
+     "cause it too. Thick white or yellow discharge, sneezing or a wet nose is snuffles (pasteurella): keep it apart "
+     "from the others and see a vet for antibiotics. Clean the cage and air it out."),
+    (r"\brabbit'?s?\b[^?]*\bteeth\b[^?]*\b(?:too long|overgrown|growing|crooked|long)\b|\b(?:overgrown|long) teeth\b[^?]*\brabbits?\b",
+     "A rabbit's teeth grow all its life, worn down by chewing hay. Front teeth too long or crooked (malocclusion) "
+     "means it can't wear them evenly: a vet trims or files them, and some rabbits need it every few weeks; clipping "
+     "with nail clippers can split them. Give unlimited grass hay and safe wood to chew. A rabbit that drools, drops "
+     "food or stops eating may have overgrown back teeth: see a vet soon."),
+    (r"\b(?:doe|rabbit|mother rabbit)\b[^?]*\b(?:killed|ate|eating|kill\w*|abandon\w*|scattered)\b[^?]*\b(?:babies|kits|kindle|young|litter)\b",
+     "A doe that killed or ate her kits: it happens most with first litters and from stress (a dog, predators, noise, "
+     "being moved), being disturbed at the nest, or a dead kit she cleaned up. Give her a quiet, covered nest box a "
+     "few days before she kindles, plenty of hay and water and a good pellet, and check the nest quickly once a day. "
+     "Most does do better the next time; one that does it twice shouldn't be bred again."),
+    (r"\b(?:chicken |poultry |the |duck )?waterers?\b[^?]*\b(?:froze|frozen|freezing|freezes)\b",
+     "A frozen chicken waterer: bring out fresh, warm water now (morning and afternoon in a hard freeze), and keep a "
+     "second waterer to swap. For winter, a heated base under a metal waterer, a heated poultry waterer, or a black "
+     "rubber pan in the sun. Use heaters made for it, cords out of reach, on a GFCI outlet, and nothing touching "
+     "bedding: a heat lamp in a coop is a common cause of barn fires."),
+    (r"\b(?:coop|hen ?house|barn|brooder|duck house)\b[^?]*\b(?:smells?|stinks?|reeks?)\b[^?]*\bammonia\b|\bammonia\b[^?]*\b(?:coop|hen ?house|brooder)\b",
+     "A coop that smells of ammonia is wet manure, and it damages the birds' lungs and eyes. Clean out the wet "
+     "bedding, dry the floor, and add fresh dry litter (pine shavings or straw); stir it often, or use deep litter "
+     "with enough carbon to stay dry. Fix leaks and the waterer drip, and open vents high up (about a square foot per "
+     "bird) so moist air gets out without a draft on the roost. If you smell it at the door, it's already too strong "
+     "for them."),
+    (r"\beggs?\b[^?]*\b(?:aren'?t|are not|didn'?t|did not|won'?t|never) (?:hatch\w*)\b|\bnone of\b[^?]*\beggs?\b[^?]*\bhatch\w*\b",
+     "Eggs that aren't hatching: candle them at day 7 to 10 to sort clear ones (not fertile: too many hens for the "
+     "rooster, an old or young rooster, cold weather) from ones that started and died. Deaths come from temperature "
+     "(99.5 F in a forced-air incubator, checked with a second thermometer), humidity (about 45 to 55 percent, raised "
+     "to 65 to 70 the last 3 days), not turning, power cuts, or old or washed eggs. Chicken eggs take 21 days, ducks "
+     "28: give a few extra days before giving up."),
+    (r"\bturkeys?\b[^?]*\b(?:sick|ill|lethargic|not eating|won'?t eat|droopy|dying|died)\b",
+     "A sick turkey: separate it into a quiet, warm pen with water and feed. Look for yellow droppings or a darkened "
+     "head (blackhead, carried by chickens and their worms, so keep turkeys apart from chickens), wheezing or swollen "
+     "eyes (respiratory), or lameness. Turkeys hide illness and go downhill fast: call a poultry vet or your state's "
+     "extension poultry lab, which can test a bird that dies."),
     (r"\b(?:chickens?|hens?|flock|birds|coop|roosters?)\b[^?]*\b(?:mites?|lice|louse)\b|\b(?:mites?|lice)\b[^?]*\b(?:chickens?|hens?|coop)\b",
      "Mites or lice on chickens: check a few birds at night with a flashlight, under the wings and around the vent "
      "(red mites hide in the coop's cracks by day and feed at night; northern fowl mites and lice stay on the bird). "

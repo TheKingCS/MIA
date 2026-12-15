@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fiftieth mixed day (chickens, ducks, rabbits and turkeys said as they are, 2026-12-15: 18 of 30 went to the
+    # model, nine with an answer animal_facts or animal_care had, and blood in the eggs would have met animal_care's
+    # blood on the shell): animal_facts' new rows (a muddy duck pen, ducks not laying, a rabbit's eyes and teeth, a
+    # doe and her kits, a frozen waterer, an ammonia coop, eggs not hatching, a sick turkey) and older rows widened.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:chickens|hens) are pecking each other|there(?: are| is|'s|s) (?:a |some )?blood (?:spots )?in (?:my|our|the) eggs|(?:a|my|our|the|one) (?:chicken|hen) has a swollen foot|(?:my|our|the) eggs are (?:dirty|muddy)|(?:a|my|our|the|one) chick has (?:pasty|pastey) butt|(?:my|our|the) ducks (?:made|have made) (?:my|our|the) (?:pen|run|yard) muddy|(?:my|our|the) ducks (?:aren'?t|are not|stopped|quit) laying|(?:my|our|the) rabbit has (?:runny|weepy|watery|crusty) eyes|(?:my|our|the) rabbit'?s teeth are (?:too long|overgrown)|(?:my|our|the) doe (?:killed|ate) her (?:babies|kits|litter)|(?:my|our|the) rabbit is shaking (?:its|her|his) head|(?:my|our|the) (?:chicken |duck )?waterer (?:froze|is frozen)|(?:my|our|the) coop smells (?:like|of) ammonia|there(?: are| is|'s|s) (?:a |some )?(?:mites|lice) on (?:my|our|the) (?:chickens|hens)|(?:my|our|the) eggs (?:aren'?t|are not|didn'?t) hatch(?:ing)?|(?:my|our|the) turkey is (?:sick|not eating)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) chickens won'?t go in(?:to)? (?:my|our|the) coop(?: at night)?|(?:a|my|our|the|one) chicken has a runny nose"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-ninth mixed day (greenhouse and seed-starting troubles said as they are, 2026-12-15: 27 of 30 went to
     # the model, and seedlings got sunburned would have met fix_rules' answer for a person's sunburn): crop_growing's
     # new SPRING_GARDEN rows and its seeds-not-sprouting row widened; aphids, whiteflies and powdery mildew in the
