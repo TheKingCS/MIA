@@ -341,6 +341,85 @@ AQUA = (
 )
 
 POND = (
+    # a sixty-seventh mixed sweep, 2026-12-15: the pond and the creek said as they are
+    (r"\bpond liner\b[^?]*\b(?:hole|tear|torn|rip|ripped|puncture\w*|leak\w*)\b|\b(?:hole|tear|rip) in (?:the |my )?(?:pond )?liner\b",
+     "A hole in a pond liner: drop the water just below it, clean and dry the area, and patch it with a kit "
+     "made for that liner (EPDM rubber: primer and a peel-and-stick EPDM patch; PVC: a PVC patch and cement), "
+     "the patch at least 2 in bigger than the hole all around and rounded at the corners. Let it cure as the "
+     "kit says before refilling. Find a slow leak by letting the level drop until it stops: the leak is at that"
+     " line."),
+    (r"\bpond\b[^?]*\b(?:has |full of |breeding )?mosquito\w*\b|\bmosquito\w*\b[^?]*\b(?:in|breeding in) (?:the |my )?pond\b",
+     "Mosquitoes in a pond: fish eat the larvae (minnows, bluegill or mosquitofish where they're allowed), and "
+     "moving water from a pump, fountain or aerator keeps them from laying. Mosquito dunks or bits (Bti) kill "
+     "only mosquito larvae and are safe for fish, pets and livestock. Clear the still, weedy shallows at the "
+     "edges and dump buckets, tires and anything else holding water nearby, which breed more than a pond does."),
+    (r"\bpond\b[^?]*\b(?:smells?|stinks?|reeks?)\b",
+     "A smelly pond is short of oxygen: rotting leaves and muck on the bottom, an algae die-off, or too many "
+     "fish and too much feed. A rotten-egg smell is muck with no oxygen. Run an aerator (bottom diffuser best) "
+     "or a fountain, rake out leaves, stop feeding for a while, and use beneficial bacteria and muck pellets. "
+     "Keep runoff from manure and fertilizer out of it. A sudden smell with dead fish is a fish kill: aerate "
+     "right away."),
+    (r"\bmuskrats?\b[^?]*\b(?:dig\w*|burrow\w*|tunnel\w*|in)\b[^?]*\b(?:dam|bank|pond|levee)\b|\bmuskrats?\b[^?]*\bpond\b",
+     "Muskrats tunneling in a dam can leak it or wash it out, so act early. Trap them (body-grip traps set in "
+     "the tunnel entrance underwater, or live traps, where your state's season and rules allow), then fill the "
+     "burrows. Keep them out with riprap (rock) along the waterline or welded wire buried into the bank face, "
+     "and keep the dam mowed so there's no cover. A dam with many holes needs the bank dug and recompacted."),
+    (r"\bcreek ?bank\b[^?]*\b(?:erod\w*|washing away|caving in|falling in|collapsing)\b|\b(?:creek|stream|river)\b[^?]*\bbank\w*\b[^?]*\b(?:erod\w*|washing away|caving)\b",
+     "A creek bank eroding: plant it. Willow and dogwood stakes (live cuttings pushed into the bank in late "
+     "winter) root fast and hold soil; native grasses above them. Keep livestock off it with a fence and a "
+     "hardened crossing. On an outside bend, rock (riprap) at the toe stops the worst. Don't straighten or dump"
+     " fill in the creek: that's usually regulated and moves the erosion downstream. Your conservation district"
+     " often helps and pays for some of it."),
+    (r"\b(?:creek|stream|brook)\b[^?]*\b(?:dried up|dry|stopped running|quit running)\b",
+     "A creek drying up in late summer is common for small streams: it comes back with fall rain. Meanwhile, "
+     "give livestock other water (a tank or a pond), and dig nothing in the bed. If it's drying earlier each "
+     "year, look upstream: new wells, ponds or clearing can lower the water table. A spring-fed creek that "
+     "stops completely is worth reporting to your conservation district."),
+    (r"\bbeavers?\b[^?]*\b(?:dammed|damming|dam|flood\w*|cutting|chewing|took down)\b",
+     "Beavers damming a creek: tearing the dam out only works for a night, they rebuild. A pond leveler (a "
+     "perforated pipe through the dam, caged so they can't hear or block the inflow) holds the water where you "
+     "want it. Wrap the trees you want to keep with welded wire 3 to 4 ft high, or paint the trunks with latex "
+     "paint mixed with sand. Trapping or removal is regulated in most states: check before you do it."),
+    (r"\b(?:geese|ducks)\b[^?]*\b(?:messing up|mess\w*|pooping|droppings|ruining)\b[^?]*\bpond\b",
+     "Geese messing up a pond: they like short grass running to open water, where they can see. Let a strip of "
+     "tall grass and plants grow 10 to 20 ft wide around the edge, string a line or two of fishing line or wire"
+     " across the pond, and chase them early in spring before they nest. A dog helps. Canada geese, their nests"
+     " and eggs are protected, so don't harm them without checking the rules."),
+    (r"\bsnapping turtles?\b|\bturtles?\b[^?]*\b(?:eating|ate|got|taking)\b[^?]*\b(?:ducklings|ducks|goslings|fish)\b",
+     "A snapping turtle taking ducklings: keep the ducklings off the pond until they're bigger (a few weeks "
+     "old). Trap the turtle with a turtle trap or hoop net baited with fish, check it daily, and move it to "
+     "another water body if your state allows; snappers are protected or have seasons in some states. Handle "
+     "one only by the back of the shell near the tail, never near the head: the bite is serious."),
+    (r"\bpond\b[^?]*\b(?:has |full of )leech\w*\b|\bleech\w*\b[^?]*\bpond\b",
+     "Leeches in a pond are normal and mostly harmless. To have fewer: keep the shallow, weedy edges cleared, "
+     "rake out muck, and stock fish that eat them (bluegill, sunfish, bass). Pull one off by sliding a "
+     "fingernail under the small end and then the big end; don't burn or salt it on. Wash the bite and keep it "
+     "clean."),
+    (r"\bpond\b[^?]*\b(?:too shallow|is shallow|filling in|silting in|full of silt|full of muck)\b",
+     "A pond too shallow is usually filling with silt and muck. Fish need some of it 8 to 10 ft deep to get "
+     "through summer heat and winter ice. Slow what fills it: grass and plants around the edge and a silt trap "
+     "or small basin where the water comes in. To deepen it, drain or draw it down in late summer and dig out "
+     "the muck with an excavator (spread it on a field, it's good soil), or dredge. Shallow edges are where "
+     "weeds grow, so make the sides steep, 3 to 1."),
+    (r"\bpond pump\b[^?]*\b(?:stopped|quit|won'?t|isn'?t|not)\b|\bfountain pump\b[^?]*\b(?:stopped|quit)\b",
+     "A pond pump that stopped: check power first (a GFCI that tripped, a breaker), then pull the pump and "
+     "clean the intake screen and impeller: string algae and leaves clog most of them. A hum with no flow is a "
+     "stuck impeller (free it) or a dead one. Never run it dry. Unplug before you reach into the water."),
+    (r"\b(?:pond )?fish\b[^?]*\b(?:aren'?t|are not|not|won'?t) (?:growing|getting bigger)\b|\bstunted (?:fish|bluegill|bass)\b",
+     "Pond fish not growing: too many fish for the food. Lots of small bluegill and few big ones means too few "
+     "bass: keep the bluegill you catch and put the bass back. Lots of skinny bass means too many bass: keep "
+     "some small ones. Feed pellets for faster growth (what they clean up in 5 minutes), and fertilize only if "
+     "the pond is clear and has no weed trouble."),
+    (r"\b(?:the |my |our )?spring\b[^?]*\b(?:running dry|dried up|going dry|slowing|stopped (?:running|flowing))\b",
+     "A spring running dry: most slow in late summer and drought and come back with fall and winter rain. "
+     "Measure its flow (seconds to fill a bucket) monthly so you know its normal. Clean the spring box and "
+     "pipe, since roots and sediment choke the flow. Store water when it runs strong (a cistern or tank). If it"
+     " fails earlier every year, something upslope may have changed: a new well, logging or a pond."),
+    (r"\bditch\b[^?]*\b(?:full of water|full|standing water|won'?t drain|not draining|flooded)\b",
+     "A ditch full of water isn't draining: something downstream holds it (a plugged culvert, a beaver dam, "
+     "silt or weeds in the bottom) or the ditch is flat. Clear the outlet and culvert first, then clean out "
+     "silt and plants so it slopes the whole way. A ditch that holds water in wet weather and drains in a day "
+     "or two is doing its job; one that stays full breeds mosquitoes."),
     (r"\b(?:what|which|best)\b[^?]*\bfish\b[^?]*\b(?:stock|put)\b|\bstock\w*\b[^?]*\bpond\b[^?]*\bwith\b|\bwhen\b[^?]*"
      r"\bstock\w*\b[^?]*\bpond\b",
      "Stocking a farm pond, the usual extension way: largemouth bass with bluegill (and redear sunfish) for a pond of "
@@ -397,14 +476,14 @@ POND = (
      "6.8 to 7.2 in aquaponics), alkalinity (above 20 mg/L), and in tanks ammonia and nitrite (both near zero: above "
      "about 1 mg/L ammonia or 0.5 nitrite harms fish) and nitrate. A freshwater test kit with liquid reagents beats "
      "strips. Test in the morning, when oxygen is lowest."),
-    (r"\b(?:cattails?|weeds?|plants?|lily pads|duckweed|watermeal)\b[^?]*\bponds?\b|\bponds?\b[^?]*\b(?:cattails?|weeds?|lily "
+    (r"\b(?:cattails?|weeds?|plants?|lily pads|duckweed|watermeal)\b[^?]*\bponds?\b|\bponds?\b[^?]*\b(?:cattails?|duckweed|watermeal|weeds?|lily "
      r"pads)\b|\bgrass carp\b",
      "Weeds in a pond: keep the edges 2 to 3 ft deep (cattails and rushes need shallow water), cut cattails below the "
      "water line in late summer, rake out floating weeds, and shade with pond dye. Grass carp (sterile triploid ones, "
      "with a state permit) eat submerged weeds, about 5 to 15 an acre, but not cattails or algae mats. Herbicides "
      "must be labeled for water and used by the label (some states need a permit), never over the whole pond at once "
      "in summer. Duckweed for feed is another matter: grown in its own shallow tank, it doubles in days."),
-    (r"\bpond\b[^?]*\b(?:leak\w*|won'?t hold water|losing water|seep\w*)\b|\b(?:stop|fix|seal)\w*\b[^?]*\bpond\b[^?]*\bleak\w*\b",
+    (r"\bpond\b[^?]*\b(?:leak\w*|won'?t hold water|losing water|seep\w*)\b|\b(?:pond )?dam\b[^?]*\b(?:is )?(?:leak\w*|seep\w*)\b|\b(?:stop|fix|seal)\w*\b[^?]*\bpond\b[^?]*\bleak\w*\b",
      "A leaking farm pond: first rule out evaporation (a bucket of pond water set in the pond's edge loses the same if "
      "it's only that). For a seeping bottom: drain or draw it down and spread sodium bentonite (about 1 to 3 lb a "
      "sq ft, mixed into the top inches and packed), or compact a clay liner, or a flexible liner for a small pond. "
@@ -415,7 +494,7 @@ POND = (
      "(lighter, cheaper, tougher to puncture) for a backyard or small pond; preformed plastic shells for small water "
      "gardens. Size: length plus twice the depth plus 2 ft, the same for width. Lay it over sand or an underlayment "
      "fabric with stones and roots cleared, and keep the edge above the water line under stones."),
-    (r"\bpond\b[^?]*\b(?:freez\w*|ice|winter\w*)\b|\b(?:freez\w*|ice)\b[^?]*\bpond\b",
+    (r"\bpond\b[^?]*\b(?:freez\w*|froze|ice|winter\w*)\b|\b(?:freez\w*|ice)\b[^?]*\bpond\b",
      "A pond in winter: fish need a hole in the ice for gas to escape and oxygen to get in, mostly in a small or "
      "shallow pond. A floating de-icer or a bubbler near the surface keeps one open; never break ice by pounding (the "
      "shock harms fish). Clear snow off part of clear ice so light reaches the plants. Stop feeding below about 50 F. "
@@ -436,7 +515,7 @@ POND = (
      "scum or blue-green streaks (some make toxins; keep dogs out too), after heavy rain or near livestock runoff, and "
      "with open cuts. In warm water in a hot summer, keep your head above water and wear nose clips (a rare "
      "amoeba in warm fresh water can enter through the nose)."),
-    (r"\boverflow (?:pipe|spillway)\b|\b(?:spillway|drop inlet|trickle tube)\b",
+    (r"\boverflow (?:pipe|spillway)\b|\bpond overflow\b|\boverflow\b[^?]*\bwash\w* out\b|\b(?:spillway|drop inlet|trickle tube)\b",
      "A pond's overflow pipe (principal spillway): a pipe through the dam, often with a riser, that carries normal "
      "flow out at the right water level so water never tops the dam. An emergency spillway, a wide grassed channel "
      "around one end, carries big storms. Both need sizing for the watershed; the NRCS (your local USDA office) "

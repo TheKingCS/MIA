@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-seventh mixed day (the pond and the creek said as they are, 2026-12-15: 23 of 30 went to the model;
+    # a liner hole, mosquito, smell, muskrat, creek, beaver, geese, turtle, leech, silt, pump, stunted fish,
+    # spring and ditch row each in land_rules' POND)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )fish are dying in the pond|(?:the |my |our )pond (?:smells|stinks)(?: bad)?|(?:the |my |our )pond froze over|(?:the |my |our )muskrats are digging in the dam|(?:the |my |our )(?:pond )?dam is leaking|(?:the |my |our )pond water is muddy|(?:the |my |our )creek bank is eroding|(?:the |my |our )creek (?:dried up|is dry)|(?:the |my |our )beavers dammed (?:the|our|my) creek|(?:the |my |our )pond has (?:duckweed|leeches|mosquitoes)(?: on it| in it)?|(?:the |my |our )geese are messing up the pond|(?:the |my |our )snapping turtle is eating the ducklings|(?:the |my |our )pond overflow is washing out|(?:the |my |our )pond is too shallow|(?:the |my |our )herons are eating the fish|(?:the |my |our )pond liner has a hole(?: in it)?|(?:the |my |our )pond pump stopped working|(?:the |my |our )pond fish aren'?t growing|(?:the |my |our )spring is running dry|(?:the |my |our )ditch is full of water"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )culvert is (?:plugged|clogged)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-sixth mixed day (beekeeping said as it is, 2026-12-15: 12 of 30 went to the model; cross comb and
     # pollen rows in animal_facts' BEES_FOUR; "the smoker won't stay lit" stays the model's: a meat smoker too)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
