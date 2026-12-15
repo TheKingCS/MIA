@@ -496,6 +496,74 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a seventeenth mixed sweep (2026-12-14): house troubles said as they are
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    # a fifty-third mixed sweep, 2026-12-15: the roof and the outside of the house said as they are
+    (r"\bshingles?\b[^?]*\b(?:curl\w*|cupp\w*|buckl\w*|lifting|losing (?:their )?granules|bald)\b",
+     "Curling or cupped shingles mean the roof is near the end of its life, or the attic runs too hot and damp (poor "
+     "ventilation cooks them from below). A few can be glued down with roofing cement on a mild day; widespread "
+     "curling, bald spots and granules in the gutters mean it's time to plan a new roof before it leaks. Check the "
+     "attic vents and insulation either way. Look from the ground or a ladder, not by walking on a steep or old roof."),
+    (r"\b(?:roof |chimney |step |drip edge )?flashing\b[^?]*\b(?:loose|lifting|bent|pulled up|came off|rusted|gap)\b",
+     "Loose flashing lets water into the roof around the chimney, vents and walls. Press it back and fasten it with "
+     "roofing nails or screws with neoprene washers into solid wood, then seal the nail heads and edges with roofing "
+     "sealant (not plain caulk). Rusted or torn flashing should be replaced, and chimney flashing that's tucked into "
+     "the mortar may need the joint repointed. On a steep or high roof, have a roofer do it."),
+    (r"\b(?:vinyl |wood )?siding\b[^?]*\b(?:loose|came off|blew off|falling off|flapping|pulled away)\b",
+     "Loose vinyl siding: it's hung, not nailed tight, so a panel that's come unhooked can be snapped back with a "
+     "siding zip tool (unlock the panel above, hook the loose one's lip into the one below, press it home). Nails go "
+     "in the center of the slots, not tight, so it can move with the heat. Wood siding: nail it back with galvanized "
+     "or stainless nails into the studs, and caulk and paint the gaps."),
+    (r"\bvinyl siding\b[^?]*\b(?:warp\w*|wavy|buckl\w*|melt\w*|rippl\w*)\b",
+     "Warped vinyl siding: waves or buckles usually mean it was nailed too tight to move with the heat; melted spots "
+     "come from a grill or reflected sun off a low-e window. Nailed too tight: unlock the panel, back the nails off a "
+     "little (centered in the slots), and it can lie flat again. Melted or badly buckled panels need replacing, and "
+     "move the grill at least 10 ft away."),
+    (r"\bsoffits?\b[^?]*\b(?:hole|holes|torn|missing|damaged|gap|open)\b",
+     "A hole in the soffit is an open door for squirrels, bats, birds and wasps into the attic. Check nothing is "
+     "living there first (watch at dusk; bats are protected in many places, so they must leave on their own before you"
+     " seal it). Then patch it with a matching soffit panel, or a piece of plywood or aluminum, and cover vent holes "
+     "with hardware cloth, never solid, so the attic still breathes."),
+    (r"\bwindow ?sills?\b[^?]*\b(?:rott\w*|soft|punky|decayed)\b|\brott\w* window ?sills?\b",
+     "A rotted window sill: probe it with a screwdriver to find how far it goes. Small soft spots: dig out the rot, "
+     "let it dry, soak it with a wood hardener, fill with exterior epoxy wood filler, sand and paint. Rot across most "
+     "of the sill means replacing it. Then find why: missing caulk, peeling paint, or a sill that slopes in. Seal and "
+     "paint every face, and keep water running off it."),
+    (r"^(?![^?]*\b(?:car|truck|van|suv|jeep|tractor|camper|rv|phone|screen|crank|latch|lock)\b)[^?]*?(?:\b(?:windows?|glass|panes?) (?:is |are |got )?(?:cracked|broken|shattered)\b|\b(?:cracked|broken) (?:window|glass|pane)\b)",
+     "A cracked window: put clear packing tape over the crack on both sides for now (it keeps it from spreading and "
+     "keeps out drafts), and plastic over it if it's broken through. Wear gloves and eye protection near broken glass."
+     " A single pane in an old wood sash can be reglazed yourself; a double-pane unit is ordered by size from a glass "
+     "shop or the window maker (often under warranty)."),
+    (r"\bstorm doors?\b[^?]*\b(?:broke\w*|won'?t (?:close|latch|stay)|slams?|sagging|closer)\b",
+     "A storm door that's broken: most trouble is the closer, the tube at the top. If it slams or won't close, adjust "
+     "the screw on the end of the closer, or replace the closer (cheap, two pins). If it won't latch, adjust or move "
+     "the strike plate; if it sags, tighten the hinge screws into the frame. A wind chain stops it from blowing open "
+     "and bending."),
+    (r"\b(?:porch|outdoor|outside|front door|back door|garage) lights?\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:turn on|come on|work\w*)\b",
+     "A porch light that won't turn on: try a new bulb first (outdoor bulbs wear faster in cold and heat). Check the "
+     "switch, any dusk-to-dawn sensor (cover it to test) or motion sensor and its setting, and the breaker and GFCI "
+     "(outdoor circuits are often on a GFCI in the garage, bathroom or basement). If it's still dead, shut off the "
+     "breaker before opening the fixture: water inside and corroded connections are common."),
+    (r"\bfoundations?\b[^?]*\b(?:crack\w*|has a crack)\b|\bcrack\w*\b[^?]*\bfoundations?\b",
+     "A crack in the foundation: hairline cracks (narrower than 1/8 inch) from concrete shrinking are common and "
+     "mostly cosmetic: seal them against water with masonry caulk or epoxy injection. Watch for cracks wider than 1/4 "
+     "inch, ones that are growing (mark the ends and date it), horizontal cracks or a bowed wall, stair-step cracks in"
+     " block, or doors and windows sticking: those mean movement, and a structural engineer should look. Fix gutters "
+     "and grading so water drains away first."),
+    (r"\b(?:concrete |front |back |porch |cement )?steps? (?:is |are )?(?:crumbl\w*|flak\w*|spall\w*|falling apart|broken|cracked)\b(?![^?]*\bstool\b)",
+     "Crumbling concrete steps (spalling) are freeze-thaw and salt at work. Chip off the loose concrete down to sound,"
+     " clean it, and rebuild with a bonding agent and a patching or vinyl concrete repair mix, shaping the edge with a"
+     " form board; cure it slowly. Badly broken steps are safer replaced. Meanwhile, mark the bad edge. Use sand, not "
+     "salt, on concrete in its first winter, and seal it every few years."),
+    (r"\bbricks?\b[^?]*\b(?:crumbl\w*|flak\w*|spall\w*|falling apart|chipping)\b",
+     "Crumbling brick (the face flaking off) is water getting in and freezing, often from a leaking gutter or "
+     "downspout, or hard modern mortar or sealer that traps moisture. Fix the water first. Badly spalled bricks can be"
+     " chiseled out and replaced with matching ones, and joints repointed with a soft mortar (Type N or O, or lime for"
+     " old brick), never harder than the brick. Never pressure-wash or seal old brick with a non-breathable coating."),
+    (r"\bgarage doors?\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:open|go up|lift|come up)\b",
+     "A garage door that won't open: check the remote batteries and the wall button, that the opener has power, and "
+     "the lock switch on the wall panel. A loud bang, then the door won't lift, is usually a broken torsion spring: "
+     "don't try to lift it or touch the springs or cables, they hold enormous force and can kill. Leave it closed and "
+     "call a garage door technician. If the opener hums but the door doesn't move, the manual release may be pulled, "
+     "or the spring's broken."),
     (r"\bdeck boards?\b[^?]*\b(?:cupp\w*|cupp?ed|curl\w*|warp\w*)\b",
      "Cupping deck boards: the underside is wetter than the top, usually from poor airflow under a low deck or a board "
      "laid bark-side up. Let them dry through a warm spell, then screw them down firmly (two screws at each joist); a "

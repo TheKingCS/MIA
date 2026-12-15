@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-third mixed day (the roof and the outside of the house said as they are, 2026-12-15: 25 of 30 went to
+    # the model, ten with an answer house_fixes, shop_facts or offgrid_rules had): house_fixes' new SPRING_HOUSE rows
+    # (curling shingles, flashing, loose or warped siding, a soffit hole, a rotten sill, a cracked window, a storm door,
+    # a porch light, a foundation crack, crumbling steps or brick, a garage door that won't open) and older rows widened.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) gutters? (?:is|are) sagging|(?:my|our|the) downspouts? (?:is|are) clogged|there(?: are| is|'s|s) (?:a |some )?shingles (?:missing|gone|blown off)|(?:my|our|the) shingles are (?:missing|curling|cupping)|there(?: are| is|'s|s) (?:a |some )?moss on (?:my|our|the) roof|(?:my|our|the) (?:roof )?flashing is loose|(?:my|our|the) siding is (?:loose|coming off)|(?:my|our|the) paint is peeling(?: on (?:my|our|the) house)?|(?:my|our|the) soffit has a hole|(?:my|our|the) window ?sill is (?:rotten|rotting|soft)|(?:my|our|the) window is (?:cracked|broken)|(?:my|our|the) storm door is broken|(?:my|our|the) (?:porch|outdoor|outside) light won'?t (?:turn on|come on|work)|(?:my|our|the) foundation has a crack|(?:my|our|the) vinyl siding is (?:warped|wavy|melted)|(?:my|our|the) bricks? (?:is|are) crumbling|(?:my|our|the) (?:front |back |porch |concrete )?steps are crumbling|(?:my|our|the) garage door won'?t (?:open|go up)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) siding has a hole|(?:my|our|the) fascia(?: board)? is rotten|(?:my|our|the) skylight is leaking|(?:my|our|the) mortar is (?:falling out|crumbling)|(?:the )?water is pooling (?:by|around|next to|against) (?:my|our|the) (?:foundation|house)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?ice dams on (?:my|our|the) roof|(?:my|our|the) chimney cap is (?:missing|gone)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-second mixed day (solar, batteries and generators said as they are, 2026-12-15: 22 of 30 went to the
     # model, three with an answer offgrid_rules had): offgrid_rules' new POWER rows (a night drain, battery water,
     # shaded panels, a smoking generator, a well pump on a generator, flicker, cold lithium, solar output down, a

@@ -205,7 +205,7 @@ CONCRETE = (
      "Type S (1:1/2:4.5) for below grade, retaining walls and block foundations. Bagged mortar mix is easiest. Mix "
      "it to a creamy paste like peanut butter that holds on a tilted trowel, small batches you'll use within about "
      "90 minutes. Gloves: lime burns."),
-    (r"\brepoint\w*\b|\btuck ?point\w*\b",
+    (r"\brepoint\w*\b|\btuck ?point\w*\b|\bmortar\b[^?]*\b(?:is |keeps )?(?:falling out|crumbling|coming out|loose)\b",
      "Repointing brick: rake out the old, crumbling mortar about 3/4 inch deep (2 to 2.5 times the joint's height) "
      "with a joint raker or grinder (dust mask and goggles), brush and dampen the joints, then pack in new mortar in "
      "layers with a pointing trowel and tool it to match. For old, soft brick use a soft lime mortar (Type N or "
@@ -754,7 +754,7 @@ ROOF = (
      "windows and doors, corner posts, then panels from the bottom up, each locked into the one below. Nail in the "
      "center of the slots, every 16 inches, leaving 1/32 inch loose (a dime's thickness) so it can slide as it "
      "expands, and leave 1/4 inch gaps at ends (3/8 in cold weather). Never nail it tight."),
-    (r"\b(?:fix|repair|patch)\w*\b[^?]*\bvinyl siding\b|\bvinyl siding\b[^?]*\b(?:hole|crack)\w*\b",
+    (r"\b(?:fix|repair|patch)\w*\b[^?]*\bvinyl siding\b|\bvinyl siding\b[^?]*\b(?:hole|crack)\w*\b|\bsiding (?:has|got) (?:a )?(?:hole|crack)s?\b",
      "Fixing vinyl siding: a small hole can take color-matched caulk. For a bigger one, unlock the panel with a "
      "zip tool, pull the nails from the one above, cut out the damaged piece, and slide a new piece in, nailed "
      "loosely in the slots, then lock the one above back down with the zip tool."),
@@ -1163,7 +1163,8 @@ RULES = (
      "crowned or sloped, a culvert where it crosses). Then scrape off the mud, lay geotextile fabric (it keeps the stone "
      "from sinking), and 4 to 6 in of large crushed stone (#3 or #2), then 2 to 3 in of crusher run or 3/4 in minus on "
      "top, packed. Grid pavers filled with gravel work at a gate or a feeding area."),
-    (r"\bgrad\w*\b[^?]*\b(?:yard|lot|ground|land|house)\b[^?]*\b(?:drain\w*|water|slope)\b|\bslope\b[^?]*\baway from\b[^?]*\b(?:house|foundation)\b",
+    (r"\bgrad\w*\b[^?]*\b(?:yard|lot|ground|land|house)\b[^?]*\b(?:drain\w*|water|slope)\b|\bslope\b[^?]*\baway from\b[^?]*\b(?:house|foundation)\b|"
+     r"\bwater\b[^?]*\b(?:pool\w*|puddl\w*|stand\w*|collect\w*)\b[^?]*\b(?:by|around|next to|against|along) (?:the |my |our )?(?:foundation|house)\b",
      "Grading for drainage: the ground should fall away from the house about 6 in over the first 10 ft (a 5% slope), "
      "then on at least 1 to 2% to a ditch, swale or low spot away from buildings. Check it with a string line and line "
      "level on stakes. Add topsoil against the foundation (keeping siding 6 in clear of soil), rake it, tamp and seed. "
