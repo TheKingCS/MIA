@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-eighth mixed day (potatoes, onions, garlic and root crops said as they are, 2026-12-15: 23 of 30
+    # went to the model; scab, falling vines, hollow heart, blight, potato beetles, onion necks and rot, garlic
+    # rounds, rust and scapes, hairy and green-shouldered carrots, woody radishes, root maggots, sweet potatoes,
+    # parsnips, leeks, shallots and rutabagas rows)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )potatoes have scab|(?:the |my |our |a |an )potato (?:plants|vines) are falling over|(?:the |my |our |a |an )potatoes have hollow (?:centers|hearts?)|(?:the |my |our |a |an )potato leaves have (?:black|brown|dark) spots|(?:the |my |our |a |an )(?:colorado )?potato beetles are back|(?:the |my |our |a |an )onion necks won'?t dry|(?:the |my |our |a |an )onions are rotting in the ground|(?:the |my |our |a |an )garlic (?:didn'?t|did not) form cloves|(?:the |my |our |a |an )garlic has rust|(?:the |my |our |a |an )garlic scapes are curling|(?:the |my |our |a |an )carrots are (?:hairy|cracked|split)|(?:the |my |our |a |an )carrots have green shoulders|(?:the |my |our |a |an )beets are all (?:tops|leaves)|(?:the |my |our |a |an )radishes are (?:woody|pithy)|(?:the |my |our |a |an )(?:turnips|radishes) have (?:worms|maggots)|(?:the |my |our |a |an )sweet potatoes are (?:cracking|splitting)|(?:the |my |our |a |an )sweet potato slips are wilting|(?:the |my |our |a |an )parsnips won'?t come up|(?:the |my |our |a |an )leeks are (?:thin|skinny)|(?:the |my |our |a |an )shallots are splitting|(?:the |my |our |a |an )rutabagas are bitter"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )garlic is yellowing(?: in (?:the )?spring)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-seventh mixed day (herbs and the herb garden said as they are, 2026-12-15: 28 of 30 went to the
     # model; basil spots and holes, bolted cilantro, yellow parsley, rosemary browning, mint rust, woody thyme and
     # sage, lavender and chamomile not blooming, flopping chives and dill, spreading oregano and self-seeders,

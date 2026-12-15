@@ -309,6 +309,81 @@ _ASK_FIRST = (" Ask a doctor or pharmacist first when pregnant or nursing, for a
 # The seasonal sweep (2026-12-12: each went to the model), checked first: dividing perennials and when manure goes on.
 GARDEN_SEASON = (
     # a winter sweep (2026-12-13): beds put to bed, perennials in fall, roses through winter
+    # an eighty-eighth mixed day (2026-12-15): potatoes, onions, garlic and root crops said as they are, each went to the model
+    (r"\bpotato(?:es)?\b[^?]*\bscab\w*\b",
+     "Potato scab: rough, corky patches on the skin. It's only skin deep, so peel and eat them. It's worse in dry, "
+     "alkaline soil, after lime, wood ash or fresh manure. Next year: keep the soil evenly moist while tubers form, "
+     "plant scab-resistant kinds (Kennebec, Russet Burbank), and rotate potatoes to a new bed for 3 years."),
+    (r"\bpotato(?:es)?(?: plants?| vines?)?\b[^?]*\b(?:falling over|fell over|flopp\w*|dying back|yellow\w* and dying)\b",
+     "Potato plants falling over: late in the season it's normal: the vines yellow and die back as the tubers finish. "
+     "Leave them 2 to 3 weeks after the tops die so the skins set, then dig. Early in summer it's wind or no hilling: "
+     "hill soil up around the stems. Wilting with dark stem bases: a disease, so dig and use those first."),
+    (r"\bpotato(?:es)?\b[^?]*\bhollow\b",
+     "Hollow heart in potatoes: a hollow in the middle from growing too fast in spurts (a dry spell then heavy water "
+     "or feeding). They're safe to eat; cut the hollow out. Even watering and spacing the plants 12 in apart prevents it."),
+    (r"\bpotato(?:es)?(?: plants?)?\b[^?]*\bleaves?\b[^?]*\b(?:black|brown|dark) (?:spots?|patches|blotches)\b",
+     "Black spots on potato leaves: target-like brown rings on the lower leaves are early blight: pick those off, "
+     "mulch and water at the soil. Fast-spreading, water-soaked dark patches with white fuzz underneath, often in cool "
+     "wet weather, are late blight: pull and bag the plants now and dig the tubers in 2 weeks, before it reaches "
+     "them; tell your neighbors, since it travels on the wind."),
+    (r"\b(?:colorado )?potato beetles?\b|\bbeetles?\b[^?]*\bpotato(?:es)?\b",
+     "Colorado potato beetles: hand-pick the striped adults into soapy water every few days, and crush the orange "
+     "egg clusters under the leaves and the soft red larvae. Row cover from planting keeps them off; mulch with straw, "
+     "and rotate the bed, since they come up from the soil where potatoes grew. Spinosad works on the larvae."),
+    (r"\bonions?\b[^?]*\bnecks?\b[^?]*\b(?:won'?t|aren'?t|isn'?t|not|never) dry\w*\b|\bthick[- ]necked onions?\b",
+     "Onion necks that won't dry: thick necks come from bolting or too much nitrogen late. Use those onions first; "
+     "they won't keep. Cure the rest in a dry, airy, shady spot 2 to 3 weeks until the necks are papery and tight. "
+     "Stop watering when half the tops fall over."),
+    (r"\bonions?\b[^?]*\b(?:rott\w*|soft|mushy)\b[^?]*\b(?:ground|bed|garden|field)\b|\bonions?\b[^?]*\b(?:rotting|rotted) in\b",
+     "Onions rotting in the ground: soggy soil or a disease (white mold at the base is white rot, which lives in the "
+     "soil for years). Pull and throw out the rotten ones, don't compost them, and grow onions somewhere else with "
+     "better drainage; a raised bed helps. Don't water once the tops start to fall."),
+    (r"\bgarlic\b[^?]*\b(?:didn'?t|did not|won'?t|no) (?:form|make|split into|divide into)? ?cloves?\b|\bgarlic\b[^?]*\bone big (?:clove|bulb)\b|\bgarlic rounds?\b",
+     "Garlic with no cloves (a round): it was planted too late, in spring, or didn't get its winter cold, or a clove "
+     "was too small. Replant the rounds in fall: they'll make a full head next year. Plant big cloves in mid-fall, "
+     "a few weeks before the ground freezes."),
+    (r"\bgarlic\b[^?]*\brust\w*\b",
+     "Garlic rust: orange spots on the leaves, a fungus. Pick off the worst leaves, space and weed for air, water at "
+     "the soil, and don't feed it more nitrogen. Bulbs are usually fine if it came late. Rotate garlic and onions to "
+     "a new bed next year."),
+    (r"\bgarlic scapes?\b[^?]*\b(?:curl\w*|loop\w*)\b",
+     "Garlic scapes curling is right on time: pick them when they've made one loop, before they straighten, so the "
+     "plant puts its energy into the bulb. Snap or cut them at the top leaf. They're good stir-fried, grilled or in "
+     "pesto. Harvest the bulbs about 3 to 4 weeks later."),
+    (r"\bcarrots?\b[^?]*\b(?:hairy|fuzzy|roots? all over)\b",
+     "Hairy carrots: lots of fine side roots from too much nitrogen (fresh manure), or from the soil drying and "
+     "flooding. Use well-rotted compost only, dug in the fall before, and water evenly. They're fine to eat once "
+     "scrubbed."),
+    (r"\bcarrots?\b[^?]*\bgreen shoulders?\b",
+     "Green shoulders on carrots: the tops stuck out of the soil in the sun. Hill a little soil or mulch over the "
+     "shoulders as they grow. Cut the green part off: it's bitter."),
+    (r"\bradish(?:es)?\b[^?]*\b(?:woody|tough|pithy|hot|spongy)\b",
+     "Woody or pithy radishes were left too long or grew in heat or dry soil. Pick them small, 3 to 4 weeks after "
+     "sowing, sow a short row every week or two in spring and fall rather than one big one, and keep them watered."),
+    (r"\b(?:turnips?|radish(?:es)?|rutabagas?)\b[^?]*\b(?:worms?|maggots?|tunnels?|grubs?)\b",
+     "Worms tunneling in turnips or radishes are root maggots (the fly's larvae). Cover the bed with row cover right "
+     "from sowing, edges buried, and rotate. Trim out the tunnels and eat the rest; badly tunneled ones go to the "
+     "chickens. Sowing after the first spring flight (or in late summer) misses most of them."),
+    (r"\bsweet potato(?:es)?\b[^?]*\b(?:crack\w*|split\w*)\b",
+     "Cracked sweet potatoes come from uneven water: a dry spell, then a soaking, late in the season. Water evenly "
+     "and stop a few weeks before harvest. Cracks heal over in curing (a week warm and humid, then cool and dry), but "
+     "use the cracked ones first."),
+    (r"\bsweet potato slips?\b[^?]*\b(?:wilt\w*|droop\w*|dying)\b",
+     "Wilting sweet potato slips: transplant shock, normal for a few days. Plant them deep, up to the top leaves, "
+     "in warm soil (above 65 F), water them in well and shade them for 2 or 3 hot days. They look dead, then perk up."),
+    (r"\bparsnips?\b[^?]*\b(?:won'?t|didn'?t|haven'?t|never|not) (?:come up|sprout\w*|germinat\w*)\b",
+     "Parsnips not coming up: they're slow (3 weeks or more) and need fresh seed every year: last year's rarely "
+     "sprouts. Keep the row evenly moist the whole time, a board over it until the first sprouts helps, and sow "
+     "radishes in the same row to mark it and break the crust."),
+    (r"^(?!.*\b(?:soup|sauce|broth|stew|gratin)\b).*\bleeks?\b[^?]*\b(?:thin|skinny|small|spindly)\b",
+     "Thin leeks: too crowded, too little feed or water, or planted late. They need about 6 in apart, rich soil, "
+     "steady water and a long season. Plant them deep in a trench or hill soil up the stems to get long white shanks."),
+    (r"\bshallots?\b[^?]*\b(?:split\w*|dividing|bolting|flower\w*)\b",
+     "Shallots splitting into a cluster is what they do: each set makes a clump of 5 to 10. If they bolted, use those "
+     "first. Plant them in fall or early spring, tips just showing, and harvest when the tops fall over."),
+    (r"\brutabagas?\b[^?]*\b(?:bitter|hot|strong|woody)\b",
+     "Bitter rutabagas grew in heat or dry soil. They're a fall crop: sow in early to mid summer so they size up in "
+     "the cool, water evenly, and harvest after a few frosts, which sweetens them."),
     (r"\b(?:winteriz\w*|put\w* (?:the )?(?:garden|beds?) to bed|prepar\w*|ready)\b[^?]*\b(?:garden|beds?|raised beds?)\b[^?]*"
      r"(?:\bwinter\b|\bfall\b|$)|\bwinteriz\w*\b[^?]*\b(?:garden|beds?)\b",
      "Putting the garden beds to bed: pull spent crops (bin diseased ones, never compost them), weed, and spread 1 to "
