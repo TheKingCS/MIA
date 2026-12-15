@@ -343,7 +343,7 @@ BEES_HOW = (
      "hours, then in a cool, light, airy place or sealed, or treat with B401 (a Bt product). Cut out and freeze dama"
      "ged comb."),
     (r"\bwhat (?:is|are) (?:a |the )?small hive beetles?\b|\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|control|trap) small hive beetles?\b|"
-     r"\bsmall hive beetles?\b[^?]*\b(?:in|on|all over) (?:the |my )?(?:hive|frames?|comb)\b|"
+     r"\b(?:small )?hive beetles?\b[^?]*\b(?:in|on|all over) (?:the |my )?(?:hive|frames?|comb)\b|"
      r"\b(?:there are|i (?:see|found|have)|we (?:see|found|have)|got|full of) (?:some |lots of )?small hive beetles?\b",
      "Small hive beetle: a small dark beetle that runs from light; its larvae slime and ferment honey and comb. Stro"
      "ng colonies keep it in check. Use beetle traps between frames (oil traps or swiffer pads), keep the hive in th"
@@ -2437,6 +2437,18 @@ HENS_THREE = (
 BEES_FOUR = (
     # a twenty-eighth mixed sweep (2026-12-14): bee troubles said as they are
     # a forty-first mixed sweep, 2026-12-15: more bee troubles said as they are
+    # a sixty-sixth mixed sweep, 2026-12-15: beekeeping said as it is
+    (r"\b(?:comb|frames?)\b[^?]*\b(?:is |are |got )?cross[- ]?comb(?:ed)?\b|\bcross[- ]?comb\b",
+     "Cross comb (comb built across frames instead of inside them): fix it early, before brood and honey are in"
+     " it. Cut it out with a hive tool or knife and rubber-band the straight pieces into empty frames; the bees"
+     " attach them in a week and chew the bands off. Keep frames pushed tight together (10 in a 10-frame box, "
+     "or 9 evenly spaced), start with foundation or a starter strip in every frame, and level the hive side to "
+     "side. Don't leave gaps or remove frames for long."),
+    (r"\bbees\b[^?]*\b(?:bringing|carrying) (?:in |back )?(?:yellow|orange|white|gray|red|purple|blue)? ?pollen\b",
+     "Bees bringing in pollen is a good sign: the queen is laying and they're feeding brood. Yellow loads come "
+     "from dandelion, goldenrod, sunflower and many others; the color only hints at the plant. Lots of foragers"
+     " with full baskets means a healthy, queenright hive. A hive bringing in none on a warm day while others "
+     "are busy is worth checking for a queen."),
     (r"^(?![^?]*\b(?:too (?:runny|wet)|watery|water|moisture)\b)[^?]*\bhoney\b[^?]*\b(?:is|looks|seems|stays?) (?:so |very |really )?(?:runny|thin)\b",
      "Runny honey is often just how that honey is: fresh honey, warm honey, and nectars like acacia, tupelo and many "
      "spring honeys stay thin for a long time. It's only a worry if the frames weren't mostly capped when you took "
@@ -2667,7 +2679,7 @@ BEES_TWO = (
      "run low: not a replacement for leaving honey. A sugar brick: 4 lb sugar, about 1/2 cup water and a spoon of "
      "vinegar mixed like wet sand, pressed into a pan and dried. Or bakers' fondant, or dry sugar on newspaper "
      "(mountain camp). Check by hefting the back of the hive from late winter."),
-    (r"\bhow many (?:honey )?supers\b|\bwhen (?:do|should|can) (?:i|we) (?:add|put)\b[^?]*\bsupers?\b",
+    (r"\bhow many (?:honey )?supers\b|\bwhen (?:do|should|can) (?:i|we) (?:add|put)\b[^?]*\bsupers?\b|\b(?:honey )?supers? (?:is|are) (?:full|filled|capped)\b",
      "Supers: a strong hive in a good flow fills 2 to 3 medium supers; a first-year hive usually none to one. Add one "
      "when the boxes below are about 7 of 10 frames drawn and full, and another when that one is 7 of 10 full, "
      "\"top-supering\" each new one above. Take them off at the flow's end, leaving the winter's stores."),
@@ -2681,7 +2693,7 @@ BEES_TWO = (
      "loud frantic flying. It's worst in a dearth (late summer). Stop it fast: reduce the entrance to a bee's width or "
      "two, put a robbing screen on, close any cracks, don't spill syrup or honey near the hives, feed only inside, and "
      "keep inspections short. A wet sheet over the hive for a day can stop a bad bout."),
-    (r"\b(?:get|got|been|was|i'?m) stung\b|\bbee stings?\b|\bstung by (?:a )?bees?\b",
+    (r"\b(?:get|got|been|was|i'?m) stung\b|\bbee stings?\b|\bstung by (?:a )?bees?\b|\bbees? stung (?:me|us)\b",
      "A bee sting: scrape the stinger out quickly with a fingernail or card, wash it, and a cold pack; swelling of 2 "
      "to 3 days around it is normal, and an antihistamine eases the itch. Trouble breathing, swelling of the face, "
      "lips or throat, hives all over, dizziness or vomiting is anaphylaxis, an emergency: use an epinephrine "
@@ -3924,7 +3936,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
                  re.I) and not re.search(r"\b(?:sell|price|cost|charge|lay\w*|hatch\w*|incubat\w*)\b", said, re.I):
         return EGGS_GOOD
     if re.search(r"\b(?:bees?|hives?)\b[^?]*\bswarm\w*\b|\bswarm\w*\b[^?]*\b(?:bees?|hives?|tree|branch)\b|"
-                 r"\bcatch\w* (?:a |the )?swarm\b", said, re.I) \
+                 r"\bcatch\w* (?:a |the )?swarm\b|\bbees (?:are )?(?:hanging|clustered|clustering|balled up) (?:on|from|off|in|under) "
+                 r"(?:the |my |our |a )?(?:porch|tree|branch|fence|eaves?|mailbox|car|post|bush)\b", said, re.I) \
             and not re.search(r"\b(?:prevent\w*|stop|keep)\b[^?]*\bswarm\w*", said, re.I):  # stopping one: bee_answer
         return BEES_SWARM
     if re.search(r"\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|last|survive|be left|live|manage)\b[^?]*\bwithout (?:any )?"

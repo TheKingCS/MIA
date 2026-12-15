@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-sixth mixed day (beekeeping said as it is, 2026-12-15: 12 of 30 went to the model; cross comb and
+    # pollen rows in animal_facts' BEES_FOUR; "the smoker won't stay lit" stays the model's: a meat smoker too)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )hive has wax moths|(?:the |my |our )(?:small )?hive beetles are in (?:the |my )?hive|(?:the |my |our )bees are dying (?:in|over) (?:the )?winter|(?:the |my |our )hive is light going into winter|(?:the |my |our )bees have chalkbrood|(?:the |my |our )comb is cross[- ]?combed|(?:the |my |our )bees are hanging on (?:the |my |our )?porch|(?:the |my |our )bees are bringing in (?:yellow |orange |white )?pollen|(?:the |my |our )bees stung me|(?:the |my |our )honey super is full|(?:the |my |our )bees are in the wall of (?:the|my|our) house"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-fifth mixed day (the summer vegetable garden said as it is, 2026-12-15: 14 of 30 went to the model;
     # bean, pepper, soil, cantaloupe, okra, garlic, beet and pea rows in crop_growing's SPRING_GARDEN)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
