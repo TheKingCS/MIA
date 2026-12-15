@@ -71,7 +71,7 @@ BEFORE = {
     'my bandsaw blade keeps breaking': None,
     "my tractor won't start": "A tractor that won't start, in",
     'how do I drive a tractor on a hill?': None,
-    "my baler won't tie": None,
+    "my baler won't tie": 'A baler missing knots: twine f',  # answered since the sixty-first sweep (2026-12-15)
     'my auger is dull': None,
     'my chainsaw cuts crooked': None,
 }

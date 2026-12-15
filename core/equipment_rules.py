@@ -744,7 +744,7 @@ RULES = (
      "Still coming off: a worn bar (rails splayed or uneven: file them flat, or replace it), a worn drive sprocket "
      "(grooves in its teeth: replace it with every second or third chain), a chain on backwards or the wrong pitch, "
      "or cutting with the bar pinched or twisted. Never run it loose: a thrown chain is how hands get cut."),
-    (r"\bhydraulic\b[^?]*\b(?:leak\w*|drip\w*|spray\w*|pinhole)\b|\b(?:leak\w*|drip\w*)\b[^?]*\bhydraulic\b",
+    (r"\bhydraulic\b[^?]*\b(?:leak\w*|drip\w*|spray\w*|pinhole|burst|blew|split)\b|\b(?:leak\w*|drip\w*)\b[^?]*\bhydraulic\b",
      "A hydraulic leak: never feel for it with a hand. A pinhole jet can inject fluid under the skin, which looks "
      "like a small prick and is a surgical emergency (go to the ER at once if it happens). Lower everything to the "
      "ground, shut off the engine and work the levers to release pressure, then find it with a piece of cardboard "
@@ -1168,6 +1168,103 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
     # urgent machinery problems (a twelfth, 2026-12-14), the ones that hurt people first
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    # a sixty-first mixed sweep, 2026-12-15: ATV, trailer and implement troubles said as they are
+    (r"\b(?:atv|four[- ]?wheeler|quad|utv|side[- ]by[- ]side|dirt bike)\b[^?]*\b(?:bog\w*(?: down)?|hesitat\w*|sputter\w*|loses power|no power)\b",
+     "An ATV bogging down: most often a dirty air filter (ATVs eat dust; clean or replace it) or a partly "
+     "clogged carburetor jet from old fuel (clean it, or run fresh fuel with a cleaner for a mild case). Then a"
+     " fouled spark plug, a pinched fuel line or plugged tank vent (it bogs after a few minutes, better with "
+     "the cap loose), or a slipping CVT belt. Bogging only at full throttle, a too-lean or too-rich jet after a"
+     " change."),
+    (r"\b(?:utv|atv|side[- ]by[- ]side|cvt|drive) belt\b[^?]*\b(?:slipping|slips|squeal\w*|burn\w*|smell\w*|glaz\w*)\b|\b(?:utv|side[- ]by[- ]side)\b[^?]*\bbelt\b[^?]*\bslip\w*\b",
+     "A slipping UTV belt: look at it with the engine off and cooled: glazed, cracked or narrower than spec "
+     "means replace it. Clean the clutches of belt dust, and check for water in the belt housing (drain plug), "
+     "which makes it slip until it dries. Use low range for heavy loads, towing, mud and slow crawling, and let"
+     " it warm up before working hard: high range under load is what burns belts. A burnt smell is the first "
+     "warning."),
+    (r"\b(?:atv|utv|side[- ]by[- ]side|truck|jeep)? ?winch\b[^?]*\b(?:won'?t (?:pull|work|spool|reel)|weak|slow|just clicks|isn'?t pulling)\b",
+     "A winch that won't pull: check the battery and connections first (a winch draws huge current: run the "
+     "engine while winching), then the solenoid or contactor (a click with no turn is often that), and that the"
+     " clutch lever is engaged. A weak pull with a full drum is normal: pull is highest on the first layer, so "
+     "spool out more line. Rig a snatch block to double the pull, and lay a blanket or damper over the line. "
+     "Never step over a line under load."),
+    (r"\btrailer brakes?\b[^?]*\b(?:aren'?t|not|won'?t|don'?t|isn'?t) (?:working|work|grabbing|stopping)\b|\b(?:electric )?brake controller\b[^?]*\b(?:not working|no output|says? (?:no connection|nc))\b",
+     "Trailer brakes not working: check the brake controller first (its display, the gain turned up enough to "
+     "lock a wheel at low speed on gravel when you use the manual lever). Then the plug: clean the pins, check "
+     "the blue wire carries power when braking, and the white ground is solid at both ends (most trailer brake "
+     "trouble is a bad ground). Then the breakaway switch pin is in. With a magnet worn or a wire broken at an "
+     "axle, one wheel stops working: a meter at each magnet finds it. Surge brakes: fluid and the actuator."),
+    (r"\b(?:trailer |tongue |a-frame )?jack\b[^?]*\b(?:stuck|won'?t (?:crank|turn|go (?:up|down))|seized|frozen)\b",
+     "A stuck trailer jack: take the weight off it first (another jack under the tongue, or the trailer "
+     "hitched). Spray penetrating oil in the top grease port or down the tube, work it back and forth, and "
+     "grease it through the zerk on top. A stripped or broken one gets replaced: it bolts or welds on. Never "
+     "crank against the load with a wrench or cheater bar: a jack that lets go drops the tongue."),
+    (r"\b(?:brush ?hog|bush ?hog|rotary cutter|finish mower)\b[^?]*\b(?:vibrat\w*|shak\w*|wobbl\w*|rattl\w*)\b",
+     "A brush hog vibrating: stop, PTO and engine off, everything stopped. Usually a blade is missing, bent, or"
+     " worn uneven (replace blades in pairs, and they should swing free on their bolts), or the stump jumper is"
+     " bent. Then the gearbox bearings (wiggle the shaft for play), the PTO shaft (bent, a worn U-joint, or the"
+     " halves not phased), and the slip clutch. Running it with a heavy vibration wrecks the gearbox fast."),
+    (r"\btiller\b[^?]*\b(?:tines?\b[^?]*)?\b(?:wrapped|tangled|wound)\b|\btines?\b[^?]*\bwrapped (?:with|in|up)\b",
+     "Tiller tines wrapped with grass or vines: engine off and spark plug wire off (or the tractor's PTO off "
+     "and key out) before touching them. Cut the wrap off with a hooked knife or shears, working around the "
+     "shaft. Mow the grass short and let it dry first, till when the soil's not wet, go shallower on the first "
+     "pass, and run slower; long, wet grass and vines always wrap."),
+    (r"\bbox blade\b[^?]*\b(?:digging in|digs in|gouging|won'?t (?:cut|dig|level))\b",
+     "A box blade digging in: adjust the top link. Shorten it to tip the blade forward and dig, lengthen it to "
+     "lift the teeth and level; the box should sit flat for spreading. Raise the scarifier teeth unless you're "
+     "breaking ground. Set the lift arms level side to side, drive slower, and carry it a little high, floating"
+     " it with the 3-point control. Pull it in reverse with the blade's back edge to smooth."),
+    (r"\bhay rake\b[^?]*\b(?:won'?t (?:turn|spin)|isn'?t turning|not turning|stopped)\b|\b(?:wheel |rotary )?rake\b[^?]*\bwheels? (?:won'?t|don'?t) turn\b",
+     "A hay rake that won't turn: on a wheel rake, the wheels have to touch the ground lightly to spin, so "
+     "lower it (adjust the springs or the tine height), and check the hubs turn freely (grease, or a seized "
+     "bearing). A rotary rake: its PTO shaft, slip clutch or a sheared pin, and broken tines. Rake when the hay"
+     " is dry enough but not so dry the leaves shatter."),
+    (r"\bbaler\b[^?]*\b(?:missing knots|miss\w* (?:ties|knots)|won'?t tie|not tying|knots? (?:fail|break)|broken bales)\b|\bknotter\b[^?]*\b(?:miss\w*|won'?t tie)\b",
+     "A baler missing knots: twine first, the right kind and weight for the knotter, fed straight with no "
+     "snags, the tension right at the twine box. Then clean the knotter of chaff and dried leaves, look for a "
+     "worn or rough billhook, a dull twine knife, and a twine disk holder set too loose or too tight. Hay too "
+     "dry or too heavy a charge can break them. Engine off, PTO off and the flywheel stopped before touching "
+     "the knotter: it can trip and fire."),
+    (r"\b(?:disc|disk)(?: harrow)?\b[^?]*\b(?:clogg\w*|plugg\w*|balling up|bunching|dragging trash)\b",
+     "A disc harrow clogging: trash and wet soil build up between the blades. Wait for drier ground, mow or "
+     "shred heavy residue first, and drive a little faster so it throws the soil. Check the scrapers are set "
+     "close to each blade (and not missing), the gangs set at enough angle, and the bearings turning freely: a "
+     "seized gang plows dirt instead of cutting."),
+    (r"\b(?:fertilizer |seed |broadcast |drop )?spreader\b[^?]*\b(?:clump\w*|clogg\w*|uneven|strip\w*|won'?t spread)\b",
+     "A spreader clumping or spreading unevenly: the fertilizer took on moisture, so break it up and sift it, "
+     "keep bags dry, and never leave product in the hopper overnight. Clean and dry the hopper and gate after "
+     "each use (fertilizer corrodes it), and check the spinner turns freely. Uneven strips: overlap each pass "
+     "to the edge of the last one's throw, and calibrate the opening for the product."),
+    (r"\b(?:garden |field |boom |backpack |pump |tank )?sprayer\b[^?]*\b(?:dripping|drips|leaking|leaks|won'?t (?:shut off|stop))\b",
+     "A sprayer dripping: a worn or dirty nozzle, its check valve or the shutoff valve's seal. Clean nozzles in"
+     " water with a soft brush (never your mouth or a wire), and replace worn tips and O-rings; a sprayer kit "
+     "is cheap. Drips at the tank or pump: tighten the fittings and replace cracked hoses. Wear gloves, rinse "
+     "it with water after each use, and keep it away from wells and creeks."),
+    (r"\bplow\b[^?]*\b(?:skipping|riding up|won'?t (?:stay in|go in|dig)|comes out of the ground|popping out)\b",
+     "A plow skipping out of the ground: the share is worn or dull (a rounded point won't bite; replace or "
+     "sharpen it), or the hitch is set wrong. Shorten the top link so the point tips down, set the lift arms "
+     "level, and use the 3-point's position control set low so it can float to depth. Dry, hard ground fights "
+     "any plow: plow after a rain. A tractor that's too light for the plow spins rather than pulls."),
+    (r"\b(?:three|3)[- ]?point(?: hitch)?\b[^?]*\b(?:won'?t (?:lift|raise|go up|hold)|isn'?t lifting|drops?|slowly drops|leaks? down)\b",
+     "A three-point hitch that won't lift: check the hydraulic fluid (with the arms down, on level ground), and"
+     " that the position or draft control lever isn't set to draft or a lock or flow valve isn't closed. A "
+     "clogged hydraulic filter or suction screen starves it, especially cold. Lifts empty but not loaded: worn "
+     "pump or a relief valve. Drops slowly when held up: worn lift cylinder seals. Never get under a raised "
+     "implement; lower it first."),
+    (r"\bloader\b[^?]*\b(?:bucket\b[^?]*)?\b(?:leak\w* down|drift\w*(?: down)?|creep\w*|won'?t hold|drops?)\b",
+     "A loader bucket leaking down: a little drift over hours is normal. Faster than that is worn piston seals "
+     "in a lift or tilt cylinder, or a leaking control valve. Find which: raise it, shut off, and watch which "
+     "cylinders move. A cylinder reseal kit fixes most. Never work or stand under a raised bucket: lower it to "
+     "the ground before getting off."),
+    (r"\bgrease gun\b[^?]*\b(?:won'?t pump|not pumping|isn'?t pumping|won'?t work|air ?lock\w*|losing prime)\b",
+     "A grease gun that won't pump: it's air-locked. Loosen the head a turn, pull the plunger rod back, push it"
+     " in to burp the air out the threads until grease shows, then tighten and pump. With a bulk refill, pack "
+     "it without gaps. Check the coupler isn't worn or clogged (it should click onto the zerk) and the zerk "
+     "itself isn't plugged: a new zerk costs little."),
+    (r"\bstump grinder\b[^?]*\b(?:teeth|cutters?)\b[^?]*\b(?:dull|worn|broken)\b|\bstump grinder\b[^?]*\b(?:won'?t cut|isn'?t cutting)\b",
+     "Dull stump grinder teeth: carbide teeth get turned to a fresh edge or replaced; most are bolted on with "
+     "pockets, so rotate them a third turn if they're the round kind. Rocks and dirt dull them fastest: dig "
+     "around the stump and rinse it first. Work slowly in shallow sweeps, and wear a face shield and chaps: "
+     "chips fly, and keep others well back."),
     (r"\b(?:weed ?eater|string trimmer|weed ?wacker|weed whacker|trimmer)(?:'s)? line\b[^?]*\b(?:break\w*|snap\w*)\b|"
      r"\bline\b[^?]*\b(?:keeps? (?:breaking|snapping))\b[^?]*\b(?:weed ?eater|trimmer)\b",
      "Trimmer line that keeps breaking: old line goes brittle, so soak the spool in water overnight or buy fresh; use "
@@ -1206,8 +1303,8 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
      "low, and pull straight. Back out the way you came first, with the front-wheel drive in and the differential "
      "lock on. Being pulled out: chain to the front frame or the drawbar of the stuck one, pull slow and steady, "
      "and everyone stands clear of the chain."),
-    (r"\b(?:baler|chopper|combine|mower|bush ?hog|brush ?hog|rotary cutter|tiller|snow ?blower|auger|grinder|mixer)\b"
-     r"[^?]*\b(?:keeps? (?:jamming|plugging|clogging)|jammed|plugged|clogged)\b",
+    (r"\b(?:baler|chopper|combine|mower|bush ?hog|brush ?hog|rotary cutter|tiller|snow ?blower|auger|grinder|mixer|(?:wood )?chipper)\b"
+     r"[^?]*\b(?:keeps? (?:jamming|plugging|clogging)|is (?:jamming|plugging|clogging)|jammed|plugged|clogged)\b",
      "Before clearing any jam: PTO off, engine off, key in your pocket, and wait for everything to stop turning. "
      "Most farm hand injuries are someone pulling a jam out with the machine running; a roller stopped by the jam "
      "lunges once it's free. Then clear it with a stick. A baler that keeps plugging: drive slower or make the "

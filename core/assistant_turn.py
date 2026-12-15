@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-first mixed day (ATV, trailer and implement troubles said as they are, 2026-12-15: 26 of 30 went to the
+    # model, eight with an answer equipment_rules or truck_facts had): equipment_rules' new SPRING_GEAR rows (an ATV
+    # bogging, a UTV belt, a winch, trailer brakes and jack, a brush hog, wrapped tines, a box blade, a hay rake, a
+    # baler's knots, a disc, a spreader, a sprayer, a plow, a 3-point that won't lift, a loader, a grease gun, a stump
+    # grinder) and older rows widened (a burst hydraulic hose, a chipper or snowblower clogging, hot trailer bearings).
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:four[- ]?wheeler|atv|quad|utv|side[- ]by[- ]side) is bogging(?: down)?|(?:my|our|the) (?:utv|atv|side[- ]by[- ]side|cvt) belt is slipping|(?:my|our|the) (?:atv |utv |truck )?winch won'?t pull|(?:my|our|the) trailer brakes (?:aren'?t|are not) working|(?:my|our|the) trailer jack is stuck|(?:my|our|the) (?:brush|bush) ?hog is (?:vibrating|shaking)|(?:my|our|the) (?:brush|bush) ?hog shear (?:bolt|pin) (?:broke|sheared|snapped)|(?:my|our|the) tiller tines are wrapped(?: (?:with|in) (?:grass|vines|weeds))?|(?:my|our|the) box blade is digging in|(?:my|our|the) hay rake won'?t turn|(?:my|our|the) baler is missing knots|(?:my|our|the) (?:disc|disk) (?:harrow )?is clogging|(?:my|our|the) (?:fertilizer )?spreader is clumping|(?:my|our|the) sprayer is dripping|(?:my|our|the) plow is skipping(?: out of the ground)?|(?:my|our|the) (?:three|3)[- ]?point(?: hitch)? won'?t lift|(?:my|our|the) loader(?: bucket)? is leaking down|(?:my|our|the) grease gun won'?t pump|(?:my|our|the) hydraulic hose (?:burst|blew|split)|(?:my|our|the) tractor tire is leaking fluid|(?:my|our|the) snow ?blower(?: attachment)? is clogging|(?:my|our|the) (?:wood )?chipper is jammed|(?:my|our|the) stump grinder teeth are dull"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:side[- ]by[- ]side|utv|atv) is overheating|(?:my|our|the) trailer tire keeps going flat|(?:my|our|the) trailer (?:bearings|hubs) are hot"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixtieth mixed day (dog, cat and small pet troubles said as they are, 2026-12-15: 20 of 30 went to the model,
     # eight with an answer animal_facts had): animal_facts' new PETS_THREE rows (digging, a hot spot,
     # a cat off its food, watery eyes, mice brought in, cats fighting, kitten diarrhea, a biting hamster, a cloudy

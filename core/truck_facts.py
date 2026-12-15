@@ -769,7 +769,7 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "the rim: take it back, it's the shop's to fix. First check every lug nut is tight, since a loose wheel shakes "
      "too and can come off: if any is loose, don't drive it until they're torqued. A shake that grows fast or a clunk: "
      "stop and look."),
-    (r"\bwheel bearings?\b[^?]*\b(?:hot|smoking|burning)\b",
+    (r"\bwheel bearings?\b[^?]*\b(?:hot|smoking|burning)\b|\btrailer (?:hubs?|bearings?)\b[^?]*\b(?:hot|smoking|burning)\b",
      "A wheel bearing running hot: warm after driving is normal, too hot to hold your hand on (or smoking) isn't. "
      "After a repack it's usually adjusted too tight, overfilled with grease, or a dragging seal. Let it cool, jack it "
      "up and spin it: it should turn freely with no play when rocked. Set the nut to the spec, pin it, and feel it "
