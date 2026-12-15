@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-ninth mixed day (fences and gates said as they are, 2026-12-15: 17 of 30 went to the model; a storm,
+    # leaning cattle, bent T-posts, a gate hinge, chain link, chewing horses, insulators, rooting pigs, polywire and
+    # broken rails row each in land_rules' SPRING_LAND)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )fence is down after the storm|(?:the |my |our )(?:cattle|cows) are leaning on the fence|(?:the |my |our )(?:fence )?wire is rusted through|(?:the |my |our )t-?posts are bent|(?:the |my |our )gate hinge broke|(?:the |my |our )chain ?link is bent|(?:the |my |our )horses are chewing the fence|(?:the |my |our )fence insulators are cracked|(?:the |my |our )pigs are rooting under the fence|(?:the |my |our )poly ?wire is tangled|(?:the |my |our )wooden rails are broken"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )corner post is pulling out|(?:the |my |our )deer are jumping the fence|(?:the |my |our )dog is digging under the fence|(?:the |my |our )ground rod is loose|(?:the |my |our )gate is dragging on the ground|(?:the |my |our )fence is too short for the deer"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-eighth mixed day (the wood stove and winter heating said as they are, 2026-12-15: 14 of 30 went to the
     # model; cold back rooms, firebox, overfiring, propane, baseboard, cold floors, pellet jams, an outdoor boiler and
     # wood length rows in offgrid_rules' WINTER; "the stove is too hot" stays the model's: a kitchen stove too)

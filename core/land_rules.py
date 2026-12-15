@@ -2008,6 +2008,61 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
     # a forty-seventh mixed sweep, 2026-12-15: fences, pasture, ponds and hay said as they are
+    # a sixty-ninth mixed sweep, 2026-12-15: fences and gates said as they are
+    (r"\bpigs?\b[^?]*\b(?:rooting|digging|getting|going) (?:under|out under|beneath) (?:the |our |my )?fence\b",
+     "Pigs rooting under the fence: run an electric wire low on the inside, about 6 to 8 in off the ground "
+     "(nose height), with a second at about 18 in for bigger pigs; pigs respect a hot wire better than any "
+     "other fence once trained to it in a small pen. Woven wire or hog panels need the bottom pinned to the "
+     "ground or a hot wire inside them, since they root up the bottom edge. Keep the low wire clear of grass so"
+     " it doesn't short."),
+    (r"\bfence\b[^?]*\b(?:is |got |went )?(?:down|knocked down|flattened|blown down)\b[^?]*\b(?:storm|wind|tree|flood)\b|\b(?:storm|tree|wind)\b[^?]*\b(?:took|knocked|brought) (?:down )?(?:the |our |my )?fence\b",
+     "A fence down after a storm: get the animals into a safe pen or another field first. Walk the whole line "
+     "before you start, so you know what's down. For a tree on the fence, cut it off carefully (the wire is "
+     "under tension and can whip back, so cut the tree, not the wire, and stand to the side). Splice broken "
+     "wires, straighten or replace posts, and patch with a temporary electric strand if a full repair waits. "
+     "Charger off while you work."),
+    (r"\b(?:cattle|cows|steers|horses|bulls?|they)\b[^?]*\b(?:are |keep )?(?:leaning|pushing|rubbing|reaching) (?:on|over|through|against) (?:the |our |my )?fence\b",
+     "Cattle leaning on the fence: they're reaching for greener grass on the other side, or scratching. Run one"
+     " electric offset wire about two-thirds of their height, 8 to 12 in in from the fence on offset brackets: "
+     "they learn fast and the fence lasts. Keep their side grazed fairly, set out a scratching post or brush, "
+     "and fix sags right away, since a low spot is where they push."),
+    (r"\bt-?posts?\b[^?]*\b(?:are |is |got )?bent\b",
+     "Bent T-posts: pull them with a T-post puller and straighten them over a pipe or in a vise, or use them "
+     "for garden stakes and drive new ones. A slight bend near the ground can be straightened in place with a "
+     "length of pipe slid over the top for leverage. Posts bend where animals lean or a tree falls: an offset "
+     "hot wire stops the leaning."),
+    (r"\bgate hinges?\b[^?]*\b(?:broke|broken|snapped|bent|came off|pulled out)\b|\bhinge\b[^?]*\bgate\b[^?]*\b(?:broke|broken|snapped)\b",
+     "A broken gate hinge: prop the gate level on a block so it isn't hanging from the other hinge. For a pin-"
+     "and-strap tube gate, a new screw or lag hinge pin (sized to the gate's eye) goes in the post: drill a "
+     "pilot hole and turn the bottom pin up, the top pin down, so it can't be lifted off. Wood gates take heavy"
+     " strap hinges with carriage bolts through, not screws. A gate that keeps breaking hinges is sagging: "
+     "brace it."),
+    (r"\bchain[- ]?link\b[^?]*\b(?:is |got )?(?:bent|crushed|pushed in|damaged|torn)\b",
+     "Bent chain link: unhook the ties along the bent stretch, straighten the top rail or replace the bent "
+     "section (it slips into the next one), then stretch the mesh back with a come-along and a stretcher bar "
+     "and re-tie it every 2 ft. A small dent pushes out by hand. Torn mesh: weave in a new strip, unscrewing "
+     "one wire at a time to join it."),
+    (r"\bhorses?\b[^?]*\b(?:chewing|chew|eating|cribbing on) (?:the |our |my )?(?:fence|boards|rails|wood)\b",
+     "Horses chewing the fence: usually boredom or not enough forage, sometimes cribbing. Give more hay and "
+     "turnout (horses chew wood when they're short of long fiber), run an electric wire along the top board on "
+     "offset brackets, and paint the boards with a bitter anti-chew product or cap them with metal edging. A "
+     "horse that bites, arches and sucks air is cribbing: ask your vet, it's a habit that needs more than "
+     "paint."),
+    (r"\b(?:fence )?insulators?\b[^?]*\b(?:are |is )?(?:cracked|broken|missing|melted)\b",
+     "Cracked insulators leak the fence's charge into the post, so the fence is weak. Walk the line with a "
+     "fence tester or listen for a ticking and look for sparks at night. Replace each cracked or sun-rotted one"
+     " (UV-stabilized ones last); keep the wire from touching wood or steel. Charger off and unplugged while "
+     "you work."),
+    (r"\bpoly ?(?:wire|tape|rope)\b[^?]*\b(?:is |got )?(?:tangled|knotted|a mess)\b|\btangled (?:poly ?wire|poly ?tape)\b",
+     "Tangled polywire: a geared reel stops most of it. Unwind it in a long line on the ground, work the knots "
+     "out from the loose end, and reel it on under light tension walking backward. Cut and tie out a hopeless "
+     "knot with a polywire knot or a connector (a plain knot breaks the steel strands and makes a weak spot). "
+     "Wind it in the same direction every time."),
+    (r"\b(?:wooden|wood|fence|split|board) rails?\b[^?]*\b(?:are |is )?(?:broken|snapped|cracked|rotted|down)\b|\brails?\b[^?]*\b(?:broken|snapped|cracked)\b[^?]*\b(?:fence|paddock|corral|pasture)\b|\b(?:fence )?boards?\b[^?]*\b(?:broken|snapped|cracked|kicked out)\b[^?]*\bfence\b",
+     "Broken wooden fence rails: take the broken one out (pull the nails or screws, or slide a split rail out "
+     "of its mortise), cut a new one to length from treated lumber, and fasten it with exterior screws or ring-"
+     "shank nails, two at each post, on the animal side so they push against the post, not the fasteners. A "
+     "quick fix today: screw a 2x4 cleat behind the break."),
     (r"\bpastures?\b[^?]*\b(?:overgrazed|grazed (?:down|to the dirt|too short)|eaten down|bare|worn out)\b|\b(?:grass|pasture)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:growing|coming back)\b",
      "An overgrazed pasture, or grass that won't grow back: take the animals off and let it rest until it's 6 to 8 "
      "inches (30 days or more in summer), feeding hay in one sacrifice area meanwhile. Then graze in paddocks, take "
@@ -2119,7 +2174,7 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
      "should be crowned higher in the middle so water runs off to the sides, with ditches or a culvert to carry it "
      "away. Every year or two, grade it with a box blade or a drag. On asphalt: clean the hole out dry and pack in "
      "cold patch, tamping it hard (driving over it with a car finishes it)."),
-    (r"\b(?:fix\w*|splic\w*|repair\w*|mend\w*|join\w*|broken|snapped)\b[^?]*\b(?:fence|barbed|high.tensile|electric fence) wires?\b",
+    (r"\b(?:fix\w*|splic\w*|repair\w*|mend\w*|join\w*|broken|snapped)\b[^?]*\b(?:fence|barbed|high.tensile|electric fence) wires?\b|\b(?:fence |barbed )?wire\b[^?]*\brust\w* through\b",
      "Fixing a broken fence wire: an electric fence's charger off and unplugged first, gloves and eye protection on "
      "(a cut wire under tension whips). Pull the two ends together with a fence stretcher or come-along, add a short "
      "piece of new wire if they don't reach, and join them: crimp sleeves with a crimping tool for high-tensile wire, "

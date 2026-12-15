@@ -1153,7 +1153,7 @@ RULES = (
      "touching it, more wires or animals that test it (goats, sheep, pigs). Count every strand: 1 mile of 4-strand fence "
      "is 4 miles of wire. Low-impedance chargers handle weeds best. Buy more than you need, and match it with enough "
      "ground rods (often 3 feet of rod for every joule)."),
-    (r"\bground\w*\b[^?]*\belectric fenc\w*\b|\belectric fenc\w*\b[^?]*\bground\w*\b|\bground rods?\b[^?]*\b(?:fence|charger)\b",
+    (r"\bground\w*\b[^?]*\belectric fenc\w*\b|\belectric fenc\w*\b[^?]*\bground\w*\b|\bground rods?\b[^?]*\b(?:fence|charger|loose|wobbl\w*|rusted|pulled out)\b",
      "Grounding an electric fence: most weak fences are bad grounds. Drive at least three galvanized ground rods, 6 to 8 "
      "ft long, 10 ft apart, in moist soil (the charger's manual may want more), at least 50 ft from the house's "
      "electrical ground or any water line. Join them with one continuous insulated galvanized wire and ground clamps "
@@ -1422,7 +1422,7 @@ RULES = (
      "Setting a fence post in concrete: dig the hole about three times the post's width and a third of its length deep, plus 6 inches for gravel in the bottom (drainage). Set the post on the gravel, brace it plumb on two sides, and fill with concrete to just above the ground, sloped away from the post so water runs off (follow the bag). Let it set a day or two before hanging anything on it, and call your utility locate service (811 in the US) before digging."),
     (r"\bstretch\w*\b[^?]*\b(?:woven|field|page|net|game|goat|sheep)?\s*(?:wire|fence|fencing)\b",
      "Stretching woven wire: braced corners and ends first (H braces), since the stretch pulls hard on them. Unroll it along the posts, tie one end off round the end post, then clamp a stretcher bar across the other end and pull with a come-along to a sturdy anchor until the crimps (the little waves) are about a third flattened. Staple or clip it to each post, top and bottom first, then tie it off. Gloves and eye protection: a snapped wire whips."),
-    (r"\bh[- ]?brace\b|\bbrace\w*\b[^?]*\b(?:corner|end) posts?\b",
+    (r"\bh[- ]?brace\b|\bbrace\w*\b[^?]*\b(?:corner|end) posts?\b|\b(?:corner|end) posts?\b[^?]*\b(?:pulling out|pulling up|coming out|leaning in)\b",
      "An H brace for a fence corner: two posts about 8 ft apart (about twice the fence's height), each set 3.5 to 4 ft deep, with a horizontal rail between them about two-thirds of the way up, pinned into each. Then a brace wire looped from the top of the brace post down to the bottom of the corner post, twisted tight with a stick until the brace is solid, so the corner can't lean under the fence's pull. One at every corner, end and gate."),
     (r"\b(?:install\w*|put\w* up|build\w*|set\w* up|run\w*)\b[^?]*\belectric fenc\w*\b",
      "Installing an electric fence: a charger sized to the fence's length and the animal, and 3 or more ground rods 6 to 8 ft long, 10 ft apart in moist ground, wired to its ground terminal (most failures are a poor ground). Insulators on the posts, and wire or tape at your animal's heights (more, lower strands for goats and pigs; higher for cattle and horses). Keep grass and branches off it and check it with a fence tester (several thousand volts for most livestock, more for goats and sheep). A warning sign where people walk, never charge barbed wire, and train animals to it in a small pen first."),
