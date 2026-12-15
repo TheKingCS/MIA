@@ -560,7 +560,7 @@ OUTDOOR = (
      "footings below the frost line, a doubled beam, rafters sized for your snow load, roofing, and anchors against "
      "wind uplift. Most places need a permit, and setbacks from the property line apply. Size: about 12 by 20 ft for "
      "one car, 20 by 20 for two."),
-    (r"\bdownspout\b[^?]*\b(?:extension|extend\w*|away)\b|\bextend\w*\b[^?]*\bdownspouts?\b",
+    (r"\bdownspout\b[^?]*\b(?:extension|extend\w*|away)\b|\bextend\w*\b[^?]*\bdownspouts?\b|\bdownspouts?\b[^?]*\b(?:flood\w*|drown\w*|wash\w* out)\b",
      "Extending a downspout: the water should land 4 to 6 ft from the foundation (10 ft is better on clay). A 4 ft "
      "aluminum extension slips over the elbow and is screwed on; a flip-up hinge kind folds out of the way for mowing. "
      "Or bury 4 in solid pipe sloped away to a pop-up emitter, a dry well or a rain garden."),
@@ -569,7 +569,7 @@ OUTDOOR = (
      "field and well. Dig a hole about 3 to 4 ft wide and deep (more on clay; test that the soil drains: water in the "
      "hole should drop an inch an hour or more), line it with landscape fabric, set a plastic dry well tank or fill it "
      "with clean stone, run the downspout to it in solid pipe sloped 1/4 in per foot, and cover with fabric and soil."),
-    (r"\bstanding water\b[^?]*\b(?:yard|lawn|garden)\b|\b(?:yard|lawn)\b[^?]*\b(?:soggy|floods?|flooding|puddl\w*|standing water)\b",
+    (r"\bstanding water\b[^?]*\b(?:yard|lawn|garden)\b|\b(?:yard|lawn)\b[^?]*\b(?:soggy|floods?|flooding|puddl\w*|standing water)\b|\bgarden\b[^?]*\bflood\w*\b[^?]*\bwhen it rains\b",
      "Standing water in a yard: find where it comes from. Downspouts emptying close by: extend them. A low spot: fill "
      "and regrade it with topsoil so the ground slopes away from the house (6 in over the first 10 ft). Compacted or "
      "clay soil: core aerate and top-dress with compost. Water that keeps coming: a French drain or a dry well, or a "

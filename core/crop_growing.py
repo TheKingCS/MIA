@@ -1312,6 +1312,68 @@ BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises tha
 
 SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off, strawberries uncovered; checked first
     # a forty-ninth mixed sweep, 2026-12-15: greenhouse and seed-starting troubles said as they are
+    # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
+    (r"\bdrip (?:line|lines|tubing|system|irrigation)\b[^?]*\b(?:clog\w*|plugged|blocked)\b|\b(?:emitters?|drippers?)\b[^?]*\b(?:clog\w*|aren'?t dripping|not dripping|won'?t drip|stopped)\b",
+     "A clogged drip line or emitters: open the end caps and flush the lines with the water on until it runs "
+     "clear. Clean the filter at the spigot (a drip system needs a 150 to 200 mesh filter, and most clogs come "
+     "from skipping it). Pull a clogged emitter and soak it in vinegar overnight (lime) or just replace it; "
+     "they're cheap. Hard or well water leaves lime: a vinegar or citric acid flush once a season helps. Low "
+     "pressure at the far end means the run is too long for the tubing."),
+    (r"\bsoaker hoses?\b[^?]*\b(?:spray\w*|squirt\w*|spurt\w*|leak\w*|burst)\b",
+     "A soaker hose spraying instead of seeping: the pressure is too high. Put a pressure reducer (about 10 to "
+     "25 psi) at the spigot, or open the faucet only a quarter turn. A single jet is a split: cut it out and "
+     "join with a hose mender. Bury it under mulch so any spray stays down, and keep runs under about 100 ft so"
+     " the far end gets water."),
+    (r"\b(?:garden )?hoses?\b[^?]*\b(?:keeps? kinking|kinks|kinked|kinking|tangl\w*)\b",
+     "A hose that keeps kinking: uncoil it fully in the sun so it relaxes, and store it on a reel or loosely "
+     "looped, never wrapped tight around a hook. Cheap vinyl hoses kink most; a rubber or rubber blend hose, "
+     "5/8 in, barely kinks at all. A spring or kink guard at the spigot end stops the commonest kink."),
+    (r"\bsprinklers?\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:turn|rotat\w*|spin\w*|oscillat\w*|move)\b|\b(?:impact|oscillating|rotating) sprinkler\b[^?]*\bstuck\b",
+     "A sprinkler that won't turn: low water pressure first (too many on at once, or a kinked hose). Then dirt:"
+     " unscrew the nozzle and the filter screen at the inlet and rinse them. An impact sprinkler stuck: check "
+     "the arm's spring tension and that the trip collars aren't pinched together; an oscillating one with a "
+     "stuck arm usually has a gummed or broken gear, so a new one is cheaper than fixing it."),
+    (r"\bsprinkler heads?\b[^?]*\b(?:broken|broke|cracked|snapped|geyser\w*|spraying everywhere|won'?t pop up|stuck)\b",
+     "A broken sprinkler head: turn the zone off, dig around the head with a trowel, unscrew it from the riser "
+     "and take it to the store to match it (pop-up height, spray or rotor, the same brand for that zone). Flush"
+     " the line a few seconds with the head off, screw the new one on with plumber's tape, set its spray arc "
+     "and distance, and backfill. A geyser with no head at all means the riser snapped too: replace it."),
+    (r"\b(?:hose |water |irrigation |sprinkler )?timer\b[^?]*\b(?:isn'?t|won'?t|doesn'?t|not) (?:turn\w* (?:the water )?on|working|watering|com\w* on)\b",
+     "A water timer that won't turn the water on: new batteries first (most failures), then check the clock, "
+     "the start time, the run time and the days it's set for, and that the spigot is open all the way. A "
+     "battery timer's valve can stick with grit: take it off and flush it. For a sprinkler controller, check "
+     "rain delay or a rain sensor isn't stopping it, and run the zone manually to see if the valve answers."),
+    (r"\b(?:sprinkler |irrigation )?valve\b[^?]*\bwon'?t (?:shut|turn|close) off\b|\bsprinkler\b[^?]*\b(?:won'?t (?:shut|turn) off|keeps running|stays on)\b",
+     "A sprinkler valve that won't shut off: turn the water off at the irrigation shutoff or backflow valve. "
+     "Grit under the valve's diaphragm is the usual cause: with the water off, unscrew the valve's top, rinse "
+     "the diaphragm and the little ports, and reassemble. A torn diaphragm gets replaced. If it stops when you "
+     "unplug the controller, the controller or its wiring is the fault, not the valve."),
+    (r"\b(?:sprinkler |irrigation )?zone\b[^?]*\bwon'?t (?:come on|turn on|run|work)\b",
+     "A sprinkler zone that won't come on: run it manually from the controller. A click at the valve with no "
+     "water means a stuck diaphragm or a closed flow control: open the flow knob and clean the valve. No click:"
+     " check the controller's terminal for that zone with a meter (about 24 to 28 V AC when on), then the wire "
+     "and the valve's solenoid; a bad solenoid unscrews and is cheap. Other zones working rules out the water "
+     "supply."),
+    (r"\b(?:water|rain)\b[^?]*\b(?:pool\w*|puddl\w*|sitting|standing)\b[^?]*\braised beds?\b|\braised beds?\b[^?]*\b(?:pool\w*|puddl\w*|not draining|won'?t drain|waterlogged|soggy)\b",
+     "Water pooling in raised beds: the soil is too fine or compacted, or the bed sits on hard clay. Mix in "
+     "compost and coarse material (shredded bark, pine fines, or a little coarse sand with plenty of compost), "
+     "never straight topsoil or clay. Break up the ground under the bed with a fork. Raise it higher, and leave"
+     " gaps at the bottom of the sides so water can leave. Water less often and deeper."),
+    (r"\bdrip tape\b[^?]*\b(?:split\w*|burst|torn|leak\w*|blew)\b",
+     "Split drip tape: the pressure is too high (tape wants about 8 to 15 psi), so add a pressure regulator "
+     "after the filter. Cut out the split and join with a tape coupler (a goof plug fixes a tiny hole). Keep "
+     "tape out of the sun when you can (under mulch), lay it emitters up, and watch for mice and crows pecking "
+     "it."),
+    (r"\b(?:hose )?nozzle\b[^?]*\b(?:stuck|won'?t (?:come off|unscrew|turn))\b|\bhose reel\b[^?]*\b(?:leak\w*|drip\w*)\b",
+     "A stuck hose nozzle or a leaky hose reel: a stuck nozzle comes off with a little penetrating oil and two "
+     "pairs of pliers, one on each side (or hot water over the fitting). A reel leaks at its swivel or its "
+     "leader hose: replace the O-ring or the washer at each connection, and if it's the swivel itself, a repair"
+     " kit or a new reel. Fresh rubber washers in every coupling stop most hose leaks."),
+    (r"\b(?:water )?pressure\b[^?]*\b(?:in|at|for) (?:the |my |our )?(?:garden|yard|hose|sprinklers?)\b[^?]*\blow\b|\blow (?:water )?pressure\b[^?]*\b(?:garden|hose|sprinklers?)\b",
+     "Low water pressure in the garden: too many things on at once is the usual cause, so water one zone at a "
+     "time. Check for a kinked hose, a clogged filter at the spigot, a pressure reducer set too low, or a "
+     "spigot not fully open. A long, thin hose loses a lot: 5/8 or 3/4 in for long runs. On a well, the "
+     "pressure switch setting (40 to 60 psi is common) caps it."),
     (r"\bseedlings?\b[^?]*\b(?:turning |are |going )?(?:yellow|pale)\b",
      "Seedlings turning yellow: once they have their first true leaves they've used up the seed's food, so feed them "
      "weekly with a fertilizer at quarter to half strength (seed starting mix has almost none). Lower leaves yellow "

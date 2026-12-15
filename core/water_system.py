@@ -91,7 +91,8 @@ RULES = (
      "that catches sand, grit and rust flakes before they reach the pipes, faucets and appliances. A 20 to 50 micron "
      "one for sandy wells, 5 micron for finer. Change it when the water pressure drops or the cartridge is brown, "
      "often every 3 to 6 months, with the water off and the pressure bled. It doesn't remove bacteria or chemicals."),
-    (r"\bfrost[- ]?(?:free|proof) (?:hydrants?|yard hydrants?|spigots?|faucets?)\b|\byard hydrants?\b",
+    (r"\bfrost[- ]?(?:free|proof) (?:hydrants?|yard hydrants?|spigots?|faucets?)\b|\byard hydrants?\b"
+     r"|\bhydrants?\b[^?]*\b(?:leak\w*|drip\w*|won'?t shut off|keeps running)\b",
      "A frost-free hydrant keeps its valve below the frost line: lifting the handle opens it deep underground, and "
      "closing it lets the water in the riser drain out a weep hole into gravel, so nothing is left to freeze. Leave "
      "no hose attached in winter or it can't drain. Leaking or running: water from the top under the handle is the "
@@ -120,7 +121,7 @@ RULES = (
      "It bends round corners with fewer fittings, tolerates some freezing better than copper, and is cheap and fast "
      "with crimp, clamp or expansion fittings. Keep it out of sunlight (UV ruins it), off a water heater's first 18 "
      "in (use metal there), and away from heat sources. It isn't for outdoor exposed runs or chewed by rodents."),
-    (r"\b(?:leak\w*|drip\w*|running)\b[^?]*\b(?:outdoor|outside|hose) (?:faucet|spigot|bib|tap)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\b(?:keeps running|won'?t (?:shut|turn) off)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\bleak\w*\b|\bhose bib\b[^?]*\bleak\w*\b",
+    (r"\b(?:leak\w*|drip\w*|running)\b[^?]*\b(?:outdoor|outside|hose) (?:faucet|spigot|bib|tap)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\b(?:keeps running|won'?t (?:shut|turn) off)\b|\bspigot\b[^?]*\b(?:keeps running|won'?t (?:shut|turn) off)\b|\b(?:outdoor|outside) (?:faucet|spigot|tap)\b[^?]*\bleak\w*\b|\bhose bib\b[^?]*\bleak\w*\b",
      "A leaking outdoor faucet: from the spout with the handle closed, a worn washer: shut off its supply inside, "
      "unscrew the stem and replace the washer (and seat if it's pitted). From the handle, the packing nut: tighten "
      "it a quarter turn or rewrap the packing. A frost-free sillcock that leaks inside the wall after a freeze has a "
@@ -249,6 +250,18 @@ RULES_TWO = (
 WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, bleach, a spring box, the well itself; first
     # a rain barrel overflowing (a seventh mixed sweep, 2026-12-14)
     # a twenty-ninth mixed sweep (2026-12-14): water troubles said as they are
+    # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
+    (r"\b(?:stock tank|trough|waterer|float)\b[^?]*\bfloat\b[^?]*\b(?:stuck|won'?t (?:shut|stop|close)|overflow\w*)\b|\bfloat (?:valve )?is stuck\b|\b(?:stock tank|trough) float\b[^?]*\bstuck\b",
+     "A stuck stock tank float: shut the water off, take off the cover and clean grit, algae and mineral off "
+     "the valve and float arm (a vinegar soak for lime). Check the float isn't waterlogged or cracked, and the "
+     "arm moves freely and isn't bent. Replace the valve's rubber seat or washer if it still drips through. A "
+     "guard over the float keeps livestock from playing with it, the usual cause of a flooded corral."),
+    (r"\b(?:water|storage|poly|plastic|cistern|holding) tanks?\b[^?]*\b(?:leak\w*|cracked|split|dripping)\b",
+     "A leaking water tank: find where. A fitting or bulkhead: tighten it or reseal it with a new gasket and a "
+     "little plumber's tape on threads. A crack in a poly (plastic) tank: drain it below the crack, dry it, and"
+     " plastic welding with the same material works; epoxy rarely holds on polyethylene. A metal tank: a two-"
+     "part epoxy or tank liner on a clean, dry spot. Set any tank on a flat, firm, level base so it isn't "
+     "stressed."),
     (r"\b(?:sand|grit|sediment)\b[^?]*\b(?:in|from) (?:the |my |our )?(?:water|faucets?|taps?|toilet|well)\b",
      "Sand in the water: a well pulling sand, from a worn or set-too-low pump, a screen that's failed, or the pump "
      "pulling too hard. A spin-down sediment filter right after the pressure tank catches it and saves fixtures; flush "
@@ -262,7 +275,7 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
      "recover, then use water lightly (short showers, no lawn, laundry spread out). Often it's a dry spell and the "
      "level comes back; a well driller can lower the pump, deepen the well, or add a storage tank filled slowly. Haul "
      "water meanwhile."),
-    (r"\bpump\b[^?]*\bruns? but (?:there'?s )?no water\b|\bpump\b[^?]*\b(?:running|runs) (?:with|and) no water\b|\bpump\b[^?]*\blost (?:its )?prime\b",
+    (r"\bpump\b[^?]*\bruns? but (?:there'?s )?no water\b|\bpump\b[^?]*\b(?:running|runs) (?:with|and) no water\b|\bpump\b[^?]*\blost (?:its )?prime\b|\bpump\b[^?]*\bwon'?t (?:prime|hold (?:a |its )?prime)\b",
      "A pump that runs but gives no water: turn it off now, it can burn up running dry. A jet pump has lost its prime: "
      "fill it through the priming plug and restart, and look for an air leak or a bad foot valve. A submersible: the "
      "water level dropped below it, a broken pipe or coupling in the well, or a worn pump. Call a well pro for those."),

@@ -4212,6 +4212,22 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-ninth mixed day (irrigation, hose and rain barrel troubles said as they are, 2026-12-15: 24 of 30 went
+    # to the model, nine with an answer water_system, shop_facts or offgrid_rules had): crop_growing's and
+    # water_system's new rows and older rows widened (a pump that won't prime, a spigot that won't turn off, a
+    # downspout flooding the garden, a garden flooding when it rains).
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) drip (?:line|lines|system) is clogged|(?:my|our|the) (?:drip )?emitters aren'?t dripping|(?:my|our|the) soaker hose is (?:spraying|leaking)|(?:my|our|the) (?:garden )?hose keeps kinking|(?:my|our|the) sprinkler won'?t (?:turn|spin|move)|(?:my|our|the) sprinkler head is (?:broken|cracked|stuck)|(?:my|our|the) (?:hose |water )?timer isn'?t turning the water on|(?:my|our|the) water pressure in the (?:garden|yard) is low|(?:my|our|the) hose reel (?:leaks|is leaking)|(?:my|our|the) sprinkler valve won'?t (?:shut|turn) off|(?:my|our|the) sprinkler zone won'?t (?:come|turn) on|(?:my|our|the) water is pooling in the raised beds?|(?:my|our|the) drip tape (?:split|burst)|(?:my|our|the) hose nozzle is stuck"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) rain barrel water (?:smells|stinks)|(?:my|our|the) (?:irrigation |garden )?pump won'?t prime|(?:my|our|the) hose bib froze(?: and cracked)?|(?:my|our|the) (?:water|storage|poly) tank is leaking|(?:my|our|the) stock tank float is stuck|(?:my|our|the) spigot won'?t (?:turn|shut) off|(?:my|our|the) (?:yard |frost[- ]free )?hydrant(?: in the (?:pasture|barn|yard))? is leaking"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) garden (?:is flooding|floods) when it rains|(?:my|our|the) (?:gutter )?downspout is flooding (?:the|my|our) (?:garden|yard|beds?)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) IBC (?:tote|tank) turned green(?: inside)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-eighth mixed day (fermenting, curing, smoking and drying troubles said as they are, 2026-12-15: 21 of 30
     # went to the model, twelve with an answer kitchen_making or woods_rules had): kitchen_making's new rows (wet
     # jerky, bitter smoke, a gray cure, bursting casings, sour kefir, a stuck ferment, flat beer, moldy dried food)
