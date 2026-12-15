@@ -1047,6 +1047,56 @@ SANITATION = (
 WINTER = (
     # a propane tank in the cold (a mixed sweep, 2026-12-14); solar batteries flat by morning (a seventh)
     # a thirty-fourth mixed sweep (2026-12-14): wood stove and firewood troubles said as they are, each went to the model
+    # a sixty-eighth mixed sweep, 2026-12-15: the wood stove and winter heating said as they are
+    (r"\b(?:back|far|end|upstairs|other) (?:rooms?|bedrooms?)\b[^?]*\b(?:are |is |stay |stays )?(?:cold|freezing|chilly)\b|\b(?:house|cabin)\b[^?]*\bcold in the (?:back|far|other) rooms?\b",
+     "Back rooms cold with a wood stove: heat doesn't travel around corners. A small fan on the floor in the "
+     "cold room's doorway, blowing cold air low toward the stove, works better than blowing warm air out; a "
+     "stove-top fan spreads heat in the stove's room. Leave doors open, seal drafts in those rooms, and close "
+     "off a room you don't use. For good, a stove in the middle of the house, or a ceiling fan on low in "
+     "reverse."),
+    (r"\b(?:firebox|fire box|fire ?bricks?|wood ?stove)\b[^?]*\b(?:is |are |got |has a )?crack(?:ed|s)?\b(?![^?]*\b(?:glass|window)\b)|\bcrack(?:ed)? (?:firebox|fire brick|firebrick)\b",
+     "A cracked firebox: first, which part. Cracked firebricks are normal wear: they're loose liners, so swap "
+     "in new ones (same size, from a stove shop) when a crack opens wide or a piece falls out. A crack in the "
+     "steel or cast iron body itself lets air and sparks in and can't be trusted: stop using the stove until a "
+     "stove shop looks at it. Cast iron can sometimes be repaired with furnace cement or brazing; welded steel "
+     "needs a welder."),
+    (r"\b(?:wood ?stove|woodstove|wood burner)\b[^?]*\b(?:is |running |getting )?(?:too hot|overfir\w*|red hot|glowing)\b|\boverfir\w*\b",
+     "A wood stove running too hot (overfiring): close the air control all the way and leave the door shut; "
+     "don't open it and never throw water in. Overfiring warps parts and can start a chimney fire. Watch a "
+     "stove thermometer: about 400 to 700 F on the stove top is normal, much over 800 F is too hot. Causes: too"
+     " much small, dry wood at once, the air left open, a leaky door gasket. If the stovepipe or chimney is "
+     "roaring or glowing, that's a chimney fire: get everyone out and call your emergency number."),
+    (r"\bpropane tank\b[^?]*\b(?:is |getting |running )?(?:low|almost empty|nearly empty|empty)\b|\b(?:low on|running out of|almost out of) propane\b",
+     "A propane tank running low: call for a fill before it's under 20 to 30% (that gauge on top reads "
+     "percent), since delivery can take days in winter and an empty tank means a leak check before relighting. "
+     "Turn the thermostat down a few degrees to stretch it. A small tank or a full exchange cylinder can bridge"
+     " it for a stove or heater. If you smell gas, leave the house and call the gas company from outside."),
+    (r"\bbaseboard (?:heater|heat)s?\b[^?]*\b(?:isn'?t|not|won'?t|stopped|quit) (?:working|heating|coming on|turning on|getting hot)\b",
+     "A baseboard heater not working: check the breaker (240-volt heaters have a double breaker), then the "
+     "thermostat (turn it all the way up and listen for a click). Wall thermostats fail often and are cheap to "
+     "replace. A heater that clicks on but stays cold may have a tripped high-limit or a burned-out element. "
+     "Turn the breaker off before taking any cover off, and test the wires dead with a tester. Keep furniture "
+     "and curtains a few inches off it."),
+    (r"\bfloors?\b[^?]*\b(?:is |are |always |so )?(?:cold|freezing|ice cold)\b",
+     "Cold floors: the cold is coming from below. Insulate under the floor (unfaced batts or rigid foam between"
+     " the joists from the crawlspace or basement, held up with wire or strapping), seal gaps around pipes and "
+     "the rim joist with foam, and close crawlspace vents in winter. Rugs help right away. A crawlspace with a "
+     "dirt floor needs a plastic vapor barrier too."),
+    (r"\bpellet stove\b[^?]*\b(?:keeps? |is )?(?:jamming|jammed|clogging|clogged|getting stuck)\b|\bpellets?\b[^?]*\b(?:jamming|jammed)\b[^?]*\b(?:auger|stove|hopper)\b",
+     "A pellet stove jamming: usually the pellets. Long pellets, fines (dust) and wet or swollen pellets bridge"
+     " in the hopper or jam the auger. Unplug it, empty the hopper, vacuum the fines from the hopper and auger "
+     "tube, and clear the jam by hand. Use good pellets (low fines, stored dry), shake out the bag's dust, and "
+     "clean the burn pot and ash every day or two. An auger that hums but won't turn after that needs a stove "
+     "tech."),
+    (r"\b(?:outdoor )?wood boiler\b[^?]*\b(?:is )?(?:smok\w*|smoky)\b|\boutdoor (?:wood )?(?:furnace|boiler)\b[^?]*\bsmok\w*\b",
+     "An outdoor wood boiler smoking a lot: it's burning wet wood, damping down too long, or loaded too full in"
+     " mild weather. Burn wood seasoned under 20% moisture, load less and more often when it's warm out, keep "
+     "the stack taller than nearby roofs, and clean the firebox and heat exchanger. Smoldering makes the most "
+     "smoke, and smoke drifting onto neighbors is what gets them regulated."),
+    (r"\b(?:firewood|wood|logs?|splits?)\b[^?]*\b(?:is |are )?too long (?:for|to fit)\b",
+     "Firewood too long for the stove: cut it to about 3 in shorter than the firebox so it fits with room to "
+     "load. Measure the firebox, mark your chainsaw bar or use a stick for a length guide, and cut the rest of "
+     "the pile to that. For pieces now, buck them on a sawbuck; most stoves take 16 in, small ones 12 to 14."),
     (r"\b(?:fire|wood ?stove|stove|fireplace)\b[^?]*\b(?:won'?t|will not|doesn'?t|can'?t) (?:stay lit|keep going|stay going)\b|"
      r"\bfire (?:keeps|is) (?:dying|going out)\b(?![^?]*\bovernight\b)",
      "A fire that won't stay lit: wet wood first (it should be under 20% on a meter, cracked at the ends, and sound "

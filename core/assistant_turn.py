@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-eighth mixed day (the wood stove and winter heating said as they are, 2026-12-15: 14 of 30 went to the
+    # model; cold back rooms, firebox, overfiring, propane, baseboard, cold floors, pellet jams, an outdoor boiler and
+    # wood length rows in offgrid_rules' WINTER; "the stove is too hot" stays the model's: a kitchen stove too)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )(?:house|cabin) is cold in the back rooms|(?:the |my |our )(?:wood ?)?stove gasket is loose|(?:the |my |our )(?:firebox|fire bricks?) (?:is|are) cracked|(?:the |my |our )wood ?pile has bugs in it|(?:the |my |our )propane tank is (?:low|almost empty)|(?:the |my |our )baseboard heater (?:isn'?t|is not) working|(?:the |my |our )floors are cold|(?:the |my |our )pellet stove keeps jamming|(?:the |my |our )outdoor wood boiler is smoking(?: a lot)?|(?:the |my |our )wood ?stove smells like burning paint|(?:the |my |our )firewood is too long for the stove"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )wood ?stove won'?t draw"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-seventh mixed day (the pond and the creek said as they are, 2026-12-15: 23 of 30 went to the model;
     # a liner hole, mosquito, smell, muskrat, creek, beaver, geese, turtle, leech, silt, pump, stunted fish,
     # spring and ditch row each in land_rules' POND)
