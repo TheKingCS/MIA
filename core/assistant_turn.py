@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-first mixed day (butchering and processing meat said as it is, 2026-12-15: 27 of 30 went to the
+    # model; scalding, plucking, gizzards, gall bladders, rigor, gamey meat, grinding, lard, tallow and sealing rows;
+    # "the scald water is too hot" meets the burn floor, reported to Zac)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )feathers won'?t come (?:off|out)|(?:the |my |our |a |an )skin tore while plucking|(?:the |my |our |a |an )plucker is (?:ripping|tearing) the skin|(?:the |my |our |a |an )pin ?feathers are everywhere|(?:the |my |our |a |an )gizzards? (?:is|are) hard to clean|(?:the |my |our |a |an )gall ?bladder broke|(?:the |my |our |a |an )crop was full when (?:i|we) butchered|(?:the |my |our |a |an )birds are stiff after (?:butchering|processing)|(?:the |my |our |a |an )chicken meat is tough|(?:the |my |our |a |an )bird had a green spot on the liver|(?:the |my |our |a |an )knife is too dull to butcher|(?:the |my |our |a |an )(?:hog|pig) is too big to scald|(?:the |my |our |a |an )hair won'?t scrape off the (?:hog|pig)|(?:the |my |our |a |an )meat is gamey|(?:the |my |our |a |an )cooler is too warm for hanging meat|(?:the |my |our |a |an )bone dust is on the steaks|(?:the |my |our |a |an )sausage casings? keeps? bursting|(?:the |my |our |a |an )ground meat is mushy|(?:the |my |our |a |an )lard smells like pork|(?:the |my |our |a |an )tallow is grainy|(?:the |my |our |a |an )chickens have to be processed this weekend|(?:the |my |our |a |an )freezer paper is tearing|(?:the |my |our |a |an )vacuum sealer won'?t seal|(?:the |my |our |a |an )meat got freezer burned|(?:the |my |our |a |an )turkey is too big for the scalder"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("hang_time", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )deer is hanging in the barn"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eightieth mixed day (wool and fiber said as they are, 2026-12-15: 29 of 30 went to the model; fleece,
     # washing, spinning, dyeing, carding, skeins, shearing nicks, llamas, alpaca nails, wool blindness and angora
     # rows; "the shears are dull" and "the dye came out blotchy" could be garden shears or leather, so they stay)

@@ -1358,6 +1358,104 @@ MEAT = (
     # a butchering sweep (2026-12-13): plucking, grinding venison and its fat, and the meat kept cold
     # a forty-sixth mixed sweep, 2026-12-15: game meat troubles said as they are
     # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    # an eighty-first mixed day (2026-12-15): butchering and processing meat, said as it is
+    (r"\bfeathers?\b[^?]*\b(?:won'?t|don'?t|aren'?t|not|wouldn'?t) (?:come off|come out|pull out|pluck\w*|release)\b|\bhard to pluck\b",
+     "Feathers that won't pull out mean the scald wasn't enough: water too cool or not long enough. Scald "
+     "chickens at 145 to 150 F, ducks and geese hotter (about 155 F, with a squirt of dish soap to wet the "
+     "feathers), dunking and swishing the bird 30 to 60 seconds. Test by pulling a wing or tail feather: when "
+     "it slides out easily, it's ready. Too hot cooks and tears the skin, so re-dunk a few seconds at a time "
+     "until they come."),
+    (r"\bskin\b[^?]*\b(?:tore|tearing|tears|ripping|ripped|torn)\b[^?]*\b(?:pluck\w*|scald\w*)\b|\bplucker\b[^?]*\b(?:rip\w*|tear\w*|tore)\b",
+     "Skin tearing at plucking means the scald was too hot or too long, which half-cooks the skin. Keep the "
+     "water at 145 to 150 F and test the feathers every 10 seconds instead of leaving the bird in; in a drum "
+     "plucker, run it only 15 to 30 seconds with water spraying. Torn skin is fine to eat; it just looks less "
+     "neat and dries more in the freezer."),
+    (r"\bpin ?feathers?\b",
+     "Pin feathers are new feathers still in their sheaths; a bird growing new feathers has lots of them, which"
+     " is why Cornish Cross are usually done at 8 weeks and older birds out of a molt. Squeeze them out with a "
+     "dull knife blade or tweezers, or rub them off with a damp rough cloth; a quick dunk back in the scald "
+     "helps. Singe off leftover hairs with a quick pass of a flame."),
+    (r"\bgizzards?\b[^?]*\b(?:clean\w*|peel\w*|hard|tough|lining)\b",
+     "Cleaning a gizzard: cut around its rounded edge down to the yellow lining but not through it, open the "
+     "two halves like a book, and peel the tough yellow lining, with the grit inside it, away in one piece. "
+     "Soaking it in cold water first, or peeling it under running water, makes it easier. What's left is the "
+     "meat."),
+    (r"^(?![^?]*\b(?:my|his|her|i|i'?m|surgery|pain)\b)[^?]*?\bgall ?bladder\b[^?]*\b(?:broke|burst|popped|ruptured|cut|nicked|leaked|spilled)\b",
+     "A broken gall bladder: the green bile is bitter, not dangerous. Cut away the meat or liver it touched (a "
+     "stained liver goes to the dogs or the compost) and rinse the rest well in cold water. Next time lift the "
+     "liver out gently and cut the gall bladder, the green sac on it, away with a little liver around it, held "
+     "up away from the meat."),
+    (r"\bcrop\b[^?]*\b(?:full|burst|spilled)\b[^?]*\b(?:butcher\w*|process\w*|slaughter\w*|cleaning)\b|\b(?:butcher\w*|process\w*)\b[^?]*\bcrop\b[^?]*\bfull\b",
+     "A full crop at butchering is just messier: work the crop loose from the neck skin and pull it out with "
+     "the windpipe, gently so it doesn't tear, and if it spills, rinse the neck and cavity well in cold water. "
+     "Next time take the feed away 12 hours before (water stays), so the crop and gut are empty."),
+    (r"\b(?:birds?|chickens?|turkeys?|ducks?|carcass\w*)\b[^?]*\b(?:stiff|rigor|rigid)\b",
+     "Stiff birds after butchering are in rigor mortis, which is normal: it sets in within hours and passes in "
+     "about 24 to 48 hours. Rest them in the fridge (or in ice water kept under 40 F) for a day or two before "
+     "cooking or freezing, or they'll be tough. Then freeze them."),
+    (r"\bkni(?:fe|ves)\b[^?]*\b(?:too )?dull\b[^?]*\b(?:butcher\w*|process\w*|skin\w*|bon\w*|meat)\b",
+     "A dull knife makes butchering slower and more dangerous, because you push harder and it slips. Sharpen "
+     "before you start, hone it on a steel every few birds or every few minutes of cutting, and set out two "
+     "knives to swap. A boning knife with a 5 to 6 in flexible blade does most of the work; wear a cut-"
+     "resistant glove on the hand holding the meat."),
+    (r"\b(?:hogs?|pigs?)\b[^?]*\btoo big\b[^?]*\b(?:scald\w*|scalder|tank|pot|barrel)\b",
+     "A hog too big for your scalding tank: skin it instead. Skinned pork is fine for every cut except skin-on "
+     "roasts and cracklings, and it's faster at home. Or scald it in halves, dipping the back end then the "
+     "front, or lay burlap sacks over it, pour 145 to 150 F water over them, and scrape each patch as it "
+     "loosens."),
+    (r"\b(?:turkeys?|geese|goose|ducks?)\b[^?]*\btoo big\b[^?]*\b(?:scald\w*|scalder|pot|tank|barrel)\b",
+     "A turkey too big for the scalder: use a bigger vessel (a big stock pot on a propane burner, a clean drum "
+     "or a stock tank) at 140 to 150 F, or scald it in halves, holding it by the feet and then the neck, "
+     "swishing to get water into the feathers; a big tom takes a minute or more. Or skin it instead of "
+     "plucking."),
+    (r"\bhair\b[^?]*\b(?:won'?t|doesn'?t|not)\b[^?]*\b(?:scrape|come off|slip)\b[^?]*\b(?:hogs?|pigs?)\b|\b(?:hogs?|pigs?)\b[^?]*\bhair\b[^?]*\b(?:won'?t|not)\b",
+     "Hog hair that won't scrape off: the water's too cool (it needs about 145 to 150 F) or the hog wasn't in "
+     "long enough. Test a few hairs on the back: when they pull out easily, it's ready; too hot sets the hair "
+     "instead. Scrape against the grain with a bell scraper, and a little wood ash or lime in the water helps. "
+     "Shave or singe what's left."),
+    (r"\b(?:meat|venison|lamb|goat|mutton|duck|goose|rabbit|deer)\b[^?]*\b(?:gamey|gamy|tastes? (?:wild|strong|livery))\b|\bgamey\b",
+     "Gamey taste comes mostly from fat, blood and handling: trim off all the fat, silver skin and bloodshot "
+     "meat from venison, lamb or goat (their fat carries the strong taste), chill the carcass fast and keep it "
+     "clean, and soak cuts overnight in the fridge in cold salt water or buttermilk. Cook lean game to medium "
+     "rare, or slow and moist; overcooked, it tastes stronger. An old buck in the rut, or an animal that ran "
+     "far after the shot, tastes strongest."),
+    (r"\bbone dust\b",
+     "Bone dust from a band saw spoils fast and tastes off: scrape each cut with the back of a knife, or wipe "
+     "it with a damp clean cloth, before wrapping. Keep the meat very cold, nearly frozen, while sawing so it "
+     "cuts clean, and clean the blade and wheels often."),
+    (r"\bground (?:meat|beef|pork|venison|sausage)\b[^?]*\b(?:mushy|pasty|smeared|mush)\b|\b(?:grinder|grinding)\b[^?]*\b(?:smear\w*|mush\w*)\b",
+     "Mushy ground meat got too warm, or the blade was dull, so the fat smeared. Freeze the meat cubes and the "
+     "grinder's head, blade and plate for 30 to 60 minutes, until they're crunchy at the edges; keep the blade "
+     "sharp and flat against the plate; and grind into a bowl set on ice. Grind coarse first, then fine. Too "
+     "much fat, over about 30%, makes it soft too."),
+    (r"\blard\b[^?]*\b(?:smells?|tastes?|stinks?|porky)\b",
+     "Lard that smells of pork came from back fat or trimmings, or was rendered too hot. For mild white lard, "
+     "use leaf fat (the soft fat around the kidneys), cut small or ground, rendered slowly over low heat or in "
+     "a slow cooker with a little water in the pot to start, and stop before the bits brown much. Strain it "
+     "through cheesecloth. Rendering it again with water, then chilling it and lifting the lard off, takes more"
+     " of the smell out."),
+    (r"\b(?:tallow|lard)\b[^?]*\b(?:grainy|gritty|crumbly|crystals?)\b",
+     "Grainy tallow cooled too slowly and formed crystals: melt it gently and cool it fast, in the fridge or "
+     "freezer, and it sets smooth. Washing it while rendering (simmer it with water and a little salt, chill, "
+     "lift off the cake and scrape the bottom) gives whiter, milder tallow. Grainy tallow is still fine for "
+     "cooking, soap and candles."),
+    (r"\b(?:chickens?|birds|broilers|turkeys|ducks)\b[^?]*\b(?:have to be|need to be|are getting|getting|will be) (?:processed|butchered)\b|\b(?:process\w*|butcher\w*)\b[^?]*\b(?:the |our |my )?(?:chickens|birds|broilers)\b[^?]*\b(?:this|next) (?:weekend|week|saturday|sunday)\b",
+     "Processing chickens, the plan: take feed away 12 hours before, but not water. Set up in the shade with a "
+     "killing cone and a sharp knife, a scalder at 145 to 150 F with a thermometer, a plucker or a table to "
+     "pluck at, an evisceration table with clean running water, and coolers of ice water to chill the birds "
+     "fast to under 40 F. Have gloves, a hose, buckets for feathers and innards, and freezer bags. Rest the "
+     "birds in the fridge 1 to 2 days so rigor passes, then freeze them. A first-timer with a helper does maybe"
+     " 4 to 6 birds an hour."),
+    (r"\bvacuum seal\w*\b[^?]*\b(?:won'?t|doesn'?t|not|isn'?t|stopped|quit)\b|\bvac(?:uum)? seal\w*\b[^?]*\b(?:leak\w*|losing)\b",
+     "A vacuum sealer that won't seal: moisture or meat juice in the seal (freeze wet meat on a tray first, or "
+     "fold a paper towel inside the bag mouth), a wrinkle in the bag where it seals, the bag not reaching the "
+     "vacuum channel, a worn foam gasket, or a heat strip that needs a minute to cool between bags. Wipe the "
+     "bag mouth dry, lay it flat, check the gaskets, and give it a pause between seals."),
+    (r"\b(?:cooler|barn|garage|shed|weather)\b[^?]*\btoo warm\b[^?]*\b(?:hang\w*|age|aging|meat|deer|carcass)\b|\btoo warm to hang\b",
+     "Meat hangs safely only at 34 to 40 F; above that it spoils. If the cooler, barn or weather is warmer: "
+     "skin it, quarter it, and lay the quarters in coolers on ice, draining the water off daily and keeping the"
+     " meat out of it (bagged, or on a rack), for up to about a week; or cut and freeze it within a day. A "
+     "spare fridge holds a quartered deer."),
     (r"\bjerky\b[^?]*\b(?:came out |is |still |was )?(?:wet|moist|soft|greasy|squishy)\b",
      "Jerky that came out wet: it isn't done, and wet jerky spoils. Meat jerky has to reach 160 F inside (165 "
      "for poultry) first, then dry: heat the strips in a 275 F oven until they hit it if your dehydrator can't "
@@ -2333,6 +2431,17 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
     # food going bad said as it is (a thirteenth, 2026-12-14), botulism's signs first
     # a thirty-eighth mixed sweep (2026-12-14): food kept and stored, its troubles said as they are (USDA guidance)
     # a seventy-ninth mixed day (2026-12-15): home dairy, said as it is
+    # an eighty-first mixed day (2026-12-15): butchering and processing meat, said as it is
+    (r"^(?![^?]*\b(?:steak|roast|beef|pork|brisket|venison)\b)[^?]*?\b(?:chicken|rooster|hen|turkey|duck)(?: meat)?\b[^?]*\b(?:is |was |are |came out )tough\b",
+     "Tough chicken: a home-processed bird cooked before rigor passed (rest it 1 to 2 days in the fridge "
+     "first), an older bird (a laying hen or a rooster past about 5 months wants slow, moist cooking: braise, "
+     "stew or pressure-cook it), or overcooked white meat (take it off the heat at 165 F). Heritage breeds are "
+     "firmer than Cornish Cross even young."),
+    (r"^(?![^?]*\b(?:my|his|her|i|i'?m)\b)[^?]*?(?:\blivers?\b[^?]*\b(?:green|white|spots?|spotted|mottled|pale|lumps?|bumps?)\b|\b(?:green|white) (?:spots?|patch\w*)\b[^?]*\b(?:on|in) the liver\b)",
+     "A green spot on a liver is usually bile from the gall bladder: cut that part off. White spots, a pale, "
+     "mottled or swollen liver, or lumps on the organs are signs of disease (in chickens, often Marek's): don't"
+     " eat that bird's organs, look the whole carcass over, and if anything else looks wrong, don't eat it. A "
+     "healthy liver is deep red-brown and smooth."),
     (r"\b(?:cheese|wheel)\b[^?]*\bmold\w*\b[^?]*\b(?:rind|aging|ageing|cave)\b|\b(?:rind|aging cheese|cheese cave)\b[^?]*\bmold\w*\b",
      "Mold on the rind of a cheese you're aging is normal on a natural rind: wipe it off every few days with a "
      "cloth dipped in brine (a tablespoon of salt in a cup of water) or vinegar, and keep turning the cheese. "
