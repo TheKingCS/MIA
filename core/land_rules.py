@@ -1442,7 +1442,7 @@ RULES = (
      "Move them in at about 8 in of growth and out at about 3 to 4 in, never grazed to the dirt. Grass grows back "
      "faster, the manure spreads, weeds and worms drop, and the same land carries more animals. Water in each paddock "
      "or a lane to it."),
-    (r"\b(?:re-?seed\w*|overseed\w*|seed\w*|renovat\w*|improv\w*)\b[^?]*\bpastures?\b",
+    (r"\b(?:re-?seed\w*|overseed\w*|seed\w*|renovat\w*|improv\w*)\b[^?]*\bpastures?\b|\b(?:pastures?|hay ?fields?|fields?)\b[^?]*\b(?:has|have|got) bare (?:spots|patches)\b",
      "Reseeding a pasture: a soil test first, and lime and fertilizer by it. Graze or mow it short, then drill the "
      "seed or broadcast it and drag or roll it so seed meets soil, in early spring or late summer (early fall in the "
      "South). A mix suited to your region from the county extension office: commonly orchardgrass, fescue or "
@@ -1846,6 +1846,67 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # problems, 2026-12-14)
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
+    # a forty-seventh mixed sweep, 2026-12-15: fences, pasture, ponds and hay said as they are
+    (r"\bpastures?\b[^?]*\b(?:overgrazed|grazed (?:down|to the dirt|too short)|eaten down|bare|worn out)\b|\b(?:grass|pasture)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:growing|coming back)\b",
+     "An overgrazed pasture, or grass that won't grow back: take the animals off and let it rest until it's 6 to 8 "
+     "inches (30 days or more in summer), feeding hay in one sacrifice area meanwhile. Then graze in paddocks, take "
+     "half and leave half, never below 3 to 4 inches. A soil test tells you the lime and fertilizer it needs; reseed "
+     "bare ground. Dry weather or summer heat also stops cool-season grass: rest is still the answer."),
+    (r"\bhay\b[^?]*\b(?:got rained on|got wet|rained on|is rained on)\b|\brain\w*\b[^?]*\bon (?:the |my |our )?(?:cut )?hay\b",
+     "Hay rained on in the windrow: let the top dry, then ted or turn it so the underside dries too, and bale only "
+     "when it's down to 15 to 18 percent (small squares) or 12 to 15 (rounds). Rain leaches out sugars and protein, so"
+     " it's lower-quality feed: fine for beef cows and idle animals, test it before feeding horses. Hay already baled "
+     "and soaked: open the bales or set them apart in the sun, check them for heat, and feed it first."),
+    (r"\b(?:hay )?bales?\b[^?]*\b(?:too wet|wet|damp|baled wet)\b",
+     "Bales that are too wet (over about 20 percent moisture) can mold and heat, even catch fire. Don't stack them in "
+     "the barn: set them apart, cut sides up, somewhere airy and off the ground, and check them with a probe "
+     "thermometer daily for two weeks: 150 F, move them apart; 175 F or a burning smell, call the fire department and "
+     "don't open them yourself. Moldy hay isn't for horses. A preservative (propionic acid) lets you bale a bit "
+     "wetter."),
+    (r"\bround bales?\b[^?]*\b(?:rott\w*|mold\w*|spoil\w*|wet)\b[^?]*\b(?:bottom|underneath|ground)\b|\bbales?\b[^?]*\brott\w* on the bottom\b",
+     "Round bales rotting on the bottom are wicking water up from the ground: up to a third of a bale stored outside "
+     "on the ground can be lost. Store them on pallets, gravel, old tires or railroad ties, in rows north to south "
+     "with the flat ends butted together, on a well-drained spot, and a foot or more apart so they dry. Net-wrapped "
+     "bales shed rain better; a tarp or roof best. Don't feed moldy parts to horses."),
+    (r"\b(?:field|hay|ground)\b[^?]*\btoo wet to (?:cut|mow|bale|plant|plow|till|work|get on)\b",
+     "A field too wet to cut or work: wait. Driving on wet ground leaves ruts and packs the soil for years, and hay "
+     "cut into wet ground won't dry. A handful that holds together and smears means wait; one that crumbles means go. "
+     "Waiting a few days costs less quality than you'd think, and grass hay cut later is still good feed for beef "
+     "cows. Look at drainage (a ditch or tile) where it's always the last to dry."),
+    (r"\bponds?\b[^?]*\b(?:is |are )?(?:low|dropping|going down|drying up|down a lot)\b",
+     "A pond going low: in summer most ponds lose 1/4 inch or more a day to evaporation, which is normal in a dry "
+     "spell. To tell a leak, set a bucket of pond water on a step in the pond: if the pond drops faster than the "
+     "bucket, it's leaking. Check the overflow pipe and around it, and for burrows (muskrats) in the dam. Keep animals"
+     " out of the dam with a fence and give them a trough."),
+    (r"\b(?:water )?troughs?\b[^?]*\b(?:green|algae|slimy|dirty|scum)\b|\bstock tanks?\b[^?]*\b(?:green|algae|slimy|dirty)\b",
+     "A green water trough: scrub it out with a stiff brush and rinse; animals drink less from dirty water. Keep it in"
+     " the shade if you can, a smaller trough refilled more often, and a few goldfish in a big tank eat the algae "
+     "(take them out before cold weather). A splash of plain household bleach is safe at about 2 to 3 ounces per 50 "
+     "gallons, only in a trough with no fish. Barley straw in a mesh bag slows algae too."),
+    (r"\b(?:stock tank|water trough|trough|stock trough)s?\b[^?]*\b(?:leak\w*|leaky|cracked|hole)\b",
+     "A leaking stock tank or trough: empty and dry it, find the leak (a rusted seam or a crack), clean the spot to "
+     "bare metal or plastic and roughen it. Galvanized steel: a two-part epoxy, or a stock tank sealant on the inside "
+     "seam. Poly tanks: a plastic-welding kit or a plastic epoxy. Check the float valve and drain plug first, often "
+     "the actual leak. Use a sealant labeled safe for drinking water."),
+    (r"\bcattle guards?\b[^?]*\b(?:full|filled|packed|clogged)\b",
+     "A cattle guard full of dirt stops working: animals walk right over a packed one. Lift out the grid if it's "
+     "removable, or shovel out the pit, and clear the cleanout or the drain. Keep road gravel graded away from it. A "
+     "guard needs its pit open below the bars, about a foot deep, to turn animals."),
+    (r"\bfence ?(?:line|row)s?\b[^?]*\b(?:overgrown|grown up|brushy|full of brush|weeds)\b",
+     "An overgrown fence line: cut the brush and small trees back a few feet on each side with a brush cutter or "
+     "loppers, keeping vines off the wire, and mow or graze it after so it doesn't come back. On an electric fence, "
+     "weeds touching the hot wire drain it, so keep a strip clear under it. Check the posts and wire as you go: trees "
+     "growing into a fence push it over."),
+    (r"\bt-?posts?\b[^?]*\b(?:pulling out|pulled out|coming up|lifting|loose|leaning)\b",
+     "T-posts pulling out are usually the wire pulling them up in a dip, or soft ground. Drive them back with a post "
+     "driver (with the anchor plate fully below the ground, about 2 ft deep), set a wood post in each low spot or tie "
+     "a deadman (a weight or buried anchor) to hold the wire down, and check the corners are braced so the line "
+     "doesn't do the bracing. Wear eye and ear protection driving them."),
+    (r"\bgate (?:latch|chain|hinge)\b[^?]*\b(?:broke|broken|busted|missing|won'?t (?:hold|stay|close))\b",
+     "A broken gate latch: a chain with a snap or a slip hook works today, the clip end facing in so animals don't rub"
+     " it open. Replace it with a gate latch that suits the animals: a spring latch or a two-way latch for a horse or "
+     "goat that learns to open things, set where they can't reach. A sagging gate breaks latches: check the hinges and"
+     " post first."),
     (r"\b(?:sprinklers?|sprinkler heads?)\b[^?]*\b(?:isn'?t|aren'?t|doesn'?t|don'?t|won'?t|not) (?:reach\w*|cover\w*|spray\w* far)\b",
      "A sprinkler that doesn't reach: low water pressure first (other taps or a hose running), then a clogged nozzle "
      "or screen (unscrew and rinse it), then the adjustment: on a rotor, the screw on top sets the distance (open it "
@@ -1952,7 +2013,7 @@ FALL_LAND = (  # a fall sweep (2026-12-13): seed potatoes kept, hay put up for w
 
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
-    a loose fence post and mud at the barn, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
+    a loose fence post and mud at the barn, a pasture, hay, pond, trough and fence troubles said as they are, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
     orchard sweep's rows; `PROPAGATE`, mushrooms indoors, sprouts, microgreens,
     grafting, cuttings and seeds, first; `PERENNIAL`, the perennial fruits, nuts and vegetables; `TREES`, planting and caring for trees;
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the

@@ -1039,7 +1039,7 @@ STOCK = (
      " cold, blue or black udder is gangrenous mastitis: an emergency."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:my |the |our )?goats (?:from )?(?:escaping|getting out|jumping (?:the |over the )?fence)\b|"
      r"\b(?:keep|stop)\w*\b[^?]*\bgoats?\b[^?]*\b(?:escap\w*|getting out)\b"
-     r"|^\s*(?:my|our) goats? (?:keeps?|are|is) (?:escaping|getting out)\b",  # said as it is (an eighth mixed sweep)
+     r"|^\s*(?:my|our|the) goats? (?:keeps?|are|is) (?:escaping|getting out)\b",  # said as it is (an eighth mixed sweep)
      "Keeping goats in: they test everything. Woven wire or cattle/goat panels at least 4 feet tall (higher for jump"
      "ers and Nigerians climb), posts tight with no gaps to squeeze through, and a hot wire on the inside at nose he"
      "ight (about 12 inches) and one along the top. Nothing near the fence to climb on. Gates latched with a clip a "

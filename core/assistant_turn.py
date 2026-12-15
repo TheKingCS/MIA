@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-seventh mixed day (fences, pasture, ponds and hay said as they are, 2026-12-15: 24 of 30 went to the
+    # model, ten with an answer land_rules, shop_facts or animal_facts had): land_rules' new SPRING_LAND rows (an
+    # overgrazed pasture, hay rained on, wet bales, round bales rotting, a field too wet to cut, a low pond, a green
+    # or leaking trough, a cattle guard, an overgrown fence line, T-posts, a gate latch) and the reseed row widened.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:electric )?fence charger is clicking but (?:no|there'?s no|it won'?t) shock|(?:my|our|the) corner post is leaning|(?:my|our|the) pastures? (?:is|are) (?:overgrazed|eaten down|grazed down)|(?:my|our|the) pastures? (?:is|are) full of weeds|(?:the )?grass (?:isn'?t|is not|won'?t) (?:growing|grow) in (?:the|my|our) pasture|there'?s (?:thistle|thistles) in (?:the|my|our) pasture|(?:my|our|the) pond is (?:green|full of algae)(?: with algae)?|(?:my|our|the) pond is (?:low|going down|drying up)|(?:my|our|the) pond is leaking|(?:my|our|the) pond (?:has|is full of) cattails(?: everywhere)?|(?:my|our|the) hay got (?:rained on|wet)|(?:my|our|the) (?:hay )?bales are too wet|(?:my|our|the) round bales are rotting on the bottom|(?:my|our|the) (?:hay )?field is too wet to (?:cut|bale|mow)|(?:my|our|the) (?:hay )?field has bare spots|(?:my|our|the) (?:water )?trough is (?:green|slimy)|(?:my|our|the) (?:stock tank|water trough|trough) is leaking|(?:my|our|the) cattle guard is (?:full of dirt|packed|filled in)|(?:my|our|the) fence ?line is overgrown|(?:my|our|the) t-?posts are (?:pulling out|coming up)|(?:my|our|the) gate latch is broken"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) fence post is rotten|(?:my|our|the) woven wire(?: fence)? is sagging"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-sixth mixed day (fishing, hunting and game meat said as they are, 2026-12-15: 29 of 30 went to the
     # model, five with an answer kitchen_making or truck_facts had): woods_rules' new FISH rows (biting, line, reel,
     # snags, bowstring, arrows, trail camera, feeder, hide, decoys, waders, boat and trolling motors, minnows) and
