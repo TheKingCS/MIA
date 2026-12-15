@@ -312,6 +312,84 @@ GARDEN_SEASON = (
     # an eighty-eighth mixed day (2026-12-15): potatoes, onions, garlic and root crops said as they are, each went to the model
     # an eighty-ninth mixed day (2026-12-15): squash, cucumbers and melons said as they are, each went to the model
     # a ninetieth mixed day (2026-12-15): tomatoes, peppers and eggplant said as they are, each went to the model
+    # a ninety-first mixed day (2026-12-15): greens, cabbage family, beans and peas said as they are, each went to the model
+    (r"\bspinach\b[^?]*\b(?:went to seed|going to seed|bolt\w*|flower\w*)\b",
+     "Spinach going to seed: long days and warmth trigger it, not anything you did. Spinach is a cool-season crop: sow "
+     "in early spring as soon as the soil can be worked, and again in late summer for fall; pick the whole plant once "
+     "it starts to stretch. For summer greens grow Malabar or New Zealand spinach, which don't bolt."),
+    (r"\b(?:kale|collards?|cabbage|broccoli|cauliflower|brussels sprouts?|bok choy)\b[^?]*\b(?:(?:little |small |tiny )?green (?:worms?|caterpillars?))\b",
+     "Little green worms on kale and the cabbage family are cabbage worms (from the white butterflies) or cabbage "
+     "loopers. Hand-pick them and the yellow eggs under the leaves, spray Bt (it only harms caterpillars) weekly or "
+     "after rain, and keep floating row cover over the crop from planting. Soak picked leaves in salty water to float "
+     "out any left."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\bbroccoli\b[^?]*\bheads?\b[^?]*\b(?:tiny|small|little|button\w*)\b",
+     "Tiny broccoli heads (buttoning): the plants were stressed young: transplants too old or root-bound, a cold snap "
+     "after planting, or too little water and nitrogen. Set out young, unstressed transplants, keep the soil evenly "
+     "moist, side-dress with nitrogen a few weeks in, and time it to head in cool weather. Cut the small head now; side "
+     "shoots still come."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\bcauliflower\b[^?]*\b(?:purple|pink|pinkish)\b",
+     "Cauliflower turning purple or pink: sun on the curd (or a purple kind). It's safe to eat. For white heads, fold "
+     "the outer leaves over the head and tie them when it's the size of an egg (blanching), or grow a self-blanching "
+     "kind. Heat makes it worse, so time it for cool weather."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\bcauliflower\b[^?]*\b(?:brown|browning|turning brown)\b",
+     "Brown cauliflower heads: sunburn on an uncovered head, or boron shortage (brown, water-soaked patches and a "
+     "hollow stem), or rot after rain sits in the curd. Tie the leaves over the head, keep the water even, and a little "
+     "boron (a pinch of borax per 100 sq ft, no more) fixes a shortage. Cut off brown spots; the rest is fine."),
+    (r"\bcollards?\b[^?]*\bholes?\b",
+     "Holes in collard leaves: ragged holes with green droppings are cabbage worms or loopers (hand-pick, Bt, row "
+     "cover); many tiny round holes are flea beetles (row cover, keep them watered); holes with slime trails are slugs "
+     "(boards to trap them, beer traps). Older leaves with a few holes are still good to eat."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\barugula\b[^?]*\b(?:too )?(?:spicy|hot|peppery|bitter)\b",
+     "Arugula gets spicy and bitter in heat and as it ages. Pick the leaves young, when about 3 to 4 in long, keep it "
+     "watered, and sow it in spring and fall, every 2 weeks for a steady supply; give it afternoon shade in warm "
+     "weather. Once it flowers it's at its hottest (the flowers are edible)."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\b(?:swiss )?chard\b[^?]*\b(?:spots?|spotted)\b",
+     "Spots on chard leaves: small round spots with pale centers and purple edges are Cercospora leaf spot; pale "
+     "tunnels and blotches are leaf miners. Pick off spotted leaves, water at the base, give the plants room for air, "
+     "and rotate where you grow chard and beets. Row cover keeps the leaf miner flies off."),
+    (r"\bbean (?:plants?|bushes|vines?)\b[^?]*\b(?:no beans|no pods|not producing|aren'?t producing|won'?t produce)\b|\bbeans?\b[^?]*\bflowers? but no (?:beans|pods)\b",
+     "Bean plants with no beans: heat above about 90 F makes them drop flowers, too much nitrogen makes leaves instead "
+     "of pods, and dry soil at flowering stops them setting. Water deeply when they bloom, skip the fertilizer (beans "
+     "make their own nitrogen), and pick the pods young so they keep making more. They set again when it cools."),
+    (r"\bbean (?:leaves|plants?)\b[^?]*\brust\b|\bbeans?\b[^?]*\brust (?:spots?|colou?red spots?)\b",
+     "Bean rust (reddish-brown powdery spots under the leaves): a fungus that spreads in damp weather. Pick off the "
+     "spotted leaves, don't work among wet plants, give them room for air, and water at the base. Clear the old plants "
+     "away in the fall, don't plant beans in the same spot next year, and choose rust-resistant kinds."),
+    (r"\bmexican bean beetles?\b",
+     "Mexican bean beetles: copper beetles with 16 black spots, and yellow spiny larvae that skeletonize the leaves "
+     "from underneath. Hand-pick adults and larvae into soapy water and crush the yellow egg clusters under the leaves "
+     "every few days. Row cover until bloom, and an early planting misses the worst of them."),
+    (r"\b(?:peas?|snap peas|snow peas|pea plants?|pea vines?)\b[^?]*\b(?:stopped|quit|aren'?t|isn'?t|not) (?:producing|making|flowering|bearing)\b",
+     "Peas that stopped producing: heat. Once days go above about 80 F peas stop flowering and the vines fade; that's "
+     "the end of the season. Pick every pod at its best every couple of days (leaving pods on tells the plant it's "
+     "done), and sow a fall crop 8 to 10 weeks before first frost."),
+    (r"\bpea (?:vines?|plants?|leaves)\b[^?]*\b(?:turned |turning |are )?yellow\b",
+     "Pea vines turning yellow: from the bottom at the end of the season is normal as heat arrives. Yellowing and "
+     "wilting while young is root rot (wet, cold soil) or fusarium wilt: improve drainage, don't plant peas in the "
+     "same spot each year, and grow wilt-resistant kinds."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\b(?:snap|snow|sugar snap|garden) peas\b[^?]*\b(?:tough|stringy|starchy|woody)\b",
+     "Tough snap peas were picked too late: pick them when the pods are plump but still bright and crisp, every 1 to 2 "
+     "days in season. Pull the string off before cooking. Heat makes them tough sooner, so they're best in spring."),
+    (r"\bpea seeds?\b[^?]*\b(?:rotted|rotting|didn'?t come up|won'?t come up|never came up)\b",
+     "Pea seeds rotting in the ground: the soil was too cold and wet. Wait until the soil is at least 45 F and not "
+     "soggy, plant 1 in deep in well-drained ground or a raised row, and don't soak the seeds long. Pre-sprouting them "
+     "on a damp paper towel and planting the sprouted ones gets around a cold spring."),
+    (r"\bpole beans?\b[^?]*\b(?:won'?t|don'?t|aren'?t|not) (?:climb\w*|grabbing|twining)\b",
+     "Pole beans that won't climb: they need something thin and rough to wrap around: string, twine, or a pole up to "
+     "about 1 in wide (smooth metal and thick posts are too much). Guide each vine onto it once, winding "
+     "counterclockwise as they grow naturally; they take it from there."),
+    (r"\blima beans?\b[^?]*\b(?:won'?t|aren'?t|not|no) (?:set\w*|pods?|producing)\b",
+     "Lima beans not setting pods: heat. Limas drop their flowers in days above about 90 F and in dry air; they set "
+     "again when the weather cools. Water deeply at flowering, mulch, and in hot places grow small baby limas, which "
+     "handle heat better."),
+    (r"\b(?:bok choy|pak choi|chinese cabbage|napa cabbage)\b[^?]*\b(?:bolted|bolting|went to seed|flower\w*)\b",
+     "Bok choy bolting: long days, heat or a cold snap after planting set it off. Sow it in early spring or, better, "
+     "in late summer for fall, keep it watered, and pick it young. Baby kinds bolt less; harvest the whole plant as "
+     "soon as it starts to stretch (the flowering stems are edible)."),
+    (r"^(?!.*\b(?:salad|soup|stew|smoothie|chips|sauce|pesto|canned|jar|jars|pan|pot|casserole|cooked|frozen|dish|rice|mash\w*|roasted|steamed)\b).*\bcelery\b[^?]*\b(?:hollow|stringy|tough|bitter|thin)\b",
+     "Hollow or tough celery: too little water while it grows (it wants steady moisture, like a bog), heat, or picking "
+     "late. Water often, mulch, feed it well (it's a heavy feeder), and blanch the stalks with a collar of cardboard "
+     "for the last few weeks to make them tender."),
     (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\btomato(?:es)?(?: plants?)?\b[^?]*\b(?:all (?:leaves|vines?|green)|no (?:fruit|tomatoes)|not (?:setting|making|producing))\b",
      "Tomato plants all leaves and no fruit: too much nitrogen (rich manure or lawn fertilizer), too little sun (8 hours "
      "is the goal), or nights too hot or cold for the flowers to set. Stop feeding nitrogen, give a little phosphorus "

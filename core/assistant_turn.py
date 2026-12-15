@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-first mixed day (greens, the cabbage family, beans and peas said as they are, 2026-12-15: 28 of 30
+    # went to the model; spinach and bok choy bolting, little green worms, tiny broccoli, purple and brown
+    # cauliflower, collard holes, spicy arugula, chard spots, beanless plants, bean rust and beetles, peas
+    # stopping, yellowing, toughening and rotting, pole beans, limas and hollow celery rows; the rest had answers)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )spinach (?:went|is going) to seed|(?:the |my |our |a |an )(?:kale|collards|cabbage|broccoli) (?:has|have) little green worms|(?:the |my |our |a |an )broccoli heads are (?:tiny|small)|(?:the |my |our |a |an )cauliflower (?:turned|is turning) (?:purple|pink)|(?:the |my |our |a |an )cauliflower heads are (?:brown|turning brown)|(?:the |my |our |a |an )brussels sprouts are (?:loose|small)|(?:the |my |our |a |an )collards have holes in (?:the|their) leaves|(?:the |my |our |a |an )arugula is too (?:spicy|peppery|bitter)|(?:the |my |our |a |an )(?:swiss )?chard has spots|(?:the |my |our |a |an )bean plants have no beans|(?:the |my |our |a |an )bean leaves have rust(?: spots)?|(?:the |my |our |a |an )beans have mexican bean beetles|(?:the |my |our |a |an )peas (?:stopped|quit) producing|(?:the |my |our |a |an )pea vines (?:turned|are turning) yellow|(?:the |my |our |a |an )snap peas are tough|(?:the |my |our |a |an )pea seeds rotted in the ground|(?:the |my |our |a |an )pole beans won'?t climb|(?:the |my |our |a |an )lima beans won'?t set pods|(?:the |my |our |a |an )bok choy bolted|(?:the |my |our |a |an )celery is (?:hollow|stringy)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )cabbage worms are back|(?:the |my |our |a |an )broccoli flowered before i (?:picked|cut) it|(?:the |my |our |a |an )cabbage heads split|(?:the |my |our |a |an )(?:kale|cabbage|collards) (?:has|have) aphids|(?:the |my |our |a |an )lettuce has slugs|(?:the |my |our |a |an )(?:green )?beans are stringy|(?:the |my |our |a |an )bean leaves have holes|(?:the |my |our |a |an )(?:peas|pea vines) (?:have|has) powdery mildew"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninetieth mixed day (tomatoes, peppers and eggplant said as they are, 2026-12-15: 27 of 30 went to the
     # model; no fruit, dropping flowers, yellow shoulders, white insides, purple stems, mealy fruit, fallen plants,
     # pepper soft spots, size, curl, holes, heat and walls, eggplant flowers, flea beetles, bitterness and size,
