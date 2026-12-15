@@ -4212,6 +4212,21 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-second mixed day (sanitation and drains said as they are, 2026-12-15: 19 of 30 went to the model;
+    # composting toilet, urine diverter, cover material, humanure, greywater, septic alarm, drain field, pumping,
+    # basement sewer smell and frozen vent rows; "the UV light on the filter burned out" got the support menu)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:composting |compost |bucket |sawdust )toilet (?:smells|stinks|has (?:flies|gnats)|is too wet)|(?:the |my |our |a |an )outhouse pit is (?:almost |nearly )?full|(?:the |my |our |a |an )urine (?:diverter|separator|hose) is (?:clogged|blocked|plugged)|(?:the |my |our |a |an )sawdust (?:bucket|bin) is empty|(?:we|i) ran out of sawdust for the toilet|(?:the |my |our |a |an )humanure (?:pile )?(?:isn'?t|is not|won'?t|doesn'?t) (?:heating|heat|get hot|getting hot)(?: up)?|(?:the |my |our |a |an )gr[ae]y ?water (?:line |pipe |system )?(?:is (?:clogged|plugged|blocked)|smells|stinks)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:septic|lift pump|effluent pump|septic pump) alarm (?:is (?:going off|on|beeping|sounding)|went off|keeps going off)|(?:the |my |our |a |an )(?:drain|leach|septic) field is (?:soggy|wet|spongy|squishy|swampy)|(?:the |my |our |a |an )septic (?:tank )?needs (?:to be )?pump(?:ed|ing)|(?:the )?grass is greener over the (?:drain|leach|septic) field|(?:the |my |our |a |an )sewer smell is in the basement|(?:the |my |our |a |an )basement smells like (?:sewage|sewer|septic)|(?:the |my |our |a |an )(?:plumbing )?vent (?:stack|pipe) is (?:frozen|iced (?:up|over))|(?:the |my |our |a |an )sump pump is running (?:constantly|all the time|nonstop|non-stop)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )uv (?:light|lamp|bulb)(?: on the (?:water )?filter)? (?:burned out|burnt out|went out|is out|died)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )rain barrel overflowed|(?:the |my |our |a |an )cistern water is cloudy"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-first mixed day (butchering and processing meat said as it is, 2026-12-15: 27 of 30 went to the
     # model; scalding, plucking, gizzards, gall bladders, rigor, gamey meat, grinding, lard, tallow and sealing rows;
     # "the scald water is too hot" meets the burn floor, reported to Zac)

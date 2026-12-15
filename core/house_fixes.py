@@ -714,7 +714,7 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "from a bath fan venting into the attic. Under a pipe run: a slow drip. Once it's fixed and dry, a soft or "
      "sagging spot needs cutting out and patching; a dry, firm one takes a stain-blocking primer (oil or shellac "
      "based), then ceiling paint. A bulging, water-filled ceiling: breaker off below it, bucket under, and pierce it."),
-    (r"\bsump pump\b[^?]*\b(?:keeps? running|runs? (?:all the time|constantly|nonstop|non-stop)|won'?t (?:stop|shut off)|"
+    (r"\bsump pump\b[^?]*\b(?:keeps? running|run(?:s|ning)? (?:all the time|constantly|nonstop|non-stop)|won'?t (?:stop|shut off)|"
      r"(?:keeps? )?(?:cycling|turning on and off)|runs? every (?:few )?minutes?)\b",
      "A sump pump that keeps running: look in the pit. Water still pouring in after rain: a high water table, and it's "
      "doing its job (have a backup pump or battery backup). Pit empty and it runs: the float switch is stuck up, "
@@ -864,6 +864,42 @@ WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the 
 
 
 SEPTIC = (
+    # an eighty-second mixed day (2026-12-15): sanitation and drains, each went to the model
+    (r"\b(?:septic|lift|effluent|grinder|sewage|ejector|pump tank)(?: pump| tank| system)? alarms?\b|"
+     r"\balarm\b[^?]*\b(?:septic|lift pump|effluent pump|grinder pump|pump tank)\b",
+     "A septic or lift pump alarm means the water in the pump tank is too high: the pump isn't keeping up or has "
+     "stopped. Press the silence button on the alarm box, then cut water use right away (no laundry, dishes or "
+     "showers, flush as little as you can); the tank holds roughly a day's use before it backs up. Check the pump's "
+     "breaker, and call your septic service. After heavy rain it can be groundwater getting in, and it clears as the "
+     "pump catches up. Never open or climb into the tank: its gas can kill in seconds."),
+    (r"\b(?:drain|leach|septic) field\b[^?]*\b(?:soggy|wet|spongy|squishy|mushy|puddl\w*|standing water|swampy|greener)\b|"
+     r"\b(?:soggy|wet|spongy|greener|puddles?)\b[^?]*\b(?:over|on) (?:the |my |a )?(?:drain|leach|septic) field\b",
+     "Soggy ground or greener grass over the drain field: the field isn't taking the water, so it's surfacing. It's "
+     "raw sewage, so keep children, pets and animals off it. Cut water use, make sure roof and sump water run away "
+     "from it, and have the tank pumped and the field checked: an overfull tank sending solids out, a broken pipe or "
+     "a clogged field. Caught early, resting it or fixing a pipe can save it; a field that keeps surfacing needs "
+     "replacing."),
+    (r"\bseptic(?: tank| system)?\b[^?]*\b(?:needs? (?:to be )?pump(?:ed|ing)|(?:get|getting|got|be) (?:it )?pumped|"
+     r"pump(?:ed|ing) out|due for (?:a )?pump\w*|last pumped)\b|\b(?:pump(?:ing)? out|get(?:ting)? pumped)\b[^?]*\bseptic\b|"
+     r"\bhow often\b[^?]*\bseptic\b",
+     "Pumping the septic tank: every 3 to 5 years for most households (sooner with a small tank, a big family or a "
+     "garbage disposal). Call a licensed pumper, find and uncover the lid first to save the digging fee, and have them "
+     "pump through the main lid, not just the small inspection port, and check the baffles and the outlet filter "
+     "while it's open. Write down the date and what they said. Slow drains, gurgling or a smell mean it's overdue."),
+    (r"\b(?:sewer|sewage|septic)\b[^?]*\b(?:smells?|smelling|stinks?|odou?rs?)\b[^?]*\b(?:basement|house|inside|"
+     r"laundry room|crawl ?space)\b|\b(?:basement|house|crawl ?space)\b[^?]*\b(?:smells?|stinks?) (?:like |of )"
+     r"(?:sewage|sewer|septic)\b",
+     "A sewer smell in the basement: most often a dry floor drain trap. Pour a gallon of water into each floor drain "
+     "and the laundry standpipe, then a spoon of cooking oil on top to slow the drying. Then look for a missing "
+     "cleanout cap on the drain pipes, a toilet rocking on a failed wax ring, or a sump pit without a sealed lid; "
+     "in cold weather, a roof vent frozen shut. If it smells of rotten eggs near the furnace, water heater or gas "
+     "meter, treat it as a gas leak: leave and call the gas company from outside."),
+    (r"^(?!.*\b(?:furnace|dryer|stove|boiler|water heater|fan|hood|chimney)\b).*\b(?:plumbing vent|vent stack|"
+     r"sewer vent|roof vent|vent pipe)s?\b[^?]*\b(?:froze|frozen|freez\w*|iced(?: up| over)?|ice|frost\w*)\b",
+     "A frozen plumbing vent: in hard cold the steam from the drains frosts the roof vent shut, so drains gurgle, "
+     "toilets bubble and sewer smell comes inside. It thaws when it warms up; don't climb an icy roof for it. Running "
+     "hot water down the drains helps. For good: an insulated sleeve on the pipe above the roof, or a wider pipe up "
+     "through it (3 or 4 in) that frost can't close."),
     (r"\b(?:what(?:'s| is) (?:a |the )?(?:leach|drain|septic) field|how (?:does|do) (?:a |the )?(?:leach|drain) field work)\b",
      "A leach field (drain field) is the second half of a septic system: perforated pipes in gravel trenches under the "
      "lawn that spread the liquid from the tank so the soil can filter and clean it. Keep it working: no driving or "
@@ -2839,7 +2875,7 @@ CLEANING = (
      "bugs spiders eat), and vacuum webs and egg sacs. Peppermint oil may help a little. A bite with spreading "
      "redness, a blister turning dark, or cramps and sweating: get it seen."),
     (r"\bmusty\b[^?]*\b(?:smell|odou?r|basement|crawl ?space)\b|\b(?:basement|crawl ?space)\b[^?]*\b(?:smells?|stinks?|"
-     r"damp)\b",
+     r"damp)\b(?![^?]*\b(?:sewage|sewer|septic)\b)",
      "A musty basement: it's damp, so fix the water first (gutters and downspouts carrying water 6 feet away, the "
      "ground sloping away from the house, cracks sealed). Then a dehumidifier set to 50 percent, drained to a floor "
      "drain or pump, and air moving. Clean any mold you find, take out wet cardboard and carpet, and baking soda or "

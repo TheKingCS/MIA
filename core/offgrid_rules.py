@@ -235,6 +235,12 @@ COLD = (
 
 
 WATER = (
+    # an eighty-second mixed day (2026-12-15): a UV lamp out, which went to the model
+    (r"\buv\b[^?]*\b(?:burn(?:ed|t) out|went out|is out|died|dead|stopped working|not working|isn'?t working|alarm\w*|beep\w*)\b",
+     "A UV lamp that's out means the water isn't being treated: boil it or drink bottled water until it's fixed. "
+     "Turn the power off, swap the lamp (handle it by the ends, never bare fingers on the glass) and clean the quartz "
+     "sleeve while it's out. Then disinfect the plumbing after the UV unit with a chlorine shock, since germs may "
+     "have got past while it was off. Lamps last about a year and dim before they quit, so change it yearly."),
     (r"\b(?:set\w* up|install\w*|put\w* in|start)\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\bset ?up\b",
      "Setting up a rain barrel: a food-grade barrel (55 gallons is common) with a screened lid, set level on blocks or "
      "a stand 1 to 2 ft high (for pressure, and room for a watering can) under a downspout. Cut the downspout to feed "
@@ -961,6 +967,40 @@ RADIO = (
 _BLEACH = ("Plain unscented bleach only, and never mix it with ammonia, vinegar or other cleaners: the fumes are "
            "poisonous.")
 SANITATION = (
+    # an eighty-second mixed day (2026-12-15): sanitation and drains, each went to the model
+    (r"\burine (?:diverter|separator|hose|tube|line|pipe)s?\b[^?]*\b(?:clog\w*|block\w*|slow|crust\w*|scal\w*|"
+     r"smells?|stinks?|backed up|backing up)\b",
+     "A clogged urine diverter: urine salts crust the hose and trap. Pour a cup of white vinegar or a citric acid "
+     "solution down it, let it sit an hour, then rinse with hot water; a bottle brush or a length of flexible tubing "
+     "clears the hose. A weekly splash of vinegar keeps it clear, and a short, steep hose with no tight bends crusts "
+     "least. The same buildup is what makes it smell."),
+    (r"\b(?:sawdust (?:bucket|bin|pail|barrel)|cover material)\b[^?]*\b(?:empty|ran out|run out|out|gone|low)\b|"
+     r"\b(?:out of|ran out of|run out of|no more) (?:sawdust|cover material)\b[^?]*\b(?:toilet|bucket|outhouse|privy)\b",
+     "Out of cover material for the toilet: any dry carbon works: shredded dry leaves, peat moss or coco coir, wood "
+     "shavings, pine pellets (they crumble when wet), chopped straw, or shredded cardboard and paper. Get sawdust from "
+     "a sawmill or a woodworker, untreated wood only (no plywood, treated lumber or MDF), and keep a covered bin of it "
+     "beside the toilet."),
+    (r"\b(?:composting toilet|compost toilet|bucket toilet|sawdust toilet|outhouse|privy)s?\b[^?]*\b(?:flies|fly|gnats?|maggots?)\b",
+     "Flies in a composting toilet come for waste that isn't covered: bury every deposit fully under sawdust, keep "
+     "the lid shut, and screen the vent with fine mesh. A sticky trap inside catches the rest; empty it more often in "
+     "summer. Gnats mean it's too wet: more cover and a dry handful of coir."),
+    (r"\b(?:composting toilet|compost toilet|bucket toilet|sawdust toilet)s?\b[^?]*\b(?:too wet|wet|soggy|soupy|liquid|sloppy|runny)\b",
+     "A composting toilet that's too wet: it needs more carbon and less liquid. Add a good handful of sawdust or coco "
+     "coir after each use, keep urine out of it if it can be separated, and run the vent fan if it has one. A bucket "
+     "with liquid in the bottom: mix in dry peat or coir before emptying it into the compost bin."),
+    (r"\bhumanure\b[^?]*\b(?:not|isn'?t|won'?t|never|doesn'?t)\b[^?]*\b(?:heat\w*|hot|warm\w*)\b|\bhumanure\b[^?]*\bcold\b",
+     "A humanure pile that won't heat: it needs size (about a cubic yard), moisture like a wrung-out sponge, and a "
+     "mix: toilet deposits with their sawdust, kitchen scraps and weeds, covered each time with straw or hay. Too dry, "
+     "water it; too wet, more straw. In winter it waits until spring. A pile that never got hot still works, given "
+     "the full extra year of aging before it's used."),
+    (r"\b(?:grey ?water|gray ?water)\b[^?]*\b(?:clog\w*|block\w*|slow|backed up|backing up|plugged)\b",
+     "A clogged greywater line: lint, hair and soap scum. Put a lint filter on the washer's hose (a mesh bag tied on "
+     "the end), a hair catcher in the shower, and flush the line with a garden hose. Keep the outlets under mulch "
+     "shields so soil and roots can't plug them, and replace the mulch in the basins each year as it fills."),
+    (r"\b(?:grey ?water|gray ?water)\b[^?]*\b(?:smells?|stinks?|odou?r|rotten)\b",
+     "Greywater smells when it sits: it goes septic in about a day. Send it straight to the plants with no tank, or "
+     "empty and rinse the surge tank; keep the outlets under mulch so it soaks in, not pools; and keep kitchen-sink "
+     "water with food bits out of it."),
     (r"\bemergency toilet\b|\b(?:toilet|sewer)\b[^?]*\b(?:doesn'?t|does not|won'?t|isn'?t|not) (?:work|flush)\w*\b|\b(?:human )?waste\b[^?]*\b(?:disaster|emergency|toilet (?:doesn'?t|won'?t|isn'?t))\b",
      "An emergency toilet: a 5-gallon bucket lined with two heavy trash bags, a seat or the old toilet seat on top. "
      "After each use, cover the waste with sawdust, kitty litter, peat or dry dirt, and keep a lid on. Pee in a "

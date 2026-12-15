@@ -51,6 +51,19 @@ _HEAVY = re.compile(
     r"want to quit|same thing every (?:single )?day|what a day)\b",
     re.IGNORECASE,
 )
+# A thing burning out or draining ("the UV bulb burned out", "the battery is drained", "the pond
+# drained") isn't a person under strain: sweep 82 found the bulb getting the "do you want me to just
+# listen" menu. Only "the"/"our" + a noun, or "my" + a named device, with no person word between.
+_THING_SPENT = re.compile(
+    r"\b(?:(?:the|our|their|his|her) (?:(?!(?:me|us|i|i'm|myself|mind|brain|body|soul|heart|team|"
+    r"family|wife|husband|kids?|boss|nurses?|staff|crew|workers?|guys|everyone|everybody|people|"
+    r"folks|parents?|mom|dad|friends?|whole)\b)[a-z'-]+ ){1,5}|"
+    r"my (?:[a-z-]+ ){0,2}(?:light|bulb|lamp|battery|batteries|tank|pond|pool|pump|motor|fuse|element|"
+    r"fan|ballast|starter|well|pipes?|heater|filter|lines?|barrels?|cistern|trough|tub|sink|car|truck|"
+    r"tractor|phone|laptop)s? )"
+    r"(?:(?:has|have|is|are|was|were|just|all|got|been|finally|completely|already) )*"
+    r"(?:drained|burn(?:ed|t) out)\b"
+)
 _QUESTION_WORDS = re.compile(r"^\s*(?:what|how|when|where|who|which|can you|could you|should i|do i|is|are|will)\b", re.IGNORECASE)
 
 _ANSWERS = (
@@ -63,10 +76,12 @@ _ANSWERS = (
 
 
 def sounds_heavy(text: str) -> bool:
-    """Pure logic. Strain without a request for anything specific."""
+    """Pure logic. Strain without a request for anything specific; a thing burning out or
+    draining ("the bulb burned out", "the battery is drained") is taken out first."""
     lowered = text.lower().replace("’", "'")
     if "?" in lowered and _QUESTION_WORDS.search(lowered):
         return False  # a question gets answered, not a menu
+    lowered = _THING_SPENT.sub(" ", lowered)  # a bulb burning out isn't a person who is
     return bool(_HEAVY.search(lowered))
 
 
