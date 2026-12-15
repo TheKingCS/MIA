@@ -1253,7 +1253,7 @@ BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises tha
      "heat), or a hungry bed. Small and lumpy or seedy at the tip means poor pollination (cold or wet weather in bloom, "
      "few bees) or tarnished plant bugs feeding on the young fruit. The first berry in each cluster is always the "
      "biggest; later ones are smaller."),
-    (r"\b(?:winteriz\w*|overwinter\w*)\b[^?]*\bstrawberr\w*\b|\b(?:protect\w*|mulch\w*|cover\w*)\b[^?]*\bstrawberr\w*\b[^?]*\bwinter\b"
+    (r"\b(?:winteriz\w*|overwinter\w*)\b[^?]*\bstrawberr\w*\b|\bstrawberr\w*\b[^?]*\bneeds? (?:mulch\w*|straw|covering)\b|\b(?:protect\w*|mulch\w*|cover\w*)\b[^?]*\bstrawberr\w*\b[^?]*\bwinter\b"
      r"|\bstrawberr\w*\b[^?]*\b(?:in|for|over) (?:the )?winter\b",
      "Winterizing strawberries: wait until a few hard frosts have the plants flattened and dull (often late fall, soil "
      "near 20s F at night), then cover them with 3 to 4 in of loose straw, not hay (its seeds become weeds). Pull it "
@@ -1315,6 +1315,79 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
     # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
     # a sixty-third mixed sweep, 2026-12-15: flower and houseplant troubles said as they are
     # a sixty-fifth mixed sweep, 2026-12-15: summer vegetable garden troubles said as they are
+    # a seventieth mixed sweep, 2026-12-15: the garden in fall said as it is
+    (r"\bfrost\b[^?]*\b(?:killed|got|hit|nipped|burned)\b[^?]*\b(?:tomato\w*|peppers?|squash|beans|basil|cucumbers?|garden)\b|\b(?:tomato\w*|peppers?|squash|beans|basil|cucumbers?)\b[^?]*\b(?:got )?frost ?(?:bit|bitten|killed|nipped)\b",
+     "Frost-killed tender plants (tomatoes, peppers, squash, beans, basil) won't come back: blackened, limp "
+     "leaves mean the cells froze. Pick every fruit right away: green tomatoes ripen indoors, frosted squash "
+     "and peppers should be eaten within days (they won't store). Pull the plants and compost them unless they "
+     "were diseased. Next fall, cover them with a sheet or row cover on a frosty night and they'll often get "
+     "through a light frost or two."),
+    (r"\bgreen tomato(?:es)?\b[^?]*\b(?:won'?t|aren'?t|not|never) (?:ripen\w*|turn\w* red|turning)\b",
+     "Green tomatoes ripening indoors: only full-sized ones with a glossy look or a hint of color ripen well; "
+     "small, hard green ones won't (fry or pickle them). Wrap each in newspaper or set them in a single layer "
+     "in a box at 60 to 70 F, with an apple or a ripe banana to speed them up, out of sun, and check every few "
+     "days. Cooler slows it, which spreads them out. Or pull the whole plant and hang it upside down in a "
+     "garage."),
+    (r"\bcarrots?\b[^?]*\b(?:frozen|froze) (?:in the ground|into the ground)\b|\bcarrots?\b[^?]*\bin the ground\b[^?]*\b(?:frozen|froze)\b",
+     "Carrots frozen in the ground are fine if the ground thaws: frost makes them sweeter. Dig them on a thaw "
+     "day and they keep. Next time, mulch the row with a foot of straw or leaves before the ground freezes and "
+     "you can dig them all winter. If they froze solid and turned soft and watery once thawed, they're done."),
+    (r"\b(?:fall |dead )?leaves\b[^?]*\b(?:piling up|piled up|everywhere|all over)\b[^?]*\b(?:garden|beds|yard|lawn)\b",
+     "Fallen leaves are free mulch and soil food. Shred them with a mower (whole leaves mat and smother), then "
+     "spread 2 to 4 in on garden beds, around shrubs and over perennials, or pile them in a wire bin to make "
+     "leaf mold, the best soil conditioner there is, in a year or two. Mix them with grass or manure for "
+     "compost. Keep them off a lawn so the grass doesn't smother."),
+    (r"\b(?:garden )?beds?\b[^?]*\b(?:are |is )?(?:bare|empty)\b[^?]*\b(?:winter|fall)\b",
+     "Bare garden beds over winter lose soil to rain and wind. Cover them: sow a cover crop (cereal rye or oats"
+     " with crimson clover) by early fall, or mulch with shredded leaves, straw or compost a few inches deep, "
+     "or lay cardboard topped with compost. Any cover keeps worms working and the soil ready for spring."),
+    (r"\bgarlic\b[^?]*\b(?:coming up|sprouting|up|showing|poking up)\b[^?]*\b(?:already|fall|before winter|in the fall)\b|\bgarlic\b[^?]*\balready (?:up|sprouted|coming up)\b",
+     "Garlic sprouting in the fall is normal and fine: a few inches of green leaves get through winter, even if"
+     " the tips burn. Mulch it with 4 to 6 in of straw or shredded leaves once the ground starts freezing, to "
+     "keep it from heaving. It grows on in spring. Plant a couple of weeks later next year if it gets tall in "
+     "fall."),
+    (r"\bkale\b[^?]*\b(?:froze|frozen|frosted)\b|\b(?:collards|chard|cabbage)\b[^?]*\bfroze\b",
+     "Frozen kale usually recovers: it's one of the hardiest greens and frost makes it sweeter. Leave it alone "
+     "and don't pick it while frozen (the leaves bruise); wait for it to thaw and see. Limp leaves that stay "
+     "dark and slimy after thawing were killed: pick them off and the center often grows again. Under about 10 "
+     "F it needs a row cover."),
+    (r"\bbrussels sprouts?\b[^?]*\b(?:are |stay |stayed )?(?:small|tiny|loose|not forming|not growing)\b",
+     "Small Brussels sprouts: they need a long season (about 90 to 110 days from transplant) and cool weather "
+     "to size up. Snip off the top growing tip about a month before your first hard frost so the plant puts its"
+     " energy into the sprouts. Loose, open sprouts come from heat or too little water while forming, or too "
+     "much nitrogen. Plant earlier next year."),
+    (r"\bcover crops?\b[^?]*\b(?:didn'?t|did not|never|won'?t|isn'?t) (?:come up|sprout|germinat\w*|grow)\b",
+     "A cover crop that didn't come up: usually sown too late (cold soil), too dry, or the seed sat on top for "
+     "birds. Rake seed in or press it into the soil with a roller, and water it if no rain is coming. Cereal "
+     "rye still sprouts into late fall; oats and clover need earlier, warmer soil. Too late now: mulch the beds"
+     " with leaves or straw instead and sow earlier next year."),
+    (r"\b(?:garden |water )?hoses?\b[^?]*\b(?:still out|left out|outside)\b|\bwinteriz\w*\b[^?]*\bhoses?\b",
+     "Hoses left out in winter: drain them, coil them and bring them into a shed or garage before a hard "
+     "freeze; ice inside splits them and the fittings. Disconnect them from the spigot (a hose left on keeps a "
+     "frost-free spigot from draining and can burst the pipe), then shut off and drain the spigot."),
+    (r"\basparagus (?:ferns?|fronds?|tops?)\b[^?]*\b(?:brown|turning brown|yellow|dead|died back)\b",
+     "Brown asparagus ferns in fall are normal: the plants are going dormant after sending their food to the "
+     "roots. Cut them to the ground once they're fully brown (or leave them standing over winter to catch snow,"
+     " then cut in early spring), and burn or bin them if asparagus beetles were around. Mulch the bed with "
+     "compost or straw."),
+    (r"\bherbs?\b[^?]*\b(?:dying back|died back|dying down|going dormant)\b",
+     "Herbs dying back in fall: perennial ones (thyme, oregano, sage, mint, chives, tarragon) go dormant and "
+     "come back; cut them back lightly, leave a little growth on, and mulch around them. Rosemary and lavender "
+     "in cold places are best in a pot brought in. Basil, cilantro and dill are annuals: they're done. Dig up a"
+     " chive or parsley clump to pot on a sunny windowsill."),
+    (r"\brhubarb\b[^?]*\bleaves\b[^?]*\b(?:are )?(?:dead|dying|brown|wilted|collapsed)\b",
+     "Dead rhubarb leaves in fall are normal: it's going dormant. Pull or cut the old stalks and leaves "
+     "(compost them; the leaves are toxic to eat but fine in compost) and mulch the crown with compost or well-"
+     "rotted manure for spring. It'll send up new stalks in spring."),
+    (r"\braised (?:garden )?beds?\b[^?]*\b(?:are |is )?(?:sinking|settling|shrinking|low|losing soil)\b",
+     "Raised beds sinking is normal: compost and organic matter break down and settle, often a few inches a "
+     "year. Top them up each fall or spring with 2 to 3 in of compost or a compost and topsoil mix. Fluffy fill"
+     " (lots of wood or leaves) sinks fastest."),
+    (r"\bseeds?\b[^?]*\b(?:got|are|is|were) (?:wet|damp|soaked)\b",
+     "Seeds that got wet: if they've only been damp a short time, spread them out to dry fast in a warm, airy "
+     "spot (no heat over about 95 F) and use them this coming season. Seeds that soaked long enough to swell or"
+     " sprout are done for storing; plant them now or toss them. Next time store them in a sealed jar with a "
+     "desiccant packet, somewhere cool and dark."),
     (r"\b(?:green |snap |pole |bush )?beans\b[^?]*\b(?:stopped|quit|aren'?t|not|won'?t) (?:producing|making beans|bearing|setting)\b",
      "Beans that stopped producing: pick every bean every 2 or 3 days, even the big ones you missed; one seedy "
      "pod left on the plant tells it to stop. Heat over about 90 F makes them drop flowers, so they'll start "

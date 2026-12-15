@@ -1965,6 +1965,22 @@ COOKING = (
 STORAGE = (
     # a fifty-first mixed sweep, 2026-12-15: harvest kept in the kitchen
     # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    # a seventieth mixed sweep, 2026-12-15: the harvest in storage said as it is
+    (r"\bpotato(?:es)?\b[^?]*\b(?:rotting|rotten|going bad|getting soft|mushy)\b[^?]*\b(?:storage|stored|cellar|basement|bin)\b|\bpotato(?:es)?\b[^?]*\bin storage\b[^?]*\b(?:rot\w*|soft)\b",
+     "Potatoes rotting in storage: pull out every soft or smelly one now, since rot spreads fast. Store them "
+     "dark (light turns them green), cool (about 40 to 50 F), humid and with air moving, never in plastic. Cure"
+     " them first: 1 to 2 weeks at 50 to 60 F in the dark after digging. Only store sound ones without cuts or "
+     "bruises, and never next to apples or onions."),
+    (r"\bsweet potato(?:es)?\b[^?]*\b(?:moldy|molding|getting moldy|rotting|rotten|soft)\b",
+     "Sweet potatoes getting moldy: sort them, toss the moldy or soft ones and use the rest soon. They need "
+     "warmth: cure them 7 to 10 days at 80 to 85 F and high humidity, then store at 55 to 60 F, never in the "
+     "fridge or a cold cellar (under 50 F they rot). Handle them gently, since bruises are where rot starts, "
+     "and keep them in paper or a basket with air around them."),
+    (r"\bpumpkins?\b[^?]*\b(?:rotting|rotten|going bad|getting soft|moldy)\b",
+     "Pumpkins rotting: on a porch, frost and rain start it, and a soft spot means rot inside. Compost them "
+     "(break them up so they don't sprout), or feed the sound parts to chickens and pigs. Eating pumpkins keep "
+     "for months if cured: 10 days in warm sun, then stored at 50 to 55 F, dry, off the floor and not touching "
+     "each other."),
     (r"\b(?:dried|dehydrated|sun[- ]dried) (?:tomatoes|fruit|apples?|peppers|herbs|vegetables|food|mushrooms)\b[^?]*\b(?:mold\w*|fuzz\w*|spoiled)\b",
      "Dried tomatoes or other dried food getting moldy: it wasn't dry enough, or it took on moisture. Throw out"
      " anything with mold, the whole jar. Next time dry tomatoes until leathery with no moisture when squeezed "

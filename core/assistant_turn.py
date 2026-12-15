@@ -4212,6 +4212,21 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventieth mixed day (the garden in fall and the harvest in storage said as they are, 2026-12-15: 24 of 30
+    # went to the model; fall rows in crop_growing's SPRING_GARDEN, potato, sweet potato and pumpkin rows in
+    # kitchen_making's STORAGE; "the tool shed is a mess" stays the model's)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )frost killed (?:the |my |our )?(?:tomatoes|peppers|squash|beans|basil|garden)|(?:the |my |our )green tomatoes won'?t ripen|(?:the |my |our )squash got frost ?bit(?:ten)?|(?:the |my |our )carrots in the ground are frozen|(?:the |my |our )cover crop didn'?t come up|(?:the |my |our )leaves are piling up in the garden|(?:the |my |our )garden beds are bare for winter|(?:the |my |our )garlic (?:i|we) planted is coming up already|(?:the |my |our )kale froze|(?:the |my |our )brussels sprouts are small|(?:the |my |our )hoses are still out|(?:the |my |our )asparagus ferns are brown|(?:the |my |our )strawberries need mulch|(?:the |my |our )raised beds are sinking|(?:the |my |our )herbs are dying back|(?:the |my |our )rhubarb leaves are dead|(?:the |my |our )seeds got wet"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )potatoes are rotting in storage|(?:the |my |our )apples are going soft in the cellar|(?:the |my |our )sweet potatoes are getting moldy|(?:the |my |our )pumpkins are rotting(?: on the porch)?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )soil is too wet to work"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )rain barrel is going to freeze"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-ninth mixed day (fences and gates said as they are, 2026-12-15: 17 of 30 went to the model; a storm,
     # leaning cattle, bent T-posts, a gate hinge, chain link, chewing horses, insulators, rooting pigs, polywire and
     # broken rails row each in land_rules' SPRING_LAND)

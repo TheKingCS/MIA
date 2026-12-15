@@ -2084,7 +2084,7 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
      "on the ground can be lost. Store them on pallets, gravel, old tires or railroad ties, in rows north to south "
      "with the flat ends butted together, on a well-drained spot, and a foot or more apart so they dry. Net-wrapped "
      "bales shed rain better; a tarp or roof best. Don't feed moldy parts to horses."),
-    (r"\b(?:field|hay|ground)\b[^?]*\btoo wet to (?:cut|mow|bale|plant|plow|till|work|get on)\b",
+    (r"\b(?:field|hay|ground|soil|garden)\b[^?]*\btoo wet to (?:cut|mow|bale|plant|plow|till|work|dig|get on)\b",
      "A field too wet to cut or work: wait. Driving on wet ground leaves ruts and packs the soil for years, and hay "
      "cut into wet ground won't dry. A handful that holds together and smears means wait; one that crumbles means go. "
      "Waiting a few days costs less quality than you'd think, and grass hay cut later is still good feed for beef "
