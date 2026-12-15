@@ -1860,6 +1860,11 @@ LEATHERGOODS = (
 # chairs, steam bending, milling lumber square and the machines' safety. A mortise and tenon, a dado, a panel
 # glue-up, a workbench, glue's clamp time, jointing and tearout stay the older rows' and the course's.
 JOINERY = (
+    # a ninety-fourth mixed day (2026-12-15): woodworking, finishing and turning troubles said as they are, each went to the model
+    (r"\bdovetails?\b[^?]*\b(?:loose|gaps?|sloppy|too loose|don'?t fit|won'?t close)\b",
+     "Loose dovetails: the saw cut on the wrong side of the line. Saw on the waste side, leaving the line, and pare to "
+     "it. To save the piece, glue thin slivers of the same wood into the gaps (grain matching), let it dry, then flush "
+     "them off; small gaps take glue and sawdust from the same board. Mark from the cut tails for a tighter fit."),
     (r"\bdovetail\w*\b",
      "Hand-cut dovetails, tails first: mark the baseline on both boards with a marking gauge set to the other board's "
      "thickness; lay out the tails (a 1:6 slope for softwood, 1:8 for hardwood) and saw down to the line on the waste "
@@ -2140,6 +2145,60 @@ LUMBER = (
 # got the cutting board's; a spoon's is the older row's), checked first: green spoons and bowls, the lathe, spalted wood, filling cracks, oils and
 # their rags, coats and stain, and slabs.
 WOODTURN = (
+    # a ninety-fourth mixed day (2026-12-15): woodworking, finishing and turning troubles said as they are, each went to the model
+    (r"^(?!.*\b(?:nails?|nail polish|polish)\b)[^?]*\blacquer\b[^?]*\b(?:turned |went |is |looks )?(?:white|cloudy|milky|hazy|blush\w*)\b",
+     "Lacquer turning white or cloudy (blushing): moisture was trapped as it dried in humid air. Wait for a dry day "
+     "and spray a light coat of lacquer thinner or retarder over it, which often clears it; or rub with fine steel wool "
+     "and wax. Next time add retarder in humid weather and don't spray below about 65 F."),
+    (r"\b(?:wood|boards?|grain|veneer|plywood)\b[^?]*\btear\w* out\b|\btear-?out\b",
+     "Tear-out: the edge lifts fibers against the grain. Read the grain and plane or rout with it, take lighter "
+     "passes, and use a sharp blade with a zero-clearance insert or a backer board on the exit. On a jointer feed so "
+     "the grain runs downhill; on figured wood a card scraper or sanding finishes the job."),
+    (r"\bboards?\b[^?]*\b(?:warped|bowed|twisted|moved)\b[^?]*\bafter (?:i )?(?:cut|ripp|rip|resaw|plan)\w*\b",
+     "A board that warps after cutting had stress in it, or one face was drier than the other. Rip and resaw boards "
+     "a little oversize, let them rest a day or two stickered, then joint and plane to final size. Buy wood that's dry "
+     "(6 to 9 percent indoors) and let it sit in your shop a week or two first."),
+    (r"\b(?:wood\w*|turned|green|walnut|maple|cherry|oak|ash|birch|burl|log|blank)\b[^?]*\bbowls?\b[^?]*\b(?:crack\w*|split\w*)\b|\bbowls?\b[^?]*\b(?:crack\w*|split\w*)\b[^?]*\b(?:wood\w*|turned|green|walnut|maple|cherry|oak|ash|birch|burl|log|blank)\b",
+     "A wooden bowl cracking while drying dried too fast or had the pith in it. Rough-turn green wood to an even wall "
+     "about 10 percent of the diameter, seal the end grain with wax, and dry it slowly in a paper bag with its "
+     "shavings for weeks, weighing it until it stops losing weight. Always cut out the pith."),
+    (r"\b(?:wood\w*|turned|green|walnut|maple|cherry|oak|ash|birch|burl|log|blank)\b[^?]*\bbowls?\b[^?]*\b(?:oval|out of round|warped)\b|\bbowls?\b[^?]*\b(?:oval|out of round)\b[^?]*\b(?:wood\w*|turned|green|walnut|maple|cherry|oak|ash|birch|burl|log|blank)\b",
+     "A wooden bowl going oval is normal: green wood shrinks more around the rings than along them. That's why bowls "
+     "are rough-turned, dried, then turned again round. If you like the shape, keep it; for a round bowl, rough-turn "
+     "first and finish-turn once it's dry."),
+    (r"\blathe\b[^?]*\b(?:vibrat\w*|shak\w*|wobbl\w*|walk\w*)\b",
+     "A vibrating lathe: the blank is out of balance or too fast. Slow down until it's round, rough the blank round "
+     "first, and add weight (sandbags) to the stand or bolt it down. Check the belt, bearings and that the blank's "
+     "centered and tight."),
+    (r"\b(?:tool|gouge|skew|chisel)\b[^?]*\b(?:catch\w*|dig\w*)\b[^?]*\blathe\b|\blathe\b[^?]*\b(?:catch\w*|dig-?ins?)\b",
+     "Catches on the lathe: the edge took more than it could. Keep the bevel rubbing, the tool rest close (about 1/4 "
+     "in) and at center height, and the cutting edge supported over the rest; on a skew, cut with the lower half of "
+     "the edge. Stand out of the line of the blank, wear a face shield, and slow down."),
+    (r"\bchisels?\b[^?]*\b(?:won'?t (?:hold|keep)|doesn'?t hold|loses?) (?:an |its |the )?edge\b|\bchisels?\b[^?]*\bdull\w* (?:fast|quickly)\b",
+     "A chisel that won't hold an edge: the bevel is too low for the work (25 degrees, with a 30-degree microbevel, for "
+     "chopping), the steel is soft, or it was overheated grinding (blue at the edge). Grind past any blue, keep it cool, "
+     "and hone a microbevel; strop often."),
+    (r"\b(?:wood|lumber|boards?|logs?)\b[^?]*\btoo (?:wet|green)\b",
+     "Wood too wet to use: a moisture meter tells you (6 to 9 percent for indoor furniture). Air-dry stickered under "
+     "cover about a year per inch of thickness, then bring it inside a few weeks. Green wood is fine for spoons, bowls "
+     "rough-turned to dry, and chair parts made green."),
+    (r"\bend grain\b[^?]*\b(?:split\w*|crack\w*|check\w*)\b",
+     "End grain splitting (checking): the ends dry faster than the rest. Seal the ends of logs and boards with wax "
+     "emulsion or paint as soon as they're cut, and cut off the checked part. On finished pieces, oil end grain well."),
+    (r"\b(?:table ?top|table)\b[^?]*\b(?:rock\w*|wobbl\w*)\b",
+     "A rocking table: set it on a flat floor first. If a leg is long, mark all four from a flat surface and trim the "
+     "long one a little at a time; if it rocks only on one floor, use adjustable feet. A wobble instead means loose "
+     "joints: reglue or tighten the corner bolts."),
+    (r"\brouter\b[^?]*\b(?:chip\w*|splinter\w*)\b",
+     "A router chipping the edge: climb cutting on the exit, a dull bit, or too deep a pass. Rout end grain first, "
+     "then the long grain, to clean up blowout; take two shallower passes, use a sharp bit, and back the exit with "
+     "scrap. A light climb cut first helps on figured wood."),
+    (r"^(?!.*\b(?:brownies?|cookies?|cake|bread|fudge|pie|ice cream|oil)\b)[^?]*\bwalnut\b[^?]*\btoo dark\b",
+     "Walnut too dark: oil finishes darken it most. Use a water-based finish, which stays light, or a blonde shellac "
+     "first. Steamed walnut is more uniform but duller; sun lightens walnut over time, unlike most woods."),
+    (r"\bpine\b[^?]*\b(?:stain\w*|finish\w*|oil\w*|poly\w*|varnish\w*|board|table|shelf|furniture)\b[^?]*\b(?:orange|yellow\w*)\b|\b(?:stain\w*|finish\w*)\b[^?]*\bpine\b[^?]*\b(?:orange|yellow\w*)\b",
+     "Pine looking orange under stain and oil-based finishes: the oil and amber finish yellow it. Use a water-based "
+     "finish, a gel stain with a grey or brown base, or a pre-stain conditioner; age makes pine more orange."),
     (r"\bhook knife\b",
      "Using a hook knife (for a spoon's bowl): hold it with the edge toward you and the blade's back along your fingers, "
      "and cut by rolling your wrist, the curve scooping across the grain from the rim toward the middle, never "

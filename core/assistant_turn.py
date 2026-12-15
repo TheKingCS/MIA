@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-fourth mixed day (woodworking, finishing and turning said as they are, 2026-12-15: 19 of 30 went to
+    # the model; blushing lacquer, tear-out, warping after a cut, wooden bowls cracking and going oval, a vibrating
+    # lathe, catches, chisel edges, wet wood, end checks, a rocking table, router chipping, dark walnut, orange pine
+    # and loose dovetail rows; "the bowl cracked while drying" could be clay, so only a wooden bowl is routed)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )oil finish won'?t dry|(?:the |my |our |a |an )lacquer (?:turned|went|is turning) (?:white|cloudy|milky)|(?:the |my |our |a |an )wood is tearing out|(?:the |my |our |a |an )board warped after i (?:cut|ripped) it|(?:the |my |our |a |an )(?:wooden|wood|walnut|maple|cherry|oak|green wood|turned) bowl cracked while drying|(?:the |my |our |a |an )(?:wooden|wood|walnut|maple|cherry|oak|green wood|turned) bowl went oval|(?:the |my |our |a |an )lathe is (?:vibrating|shaking)|(?:the |my |our |a |an )(?:tool|gouge|skew) (?:is catching|keeps catching) on the lathe|(?:the |my |our |a |an )chisel won'?t hold an edge|(?:the |my |our |a |an )dovetails are (?:loose|gappy)|(?:the |my |our |a |an )wood is too (?:wet|green) to use|(?:the |my |our |a |an )end grain is (?:splitting|checking|cracking)|(?:the |my |our |a |an )cutting board is cracking|(?:the |my |our |a |an )epoxy has bubbles|(?:the |my |our |a |an )table ?top is rocking|(?:the |my |our |a |an )router is chipping the edge|(?:the |my |our |a |an )walnut is too dark|(?:the |my |our |a |an )pine stain looks orange|(?:the |my |our |a |an )spoon cracked after (?:i carved it|carving)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-third mixed day (lawn and yard troubles said as they are, 2026-12-15: 25 of 30 went to the model;
     # failed seed, dying sod, weeds, thin grass, dollar spot, mildew, fairy rings, scalping, fast growth, snow
     # mold, ant hills, chinch bugs, zoysia, dormancy, red thread and creeping Charlie rows, and the mushroom, dog
