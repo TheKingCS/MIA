@@ -313,6 +313,71 @@ GARDEN_SEASON = (
     # an eighty-ninth mixed day (2026-12-15): squash, cucumbers and melons said as they are, each went to the model
     # a ninetieth mixed day (2026-12-15): tomatoes, peppers and eggplant said as they are, each went to the model
     # a ninety-first mixed day (2026-12-15): greens, cabbage family, beans and peas said as they are, each went to the model
+    # a ninety-second mixed day (2026-12-15): seed starting, sweet corn and weeds said as they are, each went to the model
+    (r"\bseedlings?\b[^?]*\bleaves\b[^?]*\b(?:curl\w*|cupp\w*|twist\w*)\b",
+     "Seedling leaves curling: under a light, curling up or brown edges mean too much heat or light too close (raise "
+     "it to 3 to 4 in for LEDs, check it's not hot to the touch); curling down with dark leaves is overwatering or too "
+     "much feed. Let the mix dry a little between waterings and feed at quarter strength once true leaves show."),
+    (r"\bseeds?\b[^?]*\bcame up\b[^?]*\b(?:disappeared|vanished|gone)\b|\bseedlings?\b[^?]*\b(?:disappeared|vanished|eaten overnight|got eaten)\b",
+     "Seedlings that came up and then vanished were eaten: slugs and snails (slime, at night), cutworms (cut off at "
+     "the soil line), or birds pulling sprouts (peas, corn, beans). Check by flashlight after dark. Boards or beer traps "
+     "for slugs, a cardboard collar around each stem for cutworms, and netting or row cover until they're bigger."),
+    (r"\bseedlings?\b[^?]*\b(?:stunted|not growing|stopped growing|stalled)\b",
+     "Stunted seedlings: usually hungry or cold. Seed-starting mix has little food, so once the first true leaves "
+     "show, feed with a quarter-strength liquid fertilizer weekly, and pot up into bigger pots when roots fill the cell. "
+     "Cold soil (below 60 F for peppers and tomatoes) stalls them too; a heat mat helps."),
+    (r"^(?!.*\b(?:popcorn|cornbread|corn ?meal|cornstarch|corn syrup|creamed|canned|frozen|chowder|soup|tortillas?|grits|corn dogs?|corned beef|on the cob was)\b).*\bcorn\b[^?]*\btassels?\b[^?]*\b(?:early|too soon|before)\b",
+     "Corn tasseling early, while short: stress: drought, cold, crowding or poor soil, or a quick early kind. It will "
+     "still make ears if the silks appear and get pollen, but they may be small. Water deeply at tasseling and silking, "
+     "side-dress with nitrogen when it's knee high, and plant in blocks of at least 4 rows."),
+    (r"^(?!.*\b(?:popcorn|cornbread|corn ?meal|cornstarch|corn syrup|creamed|canned|frozen|chowder|soup|tortillas?|grits|corn dogs?|corned beef|on the cob was)\b).*\bcorn\b[^?]*\b(?:ear ?worms?|worms? in the (?:ears?|tips?))\b|\bcorn ?earworms?\b",
+     "Corn earworms eat the tip of the ear. A few drops of mineral oil (or oil with Bt) on the silks 3 to 7 days after "
+     "they appear stops most of them; a clothespin on the tip of the silk also helps. Damage is only at the tip: cut it "
+     "off and the rest of the ear is fine. Early plantings miss the worst."),
+    (r"^(?!.*\b(?:popcorn|cornbread|corn ?meal|cornstarch|corn syrup|creamed|canned|frozen|chowder|soup|tortillas?|grits|corn dogs?|corned beef|on the cob was)\b).*\b(?:sweet corn\b[^?]*\b(?:not|isn'?t|aren'?t) sweet|corn\b[^?]*\b(?:starchy|bland|tasteless))\b",
+     "Sweet corn that isn't sweet was picked too late, or kept too long: the sugar turns to starch within hours of "
+     "picking. Pick when the silks are brown and dry and a kernel gives milky juice when pressed, then cook or chill it "
+     "right away. Sweet kinds planted next to field corn or popcorn can cross and turn starchy; keep them apart."),
+    (r"\bcorn\b[^?]*\bleaves\b[^?]*\b(?:roll\w*|curl\w*)\b",
+     "Corn leaves rolling up is the plant saving water: it's dry or hot. Water deeply right away, especially from "
+     "tasseling on, when dry soil means poorly filled ears. Mulch helps. Leaves that roll in the afternoon and open "
+     "again by evening are coping; rolled by morning means it badly needs water."),
+    (r"\braccoons?\b[^?]*\bcorn\b",
+     "Raccoons take sweet corn the night before you'd pick it. What works: a two-wire electric fence (wires at about "
+     "4 and 8 in high) switched on as the silks start to brown; or taping each ear to the stalk, or a paper bag over "
+     "each ear. Pick at the first sign of ripeness. Lights and radios work for a night or two."),
+    (r"^(?!.*\b(?:popcorn|cornbread|corn ?meal|cornstarch|corn syrup|creamed|canned|frozen|chowder|soup|tortillas?|grits|corn dogs?|corned beef|on the cob was)\b).*\bcorn\b[^?]*\b(?:short|stunted|small|yellow\w*)\b",
+     "Short or yellowish corn is usually hungry for nitrogen (pale yellow running up the middle of the lower leaves) or "
+     "was planted in cold soil or crowded. Corn is a heavy feeder: side-dress with nitrogen (manure tea, blood meal or "
+     "urea) when knee high and again at tasseling, water deeply, and plant once the soil is 60 F."),
+    (r"\bbindweed\b[^?]*\b(?:taking over|everywhere|spreading|keeps coming back|is back|choking)\b",
+     "Bindweed: its roots go down 10 ft or more, so you beat it by starving them. Cut or pull it every week or two, "
+     "all season, for a couple of years; never let it flower or seed. Thick mulch over cardboard slows it, and a "
+     "crowded, healthy bed leaves it less light. Digging chops the roots into more plants."),
+    (r"\b(?:quack ?grass|couch grass|bermuda grass|wire ?grass)\b[^?]*\b(?:beds?|garden|everywhere|taking over|spreading|in the)\b",
+     "Quackgrass in the beds spreads by white runners: every piece left grows a new plant. Fork it out (don't till, "
+     "which chops it up) and pick out every runner, then cover paths with cardboard and thick mulch. A buried edging "
+     "6 in deep keeps it from creeping back in from the lawn."),
+    (r"\bthistles?\b[^?]*\b(?:keep coming back|everywhere|taking over|spreading|in the (?:garden|beds?))\b",
+     "Thistles in the garden: Canada thistle spreads by deep roots, so cut it at the soil line every time it shows, "
+     "especially when the flower buds form, when its roots are weakest; after 2 to 3 years it gives up. Bull thistle is "
+     "biennial: dig out the taproot or cut it before it flowers. Never let either go to seed."),
+    (r"\bpurslane\b[^?]*\b(?:everywhere|all over|taking over|spreading)\b",
+     "Purslane: pull it before it flowers, and take the pulled plants out of the garden, because it can re-root and "
+     "seed even lying on the soil. Mulch keeps new seeds from sprouting. It's also good to eat (lemony, high in omega-3), "
+     "so some people let a patch grow."),
+    (r"\bpoison (?:ivy|oak|sumac)\b[^?]*\b(?:on|in|growing|by|near|along|up|all over|everywhere|taking over)\b",
+     "Poison ivy (leaves of three, shiny or dull, a vine or shrub): wear long sleeves, gloves and old clothes, pull or "
+     "cut it with the roots when the soil is moist, and bag it. Never burn it: the smoke harms lungs. The oil stays on "
+     "tools and clothes for months, so wash them with soap. Cut a big vine at the base and let it die."),
+    (r"\bnut ?sedge\b|\bnut ?grass\b",
+     "Nutsedge (shiny grass-like leaves, a triangular stem): it spreads by little nutlets underground, and pulling "
+     "leaves them behind to sprout. Dig it out with a trowel when small, getting the nutlets, keep pulling new shoots "
+     "before they have 5 leaves (when it makes more nutlets), and fix wet spots: it loves poor drainage."),
+    (r"\bweeds?\b[^?]*\b(?:going to seed|went to seed|seeding|have seeds?)\b",
+     "Weeds going to seed: cut the seed heads off now, before they ripen, and bag them (don't compost them unless the "
+     "pile gets hot). One plant can drop thousands of seeds that last years in the soil. Mow or cut what you can't pull, "
+     "and mulch thickly afterwards so the seeds that did fall can't sprout."),
     (r"\bspinach\b[^?]*\b(?:went to seed|going to seed|bolt\w*|flower\w*)\b",
      "Spinach going to seed: long days and warmth trigger it, not anything you did. Spinach is a cool-season crop: sow "
      "in early spring as soon as the soil can be worked, and again in late summer for fall; pick the whole plant once "
@@ -1157,7 +1222,8 @@ INDOOR_HOW = (
      "oping: the roots are too wet and may be rotting: let it dry out, and if the roots are brown and mushy, see roo"
      "t rot. Also check for a cold draft, a hot window, or a recent move (it may just be settling in)."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|kill|stop|control) (?:fungus|soil) gnats\b|"
-     r"\b(?:fungus|soil) gnats\b[^?]*\b(?:on|in) (?:the |my |our )?(?:seedlings?|plants?|pots?|soil|houseplants?)\b",
+     r"\b(?:fungus|soil) gnats\b[^?]*\b(?:on|in) (?:the |my |our )?(?:seedlings?|plants?|pots?|soil|houseplants?)\b|"
+     r"\b(?:seed (?:trays?|flats?|starts?)|seedlings?|seed starting mix)\b[^?]*\b(?:fungus|soil) gnats\b",
      "Fungus gnats: they breed in wet potting soil. Let the top 2 inches dry out between waterings (the larvae die),"
      " water from the bottom for a while, and hang yellow sticky traps to catch the adults. Mosquito bits (BTi) soak"
      "ed in your watering water kill the larvae and are safe for people and pets. A layer of sand on top of the soil"

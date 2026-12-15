@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-second mixed day (seed starting, sweet corn and weeds said as they are, 2026-12-15: 23 of 30 went
+    # to the model; curling and stunted seedlings, vanished sprouts, early tassels, earworms, starchy corn, rolling
+    # leaves, raccoons, short corn, bindweed, quackgrass, thistles, purslane, poison ivy, nutsedge and seeding
+    # weeds rows; damping off, sunburn, gnats, leggy seedlings, wind-flattened corn and crabgrass had answers)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )seedlings got (?:sunburned|sunburnt|scorched)(?: when i (?:put|set) them out(?:side)?)?|(?:the |my |our |a |an )seed trays have (?:fungus )?gnats|(?:the |my |our |a |an )seedlings are (?:stretching|leaning) (?:toward|towards) the window|(?:the |my |our |a |an )seedling leaves are curling|(?:the |my |our |a |an )seeds came up (?:and )?then disappeared|(?:the |my |our |a |an )seedlings are stunted|(?:the |my |our |a |an )corn tassels came out early|(?:the |my |our |a |an )corn blew (?:over|down)|(?:the |my |our |a |an )corn has (?:ear ?worms|corn earworms)|(?:the |my |our |a |an )sweet corn isn'?t sweet|(?:the |my |our |a |an )corn leaves are (?:rolling|curling)|(?:the |my |our |a |an )raccoons got (?:into )?the corn|(?:the |my |our |a |an )corn is (?:short|stunted)|(?:the |my |our |a |an )bindweed is taking over|(?:the |my |our |a |an )quack ?grass is in the beds|(?:the |my |our |a |an )thistles keep coming back|(?:the |my |our |a |an )purslane is all over the garden|(?:the |my |our |a |an )poison ivy is (?:on|growing on) the fence|(?:the |my |our |a |an )nut ?sedge keeps coming (?:up|back)|(?:the |my |our |a |an )weeds are going to seed|(?:the |my |our |a |an )landscape fabric isn'?t stopping the weeds"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )seedlings fell over at the soil line"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )crabgrass is everywhere"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-first mixed day (greens, the cabbage family, beans and peas said as they are, 2026-12-15: 28 of 30
     # went to the model; spinach and bok choy bolting, little green worms, tiny broccoli, purple and brown
     # cauliflower, collard holes, spicy arugula, chard spots, beanless plants, bean rust and beetles, peas
