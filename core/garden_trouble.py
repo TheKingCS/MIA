@@ -400,10 +400,11 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
                   r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|strawberr(?:y|ies)) |"
-                  # a crop said as "the ..." too (a thirty-fifth mixed sweep, 2026-12-14: "the tomatoes are splitting")
+                  # a crop said as "the ..." too (a thirty-fifth mixed sweep, 2026-12-14: "the tomatoes are splitting"); a fruit tree
+                  # too, a forty-second: "the fruit tree has aphids")
                   r"the (?:tomato(?:es)?|tomato (?:leaves|plants?)|zucchini|squash(?: vines?)?|cucumbers?|lettuce|"
                   r"spinach|beans?|peas|carrots|potatoes|onions|corn(?: ears)?|seedlings?|radish(?:es)?|broccoli|garlic(?: "
-                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "

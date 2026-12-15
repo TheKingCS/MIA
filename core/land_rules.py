@@ -55,6 +55,9 @@ A tree and shrub sweep (2026-12-13) puts `SHRUBS` first: boxwoods, hydrangeas, r
 overgrown bushes, summer leaf drop, a dying tree, small trees and roots, distance from the house, fast shade and
 privacy trees, arborvitae, moving and planting shrubs, feeding and wrapping trees, a split trunk, fungus, bagworms,
 ivy, felling a small tree, wound paint and weeping willows.
+A forty-second mixed sweep (2026-12-15) put at `ORCHARD`'s head blueberries that won't produce, rotting grapes,
+black knot, a tree oozing sap, a young tree that died, yellow citrus leaves, a branch broken by fruit and a graft
+that didn't take, and widened the older rows for chewed bark, a leaning young tree and apple scab.
 """
 
 from __future__ import annotations
@@ -858,6 +861,49 @@ SHRUBS = (
 ORCHARD = (
     # a fruit tree sweep (2026-12-13): black on apple leaves, peaches splitting, young trees through winter
     # a twenty-sixth mixed sweep (2026-12-14): orchard and berry troubles said as they are
+    # a forty-second mixed sweep, 2026-12-15: orchard and fruit troubles said as they are
+    (r"\bblueberr(?:y|ies)\b[^?]*\b(?:aren'?t|are not|isn'?t|not|won'?t|don'?t|never) (?:producing|fruiting|bearing|making berries|setting fruit)\b|\bno blueberries\b",
+     "Blueberries that won't produce, the usual reasons: too young (bushes bear well from year 3 or 4; pick off the "
+     "flowers the first year or two), soil not acid enough (they want pH 4.5 to 5.5: test it, and lower it with "
+     "sulfur), too little sun, no second variety for pollination (plant two or more kinds that flower together), birds"
+     " getting the berries first, or old canes that need pruning out."),
+    (r"\bgrapes?\b[^?]*\b(?:rotting|rotten|rot|shrivel\w*|mold\w*|mouldy)\b|\bblack rot\b[^?]*\bgrapes?\b",
+     "Grapes rotting on the vine: black rot (brown spots, then hard shriveled black mummies), bunch rot (gray mold in "
+     "tight clusters in wet weather) or splitting after rain. Pick off and destroy every mummy and rotten bunch, open "
+     "the canopy so air moves (pull leaves around the clusters), and keep weeds down under the vine. Next year, a "
+     "fungicide spray from bud break to a few weeks after bloom if black rot is common where you are."),
+    (r"\bblack knot\b|\b(?:plum|cherry) (?:trees?|branch\w*)\b[^?]*\bblack (?:lumps?|knots?|growths?|swellings?)\b",
+     "Black knot on plum or cherry: a fungus that makes black, tarry, swollen knots on twigs and branches. In late "
+     "winter, cut every knot out at least 4 inches below it, into clean wood, and burn or bag the cuttings (they "
+     "spread spores if left lying). Clean the pruners between cuts. Wild cherries and plums nearby carry it: cut "
+     "theirs too."),
+    (r"^(?![^?]*\b(?:cherry|peach|plum|apricot|nectarine)\b)[^?]*\btrees?\b[^?]*\b(?:oozing|dripping sap|leaking sap|bleeding sap|weeping sap|sap (?:is )?(?:dripping|running|oozing))\b",
+     "A tree oozing or dripping sap: maples, birches and walnuts bleed sap from cuts in late winter and spring, which "
+     "is normal and stops on its own. Sap with sawdust-like frass or small holes points to borers; sunken, cracked or "
+     "dark wet bark with ooze can be canker or a bacterial infection; a sour-smelling ooze running down the trunk is "
+     "slime flux. Keep mowers and string trimmers off the trunk, prune in dry weather, and a certified arborist for a "
+     "big tree."),
+    (r"\b(?:young|new|baby|little|fruit|apple|pear|peach|plum|cherry) trees?\b[^?]*\b(?:died|is dead|dying|didn'?t make it|never leafed out)\b",
+     "A young tree that died, the usual reasons: too little water the first summer (it needs a deep soak weekly), "
+     "planted too deep (the root flare should show at the soil), roots left circling from the pot, mulch piled against"
+     " the trunk, rabbits or voles girdling it, or a wet spot that drowns the roots. Scratch the bark with a nail: "
+     "green underneath means it's alive and may leaf out late; brown all the way down means it's gone. Dig it up and "
+     "look at the roots before planting another in the same hole."),
+    (r"\b(?:citrus|lemon|lime|orange|meyer|grapefruit)\b[^?]*\bleaves\b[^?]*\b(?:yellow\w*|pale)\b|\byellow\w* leaves\b[^?]*\b(?:citrus|lemon|lime|orange tree)\b",
+     "Yellow citrus leaves: yellow between green veins is usually hunger for nitrogen, iron or magnesium: feed a "
+     "citrus fertilizer with micronutrients. Leaves yellowing all over and dropping is most often too much water or a "
+     "pot that doesn't drain (let the top inch or two dry between waterings). Cold drafts and a sudden move indoors do"
+     " it too. Check under leaves for scale and mites."),
+    (r"\bbranch\w*\b[^?]*\b(?:broke|broken|snapped|split|cracked)\b[^?]*\b(?:fruit|apples|peaches|plums|pears|weight)\b",
+     "A branch broken by the weight of fruit: cut it back cleanly to just outside the branch collar or to a healthy "
+     "side branch, so it heals, and pick the fruit on it. A branch split part way at a crotch can sometimes be bolted,"
+     " but on a young tree a clean cut is better. Next year thin the fruit early (one fruit every 6 to 8 inches on "
+     "apples and peaches) and prop heavy branches with a forked board before they bend."),
+    (r"\bgrafts?\b[^?]*\b(?:failed|didn'?t take|did not take|died|dead|didn'?t grow|no growth)\b",
+     "A graft that didn't take: the usual causes are the cambium layers not lined up on at least one side, the union "
+     "drying out (seal every cut surface with grafting wax or tape), scion wood that wasn't dormant, or the graft "
+     "moving in the wind. Cut back to clean wood and try again next spring with fresh dormant scions kept in the "
+     "fridge; meanwhile let one rootstock shoot grow so the roots stay alive, or bud-graft in late summer."),
     (r"\b(?:apple|pear|fruit) trees?\b[^?]*\b(?:only )?(?:fruits?|bears?|produces?|crops?) every other year\b|\bbiennial bearing\b",
      "A fruit tree bearing every other year (biennial bearing): a heavy crop one year uses up the buds for the next. "
      "Break the cycle by thinning hard in the heavy year, 4 to 6 weeks after bloom, to one fruit every 6 to 8 inches, "
@@ -880,7 +926,8 @@ ORCHARD = (
      "grub under the bark. Dig them out with a wire or knife in fall or spring, keep the base clear of grass and mulch, "
      "and a trunk spray in midsummer where they're bad. Rows of small neat holes higher up are a sapsucker "
      "(a woodpecker), mostly harmless; a wrap of hardware cloth keeps it off."),
-    (r"\b(?:fruit |apple |pear |young )?trees?\b[^?]*\bsuckers? (?:at|around|from) (?:the )?(?:base|bottom|roots?)\b|\brootstock suckers?\b",
+    (r"\b(?:fruit |apple |pear |young )?trees?\b[^?]*\bsuckers? (?:at|around|from) (?:the )?(?:base|bottom|roots?)\b|\brootstock suckers?\b|"
+     r"\b(?:fruit |apple |pear |plum |cherry |young )?trees? (?:has|have|is (?:growing|sending up|putting out)) suckers\b",
      "Suckers at the base of a fruit tree come from the rootstock, never the variety you want: cut them off flush at "
      "the root or trunk as soon as they show, summer is best (pulling them off removes the dormant buds too). Keep "
      "mulch off the trunk. Lots of them can mean the top is stressed or dying back."),
@@ -888,10 +935,12 @@ ORCHARD = (
      "Tent caterpillars: pull the silk tents out by hand or with a stick on a cool morning or evening, when they're "
      "all inside, and drop them in soapy water. Bt sprayed on the leaves while they're small kills them safely. A "
      "healthy tree regrows its leaves; in winter, scrape off the shiny egg masses circling the twigs."),
-    (r"\b(?:young |new |little )trees?\b[^?]*\bleaning\b",
+    (r"\b(?:young |new |little |fruit |apple |pear |peach |plum |cherry )trees?\b[^?]*\b(?:leaning|leans|tipping|tilted)\b",
      "A young tree leaning: straighten it while the ground is soft, after a rain. Drive a stake on the side the wind "
      "comes from, outside the root ball, and tie the trunk loosely with a wide, soft strap (never wire bare against "
-     "the bark) so it can still sway a little. Take the stake off after a year, or it grows weak."),
+     "the bark) so it can still sway a little. Take the stake off after a year, or it grows weak. A tree that "
+     "starts leaning suddenly, with the soil heaving at its base, is a root failure: keep people away and call an "
+     "arborist."),
     (r"\bblackberr\w*\b[^?]*\b(?:taking over|everywhere|spreading|out of control)\b|\b(?:get rid of|kill|clear)\b[^?]*\bblackberr\w*\b",
      "Blackberries taking over: cut the canes to the ground (thick gloves, loppers), then dig out the root crowns, or "
      "mow the regrowth every few weeks for a season or two until the roots give up. Goats love them. To keep a patch "
@@ -1431,7 +1480,8 @@ RULES = (
      "with a strap: they snap back). Slow and free: drill deep holes in the top, keep it wet, and cover it so it "
      "rots in a year or two. Burning it out takes days and is risky near buildings or in dry weather."),
     # the orchard and the berries, a second round (an orchard sweep two, 2026-12-11: each went to the model), first
-    (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b",
+    (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b|\bgrape ?vines?\b[^?]*\b(?:too big|overgrown|out of control|"
+     r"gone wild|taking over|a tangle)\b",
      "Pruning grapes, in late winter while dormant: grapes fruit on this year's shoots from last year's wood, so cut "
      "hard, removing about 90% of last year's growth. On a trunk with two arms (cordons), cut each of last year's canes "
      "back to a spur of 2 or 3 buds, spaced about 6 in apart; or, for cane pruning, keep 2 to 4 good canes of 10 to 15 "
@@ -1507,7 +1557,7 @@ RULES = (
      "Antonovka) is big, long-lived and hardy, for poor soil and no support; semi-dwarf (M111, MM106, M7) is about 15 "
      "ft, fruits in 4 to 5 years, the homestead's usual pick; dwarf (M26, M9, Bud 9) is 8 to 10 ft, fruits in 2 to 3 "
      "but needs staking and good soil. Hardy ones for cold zones: Bud 118, Antonovka. Your nursery's tag says which."),
-    (r"\brabbits?\b[^?]*\b(?:chew\w*|eat\w*|girdl\w*|bark)\b[^?]*\btrees?\b|\b(?:protect|guard)\w*\b[^?]*\btrees?\b[^?]*\b(?:rabbits?|voles?|mice)\b",
+    (r"\b(?:rabbits?|voles?|mice)\b[^?]*\b(?:chewed|girdled|gnawed|ate|stripped)\b[^?]*\bbark\b|\brabbits?\b[^?]*\b(?:chew\w*|eat\w*|girdl\w*|bark)\b[^?]*\btrees?\b|\b(?:protect|guard)\w*\b[^?]*\btrees?\b[^?]*\b(?:rabbits?|voles?|mice)\b",
      "Keeping rabbits and voles off young trees: a cylinder of 1/4 in hardware cloth around the trunk, 2 ft tall (above "
      "the snow line), set a couple of inches into the soil and loose enough for the trunk to grow; or white spiral "
      "plastic guards. Pull mulch back from the trunk in winter (voles nest in it). A tree girdled all the way round "
@@ -1517,12 +1567,13 @@ RULES = (
      "before buds open, when it's over 40 F and dry for a day. It smothers overwintering scale, mite eggs and aphid "
      "eggs. Organic-friendly and low risk; follow the label's mix, and don't use it with sulfur or right before a hard "
      "freeze."),
-    (r"\bapple scab\b|\bscab\b[^?]*\bapples?\b",
+    (r"\bapple scab\b|\bscab\b[^?]*\bapples?\b|\b(?:apples?|crabapples?)\b[^?]*\b(?:have|has|got|are covered in) (?:black |brown |dark |corky )?spots\b(?![^?]*\bleaves\b)",
      "Apple scab (olive-brown spots on leaves and fruit, corky fruit): it overwinters on fallen leaves, so rake and "
      "remove or mow them in fall, prune for airflow, and grow resistant varieties (Liberty, Enterprise, Freedom). In wet "
      "springs, a sulfur or copper spray from green tip through petal fall, by the label. Scabby apples are still fine "
      "to eat or juice."),
-    (r"\b(?:keep|stop|protect)\w*\b[^?]*\bbirds?\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|strawberr\w*)\b|\bnet\w*\b[^?]*\b(?:berr\w*|cherr\w*)\b",
+    (r"\b(?:keep|stop|protect)\w*\b[^?]*\bbirds?\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|strawberr\w*)\b|"
+     r"\bbirds? (?:are |keep )?(?:eating|getting|taking|stealing|pecking)\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|figs?|peach\w*)\b|\bnet\w*\b[^?]*\b(?:berr\w*|cherr\w*)\b",
      "Keeping birds off berries: netting is the one sure way: drape it over a frame of hoops or posts so it doesn't "
      "touch the fruit, and fasten it at the ground so birds can't get under (check daily for trapped birds or "
      "snakes). Put it on as the fruit starts to color. Scare tape and owl decoys work for a week or two, if moved "

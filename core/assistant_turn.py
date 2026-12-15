@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-second mixed day (orchard and fruit troubles said as they are, 2026-12-15: 19 of 30 went to the model,
+    # eight with an answer land_rules had, and a leaning fruit tree met the felling answer): land_rules' new ORCHARD
+    # rows and older ones widened; aphids on a fruit tree are garden_trouble's.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:(?:fruit|apple|pear|peach|plum|cherry|young|new) )?trees? (?:isn'?t|is not|won'?t|aren'?t) (?:fruiting|bearing|producing)|(?:my|our|the) (?:apples|pears|peaches|plums|cherries|fruit) (?:are|is) (?:dropping|falling) (?:off )?early|(?:my|our|the) (?:pear|apple) trees? (?:has|have) fire blight|(?:my|our|the) (?:plums|peaches|cherries|apricots) are rotting on the tree|(?:my|our|the) (?:fruit|apple|pear|peach|plum|cherry|young|new) trees? is leaning|(?:my|our|the) bark is splitting on (?:my|our|the) (?:(?:fruit|apple|pear|peach|plum|cherry|young|new) )?tree|(?:the )?(?:rabbits|voles|mice) (?:chewed|girdled|ate) the bark(?: (?:on|off) (?:my|our|the) (?:(?:fruit|apple|pear|peach|plum|cherry|young|new) )?trees?)?|(?:my|our|the) (?:(?:fruit|apple|pear|peach|plum|cherry|young|new) )?trees? (?:has|have) suckers|(?:my|our|the) blueberries (?:aren'?t|are not) producing|(?:my|our|the) blueberry bushes (?:aren'?t|are not) producing|(?:my|our|the) grapes are (?:rotting|rotten|shriveling)|(?:my|our|the) grape ?vines? (?:is|are) (?:too big|overgrown|out of control)|(?:my|our|the) figs? (?:won'?t|will not|isn'?t|aren'?t) ripen(?:ing)?|(?:my|our|the) (?:plum |cherry )?trees? (?:has|have) black knot|(?:my|our|the) apples (?:have|has) (?:spots|scab)|(?:my|our|the) (?:(?:fruit|apple|pear|peach|plum|cherry|young|new) )?trees? is (?:dripping sap|oozing(?: sap)?)|(?:my|our|the) (?:fruit|apple|pear|peach|plum|cherry|young|new) trees? died|(?:the )?birds are eating (?:my|our|the) (?:cherries|blueberries|berries|grapes|figs|peaches|strawberries)|(?:my|our|the) (?:citrus|lemon|lime|orange) (?:tree )?leaves are (?:yellow|turning yellow)|(?:my|our|the) branch broke (?:from|under) (?:too much fruit|the weight of the fruit)|(?:my|our|the) graft (?:failed|didn'?t take)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fruit|apple|pear|peach|plum|cherry) trees? (?:has|have) aphids"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-first mixed day (beekeeping troubles said as they are, 2026-12-15: 15 of 30 went to the model, four
     # with an answer bee_answer had): animal_facts' new BEES_FOUR rows and older ones widened. A plain "the smoker"
     # (a meat smoker?) and "the wax" aren't routed.
