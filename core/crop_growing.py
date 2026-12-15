@@ -311,6 +311,81 @@ GARDEN_SEASON = (
     # a winter sweep (2026-12-13): beds put to bed, perennials in fall, roses through winter
     # an eighty-eighth mixed day (2026-12-15): potatoes, onions, garlic and root crops said as they are, each went to the model
     # an eighty-ninth mixed day (2026-12-15): squash, cucumbers and melons said as they are, each went to the model
+    # a ninetieth mixed day (2026-12-15): tomatoes, peppers and eggplant said as they are, each went to the model
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\btomato(?:es)?(?: plants?)?\b[^?]*\b(?:all (?:leaves|vines?|green)|no (?:fruit|tomatoes)|not (?:setting|making|producing))\b",
+     "Tomato plants all leaves and no fruit: too much nitrogen (rich manure or lawn fertilizer), too little sun (8 hours "
+     "is the goal), or nights too hot or cold for the flowers to set. Stop feeding nitrogen, give a little phosphorus "
+     "and potassium, and shake the flower clusters gently at midday to help them pollinate."),
+    (r"\btomato(?:es)?\b[^?]*\b(?:flowers?|blossoms?)\b[^?]*\b(?:drop\w*|fall\w*)\b|\b(?:flowers?|blossoms?)\b[^?]*\btomato(?:es)?\b[^?]*\b(?:drop\w*|fall\w*)\b",
+     "Tomato flowers dropping: the usual cause is temperature: days above about 90 F or nights above 75 F or below 55 F "
+     "stop them setting. Also uneven water, too much nitrogen or too few pollinators. It passes when the weather "
+     "settles; water evenly and mulch, and gently shake the plants at midday."),
+    (r"\btomato(?:es)?\b[^?]*\b(?:yellow|green) shoulders?\b|\byellow shoulders?\b",
+     "Yellow or green shoulders on tomatoes come from heat and strong sun on the top of the fruit, and some from low "
+     "potassium. Leave enough leaves to shade the fruit (don't over-prune), use shade cloth in a heat wave, and pick "
+     "at first blush to ripen indoors. Cut off the hard part; the rest is fine."),
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\btomato(?:es)?\b[^?]*\b(?:white|hard|tough) (?:spots?|core|patches|streaks?|areas?) inside\b|\btomato(?:es)?\b[^?]*\b(?:white|hard) inside\b",
+     "White, hard spots inside tomatoes (white core or internal whitening) come from heat and strong sun while they "
+     "ripen, or from stink bugs feeding (pinpricks on the skin). Shade cloth in a heat wave, enough leaves left on the "
+     "plant, and steady potassium help; cut the white part out, the rest is fine to eat."),
+    (r"\btomato(?:es)?(?: plants?| seedlings?)?\b[^?]*\b(?:stems?|leaves|undersides?)\b[^?]*\bpurple\b",
+     "Purple tomato stems or leaf undersides: cold soil (below about 60 F), which stops roots taking up phosphorus. "
+     "Seedlings often do it and grow out of it once the soil warms. Wait to plant out until nights are above 50 F; if "
+     "it lasts in warm soil, a little bone meal or a balanced feed helps. Some kinds have purple stems naturally."),
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\btomato(?:es)?\b[^?]*\b(?:mealy|grainy|mushy|bland|tasteless)\b",
+     "Mealy, bland tomatoes: picked overripe or kept in the fridge (cold ruins the texture: keep them on the counter). "
+     "In the garden, too much water just before harvest dilutes the flavor, and some kinds are mealy by nature. Pick "
+     "when fully colored but still firm."),
+    (r"\btomato(?:es)?(?: plants?| cages?| stakes?)?\b[^?]*\b(?:fell over|falling over|toppled|blew over|flopp\w*|collapsed)\b",
+     "A tomato plant that fell over: stand it up gently, without bending the main stem, and tie it loosely to a strong "
+     "stake or a sturdy cage with soft strips of cloth. Pile soil around the base: tomatoes root along buried stems. "
+     "Indeterminate kinds need a 6 ft stake or a big cage; small cages fold under the weight."),
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\b(?:peppers?|jalape(?:n|ñ)os?|chil(?:e|i)s?)\b[^?]*\b(?:soft spots?|soft|mushy|sunken|rott\w*)\b",
+     "Soft spots on peppers: a pale, papery patch on the sunny side is sunscald (too little leaf cover); a dark sunken "
+     "spot at the bottom is blossom end rot (uneven water); soft and mushy with an odor is rot, often after sunscald or "
+     "insect damage. Leave the leaves on for shade, water evenly, and pick at full size."),
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\b(?:peppers?|bell peppers?|jalape(?:n|ñ)os?)\b[^?]*\b(?:small|tiny|stunted|not growing)\b",
+     "Small peppers: too many fruits on a young plant, cool nights, too little water or feed, or a crowded spot. Pick "
+     "the first few small so the plant grows, water evenly, feed lightly once fruit sets, and give them full sun and "
+     "warmth; peppers stall below about 60 F."),
+    (r"\bpeppers?\b[^?]*\bleaves?\b[^?]*\b(?:curl\w*|puckered|crinkl\w*|cupp\w*)\b",
+     "Pepper leaves curling: look underneath first: aphids, thrips or mites cause curled, puckered new leaves (a strong "
+     "spray of water, then insecticidal soap). Leaves curling up in strong sun and heat are just stress. Mottled, "
+     "twisted leaves with stunted growth can be a virus: pull that plant."),
+    (r"^(?!.*\b(?:sauce|soup|salsa|salad|paste|juice|sandwich|pizza|stuffed|roasted|fried|canned|jar|jars|pan|stew|chili)\b).*\b(?:peppers?|bell peppers?)\b[^?]*\b(?:holes?|tunnels?)\b",
+     "Holes in peppers: a small round hole near the stem with mush inside is the pepper maggot or the European corn "
+     "borer, or a tomato fruitworm. Pick and throw out damaged fruit, row cover early in the season, and hand-pick "
+     "caterpillars. Holes in the leaves: slugs, flea beetles or hornworms."),
+    (r"\b(?:jalape(?:n|ñ)os?|peppers?|chil(?:e|i)s?|habaneros?|serranos?)\b[^?]*\b(?:aren'?t|not|isn'?t|never) (?:hot|spicy)\b|\bmild jalape(?:n|ñ)os?\b",
+     "Jalapenos that aren't hot: lots of water and rich soil make them mild. Let the soil dry a little between "
+     "waterings once fruit sets, skip extra fertilizer, and leave them on longer: they get hotter as they mature, and "
+     "red ones are hottest. Cool weather makes them milder too. Some kinds are bred mild."),
+    (r"\bbell peppers?\b[^?]*\b(?:thin|thin[- ]walled|thin walls)\b|\bpeppers?\b[^?]*\bthin walls?\b",
+     "Thin-walled bell peppers: picked young, too little water, too little potassium, or a hot spell. Water deeply and "
+     "evenly, feed a little once fruit sets, and leave them until full size and firm; letting them color adds more."),
+    (r"\beggplants?\b[^?]*\b(?:flowers?|blossoms?)\b[^?]*\b(?:drop\w*|fall\w*)\b",
+     "Eggplant flowers dropping: heat over about 90 F, cool nights, or poor pollination. Short-styled flowers (the "
+     "stigma below the pollen) rarely set: a stressed plant makes those. Water evenly, feed lightly, and tap the "
+     "flowers in the morning; it sets again when the weather evens out."),
+    (r"\beggplants?\b[^?]*\b(?:(?:tiny|small|little|pin) holes|flea beetles?)\b",
+     "Tiny holes in eggplant leaves are flea beetles. Young plants suffer most: cover them with row cover from planting "
+     "until they flower, use yellow sticky traps, and keep them watered and growing; older plants outgrow the damage. "
+     "A trap crop of radishes nearby draws them off."),
+    (r"^(?!.*\b(?:parm\w*|parmigiana|baba|curry|sauce|soup|stew|lasagna|casserole|dip|roasted|fried|grilled)\b).*\beggplants?\b[^?]*\b(?:bitter|seedy|spongy|tough)\b",
+     "Bitter eggplant was picked too old (brown seeds inside, dull skin) or grew in stress. Pick them glossy and "
+     "firm, with skin that springs back when pressed, while the seeds are small and pale; smaller long kinds are rarely "
+     "bitter. Salting slices for 30 minutes and rinsing takes some bitterness out."),
+    (r"\beggplants?\b[^?]*\b(?:small and hard|hard|stunted|not growing|tiny)\b",
+     "Small, hard eggplants: cold (they stall below about 60 F), dry soil or too little feed, or poor pollination. "
+     "Warm soil (black plastic mulch helps), steady water, a little feed once fruit sets, and pick the first ones small "
+     "so the plant keeps making more."),
+    (r"\btomatillos?\b[^?]*\b(?:empty|hollow|no fruit|husks? only|not filling)\b",
+     "Empty tomatillo husks: they weren't pollinated. Tomatillos can't pollinate themselves, so you need at least two "
+     "plants, near each other, with bees around. Plant more next year; the husks that fill come right after."),
+    (r"\bground cherr(?:y|ies)\b[^?]*\b(?:drop\w*|fall\w*|on the ground)\b",
+     "Ground cherries dropping is how they ripen: they fall when they're ready. Gather them every day or two; the husk "
+     "turns papery tan and the fruit inside golden. Green ones aren't safe to eat, so leave any green ones in their "
+     "husks to ripen on the counter."),
     (r"\b(?:zucchini|squash|cucumbers?|pumpkins?|melons?)\b[^?]*\b(?:rot\w*|black|mushy|soft)\b[^?]*\b(?:tip|end|bottom|blossom end)\b",
      "Zucchini rotting at the tip: an unpollinated fruit shrivels and rots from the blossom end (pick it off); a dark, "
      "sunken end on a growing one is blossom end rot, from uneven water. Water deeply and evenly, mulch, and hand "

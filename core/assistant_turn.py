@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninetieth mixed day (tomatoes, peppers and eggplant said as they are, 2026-12-15: 27 of 30 went to the
+    # model; no fruit, dropping flowers, yellow shoulders, white insides, purple stems, mealy fruit, fallen plants,
+    # pepper soft spots, size, curl, holes, heat and walls, eggplant flowers, flea beetles, bitterness and size,
+    # empty tomatillos and dropping ground cherries rows; the rest had answers already)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )tomato plants are all leaves and no fruit|(?:the |my |our |a |an )tomato (?:flowers|blossoms) are (?:dropping|falling off)|(?:the |my |our |a |an )tomatoes have (?:yellow|green) shoulders|(?:the |my |our |a |an )tomatoes have white spots inside|(?:the |my |our |a |an )tomato (?:stems|seedlings) (?:are|turned) purple|(?:the |my |our |a |an )tomatoes are mealy|(?:the |my |our |a |an )tomato seedlings are leggy|(?:the |my |our |a |an )tomato plant fell over|(?:the |my |our |a |an )peppers have soft spots|(?:the |my |our |a |an )pepper (?:flowers|blossoms) (?:fall|are falling) off|(?:the |my |our |a |an )peppers are (?:small|tiny)|(?:the |my |our |a |an )pepper leaves are curling|(?:the |my |our |a |an )peppers have holes(?: in them)?|(?:the |my |our |a |an )jalape(?:n|ñ)os aren'?t (?:hot|spicy)|(?:the |my |our |a |an )bell peppers are thin[- ]walled|(?:the |my |our |a |an )eggplant flowers (?:drop|are dropping|fall off)|(?:the |my |our |a |an )eggplant leaves have (?:tiny|little) holes|(?:the |my |our |a |an )eggplants? (?:are|is) bitter|(?:the |my |our |a |an )eggplants are small and hard|(?:the |my |our |a |an )tomatillos are empty(?: husks)?|(?:the |my |our |a |an )ground cherries are dropping"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )tomatoes have blossom end rot|(?:the |my |our |a |an )tomatoes won'?t turn red|(?:the |my |our |a |an )tomato leaves have black spots(?: on the bottom)?|(?:the |my |our |a |an )(?:tomato )?hornworms are back|(?:the |my |our |a |an )tomato leaves are turning yellow from the bottom"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )cherry tomatoes are splitting"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-ninth mixed day (squash, cucumbers and melons said as they are, 2026-12-15: 26 of 30 went to the
     # model; rotting tips, curled and hollow cucumbers, ripeness, rot on the ground, vine borers, leaf spots,
     # sprawling vines, gourds, yellow cucumbers, shriveling, pale pumpkins, white watermelon, female flowers,
