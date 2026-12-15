@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-third mixed day (seeds, grain and mushrooms said as they are, 2026-12-15: 29 of 30 went to the
+    # model; moldy and crossed saved seed, bolted lettuce seed, lodging, threshing, chaff, smut, moldy cobs,
+    # splitting bean pods, sorghum, buckwheat, flint corn, and mushroom logs, bags, spawn and pins rows)
+    ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:tomato |pepper |bean |squash )?seeds (?:i|we) saved (?:are|got|have gone) moldy|(?:the |my |our |a |an )(?:squash|pumpkin) seeds crossed with (?:the |my )?(?:zucchini|pumpkins?|squash|gourds?)|(?:the |my |our |a |an )bean seeds have weevils|(?:the |my |our |a |an )(?:lettuce|spinach|arugula|cilantro) bolted and (?:i|we) want (?:the |its )?seeds?|(?:the |my |our |a |an )seeds are drying (?:too )?slow(?:ly)?|(?:the |my |our |a |an )(?:mushroom|shiitake|oyster) logs (?:aren'?t|are not|won'?t|haven'?t) (?:fruiting|fruited|producing|growing)|(?:the |my |our |a |an )(?:oyster |shiitake |lion'?s mane )?mushroom bag (?:is moldy green|is green|has green mold|has (?:flies|gnats))|(?:the |my |our |a |an )(?:shiitake|mushroom|oyster) logs (?:dried out|are dry|are drying out)|(?:the |my |our |a |an )mycelium (?:stopped growing|stalled|isn'?t growing)|(?:the |my |our |a |an )oysters? (?:are|is) growing long stems|(?:the |my |our |a |an )wine ?caps (?:aren'?t|are not|haven'?t|won'?t) (?:coming|come) up|(?:the |my |our |a |an )lion'?s mane turned (?:pink|yellow|brown)|(?:the |my |our |a |an )(?:mushroom |grain )?spawn (?:smells sour|smells bad|has wet spots|is slimy)|(?:the |my |our |a |an )(?:bulk )?substrate is contaminated|(?:the |my |our |a |an )mushrooms dried out before they grew|(?:the |my |our |a |an )pin(?:head)?s (?:aborted|dried out|dried up)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:wheat|oats|barley|rye) (?:is lodging|has lodged|lodged|fell over)|(?:the |my |our |a |an )(?:oats|wheat|barley|rye) (?:is|are) ready to (?:cut|harvest)|(?:the |my |our |a |an )(?:wheat|oats|barley|rye|grain) won'?t thresh|(?:the |my |our |a |an )chaff won'?t blow (?:off|away)|(?:the |my |our |a |an )(?:grain|wheat|oats|barley|corn) has smut|(?:the |my |our |a |an )corn(?: for meal)? is moldy on the cob|(?:the |my |our |a |an )dry beans are (?:splitting|popping open) (?:in )?(?:the |their )?pods|(?:the |my |our |a |an )sorghum is ready|(?:the |my |our |a |an )buckwheat is shattering|(?:the |my |our |a |an )(?:flint|dent|flour) corn won'?t dry"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )seed packets got wet"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-second mixed day (sanitation and drains said as they are, 2026-12-15: 19 of 30 went to the model;
     # composting toilet, urine diverter, cover material, humanure, greywater, septic alarm, drain field, pumping,
     # basement sewer smell and frozen vent rows; "the UV light on the filter burned out" got the support menu)

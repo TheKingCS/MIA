@@ -547,6 +547,51 @@ POND = (
 # hay, grain and field crops (a field crop sweep, 2026-12-11: each went to the model), checked after POND and
 # before LAWN; when to cut hay is core/hay_cut's, a garden crop's sowing core/crop_growing's
 FIELD = (
+    # an eighty-third mixed day (2026-12-15): seeds, grain and mushrooms said as they are, each went to the model
+    (r"^(?!.*\b(?:bread|flour|dough|loaf|beer|cereal|bowl)\b).*\b(?:wheat|oats|barley|rye|grain)\b[^?]*\b(?:lodg\w*|fell over|fallen over|"
+     r"knocked down|laying down|lying down)\b",
+     "Lodged grain (fallen over): it's from wind and rain on tall stalks, often with too much nitrogen. You can't stand "
+     "it back up. Cut it as soon as it's ripe, against the way it fell, before it sprouts or molds on the ground. "
+     "Next year: less manure on the grain ground, a shorter variety, or a thinner seeding rate."),
+    (r"\b(?:oats|wheat|barley|rye)\b[^?]*\b(?:ready|time) to (?:cut|harvest)\b|\bwhen\b[^?]*\b(?:cut|harvest)\b[^?]*\b(?:oats|wheat|barley|rye)\b",
+     "Small grain ready to cut: the stalks gold, the heads nodding, and a kernel too hard to dent with a thumbnail "
+     "(chewed, it cracks rather than squishing). Cut by hand a few days before full ripe so it doesn't shatter, bundle "
+     "it, and stand the bundles in shocks to dry 1 to 2 weeks before threshing. Oats ripen from the top down; cut when "
+     "the top two-thirds are gold."),
+    (r"\b(?:wheat|oats|barley|grain|rye)\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:thresh|come out|come loose|let go)\w*\b",
+     "Grain that won't thresh is usually not dry enough: stand the sheaves in the sun or a dry barn a week more until "
+     "the stalks are crisp and a kernel snaps. Beat it harder (a flail, or the heads whacked inside a barrel). Oats, "
+     "barley and spelt keep their hulls by nature: hull-less kinds thresh clean at home."),
+    (r"\bchaff\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not)\b[^?]*\b(?:blow\w*|come|separat\w*|lift\w*)\b",
+     "Chaff that won't blow off: you need a steadier wind, so use a box fan on high and pour from higher, slowly, "
+     "into a wide tub; three or four passes. Heavy bits the same weight as the grain need a screen: shake it through "
+     "hardware cloth sized to let the grain fall and keep the trash. Grain still in its hull needs more threshing first."),
+    (r"\b(?:wheat|oats|barley|corn|grain|rye|sorghum)\b[^?]*\bsmut\b|\b(?:corn|head|loose|covered|stinking) smut\b",
+     "Smut in grain: the black, powdery heads are a fungus. Don't feed or eat badly smutted grain, and don't save seed "
+     "from it: the spores ride on the seed. Pull and burn the smutted heads, plant certified clean seed next year, "
+     "rotate the ground, and a hot water seed treatment (about 125 F for 10 minutes) cleans saved wheat seed. Corn "
+     "smut (huitlacoche) is a different thing, and eaten young in Mexico."),
+    (r"\bcorn\b[^?]*\b(?:moldy|mouldy|mold|rot\w*)\b[^?]*\b(?:cob|ear)s?\b|\b(?:cobs?|ears of corn)\b[^?]*\b(?:moldy|mouldy|mold)\b",
+     "Moldy corn on the cob: throw out any moldy ears, and don't grind, feed or eat them: some molds make toxins "
+     "(aflatoxin, vomitoxin) that cooking doesn't destroy and that harm people and animals, horses and pigs most. "
+     "Dry the rest fast: pull the husks back, hang or rack the ears with air all round, and store them below 15% "
+     "moisture. Next year: pick when the husks are dry, before fall rains."),
+    (r"\b(?:dry|drying|dried) beans?\b[^?]*\b(?:split\w*|shatter\w*|popping open|opening)\b",
+     "Dry beans splitting their pods: they're ready, and they'll drop beans if left. Pull the whole plants now, in "
+     "the morning when the pods are less brittle, and hang them in a dry shed or lay them on a tarp to finish. Thresh "
+     "them in a bag or on the tarp when the pods are crisp, winnow, and dry the beans until one shatters when hit."),
+    (r"\bsorghum\b[^?]*\b(?:ready|harvest\w*|time)\b",
+     "Sorghum is ready when the seeds are hard (they don't dent with a thumbnail) and the heads have colored, about "
+     "30 to 40 days after flowering. Cut the heads with a foot of stem, dry them hanging or on a rack, then thresh. "
+     "Sweet sorghum for syrup is cut when the seeds are at the milk to soft dough stage, for the most sugar in the cane."),
+    (r"\bbuckwheat\b[^?]*\b(?:shatter\w*|dropping|falling|losing)\b",
+     "Buckwheat shatters because it ripens unevenly: cut it when about three-quarters of the seeds are dark brown, "
+     "in the morning dew, and let it finish drying in bundles or windrows. Waiting for every seed to ripen loses the "
+     "first ones. A few dropped seeds will come up as a cover crop."),
+    (r"\b(?:flint|dent|field|flour) corn\b[^?]*\b(?:won'?t|isn'?t|not|doesn'?t)\b[^?]*\bdry\w*\b",
+     "Flint corn that won't dry: pull the ears with the husks still on, peel the husks back, braid or tie them, and "
+     "hang them in a dry, airy place out of the rain (a shed or a warm room with a fan), not piled. It's dry when the "
+     "kernels are hard and won't dent and a few shell off with a twist: then shell and store it in a sealed container."),
     (r"\bhay\b[^?]*\b(?:dry|drying|cure|curing)\b[^?]*\b(?:bal\w*)\b|\b(?:how long|how dry)\b[^?]*\bhay\b|\bhay\b[^?]*\bmoisture\b",
      "Drying hay before baling: usually 2 to 4 sunny days after cutting (grass faster, alfalfa slower), tedded the "
      "first day to spread it and raked into windrows when nearly dry. Bale small squares at 15 to 18% moisture, big "

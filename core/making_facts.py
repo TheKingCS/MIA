@@ -81,6 +81,50 @@ def brew_sugar(words: str) -> Optional[str]:
 # mushrooms grown in bags, straw and beds, and grain milled and stored (a mushroom and grain sweep, 2026-12-12: each
 # went to the model); checked first, before the logs' older row
 GROWN = (
+    # an eighty-third mixed day (2026-12-15): seeds, grain and mushrooms said as they are, each went to the model
+    (r"\b(?:mushroom|shiitake|oyster)\b[^?]*\blogs?\b[^?]*\b(?:not|aren'?t|isn'?t|won'?t|never|no)\b[^?]*\b(?:fruit\w*|grow\w*|producing|mushrooms)\b",
+     "Mushroom logs that won't fruit: shiitake takes 6 to 18 months from plugging, oyster 6 to 12, so a young log may "
+     "just need time; look at the cut ends for white mycelium. A colonized log fruits after a soak: 12 to 24 hours in "
+     "cold water (a swing in temperature helps), then stood in shade. Logs that dried out in the sun or wind stall: "
+     "keep them in deep shade and water them in dry spells."),
+    (r"\b(?:mushroom|shiitake|oyster)\b[^?]*\blogs?\b[^?]*\b(?:dried out|dry|cracked|cracking)\b",
+     "Mushroom logs that dried out: soak them in cold water for a day or two, then stack them back in deep shade, "
+     "off the ground, out of the wind, and water them in dry spells (a sprinkler for an hour a week). The bark staying "
+     "on is what keeps them moist, so handle them gently. Mycelium survives a dry spell; it just stalls."),
+    (r"\bmushroom\w*\b[^?]*\b(?:flies|fly|gnats?|fungus gnats)\b|\b(?:flies|gnats)\b[^?]*\bmushroom\w*\b",
+     "Flies on a mushroom bag: fungus gnats or phorid flies, drawn to the smell. Put a sticky trap and a fine screen "
+     "around the grow area, pick the mushrooms young, and clear out spent blocks and any dropped bits. Larvae in a "
+     "bag mean it's done: bag it and put it outside or in the compost."),
+    (r"\bmycelium\b[^?]*\b(?:stopped|stalled|not growing|isn'?t growing|stuck|slow\w*)\b",
+     "Mycelium that stalled: usually cold (most grow fastest at 70 to 75 F), a substrate too wet or too dry, or a "
+     "contamination starting that you can't see yet. Move it somewhere warmer and dark, don't open it, and give it "
+     "two weeks. A sour or rotten smell, or wet, slimy patches, mean bacteria: it's lost."),
+    (r"\b(?:oysters?|mushrooms?)\b[^?]*\b(?:long|tall|leggy|skinny) stems?\b|\b(?:oysters?|mushrooms?)\b[^?]*\bsmall caps?\b",
+     "Oysters with long stems and small caps need fresh air: they're stretching for it because there's too much "
+     "carbon dioxide. Open the tent or the bag more, or fan it a few times a day, and give them a little indirect light "
+     "(a window or 12 hours of a lamp). Keep the humidity high while you do."),
+    (r"\bwine ?caps?\b[^?]*\b(?:not|aren'?t|isn'?t|won'?t|never|no)\b[^?]*\b(?:coming up|growing|fruit\w*|appearing|showing)\b",
+     "Wine caps that aren't coming up: the bed fruits once the spawn has run through the chips, usually from late "
+     "spring of the year after planting, and after a good rain. Keep the bed moist and shaded, add fresh chips on top, "
+     "and look under the chips for white threads: if they're there, it's working. A bed that dried out in summer may "
+     "need fresh spawn."),
+    (r"\blion'?s mane\b[^?]*\b(?:pink|red|brown|yellow\w*|orange)\b",
+     "Pink on lion's mane is from too much light or cold: it's still good to eat; pick it now and give the next one "
+     "less light. Yellow or brown means it's past its best, so pick sooner. Sour, slimy or moldy: throw it out."),
+    (r"\b(?:mushroom )?spawn\b[^?]*\b(?:smells? sour|sour|smells? (?:bad|off|rotten|like vinegar)|stinks?|wet spots?|"
+     r"slim\w*|wet patches|bacteria\w*)\b",
+     "Spawn that smells sour or has wet, slimy patches has bacteria in it (often called sour rot): the grain was too "
+     "wet or not sterilized long enough. Throw the jar or bag out without opening it inside. Next batch: dry the "
+     "grain's surface until it no longer clumps before jarring it, and pressure cook it the full 90 minutes at 15 psi."),
+    (r"\b(?:bulk )?substrate\b[^?]*\b(?:contaminat\w*|mold\w*|green|black|slim\w*)\b",
+     "Contaminated bulk substrate: if it's a small spot, cut it out with a margin and keep the tub apart; green, black "
+     "or spreading mold means the whole tub goes, sealed, in the trash or outside compost. Usual causes: substrate "
+     "not pasteurized long enough, too wet, or too little spawn (use 20% or more so the mycelium wins the race)."),
+    (r"\b(?:mushrooms?|pins?|pinheads?)\b[^?]*\b(?:dried out|dried up|aborted|stopped growing|turned (?:yellow|brown))\b(?![^?]*\b(?:dehydrat\w*|oven|store|storing|jar)\b)|"
+     r"\b(?:pins|pinheads)\b[^?]*\bdry\b",
+     "Pins that dried out or aborted: the air was too dry. Mushrooms need 85 to 95% humidity to fruit: mist the walls "
+     "of the tent or tub (not the pins) a few times a day, or set the block in a humidity tent, and keep a draft off "
+     "it. A few aborted pins in a flush is normal; pick them with the rest."),
     (r"\bmushrooms?\b[^?]*\b(?:green|mold\w*|contaminat\w*|blue)\b|\b(?:green|blue) mold\b[^?]*\b(?:bag|jar|block|log)s?\b",
      "Green on a mushroom bag or jar: almost always Trichoderma, a green mold, and the bag is lost. Don't open it "
      "indoors (it'd seed the room with spores); bag it and toss or bury it far from your growing space. Don't eat "
@@ -158,6 +202,23 @@ GROWN = (
 )
 
 SEEDS = (
+    # an eighty-third mixed day (2026-12-15): seeds, grain and mushrooms said as they are, each went to the model
+    (r"\b(?:saved|saving|seed)\b[^?]*\bseeds?\b[^?]*\b(?:moldy|mouldy|mold|fuzzy)\b|\bseeds?\b[^?]*\bi saved\b[^?]*\b(?:moldy|mold|fuzzy)\b",
+     "Moldy saved seeds: they went into storage damp. Throw out any that are fuzzy or soft; seeds from the same batch "
+     "that look clean can be tested by sprouting ten in a damp paper towel. Next time dry them a week or two on a "
+     "plate or screen until they snap rather than bend, then store them in paper envelopes or a jar with a packet of "
+     "dried rice or silica gel, cool and dark. Tomato seeds fermented first keep best."),
+    (r"\b(?:squash|pumpkin|zucchini|cucumber|melon|gourd)s?\b[^?]*\bcrossed\b|\bcrossed with (?:the |a |my )?"
+     r"(?:squash|pumpkin|zucchini|gourd)s?\b",
+     "Squash that crossed: this year's squash is true to its plant; only its seeds carry the cross. Plants grown from "
+     "them will be a mix, often good to eat, sometimes not: taste a tiny raw piece of any you grow from them, and spit "
+     "out and throw away any that's very bitter (that's cucurbitacin, which can make you sick). For true seed, hand "
+     "pollinate a few flowers and tape them shut, or grow only one squash of each species."),
+    (r"\b(?:lettuce|spinach|arugula|cilantro|radish(?:es)?)\b[^?]*\bbolt\w*\b[^?]*\bseeds?\b",
+     "Saving seed from bolted lettuce: let it flower; it takes 2 to 3 weeks after the flowers for the heads to fluff "
+     "out white like small dandelions. Then shake or cut the heads into a paper bag every few days, or pull the plant "
+     "and hang it upside down in the bag. Rub and sift the seed from the fluff. Lettuce rarely crosses, so it comes "
+     "true; save from the last plants to bolt, not the first, so the seed doesn't get quicker to bolt."),
     (r"\bferment\w*\b[^?]*\bseeds?\b",
      "Fermenting tomato seeds: squeeze the seeds and gel of a fully ripe tomato into a jar, add a little water, and "
      "leave it uncovered at room temperature 2 to 4 days until a white mold forms on top (it eats the gel that keeps "
