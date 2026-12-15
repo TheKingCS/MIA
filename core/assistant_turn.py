@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-fourth mixed day (plumbing and wiring said as they are, 2026-12-15: 2 of 30 went to the model; a
+    # washing machine leak row in house_fixes' SPRING_HOUSE)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )(?:washing machine|washer) is leaking|(?:the |my |our )doorbell (?:doesn'?t|does not|won'?t) ring"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-third mixed day (kitchen mishaps said as they are, 2026-12-15: 8 of 30 went to the model; cream, burnt
     # rice, greasy frying and soggy vegetable rows in kitchen_making's COOKING)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

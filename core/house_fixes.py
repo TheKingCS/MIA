@@ -498,6 +498,14 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
     # a seventeenth mixed sweep (2026-12-14): house troubles said as they are
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
     # a fifty-third mixed sweep, 2026-12-15: the roof and the outside of the house said as they are
+    # a seventy-fourth mixed sweep, 2026-12-15: plumbing and wiring said as they are
+    (r"^(?![^?]*\b(?:faucet|tap|spigot|hose bib|valve|pressure washer|sink)\b)[^?]*?\b(?:washing machine|washer)\b[^?]*\b(?:is )?(?:leak\w*|leaving water|puddl\w*)\b|\bwater (?:on|under) (?:the )?floor\b[^?]*\b(?:washer|washing machine)\b",
+     "A washing machine leaking: unplug it and shut the two valves behind it, then find where. Under the back "
+     "while filling: the fill hoses (replace rubber ones with braided steel every 5 years, and check the "
+     "washers in their ends). From the drain hose or standpipe while draining: a loose hose or a clogged drain "
+     "overflowing. Under the front of a front-loader: the door seal (clean out lint and socks, look for tears) "
+     "or too much soap. From underneath during the wash: the tub seal or pump, a repair call. Level it so it "
+     "doesn't walk."),
     (r"\bshingles?\b[^?]*\b(?:curl\w*|cupp\w*|buckl\w*|lifting|losing (?:their )?granules|bald)\b",
      "Curling or cupped shingles mean the roof is near the end of its life, or the attic runs too hot and damp (poor "
      "ventilation cooks them from below). A few can be glued down with roofing cement on a mild day; widespread "
