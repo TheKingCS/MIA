@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-third mixed day (car and truck troubles said as they are, 2026-12-15: 12 of 30 went to the model; a
+    # truck stuck in the mud gets shelter_floor's stranded answer, which hears mud on purpose, so it isn't routed
+    # here): truck_facts' new TRUCK_HOW rows (a puddle under it, a key fob) and older rows widened. A
+    # clicking noise (starting or driving?) stays the model's, and a car that smells of gas keeps the gas floor's.
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:front |back |rear )?tire (?:is|went|got) flat|i (?:have|got) a flat(?: tire)?|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:won'?t|will not|doesn'?t) (?:start|turn over|crank)|(?:my|our|the) steering wheel (?:shakes|is shaking|vibrates|wobbles)|(?:my|our|the) heater (?:isn'?t|is not) working in (?:my|our|the) (?:car|truck|van|suv|jeep|pickup)|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup)'?s? heater (?:isn'?t|is not|stopped) working|there'?s a (?:puddle|leak) under (?:my|our|the) (?:car|truck|van|suv|jeep|pickup)|(?:my|our|the) oil (?:pressure )?light is on|(?:my|our|the) (?:left |right |front |driver'?s? |passenger'?s? )?head ?light is out|(?:my|our|the) (?:tail ?light|brake light) is out|(?:my|our|the) (?:key ?fob|car remote) (?:isn'?t|is not|stopped) working|(?:my|our|the) (?:car |truck )?windows are fogging up|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:is )?shaking when i (?:brake|stop)|(?:my|our|the) trailer lights (?:aren'?t|are not|stopped|don'?t) work(?:ing)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-second mixed day (orchard and fruit troubles said as they are, 2026-12-15: 19 of 30 went to the model,
     # eight with an answer land_rules had, and a leaning fruit tree met the felling answer): land_rules' new ORCHARD
     # rows and older ones widened; aphids on a fruit tree are garden_trouble's.

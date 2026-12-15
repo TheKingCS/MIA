@@ -26,7 +26,8 @@ A car care sweep (2026-12-13) adds `CAR_CARE` after everything: washer fluid, a 
 battery, washing and waxing, a frozen windshield, service, brake pads, a burning smell, locked keys. A driving
 sweep (2026-12-13) puts `DRIVING` first: brakes failing, hydroplaning, a slide on ice, the battery and oil
 lights, foggy headlights, after an accident, fog, water on the road, tow straps, winching, a car that won't start,
-when brake pads are worn and saving fuel.
+when brake pads are worn and saving fuel. A forty-third mixed sweep (2026-12-15) put at `TRUCK_HOW`'s head a
+puddle under the car read by its color and a key fob, and let one headlight out reach the bulb row.
 """
 
 from __future__ import annotations
@@ -138,7 +139,8 @@ RULES = (
      "surface rust and goes away. New pads (and rotors, once they're scored) is the usual fix; a soft or sinking "
      "pedal, or the truck pulling to one side, is a stop-driving problem."),
     # a whole-turn sweep, 2026-12-03: these went to the model
-    (r"\b(?:change|changing|put on)\b[^?]*\b(?:a |the |my )?(?:flat |spare )?tires?\b|\bflat tire\b[^?]*\bhow\b",
+    (r"\b(?:change|changing|put on)\b[^?]*\b(?:a |the |my )?(?:flat |spare )?tires?\b|\bflat tire\b[^?]*\bhow\b|"
+     r"^\s*(?:my|our|the|a) (?:front |back |rear )?tire (?:is|went|got) flat\s*[?.!]*\s*$|^\s*i (?:have|got) a flat(?: tire)?\s*[?.!]*\s*$",
      "Changing a tire: on flat, firm ground, hazards on, park brake set, a block behind the opposite wheel. Loosen the "
      "lug nuts a half turn while the wheel's on the ground, jack at the frame point the manual shows, lift it clear, "
      "take the nuts off and swap the wheel. Snug the nuts in a star pattern, lower it, then tighten them in a star to "
@@ -382,6 +384,18 @@ DRIVING = (
 
 TRUCK_HOW = (
     # a third vehicle sweep (2026-12-13): eleven of forty went to the model
+    # a forty-third mixed sweep, 2026-12-15: car and truck troubles said as they are
+    (r"\b(?:puddle|spot|drip\w*|leak\w*)\b[^?]*\bunder (?:my |the |our )?(?:car|truck|van|suv|jeep|pickup)\b(?![^?]*\b(?:green|orange|pink|oil)\b)",
+     "A puddle under a car or truck, by its color and feel (put white cardboard under it overnight): clear and like "
+     "water under the front passenger side is the air conditioning draining, normal. Brown or black and slick is oil. "
+     "Green, orange or pink and sweet-smelling is coolant: keep kids and animals away, it's poison. Red or pink and "
+     "oily is transmission or power steering fluid. Blue and thin is washer fluid. Clear to amber, slick, near a wheel"
+     " is brake fluid: don't drive it until it's checked. Gasoline smell: don't start it."),
+    (r"\b(?:key ?fob|car remote|keyless remote|car key|truck key|fob)\b[^?]*\b(?:isn'?t|is not|not|stopped|won'?t|doesn'?t) (?:working|work|unlock\w*|lock\w*)\b|\bkey ?fob\b[^?]*\bdead\b",
+     "A key fob that stopped working: most often its battery (usually a CR2032 or CR2025 coin cell, printed on the old"
+     " one): pry the case open at its seam and swap it. Still dead: try the spare fob (if that works, the first one "
+     "needs reprogramming or is broken), and check the car's own battery. Most fobs have a hidden metal key inside, "
+     "and many cars start with a dead fob held against the start button or in a slot the manual shows."),
     (r"\bchange\b[^?]*\b(?:car|truck|van|vehicle|pickup)'?s? oil\b|\bchange the oil (?:in|on) (?:my |the |a )?(?:car|truck|van|vehicle|pickup)\b",
      "Changing a truck's oil: engine warm (not hot), parked level, park brake on, wheels blocked; ramps or jack stands, "
      "never only a jack. Drain pan under the plug, loosen it with the right wrench, let it drain, then a new crush "
@@ -417,7 +431,7 @@ TRUCK_HOW = (
      "under about 55 mph), never on dry pavement on a part-time system: the axles bind and it damages the drivetrain. 4L "
      "for slow, hard going: deep mud or snow, steep grades, pulling a stuck vehicle or a heavy load, under about 10 "
      "mph, shifted in at a stop in neutral. Your manual says how your system shifts."),
-    (r"\bwir\w*\b[^?]*\btrailer lights?\b|\btrailer lights?\b[^?]*\b(?:wir\w*|not working|don'?t work)\b",
+    (r"\bwir\w*\b[^?]*\btrailer lights?\b|\btrailer lights?\b[^?]*\b(?:wir\w*|not working|don'?t work|aren'?t working|stopped working|are out)\b",
      "Wiring trailer lights (a 4-pin flat plug): white is ground, brown the tail and running lights, yellow the left "
      "turn and brake, green the right. Most trouble is the ground: run the white wire to clean bare metal on the frame "
      "with a ring terminal. Use heat-shrink butt connectors, loom the wires along the frame, and test with a plug "
@@ -457,7 +471,7 @@ TRUCK_HOW = (
      " a resin kit: clean out loose glass with a pin, fit the applicator, let the resin soak in, cover with the curi"
      "ng film and let the sun (or a UV light) cure it, then scrape it flush. A crack longer than a few inches or in "
      "front of the driver needs the glass replaced; many insurers pay for chip repairs."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield\b|\b(?:my |the )?(?:car |truck )?windows? (?:keeps? )?fog(?:ging)? up\b|\bwhy do (?:my |the )?(?:car |truck )?windows fog up\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield\b|\b(?:my |the )?(?:car |truck )?windows? (?:keeps? |are |is )?fog(?:ging)? up\b|\bwhy do (?:my |the )?(?:car |truck )?windows fog up\b",
      "Clearing a fogged or frosted windshield: heat to the windshield setting, fan high, the air conditioning on (it"
      " dries the air, even with the heat), and fresh air rather than recirculate. Crack a window for a minute to let"
      " damp air out. Scrape frost; never pour hot water on cold glass, it can crack. To keep it from fogging: clean "
@@ -500,7 +514,8 @@ TRUCK_HOW = (
      "sun, since it goes bad in heat. Don't let it run out: the truck will cut its power and then refuse to restart "
      "until it's filled. It can freeze below about 12°F (-11°C); the truck thaws its own tank, so don't add anything to i"
      "t."),
-    (r"\bwhy (?:won'?t|doesn'?t|will not|does not) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)\b(?![^?]*\bclick)",
+    (r"\bwhy (?:won'?t|doesn'?t|will not|does not) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:start|turn over|crank)\b(?![^?]*\bclick)|"
+     r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:won'?t|will not|doesn'?t) (?:start|turn over|crank)\s*[?.!]*\s*$",
      "A car that won't start, by what it does: nothing at all, or just a click: the battery or its cables (clean and "
      "tighten the terminals, then jump it or test it). Cranks slowly: a weak battery, or cold. Cranks normally but "
      "won't catch: fuel or spark (an empty tank or a gauge that's wrong, a fuel pump you can't hear hum for 2 seconds "
@@ -521,7 +536,9 @@ TRUCK_HOW = (
      "brake fluid cap off so it doesn't overflow, then caliper and wheel back on and torque the lug nuts. Pump the "
      "pedal until it's firm before you move the car, then bed the pads in with a few moderate stops. Do both sides of "
      "an axle. Grinding, or rotors scored or under their minimum thickness, means rotors too."),
-    (r"\b(?:change|replace)\w*\b (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:headlight|head light|tail ?light|brake light) bulbs?\b",
+    (r"\b(?:change|replace)\w*\b (?:a |my |the )?(?:(?:car|truck|van|suv|jeep|vehicle|pickup)'?s? )?(?:headlight|head light|tail ?light|brake light) bulbs?\b|"
+     r"^\s*(?:my|our|the|a|one) (?:left |right |front |rear |back |driver'?s? |passenger'?s? )?(?:side )?(?:headlight|head light|tail ?light|"
+     r"brake light) (?:is|went|burned|burnt) out\s*[?.!]*\s*$",
      "Replacing a headlight bulb: the bulb's size is in the manual or on a parts store's lookup (like H11 or 9006). "
      "Open the hood and reach behind the headlight: twist the connector or the bulb a quarter turn and pull it out "
      "(some need the air box or a wheel-well liner moved). Never touch a halogen bulb's glass with bare fingers: the "
@@ -601,7 +618,8 @@ TRUCK_HOW = (
      "out the top, a new seal, then reassemble: snug the nut while spinning the hub, back it off to finger tight, and "
      "a new cotter pin. A hub too hot to touch after driving means trouble."),
     (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))|"
-     r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking|vibrates) at idle\b",
+     r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking|vibrates) at idle\b|"
+     r"^\s*(?:my|our|the) steering wheel (?:shakes|is shaking|vibrates|wobbles)\s*[?.!]*\s*$",
      "A shaking truck or car, by when: at highway speed, a tire out of balance or a bent wheel (balance them). When "
      "braking, warped rotors (ask \"why does my car shake when I brake?\"). At idle or stopped, a misfire or a worn "
      "motor mount (a check engine light points to the misfire). When accelerating, a CV axle or U-joint, or a "
@@ -639,6 +657,7 @@ TRUCK_HOW = (
      "petroleum jelly keeps it off. Keep the crust off your skin and the car's paint."),
     (r"\bwhy (?:does|is) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:keep )?(?:shak\w*|vibrat\w*|pulsat\w*|wobbl\w*) when (?:i |you )?"
      r"(?:brake|stop|braking|slow down)\b|\b(?:steering wheel|brake pedal) (?:shakes|pulsates|vibrates) when (?:i )?brake\b|"
+     r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:is )?(?:shak\w*|vibrat\w*|pulsat\w*) when (?:i )?(?:brake|stop)\s*[?.!]*\s*$|"
      r"\bwhat does it mean if (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup) (?:shakes|vibrates|pulsates) when (?:i )?brak\w*\b",
      "Shaking when you brake is usually warped (unevenly worn) front rotors: you feel it in the steering wheel, or a "
      "pulsing pedal for the rear ones. New or resurfaced rotors with new pads fixes it; lug nuts tightened unevenly "
@@ -653,7 +672,9 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
     # road now and its warning signs (urgent car problems, 2026-12-14), the ones while driving first
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twenty-second mixed sweep (2026-12-14): everyday car troubles said as they are, each went to the model
-    (r"\b(?:heater|heat)\b[^?]*\b(?:blow\w*|blowing|is) (?:cold|cool)\b[^?]*|\bno heat\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b",
+    (r"\b(?:heater|heat)\b[^?]*\b(?:blow\w*|blowing|is) (?:cold|cool)\b[^?]*|\bno heat\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b|"
+     r"\bheater (?:isn'?t|is not|doesn'?t|does not|stopped) work\w*\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b|"
+     r"\b(?:car|truck|van|suv|jeep|pickup)'?s? heater (?:isn'?t|is not|doesn'?t|stopped) work\w*\b",
      "A car heater blowing cold: check the coolant first, with the engine cold (low coolant is the usual cause, and "
      "then find the leak). Then the thermostat stuck open (the temperature gauge stays low and it takes forever to "
      "warm up), air in the system after a coolant change (bleed it), a heater core clogged (hoses to it both warm "
@@ -787,7 +808,9 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "brakes get heavy without the engine, so push harder). Once stopped, try restarting once in park. Stuck in a "
      "lane: belt on, stay in the car, and call the police or roadside help; get out only if you can reach safety "
      "away from traffic."),
-    (r"\bheadlights?\b[^?]*\b(?:went out|go out|went off|died|stopped working|not working|out)\b",
+    # one headlight out, said as it is, is a bulb (a forty-third mixed sweep, 2026-12-15): TRUCK_HOW's bulb row
+    (r"^(?!\s*(?:my|our|the|a|one) (?:left |right |front |driver'?s? |passenger'?s? )?(?:side )?head ?light (?:is|went|burned|burnt) out\s*[?.!]*\s*$)"
+     r"[^?]*\bheadlights?\b[^?]*\b(?:went out|go out|went off|died|stopped working|not working|out)\b",
      "Headlights out while driving: try the high beams and the fog lights, hazards on, slow down, and get off the "
      "road. Both going at once is usually the headlight fuse or relay, or the switch; a dim flicker before is the "
      "alternator. Don't drive on at night without them."),

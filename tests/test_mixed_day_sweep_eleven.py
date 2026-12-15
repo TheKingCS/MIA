@@ -70,7 +70,7 @@ BEFORE = {
     'my brakes squeal': 'Squeaking brakes: a high squea',
     'how do I change a flat tire?': 'Changing a tire: on flat, firm',
     'how do I hook up a trailer?': 'Hooking up and towing a traile',
-    "my car won't start": None,
+    "my car won't start": "A car that won't start, by w",  # its own row since a forty-third sweep
     'my car shakes when idling': None,
     'how do I jump start a car?': 'Jump-starting: both off, red c',
     'how do I drive on ice?': None,

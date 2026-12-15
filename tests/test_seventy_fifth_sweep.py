@@ -53,7 +53,7 @@ def test_each_care_question_by_its_words():
 def test_what_is_never_these_and_hens_without_a_flock():
     """Children, a dog and a car never the animals' care; the hens' usual reasons before a flock is in."""
     for words in ("my kids are sick", "why is my dog not eating?", "my car won't start"):
-        assert _route(words) is None, words
+        assert (_route(words) or ("",))[0] not in {"animal_care", "animal_facts"}, words
     said = hen_laying.say(SimpleNamespace())
     assert said.startswith("The usual reasons hens stop laying") and "Add your flock" in said
 
