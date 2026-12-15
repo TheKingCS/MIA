@@ -807,7 +807,7 @@ INDOOR_HOW = (
      "light). Gritty cactus mix in a pot with a hole. Soak them when the soil is completely dry, then leave them unt"
      "il it's dry again, about every 1 to 2 weeks in summer and every 3 to 4 in winter. Wrinkled leaves mean thirsty"
      "; soft, see-through leaves mean too much water."),
-    (r"\bwhy (?:is|are) (?:my |the )?succulents? (?:getting |growing |so )?(?:leggy|stretch\w*|tall and thin)\b",
+    (r"\bwhy (?:is|are) (?:my |the )?succulents? (?:getting |growing |so )?(?:leggy|stretch\w*|tall and thin)\b|\bsucculents? (?:is|are) (?:stretching|getting leggy|leggy)\b",
      "A leggy succulent is reaching for light (etiolation). Move it to the sunniest window or under a grow light, tu"
      "rning it each week; ease it into strong sun over a week so it doesn't scorch. The stretched part won't shrink "
      "back: cut the top off with an inch of stem, let it dry for a few days, set it on dry mix and it roots; the old"
@@ -870,7 +870,7 @@ INDOOR_HOW = (
      "A Christmas cactus: bright, indirect light, and water when the top inch is dry (it's a jungle cactus, so not a"
      "s dry as a desert one). Feed monthly in spring and summer. It likes to be a little pot-bound. It's safe for ca"
      "ts and dogs."),
-    (r"\bwhy (?:won'?t|doesn'?t|isn'?t) (?:my |the )?(?:christmas|thanksgiving|holiday) cactus (?:bloom|flower)\w*\b|\bhow (?:do|can|should) (?:i|we|you) get (?:my |a |the )?(?:christmas|holiday) cactus to (?:bloom|flower)\b",
+    (r"\bwhy (?:won'?t|doesn'?t|isn'?t) (?:my |the )?(?:christmas|thanksgiving|holiday) cactus (?:bloom|flower)\w*\b|\bhow (?:do|can|should) (?:i|we|you) get (?:my |a |the )?(?:christmas|holiday) cactus to (?:bloom|flower)\b|\b(?:christmas|thanksgiving|holiday) cactus (?:won'?t|doesn'?t|isn'?t|is not) (?:bloom|flower)\w*\b",
      "Getting a Christmas cactus to bloom: from about late September it needs 6 weeks of long nights: 12 to 14 hours"
      " of full dark each night (a spare room with the light off, or covered) and cool nights of 50 to 60 F, with les"
      "s water. When buds form, give normal light and don't move it, or it drops them."),
@@ -879,7 +879,7 @@ INDOOR_HOW = (
      " a week by soaking the bark for 10 minutes then draining fully; silver roots mean water, green mean wait. Neve"
      "r let it sit in water, and no ice cubes. Orchid bark, not soil, in a pot with holes. Weak orchid fertilizer ev"
      "ery other watering."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) get (?:an |my |the )?orchids? to (?:re-?bloom|bloom again|flower again)\b|\bwhy (?:won'?t|doesn'?t) (?:my |the )?orchid (?:re-?)?bloom\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) get (?:an |my |the )?orchids? to (?:re-?bloom|bloom again|flower again)\b|\bwhy (?:won'?t|doesn'?t) (?:my |the )?orchid (?:re-?)?bloom\b|\borchids? (?:won'?t|doesn'?t|isn'?t) (?:re-?bloom|bloom|flower)\w*\b",
      "Getting an orchid to rebloom: after the flowers drop, cut the spike above the second node below the old flower"
      "s (or at the base if it browns). Keep it growing with good light and feeding. Then about a month of nights 10 "
      "to 15 F cooler than days (55 to 65 F, by a cool window in fall) usually starts a new spike. It can take 6 to 1"
@@ -1067,7 +1067,7 @@ INDOOR_TWO = (
      "Propagating succulents: twist off a whole, healthy leaf (or cut a stem piece), let it dry out of the sun for "
      "2 to 3 days until the end calluses, then lay it on dry cactus mix in bright, indirect light. Mist or water "
      "lightly only once roots appear (a couple of weeks); a tiny plant grows from the end over a month or two."),
-    (r"\bsave\b[^?]*\boverwatered\b|\boverwatered (?:plant|houseplant)\b",
+    (r"\bsave\b[^?]*\boverwatered\b|\boverwatered (?:plant|houseplant)\b|\b(?:snake plant|succulent|cactus|jade(?: plant)?|aloe)\b[^?]*\b(?:mushy|squishy|rotting|turning soft|is soft|going soft)\b",
      "Saving an overwatered plant: stop watering, move it out of direct sun, and tip it out of the pot to look. If the "
      "roots are firm and white, let the soil dry, then water less. Mushy, dark, smelly roots: cut them off with clean "
      "scissors, repot in fresh, dry mix in a pot with a hole, and water lightly only when the top inch is dry."),
@@ -1313,6 +1313,135 @@ BERRIES = (  # a berry sweep, 2026-12-13: the questions a berry patch raises tha
 SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off, strawberries uncovered; checked first
     # a forty-ninth mixed sweep, 2026-12-15: greenhouse and seed-starting troubles said as they are
     # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
+    # a sixty-third mixed sweep, 2026-12-15: flower and houseplant troubles said as they are
+    (r"\broses?\b[^?]*\bblack spots?\b|\bblack spot\b[^?]*\broses?\b",
+     "Black spots on roses are black spot, a fungus: the leaves yellow around the spots and drop. Pick off and "
+     "bin the spotted leaves (never compost them) and clean up fallen ones, water at the base in the morning "
+     "and never on the leaves, and give the bush sun and air (prune out crowded canes). A fungicide for roses "
+     "or a weekly spray of sulfur or neem helps from spring. Disease-resistant varieties are the long fix."),
+    (r"\broses?\b[^?]*\b(?:aren'?t|not|won'?t|isn'?t|don'?t) (?:bloom\w*|flower\w*)\b|\bno (?:blooms|flowers) on (?:the |my )?roses?\b",
+     "Roses not blooming: too little sun first (they want 6 hours or more), then too much nitrogen (lush "
+     "leaves, no buds: switch to a rose or bloom food), pruning at the wrong time or too hard, or a young plant"
+     " still rooting in. Deadhead spent flowers so it makes more, water deeply in dry spells, and check for "
+     "thrips or midge if buds form and fail."),
+    (r"\bhydrangeas?\b[^?]*\b(?:wilt\w*|droop\w*|limp)\b",
+     "A hydrangea wilting: on a hot afternoon a bigleaf hydrangea droops even with damp soil, and perks up by "
+     "evening; that's normal. Wilting in the morning means it's dry: water deeply at the base, mulch 2 to 3 in,"
+     " and give it afternoon shade. Soggy soil and wilting is root rot. Newly planted ones need water twice a "
+     "week the first summer."),
+    (r"\bhydrangeas?\b[^?]*\b(?:flowers?|blooms?|heads?)\b[^?]*\b(?:brown|turning brown|crispy|dried)\b|\bbrown hydrangea (?:flowers|blooms)\b",
+     "Hydrangea flowers turning brown: in late summer and fall it's normal aging, and you can leave the dried "
+     "heads for winter or cut them. Browning early, crisp at the edges, is heat and dry soil or afternoon sun: "
+     "water deeply and mulch. Buds browning in spring is a late frost. Cut spent heads above the first pair of "
+     "fat buds, and on bigleaf kinds don't prune more than that."),
+    (r"\b(?:tulips?|daffodils?|bulbs?|crocus\w*|hyacinths?)\b[^?]*\b(?:didn'?t|did not|never) come up\b|\b(?:tulips?|bulbs?)\b[^?]*\b(?:no show|missing)\b",
+     "Tulips that didn't come up: squirrels, voles and chipmunks dig and eat tulip bulbs (dig where they were: "
+     "empty holes or chewed scraps say so), or the bulbs rotted in wet soil. Plant next fall in well-drained "
+     "ground, 6 to 8 in deep, with chicken wire over them or a little gravel in the hole, or switch to "
+     "daffodils and alliums, which animals leave alone. Many tulips also fade after a year or two: treat them "
+     "as annuals or choose 'perennial' kinds."),
+    (r"\b(?:daffodils?|tulips?|bulbs?|irises)\b[^?]*\b(?:no (?:flowers|blooms|buds)|won'?t (?:bloom|flower)|aren'?t (?:blooming|flowering)|just leaves)\b",
+     "Daffodils with leaves but no flowers: most often the leaves were cut or tied up too soon last year (leave"
+     " them to yellow for 6 weeks after flowering; they feed next year's bloom), too much shade, or the clump "
+     "is crowded. Dig and divide crowded clumps once the leaves yellow, replant a hand's width apart in sun, "
+     "and feed with a bulb or low-nitrogen fertilizer."),
+    (r"\bpeon(?:y|ies)\b[^?]*\bants?\b|\bants?\b[^?]*\bpeon(?:y|ies)\b",
+     "Ants on peonies are normal and harmless: they're drinking the sweet nectar on the buds, and they don't "
+     "hurt the flowers or help them open either. Leave them be. Before bringing cut peonies inside, cut them in"
+     " the bud stage or shake and rinse the flowers gently."),
+    (r"\blilacs?\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|aren'?t|not|didn'?t) (?:bloom\w*|flower\w*)\b",
+     "A lilac that won't bloom: pruned at the wrong time (they set next year's buds soon after flowering, so "
+     "prune only right after blooming), too much shade (they want full sun), or too much nitrogen from lawn "
+     "fertilizer nearby. A young lilac can take 3 or 4 years to start. Old, overgrown ones: take a third of the"
+     " oldest stems to the ground each year for 3 years."),
+    (r"\bsunflowers?\b[^?]*\b(?:droop\w*|wilt\w*|bending|falling over|heads? (?:hanging|down))\b",
+     "Sunflowers drooping: heavy heads nodding down as the seeds ripen is normal. Wilting leaves in the "
+     "afternoon heat is thirst: water deeply at the base. Stems bending or falling over: stake tall ones "
+     "loosely and hill soil around the base. Heads hanging when the back turns yellow-brown means the seeds are"
+     " nearly ready: cover them with a paper bag or mesh against birds."),
+    (r"\b(?:petunias?|calibrachoa|annuals|million bells)\b[^?]*\b(?:leggy|straggly|stretched out|spindly)\b",
+     "Leggy petunias in midsummer: cut the stems back by a third to a half (just above a leaf), and they bush "
+     "out and bloom again in 2 weeks. Feed them every week or two with a liquid bloom food (they're hungry), "
+     "give them full sun, and pinch or deadhead the spent flowers. Wave and calibrachoa kinds need less cutting"
+     " back."),
+    (r"\bhanging baskets?\b[^?]*\b(?:drying out|dries out|dry|wilt\w*)\b|\b(?:pots?|containers?|planters?)\b[^?]*\b(?:dry(?:ing)? out (?:too )?fast|keep drying out)\b",
+     "A hanging basket drying out: in summer they need water every day, twice on hot, windy days. Water until "
+     "it runs out the bottom; if it runs straight through, the soil has shrunk from the sides, so soak the "
+     "whole basket in a bucket for 20 minutes. Mix water-holding crystals or extra compost into the soil next "
+     "time, use a bigger basket, a liner or a saucer, and move it out of the afternoon sun."),
+    (r"\bgeraniums?\b[^?]*\b(?:yellow\w*|turning yellow|yellow leaves|leaves are yellow)\b",
+     "Geraniums with yellow leaves: overwatering is the most common cause (let the top inch dry between "
+     "waterings, and make sure the pot drains). A few lower leaves yellowing is old age. Pale yellow all over: "
+     "hungry, feed every 2 weeks. Yellow with red edges: cold nights. Pick off yellow leaves and spent flower "
+     "stems to keep it blooming."),
+    (r"\b(?:zinnias?|phlox|bee balm|lilacs?|roses?|peon(?:y|ies)|dahlias?|flowers?)\b[^?]*\bpowdery mildew\b|\bpowdery mildew\b[^?]*\b(?:zinnias?|phlox|bee balm|flowers?)\b",
+     "Powdery mildew on zinnias (a white, dusty coating on the leaves): it comes in humid late summer when "
+     "nights are cool and the air doesn't move. Pick off the worst leaves, water at the base in the morning, "
+     "and thin plants for air. A spray of 1 tablespoon baking soda or potassium bicarbonate and a drop of soap "
+     "per gallon of water, or sulfur or neem, slows it. Plant mildew-resistant kinds (the Profusion and Zahara "
+     "zinnias) next year."),
+    (r"\bdahlias?\b[^?]*\b(?:rot\w*|mushy|soft|moldy)\b",
+     "Dahlias rotting: in the ground, it's wet, heavy soil or overwatering before they sprout (don't water "
+     "tubers until shoots show). In storage, the tubers weren't dry enough or were too warm and damp: cut off "
+     "any soft or moldy part with a clean knife back to firm flesh, let it dry, and store them in barely damp "
+     "peat or wood shavings at about 40 to 50 F, checking monthly. Throw out any that are mushy all through."),
+    (r"\birises\b[^?]*\b(?:crowded|overcrowded|too thick|not blooming)\b|\b(?:divid\w*|split\w*)\b[^?]*\birises\b",
+     "Crowded irises: divide them every 3 to 4 years, in late summer after they bloom. Dig the clump, cut the "
+     "rhizomes apart so each has a fan of leaves and some roots, and throw out the old, woody middle and "
+     "anything soft or with borer holes. Trim the leaves to about 6 in, and replant with the top of the rhizome"
+     " just at the soil surface (not buried), a foot apart, in sun."),
+    (r"\b(?:houseplants?|house plants?|indoor plants?|potted plants?)\b[^?]*\b(?:leaves )?(?:are |is )?(?:turning brown|brown (?:tips|edges|leaves|spots)|browning|crispy)\b|\b(?:houseplant|plant)'?s? leaves are turning brown\b",
+     "Houseplant leaves turning brown: crispy brown tips and edges are usually dry air or uneven watering "
+     "(water thoroughly when the top inch is dry, and raise the humidity with a tray of pebbles and water), or "
+     "salts from fertilizer and tap water (flush the pot with lots of water, and feed less). Soft brown patches"
+     " with yellowing are overwatering. Brown, scorched patches facing a window are sunburn: move it back a "
+     "little."),
+    (r"\bpothos\b[^?]*\b(?:yellow\w*|turning yellow)\b",
+     "A pothos turning yellow: overwatering, most of the time: let the top inch or two of soil dry before "
+     "watering, and check the pot drains and isn't sitting in water. A few old leaves yellowing is normal. "
+     "Yellow with brown, crispy spots is underwatering. Pale and stretched: more light. Pull off the yellow "
+     "leaves; they won't turn green again."),
+    (r"\bfiddle ?leaf(?: fig)?\b[^?]*\b(?:dropping|losing|shedding) (?:its |her )?leaves\b",
+     "A fiddle leaf fig dropping leaves: it hates change. A move, a cold draft or a heater blowing on it, or a "
+     "change in light makes it shed. Keep it in one bright spot near a window (no direct hot afternoon sun), "
+     "away from vents and doors, and water only when the top 2 in of soil is dry, thoroughly, letting it drain."
+     " Brown spots in the middle of leaves with drops is overwatering. It'll settle and grow new leaves in a "
+     "few weeks."),
+    (r"\bpeace lil(?:y|ies)\b[^?]*\b(?:droop\w*|wilt\w*|limp)\b",
+     "A drooping peace lily is almost always thirsty: it wilts dramatically when dry and perks up within hours "
+     "of a good watering. Water until it drains, then again when the top inch is dry. If it droops with wet "
+     "soil, the roots are rotting from overwatering: let it dry, and repot in fresh soil if the roots are brown"
+     " and mushy. Keep it out of hot sun."),
+    (r"\bmonstera\b[^?]*\b(?:leaves )?(?:are |is )?(?:curling|curl|drooping|yellow\w*|brown\w*)\b",
+     "Monstera leaves curling: usually thirst or dry air: water thoroughly once the top 2 in of soil dries, and"
+     " raise the humidity. Curling with crisp edges near a window or heater: too much heat or direct sun. Check"
+     " the undersides for spider mites (fine webbing, speckles) too. New leaves unfurling from a curl is "
+     "normal."),
+    (r"\bspider plants?\b[^?]*\b(?:tips?|ends?)\b[^?]*\bbrown\b|\bbrown tips?\b[^?]*\bspider plants?\b",
+     "Brown tips on a spider plant: usually fluoride and salts in tap water or from fertilizer, or dry air. "
+     "Water with rainwater or distilled water, or let tap water sit out overnight; flush the pot with plenty of"
+     " water every few months; and feed only lightly. Snip the brown tips off at an angle with clean scissors; "
+     "it's cosmetic."),
+    (r"\b(?:bugs?|insects?|pests?|gnats|mealy ?bugs?|scale|mites|aphids)\b[^?]*\b(?:on|in) (?:my |the |our )?(?:houseplants?|house plants?|indoor plants?|potted plants?)\b",
+     "Bugs on houseplants, by what you see: little flies over the soil are fungus gnats (let the soil dry out "
+     "between waterings, yellow sticky cards, and BTI mosquito bits in the water). White cottony fluff in the "
+     "joints is mealybugs, and brown bumps on stems are scale: dab with rubbing alcohol on a cotton swab. Fine "
+     "webbing and speckled leaves are spider mites: rinse the plant in the shower and raise the humidity. Then "
+     "insecticidal soap or neem every week for a month, and keep it apart from other plants."),
+    (r"\baloe(?: vera)?\b[^?]*\b(?:turning brown|brown|red\w*|orange)\b",
+     "An aloe turning brown: reddish brown leaves in a bright window are sun stress (move it to bright, "
+     "indirect light and it greens up). Brown and soft or mushy is overwatering: water only when the soil is "
+     "completely dry, in a pot with a drainage hole and cactus mix. Brown, dry and shriveled is thirst after a "
+     "very long time without water. A cold window can brown it in winter too."),
+    (r"\bjade(?: plant)?\b[^?]*\b(?:losing|dropping|shedding) (?:its )?leaves\b",
+     "A jade plant losing leaves: overwatering, most often (water only when the soil is dry all the way down, "
+     "less in winter), or a sudden move or cold draft. Shriveled leaves dropping: underwatering. Give it lots "
+     "of bright light, a heavy pot that drains, and cactus mix. Fallen leaves can root: lay them on dry soil."),
+    (r"\b(?:potted plants?|houseplants?|plants?|pots?)\b[^?]*\b(?:mold|white fuzz|mildew) on (?:the )?soil\b|\b(?:mold|white fuzz)\b[^?]*\bsoil\b[^?]*\b(?:pot|houseplant)\b",
+     "Mold on a potted plant's soil (white fuzz on top) is harmless to the plant but means the soil stays too "
+     "wet. Scrape off the top half inch and throw it away, let the soil dry out more between waterings, give it"
+     " more light and air, and make sure the pot drains. A sprinkle of cinnamon on the surface slows it. Repot "
+     "in fresh mix if it keeps coming back."),
     (r"\bdrip (?:line|lines|tubing|system|irrigation)\b[^?]*\b(?:clog\w*|plugged|blocked)\b|\b(?:emitters?|drippers?)\b[^?]*\b(?:clog\w*|aren'?t dripping|not dripping|won'?t drip|stopped)\b",
      "A clogged drip line or emitters: open the end caps and flush the lines with the water on until it runs "
      "clear. Clean the filter at the spigot (a drip system needs a 150 to 200 mesh filter, and most clogs come "

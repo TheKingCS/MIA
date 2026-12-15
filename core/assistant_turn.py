@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-third mixed day (flower and houseplant troubles said as they are, 2026-12-15: 30 of 30 went to the
+    # model, five with an answer crop_growing had): crop_growing's new SPRING_GARDEN rows (roses, hydrangeas, bulbs,
+    # peonies, a lilac, sunflowers, petunias, a hanging basket, geraniums, zinnias, dahlias, irises and the common
+    # houseplants) and older rows widened (a Christmas cactus or orchid that won't bloom, a mushy snake plant or soft
+    # cactus to the overwatered answer, a stretching succulent).
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) roses have black spots|(?:my|our|the) roses (?:aren'?t|are not) blooming|(?:my|our|the) hydrangeas? (?:is|are) wilting|(?:my|our|the) hydrangea (?:flowers|blooms) are (?:brown|turning brown)|(?:my|our|the) (?:tulips|daffodils|bulbs) didn'?t come up|(?:my|our|the) (?:daffodils|tulips) have no (?:flowers|blooms)|(?:my|our|the) peon(?:y|ies) (?:has|have) ants(?: on (?:it|them))?|(?:my|our|the) lilacs? won'?t bloom|(?:my|our|the) sunflowers are drooping|(?:my|our|the) petunias are leggy|(?:my|our|the) hanging baskets? (?:is|are) drying out|(?:my|our|the) geraniums are turning yellow|(?:my|our|the) zinnias have powdery mildew|(?:my|our|the) dahlias are rotting|(?:my|our|the) irises are crowded|(?:my|our|the) (?:houseplant|house plant|plant) leaves are turning brown|(?:my|our|the) (?:snake plant|succulent|jade plant|aloe) is (?:mushy|rotting)|(?:my|our|the) pothos is turning yellow|(?:my|our|the) fiddle ?leaf fig is dropping (?:its )?leaves|(?:my|our|the) succulents? (?:is|are) stretching|(?:my|our|the) cactus is turning soft|(?:my|our|the) orchid won'?t (?:re-?bloom|bloom)|(?:my|our|the) peace lily is drooping|(?:my|our|the) monstera leaves are curling|(?:my|our|the) spider plant tips are brown|there(?: are| is|'s|s) bugs on (?:my|our|the) (?:houseplants|house plants|plants)|(?:my|our|the) aloe is turning brown|(?:my|our|the) jade plant is losing (?:its )?leaves|(?:my|our|the) christmas cactus won'?t bloom|(?:my|our|the) potted plant has mold on the soil"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-second mixed day (floors, walls, doors and windows inside said as they are, 2026-12-15: 19 of 30 went to
     # the model, seven with an answer house_fixes had): house_fixes' new INTERIOR rows (a scratched hardwood floor,
     # laminate lifting, a cracked tile, vinyl peeling, paint bubbling, wallpaper coming off, a loose doorknob, a
