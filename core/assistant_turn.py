@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-fourth mixed day (barn chores, hay, bedding, manure, feed and the coop said as they are, 2026-12-15:
+    # 23 of 30 went to the model; a dusty hay, manure, bedding, feed and barn row each in animal_facts)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )hay is dusty|(?:the |my |our )barn smells like ammonia|(?:the |my |our )manure pile is too big|(?:the |my |our )manure pile (?:smells|stinks)|(?:the |my |our )bedding is always wet|(?:the |my |our )stall floor is muddy|(?:the |my |our )(?:feed|grain) is moldy|(?:the |my |our )feed bin has mice in it|(?:the |my |our )grain got wet|(?:the |my |our )waterer heater (?:stopped working|quit)|(?:the |my |our )barn is too dusty|(?:the |my |our )barn roof is leaking|(?:the |my |our )hay ?loft is full of pigeons|(?:the |my |our )stall mats are slipping|(?:the |my |our )straw has mites|(?:the |my |our )animals are wasting (?:the )?hay|(?:the |my |our )chicken coop (?:smells|stinks)|(?:the |my |our )coop floor is wet"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )hay bales are hot|(?:the |my |our )round bale is rotting on the bottom"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) too many flies in (?:the |my |our )barn"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )compost pile (?:isn'?t|is not|won'?t) heat(?:ing)? up"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )compost is too wet"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-third mixed day (flower and houseplant troubles said as they are, 2026-12-15: 30 of 30 went to the
     # model, five with an answer crop_growing had): crop_growing's new SPRING_GARDEN rows (roses, hydrangeas, bulbs,
     # peonies, a lilac, sunflowers, petunias, a hanging basket, geraniums, zinnias, dahlias, irises and the common

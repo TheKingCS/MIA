@@ -3526,6 +3526,85 @@ def pet_answer(words: str) -> Optional[str]:
 
 
 SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pasture, lambing (supers and kidding: older rows)
+    # a sixty-fourth mixed sweep, 2026-12-15: barn chores said as they are
+    (r"\bhay\b[^?]*\b(?:is |was )?(?:dusty|dust)\b",
+     "Dusty hay: dust and mold spores cause coughing and heaves in horses and lung trouble in people. Shake "
+     "flakes outside, upwind, and wet or soak it for horses (soak 10 to 30 minutes, or steam it) and feed it "
+     "right away. Wear a dust mask (N95) when you stack or fork it. White or gray dust that's musty is mold: "
+     "don't feed that to horses at all. Next cut: bale it a little drier, but not so dry the leaves shatter."),
+    (r"\bmanure (?:pile|heap)\b[^?]*\b(?:too big|huge|growing|out of control|overflowing)\b",
+     "A manure pile that's too big: compost it instead of just piling it. Turn it into a bin or long windrow, "
+     "keep it as damp as a wrung-out sponge, and turn it every few weeks so it heats to 130 to 150 F; it "
+     "shrinks by half and kills weed seeds and fly eggs. Spread finished compost on pasture or garden in spring"
+     " and fall, or offer it free to gardeners nearby (they'll haul it). Keep it away from wells, creeks and "
+     "ditches, at least 100 ft."),
+    (r"\bmanure (?:pile|heap)\b[^?]*\b(?:smells?|stinks?|reeks?|stinking)\b",
+     "A smelly manure pile is too wet and packed, so it rots without air. Mix in dry bedding, straw or wood "
+     "shavings, turn it to let air in, and cover it or give it a roof so rain doesn't soak it. A pile that's "
+     "heating properly smells earthy, not rotten. Keep it downwind and away from the house, and spread or "
+     "compost it before it builds up in warm weather."),
+    (r"\b(?:bedding|stalls?|pens?)\b[^?]*\b(?:is |are )?(?:always|constantly|too|still) (?:wet|soggy|damp)\b",
+     "Bedding that's always wet: find where the water comes from: a leaking waterer, rain blowing in, a roof "
+     "drip, or ground water seeping into a low stall. Raise the stall floor with packed crushed gravel or road "
+     "base under it, fix the leak, and add more absorbent bedding (pelleted pine or shavings over straw), "
+     "picking out wet spots daily. A stall mat with a slight slope to drain helps. Wet bedding means ammonia "
+     "and hoof trouble, so don't wait."),
+    (r"\b(?:stall|paddock|barn|lot) (?:floor )?(?:is|are) (?:muddy|a mud pit)\b|\b(?:stall|barn) floor is muddy\b",
+     "A muddy stall floor: dig out the wet clay or muck, lay geotextile fabric, and build it back with 4 to 6 "
+     "in of packed crushed gravel (3/4 in minus, which locks together) topped with stone dust or rubber mats. "
+     "Divert roof water away with gutters, and grade the area outside so water runs away from the door. Heavy-"
+     "use pads of gravel over fabric at gates and waterers stop most mud."),
+    (r"\b(?:feed|grain|pellets|chicken feed|goat feed|horse feed)\b[^?]*\b(?:is |got |went |turned )?moldy\b",
+     "Moldy feed: throw it out, don't feed it. Moldy grain can carry mycotoxins that make animals sick (horses "
+     "are the most sensitive). Find why: damp storage, a leak, condensation in a metal bin, or buying more than"
+     " gets used in a few weeks. Store feed in sealed metal cans off a concrete floor, in a dry, shaded spot, "
+     "buy only a month's worth at a time, and use the oldest first."),
+    (r"\b(?:grain|feed|corn|oats|pellets)\b[^?]*\b(?:got|is|was) (?:wet|soaked|rained on)\b",
+     "Grain that got wet: use it within a day or two if it's only damp and smells fine, or spread it thin to "
+     "dry. Wet grain heats and molds fast, and moldy feed shouldn't be fed. Pellets that got wet swell and "
+     "crumble: feed them that day or toss them. Never feed wet grain that's turned musty, warm or clumped."),
+    (r"\b(?:waterer|water trough|stock tank|chicken water) heater\b[^?]*\b(?:stopped working|quit|isn'?t working|not working|broken|dead)\b|\b(?:heated (?:waterer|bucket|base)|tank heater|trough heater|de-?icer)\b[^?]*\b(?:stopped|quit|isn'?t working|not working)\b",
+     "A waterer heater that stopped working: check the outlet first (a GFCI that tripped, a breaker, or a "
+     "frozen plug), then plug in a light or a tool to test it. The thermostat may be fine: many only heat below"
+     " about 35 to 40 F, so test it in ice water. Look the cord over for chewing. If it's dead, replace it, and"
+     " in the meantime break and refill the water twice a day. Never use an extension cord that's indoor-rated "
+     "outside, and keep cords where animals can't chew."),
+    (r"\bbarn\b[^?]*\b(?:is |too )?(?:dusty|full of dust)\b",
+     "A dusty barn: dust from hay and bedding gets into lungs. Wet the aisle down lightly before sweeping (or "
+     "use a leaf blower with doors open and animals out), soak or shake hay outside, choose low-dust bedding "
+     "(pelleted or dust-extracted shavings), and open the barn for air: a ridge vent or fans. Wear a dust mask "
+     "when cleaning. Cobwebs full of dust are also a fire risk: brush them down a few times a year."),
+    (r"\b(?:barn|shed|coop|stable|loafing shed) roof\b[^?]*\b(?:is )?(?:leaking|leaks|leaky)\b",
+     "A leaking barn roof: find it on a rainy day from inside (a flashlight on the underside shows the drip and"
+     " the light). Metal roofs leak mostly at screws with dried-out washers: replace them with new rubber-"
+     "washered screws, a size bigger, and seal seams with butyl tape or a roof sealant. A rusted-through panel:"
+     " a patch of the same metal bonded with sealant, or replace the panel. Keep hay and bedding away from the "
+     "drip, since wet hay heats."),
+    (r"\b(?:pigeons?|starlings?|sparrows?|birds)\b[^?]*\b(?:in|roosting in|nesting in|in the) (?:the |my |our )?(?:hay ?loft|barn|rafters)\b|\b(?:hay ?loft|barn)\b[^?]*\bfull of (?:pigeons|birds|starlings)\b",
+     "Pigeons in the hay loft: their droppings foul hay and carry disease. Close the openings (screen gable "
+     "vents and gaps with hardware cloth, hang strip curtains on big doors) after making sure no young are in "
+     "the nests, then pull the nests. Bird spikes or slanted boards on favorite ledges stop roosting. Clean "
+     "droppings wet, with a mask (dry dust carries histoplasmosis), and don't feed hay with droppings on it."),
+    (r"\bstall mats?\b[^?]*\b(?:slipping|sliding|moving|shifting|curling|slippery)\b",
+     "Stall mats slipping: the base under them isn't flat and firm. Lift them, level and pack the base (stone "
+     "dust or crushed gravel, tamped hard), and lay them tight edge to edge wall to wall so they can't shift. "
+     "Interlocking mats hold best. Mats sliding apart let bedding and urine under them: a fresh layer of stone "
+     "dust and a tight fit fixes it. Slippery mats: a little bedding on top."),
+    (r"\b(?:straw|hay|bedding)\b[^?]*\b(?:has|have|got) (?:mites|bugs|lice)\b|\bmites in (?:the )?(?:straw|hay|bedding)\b",
+     "Mites in the straw: straw itch mites bite people (itchy red bumps after handling it), and bird mites can "
+     "come in straw stored where birds roost. Don't use straw that's crawling: spread it outside in the sun or "
+     "toss it. Buy clean, bright straw, store it off the floor and away from birds, and wear long sleeves and "
+     "gloves when handling it. For animals scratching after new bedding, change it and check them for lice."),
+    (r"\b(?:animals|cows|cattle|horses|goats|sheep|they)\b[^?]*\b(?:are |keep )?wasting (?:the |all the |so much )?hay\b|\bhay waste\b",
+     "Animals wasting hay: goats and horses pull it out, trample it and won't eat what's been walked on. Feed "
+     "in a slow-feeder hay net or a feeder with bars or a mesh top, raised a little (not overhead for goats: "
+     "seeds fall in their eyes), and under a roof. Feed smaller amounts more often, what they clean up in a "
+     "day. For round bales, a bale ring with a skirt or a cone feeder cuts waste from about 40% to under 10%."),
+    (r"\b(?:coop|hen ?house|chicken coop) floor\b[^?]*\b(?:is )?(?:wet|damp|soggy)\b|\b(?:coop|hen ?house)\b[^?]*\b(?:is )?(?:wet|damp) inside\b",
+     "A wet coop floor: find the water: a leaking or tipped waterer inside (move it out or raise it on blocks),"
+     " rain blowing in, a roof leak, or condensation from too little ventilation (chickens breathe out a lot of"
+     " moisture: add vents high up, out of drafts at roost level). Raise a floor that sits low so water runs "
+     "away. Scoop out the wet bedding and add dry, and a layer of sand or pine shavings dries it faster."),
     (r"\b(?:hives?|bees|colon(?:y|ies))\b[^?]*\b(?:after (?:the )?winter|in (?:the )?spring|this spring)\b|\bspring\b[^?]*\b(?:inspect\w*|check\w*)\b[^?]*\b(?:hives?|bees)\b",
      "The first check of a hive after winter: a calm day about 55 to 60 F or warmer, and keep it short so the brood "
      "doesn't chill. Heft the back first: light means feed now (fondant or dry sugar while it's cold, 1 to 1 syrup "
@@ -3631,7 +3710,7 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "second waterer to swap. For winter, a heated base under a metal waterer, a heated poultry waterer, or a black "
      "rubber pan in the sun. Use heaters made for it, cords out of reach, on a GFCI outlet, and nothing touching "
      "bedding: a heat lamp in a coop is a common cause of barn fires."),
-    (r"\b(?:coop|hen ?house|barn|brooder|duck house)\b[^?]*\b(?:smells?|stinks?|reeks?)\b[^?]*\bammonia\b|\bammonia\b[^?]*\b(?:coop|hen ?house|brooder)\b",
+    (r"\b(?:coop|hen ?house|barn|brooder|duck house)\b[^?]*\b(?:smells?|stinks?|reeks?)\b[^?]*\bammonia\b|\bammonia\b[^?]*\b(?:coop|hen ?house|brooder)\b|\b(?:chicken |hen )?coop (?:smells|stinks|reeks)\b",
      "A coop that smells of ammonia is wet manure, and it damages the birds' lungs and eyes. Clean out the wet "
      "bedding, dry the floor, and add fresh dry litter (pine shavings or straw); stir it often, or use deep litter "
      "with enough carbon to stay dry. Fix leaks and the waterer drip, and open vents high up (about a square foot per "
