@@ -176,7 +176,7 @@ RULES = (
      "(the handle), not the head: shut the water, pull the handle and replace the cartridge to match. A leak where the "
      "head screws on: unscrew it, wrap the arm's threads with plumber's tape (clockwise), and replace the head's rubber "
      "washer."),
-    (r"\bre-?grout\w*\b|\b(?:replac\w*|redo\w*|fix\w*)\b[^?]*\bgrout\b",
+    (r"\bre-?grout\w*\b|\b(?:replac\w*|redo\w*|fix\w*)\b[^?]*\bgrout\b|\bgrout\b[^?]*\b(?:crumbl\w*|cracking|cracked|falling out|missing|coming out)\b",
      "Regrouting tile: rake the old grout out to at least 1/8 in deep with a grout saw or oscillating tool, careful of "
      "the tile edges, and vacuum it clean. Mix the new grout (sanded for joints over 1/8 in), press it in with a rubber "
      "float held at 45 degrees across the joints, and wipe the haze with a damp sponge after about 15 to 30 minutes. "
@@ -199,7 +199,7 @@ RULES = (
      "props it, never a hand under a heavy sash."),
     (r"\b(?:replac\w*|rescreen\w*|fix\w*|repair\w*|patch\w*)\b[^?]*\b(?:window|screen door|door) screens?\b|"
      r"^(?![^?]*\b(?:phone|tv|television|laptop|computer|monitor|tablet|ipad|cracked)\b)[^?]*?\b(?:hole|tear|rip)\b[^?]*\bscreen\b|"
-     r"\brescreen\w*\b",
+     r"\brescreen\w*\b|\b(?:window|screen door|porch|patio door) screens?\b[^?]*\b(?:torn|ripped|has a (?:hole|tear))\b",
      "Rescreening a window or screen door: pry out the rubber spline, lift off the old screen, and lay new screening "
      "over the frame a little bigger than it. Press the spline back in the groove over it with a spline roller, one "
      "side then the opposite, keeping it taut without bowing the frame, and trim the excess with a utility knife. A "
@@ -353,7 +353,8 @@ RULES = (
      "again. Old GFCIs fail after 10 to 15 years; replacing one is a breaker-off job (confirm it's dead with a "
      "tester), or an electrician's if you're not sure of the wiring."),
     (r"\b(?:patch|fix|repair)\w*\b[^?]*\b(?:hole|crack|dent)\b[^?]*\b(?:drywall|wall|sheetrock)\b|\bdrywall\b[^?]*\b(?:hole|"
-     r"patch)\b|\b(?:patch|fix|repair)\w*\b (?:the |my |a |some )?(?:drywall|sheetrock)\b(?![^?]*\b(?:ceiling|sag\w*)\b)",
+     r"patch)\b|\b(?:patch|fix|repair)\w*\b (?:the |my |a |some )?(?:drywall|sheetrock)\b(?![^?]*\b(?:ceiling|sag\w*)\b)"
+     r"|\bhole in (?:the |my |our )?(?:drywall|sheetrock|wall)\b",
      "Patching drywall: a nail hole takes spackle and a putty knife, sanded flush once dry. Up to about 4 in: a "
      "self-adhesive mesh patch, then 2 or 3 thin coats of joint compound feathered out wider each time, sanded "
      "between. Bigger: cut the hole square, screw a board behind it as backing, screw in a matching piece of drywall, "
@@ -1344,6 +1345,71 @@ def _lead_paint(context) -> str:
 # hanging a door, crown molding, a heavy mirror, shelves, a basement wall's insulation, a new window, popcorn ceiling
 # and wallpaper. Checked first after the exclusion.
 INTERIOR = (
+    # a sixty-second mixed sweep, 2026-12-15: floors, walls, doors and windows inside said as they are
+    (r"\b(?:hardwood|wood) floors?\b[^?]*\b(?:scratch\w*|gouged?|scuff\w*|dent\w*)\b|\bscratch\w*\b[^?]*\b(?:hardwood|wood) floors?\b",
+     "A scratched hardwood floor: a light scratch only in the finish buffs out with a little floor polish or a "
+     "scratch-repair marker or wax stick in the floor's color. A deeper one into the wood: a wood filler or a "
+     "color-matched wax crayon, rubbed in and buffed. A floor scratched all over gets a screen-and-recoat "
+     "(lightly sanding the finish and adding a new coat) long before it needs a full sanding. Felt pads under "
+     "furniture and a mat at each door prevent most of it."),
+    (r"\b(?:laminate|floating|vinyl plank|lvp) (?:floor\w*|planks?)\b[^?]*\b(?:lifting|buckl\w*|peaking|bulging|separating|gaps?|swell\w*)\b",
+     "A laminate floor lifting or buckling: it's a floating floor that needs room to move, so look first at the"
+     " edges: a gap of about 1/4 in is needed all around under the baseboard, and anything pinning it (a "
+     "cabinet, a nailed baseboard, tight transitions) makes it peak. Trim the edge or the trim back. Swelling "
+     "at the joints is water: find and stop the source; swollen boards don't shrink back and get replaced. Let "
+     "new flooring sit in the room 2 days before laying it."),
+    (r"\b(?:floor |wall |kitchen |bathroom )?tiles?\b[^?]*\b(?:is |are )?(?:cracked|broken|chipped|loose|hollow)\b",
+     "A cracked tile: one tile can be replaced. Scrape out the grout around it, score an X across it and break "
+     "it out with a hammer and chisel from the center (safety glasses), scrape the old thinset off, butter the "
+     "new tile and set it level, then grout after a day. Several cracks in a line mean the floor under it is "
+     "moving: the subfloor or a slab crack, which needs fixing first or the new ones crack too. A hollow-"
+     "sounding tile has lost its bond and will crack."),
+    (r"\bvinyl (?:floor\w*|tiles?|sheet)\b[^?]*\b(?:peel\w*|lifting|coming up|curl\w*|bubbl\w*)\b",
+     "A vinyl floor peeling up: clean under the lifted edge, warm it with a hair dryer so it's flexible, spread"
+     " a vinyl flooring adhesive (or a seam sealer for a seam), press it down and weight it overnight with "
+     "books on wax paper. A bubble: slit it along a pattern line with a utility knife, push glue in with a "
+     "syringe, press flat and weight it. Lifting all over usually means moisture coming up from below."),
+    (r"\bpaint\b[^?]*\b(?:bubbl\w*|blister\w*|peeling off the wall)\b",
+     "Paint bubbling on a wall: moisture or a bad surface under it. In a bathroom or an outside wall, find the "
+     "damp first (a leak, steam with no fan). Otherwise it went over dirt, grease, a glossy finish without "
+     "sanding, or a fresh patch without primer. Scrape the bubbles off, sand the edges smooth, clean and let it"
+     " dry, prime the spot (a stain-blocking primer over water marks), and repaint."),
+    (r"\bwallpaper\b[^?]*\b(?:coming off|peeling|lifting|loose|coming loose|bubbl\w*)\b",
+     "Wallpaper coming off at a seam or edge: lift it gently, brush wallpaper seam repair adhesive behind it, "
+     "press it down with a damp sponge or seam roller from the middle out, and wipe off any glue. A bubble: "
+     "slit it with a sharp knife, glue behind it with a syringe, and smooth it flat. Peeling everywhere in a "
+     "bathroom is steam: run a fan. To take it all off, that's a stripping job."),
+    (r"\b(?:door ?knob|door handle|door lever)s?\b[^?]*\b(?:is |are )?(?:loose|wobbly|wobbl\w*|falling off|came off|spins)\b",
+     "A loose doorknob: most have two screws on the plate on the inside side (or under the trim ring, which "
+     "twists or pops off): tighten them. An old knob with a set screw on its neck: tighten that onto the "
+     "spindle. A knob that spins without opening the latch has a broken latch mechanism inside: replace the "
+     "latch or the whole set (bring the old one, and measure the backset, 2 3/8 or 2 3/4 in)."),
+    (r"\b(?:closet|bifold|bi-fold|sliding|bypass|pocket) doors?\b[^?]*\b(?:came off|off (?:the|its) track|fell off|jumped the track|won'?t (?:slide|close))\b",
+     "A closet door off its track: a bifold lifts at the pivot end so the top pin slides back into the track, "
+     "then the bottom pin goes in its bracket; tighten the bracket if it slid. A bypass (sliding) door: tilt "
+     "the bottom out, hook its top rollers onto the track, then lower it into the floor guide (add one if it's "
+     "missing). It keeps jumping: a worn roller, a bent track or a loose floor guide; the parts are cheap."),
+    (r"\bcabinet doors?\b[^?]*\b(?:sagg\w*|droop\w*|crooked|uneven|won'?t (?:close|shut)|rubbing)\b",
+     "A sagging cabinet door: most cabinets have European hinges with adjusting screws. The one nearest the "
+     "door edge moves it side to side, the deeper one moves it in and out, and the slotted one (or loosening "
+     "the mounting screws) moves it up and down. Turn them a little at a time. Stripped screw holes: glue in "
+     "toothpicks or a dowel and redrive. A cracked hinge just snaps out and gets replaced."),
+    (r"\bdrawers?\b[^?]*\b(?:stick\w*|stuck|won'?t (?:open|close|slide)|hard to (?:open|close)|catching)\b",
+     "A sticking drawer: wood runners get rubbed with a candle or bar of soap (paraffin) or paste wax. Humidity"
+     " swells wood in summer: sand the tight spot a little. Metal slides: clean out crumbs and debris, check "
+     "the screws are tight and the slide isn't bent, and a little dry lubricant helps. A drawer that drops or "
+     "tilts has a broken or loose runner or slide to replace."),
+    (r"\bbaseboards?\b(?! (?:heater|heat))[^?]*\b(?:pulling away|coming off|loose|gap|separat\w*)\b",
+     "A baseboard pulling away: drive finish nails through it into a wall stud (find studs with a stud finder, "
+     "16 in apart) and into the bottom plate along the floor, then set the heads and fill. A small gap at the "
+     "top: run a bead of paintable caulk. If the floor or wall settled, a gap shows; if it's a floating floor, "
+     "nail the baseboard to the wall only, never down into the floor."),
+    (r"\bcaulk\w*\b[^?]*\b(?:mold\w*|mildew\w*|black)\b|\b(?:tub|shower|bathtub)\b[^?]*\bcaulk\w*\b[^?]*\b(?:mold\w*|black|peel\w*)\b",
+     "Moldy caulk around the tub: mold grows into silicone, so scrubbing rarely gets it out. Cut the old bead "
+     "out with a utility knife or caulk remover, wipe the joint with rubbing alcohol or a little bleach "
+     "solution, and let it dry completely (a day). Fill the tub with water first so the joint opens, and run a "
+     "new bead of mildew-resistant silicone, smoothed with a wet finger. Run the fan 20 minutes after showers "
+     "to keep it clean."),
     (r"\b(?:tape|mud|finish)\w*\b[^?]*\bdrywall\b|\bdrywall\b[^?]*\b(?:tape|mud|joint compound)\b",
      "Taping and mudding drywall: bed paper tape in a thin coat of joint compound over each seam (mesh tape with "
      "setting compound is easier for beginners), squeeze it flat with a 6 in knife, and cover the screw heads. Let it "

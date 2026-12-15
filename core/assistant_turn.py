@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-second mixed day (floors, walls, doors and windows inside said as they are, 2026-12-15: 19 of 30 went to
+    # the model, seven with an answer house_fixes had): house_fixes' new INTERIOR rows (a scratched hardwood floor,
+    # laminate lifting, a cracked tile, vinyl peeling, paint bubbling, wallpaper coming off, a loose doorknob, a
+    # closet door off its track, a sagging cabinet door, a sticking drawer, a baseboard, moldy tub caulk) and older
+    # rows widened (crumbling grout, a torn screen, a hole in the drywall).
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) floors? (?:is|are) squeaking|(?:my|our|the) (?:hardwood|wood) floors? (?:is|are) scratched|(?:my|our|the) (?:laminate|vinyl plank) floor is (?:lifting|buckling)|(?:my|our|the) (?:floor |bathroom |kitchen )?tiles? (?:is|are) cracked|(?:my|our|the) grout is (?:crumbling|cracking|falling out)|(?:my|our|the) carpet has a stain|(?:my|our|the) vinyl floor is (?:peeling|lifting)(?: up)?|there(?: are| is|'s|s) a hole in (?:the|my|our) (?:drywall|wall)|(?:my|our|the) paint is (?:bubbling|blistering) on the wall|(?:my|our|the) wallpaper is (?:coming off|peeling)|(?:my|our|the) ceiling is cracking|(?:my|our|the) door ?knob is (?:loose|wobbly)|(?:my|our|the) (?:window|door) screen is (?:torn|ripped)|(?:my|our|the) (?:closet|bifold|sliding) door came off (?:the|its) track|(?:my|our|the) cabinet door is sagging|(?:my|our|the) drawer is sticking|(?:my|our|the) baseboard is pulling away|(?:my|our|the) caulk around the (?:tub|shower|bathtub) is moldy|(?:my|our|the) nail pops are showing"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-first mixed day (ATV, trailer and implement troubles said as they are, 2026-12-15: 26 of 30 went to the
     # model, eight with an answer equipment_rules or truck_facts had): equipment_rules' new SPRING_GEAR rows (an ATV
     # bogging, a UTV belt, a winch, trailer brakes and jack, a brush hog, wrapped tines, a box blade, a hay rake, a
