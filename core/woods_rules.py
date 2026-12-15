@@ -1205,6 +1205,101 @@ RULES = (
 # poison ivy, uphill, trekking poles, planning a backpacking trip, a tent's care, dry feet, car camping, a dog, the
 # ten essentials, heat, a mile's time and finding a trail. After `RULES`, so the older answers stay theirs.
 CAMP = (
+    # a fifty-fourth mixed sweep, 2026-12-15: camping and the outdoors said as they are
+    (r"\b(?:campfire|camp fire)\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:stay lit|stay going|keep going|catch|stay burning)\b|\b(?:campfire|camp fire)\b[^?]*\bkeeps? going out\b",
+     "A campfire that won't stay lit is short on dry small fuel or air. Build up in stages: a fist-sized ball of "
+     "tinder (dry grass, birch bark, cotton with petroleum jelly), then pencil-lead twigs, pencil-thick, then thumb-"
+     "thick, with each size burning well before the next. Lean them in a teepee with gaps for air, and blow gently at "
+     "the base. Wet wood: split it to the dry inside, and feather sticks with a knife. Check fire bans first, keep it "
+     "in a ring, and drown it cold before you leave."),
+    (r"\bsleeping bag\b[^?]*\b(?:too cold|not warm|isn'?t warm|freezing|cold)\b|\bcold\b[^?]*\bin (?:my |the )?sleeping bag\b",
+     "A cold night in a sleeping bag: most cold comes from the ground, so a pad with a good R-value (4 or more in "
+     "winter, two pads stacked works) matters as much as the bag. Change into dry clothes (sweat-damp clothes chill), "
+     "wear a warm hat and dry socks, eat something fatty before bed, and fill a bottle with hot water to tuck in. A "
+     "liner adds 5 to 15 degrees. A bag's comfort rating, not its limit rating, is what you'll sleep at."),
+    (r"\bcamp(?:ing)? stove\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:light|start|ignite|stay lit)\b|\b(?:backpacking|propane|butane) stove\b[^?]*\bwon'?t light\b",
+     "A camp stove that won't light: check there's fuel (shake the canister), that it's threaded on fully, and the "
+     "valve is open. Cold canisters lose pressure: warm one in your jacket. A white-gas stove needs pumping (20 to 30 "
+     "strokes) and priming. A dead piezo igniter is common: use a lighter or match. Clean a clogged jet with the "
+     "stove's needle. Light it outside, never in a tent or closed vehicle: carbon monoxide."),
+    (r"\b(?:lantern )?mantles?\b[^?]*\b(?:broke|broken|torn|fell apart|crumbled|has a hole)\b",
+     "A broken lantern mantle won't burn right: a hole lets the flame through and can blacken the globe or crack it. "
+     "Replace it: tie the new mantle on, burn it off (light it with the gas off so it ashes into shape), then light "
+     "the lantern. Once burned, a mantle is fragile ash: don't touch it, and carry spares. Some older mantles contain "
+     "thorium; wash your hands after handling."),
+    (r"\b(?:backpack|pack)\b[^?]*\b(?:hurts?|hurting|killing|digging into) (?:my )?(?:shoulders?|back|hips?|neck)\b",
+     "A backpack that hurts your shoulders: most of the weight belongs on your hips. Loosen everything, put the hip "
+     "belt on the top of your hip bones and tighten it first, then snug the shoulder straps, then the load lifters (to"
+     " about 45 degrees) and the sternum strap. Heavy gear goes close to your back and in the middle. If the torso "
+     "length doesn't fit you, no adjusting fixes it: an outdoor shop can measure you."),
+    (r"\btrails?\b[^?]*\b(?:washed out|is washed away|gone|flooded|blocked|collapsed)\b",
+     "A washed-out trail: don't cross an unstable slope or a gully with loose ground, and never a fast stream above "
+     "your knees. Turn back or find a way around on solid ground, and tell someone your new route. On your own land, "
+     "rebuild it with water bars or rolling dips that turn water off the trail every so often, and stone or gravel "
+     "where it stays wet."),
+    (r"\b(?:kayak|canoe|boat|jon boat)\b[^?]*\b(?:is |are )?(?:leaking|leaks|taking on water|has a crack|cracked)\b",
+     "A leaking kayak or canoe: find it by filling it with a little water on land and looking underneath, or soapy "
+     "water on the outside. Check the drain plug, hatch seals and skeg or rudder fittings first. Plastic hulls take a "
+     "plastic-welding repair or a flexible marine sealant; fiberglass and composite take an epoxy and cloth patch; "
+     "aluminum seams can be sealed with a marine epoxy. Wear a life jacket until it's fixed."),
+    (r"\b(?:canoe|kayak|boat)\b[^?]*\b(?:tipped|tip(?:ped)? over|flipped|capsized|rolled)\b",
+     "A canoe or kayak that tipped over: stay with the boat (it floats and is easier to see) unless it's carrying you "
+     "toward danger. Cold water takes your breath first: get your breathing under control for a minute, then get out "
+     "of the water quickly. In cold water, get to shore and into dry clothes and warmth right away; shivering hard, "
+     "confusion or slurred speech is hypothermia. Always wear the life jacket, not just carry it."),
+    (r"\bhammocks?\b[^?]*\b(?:sag\w*|too low|touching the ground|bottoms out|keeps? sagging)\b",
+     "A sagging hammock: hang it with about a 30-degree angle from the straps to the trees (a ridgeline or a hang-"
+     "angle guide helps), straps around trees about 12 to 15 ft apart and high enough that you sit at chair height. "
+     "Straps stretch when wet or new: use polyester tree straps, not rope. Lie diagonally in a gathered-end hammock to"
+     " lie flat. Wide tree straps protect the bark."),
+    (r"\b(?:air mattress|sleeping pad|air bed|inflatable pad)\b[^?]*\b(?:deflat\w*|leak\w*|going flat|goes flat|losing air|loses air)\b",
+     "An air mattress deflating: new ones stretch the first night, and cold air shrinks, so it can feel soft without a"
+     " leak. To find a leak, inflate it and wipe soapy water over it, valve first, and look for bubbles (or submerge a"
+     " sleeping pad in the tub). Dry it, then patch with the kit's patch or a vinyl repair patch. Put a blanket under "
+     "it: most leaks come from the ground."),
+    (r"\b(?:headlamp|flashlight|lantern|torch)\b[^?]*\b(?:died|dead|won'?t turn on|stopped working|is dim|went dim)\b",
+     "A headlamp that died: fresh batteries, put in the right way round, and clean the contacts with a pencil eraser. "
+     "Many have a lockout so they don't switch on in the pack: hold the button 3 to 5 seconds. Rechargeable ones fade "
+     "fast in the cold: keep it warm in a pocket. Carry a spare light or batteries, and lithium AAs last longest in "
+     "the cold."),
+    (r"\bcompass\b[^?]*\b(?:is off|seems off|wrong|pointing wrong|backwards|reversed|not pointing north)\b",
+     "A compass that seems off: hold it level, away from metal, phones, knives, belt buckles and vehicles, which pull "
+     "the needle. Set the declination for where you are (the map's margin shows it), or add it yourself: in parts of "
+     "North America it's 10 to 20 degrees. A bubble in the capsule is from cold or altitude and doesn't stop it "
+     "working. A needle pointing south was reversed by a magnet: replace it."),
+    (r"\bmaps?\b[^?]*\b(?:got wet|is wet|soaked|ruined|fell apart)\b",
+     "A map that got wet: lay it flat to dry, unfolded if you can, and don't rub it. Next time keep it in a zip-top "
+     "bag or a map case, or print it on waterproof paper; folded so the part you need shows. Carry a backup: a photo "
+     "on your phone or a downloaded offline map, and know your direction of travel and the handrails (streams, ridges)"
+     " to get back."),
+    (r"\b(?:raccoons?|bears?|animals?|critters?|mice|chipmunks?|squirrels?)\b[^?]*\b(?:got into|got in|raided|broke into|opened)\b[^?]*\b(?:cooler|food|tent|camp|pack|trash)\b",
+     "Animals got into the camp food: clean up everything they scattered so they don't come back. Raccoons open "
+     "coolers and zippers, so food, trash, toiletries and the cooler go in the car, a bear canister, or a bear box, "
+     "never in the tent. In bear country, hang food or use a canister 200 ft from camp, and cook away from where you "
+     "sleep. A bear that's gotten food comes back: tell the ranger."),
+    (r"\btarps?\b[^?]*\b(?:flapping|flaps|keeps? flapping|noisy|sagging|pooling|collecting water)\b",
+     "A tarp that keeps flapping: pull it tight with a ridgeline and tension the corners with taut-line hitches, so "
+     "it's taut both ways, and pitch it low and angled into the wind. Tie off at every grommet or use loops sewn on, "
+     "and pitch one side lower so rain runs off instead of pooling. Shock cord at the corners takes up slack as it "
+     "gets wet."),
+    (r"\b(?:tent )?stakes?\b[^?]*\b(?:won'?t|can'?t|doesn'?t) (?:go in|stay|hold)\b|\b(?:tent )?stakes?\b[^?]*\b(?:keep )?(?:bending|pulling out)\b",
+     "Tent stakes that won't go in: rocky or hard ground. Angle them in at about 45 degrees away from the tent, use a "
+     "rock to tap them, and move a few inches to miss a rock. Where they won't go in at all, tie the lines around big "
+     "rocks, logs or a stick buried sideways (a deadman). In sand or snow, bury a stuff sack filled with sand or a "
+     "stick sideways. Y-beam stakes bend less than thin wire."),
+    (r"\bmatches\b[^?]*\b(?:got wet|are wet|soaked|damp|won'?t light)\b",
+     "Wet matches: dry them by rubbing the heads through your hair (the oil and static help) or let them dry in a warm"
+     " pocket. Keep matches and a lighter in a waterproof case or zip bag, carry a ferro rod (it works wet), and keep "
+     "dry tinder like cotton balls with petroleum jelly. Strike-anywhere and stormproof matches are worth having."),
+    (r"\b(?:hiking|trekking) poles?\b[^?]*\b(?:won'?t|doesn'?t|don'?t) (?:lock|stay|tighten|hold)\b|\b(?:hiking|trekking) poles?\b[^?]*\b(?:collaps\w*|slipping)\b",
+     "Trekking poles that won't lock: twist-lock poles need the sections cleaned and dried, and the expander turned so"
+     " it grips (twist it apart and clean grit out). Flick-lock poles have a small screw on the lever: tighten it a "
+     "quarter turn at a time until it holds. Don't over-tighten in cold, when aluminum shrinks."),
+    (r"\bwater (?:bottles?|bladders?|reservoirs?|jugs?)\b[^?]*\b(?:smells?|stinks?|tastes? (?:bad|funny|like plastic)|moldy|slimy)\b",
+     "A water bottle that smells: wash it with hot soapy water and a bottle brush, then soak it in a teaspoon of "
+     "baking soda or a splash of white vinegar in water overnight, rinse and dry it fully with the lid off. Black "
+     "spots or slime is mold: a teaspoon of bleach in a liter of water for a few minutes, then rinse well. Hydration "
+     "bladders need the hose brushed too, and storing them dry or in the freezer stops mold."),
     (r"\b(?:pick|choose|find)\w*\b[^?]*\bcamp ?site\b",
      "Picking a campsite: flat, high-ish ground that won't pool rain (not a dip or a dry streambed), at least 200 ft "
      "from water, with shade and wind cover. Look up for dead branches (\"widowmakers\") and away from game trails and "

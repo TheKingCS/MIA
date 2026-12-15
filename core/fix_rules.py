@@ -220,7 +220,8 @@ RULES = (
      "compresses, calamine lotion or hydrocortisone cream, and an antihistamine for the itch at night. Never burn "
      "the plants: the smoke can harm the lungs. Get it seen if it's on the face, eyes or genitals, covers a large "
      "area, oozes pus or brings a fever; trouble breathing after smoke from it is an emergency."),
-    (r"\bticks?\b[^?]*\b(?:off|out|remove\w*)\b|\bremov\w*\b[^?]*\bticks?\b|\bbitten by a tick\b|\btick bites?\b",
+    (r"\bticks?\b[^?]*\b(?:off|out|remove\w*)\b|\bremov\w*\b[^?]*\bticks?\b|\bbitten by a tick\b|\btick bites?\b|"
+     r"\bticks? (?:on|in|stuck (?:in|on)) (?:my|me|his|her|our) (?:legs?|arms?|skin|back|neck|head|body|scalp)\b",
      "Taking a tick off: fine-tipped tweezers right at the skin, then pull straight up with steady pressure, no "
      "twisting or jerking. Clean the bite and your hands with rubbing alcohol or soap. Never use heat, nail polish or "
      "petroleum jelly. Note the date, and keep the tick in a sealed bag. See a doctor if a rash (often a red ring), "

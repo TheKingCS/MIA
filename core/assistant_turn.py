@@ -4212,6 +4212,22 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-fourth mixed day (camping and the outdoors said as they are, 2026-12-15: 26 of 30 went to the model,
+    # seven with an answer woods_rules, craft_rules, offgrid_rules or fix_rules had): woods_rules' new CAMP rows and
+    # older rows widened (ticks on a leg, a torn rain fly). "The bear got into the food" gets first_aid_floor's
+    # animal attack answer (a question for Zac), and a stolen trail camera stays the model's.
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:campfire|camp fire) won'?t (?:stay lit|catch|keep going)|(?:my|our|the) sleeping bag is too cold|(?:my|our|the) camp(?:ing)? stove won'?t (?:light|start)|(?:my|our|the) (?:lantern )?mantle (?:broke|is broken)|(?:my|our|the) (?:hiking )?boots are giving me blisters|(?:my|our|the) (?:backpack|pack) (?:hurts|is hurting) my (?:shoulders|back|hips)|(?:my|our|the) trail is (?:washed out|flooded)|(?:my|our|the) (?:kayak|canoe) is leaking|(?:my|our|the) (?:kayak|canoe) (?:tipped over|flipped|capsized)|(?:my|our|the) hammock keeps sagging|(?:my|our|the) (?:air mattress|sleeping pad) keeps (?:deflating|going flat)|(?:my|our|the) (?:headlamp|flashlight) (?:died|is dead)|(?:my|our|the) compass is off|(?:my|our|the) map got wet|(?:my|our|the) (?:raccoons|chipmunks|squirrels|mice) got into (?:my|our|the) (?:cooler|food|tent)|(?:my|our|the) tarp keeps flapping|(?:my|our|the) tent stakes won'?t go in|(?:my|our|the) matches got wet|(?:my|our|the) (?:hiking|trekking) poles won'?t lock|(?:my|our|the) water bottle (?:smells|stinks)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tent is leaking|(?:my|our|the) tent zipper is stuck|(?:my|our|the) rain ?fly is (?:torn|ripped)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) cooler ice melted"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?ticks? on my (?:legs?|arms?|back|neck)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-third mixed day (the roof and the outside of the house said as they are, 2026-12-15: 25 of 30 went to
     # the model, ten with an answer house_fixes, shop_facts or offgrid_rules had): house_fixes' new SPRING_HOUSE rows
     # (curling shingles, flashing, loose or warped siding, a soffit hole, a rotten sill, a cracked window, a storm door,

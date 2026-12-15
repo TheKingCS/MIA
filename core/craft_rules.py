@@ -3203,7 +3203,8 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
      "inside (both sides for a big one). Sew around it with a heavy needle and polyester or waxed thread, using a "
      "sailmaker's palm or thimble, with a second row near the tear. For gear that must shed water, glue the patch on "
      "with a flexible urethane sealer instead, or seal the stitch holes after."),
-    (r"^(?![^?]*\b(?:hole|tear|rip)\w*\b)[^?]*?(?:\b(?:repair|fix|patch|mend)\w*\b[^?]*\btents?\b|\btents?\b[^?]*\b(?:leak\w*|broken pole)\b)",
+    (r"^(?![^?]*\b(?:hole|tear|rip)\w*\b)[^?]*?(?:\b(?:repair|fix|patch|mend)\w*\b[^?]*\btents?\b|\btents?\b[^?]*\b(?:leak\w*|broken pole)\b)|"
+     r"\brain ?fly\b[^?]*\b(?:torn|ripped|tore|has a (?:hole|tear))\b",
      # a hole or tear keeps the mending sweep's own row
      "Repairing a tent: a small hole or tear, clean it with rubbing alcohol and put a round-cornered repair patch "
      "(adhesive repair tape) on both sides; seams that leak, seam sealer on the dry tent (silicone sealer for silnylon, "
