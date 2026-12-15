@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-eighth mixed day (sugaring and foraging said as they are, 2026-12-15: all 30 went to the model; sap,
+    # syrup, evaporator, wild berries, fiddleheads, rose hips, nettles, puffballs, sumac, chestnut and wild garlic
+    # rows; "the taps are leaking" may be faucets, so it stays with the model)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )sap (?:stopped|quit) (?:running|flowing)|(?:the |my |our |a |an )(?:maple )?sap is cloudy|(?:the |my |our |a |an )(?:maple )?syrup is cloudy|(?:the |my |our |a |an )(?:maple )?syrup crystallized(?: in the jars?)?|(?:the |my |our |a |an )(?:maple )?syrup is too thin|(?:the |my |our |a |an )sap buckets? froze|(?:the |my |our |a |an )evaporator pan (?:scorched|burned)|(?:the |my |our |a |an )(?:maple )?syrup tastes like buddy sap|(?:the |my |our |a |an )morels (?:aren'?t|are not) (?:coming )?up|(?:the |my |our |a |an )(?:wild )?(?:blackberries|black ?caps|dewberries) are ripe|(?:the |my |our |a |an )elderberries are ripe|(?:the |my |our |a |an )acorns are bitter|(?:the |my |our |a |an )black walnuts? stained my hands|(?:the |my |our |a |an )hickory nuts are hard to crack|(?:the |my |our |a |an )wild grapes are (?:sour|tart)|(?:the |my |our |a |an )ramps are (?:up|coming up)|(?:the |my |our |a |an )fiddleheads are (?:up|coming up)|(?:the |my |our |a |an )rose ?hips are (?:ready|ripe)|(?:the |my |our |a |an )(?:stinging )?nettles stung me|(?:the |my |our |a |an )puff ?balls are (?:up|out|in the (?:field|yard|woods))|(?:the |my |our |a |an )chanterelles are (?:up|out)|(?:the |my |our |a |an )sumac berries are (?:red|ripe)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )dandelions are everywhere|(?:the |my |our |a |an )black walnuts are (?:falling|dropping)|(?:the |my |our |a |an )chestnuts have worms|(?:the |my |our |a |an )persimmons are (?:puckery|astringent)|(?:the |my |our |a |an )pawpaws are ripe|(?:the |my |our |a |an )wild (?:garlic|onions?) (?:is|are) taking over(?: (?:the|our|my) (?:lawn|yard))?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )syrup has mold on (?:top|it)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-seventh mixed day (compost, mulch and soil said as they are, 2026-12-15: 24 of 30 went to the model;
     # flies, rats, worm bins, moldy mulch, mushrooms, clippings, compost tea, clover, nitrogen, erosion and earthworm
     # rows; "the worms are dying" keeps the bait worm answer it had)

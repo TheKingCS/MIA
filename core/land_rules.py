@@ -1313,7 +1313,7 @@ PERENNIAL = (
      "varieties for pollination, from potted trees (they hate root disturbance), in rich, moist, well-drained soil. "
      "Shade the young ones the first year or two, then full sun gives the most fruit, from 4 to 8 years. Flies "
      "pollinate them: a poor crop can be helped by hand with a small brush."),
-    (r"\bpersimmons?\b[^?]*\b(?:ripe|ready|pick\w*|harvest\w*)\b",
+    (r"\bpersimmons?\b[^?]*\b(?:ripe|ready|pick\w*|harvest\w*|puckery|pucker\w*|astringent|chalky)\b",
      "Ripe persimmons: American persimmons and astringent Asian kinds (Hachiya) are eaten only when fully soft, "
      "like jelly; unripe they pucker your mouth, and a frost isn't needed, just time. Non-astringent kinds (Fuyu) "
      "are eaten firm, like an apple, when fully orange. Pick with a bit of stem on and let the astringent ones soften "
@@ -1344,7 +1344,7 @@ PERENNIAL = (
      "(Persian) walnuts go in early spring. Full sun and deep, well-drained soil, 30 to 50 ft apart, and well away from "
      "the garden: their roots give off juglone (ask \"what won't grow under a walnut?\"). Nuts come in about 8 to 12 "
      "years from a seedling, 4 to 7 from a grafted tree."),
-    (r"\b(?:harvest|gather|pick)\w*\b[^?]*\bblack walnuts?\b|\bblack walnuts?\b[^?]*\bharvest\w*\b",
+    (r"\b(?:harvest|gather|pick)\w*\b[^?]*\bblack walnuts?\b|\bblack walnuts?\b[^?]*\b(?:harvest\w*|falling|dropping|on the ground)\b",
      "Harvesting black walnuts: gather them in fall as soon as they drop, when the husks are still green to yellow "
      "and a thumb dents them, before they turn black and mushy (that darkens and spoils the nutmeat). Wear gloves: "
      "the husk stains skin black for weeks. Husk them within days, wash, and cure them in the shell 2 to 3 weeks "
@@ -2011,6 +2011,19 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # a sixty-ninth mixed sweep, 2026-12-15: fences and gates said as they are
     # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
     # a seventy-seventh mixed day (2026-12-15): compost, mulch and soil, said as they are
+    # a seventy-eighth mixed day (2026-12-15): sugaring and foraging, said as they are
+    (r"\bchestnuts?\b[^?]*\b(?:worms?|weevils?|grubs?|larvae|maggots?|holes)\b",
+     "Worms in chestnuts are chestnut weevil grubs, hatched from eggs laid in the nut on the tree. Gather the "
+     "nuts every day or two as they fall, because the grubs crawl out into the soil after a couple of weeks and"
+     " come back as weevils next year. Drop the nuts in water and toss the floaters. To kill grubs in the rest,"
+     " hold them in water at about 120 F for 20 to 30 minutes, then dry and refrigerate them. Picking up every "
+     "fallen nut, and letting chickens run under the trees, cuts them down over the years."),
+    (r"\b(?:wild garlic|wild onions?|onion grass|crow garlic)\b[^?]*\b(?:taking over|everywhere|all over|in (?:the |my |our )?(?:lawn|yard|grass|garden)|get rid|kill)\b",
+     "Wild garlic or wild onion in the lawn grows from bulbs and little bulblets, so pulling usually leaves "
+     "some behind: dig clumps out with a trowel in early spring when the soil is moist, getting all the bulbs. "
+     "Mowing low and often weakens it over a few years. Its leaves are waxy, so many weed killers run off: one "
+     "labeled for wild garlic in lawns, put on in late fall and again in early spring, works best. Before "
+     "eating any, crush a leaf: no onion or garlic smell means it isn't, and some lookalikes are poisonous."),
     (r"\b(?:topsoil|soil|dirt|garden)\b[^?]*\b(?:washed (?:away|out|off)|eroding|erod\w*|washing away)\b|\berosion\b[^?]*\b(?:garden|yard|slope|hill|field|beds?)\b",
      "Soil washing away: cover it, because bare soil is what erodes. Keep beds mulched or in a cover crop all "
      "year and plants growing on slopes. Slow the water: run beds and rows across a slope, not down it; on a "

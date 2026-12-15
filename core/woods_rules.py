@@ -353,6 +353,43 @@ FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (
 )
 
 SUGARBUSH = (
+    # a seventy-eighth mixed day (2026-12-15): sugaring and foraging, said as they are
+    (r"\bsap\b[^?]*\b(?:stopped|quit|isn'?t|is not|not|won'?t|slowed|slowing) (?:running|flowing|dripping|coming)\b|\bsap\b[^?]*\b(?:stopped|quit|slowed down)\s*[?.!]*\s*$",
+     "Sap runs on a freeze and thaw swing, days around 40 F after nights in the 20s, so it stops when nights "
+     "stay above freezing or days stay below it. A cold snap only pauses it: it runs again when it thaws. A "
+     "long warm spell, with buds swelling on the maples, ends the season, and sap from budding trees makes off-"
+     "tasting syrup, so that's the time to pull the taps. If it slows in good sugaring weather, the tap holes "
+     "may be drying out or clogged with bacteria: keep spouts, buckets and lines clean, and boil sap within a "
+     "few days."),
+    (r"^(?![^?]*\b(?:simple|bees?|sugar water|elderberry|corn|pancake|cough)\b)[^?]*?\b(?:maple )?syrup\b[^?]*\b(?:crystalli[sz]\w*|crystals|sugared|turned to sugar)\b",
+     "Crystals in a jar of maple syrup mean it was boiled a little too thick. It's still good: set the jar in "
+     "hot water to melt them back in, or pour the syrup off and use the crystals as maple sugar candy. Next "
+     "batch, finish at 7 F above the temperature water boils at that day (about 219 F at sea level), or check "
+     "it with a hydrometer, and bottle it hot. Gritty grains on the bottom are sugar sand instead, which "
+     "filtering hot takes out."),
+    (r"^(?![^?]*\b(?:simple|bees?|sugar water|elderberry|corn|pancake|cough)\b)[^?]*?\b(?:maple )?syrup\b[^?]*\b(?:too thin|runny|watery)\b",
+     "Thin maple syrup wasn't boiled quite long enough: it should finish at 7 F above the temperature water "
+     "boils at that day (about 219 F at sea level; check water each day, since the weather moves it), or at the"
+     " mark on a syrup hydrometer. Thin syrup can ferment or mold in the jar. Pour it back in a pot and boil it"
+     " on, watching closely at the end, since it foams up and scorches fast; then filter it hot and bottle it "
+     "at 180 to 185 F."),
+    (r"\bsap (?:buckets?|bags?)\b[^?]*\b(?:froze|frozen)\b|\bsap\b[^?]*\b(?:froze|frozen)\b",
+     "Frozen sap in the bucket is fine. Many sugarmakers throw the ice away: the first ice to form is mostly "
+     "water, so the sap left behind is sweeter and boils down faster. Knock the ice out or let it thaw, collect"
+     " what's liquid, and keep going; cold sap keeps better than warm. A spout frozen shut opens again when the"
+     " day warms. Once it thaws, boil it within a few days."),
+    (r"\b(?:evaporator|syrup|sap|flue|finishing) pans?\b[^?]*\b(?:scorch\w*|burn\w*|burnt)\b|\b(?:scorch\w*|burn\w*|burnt)\b[^?]*\b(?:evaporator|syrup|sap|flue|finishing) pans?\b",
+     "A scorched evaporator pan: pull the fire first, and never pour cold sap into an empty red-hot pan, which "
+     "can warp or crack it. Let it cool, then soak the burnt sugar with hot water for several hours or "
+     "overnight, scrape gently with a wooden or plastic scraper, and finish with a vinegar soak or a cleaner "
+     "made for maple pans; steel wool scratches stainless steel and leaves spots that scorch again. Syrup that "
+     "tastes burnt should be thrown out. Next time keep the sap at least an inch to an inch and a half deep, "
+     "feed sap in steadily, and never leave the pan while it boils."),
+    (r"\bbuddy (?:sap|syrup)\b|\b(?:maple )?(?:sap|syrup)\b[^?]*\b(?:tastes? off|tastes? bitter|off[- ]flavor\w*|tastes? like (?:popcorn|cardboard))\b",
+     "Buddy syrup: once the maples start to bud, late in the season, the sap makes syrup with a bitter, off "
+     "taste (people call it buttered popcorn or cardboard), and it only gets worse, so that's the end of the "
+     "season: pull the taps. Buddy syrup is safe to eat but not good to sell or give. A warm spell that swells "
+     "the buds brings it on, and sap turning cloudy or yellowish is the warning."),
     (r"\b(?:how big|how old|what size|how (?:wide|thick|large))\b[^?]*\b(?:maple|tree)\b[^?]*\btap\w*\b",
      "A maple is big enough to tap at about 10 in across at chest height (about 31 in around the trunk), often 30 to "
      "40 years old: 10 to 17 in takes one tap, 18 to 24 in two, 25 in and up three. Skip a smaller tree, and skip one "
@@ -622,6 +659,67 @@ TREEWORK = (
 RULES = (
     # foraging and wild mushrooms (a foraging sweep, 2026-12-11: each went to the model), first; never a mushroom
     # identified from words: each mushroom answer ends with the expert in hand
+    # a seventy-eighth mixed day (2026-12-15): sugaring and foraging, said as they are
+    (r"\bmorels?\b[^?]*\b(?:aren'?t|are not|not|isn'?t|haven'?t|won'?t|no)\b[^?]*\b(?:up|coming|showing|out|found)\b|\b(?:can'?t|cannot|couldn'?t) find (?:any )?morels\b|\bmorels?\b[^?]*\b(?:are |is )(?:up|out|coming up)\b",
+     "Morels come up in spring when the soil reaches about 50 F, often when lilacs bloom and oak leaves are the"
+     " size of a squirrel's ear, after warm rain; a cold or dry spring holds them back, so keep looking for "
+     "another week or two. Look near dead or dying elms, old apple orchards, ash and tulip poplar. Cut every "
+     "one in half: a true morel is hollow from the tip down through the stem, while false morels, which can be "
+     "deadly, are stuffed with cottony fiber or have caps hanging free like a skirt. Cook morels well; raw ones"
+     " make people sick." + ID),
+    (r"\b(?:wild )?(?:blackberr\w*|dewberr\w*|black ?caps|black raspberr\w*|wineberr\w*)\b[^?]*\b(?:are |is )(?:ripe|ready|in season|coming in)\b",
+     "Blackberries are ripe when they're dull black (shiny ones are still sour) and come off with a gentle "
+     "pull. Pick into a shallow container so they don't crush, in the cool of the morning. For wild ones, wear "
+     "long sleeves and pants for the thorns, watch for poison ivy growing with them, check for ticks afterward,"
+     " and pick away from roads and sprayed fields. Leave moldy berries behind. Refrigerate them unwashed and "
+     "use within 2 or 3 days, or freeze them spread on a tray."),
+    (r"\belderberr\w*\b[^?]*\b(?:are |is )(?:ripe|ready|in season|coming in|turning (?:purple|black|dark))\b",
+     "Elderberries are ripe when the clusters are deep purple-black and droop, in late summer. Cut whole "
+     "clusters, strip the berries off the stems (freezing the clusters first makes it easy) and throw out green"
+     " berries, stems and leaves. Cook them before eating, because raw elderberries upset stomachs: syrup, jam "
+     "or pie. Make sure it's black or American elder: red elderberries aren't safe, and water hemlock, which is"
+     " deadly, can grow nearby with similar white flower clusters."),
+    (r"\b(?:black )?walnuts?\b[^?]*\bstain\w*\b[^?]*\b(?:hands?|fingers?|skin)\b|\b(?:hands?|fingers?|skin)\b[^?]*\bstain\w*\b[^?]*\bwalnuts?\b",
+     "Black walnut stain on the hands is in the skin and won't wash off completely; it wears off in one to two "
+     "weeks, and it's harmless. Lemon juice rubbed in with salt or sugar, or a paste of baking soda, lightens "
+     "it some, and a pumice stone or nail brush helps. Wear rubber gloves next time: cotton ones soak through."),
+    (r"\bwild grapes?\b[^?]*\b(?:sour|tart|bitter|ripe|ready|pick\w*|safe|edible|eat)\b|\bmoonseed\b",
+     "Wild grapes are often sour: pick them after a frost or two, when they're sweeter, and use them for jelly,"
+     " juice or wine with sugar rather than eating them out of hand. The juice can irritate skin, so wear "
+     "gloves for a big batch, and let strained juice sit overnight in the fridge so the gritty crystals settle "
+     "out. Make sure they're grapes: Canada moonseed, a poisonous lookalike, has one flat crescent-shaped seed "
+     "in each berry, smooth-edged leaves and no tendrils, while wild grapes have 2 to 4 teardrop seeds, toothed"
+     " leaves and forked tendrils."),
+    (r"\bfiddleheads?\b",
+     "Fiddleheads: the ones to eat are the ostrich fern's, tightly coiled, about an inch across, with smooth "
+     "green stems that have a deep U-shaped groove inside like celery, and thin brown papery scales that rub "
+     "off. Pick no more than half from each crown, while they're still coiled and only a couple of inches tall."
+     " Cook them well: boil 15 minutes or steam 10 to 12, and throw the water away; raw or undercooked "
+     "fiddleheads have made people sick. Bracken and other ferns aren't the same and aren't safe."),
+    (r"\brose ?hips?\b",
+     "Rose hips are ready after the first frost, when they're bright red or orange and give a little when "
+     "squeezed. Pick them from roses that weren't sprayed. Cut them open and scrape out the seeds and fine "
+     "hairs, which irritate the mouth and gut, or simmer whole hips and strain the liquid twice through a cloth"
+     " for tea, syrup or jelly. They're rich in vitamin C, which long boiling loses, so dry them or cook them "
+     "gently."),
+    (r"\b(?:stinging )?nettles?\b[^?]*\bstung\b|\bstung\b[^?]*\bnettles?\b|\bnettle (?:sting|rash)\b",
+     "A nettle sting: don't rub or scratch, which pushes the tiny hairs in deeper. Press sticky tape on the "
+     "spot and pull it off to lift the hairs out, then wash with soap and cool water. A cool cloth, a baking "
+     "soda paste or an anti-itch cream eases it, and it fades within a day. Trouble breathing, a swelling face "
+     "or lips, or a rash spreading far is an allergic reaction: get help now."),
+    (r"^(?![^?]*\b(?:jackets?|coats?|vests?|sleeves?|skirts?|dress(?:es)?|pillows?)\b)[^?]*?\bpuff ?balls?\b",
+     "Puffballs: a few are good eating, but only one that's pure white and solid all the way through when cut "
+     "in half from top to bottom, like a marshmallow. Any yellow, brown, purple or black inside means it's past"
+     " eating or an earthball, which is poisonous. Any outline of a cap, gills or a stem inside means it's a "
+     "young Amanita still in its egg, which can be deadly, and that's why every one gets cut in half. Cook them"
+     " well." + ID),
+    (r"^(?![^?]*\bpoison sumac\b)[^?]*?(?:\bsumac\b[^?]*\b(?:berr\w*|red|ripe|lemonade|tea|drink|spice|edible|safe)\b|\bsumac(?:-ade| lemonade)\b)",
+     "Red sumac berries in upright, fuzzy, cone-shaped clusters (staghorn and smooth sumac) are safe and make a"
+     " lemony drink: steep the clusters in cold water an hour or so (hot water makes it bitter), strain through"
+     " a cloth to catch the hairs, and sweeten. Pick in late summer before rain washes the flavor out; a sour "
+     "taste means they're good. Dried and ground, it's the spice. Poison sumac is a different plant, with "
+     "loose, hanging clusters of white or gray berries, growing in swamps and wet ground: don't touch it. "
+     "Anyone allergic to cashews or mangoes should skip sumac."),
     (r"\bspore prints?\b",
      "A spore print: cut the stem off, set the cap gills-down on paper half white and half black (or on glass), cover "
      "it with a bowl and leave it 6 to 24 hours; the spores drop in the gills' pattern. Its color (white, cream, pink, "
