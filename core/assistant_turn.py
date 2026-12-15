@@ -4212,6 +4212,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-first mixed day (beekeeping troubles said as they are, 2026-12-15: 15 of 30 went to the model, four
+    # with an answer bee_answer had): animal_facts' new BEES_FOUR rows and older ones widened. A plain "the smoker"
+    # (a meat smoker?) and "the wax" aren't routed.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there are (?:varroa )?mites in (?:my|our|the) hives?|(?:my|our|the) honey is (?:runny|thin|fermenting)|(?:my|our|the) honey has bubbles(?: in it)?|(?:my|our|the) (?:hive|colony) is (?:weak|dwindling)|there are (?:small )?hive beetles(?: in (?:my|our|the) hive)?|(?:my|our|the) brood (?:looks|is) spotty|(?:my|our|the) bees are building comb (?:on|in) (?:my|our|the) lid|(?:my|our|the) hive is too heavy to lift|(?:my|our|the) bees (?:left|abandoned|absconded from) (?:my|our|the) hive|(?:my|our|the) bees are clustering (?:outside|on the front)|(?:my|our|the) (?:bees|hive) (?:are|is) starving|(?:my|our|the) bee smoker (?:won'?t|will not) stay lit|(?:my|our|the) beeswax is dirty|(?:the )?(?:honey)?bees are in (?:my|our|the) (?:wall|walls|roof|attic)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fortieth mixed day (small engines and yard machines said as they are, 2026-12-15: 12 of 30 went to the model):
     # equipment_rules' new ENGINE rows and older ones. "The chain is smoking" (a saw's or a bike's?) stays the model's;
     # a smoking mower or tractor and a carburetor leaking gas keep the fire floor's answer, and a bare "the engine"

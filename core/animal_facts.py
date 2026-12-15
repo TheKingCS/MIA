@@ -47,6 +47,9 @@ fondant and winter feeding, supers, an excluder, robbing, stings, combining, sit
   crate training, the leash, jumping, come, night barking, ears, teeth, toxic foods, signs of sickness, exercise,
   introductions, warm and cool, digging, socializing, spaying, shots, a kitten's litter, scratching, barn cats,
   poisonous plants, pills, dog years, a livestock guardian dog and a cat's nails (the dog's row hears only dogs).
+  A forty-first mixed sweep (2026-12-15) put at `BEES_FOUR`'s head runny honey, bubbles in honey, a weak hive, bees
+  that left, bees clustering outside, a starving hive, a hive too heavy to lift and honeybees in a wall; each needs a
+  bee word, since `bee_answer` runs before the herd and the hens.
 
 `say(context, words)` answers whichever his words ask, for the animal they name; asked of one it doesn't have, it
 says which it knows. Read only.
@@ -263,7 +266,8 @@ BEES_HOW = (
      "eks in summer, rarely in fall, and not in winter except a quick lift to check its weight. Open it on warm (ove"
      "r 60 F), calm, sunny days, midday when foragers are out. Look for eggs (a laying queen), brood pattern, food s"
      "tores, space, queen cells and pests; keep it under 15 minutes."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:use|light) (?:a |my |the )?(?:bee )?smoker\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:use|light) (?:a |my |the )?(?:bee )?smoker\b|"
+     r"\bbee smoker (?:won'?t|doesn'?t|will not|keeps?) (?:stay lit|stay going|keep going|going out|smoke)\b",
      "Using a smoker: light a little paper or pine needles in the bottom, puff the bellows until it's burning, then "
      "pack more fuel (pine needles, burlap, untreated wood shavings) on top to make cool, white smoke; if the smoke "
      "is hot or there's flame, add more fuel. Puff a little at the entrance, wait a minute, then under the lid. Gent"
@@ -339,7 +343,8 @@ BEES_HOW = (
      "hours, then in a cool, light, airy place or sealed, or treat with B401 (a Bt product). Cut out and freeze dama"
      "ged comb."),
     (r"\bwhat (?:is|are) (?:a |the )?small hive beetles?\b|\bhow (?:do|can|should) (?:i|we|you) (?:get rid of|deal with|control|trap) small hive beetles?\b|"
-     r"\bsmall hive beetles?\b[^?]*\b(?:in|on|all over) (?:the |my )?(?:hive|frames?|comb)\b",
+     r"\bsmall hive beetles?\b[^?]*\b(?:in|on|all over) (?:the |my )?(?:hive|frames?|comb)\b|"
+     r"\b(?:there are|i (?:see|found|have)|we (?:see|found|have)|got|full of) (?:some |lots of )?small hive beetles?\b",
      "Small hive beetle: a small dark beetle that runs from light; its larvae slime and ferment honey and comb. Stro"
      "ng colonies keep it in check. Use beetle traps between frames (oil traps or swiffer pads), keep the hive in th"
      "e sun, don't leave too much space, and clean up spilled honey. A slimed hive with fermented honey should be cl"
@@ -403,7 +408,8 @@ BEES = (
      "into another bucket in a warm room overnight; jar the honey and render the wax that's left. The bees must "
      "rebuild that comb, which costs them honey, so it suits top-bar hives best. Only fully capped comb, so it won't "
      "ferment. Comb honey eaten as it is needs no straining."),
-    (r"\b(?:render\w*|melt\w*|clean\w*|process\w*)\b[^?]*\b(?:bees ?wax|wax cappings|cappings)\b",
+    (r"\b(?:render\w*|melt\w*|clean\w*|process\w*)\b[^?]*\b(?:bees ?wax|wax cappings|cappings)\b|"
+     r"\b(?:bees ?wax|wax cappings|cappings)\b[^?]*\b(?:is|are|looks?) (?:dirty|dark|brown|full of (?:junk|debris|bits))\b",
      "Rendering beeswax: melt the comb or cappings in water in a pot kept only for wax, gently (a double boiler or a "
      "slow cooker; wax catches fire if it overheats, so never leave it, and never on high direct heat), then pour it "
      "through cheesecloth or a paint-strainer bag into a container; it cools into a cake on the water with the dirt "
@@ -2354,6 +2360,48 @@ HENS_THREE = (
 
 BEES_FOUR = (
     # a twenty-eighth mixed sweep (2026-12-14): bee troubles said as they are
+    # a forty-first mixed sweep, 2026-12-15: more bee troubles said as they are
+    (r"^(?![^?]*\b(?:too (?:runny|wet)|watery|water|moisture)\b)[^?]*\bhoney\b[^?]*\b(?:is|looks|seems|stays?) (?:so |very |really )?(?:runny|thin)\b",
+     "Runny honey is often just how that honey is: fresh honey, warm honey, and nectars like acacia, tupelo and many "
+     "spring honeys stay thin for a long time. It's only a worry if the frames weren't mostly capped when you took "
+     "them, or it smells sour or foams: then it may be too wet and will ferment. A refractometer settles it (18% water"
+     " or under is fine); a wet batch goes in the fridge or is dried with a dehumidifier."),
+    (r"^(?![^?]*\b(?:sour|ferment\w*|foamy)\b)[^?]*\bhoney\b[^?]*\b(?:has|with|full of|got) (?:air |tiny |little |lots of )?bubbles\b",
+     "Bubbles in fresh honey are air whipped in by extracting and straining: let the bucket sit a day or two in a warm"
+     " room and they rise to the top as a white foam you skim off before bottling. Pour it down the side of the jar to"
+     " add fewer. Foam that keeps coming, with a sour or yeasty smell, is fermentation instead: the honey was too wet."),
+    (r"\b(?:hive|colony)\b[^?]*\b(?:is|seems|looks|getting|keeps getting) (?:so |very |really )?(?:weak|small|dwindling|tiny)\b|\b(?:hive|colony)\b[^?]*\b(?:isn'?t|is not|not) growing\b",
+     "A weak hive: open it on a warm day and look for the cause. No eggs or young larvae: queen trouble (give a frame "
+     "of eggs from a strong hive or a new queen). A mite count over about 3 per 100 bees: treat. Little stored honey "
+     "or pollen: feed syrup and a pollen patty. Spotty or sunken, smelly brood: a disease to check. Then help it: "
+     "reduce the entrance against robbers, take away empty boxes so it has less space to guard, and in late season "
+     "combine it with another hive over newspaper rather than lose it over winter."),
+    (r"\b(?:bees|colony|swarm)\b[^?]*\b(?:left|abandoned|absconded|moved out of|flew off from)\b[^?]*\b(?:hive|box)\b|\babscond\w*\b",
+     "Bees that leave a hive with brood and honey still in it absconded: usually from mites, small hive beetles or wax"
+     " moths overrunning it, too much disturbance, heat, or a new hive that never settled. If there's no brood and few"
+     " dead bees it may have swarmed, or died out over time. Freeze the frames for two days (kills moth and beetle "
+     "eggs), check them for the cause, and use the drawn comb for the next colony. A new swarm settles better with a "
+     "frame of brood given to it."),
+    (r"\bbees\b[^?]*\b(?:clustering|clustered|hanging|bunched) (?:outside|out front|on the front|on the outside)\b",
+     "Bees clustering on the front of the hive: in hot weather it's bearding, bees cooling the hive (give shade, "
+     "ventilation and water). In mild weather in spring a big cluster can mean a crowded hive about to swarm: look for"
+     " queen cells along the bottoms of frames and add a box or split it. A cluster that's dying or crawling and can't"
+     " fly is a different trouble: check for pesticide or mites."),
+    (r"\b(?:bees|hive|colony)\b[^?]*\b(?:starving|starved|out of (?:food|honey|stores)|no (?:honey|stores|food) left)\b",
+     "A starving hive needs food today. In warm weather, 1:1 sugar syrup in a feeder inside the hive. In cold weather,"
+     " don't open it long: lay dry sugar (or a sugar brick or fondant) on newspaper over the top bars, right above the"
+     " cluster. Never feed honey from another hive (it can carry disease) and never brown sugar. Heft the back of the "
+     "hive each week until it's heavy again."),
+    (r"\b(?:hive|supers?|brood box|deeps?)\b[^?]*\btoo heavy (?:to lift|to move|for me)\b",
+     "A hive too heavy to lift is full of honey, which is good. Take it apart box by box instead: a full deep weighs "
+     "70 to 90 pounds and a medium 50 to 60. Lift with your legs, use a hive lifting tool or a second person, and "
+     "consider changing to medium or 8-frame boxes so no box is more than you can carry. To judge stores, tilt the "
+     "back up an inch rather than lift it."),
+    (r"\bbees\b[^?]*\b(?:in|inside) (?:my|our|the) (?:wall|walls|siding|roof|attic|soffit|chimney|house)\b",
+     "Honeybees in a wall: don't spray them and don't seal the hole. Poison leaves comb and honey that melts, stains "
+     "and draws pests, and sealed bees find another way in, sometimes into the house. Call a local beekeeping club or "
+     "a bee removal service: they open the wall and take the comb and bees out alive (a cut-out), then you repair and "
+     "seal it. Wasps or yellowjackets are different: those are a pest control call."),
     (r"\b(?:bees|hive|colony)\b[^?]*\b(?:aggressive|mean|angry|defensive|hot)\b(?![^?]*\b(?:weather|day|summer)\b)",
      "Bees turned aggressive: check the cause first: a hive that's queenless, being robbed, bothered by a skunk or "
      "bear at night, or a dearth (no nectar coming in) gets defensive. Work them on a warm, sunny midday with a lit "
