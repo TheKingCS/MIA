@@ -907,7 +907,7 @@ RULES = (
      "notched, shiny or dull, red in spring and fall. It grows as ground cover, a shrub or a vine; an old vine on a tree "
      "is fuzzy with hair-like roots (\"hairy vine, no friend of mine\"), and it has white berries. Touched it? Wash with "
      "soap and cool water within 30 minutes, and wash clothes, tools and the dog. Never burn it: the smoke harms lungs."),
-    (r"^(?![^?]*\b(?:dogs?|cats?|pets?|horses?|cows?|cattle|chickens?|goats?|yard|lawn)\b)[^?]*?\b(?:avoid|prevent|keep|repel|protect\w*)\w*\b[^?]*\bticks?\b|\bticks?\b[^?]*\b(?:repel\w*|prevent\w*|avoid\w*)\b",
+    (r"^(?![^?]*\b(?:dogs?|cats?|pets?|horses?|cows?|cattle|chickens?|goats?|yard|lawn)\b)[^?]*?\b(?:avoid|prevent|keep|repel|protect\w*)\w*\b[^?]*\bticks?\b|\bticks?\b[^?]*\b(?:repel\w*|prevent\w*|avoid\w*)\b|\bticks (?:are|have been) (?:bad|terrible|awful|everywhere)\b",
      "Keeping ticks off: permethrin on clothes and boots (not skin), DEET or picaridin on skin; long pants tucked into "
      "socks, light colors to spot them, the middle of the trail away from brush. After, check all over (behind knees, "
      "waist, armpits, scalp), shower within 2 hours, and tumble clothes on high heat 10 minutes. Remove a tick with fine "

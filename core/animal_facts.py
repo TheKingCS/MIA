@@ -462,6 +462,41 @@ _RABIES = ("A skunk, raccoon or fox out in daylight acting tame or staggering ma
            "and children in, and call animal control; any bite or scratch, wash it 15 minutes with soap and water and "
            "see a doctor that day.")
 PREDATORS = (
+    # a seventy-fifth mixed sweep, 2026-12-15: wildlife around the homestead said as it is
+    (r"\bhawks?\b[^?]*\b(?:circling|after|taking|took|got|hunting|watching|swooping)\b|\bhawks?\b[^?]*\b(?:chickens?|hens|chicks|ducks|flock)\b",
+     "A hawk circling the chickens: give them cover. Hawks hunt from above in the open, so a covered run "
+     "(netting or wire), shrubs, a lean-to or a pallet propped up near where they range lets the hens duck "
+     "under. A rooster calls the alarm. Shiny tape, a scarecrow moved often or a decoy owl helps a little for a"
+     " while. Hawks and owls are protected by federal law: never shoot, trap or poison one."),
+    (r"\b(?:possums?|opossums?)\b[^?]*\b(?:eating|ate|taking|getting|stealing)\b[^?]*\beggs\b|\beggs\b[^?]*\b(?:possums?|opossums?)\b",
+     "An opossum eating eggs: collect eggs every evening, and shut the coop at dusk with a latch it can't open "
+     "(two-step latches; possums and raccoons open simple hooks). Close gaps over 1 in with hardware cloth. A "
+     "live trap baited with an egg works if one is coming nightly; check your state's rules for moving it. "
+     "Possums rarely kill grown hens but will take chicks."),
+    (r"\bbobcats?\b[^?]*\b(?:around|near|in|by|after|took|killed|got)\b",
+     "A bobcat around the barn: it's after small prey: poultry, rabbits, young goats or lambs. Shut the small "
+     "animals in a covered pen or coop at night (bobcats climb, so a roofed run), guard dogs or a donkey help "
+     "with young stock, and clear brush and cover near the pens. They're shy of people and rarely a danger to "
+     "them. If one keeps taking stock, your state wildlife agency can help; rules on trapping or shooting one "
+     "vary."),
+    (r"\bcoyotes?\b[^?]*\b(?:howling|yipping|close|near|around)\b[^?]*\b(?:house|barn|yard|farm)\b|\bcoyotes?\b[^?]*\b(?:are|is) (?:close|getting closer|around)\b",
+     "Coyotes howling close: it's normal in most places and doesn't mean an attack. It's a reminder: shut "
+     "poultry in at dusk, keep small stock in a pen with a good fence or electric wire at night, bring cats and"
+     " small dogs in, and don't leave food or trash out. Guardian dogs, donkeys or llamas protect sheep and "
+     "goats. Night lights that flash (predator lights) help for a while. Haze one that comes close in daylight:"
+     " yell, wave, throw something."),
+    (r"^(?![^?]*\b(?:baseball|softball|cricket|wiffle)\b)[^?]*?\bbats?\b[^?]*\b(?:in|living in|roosting in) (?:the |our |my )?(?:barn|shed|attic|house|garage|porch)\b",
+     "Bats in the barn are mostly helpful (they eat insects by the thousands) and many are protected. If you "
+     "need them out: wait until late summer or fall when the young can fly (never seal them in), watch at dusk "
+     "to find where they leave, and put a one-way exclusion (netting hanging over the gap) for a few nights, "
+     "then seal it. A bat house nearby gives them somewhere to go. Never handle a bat bare-handed; if one bit "
+     "or touched someone, or was found in a room with someone asleep, call your doctor or health department "
+     "about rabies."),
+    (r"\barmadillos?\b[^?]*\b(?:digging|dug|rooting|tearing|in (?:the |my |our )?(?:yard|lawn|garden|beds)|under)\b",
+     "Armadillos digging up the lawn are after grubs and worms. Fewer grubs means fewer visits, but the sure "
+     "fix is a fence: wire at least 2 ft high, buried 1 ft and bent outward. A live trap set along a fence or "
+     "at their burrow, with funnels of boards leading in, catches them (they rarely go for bait); check your "
+     "state's rules on moving them. Wear gloves: they can carry leprosy."),
     (r"\bintroduc\w*\b[^?]*\b(?:guardian dog|lgd|livestock dog)\b|\b(?:guardian dog|lgd)\b[^?]*\bintroduc\w*\b",
      "Introducing a guardian dog to goats or sheep: a pup of 8 to 12 weeks, raised in a pen beside or inside the herd's "
      "(with an escape spot for the pup), so it grows up with them; adult, calm stock first. Supervise every day for "
@@ -515,7 +550,7 @@ PREDATORS = (
      "with lights, since they hunt from dusk to dawn; guardian dogs in pairs help. Clear brush near pens. Report a "
      "lion that's taken stock to your state wildlife agency: in some states they're protected and a depredation "
      "permit is needed. If you meet one: stand tall, don't run, back away slowly, and fight back if attacked."),
-    (r"\bowls?\b[^?]*\b(?:chickens?|hens?|poultry|birds?|coop)\b|\b(?:chickens?|hens?)\b[^?]*\bowls?\b",
+    (r"\bowls?\b[^?]*\b(?:chickens?|hens?|poultry|birds?|coop|ducks?|guineas|chicks)\b|\b(?:chickens?|hens?)\b[^?]*\bowls?\b",
      "Owls and chickens: owls hunt at dusk and night, so lock the birds in a closed coop before dark every night, and "
      "cover the run with netting or wire on top. Birds that roost outside in trees are what owls take. Owls and hawks "
      "are protected by federal law: never trap or shoot them."),

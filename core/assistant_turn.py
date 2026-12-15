@@ -4212,6 +4212,24 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-fifth mixed day (wildlife around the homestead said as it is, 2026-12-15: 21 of 30 went to the model;
+    # hawk, owl, opossum, bobcat, coyote, bat and armadillo rows in animal_facts' PREDATORS; "a fox took a hen"
+    # stays the flock's own loss record)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )raccoons got into the trash|(?:the |my |our |a |an )bear got into the bird ?feeder|(?:the |my |our |a |an )woodpecker is pecking (?:the|our|my) siding|(?:the |my |our |a |an )wasps built a nest under the eaves|(?:the |my |our |a |an )yellow ?jackets are in the ground|(?:the |my |our |a |an )fleas are in the house|(?:the |my |our |a |an )termites are in the wood ?pile|(?:the |my |our |a |an )carpenter bees are drilling (?:the|our|my) porch"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )coyotes are howling close to the house|(?:the |my |our |a |an )hawk keeps circling the chickens|(?:the |my |our |a |an )skunk is living under the porch|(?:the |my |our |a |an )rats are in the feed room|(?:the |my |our |a |an )groundhog is digging under the shed|(?:the |my |our |a |an )bats are in the barn|(?:the |my |our |a |an )(?:o)?possum is eating the eggs|(?:the |my |our |a |an )bobcat is around the barn|(?:the |my |our |a |an )owls are after the ducks|(?:the |my |our |a |an )armadillos are digging up the lawn"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )stray dogs chased (?:the|our|my) goats"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )ticks are bad this year"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )voles are eating the roots"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-fourth mixed day (plumbing and wiring said as they are, 2026-12-15: 2 of 30 went to the model; a
     # washing machine leak row in house_fixes' SPRING_HOUSE)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
