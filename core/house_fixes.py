@@ -770,7 +770,8 @@ WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the 
      "jamb where you can see daylight; a fabric draft stopper laid against it for a quick fix. Hold a lit incense "
      "stick along the edges to find what's left."),
     (r"^(?![^?]*\b(?:roof|gutters?|dams?|windshield|car|truck)\b)[^?]*?\b(?:ice|icy|slippery)\b[^?]*\b(?:steps?|stairs?|porch|"
-     r"walk\w*|driveway|sidewalk|deck|path)\b|\b(?:de-?ice|melt ice)\b[^?]*\b(?:steps?|stairs?|porch|walk\w*|driveway)\b",
+     r"walk\w*|driveway|sidewalk|deck|path)\b|\b(?:de-?ice|melt ice)\b[^?]*\b(?:steps?|stairs?|porch|walk\w*|driveway)\b|"
+     r"\b(?:steps?|stairs?|porch|walkway|sidewalk|deck|path)\b[^?]*\b(?:covered in ice|iced over|a sheet of ice|slick with ice)\b",
      "Keeping ice off the steps: shovel before it's packed down, then spread an ice melt before the storm or right "
      "after: calcium chloride or magnesium chloride work far colder (to about -20 F) than rock salt (about 15 F) and "
      "are easier on concrete and plants. Sand, kitty litter or wood ash give grip without melting. A rubber mat or "

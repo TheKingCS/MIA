@@ -46,6 +46,10 @@ generators, grounding one, what a generator runs, a bank in the cold and where t
 
 Usual practice, said as such; his county's codes, a stove's own label and an installer's eye come first. A
 battery's runtime and a panel's size are core/power_sums'. Read only.
+A forty-fifth mixed sweep (2026-12-15) put at `PREPARE`'s head storm troubles said as they are: the power out, a
+tree on the fence, a rising creek, hail coming, a freeze tonight, icy roads, heavy snow on the roof, a flooded yard
+or garden, trees in ice, heat for the animals, a well pump without power, refueling a generator, a coop or greenhouse
+blown over, storm-broken windows and a week of rain.
 """
 
 from __future__ import annotations
@@ -1268,6 +1272,89 @@ WINTER = (
 
 
 PREPARE = (
+    # a forty-fifth mixed sweep, 2026-12-15: weather and storm troubles said as they are
+    (r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:power|electricity) (?:is|went|has gone|just went) (?:out|off)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?we (?:lost|have no) power\s*[?.!]*\s*$",
+     "The power's out: check your breakers first; if the neighbors are dark too, report it to the power company (their"
+     " outage line or app). Keep the fridge and freezer shut (a full freezer holds about 48 hours, a fridge about 4). "
+     "Flashlights, not candles. Unplug electronics so the surge when it comes back doesn't hurt them, and leave one "
+     "light on to know. A generator runs outside only, 20 ft from doors and windows, never in a garage, and never "
+     "plugged into a house outlet. Stay well away from any downed line."),
+    (r"\btrees?\b[^?]*\b(?:fell|fallen|came down|is down|blew down)\b[^?]*\b(?:on|across|onto)\b[^?]*\bfence\b",
+     "A tree down on the fence: get the animals in or away from the gap first, and look up and around for power lines "
+     "before going near it (a line in the branches: stay back 35 ft and call the power company). Put up a temporary "
+     "panel, a gate or electric tape across the gap. Cutting a tree that's down under tension is dangerous: branches "
+     "and the trunk can spring when cut, so cut from the side, never stand where it can roll, and wear chaps and a "
+     "helmet, or call someone with experience. Check your insurance before you clear it."),
+    (r"\b(?:creek|river|stream|water|pond)\b[^?]*\b(?:is |are )?(?:rising|coming up|over (?:its|the) banks?|flooding)\b(?![^?]*\b(?:stuck|trapped|roof|attic|can'?t get out)\b)",
+     "A creek rising: move animals, feed and vehicles to high ground now, while it's easy, and open gates so stock can"
+     " climb out of low pastures. Never drive or walk through moving water: six inches knocks you down and a foot "
+     "floats a car. Watch your local flood warnings, and if water may cut off your road, leave before it does. Trapped"
+     " by water: call your emergency number and go to the highest place, never the attic without a way out."),
+    (r"\bhail\b[^?]*\b(?:coming|on the way|forecast|tonight|today|tomorrow|warning|storm)\b|\b(?:there'?s|it'?s going to) hail\b",
+     "Hail on the way: cars and machines under a roof, or covered with blankets and a tarp. Cover tender plants with "
+     "buckets, a tarp on stakes, or row cover doubled; bring in hanging baskets and pots. Animals into the barn or a "
+     "shelter. Stay indoors away from windows while it falls. Afterward, photograph any damage before you clean up, "
+     "for insurance."),
+    (r"\b(?:going to |gonna |will |supposed to |could )(?:freeze|frost|get below freezing|drop below freezing)\b|\bfreez\w* tonight\b|\bhard (?:freeze|frost)\b[^?]*\b(?:tonight|coming)\b",
+     "A freeze tonight, a quick round: cover tender plants by evening (sheets or row cover to the ground, never "
+     "plastic touching leaves) and water the soil first, since moist soil holds heat. Disconnect hoses and drain them;"
+     " let a faucet on an outside wall drip if pipes are at risk, and open cabinets under sinks. Heated water for the "
+     "animals or plan to break ice in the morning. Bring in potted plants and anything that freezes (paint, some "
+     "sprays)."),
+    (r"\b(?:roads?|driveway|highway|streets?)\b[^?]*\b(?:is |are )?(?:icy|iced over|covered in ice|slick|black ice)\b",
+     "Icy roads: stay home if you can. If you must go: slow down and leave triple the distance, brake and turn gently,"
+     " and take bridges, overpasses and shady spots as the iciest. In a skid, ease off the gas and steer where you "
+     "want to go. Keep a blanket, water, a shovel, kitty litter or sand for grip, a charged phone and a full tank. "
+     "Tell someone your route."),
+    (r"\bsnow\b[^?]*\b(?:too heavy|piled up|so deep|really heavy)\b[^?]*\broof\b|\broof\b[^?]*\b(?:too much|heavy) snow\b",
+     "Too much snow on the roof: pull it off from the ground with a roof rake, working from the edge in a few feet at "
+     "a time, and never climb up on a snowy roof. Leave a couple of inches so you don't tear the shingles. Signs it's "
+     "close to failing: doors inside sticking that didn't, cracking or popping sounds, a sagging ceiling or roof line,"
+     " new cracks in drywall. With any of those, get everyone out and call a contractor. Barns and wide flat roofs go "
+     "first."),
+    (r"\b(?:yard|lawn|pasture|field|garden|beds?)\b[^?]*\b(?:is |are |got )?(?:flooded|under water|underwater|waterlogged)\b",
+     "A flooded yard or garden: stay off it until it drains (walking on wet soil packs it hard). Floodwater carries "
+     "sewage and chemicals: throw out leafy greens, berries and anything eaten raw that it touched, and wait about 90 "
+     "days before picking food crops in soil it covered unless they'll be cooked. Wash hands and boots after. Later, "
+     "find where the water came from: a swale, a French drain or a rain garden moves it next time."),
+    (r"\b(?:trees?|branches|power lines?|everything)\b[^?]*\b(?:covered in ice|coated (?:in|with) ice|iced over|ice storm)\b",
+     "Trees covered in ice: stay out from under them and keep cars and animals away, because limbs snap without "
+     "warning. Don't shake or knock the ice off; it breaks more limbs than it saves. Watch for lines pulled down by "
+     "branches and stay 35 ft from any. Once it melts, cut broken limbs back cleanly to the branch collar, and leave a"
+     " big tree that's split or hanging over the house to an arborist."),
+    (r"\b(?:too hot|heat wave|heatwave|scorcher|hot spell)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b|\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?)\b[^?]*\b(?:too hot|in the heat|heat stress\w*|overheating)\b|\bheat wave\b[^?]*\b(?:coming|on the way|this week)\b",
+     "A heat wave for the animals: shade over every pen and run, more fresh cool water than usual in several places "
+     "(check it twice a day), and air moving, with fans in the barn and coop. Chores and handling only in the early "
+     "morning. Chickens pant and hold wings out when hot: a shallow pan to stand in, frozen water bottles, and treats "
+     "of cold watermelon. Pigs need a wallow or a sprinkler; rabbits a frozen bottle to lie against. An animal "
+     "staggering, down or breathing hard with its mouth open needs cooling with cool (not icy) water now and a vet."),
+    (r"\bwell (?:pump)?\b[^?]*\b(?:lost power|no power|power (?:is )?out|without power)\b|\bno water\b[^?]*\bpower (?:is )?out\b",
+     "A well pump without power: there's no water until power's back, so use what's stored (a gallon a person a day, "
+     "more for animals) and a pressure tank's few gallons for drinking first. A generator can run it only through a "
+     "transfer switch or interlock an electrician installed, never by backfeeding a house outlet, which can kill a "
+     "lineworker. Most 240 volt well pumps need a generator of about 5,000 watts or more to start. Fill tubs and jugs "
+     "when a storm is forecast."),
+    (r"\bgenerator\b[^?]*\b(?:out of|ran out of|low on|needs?) (?:gas|fuel|gasoline|diesel|propane)\b|\b(?:refuel|fill)\w*\b[^?]*\bgenerator\b",
+     "Refueling a generator: turn it off and let it cool for 10 to 15 minutes first, because gas spilled on a hot "
+     "engine catches fire. Fill it outdoors, with fresh gas from an approved can, wipe up spills, and keep the can "
+     "well away from the running generator. Never refuel it while it's running, and never run it indoors or in a "
+     "garage. Fresh fuel with stabilizer stores best."),
+    (r"\b(?:greenhouse|hoop ?house|coop|chicken coop|shed|hutch|cold frame|carport|tent|canopy)\b[^?]*\b(?:blew over|blown over|blew away|tipped over|flipped|came down|collapsed)\b|\b(?:wind|storm)\b[^?]*\b(?:blew|tore|ripped) (?:the )?(?:\w+ )?roof off\b|\b(?:shed|coop|barn|greenhouse) roof\b[^?]*\b(?:blew|ripped|tore) off\b",
+     "A coop, greenhouse or shed blown over or its roof torn off: animals first, catch and count them and check for injuries, and get them "
+     "somewhere sheltered. Stay clear of broken glass, sharp metal and any power line, and wait for the wind to drop "
+     "before lifting it. Then stand it back up with help and anchor it: ground anchors (screw-in earth anchors) or "
+     "cable to stakes at each corner, and heavy blocks or a skirt of boards for a coop. Photograph damage first for "
+     "insurance."),
+    (r"\b(?:hail|storm|wind|branch|tree)\b[^?]*\b(?:broke|smashed|shattered|cracked)\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:broken|smashed|shattered) by (?:the )?(?:hail|storm|wind)\b",
+     "Windows broken by hail or a storm: take photos before cleaning up, for insurance. Keep kids and pets away, wear "
+     "thick gloves and shoes, and pull loose glass out of the frame from the outside in. Close the opening for now "
+     "with plywood screwed to the frame, or heavy plastic stapled over a board frame. Vacuum carefully; tiny glass "
+     "travels. Then call your insurer and a glass company."),
+    (r"\b(?:raining|rained|rain)\b[^?]*\b(?:for (?:a week|days|weeks|a month)|every day|nonstop|won'?t stop|all week)\b",
+     "A week of rain, the things to watch: the sump pump running and its discharge clear, gutters and downspouts "
+     "flowing away from the house, the basement and crawl space for water. Animals need a dry place to stand: muddy "
+     "pens bring foot rot and hoof trouble, so add gravel, wood chips or a pallet floor. In the garden, stay off wet "
+     "beds, watch for slugs and rot, and pick ripe fruit before it splits."),
     (r"\b(?:bug[- ]?out|go|get[- ]?home|grab[- ]and[- ]go|evacuation) bags?\b",
      "A bug-out (go) bag, for 72 hours away from home, one per person, light enough to carry: water (a liter or two) "
      "and a filter or tablets; 3 days of food that needs no cooking; a change of clothes, rain gear, a warm layer and "

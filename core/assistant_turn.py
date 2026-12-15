@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-fifth mixed day (weather and storm troubles said as they are, 2026-12-15: 23 of 30 went to the model,
+    # and "the wind knocked down the power line" got no safety answer: first_aid_floor's shock floor now hears it):
+    # offgrid_rules' new PREPARE rows, house_fixes' icy steps row widened. "Lightning hit the tree" keeps the floor's
+    # answer for a person struck (a question for Zac), and "the power is out" stays the model's, for the outage clock.
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:a|the) tree fell on (?:my|our|the) fence|(?:my|our|the) (?:creek|river|stream) is (?:rising|coming up|flooding)|there'?s hail coming|hail is coming|it'?s going to freeze tonight|it'?s supposed to freeze tonight|(?:my|our|the) roads are (?:icy|slick)|(?:my|our|the) snow is too heavy on (?:my|our|the) roof|(?:my|our|the) (?:yard|garden|pasture|field) (?:is )?flooded|(?:my|our|the) trees are (?:covered in ice|iced over)|it'?s too hot for (?:my|our|the) (?:animals|chickens|goats|livestock)|there'?s a heat ?wave coming|(?:my|our|the) well pump lost power|(?:my|our|the) generator (?:is|ran) out of (?:gas|fuel)|(?:my|our|the) (?:greenhouse|hoop house|chicken coop|coop|shed) blew over|the wind blew (?:my|our|the) (?:shed|coop|barn|greenhouse) roof off|the hail broke (?:my|our|the) windows?|it'?s been raining for (?:a week|days|weeks)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:porch|steps|stairs|walkway|sidewalk|deck) (?:is|are) (?:covered in ice|iced over)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:driveway|lane|road) (?:washed out|is washed out|got washed out)|(?:my|our|the) culvert is overflowing"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-fourth mixed day (kitchen and laundry appliances said as they are, 2026-12-15: 17 of 30 went to the
     # model, eight with an answer house_fixes had): its new APPLIANCES rows and older ones widened. A fridge that
     # isn't cold or makes a noise keeps home_trouble's food-first answer.

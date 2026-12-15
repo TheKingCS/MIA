@@ -17,7 +17,8 @@ needed: "baby not breathing" counts. Each pattern asks for a person or body wher
 
 **The home's own** (2026-11-25): a fire, a gas leak and carbon monoxide are kinds too, first in `KINDS`: get out,
 then call from outside (`HOME`), and an animal named is never a reason to stay quiet about them ("the barn is on
-fire and the horses are inside").
+fire and the horses are inside"). A power line knocked, blown or brought down is the shock kind's too (a
+forty-fifth mixed sweep, 2026-12-15: "the wind knocked down the power line" had reached nothing).
 
 **The farm's own** (a sweep of homestead emergencies, 2026-12-10: 31 of 59 had reached nothing): someone trapped or
 crushed (a tractor rolled over, a PTO or an auger, a grain bin, a silo, a manure pit, a well, a tree or a log on
@@ -248,7 +249,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "you know how. Keep them warm."),
     ("shock", re.compile(r"\b(?:tree|limb|branch)\b.{0,25}\b(?:on|onto|across|into|took down) (?:the |a )?power "
                          r"lines?\b|\belectrocut\w*|\b(?:got|been|was|is) (?:shocked|zapped)\b|\belectric(?:al)? shock\b|"
-                         r"\btouched (?:a|the) (?:live|power) (?:wire|line)\b|\bpower lines?\b.{0,25}\b(?:down|touch\w*|"
+                         r"\btouched (?:a|the) (?:live|power) (?:wire|line)\b|"
+                         # a power line brought down, said as what did it (a forty-fifth mixed sweep, 2026-12-15:
+                         # "the wind knocked down the power line" went to the model)
+                         r"\b(?:knocked|blew|brought|took|pulled|tore) (?:down )?(?:a |the |our |my )?power lines?(?: down)?\b|"
+                         r"\bpower lines?\b.{0,25}\b(?:down|touch\w*|"
                          r"hit|broke|broken|fell|fallen|snapped|on the ground|sparking|arcing|in (?:my|the|our) (?:yard|"
                          r"driveway|road|field))\b|\bdowned (?:power )?lines?\b|\blive wires?\b.{0,20}\b(?:down|on the "
                          r"ground|sparking)\b|\b(?:wire|line|electric line|power cable|cable)s? (?:is |are |was |has )?"
