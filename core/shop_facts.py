@@ -455,7 +455,7 @@ OUTDOOR = (
      "hinge screws with longer ones into the frame. Check it's level: shim under the low corner of the floor. A "
      "dragging door: a diagonal brace on the door from the bottom hinge corner up to the latch side holds it "
      "square, and plane the edge that rubs. For a sliding door, see the track."),
-    (r"\b(?:barn |sliding )?doors?\b[^?]*\boff (?:the |its )?(?:track|rail|rollers?)\b|\b(?:came|jumped|fell) off (?:the |its )?track\b",
+    (r"\b(?:barn |sliding )?doors?\b[^?]*\boff (?:the |its )?(?:track|rail|rollers?)\b|\b(?:doors?|sliders?|gates?|it)\b[^?]*\b(?:came|jumped|fell) off (?:the |its )?track\b",
      "A barn door off its track: get help, they're heavy. Lift it back onto the track with the rollers seated, "
      "then find why it came off: a missing end stop, a bent track, worn rollers, or the floor guide at the bottom "
      "gone or loose, which lets it swing out. Fit an anti-jump block or the floor guide, tighten the track's bolts "

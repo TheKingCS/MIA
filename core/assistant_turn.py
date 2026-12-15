@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-second mixed day (clothes, boots and mending said as they are, 2026-12-15: 22 of 30 went to the model;
+    # seam, smelly boots, felting, snap, peeling patch and shoelace rows in craft_rules' MEND_TWO; a zipper off its
+    # track no longer gets the barn door)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )(?:jacket )?zipper (?:came off the track|split)|(?:the |my |our )button fell off|(?:the |my |our )jeans have a hole in the knee|(?:the |my |our )seam is coming apart|(?:the |my |our )sweater has a hole(?: in it)?|(?:the |my |our )hem came down|(?:the |my |our )(?:work )?boots (?:smell|stink)|(?:the |my |our )bobbin thread is a mess|(?:the |my |our )socks have holes in the heels|(?:the |my |our )gloves are worn through|(?:the |my |our )coveralls are torn|(?:the |my |our )wool socks are felting|(?:the |my |our )elastic is shot in the waistband|(?:the |my |our )pocket has a hole(?: in it)?|(?:the |my |our )snap came off|(?:the |my |our )patch is peeling off|(?:the |my |our )shoe ?lace broke|(?:the |my |our )sole is coming off (?:my|the) boot|(?:the |my |our )backpack strap ripped|(?:the |my |our )tent has a (?:tear|hole)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )shirt has a grease stain(?: on it)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-first mixed day (the truck and the car said as they are, 2026-12-15: 14 of 30 went to the model; low
     # tires, frozen doors, CV clicking, a flat spare and a stuck tailgate rows in truck_facts; "the battery is dead"
     # and "the heater isn't blowing hot air" stay the model's: a phone or the house's too)

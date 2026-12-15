@@ -293,7 +293,7 @@ SEWING = (
      "rethreaded with the foot up, and the fabric not pulled while sewing. Still skipping: the timing may be off, a shop "
      "job."),
     (r"\bthread\b[^?]*\b(?:bunch\w*|nest\w*|loop\w*|tangl\w*)\b[^?]*\b(?:under\w*|bottom|bobbin)\b|\bbird'?s nest\b|"
-     r"\bbobbin thread\b[^?]*\b(?:tangl\w*|bunch\w*|nest\w*|loop\w*)\b",
+     r"\bbobbin thread\b[^?]*\b(?:tangl\w*|bunch\w*|nest\w*|loop\w*|a mess|messy)\b",
      "Thread bunching underneath (a bird's nest) is almost always the top thread: it isn't in the tension discs. "
      "Rethread the top with the presser foot UP so the discs open, then sew with the foot down. Also check the bobbin "
      "goes in the right way round and hold both threads back for the first few stitches."),
@@ -3044,6 +3044,37 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
     # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third); a bench (a fourth);
     # a chicken tractor (a fifth)
     # a thirty-ninth mixed sweep, 2026-12-15: needlework, soap, candles, carving and felting troubles
+    # a seventy-second mixed sweep, 2026-12-15: clothes, boots and mending said as they are
+    (r"\bseams?\b[^?]*\b(?:is |are )?(?:coming apart|coming undone|split\w*|ripp\w*|open\w* up|unravel\w*)\b",
+     "A seam coming apart: turn the garment inside out, pin the seam back along its old stitch line, and sew "
+     "over it by machine or with a backstitch by hand, starting about 1/2 in into the good stitching on each "
+     "end so it locks. Use thread that matches the fabric's weight (heavy-duty for jeans and canvas). A seam "
+     "that splits again in the same spot is under strain: stitch it twice, or zigzag the raw edge too."),
+    (r"\b(?:work |rubber |muck )?boots?\b[^?]*\b(?:smell\w*|stink\w*|reek\w*)\b|\bsmelly (?:work )?boots\b",
+     "Smelly boots: they need to dry out fully between wearings. Pull the insoles and let both dry, stuffed "
+     "with newspaper or by a boot dryer (not on a stove or heater, which cracks leather). Sprinkle baking soda "
+     "inside overnight, or spray with rubbing alcohol or a vinegar mix, and wear wool socks, which hold less "
+     "smell. Replace insoles when they're worn. Rotate two pairs if you can."),
+    (r"\b(?:wool )?(?:socks?|sweaters?|mittens?|hats?)\b[^?]*\b(?:is |are )?felting\b",
+     "Wool felting: heat, agitation and soap together lock the fibers. Wash wool by hand in cool water with a "
+     "wool wash, squeeze (don't wring or rub), and dry flat; or use the wool cycle cold and never the dryer. "
+     "Felting can't be undone, but a little shrinking can sometimes be eased: soak it in lukewarm water with "
+     "hair conditioner, gently stretch it, and dry flat. Wool socks wear-felt at the heel too: darn them early."),
+    (r"\b(?:snap|press stud|popper)s?\b[^?]*\b(?:came off|fell off|pulled out|broke|won'?t (?:snap|close|stay))\b",
+     "A snap that came off: sew-on snaps go back with doubled thread, four or five stitches through each hole. "
+     "Pronged or rivet snaps (on jeans, jackets and workwear) need a new snap set and a snap setter or snap "
+     "pliers; reinforce the spot with a small patch of fabric inside first, since the old hole tore. A snap "
+     "that won't close: squeeze the socket half slightly with pliers so it grips."),
+    (r"\bpatch(?:es)?\b[^?]*\b(?:is |are )?(?:peeling|coming off|falling off|lifting)\b",
+     "A patch peeling off: iron-on patches lift with washing. Sew it down: a whip stitch or a tight zigzag all "
+     "around the edge, or a running stitch just inside it. For an iron-on that's mostly stuck, re-press it with"
+     " a hot iron through a cloth for 30 seconds, then stitch the edge anyway. Wash patched clothes inside out "
+     "on cool."),
+    (r"\b(?:shoe ?laces?|boot ?laces?|laces?)\b[^?]*\b(?:broke|snapped|busted|frayed)\b",
+     "A broken shoelace: tie the two pieces together with a square knot below the bottom eyelet, or skip the "
+     "top eyelets for today. Paracord makes a tough boot lace: cut it to length and melt the ends with a "
+     "lighter so they don't fray. Frayed lace tips (aglets) can be redone with tape wrapped tight or a bit of "
+     "glue twisted to a point."),
     (r"^(?![^?]*\b(?:skin|arm|hand|finger|vein|syringe|shot|iv|injection)\b)[^?]*\bneedle\b[^?]*\b(?:keeps? )?(?:break\w*|snap\w*|broke)\b",
      "A sewing machine needle that keeps breaking: the right size and type for the fabric (a fine needle on denim or "
      "many layers snaps; use 90/14 to 110/18 and a denim or jeans needle), the needle pushed fully up with the flat "
@@ -3263,18 +3294,18 @@ MEND_HOW = (
      "area to reinforce it. An iron-on patch, stitched round its edge too, is the quick way. Gloves: leather patches "
      "sewn with waxed thread and a glover's needle."),
     (r"\bdarn\w*\b|\b(?:fix|mend|patch|repair)\w*\b[^?]*\bhole\w*\b[^?]*\b(?:socks?|sweaters?|wool)\b|"
-     r"\bholes? in (?:my |the |a )?(?:socks?|sweaters?)\b",
+     r"\bholes? in (?:my |the |a )?(?:socks?|sweaters?)\b|\b(?:socks?|sweaters?)\b[^?]*\b(?:has|have|got) (?:a |big |little )?holes?\b",
      "Darning a sock or sweater: wool yarn like the garment's and a blunt darning needle, with a darning egg (or a "
      "lightbulb or orange) inside. Run lines of stitches across the hole, catching good fabric beyond it, then weave "
      "lines the other way over and under them, like a little loom, until it's filled. Keep it loose so it doesn't "
      "pucker."),
     (r"\bhem\w*\b[^?]*\b(?:pants|jeans|trousers|skirt|dress|curtains?)\b|\b(?:shorten\w*)\b[^?]*\b(?:pants|jeans|trousers)\b|"
-     r"\b(?:pants|jeans|trousers) (?:are|is) too long\b",
+     r"\b(?:pants|jeans|trousers) (?:are|is) too long\b|\bhem\b[^?]*\b(?:came (?:down|out|undone)|fell (?:down|out)|is coming (?:down|out|undone))\b",
      "Hemming pants: put them on with the shoes you'll wear, and pin the length you want. Off, measure that all round, "
      "cut leaving 1 1/2 in, fold up 1/2 in and press, then fold up 1 in more and press. Stitch near the inner fold by "
      "machine, or by hand with a blind hem stitch so it doesn't show. For jeans, keep the original hem by folding it up, "
      "stitching right below it, and folding the extra inside."),
-    (r"\bzippers?\b[^?]*\b(?:fix\w*|broken|stuck|split\w*|off track|replace\w*|separat\w*)\b|\b(?:fix\w*|replace\w*)\b[^?]*\bzippers?\b",
+    (r"\bzippers?\b[^?]*\b(?:fix\w*|broken|stuck|split\w*|off (?:the )?track|replace\w*|separat\w*)\b|\b(?:fix\w*|replace\w*)\b[^?]*\bzippers?\b",
      "A zipper: stuck, rub graphite pencil, soap or wax on the teeth and work it gently. Splitting open behind the "
      "slider: the slider is worn, so squeeze its back end slightly with pliers, or fit a new slider (kits are cheap). "
      "Missing teeth or a torn tape: replace it. Unpick the old one with a seam ripper, pin the new one where it was, "
@@ -3311,7 +3342,7 @@ MEND_HOW = (
      "rounded at the corners, on both sides if you can. A bigger tear: seam grip or a tent repair kit's patch glued on. "
      "Mesh gets a mesh patch. Seal the seams with seam sealer while you're at it."),
     (r"\b(?:repair\w*|fix\w*|resol\w*|re-?sol\w*)\b[^?]*\b(?:boots?|shoes?)\b|\b(?:boots?)\b[^?]*\b(?:sole|resol\w*)\b|"
-     r"\b(?:boots?|shoes?) (?:is |are )?leak\w*\b",
+     r"\b(?:boots?|shoes?) (?:is |are )?leak\w*\b|\bsoles?\b[^?]*\bcoming (?:off|loose|apart|unglued)\b",
      "Repairing boots: a sole coming loose, a contact cement or shoe adhesive (Shoe Goo, Barge) on both clean surfaces, "
      "clamped overnight. Stitching undone: waxed thread and two needles through the old holes. Worn-through soles on "
      "welted boots (stitched round the edge, like work boots) can be resoled by a cobbler, often for a third of new "
