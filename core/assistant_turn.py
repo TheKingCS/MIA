@@ -4212,6 +4212,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a thirty-ninth mixed day (sewing, needlework, soap, candles, clay and carving troubles said as they are,
+    # 2026-12-15: 27 of 30 went to the model, and "I dropped a stitch" got a cut's stitches): craft_rules' new
+    # MEND_TWO rows and older ones. A blotchy dye job (leather or cloth?) stays the model's.
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) sewing machine is skipping stitches|(?:my|our|the) bobbin thread is (?:bunching|tangling|looping)(?: up)?|(?:my|our|the) (?:sewing machine )?needle keeps (?:breaking|snapping)|(?:my|our|the) (?:fabric|seam) is puckering|(?:my|our|the) seams? (?:is|are) wavy|(?:my|our|the) knitting is too tight|i dropped a stitch|(?:my|our|the) yarn (?:is|keeps) splitting|(?:my|our|the) (?:knitted )?scarf (?:is|keeps) curling|(?:my|our|the) crochet is (?:curving|curling|cupping)|(?:my|our|the) quilt corners (?:don'?t|do not|won'?t) (?:match|line up|meet)|(?:my|our|the) fabric (?:frayed|is fraying|keeps fraying)|(?:my|our|the) soap (?:didn'?t|did not|won'?t) (?:set|harden)|(?:my|our|the) soap has (?:a )?white (?:powder|film) on it|(?:my|our|the) candle has (?:sinkholes|holes)|(?:my|our|the) candle (?:won'?t|will not) stay lit|(?:my|our|the) leather is cracking|(?:my|our|the) (?:wood )?carving split|(?:my|our|the) (?:pottery|pot|bowl|mug) cracked in the kiln|(?:my|our|the) glaze crawled|(?:my|our|the) clay is too (?:sticky|wet)|(?:my|our|the) (?:felt|wool) (?:won'?t|will not) felt|(?:my|our|the) paint is cracking|(?:my|our|the) stain is (?:splotchy|blotchy)|(?:my|our|the) embroidery is puckering"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-eighth mixed day (food kept and stored, its troubles said as they are, 2026-12-14: 25 of 30 went to the
     # model): kitchen_making's new FOOD_SAFE rows and older ones; pantry moths and a frosting freezer stay house_fixes'.
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"

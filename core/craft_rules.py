@@ -87,7 +87,10 @@ And (a mending sweep, 2026-12-11, `MEND_HOW`, checked before them) patching clot
 zipper, threading and unjamming a sewing machine, a straight seam, a ripped seam, waterproofing boots and a jacket, a
 tent's hole, repairing and resoling boots, leather's care, sharpening scissors, a granny square, a rag rug, a snag, an
 unshrunk sweater, a backpack strap, a canvas tarp, a feed sack tote, soap with lye (the safety first), lip balm, a salve
-and cordage from plants. A second mending sweep (2026-12-13, `MEND_TWO`, checked first): threading a needle, a
+and cordage from plants. A second mending sweep (2026-12-13, `MEND_TWO`, checked first; a thirty-ninth mixed sweep, 2026-12-15, added a
+breaking needle, puckering, a wavy seam, tight knitting, a dropped stitch, splitting yarn, a curling scarf, curving
+crochet, quilt corners, fraying, soda ash (soap that didn't set joined the soft soap row), candle sinkholes and a
+candle going out, a split carving, sticky clay, wool that won't felt, cracking paint and puckered embroidery): threading a needle, a
 knot in the thread, a backstitch and a running stitch, sewing on a patch, taking in a shirt, canvas, a whole tent's
 repair (a hole keeps the row above), a pocket, sleeves, thread for jeans, a blind hem, a down jacket and work pants'
 knees.
@@ -2248,7 +2251,7 @@ WOODTURN = (
      "Time between coats, by finish (always check the can): water-based poly 2 to 4 hours; oil-based poly 12 to 24; "
      "shellac about an hour; lacquer 30 minutes to an hour; boiled linseed a day; pure tung oil 2 to 3 days. Cold or "
      "humid air slows all of them. It's ready when a light sanding makes powder, not gummy balls."),
-    (r"\bblotch\w*\b",
+    (r"\bblotch\w*\b|\bsplotch\w*\b",
      "Blotchy stain: pine, cherry, maple and birch soak stain unevenly. Prevent it with a pre-stain conditioner or a "
      "thin washcoat of shellac (1 lb cut) before the stain, or use a gel stain, which sits on top; test on scrap first. "
      "To fix a blotched piece, sand back to bare wood, or even it out with a gel stain or a tinted top coat over a "
@@ -2354,7 +2357,8 @@ HOMEMADE = (
      "or a small potato floats with a quarter-sized part showing. Boil it with rendered fat, stirring for hours, until "
      "it's a thick, clear jelly. The strength varies, so check a cooled bit with a pH strip (about 9 to "
      "10) and cook in a little more fat while it reads higher. Store it in glass or plastic, never aluminum, labeled." + LYE),
-    (r"\bsoap\b[^?]*\b(?:soft|mushy|won'?t harden|not hard\w*|sticky)\b|\b(?:soft|mushy)\b[^?]*\bsoap\b",
+    (r"\bsoap\b[^?]*\b(?:soft|mushy|won'?t harden|not hard\w*|sticky)\b|\b(?:soft|mushy)\b[^?]*\bsoap\b|"
+     r"\bsoap\b[^?]*\b(?:didn'?t|did not|won'?t|hasn'?t|isn'?t) (?:set|setting|firm\w*|get hard)\b",
      "Soft soap: too much liquid or a soft-oil recipe (lots of olive, sunflower or canola), too high a superfat, lye "
      "weighed short or old lye that took up moisture, or not cured long enough. Leave it 1 to 2 more weeks in open "
      "air; a 100% olive (castile) bar can take months. Next batch: run it through the lye calculator again, weigh by "
@@ -3039,6 +3043,94 @@ RULES = (
 MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending basket raises that the rows missed;
     # a bird feeder (a mixed sweep, 2026-12-14); a fleece washed, a bow saw and a shelf made (a third); a bench (a fourth);
     # a chicken tractor (a fifth)
+    # a thirty-ninth mixed sweep, 2026-12-15: needlework, soap, candles, carving and felting troubles
+    (r"^(?![^?]*\b(?:skin|arm|hand|finger|vein|syringe|shot|iv|injection)\b)[^?]*\bneedle\b[^?]*\b(?:keeps? )?(?:break\w*|snap\w*|broke)\b",
+     "A sewing machine needle that keeps breaking: the right size and type for the fabric (a fine needle on denim or "
+     "many layers snaps; use 90/14 to 110/18 and a denim or jeans needle), the needle pushed fully up with the flat "
+     "side to the back, never pulling the fabric through (let the feed dogs move it), the presser foot screwed tight "
+     "and straight, and slowing down over thick seams and pins. Pull pins before the needle reaches them. Wear eye "
+     "protection if pieces keep flying."),
+    (r"^(?![^?]*\bembroider\w*)[^?]*\b(?:fabric|seam|stitch\w*|material|cloth)\b[^?]*\bpucker\w*\b",
+     "Fabric puckering along a seam: loosen the top tension a little, use a new fine needle (70/10 or 80/12) for "
+     "light fabric, a slightly longer stitch, thread no heavier than the fabric needs, and let the feed dogs pull the "
+     "fabric instead of pushing or pulling it yourself. On slippery or thin fabric, sew over tissue paper or a tear-"
+     "away stabilizer and tear it off after. Press the seam flat with steam: small puckers often press out."),
+    (r"\bseams?\b[^?]*\b(?:wavy|stretch\w*(?: out)?|rippl\w*)\b",
+     "A wavy seam usually means the fabric stretched as it was sewn, most often on knits or on the bias. Lighten the "
+     "presser foot pressure if your machine has a dial, use a walking foot, a ballpoint needle and a slightly longer "
+     "stitch, don't pull the fabric through, and on knits use a narrow zigzag or stretch stitch. Steam pressing can "
+     "shrink a wave back; stay-stitching or a strip of tape in the seam stops it next time."),
+    (r"\b(?:knitting|knit|cast[- ]on)\b[^?]*\b(?:too tight|tight)\b",
+     "Knitting that's too tight: knit on the thick part of the needle shaft, not the tips, and slide each new stitch "
+     "back onto the full needle before the next; relax your grip on the yarn so it flows; and if your fabric is still "
+     "stiff, go up a needle size or two. For a cast-on that's too tight, cast on over two needles held together or "
+     "with a needle a size bigger. Check gauge with a swatch before a fitted project."),
+    (r"\bdropped (?:a |my )?stitch\w*\b|\bstitch\w* (?:fell|slipped) off\b",
+     "A dropped stitch in knitting: catch the loop with a safety pin or locking marker straight away so it doesn't "
+     "run. To ladder it back up, use a crochet hook from the front: put the hook through the loop, catch the "
+     "horizontal bar above it, pull the bar through, and repeat up each rung until you reach the needle, then put the "
+     "stitch back on untwisted. On purl rows, turn the work and do it from the knit side."),
+    (r"\byarn\b[^?]*\bsplit\w*\b",
+     "Yarn that keeps splitting: use needles or a hook with blunter, rounder tips (sharp lace tips split loosely plied"
+     " yarn), knit a little slower and keep the tip under the whole strand, and loosen your tension so you aren't "
+     "stabbing into tight stitches. Some yarns (loosely plied cotton, single-ply) split more than others; a smooth, "
+     "tightly plied yarn is easier while you learn."),
+    (r"\b(?:scarf|knitting|knitted|stockinette)\b[^?]*\b(?:curl\w*|roll\w*)\b",
+     "A knitted scarf curling is stockinette doing what it does: knit on one side and purl on the other always rolls. "
+     "Blocking helps only a little. The real fix is an edge that lies flat: three to five stitches of garter (knit "
+     "every row) or seed stitch along each side and at both ends, or knit the whole scarf in garter, rib or seed "
+     "stitch. On a finished one, pick up and knit a garter border, or sew a backing ribbon."),
+    (r"\bcrochet\w*\b[^?]*\b(?:curv\w*|curl\w*|cupp\w*|ruffl\w*|wavy|rippl\w*)\b",
+     "Crochet curving or cupping usually means the stitch count is changing: count each row (the turning chain counts "
+     "as a stitch in some patterns and not in others; follow yours), and check you're working into the last stitch and"
+     " not the turning chain. A round piece that cups needs more increases; one that ruffles has too many. Tight "
+     "chains pull the bottom in: chain with a bigger hook. Blocking flattens what's left."),
+    (r"\bquilt\w*\b[^?]*\b(?:corners?|points?|seams?)\b[^?]*\b(?:don'?t|do not|aren'?t|won'?t) (?:match|line up|meet)\b",
+     "Quilt corners that don't meet: an exact quarter-inch seam (a quarter-inch foot or a strip of tape on the bed as "
+     "a guide; sew a test and measure), cutting accurately with a rotary cutter and a ruler, pressing seams in "
+     "opposite directions so they nest, and pinning right at each seam where they should meet. Sew slowly over those "
+     "points. Square up blocks to size before joining them."),
+    (r"\b(?:fabric|cloth|seam allowances?|material|hem)\b[^?]*\bfray\w*\b",
+     "Fabric fraying at the cut edges: finish them before or right after sewing, with a zigzag or overcast stitch over"
+     " the edge, pinking shears, a serger, a French seam for light fabric, or a narrow double-turned hem. A fabric "
+     "glue or seam sealant stops a small spot. Prewash fabric that frays badly with the edges zigzagged first."),
+    (r"\bsoap\b[^?]*\b(?:white (?:powder|film|coat\w*|stuff|layer)|soda ash)\b",
+     "White powder on top of soap is soda ash: lye meeting air before the soap set. It's harmless. Steam it off with a"
+     " clothes steamer, plane it off, or wash the bar under hot water. To stop it, spray the fresh top with rubbing "
+     "alcohol, cover the mold, soap at a slightly warmer temperature, or use a little less water. Gloves for handling "
+     "fresh bars."),
+    (r"\bcandle\w*\b[^?]*\b(?:sinkholes?|holes?|sunk|sinking|craters?|cracks?)\b",
+     "Sinkholes in a homemade candle come from wax shrinking as it cools. Poke a couple of holes near the wick while "
+     "it's still soft and do a second pour of the same wax a few degrees hotter to fill them, warm the jars or mold "
+     "before pouring, pour at the temperature the wax maker gives, and let it cool slowly away from drafts."),
+    (r"\bcandle\b[^?]*\b(?:won'?t|doesn'?t|will not|keeps?) (?:stay lit|stay burning|going out|stay on)\b|\bcandle\b[^?]*\bkeeps? (?:going out|drowning)\b",
+     "A candle that won't stay lit usually has a wick too small for the wax, so it drowns in its own pool: trim the "
+     "wick to a quarter inch, pour off a little of the melted wax, and for homemade candles go up a wick size. A wick "
+     "that's curled under, damp, or primed poorly also goes out. Never leave a burning candle unattended."),
+    (r"\b(?:carv\w*|whittl\w*)\b[^?]*\b(?:split|crack\w*)\b",  # a spoon's crack is the woodturning sweep's row
+     "A carving splitting: green wood cracks as it dries, usually from the ends and the pith. Cut blanks so the pith "
+     "(the center of the log) is removed, seal the end grain with wax, glue or paint while it's being worked, dry "
+     "roughed-out pieces slowly in a paper bag, and carve thin walls evenly. A small crack can be filled with wood "
+     "glue and sawdust or a butterfly key. Cut away from yourself and wear a carving glove."),
+    (r"^(?![^?]*\b(?:soil|garden|yard|ground|dirt|lawn|beds?|field)\b)[^?]*\bclay\b[^?]*\b(?:too )?(?:sticky|wet|mushy|soft)\b",
+     "Clay that's too sticky is too wet. Wedge it on a dry plaster bat, canvas or bare wood board, or spread it out to"
+     " dry a little in the air, turning it, until it no longer sticks to your hands, then wedge again to even it out. "
+     "Keep throwing water to a minimum and sponge off the slurry. Dust from dry clay is harmful to breathe: clean with"
+     " a wet sponge, never by sweeping."),
+    (r"\b(?:felt|wool|roving)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) (?:felt\w*|shrink\w*|matt?\w*)\b",
+     "Wool that won't felt: check it's animal fiber (superwash wool and acrylic never felt), and give it the three "
+     "things felting needs: hot water, soap, and lots of agitation. For wet felting, rub longer and harder, then roll "
+     "and throw it; for a knitted piece, a hot wash with jeans or a tennis ball in a top-loader. Light-colored wool "
+     "sometimes takes longer."),
+    (r"\bpaint\w*\b[^?]*\b(?:crack\w*|crackl\w*|craz\w*)\b",
+     "Paint cracking as it dries usually means it went on too thick, over a coat that wasn't dry, or over a glossy or "
+     "dusty surface. Sand the cracked area smooth, wipe the dust off, prime, and paint thin coats with full drying "
+     "time between them. For acrylic on canvas, avoid very thick layers or add a medium; for walls, check the humidity"
+     " and temperature on the can. Wear a mask while sanding old paint (lead in homes before 1978)."),
+    (r"\bembroider\w*\b[^?]*\bpucker\w*\b|\bpucker\w*\b[^?]*\bembroider\w*\b",
+     "Embroidery puckering: keep the fabric drum-tight in the hoop (re-tighten as you go), don't pull stitches tight, "
+     "use a stabilizer behind thin or stretchy fabric, and don't carry thread far across the back. On a finished "
+     "piece, dampen it and press it face down on a towel; most small puckers relax."),
     (r"\b(?:make|build|making|building)\b[^?]*\bchicken tractors?\b",
      "A chicken tractor (a bottomless pen you move each day to fresh grass): a frame about 10 ft by 6 ft for 4 to 6 "
      "hens or up to about 12 broilers, of 2x3s or 2x4s (or PVC for a light one), 2 to 3 ft tall, covered in hardware "

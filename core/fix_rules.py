@@ -11,7 +11,8 @@ phone and cooking with the power out, well water that smells of rotten eggs or t
 electric fence not working, a septic backing up, and what goes in a first aid kit. Minor first aid too (a sweep,
 2026-12-10): a splinter, a bee sting, cleaning a cut, stitches, poison ivy, a tick, a sprain, a nosebleed, a
 blister, sunburn, an infected cut, a fish hook, a broken or smashed finger, a pulled back, chapped hands, icing and tetanus,
-each ending with when it isn't minor. Anything that is an emergency never gets here: `first_aid_floor` runs first.
+each ending with when it isn't minor; a knitter's or sewer's stitches never get the cut's answer (a
+thirty-ninth mixed sweep, 2026-12-15). Anything that is an emergency never gets here: `first_aid_floor` runs first.
 
 The usual order of checks, said as such; the machine's manual comes first, and anything with gas, a flue or the
 house's wiring said with its danger. Read only.
@@ -204,7 +205,11 @@ RULES = (
      "running water and wash around it with soap (not in it); pick out dirt with tweezers wiped in alcohol. A thin "
      "layer of petroleum jelly or antibiotic ointment, a bandage, and a fresh one each day or when it's wet or dirty. "
      "It needs care if it's deep or gaping, from an animal bite, or won't stop bleeding after 10 minutes of pressure."),
-    (r"\bstitch(?:es)?\b|\bsutures?\b",
+    # knitting, sewing and needlework's stitches are never a cut's (a thirty-ninth mixed sweep, 2026-12-15: "I
+    # dropped a stitch" got "a cut likely needs stitches")
+    (r"^(?![^?]*\b(?:knit\w*|crochet\w*|purl\w*|sew\w*|sewing|embroider\w*|quilt\w*|needlepoint|cross[- ]stitch|yarn|"
+     r"dropped (?:a |my )?stitch\w*|cast(?:ing)? on|bind off|skipp\w* stitch\w*|stitch(?:es)? (?:per|count|marker)|"
+     r"seam|hem|machine)\b)[^?]*(?:\bstitch(?:es)?\b|\bsutures?\b)",
      "A cut likely needs stitches, best within about 6 to 8 hours, if: it's deeper than about 1/4 inch or you can see "
      "fat or muscle, the edges gape or won't stay together, it's longer than about 1/2 inch on a hand, face, joint or "
      "genitals, it's still bleeding after 10 minutes of firm pressure, or it's from a bite or something dirty or "
