@@ -501,7 +501,8 @@ TOOLCARE = (
      "the top until the eye slips on tight for its last inch, drive it home by rapping the handle's butt down on a "
      "stump, saw off all but about 1/8 inch above the head, then drive a glued hardwood wedge into the kerf and a "
      "steel wedge across it. Soak it in linseed oil. Never use one with a loose head: it can fly off."),
-    (r"\b(?:replac\w*|new|fix\w*)\b[^?]*\b(?:shovel|spade|rake|hoe|fork|pitchfork) handles?\b",
+    (r"\b(?:replac\w*|new|fix\w*)\b[^?]*\b(?:shovel|spade|rake|hoe|fork|pitchfork) handles?\b"
+     r"|\b(?:shovel|spade|rake|hoe|fork|pitchfork) handle (?:broke|snapped|cracked|is (?:broken|cracked|snapped))\b",
      "Replacing a shovel handle: drill out or grind off the rivet, pull the old handle (heat the socket a little "
      "if it's stuck, never near anything flammable), shape the new handle's end with a rasp to fill the socket "
      "snugly with the grain in line with the blade, tap it in, drill through and fit a new rivet or a bolt with a "

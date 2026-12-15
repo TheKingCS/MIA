@@ -803,6 +803,39 @@ RULES = (
     # wiring a barn (an electrical sweep, 2026-12-13: it went to the model); power run to one stays the shed row's
     # a nineteenth mixed sweep (2026-12-14): shop troubles said as they are, each went to the model
     # a thirty-first mixed sweep (2026-12-14): shop and tool troubles said as they are, each went to the model
+    # a fifty-fifth mixed sweep, 2026-12-15: workshop troubles said as they are
+    (r"\bcircular saw\b[^?]*\b(?:cut\w* crooked|wander\w*|won'?t cut straight|bind\w*|kick\w* back)\b",
+     "A circular saw cutting crooked: clamp a straightedge (a factory plywood edge or a level) as a guide and "
+     "run the saw's base along it, and watch the blade, not the line on the base. Check the blade is square to "
+     "the base with a square (the bevel set at 0 can drift) and that it's sharp and straight. Support the board"
+     " on both sides of the cut so the kerf doesn't close and pinch the blade: a pinch is what kicks it back. "
+     "Stand to one side of the saw, never behind it."),
+    (r"\b(?:hand |block |jack |smoothing )?plane\b[^?]*\b(?:chatter\w*|skipp\w*|tear\w* out|tearing out|digging in|digs in)\b",
+     "A hand plane chattering: the iron is dull or not bedded firmly. Sharpen and hone it, then check the cap "
+     "iron (chip breaker) sits tight to the iron with no gap for shavings, about 1/32 in back from the edge. "
+     "Tighten the lever cap a little, set a finer cut, and close the mouth if it adjusts. Plane with the grain,"
+     " skewed a little; tear-out means going against the grain, so turn the board around."),
+    (r"\b(?:impact driver|drill)\b[^?]*\bstripp\w* (?:the )?screws?\b|\b(?:bit|driver bit)\b[^?]*\b(?:cam\w* out|keeps? slipping out)\b",
+     "An impact driver stripping screw heads: the bit is the wrong size or worn (a #2 Phillips fits most deck "
+     "and wood screws, and a worn bit slips), so use a fresh one, or square or Torx screws, which hardly strip."
+     " Push straight in line with the screw, start slow and let the impacts do the work. Pre-drill hardwood and"
+     " near the ends. For a head already stripped, a rubber band between the bit and the head, then a screw "
+     "extractor."),
+    (r"\bscrews?\b[^?]*\b(?:strip\w* out|keep spinning|won'?t (?:tighten|bite|hold))\b|\bscrew holes?\b[^?]*\bstripped\b",
+     "A screw spinning in a stripped hole: glue in a couple of wooden toothpicks or a sliver of wood (or a "
+     "hardwood dowel for a big hole), let it dry, trim flush and drive the screw again. Or move the screw over,"
+     " use a longer or thicker one, or set the driver's clutch lower so it stops before stripping. In "
+     "particleboard, a dowel glued in or an insert holds better."),
+    (r"\b(?:bench )?vi[cs]e\b[^?]*\b(?:won'?t hold|doesn'?t hold|slips?|slipping|won'?t (?:tighten|clamp|close))\b",
+     "A vise that won't hold: clean and oil the screw and the slide (sawdust and rust stop it closing fully), "
+     "check the jaws meet flat and square (a worn or tilted jaw grips only one edge), and fit or renew the "
+     "wooden or soft jaw liners for a better grip. A cast iron vise with a cracked body is done: never strike "
+     "it to tighten. A piece longer than the jaws needs support at the far end."),
+    (r"\bmiter saw\b[^?]*\b(?:not square|aren'?t square|isn'?t square|out of square|crooked)\b|\bmiter saw cuts\b[^?]*\boff\b",
+     "Miter saw cuts not square: unplug it, lower the blade and check it with a reliable square against the "
+     "fence (the miter at 0) and against the table (the bevel at 0). Adjust the detent or the fence and the "
+     "bevel stop as its manual says. A five-cut test on a scrap board shows a tiny error. Let the blade reach "
+     "full speed and lower it slowly, the board tight to the fence; a dull blade also wanders."),
     (r"\bband ?saw\b[^?]*\b(?:drift\w*|wander\w*|pull\w* (?:to one side|left|right)|won'?t cut straight|cuts? crooked)\b",
      "A bandsaw blade drifting: a dull or wrongly tensioned blade is the usual cause, so try a sharp one tensioned to "
      "the saw's scale first. Then track it centered on the upper wheel, set the guides and thrust bearings just "
@@ -1043,7 +1076,7 @@ RULES = (
      "degrees to the bit's axis (half of the usual 118 degree point), and swing the back of the bit down as you "
      "rotate it a little, so the edge has relief behind it. Do each lip the same length and angle, dipping it in "
      "water to keep it cool and blue-free. A cheap sharpening jig makes it far easier."),
-    (r"\b(?:keep|stop|prevent)\b[^?]*\btools?\b[^?]*\b(?:rust\w*)\b",
+    (r"\b(?:keep|stop|prevent)\b[^?]*\btools?\b[^?]*\b(?:rust\w*)\b|\btools?\b (?:are|keep|keeps) rusting\b",
      "Keeping tools from rusting: store them dry, never in a damp shed or on a concrete floor, and wipe them clean "
      "and dry after use. A light coat of oil, paste wax or a rust inhibitor on bare steel, a few silica gel or "
      "VCI (vapor corrosion inhibitor) packets in the toolbox, and a dehumidifier in a damp shop all help."),

@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-fifth mixed day (workshop troubles said as they are, 2026-12-15: 14 of 30 went to the model, eight
+    # with an answer shop_facts or equipment_rules had): shop_facts' new RULES rows (a crooked circular saw, a
+    # chattering plane, stripped screws and holes, a vise, a miter saw) and older rows widened (a broken shovel
+    # handle, tools rusting). "The router is burning the edge" gets first_aid_floor's fire answer, a question
+    # for Zac.
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) drill bit keeps slipping(?: in the chuck)?|(?:my|our|the) (?:bench )?grinder(?: wheel)? is (?:wobbling|vibrating|shaking)|(?:my|our|the) circular saw is cutting crooked|(?:my|our|the) (?:hand )?plane is chattering|(?:my|our|the) welder keeps sticking(?: to the metal)?|(?:my|our|the) (?:impact driver|drill) is stripping (?:the )?screws|(?:my|our|the) screws keep stripping out(?: of the wood)?|(?:my|our|the) (?:board|boards|lumber) (?:is|are) warped|(?:my|our|the) vi[cs]e won'?t hold(?: tight)?|(?:my|our|the) miter saw cuts aren'?t square|(?:my|our|the) tools are rusting(?: in the (?:shop|shed|garage))?"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:drill|tool|impact|saw) battery won'?t hold a charge|(?:my|our|the) (?:shovel|rake|hoe|spade) handle (?:broke|snapped)|(?:my|our|the) wheelbarrow tire is flat"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-fourth mixed day (camping and the outdoors said as they are, 2026-12-15: 26 of 30 went to the model,
     # seven with an answer woods_rules, craft_rules, offgrid_rules or fix_rules had): woods_rules' new CAMP rows and
     # older rows widened (ticks on a leg, a torn rain fly). "The bear got into the food" gets first_aid_floor's
