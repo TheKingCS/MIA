@@ -871,7 +871,8 @@ RABBITS = (
      "Rabbits on pasture: a floorless or wire-floored tractor (rabbits dig, so wire on the bottom with holes they can "
      "graze through), moved daily to fresh grass, with shade, water, a hide box and some pellets. Grass-fed fryers "
      "grow slower. Watch for heat, predators and coccidiosis."),
-    (r"\bangora\b",
+    # an eightieth mixed day (2026-12-15): a matted angora goes to its own row in GOATS_TWO
+    (r"^(?![^?]*\b(?:matted|mats|tangled|felted)\b)[^?]*?\bangora\b",
      "Angora rabbits grow wool, not fur, harvested every 3 to 4 months by plucking (when it loosens, English and "
      "French) or shearing (German and Giant). They need grooming every week or two so the wool doesn't mat, a clean "
      "dry cage, and high-fiber hay against wool block. About 8 to 16 oz of wool a year, spun into soft yarn."),
@@ -1693,6 +1694,34 @@ HENS = (
 # urinary calculi and shelter. After `STOCK`, so the older answers stay theirs.
 GOATS_TWO = (
     # a seventy-ninth mixed day (2026-12-15): home dairy, said as it is
+    # an eightieth mixed day (2026-12-15): wool and fiber, said as they are
+    (r"\b(?:sheep|ewe|ram|lamb|goat|alpaca|llama)\b[^?]*\b(?:got )?(?:nicked|cut)\b[^?]*\bshear\w*\b|\bshear\w*\b[^?]*\b(?:nicked|cut)\b[^?]*\b(?:sheep|ewe|ram|lamb)\b",
+     "A nick at shearing: small cuts are common. Stop the bleeding with pressure, clean it with dilute iodine "
+     "or chlorhexidine, and spray it with a wound spray that keeps flies off, since blowflies find fresh cuts "
+     "in warm weather. A deep cut, one that won't stop bleeding, a cut teat or penis sheath, or one that later "
+     "turns hot, swollen or smelly: call the vet. Check the animal's tetanus shot is up to date."),
+    (r"\b(?:llamas?|alpacas?|camels?)\b[^?]*\bspit\w*\b",
+     "Llamas and alpacas mostly spit at each other over food or mates; one that spits at a person is usually "
+     "scared or annoyed, or was bottle-raised and treats people like other llamas. Step back and give it space;"
+     " spit is harmless and washes off, though it smells. Don't push its head or yell. Calm, quiet handling, "
+     "catching it in a small pen instead of chasing it, and halter training help. A bottle-raised male that's "
+     "pushy with people can become dangerous as he grows: get advice from an experienced breeder."),
+    (r"\b(?:alpacas?|llamas?)\b[^?]*\b(?:toenails?|nails)\b",
+     "Alpaca and llama toenails need trimming every 2 to 3 months, more on soft ground. Have a helper hold the "
+     "animal against a wall, lift each foot, and use foot-rot shears or sharp hand pruners to trim the nail "
+     "level with the pad, a little at a time from the side; it shouldn't curl over or poke past the pad. Pink "
+     "or bleeding means too far: stop and press styptic powder on it. Doing it at shearing saves a catch."),
+    (r"\bwool blind\w*\b|\b(?:sheep|ewe|ram|lamb)\b[^?]*\bwool\b[^?]*\b(?:over|in|covering) (?:its |her |his |their )?eyes\b",
+     "Wool blindness is wool grown over a sheep's eyes so it can't see well, which makes it nervous, slow to "
+     "find feed and easier prey. Trim the wool around the eyes with blunt-tipped scissors or hand shears, "
+     "keeping your fingers between the blade and the eye, every few months between shearings. Some breeds need "
+     "it often, and open-faced sheep don't."),
+    (r"\bangora\b[^?]*\b(?:matted|mats|tangled|felted)\b",
+     "A matted angora rabbit: work the mats apart with your fingers and a wide-tooth comb, holding the skin "
+     "flat; cut out only those that won't come, with blunt scissors and a comb slid between the mat and the "
+     "skin first, because rabbit skin tears very easily. Blow the coat out with a pet blower once a week, keep "
+     "the floor clean and dry, and harvest the wool every 3 to 4 months. A rabbit that stops eating or passes "
+     "few droppings may have swallowed wool and needs a vet now."),
     (r"\b(?:goats?|doe|nanny)\b[^?]*\b(?:holding (?:her |back (?:her )?)?milk|won'?t let (?:her )?milk down|won'?t let down)\b",
      "A doe holding her milk: let-down follows calm and routine, so milk at the same times and place, with "
      "grain on the stand in front of her, and wash and massage the udder with a warm cloth for a minute first; "

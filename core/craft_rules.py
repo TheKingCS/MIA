@@ -3045,6 +3045,105 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
     # a chicken tractor (a fifth)
     # a thirty-ninth mixed sweep, 2026-12-15: needlework, soap, candles, carving and felting troubles
     # a seventy-second mixed sweep, 2026-12-15: clothes, boots and mending said as they are
+    # an eightieth mixed day (2026-12-15): wool and fiber, said as they are
+    (r"\b(?:fleece|wool|roving)\b[^?]*\b(?:full of|has|covered in|lots of) (?:hay|straw|seeds?|burrs?|vm|vegetable matter|chaff|stickers)\b",
+     "Hay and seeds in a fleece (vegetable matter): pick out the worst by hand while skirting, before washing, "
+     "since washing won't take it out. Shake the fleece over a slatted or wire skirting table: a lot falls out "
+     "when it's dry. After washing, combing or a flick carder on the locks gets out more than carding does. "
+     "Badly matted, seedy parts go to mulch. Next year, feed hay low, from a feeder that keeps it off their "
+     "backs, and a sheep coat keeps a fleece clean."),
+    (r"^(?![^?]*\b(?:sweaters?|socks?|hats?|mittens?|blankets?|scarf|scarves|shirts?)\b)[^?]*?\b(?:fleece|wool|roving|locks)\b[^?]*\bfelted\b",
+     "A fleece that felted in the wash was agitated or shocked: moved around, hit by a sudden change in water "
+     "temperature, or wrung while wet, warm and soapy. Badly felted wool can't be undone; lightly felted locks "
+     "can sometimes be teased apart and flicked or carded open, and the rest makes felt, stuffing or mulch. "
+     "Next time wash in mesh bags, lower it in and leave it still, keep every soak and rinse at the same heat "
+     "(about 140 F), lift it out instead of pouring water over it, and press it, never wring."),
+    (r"\b(?:wool|fleece|locks)\b[^?]*\b(?:greasy|sticky|still (?:greasy|oily|waxy)|gummy|tacky)\b",
+     "Wool still greasy or sticky after washing: the water cooled too much (lanolin melts out only in hot "
+     "water, about 140 F, and sets back on the wool as it cools), there wasn't enough soap or scour, or the "
+     "batch was too big. Wash it again in hot water with more soap and a smaller batch, and lift it out before "
+     "the water cools. Fine wools like Merino carry the most grease and often need three washes. A little left "
+     "in is fine for spinning."),
+    (r"\bsecond cuts?\b",
+     "Second cuts are short bits made when the shearer goes over the same spot twice, and they make little "
+     "lumps in the yarn. Shake the fleece out on a skirting table, cut side up, and many fall out; pick out the"
+     " rest, and comb rather than card if there are a lot. To avoid them, the shearer makes each blow once, "
+     "close to the skin, and never goes back over it."),
+    (r"\b(?:fleece|wool|locks?)\b[^?]*\b(?:has a break|break in it|is tender|snaps|breaks when (?:i )?pull\w*)\b",
+     "A break in a fleece is a weak spot in every lock at the same place, left by stress, illness, poor feed or"
+     " lambing months earlier: tug a lock at both ends and it snaps there. It can still be used: pull the locks"
+     " apart at the break and spin the longer pieces, or card it for soft woolen yarn or felt, but it won't "
+     "make strong smooth yarn. Steady feed and health all year prevent it."),
+    (r"\byarn\b[^?]*\b(?:keeps? )?(?:breaking|breaks|snapping|drifts? apart|pulls? apart)\b",
+     "Yarn breaking while spinning: too little twist for its thickness, the wheel pulling it on too hard, or "
+     "drafting thinner than the fiber can hold. Ease the brake or tension until it pulls on gently, treadle a "
+     "little faster or draft slower so more twist goes in before it winds on, and keep the yarn from thinning "
+     "out. When it breaks, lay the fluffy end over the fiber in your hand and let the twist run in to join "
+     "them."),
+    (r"\bspinning wheel\b[^?]*\b(?:squeak\w*|creak\w*|noisy|clunk\w*|knock\w*)\b",
+     "A squeaking spinning wheel needs oil where things turn: a drop of light machine oil, or the oil its maker"
+     " gives, on the axle and crank, the footman's joints, the treadle hinges and the flyer's bearings, every "
+     "spinning session. Wipe off the extra so it doesn't reach the yarn. A knock or clunk can be a loose joint "
+     "or fitting: tighten it."),
+    (r"\bdrive band\b[^?]*\b(?:slip\w*|loose|keeps? (?:coming|falling|jumping) off)\b",
+     "A drive band slipping is too loose: tighten the tension (the knob or the mother-of-all) a little at a "
+     "time, since too tight makes treadling hard. A stretched cotton band can be retied shorter, and a worn one"
+     " replaced. A band that keeps jumping off may be twisted, or the wheel and whorl out of line: check the "
+     "drive wheel runs true."),
+    (r"\byarn\b[^?]*\b(?:overspun|over-spun|too much twist|kinky|kinking)\b|\boverspun\b",
+     "Overspun yarn kinks back on itself: too much twist for how fast you're drafting. Treadle slower or draft "
+     "faster, move the band to a bigger whorl (a slower ratio), or add a little take-up so it winds on sooner. "
+     "Already spun, plying it the other way uses up much of the extra twist, and setting it (soaking it and "
+     "hanging it to dry with a light weight) calms it."),
+    (r"^(?![^?]*\b(?:pattern|needles?|hook)\b)[^?]*?\byarn\b[^?]*\b(?:too thick|lumpy|uneven|bumpy|slubby)\b",
+     "Thick, lumpy yarn is normal when you're learning, and practice evens it out. Draft a smaller amount of "
+     "fiber at a time and pull it out evenly before the twist reaches it; well-carded or combed fiber, split "
+     "into thin strips and pulled out a little first (predrafted), makes it easier. Treadle slowly and "
+     "steadily. Lumpy yarn still knits up fine, and some spinners make it on purpose."),
+    (r"^(?![^?]*\b(?:shirts?|clothes|whites|jeans|laundry|towels?)\b)[^?]*?\bdye\w*\b[^?]*\b(?:bled|bleeds|bleeding|ran|runs|washed out)\b",
+     "Dye bleeding in the wash wasn't fully set or wasn't rinsed out. With acid dyes on wool, the dye bath "
+     "should be nearly clear before you finish (add a splash more vinegar and hold the heat longer if it "
+     "isn't); then let it cool in the pot and rinse in water of the same temperature until it runs clear. "
+     "Natural dyes need a mordant to stay. To save a bled skein, simmer it again in water with a little vinegar"
+     " for 30 minutes, then cool and rinse. Wash dyed wool cool, on its own, with a wool wash."),
+    (r"\b(?:wool|yarn|fleece|roving|fib(?:er|re))\b[^?]*\b(?:won'?t|doesn'?t|didn'?t|not) (?:take|taking|absorb\w*|hold\w*) (?:the )?(?:dye|colou?r)\b",
+     "Wool that won't take dye: usually grease or soap left in it (scour it again in hot water), not enough "
+     "acid (vinegar or citric acid) in the bath for acid dyes, or water that never got hot enough, which needs "
+     "to be near a simmer (about 185 F). Cotton and other plant fibers won't take acid dyes at all, and natural"
+     " dyes need a mordant first, alum being the usual one."),
+    (r"\b(?:alpaca|llama)\b[^?]*\b(?:fleece|fiber|wool)\b[^?]*\b(?:dusty|dirty|sandy|full of dirt)\b",
+     "Alpaca fleece is dusty because alpacas roll in dirt. Shake it out well over a screen or skirting table "
+     "before washing: much falls out dry. Alpaca has little grease, so it washes in warm rather than hot water "
+     "with a gentle soap, two or three soaks without agitating it; or spin it unwashed after a good shake and "
+     "wash the yarn. Fewer bare dirt patches in their pen keep the next fleece cleaner."),
+    (r"\broving\b[^?]*\b(?:compacted|squashed|packed|hard to draft|won'?t draft)\b",
+     "Compacted roving: hold it at each end and give it a gentle snap and shake, or split it lengthwise into "
+     "thin strips and pull each out a little longer (predraft) so the fibers slide apart. A few hours in the "
+     "open air lets it fluff up, and steam held over it helps. Roving that has actually felted won't open: card"
+     " it again."),
+    (r"\b(?:drum )?carders?\b[^?]*\b(?:clogged|jammed|packed|full|stuck|wrapped)\b",
+     "A clogged carder: pull the fiber off with the doffer or a stiff brush, then clean the teeth with a "
+     "flicker or carding brush, brushing the way the teeth lean. Feed fiber in thin, open bits (tease the locks"
+     " first), not too much at once, and keep second cuts and hay out; packed fiber wraps the small drum. Keep "
+     "the carding cloth dry and never oil the teeth."),
+    (r"\b(?:drop )?spindle\b[^?]*\b(?:keeps? )?(?:falling|drops|dropping|falls|wobbl\w*)\b",
+     "A drop spindle falling means the yarn parted from too little twist: give it more spin before letting the "
+     "twist travel up, draft a little thicker, and try park and draft (spin it, catch it between your knees, "
+     "draft, then let it go) until it's easier. One that wobbles needs its whorl straight and the leader tied "
+     "snug at the hook. Practice over a bed or a rug."),
+    (r"\b(?:skein|hank)s?\b[^?]*\b(?:tangled|knotted|a mess|snarled)\b",
+     "A tangled skein: don't pull on the knot. Put it back over a swift, the back of a chair or your knees, "
+     "find the ends and the ties, and work from a loose end, passing the ball through the loops rather than "
+     "pulling yarn through them. Wind it into a ball slowly. Next time, tie each skein loosely in 3 or 4 places"
+     " with a figure eight before washing or dyeing it."),
+    (r"\blanolin\b[^?]*\b(?:hands?|skin|fingers|all over)\b",
+     "Lanolin on your hands is harmless for most people and good for the skin; it's why shearers' hands are "
+     "soft. Hot water and dish soap take it off; wash before touching clean wool. Gloves while skirting raw "
+     "fleece keep the dirt and dung off too. A rash or itch from it means a wool-fat allergy: wear gloves."),
+    (r"\bcotted\b|\b(?:fleece|wool)\b[^?]*\bmatted (?:on|near) the (?:sheep|skin)\b",
+     "A cotted fleece felted on the sheep, matted near the skin from grease, rain and rubbing, or poor health. "
+     "Lightly cotted locks can be teased open by hand and flicked or carded; a badly cotted fleece won't open "
+     "and is best for felting, rugs or mulch. Shearing on time, and a coat for fine-wooled sheep, prevent it."),
     (r"\bseams?\b[^?]*\b(?:is |are )?(?:coming apart|coming undone|split\w*|ripp\w*|open\w* up|unravel\w*)\b",
      "A seam coming apart: turn the garment inside out, pin the seam back along its old stitch line, and sew "
      "over it by machine or with a backstitch by hand, starting about 1/2 in into the good stitching on each "

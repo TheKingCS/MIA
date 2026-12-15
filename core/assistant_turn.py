@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eightieth mixed day (wool and fiber said as they are, 2026-12-15: 29 of 30 went to the model; fleece,
+    # washing, spinning, dyeing, carding, skeins, shearing nicks, llamas, alpaca nails, wool blindness and angora
+    # rows; "the shears are dull" and "the dye came out blotchy" could be garden shears or leather, so they stay)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )fleece is full of (?:hay|straw|seeds|burrs)|(?:the |my |our |a |an )fleece felted in the wash|(?:the |my |our |a |an )(?:wool|fleece) is (?:still )?greasy after washing|(?:the |my |our |a |an )fleece has second cuts|(?:the |my |our |a |an )fleece has a break in it|(?:the |my |our |a |an )yarn keeps breaking(?: on the wheel)?|(?:the |my |our |a |an )spinning wheel (?:squeaks|is squeaking)|(?:the |my |our |a |an )drive band keeps slipping|(?:the |my |our |a |an )yarn is overspun|(?:the |my |our |a |an )yarn is too thick and lumpy|(?:the |my |our |a |an )dye bled in the wash|(?:the |my |our |a |an )(?:wool|yarn) won'?t take the dye|(?:the |my |our |a |an )alpaca fleece is (?:dusty|dirty)|(?:the |my |our |a |an )roving is compacted|(?:the |my |our |a |an )(?:drum )?carder is clogged|(?:the |my |our |a |an )drop spindle keeps falling|(?:the |my |our |a |an )skein is tangled|(?:the |my |our |a |an )hand cards are pulling the wool|(?:the |my |our |a |an )lanolin is all over my hands|(?:the |my |our |a |an )fleece is cotted"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )sheep needs? shearing|(?:the |my |our |a |an )sheep got nicked while shearing|(?:the |my |our |a |an )llama spit on me|(?:the |my |our |a |an )alpacas? needs? (?:their|its) toenails trimmed|(?:the |my |our |a |an )sheep has wool blindness|(?:the |my |our |a |an )angora rabbit is matted"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )moths got into the wool"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-ninth mixed day (home dairy said as it is, 2026-12-15: 26 of 30 went to the model; curd, cheese,
     # yogurt, kefir, butter, buttermilk, mozzarella, ricotta, ghee, whey, milking gear, a doe holding her milk and
     # kicking at milking rows; "the goat won't stand for milking" meets the down-animal floor, reported to Zac)
