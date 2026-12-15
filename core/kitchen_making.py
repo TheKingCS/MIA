@@ -268,7 +268,7 @@ RULES = (
      "gets easier), then knead on a lightly floured counter: push away with the heel of your hand, fold back, turn a"
      " quarter, for about 10 minutes. Add as little extra flour as you can; slightly sticky dough makes better bread"
      ". Or skip kneading: a wetter dough left 12 to 18 hours does the work itself."),
-    (r"\bwhy (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense)\b",
+    (r"\bwhy (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense)\b|\bbiscuits (?:are|were|came out) (?:so |too )?(?:flat|dense|hard)\b",
      "Flat biscuits: the butter got warm (keep it and the buttermilk cold, and work fast), the dough was handled too"
      " much, the baking powder was old (it should fizz in hot water), or you twisted the cutter (press straight down"
      "). Bake them touching each other in a hot oven, 425 to 450 F, so they push each other up."),
@@ -1734,6 +1734,28 @@ COOKING = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a twentieth mixed sweep (2026-12-14): kitchen mishaps said as they are, each went to the model
     # a thirty-third mixed sweep (2026-12-14): everyday cooking troubles said as they are, each went to the model
+    # a seventy-third mixed sweep, 2026-12-15: kitchen mishaps said as they are
+    (r"\bcream\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|will not|didn'?t) (?:whip\w*|thicken\w*|get stiff|form peaks)\b",
+     "Cream that won't whip: it's too warm or too thin. It needs heavy cream or whipping cream (over about 30% "
+     "fat; half-and-half and milk won't whip), very cold, in a bowl and beaters chilled 10 minutes in the "
+     "freezer. Beat on medium-high. Ultra-pasteurized cream takes longer, so keep going. In a warm kitchen, set"
+     " the bowl in a bowl of ice."),
+    (r"\brice\b[^?]*\b(?:burned|burnt|scorched|stuck) (?:on |to )?(?:the )?bottom\b",
+     "Rice burned on the bottom: don't scrape it. Take the pot off the heat, scoop the good rice off the top "
+     "without disturbing the bottom, and the burnt smell mostly stays below. A piece of bread or an onion half "
+     "set on top for 10 minutes draws out some of the smell. Next time: the lowest heat once it boils, a tight "
+     "lid, the right water (about 1 1/2 to 2 to 1 for white rice) and no peeking, then 10 minutes off the heat "
+     "to finish. Soak the pot with baking soda and water to lift the crust."),
+    (r"\b(?:fried (?:food|chicken|fish)|the fry|batter|breading)\b[^?]*\b(?:is |was |came out |too )?(?:greasy|oily|soggy)\b",
+     "Greasy fried food: the oil was too cold, so food soaked it up instead of sealing. Use a thermometer and "
+     "keep the oil at 350 to 375 F, fry in small batches so it doesn't cool, let it come back up to temperature"
+     " between batches, and drain on a rack (not paper towels, which steam the bottom). Pat food dry before "
+     "battering. A fresh oil fries cleaner than old, dark oil."),
+    (r"^(?![^?]*\b(?:fridge|refrigerator|crisper|storage|stored|cellar|garden|freezer)\b)[^?]*?\b(?:vegetables|veggies|broccoli|green beans|zucchini|squash|carrots)\b[^?]*\b(?:are |came out |turned |too )?(?:soggy|mushy|limp and gray|overcooked)\b",
+     "Soggy vegetables: overcooked or crowded. Steam or boil them only until bright and crisp-tender (broccoli "
+     "and green beans 3 to 5 minutes), then drain right away; for roasting, a hot oven (425 F), a light coat of"
+     " oil and room between the pieces so they brown instead of steam. Salt after roasting, and dry washed "
+     "vegetables before cooking."),
     (r"\brice\b[^?]*\b(?:crunchy|hard|undercooked|still raw|not (?:done|cooked)|uncooked)\b",
      "Crunchy rice: the water ran out before it softened. Add 2 to 4 tablespoons of hot water (or broth), cover "
      "tightly, and cook on the lowest heat 5 to 10 minutes, then off the heat, still covered, another 10. Wet on "

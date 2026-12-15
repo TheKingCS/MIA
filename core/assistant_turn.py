@@ -4212,6 +4212,11 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-third mixed day (kitchen mishaps said as they are, 2026-12-15: 8 of 30 went to the model; cream, burnt
+    # rice, greasy frying and soggy vegetable rows in kitchen_making's COOKING)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )bread is gummy inside|(?:the |my |our )pie crust is soggy on the bottom|(?:the |my |our )rice (?:burned|burnt) on the bottom|(?:the |my |our )biscuits are flat|(?:the |my |our )fried (?:food|chicken|fish) is greasy|(?:the |my |our )vegetables are soggy|(?:the |my |our )(?:mashed )?potatoes are gluey|(?:the |my |our )cream won'?t whip"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-second mixed day (clothes, boots and mending said as they are, 2026-12-15: 22 of 30 went to the model;
     # seam, smelly boots, felting, snap, peeling patch and shoelace rows in craft_rules' MEND_TWO; a zipper off its
     # track no longer gets the barn door)
