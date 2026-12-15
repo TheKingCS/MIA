@@ -215,6 +215,110 @@ BUYING = (
 # power goes out in aquaponics?" got the fridge's answer); checked before `POND`. The greenhouse course's lessons
 # (cycling, pH, feeding) answer theirs first. Never soap or bleach where fish live.
 AQUA = (
+    # an eighty-fourth mixed day (2026-12-15): aquaponics and raising fish said as they are, each went to the model
+    # an eighty-fourth mixed day (2026-12-15): a bell siphon that won't start or won't stop, said as it is
+    (r"\bbell siphon\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) (?:start\w*|kick\w* in|trigger\w*|drain\w*|prim\w*)\b",
+     "A bell siphon that won't start: the water trickles over the standpipe instead of rushing, so there's too little "
+     "flow. Turn the pump up, or add a funnel or a reducer at the standpipe's top so the water falls in a rush and "
+     "seals it; check the bell's cap is airtight. Too much flow can also stop it, by keeping the water just level."),
+    (r"\bbell siphon\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not|never) (?:stop\w*|break\w*|shut off|end\w*)\b|"
+     r"\bbell siphon\b[^?]*\bruns? (?:constantly|all the time|nonstop)\b",
+     "A bell siphon that won't stop: the pump fills the bed as fast as the siphon drains it, or air can't get in to "
+     "break it. Turn the flow down, clear media and roots from the notches at the bell's base, and make sure the "
+     "notches sit above the drain's water so air reaches them; a small hole or snorkel tube near the bell's base helps."),
+    (r"\bnitrites?\b[^?]*\b(?:spik\w*|high|up|rising|climbing)\b|\b(?:high|spiking) nitrites?\b",
+     "Nitrite spiking: the bacteria that turn nitrite into nitrate haven't caught up (a new system, or after "
+     "overfeeding or a fish dying). Feed little or nothing for 2 or 3 days, change a third of the water with "
+     "dechlorinated water, and test daily until it's back to 0. If the fish are struggling, a little non-iodized salt "
+     "(about 1 lb per 120 gallons) stops nitrite getting into their blood; most plants take that much."),
+    (r"^(?!.*\bponds?\b).*\b(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish|bass|crappie)\b[^?]*\b(?:stopped eating|won'?t eat|not eating|isn'?t eating|aren'?t eating|off (?:their|its) feed)\b",
+     "Fish that stopped eating: check the water first. Too cold is the usual one (tilapia stop eating below about "
+     "68 F, catfish below 60 F), then ammonia or nitrite up, or low oxygen. Stress after handling or a new tank puts "
+     "them off for a few days, and a tilapia female holding eggs in her mouth won't eat. Scoop out food they leave, "
+     "so it doesn't foul the water."),
+    (r"\b(?:grow|media) beds?\b[^?]*\b(?:flood\w*|overflow\w*|won'?t drain|not draining|isn'?t draining)\b",
+     "A grow bed flooding: the water's coming in faster than it drains. Look at the siphon or standpipe first: roots "
+     "or gravel in the media guard, or a clogged drain; clear it. If the pump pushes more than the siphon can drain, "
+     "turn the flow down. Watch the fish tank's level meanwhile: a bed overflowing onto the floor can pump the tank "
+     "low, so turn the pump off if it drops."),
+    (r"^(?!.*\bponds?\b).*\b(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish|bass|crappie)\b[^?]*\bwhite spots?\b|\bich\b(?![^?]*\b(?:itch|ichi)\w*\b)",
+     "White spots like salt grains on fish: ich, a parasite. In aquaponics never use copper or most fish medicines: "
+     "they kill the bacteria and end up in your food. Instead, raise the water slowly to about 86 F for 10 days if "
+     "the fish can take it (tilapia and catfish can, trout can't), add salt at about 1 lb per 120 gallons, and vacuum "
+     "the bottom; the parasite dies off the fish."),
+    (r"^(?!.*\bponds?\b).*\b(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish|bass|crappie)\b[^?]*\b(?:dying|keep dying|died|are dead|dead)\b",
+     "Fish dying: net out the dead ones now, and test the water: ammonia, nitrite, pH and temperature, and look for "
+     "low oxygen (fish at the surface at dawn). Fix what's off: aerate, feed nothing for a day or two, and change a "
+     "third of the water. Look at the dead ones for sores, white spots or ragged fins. One a month is normal; several "
+     "a day is the water."),
+    (r"\bpump\b[^?]*\b(?:sump tank|fish tank|aquaponics?|grow bed)\b[^?]*\b(?:stopped|died|quit|isn'?t working|not working)\b|"
+     r"\baquaponics? pump\b[^?]*\b(?:stopped|died|quit|isn'?t working|not working)\b",
+     "The aquaponics pump stopped: keep air in the fish tank first (an air pump, or a battery bubbler). Then check "
+     "the power and the GFCI, and pull the pump to clear its intake and impeller of roots, snails and grit. Fish "
+     "with air are fine for hours; the beds dry out first, so hand water them if it's a long fix."),
+    (r"^(?!.*\b(?:fillets?|cook\w*|plate|dinner|eat|served|fry|fried)\b).*\b(?:fish tank|fish|aquaponics?|tilapia)\b[^?]*\btoo cold\b|\bwater\b[^?]*\btoo cold\b[^?]*\b(?:fish|tilapia)\b",
+     "A fish tank too cold: it depends on the fish. Tilapia stop growing below about 70 F and die near 50 F; catfish "
+     "slow below 60 F; trout, perch and bluegill are fine cold. Warm it with titanium aquarium heaters (about 3 to 5 "
+     "watts a gallon), cover the tank, and wrap or insulate it; a greenhouse helps most."),
+    (r"\b(?:fin rot|ragged fins|torn fins|fins? (?:are |is )?(?:rotting|frayed|ragged))\b",
+     "Fin rot: a bacterial infection, almost always from poor water or a bite. Test the water and change a third of it, "
+     "add salt at about 1 lb per 120 gallons, and look for a fin-nipper or sharp edges. Fins grow back once the water's "
+     "right. Antibiotics only in a separate hospital tank, never in an aquaponics system."),
+    (r"^(?!.*\b(?:boil\w*|pot|pan|beans|well|faucet|tap|toilet|washer|dishwasher|bath|tub|pool|hot tub|spa|soap)\b).*"
+     r"\b(?:water|tank|fish tank)\b[^?]*\b(?:foamy|foaming|foam|bubbles won'?t pop)\b",
+     "Foam on a fish tank that lingers is protein: too much feed, a dead fish somewhere, or a lot of waste. Look for "
+     "and remove anything dead, feed less, and change a third of the water. Foam where water splashes in that pops "
+     "within seconds is just the splash."),
+    (r"^(?!.*\bponds?\b).*\b(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish|bass|crappie)\b[^?]*\bjump\w* out\b",
+     "Fish jumping out: put a net or lid over the tank, which also keeps herons and cats off. A lot of jumping can mean "
+     "the water's off (low oxygen or ammonia up): test it."),
+    (r"\btrout\b[^?]*\b(?:too warm|too hot|overheating)\b(?![^?]*\b(?:oven|pan|grill|smoker|cook\w*|plate)\b)",
+     "Trout too warm: they need water below about 65 F, stress above 70 F and can die near 75 F, because warm water "
+     "holds little oxygen. Add aeration now, shade the tank, add cool water slowly, and stop feeding until it's "
+     "cooler. A summer system in a warm spot suits tilapia better."),
+    (r"^(?!.*\bponds?\b).*\b(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish|bass|crappie)\b[^?]*\b(?:floating sideways|floating upside down|on (?:its|their) sides?|swimming sideways|can'?t stay upright)\b",
+     "A fish floating sideways: one fish is often its swim bladder: move it to a bucket or a net in the tank, and skip "
+     "feeding 2 or 3 days. Several at once is the water: test ammonia, nitrite and oxygen and aerate now."),
+    (r"\bfish (?:food|feed|pellets)\b[^?]*\b(?:moldy|mouldy|mold|clumpy|wet)\b",
+     "Moldy fish food goes out: molds can make toxins that harm fish. Keep feed cool, dry and sealed, and buy only "
+     "what they'll eat in about 3 months, since the vitamins fade."),
+    (r"\b(?:fry|fingerlings|babies|baby fish)\b[^?]*\b(?:eaten|being eaten|disappearing)\b",
+     "Fry being eaten: adults eat them. Move fry to a separate tank or a breeder net, or give them thick plants and "
+     "hiding places. With tilapia, catch the female holding eggs in her mouth and let her release them apart."),
+    (r"^(?!.*\b(?:mattress|tires?|bike|bicycle|ball|pool float|compressor)\b).*\bair pump\b[^?]*\b(?:died|dead|stopped|quit|broke|"
+     r"isn'?t working|not working)\b",
+     "The air pump died: oxygen matters most, so fix it today. Meanwhile, lower the fish tank's level a little so the "
+     "return water splashes in, feed nothing, and keep a battery bubbler for next time."),
+    (r"\b(?:fish tank|tank water|aquarium)\b[^?]*\bcloudy\b",
+     "A cloudy fish tank: white is a bacterial bloom (a new tank or too much feed), green is algae (light), brown is "
+     "fine solids or tannins. Feed less, don't do a big water change on a white bloom, and filter the solids out; it "
+     "clears in days once the cause stops."),
+    (r"\bcrayfish\b[^?]*\b(?:escap\w*|getting out|climbing out|leaving)\b",
+     "Crayfish escaping: they climb hoses, cords and rough walls, mostly at night. Screen or lid the tank, keep the "
+     "sides smooth above the water, and take away anything they can climb. Many leaving at once means the water's off."),
+    (r"^(?!.*\bponds?\b).*\b(?:bluegill|perch|catfish|tilapia|fish)\b[^?]*\b(?:aren'?t growing|not growing|won'?t grow|stunted|stay small)\b",
+     "Fish that aren't growing: usually too many for the food, water too cold, or a low-protein feed. Thin them out "
+     "(eat the extras), feed a 32% protein pellet or more, as much as they clean up in 5 minutes, and keep the water "
+     "in their growing range."),
+    (r"\bph\b[^?]*\b(?:keeps? (?:dropping|falling|going down)|dropping|crash\w*)\b[^?]*\b(?:aquaponics?|fish tank|fish|system)\b|"
+     r"\b(?:aquaponics?|fish tank)\b[^?]*\bph\b[^?]*\b(?:keeps? (?:dropping|falling|going down)|dropping|crash\w*)\b",
+     "pH dropping in aquaponics is normal: the bacteria make acid as they work. Buffer in small steps, alternating "
+     "calcium carbonate (crushed oyster shell or garden lime) and potassium bicarbonate, aiming for 6.8 to 7.0, and "
+     "never move it more than about 0.2 a day."),
+    (r"\bworms?\b[^?]*\b(?:grow|media) beds?\b[^?]*\b(?:died|dying|dead|gone)\b|\b(?:grow|media) beds?\b[^?]*\bworms?\b[^?]*\b(?:died|dying|dead)\b",
+     "Worms dying in a grow bed: they drown where the bed never drains or goes airless, or cook in a hot bed. Keep the "
+     "flood and drain working so the bed breathes, shade it in summer, and add more red wigglers to the top layer; "
+     "they live on the solids and the roots."),
+    (r"\bduckweed\b[^?]*\b(?:took over|taking over|everywhere|too much|covering)\b",
+     "Duckweed taking over: skim it out with a net and feed it to the fish, chickens or ducks (it's rich in protein), "
+     "and grow it on purpose in a separate tub. In the fish tank a thin layer is fine; a thick mat cuts light and "
+     "oxygen."),
+    (r"\b(?:grow|media) beds?\b[^?]*\b(?:clogged|full|packed|choked)\b[^?]*\broots?\b",
+     "A media bed clogged with roots: pull the old root mats when you harvest, a section at a time, and let the worms "
+     "and bacteria break down what's left. A bed with dead, smelly spots needs that patch dug out and rinsed."),
+    (r"\b(?:rafts?|raft beds?|dwc)\b[^?]*\balgae\b",
+     "Algae in raft beds: light is reaching the water. Cover every gap, put lids in empty net pot holes and make the "
+     "rafts opaque. Algae steals nutrients and oxygen and clogs the pumps."),
     (r"\bnitrogen cycle\b",
      "The nitrogen cycle in aquaponics: fish give off ammonia (toxic to them); bacteria living on every wet surface turn "
      "it into nitrite (also toxic), and other bacteria turn that into nitrate, which plants take up as food. Cycling a "

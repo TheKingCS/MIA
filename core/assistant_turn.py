@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-fourth mixed day (aquaponics and raising fish said as they are, 2026-12-15: 28 of 30 went to the
+    # model; nitrite, not eating, flooding beds, ich, fin rot, dying fish, the pump, cold, trout too warm, fry,
+    # crayfish and stunting rows; "the fish are gasping at the surface" meets the animal floor and "the tank
+    # smells like rotten eggs" the gas leak floor, reported to Zac; "the water is foamy" and "the air pump
+    # died" could be anything's, so they stay)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )ammonia is (?:high|spiking|up) in (?:the |my )?(?:fish tank|aquaponics|tank)|(?:the |my |our |a |an )nitrites? (?:are|is) (?:spiking|high|up)|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:stopped eating|won'?t eat|(?:are|is) not eating|aren'?t eating)|(?:the |my |our |a |an )(?:grow|media) bed is (?:flooding|overflowing|not draining)|(?:the |my |our |a |an )bell siphon won'?t (?:start|stop|drain|trigger)|(?:the |my |our |a |an )ph keeps (?:dropping|falling) in (?:the |my )?(?:aquaponics|fish tank|system)|(?:the |my |our |a |an )plants are yellow in (?:the |my )?aquaponics|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:have|has) (?:white spots|ich|fin rot)|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:are|is|keep) dying|(?:the |my |our |a |an )pump in (?:the |my )?(?:sump tank|fish tank) stopped|(?:the |my |our |a |an )fish tank is too cold|(?:the |my |our |a |an )duckweed (?:took|is taking) over|(?:the |my |our |a |an )worms in (?:the |my )?(?:grow|media) bed died|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:are|is|keep) jumping out|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:are|is) too (?:warm|hot)|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:are|is) floating sideways|(?:the |my |our |a |an )fish (?:food|feed|pellets) (?:is|are) moldy|(?:the |my |our |a |an )fry are (?:being eaten|disappearing)|(?:the |my |our |a |an )media bed is clogged with roots|(?:the |my |our |a |an )raft beds? (?:have|has) algae|(?:the |my |our |a |an )fish tank is cloudy|(?:the |my |our |a |an )crayfish are (?:escaping|getting out)|(?:the |my |our |a |an )(?:fish|tilapia|catfish|trout|perch|bluegill|koi|goldfish) (?:aren'?t|are not|isn'?t) growing"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )fish tank water is green"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-third mixed day (seeds, grain and mushrooms said as they are, 2026-12-15: 29 of 30 went to the
     # model; moldy and crossed saved seed, bolted lettuce seed, lodging, threshing, chaff, smut, moldy cobs,
     # splitting bean pods, sorghum, buckwheat, flint corn, and mushroom logs, bags, spawn and pins rows)
