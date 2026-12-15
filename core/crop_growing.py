@@ -310,6 +310,77 @@ _ASK_FIRST = (" Ask a doctor or pharmacist first when pregnant or nursing, for a
 GARDEN_SEASON = (
     # a winter sweep (2026-12-13): beds put to bed, perennials in fall, roses through winter
     # an eighty-eighth mixed day (2026-12-15): potatoes, onions, garlic and root crops said as they are, each went to the model
+    # an eighty-ninth mixed day (2026-12-15): squash, cucumbers and melons said as they are, each went to the model
+    (r"\b(?:zucchini|squash|cucumbers?|pumpkins?|melons?)\b[^?]*\b(?:rot\w*|black|mushy|soft)\b[^?]*\b(?:tip|end|bottom|blossom end)\b",
+     "Zucchini rotting at the tip: an unpollinated fruit shrivels and rots from the blossom end (pick it off); a dark, "
+     "sunken end on a growing one is blossom end rot, from uneven water. Water deeply and evenly, mulch, and hand "
+     "pollinate if few bees visit: a male flower's pollen dabbed into a female (the one with a tiny squash behind it)."),
+    (r"\bcucumbers?\b[^?]*\b(?:curl\w*|crooked|bent|hooked|misshapen|skinny at one end)\b",
+     "Curled or crooked cucumbers: poor pollination (few bees, or hot weather), uneven water, or the fruit lying "
+     "against something as it grew. Water evenly, feed lightly, pick often, and trellis them so they hang straight. "
+     "They taste the same."),
+    (r"\bcantaloupes?\b[^?]*\b(?:isn'?t|not|won'?t|never) (?:ripen\w*|ripe)\b|\bwhen\b[^?]*\bcantaloupe\b[^?]*\bripe\b",
+     "A cantaloupe is ripe when it slips: the stem pulls free from the fruit with a light push (full slip), the skin "
+     "under the netting turns from green to tan, and it smells sweet at the blossom end. Cool weather slows it; stop "
+     "watering much the last week for sweetness. It won't ripen more off the vine."),
+    (r"\b(?:pumpkins?|squash|melons?|watermelons?)\b[^?]*\b(?:rott\w*|soft spots?)\b[^?]*\b(?:ground|bottom|underneath|soil)\b",
+     "Pumpkins rotting on the ground: the wet soil under them. Set each on a board, a tile, a flat stone or straw "
+     "mulch, turn them gently now and then, and water at the roots, not over the fruit. Pick any with soft spots and "
+     "use them now."),
+    (r"\b(?:squash|zucchini|pumpkins?)\b[^?]*\b(?:holes?|sawdust|frass)\b[^?]*\b(?:stem|base|vine)\b|\bsquash vine borers?\b|\bvine borers?\b",
+     "A hole at the base of a squash stem with sawdust-like frass is the squash vine borer, a caterpillar inside the "
+     "stem. Slit the stem lengthwise above the hole with a sharp knife, pull out the white grub, and bury that part of "
+     "the stem in soil so it roots again; keep it watered. Next year: row cover until it flowers, or a second planting "
+     "in midsummer after the moths are gone."),
+    (r"\bcucumbers?\b[^?]*\bhollow\b",
+     "Hollow pickling cucumbers come from uneven water or picking them too big, or waiting too long to pickle them. "
+     "Pick them small, water evenly, and pickle within a day; hollow ones float in the brine, so use them for relish."),
+    (r"\b(?:melons?|cantaloupes?|watermelons?|cucumbers?|squash|pumpkins?|zucchini)\b[^?]*\bleaves?\b[^?]*\b(?:brown|yellow|black|dark) (?:spots?|patches|blotches)\b",
+     "Spots on squash, melon and cucumber leaves: yellow spots turning brown between the veins, with grey fuzz under "
+     "them, are downy mildew; round brown spots with rings are alternaria or anthracnose. Pick off the worst leaves, "
+     "water at the roots in the morning, give them air and mulch so soil doesn't splash. Most crops still ripen; "
+     "rotate next year."),
+    (r"\b(?:pumpkin|squash|melon|watermelon|gourd)s? vines?\b[^?]*\b(?:taking over|took over|everywhere|spread\w*|too long|out of control)\b",
+     "A pumpkin vine taking over: pinch off the growing tip once it has 2 or 3 fruits set, and the side shoots past "
+     "them; the plant then feeds the fruit instead of the vine. Turn the vines back into the bed as they grow; bush "
+     "kinds or a trellis save room next year."),
+    (r"\bgourds?\b[^?]*\b(?:won'?t|aren'?t|not|never) dry\w*\b|\bdry\w*\b[^?]*\bgourds?\b",
+     "Drying gourds takes months: leave them on the vine until the vine dies, then cut with a few inches of stem and "
+     "set them somewhere airy, not touching, for 1 to 6 months. They mold on the outside (wipe it with diluted "
+     "bleach), which is normal; they're dry when they're light and the seeds rattle. Throw out any that go soft."),
+    (r"\bwinter squash\b[^?]*\b(?:isn'?t|not|un) ?ripe\b|\bwhen\b[^?]*\b(?:winter squash|butternut|acorn squash|pumpkins?)\b[^?]*\bripe\b",
+     "Winter squash is ripe when the rind is hard enough that a thumbnail won't dent it, the color is deep, and the "
+     "stem is dry and corky. Leave it on the vine until then, but pick before a hard frost; cure it 1 to 2 weeks "
+     "somewhere warm, then store it cool and dry."),
+    (r"^(?!.*\b(?:leaf|leaves|powder\w*|mildew|vines?|plants?|flowers?|stems?)\b).*\bcucumbers?\b[^?]*\b(?:turned |turning |going )?yellow\b",
+     "Yellow cucumbers are overripe: they were left too long and the seeds hardened. Pick them at 6 to 8 in (smaller "
+     "for pickling) every day or two once they start. Yellow kinds like lemon cucumbers are meant to be yellow."),
+    (r"^(?!.*\b(?:leaf|leaves|powder\w*|mildew|vines?|plants?|flowers?|stems?)\b).*\b(?:zucchini|squash|cucumbers?)\b[^?]*\b(?:shrivel\w*|shrink\w*|wither\w*)\b",
+     "A young zucchini that shrivels wasn't pollinated. Early on the plant makes mostly male flowers; once females "
+     "come (a tiny fruit behind the flower), bees should do it. If few visit, hand pollinate in the morning with a "
+     "male flower or a small brush. Hot spells and heavy rain stop pollination for a while."),
+    (r"^(?!.*\b(?:leaf|leaves|powder\w*|mildew|vines?|plants?|flowers?|stems?|pie|pies|bread|soup|latte|puree|purée|filling|muffins?|spice)\b).*\bpumpkins?\b[^?]*\b(?:pale|not orange|still green|won'?t turn orange|white\w*)\b",
+     "Pale pumpkins: picked early, or not enough sun on them. Turn them so the green side faces the sun, and leave "
+     "them until the stem is dry and hard. A picked one keeps coloring somewhere sunny and warm. Some kinds are white "
+     "or pale by nature."),
+    (r"\bwatermelons?\b[^?]*\b(?:white|pale|pink) (?:inside|flesh|in the middle)\b|\bwatermelons?\b[^?]*\bnot red\b",
+     "A watermelon white inside was picked too early. Next time look for three signs together: the curly tendril "
+     "nearest the melon dry and brown, a creamy yellow spot where it lay, and a dull, not shiny, rind. It won't ripen "
+     "off the vine."),
+    (r"\b(?:cucumbers?|squash|zucchini|pumpkins?|melons?)\b[^?]*\b(?:no|only male|don'?t have|haven'?t got) female flowers\b",
+     "No female flowers yet is usual early on: squash and cucumbers make male flowers first for a week or two. Too "
+     "much nitrogen, heat or too little light delays the females. Hold off on feeding, keep watering, and they come; "
+     "female flowers have a tiny fruit behind them."),
+    (r"^(?!.*\b(?:potato\w*|grapes?|tomato\w*|beans?|peas?|hops|kiwi|roses?|ivy|clematis|berr\w*|sweet potato\w*)\b).*\b(?:melon|squash|cucumber|pumpkin)?\s?vines?\b[^?]*\b(?:dying back|dying off|dying early|dried up early|died early)\b",
+     "Vines dying back early: from the base up, with a hole or frass at the stem, is the vine borer; wilting fast in "
+     "the heat with sticky sap is bacterial wilt (cucumber beetles carry it); leaves white or browning, mildew. Late "
+     "in the season it's just age: pick what's ripe and pull the plants."),
+    (r"\b(?:butternut|acorn|winter|spaghetti|hubbard) squash\b[^?]*\b(?:spots?|blotch\w*|patches)\b",
+     "Spots on a butternut: pale patches where it lay are just shade; sunken, dark, wet spots are rot, so use that "
+     "squash first and cut well around them; small corky scabs are harmless. Store only squash with clean, hard rinds."),
+    (r"\bspaghetti squash\b[^?]*\b(?:stringy|watery|mushy|soggy)\b",
+     "Spaghetti squash is meant to be stringy: that's the spaghetti. Watery or mushy means overcooked: roast it cut "
+     "side down at 400 F for 30 to 40 minutes, until a fork just goes in, then rake the strands and let them drain."),
     (r"\bpotato(?:es)?\b[^?]*\bscab\w*\b",
      "Potato scab: rough, corky patches on the skin. It's only skin deep, so peel and eat them. It's worse in dry, "
      "alkaline soil, after lime, wood ash or fresh manure. Next year: keep the soil evenly moist while tubers form, "

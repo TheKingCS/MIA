@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-ninth mixed day (squash, cucumbers and melons said as they are, 2026-12-15: 26 of 30 went to the
+    # model; rotting tips, curled and hollow cucumbers, ripeness, rot on the ground, vine borers, leaf spots,
+    # sprawling vines, gourds, yellow cucumbers, shriveling, pale pumpkins, white watermelon, female flowers,
+    # dying vines and stringy spaghetti squash rows; "the vines are dying back early" could be any vine, so it
+    # stays)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )zucchinis? (?:are|is) rotting at the tip|(?:the |my |our |a |an )squash flowers (?:fall|are falling) off(?: without (?:any )?fruit)?|(?:the |my |our |a |an )cucumbers are (?:curled|curling|crooked)|(?:the |my |our |a |an )(?:melons|cantaloupes?|watermelons?) split open|(?:the |my |our |a |an )cantaloupe isn'?t ripening|(?:the |my |our |a |an )pumpkins are rotting on the ground|(?:the |my |our |a |an )squash has a hole at the base of the stem|(?:the |my |our |a |an )pickling cucumbers are hollow|(?:the |my |our |a |an )(?:melon|squash|cucumber|pumpkin) leaves have (?:brown|yellow) spots|(?:the |my |our |a |an )pumpkin vines? (?:is|are) taking over(?: the (?:yard|garden))?|(?:the |my |our |a |an )gourds won'?t dry|(?:the |my |our |a |an )winter squash isn'?t ripe(?: yet)?|(?:the |my |our |a |an )cucumbers turned yellow|(?:the |my |our |a |an )zucchini is shriveling|(?:the |my |our |a |an )pumpkins are pale|(?:the |my |our |a |an )watermelon is white inside|(?:the |my |our |a |an )cucumber plants have no female flowers|(?:the |my |our |a |an )squash leaves are huge and there'?s no fruit|(?:the |my |our |a |an )(?:squash|melon|cucumber|pumpkin) vines are dying back(?: early)?|(?:the |my |our |a |an )butternut squash has spots|(?:the |my |our |a |an )spaghetti squash is stringy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )squash plants wilted overnight|(?:the |my |our |a |an )squash bugs are everywhere|(?:the |my |our |a |an )cucumber beetles are on the plants|(?:the |my |our |a |an )zucchini got huge overnight"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-eighth mixed day (potatoes, onions, garlic and root crops said as they are, 2026-12-15: 23 of 30
     # went to the model; scab, falling vines, hollow heart, blight, potato beetles, onion necks and rot, garlic
     # rounds, rust and scapes, hairy and green-shouldered carrots, woody radishes, root maggots, sweet potatoes,
