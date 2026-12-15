@@ -2021,7 +2021,7 @@ CRITTERS = (
      "Cockroaches: take away food and water: dishes done at night, food in sealed containers, crumbs swept, leaks "
      "fixed. Gel baits in small dots under sinks, behind appliances and in cracks, and boric acid dust in wall voids; "
      "no sprays near the baits. Seal gaps around pipes. A big infestation: a pest control service."),
-    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home)\b(?![^?]*\b(?:bites?|bitten)\b)",
+    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home|everywhere)\b(?![^?]*\b(?:bites?|bitten)\b)",
      "Fewer mosquitoes in a yard: tip out standing water weekly (buckets, tires, gutters, plant saucers, birdbaths: "
      "change it twice a week); mosquito dunks (BTi) in rain barrels and ponds, safe for animals; keep grass short; and "
      "a fan on the porch (they're weak fliers). Repellent with DEET, picaridin or oil of lemon eucalyptus on people."),
@@ -2074,7 +2074,7 @@ CRITTERS_TWO = (
      " bathroom and basement aired. Clear out old cardboard, papers and books from damp places, seal cracks "
      "along baseboards, and set sticky traps. Food-grade diatomaceous earth, dusted dry into cracks, finishes "
      "them."),
-    (r"\bhouse ?flies\b|\b(?:flies)\b[^?]*\b(?:in|inside) (?:my |the |our )?(?:house|home|kitchen)\b",
+    (r"\bhouse ?flies\b|(?<!fruit )\b(?:flies)\b[^?]*\b(?:in|inside) (?:my |the |our )?(?:house|home|kitchen)\b",
      "House flies: they breed in garbage, compost and manure outside, so keep trash cans closed and emptied, "
      "manure and compost away from the house, and pet waste picked up. Keep screens whole and doors shut, wipe "
      "up food, and use fly strips, a swatter or a fly trap baited outside, away from the door."),
@@ -2402,6 +2402,18 @@ LAUNDRY_TWO = (
 # walls, a stove top, a garbage can, a fridge, a deep-cleaned kitchen, a bathtub, a fireplace, a humidifier, a vacuum
 # filter, pillows, sheets and a kettle. Checked before the exclusion, with `CLEANING`.
 CLEANING_TWO = (
+    # a forty-eighth mixed sweep, 2026-12-15: pests and cleaning said as they are
+    (r"\bshowers?\b[^?]*\b(?:has|have|got|is|are) (?:mildew\w*|moldy|mold\w*|black spots)\b|\bmildew\w*\b[^?]*\bin (?:the |my |our )?shower\b",
+     "Mildew in the shower: spray it with white vinegar (or a bathroom cleaner), let it sit an hour, scrub and rinse. "
+     "For black stains left behind, a mix of 1 part bleach to 10 of water on a sponge, with the fan on and gloves, and"
+     " never with vinegar or ammonia (that makes a toxic gas). To keep it off: run the fan 20 minutes after every "
+     "shower, squeegee the walls, and leave the curtain or door open to dry. Black in the caulk itself won't wash out:"
+     " cut it out and recaulk."),
+    (r"\b(?:trash|garbage|kitchen|compost) (?:can|bin|pail)s?\b[^?]*\b(?:stinks?|smells?|reeks?|maggots?)\b",
+     "A trash can that stinks: empty it, hose or scrub it with hot water and dish soap, then a rinse with vinegar or a"
+     " little bleach water, and let it dry in the sun. A sprinkle of baking soda in the bottom and a sheet of "
+     "newspaper soak up drips. Bag and tie meat scraps (or freeze them until trash day), and keep the lid shut. "
+     "Maggots: pour boiling water in, then clean it."),
     (r"\bsoap scum\b",
      "Soap scum: spray with equal parts hot white vinegar and dish soap, leave 15 to 30 minutes, scrub with a "
      "non-scratch sponge, and rinse. Heavy buildup: a paste of baking soda and vinegar, or a magic eraser. A squeegee "
@@ -2679,7 +2691,7 @@ CLEANING = (
      "Sap off a vehicle: soften it with rubbing alcohol (isopropyl) or hand sanitizer on a soft cloth, held a minute, "
      "then wiped gently; a bug and tar remover works too. Wash the spot and wax it after, since alcohol strips wax. "
      "Never scrape it. Sap on hands or tools: cooking oil or butter, then soap."),
-    (r"\b(?:keep|get rid of)\b[^?]*\bspiders?\b|\bspiders?\b[^?]*\b(?:out of|in) the house\b",
+    (r"\b(?:keep|get rid of)\b[^?]*\bspiders?\b|\bspiders?\b[^?]*\b(?:out of|in) the house\b|\bspiders? (?:are|is) everywhere\b",
      "Spiders out of the house: seal the gaps they come in by (door sweeps, screens, caulk around windows and pipes), "
      "move woodpiles and leaf litter away from the walls, turn off or change outdoor lights to yellow (they draw the "
      "bugs spiders eat), and vacuum webs and egg sacs. Peppermint oil may help a little. A bite with spreading "
@@ -2731,7 +2743,7 @@ CLEANING = (
      "together in one wash, and never vinegar with bleach). Skip fabric softener on towels, use less detergent, move "
      "laundry to the dryer right away, and dry it fully. Clean the washer too (ask \"how do I clean my washing "
      "machine?\") and leave its door open between loads."),
-    (r"\bclean\w*\b (?:my |the |an |a )?oven\b(?! mitts?)",
+    (r"\bclean\w*\b (?:my |the |an |a )?oven\b(?! mitts?)|\b(?:my|the|our) oven is (?:really |so |very )?(?:dirty|filthy|greasy|caked)\b",
      "Cleaning an oven, without the harsh spray: take the racks out, spread a paste of 1/2 cup baking soda and a few "
      "tablespoons of water over the inside (not the heating element or the gas holes), leave it overnight, wipe it out "
      "with a damp cloth and a plastic scraper, then spray white vinegar where white residue is left and wipe again. "
@@ -2770,7 +2782,8 @@ CLEANING = (
      "little water make a scrub for sinks and tubs. 3% hydrogen peroxide disinfects, kept in its brown bottle. Label "
      "every bottle, and never mix: bleach with vinegar or ammonia makes toxic gas, and peroxide with vinegar in one "
      "bottle makes a corrosive acid."),
-    (r"\bclean\w*\b (?:my |the )?(?:windows?|glass|mirrors?)\b[^?]*\b(?:without|no) streaks?\b|\bstreak[- ]?free\b",
+    (r"\bclean\w*\b (?:my |the )?(?:windows?|glass|mirrors?)\b[^?]*\b(?:without|no) streaks?\b|\bstreak[- ]?free\b|"
+     r"\b(?:windows?|glass|mirrors?)\b[^?]*\b(?:streaky|streaked|have streaks|leave streaks)\b",
      "Streak-free windows: on a cloudy day or in shade (sun dries the cleaner into streaks). Equal parts white vinegar "
      "and water, or a few drops of dish soap in a bucket of warm water; wet the glass with a sponge or sprayer, then "
      "pull it dry top to bottom with a squeegee, wiping the blade after each pass, and finish the edges with a "

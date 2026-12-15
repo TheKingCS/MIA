@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-eighth mixed day (pests and cleaning said as they are, 2026-12-15: 22 of 30 went to the model, 15 with
+    # an answer house_fixes or animal_facts had, and fruit flies met the house fly answer): house_fixes' new rows (mildew
+    # in the shower, a stinking trash can) and older rows widened (a dirty oven, spiders, streaky windows, mosquitoes
+    # everywhere); animal_facts' groundhog under a building; rats in the barn are animal_care's.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?(?:mice|rats|a mouse|a rat) in (?:my|our|the) (?:kitchen|house|garage|basement|pantry|attic|walls?)|(?:my|our|the) shower (?:has|is) (?:mildew|moldy)|there(?: are| is|'s|s) (?:a |some )?fruit flies in (?:my|our|the) (?:kitchen|house)|there(?: are| is|'s|s) (?:a |some )?(?:cockroaches|roaches) in (?:my|our|the) (?:house|kitchen)|there(?: are| is|'s|s) (?:a |some )?snake in (?:my|our|the) (?:garage|house|basement|shed)|there(?: are| is|'s|s) (?:a |some )?raccoons? in (?:my|our|the) attic|(?:my|our|the) squirrels are in (?:my|our|the) attic|there(?: are| is|'s|s) (?:a |some )?squirrels in (?:my|our|the) attic|there(?: are| is|'s|s) (?:a |some )?termites in (?:my|our|the) (?:deck|house|wall|walls|porch)|there(?: are| is|'s|s) (?:a |some )?carpenter ants in (?:my|our|the) (?:wall|walls|house|deck)|(?:my|our|the) spiders are everywhere|there(?: are| is|'s|s) (?:a |some )?bed ?bugs|there(?: are| is|'s|s) (?:a |some )?ticks in (?:my|our|the) yard|there(?: are| is|'s|s) (?:a |some )?mosquitoes everywhere|(?:my|our|the) (?:carpet|rug) smells like (?:pet urine|dog pee|cat pee|pee|urine)|(?:my|our|the) grout is (?:black|dirty)|(?:my|our|the) oven is (?:really |so |very )?(?:dirty|filthy|greasy)|(?:my|our|the) windows are streaky|(?:my|our|the) (?:trash|garbage) can (?:stinks|smells)|(?:my|our|the) basement smells musty"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?(?:mice|rats|a mouse|a rat) in (?:my|our|the) (?:barn|coop|chicken coop|shed|feed room)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there(?: are| is|'s|s) (?:a |some )?skunk under (?:my|our|the) (?:porch|deck|shed|house)|(?:my|our|the) (?:groundhog|woodchuck) is under (?:my|our|the) (?:shed|porch|deck|barn)|there(?: are| is|'s|s) (?:a |some )?(?:groundhog|woodchuck) under (?:my|our|the) (?:shed|porch|deck|barn)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-seventh mixed day (fences, pasture, ponds and hay said as they are, 2026-12-15: 24 of 30 went to the
     # model, ten with an answer land_rules, shop_facts or animal_facts had): land_rules' new SPRING_LAND rows (an
     # overgrazed pasture, hay rained on, wet bales, round bales rotting, a field too wet to cut, a low pond, a green

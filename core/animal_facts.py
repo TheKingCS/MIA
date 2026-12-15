@@ -524,6 +524,14 @@ PREDATORS = (
      "42 to 48 in tall, powered by a fence charger (solar or plug-in) and a ground rod. It keeps foxes, dogs and "
      "raccoons out of a moving pasture. Keep the bottom clear of grass (it shorts it), test the voltage, and check "
      "it daily. Not against hawks or owls."),
+    # a groundhog under a building (a forty-eighth mixed sweep, 2026-12-15)
+    (r"\b(?:groundhogs?|woodchucks?)\b[^?]*\bunder\b|\bunder\b[^?]*\b(?:porch|deck|shed|house|barn)\b[^?]*\b(?:groundhogs?|woodchucks?)\b",
+     "A groundhog under the shed or porch: its burrow can undermine the floor and foundation. Find every hole (there's"
+     " usually a main one and an escape hole); fill all but the main one, and once you know it's out (stuff loose "
+     "newspaper in the hole; if it's still pushed out in two days, it's in), close the last one. Then a fence of "
+     "hardware cloth or wire around the base, buried a foot deep and bent out an L another foot, keeps it from coming "
+     "back. Don't seal one in during spring, when it may have young. Check your state's rules before trapping and "
+     "moving one."),
     (r"\bskunks?\b[^?]*\bunder\b|\bunder\b[^?]*\b(?:porch|deck|shed|house)\b[^?]*\bskunks?\b",
      "A skunk under the porch: wait until it goes out at night (sprinkle flour at the hole and look for tracks leading "
      "out), then close the hole with a one-way door or hardware cloth buried 12 in. Not in spring or early summer, when "
