@@ -193,9 +193,9 @@ def test_real_estate(world):
     assert page["totals"]["attention"] == 1
     assert card["depreciation"] is None  # no purchase price yet: nothing to depreciate
     world.real_estate.update_property(house.property_id, purchase_price=330000.0, land_value=55000.0,
-                                      purchase_date="2024-11-07")
+                                      purchase_date=(TODAY - timedelta(days=730)).isoformat())
     dep = estate_page(world, TODAY)["properties"][0]["depreciation"]
-    assert dep["year"] == 10000.0 and 19000 < dep["so_far"] < 21000  # 275,000 over 27.5 years, two years in
+    assert dep["year"] == 10000.0 and 19000 < dep["so_far"] < 21000  # 275,000 over 27.5 years, two years in (bought two years before today, so the test never ages out)
     with pytest.raises(ActionError, match="already tracked"):
         world.actions.propose(world, "property.track_upkeep", {"property_id": house.property_id})
 
