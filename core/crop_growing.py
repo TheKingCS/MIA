@@ -343,6 +343,82 @@ GARDEN_SEASON = (
 )
 
 HERB_GARDEN = (
+    # an eighty-seventh mixed day (2026-12-15): herbs and the herb garden said as they are, each went to the model
+    (r"\bbasil\b[^?]*\b(?:brown|black|dark) (?:spots?|patches|blotches)\b",
+     "Brown spots on basil: dark patches with a fuzzy grey-purple coat on the undersides are basil downy mildew: pull "
+     "and bag the plant (don't compost it) and grow a resistant kind next year (Prospera, Rutgers Devotion). Spots with "
+     "no fuzz are usually water splashing or a bacterial spot: water at the soil, in the morning, and space the plants "
+     "for air. Below 50 F, cold blackens it too."),
+    (r"\bcilantro\b[^?]*\bbolt\w*\b",
+     "Cilantro bolting: heat and long days do it, and once it flowers the leaves are done. Let it go to seed for "
+     "coriander, or for green seeds. Next time sow small batches every 3 weeks in spring and again in late summer, in "
+     "part shade, with a slow-bolt kind (Calypso, Santo), and pick often."),
+    (r"\bparsley\b[^?]*\b(?:yellow\w*|pale)\b",
+     "Yellow parsley: the outer, oldest leaves yellow as it grows, so pick those first. All of it yellowing: soggy "
+     "soil (it needs drainage), or it's hungry (a little compost or fish emulsion). Parsley lives two years: in its "
+     "second spring it flowers, yellows and is done, so sow fresh each year."),
+    (r"\bmint\b[^?]*\b(?:rust|orange (?:spots|bumps)|rusty)\b",
+     "Mint rust: orange-brown bumps under the leaves are a fungus. Cut the whole patch to the ground and bag the "
+     "cuttings (not the compost), thin it for air, and water at the soil. It comes back clean; if it returns every "
+     "year, start a new bed from a healthy plant elsewhere."),
+    (r"\bchives\b[^?]*\b(?:flop\w*|falling over|fell over|lying down)\b",
+     "Chives flopping over: it happens after they flower or in wet weather. Cut the whole clump down to 2 in and it "
+     "regrows fresh in weeks. A crowded clump flops more: divide it every 3 years in spring."),
+    (r"\bdill\b[^?]*\b(?:fell over|falling over|flop\w*|blew over|leaning)\b",
+     "Dill falling over: it's tall and top-heavy. Stake it or grow it in a block so the stems hold each other up, out "
+     "of the wind. Harvest what's down, and let a few heads seed: it comes back on its own."),
+    (r"\boregano\b[^?]*\b(?:spread\w*|everywhere|taking over|took over)\b",
+     "Oregano spreading: it creeps by runners. Cut it back hard after flowering, dig out the runners at the edges each "
+     "spring, and divide the clump every few years. In a pot or a bed with an edging it stays put."),
+    (r"\b(?:lemon balm|garlic chives|borage|chamomile|catnip|fennel|feverfew)\b[^?]*\b(?:everywhere|seeding|reseed\w*|"
+     r"spread\w*|taking over|took over)\b",
+     "An herb seeding everywhere: cut the flowers off as they fade, before the seed forms, and it stops. Pull the "
+     "seedlings while they're small (or pot them up to give away). Cutting the plant back by half mid-summer also "
+     "gives fresh leaves."),
+    (r"\b(?:potted |indoor )?(?:herbs?|basil|plants?)\b[^?]*\b(?:gnats|fungus gnats|little flies)\b",
+     "Gnats in potted herbs are fungus gnats, living in wet soil. Let the top inch dry between waterings (or water "
+     "from the bottom), put yellow sticky traps on the soil, and a thin layer of sand on top. For many, mosquito bits "
+     "(BTI) soaked in the watering water kill the larvae and are safe on food plants."),
+    (r"\bbasil\b[^?]*\bholes\b",
+     "Holes in basil: ragged holes with slime trails are slugs or snails; neat holes or skeleton leaves, Japanese "
+     "beetles; chewed edges, grasshoppers or caterpillars. Look at night with a flashlight. Hand-pick, set beer traps "
+     "for slugs, or cover young plants with row cover."),
+    (r"\btarragon\b[^?]*\b(?:no flavou?r|tasteless|bland|no taste|doesn'?t taste)\b",
+     "Tarragon with no flavor is likely Russian tarragon, which grows from seed and tastes of little. French tarragon "
+     "(the licorice one) grows only from cuttings or divisions: rub a leaf before you buy. Too much shade or feeding "
+     "dulls French tarragon too."),
+    (r"^(?!.*\b(?:horse|mare|gelding|window|weigh\w*|bathroom|fish)\b).*(?:\bbay\b[^?]*\bscale\b|\bscale\b[^?]*\bbay\b)",
+     "Scale on a bay tree: brown bumps on the stems and under the leaves, often with sticky leaves and black sooty "
+     "mold. Scrape them off with a fingernail, wipe the rest with rubbing alcohol on a cotton pad, then spray "
+     "horticultural oil or insecticidal soap every week for 3 or 4 weeks. Wash the leaves before you cook with them."),
+    (r"\bcilantro\b[^?]*\b(?:tastes?|smells?) (?:like )?soap\w*\b",
+     "Cilantro tasting like soap is in your genes, not the plant: a common smell gene makes some people pick up its "
+     "soapy compounds. Crushing or cooking it softens it a little. Parsley, Thai basil or mint stand in."),
+    (r"\bstevia\b[^?]*\b(?:not sweet|isn'?t sweet|bitter|no sweetness)\b",
+     "Stevia not sweet: the leaves are sweetest in full sun, late in summer, just before it flowers; pinch the flower "
+     "buds off to keep it there, and pick in the morning. Dried leaves are sweeter than fresh; the stems and flowers "
+     "are bitter."),
+    (r"\brosemary\b[^?]*\b(?:drying out|dried out|brown\w*|crispy|needles? (?:falling|dropping))\b",
+     "Rosemary browning or drying out is more often too much water than too little: wet roots rot and the top dries. "
+     "In a pot, water only when the top inch is dry, with a drainage hole and gritty soil; in the ground, a raised, "
+     "well-drained spot. Indoors in winter it wants the brightest window and a cool room."),
+    (r"\bthyme\b[^?]*\b(?:woody|leggy|bare)\b",
+     "Woody thyme is age: trim it by a third after it flowers, cutting into green growth but never into old bare wood, "
+     "which won't resprout. Replace a plant every 3 or 4 years from cuttings or layering."),
+    (r"\bsage\b[^?]*\b(?:leggy|woody|sprawl\w*|bare)\b",
+     "Leggy sage: cut it back by about a third in spring once new leaves show, just above a pair of buds, and lightly "
+     "after it flowers. Don't cut into bare wood. After 4 or 5 years it's best replaced with a cutting."),
+    (r"\blavender\b[^?]*\b(?:won'?t|doesn'?t|didn'?t|isn'?t|not|never) (?:bloom|flower)\w*\b",
+     "Lavender not blooming: too little sun (it needs 6 to 8 hours), soil too rich or fed (no fertilizer), or a plant "
+     "still young. Prune right after it flowers, never in fall, and never into the bare wood at the base."),
+    (r"\bchamomile\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not|never) (?:bloom|flower)\w*\b",
+     "Chamomile not flowering: it needs full sun and lean soil (feeding gives leaves, not flowers), and German "
+     "chamomile flowers about 8 to 10 weeks from seed. Roman chamomile flowers little; it's grown as a ground cover. "
+     "Pick the flowers every few days and it makes more."),
+    (r"\bdried herbs?\b[^?]*\b(?:moldy|mouldy|mold\w*|musty)\b",
+     "Moldy dried herbs weren't dry enough when they were jarred: throw them out. Next time dry them until a leaf "
+     "crumbles and the stems snap, then jar them. A few days in a jar, check for any moisture on the glass; if it's "
+     "there, dry them more."),
     (r"\b(?:harvest|pick|cut|gather)\w*\b[^?]*\bchamomile\b|\bchamomile\b[^?]*\b(?:harvest|pick|ready)\w*\b",
      "Harvesting chamomile: pick the flowers when they're fully open, the white petals flat or starting to fold "
      "back, on a dry morning; pinch or comb off just the flower heads. Pick every few days: the more you pick, "

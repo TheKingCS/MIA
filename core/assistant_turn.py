@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-seventh mixed day (herbs and the herb garden said as they are, 2026-12-15: 28 of 30 went to the
+    # model; basil spots and holes, bolted cilantro, yellow parsley, rosemary browning, mint rust, woody thyme and
+    # sage, lavender and chamomile not blooming, flopping chives and dill, spreading oregano and self-seeders,
+    # gnats, tarragon, scale on bay, soapy cilantro, stevia and moldy dried herbs rows)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )basil has (?:brown|black|dark) spots|(?:the |my |our |a |an )cilantro (?:bolted|is bolting)(?: already)?|(?:the |my |our |a |an )parsley is turning yellow|(?:the |my |our |a |an )rosemary is (?:drying out|turning brown)|(?:the |my |our |a |an )rosemary died over (?:the )?winter|(?:the |my |our |a |an )mint is taking over(?: the (?:bed|garden))?|(?:the |my |our |a |an )mint has rust(?: spots)?|(?:the |my |our |a |an )thyme is (?:woody|getting woody)|(?:the |my |our |a |an )lavender is turning (?:grey|gray)|(?:the |my |our |a |an )lavender won'?t (?:bloom|flower)|(?:the |my |our |a |an )chives are flopping(?: over)?|(?:the |my |our |a |an )dill fell over|(?:the |my |our |a |an )sage is getting leggy|(?:the |my |our |a |an )oregano is spreading everywhere|(?:the |my |our |a |an )(?:lemon balm|garlic chives) (?:is|are) (?:everywhere|seeding everywhere)|(?:the |my |our |a |an )chamomile isn'?t (?:flowering|blooming)|(?:the |my |our |a |an )herbs on the windowsill are leggy|(?:the |my |our |a |an )potted herbs have gnats|(?:the |my |our |a |an )basil has holes in (?:the|its) leaves|(?:the |my |our |a |an )dried herbs went moldy|(?:the |my |our |a |an )tarragon has no flavou?r|(?:the |my |our |a |an )bay (?:leaf )?(?:plant|tree) has scale|(?:the |my |our |a |an )cilantro tastes like soap|(?:the |my |our |a |an )stevia isn'?t sweet|(?:the |my |our |a |an )comfrey is spreading"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )basil is turning black|(?:the |my |our |a |an )basil keeps flowering"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-sixth mixed day (bread, sourdough and baking said as they are, 2026-12-15: 22 of 30 went to the
     # model; starter hooch and pink streaks, gummy sourdough, flat loaves, crusts, holes under the crust, dough
     # that won't rise, a yeasty taste, burned bottoms, blowouts, pie crust, rolls, pizza dough, tortillas, bagels
