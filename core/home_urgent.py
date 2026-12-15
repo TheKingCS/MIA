@@ -36,7 +36,7 @@ BURST = re.compile(r"\bwater heater\b.{0,20}\b(?:burst\w*|split|leaking everywhe
                    r"broken|split|cracked|is leaking|are leaking|leaking|spraying|gushing|blew)\b|\b(?:water|supply|main)"
                    r" lines?\b.{0,20}\b(?:burst\w*|broke|broken|split|leaking|spraying)\b|\bwater (?:is )?(?:spraying|"
                    r"gushing|pouring) (?:out|from|everywhere)\b")
-FROZEN = re.compile(r"\bfrozen (?:water )?pipes?\b|\bpipes?\b.{0,20}\b(?:froze|frozen|freezing up)\b|\bno water\b.{0,30}"
+FROZEN = re.compile(r"\bfroze (?:the |our |my )?(?:water )?pipes?\b|\bfrozen (?:water )?pipes?\b|\bpipes?\b.{0,20}\b(?:froze|frozen|freezing up)\b|\bno water\b.{0,30}"
                     r"\b(?:froze|frozen|freez\w*)\b")
 BASEMENT = re.compile(r"\b(?:basement|cellar|crawl ?space)\b.{0,25}\b(?:flood\w*|under water|full of water|filling (?:up )?"
                       r"with water|taking on water)\b|\bwater (?:is )?(?:in|coming into|pouring into|rising in) (?:the |my |"

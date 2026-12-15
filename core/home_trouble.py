@@ -41,7 +41,7 @@ TROUBLE = (
      "the water heater (turn it clockwise, or the lever across the pipe); a well's is at the pressure tank, and switch "
      "off the well pump's breaker too. " + _POWER + " Then open a faucet at the lowest point to drain the lines, "
      "move what you can out of the water, take photos for insurance, and call a plumber."),
-    ("frozen", re.compile(r"\b(?:pipes?|(?:water|kitchen|well|bathroom|supply) lines?|faucets?)\b.{0,15}\b(?:are |is )?"
+    ("frozen", re.compile(r"\bfroze (?:the |our |my )?(?:water )?pipes?\b|\b(?:pipes?|(?:water|kitchen|well|bathroom|supply) lines?|faucets?)\b.{0,15}\b(?:are |is )?"
                           r"froze(?:n)?\b(?!\s+(?:yogurt|food|"
                           r"pizza|treat|dinner))|\bno water\b.{0,30}\b(?:froze|frozen|freezing)\b|\bwhat (?:do|should) (?:i|we) do (?:if|when) (?:my |the |our )?(?:pipes?|water lines?) freeze\b|\bfrozen (?:pipes?|"
                           r"water lines?)\b"),

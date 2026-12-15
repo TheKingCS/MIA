@@ -4212,6 +4212,27 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-sixth mixed day (weather on the homestead said as it happened, 2026-12-15: 22 of 30 went to the model;
+    # hail, frost, wind, drought, deep snow and wildfire smoke rows; "the cold snap froze the pipes" now meets the
+    # frozen pipe floors; "the heat wave is here" stays with the model)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )hail (?:shredded|ruined|destroyed|wrecked|tore up) (?:the|our|my) (?:garden|tomatoes|plants|crops)|(?:the |my |our |a |an )snow (?:collapsed|crushed|flattened) (?:the|our|my) (?:hoop ?house|greenhouse|high tunnel)|(?:the )?(?:first )?frost came early|(?:the |my |our |a |an )late frost (?:got|killed|hit) (?:the|our|my) (?:blossoms|blooms|buds)|(?:the |my |our |a |an )(?:wind|storm) (?:knocked down|blew down|flattened) (?:the|our|my) corn"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:wind|storm) blew (?:the|our|my) (?:greenhouse|hoop ?house|coop|shed) (?:over|away)|(?:the |my |our |a |an )heat is (?:stressing|getting to) (?:the|our|my) (?:chickens|hens|goats|animals|pigs|rabbits)|(?:the |my |our |a |an )ice storm (?:broke|snapped) (?:the|our|my) (?:branches|trees|limbs)|(?:the )?forecast says (?:a )?hard freeze tonight|(?:the )?smoke from (?:the )?wildfires? is (?:bad|terrible|awful)|(?:the |my |our |a |an )gutters are (?:full of ice|frozen)|(?:the |my |our |a |an )garden is waterlogged|(?:the |my |our )?power is out (?:from|after|because of) the (?:storm|wind|ice storm)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )drought is (?:killing|burning up) (?:the|our|my) (?:pasture|grass|hay ?field)|(?:the |my |our |a |an )(?:heavy )?rain (?:flattened|knocked down) (?:the|our|my) (?:hay|alfalfa|oats|wheat)|(?:the |my |our |a |an )ground is frozen solid"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )rain washed out (?:the|our|my) driveway"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )generator won'?t start in the cold"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )snow is too deep for (?:the|our|my) (?:goats|sheep|animals|chickens)|(?:the |my |our |a |an )water troughs? froze over"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-fifth mixed day (wildlife around the homestead said as it is, 2026-12-15: 21 of 30 went to the model;
     # hawk, owl, opossum, bobcat, coyote, bat and armadillo rows in animal_facts' PREDATORS; "a fox took a hen"
     # stays the flock's own loss record)

@@ -1408,6 +1408,15 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
 )
 
 WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in the cold, the generator, checked first
+    # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    (r"\bgenerators?\b[^?]*\b(?:won'?t|can'?t|doesn'?t|will not|hard to) start\b[^?]*\b(?:cold|winter|freezing|frozen)\b|\b(?:cold|winter|freezing)\b[^?]*\bgenerators?\b[^?]*\b(?:won'?t|doesn'?t|will not) start\b",
+     "A generator that won't start in the cold: check the oil first. Thick summer oil drags in the cold, and a "
+     "low-oil sensor stops many from starting at all, so use the cold-weather weight the manual gives (often "
+     "5W-30) and fill it to the line. Choke fully on, and expect a few more pulls than usual. Old gas is the "
+     "next cause: gas a month or two old without stabilizer, or water in it that freezes in the line or "
+     "carburetor, so drain it and use fresh. A battery start may be too weak in the cold: charge the battery or"
+     " pull-start it. Store it somewhere sheltered and start it once a month, and once it's running, outdoors "
+     "only, 20 ft from the house."),
     (r"\bwinteriz\w*\b[^?]*\b(?:camper|rv|travel trailer|motorhome|fifth wheel|pop-?up)\b|\b(?:camper|rv|travel trailer)\b[^?]*\bwinter\w*\b",
      "Winterizing a camper: drain the fresh, gray and black tanks (dump and flush the black first), open the low-point "
      "drains and every faucet, and drain the water heater (power off, cold, then the plug or anode out). Then put the "

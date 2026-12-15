@@ -47,6 +47,14 @@ RULES = (
     # a whole-turn sweep, 2026-12-03: it went to the model
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # an eighteenth mixed sweep (2026-12-14): stock troubles said as they are, each went to the model
+    # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    (r"\bsnow\b[^?]*\b(?:too deep|so deep|piled up|drifted|deep)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b|\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b[^?]*\b(?:snowed in|in deep snow|stuck in (?:the )?snow|won'?t go out in the snow)\b",
+     "Deep snow for the animals: shovel or plow paths from the barn to the water, the feeder and a small yard, "
+     "because goats and sheep mostly won't wade through snow and will stay in. Give more hay than usual, as "
+     "much as they'll clean up in hard cold, since digesting hay is how they keep warm, and check the water "
+     "isn't frozen. Snow drifted against a fence makes a ramp they can walk over, and snow sliding off a roof "
+     "can land on them at the door, so clear both. Chickens stay out in a snowy run if you put down straw or "
+     "clear a patch. A barn roof that sags or creaks under snow: get the animals out and the roof cleared."),
     (r"\b(?:goats?|kids?|doe|wethers?)\b[^?]*\b(?:diarrhea|scours|runny (?:poop|droppings)|loose stools?)\b|"
      r"\b(?:diarrhea|scours)\b[^?]*\b(?:goats?|kids?|doe|wethers?)\b",
      "Diarrhea (scours) in a goat: check it's drinking, and its temperature (normal about 101.5 to 103.5 F); offer "
@@ -95,7 +103,7 @@ RULES = (
      "leaning post, a gate they lift). Goats: a woven field fence 4 ft or more with a hot wire at nose height inside, "
      "and gate latches they can't open. Check that they aren't hungry or bored, the usual reason they test it, and "
      "that nothing is chasing them in."),
-    (r"\b(?:water )?(?:trough|tank|waterer|bucket)\b[^?]*\b(?:froze|frozen|freezing)\b",
+    (r"\b(?:water )?(?:troughs?|tanks?|waterers?|buckets?)\b[^?]*\b(?:froze|frozen|freezing)\b",
      "A frozen trough: break the ice and give fresh water right away (a cow drinks 10 to 20 gallons a day, more when "
      "it's cold and the feed is dry). To keep it open: a tank heater or a floating de-icer on a GFCI outlet with the "
      "cord out of reach, a rubber tub (ice pops out), a bigger tank freezes slower, or a ball floating in it. Check it "

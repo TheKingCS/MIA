@@ -1257,7 +1257,7 @@ WINTER = (
      "new concrete (no salt the first winter) or concrete that's not air-entrained. Use it sparingly, shovel off the "
      "slush, and seal the concrete every few years. Calcium magnesium acetate is gentler; never ammonium nitrate or "
      "sulfate melters."),
-    (r"\bice dams?\b",
+    (r"\bice dams?\b|\bgutters?\b[^?]*\b(?:full of ice|frozen|iced up|froze)\b",
      "Ice dams come from heat leaking into the attic melting snow that refreezes at the cold eaves. The fix is a cold "
      "roof: seal the attic's air leaks (lights, pipes, the hatch), add insulation, and keep soffit and ridge vents open. "
      "Meanwhile, rake the bottom few feet of snow off from the ground with a roof rake, and heat cables along the eaves "
@@ -1323,7 +1323,16 @@ WINTER = (
 
 PREPARE = (
     # a forty-fifth mixed sweep, 2026-12-15: weather and storm troubles said as they are
-    (r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:power|electricity) (?:is|went|has gone|just went) (?:out|off)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?we (?:lost|have no) power\s*[?.!]*\s*$",
+    # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    (r"\b(?:wildfire|forest fire) smoke\b|\bsmoke from (?:the )?(?:wildfires?|forest fires?|fires)\b|\b(?:air quality|aqi)\b[^?]*\b(?:smoke|smoky|wildfires?)\b|\b(?:smoke|smoky)\b[^?]*\b(?:air quality|aqi)\b",
+     "Wildfire smoke: stay inside with windows and doors shut, run air conditioning on recirculate, and run a "
+     "HEPA air purifier in the room you sleep in (a box fan with a MERV 13 furnace filter taped to its back "
+     "works too). Outside, a well-fitted N95 mask helps; cloth and paper masks don't. Put off hard outdoor "
+     "work, and keep anyone with asthma, heart or lung trouble, older people, kids and anyone pregnant indoors."
+     " Animals feel it too: limit their exercise and keep plenty of fresh water out. Check the air quality "
+     "index (AQI): over 150 is unhealthy for everyone. If the fire itself is near, have bags and animals ready "
+     "and leave as soon as an evacuation order comes."),
+    (r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:power|electricity) (?:is|went|has gone|just went) (?:out|off)(?: (?:from|because of|after|in) (?:the )?(?:storm|wind|ice|snow))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?we (?:lost|have no) power\s*[?.!]*\s*$",
      "The power's out: check your breakers first; if the neighbors are dark too, report it to the power company (their"
      " outage line or app). Keep the fridge and freezer shut (a full freezer holds about 48 hours, a fridge about 4). "
      "Flashlights, not candles. Unplug electronics so the surge when it comes back doesn't hurt them, and leave one "
@@ -1367,12 +1376,12 @@ PREPARE = (
      "sewage and chemicals: throw out leafy greens, berries and anything eaten raw that it touched, and wait about 90 "
      "days before picking food crops in soil it covered unless they'll be cooked. Wash hands and boots after. Later, "
      "find where the water came from: a swale, a French drain or a rain garden moves it next time."),
-    (r"\b(?:trees?|branches|power lines?|everything)\b[^?]*\b(?:covered in ice|coated (?:in|with) ice|iced over|ice storm)\b",
+    (r"\b(?:trees?|branches|power lines?|everything)\b[^?]*\b(?:covered in ice|coated (?:in|with) ice|iced over|ice storm)\b|\bice storm\b[^?]*\b(?:broke|snapped|took down|brought down|downed)\b",
      "Trees covered in ice: stay out from under them and keep cars and animals away, because limbs snap without "
      "warning. Don't shake or knock the ice off; it breaks more limbs than it saves. Watch for lines pulled down by "
      "branches and stay 35 ft from any. Once it melts, cut broken limbs back cleanly to the branch collar, and leave a"
      " big tree that's split or hanging over the house to an arborist."),
-    (r"\b(?:too hot|heat wave|heatwave|scorcher|hot spell)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b|\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?)\b[^?]*\b(?:too hot|in the heat|heat stress\w*|overheating)\b|\bheat wave\b[^?]*\b(?:coming|on the way|this week)\b",
+    (r"\bheat\b[^?]*\b(?:stress\w*|getting to|is hard on)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b|\b(?:too hot|heat wave|heatwave|scorcher|hot spell)\b[^?]*\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?|cows?|cattle|sheep|horses?|dogs?|flock|herd)\b|\b(?:animals?|livestock|chickens?|hens|goats?|pigs?|rabbits?)\b[^?]*\b(?:too hot|in the heat|heat stress\w*|overheating)\b|\bheat wave\b[^?]*\b(?:coming|on the way|this week)\b",
      "A heat wave for the animals: shade over every pen and run, more fresh cool water than usual in several places "
      "(check it twice a day), and air moving, with fans in the barn and coop. Chores and handling only in the early "
      "morning. Chickens pant and hold wings out when hot: a shallow pan to stand in, frozen water bottles, and treats "
@@ -1389,7 +1398,7 @@ PREPARE = (
      "engine catches fire. Fill it outdoors, with fresh gas from an approved can, wipe up spills, and keep the can "
      "well away from the running generator. Never refuel it while it's running, and never run it indoors or in a "
      "garage. Fresh fuel with stabilizer stores best."),
-    (r"\b(?:greenhouse|hoop ?house|coop|chicken coop|shed|hutch|cold frame|carport|tent|canopy)\b[^?]*\b(?:blew over|blown over|blew away|tipped over|flipped|came down|collapsed)\b|\b(?:wind|storm)\b[^?]*\b(?:blew|tore|ripped) (?:the )?(?:\w+ )?roof off\b|\b(?:shed|coop|barn|greenhouse) roof\b[^?]*\b(?:blew|ripped|tore) off\b",
+    (r"\b(?:wind|storm)\b[^?]*\bblew (?:the |our |my )?(?:greenhouse|hoop ?house|coop|chicken coop|shed|hutch|cold frame|carport|tent|canopy) (?:over|away|down)\b|\b(?:greenhouse|hoop ?house|coop|chicken coop|shed|hutch|cold frame|carport|tent|canopy)\b[^?]*\b(?:blew over|blown over|blew away|tipped over|flipped|came down|collapsed)\b|\b(?:wind|storm)\b[^?]*\b(?:blew|tore|ripped) (?:the )?(?:\w+ )?roof off\b|\b(?:shed|coop|barn|greenhouse) roof\b[^?]*\b(?:blew|ripped|tore) off\b",
      "A coop, greenhouse or shed blown over or its roof torn off: animals first, catch and count them and check for injuries, and get them "
      "somewhere sheltered. Stay clear of broken glass, sharp metal and any power line, and wait for the wind to drop "
      "before lifting it. Then stand it back up with help and anchor it: ground anchors (screw-in earth anchors) or "

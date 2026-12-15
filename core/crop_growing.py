@@ -1316,6 +1316,46 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
     # a sixty-third mixed sweep, 2026-12-15: flower and houseplant troubles said as they are
     # a sixty-fifth mixed sweep, 2026-12-15: summer vegetable garden troubles said as they are
     # a seventieth mixed sweep, 2026-12-15: the garden in fall said as it is
+    # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    (r"\bhail\b[^?]*\b(?:shredded|destroyed|ruined|beat up|tore up|wrecked|damaged|hit|got|flattened)\b[^?]*\b(?:garden|plants|crops|tomato\w*|vegetables|beds|squash|lettuce|peppers)\b|\b(?:garden|plants|crops)\b[^?]*\b(?:shredded|damaged|ruined|beaten) by (?:the )?hail\b",
+     "A garden hit by hail: wait a day or two before judging, because most plants recover better than they "
+     "look. Trim off leaves that are shredded or hanging and stems snapped clean through, so rot doesn't start "
+     "in them; leave leaves that are only torn or holed, since they still make food. Tomatoes, peppers and "
+     "squash usually push new growth if the main stem isn't broken. Bruised fruit will rot, so pick it and use "
+     "it soon. Feed lightly and water evenly to help the regrowth. Shredded lettuce and greens can be cut back "
+     "to an inch and often regrow, and beans, greens and other quick crops can be sown again if there's season "
+     "left. Photograph the damage first if you'd claim it on insurance."),
+    (r"\b(?:late )?frost\b[^?]*\b(?:got|killed|hit|nipped|burned|damaged|froze)\b[^?]*\b(?:blossoms?|blooms?|flowers?|buds)\b|\b(?:blossoms?|blooms?|buds)\b[^?]*\b(?:froze|got frosted|frosted|frost ?bitten|frost damage)\b",
+     "Frost on the blossoms: wait 3 or 4 days, then cut a few flowers open. A dark brown or black center means "
+     "that flower is killed and won't set fruit; a green one is fine. Often only some are lost, and an apple or"
+     " pear tree needs only about 1 blossom in 10 to set a full crop, so a light frost may just thin it. "
+     "There's nothing to fix on the tree: don't prune or feed it for this, and it will bloom again next year. "
+     "Next time frost is forecast at bloom, cover small trees and bushes with a sheet or frost cloth down to "
+     "the ground, water the ground the day before, and pull row cover back over strawberries. Late-blooming "
+     "varieties, and planting on a slope rather than in a low spot where cold air pools, avoid most of it."),
+    (r"^\s*(?:hey mia,? )?(?:the |an |we (?:got|had) (?:an |the )?)?(?:first )?frost (?:came|is coming|hit|is here) early\b|\bearly frost\b[^?]*\b(?:came|hit|got|killed|is coming|coming|tonight)\b|\bwe (?:got|had) an early frost\b",
+     "An early frost: before the next cold night, pick everything tender that's ripe or close. Tomatoes showing"
+     " any color ripen indoors at room temperature, and green ones in a paper bag; also take peppers, summer "
+     "squash, beans, cucumbers and basil. The morning after, check what's left: blackened, water-soaked leaves "
+     "are killed, but plants are often only nipped on top, and covering them at night with frost cloth or old "
+     "sheets down to the ground (off by mid-morning) can carry them through the warm spell that often follows. "
+     "Kale, cabbage, carrots, beets, chard, lettuce and onions take a light frost and taste sweeter after it. "
+     "Winter squash and pumpkins with frost-damaged skin won't keep, so eat those first."),
+    (r"\b(?:wind|storm|rain)\b[^?]*\b(?:knocked|blew|flattened|laid|pushed) (?:down |over )?(?:the |my |our )?(?:sweet )?corn\b|\bcorn\b[^?]*\b(?:blew over|blown over|blown down|laid over|lodged|fell over)\b|\bcorn\b[^?]*\b(?:knocked down|flattened) by (?:the )?(?:wind|storm|rain|hail)\b",
+     "Corn knocked down by wind: young corn, before it tassels, usually straightens itself in a few days by "
+     "bending up from the lower joints, so leave it, or hill soil against the stalks on the leaning side. "
+     "Taller corn: stand it gently back up within a day or two and firm the soil around the base, or run twine "
+     "along the row to stakes. Stalks snapped through are done; don't force them. Ears on stalks that are down "
+     "but not broken still fill, but raccoons find them easier, so watch for them. Planting in blocks instead "
+     "of single rows, and hilling soil around the stalks at knee height, keeps it standing next time."),
+    (r"\bsnow\b[^?]*\b(?:collapsed|crushed|flattened|caved in|broke|bent)\b[^?]*\b(?:hoop ?house|greenhouse|high tunnel|low tunnel|cold frame)\b|\b(?:hoop ?house|greenhouse|high tunnel)\b[^?]*\b(?:collapsed|caved in|crushed)\b[^?]*\bsnow\b",
+     "A hoop house crushed by snow: stay out from under it until the snow is off and you know what's still "
+     "holding, because bent hoops can spring back. Pull the snow off from outside with a roof rake, or cut the "
+     "plastic to drop it if the cover is lost anyway. Inside, cold-hardy greens like spinach, kale and lettuce "
+     "often come through; dig out what's frozen after a thaw. Kinked steel hoops need replacing; check the end "
+     "walls and baseboards for cracks too. When you rebuild: a peaked (gothic) shape, purlins and cross braces "
+     "on every hoop, props under the ridge when heavy snow is forecast, taut plastic so snow slides, and "
+     "knocking snow off from inside with a soft broom as it falls."),
     (r"\bfrost\b[^?]*\b(?:killed|got|hit|nipped|burned)\b[^?]*\b(?:tomato\w*|peppers?|squash|beans|basil|cucumbers?|garden)\b|\b(?:tomato\w*|peppers?|squash|beans|basil|cucumbers?)\b[^?]*\b(?:got )?frost ?(?:bit|bitten|killed|nipped)\b",
      "Frost-killed tender plants (tomatoes, peppers, squash, beans, basil) won't come back: blackened, limp "
      "leaves mean the cells froze. Pick every fruit right away: green tomatoes ripen indoors, frosted squash "

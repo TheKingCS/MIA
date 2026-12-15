@@ -2009,6 +2009,29 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # a twenty-fourth mixed sweep (2026-12-14): yard troubles said as they are
     # a forty-seventh mixed sweep, 2026-12-15: fences, pasture, ponds and hay said as they are
     # a sixty-ninth mixed sweep, 2026-12-15: fences and gates said as they are
+    # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    (r"\b(?:drought|dry spell|no rain)\b[^?]*\b(?:pastures?|paddocks?|grass|hay ?fields?)\b|\b(?:pastures?|paddocks?)\b[^?]*\b(?:dried up|burned up|burnt up|turned brown|is brown|are brown|so dry|too dry|bone dry)\b",
+     "A pasture in drought: take the animals off before it's grazed below 3 to 4 inches, because grazing it "
+     "short kills the roots and it won't come back when the rain does. Keep them in one small sacrifice lot and"
+     " feed hay there, so the rest of the pasture can rest. Buy hay early, before prices climb, and count how "
+     "many days you have. Fresh water matters more than ever. Hungry animals eat plants they'd normally leave, "
+     "some of them poisonous, and drought-stressed corn, sorghum and sudangrass can hold nitrates, so walk it "
+     "and keep them off those. If the hay won't last, sell animals early rather than late. When the rain comes,"
+     " give it two or three weeks of regrowth before grazing again."),
+    (r"\b(?:rain|wind|storm|hail)\b[^?]*\b(?:flattened|knocked down|laid down|lodged)\b[^?]*\b(?:hay|alfalfa|oats|wheat|grain|barley|rye)\b|\b(?:hay|alfalfa|oats|wheat|grain|barley|rye)\b[^?]*\b(?:is |got )?(?:lodged|flattened|laid over|lying flat)\b",
+     "Standing hay or grain flattened by rain (lodged): give it a few dry, sunny days, since much of it lifts "
+     "partway, though it won't stand fully again. Cut it as soon as the ground carries the equipment, before "
+     "mold starts in the bottom of the mat. Mow into the way it leans, with the heads pointing at the mower, so"
+     " the cutter gets under it; go slower and set it low, and expect less hay with more trash and stones in "
+     "it. Hay that lay wet for a week or more can be moldy: don't feed moldy hay to horses, and test it or use "
+     "it for bedding or mulch. Too much nitrogen, tall weak varieties and cutting late make lodging more "
+     "likely."),
+    (r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:ground|soil|dirt|garden) (?:is|got|'s) (?:frozen|froze)(?: solid| hard| too hard)?(?: to dig)?\s*[?.!]*\s*$|\b(?:ground|soil|dirt)\b[^?]*\bfrozen\b[^?]*\b(?:dig|post|plant|bury|hole)\w*\b|\b(?:dig|post|plant|bury)\w*\b[^?]*\b(?:frozen ground|ground is frozen)\b",
+     "Frozen ground: nothing gets planted in it, but a hole can still be dug if you thaw the spot first, with a"
+     " fire or a pile of hot coals on it overnight, or a metal tub of hot charcoal turned over it; dig the soft"
+     " part and repeat. A digging bar breaks frozen soil a few inches at a time better than a shovel. Keep "
+     "heavy equipment off when the top is thawing to mud over frozen soil underneath: that ruts and packs it "
+     "badly. Straw bales or thick mulch laid over a spot in fall keep it diggable through winter."),
     (r"\bpigs?\b[^?]*\b(?:rooting|digging|getting|going) (?:under|out under|beneath) (?:the |our |my )?fence\b",
      "Pigs rooting under the fence: run an electric wire low on the inside, about 6 to 8 in off the ground "
      "(nose height), with a second at about 18 in for bigger pigs; pigs respect a hot wire better than any "
