@@ -57,6 +57,77 @@ ID = (" Eat a wild one only when an experienced local forager or a mushroom club
 # Fishing and trapping, checked first (a fishing sweep, 2026-12-12: 18 of 40 went to the model). Each says to check
 # the state's rules where they bind (licenses, set lines, gigging, live bait, traps).
 FISH = (
+    # a forty-sixth mixed sweep, 2026-12-15: fishing and hunting troubles said as they are
+    (r"\bfish\b[^?]*\b(?:aren'?t|are not|not|won'?t|never) (?:biting|bite|hitting|taking)\b|\bnothing'?s? biting\b|\bno bites\b",
+     "Fish not biting: change one thing at a time. Go deeper or shallower (in bright midday and in cold water they sit"
+     " deep near cover), fish early morning and evening, slow down your retrieve in cold water, and downsize the line,"
+     " hook and bait. Try a different color or live bait. A front coming through, high sun and calm clear water all "
+     "slow them; a bit of chop and cloud cover help. Move spots after 20 minutes without a bite."),
+    (r"\b(?:fishing )?line\b[^?]*\b(?:keeps? )?(?:tangling|tangles|twisting|twists|birds? ?nest\w*|knotting)\b|\b(?:reel|spool)\b[^?]*\b(?:bird'?s? ?nest|backlash\w*)\b",
+     "Fishing line that keeps tangling: on a spinning reel, it's line twist. Don't overfill the spool (stop about 1/8 "
+     "inch from the lip), close the bail by hand rather than by cranking, add a small swivel above lures that spin, "
+     "and let out the line behind a moving boat to untwist it. Old line coils and tangles: replace mono every season. "
+     "On a baitcaster, set the spool tension and brake so the lure falls slowly, and thumb the spool as it lands."),
+    (r"\b(?:fishing )?reel\b[^?]*\b(?:jammed|stuck|won'?t (?:turn|crank|reel)|grinding|locked)\b",
+     "A jammed fishing reel: first check the line isn't wrapped behind the spool or around the handle shaft, and that "
+     "the anti-reverse switch is set. Loosen the drag, take the spool off, and look for line, sand or a burr. Grinding"
+     " means dirt or dry gears: rinse in fresh water after saltwater, then a drop of reel oil on the moving parts and "
+     "a little reel grease on the gears. Still stuck: a tackle shop repairs most for less than a new reel."),
+    (r"\b(?:hook|lure|line|jig|sinker)\b[^?]*\b(?:keeps? )?(?:snagging|snags|getting snagged|hanging up|getting hung up)\b",
+     "Hooks that keep snagging: you're on the bottom or in cover. Use a lighter sinker or a slip bobber set a foot off"
+     " the bottom, reel a little faster, and fish weedless rigs (Texas-rigged plastics, weedless hooks) in brush. When"
+     " snagged, don't yank: give slack, then pull from the other side, or snap the rod tip. Break off by wrapping the "
+     "line around a stick, never your hand."),
+    (r"\bbow ?string\b[^?]*\b(?:fray\w*|frayed|fuzzy|worn|separating|broken strands?)\b|\b(?:string|cable)s?\b[^?]*\bbow\b[^?]*\bfray\w*\b",
+     "A frayed bowstring: don't shoot it. A broken string can dry-fire the bow, which can shatter the limbs and hurt "
+     "you. Wax it every few weeks to keep it from fraying, and replace strings and cables about every two to three "
+     "years or when strands are broken or the serving separates. A compound bow needs a bow press to restring: an "
+     "archery shop does it, and checks the timing after."),
+    (r"\barrows?\b[^?]*\b(?:fly(?:ing)?|going|hitting|kicking|grouping|veering)\b[^?]*\b(?:left|right|high|low|erratic\w*|all over)\b",
+     "Arrows flying off one way: rule out form first (the same anchor point, a relaxed grip, not torquing the bow, "
+     "following through). If they're consistent, move the sight pin the way the arrows go (arrows left, pin left). "
+     "Erratic, fishtailing arrows point to the arrow rest or the nock height, the wrong arrow spine for the draw "
+     "weight, or bent arrows: spin each one to check. A paper tune at an archery shop sorts it out."),
+    (r"\btrail cam\w*\b[^?]*\b(?:isn'?t|is not|not|stopped|won'?t|doesn'?t)\b[^?]*\b(?:work\w*|taking|trigger\w*|record\w*|turn\w* on)\b|\btrail cam\w*\b[^?]*\b(?:blank|no pictures|black pictures)\b",
+     "A trail camera that isn't working: fresh batteries first (lithium last far longer in the cold), then a memory "
+     "card formatted in the camera itself (and the size and speed it takes), and the switch set to on, not setup. No "
+     "pictures of animals but blank ones: it's triggering on moving branches or sun; clear the brush in front and face"
+     " it north. No night pictures: weak batteries. Strap it 3 to 4 ft high, angled slightly down at a trail."),
+    (r"\bdeer\b[^?]*\b(?:aren'?t|are not|not|won'?t|stopped) (?:coming|showing up|using)\b[^?]*\b(?:feeder|plot|stand|corn|bait)\b",
+     "Deer that stopped coming to a feeder or plot: pressure is the usual cause, from too many visits, scent, and "
+     "noise. Stay out except to refill, at midday, with rubber boots and the wind in your face. Acorns falling or "
+     "crops harvested nearby draw them away for a few weeks; the rut moves bucks. Check your state's rules on baiting "
+     "before you put out feed: it's banned or limited in many places, and spreads disease."),
+    (r"\bhide\b[^?]*\b(?:slip\w*|hair (?:is )?(?:coming|falling) out|losing hair|going bad|rotting|smells?)\b",
+     "A hide starting to slip (hair pulling out in patches) means bacteria are breaking it down: it got warm or sat "
+     "too long. Flesh it now, then salt it heavily with non-iodized salt on the flesh side, rubbed into the edges, "
+     "fold it flesh to flesh, and keep it cool; fresh salt the next day. Badly slipping hair won't stop, but the skin "
+     "can still make leather (bark-tanned or brain-tanned without hair). Next time skin and cool it within a few "
+     "hours."),
+    (r"\bdecoys?\b[^?]*\b(?:tangl\w*|knotted|a mess)\b",
+     "Tangled decoy lines: unwrap one at a time from the loose end, never pulling a knot tight. To stop it: wrap each "
+     "line around the decoy's keel and hook the weight over the head, use strap or Texas-rigged weights, or switch to "
+     "snap-on weights and carry the lines separately. A mesh decoy bag with dividers or a slotted bag keeps them "
+     "apart."),
+    (r"\bwaders?\b[^?]*\b(?:leak\w*|leaky|wet inside|hole)\b",
+     "Leaking waders: find it by turning them inside out and spraying rubbing alcohol on the outside: the leak shows "
+     "as a dark spot inside. Or fill them with water in the tub and look. Patch breathable waders with a urethane "
+     "sealant like Aquaseal on the outside, rubber or neoprene with a patch kit, and let it cure overnight. Wet inside"
+     " with no leak can be sweat: wear wicking layers."),
+    (r"\b(?:boat|outboard|kicker|jon boat) motor\b[^?]*\b(?:won'?t|will not|doesn'?t) start\b|\boutboard\b[^?]*\b(?:won'?t|will not) start\b",
+     "A boat motor that won't start: the kill switch lanyard clipped in (the usual one), in neutral, the tank vent "
+     "open, the fuel line clipped on at both ends and the primer bulb squeezed until firm, and fresh fuel (old gas and"
+     " water in it are common). Choke for a cold start. Then the battery and connections on an electric start, and the"
+     " spark plugs. Never run it out of the water without water to the intake."),
+    (r"\btrolling motor\b[^?]*\b(?:weak|slow|dying|losing power|won'?t (?:run|work)|cutting out)\b",
+     "A weak trolling motor is nearly always the battery: charge it fully (a deep-cycle marine battery, not a starting"
+     " battery) and check it holds about 12.7 volts at rest. Clean and tighten the terminals and the plug, and use "
+     "wire heavy enough for the run. Weeds or fishing line wrapped behind the prop slow it too: take the prop off and "
+     "clear it."),
+    (r"\b(?:minnows|bait ?fish|shiners)\b[^?]*\b(?:dying|died|dead|keep dying)\b|\b(?:keep|store)\w*\b[^?]*\b(?:minnows|bait ?fish|shiners)\b[^?]*\balive\b",
+     "Minnows dying: they need cool water and air. Keep the bucket in the shade, add ice in a sealed bag (never "
+     "chlorinated ice or tap water straight in), and run a battery aerator. Don't crowd them; change some water every "
+     "few hours with lake water. Pull out dead ones right away."),
     (r"\b(?:catch\w*|fish\w*) (?:for )?crappie\b|\bcrappie\b[^?]*\b(?:bait|catch|lures?)\b",
      "Crappie: they school around brush piles, fallen trees, docks and bridge pilings, shallow (2 to 8 ft) in spring "
      "when they spawn as the water nears 60 F, deeper in summer and winter. Small minnows under a bobber or a 1/16 to "
@@ -102,7 +173,7 @@ FISH = (
      "Getting worms: dig where the soil is moist and rich, under logs, boards, leaf piles and compost, a shovel's "
      "depth. Nightcrawlers come up on warm, wet nights after rain: go out with a dim or red light, step softly, and "
      "grab them fast at the hole end, pulling gently. Or water a patch of lawn well at dusk. Keep them cool and damp."),
-    (r"\b(?:keep|store)\w*\b[^?]*\b(?:worms|nightcrawlers?|crawlers|bait)\b[^?]*\balive\b",
+    (r"\b(?:keep|store)\w*\b[^?]*\b(?:worms|nightcrawlers?|crawlers|bait)\b[^?]*\balive\b|\b(?:bait )?(?:worms|nightcrawlers?|crawlers)\b[^?]*\b(?:dying|died|dead)\b",
      "Keeping bait worms alive: in a foam box or container with damp (not wet) bedding (peat, shredded newspaper, or "
      "the soil they came in), cool, about 40 to 55 F: a fridge in a closed container, labeled (nightcrawlers), or a "
      "cool basement for red worms. Out of the sun on the water, in a cooler. Take out dead ones daily. They keep "
@@ -1022,7 +1093,8 @@ RULES = (
      "so it doesn't dry out, out of the sun and away from flies and animals. Above 40 F bacteria grow: butcher it, or "
      "quarter it into a fridge or a cooler on ice (kept drained), and skip the aging; a young deer needs little. A "
      "carcass that freezes and thaws over and over suffers too. The quarters can age the same week in a fridge."),
-    (r"\bsight\w* in\b[^?]*\b(?:rifle|scope|gun)\b|\bzero\w*\b[^?]*\b(?:rifle|scope)\b",
+    (r"\bsight\w* in\b[^?]*\b(?:rifle|scope|gun)\b|\bzero\w*\b[^?]*\b(?:rifle|scope)\b|"
+     r"\b(?:scope|sights?)\b[^?]*\b(?:is |are )?(?:off|out|way off|not (?:on|zeroed))\b|\b(?:rifle|gun|scope)\b[^?]*\bshooting (?:high|low|left|right)\b",
      "Sighting in a rifle: at a safe range with a solid backstop, from a steady rest (sandbags or a bench rest), eyes "
      "and ears covered. Start at 25 yards (bore-sight a new scope first): three shots at the same spot, find the "
      "group's center, and turn the turrets the clicks it needs (a click is often 1/4 inch at 100 yards, so 1 inch at "

@@ -1344,6 +1344,38 @@ GRILL = (
 
 MEAT = (
     # a butchering sweep (2026-12-13): plucking, grinding venison and its fat, and the meat kept cold
+    # a forty-sixth mixed sweep, 2026-12-15: game meat troubles said as they are
+    (r"\bjerky\b[^?]*\b(?:too dry|brittle|hard as a rock|too hard|crumbl\w*|breaks)\b",
+     "Jerky too dry: it went too long or too hot. Pull it when a piece bends and cracks but doesn't snap, checking "
+     "from about 3 hours at 160 F. Slice a little thicker (1/4 inch), with the grain for chewy or against for tender, "
+     "and keep the heat steady. Too-dry jerky is still safe: eat it, or store it sealed so it doesn't get harder."),
+    (r"\bfish\b[^?]*\b(?:smells?|tastes?) (?:fishy|bad|off|strong)\b",
+     "Fish that smells fishy: fresh fish smells like clean water. A strong fishy or ammonia smell means it's old or "
+     "was kept warm: if it's sour or ammonia-like, or slimy, throw it out. For fish that's fine but strong, rinse it, "
+     "soak it 20 minutes in milk, and cook it with lemon. Next time bleed and ice fish right away and eat them within "
+     "two days."),
+    (r"\b(?:meat|venison|deer|fish|game|birds?)\b[^?]*\b(?:went bad|spoiled|turned|smells?)\b[^?]*\bcooler\b|\bcooler\b[^?]*\bmeat\b[^?]*\b(?:bad|spoiled|smells?)\b",
+     "Meat that went bad in a cooler: sour or rotten smell, slime, or a green or gray color: throw it out, don't trim "
+     "it. Meat sitting above 40 F more than 2 hours (1 hour in hot weather) isn't safe. Next time cool it fast: "
+     "quarters in game bags, ice in sealed bags or frozen jugs on top and underneath, the drain open so meat never "
+     "sits in meltwater, and the cooler in the shade."),
+    (r"\bsausages?\b[^?]*\b(?:too dry|dry|crumbly|mealy)\b",
+     "Dry, crumbly sausage: too little fat (aim for 25 to 30 percent; add pork fat to venison), the meat and fat got "
+     "warm while grinding so the fat smeared, or it was overcooked. Keep everything near freezing, mix until sticky "
+     "with a little ice water, and cook to 160 F (165 F with poultry), not past."),
+    (r"\bbacon\b[^?]*\b(?:too salty|so salty|salty)\b",
+     "Too-salty homemade bacon: slice a piece, fry it, and taste before you smoke the rest. If it's salty, soak the "
+     "slab in cold water for an hour or two (change the water) and dry it overnight in the fridge before smoking. "
+     "Already sliced: blanch the slices in simmering water a minute before frying. Next time equilibrium cure by "
+     "weight (about 2 to 2.5 percent salt)."),
+    (r"\bground (?:venison|deer|elk|moose)\b[^?]*\b(?:too lean|dry|falls apart|crumbl\w*)\b",
+     "Ground venison too lean: it's 5 percent fat or less, so it's dry and falls apart. Grind it with 10 to 20 percent"
+     " pork fat or beef fat (or fatty pork shoulder), or add an egg and breadcrumbs to burgers. Cook it to 160 F and "
+     "not past; a little oil in the pan helps."),
+    (r"\b(?:duck|goose|waterfowl|diver)\b[^?]*\b(?:tastes? (?:muddy|fishy|livery|gamey|strong)|muddy taste)\b",
+     "Duck that tastes muddy: diving ducks that eat snails and fish taste stronger than dabblers that eat grain. Trim "
+     "off all the fat and skin, where the taste lives, soak the breasts overnight in salted water or buttermilk, and "
+     "cook them medium-rare. Strong ducks also make good sausage, jerky or gumbo."),
     (r"^(?![^?]*\bscald\w*\b)[^?]*?(?:\bpluck\w*\b[^?]*\b(?:chickens?|birds?|ducks?|turkeys?|poultry|hens?|roosters?)\b|"
      r"\b(?:chickens?|ducks?|turkeys?)\b[^?]*\bpluck\w*\b)",  # scalding one for plucking keeps the scalding row
      "Plucking a chicken: scald it first (water at 145 to 150 F for 30 to 60 seconds, until a wing feather pulls out "

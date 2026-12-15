@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-sixth mixed day (fishing, hunting and game meat said as they are, 2026-12-15: 29 of 30 went to the
+    # model, five with an answer kitchen_making or truck_facts had): woods_rules' new FISH rows (biting, line, reel,
+    # snags, bowstring, arrows, trail camera, feeder, hide, decoys, waders, boat and trolling motors, minnows) and
+    # kitchen_making's new MEAT rows (jerky, fishy fish, a spoiled cooler, sausage, bacon, lean venison, duck).
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) fish (?:are not|aren'?t|won'?t|are'?nt) (?:biting|bite)|(?:nothing'?s|nothing is) biting|(?:my|our|the) (?:fishing )?line (?:keeps )?(?:tangling|tangles|getting tangled)|(?:my|our|the) (?:fishing )?reel is (?:jammed|stuck|grinding)|(?:my|our|the) (?:hook|lure|line) (?:keeps )?(?:snagging|getting snagged|getting hung up)|(?:my|our|the) (?:scope|sights?) (?:is|are) (?:off|way off)|(?:my|our|the) (?:rifle|gun) is shooting (?:high|low|left|right)|(?:my|our|the) bow ?string is (?:fraying|frayed)|(?:my|our|the) arrows are (?:flying|going|hitting) (?:left|right|high|low)|(?:my|our|the) trail cam(?:era)? (?:isn'?t|is not|stopped) working|(?:my|our|the) deer (?:aren'?t|are not|stopped) coming to (?:the|my|our) (?:feeder|food plot|plot)|(?:my|our|the) hide is (?:starting to )?slip(?:ping)?|(?:my|our|the) decoys? (?:are|is|got) tangled|(?:my|our|the) waders (?:leak|are leaking)|(?:my|our|the) (?:boat|outboard) motor (?:won'?t|will not) start|(?:my|our|the) trolling motor is (?:weak|slow|dying)|(?:my|our|the) (?:minnows|bait ?fish|worms|nightcrawlers) (?:are|keep) dying"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:deer meat|venison) (?:tastes|is) gamey|(?:my|our|the) venison is (?:tough|chewy)|(?:my|our|the) jerky (?:is|came out) too dry|(?:my|our|the) fish smells fishy|(?:my|our|the) (?:meat|venison) went bad in (?:the|my|our) cooler|(?:my|our|the) sausage is too dry|(?:my|our|the) smoker(?: temperature| temp)? keeps dropping|(?:my|our|the) bacon is too salty|(?:my|our|the) freezer burned (?:the|my|our) (?:venison|meat|deer meat)|(?:my|our|the) ground venison is too lean|(?:my|our|the) duck tastes muddy"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) boat trailer lights are out"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-fifth mixed day (weather and storm troubles said as they are, 2026-12-15: 23 of 30 went to the model,
     # and "the wind knocked down the power line" got no safety answer: first_aid_floor's shock floor now hears it):
     # offgrid_rules' new PREPARE rows, house_fixes' icy steps row widened. "Lightning hit the tree" keeps the floor's
