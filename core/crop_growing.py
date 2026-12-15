@@ -1317,6 +1317,75 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
     # a sixty-fifth mixed sweep, 2026-12-15: summer vegetable garden troubles said as they are
     # a seventieth mixed sweep, 2026-12-15: the garden in fall said as it is
     # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    # a seventy-seventh mixed day (2026-12-15): compost, mulch and soil, said as they are
+    (r"\bcompost\w*\b[^?]*\b(?:flies|fruit flies|gnats|maggots?|larvae)\b|\b(?:flies|maggots?|larvae)\b[^?]*\bcompost\b",
+     "Flies and maggots in the compost: big brown wriggling larvae are usually black soldier fly larvae, which "
+     "are harmless and eat scraps fast, so let them be (chickens love them). House flies and fruit flies come "
+     "from food scraps left on top: bury each load of scraps 6 to 8 in down in the pile and cover it with a "
+     "layer of browns (leaves, straw, shredded cardboard). Keep meat, fish and dairy out. A pile that heats up,"
+     " turned every week or two, kills most fly eggs, and a lid or a cover of finished compost or soil helps a "
+     "lot."),
+    (r"\b(?:rats?|mice|rodents?)\b[^?]*\bcompost\w*\b|\bcompost\w*\b[^?]*\b(?:rats?|mice|rodents?)\b",
+     "Rats in the compost come for food and a warm, dry place to nest. Keep meat, fish, dairy, bread, grease "
+     "and pet food out, and bury scraps deep in the middle, never on top. Line the bottom and sides of the bin "
+     "with 1/4 in hardware cloth, and put kitchen scraps in a closed bin or a tumbler. Keep the pile damp and "
+     "turn it often, since rats don't like a wet, disturbed pile. Set snap traps in covered boxes nearby, out "
+     "of reach of pets, kids and chickens, rather than poison, which can also kill a dog, cat or owl that eats "
+     "a poisoned rat. Wear gloves when you work it."),
+    (r"\bworm (?:bins?|farms?|boxes)\b[^?]*\b(?:smells?|stinks?|reeks?)\b|\bvermicompost\w*\b[^?]*\b(?:smells?|stinks?)\b",
+     "A worm bin that smells is too wet or overfed, with food rotting before the worms can eat it. Stop feeding"
+     " for a week or two, take out rotting or moldy food, and mix in plenty of dry shredded cardboard or "
+     "newspaper to soak up the water. Check the drainage and air holes. Then feed less, a little at a time, "
+     "buried in the bedding, and only once the last feeding is mostly gone. No meat, dairy, oily food, onions "
+     "or citrus. A healthy bin smells like damp earth."),
+    (r"\bworms?\b[^?]*\b(?:escaping|crawling out|climbing out|climbing up|trying to get out)\b|\bworms?\b[^?]*\b(?:leaving|on the lid)\b[^?]*\bbin\b",
+     "Worms leaving the bin are telling you something is off: most often it's too wet, too acidic (lots of "
+     "citrus, coffee or fruit), too hot, or a new bin they haven't settled in. Add dry shredded cardboard, take"
+     " out the acidic food, add a little crushed eggshell, and keep it between 55 and 77 F out of the sun. For "
+     "the first few nights in a new bin, leave a light on over it: worms avoid light and stay down. A heavy "
+     "rain or a storm coming can set them wandering too."),
+    (r"\bsoil test\b[^?]*\blow (?:in |on )?nitrogen\b|\b(?:soil|garden)\b[^?]*\b(?:is low in|lacks|is short on) nitrogen\b",
+     "Soil low in nitrogen: work in 1 to 2 in of compost or aged manure before planting, and side-dress hungry "
+     "crops (corn, squash, cabbage family, leafy greens) about a month after planting with blood meal, feather "
+     "meal or a balanced organic fertilizer, at the rate on the bag. Nitrogen washes out of soil, so most tests"
+     " show it low; organic matter is what keeps feeding it. A legume cover crop over winter (clover, vetch, "
+     "field peas) adds more. Older leaves turning yellow are the sign plants are short. Don't overdo it: too "
+     "much gives tomatoes and peppers all leaves and little fruit."),
+    (r"\b(?:mulch|wood chips|bark)\b[^?]*\b(?:moldy|mold|white (?:fuzz|stuff|threads)|slime mold|fungus|yellow (?:foam|goo|slime))\b",
+     "Mold on mulch is normal and harmless: white threads in wood chips or bark are fungi breaking it down, and"
+     " they don't hurt plants. A bright yellow or orange foam (slime mold) looks alarming but is harmless too, "
+     "and dries to a powder; break it up and let it dry. Rake the mulch to stir and air it if it bothers you, "
+     "keep it 2 to 3 in deep rather than piled thick and wet, and pull it back a few inches from stems and the "
+     "house. Tiny black specks stuck to siding or cars are artillery fungus: use a different mulch near the "
+     "house."),
+    (r"^(?![^?]*\b(?:grow\w*|plant\w*|inoculat\w*|spawn|cook\w*|eat|forag\w*)\b)[^?]*?(?:\b(?:mulch|wood chips|bark|garden|beds?|compost)\b[^?]*\b(?:full of |covered in |has |have )mushrooms?\b|\bmushrooms?\b[^?]*\b(?:in|on) (?:the |my |our )?(?:mulch|wood chips|garden|beds?|compost)\b)",
+     "Mushrooms in mulch, wood chips or a bed are a good sign: they're the fruit of fungi turning wood into "
+     "soil, and they don't harm plants. Many are poisonous to eat, though, so with kids or dogs around, knock "
+     "them over or rake them up as they appear (they'll keep coming while it's damp). Raking the mulch so it "
+     "dries a little slows them. Never eat one you aren't sure of."),
+    (r"\b(?:grass )?clippings\b[^?]*\b(?:slimy|stinks?|smells?|rotting|moldy|matted|mushy)\b",
+     "Slimy, smelly grass clippings: fresh clippings are wet and full of nitrogen, so piled thick they pack "
+     "down and rot without air. Spread them thin, an inch or so, to dry before using them as mulch, or mix them"
+     " into compost with two or three times as much dry brown stuff (shredded leaves, straw, cardboard) and "
+     "turn it. Better still, leave them on the lawn, where they feed the grass. Don't use clippings from a lawn"
+     " treated with weed killer on the garden."),
+    (r"\bcompost tea\b[^?]*\b(?:smells?|stinks?|reeks?|slimy|bad)\b",
+     "Compost tea that smells bad (rotten eggs, sewer, sour) went without air and grew the wrong microbes: "
+     "don't put it on leaves or food crops. Pour it on the compost pile and start again. Good tea smells earthy"
+     " or sweet: brew it with an aquarium air pump bubbling the whole time, in water left out a day so the "
+     "chlorine goes, for 24 to 36 hours, and use it within a few hours."),
+    (r"\bclover\b[^?]*\b(?:taking over|everywhere|all over|in)\b[^?]*\b(?:garden|beds?|vegetable)\b",
+     "Clover in the garden isn't all bad: it puts nitrogen in the soil and feeds bees. In beds, pull or hoe it "
+     "while it's small and before it seeds, getting the whole crown (it roots wherever its runners touch), then"
+     " cover the soil with 3 to 4 in of mulch so it can't come back. In paths, mow it short and let it be a "
+     "living path. Cardboard under wood chips smothers a big patch in a season."),
+    (r"\bearthworms\b[^?]*\b(?:gone|disappeared|missing)\b|\bworms\b[^?]*\b(?:gone|disappeared|missing)\b[^?]*\b(?:garden|soil|beds?|yard|lawn)\b|\b(?:no|can'?t find (?:any )?)(?:earth)?worms\b[^?]*\b(?:garden|soil|beds?)\b",
+     "No earthworms in the garden: they leave soil that's bare, dry, packed, low in organic matter or treated "
+     "with chemicals. Feed them: spread compost and keep the soil covered with mulch (leaves, straw, grass "
+     "clippings) so it stays moist and cool. Dig less, since deep tilling breaks their burrows, and stop "
+     "synthetic fertilizers, fungicides and pesticides near the beds. They also go deep in a hot, dry summer or"
+     " frozen ground and come back up when the soil is moist in spring and fall. Buying worms won't help until "
+     "the soil feeds them."),
     (r"\bhail\b[^?]*\b(?:shredded|destroyed|ruined|beat up|tore up|wrecked|damaged|hit|got|flattened)\b[^?]*\b(?:garden|plants|crops|tomato\w*|vegetables|beds|squash|lettuce|peppers)\b|\b(?:garden|plants|crops)\b[^?]*\b(?:shredded|damaged|ruined|beaten) by (?:the )?hail\b",
      "A garden hit by hail: wait a day or two before judging, because most plants recover better than they "
      "look. Trim off leaves that are shredded or hanging and stems snapped clean through, so rot doesn't start "
@@ -1372,7 +1441,7 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
      "Carrots frozen in the ground are fine if the ground thaws: frost makes them sweeter. Dig them on a thaw "
      "day and they keep. Next time, mulch the row with a foot of straw or leaves before the ground freezes and "
      "you can dig them all winter. If they froze solid and turned soft and watery once thawed, they're done."),
-    (r"\b(?:fall |dead )?leaves\b[^?]*\b(?:piling up|piled up|everywhere|all over)\b[^?]*\b(?:garden|beds|yard|lawn)\b",
+    (r"\b(?:fall |dead )?leaves\b[^?]*\b(?:piling up|piled up|everywhere|all over)\b[^?]*\b(?:garden|beds|yard|lawn)\b|^\s*(?:hey mia,? )?(?:the )?(?:fall |dead )?leaves are (?:piling up|piled up|everywhere)\s*[?.!]*\s*$",
      "Fallen leaves are free mulch and soil food. Shred them with a mower (whole leaves mat and smother), then "
      "spread 2 to 4 in on garden beds, around shrubs and over perennials, or pile them in a wire bin to make "
      "leaf mold, the best soil conditioner there is, in a year or two. Mix them with grass or manure for "

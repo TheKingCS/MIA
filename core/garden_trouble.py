@@ -187,7 +187,7 @@ TROUBLES = (
      "Pea vines turning brown: in summer heat that's peas finishing, they're a cool crop. Pick what's left, and pull "
      "or cut the vines (leave the roots for the nitrogen). Browning from the base up in cool weather is a root rot "
      "from wet soil: plant in a well-drained spot next year. A white powder first is powdery mildew."),
-    (r"\bsoil\b[^?]*\b(?:hard|compacted|like concrete|like a brick|crusty|crusted)\b",
+    (r"\bsoil\b[^?]*\b(?:hard|compacted|like concrete|like a brick|crusty|crusted|crusting(?: over)?)\b",
      "Hard, compacted soil: don't work it wet. Loosen it with a garden fork, rocking it in and back, not turning it "
      "over, then add 2 to 3 in of compost on top and keep it mulched. Stay off the beds (paths to walk on), and over "
      "time the worms and roots keep it loose. A cover crop over winter helps too."),
@@ -439,7 +439,7 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
-                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|strawberr(?:y|ies)) |"
+                  r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|soil|dirt|strawberr(?:y|ies)) |"
                   # a crop said as "the ..." too (a thirty-fifth mixed sweep, 2026-12-14: "the tomatoes are splitting"); a fruit tree
                   # too, a forty-second: "the fruit tree has aphids")
                   r"the (?:tomato(?:es)?|tomato (?:leaves|plants?)|zucchini|squash(?: vines?)?|cucumbers?|lettuce|"

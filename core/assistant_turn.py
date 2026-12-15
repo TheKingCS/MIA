@@ -4212,6 +4212,18 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-seventh mixed day (compost, mulch and soil said as they are, 2026-12-15: 24 of 30 went to the model;
+    # flies, rats, worm bins, moldy mulch, mushrooms, clippings, compost tea, clover, nitrogen, erosion and earthworm
+    # rows; "the worms are dying" keeps the bait worm answer it had)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )compost(?: pile| heap| bin)? (?:stinks|smells(?: bad| awful)?|reeks)|(?:the |my |our |a |an )compost(?: pile)? is (?:dry and dusty|bone dry|too dry|dusty)|(?:the |my |our |a |an )(?:chicken |fresh )?manure burned (?:the|our|my) (?:plants|seedlings|garden)|(?:the |my |our |a |an )worm (?:bin|farm) (?:smells|stinks)(?: bad)?|(?:the |my |our |a |an )(?:garden )?soil is (?:all|mostly|heavy) clay|(?:the |my |our |a |an )(?:garden )?soil is (?:too|really|all) sand(?:y)?|(?:the |my |our |a |an )(?:garden )?soil is too acid(?:ic)?|(?:the |my |our |a |an )(?:mulch|wood chips|bark) (?:is|are) (?:moldy|growing mold)|(?:the |my |our |a |an )(?:mulch|wood chips) (?:is|are) full of mushrooms|(?:the )?(?:fall |dead )?leaves are piling up|(?:the |my |our |a |an )grass clippings are (?:slimy|rotting|stinking)|(?:the |my |our |a |an )compost tea (?:smells|stinks)(?: bad)?|(?:the |my |our |a |an )bokashi (?:bucket|bin) (?:smells|stinks)|(?:the |my |our |a |an )compost(?: pile| bin)? (?:is full of|has) (?:flies|fruit flies|maggots)(?: in it)?|(?:the |my |our |a |an )(?:rats|mice) are in (?:the|our|my) compost(?: pile| bin)?|(?:the |my |our |a |an )worms are (?:escaping|crawling out of) (?:the|our|my) bin|(?:the |my |our |a |an )soil test came back low in nitrogen|(?:the |my |our |a |an )clover is taking over (?:the|our|my) (?:garden|beds)|(?:the |my |our |a |an )(?:earth)?worms are gone from (?:the|our|my) (?:garden|beds|soil)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:garden )?soil is (?:hard as a rock|like concrete|rock hard)|(?:the |my |our |a |an )(?:garden )?soil is crusting over|(?:the |my |our |a |an )garden has (?:white )?grubs in the soil"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:top)?soil (?:washed|is washing) away"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-sixth mixed day (weather on the homestead said as it happened, 2026-12-15: 22 of 30 went to the model;
     # hail, frost, wind, drought, deep snow and wildfire smoke rows; "the cold snap froze the pipes" now meets the
     # frozen pipe floors; "the heat wave is here" stays with the model)

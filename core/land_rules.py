@@ -2010,6 +2010,14 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
     # a forty-seventh mixed sweep, 2026-12-15: fences, pasture, ponds and hay said as they are
     # a sixty-ninth mixed sweep, 2026-12-15: fences and gates said as they are
     # a seventy-sixth mixed day (2026-12-15): weather on the homestead, said as it happened
+    # a seventy-seventh mixed day (2026-12-15): compost, mulch and soil, said as they are
+    (r"\b(?:topsoil|soil|dirt|garden)\b[^?]*\b(?:washed (?:away|out|off)|eroding|erod\w*|washing away)\b|\berosion\b[^?]*\b(?:garden|yard|slope|hill|field|beds?)\b",
+     "Soil washing away: cover it, because bare soil is what erodes. Keep beds mulched or in a cover crop all "
+     "year and plants growing on slopes. Slow the water: run beds and rows across a slope, not down it; on a "
+     "steep spot, terrace it or stake logs or boards across; and dig a swale or ditch above the garden to carry"
+     " runoff around it. Fill gullies with rock or brush, not just dirt. Put back what's gone with compost, not"
+     " bought topsoil alone. And find where the water comes from: a downspout or a driveway sending water onto "
+     "the garden is the usual cause."),
     (r"\b(?:drought|dry spell|no rain)\b[^?]*\b(?:pastures?|paddocks?|grass|hay ?fields?)\b|\b(?:pastures?|paddocks?)\b[^?]*\b(?:dried up|burned up|burnt up|turned brown|is brown|are brown|so dry|too dry|bone dry)\b",
      "A pasture in drought: take the animals off before it's grazed below 3 to 4 inches, because grazing it "
      "short kills the roots and it won't come back when the rain does. Keep them in one small sacrifice lot and"
