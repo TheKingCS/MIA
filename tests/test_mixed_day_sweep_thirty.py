@@ -66,7 +66,7 @@ STILL_FIRE = ["the furnace smells like burning", "the heater smells like burning
 # everyday sentences near the new routes, none a house trouble
 NEARBY = ["my thermostat is set to 68", "the heat pump is great", "the AC is running fine",
           "how do I keep the bedroom warm", "the ceiling fan won't turn on", "the doorbell rang", "the attic is hot",
-          "the light bulb is hot", "how long does a light bulb last", "the dehumidifier is full",
+          "the light bulb is hot", "how long does a light bulb last",  # a full dehumidifier is an appliance's since a forty-fourth sweep
           "the boiler pressure is high", "the smoke detector is going off"]
 
 

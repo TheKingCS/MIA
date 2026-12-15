@@ -74,6 +74,9 @@ a kettle.
 A second laundry sweep (2026-12-13) adds `LAUNDRY_TWO` before the cleaning rows: rust, paint and deodorant marks,
 fading jeans, a weighted blanket, static, whites, workout clothes, towels, detergent, cold water, care symbols, a hat,
 sneakers, pilling, a no-sew hem, a fitted sheet, winter clothes, moths and washing by hand.
+A forty-fourth mixed sweep (2026-12-15) put at `APPLIANCES`' head a dryer running too hot (stop and unplug it), a
+fridge or freezer too cold, a range hood that isn't pulling, a vacuum without suction, a full dehumidifier, a small
+appliance that won't turn on and a softener's brine tank.
 """
 
 from __future__ import annotations
@@ -594,7 +597,7 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "the gas on a gas one), pull it out and brush the whole duct to the outside, and check the outside flap opens "
      "when it runs. Replace a crushed foil or plastic duct with rigid metal, as short as you can. If air blows "
      "strongly outside and it's still slow, it isn't heating fully: a heating element, thermostat or the gas valve."),
-    (r"\boven\b[^?]*\b(?:doesn'?t|won'?t|not) (?:heat|cook|bake) evenly\b|\boven\b[^?]*\b(?:hot spots?|uneven\w*|burns? (?:one side|the bottom))\b",
+    (r"\boven\b[^?]*\b(?:doesn'?t|won'?t|not) (?:heat|cook|bake) evenly\b|\boven\b[^?]*\b(?:isn'?t|is not) (?:heating|cooking|baking) evenly\b|\boven\b[^?]*\b(?:hot spots?|uneven\w*|burns? (?:one side|the bottom))\b",
      "An oven that bakes unevenly: put an oven thermometer in the middle and compare it to the dial after 20 minutes; "
      "most ovens can be recalibrated a few degrees in their settings (the manual). Every oven has hot spots, so turn "
      "the pan halfway through, bake on the middle rack, leave a couple of inches around pans for air, and don't line "
@@ -1564,12 +1567,49 @@ ELECTRIC = (
 # before the exclusion (which keeps a fridge's or oven's words off the house's rows); a fridge or freezer warm or
 # noisy is core/home_trouble's, first.
 APPLIANCES = (
+    # a forty-fourth mixed sweep, 2026-12-15: kitchen and laundry appliances said as they are
+    (r"\bdryer\b[^?]*\b(?:too hot|really hot|very hot|so hot|overheat\w*|hot to the touch)\b",
+     "A dryer running too hot: stop it and unplug it, because heat with nowhere to go is how dryer fires start. Clean "
+     "the lint screen, then the vent duct and the outside flap: lint packed in the duct is the usual cause, and a "
+     "crushed foil or plastic duct behind the dryer does it too (rigid or semi-rigid metal is safer). If it's still "
+     "hot with a clear vent, a stuck thermostat or a failed high-limit fuse needs a repair person. A burning smell: "
+     "unplug it and don't use it until it's checked."),
+    (r"\bfreezer\b[^?]*\b(?:too cold|freezing everything|so cold)\b|\b(?:fridge|refrigerator)\b[^?]*\b(?:too cold|freezing (?:the |my )?(?:food|milk|lettuce|vegetables|everything))\b",
+     "A fridge or freezer too cold: check the dial first (a fridge should be about 37 F, a freezer 0 F; put a "
+     "thermometer in a glass of water on the middle shelf). Food freezing at the back of a fridge means it's packed "
+     "against the cold air vent: move it forward. A freezer far below zero with the dial right, or a fridge freezing "
+     "everything, is a stuck thermostat or damper, worth a repair call."),
+    (r"\b(?:range ?hood|vent ?hood|stove ?hood|exhaust fan|kitchen fan)\b[^?]*\b(?:isn'?t|not|doesn'?t|won'?t|barely) (?:pulling|drawing|venting|sucking|working well)\b|\b(?:range ?hood|vent ?hood)\b[^?]*\bweak\b",
+     "A range hood that isn't pulling: clean or replace the grease filters first (soak metal ones in hot water and "
+     "dish soap), run it on high for a few minutes before you start cooking, and check the outside flap opens (it can "
+     "stick with grease or a bird's nest). Many hoods only recirculate through a charcoal filter instead of venting "
+     "outside: those need the filter changed and never pull smoke well."),
+    (r"\bvacuum(?: cleaner)?\b[^?]*\b(?:lost (?:its )?suction|no suction|not sucking|won'?t (?:suck|pick up)|isn'?t (?:sucking|picking up)|weak suction)\b",
+     "A vacuum that lost suction, in order: empty the bin or change the bag (they lose suction well before full), "
+     "clean or replace the filters, then unplug it and look for a clog in the hose, the wand and where the hose meets "
+     "the floor head (a broom handle pushes it out). Cut hair and string off the brush roll and check its belt isn't "
+     "broken or slipping."),
+    (r"\bdehumidifier\b[^?]*\b(?:is |bucket is |tank is )?(?:full|full light)\b|\bdehumidifier\b[^?]*\b(?:keeps? )?(?:filling|fills) (?:up )?(?:fast|quickly|every day)\b",
+     "A dehumidifier that's full: empty the bucket and push it all the way back in (it shuts off when the float or "
+     "switch thinks it's full, so a bucket sitting a little out keeps the light on). Filling fast means a damp space: "
+     "run a hose from its drain port to a floor drain or sump, or one with a pump to a sink, so it never needs "
+     "emptying. A full light with an empty bucket is a stuck float: clean it."),
+    (r"\b(?:toaster|blender|mixer|kettle|coffee maker|microwave|slow cooker|crock ?pot|air fryer|instant pot|food processor)\b[^?]*\b(?:won'?t|will not|doesn'?t|does not) (?:turn on|start|work|power on)\b|\b(?:toaster|blender|air fryer|slow cooker|crock ?pot)\b[^?]*\b(?:isn'?t|is not|stopped) working\b",
+     "A small kitchen appliance that won't turn on: try it in another outlet, then press the reset on any GFCI outlet "
+     "in the kitchen (one can cut power to several outlets) and check the breaker. Blenders and food processors won't "
+     "run unless the jar or lid is locked fully in place. Many have a thermal cutout that resets after 20 to 30 "
+     "minutes cool. A cord that's frayed, hot, or smells burnt: throw it out rather than fix it."),
+    (r"\b(?:water )?softener\b[^?]*\b(?:full of water|full|brine tank (?:is )?full|salt (?:isn'?t|not) (?:going down|dissolving)|salt bridge)\b|\bbrine tank\b[^?]*\b(?:full|water)\b",
+     "A water softener's salt tank full of water, or salt that won't go down: usually a salt bridge (a hard crust with"
+     " an empty space under it): push a broom handle down through the salt to break it, and don't fill it more than "
+     "half full. A tank full of water means it isn't drawing brine: check the brine line and the small screen or "
+     "injector in the control head for grit, and that the drain line isn't kinked. Then run a manual regeneration."),
     (r"\bdishwasher\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\bdrain\w*\b|\bwater\b[^?]*\bbottom of (?:the |my )?dishwasher\b",
      "A dishwasher that won't drain: unplug it or switch off its breaker. Take out the bottom rack, twist out the "
      "filter at the bottom and clean it (the usual cause), and clear anything in the sump. Check the drain hose isn't "
      "kinked, and run the garbage disposal (a new disposal's knockout plug, or a clog there, stops it draining). "
      "Still standing water: the drain pump may be jammed by glass or a seed; then a repair."),
-    (r"\bdish(?:es)?\b[^?]*\b(?:still )?dirty\b[^?]*\bdishwasher\b|\bdishwasher\b[^?]*\b(?:not|isn'?t|doesn'?t) (?:clean\w*|wash\w*)\b",
+    (r"\bdish(?:es)?\b[^?]*\b(?:still )?dirty\b[^?]*\bdishwasher\b|\bdishes\b[^?]*\b(?:aren'?t|are not|not) (?:getting |coming out )?clean\b|\bdishwasher\b[^?]*\b(?:not|isn'?t|doesn'?t) (?:clean\w*|wash\w*)\b",
      "A dishwasher leaving dishes dirty: clean the filter, then check the spray arms spin freely and their holes are "
      "clear (pick them out with a toothpick). Run the kitchen tap hot before starting it, don't block the arms with "
      "big pans, use fresh detergent (pods go stale in damp), and scrape but don't rinse (enzymes need something to "
@@ -2614,7 +2654,8 @@ CLEANING = (
      "stacked coins under the spine is close). Coarse side until there's a burr along the whole edge, then the same "
      "on the other side, then the fine side lightly, alternating strokes. A honing steel between sharpenings keeps "
      "the edge straight. Never a knife in the dishwasher."),
-    (r"\b(?:descale|decalcify|clean)\w*\b[^?]*\b(?:coffee (?:maker|pot|machine)|keurig|kettle)\b",
+    (r"\b(?:descale|decalcify|clean)\w*\b[^?]*\b(?:coffee (?:maker|pot|machine)|keurig|kettle)\b|"
+     r"\b(?:coffee (?:maker|pot|machine)|keurig)\b[^?]*\b(?:slow|takes forever|takes too long|brews? slow\w*|barely drips)\b",
      "Descaling a coffee maker: fill the tank with equal parts white vinegar and water, run half a cycle, let it sit "
      "30 minutes, then finish the cycle. Run two or three cycles of plain water after to rinse the taste out. Every "
      "month or two with hard water. A single-serve machine: the same mix through the brew cycles without a pod."),

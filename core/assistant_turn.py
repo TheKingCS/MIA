@@ -4212,6 +4212,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a forty-fourth mixed day (kitchen and laundry appliances said as they are, 2026-12-15: 17 of 30 went to the
+    # model, eight with an answer house_fixes had): its new APPLIANCES rows and older ones widened. A fridge that
+    # isn't cold or makes a noise keeps home_trouble's food-first answer.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:washer|washing machine) is (?:shaking|walking|banging)|(?:my|our|the) (?:washer|washing machine) (?:smells|stinks)(?: bad| musty)?|(?:my|our|the) (?:washer|washing machine) (?:won'?t|will not) spin|(?:my|our|the) dryer is (?:too hot|overheating|really hot)|(?:my|our|the) dishes (?:aren'?t|are not) (?:getting|coming out) clean|(?:my|our|the) freezer is too cold|(?:my|our|the) (?:fridge|refrigerator) is (?:too cold|freezing (?:my|the) food)|(?:my|our|the) ice maker (?:stopped working|isn'?t working|is not working|won'?t make ice)|(?:my|our|the) oven (?:isn'?t|is not) (?:heating|baking|cooking) evenly|(?:my|our|the) (?:stove|gas)? ?burner (?:won'?t|will not) light|(?:my|our|the) microwave (?:isn'?t|is not|stopped) heating|(?:my|our|the) (?:range|vent|stove) hood (?:isn'?t|is not) (?:pulling|drawing|working well)|(?:my|our|the) (?:toaster|blender|air fryer|slow cooker|crock ?pot|mixer|food processor) (?:isn'?t working|is not working|won'?t turn on|stopped working)|(?:my|our|the) vacuum (?:lost (?:its )?suction|has no suction|isn'?t sucking)|(?:my|our|the) (?:water )?softener (?:is full(?: of water)?|brine tank is full)|(?:my|our|the) dehumidifier (?:is full|bucket is full)|(?:my|our|the) coffee (?:maker|pot|machine) is (?:slow|brewing slow)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a forty-third mixed day (car and truck troubles said as they are, 2026-12-15: 12 of 30 went to the model; a
     # truck stuck in the mud gets shelter_floor's stranded answer, which hears mud on purpose, so it isn't routed
     # here): truck_facts' new TRUCK_HOW rows (a puddle under it, a key fob) and older rows widened. A

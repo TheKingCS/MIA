@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2710 files, 560,607 lines; 2710 files describe themselves; 28,211 of 28,357 classes and functions are documented.
+2711 files, 560,731 lines; 2711 files describe themselves; 28,216 of 28,362 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-951 files, 316,041 lines; 13,594 of 13,672 classes and functions documented
+951 files, 316,088 lines; 13,594 of 13,672 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1256,7 +1256,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1337 files, 158,057 lines; 12,173 of 12,241 classes and functions documented
+1338 files, 158,134 lines; 12,178 of 12,246 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1949,6 +1949,7 @@
 - `tests/test_mixed_day_sweep_fifteen.py`: The fifteenth mixed day sweep: 30 troubles said like things done, each to its answer, none kept as done.
 - `tests/test_mixed_day_sweep_five.py`: The fifth mixed day sweep: 30 more everyday homestead questions, the five the model had each given its own answer.
 - `tests/test_mixed_day_sweep_forty.py`: The fortieth mixed day sweep: 30 small engine and yard machine troubles said as they are.
+- `tests/test_mixed_day_sweep_forty_four.py`: The forty-fourth mixed day sweep: kitchen and laundry appliances said as they are.
 - `tests/test_mixed_day_sweep_forty_one.py`: The forty-first mixed day sweep: beekeeping troubles said as they are.
 - `tests/test_mixed_day_sweep_forty_three.py`: The forty-third mixed day sweep: car and truck troubles said as they are.
 - `tests/test_mixed_day_sweep_forty_two.py`: The forty-second mixed day sweep: orchard and fruit troubles said as they are.
