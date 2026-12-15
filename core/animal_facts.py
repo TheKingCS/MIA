@@ -3846,7 +3846,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
     with a goat or another animal named), so a rabbit's doe is never a goat; the hens'
     water in a freeze, hens left without food or water (`HENS_WITHOUT`), an egg still good (`EGGS_GOOD`), bees swarming
-    (`BEES_SWARM`; keeping or stopping them from swarming goes on to `bee_answer`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
+    or clustered on a porch, tree or fence (`BEES_SWARM`; keeping or stopping them from swarming goes on to `bee_answer`), when to order chicks and bees through winter (or "to bed") by their own words; how cold or hot
     is too much (`COLD`, `HEAT`) by the animal or its young, an animal not in them said so (never its gestation;
     bees and the coop go on to their own); a gestation's length only when the words ask about carrying young
     (`_ASKS_CARRYING`), else "" for an animal named so the model answers ("which animal?" when none is). Before all of these, what an animal may eat (`can_eat`; a food it doesn't
