@@ -79,6 +79,34 @@ def tongue_weight(context, words: str = "") -> str:
 # "carry over" or jumping a fence never gets a hitch's answer (the review, 2026-12-02)
 RULES = (
     # a vehicle sweep, 2026-12-10: each went to the model
+    # a seventy-first mixed sweep, 2026-12-15: the truck and the car said as they are
+    (r"\btailgate\b[^?]*\b(?:won'?t|doesn'?t|will not) open\b|\btailgate (?:is )?stuck (?:shut|closed)\b",
+     "A tailgate that won't open: in cold weather the latches or rods are frozen: warm it, spray de-icer or "
+     "penetrating oil into the latches at each side. Otherwise a rod or cable inside the gate has come off its "
+     "clip at the handle or a latch: take off the inside panel (screws or clips) and reattach or replace it. A "
+     "power or locking tailgate: check that it's unlocked and the fuse is good. Lubricate both latches once a "
+     "year."),
+    (r"\b(?:the |my |our )?(?:car |truck )?tires? (?:is |are |looks? )?(?:low|flat-?ish|soft|going flat)\b",
+     "Low tires: fill them to the pressure on the sticker inside the driver's door (not the number on the tire,"
+     " which is the most it can hold), checked cold, before driving far. A gas station air pump or a 12-volt "
+     "compressor does it. One that's low again in a few days has a slow leak: a nail, a bad valve stem or a "
+     "leaky bead; a tire shop plugs or patches most for little. A tire pressure light after a cold snap is "
+     "usually just the cold: fill them and it goes off."),
+    (r"\b(?:car|truck|van|suv|vehicle) doors?\b[^?]*\b(?:are |is )?frozen (?:shut|closed)\b|^\s*(?:hey mia,? )?(?:the |my |our )?doors are frozen (?:shut|closed)\b|\bfrozen (?:car|truck) doors?\b",
+     "Doors frozen shut: push hard on the door first (breaks the ice seal), then pull. Try another door or the "
+     "hatch. A de-icer spray or rubbing alcohol on the seal helps; never pour hot water (it refreezes and can "
+     "crack glass). Don't yank the handle, it breaks. A frozen lock: warm the key with a lighter or use lock "
+     "de-icer. Prevent it: wipe the door seals with silicone spray before winter."),
+    (r"\b(?:car|truck|van|suv|vehicle|jeep|steering)\b[^?]*\bclick\w*\b[^?]*\bwhen (?:i |you )?turn\w*\b|\b(?:clicking|popping) (?:noise|sound)?\b[^?]*\b(?:turning|tight turns?|corners)\b",
+     "A clicking when turning is almost always a worn CV joint on a front axle, usually from a torn rubber boot"
+     " that let the grease out. Look behind the front wheels for grease slung around. It's safe to drive short-"
+     "term but gets worse, and a CV joint that fails can leave you stranded: replace the axle shaft (a complete"
+     " one is often cheaper than rebuilding the joint). A torn boot caught early can be replaced alone."),
+    (r"\bspare (?:tire|tyre)\b[^?]*\b(?:is |was |went )?(?:flat|low|soft|dry rotted|cracked)\b",
+     "A flat spare: check it every few months, since spares lose air slowly too. A compact spare (donut) needs "
+     "about 60 psi, written on its sidewall; a full-size spare, the door sticker's number. Fill it, and if it "
+     "won't hold, get it fixed or replaced before you need it. Spares over about 6 to 10 years old get dry-"
+     "rotted even unused: look for cracks."),
     (r"\b(?:won'?t|doesn'?t|will not|does not) start\b[^?]*\bclick\w*\b|\bjust click\w*\b|\bclick\w*\b[^?]*\b(?:won'?t|"
      r"doesn'?t) start\b",
      "Clicking but not cranking is nearly always the battery or its connections: a fast click is a weak battery, a "
@@ -375,7 +403,7 @@ DRIVING = (
      "Replacing brake pads: when there's about 3 to 4 mm (1/8 in) of pad left, a high squeal from the wear indicator, "
      "a grinding (metal on metal: now, before it ruins the rotors), a longer stop, or a pulsing pedal. Look through "
      "the wheel spokes at the pad's thickness against the rotor. Often every 30,000 to 70,000 miles."),
-    (r"\b(?:save|saving|better|improve)\w*\b[^?]*\b(?:gas|fuel|mileage|mpg)\b",
+    (r"\b(?:save|saving|better|improve)\w*\b[^?]*\b(?:gas|fuel|mileage|mpg)\b|\b(?:truck|car|van|suv)\b[^?]*\b(?:using|burning|going through) (?:a lot of|too much|more) (?:gas|fuel)\b",
      "Saving fuel: tires at the door-jamb pressure, smooth starts and stops (looking well ahead), 55 to 65 mph rather "
      "than 75, no idling over a minute, the roof rack and junk out of the bed, cruise control on flat highways, and "
      "trips combined (a cold engine burns more). Keep the air filter and oil changes up."),
@@ -471,13 +499,13 @@ TRUCK_HOW = (
      " a resin kit: clean out loose glass with a pin, fit the applicator, let the resin soak in, cover with the curi"
      "ng film and let the sun (or a UV light) cure it, then scrape it flush. A crack longer than a few inches or in "
      "front of the driver needs the glass replaced; many insurers pay for chip repairs."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield\b|\b(?:my |the )?(?:car |truck )?windows? (?:keeps? |are |is )?fog(?:ging)? up\b|\bwhy do (?:my |the )?(?:car |truck )?windows fog up\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:defrost|defog|clear) (?:my |the |a )?windshield\b|\b(?:my |the )?(?:car |truck )?(?:windows?|windshield) (?:keeps? |are |is )?fog(?:ging)? up\b|\bwhy do (?:my |the )?(?:car |truck )?windows fog up\b",
      "Clearing a fogged or frosted windshield: heat to the windshield setting, fan high, the air conditioning on (it"
      " dries the air, even with the heat), and fresh air rather than recirculate. Crack a window for a minute to let"
      " damp air out. Scrape frost; never pour hot water on cold glass, it can crack. To keep it from fogging: clean "
      "the inside of the glass, knock snow off your boots, don't leave wet things inside, and check the floor for a w"
      "et carpet from a leak."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:check|add|top off|top up) (?:my |the )?power steering fluid\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:check|add|top off|top up) (?:my |the )?power steering fluid\b|\bpower steering\b[^?]*\b(?:is )?(?:whin\w*|groan\w*|squeal\w*|noisy)\b",
      "Power steering fluid: many newer cars have electric steering with no fluid at all; the manual says. Otherwise "
      "find the reservoir (often marked with a steering wheel), engine off, wipe the cap and read the level on the si"
      "de or the cap's dipstick against the hot or cold mark. Top up with the exact fluid the manual names (some take"
@@ -550,7 +578,7 @@ TRUCK_HOW = (
      "down and off. Hook the new one on until it clicks, and lower the arm gently: if it snaps back, it can crack the "
      "windshield, so lay a towel on the glass while you work. Change them every 6 to 12 months, or when they streak "
      "or chatter."),
-    (r"\b(?:check|add|top off|top up|fill|put in)\w*\b (?:my |the |some |more )?(?:coolant|antifreeze|radiator fluid)\b",
+    (r"\b(?:check|add|top off|top up|fill|put in)\w*\b (?:my |the |some |more )?(?:coolant|antifreeze|radiator fluid)\b|\b(?:coolant|antifreeze) (?:is |level is |is getting )?low\b",
      "Coolant: only with the engine cold. Never open a hot radiator or cap, as boiling coolant sprays out. Check the "
      "plastic overflow tank: the level should be between its MIN and MAX (or COLD and HOT) marks. Top up there with "
      "the type the manual or the cap says (the color alone isn't enough), 50/50 premixed, or concentrate mixed half "

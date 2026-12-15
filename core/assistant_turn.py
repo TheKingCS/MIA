@@ -4212,6 +4212,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-first mixed day (the truck and the car said as they are, 2026-12-15: 14 of 30 went to the model; low
+    # tires, frozen doors, CV clicking, a flat spare and a stuck tailgate rows in truck_facts; "the battery is dead"
+    # and "the heater isn't blowing hot air" stay the model's: a phone or the house's too)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )tires are low|(?:the |my |our )steering wheel shakes at highway speed|(?:the |my |our )(?:car |truck )?doors are frozen shut|(?:the |my |our )windshield keeps fogging up|(?:the |my |our )(?:car|truck|van|suv) is making a clicking noise when (?:i|we) turn|(?:the |my |our )4 ?wd won'?t engage|(?:the |my |our )tailgate won'?t open|(?:the |my |our )(?:car|truck|van|suv) is using a lot of gas|(?:the |my |our )coolant is low|(?:the |my |our )power steering is whining|(?:the |my |our )key fob (?:doesn'?t|does not|won'?t) work|(?:the |my |our )spare tire is flat"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventieth mixed day (the garden in fall and the harvest in storage said as they are, 2026-12-15: 24 of 30
     # went to the model; fall rows in crop_growing's SPRING_GARDEN, potato, sweet potato and pumpkin rows in
     # kitchen_making's STORAGE; "the tool shed is a mess" stays the model's)
