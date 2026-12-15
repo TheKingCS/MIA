@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fortieth mixed day (small engines and yard machines said as they are, 2026-12-15: 12 of 30 went to the model):
+    # equipment_rules' new ENGINE rows and older ones. "The chain is smoking" (a saw's or a bike's?) stays the model's;
+    # a smoking mower or tractor and a carburetor leaking gas keep the fire floor's answer, and a bare "the engine"
+    # (a car's or a mower's?) isn't routed.
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:lawn )?mower is leaving (?:strips|tufts)(?: of (?:uncut|long) grass)?|(?:my|our|the) battery is dead on (?:my|our|the) tractor|(?:my|our|the) tractor battery is dead|(?:my|our|the) tractor'?s battery is dead|(?:my|our|the) log splitter is (?:slow|weak)|(?:my|our|the) pull (?:cord|rope) is stuck|(?:my|our|the) pull (?:cord|rope) (?:broke|snapped)|(?:my|our|the) spark plug is (?:black|sooty|oily|white|wet)|(?:my|our|the) small engine is running rough|(?:my|our|the) (?:mower|chainsaw|chain saw|tiller|generator|weed eater|trimmer) is running rough|(?:my|our|the) small engine dies when it gets hot|(?:my|our|the) (?:mower|chainsaw|chain saw|tiller|weed eater|trimmer) dies when it gets hot|(?:my|our|the) small engine is hard to start|(?:my|our|the) (?:mower|chainsaw|chain saw|tiller|weed eater|trimmer|snowblower|leaf blower) is hard to start|(?:my|our|the) gas is (?:old|stale)|(?:my|our|the) brush cutter blade is (?:dull|blunt)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a thirty-ninth mixed day (sewing, needlework, soap, candles, clay and carving troubles said as they are,
     # 2026-12-15: 27 of 30 went to the model, and "I dropped a stitch" got a cut's stitches): craft_rules' new
     # MEND_TWO rows and older ones. A blotchy dye job (leather or cloth?) stays the model's.

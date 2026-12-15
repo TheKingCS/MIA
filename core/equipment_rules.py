@@ -31,7 +31,9 @@ hooking up an implement ahead of what a three-point hitch is.
 A small engine sweep (2026-12-12) puts `ENGINE` first: a chainsaw's carburetor, a mower's oil, an air filter, a fuel
 line, an engine that starts then dies, a primer bulb, compression, a flooded engine, a riding mower's belt, one that
 won't move, jumping one, its deck height, a log splitter's and a snowblower's upkeep, tiller tines, a generator's oil
-and monthly run, two-stroke against four-stroke, and a leaking carburetor.
+and monthly run, two-stroke against four-stroke, and a leaking carburetor. A fortieth mixed sweep (2026-12-15) put at
+its head a stuck pull cord, a small engine running rough, dying when hot or hard to start, old gas and a dull brush
+cutter blade.
 The same sweep's knots and rigging round adds `RIGGING` after it: a ratchet strap, a come-along, pulleys, mechanical
 advantage, moving something heavy alone, a chain binder, chain grades, a carabiner, a winch and a tarp tied down.
 
@@ -234,6 +236,39 @@ BIKE = (
 )
 
 ENGINE = (
+    # a fortieth mixed sweep, 2026-12-15: small engines and yard machines said as they are
+    (r"\bpull (?:cord|rope|start\w*)\b[^?]*\b(?:stuck|won'?t (?:pull|budge|move)|jammed|locked)\b|\b(?:can'?t|won'?t) pull (?:the|my) (?:cord|rope|starter)\b",
+     "A pull cord that won't pull: pull the spark plug wire off first. On a mower, the blade is usually jammed by "
+     "grass or a stick: tip it with the air filter side up and clear under the deck. The brake lever has to be held on"
+     " most mowers. If it still won't turn, take the spark plug out and pull: if it turns now, oil or gas got into the"
+     " cylinder (it was tipped the wrong way) and needs cranking out with the plug out. If it doesn't, the recoil is "
+     "broken, or the engine is seized from running without oil: a small engine shop can tell."),
+    (r"^(?![^?]*\b(?:car|truck|van|suv|diesel)\b)[^?]*\b(?:engine|mower|chain ?saw|trimmer|weed ?eater|tiller|generator|blower)\b[^?]*\b(?:runs?|running) (?:rough|bad|poorly|ragged|lumpy)\b",
+     "A small engine running rough: in order, fresh gas (old gas is the usual cause), a clean or new air filter, a new"
+     " spark plug gapped to the manual, the choke fully off once warm, and then the carburetor: carburetor cleaner, or"
+     " the bowl off and the main jet cleared. Water in the gas makes it stumble too: drain the bowl. Still rough: a "
+     "loose blade or a valve out of adjustment, which a shop sets."),
+    (r"^(?=[^?]*\b(?:engine|mower|chain ?saw|trimmer|weed ?eater|tiller|generator|blower|tractor)\b)[^?]*\b(?:dies|stalls|quits|cuts out|shuts off|stops)\b[^?]*\b(?:when|once|after) (?:it )?(?:gets |is )?(?:warms? up|warm|hot)\b",
+     "An engine that dies once it's hot: a failing ignition coil is the most common cause on a small engine (it sparks"
+     " cold and quits hot; it restarts once it cools). Also a gas cap vent that's blocked (try it with the cap loose),"
+     " old gas boiling in the carburetor, cooling fins packed with grass and dirt, or low oil on one with a low oil "
+     "switch. Check the oil and clean the fins first: those are free."),
+    (r"^(?![^?]*\b(?:car|truck|van|suv|diesel|tractor)\b)[^?]*\b(?:small engine|engine|mower|chain ?saw|trimmer|weed ?eater|tiller|blower|snow ?blower|pressure washer)\b[^?]*\bhard to start\b",
+     "A small engine that's hard to start, in order: fresh gas (gas older than a month or two gums it), the choke on "
+     "for a cold start and off for a warm one, a clean air filter, a clean spark plug with the right gap, and the "
+     "primer pushed 3 to 5 times if it has one. If it starts and dies, the carburetor needs cleaning. A pull that's "
+     "very easy can mean low compression. Run it dry or use stabilizer before storing it."),
+    (r"\b(?:gas|gasoline|fuel)\b[^?]*\b(?:is|got|went) (?:old|stale|bad)\b|\bold (?:gas|gasoline)\b[^?]*\b(?:do|use|get rid|dispose|toss)\b|\bwhat (?:do i|to) do with (?:old|stale) (?:gas|gasoline)\b",
+     "Old gas: ethanol gas starts going stale in about a month and gums carburetors in a few. A little that's only a "
+     "few months old can be mixed in small amounts into a full tank of a car or truck. Gas that's dark, smells sour or"
+     " varnish-like, or has water separated in it goes to your town's household hazardous waste drop-off; never down a"
+     " drain or on the ground. Drain it from the machine into an approved can, outdoors, away from any flame. "
+     "Stabilizer in fresh gas keeps it a year."),
+    (r"\b(?:brush ?cutter|trimmer|weed ?eater|clearing saw|brush blade)\b[^?]*\bblade\b[^?]*\b(?:dull|blunt|sharpen\w*)\b|\bsharpen\w*\b[^?]*\bbrush ?cutter\b",
+     "A dull brush cutter blade: engine off and the plug wire off, gloves on. Take the blade off (lock the shaft with "
+     "the pin), clamp it, and file each tooth on the same angle with a flat or round file to match the tooth, the same"
+     " number of strokes on each so it stays balanced. A blade with cracked or missing teeth is replaced, never used: "
+     "a tooth that flies off is dangerous. Put it back on the right way round with the nut tight."),
     (r"\b(?:adjust|tune|set)\w*\b[^?]*\bchain ?saw\b[^?]*\bcarb\w*\b|\bchain ?saw\b[^?]*\bcarb\w*\b[^?]*\b(?:adjust|tun|set)\w*\b|\b(?:adjust|tune|set)\w*\b[^?]*\bcarb\w*\b[^?]*\bchain ?saw\b",
      "Adjusting a chainsaw carburetor: clean the air filter first, warm it up 3 minutes. Screws: H (high speed), L "
      "(low speed), T or LA (idle). Idle: turn T until the chain stops moving at idle but the engine runs steady. L: "
@@ -819,7 +854,8 @@ RULES = (
      "white and blistered means running hot or lean. Clean light deposits with a brass brush, or replace it. Gap it "
      "to the manual's figure with a gap gauge, bending only the side electrode (small engines are often 0.020 to "
      "0.030 inch). Thread it in by hand first, then snug it, about a quarter turn past finger-tight for a new one."),
-    (r"\b(?:dead|flat|charg\w*|jump\w*)\b[^?]*\btractor (?:battery|batteries)\b|\btractor\b[^?]*\b(?:dead battery|jump ?start\w*)\b",
+    (r"\b(?:dead|flat|charg\w*|jump\w*)\b[^?]*\btractor (?:battery|batteries)\b|\btractor\b[^?]*\b(?:dead battery|jump ?start\w*)\b|"
+     r"\btractor'?s? battery (?:is|went|has gone) (?:dead|flat)\b|\bbattery is (?:dead|flat) (?:on|in) (?:my|our|the) tractor\b",
      "A dead tractor battery: clean and tighten the terminals first (baking soda and water takes corrosion off). "
      "Charge it with a battery charger (several hours at about 10 amps, or a smart charger overnight), or jump it: "
      "both machines off, red to the dead battery's +, red to the donor's +, black to the donor's -, and the last "
@@ -1136,7 +1172,7 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
      "Trimmer line that keeps breaking: old line goes brittle, so soak the spool in water overnight or buy fresh; use "
      "the diameter your trimmer's head says (too thin snaps); wind it tight and even, without crossing; and cut with "
      "the tip of the line, not against fences, rocks or the edge of a walk. A twisted or square line lasts longer."),
-    (r"\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|stripes|rows|tufts|patches) of (?:uncut|long) grass\b|\buncut strips\b",
+    (r"\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|stripes|rows|tufts|patches) of (?:uncut|long) grass\b|\buncut strips\b|\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|tufts)\b",
      "A mower leaving strips of uncut grass: overlap each pass by a third, slow down in thick grass, and mow it dry. "
      "Strips on one side: a dull or bent blade (sharpen or replace it), a deck that isn't level (check the tire "
      "pressures and the height settings on every wheel), or grass packed under the deck. Pull the plug wire before "
