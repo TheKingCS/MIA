@@ -3154,7 +3154,7 @@ PETS = (
      "14 to 16 weeks, and rabies at 12 to 16 weeks as your local law says; then boosters at a year. Leptospirosis is "
      "advised for farm dogs. Keep it away from unknown dogs and their ground until the series is done: parvo kills "
      "puppies."),
-    (r"\b(?:house ?train|potty ?train|housebreak)\w*\b",
+    (r"\b(?:house ?train|potty ?train|housebreak)\w*\b|\b(?:puppy|pup|dog)\b[^?]*\b(?:peeing|pooping|going|accidents) (?:in the house|inside|on the (?:floor|rug|carpet))\b",
      "House training a puppy: out first thing, after every meal, nap and play, and every 1 to 2 hours, to the same "
      "spot; praise and a treat the moment it goes. A crate when you can't watch it (dogs avoid soiling their bed). An "
      "accident: interrupt it calmly and take it out; never punish after the fact, and clean with an enzyme cleaner. "
@@ -3327,6 +3327,75 @@ PETS_HOW = (
 # bored cat and how long a dog can be left. After PETS and PETS_HOW, so an emergency stays first.
 PETS_THREE = (
     # a twenty-fifth mixed sweep (2026-12-14): dog and cat troubles said as they are
+    # a sixtieth mixed sweep, 2026-12-15: dog, cat and small pet troubles said as they are
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:keeps? digging|digs|digging) (?:holes|up|in|under)\b|\b(?:dog|puppy)\b[^?]*\bdigging holes\b",
+     "A dog digging holes: usually boredom, cooling off in the heat, chasing moles or voles, or trying to get "
+     "out. More exercise and play, shade and water on hot days, and a digging pit of its own (loose sand with "
+     "toys buried in it) where it's praised for digging. Bury chicken wire or rocks under favorite spots and "
+     "along the fence line. Deal with burrowing animals if it's after them."),
+    (r"\bhot spots?\b",
+     "A hot spot (a red, wet, raw patch of skin a dog keeps licking or scratching): clip the hair around it so "
+     "it can dry, clean it gently with a mild antiseptic like diluted chlorhexidine, pat dry, and keep the dog "
+     "from licking it (a cone). Find the cause: fleas, allergies, an ear infection, or a wet coat that didn't "
+     "dry. A big, spreading, smelly or very painful one needs the vet for medicine. Never put human ointments "
+     "with zinc on it; dogs lick them off."),
+    (r"\bcats?\b[^?]*\b(?:stopped eating|won'?t eat|isn'?t eating|not eating|off (?:its|her|his) food)\b",
+     "A cat that stopped eating needs the vet within a day, two at most: a cat that doesn't eat for even a "
+     "couple of days can get fatty liver disease, which can kill it. Look for a cause (vomiting, drooling or a "
+     "bad tooth, straining in the litter box, hiding, a new food or stress) and tell the vet. A male cat "
+     "straining to pee with little or nothing coming out is an emergency now. Meanwhile offer something "
+     "tempting, warmed wet food or a little plain tuna."),
+    (r"\b(?:cat|kitten|dog|puppy)'?s?\b[^?]*\beyes?\b[^?]*\b(?:watery|weepy|running|discharge|goopy|crusty|red|squinting)\b",
+     "A cat with watery eyes: clear tears with sneezing is usually a cat cold (herpes or calicivirus), which "
+     "often clears in a week or two: wipe the eyes with a soft cloth and warm water, and keep it eating. Yellow"
+     " or green discharge, a swollen or red eye, squinting or holding it shut, a cloudy eye, or a kitten that "
+     "stops eating needs the vet soon: an eye ulcer or infection can cost the eye."),
+    (r"\bcats?\b[^?]*\b(?:keeps? |is )?bring\w* (?:in |home |me )?(?:mice|birds|rats|voles|chipmunks|dead (?:animals|things|mice|birds)|prey)\b",
+     "A cat bringing in mice is natural hunting, and it's sharing its catch with its family. Don't punish it. "
+     "To cut it down: play with it hard twice a day with a wand toy (ending with a treat to 'catch'), feed it "
+     "more often, and keep it in at dawn and dusk when it hunts most. A bright, breakaway collar with a cover "
+     "or bell warns birds. Wear gloves to clear up, and keep its worming and vaccines up to date, since prey "
+     "carries worms."),
+    (r"\bcats\b[^?]*\b(?:are |keep |started )?fight\w*\b|\b(?<!dog and )(?<!dog and the )(?:my |our |the )?cats (?:hate each other|don'?t get along)\b",
+     "Cats fighting: play fighting is quiet, with turns and no hissing; real fights have hissing, growling, "
+     "flattened ears and fur flying. Separate them with a blanket or a board, never your hands. Give each its "
+     "own food, water, litter box (one per cat plus one), beds and high perches in different spots, so they "
+     "don't have to share. If it started suddenly, one may be sick or in pain (the vet first), or upset by a "
+     "cat outside. Reintroduce slowly, behind a door then a gate, with treats, if it keeps up."),
+    (r"\bkittens?\b[^?]*\b(?:diarrhea|runny (?:poop|stool)|loose stool|scours)\b",
+     "A kitten with diarrhea: worms, coccidia or giardia are common, as is a sudden food change or cow's milk "
+     "(never give milk). Keep it warm and drinking, and offer its usual food. Take a fresh stool sample to the "
+     "vet within a day or two for a test and the right dewormer. A kitten that's weak, vomiting, not eating, "
+     "has blood in it, or seems dehydrated (sticky gums, skin that stays tented when pinched) needs the vet "
+     "today: kittens dehydrate fast."),
+    (r"\b(?:hamsters?|gerbils?|guinea pigs?|rats?|mice|ferrets?)\b[^?]*\b(?:is |keeps |are )?(?:biting|bites|nipping)\b",
+     "A hamster biting: it's scared or was woken (they're up at night), or your hands smell like food. Wash "
+     "your hands first, let it come to you, and scoop it from below with both hands instead of grabbing from "
+     "above. Handle it a few minutes each evening, offering a treat from your palm, and it tames in a few "
+     "weeks. A bite from a hamster that was tame can mean pain or illness, so check it over."),
+    (r"\b(?:fish tank|aquarium|tank)\b[^?]*\b(?:water )?(?:is |got |went |turned )?(?:cloudy|milky|murky|green|smells?)\b|\b(?:fish tank|aquarium) water\b[^?]*\bcloudy\b",
+     "Cloudy fish tank water: a white, milky cloud in a new tank is a bacterial bloom while the filter's "
+     "bacteria grow; it clears in a week or two, so don't keep changing all the water. In an older tank: "
+     "overfeeding (feed only what they eat in 2 minutes), too many fish, or a dirty filter. Do a 20 to 25% "
+     "water change with dechlorinated water, vacuum the gravel, and rinse the filter sponge in tank water, "
+     "never tap water. Green water is algae from too much light: cut it to 8 hours."),
+    (r"\b(?:parakeet|budgie|parrot|cockatiel|bird|conure|lovebird)\b[^?]*\b(?:plucking|pulling out|picking at|losing) (?:its |her |his )?feathers\b|\bfeather[- ]plucking\b",
+     "A parakeet plucking its feathers: first rule out mites or illness with an avian vet, since it can be skin"
+     " trouble, parasites or poor diet. Then boredom and stress, the usual causes: more out-of-cage time and "
+     "attention, toys to shred and forage in (rotated weekly), a companion bird for a parakeet, 10 to 12 hours "
+     "of dark, quiet sleep, and a diet of pellets with vegetables, not seeds alone. Molting (feathers dropping "
+     "evenly, new pin feathers coming in) is normal."),
+    (r"\bguinea pigs?\b[^?]*\b(?:isn'?t eating|not eating|won'?t eat|stopped eating|off (?:its|her|his) food)\b",
+     "A guinea pig that isn't eating is urgent: its gut needs food going through all the time, and it can go "
+     "into GI stasis within a day. Take it to an exotic or small animal vet today. Look for drooling or "
+     "overgrown teeth, no droppings, a bloated belly or sitting hunched. Keep unlimited hay in front of it, "
+     "fresh water, and vitamin C every day (guinea pigs can't make it: bell peppers, or a vet's supplement)."),
+    (r"\b(?:dog and (?:the )?cat|cat and (?:the )?dog)\b[^?]*\b(?:don'?t get along|fight\w*|hate each other|won'?t get along)\b|\b(?:introduc\w*)\b[^?]*\b(?:dog|puppy)\b[^?]*\bcat\b",
+     "A dog and cat that don't get along: give the cat safe places the dog can't reach (high shelves, a baby "
+     "gate with a cat door, a room of its own with its food and litter). Keep the dog leashed around the cat at"
+     " first, rewarding it for calm and for looking away. Short, calm meetings, building up over weeks. Never "
+     "let the dog chase the cat, even in play. A dog with strong prey drive that fixates and lunges may never "
+     "be safe with a cat unsupervised: a trainer can help."),
     (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? scratching|scratch\w* (?:all the time|constantly|a lot|nonstop)|is (?:so |really )?itchy)\b",
      "A dog that keeps scratching: fleas first, even if you don't see them (comb the base of the tail over a white "
      "towel for black specks that turn red when wet), then dry skin (winter, too many baths), allergies to food or "
@@ -3364,7 +3433,7 @@ PETS_THREE = (
      "play music or the TV, and stay calm and near; comforting it doesn't make the fear worse. A snug wrap (a "
      "Thundershirt) helps some. Keep it inside and leashed: scared dogs bolt. Bad panic: ask the vet about medicine "
      "before storm season."),
-    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:chews?|is chewing|keeps chewing|destroys?|is destroying)\b[^?]*\b(?:everything|furniture|shoes|the house|things)\b",
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:chews?|chewed(?: up)?|is chewing|keeps chewing|destroys?|destroyed|is destroying|tore up)\b[^?]*\b(?:everything|furniture|shoes?|the house|things|couch|sofa|pillows?|bed)\b",
      "A dog chewing everything: puppies teethe until about 7 months, and grown dogs chew from boredom or being left "
      "alone. Give it chews it's allowed (rubber toys, a frozen stuffed Kong), swap them in when it grabs something "
      "wrong, put shoes away, more walks and play, and a crate or a dog-proof room when you're out. Bitter spray on "
@@ -3397,7 +3466,7 @@ PETS_THREE = (
      "toys; block the view it barks at; never reward barking with attention (wait for a few seconds of quiet, then "
      "praise). Teach \"quiet\": let it bark twice, say quiet, treat when it stops. Yelling sounds like joining in."),
     (r"\b(?:stop|keep)\b[^?]*\b(?:puppy|pup|dog)\b[^?]*\b(?:bit\w*|nip\w*|mouth\w*)\b|"
-     r"\b(?:puppy|pup) (?:keeps|won'?t stop|is always) (?:biting|nipping|mouthing)\b",
+     r"\b(?:puppy|pup) (?:keeps|won'?t stop|is always|is) (?:biting|nipping|mouthing)\b",
      "Puppy biting: normal, and they learn bite control from you. When teeth touch skin, say \"ouch\" and stop play "
      "for 10 to 20 seconds; give a chew toy instead and praise it for chewing that. Plenty of sleep (overtired puppies "
      "bite more) and no rough hand play. It mostly passes by 6 months; growling or hard biting at any age, a trainer."),

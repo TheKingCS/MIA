@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixtieth mixed day (dog, cat and small pet troubles said as they are, 2026-12-15: 20 of 30 went to the model,
+    # eight with an answer animal_facts had): animal_facts' new PETS_THREE rows (digging, a hot spot,
+    # a cat off its food, watery eyes, mice brought in, cats fighting, kitten diarrhea, a biting hamster, a cloudy
+    # tank, feather plucking, a guinea pig off its food, a dog and cat) and older rows widened (a puppy peeing in the
+    # house, a puppy biting, a chewed couch). A guinea pig no longer reaches the guinea fowl row.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:dog|puppy) won'?t stop barking(?: at night)?|(?:my|our|the) (?:dog|puppy) is pulling on the leash|(?:my|our|the) (?:dog|puppy) chewed up the (?:couch|sofa|furniture|shoes|bed)|(?:my|our|the) dog is limping(?: on (?:his|her|its) (?:back|front) leg)?|(?:my|our|the) (?:dog|puppy) keeps digging holes|(?:my|our|the) dog is eating grass|(?:my|our|the) dog has a hot spot|(?:my|our|the) puppy keeps (?:peeing|pooping) in the house|(?:my|our|the) puppy is (?:biting|nipping)|(?:my|our|the) cat keeps scratching the (?:furniture|couch|sofa)|(?:my|our|the) cat (?:stopped eating|isn'?t eating|won'?t eat)|(?:my|our|the) cat'?s? eyes are (?:watery|weepy|goopy)|(?:my|our|the) cat keeps bringing in (?:mice|birds)|(?:my|our|the) cats are fighting|(?:my|our|the) kitten has diarrhea|(?:my|our|the) hamster is biting|(?:my|our|the) fish tank water is cloudy|(?:my|our|the) (?:parakeet|budgie|bird) is plucking (?:its|her|his) feathers|(?:my|our|the) guinea pig (?:isn'?t eating|won'?t eat|stopped eating)|(?:my|our|the) dog and (?:the )?cat don'?t get along"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-ninth mixed day (irrigation, hose and rain barrel troubles said as they are, 2026-12-15: 24 of 30 went
     # to the model, nine with an answer water_system, shop_facts or offgrid_rules had): crop_growing's and
     # water_system's new rows and older rows widened (a pump that won't prime, a spigot that won't turn off, a
