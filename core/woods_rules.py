@@ -612,7 +612,7 @@ TREEWORK = (
      "hollow or rotten trunk, mushrooms at the base, big dead limbs, a split crotch (two trunks with a crack "
      "between), or bark peeling off. If it can reach a house, a road or a power line, have a certified arborist look "
      "at it."),
-    (r"\b(?:take|cut|bring)\w* down\b[^?]*\btree\b[^?]*\b(?:near|close to|next to|by)\b|\btree\b[^?]*\bnear (?:my |the )?(?:house|home|power ?lines?)\b",
+    (r"\b(?:take|cut|bring)\w* down\b[^?]*\btree\b[^?]*\b(?:near|close to|next to|by)\b|\btree\b[^?]*\b(?:near|too close to|touching|growing into) (?:my |the )?(?:house|home|power ?lines?)\b",
      "A tree near a house or power lines isn't a job for felling it whole: hire an insured, certified arborist, who "
      "takes it down in pieces with ropes. Never work within 10 ft of a power line (the utility clears those for "
      "free). If you're experienced and it clearly has room to fall away, a pulling rope and a tractor set the "

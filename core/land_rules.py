@@ -826,7 +826,7 @@ SHRUBS = (
      "and call a certified arborist, who may cable and brace it or advise removal. A young tree with a small, fresh "
      "split can be bolted through by an arborist. Never wrap or tie it tight; a big split on a big tree near the house "
      "is a priority."),
-    (r"\bfung\w*\b[^?]*\btrees?\b|\btrees?\b[^?]*\b(?:fung\w*|mushrooms?|conks?|shelf)\b",
+    (r"\bfung\w*\b[^?]*\btrees?\b|\btrees?\b[^?]*\b(?:fung\w*|mushrooms?|conks?|shelf)\b|\b(?:mushrooms?|conks?|shelf fung\w*)\b[^?]*\b(?:on|from|at) (?:the |my |our )?(?:tree|trunk|base of)\b",
      "Fungus on a tree: on the leaves (spots, powdery mildew), it's cosmetic: rake up the leaves. Shelf fungi (conks) "
      "or mushrooms on the trunk or at the base mean rot inside the wood or roots: the tree may be weaker than it "
      "looks. A big tree near anything: have a certified arborist check it. Lichen (crusty gray-green patches) is "
@@ -877,7 +877,8 @@ ORCHARD = (
      "winter, cut every knot out at least 4 inches below it, into clean wood, and burn or bag the cuttings (they "
      "spread spores if left lying). Clean the pruners between cuts. Wild cherries and plums nearby carry it: cut "
      "theirs too."),
-    (r"^(?![^?]*\b(?:cherry|peach|plum|apricot|nectarine)\b)[^?]*\btrees?\b[^?]*\b(?:oozing|dripping sap|leaking sap|bleeding sap|weeping sap|sap (?:is )?(?:dripping|running|oozing))\b",
+    (r"^(?![^?]*\b(?:cherry|peach|plum|apricot|nectarine)\b)[^?]*\btrees?\b[^?]*\b(?:oozing|dripping sap|leaking sap|bleeding sap|weeping sap|sap (?:is )?(?:dripping|running|oozing))\b"
+     r"|^(?![^?]*\b(?:cherry|peach|plum|apricot|nectarine)\b)[^?]*\bsap\b[^?]*\b(?:oozing|dripping|leaking|bleeding|running)\b[^?]*\b(?:from|out of|on) (?:the |my |our )?(?:tree|trunk|bark)\b",
      "A tree oozing or dripping sap: maples, birches and walnuts bleed sap from cuts in late winter and spring, which "
      "is normal and stops on its own. Sap with sawdust-like frass or small holes points to borers; sunken, cracked or "
      "dark wet bark with ooze can be canker or a bacterial infection; a sour-smelling ooze running down the trunk is "
@@ -1347,6 +1348,87 @@ PERENNIAL = (
 
 
 TREES = (
+    # a fifty-seventh mixed sweep, 2026-12-15: tree and woodlot troubles said as they are
+    (r"\bmaples?\b[^?]*\b(?:black|tar) spots?\b|\btar spot\b",
+     "Black spots on maple leaves are tar spot, a fungus that looks bad but rarely harms the tree: it drops the"
+     " leaves a little early. Rake up and bag or burn the fallen leaves in the fall (the spores overwinter in "
+     "them), and it gets lighter over a few years. No spraying is needed on a big tree."),
+    (r"\bdead (?:branch|limb)\w*\b[^?]*\b(?:over|above|hanging over)\b|\b(?:branch|limb) is dead\b",
+     "A dead branch over a driveway, a roof or where people walk is a hazard: it can drop without wind. Keep "
+     "people and cars out from under it. A small one you can reach from the ground can be cut with a pole saw "
+     "(three cuts: undercut, then top cut further out, then the stub at the branch collar). Anything big, high,"
+     " over a building or near a power line is a job for an insured arborist, never a ladder and a chainsaw."),
+    (r"\b(?:pine|spruce|fir|evergreen|hemlock)\b[^?]*\bneedles?\b[^?]*\b(?:turning |going |are )?(?:brown|yellow|red)\b|\b(?:brown|yellow) needles\b",
+     "Pine needles turning brown: look at which ones. The older, inner needles yellowing and dropping in the "
+     "fall is normal needle drop: every pine sheds its 2 to 4 year old needles. New needles at the tips "
+     "browning points to drought or winter burn (water deeply before the ground freezes), road salt, or a "
+     "needle blight or tip blight (brown bands or tiny black dots): cut out dead tips in dry weather. A whole "
+     "tree browning from the top or all at once may be beetles or root trouble: an arborist should look."),
+    (r"\b(?:cedar|arborvitae|juniper|thuja)\b[^?]*\b(?:yellow|brown)\w*\b[^?]*\b(?:inside|inner|in the middle|interior)\b",
+     "A cedar or arborvitae turning yellow or brown inside in the fall is normal: it sheds its old inner "
+     "foliage every year, and the outside stays green. Worry only if the outer tips brown (drought, winter "
+     "burn, dogs, or bagworms: pick the little bags off) or it browns on one side."),
+    (r"\b(?:tree|oak|maple|birch|pine|spruce|ash|elm|willow|cedar|sapling|walnut)\b[^?]*\bbark\b[^?]*\b(?:peel\w*|falling off|coming off|flaking|sloughing)\b|\bbark\b[^?]*\b(?:peel\w*|falling off|coming off) (?:the |my |our )?(?:tree|oak|maple|birch|pine|spruce|ash|elm|willow|cedar|sapling|walnut)\b",
+     "Bark peeling off a tree: on a birch, sycamore, shagbark hickory, silver maple or river birch it's normal,"
+     " as the bark sheds as the trunk grows. Bark falling off in patches with bare wood under it on other trees"
+     " is a sign of trouble: sunscald or frost cracks on the southwest side, a lightning strike, or borers or "
+     "canker underneath. Look for holes, sawdust, or the bark sounding hollow when tapped; bare wood all around"
+     " the trunk means the tree will die."),
+    (r"\b(?:tree )?roots?\b[^?]*\b(?:lifting|heaving|cracking|pushing up|raising)\b[^?]*\b(?:sidewalk|driveway|patio|path|walk|slab)\b",
+     "Tree roots lifting a sidewalk: cutting a big root close to the trunk can kill the tree or make it fall, "
+     "so call an arborist before cutting anything over 2 in thick or within about 5 times the trunk's width of "
+     "it. Options: grind the raised edge flush, lift and reset the slab with a root barrier, or reroute the "
+     "path around in gravel or mulch. Next time, plant trees at least 10 ft from paving."),
+    (r"\bbirch\w*\b[^?]*\b(?:dying|dead|bare)\b[^?]*\b(?:top|crown)\b|\b(?:tree|birch|ash)\b[^?]*\bdying from the top\b",
+     "A birch dying from the top down is often the bronze birch borer: look for D-shaped exit holes and ridges "
+     "on the bark of the upper trunk. It attacks birches stressed by heat and drought, so water deeply in dry "
+     "spells and mulch the roots. An arborist can treat a tree with less than about a third of the crown dead; "
+     "past that it usually goes. River birch resists it, if you replant."),
+    (r"\bwoodpeckers?\b[^?]*\b(?:holes?|pecking|drill\w*)\b[^?]*\b(?:in|on) (?:the |my |our |a )?(?:tree|trunk|tree|oak|maple|birch|pine|spruce|ash|elm|willow|cedar|sapling|walnut)\b|\brows of (?:small )?holes\b[^?]*\btree\b",
+     "Woodpeckers making holes in a tree: rows of neat, small holes in lines around the trunk are a sapsucker "
+     "drinking sap. A healthy tree usually lives with it; wrap the spot with burlap or hardware cloth for a "
+     "season if it's a small or favorite tree. Ragged, bigger holes and digging mean they're after insects in "
+     "the wood, a sign the tree may have borers or rot, so have it looked at. Woodpeckers are protected: never "
+     "harm them."),
+    (r"\bwillows?\b[^?]*\b(?:dropping|losing|shedding|breaking)\b[^?]*\b(?:branch\w*|limbs?|twigs)\b",
+     "A willow dropping branches: willows have weak, brittle wood and shed twigs and small branches all the "
+     "time, more after wind and storms, so some is normal. Big limbs falling, a lean, or rot and fungus at the "
+     "base mean it's weakening (they're short-lived trees). Keep it away from where people sit, park or play, "
+     "and have an arborist thin and check a big one near a building."),
+    (r"\b(?:tree|oak|maple|birch|pine|spruce|ash|elm|willow|cedar|sapling|walnut)\b[^?]*\b(?:big |large |long |deep )?crack\w*\b[^?]*\b(?:trunk|bark)\b|\btrunk\b[^?]*\b(?:is )?(?:cracked|split\w*)\b",
+     "A crack in a tree's trunk: a long vertical crack on the south or west side that opens in cold snaps is a "
+     "frost crack; it often seals over and the tree lives. A crack that goes deep, runs through the trunk, sits"
+     " where two big stems meet in a V, or comes with a lean, rot or fungus is a failure waiting to happen: "
+     "keep people out from under it and have an arborist look soon, especially near a house. They can sometimes"
+     " cable or brace it."),
+    (r"\b(?:young |new |little )?(?:tree|sapling|seedling)\b[^?]*\b(?:i|we) (?:just )?planted\b[^?]*\b(?:wilt\w*|droop\w*|dying|brown\w*)\b|\bnew(?:ly)? planted (?:tree|sapling)\b[^?]*\b(?:wilt\w*|droop\w*|dying)\b",
+     "A newly planted tree wilting: almost always water, too little or too much. Dig a finger in at the root "
+     "ball, not just the soil around it: dry, soak it slowly (a hose trickling 20 minutes, or a bucket with a "
+     "hole) about twice a week the first year; soggy, let it dry. Check it isn't planted too deep (the flare at"
+     " the trunk's base should show) and the burlap, wire and twine are off the top. Some leaf drop is "
+     "transplant shock and new leaves come."),
+    (r"\bdeer\b[^?]*\b(?:rubbed|rubbing|stripped|scraped)\b[^?]*\b(?:bark|sapling|tree|trunk)\b|\b(?:buck|antler) rubs?\b",
+     "A deer rubbing the bark off a sapling (bucks do it in the fall to mark and clean their antlers): bark "
+     "stripped less than halfway around heals, so leave it alone, no wound paint. All the way around girdles "
+     "it, and the top dies, though it may sprout from below. Protect young trees with a wire cage or a few "
+     "stakes around them, or tree tubes or plastic guards, from late summer to winter."),
+    (r"\bash trees?\b[^?]*\b(?:dying|dead|thinning|bare)\b|\bemerald ash borer\b",
+     "Ash trees dying, thinning from the top, with bark splitting, woodpeckers flecking the bark and D-shaped "
+     "exit holes: that's the emerald ash borer, which kills nearly every untreated ash. A healthy, valuable ash"
+     " with under about a third of its crown gone can be saved by an arborist's trunk injections every couple "
+     "of years. Dead ash turns brittle fast and drops limbs, so take down any near a house or path soon, by a "
+     "pro. Don't move ash firewood far."),
+    (r"\b(?:tree|trunk)\b[^?]*\b(?:is )?hollow\b|\bhollow (?:tree|trunk)\b",
+     "A hollow tree: many live for decades with a hollow core, since the strength is in the outer shell. Rule "
+     "of thumb: if the sound wood around the hollow is at least a third of the trunk's radius thick all the way"
+     " around, and there's no crack, lean or big opening, it's likely sound. A thin shell, an opening over a "
+     "third of the way around, or one near a house, road or play area needs an arborist's check. Don't fill it "
+     "with concrete. Hollows are homes for owls and bats."),
+    (r"\b(?:tree )?(?:seedlings?|saplings?|young trees)\b[^?]*\b(?:got |were |are being )?(?:eaten|chewed|browsed|nibbled)\b",
+     "Tree seedlings eaten: look at the cut. A clean, angled cut low down is rabbits or voles (or bark chewed "
+     "at the base); a ragged, torn tip up high is deer. Protect each with a tree tube or a wire cage (hardware "
+     "cloth for rabbits, a taller cage for deer) until it's out of reach, keep grass mowed or mulched around "
+     "them so voles don't hide there, and plant a few extra."),
     (r"^(?![^?]*\b(?:deep|depth|windbreak|hedge\w*|when|time)\b)[^?]*\bplant (?:a |the )?(?:new )?trees?\b",
      "Planting a tree: dig the hole 2 to 3 times as wide as the root ball but only as deep, so the root flare "
      "(where the trunk widens) sits at or just above the ground. Loosen circling roots, set it straight, backfill "
@@ -1915,7 +1997,7 @@ SPRING_LAND = (  # a spring sweep (2026-12-13): fences after winter, a frost-hea
      "Grass under a tree: shade and roots win. Try a shade mix (fine fescues), thin the lower branches to let light "
      "in, water and feed it more than the open lawn, and mow it higher. In deep shade, give it up for mulch in a wide "
      "ring (not piled against the trunk) or a shade groundcover like ajuga, vinca or hostas."),
-    (r"\bhedge\b[^?]*\b(?:bare|thin|brown|dead) (?:spots?|patches?|areas?)\b|\bbare spots? in (?:the |my |a )?hedge\b",
+    (r"\bhedge\b[^?]*\b(?:bare|thin|brown|dead) (?:spots?|patches?|areas?)\b|\bbare spots? in (?:the |my |a )?hedge\b|\bhedge\b[^?]*\bbare (?:at the bottom|underneath|down low|below|at the base)\b",
      "Bare spots in a hedge: most often too little light low down, so trim it narrower at the top than the bottom. "
      "A brown patch can be a dog, road salt, a dead branch or blight: cut the dead wood back to green. Feed and water "
      "it, and many hedges (privet, yew, boxwood) fill in; conifers like arborvitae don't regrow from bare wood, so "

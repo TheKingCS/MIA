@@ -1094,7 +1094,7 @@ WINTER = (
      "spots, holes, or a pipe that's been through a chimney fire: replace it before the next fire, since single-wall "
      "pipe is cheap and a hole lets smoke and sparks out. Rust usually means condensation from cool fires and "
      "wet wood, or rain down the chimney: a cap, and hotter, drier fires."),
-    (r"\b(?:wood|rounds?|logs?|firewood|oak|elm)\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t get it to) split\b(?![^?]*\bsplitter\b)",
+    (r"\b(?:wood|rounds?|logs?|firewood|oak|elm)\b[^?]*\b(?:(?:won'?t|doesn'?t|will not|can'?t get it to)|is too (?:wet|green|stringy|tough) to) split\b(?![^?]*\bsplitter\b)",
      "Wood that won't split: split it frozen (it pops apart in the cold) or well seasoned, not green and wet. Read the "
      "round: aim at the checks (cracks) on the end, and split from the edge in, taking slabs off the sides rather "
      "than the middle. Knots, crotches and stringy woods (elm, sweetgum) fight back: a wedge driven into a check, then "

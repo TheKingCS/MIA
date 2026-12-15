@@ -4212,6 +4212,23 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-seventh mixed day (tree and woodlot troubles said as they are, 2026-12-15: 24 of 30 went to the model,
+    # seven with an answer land_rules, woods_rules, craft_rules or offgrid_rules had): land_rules' new TREES rows and
+    # older rows widened (mushrooms on the trunk, sap from the tree, a hedge bare at the bottom, a tree too close to
+    # the power line, firewood too wet to split). "The vine is choking the tree" gets first_aid_floor's choking
+    # answer, a question for Zac.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:tree|oak|maple|birch|pine|spruce|ash|elm|willow|cedar) (?:tree )?is losing (?:its|it'?s) leaves in (?:summer|july|august)|(?:my|our|the) maple (?:tree )?has (?:black|tar) spots(?: on (?:the|its) leaves)?|there(?: are| is|'s|s) a dead (?:branch|limb) over (?:the|my|our) (?:driveway|house|roof|car|path|deck)|(?:my|our|the) (?:pine|spruce|fir) needles are turning (?:brown|yellow)|(?:my|our|the) (?:tree )?bark is peeling(?: off)?|there(?: are| is|'s|s) (?:mushrooms|conks) growing on (?:the|my|our) tree(?: trunk)?|(?:my|our|the) tree roots are (?:lifting|cracking) (?:the|my|our) (?:sidewalk|driveway|patio)|(?:my|our|the) (?:birch|ash|maple)(?: tree)? is dying from the top|(?:my|our|the) woodpeckers are making holes in (?:the|my|our) trees?|(?:my|our|the) willow is dropping branches|there(?: are| is|'s|s) sap oozing (?:from|out of) (?:the|my|our) tree|(?:my|our|the) tree has a (?:big |large |long )?crack in (?:the|its) trunk|(?:my|our|the) (?:young |new )?tree (?:i|we) planted is wilting|(?:the )?deer rubbed the bark off (?:my|our|the) (?:sapling|tree|young tree)|(?:my|our|the) ash trees are dying|(?:my|our|the) (?:cedar|arborvitae) is turning (?:yellow|brown) inside|(?:my|our|the) (?:black )?walnut(?: tree)? is killing (?:my|our|the) garden|(?:my|our|the) hedge is bare at the bottom|(?:my|our|the) tree has a hollow trunk|(?:my|our|the) (?:tree )?seedlings got eaten"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tree is too close to (?:the|my|our) (?:power ?lines?|house)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) chainsaw got (?:pinched|stuck) in the cut"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:fire ?wood|wood|logs) (?:is|are) too (?:wet|green) to split|(?:my|our|the) tree fell (?:across|on) (?:the|my|our) fence"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-sixth mixed day (goat, sheep, pig, cattle and horse troubles said as they are, 2026-12-15: 19 of 30
     # went to the model, four with an answer animal_facts had): animal_facts' new STOCK_THREE rows and older rows
     # widened (mastitis by its signs, a horse that won't load). "The kid is weak and won't stand" stays the model's,
