@@ -4212,6 +4212,15 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a seventy-ninth mixed day (home dairy said as it is, 2026-12-15: 26 of 30 went to the model; curd, cheese,
+    # yogurt, kefir, butter, buttermilk, mozzarella, ricotta, ghee, whey, milking gear, a doe holding her milk and
+    # kicking at milking rows; "the goat won't stand for milking" meets the down-animal floor, reported to Zac)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:goat'?s? )?milk tastes goaty|(?:the |my |our |a |an )cream won'?t (?:separate|rise)|(?:the |my |our |a |an )curds? (?:is|are) too soft|(?:the |my |our |a |an )cheese is too dry|(?:the |my |our |a |an )cheese has mold on the rind|(?:the |my |our |a |an )yog(?:h)?urt is too (?:sour|tart)|(?:the |my |our |a |an )kefir grains (?:stopped working|died|quit)|(?:the |my |our |a |an )milk (?:soured|went sour|went bad) too fast|(?:the |my |our |a |an )milk(?:ing)? (?:pail|bucket) is dirty|(?:the |my |our |a |an )butter tastes (?:sour|off)|(?:the |my |our |a |an )buttermilk is (?:too )?thin|(?:the |my |our |a |an )mozzarella won'?t stretch|(?:the |my |our |a |an )ricotta is (?:grainy|rubbery)|(?:the |my |our |a |an )cream cheese is too wet|(?:the |my |our |a |an )ghee (?:burned|burnt|scorched)|(?:the |my |our |a |an )cheese press is leaking whey|(?:the |my |our |a |an )cheese cracked while (?:aging|ageing)|(?:the |my |our |a |an )whey is (?:cloudy|milky)|(?:the |my |our |a |an )milk froze in the fridge|(?:the |my |our |a |an )raw milk smells (?:off|sour|bad)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )goat'?s milk is salty|(?:the |my |our |a |an )milk has clots in it|(?:the |my |our |a |an )(?:goat|doe|nanny) is holding (?:her |back her )?milk|(?:the |my |our |a |an )teat is (?:hard and hot|hot and hard|swollen)|(?:the |my |our |a |an )milking machine lost (?:suction|vacuum)|(?:the |my |our |a |an )(?:cow|goat) kicked the (?:milk )?(?:bucket|pail) over"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a seventy-eighth mixed day (sugaring and foraging said as they are, 2026-12-15: all 30 went to the model; sap,
     # syrup, evaporator, wild berries, fiddleheads, rose hips, nettles, puffballs, sumac, chestnut and wild garlic
     # rows; "the taps are leaking" may be faucets, so it stays with the model)

@@ -1077,7 +1077,7 @@ STOCK = (
      "MT (California Mastitis Test) kit. Also late lactation, when milk naturally gets saltier. Off or goaty taste: "
      "a buck nearby, slow cooling (chill it fast in ice water), dirty equipment, or certain weeds."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|cure|get rid of) mastitis in (?:a |my )?(?:goat|doe|cow|ewe|sheep)\b|\b(?:my )?(?:goat|doe|cow) has mastitis\b"
-     r"|\b(?:goat|doe|ewe)'?s? udder is (?:hard|hot|swollen|lumpy)\b|\b(?:goat|doe|ewe)'?s? milk is (?:clumpy|lumpy|stringy|flaky)\b",
+     r"|\b(?:goat|doe|ewe)'?s? udder is (?:hard|hot|swollen|lumpy)\b|\b(?:goat|doe|ewe)'?s? milk is (?:clumpy|lumpy|stringy|flaky)\b|\b(?:teats?|udder|quarter)\b[^?]*\b(?:hard and hot|hot and hard|is hot|is hard|swollen)\b|\bmilk\b[^?]*\b(?:has clots|clots in it|has flakes|has strings|has blood|is salty|tastes salty)\b",
      "Mastitis in a goat: a hot, hard, swollen half, clots or blood in the milk, or salty milk; she may run a fever."
      " Strip the infected half out completely several times a day, keep her clean and dry, and call the vet for an a"
      "ntibiotic (often an intramammary tube) and to culture the milk. Throw out milk for the full withdrawal time. A"
@@ -1282,7 +1282,8 @@ STOCK = (
      "freshening. Cut her grain, and milk her once a day for a few days, then every other day, then stop when she "
      "gives under about a pound (goats) or a few quarts (cows); or stop all at once for a high producer on a vet's "
      "advice (often with a dry-cow treatment). Watch the udder daily for heat or hardness (mastitis) for two weeks."),
-    (r"\bmilking machines?\b|\bmilk(?:ing)? (?:with )?a machine\b",
+    # a seventy-ninth mixed day (2026-12-15): a machine losing suction goes to its own row in GOATS_TWO
+    (r"^(?![^?]*\b(?:lost|losing|no|low|weak|won'?t hold) (?:suction|vacuum|pressure)\b)[^?]*?(?:\bmilking machines?\b|\bmilk(?:ing)? (?:with )?a machine\b)",
      "A milking machine: a small pump, a bucket and teat cups (inflations), at about 10 to 12 inHg of vacuum for goats, "
      "12 to 15 for cows, at a steady pulsation. Prep the udder the same as by hand (clean, strip, look for "
      "mastitis), put the cups on, take them off as soon as the milk stops (over-milking hurts the teats), strip by hand "
@@ -1691,6 +1692,25 @@ HENS = (
 # kids and hay, how many to start with, dairy and meat breeds, minerals and copper (never a sheep's), a temperature,
 # urinary calculi and shelter. After `STOCK`, so the older answers stay theirs.
 GOATS_TWO = (
+    # a seventy-ninth mixed day (2026-12-15): home dairy, said as it is
+    (r"\b(?:goats?|doe|nanny)\b[^?]*\b(?:holding (?:her |back (?:her )?)?milk|won'?t let (?:her )?milk down|won'?t let down)\b",
+     "A doe holding her milk: let-down follows calm and routine, so milk at the same times and place, with "
+     "grain on the stand in front of her, and wash and massage the udder with a warm cloth for a minute first; "
+     "gently bumping the udder, as a kid does, helps. A new milker, a dog, noise, or her kids nearby (or a kid "
+     "she's still nursing) make her hold it back. A first freshener may take a week or two to settle in. A hot,"
+     " hard half or clots in the milk: check for mastitis."),
+    (r"\bmilk(?:ing)? machine\b[^?]*\b(?:lost|losing|no|low|weak|won'?t hold) (?:suction|vacuum|pressure)\b|\bmilk(?:ing)? machine\b[^?]*\b(?:isn'?t|not|won'?t) (?:sucking|pulling|working)\b",
+     "A milking machine losing suction is nearly always an air leak: check that the lid's gasket is clean and "
+     "seated, every hose for cracks, pinholes and loose ends, and the teat cup liners (inflations) for splits; "
+     "they wear out and cause most leaks, so replace them on the maker's schedule. Then check the pulsator, and"
+     " the pump's oil and filter if it's an oil pump. With the cups closed off, the gauge should hold steady at"
+     " the vacuum the maker gives for your animal."),
+    (r"\b(?:cows?|goats?|heifers?|doe)\b[^?]*\bkick\w*\b[^?]*\b(?:bucket|pail|milk\w*|me)\b|\bkick\w*\b[^?]*\b(?:at|during|while) milking\b",
+     "An animal kicking at milking: find the reason first: sore or chapped teats, a painful full udder, cold "
+     "hands, flies, or rough handling. Have her head in the stanchion with feed in front of her, sit close with"
+     " your head against her flank, and keep a hand ready at the hock; a kick bar or hobble over the hocks "
+     "stops it safely while she learns. Milk into a smaller pail you can pull away, and pour it off into a "
+     "covered can as you go."),
     (r"\b(?:do|does|should)\b[^?]*\bgoats?\b[^?]*\b(?:need|get|have)\b[^?]*\bgrain\b|\bgrain\b[^?]*\bgoats?\b",
      "Grain for goats: most don't need it. Good hay and browse feed a dry doe, a wether or a buck. Grain is for does in "
      "milk (about 1 lb per 3 lb of milk), the last month of pregnancy, and growing kids, brought up slowly. Too much "

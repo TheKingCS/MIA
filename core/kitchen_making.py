@@ -1620,6 +1620,94 @@ MEAT = (
 # Milk and cheese, checked after MEAT (a dairy sweep, 2026-12-12: 27 of 40 dairy questions went to the model).
 DAIRY = (
     # a fifty-eighth mixed sweep, 2026-12-15: fermenting, curing, smoking and drying troubles said as they are
+    # a seventy-ninth mixed day (2026-12-15): home dairy, said as it is
+    (r"\bcurds?\b[^?]*\b(?:too soft|is soft|are soft|mushy|won'?t firm|not firm|weak)\b|\bno clean break\b",
+     "A curd too soft for a clean break: give it more time first, since another 10 to 20 minutes often firms "
+     "it. The usual causes: weak or old rennet (it fades; keep it in the fridge), rennet diluted in chlorinated"
+     " tap water, milk too cold when the rennet went in (most cheeses want 86 to 90 F), or store milk short of "
+     "calcium; for store milk, stir in calcium chloride (about 1/4 tsp a gallon, diluted in cool water) before "
+     "the rennet. Ultra-pasteurized milk won't set at all."),
+    (r"^(?![^?]*\bsauce\b)[^?]*?\b(?:cheese|cheddar|gouda|curds)\b[^?]*\b(?:too dry|dried out|is dry|hard as a rock)\b",
+     "A dry, hard cheese lost too much whey: the curds were cut too small, cooked too hot or too long, stirred "
+     "too long, or pressed too hard; or it aged in air that was too dry. Next time follow the recipe's curd "
+     "size and temperatures closely, press lighter, and age it at 80 to 85% humidity, or wax or vacuum-seal it "
+     "once the rind is dry. A dry one still grates well for cooking."),
+    (r"\bcheese\b[^?]*\b(?:cracked|cracking|cracks|split open)\b",
+     "Cracks in an aging cheese: it dried too fast (humidity under about 80%), or the curds didn't knit when "
+     "pressed (pressed too cold or too lightly, or the curds cooled first). Rub small surface cracks closed "
+     "with a little butter or oil, or wax the cheese once the rind is dry, and keep it at 80 to 85% humidity, "
+     "turning it. Mold growing into the cracks: cut it out well. A cheese that has puffed up or smells bad from"
+     " inside is spoiled."),
+    (r"\bwhey\b[^?]*\b(?:cloudy|milky|white)\b",
+     "Cloudy, milky whey means fat and curd are washing out with it: the curd was cut before it set firmly, cut"
+     " or stirred roughly, or heated too fast. Wait for a clean break (a knife lifted through the curd leaves a"
+     " clean split with clear yellow-green whey), cut gently into even pieces, let them rest 5 minutes, and "
+     "stir and heat slowly. A little cloudiness is normal; the whey still makes ricotta or feeds pigs and "
+     "chickens."),
+    (r"\b(?:cheese )?press\b[^?]*\b(?:leak\w*|dripping|draining)\b[^?]*\bwhey\b|\bwhey\b[^?]*\b(?:leak\w*|dripping|pouring)\b[^?]*\bpress\b",
+     "Whey dripping from the cheese press is what pressing is for: it pushes the last whey out, heaviest at "
+     "first and then slowing. Start light and raise the weight in steps as the recipe says; too heavy too soon "
+     "seals the outside and traps whey inside. Set the press where it drains into a pan or sink, and unwrap, "
+     "flip and redress the cheese when the recipe says."),
+    (r"\byog(?:h)?urt\b[^?]*\b(?:too sour|too tart|too tangy|sour)\b",
+     "Yogurt too sour incubated too long or too warm: most sets in 4 to 8 hours at 108 to 112 F, so check it at"
+     " 4 hours and chill it as soon as it's set. Use a little less starter, and fresh starter (a few "
+     "tablespoons of plain yogurt with live cultures, or a new packet every few batches). Sour yogurt is still "
+     "good for baking, dressings and smoothies."),
+    (r"\bkefir grains?\b[^?]*\b(?:stopped|not|isn'?t|aren'?t|won'?t|quit|dead|died|slow)\b|\bkefir\b[^?]*\b(?:won'?t|isn'?t|not) (?:thicken\w*|ferment\w*|work\w*)\b",
+     "Kefir grains that seem to have stopped: after shipping, drying, the fridge or a change of milk they can "
+     "take several batches to wake up, so keep moving them into fresh whole milk every 24 hours at room "
+     "temperature (68 to 78 F), pouring off the thin batches. Use about a tablespoon of grains to 1 or 2 cups "
+     "of milk, plain pasteurized rather than ultra-pasteurized if you can, and don't rinse them in chlorinated "
+     "water. Grains that are slimy, pink or smell rotten are dead: start with new ones."),
+    (r"\bmilk\b[^?]*\b(?:soured|sours|went sour|turned sour|goes sour|spoils|spoiled|went bad|goes bad)\b[^?]*\b(?:fast|quick\w*|soon|early|in a day|in two days)\b",
+     "Milk souring in a day or two wasn't chilled fast enough or isn't kept cold enough. Fresh milk needs to be"
+     " under 40 F within an hour of milking: set the jar in ice water and stir it, rather than just putting it "
+     "in the fridge. Check the fridge with a thermometer (34 to 38 F) and keep milk at the back, not in the "
+     "door. Wash and sanitize every pail, strainer and jar so no milk film is left, and keep teats clean at "
+     "milking; mastitis shortens milk's life too."),
+    (r"\b(?:milk(?:ing)? (?:pails?|buckets?|jars?|equipment|gear)|milk strainers?)\b[^?]*\b(?:dirty|clean\w*|film|filmy|smells?|cloudy)\b|\bmilkstone\b",
+     "Cleaning milking gear: rinse pails, strainers and jars in lukewarm water right after milking (hot water "
+     "cooks the milk onto them), then wash with hot water, a dairy or unscented dish detergent and a brush, "
+     "rinse, and let them air-dry upside down. Once a week, or when a white film (milkstone) shows, use an acid"
+     " rinse: a dairy acid cleaner or vinegar. Stainless steel cleans best; plastic scratches and hides "
+     "bacteria. Sanitize again just before the next milking."),
+    (r"^(?![^?]*\b(?:peanut|nut|almond|apple|cocoa|shea|cashew)\b)[^?]*?\bbutter\b[^?]*\b(?:tastes? (?:sour|off|bad|cheesy)|went (?:sour|rancid|bad)|is sour|rancid)\b",
+     "Butter that tastes sour or goes off fast still has buttermilk in it: after churning, wash it in ice-cold "
+     "water, pressing and kneading it with a paddle and changing the water until it runs clear, then salt it if"
+     " you like. Cream that sat too long and soured makes sour butter too (cultured butter is soured on purpose"
+     " and tastes tangy, not off). Butter that smells like old crayons or paint is rancid: throw it out. "
+     "Washed, wrapped and cold, it keeps weeks in the fridge and months frozen."),
+    (r"\bbuttermilk\b[^?]*\b(?:thin|watery|runny|not thick)\b",
+     "Thin buttermilk is normal when it's the liquid left from churning butter: real buttermilk is thin, like "
+     "skim milk. The thick, tangy kind in stores is cultured: to make it, stir a quarter cup of store cultured "
+     "buttermilk into a quart of milk and leave it at room temperature 12 to 24 hours, until it thickens. Both "
+     "work in baking."),
+    (r"\bmozzarella\b[^?]*\b(?:won'?t|doesn'?t|didn'?t|not|isn'?t) (?:stretch\w*|melt\w*)\b|\bmozzarella\b[^?]*\b(?:tears|is rubbery|crumbles)\b",
+     "Mozzarella that won't stretch: ultra-pasteurized milk never will; otherwise the curd wasn't acidic enough"
+     " (too little citric acid, measured carefully) so it tears instead of stretching, or it wasn't hot enough:"
+     " the curd needs to reach about 135 F. Use plain pasteurized milk, heat the curd in 170 to 180 F water or "
+     "in the microwave in short bursts, and knead until it's shiny and stretches like taffy. Worked too long, "
+     "it turns rubbery."),
+    (r"\bricotta\b[^?]*\b(?:grainy|gritty|rubbery|tough|dry|hard)\b",
+     "Grainy or rubbery ricotta: the milk got too hot or boiled, or it was stirred hard after the acid went in,"
+     " which makes small, tough curds. Heat the milk gently to 185 to 195 F, stir the lemon juice or vinegar in"
+     " gently once, then leave it alone 10 to 20 minutes. Drain it for less time for softer ricotta, and fold "
+     "in a little cream to smooth one that came out dry."),
+    (r"\bcream cheese\b[^?]*\b(?:too wet|runny|thin|watery|won'?t thicken|soupy)\b",
+     "Cream cheese too wet hasn't drained long enough: hang it in butter muslin or a doubled fine cloth in the "
+     "fridge another 6 to 12 hours, until it's as thick as you like, and stir in a little salt, which draws out"
+     " a bit more whey. Loose-weave cheesecloth lets the curd through; butter muslin works better."),
+    (r"\b(?:ghee|clarified butter)\b[^?]*\b(?:burn\w*|burnt|scorch\w*|too dark|bitter)\b",
+     "Ghee that burned (dark brown, smelling bitter) can't be saved: the bitter taste goes all through it. Next"
+     " time melt the butter over low heat and keep it low: it foams, then the milk solids sink and turn light "
+     "golden in about 15 to 25 minutes. Take it off as soon as they're golden and it smells nutty, and strain "
+     "it through cheesecloth right away. Lightly browned ghee is fine, and tastier."),
+    (r"\b(?:milk|cream)\b[^?]*\b(?:froze|frozen|freezing)\b[^?]*\b(?:fridge|refrigerator)\b",
+     "Milk freezing in the fridge means the fridge is set too cold, or the milk sits against the back wall by "
+     "the cold air vent. Set it to about 37 F (34 to 38 is right; check with a thermometer) and keep milk off "
+     "the back wall. Frozen milk is safe: thaw it in the fridge and shake it well. It may separate a little and"
+     " is best used for cooking."),
     (r"\bkefir\b[^?]*\b(?:too sour|too tart|too strong|separat\w*|fizzy|yeasty)\b",
      "Kefir too sour: it fermented too long or too warm. Strain it sooner (12 to 24 hours at room temperature, "
      "less in summer), use more milk for the same grains, or let it ferment in a cooler spot. Kefir that "
@@ -2244,6 +2332,13 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
     # open, sourdough too sour (a sixth); crumbly cheese, butter that won't come (a seventh); tough meat (an eighth);
     # food going bad said as it is (a thirteenth, 2026-12-14), botulism's signs first
     # a thirty-eighth mixed sweep (2026-12-14): food kept and stored, its troubles said as they are (USDA guidance)
+    # a seventy-ninth mixed day (2026-12-15): home dairy, said as it is
+    (r"\b(?:cheese|wheel)\b[^?]*\bmold\w*\b[^?]*\b(?:rind|aging|ageing|cave)\b|\b(?:rind|aging cheese|cheese cave)\b[^?]*\bmold\w*\b",
+     "Mold on the rind of a cheese you're aging is normal on a natural rind: wipe it off every few days with a "
+     "cloth dipped in brine (a tablespoon of salt in a cup of water) or vinegar, and keep turning the cheese. "
+     "Blue-green or white fuzz on a hard cheese is the usual kind. Mold that's black, pink, red or slimy, or "
+     "that has gone into cracks inside the cheese, means cutting well away (an inch), and on a soft cheese, "
+     "throwing it out. Waxing or vacuum-sealing a hard cheese once its rind is dry keeps mold off."),
     (r"\b(?:jars?|lids?)\b[^?]*\b(?:lost (?:its|their|the) seals?|came unsealed|unsealed on the shelf)\b",  # bulging and
      # popped lids stay the thirteenth and twenty-seventh sweeps' rows
      "A jar that lost its seal on the shelf: don't taste it or open it near food. A lid that's come loose or "
