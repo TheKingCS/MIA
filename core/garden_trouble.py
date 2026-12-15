@@ -361,7 +361,7 @@ TROUBLES = (
      "Japanese beetles: knock them into a bucket of soapy water in the cool morning when they're slow, every day while "
      "they're out. Skip the bag traps near the garden: they draw in more than they catch. Their grubs live in lawns, "
      "so milky spore or beneficial nematodes in the grass cut next year's."),
-    (r"\bholes?\b[^?]*\b(?:cabbages?|broccoli|kale|collards?|cauliflower|brussels sprouts)\b|\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b|\bwhat(?:'s| is) eating (?:my |the |our )?(?:cabbages?|"
+    (r"\bholes?\b[^?]*\b(?:cabbages?|broccoli|kale|collards?|cauliflower|brussels sprouts)\b|\b(?:cabbages?|broccoli|kale|collards?|cauliflower|brussels sprouts)\b[^?]*\b(?:has|have|is full of|are full of) (?:big )?holes\b|\b(?:cabbage ?worms?|cabbage loopers?|white butterfl\w*)\b|\bwhat(?:'s| is) eating (?:my |the |our )?(?:cabbages?|"
      r"broccoli|kale|collards?|cauliflower|brussels sprouts)\b",
      "Cabbage worms (green caterpillars from the little white butterflies): row cover from planting keeps the "
      "butterflies off; otherwise pick them off and look for their tiny yellow eggs under the leaves. Bt kills only "
@@ -444,7 +444,7 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # too, a forty-second: "the fruit tree has aphids")
                   r"the (?:tomato(?:es)?|tomato (?:leaves|plants?)|zucchini|squash(?: vines?)?|cucumbers?|lettuce|"
                   r"spinach|beans?|peas|carrots|potatoes|onions|corn(?: ears)?|seedlings?|radish(?:es)?|broccoli|garlic(?: "
-                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|sweet potatoes|herbs|basil|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"leaves)?|cabbages?|kale|peppers?|eggplants?|pumpkins?|melons?|sweet potatoes|herbs|basil|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "

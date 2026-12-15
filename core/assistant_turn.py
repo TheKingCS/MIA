@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a sixty-fifth mixed day (the summer vegetable garden said as it is, 2026-12-15: 14 of 30 went to the model;
+    # bean, pepper, soil, cantaloupe, okra, garlic, beet and pea rows in crop_growing's SPRING_GARDEN)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )beans (?:stopped|quit) producing|(?:the |my |our )peppers are dropping (?:their |the )?(?:flowers|blossoms)|(?:the |my |our )(?:garden )?soil is cracking|(?:the |my |our )cantaloupes? (?:is|are) splitting|(?:the |my |our )pumpkins (?:aren'?t|are not) setting fruit|(?:the |my |our )okra is (?:tough|woody)|(?:the |my |our )garlic is ready|(?:the |my |our )beets are (?:small|tiny)|(?:the |my |our )peas are drying up|(?:the |my |our )garden is too dry"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )kale has holes in it|(?:the |my |our )cabbage heads are splitting|(?:the |my |our )eggplants? (?:has|have) tiny holes in (?:the|its) leaves|(?:the |my |our )herbs are going to seed"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a sixty-fourth mixed day (barn chores, hay, bedding, manure, feed and the coop said as they are, 2026-12-15:
     # 23 of 30 went to the model; a dusty hay, manure, bedding, feed and barn row each in animal_facts)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"

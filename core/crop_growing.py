@@ -256,13 +256,13 @@ RULES = (
      "grow (transplanting forks them too). Hairy carrots mean too much nitrogen; stubby ones, heavy soil (try short "
      "kinds like Danvers or Chantenay)."),
     (r"\b(?:aren'?t|not|won'?t)\b[^?]*\bpeppers?\b[^?]*\b(?:producing|setting|fruiting)\b|\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit|flower)|not (?:setting|fruiting)|"
-     r"aren'?t (?:producing|setting|fruiting)|(?:flowers?|blossoms?) (?:fall|drop)\w*|dropping (?:flowers|blossoms))\b",
+     r"aren'?t (?:producing|setting|fruiting)|(?:flowers?|blossoms?) (?:fall|drop)\w*|(?:dropping|losing) (?:their |the |all their )?(?:flowers|blossoms))\b",
      "Peppers not setting fruit: heat (they drop blossoms above about 90 F days or 75 F nights) or cold under 60 F "
      "nights, too much nitrogen (all leaves), uneven water, or too little sun. Wait out a heat wave (they set again when "
      "it cools), water deeply and evenly, mulch, and feed with something lower in nitrogen. A gentle shake of the "
      "plants at midday helps pollination."),
     (r"\b(?:squash|zucchini|cucumbers?|pumpkins?|melons?)\b[^?]*\b(?:flowers?|blossoms?)\b[^?]*\b(?:fall\w*|drop\w*|"
-     r"wither\w*)\b|\b(?:squash|zucchini|cucumbers?|pumpkins?)\b[^?]*\b(?:not (?:setting|producing)|no fruit|fruit (?:rots|"
+     r"wither\w*)\b|\b(?:squash|zucchini|cucumbers?|pumpkins?)\b[^?]*\b(?:(?:not|aren'?t|isn'?t|won'?t) (?:setting|producing)|no fruit|fruit (?:rots|"
      r"shrivels|falls off))\b",
      "Squash flowers falling is normal at first: the first ones are male (no tiny fruit behind the flower), and they "
      "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
@@ -1314,6 +1314,41 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
     # a forty-ninth mixed sweep, 2026-12-15: greenhouse and seed-starting troubles said as they are
     # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
     # a sixty-third mixed sweep, 2026-12-15: flower and houseplant troubles said as they are
+    # a sixty-fifth mixed sweep, 2026-12-15: summer vegetable garden troubles said as they are
+    (r"\b(?:green |snap |pole |bush )?beans\b[^?]*\b(?:stopped|quit|aren'?t|not|won'?t) (?:producing|making beans|bearing|setting)\b",
+     "Beans that stopped producing: pick every bean every 2 or 3 days, even the big ones you missed; one seedy "
+     "pod left on the plant tells it to stop. Heat over about 90 F makes them drop flowers, so they'll start "
+     "again when it cools; water deeply in dry spells and mulch. Old bush beans are done after a few weeks: sow"
+     " a new row every 3 weeks until midsummer for a steady supply."),
+    (r"\b(?:garden |the )?soil\b[^?]*\b(?:is |keeps )?(?:cracking|cracked|cracks)\b",
+     "Cracking garden soil is clay drying out. Water deeply and slowly (a soaker hose) instead of often and "
+     "light, and mulch 2 to 4 in of straw, leaves or wood chips so the top stays damp. Long term, dig in "
+     "compost every year: it makes clay crumbly so it holds water without cracking or crusting."),
+    (r"\b(?:cantaloupes?|melons?|honeydews?)\b[^?]*\b(?:split\w*|crack\w*)\b",
+     "A cantaloupe splitting: a big drink after a dry spell (or a heavy rain) as it ripens. Water evenly "
+     "through the season and cut back the last week or two before harvest so the sugar builds. Eat split ones "
+     "right away, before bugs and rot get in. A ripe cantaloupe slips off the vine with a light push and smells"
+     " sweet at the stem end."),
+    (r"\bokra\b[^?]*\b(?:is |are |got |getting )?(?:tough|woody|stringy|hard)\b",
+     "Tough okra was picked too big: pick pods at 2 to 4 in long, every day or two in hot weather, since they "
+     "grow fast and turn woody in a couple of days. Cut them with a knife or pruners, and wear gloves and long "
+     "sleeves because the plants are prickly. Cut off any big pods you missed so the plant keeps making new "
+     "ones."),
+    (r"\bgarlic\b[^?]*\b(?:is |looks )?(?:ready|done)\b|\b(?:when|how)\b[^?]*\b(?:harvest|dig|pull)\w*\b[^?]*\bgarlic\b",
+     "Garlic is ready when the lower third to half of its leaves have turned brown, usually early to midsummer."
+     " Dig a test bulb: the cloves should fill the wrapper. Loosen it with a garden fork instead of pulling, "
+     "don't wash it, and cure it 2 to 3 weeks somewhere dry, shady and airy with leaves on, then trim and store"
+     " it cool and dry. Left too long, the wrappers split and it won't keep."),
+    (r"\bbeets?\b[^?]*\b(?:are |is |stayed |staying )?(?:small|tiny|not getting bigger|all leaves|all tops)\b",
+     "Small beets: usually too crowded (each beet seed is a cluster that sends up several plants, so thin them "
+     "to 3 or 4 in apart and eat the thinnings), too much nitrogen (all leaves), or too little water. Loose "
+     "soil without fresh manure, even watering and a little phosphorus and boron help; a pinch of borax in a "
+     "gallon of water fixes boron-poor soil if the centers turn black."),
+    (r"\bpeas?\b[^?]*\b(?:drying up|dried up|shriveling|shriveled|done|giving up)\b",
+     "Peas drying up in summer is normal: they're a cool-weather crop and quit when it gets over about 80 F. "
+     "Pick the last pods, pull the vines (leave the roots: they add nitrogen) and plant beans, squash or a fall"
+     " crop in their place. Sow peas again in late summer for a fall crop, or earlier in spring next year so "
+     "they finish before the heat."),
     (r"\broses?\b[^?]*\bblack spots?\b|\bblack spot\b[^?]*\broses?\b",
      "Black spots on roses are black spot, a fungus: the leaves yellow around the spots and drop. Pick off and "
      "bin the spotted leaves (never compost them) and clean up fallen ones, water at the base in the morning "
@@ -1638,7 +1673,7 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
      "deep (plant about twice the seed's width), the soil dried out while they sprouted (keep it evenly moist), "
      "a crust they couldn't push through, old seed (do a paper towel test: 10 seeds rolled in a damp towel for a "
      "week), or something ate them (birds, mice, slugs, cutworms). Replant now; most of a season is still ahead."),
-    (r"\b(?:garden|plants|crops|vegetables|beds)\b[^?]*\b(?:drought|dry spell|no rain)\b|\b(?:drought|dry spell)\b[^?]*\b(?:garden|plants|crops|vegetables)\b",
+    (r"\b(?:garden|plants|crops|vegetables|beds)\b[^?]*\b(?:drought|dry spell|no rain)\b|\b(?:garden|beds|crops) (?:is|are) (?:too|so|bone) dry\b|\b(?:drought|dry spell)\b[^?]*\b(?:garden|plants|crops|vegetables)\b",
      "Keeping a garden alive in a drought: water deeply and less often (an inch or so at a time, once or twice a week, "
      "early in the morning) so roots go down, rather than a little every day. Soaker hoses or drip put it at the "
      "roots and lose far less than a sprinkler. Mulch 2 to 4 inches deep (straw, leaves, wood chips) to keep the soil "
