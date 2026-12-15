@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-sixth mixed day (goat, sheep, pig, cattle and horse troubles said as they are, 2026-12-15: 19 of 30
+    # went to the model, four with an answer animal_facts had): animal_facts' new STOCK_THREE rows and older rows
+    # widened (mastitis by its signs, a horse that won't load). "The kid is weak and won't stand" stays the model's,
+    # as a kid can be a child; "the lamb's tail band fell off" gets the animal emergency answer, a question for Zac.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:goat|doe|ewe)'?s? udder is (?:hard|hot|swollen)(?: and (?:hard|hot|swollen))?|(?:my|our|the) (?:goat|sheep|ewe|doe) has a swollen jaw|(?:my|our|the) (?:goat|sheep|doe|ewe|buck|wether) is grinding (?:her|his|its) teeth|(?:my|our|the) (?:doe|ewe) won'?t let (?:her )?(?:kids?|lambs?) (?:nurse|suck)|(?:my|our|the) sheep'?s? wool is falling out|(?:my|our|the) (?:pig|pigs|sow|hog) (?:is|are) scratching(?: all the time)?|(?:my|our|the) piglets have (?:diarrhea|scours)|(?:my|our|the) sow is (?:lying|laying) on (?:her|the) piglets|(?:my|our|the) (?:cow|steer|heifer|bull|calf) is (?:limping|lame)|(?:my|our|the) calf won'?t take the bottle|(?:my|our|the) calf has (?:scours|diarrhea)|(?:my|our|the) (?:cow|heifer)'?s? milk is (?:clumpy|lumpy|stringy)|(?:my|our|the) (?:heifer|cow|ewe|doe|goat) is having trouble (?:calving|lambing|kidding)|(?:my|our|the) horse'?s? hoof is (?:cracked|split)|(?:my|our|the) horse has rain rot|(?:my|our|the) horse won'?t load(?: in(?:to)? the trailer)?|(?:my|our|the) (?:cattle|cows|steers|heifers) are getting out|(?:my|our|the) pig'?s? ears are sunburn(?:ed|t)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fifty-fifth mixed day (workshop troubles said as they are, 2026-12-15: 14 of 30 went to the model, eight
     # with an answer shop_facts or equipment_rules had): shop_facts' new RULES rows (a crooked circular saw, a
     # chattering plane, stripped screws and holes, a vise, a miter saw) and older rows widened (a broken shovel

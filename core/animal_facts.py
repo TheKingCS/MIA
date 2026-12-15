@@ -681,7 +681,8 @@ HORSES = (
      "the herd over a safe fence for a week or more. Then put it in with the calmest herd member, then the rest in a "
      "big space with several hay piles, shoes off the hind feet if you can. Expect squealing and kicking for a few "
      "days; separate it if anyone is getting hurt."),
-    (r"\bload\w*\b[^?]*\bhorses?\b[^?]*\btrailer\b|\btrailer\b[^?]*\bload\w*\b[^?]*\bhorses?\b",
+    (r"\bload\w*\b[^?]*\bhorses?\b[^?]*\btrailer\b|\btrailer\b[^?]*\bload\w*\b[^?]*\bhorses?\b"
+     r"|\bhorses?\b[^?]*\bwon'?t (?:load|get in|go in)\b",
      "Loading a horse into a trailer: practice before you need it. A trailer hitched and steady, the inside light "
      "and open, hay in front. Lead it straight in, walking beside its shoulder, not in front of it, and never get "
      "trapped between it and the wall; reward each step forward, and back off pressure the moment it tries. Tie "
@@ -1040,7 +1041,8 @@ STOCK = (
      "Salty milk usually means mastitis (an udder infection), even a mild one with no lumps: test each half with a C"
      "MT (California Mastitis Test) kit. Also late lactation, when milk naturally gets saltier. Off or goaty taste: "
      "a buck nearby, slow cooling (chill it fast in ice water), dirty equipment, or certain weeds."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|cure|get rid of) mastitis in (?:a |my )?(?:goat|doe|cow|ewe|sheep)\b|\b(?:my )?(?:goat|doe|cow) has mastitis\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:treat|cure|get rid of) mastitis in (?:a |my )?(?:goat|doe|cow|ewe|sheep)\b|\b(?:my )?(?:goat|doe|cow) has mastitis\b"
+     r"|\b(?:goat|doe|ewe)'?s? udder is (?:hard|hot|swollen|lumpy)\b|\b(?:goat|doe|ewe)'?s? milk is (?:clumpy|lumpy|stringy|flaky)\b",
      "Mastitis in a goat: a hot, hard, swollen half, clots or blood in the milk, or salty milk; she may run a fever."
      " Strip the infected half out completely several times a day, keep her clean and dry, and call the vet for an a"
      "ntibiotic (often an intramammary tube) and to culture the milk. Throw out milk for the full withdrawal time. A"
@@ -1852,6 +1854,71 @@ RABBITS_TWO = (
 # The herd's and the flock's troubles said as they are (a thirty-second mixed sweep, 2026-12-14: each went to the
 # model), checked first in `stock_answer` after `PREDATORS`; each names its animal, so another's keeps its answer.
 STOCK_THREE = (
+    # a fifty-sixth mixed sweep, 2026-12-15: goat, sheep, pig, cattle and horse troubles said as they are
+    (r"\b(?:goat|sheep|ewe|doe|lamb)'?s?\b[^?]*\b(?:swollen |lump\w* (?:on|under) (?:its|her|his|the) )jaw\b|\b(?:goat|sheep|ewe|doe)\b[^?]*\bjaw is swollen\b",
+     "A goat or sheep with a swollen jaw: feel it. A soft, cool swelling under the jaw that's worse in the "
+     "morning is bottle jaw, from anemia, usually barber pole worms: check the inner eyelids (pale pink or "
+     "white is bad) and call the vet today to deworm the right way. A firm lump by the jaw or ear is likely an "
+     "abscess, often caseous lymphadenitis (CL), which spreads: wear gloves, pen it apart, and let the vet "
+     "lance and test it, never squeezing it in the barn. Cud packed in one cheek, or drooling, points to a bad "
+     "tooth."),
+    (r"\b(?:goat|sheep|ewe|doe|buck|wether|ram|lamb|cow|calf)\b[^?]*\bgrind\w* (?:its |her |his )?teeth\b",
+     "A goat or sheep grinding its teeth is in pain: look for the cause. Take its temperature (about 101.5 to "
+     "103.5 F), look at the left side for bloat, watch it chew cud, and check for diarrhea or a hard belly. A "
+     "buck or wether straining to pee, dribbling or crying out may have urinary stones, an emergency: call the "
+     "vet now. Off feed and grinding, call the vet today."),
+    (r"\b(?:doe|ewe|cow|heifer|goat|sheep)\b[^?]*\bwon'?t let (?:her |the |its )?(?:kids?|lambs?|calf|babies) (?:nurse|suck\w*|feed|near her)\b|\b(?:doe|ewe|goat|sheep)\b[^?]*\brejecting (?:her |the )?(?:kids?|lambs?)\b",
+     "A doe or ewe that won't let her baby nurse: first check her udder for heat, hardness or a sore teat "
+     "(mastitis hurts, and she kicks), and that milk comes from both sides. Then pen them together in a small "
+     "jug, hold or tie her at feed time so the baby can nurse several times a day, and rub her own milk or "
+     "birth fluid on it so it smells right. Most accept it in a few days. Make sure it gets colostrum in the "
+     "first hours, by bottle if needed, and bottle-raise it if she still won't."),
+    (r"\b(?:sheep|ewe|ram|lamb)'?s?\b[^?]*\bwool\b[^?]*\b(?:falling out|coming out|coming off|shedding|breaking)\b|\bwool break\b",
+     "A sheep losing wool: patchy wool with itching, rubbing and pulling at it is lice or sheep scab mites "
+     "(scab must be reported in some places): part the fleece to look, and treat the whole flock. Wool coming "
+     "off evenly, with no itching, a few weeks after an illness, lambing or a feed shortage is a wool break, a "
+     "weak spot in the fiber from stress; it grows back. Hair sheep shed every spring, and that's normal."),
+    (r"\b(?:pigs?|hogs?|sows?|boars?|piglets?)\b[^?]*\b(?:scratch\w*|itch\w*|rubbing)\b",
+     "A pig scratching all the time: look at the ears, neck and the inside of the legs. Crusty, red skin and "
+     "rubbing is mange mites; gray lice the size of a pencil tip on the skin are lice. Treat all the pigs with "
+     "an ivermectin pour-on or injection (the dose and withdrawal time for pigs, as the vet or label says), "
+     "again in 2 weeks, and clean the bedding. A pig rubbing on a post now and then is normal; dry, flaky skin "
+     "can also mean it needs a wallow or shade."),
+    (r"\bpiglets?\b[^?]*\b(?:diarrhea|scour\w*|runny|loose)\b",
+     "Piglets with diarrhea (scours): keep them warm (a heat lamp at about 90 F for newborns, secured so it "
+     "can't fall, and dry bedding), and give an electrolyte by mouth so they don't dehydrate. Yellow, watery "
+     "scours in the first week is often E. coli, and gray pasty scours around 1 to 3 weeks can be coccidia: "
+     "call the vet today for the right treatment, as young piglets die fast. Clean pens and vaccinating the sow"
+     " before farrowing prevent most of it."),
+    (r"\bsows?\b[^?]*\b(?:lying|laying|lay|lies|lays|rolled|rolling|squash\w*|crush\w*) (?:on|over) (?:her |the )?piglets?\b|\bpiglets?\b[^?]*\b(?:crushed|squashed|laid on)\b",
+     "A sow lying on her piglets: most piglet losses happen this way in the first week. Give her farrowing "
+     "rails (a pipe or board 8 to 10 in off the floor and out from the walls) so piglets can escape, a heat "
+     "lamp in a corner creep area away from her so they don't sleep against her, and dry, not deep, bedding. A "
+     "crate or a farrowing pen with a sloped side helps a heavy sow. Stay close around farrowing and when a "
+     "piglet squeals, get her up."),
+    (r"\b(?:cows?|heifers?|steers?|bulls?|calf|calves|cattle)\b[^?]*\b(?:is |are )?(?:limp\w*|lame)\b",
+     "A lame cow: pen her and look at the foot. Swelling between the toes with a foul smell is foot rot: the "
+     "vet treats it with an antibiotic. A hot, sore foot that she won't put down is often an abscess in the "
+     "sole, which a vet or hoof trimmer pares out to drain. Overgrown toes need a trim. A swollen joint or a "
+     "leg she won't bear weight on at all needs the vet today. Dry ground around water and feed prevents most "
+     "foot trouble."),
+    (r"\b(?:cattle|cows?|steers?|heifers?|calves|bull)\b[^?]*\b(?:keep|keeps) (?:getting out|escaping|breaking out)\b|\b(?:cattle|cows|steers|heifers|calves) are (?:getting|breaking) out\b",
+     "Cattle getting out: walk the fence and find the place, usually a low or slack wire, a broken post, a gate"
+     " left open or a water gap. Most cattle respect a well-built electric fence: a hot wire about 30 in high "
+     "(lower for calves) offset inside the old fence, at 5,000 volts or more measured with a tester, with good "
+     "grounding. Keep them fed and watered so the grass on the far side isn't worth it, and never chase them; "
+     "walk back around and ease them home toward the gate."),
+    (r"\b(?:horse|pony|mule|donkey)'?s?\b[^?]*\b(?:hoof|hooves|feet)\b[^?]*\b(?:crack\w*|split\w*|chipp\w*)\b|\b(?:cracked|split) hoo(?:f|ves)\b",
+     "A horse's cracked hoof: small surface cracks from the bottom edge that stop short are common when the "
+     "hoof dries out or grows too long: a farrier trim every 6 to 8 weeks and a firm, dry footing fix most. A "
+     "crack that runs up from the coronary band (the hairline), is bleeding, has heat or makes the horse lame "
+     "needs the farrier and vet soon: they can be stabilized with shoes, a patch or lacing. Keep it out of deep"
+     " mud and very wet then dry cycles, and feed enough biotin, zinc and protein for good horn."),
+    (r"\b(?:pig|pigs|piglet|hog|sow)'?s?\b[^?]*\bsunburn\w*\b|\bsunburn\w*\b[^?]*\b(?:pigs?|piglets?|hogs?|sows?)\b",
+     "A sunburned pig: pigs have little hair and no way to sweat, so light-skinned breeds burn on the ears and "
+     "back. Give it shade at once and a mud wallow (mud is their sunscreen), and keep water in front of it. "
+     "Peeling or blistered skin heals on its own with shade; a pig that's hot, panting or down is heat stress: "
+     "wet it with cool (not cold) water and call the vet."),
     (r"\b(?:goats?|bucks?|sheep|ewes?|lambs?|rams?)\b[^?]*\b(?:is |are )?(?:limp\w*|lame)\b",
      "A lame goat or sheep: catch it and look at the foot. Overgrown hoof walls folding under: trim them back level. "
      "Red, wet skin between the toes is scald; a gray, rotten-smelling hoof separating is foot rot: trim away the dead "
@@ -1864,7 +1931,8 @@ STOCK_THREE = (
      "little feed in front of her, quiet, and a minute or two of washing and massaging the teats with warm water "
      "before you start (that's what starts it). Fear, a new milker, a dog barking, or a sore udder hold it back. "
      "Letting the calf nurse a moment first often starts it. A hot, hard quarter or clots: check for mastitis."),
-    (r"\b(?:cows?|heifers?|cattle)\b[^?]*\b(?:has|have|got) mastitis\b|\bmastitis in (?:a |my |the )?(?:cows?|heifers?)\b",
+    (r"\b(?:cows?|heifers?|cattle)\b[^?]*\b(?:has|have|got) mastitis\b|\bmastitis in (?:a |my |the )?(?:cows?|heifers?)\b"
+     r"|\b(?:cow|heifer)'?s? (?:udder|quarter) is (?:hard|hot|swollen|lumpy)\b|\b(?:cow|heifer)'?s? milk is (?:clumpy|lumpy|stringy|flaky)\b",
      "Mastitis in a cow: a hot, hard or swollen quarter, flakes, clots or watery milk, and with a bad case a fever "
      "and going off feed. Strip a squirt from each quarter onto a dark cup to see it, and a CMT paddle test finds a "
      "mild one. Milk the sore quarter out often, every few hours, and call the vet for the right treatment (and how "
