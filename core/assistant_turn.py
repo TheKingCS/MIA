@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # an eighty-sixth mixed day (bread, sourdough and baking said as they are, 2026-12-15: 22 of 30 went to the
+    # model; starter hooch and pink streaks, gummy sourdough, flat loaves, crusts, holes under the crust, dough
+    # that won't rise, a yeasty taste, burned bottoms, blowouts, pie crust, rolls, pizza dough, tortillas, bagels
+    # and cinnamon roll rows; "the dough rose too much and collapsed" meets the collapse floor, reported to Zac)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:sourdough )?starter has (?:a layer of )?(?:liquid|hooch|grey liquid) on top|(?:the |my |our |a |an )(?:sourdough )?starter (?:isn'?t|is not|won'?t) ris(?:ing|e)|(?:the |my |our |a |an )(?:sourdough )?starter has (?:pink|orange|red) (?:streaks|spots)|(?:the |my |our |a |an )sourdough is gummy(?: inside)?|(?:the |my |our |a |an )(?:loaf|bread|sourdough) spread (?:flat|out)|(?:the |my |our |a |an )crust is too (?:hard|pale|thick|light)|(?:the |my |our |a |an )bread has (?:big |large )?holes? under the crust|(?:the |my |our |a |an )dough (?:won'?t|didn'?t|isn'?t) ris(?:e|ing)|(?:the |my |our |a |an )bread tastes (?:yeasty|like yeast)|(?:the |my |our |a |an )bread went moldy in (?:two|2|a couple of) days|(?:the |my |our |a |an )bottom of (?:the |my )?(?:bread|loaf|rolls|biscuits) burned|(?:the |my |our |a |an )(?:bread|loaf) cracked on the side|(?:the |my |our |a |an )biscuits came out flat|(?:the |my |our |a |an )pie crust (?:shrank|shrunk)|(?:the |my |our |a |an )cake is (?:too )?dry|(?:the |my |our |a |an )banana bread is raw in the middle|(?:the |my |our |a |an )rolls are hard as (?:rocks|a rock)|(?:the |my |our |a |an )(?:pizza )?dough keeps (?:shrinking|springing|snapping) back|(?:the |my |our |a |an )tortillas are (?:cracking|breaking)|(?:the |my |our |a |an )bagels are wrinkly|(?:the |my |our |a |an )cinnamon rolls are (?:dry|hard)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # an eighty-fifth mixed day (horses, tack and riding said as they are, 2026-12-15: 27 of 30 went to the model;
     # saddle fit, girth sores, bits, tying, shoes, hooves, thrush, girthy, bucking, barn sour, scratches, cribbing,
     # weaving, weight, spooking, feet, blankets, bots, rolling and fly mask rows; "the horse won't stand for the

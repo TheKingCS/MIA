@@ -272,7 +272,7 @@ RULES = (
      "Flat biscuits: the butter got warm (keep it and the buttermilk cold, and work fast), the dough was handled too"
      " much, the baking powder was old (it should fizz in hot water), or you twisted the cutter (press straight down"
      "). Bake them touching each other in a hot oven, 425 to 450 F, so they push each other up."),
-    (r"\bwhy (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)\b|\bwhy did (?:my |the )?pie crust shrink\b|"
+    (r"\bwhy (?:is|was) (?:my |the )?pie crust (?:so )?(?:tough|hard|chewy|shrinking|soggy)\b|\bwhy did (?:my |the )?pie crust shrink\b|\b(?:my |the )?pie crust (?:shrank|shrunk|has shrunk)\b|"
      r"\b(?:my |the )?pie crust (?:is|was|came out) (?:so |too |really )?(?:tough|hard|chewy)\b",
      "A tough pie crust comes from too much water or too much handling, which builds gluten. Keep everything cold, c"
      "ut the fat in until pea-sized pieces remain, add ice water a tablespoon at a time just until it holds when squ"
@@ -1135,6 +1135,68 @@ FIRE = (
 # flour, baking soda against powder, a cracked cheesecake, whipped cream, melting chocolate, caramel and how long
 # cookies keep. Checked first.
 BAKING = (
+    # an eighty-sixth mixed day (2026-12-15): bread, sourdough and baking said as they are, each went to the model
+    (r"^(?!.*\b(?:car|truck|motor|solenoid|wires?|engine|battery|tractor|mower|fire|seed|relay)\b).*\bstarter\b[^?]*\b(?:pink|orange|red)\b",
+     "Pink, orange or red streaks in a sourdough starter are bacteria that don't belong: throw the whole starter out "
+     "and wash the jar in hot soapy water. Grey liquid on top (hooch) is just hunger; colored streaks or fuzzy mold "
+     "aren't safe to save. Start a new one, or ask a friend or bakery for some of theirs."),
+    (r"^(?!.*\b(?:car|truck|motor|solenoid|wires?|engine|battery|tractor|mower|fire|seed|relay)\b).*\bstarter\b[^?]*\b(?:liquid|hooch|water)\b[^?]*\b(?:on top|layer)\b|\b(?:liquid|hooch)\b[^?]*\bon (?:top of )?(?:the |my )?starter\b",
+     "Liquid on top of a starter is hooch: it's hungry. Pour it off (or stir it in for a tangier loaf), then feed it: "
+     "equal weights of starter, flour and water, and again in 12 hours. If it gathers hooch often, feed it more often "
+     "or keep it in the fridge between bakes."),
+    (r"\bsourdough\b[^?]*\b(?:gummy|doughy|wet|raw)\b",
+     "Gummy sourdough: usually cut too soon, since the inside finishes setting as it cools: wait at least 1 to 2 hours. "
+     "Otherwise underbaked (bake until it's 205 to 210 F inside, crust deep brown), or underproofed (a weak starter or "
+     "a cold kitchen), which leaves dense, gummy streaks."),
+    (r"\b(?:loaf|loaves|dough|bread|sourdough)\b[^?]*\b(?:spread\w* (?:flat|out)|went flat|pancaked|came out flat|flat as a pancake)\b",
+     "A loaf that spread flat: overproofed (it rose too long and the gluten gave out), shaped too loosely, or the dough "
+     "was too wet for a free-form loaf. Shape it tighter with good surface tension, proof it in a basket or loaf pan, "
+     "and bake when a floured fingertip leaves a dent that springs back slowly."),
+    (r"\bcrust\b[^?]*\btoo (?:hard|thick|tough|crunchy)\b",
+     "A crust too hard: baked too long or too hot, or a lean dough with no fat. Brush the loaf with butter when it "
+     "comes out, or cool it under a towel to soften the crust; for soft bread, add a little milk, butter or oil to the "
+     "dough and bake at a lower temperature."),
+    (r"\bcrust\b[^?]*\btoo (?:pale|light|white)\b|\bpale crust\b",
+     "A pale crust: the oven's too cool (an oven thermometer tells), it came out too early, or there's no sugar or milk "
+     "to brown. Bake hotter or longer, brush with egg wash, and for sourdough take the lid off the Dutch oven for the "
+     "last 15 to 20 minutes."),
+    (r"\b(?:big |large )?holes? under the crust\b|\bflying crust\b|\bcrust\b[^?]*\bseparat\w*\b",
+     "A big hole under the crust (a flying crust): the top dried out while it proofed, or it was underproofed and the "
+     "dough tore under the crust in the oven. Cover the dough while it rises, shape without trapping air under the top, "
+     "and let it proof a little longer."),
+    (r"\bdough\b[^?]*\b(?:won'?t|didn'?t|isn'?t|not|never) (?:rise|rising|rose|double)\w*\b",
+     "Dough that won't rise: the yeast is dead (old, or killed by water over about 120 F), the kitchen's cold, or the "
+     "dough's too stiff or salty. Proof yeast in warm water with a pinch of sugar first: no foam in 10 minutes, it's "
+     "dead. Put the dough somewhere warm (an oven with just the light on) and give it time: cold dough rises, slowly."),
+    (r"\bbread\b[^?]*\b(?:tastes?|smells?) (?:yeasty|like yeast|like beer|boozy|of alcohol)\b",
+     "A yeasty or beery taste: too much yeast or a rise that went too long in the warm. Use less yeast and a cooler, "
+     "longer rise, which also gives more flavor. A teaspoon of salt in each 3 cups of flour holds the yeast back too."),
+    (r"\bbottoms?\b[^?]*\b(?:bread|loaf|loaves|rolls?|biscuits?|cookies?|pizza)\b[^?]*\b(?:burn\w*|black|too dark)\b|"
+     r"\b(?:bread|loaf|rolls?|biscuits?|cookies?)\b[^?]*\bbottoms?\b[^?]*\b(?:burn\w*|black|too dark)\b",
+     "Burned bottoms: the pan's too close to the bottom element or dark metal. Bake on the middle rack, use a light "
+     "pan or stack a second sheet under it, and for a Dutch oven put a baking sheet on the rack below. Scrape off a "
+     "light burn with a serrated knife or a grater."),
+    (r"\b(?:bread|loaf)\b[^?]*\b(?:cracked|split|burst|tore|blew out)\b[^?]*\bside\b",
+     "A loaf that cracked on the side: it was underproofed, or the score was too shallow, so the oven spring burst out "
+     "where it could. Proof a bit longer and score deeper (about a half inch), at a shallow angle, with a sharp blade."),
+    (r"\b(?:rolls|biscuits|buns|bread)\b[^?]*\b(?:hard as (?:rocks?|a rock)|rock hard)\b",
+     "Rolls hard as rocks: overbaked, too much flour, or dried out after baking. Take them out at golden (190 F "
+     "inside), brush with butter, and store them airtight once cool. To save these: wrap in a damp towel and warm them "
+     "a few minutes in the oven."),
+    (r"\b(?:pizza )?dough\b[^?]*\b(?:shrink\w*|shrank|snap\w* back|springs? back|pulls? back)\b",
+     "Dough that keeps shrinking back: the gluten's tight. Cover it and let it rest 15 to 20 minutes, then stretch "
+     "again; it relaxes. Dough straight from the fridge needs an hour at room temperature first."),
+    (r"\btortillas?\b[^?]*\b(?:crack\w*|break\w*|brittle|stiff|dry)\b",
+     "Cracking tortillas: for corn, the masa's too dry (add water until it feels like soft play dough and doesn't "
+     "crack at the edges when pressed); for flour, rest the dough 20 minutes. Store-bought: warm them first, on a "
+     "hot pan or wrapped in a damp towel in the microwave, and keep them covered."),
+    (r"\bbagels?\b[^?]*\b(?:wrinkl\w*|deflat\w*|flat)\b",
+     "Wrinkly bagels: they were overproofed or boiled too long, so they collapsed as they cooled. Proof until a bagel "
+     "floats in water within a few seconds, not longer, and boil about a minute a side."),
+    (r"\bcinnamon rolls?\b[^?]*\b(?:dry|hard|tough)\b",
+     "Dry cinnamon rolls: overbaked or too much flour. Take them out when they're 190 F in the middle, and pour a "
+     "little warm heavy cream over them before the last rise for soft ones. To save a batch, a spoon of milk and a few "
+     "seconds in the microwave each."),
     (r"\bcookies?\b[^?]*\bflat\b",
      "Flat cookies: butter too soft or melted (use it cool, just soft enough to dent), too little flour (spoon and "
      "level it, or weigh it), a hot or greased pan (cool pans, parchment), or old baking soda. Chill the dough 30 "
