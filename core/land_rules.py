@@ -811,6 +811,72 @@ FIELD = (
 # never a pasture, a hayfield or a garden bed's (theirs are RULES' and core/crop_growing's)
 _NOT_PASTURE = r"^(?![^?]*\b(?:pastures?|hay ?fields?|paddocks?|fields?|garden beds?|vegetable garden|crops?)\b)"
 LAWN = (
+    # a ninety-third mixed day (2026-12-15): lawn and yard troubles said as they are, each went to the model
+    (r"\bgrass seed\b[^?]*\b(?:didn'?t|won'?t|never|hasn'?t|isn'?t|not) (?:come up|grow\w*|sprout\w*|germinat\w*)\b",
+     "Grass seed that didn't come up: it dried out (new seed must stay moist, a light watering once or twice a day "
+     "until it's up), was buried too deep or not pressed into the soil, washed away, was eaten by birds, or went down "
+     "in the wrong season. Rake the soil lightly, seed again in early fall (cool-season grass) or late spring "
+     "(warm-season), roll or tread it in, cover thinly with straw, and keep it damp for 2 to 3 weeks."),
+    (r"\b(?:new |fresh )?sod\b[^?]*\b(?:dying|turning brown|brown\w*|yellow\w*|shrinking|gaps)\b",
+     "New sod dying: almost always water. It needs watering every day (enough to wet the soil under it) for the first "
+     "2 weeks, then less as it roots; lift a corner: if roots aren't going down into the soil, it's still too dry or "
+     "was laid on hard, unprepared ground. Gaps from shrinking mean it dried out; fill with soil and seed."),
+    (r"\b(?:lawn|grass|yard)\b[^?]*\b(?:full of|all|covered in|overrun with) weeds\b",
+     "A lawn full of weeds is a thin lawn: weeds fill bare space. Mow tall (3 to 4 in), overseed in early fall, feed it "
+     "in fall, and water deeply but rarely. Pull or spot-treat the worst while it thickens up; a thick lawn shades out "
+     "most weed seeds. Find out what the weeds are: they tell you if the soil is compacted, wet or poor."),
+    (r"\b(?:grass|lawn)\b[^?]*\b(?:thin|thinning|sparse)\b",
+     "Thin grass: shade, compacted soil, mowing too short, too little feed, or the wrong grass for the spot. Core "
+     "aerate, overseed in early fall with a grass that suits the light, mow at 3 to 4 in, and feed in fall. Thin grass "
+     "under trees may need a shade fescue or a mulched bed instead."),
+    (r"\b(?:lawn|grass|yard|turf)\b[^?]*\bdollar spot\b|\bdollar spot\b[^?]*\b(?:lawn|grass|yard|turf)\b",
+     "Dollar spot (small straw-colored spots the size of a coin that merge, often with a cobweb in the morning dew): a "
+     "fungus of hungry lawns in humid weather. Feed with a little nitrogen, water deeply early in the morning rather than "
+     "in the evening, and mow with a sharp blade. It usually grows out."),
+    (r"\b(?:grass|lawn)\b[^?]*\bwhite (?:powder|dust|coating)\b|\bpowdery mildew\b[^?]*\b(?:grass|lawn)\b",
+     "White powder on grass is powdery mildew, from shade, poor air flow and damp. It rarely kills the lawn. Thin "
+     "branches overhead for more light and air, don't overwater, and overseed shady spots with a mildew-resistant fine "
+     "fescue. It fades as the weather dries."),
+    (r"\b(?:lawn|grass|yard|turf)\b[^?]*\bfairy rings?\b|\bfairy rings?\b[^?]*\b(?:lawn|grass|yard|turf)\b",
+     "Fairy rings (a ring of dark green grass, sometimes with mushrooms or a dead band): a fungus feeding on buried "
+     "wood or thatch. Mostly harmless. Hide the green ring by feeding the lawn evenly; where the band dies, spike the "
+     "soil with a fork deeply and soak it, since the fungus makes the soil shed water."),
+    (r"\b(?:lawn ?mower|mower)\b[^?]*\bscalp\w*\b|\bscalp\w*\b[^?]*\b(?:grass|lawn)\b",
+     "The mower scalping the grass: it's set too low or the ground is uneven. Raise the deck a notch or two (3 to 4 in "
+     "for most grass), check the tires are inflated evenly and the deck is level, mow bumps at an angle, and fill low "
+     "spots with sandy topsoil. Never cut more than a third of the height at once."),
+    (r"\b(?:grass|lawn)\b[^?]*\bgrow\w* (?:too |so |really )?fast\b",
+     "Grass growing too fast: spring flush and too much nitrogen. Mow more often rather than lower (never more than a "
+     "third off at once), leave the clippings, and skip spring feeding next year; feed in fall instead. It slows when "
+     "the weather warms."),
+    (r"\b(?:lawn|grass)\b[^?]*\b(?:patchy|patches|matted|crusty)\b[^?]*\bafter (?:the )?(?:winter|snow)\b",
+     "A patchy lawn after winter is often snow mold (matted grey or pink patches where snow lay long). Rake the patches "
+     "lightly to fluff the grass and let it dry, and most recovers; reseed what doesn't. Next year mow short in late "
+     "fall, don't feed late, and spread snow piles out."),
+    (r"\b(?:lawn|grass|yard)\b[^?]*\bant (?:hills?|mounds?|nests?)\b|\bant hills?\b[^?]*\b(?:lawn|grass|yard)\b",
+     "Ant hills in the lawn: mostly harmless, and they eat pests. Rake the mounds flat when dry, and water deeply, "
+     "since ants like dry, sandy soil. For fire ants (painful stings, in the South), use a bait over the mound in the "
+     "evening and keep children and pets away from it."),
+    (r"\bchinch bugs?\b",
+     "Chinch bugs: tiny black bugs with white wings that suck grass dry in hot, sunny patches, which yellow and then "
+     "brown. Check by pushing a can with both ends cut out into the edge of a patch and filling it with water: they float "
+     "up. Water deeply, cut thatch, and grow an endophyte-rich fescue or rye; insecticidal soap on hot spots."),
+    (r"\bzoysia\b[^?]*\b(?:brown\w*|dormant|yellow\w*|dying)\b|\b(?:bermuda|st\.? augustine|centipede)(?: grass)?\b[^?]*\b(?:brown\w*|dormant)\b",
+     "Zoysia and other warm-season grass go brown and dormant when the weather cools in fall, and green up again in "
+     "late spring. That's normal. Browning in summer is drought or a disease patch: water deeply once a week and look "
+     "for a patch that spreads in rings (large patch: water in the morning only)."),
+    (r"\b(?:grass|lawn)\b[^?]*\b(?:going|gone|went) dormant\b",
+     "Grass going dormant: in a summer drought, cool-season grass goes brown and rests; it isn't dead, and comes back "
+     "with rain. Either water deeply every week to keep it green, or let it rest and keep traffic off it. Don't switch "
+     "back and forth, and water half an inch every 3 weeks to keep the crowns alive."),
+    (r"\b(?:lawn|grass|yard|turf)\b[^?]*\bred thread\b|\bred thread\b[^?]*\b(?:lawn|grass|yard|turf)\b",
+     "Red thread (pink or red threads on the leaf tips in tan patches): a fungus of hungry lawns in cool, damp "
+     "weather. A light feed of nitrogen clears it, along with mowing with a sharp blade and bagging the clippings "
+     "until it goes."),
+    (r"\b(?:creeping charlie|ground ivy)\b",
+     "Creeping Charlie (ground ivy, a low creeping mint with round scalloped leaves and purple flowers): it loves "
+     "shade and damp. Pull it when the soil is moist, getting the runners, thicken the lawn and improve light and "
+     "drainage. A broadleaf weed killer works best in fall. In shade it may be easier to accept it."),
     (_NOT_PASTURE + r"[^?]*\b(?:when|how often|what)\b[^?]*\bfertili[sz]\w*\b[^?]*\b(?:lawn|grass|yard)\b|"
      r"\b(?:lawn|grass|yard)\b[^?]*\bfertili[sz]\w*\b",
      "Fertilizing a lawn: cool-season grass (fescue, bluegrass, rye, in the north) mostly in fall, early September and "
@@ -924,12 +990,12 @@ LAWN = (
      "drought, needs little mowing and feeds bees (mind bare feet). It moves in where the soil is low in nitrogen, so "
      "a fall feeding and mowing tall thin it out; a broadleaf weed killer kills it but also the bees' flowers. "
      "Microclover can even be sown into a lawn."),
-    (r"\b(?:level|even out|smooth)\w*\b[^?]*\b(?:yard|lawn)\b|\b(?:bumpy|uneven|lumpy)\b[^?]*\b(?:yard|lawn)\b",
+    (r"\b(?:level|even out|smooth)\w*\b[^?]*\b(?:yard|lawn)\b|\b(?:bumpy|uneven|lumpy)\b[^?]*\b(?:yard|lawn)\b|\b(?:yard|lawn)\b[^?]*\b(?:bumpy|uneven|lumpy)\b",
      "Leveling a yard: for small dips, top-dress with a sandy soil and compost mix no more than 1/2 in at a time, "
      "rake it into the grass so the blades poke through, water, and repeat after it grows through. For deep holes, "
      "cut and lift the sod, fill underneath, and lay it back. For grading the whole yard, slope it away from the "
      "house, about 6 in over the first 10 ft, before seeding; call 811 before digging deep."),
-    (r"\bmuddy (?:yard|lawn|backyard|spots?)\b|\b(?:yard|lawn)\b[^?]*\b(?:muddy|soggy|wet|standing water)\b",
+    (r"\bmuddy (?:yard|lawn|backyard|spots?)\b|\b(?:yard|lawn)\b[^?]*\b(?:muddy|soggy|wet|standing water|all mud)\b",
      "A muddy, soggy yard: find where the water comes from (downspouts, a low spot, clay soil). Run downspouts out "
      "10 ft or more, regrade low spots, core-aerate and top-dress clay with compost, and plant water-loving grass or "
      "a rain garden where it pools. For a path used daily, wood chips, gravel or stepping stones. A French drain "
@@ -2090,7 +2156,7 @@ LAWN_TWO = (
      "When to water grass: early morning, about 4 to 10 a.m.: less lost to wind and heat, and the blades dry during the "
      "day. Evening watering leaves them wet all night and invites fungus. Water deeply, 1 inch a week, in one or two "
      "soakings, not a little every day."),
-    (r"\bdog (?:urine|pee)\b|\b(?:urine|pee) (?:spots?|burns?)\b",
+    (r"\bdog (?:urine|pee)\b|\b(?:urine|pee) (?:spots?|burns?)\b|\bdog spots?\b[^?]*\b(?:grass|lawn|yard)\b",
      "Dog urine spots: soak the spot with water soon after the dog goes (it dilutes the nitrogen that burns). Dead "
      "patches: rake out the dead grass, add a little topsoil, reseed or patch with a repair mix, and keep it moist. "
      "Train the dog to a mulched or gravel spot. Supplements that claim to fix it mostly don't; water does."),
@@ -2111,7 +2177,7 @@ LAWN_TWO = (
     (r"\bhow long\b[^?]*\bafter\b[^?]*\bseed\w*\b[^?]*\bmow\b|\bmow\w*\b[^?]*\bnew (?:grass|lawn)\b",
      "Mowing new grass: when it's about a third taller than its mowing height (about 3 to 4 in for most), usually 3 "
      "to 4 weeks after sprouting. Sharp blade, dry grass and soil firm enough not to rut; take off no more than a third."),
-    (r"\bmushrooms?\b[^?]*\b(?:lawn|yard|grass)\b|\btoadstools?\b",
+    (r"\bmushrooms?\b[^?]*\b(?:lawn|yard|grass)\b|\b(?:lawn|yard|grass)\b[^?]*\bmushrooms?\b|\btoadstools?\b",
      "Mushrooms in a lawn: they come from fungus breaking down buried wood, roots or thatch after wet weather, and they "
      "don't hurt the grass. Knock them over or mow them, and pick them before kids or pets can eat any (some are "
      "poisonous). Less watering, aerating and dethatching make fewer."),

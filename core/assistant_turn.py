@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-third mixed day (lawn and yard troubles said as they are, 2026-12-15: 25 of 30 went to the model;
+    # failed seed, dying sod, weeds, thin grass, dollar spot, mildew, fairy rings, scalping, fast growth, snow
+    # mold, ant hills, chinch bugs, zoysia, dormancy, red thread and creeping Charlie rows, and the mushroom, dog
+    # spot, bumpy and muddy rows widened)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )grass is turning (?:yellow|brown)|(?:the |my |our |a |an )(?:lawn|yard) has moss|(?:the |my |our |a |an )(?:yard|lawn) has mushrooms(?: everywhere)?|(?:the |my |our |a |an )(?:lawn|yard) has grubs|(?:the |my |our |a |an )dog spots are killing the grass|(?:the |my |our |a |an )clover is taking over the lawn|(?:the |my |our |a |an )(?:lawn|yard) is full of weeds|(?:the |my |our |a |an )grass seed (?:didn'?t|never) come up|(?:the |my |our |a |an )new sod is dying|(?:the |my |our |a |an )(?:lawn|yard) is (?:bumpy|uneven|lumpy)|(?:the |my |our |a |an )(?:grass|lawn) is (?:thin|thinning)|(?:the |my |our |a |an )lawn has dollar spot|(?:the |my |our |a |an )grass has white powder on it|(?:the |my |our |a |an )lawn has fairy rings?|(?:the |my |our |a |an )(?:lawn )?mower is scalping the (?:grass|lawn)|(?:the |my |our |a |an )grass is growing too fast|(?:the |my |our |a |an )lawn is patchy after (?:the )?winter|(?:the |my |our |a |an )grass is dying in the shade|(?:the |my |our |a |an )lawn has ant hills|(?:the |my |our |a |an )yard is all mud|(?:the |my |our |a |an )lawn has chinch bugs|(?:the |my |our |a |an )zoysia is (?:browning|turning brown)|(?:the |my |our |a |an )grass is going dormant|(?:the |my |our |a |an )lawn has red thread|(?:the |my |our |a |an )creeping charlie is everywhere"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-second mixed day (seed starting, sweet corn and weeds said as they are, 2026-12-15: 23 of 30 went
     # to the model; curling and stunted seedlings, vanished sprouts, early tassels, earworms, starchy corn, rolling
     # leaves, raccoons, short corn, bindweed, quackgrass, thistles, purslane, poison ivy, nutsedge and seeding
