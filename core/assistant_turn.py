@@ -4212,6 +4212,20 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a fifty-first mixed day (harvest and produce troubles said as they are, 2026-12-15: 19 of 30 went to the model,
+    # eight with an answer kitchen_making, garden_trouble or crop_growing had): garden_trouble's new TROUBLES rows
+    # (tomatoes not ripening, a huge zucchini, tough beans, corn not sweet, stringy sweet potatoes, a split cabbage,
+    # herbs going to seed, black basil) and kitchen_making's (green tomatoes rotting, stale dried herbs). "The carrots
+    # went limp" gets first_aid_floor's unconscious answer; narrowing it is Zac's call, so it isn't routed.
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) potatoes (?:turned|are turning|are) green|(?:my|our|the) (?:pumpkins|winter squash) (?:are|is) (?:getting|going) soft|(?:my|our|the) apples are (?:getting|going) (?:mealy|soft)|(?:my|our|the) green tomatoes are rotting|(?:my|our|the) dried herbs (?:lost|have lost) their (?:smell|flavor|scent)|(?:my|our|the) winter squash (?:has|have) spots"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) tomatoes (?:won'?t|aren'?t|are not) (?:ripen|ripening|turning red)|(?:my|our|the) lettuce is bitter|(?:my|our|the) zucchini got (?:huge|giant|too big)|(?:my|our|the) beans got (?:tough|stringy)|(?:my|our|the) corn (?:isn'?t|is not|wasn'?t) sweet|(?:my|our|the) peppers are rotting on the plants?|(?:my|our|the) sweet potatoes are stringy|(?:my|our|the) (?:melons|watermelons?) (?:aren'?t|isn'?t|are not|is not) sweet|(?:my|our|the) cabbages? split|(?:my|our|the) broccoli (?:flowered|is flowering|bolted)|(?:my|our|the) herbs went to seed|(?:my|our|the) basil turned (?:black|brown)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) strawberries are moldy"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a fiftieth mixed day (chickens, ducks, rabbits and turkeys said as they are, 2026-12-15: 18 of 30 went to the
     # model, nine with an answer animal_facts or animal_care had, and blood in the eggs would have met animal_care's
     # blood on the shell): animal_facts' new rows (a muddy duck pen, ducks not laying, a rabbit's eyes and teeth, a

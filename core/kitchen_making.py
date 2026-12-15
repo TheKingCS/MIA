@@ -1921,6 +1921,17 @@ COOKING = (
 # condiments and ketchup, cheese, wine, berries, avocados, cans and dented ones, date labels, the fridge's
 # and freezer's temperatures, organizing it, deli meat, spices and coffee. Checked last.
 STORAGE = (
+    # a fifty-first mixed sweep, 2026-12-15: harvest kept in the kitchen
+    (r"\bgreen tomato(?:es)?\b[^?]*\b(?:rott\w*|mold\w*|spoil\w*|going bad)\b",
+     "Green tomatoes rotting while they ripen: sort them first, only clean, unbruised ones that had started to turn "
+     "pale (fully green, hard ones often rot instead). Ripen them in a single layer, not touching, at 60 to 70 F, out "
+     "of the sun; a box with newspaper between layers works. Check every few days and take out any soft spot. A ripe "
+     "banana or apple in the box speeds them. Green ones that won't turn make good fried tomatoes, relish or salsa."),
+    (r"\bdried herbs?\b[^?]*\b(?:lost|lose|losing|no) (?:their |its )?(?:smell|flavor|flavour|scent|aroma|taste)\b|\bdried herbs?\b[^?]*\b(?:stale|old|tasteless)\b",
+     "Dried herbs that lost their smell are past their best: rub a pinch between your fingers, and no scent means no "
+     "flavor. Dried leafy herbs last about a year, whole seeds and spices two or more. Store them whole, not crushed, "
+     "in airtight glass jars in a dark, cool cupboard away from the stove, and crush them as you use them. Old ones "
+     "are safe, just weak: use more, or add them to compost."),
     (r"\beggs?\b[^?]*\b(?:need to be|have to be|should)\b[^?]*\brefrigerat\w*\b|\brefrigerat\w*\b[^?]*\beggs\b",
      "Refrigerating eggs: store-bought eggs in the US, yes: they're washed, which removes the natural coating, so "
      "keep them at 40 F or below (and once cold, keep them cold: sweating eggs let bacteria in). Unwashed eggs from "
@@ -2192,7 +2203,8 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
      "carrots and celery in water in the fridge. Herbs like parsley and cilantro go stem-down in a glass of water "
      "with a bag over them in the fridge; basil the same, on the counter."),
     (r"\b(?:winter )?squash\b[^?]*\b(?:rott\w*|soft spots?|moldy|mold)\b[^?]*\b(?:storage|stored|basement|cellar|pantry)\b|"
-     r"\b(?:stored|storage) (?:squash|pumpkins?)\b[^?]*\b(?:rott\w*|soft)\b",
+     r"\b(?:stored|storage) (?:squash|pumpkins?)\b[^?]*\b(?:rott\w*|soft)\b|"
+     r"\b(?:pumpkins?|winter squash)\b[^?]*\b(?:getting soft|going soft|gone soft|has (?:soft )?spots|have (?:soft )?spots)\b",
      "Squash rotting in storage: cure it first (10 days at 80 to 85 F after picking, acorn squash excepted), keep "
      "about an inch of stem on, and store at 50 to 55 F, dry, not touching, never on concrete. Wipe the skins with "
      "dilute bleach (1 part to 10) before storing. Check weekly: use any with a soft spot right away, cutting it out "

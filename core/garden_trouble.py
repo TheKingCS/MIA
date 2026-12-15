@@ -41,6 +41,45 @@ TROUBLES = (
     # a pest sweep (2026-12-11: each went to the model), first; least harmful first, as the course teaches
     # garden troubles said as they are (a sixteenth mixed sweep, 2026-12-14), each went to the model
     # a thirty-fifth mixed sweep (2026-12-14): crop troubles said as they are, each went to the model
+    # a fifty-first mixed sweep, 2026-12-15: harvest troubles said as they are
+    (r"\btomato(?:es)?\b[^?]*\b(?:won'?t|aren'?t|are not|not|never) (?:ripen\w*|turn\w* red|turning|getting red)\b|\btomato(?:es)?\b[^?]*\bstay\w* green\b",
+     "Tomatoes that won't ripen: heat above about 85 to 90 F stops the red color forming, so they sit green in a hot "
+     "spell and turn once nights cool. Too much nitrogen gives leaves, not fruit. Late in the season, pinch off new "
+     "flowers and small fruit so the plant puts its energy into the big ones. Any that have started to blush (a hint "
+     "of pink) ripen fine indoors at room temperature, no sun needed. Before a frost, pick the mature green ones."),
+    (r"\bzucchini\b[^?]*\b(?:huge|giant|too big|enormous|baseball bats?|overgrown)\b|\b(?:huge|giant|overgrown) zucchini\b",
+     "A zucchini that got huge: it's still edible, just seedier and tougher. Scoop out the seeds and grate it for "
+     "bread, muffins or fritters, stuff and bake it, or freeze it grated. Pick them at 6 to 8 inches, checking every "
+     "day or two in summer: they double in size overnight, and leaving big ones on slows the plant down."),
+    (r"\b(?:green |snap |pole |bush |string )?beans\b[^?]*\b(?:got |are |getting )?(?:tough|stringy|woody|leathery|lumpy)\b",
+     "Tough, stringy beans were left too long: once the seeds bulge in the pod it turns fibrous. Pick snap beans when "
+     "they're about pencil-thick and snap cleanly, every two or three days; picking keeps the plant making more. The "
+     "tough ones can be left to dry for shelling or saving seed, or shelled and cooked like fresh shell beans. Heat "
+     "and dry spells make them tough sooner."),
+    (r"\bcorn\b[^?]*\b(?:isn'?t|is not|not|wasn'?t) (?:sweet|very sweet)\b|\bcorn\b[^?]*\b(?:starchy|bland|tasteless|tough)\b",
+     "Corn that isn't sweet: the sugar turns to starch fast once the ear is ripe or picked. Pick at the milk stage "
+     "(the silk brown and dry, the ear full, and a kernel squirts milky juice when pressed), cook or chill it within "
+     "hours, and grow a sugary-enhanced (se) or supersweet (sh2) variety. Planted near field corn or popcorn, cross-"
+     "pollination makes the kernels starchy: keep 250 ft or two weeks' planting apart."),
+    (r"\bsweet potato(?:es)?\b[^?]*\b(?:stringy|fibrous|woody|tough)\b",
+     "Stringy sweet potatoes: often the variety (older types are more fibrous; Beauregard and Covington are smooth), "
+     "dry soil while they grew, or not curing them. Cure them after digging, about a week at 80 to 85 F and humid, "
+     "then store at 55 to 60 F, never in the fridge. Curing turns starch to sugar and smooths the texture; they taste "
+     "best a few weeks after harvest."),
+    (r"\bcabbages?\b[^?]*\b(?:split|splitting|cracked|burst)\b|\b(?:split|cracked) cabbages?\b",
+     "A split cabbage took up a lot of water at once after a dry spell, once the head was mature. Harvest it now and "
+     "use it soon (the split part dries and lets in rot). For the rest, water evenly, and once heads are firm, "
+     "harvest, or give each a quarter twist or cut the roots on one side with a spade to slow the uptake."),
+    (r"\b(?:herbs?|basil|cilantro|parsley|dill|mint|oregano)\b[^?]*\b(?:went|going|gone|bolted|bolting) to seed\b|\b(?:herbs?|basil|parsley|dill)\b[^?]*\b(?:bolt\w*|flowering)\b",
+     "Herbs going to seed: pinch off flower buds as soon as they form on basil, mint and oregano, and keep picking "
+     "from the tips, which keeps them bushy. Cilantro and dill bolt in heat no matter what: sow a little every 2 to 3 "
+     "weeks, in some afternoon shade. Parsley flowers in its second year: plant new. Let some flower anyway: bees love"
+     " them, and dill and cilantro (coriander) seed is worth saving."),
+    (r"\bbasil\b[^?]*\b(?:turned|turning|went|going|got) (?:black|brown|dark)\b|\bbasil\b[^?]*\bblack (?:spots|leaves)\b",
+     "Basil turning black is cold damage: below about 50 F it blackens, in the garden on a cold night or in the "
+     "fridge. Keep cut basil stem-down in a glass of water on the counter, not in the fridge, and cover plants or "
+     "bring pots in when nights get cool. Black spots in wet weather can be downy mildew (gray fuzz under the leaves):"
+     " pull those plants and grow a resistant variety next year."),
     (r"\bonions?\b[^?]*\b(?:small|tiny|didn'?t (?:get big|bulb)|won'?t bulb|not bulbing)\b",
      "Small onions: usually the wrong day-length type for your latitude (short-day onions in the south, long-day in "
      "the north, intermediate between), planted late, or crowded. Bulbs size up from the number of leaves grown "
@@ -269,7 +308,8 @@ TROUBLES = (
      "cracks and paths only."),
     (r"\bblossom[- ]end rot\b|\b(?:black|rot\w*|brown|sunken)\b[^?]*\b(?:bottoms?|ends?)\b[^?]*\b(?:tomato\w*|peppers?|"
      r"squash|zucchini)\b|\b(?:tomato\w*|peppers?|squash|zucchini)\b[^?]*\b(?:black|rot\w*|brown|sunken)\b[^?]*\b(?:bottoms?|"
-     r"ends?)\b|\b(?:bottoms?|ends?)\b[^?]*\b(?:tomato\w*|peppers?|squash|zucchini)\b[^?]*\b(?:black|rot\w*|brown|sunken)\b",
+     r"ends?)\b|\b(?:bottoms?|ends?)\b[^?]*\b(?:tomato\w*|peppers?|squash|zucchini)\b[^?]*\b(?:black|rot\w*|brown|sunken)\b|"
+     r"\bpeppers?\b[^?]*\brott\w* on the (?:plants?|vines?)\b",
      "Blossom end rot (a dark, sunken patch on the bottom of tomatoes, peppers or squash) is the fruit not getting "
      "enough calcium as it grows, nearly always from uneven watering rather than soil short of it: water deeply and "
      "evenly (an inch a week, more in heat), mulch to hold it, and go easy on nitrogen. The first fruits get it most and "
@@ -404,7 +444,7 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # too, a forty-second: "the fruit tree has aphids")
                   r"the (?:tomato(?:es)?|tomato (?:leaves|plants?)|zucchini|squash(?: vines?)?|cucumbers?|lettuce|"
                   r"spinach|beans?|peas|carrots|potatoes|onions|corn(?: ears)?|seedlings?|radish(?:es)?|broccoli|garlic(?: "
-                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
+                  r"leaves)?|cabbages?|kale|peppers?|pumpkins?|melons?|sweet potatoes|herbs|basil|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
                   r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
