@@ -72,19 +72,26 @@ def _action_set_display_style(context, arguments: dict) -> str:
 
 def _action_set_theme(context, arguments: dict) -> str:
     """Tool set_theme: this person's theme (DEC-0136, core/themes.py: Stark, Y2K Cyber, Cyberpunk, Glass, or one of
-    their own from the Theme Studio, matched by name first), in both looks; the screens are told."""
-    from core.themes import KEY, THEMES, theme_of, wants_theme
+    their own from the Theme Studio, matched by name first), in both looks, overriding each page's own; or back to each
+    page's own look ("pages", DEC-0312); the screens are told."""
+    from core.themes import KEY, PAGES, THEMES, pages_on, theme_of, wants_theme
 
     from core.themes import all_themes
 
     themes = all_themes(context)
     wanted = str(arguments.get("theme") or "").lower().strip()
+    if wanted == PAGES or wants_theme(wanted) == PAGES:  # DEC-0312: back to each page's own look
+        if pages_on(context):
+            return "Each page is already wearing its own look."
+        person_settings.put(context, KEY, PAGES)
+        context.events.publish("display.changed")
+        return "Each page wears its own look again: the Garage in steel, the Homestead in walnut, and so on."
     own = next((i for i, t in themes.items() if i not in THEMES and t["name"].lower() in wanted), None)  # theirs first
     theme_id = wanted if wanted in themes else own or wants_theme(wanted)
     if theme_id is None:
         return "Which theme? " + ", ".join(t["name"] for t in themes.values()) + "."
     name = themes[theme_id]["name"]
-    if theme_id == theme_of(context):
+    if theme_id == theme_of(context) and not pages_on(context):
         return f"You're already on the {name} theme."
     person_settings.put(context, KEY, theme_id)
     context.events.publish("display.changed")
@@ -339,7 +346,8 @@ def _action_set_layout(context, arguments: dict) -> str:
 
 
 def register_accessibility_actions(registry: AssistantActionRegistry) -> None:
-    """Registers the accessibility tools: set_text_size, set_high_contrast, set_display_style, set_theme,
+    """Registers the accessibility tools: set_text_size, set_high_contrast, set_display_style, set_theme (a theme on
+    every page, or back to each page's own look, DEC-0312),
     set_color_scheme and set_layout (the look's other two choices, core/appearance.py; set_layout also takes the
     background's motion, A7), tweak_theme, mix_themes,
     design_theme, theme_from_picture and adjust_theme (A7; its phrases each name the theme, colours or look),
@@ -382,14 +390,16 @@ def register_accessibility_actions(registry: AssistantActionRegistry) -> None:
     ))
     registry.register(AssistantAction(
         name="set_theme", domain="accessibility",
-        description="Change MIA's visual theme for the user, in both looks: stark (cyan holographic), y2k (Y2K cyber: "
-                    "chrome, neon magenta, liquid), cyberpunk (dark neon city) or glass (minimal frosted glass).",
+        description="Change MIA's visual theme for the user, in both looks: a theme (stark, y2k, cyberpunk, glass, "
+                    "aquatic, steel, homestead...) goes on every page; 'pages' goes back to each page's own look "
+                    "(the Garage in steel, the Homestead in walnut and parchment).",
         parameters={"type": "object", "properties": {
-            "theme": {"type": "string", "description": "stark, y2k, cyberpunk or glass."},
+            "theme": {"type": "string", "description": "A theme's name (stark, y2k, cyberpunk, glass, aquatic, steel, "
+                                                       "homestead...), or \"pages\" for each page's own look."},
         }, "required": ["theme"]},
         handler=_action_set_theme,
         trigger_phrases=("theme", "y2k", "myspace", "cyberpunk", "glass theme", "stark theme", "change the colors",
-                         "change the colours", "new theme"),
+                         "change the colours", "new theme", "page's own look", "each page", "page looks"),
     ))
     registry.register(AssistantAction(
         name="set_color_scheme", domain="accessibility",

@@ -12,9 +12,13 @@ Plan: docs/design/EXPERIENCES_AND_THEMES.md.
 
 - `THEMES`: the built-in ones: Stark (DEC-0023), Y2K Cyber, Cyberpunk, Glass,
   and the six glass presets of prompt 24 (Aquatic, the default since DEC-0183,
-  from Zac's picture; Nebula, Evergreen, Aurelia, Glacial, Eclipse), and Homestead, the
-  phone's business app's own skin (`BUSINESS_THEME`, 2026-12-10). First cuts
+  from Zac's picture; Nebula, Evergreen, Aurelia, Glacial, Eclipse), Homestead, the
+  phone's business app's own skin (`BUSINESS_THEME`, 2026-12-10), and Steel, the Garage's (DEC-0312). First cuts
   for Muse to refine (DEC-0017, Q-38).
+- Each page's own look (DEC-0312, Zac 2026-12-16): `AREA_LOOKS` gives every area of MIA its own theme (the Garage
+  Steel, the Homestead walnut and parchment...), worn while `pages_on(context)` (no theme picked, or `PAGES` picked);
+  `area_looks(context)` is that map, or {} once a theme is picked, which then overrides every page. The page puts its
+  area's look on (core/appearance.page_looks, web/shell.js `areaHere`).
 - `TOKENS`, `MATERIALS`, `ROOM`: what a theme may change. A light theme (Daylight; `Theme.light`) may also set the
   meaning colours to darker shades of the same hues, each checked (`MEANING_TOKENS`, `meaning_problems`; Q-115). Since prompt 24 (DEC-0184) that includes the five glass
   surface tiers' values (`TIER_RANGES`, clamped by `clamp_tier`), the second and third accents and the chart colours. Meaning colours
@@ -24,7 +28,8 @@ Plan: docs/design/EXPERIENCES_AND_THEMES.md.
 - `clean_theme(data)` (pure): a theme's data checked against those lists,
   values that could break out of CSS refused, numbers clamped. Every theme
   goes through it, built-in or (later) made in the Theme Studio or imported.
-- `theme_of(context)`: the person's theme id (`DEFAULT_THEME`, Aquatic, when unset).
+- `theme_of(context)`: the person's theme id (`DEFAULT_THEME`, Aquatic, when unset or wearing each page's own look):
+  what anything that wears one theme for everything uses (the room, the glasses, the Studio's base).
 - `for_shell(context)`: the person's theme, cleaned, for /api/shell.
 - `wants_theme(words)` (pure): a theme id from how someone says it
   ("the Y2K one", "make it cyberpunk", "back to Stark"), else None.
@@ -55,7 +60,10 @@ from typing import Optional
 KEY = "display.theme"
 CUSTOM_KEY = "display.custom_themes"
 MAX_CUSTOM = 12
-DEFAULT_THEME = "aquatic"  # DEC-0183, Q-37 (Zac, 2026-11-15); Stark before
+DEFAULT_THEME = "aquatic"  # DEC-0183; since DEC-0312 the Dashboard's own look and the fallback, not everyone's look
+# DEC-0312 (Zac, 2026-12-16): unless a theme is picked, each area of MIA wears its own look; a picked theme overrides.
+PAGES = "pages"
+PAGES_NAME = "Each Page's Own Look"
 BUSINESS_THEME = "homestead"  # the phone's business app always wears it (Zac, 2026-12-10), whatever MIA's theme
 
 # The tokens a theme may set (web/tokens.css). Meaning colours aren't here on purpose.
@@ -681,6 +689,43 @@ THEMES: dict[str, Theme] = {t.id: t for t in (
           material="glass",
           room={"accent": "#e0306a", "palette": ["#e0306a", "#8e2a44", "#f2b8c6"], "back_top": "#120a0c",
                 "back_bottom": "#030202", "fire": 0.4, "bloom": 0.8, "mist": 0.8}),
+    # DEC-0312 (Zac, 2026-12-16: "garage a more sharp steel look"): the Garage's own look, and a theme to pick.
+    Theme("steel", "Steel", "Sharp steel for a garage: brushed gunmetal panels, square edges, cold steel-blue light.",
+          tokens={
+              "--rgb-bg": "12, 14, 17", "--bg": "#0c0e11", "--bg-soft": "#111418",
+              "--rgb-panel": "38, 42, 48", "--rgb-panel-2": "46, 51, 58", "--rgb-panel-3": "56, 62, 70",
+              "--surface-solid": "#262a30", "--rgb-line": "196, 206, 218",
+              "--text": "#eef2f6", "--text-dim": "#bcc5cf", "--text-faint": "#939ea9",
+              "--rgb-accent": "143, 176, 204", "--accent": "#8fb0cc", "--accent-soft": "#c4d6e6",
+              "--accent-deep": "#4d6a84",
+              "--rgb-accent-2": "176, 184, 194", "--accent-2": "#b0b8c2", "--rgb-accent-3": "110, 140, 168",
+              "--accent-3": "#6e8ca8",
+              "--chart-1": "#8fb0cc", "--chart-2": "#b0b8c2", "--chart-3": "#6e8ca8", "--chart-4": "#d6dde4",
+              "--chart-5": "#5a7186", "--chart-6": "#9aa4ae",
+              "--radius": "3px", "--radius-sm": "2px", "--label-track": "0.12em",
+              "--font": 'Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif',
+              "--dur": "160ms", "--dur-fast": "90ms",
+              # brushed metal: fine horizontal grain over a cold top light
+              "--theme-backdrop": "repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px), "
+                                  "radial-gradient(1000px 520px at 50% -10%, rgba(143, 176, 204, 0.16), transparent 65%), "
+                                  "linear-gradient(180deg, #181c21, #0a0c0e)",
+              "--frame-glow": "0.15",
+              "--surface-primary-alpha": "0.9", "--surface-primary-tint": "0.03", "--surface-primary-blur": "0px",
+              "--surface-primary-border": "0.22", "--surface-primary-light": "0.16", "--surface-primary-shadow": "0.45",
+              "--surface-secondary-alpha": "0.82", "--surface-secondary-tint": "0.02",
+              "--surface-secondary-blur": "0px", "--surface-secondary-border": "0.18",
+              "--surface-secondary-light": "0.1", "--surface-secondary-shadow": "0.3",
+              "--surface-floating-alpha": "0.96", "--surface-floating-tint": "0.03", "--surface-floating-blur": "0px",
+              "--surface-floating-border": "0.26", "--surface-floating-light": "0.18", "--surface-floating-shadow": "0.5",
+              "--surface-deep-alpha": "0.92", "--surface-deep-tint": "0.03", "--surface-deep-blur": "0px",
+              "--surface-deep-border": "0.2", "--surface-deep-light": "0.12", "--surface-deep-shadow": "0.45",
+              "--surface-interactive-alpha": "0.5", "--surface-interactive-tint": "0.04",
+              "--surface-interactive-blur": "0px", "--surface-interactive-border": "0.28",
+              "--surface-interactive-light": "0.14", "--surface-interactive-shadow": "0.1",
+          },
+          material="solid",
+          room={"accent": "#8fb0cc", "palette": ["#8fb0cc", "#b0b8c2", "#6e8ca8"], "back_top": "#181c21",
+                "back_bottom": "#060708", "fire": 0.5, "bloom": 0.4, "mist": 0.3, "scan": 0.0, "grain": 0.3}),
 )}
 
 
@@ -995,12 +1040,40 @@ def all_themes(context) -> dict[str, dict]:
 
 
 def choices(context) -> list[tuple[str, str]]:
-    """Pure-ish. (id, name) for every theme this person can pick (Settings' list)."""
-    return [(theme_id, data["name"]) for theme_id, data in all_themes(context).items()]
+    """Pure-ish. (id, name) for every theme this person can pick (Settings' list), each page's own look first
+    (DEC-0312)."""
+    return [(PAGES, PAGES_NAME)] + [(theme_id, data["name"]) for theme_id, data in all_themes(context).items()]
+
+
+# DEC-0312: each area's own look (core/web_areas.AREAS ids), worn unless the person picks a theme. Areas not named
+# here wear DEFAULT_THEME's.
+AREA_LOOKS = {
+    "dashboard": "aquatic", "ai_tools": "aquatic", "home": "aurelia", "kitchen": "homestead",
+    "homestead": "homestead", "businesses": "homestead", "garage": "steel", "smart_devices": "steel",
+    "finances": "evergreen", "health": "glacial", "missions": "nebula", "recreation": "cyberpunk",
+    "learning": "daylight", "personal_tools": "glass", "accounts": "glass", "your_data": "glass",
+    "security": "eclipse", "settings": "stark", "system": "stark",
+}
+
+
+def pages_on(context) -> bool:
+    """Whether the person wears each page's own look (DEC-0312): true until they pick a theme, and again once they pick
+    "each page's own look" (`PAGES`) or the theme they picked is gone."""
+    from core import person_settings
+
+    value = person_settings.get(context, KEY, PAGES) or PAGES
+    return value == PAGES or (value not in THEMES and value not in {t["id"] for t in custom_themes(context)})
+
+
+def area_looks(context) -> dict[str, str]:
+    """Each area's theme id while the person wears each page's own look (`AREA_LOOKS`), else {} (their theme then
+    overrides every page, DEC-0312)."""
+    return dict(AREA_LOOKS) if pages_on(context) else {}
 
 
 def theme_of(context) -> str:
-    """The person's theme id (`DEFAULT_THEME` when they haven't picked, or it isn't one of theirs)."""
+    """The person's theme id (`DEFAULT_THEME` when they haven't picked one, wear each page's own look, or it isn't one
+    of theirs): the look of anything that wears one theme for everything (the room, the glasses, the Studio's base)."""
     from core import person_settings
 
     value = person_settings.get(context, KEY, DEFAULT_THEME) or DEFAULT_THEME
@@ -1122,12 +1195,16 @@ _WORDS = (
     ("cyberpunk", re.compile(r"\b(cyber ?punk|neon city|blade runner)\b", re.I)),
     ("glass", re.compile(r"\b(glass|frosted|minimal|minimalist|calm|clean)\b", re.I)),
     ("stark", re.compile(r"\b(stark|jarvis|holographic|iron ?man|original|cyan)\b", re.I)),
-    ("aquatic", re.compile(r"\b(aquatic|ocean|underwater|default)\b", re.I)),
+    ("aquatic", re.compile(r"\b(aquatic|ocean|underwater)\b", re.I)),
     ("nebula", re.compile(r"\b(nebula|cosmic|galaxy)\b", re.I)),
     ("evergreen", re.compile(r"\b(evergreen|forest)\b", re.I)),
     ("aurelia", re.compile(r"\b(aurelia|champagne|luxur\w*)\b", re.I)),
     ("glacial", re.compile(r"\b(glacial|ice|icy|crystal\w*)\b", re.I)),
     ("eclipse", re.compile(r"\b(eclipse|crimson|cinematic)\b", re.I)),
+    ("steel", re.compile(r"\b(steel|gunmetal|brushed metal|metal)\b", re.I)),
+    ("homestead", re.compile(r"\b(homestead|parchment|walnut)\b", re.I)),
+    (PAGES, re.compile(r"\b(each|every) (page|app|area)'?s?'? (own )?looks?\b|\bpage looks?\b|\bper[- ]page\b|"
+                       r"\b(each|every) (page|app|area) (its|their) own\b|\bdefault\b", re.I)),
 )
 
 

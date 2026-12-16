@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2784 files, 573,885 lines; 2784 files describe themselves; 28,557 of 28,703 classes and functions are documented.
+2785 files, 574,142 lines; 2785 files describe themselves; 28,570 of 28,716 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-954 files, 321,887 lines; 13,610 of 13,688 classes and functions documented
+954 files, 321,996 lines; 13,613 of 13,691 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1260,7 +1260,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1407 files, 165,299 lines; 12,495 of 12,563 classes and functions documented
+1408 files, 165,407 lines; 12,505 of 12,573 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2147,6 +2147,7 @@
 - `tests/test_outdoors_sweep.py`: An outdoors sweep (2026-12-11): forty survival and outdoors questions put through whole turns.
 - `tests/test_overdue_said.py`: "What's overdue?" is his whole list's overdue (core/today.overdue_said, the live sweep 2026-11-26: it went to the tax deadlines and said "That's for a grown-up." with no Compliance store), and a missing store is said as that; and "what do I need from the hardware store?" is his projects' open needs,
 - `tests/test_ownership.py`: Whose is it (core/ownership.py), 2026-10-01: owner marks on vehicles, tools and appliances; Today shows your things and shared ones.
+- `tests/test_page_looks.py`: Each page's own look (DEC-0312, Zac 2026-12-16): until a theme is picked, every area of MIA wears its own look (the Garage sharp steel, the Homestead walnut and parchment...), sent with the shell for the page to put on; a picked theme overrides every page, and "each page's own look" (by voice, in Se
 - `tests/test_pantry_staples_sweep.py`: A pantry staples sweep (2026-12-12): forty from-scratch staple questions through whole turns; thirty-two went to the model, which keeps plain recipes, and rendering lard got the hog's yield.
 - `tests/test_parity.py`: Full use both ways on every device (DEC-0125, core/parity.py): every app can be used by voice, on the PC, on the phone and on the glasses, or the gap is decided in work/parity.json; parity can only grow, and docs/PARITY.md is current. Each app's ask (its screen's "Say: …") reaches that app's own too
 - `tests/test_party.py`: Party and guild (DEC-0028): household raids share their jobs out and their reward; the leaderboard only shows people who joined, counting wins.
@@ -2672,7 +2673,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 25,433 lines
+128 files, 25,473 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

@@ -99,33 +99,31 @@ def _own(context, params) -> dict:
 
 
 def _describe_delete(context, params) -> str:
-    """The sentence the approval card shows for `theme.delete` (Propose), naming the default theme MIA goes back to
-    when it's the one in use; raises ActionError when it can't be done."""
+    """The sentence the approval card shows for `theme.delete` (Propose), saying MIA goes back to each page's own look
+    (DEC-0312) when it's the one in use; raises ActionError when it can't be done."""
     from core.themes import theme_of
 
     found = _own(context, params)
-    from core.themes import DEFAULT_THEME, THEMES
+    from core.themes import PAGES_NAME
 
-    back = THEMES[DEFAULT_THEME].name
-    return f"Delete your theme {found['name']}" + (f" (MIA goes back to {back})" if theme_of(context) == found["id"] else "")
+    in_use = theme_of(context) == found["id"]
+    return f"Delete your theme {found['name']}" + (f" (MIA goes back to {PAGES_NAME.lower()})" if in_use else "")
 
 
 def _delete(context, params) -> str:
-    """Does `theme.delete` once approved: the theme removed from theirs, and the default theme used if it was the one
-    in use."""
+    """Does `theme.delete` once approved: the theme removed from theirs, and each page's own look worn again
+    (DEC-0312) if it was the one in use."""
     from core import person_settings
-    from core.themes import CUSTOM_KEY, DEFAULT_THEME, KEY, theme_of
+    from core.themes import CUSTOM_KEY, KEY, PAGES, theme_of
 
     found = _own(context, params)
     in_use = theme_of(context) == found["id"]
     person_settings.put(context, CUSTOM_KEY, [t for t in (person_settings.get(context, CUSTOM_KEY, []) or [])
                                               if not (isinstance(t, dict) and t.get("id") == found["id"])])
     if in_use:
-        person_settings.put(context, KEY, DEFAULT_THEME)
+        person_settings.put(context, KEY, PAGES)  # DEC-0312: back to each page's own look
     context.events.publish("display.changed")
-    from core.themes import DEFAULT_THEME, THEMES
-
-    return f"Deleted {found['name']}." + (f" Back to {THEMES[DEFAULT_THEME].name}." if in_use else "")
+    return f"Deleted {found['name']}." + (" Back to each page's own look." if in_use else "")
 
 
 FORMAT = "mia-theme/1"

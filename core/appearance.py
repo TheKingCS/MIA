@@ -31,6 +31,11 @@ OS's), high contrast, the page hidden, the device on battery, or MIA easing off 
 field, the panel colour at the tier's opacity, the light sheen over it) must keep body text at 4.5:1 (WCAG 2.2 AA).
 Every built-in theme and scheme passes (`tests/test_appearance.py`); a preset that doesn't is a bug.
 
+**Each page's own look** (DEC-0312, `page_looks`): until a theme is picked, every area of MIA wears its own theme
+(core/themes.AREA_LOOKS: the Garage Steel, the Homestead walnut and parchment...), each with the person's colour
+scheme over it; the page puts its area's on over the theme and keeps the layout and effects. A picked theme overrides
+every page.
+
 `for_shell(context)` is what `/api/shell` sends; nothing here touches a page or Qt.
 """
 
@@ -213,15 +218,30 @@ def effects_of(context) -> dict:
 def for_shell(context) -> dict:
     """What /api/shell sends as the look: the theme with the person's scheme over it, plus their layout, effects and
     ambient motion (`layout`, `effects`, `ambient`), each independent of the others, and whether MIA is easing off
-    right now (`easing`: the page keeps its backdrop still)."""
+    right now (`easing`: the page keeps its backdrop still), and each area's own look (`pages`: area id to theme id, and
+    `page_themes`: each of those themes once, DEC-0312; both {} once they pick a theme)."""
     from core.homeostasis import easing_now
 
     theme = themes.for_shell(context)
     out = compose(theme, scheme_of(context, theme))
+    out["pages"], out["page_themes"] = page_looks(context)
     out["layout"] = layout_of(context)
     out.update(effects_of(context))
     out["easing"] = easing_now()
     return out
+
+
+def page_looks(context) -> tuple[dict, dict]:
+    """Each area's own look while the person wears them (DEC-0312, core/themes.area_looks): ({area id: theme id},
+    {theme id: that theme cleaned, with their colour scheme over it}), each theme once; ({}, {}) once they pick a theme,
+    which then overrides every page. The page puts its area's over the person's theme and keeps their layout and
+    effects."""
+    looks = themes.area_looks(context)
+    built: dict[str, dict] = {}
+    for theme_id in dict.fromkeys(looks.values()):
+        theme = themes.clean_theme(themes.as_data(themes.THEMES[theme_id]))
+        built[theme_id] = compose(theme, scheme_of(context, theme))
+    return looks, built
 
 
 def set_scheme(context, scheme_id: str) -> str:
@@ -259,12 +279,13 @@ AMBIENT_NAMES = {"off": "Still", "drift": "Slow drift"}
 
 
 def picker(context) -> dict:
-    """The "Your look" picker's data (the Theme Studio, web/studio.js): what's chosen now, each colour scheme with its
+    """The "Your look" picker's data (the Theme Studio, web/studio.js): what's chosen now (`pages`: wearing each page's
+    own look, DEC-0312), each colour scheme with its
     three colours and whether it can be used with the theme in use (and why not), the layout, effect and motion
     choices."""
     theme = themes.for_shell(context)
     look = for_shell(context)
-    return {"theme": theme["id"], "scheme": look["scheme"], "layout": look["layout"], "effects": look["effects"],
+    return {"theme": theme["id"], "pages": themes.pages_on(context), "scheme": look["scheme"], "layout": look["layout"], "effects": look["effects"],
             "reduce_transparency": look["reduce_transparency"], "ambient": look["ambient"],
             "ambient_choices": [{"id": a, "name": AMBIENT_NAMES[a]} for a in AMBIENT],
             "schemes": [{"id": DEFAULT_SCHEME, "name": "The theme's own", "colours": [], "problem": ""}]

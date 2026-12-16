@@ -22,7 +22,7 @@ from typing import Any, Optional
 
 from core.logger import get_logger
 from core.display_style import DEFAULT_STYLE, STYLES
-from core.themes import DEFAULT_THEME, THEMES
+from core.themes import PAGES, PAGES_NAME, THEMES
 from core.personality import HUMOR_DEFAULT
 from core.startup_sounds import DEFAULT_STARTUP
 from core.startup_sounds import options as startup_options
@@ -66,9 +66,11 @@ SETTINGS: tuple[Setting, ...] = (
             "By device: spatial on the computer, cards on the phone. Or tell MIA: \"switch to the cards look\".",
             options=tuple((k, label) for k, (label, _line) in STYLES.items())),
     # DEC-0136: the theme, in both looks; "make it cyberpunk" too.
-    Setting("display.theme", "Look", "Theme", "choice", DEFAULT_THEME,
-            "Colours, type, materials and light, in either look. Or tell MIA: \"switch to the Y2K theme\".",
-            options=tuple((t.id, t.name) for t in THEMES.values())),
+    # DEC-0312: each page's own look until a theme is picked, which then overrides every page.
+    Setting("display.theme", "Look", "Theme", "choice", PAGES,
+            "Each page wears its own look until you pick a theme, which then goes on every page. Or tell MIA: "
+            "\"switch to the Y2K theme\", \"back to each page's own look\".",
+            options=((PAGES, PAGES_NAME),) + tuple((t.id, t.name) for t in THEMES.values())),
     # DEC-0184 (prompt 24): the look's other choices, each independent of the theme; previews in the Theme Studio.
     Setting("display.scheme", "Look", "Colours", "choice", "theme",
             "The accent colours over your theme, without changing it. Or tell MIA: \"make the colours violet\".",

@@ -60,7 +60,9 @@
   // (web/nexus3d.js). It comes with the shell on every page; the last one is kept on this device so the next page
   // opens already themed, before the shell arrives. Meaning colours aren't tokens a theme can set (core checks).
   // The business app (BusinessActivity.kt) keeps its own skin under its own key, so MIA's window never opens in it.
+  // DEC-0312: each page may wear its own area's look, so the look is also kept per page (opened again, it opens in it).
   const THEME_CACHE = window.MIABusinessApp ? "mia.business.theme" : "mia.theme";
+  const PAGE_CACHE = THEME_CACHE + ":" + (location.pathname.split("/").pop() || "index.html") + location.search;
   let themeApplied = [];
   let themeNow = null;
   function applyTheme(theme, previewOnly) {
@@ -92,7 +94,10 @@
     backdrop(theme.backdrop);
     if (window.MIASound && MIASound.useSet) MIASound.useSet(theme.sound || "classic");  // the theme's chimes (opt-in)
     if (previewOnly) return;  // the Theme Studio trying a look on: not kept for the next page
-    try { localStorage.setItem(THEME_CACHE, JSON.stringify(theme)); } catch (e) { /* fine: it applies when the shell comes */ }
+    try {
+      localStorage.setItem(THEME_CACHE, JSON.stringify(theme));
+      localStorage.setItem(PAGE_CACHE, JSON.stringify(theme));
+    } catch (e) { /* fine: it applies when the shell comes */ }
   }
   // Ambient motion (A7, core/appearance.py `display.ambient`): its own fixed layer behind the page, drifting only while
   // nothing holds it still: the page hidden, the device on battery, or MIA easing off (themes.css also stills it for
@@ -132,7 +137,7 @@
       watch();
     }).catch(() => { /* no battery to read: never held for it */ });
   }
-  try { applyTheme(JSON.parse(localStorage.getItem(THEME_CACHE) || "null")); } catch (e) { /* no cached theme */ }
+  try { applyTheme(JSON.parse(localStorage.getItem(PAGE_CACHE) || localStorage.getItem(THEME_CACHE) || "null")); } catch (e) { /* no cached theme */ }
   // A picture MIA painted behind every page (DEC-0140): its own fixed layer, faded where you read (themes.css).
   let backdropArt = "";
   function backdrop(b) {
@@ -484,6 +489,23 @@
         el("span", { class: "ico", "aria-hidden": "true" }, "＋"), el("span", { class: "label" }, "Make Something"))]);
   }
 
+  /** The area (core/web_areas.AREAS id) this page belongs to: the hub's own, the Dashboard on the home page, else the
+   *  area listing this app or page (directly or in a subdashboard); "" when none does. Picks the page's own look
+   *  (DEC-0312). */
+  function areaHere(shell) {
+    const params = new URLSearchParams(location.search);
+    const file = location.pathname.split("/").pop() || "index.html";
+    if (file === "hub.html" && params.get("area")) return params.get("area");
+    if (file === "index.html") return "dashboard";
+    const here = document.body.dataset.app || "";
+    const page = file + location.search;
+    const isHere = (m) => (here && m.id === here) || m.page === page || m.page === file;
+    const inSub = (s) => s.id === here || s.page === page || (s.members || []).some(isHere);
+    const area = (shell.areas || []).find((a) => a.id !== "dashboard"
+      && ((a.members || []).some(isHere) || (a.subs || []).some(inSub)));
+    return area ? area.id : "";
+  }
+
   /** The sidebar (DEC-0153): the Dashboard and Start Here, the person's Pinned apps, then the other seven
    *  destinations folded (the one you're in opens to its subdashboards and apps, and the subdashboard you're in to its
    *  apps), then what MIA made, the owner's pages and Make Something. Every app stays a click or two away, as DEC-0045
@@ -564,8 +586,14 @@
     shellData = shell;
     if (shell.orb) { orbLook = shell.orb; showPresence(); }  // WP-07: the orb's words and glyphs
     const display = shell.display || {};
-    const theme = window.MIABusinessApp && display.business_theme ? display.business_theme : display.theme;
-    if (theme) applyTheme(theme);  // the business app always wears its own skin (core/themes.BUSINESS_THEME)
+    // The business app always wears its own skin (core/themes.BUSINESS_THEME); elsewhere, unless the person picked a
+    // theme, this page wears its area's own look (DEC-0312, core/appearance.page_looks) with their layout and effects.
+    const own = display.theme && (display.theme.page_themes || {})[(display.theme.pages || {})[areaHere(shell)]];
+    const theme = window.MIABusinessApp && display.business_theme ? display.business_theme
+      : own ? { ...display.theme, ...own, layout: display.theme.layout, effects: display.theme.effects,
+        reduce_transparency: display.theme.reduce_transparency, ambient: display.theme.ambient, easing: display.theme.easing }
+        : display.theme;
+    if (theme) applyTheme(theme);
     document.body.classList.toggle("look-spatial", look() === "spatial");
     document.body.classList.toggle("look-cards", look() === "cards");
     if (window.MIASound) MIASound.configure(shell.sound);

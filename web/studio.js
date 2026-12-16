@@ -324,11 +324,23 @@
     const done = await MIAShell.act({ kind: "setting.set", params: { key, value } });
     if (done) location.reload();  // the shell applies the new look from the engine, the one place it's decided
   }
+  /** DEC-0312: each page's own look (the Garage in steel, the Homestead in walnut...), worn until a theme is picked,
+   *  which then goes on every page. */
+  function pagesTile() {
+    const inUse = !!data.look.pages;
+    return el("button", { type: "button", class: "lk-tile" + (inUse ? " on" : ""), "aria-pressed": String(inUse),
+      "aria-label": "Each page's own look" + (inUse ? ", in use" : ""),
+      title: "Every area of MIA wears its own look; pick a theme to put it on every page instead.",
+      onclick: () => (inUse ? null : choose("display.theme", "pages")) },
+      el("span", { class: "lk-mini lk-mini-pages" },
+        ...["--rgb-accent", "--rgb-accent-2", "--rgb-accent-3"].map((k) => el("span", { class: "lk-mini-stripe", style: "background:rgba(var(" + k + "), 0.7)" }))),
+      el("span", { class: "lk-name" }, "Each Page's Own"), inUse ? el("small", {}, "in use") : null);
+  }
   function themeTile(t) {
     const tk = t.tokens || {}, c = t.choices;
     const field = tk["--theme-backdrop"] ? tk["--theme-backdrop"] + ", " + (tk["--bg"] || c.background) : (tk["--bg"] || c.background);
     const panel = "rgba(" + (tk["--rgb-panel"] || triplet(c.panel)) + ", 0.78)";
-    const inUse = t.id === data.look.theme;
+    const inUse = !data.look.pages && t.id === data.look.theme;  // DEC-0312: none is while each page wears its own
     return el("button", { type: "button", class: "lk-tile" + (inUse ? " on" : ""), "aria-pressed": String(inUse),
       "aria-label": t.name + (inUse ? ", in use" : ""), title: t.line || t.name,
       onpointerenter: () => previewLook(t, null), onpointerleave: restoreLook, onfocus: () => previewLook(t, null), onblur: restoreLook,
@@ -363,7 +375,7 @@
       el("h2", { class: "pw-label" }, "Your Look"),
       el("p", { class: "dim" }, "Four separate choices: changing one never changes the others. Point at a theme or colours to see it on this page."),
       el("h3", { class: "lk-head" }, "Theme"),
-      el("div", { class: "lk-tiles" }, ...data.themes.map(themeTile)),
+      el("div", { class: "lk-tiles" }, pagesTile(), ...data.themes.map(themeTile)),
       el("h3", { class: "lk-head" }, "Colours"),
       el("div", { class: "lk-schemes" }, ...L.schemes.map(schemeTile)),
       el("h3", { class: "lk-head" }, "Layout"),

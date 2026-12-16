@@ -86,6 +86,9 @@
 .lk-mini-bar { height: 6px; width: 46%; border-radius: 3px; }
 .lk-mini-line { height: 4px; border-radius: 2px; opacity: 0.8; }
 .lk-mini-line.short { width: 60%; }
+/* DEC-0312: each page's own look, drawn as three bands of colour */
+.lk-mini-pages { display: flex; align-items: stretch; place-items: stretch; }
+.lk-mini-stripe { flex: 1; }
 .lk-name { font-size: var(--text-sm); }
 .lk-schemes { display: flex; flex-wrap: wrap; gap: 8px; }
 .lk-scheme { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; cursor: pointer;

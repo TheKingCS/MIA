@@ -72,6 +72,7 @@ def test_the_theme_someone_asks_for_is_understood_from_everyday_words():
 
 
 def test_each_person_picks_their_own_theme_by_voice_and_in_settings(ctx):
+    """A theme picked by voice is theirs alone; Settings offers each page's own look (DEC-0312) and then every theme."""
     changed = []
     ctx.events.subscribe("display.changed", lambda **kw: changed.append(1))
     assert theme_of(ctx) == "aquatic" and for_shell(ctx)["id"] == "aquatic"  # the default since DEC-0183
@@ -83,7 +84,7 @@ def test_each_person_picks_their_own_theme_by_voice_and_in_settings(ctx):
     sam = SimpleNamespace(config=ctx.config, profiles=ctx.profiles, profile_id=ctx.other.profile_id)
     assert theme_of(sam) == "aquatic"
     setting = SETTINGS_BY_KEY[KEY]
-    assert setting.kind == "choice" and [v for v, _ in setting.options] == list(THEMES)
+    assert setting.kind == "choice" and [v for v, _ in setting.options] == ["pages", *THEMES]
     assert clean_setting(KEY, "glass") == "glass" and KEY in person_settings.PERSONAL_SETTINGS
     person_settings.put(ctx, KEY, "vaporwave")
     assert theme_of(ctx) == "aquatic"
@@ -137,6 +138,7 @@ def test_an_accent_that_looks_like_a_warning_or_text_too_faint_to_read_is_refuse
 
 
 def test_saving_using_and_deleting_a_theme_of_your_own(ctx):
+    """A theme of their own saves, is used, and when deleted in use MIA goes back to each page's own look (DEC-0312)."""
     from core.actions import ActionError
     from core.theme_actions import _delete, _describe_delete, _describe_save, _save
     from core.themes import all_themes, choices_of, custom_themes
@@ -155,8 +157,8 @@ def test_saving_using_and_deleting_a_theme_of_your_own(ctx):
         _describe_save(ctx, {**params, "id": "stark", "name": "Stark"})  # built-ins stay as they are
     with pytest.raises(ActionError):
         _describe_save(ctx, {**params, "name": "Orange", "choices": {**picks, "accent": "#ff8a00"}})
-    assert "goes back to Aquatic" in _describe_delete(ctx, {"id": "my_lavender"})
-    assert "Back to Aquatic" in _delete(ctx, {"id": "my_lavender"}) and theme_of(ctx) == "aquatic"
+    assert "goes back to each page's own look" in _describe_delete(ctx, {"id": "my_lavender"})
+    assert "Back to each page's own look" in _delete(ctx, {"id": "my_lavender"}) and theme_of(ctx) == "aquatic"
     assert "my_lavender" not in all_themes(ctx)
     with pytest.raises(ActionError):
         _describe_delete(ctx, {"id": "y2k"})

@@ -152,7 +152,38 @@ yours, and sets the strength; by voice: "paint me a fantasy castle village for m
 - **The glasses** take only the theme's accent (`core/themes.glasses_accent`), lifted until it reads on the lens
   (contrast 9:1 against black); `web/glasses.css` now draws every cyan from `--rgb-accent`.
 
-## 11. Still to come
+## 11. Each page's own look (DEC-0312, built 2026-12-16)
+
+Zac: "individual pages should have their own identity and color schemes and art but also have selectable themes that
+over ride those." Until a theme is picked, every area wears its own (`core/themes.AREA_LOOKS`):
+
+| Area | Look |
+|---|---|
+| Dashboard, AI Tools | Aquatic |
+| Home | Aurelia (warm champagne) |
+| Kitchen, Homestead, Businesses | Homestead (walnut and parchment) |
+| Garage, Smart Devices | Steel (new: brushed gunmetal, square edges, steel-blue light) |
+| Finances | Evergreen |
+| Health and Fitness | Glacial |
+| Missions | Nebula |
+| Recreation | Cyberpunk |
+| Learning | Daylight |
+| Personal Tools, Accounts, Your Data | Glass |
+| Security | Eclipse |
+| Settings, System | Stark |
+
+- `/api/shell` sends `display.theme.pages` (area to theme id) and `page_themes` (each of those themes once, with the
+  person's colour scheme over it). `web/shell.js` finds the page's area (`areaHere`: the hub's, the Dashboard on the
+  home page, else the area that lists the app or page) and puts its look over the theme, keeping layout and effects.
+  The look is also kept per page on the device, so a page opens already in its own look.
+- Picking any theme (Settings, the Theme Studio, or "switch to the Y2K theme") puts it on every page;
+  "Each Page's Own" (the Studio's first tile, Settings' first choice, or "back to each page's own look") goes back.
+- Only colours, surfaces, type and the backdrop change between looks; what each page shows and where stays the same,
+  and meaning colours never change. Pages outside every area (the Theme Studio previews what you're editing) wear
+  the Dashboard's.
+- Still to come: each area's own art (a painted backdrop per area), for Muse and Zac to choose.
+
+## 12. Still to come
 
 - More rooms (areas beyond the Garage), after Zac's look on the PC.
 
