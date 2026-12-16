@@ -7,7 +7,8 @@ MIA Pocket's routes on the PC (DEC-0299, devices/pocket/docs/api-contract.md): p
 reaching only /api/pocket/v1 (core/linked_devices.allows), the listener's gate answering nothing else on its port
 (server/app.py pocket_listener_gate), status and messages (core/pocket_view.py), a long answer cut for its screen, the
 quest journal and the greenhouse (read only), the access switch as a card for his yes, and what the review closed: no
-waiting card approved from the 3DS, no code in the notification, one waiting request an address, no private message.
+waiting card approved from the 3DS, no code in the notification, one waiting request an address, no private message;
+and a paired speaker's spoken turn (/api/pocket/v1/voice, the Echo, DEC-0316: devices/speaker/mia_speaker.py).
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from fastapi.testclient import TestClient
 
 import server.app as server_app_module
 from core import linked_devices, pocket_pairing, pocket_view
-from tests.test_server_app import _FakeLLM, _FakeVoice, _profile_id, context  # noqa: F401  (the fixture)
+from tests.test_server_app import _FakeLLM, _FakeVoice, _profile_id, _wav_bytes, context  # noqa: F401  (the fixture)
 
 
 @pytest.fixture(autouse=True)
@@ -202,3 +203,18 @@ def test_the_3ds_never_approves_a_waiting_card_and_never_sees_a_private_message(
                         E(role="assistant", content="Kept private.", timestamp="t2", privacy="private"),
                         E(role="user", content="hi", timestamp="t3", privacy="")])
     assert [r["text"] for r in pocket_view.messages(convo)] == ["hi"]
+
+
+def test_a_paired_speaker_says_something_and_hears_her_answer(context):  # noqa: F811
+    """A speaker paired like the 3DS sends a recording; it's heard on the PC, answered by the same turn, and comes
+    back as words and her voice. Bad audio is refused, and the key works only on Pocket's routes."""
+    context.voice, context.llm = _FakeVoice(transcript="what time is it"), _FakeLLM()
+    client = TestClient(server_app_module.create_app(context))
+    auth = {"Authorization": f"Bearer {_paired(client, context)}"}
+    said = client.post("/api/pocket/v1/voice", content=_wav_bytes(), headers=auth)
+    assert said.status_code == 200, said.text
+    body = said.json()
+    assert body["v"] == 1 and body["transcript"] == "what time is it"
+    assert body["reply"].startswith("It's ") and body["audio_wav_base64"]
+    assert client.post("/api/pocket/v1/voice", content=_wav_bytes(channels=2), headers=auth).status_code == 400
+    assert client.post("/api/voice/turn", content=_wav_bytes(), headers=auth).status_code == 403

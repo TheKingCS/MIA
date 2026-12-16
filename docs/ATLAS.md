@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2790 files, 575,053 lines; 2790 files describe themselves; 28,612 of 28,758 classes and functions are documented.
+2791 files, 575,186 lines; 2791 files describe themselves; 28,617 of 28,763 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -967,7 +967,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,807 lines; 73 of 73 classes and functions documented
+2 files, 5,850 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1262,7 +1262,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1410 files, 165,614 lines; 12,523 of 12,591 classes and functions documented
+1411 files, 165,704 lines; 12,528 of 12,596 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1941,6 +1941,7 @@
 - `tests/test_meta_api.py`: Meta publishing (core/meta_api.py) with Meta stood in for: his own app's keys kept sealed, Facebook Login's state checked once, the Page and its Instagram account found, photos, carousels and Reels published by Meta's published flows, insights read, and TikTok, Marketplace, Etsy or Reddit never publ
 - `tests/test_metalwork_sweep.py`: A metalwork sweep (2026-12-11): forty welding, cutting, drilling and forge questions through whole turns; thirty-one had gone to the model.
 - `tests/test_mia_coder.py`: MIA's own coder and her shadow attempts (DEC-0074, core/mia_coder.py): no tools, only the files the task lists, never a protected one, graded by the lab's own check, never merged.
+- `tests/test_mia_speaker.py`: MIA's speaker program for the Echo (DEC-0316, devices/speaker/mia_speaker.py), without a device: pairing shows the code, waits, and keeps the key in a file only its user can read; a declined code stops; a key reported lost is erased; a spoken turn sends the recording to /api/pocket/v1/voice with the
 - `tests/test_mia_voice.py`: MIA's voice (DEC-0029, docs/design/MIA_VOICE.md): what she writes on her own never guilts the person (DEC-0014).
 - `tests/test_migration.py`: FW-07a (REQ-CMP-002/003, REQ-IMP-009): the move's manifest records every store's count and a hash of what it holds (so a store re-sealed under a new key still matches), a sample of his files and his programs with their answers on MIA OS; comparing before and after names whatever didn't come across, 
 - `tests/test_minor_first_aid_sweep.py`: A sweep of minor first-aid questions (2026-12-10): a splinter, a sting, cleaning a cut, stitches, poison ivy, a tick, a sprain, a nosebleed, a blister, sunburn, an infected cut, a fish hook, a smashed finger, a pulled back, chapped hands, icing and tetanus had gone to the model. Each now reaches cor

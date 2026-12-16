@@ -46,9 +46,19 @@ Projects that do this, to read before choosing:
    Some need the Echo opened, or a USB cable soldered or clipped to test points.
 3. **Back up first** where the route allows it, so it can go back to stock if something goes wrong.
 4. **Unlock it and put Linux on it**, following the project's own steps.
-5. **Then MIA's part** (I'll write it once we know what the Echo runs): a small program that listens for a wake word
-   or the action button, records until you stop talking, sends it to MIA on the PC with a device key, and plays her
-   answer. Its lights show listening, thinking and speaking, like her orb.
+5. **Then MIA's part, already written** (`devices/speaker/mia_speaker.py`: Python's standard library plus `arecord`
+   and `aplay`, so it runs on whatever small Linux the route puts on the Echo, if that Linux has Python 3):
+   - On the PC, say "turn on MIA Pocket" (its listener on the home network; the 3DS uses the same one).
+   - On the Echo, over SSH: `python3 mia_speaker.py pair --server http://<PC's address>:8766`. It prints a 6-digit
+     code; approve it on the PC or the phone ("pair the device 123456"). Its key reaches only MIA Pocket's routes,
+     a turn from it never approves a card already waiting, and it shows on the Sign-ins page, where "report lost"
+     erases it.
+   - Then `python3 mia_speaker.py run --server http://<PC's address>:8766 --button /dev/input/eventN`: press the
+     Echo's action button, talk for up to 6 seconds (`--seconds`), and she answers in her own voice
+     (`/api/pocket/v1/voice`). Without `--button` it's Enter over SSH, for a first try.
+   - Still to do on the real Echo: which /dev/input device its button is, the microphone and speaker names for
+     `--mic`/`--speaker` if the defaults don't work, its lights (listening, thinking, speaking), a wake word, and
+     starting at boot.
 
 ## What it can do once it's MIA's
 
