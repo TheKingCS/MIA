@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2801 files, 576,849 lines; 2801 files describe themselves; 28,664 of 28,810 classes and functions are documented.
+2802 files, 577,072 lines; 2802 files describe themselves; 28,671 of 28,817 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-956 files, 323,354 lines; 13,640 of 13,718 classes and functions documented
+956 files, 323,482 lines; 13,641 of 13,719 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -132,7 +132,7 @@
 - `core/bills_said.py`: His own bills asked plainly, in code (a money sweep, 2026-12-01: "how much is my car payment?", "what subscriptions do I have?", "how much do I pay for insurance?", "what's my biggest bill?" and "what's my hourly rate?" went to the model, which had none of his figures). Read from his records only:
 - `core/blueprints.py`: The blueprints MIA builds screens from (DEC-0090; `blueprints/README.md`): versioned JSON in the repo, with fields named by role (`$title`, `$date`, `$group`, `$number`, `$all`, `$details`). `fill()` turns one into blocks for a particular record set, leaving out what has no field to show.
 - `core/boards.py`: The boards MIA's labs are built on (docs/future/INTERACTIVE_LABS_PLAN.md; Zac, 2026-11-25: "I also have an arduino ELEGOO MEGA R3 kit and a bunch of arduino nanos that she should be able to teach me with"). Pure data, read by the bench (core/esp32_lab.py: building, flashing, reading), the simulator 
-- `core/body_sums.py`: His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model):
+- `core/body_sums.py`: His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model). A hundred-and-twentieth mixed sweep (2026-12-16) added sleep said as it is: `SLEEP_FIRST` before the rules and `SLEEP_TWO` last, reusing `SLEEP`'s answers word for word where one fits (`_sleep_answer`):
 - `core/boot_sound.py`: Six to choose from** (2026-11-07, Zac: "an odd ping... sample some sounds and I will pick"): `startup_samples()` makes each of core/startup_sounds.py's choices (a warm chord, rising chimes, a reactor power-up, a soft swell, a ready tone, and the original below); Settings plays and picks one (`sound.
 - `core/boot_sound_worker.py`: Plays the boot sound off the GUI thread — same reasoning as core/tts_worker.py: `VoiceManager.play()`'s `sd.wait()` blocks for the whole sound's duration, which would otherwise freeze core/application.py's own `QTimer`-chained boot steps for that long.
 - `core/boss_battles.py`: Boss battles (DEC-0028, the game layer's third piece): big goals with an HP bar.
@@ -1262,7 +1262,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1421 files, 166,600 lines; 12,572 of 12,640 classes and functions documented
+1422 files, 166,695 lines; 12,578 of 12,646 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2021,6 +2021,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_thirteen.py`: The hundred-and-thirteenth mixed day sweep: the wood shop said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_three.py`: The hundred-and-third mixed day sweep: canning and preserving said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twelve.py`: The hundred-and-twelfth mixed day sweep: preserving troubles said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_twenty.py`: The hundred-and-twentieth mixed day sweep: sleep said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_two.py`: The hundred-and-second mixed day sweep: berries, grapes, rhubarb and asparagus said as they are.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.
 - `tests/test_mixed_day_sweep_seventeen.py`: The seventeenth mixed day sweep: 30 house troubles said as they are, each to its answer.

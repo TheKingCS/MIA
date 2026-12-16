@@ -10082,6 +10082,36 @@ _OWN_TOOLS = (
                                     r"\s*[?.!]*\s*$", re.I), True),
     # computer and phone help (DEC-0314 part 1; a probe of 40 had all gone to the model): last, so every feature of
     # MIA's own named here first keeps its route; only when core/tech_help's table answers it
+    # sleep said as it is (a hundred-and-twentieth mixed sweep, 2026-12-16: 23 of 30 went to the model);
+    # core/body_sums' SLEEP_FIRST, SLEEP and SLEEP_TWO decide ("I only slept 4 hours" stays the sleep log's)
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"i (?:can'?t|cannot) (?:fall asleep|stay asleep|sleep|get to sleep)(?: at night| after [a-z ]{3,40})?|"
+                             r"i keep waking up(?: at (?:3|three|2|two|4|four) ?(?:am|a\.m\.)?| at night| in the night)?|"
+                             r"i'?m (?:so )?(?:exhausted|tired|sleepy|wiped out) (?:after (?:lunch|eating|dinner)|in the "
+                             r"afternoons?)|i have no energy in the afternoons?|"
+                             r"i snore(?: really| so)?(?: loud(?:ly)?| a lot)?|(?:my )?(?:partner|husband|wife|spouse) "
+                             r"snores(?: (?:really |so )?loud(?:ly)?| a lot)?|"
+                             r"i slept (?:badly|bad|poorly|terribly|awful)(?: last night)?|i didn'?t sleep (?:well|much|at "
+                             r"all)(?: last night)?|"
+                             r"i wake up (?:tired|exhausted|groggy)(?: every morning| in the morning)?|"
+                             r"i drink (?:too much|so much|a lot of) (?:coffee|caffeine|soda|energy drinks)|"
+                             r"my legs (?:are|get|feel) (?:restless|jumpy|twitchy)(?: at night)?|i have restless legs|"
+                             r"i nap too (?:long|much)|i feel groggy after (?:a|my) nap|"
+                             r"i (?:can'?t|cannot) (?:get|wake) up in the mornings?|"
+                             r"i stay up too late (?:on my phone|scrolling|watching tv|on the computer)|"
+                             r"i (?:have|keep having|get) (?:nightmares|bad dreams)|"
+                             r"i work (?:nights|night shift|the night shift|overnights) and (?:can'?t|cannot) sleep(?: during "
+                             r"the day)?|"
+                             r"my mind (?:races|is racing|won'?t (?:stop|shut off))(?: at night)?|"
+                             r"i'?m (?:so )?(?:sleepy|drowsy|tired) (?:while|when) (?:i'?m )?driving|i (?:keep )?(?:nod "
+                             r"off|fall asleep|doze off) (?:while|when) (?:i'?m )?driving|"
+                             r"the rooster (?:wakes|keeps waking) me up(?: too early| at [a-z0-9 ]{1,10})?|"
+                             r"i grind my teeth(?: at night)?|i wake up with (?:a )?headaches?(?: every morning)?|"
+                             r"my bedroom is (?:too |so )?hot(?: to sleep)?|it'?s too hot to sleep|"
+                             r"i keep hitting (?:the )?snooze|i want to (?:wake|get) up earlier|"
+                             r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
+                             r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # money troubles said as they are (a hundred-and-nineteenth mixed sweep, 2026-12-16: 27 of 30 went to the model);
     # core/money_rules.TROUBLES decides, his own subscriptions and energy bills from his records
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"

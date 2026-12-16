@@ -2,7 +2,9 @@
 core.body_sums
 ================
 
-His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model):
+His body's everyday figures, in code (a health sweep, 2026-12-02: each went to the model). A hundred-and-twentieth
+mixed sweep (2026-12-16) added sleep said as it is: `SLEEP_FIRST` before the rules and `SLEEP_TWO` last, reusing
+`SLEEP`'s answers word for word where one fits (`_sleep_answer`):
 
 - **What work burns** (`work_burn`): an hour of the homestead's work or exercise at its MET from the Compendium of
   Physical Activities (`METS`: splitting wood, shoveling snow, stacking it, digging, mowing, fencing, walking...),
@@ -669,6 +671,95 @@ SLEEP = (
 )
 
 
+def _sleep_answer(start: str) -> str:
+    """The answer of the `SLEEP` (or `RULES`) row that starts with `start`, so a statement reuses it word for word."""
+    for _pattern, answer in SLEEP + RULES:
+        if isinstance(answer, str) and answer.startswith(start):
+            return answer
+    raise KeyError(start)
+
+
+# sleep said as it is (a hundred-and-twentieth mixed sweep, 2026-12-16: 23 of 30 went to the model); `SLEEP_FIRST`
+# before `RULES` (working nights and waking with a headache had RULES' general answers), `SLEEP_TWO` last
+SLEEP_FIRST = (
+    (r"\bi work (?:nights|night shift|the night shift|overnights?|third shift)\b|\bcan'?t sleep during the day\b",
+     _sleep_answer("Adjusting to night shift")),
+    (r"\bwak(?:e|ing) up with (?:a )?headaches?\b|\bheadaches? (?:when|as soon as) i wake\b|\bmorning headaches?\b",
+     "Waking with a headache: the usual causes are too little or broken sleep, grinding your teeth (a sore jaw too), "
+     "dehydration or alcohol the night before, missing your morning coffee, or a stuffy nose. Drink water before bed "
+     "and on waking, and keep a steady schedule. Morning headaches with loud snoring or gasping can be sleep apnea: a "
+     "doctor. A sudden, worst-ever headache, or one with a stiff neck, fever, confusion or weakness, is an emergency."),
+)
+
+SLEEP_TWO = (
+    (r"\b(?:sleepy|drowsy|nodding off|dozing off|falling asleep|fall asleep|tired)\b.*\b(?:driving|behind the wheel|"
+     r"at the wheel|on the road)\b",
+     "Sleepy while driving: pull over somewhere safe now, not at the next exit. Take a 15 to 20 minute nap, and a "
+     "coffee before it if you can (it starts working as you wake). Opening the window or loud music doesn't work. If "
+     "it keeps happening, it's a doctor's question (sleep apnea is common), and don't drive tired until then."),
+    (r"\b(?:exhausted|tired|sleepy|no energy|crash|slump|wiped out|drag)\b.*\b(?:after (?:lunch|eating|dinner|a meal)|"
+     r"in the afternoons?|afternoon)\b",
+     "The afternoon slump is normal (the body clock dips after lunch) and a big lunch makes it worse. Eat a lighter "
+     "lunch with protein and vegetables, fewer white carbs, drink water, and get outside or move for 10 minutes after "
+     "eating. A 10 to 20 minute nap before 3 helps; a long one leaves you groggy. If you're short on sleep at night, "
+     "that's the real fix."),
+    (r"\bi snore\b|\bmy snoring\b",
+     _sleep_answer("Snoring, the usual fixes")),
+    (r"\b(?:my )?(?:partner|husband|wife|spouse|boyfriend|girlfriend)(?: really)? snores?\b",
+     "When a partner snores: earplugs or a white-noise machine for you, and going to sleep first. For them: sleeping "
+     "on the side (a pillow behind the back), the head of the bed raised, no alcohol in the evening, nasal strips. "
+     "Loud snoring with gasping or stops in breathing can be sleep apnea, so they should see a doctor. Separate rooms "
+     "on bad nights is fine and common."),
+    (r"\bslept (?:badly|bad|poorly|terribly|terrible|awful|like crap)\b|\b(?:bad|rough|terrible|awful) night'?s? sleep\b|"
+     r"\bdidn'?t sleep (?:well|much|at all)\b",
+     "After one bad night: get up at your usual time anyway, get daylight early, have coffee before noon only, and "
+     "keep a nap short and before 3. Skip going to bed hours early; go at your usual time and you'll sleep deeper. "
+     "Go easy on the chainsaw and the road today. Many bad nights in a row is worth looking at with a doctor."),
+    (r"\bwake up tired\b|\bwak(?:e|ing) up (?:exhausted|groggy|unrested)\b|\btired (?:every|each) morning\b",
+     _sleep_answer("Tired after 8 hours")),
+    (r"\b(?:too much|so much|a lot of|too many)\b.*\b(?:coffee|caffeine|energy drinks?|soda|cups)\b",
+     "Cutting back on caffeine: go slowly (a cup less every few days, or half-caf) to dodge the headaches. Have a "
+     "glass of water first in the morning, and none after noon. About 400 mg a day (roughly four cups of brewed coffee) "
+     "is the usual upper limit for healthy adults; less if it makes you jittery, your heart race or your sleep poor."),
+    (r"\brestless legs?\b|\blegs? (?:are |is |feel |get )?(?:restless|jumpy|twitchy|crawly)\b|\blegs? won'?t (?:stop|"
+     r"keep still)\b",
+     "Restless legs: walking, stretching the calves, a warm bath or massaging them eases it. Cut caffeine and alcohol "
+     "in the evening and keep a regular sleep time. Low iron is a common cause, so a doctor can check your iron and "
+     "your medicines (some antihistamines and others make it worse); there's treatment if it's stealing your sleep."),
+    (r"\bcan'?t (?:get|wake) up in the mornings?\b|\b(?:hard|struggle) to (?:get|wake) up\b",
+     "Getting up in the morning: enough sleep comes first (count back 7 to 9 hours from the alarm for bedtime). Then the "
+     "alarm across the room, light right away (open the blinds or step outside), the same wake time every day, and "
+     "something you look forward to first. Waking unrefreshed after enough hours is a doctor's question."),
+    (r"\b(?:stay|staying|up) (?:up )?(?:too )?late\b.*\b(?:phone|screen|tv|scrolling|youtube|games?)\b|"
+     r"\b(?:phone|scrolling)\b.*\b(?:too late|late at night|at night)\b",
+     _sleep_answer("Phones before bed")),
+    (r"\bnightmares?\b|\bbad dreams?\b",
+     "Nightmares now and then are common with stress, alcohol, a late meal, poor sleep or some medicines. Wind down "
+     "before bed, skip alcohol and scary shows late, and write down what's worrying you. One that comes back can be "
+     "rewritten: in the day, write it with a new, better ending and picture that. Nightmares often, or after something "
+     "frightening happened, are worth telling a doctor; there's good treatment."),
+    (r"\bmy mind (?:races|is racing|won'?t (?:stop|shut off))\b|\b(?:can'?t|cannot) (?:stop|turn off) my (?:brain|mind|"
+     r"thoughts)\b",
+     _sleep_answer("A racing mind at night")),
+    (r"\broosters?\b.*\b(?:wakes?|waking|woke|crow\w*)\b",
+     "A rooster crows at first light, so keep him in the dark longer: a coop with no windows facing east or covered "
+     "ones, let out after you're up, and a coop farther from the bedroom. Earplugs, a fan or white noise and blackout "
+     "curtains for you. A low ceiling over his roost so he can't stretch to crow can quiet him a little. Some breeds "
+     "crow less; a rooster box at night is another way."),
+    (r"\b(?:too hot|so hot|hot)\b.*\b(?:to sleep|sleep|bedroom)\b|\bbedroom is (?:too |so )?hot\b",
+     _sleep_answer("Sleeping in a hot room without AC")),
+    (r"\b(?:fall|falling|fell) asleep (?:on|in front of) the (?:couch|sofa|tv|recliner)\b",
+     "Falling asleep on the couch usually means bedtime is later than your body wants, or nights are short. Go to bed "
+     "when you're first sleepy instead of pushing through; get up and do the dishes after dinner instead of sitting "
+     "down; and dim the lights. The couch nap steals the sleep you'd get in bed and leaves you awake at midnight."),
+    (r"\b(?:wake up|get up|up) (?:at night )?to (?:pee|go to the bathroom|use the bathroom|urinate)\b|\bpee(?:ing)? (?:at|"
+     r"every) night\b",
+     "Waking to pee: drink most of your water earlier in the day and little in the last 2 hours, cut evening coffee, "
+     "tea and alcohol, and go right before bed. Raising swollen legs in the evening helps too. Twice or more every "
+     "night, or with burning, blood, a weak stream or great thirst, see a doctor (prostate, bladder or blood sugar)."),
+)
+
+
 BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches said as they are, last, each with
     # when it's a doctor's (or an emergency's) instead
     (r"\bmy (?:knee|knees)\b[^?]*\b(?:hurts?|is sore|are sore|aches?|is aching|is killing me|is swollen)\b",
@@ -743,11 +834,12 @@ BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches
 
 
 def body_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`RULES`, then `EXERCISE`, an exercise sweep's how-tos, then
-    `SLEEP`, a sleep sweep's, then `BODY_THREE`, everyday aches said as they are, each with when it's a doctor's;
+    """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, working nights and waking with a headache,
+    then `RULES`, then `EXERCISE`, an exercise sweep's how-tos, then `SLEEP`, a sleep sweep's, then `BODY_THREE`,
+    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is;
     "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
-    for pattern, answer in RULES + EXERCISE + SLEEP + BODY_THREE:
+    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO:
         if re.search(pattern, said, re.I):
             return answer.replace("call {emergency}", "call your emergency number").replace("{emergency}", "your emergency number")
     return None

@@ -65,6 +65,10 @@ _THING_SPENT = re.compile(
     r"(?:(?:has|have|is|are|was|were|just|all|got|been|finally|completely|already) )*"
     r"(?:drained|burn(?:ed|t) out|falling apart|fell apart)\b"
 )
+# Tired after a meal or in the afternoon is the body's slump, never strain to talk through (a hundred-and-twentieth
+# mixed sweep, 2026-12-16: "I'm exhausted after lunch" got the "just listen" menu instead of the afternoon slump's answer)
+_BODY_SLUMP = re.compile(r"\b(?:exhausted|tired|worn out|drained|wiped out)\b (?:right )?(?:after (?:lunch|eating|dinner|"
+                         r"a meal|meals)|in the afternoons?)\s*[.!]*\s*$")
 _QUESTION_WORDS = re.compile(r"^\s*(?:what|how|when|where|who|which|can you|could you|should i|do i|is|are|will)\b", re.IGNORECASE)
 
 _ANSWERS = (
@@ -79,10 +83,12 @@ _ANSWERS = (
 def sounds_heavy(text: str) -> bool:
     """Pure logic. Strain without a request for anything specific; a thing burning out, draining
     or falling apart ("the bulb burned out", "the battery is drained", "the fence is falling apart") is
-    taken out first."""
+    taken out first, and tired after a meal or in the afternoon (`_BODY_SLUMP`) is the body's, never heavy."""
     lowered = text.lower().replace("’", "'")
     if "?" in lowered and _QUESTION_WORDS.search(lowered):
         return False  # a question gets answered, not a menu
+    if _BODY_SLUMP.search(lowered):
+        return False  # the afternoon slump: core/body_sums answers it
     lowered = _THING_SPENT.sub(" ", lowered)  # a bulb burning out isn't a person who is
     return bool(_HEAVY.search(lowered))
 
