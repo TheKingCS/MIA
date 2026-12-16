@@ -4212,6 +4212,17 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-second mixed day (berries, grapes, rhubarb and asparagus said as they are, 2026-12-16: 23 of
+    # 30 went to the model; leaf spots, yellow and dying blueberries, spreading raspberries, orange rust, ripening,
+    # sour grapes, Japanese beetles, mildew, aphids, thin stalks, no fruit, dropping berries, thin clusters and
+    # spears rows; rot, runners, dying canes, birds, black rot, an overgrown vine, elderberry, rhubarb flowers and
+    # an old bed had answers)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )strawberries are rotting on the plants?|(?:the |my |our |a |an )strawberry runners are (?:everywhere|all over)|(?:the |my |our |a |an )raspberry canes are dying"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )strawberry leaves have (?:red|purple) spots|(?:the |my |our |a |an )birds are eating (?:the |my |our )?(?:strawberries|blueberries|raspberries|berries|cherries|grapes)|(?:the |my |our |a |an )blueberry leaves are turning yellow|(?:the |my |our |a |an )blueberry (?:bushes|plants) are dying|(?:the |my |our |a |an )raspberries are spreading everywhere|(?:the |my |our |a |an )blackberry canes have orange spots|(?:the |my |our |a |an )grapes have black spots|(?:the |my |our |a |an )grapes (?:aren'?t|are not) ripening|(?:the |my |our |a |an )grapes are (?:still )?sour|(?:the |my |our |a |an )grape ?vine is growing too (?:much|fast)|(?:the )?japanese beetles are (?:on|eating) (?:the |my |our )?(?:grapes?|grape ?vines?|roses|raspberries|beans)|(?:the |my |our |a |an )elderberr(?:y|ies) (?:aren'?t|isn'?t|is not|are not) flowering|(?:the |my |our |a |an )gooseberries have mildew|(?:the |my |our |a |an )currants have aphids|(?:the |my |our |a |an )rhubarb is flowering|(?:the |my |our |a |an )rhubarb stalks are (?:thin|skinny)|(?:the |my |our |a |an )strawberry plants are (?:old|getting old)|(?:the |my |our |a |an )raspberry (?:bushes|canes|plants) didn'?t fruit(?: this year)?|(?:the |my |our |a |an )blueberries are dropping before they'?re ripe|(?:the |my |our |a |an )grape clusters are (?:thin|loose)|(?:the |my |our |a |an )asparagus spears are (?:thin|skinny)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-first mixed day (rabbits said as they are, 2026-12-16: 22 of 30 went to the model; nesting,
     # kits on the wire, nursing, cold kits, breeding, a jaw lump, crusted eyes, overdue, teeth grinding, weaning
     # deaths and chewing rows; snuffles, head tilt, ear mites, stasis, hocks, fur, a dirty bottom, false

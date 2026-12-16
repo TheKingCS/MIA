@@ -1156,12 +1156,83 @@ ORCHARD = (
     # a fruit tree sweep (2026-12-13): black on apple leaves, peaches splitting, young trees through winter
     # a twenty-sixth mixed sweep (2026-12-14): orchard and berry troubles said as they are
     # a forty-second mixed sweep, 2026-12-15: orchard and fruit troubles said as they are
+    # a hundred-and-second mixed day (2026-12-16): berries, grapes, rhubarb and asparagus said as they are
+    (r"^(?!.*\b(?:muffins?|pancakes?|pies?|jam|jelly|juice|smoothies?|cakes?|bread|buns?|sauce|wine|soup|cobbler|crisp)\b).*\bstrawberr\w*\b[^?]*\bleaves\b[^?]*\b(?:red|purple|brown) (?:spots?|blotch\w*)\b",
+     "Red or purple spots on strawberry leaves: a leaf spot fungus (common leaf spot, or leaf scorch when the spots "
+     "run together). It rarely hurts the crop much. After harvest, mow or cut the old leaves off and rake them away "
+     "(renovating the bed does it), water at the base in the morning, thin crowded plants for air, and choose "
+     "resistant kinds when you replant."),
+    (r"\bblueberr\w*\b[^?]*\bleaves\b[^?]*\b(?:turning |are |going )?(?:yellow\w*|pale)\b",
+     "Yellow blueberry leaves: most often the soil isn't acid enough. Yellow between green veins is iron the plant "
+     "can't take up above about pH 5.5. Test the pH; lower it with sulfur worked in around the bush (it takes months), "
+     "feed with an acid fertilizer (ammonium sulfate, not nitrate), never lime, and mulch with pine needles, bark or "
+     "sawdust. Pale all over is short of nitrogen; leaves going red and yellow in fall are normal."),
+    (r"\bblueberr\w*\b[^?]*\b(?:bush\w*|plants?)\b[^?]*\b(?:dying|dead|died|declining)\b",
+     "Blueberry bushes dying: usually the roots. They drown in wet clay (root rot) and starve in soil that isn't "
+     "acid; they also die of drought in their first years, with shallow roots. Scratch a cane: green under the bark "
+     "is alive. Cut dead canes back to green wood, check the drainage (replant in a raised bed of acid mix if it "
+     "stays wet), test the pH, and water an inch a week. Canes wilting one at a time in summer is stem blight: cut "
+     "them out well below."),
+    (r"\braspberr\w*\b[^?]*\b(?:spreading|coming up|popping up)\b[^?]*\b(?:everywhere|all over|into)\b",
+     "Raspberries spreading: they send up suckers from their roots, so a patch walks. Keep a row 12 to 18 in wide "
+     "and mow or dig out every sucker outside it each spring (pot the good ones up to plant or give away). A strip of "
+     "metal or plastic edging set 12 in deep along the row, or a mowed path on each side, holds them."),
+    (r"\b(?:blackberr\w*|black raspberr\w*)\b[^?]*\b(?:orange (?:spots?|powder|dust|pustules)|orange rust)\b",
+     "Orange spots or powder under blackberry leaves in spring is orange rust, and it can't be cured: the fungus "
+     "lives through the whole plant and it will never fruit well. Dig the infected plant out, roots and all, and "
+     "bag or burn it before the spores spread to the rest; check wild brambles nearby too. Red raspberries don't "
+     "get it."),
+    (r"\bgrapes?\b[^?]*\b(?:aren'?t|are not|not|won'?t|never) (?:ripening|ripen|getting ripe)\b|\bgrapes\b[^?]*\b(?:are |taste )?(?:still )?sour\b",
+     "Grapes that won't ripen or stay sour: sugar comes from leaves in sun, so too much crop for the vine, a shady "
+     "tangle of growth, or lost leaves (mildew, beetles) all leave them sour. Thin to one or two clusters per shoot, "
+     "pull a few leaves around the clusters, and let them hang: color comes weeks before sugar, so taste before you "
+     "pick, not by color. A late kind in a short, cool season may never ripen; plant an early one."),
+    (r"^(?!.*\b(?:grubs?|lawn|grass)\b).*\bjapanese beetles?\b",
+     "Japanese beetles: knock them into a can of soapy water early in the morning when they're slow, every day "
+     "while they're out (about six weeks in summer); that does more than anything else. Skip the bag traps, which "
+     "draw more beetles than they catch. Netting protects grapes and small bushes, and kaolin clay or neem make "
+     "leaves less tasty. Milky spore or nematodes on the lawn cut the grubs next year. A grapevine can lose a fifth "
+     "of its leaves without hurting the crop."),
+    (r"^(?!.*\b(?:muffins?|pancakes?|pies?|jam|jelly|juice|smoothies?|cakes?|bread|buns?|sauce|wine|soup|cobbler|crisp)\b).*\bgooseberr\w*\b[^?]*\b(?:mildew|white (?:powder|fuzz|felt|coating))\b",
+     "Mildew on gooseberries is American gooseberry mildew: white felt on the shoot tips and berries that turns "
+     "brown. Prune for an open bush so air moves through, cut off the white tips as soon as you see them, go easy on "
+     "nitrogen, and plant resistant kinds. Some gooseberry varieties are burned by sulfur sprays, so check yours "
+     "before using it; potassium bicarbonate is the safer spray. Affected berries are still fine to eat once rubbed "
+     "clean."),
+    (r"\bcurrants?\b[^?]*\baphids?\b|\baphids?\b[^?]*\bcurrants?\b",
+     "Aphids on currants: the red, puckered blisters on top of the leaves are the currant blister aphid, living "
+     "underneath. It looks bad but rarely hurts the fruit. Hose them off, pinch off the worst leaves, and leave the "
+     "ladybugs and lacewings to work; insecticidal soap works only early, before the leaves curl around them."),
+    (r"^(?!.*\b(?:muffins?|pancakes?|pies?|jam|jelly|juice|smoothies?|cakes?|bread|buns?|sauce|wine|soup|cobbler|crisp)\b).*\brhubarb\b[^?]*\b(?:stalks?|stems?)\b[^?]*\b(?:thin|skinny|spindly|small)\b",
+     "Thin rhubarb stalks: the crown is crowded (divide it every 5 to 8 years), too young, picked too hard (take no "
+     "more than a third at a time, and stop by early summer), going to flower (cut the flower stalks off) or "
+     "hungry. Spread a few inches of compost or rotted manure around it each spring and water in dry spells; the "
+     "stalks thicken the year after."),
+    (r"\braspberr\w*\b[^?]*\b(?:didn'?t|did not|won'?t|never) (?:fruit|bear|produce)\b|\braspberr\w*\b[^?]*\bno (?:fruit|berries)\b",
+     "Raspberries that didn't fruit: summer-bearing kinds fruit on last year's canes, so cutting every cane down in "
+     "winter took this year's crop (prune out only the canes that fruited). Winter can also kill the canes back. "
+     "Fall-bearing kinds fruit on new canes in late summer, so wait. Shade, a crowded old patch, or drought at bloom "
+     "cut the crop too."),
+    (r"^(?!.*\b(?:muffins?|pancakes?|pies?|jam|jelly|juice|smoothies?|cakes?|bread|buns?|sauce|wine|soup|cobbler|crisp)\b).*\bblueberr\w*\b[^?]*\b(?:dropping|falling off|fall off|drop)\b",
+     "Blueberries dropping before they ripen: drought while they swell (they're shallow-rooted: an inch of water a "
+     "week, mulched), poor pollination (plant two kinds that bloom together), too heavy a crop on a young bush, or "
+     "mummy berry (shriveled, tan berries: rake up and bury the fallen ones). Ripe ones drop easily; pick every few "
+     "days."),
+    (r"\bgrape\b[^?]*\bclusters?\b[^?]*\b(?:thin|loose|sparse|straggly|few)\b|\bgrape clusters?\b[^?]*\bberries\b",
+     "Thin, loose grape clusters: poor fruit set, most often from cold, wet or windy weather while the vine "
+     "bloomed, or a vine growing too hard (prune and feed less). Short on boron can cause it too: a soil test tells. "
+     "Some varieties set loose clusters naturally, and loose clusters rot less."),
+    (r"^(?!.*\b(?:muffins?|pancakes?|pies?|jam|jelly|juice|smoothies?|cakes?|bread|buns?|sauce|wine|soup|cobbler|crisp)\b).*\basparagus\b[^?]*\b(?:spears?|stalks?)\b[^?]*\b(?:thin|skinny|spindly|small)\b",
+     "Thin asparagus spears: stop picking when most come up pencil-thin, it means the crowns are spent for the "
+     "year. Let the ferns grow all summer to feed the roots. Thin spears come from a young bed, picking too long "
+     "last year, weeds, too little feeding (compost each spring) or an old, crowded bed. A new bed is picked lightly "
+     "only from its third year."),
     (r"\bblueberr(?:y|ies)\b[^?]*\b(?:aren'?t|are not|isn'?t|not|won'?t|don'?t|never) (?:producing|fruiting|bearing|making berries|setting fruit)\b|\bno blueberries\b",
      "Blueberries that won't produce, the usual reasons: too young (bushes bear well from year 3 or 4; pick off the "
      "flowers the first year or two), soil not acid enough (they want pH 4.5 to 5.5: test it, and lower it with "
      "sulfur), too little sun, no second variety for pollination (plant two or more kinds that flower together), birds"
      " getting the berries first, or old canes that need pruning out."),
-    (r"\bgrapes?\b[^?]*\b(?:rotting|rotten|rot|shrivel\w*|mold\w*|mouldy)\b|\bblack rot\b[^?]*\bgrapes?\b",
+    (r"\bgrapes?\b[^?]*\b(?:rotting|rotten|rot|shrivel\w*|mold\w*|mouldy)\b|\bblack rot\b[^?]*\bgrapes?\b|\bgrapes\b[^?]*\bblack spots?\b",
      "Grapes rotting on the vine: black rot (brown spots, then hard shriveled black mummies), bunch rot (gray mold in "
      "tight clusters in wet weather) or splitting after rain. Pick off and destroy every mummy and rotten bunch, open "
      "the canopy so air moves (pull leaves around the clusters), and keep weeds down under the vine. Next year, a "
@@ -1456,7 +1527,8 @@ PROPAGATE = (
 # horseradish and hazelnuts got "which crop?" and walking onions got onions from seed), after `PROPAGATE`; the
 # safety in each answer
 PERENNIAL = (
-    (r"\brenovat\w*\b[^?]*\bstrawberr\w*\b|\bstrawberr\w*\b[^?]*\b(?:renovat\w*|renew\w*|after harvest)\b",
+    (r"\brenovat\w*\b[^?]*\bstrawberr\w*\b|\bstrawberr\w*\b[^?]*\b(?:renovat\w*|renew\w*|after harvest)\b"
+     r"|\bstrawberr\w*\b[^?]*\b(?:plants|bed|patch)\b[^?]*\b(?:are|is) (?:old|getting old|worn out)\b",
      "Renovating a June-bearing strawberry bed, right after harvest: mow or cut the leaves to about 1 in above the "
      "crowns, narrow the rows to 6 to 12 in wide by tilling or hoeing out the edges, thin the plants to 4 to 6 in "
      "apart keeping the young ones, then fertilize lightly, weed, and water well. Replant a bed every 3 to 5 years, "
@@ -1856,7 +1928,7 @@ RULES = (
      "with a strap: they snap back). Slow and free: drill deep holes in the top, keep it wet, and cover it so it "
      "rots in a year or two. Burning it out takes days and is risky near buildings or in dry weather."),
     # the orchard and the berries, a second round (an orchard sweep two, 2026-12-11: each went to the model), first
-    (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b|\bgrape ?vines?\b[^?]*\b(?:too big|overgrown|out of control|"
+    (r"\bprun\w*\b[^?]*\bgrape\w*\b|\bgrape ?vines?\b[^?]*\bprun\w*\b|\bgrape ?vines?\b[^?]*\b(?:too big|overgrown|out of control|growing too (?:much|fast|big)|"
      r"gone wild|taking over|a tangle)\b",
      "Pruning grapes, in late winter while dormant: grapes fruit on this year's shoots from last year's wood, so cut "
      "hard, removing about 90% of last year's growth. On a trunk with two arms (cordons), cut each of last year's canes "
@@ -1949,7 +2021,7 @@ RULES = (
      "springs, a sulfur or copper spray from green tip through petal fall, by the label. Scabby apples are still fine "
      "to eat or juice."),
     (r"\b(?:keep|stop|protect)\w*\b[^?]*\bbirds?\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|strawberr\w*)\b|"
-     r"\bbirds? (?:are |keep )?(?:eating|getting|taking|stealing|pecking)\b[^?]*\b(?:berr\w*|cherr\w*|fruit|grapes?|figs?|peach\w*)\b|\bnet\w*\b[^?]*\b(?:berr\w*|cherr\w*)\b",
+     r"\bbirds? (?:are |keep )?(?:eating|getting|taking|stealing|pecking)\b[^?]*\b(?:\w*berr\w*|cherr\w*|fruit|grapes?|figs?|peach\w*)\b|\bnet\w*\b[^?]*\b(?:berr\w*|cherr\w*)\b",
      "Keeping birds off berries: netting is the one sure way: drape it over a frame of hoops or posts so it doesn't "
      "touch the fruit, and fasten it at the ground so birds can't get under (check daily for trapped birds or "
      "snakes). Put it on as the fruit starts to color. Scare tape and owl decoys work for a week or two, if moved "

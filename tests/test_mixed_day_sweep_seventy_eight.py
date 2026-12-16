@@ -75,7 +75,7 @@ NEARBY = [
     'the blackberries are in the freezer',
     'the elderberry syrup is done',
     'the walnut table is stained',
-    'the grapes are sour',
+    'the grape juice is sour',  # garden grapes got their own answer in a hundred-and-second sweep
     'the ferns are coming up',
     'the roses are blooming',
     'the bees stung me',
