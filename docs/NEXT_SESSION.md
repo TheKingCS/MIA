@@ -20,7 +20,9 @@ the "her code" answers it flags in code.
 
 **Done from Zac's answers (2026-12-16):** DEC-0314's answers 3 to 5 (commit f7cc9ecd, core/calm_checks.py): the
 listed everyday sentences get calm answers, limp and collapsed only for people and animals, a small kitchen cut gets
-first aid. Still to build: answer 1 (scam spotting), DEC-0312 (page looks) and DEC-0313 (the dashboards).
+first aid. Answer 1's first part, scam spotting, is built too (commit 6270a7d0, core/scam_check.py: "is this a
+scam: ...", the Inbox's Is This A Scam? and Scam Check). Still to build: more computer and phone help, DEC-0312
+(page looks) and DEC-0313 (the dashboards).
 
 **Zac's answers (2026-12-16), being built:** DEC-0312 (each page its own look, themes override), DEC-0313 (the
 two dashboards; rings = today's goals done plus goals due today), DEC-0314 (scam spotting; fish kept; small kitchen
