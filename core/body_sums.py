@@ -669,13 +669,87 @@ SLEEP = (
 )
 
 
+BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches said as they are, last, each with
+    # when it's a doctor's (or an emergency's) instead
+    (r"\bmy (?:knee|knees)\b[^?]*\b(?:hurts?|is sore|are sore|aches?|is aching|is killing me|is swollen)\b",
+     "A sore knee: rest it from what hurts, ice 15 to 20 minutes a few times a day for the first couple of days, "
+     "and an over-the-counter pain reliever if it's safe for you. Kneel on a pad, and ease back into squats, stairs "
+     "and ladders. See a doctor if it's badly swollen, gives way or locks, you can't put weight on it, it's hot and "
+     "red with a fever, or it isn't better in about two weeks."),
+    (r"\bmy (?:shoulder|shoulders)\b[^?]*\b(?:hurts?|is sore|are sore|aches?|is aching|is stiff|is killing me)\b",
+     "A sore shoulder from work: rest it from overhead work and heavy lifting a few days, ice early on and heat "
+     "once it's stiff, and keep it moving gently (arm circles, a slow pendulum swing) so it doesn't freeze up. See a "
+     "doctor if you can't lift your arm, it's weak, it hurts at night for weeks, or it came on after a fall. Shoulder "
+     "or arm pain with chest pressure, shortness of breath or sweating is an emergency: call {emergency}."),
+    (r"\bmy (?:feet|foot|heels?|arches?)\b[^?]*\b(?:hurts?|hurt|are sore|is sore|ache|aches|are killing me|is killing me)\b",
+     "Sore feet: good boots with support, replaced once the soles wear (about a year of daily work), a cushioned "
+     "insole, socks that wick, and rest with your feet up at night. Sharp heel pain with your first steps in the "
+     "morning is plantar fasciitis: calf and foot stretches, and rolling your foot on a frozen water bottle. See a "
+     "doctor for swelling, numbness, a sore that won't heal (above all with diabetes), or pain that lasts weeks."),
+    (r"^\s*(?:hey mia,? )?i (?:have|got|caught|think i have) (?:a |the )?(?:cold|head cold|chest cold)\b|\bmy nose is (?:stuffy|stuffed up|runny|congested)\b|^\s*(?:hey mia,? )?i'?m (?:stuffed up|congested)\b",
+     "A cold: rest, plenty of fluids, warm drinks and soup, honey for a cough (never for a baby under 1), salt-water "
+     "gargles, and a saline rinse or steam for a stuffy nose. It usually runs 7 to 10 days. See a doctor for a fever "
+     "over 103 F or lasting more than 3 days, trouble breathing, symptoms past 10 days, or getting better then much "
+     "worse."),
+    (r"\bmy (?:stomach|belly|tummy|gut)\b[^?]*\b(?:hurts?|is upset|aches?|is killing me|feels (?:bad|off|sick))\b",
+     "An upset stomach: sip water or an electrolyte drink, eat bland food (rice, toast, bananas, crackers) in small "
+     "amounts, and skip alcohol, fat and coffee for a day. See a doctor if it lasts more than a couple of days or "
+     "keeps coming back. Severe pain, pain low on the right side, a hard swollen belly, blood in vomit or stool, or "
+     "pain with a high fever is an emergency: call {emergency} or go in now."),
+    (r"\bmy eyes (?:are|feel) (?:dry|gritty|scratchy|tired|burning)\b",
+     "Dry eyes: blink on purpose and look away from a screen every 20 minutes, use preservative-free artificial "
+     "tears, drink water, wear safety glasses in wind and dust, and run a humidifier in winter. See an eye doctor for "
+     "pain, a red eye that doesn't clear, changes in vision, or something in your eye you can't rinse out."),
+    (r"\bmy allergies (?:are|have been) (?:bad|terrible|awful|acting up|killing me)\b|\ballergies are (?:bad|acting up)\b",
+     "Bad allergies: a non-drowsy antihistamine (loratadine, cetirizine or fexofenadine) and a steroid nose spray "
+     "used daily through the season work best. Shower and change after outdoor work, keep windows shut on high "
+     "pollen days, and wear a mask mowing or haying. Trouble breathing, wheezing, or swelling of the lips or throat "
+     "is an emergency: call {emergency}."),
+    (r"^\s*(?:hey mia,? )?i (?:have|got|'ve got|have got) (?:a |this )?(?:cough|nagging cough|dry cough|hacking cough)\b|^\s*(?:hey mia,? )?i (?:can'?t stop|keep) cough\w*\b",
+     "A cough: fluids, honey in warm tea, steam, and a humidifier at night; most go in 2 to 3 weeks after a cold. "
+     "Dust, hay and smoke make it worse: wear an N95 for dusty work. See a doctor for a cough past 3 weeks, with a "
+     "fever, green or bloody phlegm, wheezing or night sweats. Trouble breathing or chest pain: call {emergency}."),
+    (r"\bmy (?:wrist|wrists|hand|hands|elbow|forearm|thumb)\b[^?]*\b(?:hurts?|hurt|is sore|are sore|aches?|is numb|are numb|tingl\w*)\b",
+     "A sore wrist or elbow from work: rest it from the motion that hurts, ice it, and keep your wrist straight "
+     "when you grip; a wrist brace at night helps. Numbness or tingling in the fingers, worse at night, is often "
+     "carpal tunnel. Pain on the outside of the elbow when you grip is tennis elbow. See a doctor if it's swollen, "
+     "weak, numb, or not better in two weeks."),
+    (r"^\s*(?:hey mia,? )?i'?m (?:so |really |all )?(?:sore|stiff|beat up) (?:from|after) (?:work|working|the work|yesterday|lifting|splitting|chopping|haying|building)\b",
+     "Sore from work: it peaks a day or two after and fades in a few days. Keep moving gently (a walk, easy "
+     "stretching), drink water, get a good night's sleep, and use heat or a warm shower on stiff muscles. Ramp up "
+     "hard work over a couple of weeks. See a doctor for sharp pain, swelling, dark brown pee after very hard work, "
+     "or pain that doesn't ease in about a week."),
+    (r"^\s*(?:hey mia,? )?i (?:have|got|keep getting) (?:a )?(?:cramps?|charley horses?) in my (?:leg|legs|calf|calves|foot|feet|thigh)\b|\bmy (?:leg|calf|foot) (?:is cramping|keeps cramping|cramped up)\b",
+     "A leg cramp: stretch it now (straighten the leg and pull your toes toward you), massage it, and walk on it. "
+     "To prevent them: drink more water, especially working in heat, stretch your calves before bed, and eat foods "
+     "with potassium and magnesium (bananas, beans, greens, nuts). See a doctor for cramps that come often, a calf "
+     "that stays swollen, red and warm (a clot is possible), or cramps with weakness."),
+    (r"^\s*(?:hey mia,? )?i (?:got|have) (?:a )?(?:small |little )?cut on my (?:hand|finger|arm|leg|thumb)\b",
+     "A cut: press on it with a clean cloth for 10 minutes without peeking to stop the bleeding. Rinse it under "
+     "running water, put on an antibiotic ointment and a bandage, and change it daily. See a doctor if it's deep or "
+     "gaping, won't stop bleeding after 10 minutes of pressure, was from something rusty or dirty and your tetanus "
+     "shot is over 5 years old, or gets red, hot and swollen. Bleeding that soaks through or spurts: call {emergency}."),
+    (r"^\s*(?:hey mia,? )?i'?m (?:always|so|really|constantly) tired\b|^\s*(?:hey mia,? )?i'?m tired all the time\b",
+     "Always tired: start with the basics: 7 to 9 hours of sleep on a regular schedule, water through the day, "
+     "regular meals with protein, less caffeine after noon and less alcohol, and some daylight in the morning. If "
+     "it's been weeks, see a doctor: low iron, thyroid, blood sugar, sleep apnea (loud snoring) and depression are "
+     "common causes and all treatable."),
+    (r"^\s*(?:hey mia,? )?i'?m (?:out of breath|short of breath|winded) (?:going up|on|climbing|walking up) (?:the )?(?:stairs|steps|a hill|hills)\b",
+     "Getting out of breath on stairs is worth a doctor's visit, even if it's just being out of shape: they can "
+     "check your heart, lungs and blood count. Build up with regular walking, a little farther each week. Shortness "
+     "of breath that's sudden, at rest, or comes with chest pain, pressure, fainting or a racing heart is an "
+     "emergency: call {emergency}."),
+)
+
+
 def body_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`RULES`, then `EXERCISE`, an exercise sweep's how-tos, then
-    `SLEEP`, a sleep sweep's), or None."""
+    `SLEEP`, a sleep sweep's, then `BODY_THREE`, everyday aches said as they are, each with when it's a doctor's;
+    "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
-    for pattern, answer in RULES + EXERCISE + SLEEP:
+    for pattern, answer in RULES + EXERCISE + SLEEP + BODY_THREE:
         if re.search(pattern, said, re.I):
-            return answer
+            return answer.replace("call {emergency}", "call your emergency number").replace("{emergency}", "your emergency number")
     return None
 
 

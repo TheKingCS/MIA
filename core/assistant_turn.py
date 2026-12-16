@@ -4219,6 +4219,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-sixteenth mixed day (everyday aches said as they are, 2026-12-16: 25 of 30 went to the model, ten
+    # with an answer body_sums or fix_rules had; body_sums' BODY_THREE rows for a knee, a shoulder, feet, a cold, a
+    # stomach, dry eyes, allergies, a cough, a wrist, soreness, a cramp, a cut, tiredness and breathlessness, each with
+    # when it's a doctor's or an emergency's. The floors still come first: an emergency said is never these)
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"my (?:lower )?back (?:hurts|is sore|is killing me|aches)|my knees? (?:hurts?|is sore|are sore|aches?)|my shoulders? (?:hurts?|is sore|are sore|aches?)|i can'?t sleep|i'?m (?:always|so|really) tired|i'?m tired all the time|my feet (?:hurt|are sore|ache|are killing me)|i (?:have|got|caught) (?:a )?cold|my nose is (?:stuffy|stuffed up|runny)|i (?:have|got) heartburn|my stomach (?:hurts|is upset|aches)|i have a tick on me|my eyes are (?:dry|gritty)|my allergies are (?:bad|terrible|acting up)|i (?:have|got) a cough|my (?:wrist|elbow|hand)s? (?:hurts?|is sore|are sore)(?: from (?:work|working))?|i'?m (?:so |really )?sore from (?:work|working)|i (?:have|got) a cramp in my (?:leg|calf|foot)|i (?:got|have) a cut on my (?:hand|finger|arm|leg)|i'?m dehydrated|i'?m (?:out of breath|winded) (?:going up|on|climbing) (?:the )?stairs"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"i pulled a muscle|i (?:have|got) a blister|i (?:have|got) poison (?:ivy|oak)|i (?:have|got) a splinter|my hands are (?:cracked|chapped)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-fifteenth mixed day (the house said as it is, 2026-12-16: 5 of 30 went to the model; house_fixes'
     # HOUSE_THREE rows for a cold house, a stuck window, a crack in the wall and a wet basement; the AC had an answer.
     # A fridge that isn't cold keeps home_trouble's food-first answer, as the forty-fourth decided)
