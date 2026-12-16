@@ -18,6 +18,10 @@ Ollama); the file opens with the brief for ChatGPT. The style instruction ChatGP
 "the model"; wire it into build_system_message (core/assistant_chat.py) as a base tone line, and change the wording of
 the "her code" answers it flags in code.
 
+**Done from Zac's answers (2026-12-16):** DEC-0314's answers 3 to 5 (commit f7cc9ecd, core/calm_checks.py): the
+listed everyday sentences get calm answers, limp and collapsed only for people and animals, a small kitchen cut gets
+first aid. Still to build: answer 1 (scam spotting), DEC-0312 (page looks) and DEC-0313 (the dashboards).
+
 **Zac's answers (2026-12-16), being built:** DEC-0312 (each page its own look, themes override), DEC-0313 (the
 two dashboards; rings = today's goals done plus goals due today), DEC-0314 (scam spotting; fish kept; small kitchen
 cuts get first aid; calmer answers for the non-emergency floor matches; limp and collapsed only for people and animals).
