@@ -3,7 +3,7 @@
 What it is: the brief for two dashboards Zac picked from concept images he made, one for running the homestead and
 one for the Artisan Homestead business. What it does: says what each concept shows, which engine data already
 backs each panel, what's missing, and what is still his call. How: written from his two images. The images aren't in
-the repo, because they show his town; he has them. Nothing here is built yet.
+the repo, because they show his town; he has them. Built 2026-12-16; see Built below.
 
 ## What Zac said
 
@@ -60,7 +60,25 @@ this brief is for whoever builds it.
 
 The business tools are being built in Zac's Artisan Homestead session, so that session should own this screen's data.
 
-## Open questions for Zac
+## Built (2026-12-16, DEC-0313)
+
+Zac's answers: the business uses the top of the split picture, the homestead the full first picture, and "Progress
+rings should be for daily goals accomplished plus any goal that is due that day". The look follows DEC-0312: each
+page's own (the Homestead theme, walnut and parchment, on both), with any theme he picks over it.
+
+- `core/homestead_boards.py` assembles both: `today_ring` (today's daily missions and every task due today, done or
+  not), `homestead_board` (the ring and its checklist, the year's yield with the flock's eggs, animals, upcoming
+  tasks, the harvest log, resources from the inventory, this month's money, projects) and `maker_board` (the ring,
+  sales this month against last with eight weekly bars, recent orders, stock, the content pipeline, customer
+  feedback, market days and festivals), titled with the business's name from Money.
+- Served as GET /api/boards/homestead and /api/boards/maker; drawn by `web/boards.js` on
+  `web/homestead-board.html` (the Homestead subdashboard's own page now, with its apps as tiles below) and
+  `web/maker-board.html` (first in Businesses, "Business Dashboard").
+- Left for later: season goals for the yield (no store for them yet), capacities for resources (shown as counts),
+  star ratings for feedback (no reviews store), the farm photo and script headings (Muse's, with a generic image),
+  and the weather in the header.
+
+## The questions, as first asked
 
 1. For the homestead: the full first image, or the bottom half of the second?
 2. What should the overall progress ring add up: today's routines done, the season's goals, or both?

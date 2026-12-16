@@ -734,6 +734,9 @@
     // 365); a craft's folder in its content library.
     makerDesk: (id, days) => demo ? demoOnly()
       : call("GET", "/api/maker" + (id ? "/" + encodeURIComponent(id) : "") + (days ? "?days=" + encodeURIComponent(days) : "")),
+    // The Homestead and maker business dashboards (core/homestead_boards.py, DEC-0313).
+    homesteadBoard: () => read("/api/boards/homestead", "homestead_board"),
+    makerBoard: () => read("/api/boards/maker", "maker_board"),
     // A sales or social channel connected with his own app's keys ("meta" or "pinterest"): keep the keys, get its
     // sign-in page, or sign out (server/app.py /api/business/<channel>/...).
     channelKeys: (name, body) => demo ? demoOnly() : call("POST", "/api/business/" + name + "/keys", body),

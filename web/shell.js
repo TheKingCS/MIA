@@ -489,9 +489,9 @@
         el("span", { class: "ico", "aria-hidden": "true" }, "＋"), el("span", { class: "label" }, "Make Something"))]);
   }
 
-  /** The area (core/web_areas.AREAS id) this page belongs to: the hub's own, the Dashboard on the home page, else the
-   *  area listing this app or page (directly or in a subdashboard); "" when none does. Picks the page's own look
-   *  (DEC-0312). */
+  /** The area (core/web_areas.AREAS id) this page belongs to, the most specific: the hub's own, the Dashboard on the
+   *  home page, a subdashboard whose own page this is or that lists it, else the destination listing it; "" when none
+   *  does. Picks the page's own look (DEC-0312). */
   function areaHere(shell) {
     const params = new URLSearchParams(location.search);
     const file = location.pathname.split("/").pop() || "index.html";
@@ -501,8 +501,13 @@
     const page = file + location.search;
     const isHere = (m) => (here && m.id === here) || m.page === page || m.page === file;
     const inSub = (s) => s.id === here || s.page === page || (s.members || []).some(isHere);
-    const area = (shell.areas || []).find((a) => a.id !== "dashboard"
-      && ((a.members || []).some(isHere) || (a.subs || []).some(inSub)));
+    // the most specific first: a subdashboard's own page (the Homestead's, DEC-0313), then a subdashboard listing this
+    // page (each has its own look), then a destination
+    const own = (shell.areas || []).flatMap((a) => [a, ...(a.subs || [])]).find((a) => a.page === file);
+    if (own) return own.id;
+    const sub = (shell.areas || []).flatMap((a) => a.subs || []).find(inSub);
+    if (sub) return sub.id;
+    const area = (shell.areas || []).find((a) => a.id !== "dashboard" && (a.members || []).some(isHere));
     return area ? area.id : "";
   }
 

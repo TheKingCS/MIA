@@ -136,6 +136,9 @@ MADE = Page("made", "Made by MIA", "apps", "The screens she builds for you.", "m
 SYNC = Page("sync", "Getting To Know You", "profile", "Her questions about you, and your answers.", "sync.html")
 COUNCIL = Page("council", "The Council", "assistant", "The agents who build MIA, talking.", "council.html")
 DEV = Page("dev", "Development", "workshop", "What's being built, and by whom.", "dev.html")
+# DEC-0313: the maker business's dashboard (core/homestead_boards.maker_board)
+MAKER_BOARD = Page("maker_board", "Business Dashboard", "business", "Sales, orders, stock, posts and events at a glance.",
+                   "maker-board.html")
 MODEL = Page("model_test", "Model Check", "model", "How her model does on its test questions.", "model-test.html")
 
 AREAS: tuple[Area, ...] = (
@@ -163,7 +166,7 @@ AREAS: tuple[Area, ...] = (
     Area("smart_devices", "Smart Devices", "power", "Cameras, power, sensors and what's plugged in.",
          ("security", "power", SENSORS, "lab", INVENTIONS, "field_kit"), hue="#bfefff", parent="home"),
     Area("homestead", "Homestead", "greenhouse", "What grows and who you feed.", ("greenhouse", "flock", PETS),
-         hue="#35d4ff", parent="home"),
+         hue="#35d4ff", parent="home", page="homestead-board.html"),  # DEC-0313: its dashboard (core/homestead_boards)
     Area("recreation", "Recreation", "expeditions", "Music, games, maps, trips and the worlds.",
          ("music", "play", "expeditions", "maps", "navigation", TRAILS, TRACKS, WORLD, PLACES, WORLDS, PORTALS),
          hue="#9b6bff", parent="home"),
@@ -175,7 +178,7 @@ AREAS: tuple[Area, ...] = (
          shortcuts=("skills",)),
     # ---- Finances' subdashboard
     Area("businesses", "Businesses", "business", "Each business: its money, its work, its customers.",
-         ("real_estate", "workshop", "business", "printer", LABELS, SHOWOFF), hue="#7f95ff", parent="finances",
+         (MAKER_BOARD, "real_estate", "workshop", "business", "printer", LABELS, SHOWOFF), hue="#7f95ff", parent="finances",
          shortcuts=("compliance",), page="businesses.html"),  # a quick view of each business (core/web_businesses.py)
     # ---- Settings' subdashboards
     Area("security", "Security", "security", "Passwords, IDs and who signed in.", ("passwords", WALLET, SIGNINS),

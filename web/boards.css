@@ -1,0 +1,38 @@
+/* boards.css — the Homestead and maker business dashboards (DEC-0313, web/boards.js). Colours only from tokens. */
+.board-today { display: flex; gap: 24px; align-items: center; padding: 18px 22px; margin-bottom: 16px; }
+.board-ring { position: relative; width: 140px; flex: none; }
+.board-ring-svg { width: 100%; transform: rotate(-90deg); }
+.board-ring-svg circle { fill: none; stroke-width: 12; }
+.board-ring-track { stroke: rgba(var(--rgb-line), 0.15); }
+.board-ring-fill { stroke: var(--ok); stroke-linecap: round; transition: stroke-dashoffset var(--dur) var(--ease); }
+.board-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.board-ring-n { font-family: var(--font-mono); font-size: 28px; font-weight: 600; }
+.board-today-list { flex: 1; min-width: 0; }
+.board-checks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; }
+.board-checks li { display: flex; align-items: center; gap: 8px; }
+.board-checks li.done > span:nth-child(2) { color: var(--text-dim); text-decoration: line-through; }
+.board-tick { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(var(--rgb-line), 0.4); font-size: 12px; color: var(--ok); }
+.board-checks li.done .board-tick { border-color: var(--ok); }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.board-panel { padding: 16px 18px; }
+.board-rows { list-style: none; margin: 8px 0 0; padding: 0; }
+.board-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(var(--rgb-line), 0.1); }
+.board-row:first-child { border-top: 0; }
+.board-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.board-row-title { font-weight: 600; }
+.board-row-right { font-family: var(--font-mono); white-space: nowrap; }
+.board-row.tone-ok .board-row-right { color: var(--ok); }
+.board-row.tone-soon .board-row-right { color: var(--soon); }
+.board-row.tone-bad .board-row-right { color: var(--bad); }
+.board-bar { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: rgba(var(--rgb-line), 0.12); overflow: hidden; }
+.board-bar > span { display: block; height: 100%; background: var(--accent); }
+.board-row.tone-soon .board-bar > span { background: var(--soon); }
+.board-row.tone-bad .board-bar > span { background: var(--bad); }
+.board-weeks { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 12px; }
+.board-week { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.board-week-bar { width: 100%; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--chart-1); }
+.board-week small { font-size: 10px; white-space: nowrap; }
+.board-up { color: var(--ok); }
+.board-down { color: var(--bad); }
+@media (max-width: 760px) { .board-today { flex-direction: column; align-items: stretch; } .board-ring { margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .board-ring-fill { transition: none; } }

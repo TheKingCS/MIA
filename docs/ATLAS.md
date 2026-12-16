@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2785 files, 574,142 lines; 2785 files describe themselves; 28,570 of 28,716 classes and functions are documented.
+2788 files, 574,683 lines; 2788 files describe themselves; 28,603 of 28,749 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-954 files, 321,996 lines; 13,613 of 13,691 classes and functions documented
+955 files, 322,316 lines; 13,635 of 13,713 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -395,6 +395,7 @@
 - `core/home_trouble.py`: The house's trouble that can't wait but isn't a call to the emergency number (brainstorm round 15, 2026-11-25): a burst or frozen pipe and a flooded basement, answered in fixed words, the first thing first, the same idea as the emergency floor (core/first_aid_floor.py, which has a fire, a gas leak a
 - `core/home_urgent.py`: The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They aren't an emergency call the way a fire or a gas leak is (core/first_
 - `core/homeostasis.py`: MIA easing off her own background work (the Living System doctrine's homeostasis, DEC-0173, G2; Zac 2026-11-15: "Mia should slow herself down but make a notice about it").
+- `core/homestead_boards.py`: The Homestead and Artisan Homestead dashboards (DEC-0313, Zac 2026-12-16, from his two concept pictures; brief: docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md). What it does: assembles each dashboard's panels in core, from the stores that already hold the facts, for the pages (web/homestead-board.html,
 - `core/homestead_costs.py`: Finance #2 (2026-09-28): what the owner's homestead builds and tools actually cost. The owner asked for MIA to "help me manage my homestead I am building and the costs associated with my tools, and builds."
 - `core/homestead_estimates.py`: A sixth live sweep's questions, worked out in code (2026-12-01). Each had been answered from the model's memory or by the wrong tool: "how many tomato plants for canning?" asked which asset he meant, "what size generator?" asked how much fuel, "how much battery storage?" had no answer, raising a pig
 - `core/homestead_health.py`: The homestead's health in one line (brainstorm round 16, 2026-11-25): how many days his water, food, the flock's feed and the generator's fuel last, the lowest first ("Feed: 6 days, the lowest. Water: 9 days. Food: 23 days. Fuel: 2 days of generator."), each worked out by the module that already kee
@@ -965,7 +966,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,789 lines; 73 of 73 classes and functions documented
+2 files, 5,807 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1260,7 +1261,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1408 files, 165,407 lines; 12,505 of 12,573 classes and functions documented
+1409 files, 165,515 lines; 12,516 of 12,584 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1709,6 +1710,7 @@
 - `tests/test_home_water_sweep.py`: The home water sweep: everyday questions about a house's water answered in code.
 - `tests/test_homeostasis.py`: MIA easing off her own work (the Living System doctrine's homeostasis, DEC-0173; core/homeostasis.py, core/scheduler.py): deferrable jobs wait while the computer is busy, on a low battery, offline (the online ones) or nearly out of disk (the heavy ones), essential jobs never do; a waiting job is tri
 - `tests/test_homestead_asks.py`: A second live sweep's questions, answered in code (2026-12-01): what to build next is structures, never courses (core/self_reliance.build_next); getting started off-grid with no money is the cheapest-first order with his own next steps (getting_started); what's using the most power is his loads by k
+- `tests/test_homestead_boards.py`: The Homestead and maker business dashboards (DEC-0313, core/homestead_boards.py): today's ring counts the daily goals done and every goal due today; each dashboard has its panels in order, each says something when its store is empty or missing, and the shop's stock, orders and resources read from th
 - `tests/test_homestead_costs.py`: Finance #2, homestead builds and tools: expense tags, build budgets, tool cost of ownership (core/homestead_costs.py), the Assistant tools (core/assistant_homestead_actions.py), the maintenance-cost hook, and the Budget tab's formatting.
 - `tests/test_homestead_estimates.py`: A sixth live sweep's questions, worked out in code (core/homestead_estimates.py, 2026-12-01): canning plants, a generator's and a battery's size from his loads, a wood stove's cords a winter, a propane tank, his hens in winter, a pig, a well and chickens on an acre; and his words reach each.
 - `tests/test_homestead_fall_sweep.py`: The fall sweep: a homestead's garden, stock, land, house and woodpile made ready for winter, in code.
@@ -2673,7 +2675,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 25,473 lines
+129 files, 25,568 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -2686,6 +2688,7 @@
 - `web/assistant.js`: assistant.js — MIA Assistant (DEC-0018, claude; the canvas's Talk, DEC-0113: her orb and state in the header, What I used under each answer). Typed turns go through MIA.talk; spoken ones are recorded with the shell's recorder (the mono 16-bit WAV MIA's voice path expects) and sent with MIA.voice. He
 - `web/bench.js`: bench.js — My Bench, the free build (claude, 2026-11-25; core/free_build.py, core/part_specs.py). Renders MIA.bench(board): the board picker, the parts placed (kept in this browser, per board), Add A Part from every spec MIA knows, his Component DB's parts for what he has, and Look Up A Part online 
 - `web/biz.js`: biz.js — one business's own dashboard (claude, 2026-11-11, DEC-0153). Renders MIA.oneBusiness(id) (core/web_businesses.business_dashboard): this month's and this year's money, where it went, the latest income and expenses, its properties, its own Orders & Quotes (Zac: "a section under each business 
+- `web/boards.js`: boards.js — the Homestead and maker business dashboards (claude, 2026-12-16, DEC-0313). Draws MIA.homesteadBoard() or MIA.makerBoard() (core/homestead_boards.py), whichever the page's data-board names: today's ring (daily goals done plus goals due today) with its checklist, then each panel as a glas
 - `web/browser.js`: browser.js — MIA's own browser (claude, 2026-11-07, DEC-0117). Renders MIA.browser() (core/web_browser.py): the page she's on, each step waiting for your OK (its screenshot, Go ahead / Cancel on the step's own proposal), how teaching a task works with the step you're on marked (teaching()), and the 
 - `web/business.js`: business.js — Orders & Quotes (claude, 2026-10-17, DEC-0030 phase C). Renders MIA.business() (core/web_business.py) in tabs: Orders (what's owed, Payment, Start Build, Ready / Delivered), Quotes (what the price is made of, Sent / Accepted / Declined), Customers, and the Portfolio of finished builds 
 - `web/businesses.js`: businesses.js — Finances › Businesses (claude, 2026-11-11, DEC-0153). Renders MIA.businesses() (core/web_businesses.businesses_page): a card per business with this month's and this year's money, what it owes, its properties and open orders and quotes, each opening its own dashboard (biz.html); the o

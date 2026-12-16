@@ -1,0 +1,270 @@
+{
+  "title": "Homestead",
+  "date": "2026-07-14",
+  "date_text": "Tuesday, July 14",
+  "ring": {
+    "done": 3,
+    "total": 5,
+    "pct": 60,
+    "items": [
+      {
+        "title": "Water the garden",
+        "done": false,
+        "kind": "daily"
+      },
+      {
+        "title": "Prune the apple trees",
+        "done": false,
+        "kind": "due"
+      },
+      {
+        "title": "Collect eggs",
+        "done": true,
+        "kind": "daily"
+      },
+      {
+        "title": "Feed the animals",
+        "done": true,
+        "kind": "daily"
+      },
+      {
+        "title": "Check the greenhouse vents",
+        "done": true,
+        "kind": "due"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": "yield",
+      "title": "2026 Yield",
+      "rows": [
+        {
+          "title": "Eggs",
+          "sub": "from the flock",
+          "right": "1,248",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Tomato",
+          "sub": "14 pickings",
+          "right": "62 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Zucchini",
+          "sub": "9 pickings",
+          "right": "38 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Green bean",
+          "sub": "7 pickings",
+          "right": "21 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Strawberry",
+          "sub": "11 pickings",
+          "right": "9 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Basil",
+          "sub": "5 pickings",
+          "right": "3 lb",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "Nothing harvested or collected this year yet."
+    },
+    {
+      "id": "animals",
+      "title": "Animals",
+      "rows": [
+        {
+          "title": "Layers (12 hens)",
+          "sub": "64 eggs this week · laying 76%",
+          "right": "9 today",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "Meat birds (25 hens)",
+          "sub": "Laying well below their normal: check water and heat",
+          "right": "0 today",
+          "tone": "soon",
+          "pct": null
+        }
+      ],
+      "empty": "No animals kept in MIA yet."
+    },
+    {
+      "id": "upcoming",
+      "title": "Upcoming Tasks",
+      "rows": [
+        {
+          "title": "Prune the apple trees",
+          "sub": "due today",
+          "right": "Today",
+          "tone": "soon",
+          "pct": null
+        },
+        {
+          "title": "Build the coop run",
+          "sub": "due in 2 days",
+          "right": "Thu Jul 16",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Pay the feed store",
+          "sub": "bill",
+          "right": "Fri Jul 17",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Change the tractor oil",
+          "sub": "maintenance",
+          "right": "Sat Jul 18",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "Nothing due this week."
+    },
+    {
+      "id": "harvests",
+      "title": "Harvest Log",
+      "rows": [
+        {
+          "title": "Tomato",
+          "sub": "2026-07-13",
+          "right": "6 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Zucchini",
+          "sub": "2026-07-12",
+          "right": "4 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Green bean",
+          "sub": "2026-07-11",
+          "right": "2.5 lb",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Strawberry",
+          "sub": "2026-07-09",
+          "right": "1 lb",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "No harvests logged yet."
+    },
+    {
+      "id": "resources",
+      "title": "Resources",
+      "rows": [
+        {
+          "title": "Layer feed",
+          "sub": "Feed room",
+          "right": "1",
+          "tone": "soon",
+          "pct": null
+        },
+        {
+          "title": "Hay bales",
+          "sub": "Barn",
+          "right": "14",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Firewood (cords)",
+          "sub": "Woodshed",
+          "right": "3",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Seed potatoes",
+          "sub": "Cellar",
+          "right": "20",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "No feed, hay, wood or seed in your inventory yet."
+    },
+    {
+      "id": "finances",
+      "title": "Finances",
+      "rows": [
+        {
+          "title": "Income",
+          "sub": "July 2026",
+          "right": "$1,840.00",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "Expenses",
+          "sub": "July 2026",
+          "right": "$1,215.50",
+          "tone": "bad",
+          "pct": null
+        },
+        {
+          "title": "Net",
+          "sub": "July 2026",
+          "right": "$624.50",
+          "tone": "ok",
+          "pct": null
+        }
+      ],
+      "empty": ""
+    },
+    {
+      "id": "projects",
+      "title": "Projects & Goals",
+      "rows": [
+        {
+          "title": "Greenhouse frame",
+          "sub": "Active",
+          "right": "7/10",
+          "tone": "",
+          "pct": 70
+        },
+        {
+          "title": "Root cellar",
+          "sub": "Planning",
+          "right": "1/8",
+          "tone": "",
+          "pct": 13
+        },
+        {
+          "title": "Rain barrels",
+          "sub": "Active",
+          "right": "3/4",
+          "tone": "",
+          "pct": 75
+        }
+      ],
+      "empty": "No projects under way."
+    }
+  ]
+}

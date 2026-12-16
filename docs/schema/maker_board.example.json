@@ -1,0 +1,230 @@
+{
+  "title": "Your Business",
+  "date": "2026-07-14",
+  "date_text": "Tuesday, July 14",
+  "ring": {
+    "done": 3,
+    "total": 5,
+    "pct": 60,
+    "items": [
+      {
+        "title": "Water the garden",
+        "done": false,
+        "kind": "daily"
+      },
+      {
+        "title": "Prune the apple trees",
+        "done": false,
+        "kind": "due"
+      },
+      {
+        "title": "Collect eggs",
+        "done": true,
+        "kind": "daily"
+      },
+      {
+        "title": "Feed the animals",
+        "done": true,
+        "kind": "daily"
+      },
+      {
+        "title": "Check the greenhouse vents",
+        "done": true,
+        "kind": "due"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": "sales",
+      "title": "Sales Overview",
+      "rows": [
+        {
+          "title": "This month",
+          "sub": "July",
+          "right": "$1,240.00",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "Last month",
+          "sub": "June",
+          "right": "$1,085.00",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "",
+      "bars": [
+        {
+          "label": "May 26",
+          "amount": 180,
+          "pct": 43
+        },
+        {
+          "label": "Jun 2",
+          "amount": 240,
+          "pct": 57
+        },
+        {
+          "label": "Jun 9",
+          "amount": 95,
+          "pct": 23
+        },
+        {
+          "label": "Jun 16",
+          "amount": 310,
+          "pct": 74
+        },
+        {
+          "label": "Jun 23",
+          "amount": 260,
+          "pct": 62
+        },
+        {
+          "label": "Jun 30",
+          "amount": 420,
+          "pct": 100
+        },
+        {
+          "label": "Jul 7",
+          "amount": 380,
+          "pct": 90
+        },
+        {
+          "label": "This week",
+          "amount": 210,
+          "pct": 50
+        }
+      ],
+      "change": 14
+    },
+    {
+      "id": "orders",
+      "title": "Recent Orders",
+      "rows": [
+        {
+          "title": "Walnut cutting board",
+          "sub": "Jul 12 · due 2026-07-20",
+          "right": "$85.00 · Building",
+          "tone": "soon",
+          "pct": null
+        },
+        {
+          "title": "Cedar planter box",
+          "sub": "Jul 10",
+          "right": "$60.00 · Ready",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "Six cherry spoons",
+          "sub": "Jul 6",
+          "right": "$72.00 · Delivered",
+          "tone": "ok",
+          "pct": null
+        }
+      ],
+      "empty": "No orders yet."
+    },
+    {
+      "id": "stock",
+      "title": "Inventory Status",
+      "rows": [
+        {
+          "title": "Maple bowl",
+          "sub": "Out of stock",
+          "right": "0 left",
+          "tone": "bad",
+          "pct": 0
+        },
+        {
+          "title": "Walnut cutting board",
+          "sub": "Low",
+          "right": "2 left",
+          "tone": "soon",
+          "pct": 20
+        },
+        {
+          "title": "Tomato starts",
+          "sub": "",
+          "right": "8 left",
+          "tone": "ok",
+          "pct": 80
+        },
+        {
+          "title": "Cherry spoon",
+          "sub": "",
+          "right": "10 left",
+          "tone": "ok",
+          "pct": 100
+        }
+      ],
+      "empty": "No products in the shop yet."
+    },
+    {
+      "id": "content",
+      "title": "Content Pipeline",
+      "rows": [
+        {
+          "title": "Walnut cutting board",
+          "sub": "2026-07-15 09:00",
+          "right": "Scheduled",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "Tomato starts",
+          "sub": "No time set",
+          "right": "Draft",
+          "tone": "soon",
+          "pct": null
+        }
+      ],
+      "empty": "No posts waiting."
+    },
+    {
+      "id": "feedback",
+      "title": "Customer Feedback",
+      "rows": [
+        {
+          "title": "Sam: “The board is beautiful, my wife loves it.”",
+          "sub": "Etsy · Praise · 2026-07-12",
+          "right": "",
+          "tone": "",
+          "pct": null
+        },
+        {
+          "title": "Alex: “Do you ship to Canada?”",
+          "sub": "Facebook · Shipping · 2026-07-11",
+          "right": "Waiting",
+          "tone": "soon",
+          "pct": null
+        }
+      ],
+      "empty": "Nothing from customers in the last two weeks.",
+      "waiting": 1
+    },
+    {
+      "id": "events",
+      "title": "Upcoming Events",
+      "rows": [
+        {
+          "title": "Saturday market",
+          "sub": "Market day",
+          "right": "2026-07-18",
+          "tone": "ok",
+          "pct": null
+        },
+        {
+          "title": "County Fair Craft Tent",
+          "sub": "Applied · Riverside, KS",
+          "right": "2026-08-08",
+          "tone": "",
+          "pct": null
+        }
+      ],
+      "empty": "No market days or festivals ahead."
+    }
+  ]
+}

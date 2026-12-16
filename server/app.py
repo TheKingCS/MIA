@@ -113,6 +113,8 @@ POST /api/business/{meta,pinterest}/keys, GET .../connect, .../callback (checked
 /api/business/meta/page and /api/business/pinterest/forget; the device's first account only.
 YouTube in Music: GET /api/music/youtube/search and POST /api/music/youtube/key (YouTubeKeyRequest); the
 Content-Security-Policy allows YouTube's privacy-enhanced player and its thumbnails, nothing else from outside.
+The Homestead and maker business dashboards (core/homestead_boards.py, DEC-0313): GET /api/boards/homestead and
+/api/boards/maker.
 Chats can be kept in projects, like ChatGPT's (core/web_conversations.py): a new chat can start in one, and an old chat opened again is carried on.
 """
 
@@ -750,6 +752,8 @@ def create_app(context: AppContext) -> FastAPI:
     share); his Etsy shop connected: POST /api/printer/etsy/keys and /forget, GET /api/printer/etsy/connect and
     /api/printer/etsy/callback (Etsy's redirect, checked by its state); printing and pausing are actions.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
+    GET /api/boards/homestead and /api/boards/maker are the Homestead and maker business dashboards
+    (core/homestead_boards.py, DEC-0313).
     POST /api/scam-check names the signs of a scam in a pasted email or text (core/scam_check.py, DEC-0314; the
     Inbox's "Is This A Scam?" and an emailed item's Scam Check), read only.
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
@@ -2900,6 +2904,20 @@ def create_app(context: AppContext) -> FastAPI:
         from core import maker_desk
 
         return _screen(profile_id, "business", lambda view: maker_desk.desk(view, entity_id[:40], days=days))
+
+    @app.get("/api/boards/homestead")
+    def web_homestead_board(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Homestead dashboard (core/homestead_boards.homestead_board, DEC-0313)."""
+        from core.homestead_boards import homestead_board
+
+        return _screen(profile_id, "greenhouse", homestead_board)
+
+    @app.get("/api/boards/maker")
+    def web_maker_board(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The maker business's dashboard (core/homestead_boards.maker_board, DEC-0313)."""
+        from core.homestead_boards import maker_board
+
+        return _screen(profile_id, "business", maker_board)
 
     @app.get("/api/people")
     def web_people(profile_id: str = Depends(require_profile_id)) -> dict:

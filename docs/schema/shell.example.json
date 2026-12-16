@@ -637,7 +637,7 @@
           "name": "Homestead",
           "icon": "greenhouse",
           "tagline": "What grows and who you feed.",
-          "page": "hub.html?area=homestead",
+          "page": "homestead-board.html",
           "sub": true,
           "members": [
             {
@@ -976,6 +976,13 @@
           "page": "businesses.html",
           "sub": true,
           "members": [
+            {
+              "id": "maker_board",
+              "name": "Business Dashboard",
+              "icon": "business",
+              "tagline": "Sales, orders, stock, posts and events at a glance.",
+              "page": "maker-board.html"
+            },
             {
               "id": "real_estate",
               "name": "Real Estate",
