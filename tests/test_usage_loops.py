@@ -27,7 +27,8 @@ def test_an_invented_number_is_noted_by_the_plan_only(tmp_path):
     assert "900" not in said
     events = book.events()
     assert [(e["kind"], e["tool"]) for e in events] == [("invented_number", "plan:money_left")]
-    assert "900" not in str(events)
+    # the random id and the time can hold "900" by chance; only what was recorded about the turn counts
+    assert "900" not in str([{k: v for k, v in e.items() if k not in ("event_id", "at")} for e in events])
     turns = [{"at": ago(hours=1), "seconds": 2}] * 20
     person = SimpleNamespace(failures=book, traces=SimpleNamespace(recent=lambda n: turns))
     reading = BY_ID["answers.numbers"].measure(person)
