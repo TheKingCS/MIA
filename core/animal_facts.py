@@ -1496,7 +1496,7 @@ HENS = (
      "h oyster shell or crushed baked eggshells in a separate dish for them to take as they need. Too many treats or"
      " scratch dilutes the feed. Other causes: heat, stress, old hens, an early pullet egg, or an illness if a whole"
      " flock suddenly lays soft or wrinkled eggs (worth asking a vet)."),
-    (r"\bwhy (?:is|are) there (?:blood|a blood spot|blood spots|meat spots?) (?:in|on) (?:my |the )?eggs?\b|\bblood (?:spots? )?in (?:my |the )?eggs?\b",
+    (r"\bwhy (?:is|are) there (?:blood|a blood spot|blood spots|meat spots?) (?:in|on) (?:my |the )?eggs?\b|\bblood (?:spots? )?in (?:my |the )?eggs?\b|\beggs?\b[^?]*\b(?:have|has|with|got) (?:blood|meat) spots?\b",
      "Blood spots inside an egg: a tiny blood vessel broke as the yolk formed. Common, harmless, and safe to eat (li"
      "ft it out if you like). Brown meat spots are bits of tissue, also safe. Streaks of blood on the outside of the"
      " shell are often a young pullet's first eggs or a big egg; a lot of blood, often, or a hen that's straining, l"
@@ -1506,7 +1506,7 @@ HENS = (
      "), too few or too bright nest boxes, crowding, boredom, or eggs left too long. Collect eggs twice a day or mor"
      "e, one nest box per 4 to 5 hens kept dim, plenty of calcium and protein, and put ceramic or golf-ball eggs in "
      "the nests. Find the culprit by the yolk on her beak."),
-    (r"\bwhat is (?:a )?molt(?:ing)?\b|\bwhy (?:are|is) (?:my )?(?:chickens?|hens?) molting\b|\bhow (?:do|can|should) (?:i|we|you) help (?:my )?(?:chickens|hens) (?:through|with|during) (?:a |the )?molt\b",
+    (r"\bwhat is (?:a )?molt(?:ing)?\b|\b(?:chickens?|hens?)\b[^?]*\b(?:are |is )?molting\b|\bwhy (?:are|is) (?:my )?(?:chickens?|hens?) molting\b|\bhow (?:do|can|should) (?:i|we|you) help (?:my )?(?:chickens|hens) (?:through|with|during) (?:a |the )?molt\b",
      "Molting: once a year, usually in fall, a hen drops her old feathers and grows new ones over 8 to 16 weeks, and"
      " stops laying while she does. It's normal. Help her with more protein (an 18 to 20 percent feed, or some mealw"
      "orms), less handling (new pin feathers hurt), and no stress. Feather loss on the back or head at other times m"
@@ -1647,7 +1647,7 @@ HENS = (
      "timer, so they go to roost with the natural dusk (a sudden dark leaves them off the roost). A warm-white LED, "
      "secured well away from bedding, never a heat lamp. It's your choice: many let hens rest over winter, which may "
      "help them lay longer over their lives."),
-    (r"\bpast[ye] butt\b|\bpasting (?:up|vent)\b|\bpasted vent\b",
+    (r"\bpast[ye] butt\b|\bchicks?\b[^?]*\b(?:are |is |look |got )?past(?:y|ed)(?: up)?\b|\bpasting (?:up|vent)\b|\bpasted vent\b",
      "Pasty butt is droppings dried over a chick's vent, blocking it: it can kill in a day or two. Hold her bottom under "
      "warm running water or soak it on a warm wet cloth to soften it, then gently work it off (don't pull, which tears "
      "skin), dry her well and back under the heat. A dab of petroleum jelly helps it not stick again. Check chicks "
@@ -2162,7 +2162,7 @@ STOCK_THREE = (
      "shown how. Help it to the teat once it's up. Still weak after warming and feeding, or under a day old and "
      "cold: call the vet now."),
     (r"\b(?:chickens?|hens?|roosters?|pullets?)'?s? comb (?:is |looks |has gone |turned )?(?:pale|white|pink)\b|"
-     r"\bpale comb\b",
+     r"\bpale comb\b|\b(?:hen|rooster|chicken)(?:'?s)?\b[^?]*\bcomb\b[^?]*\b(?:is |looks |went |turned )?pale\b",
      "A pale comb: a hen that's stopped laying (a molt, short days, broodiness) goes pale and is fine. Pale with a "
      "hunched bird, weight loss or a dirty vent: look for mites and lice at night along the vent and under the wings, "
      "worms (a fecal test), or a hidden illness. A pale, droopy comb in a laying hen can be egg binding or an "
@@ -2230,6 +2230,63 @@ GOATS_THREE = (
 # names its bird or its young. Checked just before `FOWL`.
 FOWL_TWO = (
     # a hundredth mixed day (2026-12-16): geese, guineas, quail, turkeys and ducks said as they are, each went to the model
+    # a hundred-and-sixth mixed day (2026-12-16): chickens and the coop said as they are
+    (r"\broosters?\b[^?]*\bcrow\w*\b[^?]*\b(?:all night|at night|in the night|at (?:2|3|midnight)|too early)\b",
+     "A rooster crowing all night: light usually sets him off (a porch, yard or security light reaching the coop), "
+     "or something moving outside, a predator or a car's headlights. Darken the coop at night, block windows facing "
+     "lights, and walk out once to check nothing is prowling. Crowing before dawn is normal and can't be trained "
+     "out; a darker coop and a later door opening keep him quieter longer."),
+    (r"\bchicks?\b[^?]*\b(?:spraddle|splay|splayed)[- ]?(?:leg\w*)?\b|\b(?:spraddle|splay)[- ]?leg\w*\b",
+     "Spraddle leg (a chick's legs sliding out to the sides): usually a slippery floor in the first days. Hobble the "
+     "legs: a loop of vet wrap or a band-aid around each leg, joined so they sit about hip width apart, for 2 to 5 "
+     "days, checking it's not too tight. Put it on paper towels or a rubber shelf liner, never newspaper, and add a "
+     "poultry vitamin (B2) to the water. Caught in the first day or two, most walk normally."),
+    (r"\b(?:hens?|chickens?)\b[^?]*\b(?:bare|bald|featherless|naked) (?:backs?|necks?|heads?|spots?)\b|\b(?:hens?|chickens?)\b[^?]*\b(?:missing|losing) (?:feathers )?on (?:her|their|its) backs?\b",
+     "A hen with a bare back: most often the rooster mating, his feet and beak wearing the feathers off. Keep about 8 "
+     "to 10 hens per rooster, trim his spurs and nails, and put a hen saddle (apron) on favorite hens. If there's no "
+     "rooster, check for mites and lice at night and for feather pecking (crowding, boredom, too little protein): "
+     "give room and a higher-protein feed while feathers grow back."),
+    (r"\b(?:hen|rooster|chicken)(?:'?s)?\b[^?]*\bcombs?\b[^?]*\b(?:black|dark) (?:spots?|tips?|scabs?)\b|\bcombs?\b[^?]*\b(?:black|dark) (?:spots?|tips?|scabs?)\b[^?]*\b(?:hens?|roosters?|chickens?)\b",
+     "Black spots on a chicken's comb: in cold weather, black tips are frostbite. Don't rub or cut them; the dead "
+     "tips fall off on their own. Keep the coop dry and well vented (damp air, not cold, causes frostbite), and dab "
+     "big combs with petroleum jelly on bitter nights. In warm weather, dry wart-like scabs are fowl pox, spread by "
+     "mosquitoes: it runs its course in 2 to 4 weeks; keep sick birds apart, and vaccinate chicks in a pox area. "
+     "Small scabs can also be pecking wounds."),
+    (r"\b(?:chickens?|hens?|roosters?|chicks?)\b[^?]*\b(?:swollen|puffy|bulging|closed) eyes?\b|\b(?:chickens?|hens?|roosters?)'?s? eye is (?:swollen|puffy)\b",
+     "A chicken with a swollen eye: most often a respiratory infection (mycoplasma; a foul smell and swollen face is "
+     "coryza), sometimes an injury or something stuck in it. Separate her, rinse the eye with saline, look for a "
+     "seed or splinter, and keep her warm and eating. Bubbles in the eye, sneezing or rattly breathing mean a "
+     "respiratory disease that stays in a flock: ask your vet about a test and treatment before you add or sell "
+     "birds."),
+    (r"\bcoop\b[^?]*\b(?:damp|wet|humid|moist|condensation|frosty inside)\b",
+     "A damp coop sickens chickens: it brings frostbite, breathing trouble and coccidiosis. The cure is air: about a "
+     "square foot of vent per bird up high, above the roosts so no draft blows on them, open even in winter. Fix spills "
+     "(raise the waterer, put it on a tray or outside), add dry litter and turn it, and keep heat lamps out; they add "
+     "moisture and fire risk."),
+    (r"\b(?:water(?:er)?s?)\b[^?]*\b(?:froze|frozen|freezing|freezes|iced over)\b[^?]*\b(?:coop|chickens?|hens?|run)\b|\b(?:chickens?'?|hens?'?|coop) water\b[^?]*\b(?:froze|frozen|freezes)\b",
+     "Chicken water freezing: a heated waterer or a heated base made for coops, on a cord rated for outdoors, is "
+     "easiest. Or swap two waterers morning and afternoon, or use a black rubber pan in the sun that pops its ice out "
+     "when you flex it. Never a heat lamp for this: coop fires start that way. Chickens need water even in winter, "
+     "or they stop laying."),
+    (r"\b(?:hens?|chickens?)\b[^?]*\blay\w*\b[^?]*\b(?:in the |under the )?(?:bushes|weeds|woods|barn|hay|shrubs|hidden|secret|outside the (?:coop|nest))\b",
+     "Hens laying in the bushes: keep them in the coop and run until about noon for a week, so they lay in the boxes, "
+     "and put golf balls or fake eggs in the nests to show the spot. Have a box for every 4 or 5 hens, dark, with clean "
+     "bedding. Find the hidden nest and take its eggs (float-test them before eating: they may be old)."),
+    (r"\b(?:chickens?|hens?)\b[^?]*\b(?:scratch\w*|dig\w*|tear\w*|wreck\w*|destroy\w*)\b[^?]*\bgarden\b",
+     "Chickens scratching up the garden: a fence they can't fly over (4 to 6 ft, or clip one wing) keeps them out. "
+     "Around young plants, lay chicken wire or hardware cloth flat on the soil, use big stones or wood chips as mulch, "
+     "or set cages over seedlings. Let them in only after harvest, when their scratching and manure help, or move "
+     "them over beds in a chicken tractor."),
+    (r"\bcrop\b[^?]*\b(?:full|hard|squishy|swollen|big)\b[^?]*\b(?:morning|overnight|still)\b|\b(?:sour|impacted|pendulous) crop\b",
+     "A crop still full in the morning: it should empty overnight. Hard and doughy is an impacted crop (long grass, "
+     "string); soft, squishy and sour-smelling is sour crop (yeast). Separate her with water but no food overnight. "
+     "For a hard crop, give a few drops of olive oil and gently massage it a few times a day. A sour crop needs a vet "
+     "or an experienced keeper: making a chicken vomit risks drowning her. Keep long grass cut short and give grit."),
+    (r"\b(?:chickens?|hens?)\b[^?]*\b(?:eat\w*|go\w* through|wast\w*) (?:the |their )?feed\b[^?]*\b(?:too fast|so fast|quickly|a lot|too much)\b|\bchicken feed\b[^?]*\b(?:going|disappearing) (?:too )?fast\b",
+     "Chicken feed going too fast: a laying hen eats about 1/4 lb a day, more in cold. Past that, it's being wasted or "
+     "stolen. Hang the feeder at the birds' back height, fill it only partway, use pellets instead of crumbles, and "
+     "try an anti-waste or treadle feeder. Rats, mice and wild birds take a lot: feed inside the coop and close up "
+     "the feed at night."),
     (r"\b(?:geese|goose|ganders?)\b[^?]*\b(?:attack\w*|aggressive|chas\w*|bit\w*|hiss\w*|mean)\b",
      "Aggressive geese, most of all a gander in spring nesting season: they're guarding. Walk calmly toward them, "
      "arms out wide to look big, and don't run (that invites the chase). Carry a broom to steer them, keep children "

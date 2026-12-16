@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-sixth mixed day (chickens and the coop said as they are, 2026-12-16: 16 of 30 went to the model;
+    # night crowing, spraddle leg, a bare back, comb spots, a swollen eye, a damp coop, frozen water, hidden nests, the
+    # garden, a full crop and feed going fast rows; pasty chicks, molting, a pale comb, pale yolks, blood spots and
+    # huddling chicks had answers; a bare "the comb is pale" could be a beekeeper's, so only a hen's comb is routed)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )rooster is crowing all night|(?:the |my |our |a |an )chicks are pasty|(?:the |my |our |a |an )chick has spraddle ?leg|(?:the |my |our |a |an )hens? (?:has|have) (?:a )?bare backs?|(?:the |my |our |a |an )(?:chickens|hens) are molting|(?:the |my |our |a |an )(?:hen|rooster|chicken)'?s comb is pale|(?:the |my |our |a |an )(?:hen|rooster|chicken)'?s comb has black spots|(?:the |my |our |a |an )chicken has a swollen eye|(?:the |my |our |a |an )coop is (?:damp|wet)|(?:the |my |our |a |an )water froze in the coop|(?:the |my |our |a |an )yolks are pale|(?:the |my |our |a |an )eggs have blood spots|(?:the |my |our |a |an )hens are laying in the bushes|(?:the |my |our |a |an )chickens are scratching up the garden|(?:the |my |our |a |an )chicken has a crop that'?s (?:still )?full in the morning|(?:the |my |our |a |an )chickens are eating the feed too fast|(?:the |my |our |a |an )chicks are huddl(?:ing|ed) under the lamp"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-fifth mixed day (the well, the pump and the water said as they are, 2026-12-16: 11 of 30 went
     # to the model; sand, a smelly cistern, a cracked cap, a positive coliform test, white scale, a muddy spring box
     # and a hand pump rows; spurting and spitting air, orange stains, a frozen spigot and a jet pump had answers)
