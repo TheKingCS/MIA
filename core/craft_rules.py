@@ -540,6 +540,82 @@ def _beginner_welder(context) -> str:
 # welding table, and cutting with a torch. MIG and TIG, flux core, rods, holes, thin sheet and cast iron stay the
 # older answers'.
 WELDING = (
+    # a ninety-fifth mixed day (2026-12-16): the forge, welding and metalwork said as they are, each went to the model
+    (r"\bforge\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|can'?t|not) (?:get |getting )?(?:hot|heat\w*)\b",
+     "A forge that won't get hot enough: in a coal forge, a dirty fire (clinker blocking the air: dig it out and build "
+     "a fresh coked heart), too little or too much air, or the steel sitting above the hot spot instead of in it. In a "
+     "gas forge, too little pressure, a wrong mix, or too big an opening losing heat; close up the doors with fire brick."),
+    (r"\bcoal forge\b[^?]*\b(?:smok\w*)\b|\bforge\b[^?]*\bsmok(?:y|ing|es)\b",
+     "A smoky coal forge: fresh coal smokes until it cokes. Build the fire with coke in the middle and fresh coal "
+     "banked around it to cook, light it with enough air, and keep the fire compact. Use bituminous smithing coal (low "
+     "sulfur); a good hood or side-draft chimney and an open door carry the smoke out."),
+    (r"\b(?:knife|blade|steel)\b[^?]*\b(?:won'?t|doesn'?t) (?:hold|keep) (?:an |its |the )?edge\b[^?]*\bheat ?treat\w*\b",
+     "A knife that won't hold an edge after heat treating didn't harden: test with a file (it should skate). Causes: "
+     "not hot enough (check with a magnet: harden just past nonmagnetic), too slow a quench for that steel (1084 takes "
+     "warm canola, W1 water or brine), or tempered too hot (blue). Normalize three times and harden again."),
+    (r"\b(?:steel|blade|knife)\b[^?]*\btoo (?:hard|brittle)\b|\b(?:steel|blade|knife)\b[^?]*\bbrittle\b",
+     "Steel too hard and brittle was hardened but not tempered enough. Temper right after the quench: two hour-long "
+     "cycles in a kitchen oven at about 400 F for most knife steels (a light straw color), cooling between. Higher "
+     "(bronze, 450 to 500 F) for tougher tools like chisels and axes; never skip it."),
+    (r"\bfile\b[^?]*\bskat\w*\b[^?]*\b(?:steel|blade|knife|bar|stock|iron|metal|hole|anvil|forge|billet|hot)\b",
+     "A file skating on the blade means it hardened: that's the test you want after the quench. Now temper it right "
+     "away (about 400 F, two hour-long cycles) so it isn't brittle; after tempering a file will bite just a little."),
+    (r"\bforge welds?\b[^?]*\b(?:won'?t|doesn'?t|didn'?t|not) (?:stick|take|hold)\b",
+     "A forge weld that won't stick: not hot enough (welding heat is a bright yellow-white with sparkling sparks), "
+     "scale between the pieces, or hit too hard at first. Clean the surfaces, flux with borax at red heat, get both "
+     "to welding heat in a clean, reducing fire, then tap lightly first to set it before hitting hard."),
+    (r"\bscale\b[^?]*\b(?:pitting|pitted|pits)\b",
+     "Scale pitting steel: it was hammered into the surface. Brush the scale off with a wire brush before each blow, "
+     "keep a reducing fire (less air), don't soak the steel longer than it needs, and a little water on the anvil face "
+     "pops scale off with a bang. Pits come out with grinding or draw-filing."),
+    (r"\banvil\b[^?]*\b(?:doesn'?t|won'?t|isn'?t|not) ring\w*\b|\banvil\b[^?]*\b(?:dead|thud\w*)\b",
+     "An anvil that doesn't ring: a dead sound can mean cast iron (not good to work on), a hidden crack, or just good "
+     "mounting, which deadens it on purpose. Test rebound: drop a ball bearing from 10 in; a good steel face bounces it "
+     "back 70 percent or more. A quiet, well-mounted anvil with good rebound is fine."),
+    (r"\bhammer\b[^?]*\bbounc\w*\b[^?]*\banvil\b",
+     "A hammer bouncing off the anvil is the rebound of a good anvil: let it bounce and use it, lifting with the "
+     "bounce rather than fighting it. Hold the hammer loosely, strike flat, and keep the anvil at knuckle height; a "
+     "tight grip fights the rebound and tires your arm and elbow."),
+    (r"\b(?:mig )?wire\b[^?]*\bbird ?nest\w*\b|\bbird ?nest\w*\b[^?]*\b(?:mig|welder|wire)\b",
+     "MIG wire bird nesting (tangling at the drive rolls): too much drive roll tension, a worn or wrong-size liner or "
+     "contact tip, or a kinked gun cable. Cut out the tangle, set roll tension just enough to feed, match the tip and "
+     "liner to the wire size, keep the cable straight, and clear the liner. Flux-core wire needs knurled rolls."),
+    (r"\btungsten\b[^?]*\b(?:contaminat\w*|dirty|balls?|balling)\b|\b(?:tig|tungsten)\b[^?]*\bdipp\w*\b",
+     "A contaminated TIG tungsten: it touched the puddle or the filler. Regrind it to a point (grinding lengthwise), "
+     "keep the arc short but don't touch, feed the filler into the front of the puddle, and give more post-flow gas. "
+     "Wrong-color tungsten, or AC on a pointed one, makes it ball."),
+    (r"\bplasma (?:cutter|cut\w*)\b[^?]*\b(?:rough|dross|ragged|uneven|beveled|slag)\b",
+     "A rough plasma cut: worn consumables (tip and electrode), wrong speed (dross under the cut is too slow, sparks "
+     "spraying up is too fast), or wet or dirty air. Replace the tip and electrode, adjust the speed, keep the torch "
+     "square and at the right standoff, and dry the air."),
+    (r"\btap\b[^?]*\bbroke\w*\b[^?]*\b(?:hole|threads?|steel|metal|block|part)\b|\bbroken tap\b[^?]*\b(?:hole|threads?|steel|metal)\b|\b(?:tap and die|tapping)\b[^?]*\bbroke\w*\b",
+     "A tap broken in the hole: the hard steel won't drill. Try a tap extractor (fingers into the flutes), or nudge it "
+     "out backwards with a punch in the flutes; on a small one, dissolve it in hot alum solution (aluminum parts only) "
+     "or have an EDM shop burn it out. Next time: the right drill size, cutting oil, and back off every turn."),
+    (r"\b(?:gas|propane) forge\b[^?]*\b(?:going out|goes out|keeps? (?:going|blowing) out|won'?t stay lit|blows? out)\b",
+     "A gas forge going out: too much air or pressure blowing the flame off the burner, a regulator freezing up (the "
+     "tank frosts as it empties), or wind in the shop. Light it at low pressure, warm it up before turning it up, use "
+     "a bigger tank or warm it in water, and keep the forge out of drafts."),
+    (r"\b(?:gas|propane) forge\b[^?]*\broar\w*\b",
+     "A roaring propane forge is normal for a venturi burner; the roar gets louder with pressure. If it roars and the "
+     "flame pops or burns back in the tube, the mix is too lean or the pressure too low: open the choke a little and "
+     "check the jet. Wear hearing protection either way."),
+    (r"^(?!.*\b(?:bbq|barbecue|grill|kitchen|salad|ice|steak|food)\b)[^?]*\btongs?\b[^?]*\b(?:won'?t|don'?t|doesn'?t|can'?t) (?:hold|grip)\b",
+     "Tongs that won't hold the stock don't fit it: tongs should touch the stock along the whole jaw. Heat the jaws and "
+     "forge them around the stock you're using, or make a set for that size; a ring (a tong clip) over the handles "
+     "holds them closed."),
+    (r"^(?!.*\b(?:plot|story|movie|book|show|ties?|ankle)\b)[^?]*\btwists?\b[^?]*\b(?:uneven|not even|lopsided|wavy)\b",
+     "An uneven twist: the bar wasn't evenly hot. Heat the whole section to an even orange, mark both ends, twist "
+     "in one steady motion, and cool any part twisting too fast with a little water. Square stock that's truly square "
+     "twists evenest."),
+    (r"\bpunch\b[^?]*\bstick\w*\b[^?]*\b(?:steel|blade|knife|bar|stock|iron|metal|hole|anvil|forge|billet|hot)\b",
+     "A punch sticking in hot steel: use coal dust or a little graphite on the tip before each strike, keep the punch "
+     "short and cool it often (it softens if it gets red), and punch from both sides, finishing over the pritchel or "
+     "hardy hole."),
+    (r"\b(?:welding )?helmet\b[^?]*\b(?:isn'?t|not|won'?t|doesn'?t|stopped) darken\w*\b",
+     "A welding helmet that isn't darkening: stop welding, you'll get arc flash. Check the battery or let the solar cell "
+     "charge in light, clean the sensors and lens covers, set the sensitivity higher and the shade right, and check it's "
+     "switched to weld (not grind). If it still won't, replace the lens."),
     (r"\b(?:what|which)\b[^?]*\bwelder\b[^?]*\b(?:buy|get|beginner|start)\w*\b",
      _beginner_welder),
     (r"\bstick weld\w*\b[^?]*\bgood for\b|\bwhat\b[^?]*\bstick weld\w* for\b",

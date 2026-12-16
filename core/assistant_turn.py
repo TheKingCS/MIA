@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-fifth mixed day (the forge, welding and metalwork said as they are, 2026-12-16: 28 of 30 went to the
+    # model; forge heat and smoke, edges after heat treat, brittle steel, the file test, forge welds, scale, the
+    # anvil's ring and rebound, bird nesting, tungsten, plasma, a broken tap, gas forges, tongs, twists, punches
+    # and a helmet that won't darken rows; the quench, spatter, warping, porosity, cracks, drilling and rust had answers)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )forge won'?t get hot enough|(?:the |my |our |a |an )coal forge is smoky|(?:the |my |our |a |an )steel cracked when i quenched it|(?:the |my |our |a |an )blade warped in the quench|(?:the |my |our |a |an )knife won'?t hold an edge after (?:the )?heat ?treat(?:ing|ment)?|(?:the |my |our |a |an )steel is too hard and brittle|(?:the |my |our |a |an )file skates on the blade|(?:the |my |our |a |an )forge weld won'?t (?:stick|take)|(?:the |my |our |a |an )scale is pitting the steel|(?:the |my |our |a |an )anvil doesn'?t ring|(?:the |my |our |a |an )hammer is bouncing off the anvil|(?:the |my |our |a |an )weld won'?t penetrate|(?:the |my |our |a |an )mig wire keeps bird ?nesting|(?:the |my |our |a |an )weld has spatter everywhere|(?:the |my |our |a |an )metal is warping when i weld(?: it)?|(?:the |my |our |a |an )tig tungsten keeps getting contaminated|(?:the |my |our |a |an )plasma cutter is cutting rough|(?:the |my |our |a |an )tap broke off in the hole|(?:the |my |our |a |an )(?:gas|propane) forge keeps going out|(?:the |my |our |a |an )propane forge is roaring|(?:the |my |our |a |an )tongs won'?t hold the stock|(?:the |my |our |a |an )twist came out uneven|(?:the |my |our |a |an )punch is sticking in the hot steel|(?:the |my |our |a |an )welding helmet isn'?t darkening"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )weld is porous|(?:the |my |our |a |an )welds are cracking|(?:the |my |our |a |an )drill bit won'?t go through the steel|(?:the |my |our |a |an )bolt is rusted (?:solid|stuck|on)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-fourth mixed day (woodworking, finishing and turning said as they are, 2026-12-15: 19 of 30 went to
     # the model; blushing lacquer, tear-out, warping after a cut, wooden bowls cracking and going oval, a vibrating
     # lathe, catches, chisel edges, wet wood, end checks, a rocking table, router chipping, dark walnut, orange pine
