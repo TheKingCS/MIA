@@ -436,6 +436,62 @@ def _firewood_saw(context) -> str:
 # when to call an arborist. Sharpening, tension, starting, felling, bucking, seasoning, adjusting the carburetor
 # and milling stay the older answers'.
 CHAINSAW = (
+    # a ninety-ninth mixed day (2026-12-16): the chainsaw and felling said as they are, each went to the model
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\b(?:chain|bar)\b[^?]*\b(?:smok\w*|hot|getting hot|burning)\b|\bchain\b[^?]*\bwon'?t oil\b|\bbar oil\b[^?]*\b(?:not|isn'?t|won'?t)\b",
+     "A smoking chain or a hot bar means no oil reaching it: fill the bar oil (every time you fill the fuel), clean the "
+     "oil hole on the bar and the groove, and check the oiler: run the saw above a light board and a line of oil should "
+     "spray. A dull chain also smokes and makes dust instead of chips. Never cut dry."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bbog\w* down\b",
+     "A chainsaw bogging in the cut: a dull chain first (it's pressing instead of cutting: sharpen), then too much "
+     "push (let the saw's weight feed it), a clogged air filter, or the carburetor's high-speed mixture too rich. "
+     "Run it at full throttle in the cut."),
+    (r"\b(?:dust|sawdust|powder)\b[^?]*\binstead of (?:chips|curls)\b|\b(?:chain ?saws?|saw)\b[^?]*\b(?:making|throwing) (?:fine )?(?:dust|sawdust)\b",
+     "Fine dust instead of chips means a dull chain. Sharpen it: a round file the right size for the chain, at the "
+     "angle marked on the cutter (usually 30 degrees), the same number of strokes on every tooth, then take the depth "
+     "gauges down a touch. Hitting dirt or a rock dulls it in a second."),
+    (r"\bchain ?saws?\b[^?]*\bkick(?:ed|s)? ?back\b|\bkickback\b[^?]*\bchain ?saws?\b|^\s*(?:the |my )?saw kicked back\s*[.!?]*\s*$",
+     "Kickback: the bar's upper nose touched wood and the saw flew up and back. If you're hurt, get help now. To "
+     "prevent it: never cut with the tip, keep the chain brake working (test it each time), hold the saw firmly with "
+     "both hands, thumb around the handle, stand to the side of the bar, never cut above shoulder height, and wear "
+     "chaps, a helmet and face shield."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bidl\w* (?:too )?(?:fast|high)\b|\bchain\b[^?]*\b(?:spin\w*|turn\w*|mov\w*) (?:at|when) idl\w*\b",
+     "A chain spinning at idle is dangerous: the idle is too high or the clutch is sticking. Turn the idle screw "
+     "(marked T or LA) down until the chain stops, with the engine still running smoothly. If it keeps spinning, "
+     "the clutch springs are broken: replace them before using the saw."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bbar\b[^?]*\b(?:burrs?|rails? worn|worn|uneven)\b",
+     "A burr on the chainsaw bar: file the rails flat and square with a flat file (or a bar dresser), take off the "
+     "burr on the outside, and flip the bar every time you sharpen so it wears evenly. Uneven rails make the saw cut "
+     "crooked."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bchain\b[^?]*\b(?:broken|missing|chipped) (?:tooth|teeth|cutters?)\b",
+     "A broken tooth on a chainsaw chain: one missing cutter is all right for light work if you file the others to "
+     "match, but a cracked tie strap or drive link isn't safe. A chain with several broken teeth, or one that hit metal, "
+     "should be replaced."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bleak\w* (?:bar )?oil\b",
+     "A chainsaw leaking oil: some bar oil seeping when it sits is normal (store it on a piece of cardboard, or empty "
+     "the oil tank for storage). A lot means a cracked oil line, a loose oil cap, or a worn seal; check the cap's "
+     "gasket first."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bflood\w*\b",
+     "A chainsaw that floods every time: you're choking it too long. Pull on full choke only until it pops (once or "
+     "twice), then move to half choke or fast idle and pull until it runs. If flooded: choke off, throttle open, and "
+     "pull several times; or pull the plug, dry it and pull the cord to clear it."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bwon'?t cut straight\b",
+     "A saw that won't cut straight: the cutters are sharper on one side, or the bar rails are worn unevenly. File "
+     "every tooth the same number of strokes, then file the bar rails square; if it still pulls, replace the chain."),
+    (r"\bstumps?\b[^?]*\btoo (?:tall|high)\b",
+     "A stump too tall: cut it down level with the ground (watch for dirt and rocks, which dull the chain in a "
+     "second). Leave it a few inches high if you'll pull it with a tractor, since it gives leverage. A stump grinder "
+     "takes it below ground."),
+    (r"\b(?:branch|limb|tree|log|sapling)\b[^?]*\bunder (?:tension|pressure|load)\b|\bspring ?poles?\b",
+     "A branch under tension (a spring pole) can whip out and kill. Work out which side is under compression and "
+     "which under tension, cut small relief cuts on the compression side first, stand clear of where it will spring, "
+     "and release it from a safe distance. Get an experienced cutter if it's big."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bchain\b[^?]*\bstretch\w*\b",
+     "A chainsaw chain stretching: new chains stretch most in the first hour; retension often. A chain that keeps "
+     "stretching is worn at the rivets or not getting oil: check the oiler. If the tensioner is maxed out, replace the "
+     "chain (and the sprocket with every second chain)."),
+    (r"\b(?:chain ?saws?|saw)\b[^?]*\bsprocket\b|\bsprocket\b[^?]*\b(?:chain ?saws?|saw)\b",
+     "A worn chainsaw sprocket (grooves in the teeth) wears new chains out fast and makes them jump. Replace the "
+     "sprocket, or the rim sprocket, every second chain; it comes off behind the clutch drum."),
     (r"\b(?:what|which)\b[^?]*\bchainsaw\b[^?]*\b(?:buy|get)\b",
      _firewood_saw),
     (r"\bfile\b[^?]*\bchain(?:saw)?\b|\bchain(?:saw)?\b[^?]*\bfile size\b",

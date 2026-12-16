@@ -4212,6 +4212,19 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-ninth mixed day (the chainsaw and felling said as they are, 2026-12-16: 24 of 30 went to the model;
+    # oiling, bogging, dust, kickback, idle, the bar, broken teeth, oil leaks, flooding, cutting
+    # straight, stumps, spring poles, stretch and the sprocket rows; a bare "the chain is loose" could be a bike,
+    # so only a chainsaw's chain is routed)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:chainsaw|chain saw) chain is stretched|(?:the |my |our |a |an )chainsaw bogs down in the cut|(?:the |my |our |a |an )(?:chainsaw|chain saw) bar is getting hot|(?:the |my |our |a |an )chain won'?t oil|(?:the |my |our |a |an )saw is throwing dust instead of chips|(?:the |my |our |a |an )bar is pinched in the cut|(?:the |my |our |a |an )tree is leaning the wrong way|(?:the |my |our |a |an )saw kicked back|(?:the |my |our |a |an )chainsaw idles too fast|(?:the |my |our |a |an )(?:chainsaw|chain saw) chain is spinning at idle|(?:the |my |our |a |an )(?:chainsaw|chain saw) bar has a burr on it|(?:the |my |our |a |an )(?:chainsaw|chain saw) chain has a broken tooth|(?:the |my |our |a |an )chainsaw is leaking (?:bar )?oil|(?:the |my |our |a |an )chainsaw floods every time|(?:the |my |our |a |an )saw won'?t cut straight through the log|(?:the |my |our |a |an )stump is too tall|(?:the |my |our |a |an )branch is under tension|(?:the |my |our |a |an )chainsaw chain stretched|(?:the |my |our |a |an )chainsaw sprocket is worn"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )chainsaw dies when i give it gas|(?:the |my |our |a |an )(?:chainsaw|chain saw) chain (?:keeps coming off|is smoking|is loose)|(?:the |my |our |a |an )chainsaw smokes a lot"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )tree (?:hung up|got hung up|is hung up) in another tree"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-eighth mixed day (the tractor said as it is, 2026-12-16: 21 of 30 went to the model; slow
     # hydraulics, the PTO, gears, the clutch, water in fuel, glow plugs, power loss, a bouncing tiller, spinning
     # tires, steering, the fuel filter, the seat switch, the bucket, surging and a clicking starter rows; smoke,
