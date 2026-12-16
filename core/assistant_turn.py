@@ -4219,6 +4219,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-tenth mixed day (sheep said as they are, 2026-12-16: 16 of 30 went to the model; SHEEP_THREE rows
+    # for a cough, diarrhea, itching, an udder lump, straining, cast, out, trees, sore mouth, weight and butcher time; a
+    # cold lamb, worms, pale eyelids and falling wool had answers)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:ewe|sheep|ram|lamb) has a (?:cough|runny nose)|(?:the |my |our |a |an )(?:sheep|ewes?|lambs?) (?:is|are) coughing|(?:the |my |our |a |an )lambs? (?:is|are) cold|(?:the |my |our |a |an )(?:sheep|ewe|ram|lamb) has (?:diarrhea|scours)|(?:the |my |our |a |an )(?:sheep|ewe|lamb) has worms|(?:the |my |our |a |an )(?:sheep|ewe|lamb)'?s eyelids are pale|(?:the |my |our |a |an )(?:sheep|ewes?|lambs?) (?:is|are) (?:scratching|itching|rubbing)|(?:the |my |our |a |an )ewe has a lump on her udder|(?:the |my |our |a |an )ewe is straining|(?:the |my |our |a |an )(?:sheep'?s )?wool is falling out|(?:the |my |our |a |an )(?:sheep|ewe|ram|lamb) is (?:on its back|cast|stuck on its back)|(?:the |my |our |a |an )(?:sheep|ewes|lambs|ram) got out|(?:the |my |our |a |an )(?:sheep|ewes|lambs) (?:are|is) eating (?:the |my )?trees|(?:the |my |our |a |an )lambs? (?:has|have) (?:a )?sore mouth|(?:the |my |our |a |an )(?:sheep|ewe|ram|lamb) is losing weight|(?:the |my |our |a |an )lambs? (?:is|are) ready to butcher"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-ninth mixed day (pigs said as they are, 2026-12-16: 22 of 30 went to the model; lameness, a sow
     # not nursing, tipped water, biting, weight, a hernia, a boar, bedding, an ear and shaking rows; a cough, heat,
     # cold piglets, a crushed piglet, lice and mange, smell, heat, panting, flaky skin, tails and butcher time had

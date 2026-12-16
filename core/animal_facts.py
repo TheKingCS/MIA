@@ -2698,6 +2698,60 @@ SHEEP_TWO = (
 
 # Cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model, and a family milk cow's breed got
 # the milking answer): each names cattle, so the others keep theirs. Checked just before `STOCK`.
+SHEEP_THREE = (
+    # a hundred-and-tenth mixed day (2026-12-16): sheep said as they are
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:has|have|got) (?:a )?(?:cough|runny nose|snotty nose|nasal discharge)\b|\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:is|are|keeps?) (?:coughing|sneezing)\b",
+     "A sheep with a cough or a runny nose: dusty hay or bedding, and nose bots (a snotty nose, sneezing and head "
+     "shaking in summer), are common. Take its temperature (normal about 102 to 103 F). Over about 104 F, fast or "
+     "labored breathing, or off feed and droopy: pneumonia, call your vet. A deep cough in grazing lambs can be "
+     "lungworm: ask your vet for a fecal test."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:has|have|got) (?:the )?(?:diarrh?o?ea|scours|the runs|loose (?:stools?|poop|droppings))\b",
+     "A sheep with diarrhea: worms (coccidia in young lambs, barber pole and others in older sheep) are the usual "
+     "cause, or a sudden change of feed or lush spring grass. Get a fecal test from your vet, and keep it drinking "
+     "(electrolytes for a lamb). Watery or bloody scours in a lamb, a lamb that's weak or off its feed, or a fever: "
+     "call your vet now, a lamb dries out fast."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:is|are|keeps?) (?:scratching|itching|itchy|rubbing|pulling (?:its|their) wool)\b",
+     "A sheep scratching, rubbing on fences or pulling its wool: lice or keds (part the wool on the neck and "
+     "shoulders and look), or scab mites (crusts, wet patches, frantic itching). Treat the whole flock with a "
+     "product labeled for sheep; just after shearing works best. Itching with wool loss and crusts: call your vet, "
+     "since sheep scab has to be reported in some places."),
+    (r"\b(?:ewes?|sheep)\b[^?]*\b(?:lump|hard spot|knot|swelling) (?:on|in) (?:her|its|the) udder\b",
+     "A lump on a ewe's udder: feel both halves. Hot, hard and sore, with odd milk, is mastitis: call your vet. A "
+     "cool, hard lump after weaning is usually scar tissue from old mastitis, and that half may not milk again, so "
+     "many shepherds cull a ewe with a lumpy udder before the next lambing. A soft lump with pus is an abscess for "
+     "your vet to drain and check."),
+    (r"\b(?:ewes?|sheep)\b[^?]*\b(?:is|keeps?) straining\b",
+     "A ewe straining: if she's lambing, a water bag then two feet and a nose should show within about 30 to 60 "
+     "minutes of hard pushing. Longer than that with nothing, a head with no feet, or only one leg, and she needs "
+     "help now: call your vet or an experienced shepherd. Straining when she isn't due can be a prolapse (a pink "
+     "ball showing), and in a ram or wether straining to pee is urinary stones: both are vet calls today."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:is|are|got|gets) (?:on (?:its|her|his) back|cast|stuck on (?:its|her|his) back|upside down)\b",
+     "A sheep stuck on its back (cast) can die within hours as gas builds in its rumen: roll it onto its side, then "
+     "up onto its chest, and steady it a few minutes until it walks off. Heavy fleeces and heavily pregnant ewes get "
+     "cast most; shearing or crutching helps."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:got|get|keeps? getting|are) out\b|\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\bescaped\b",
+     "Sheep out: walk calmly around them, never chase, and shake a feed bucket; they'll often follow you back. Then "
+     "walk the fence for the gap. Sheep go through big woven-wire holes and under low strands: 4 ft woven wire, or 5 "
+     "to 7 strands of electric, holds them, and they test a fence most when the grass runs short."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:eating|chewing|stripping) (?:the |my |our )?(?:trees?|bark|saplings?)\b",
+     "Sheep strip bark and eat low branches when they're short of grass or fiber, and stripped bark kills young "
+     "trees: wrap the trunks in wire mesh or tree guards above their reach, or fence the trees off, and give more "
+     "hay. Keep them away from wilted cherry leaves, yew, rhododendron and azalea: poisonous."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:has|have|got) (?:a )?(?:sore mouth|orf|scabs on (?:its|their) (?:lips|mouth))\b",
+     "Crusty scabs on a lamb's lips and nose are usually sore mouth (orf), a virus that runs its course in 3 to 4 "
+     "weeks. Make sure the lamb keeps nursing or eating (bottle-feed if it can't), and watch the ewe's teats for "
+     "sores. Wear gloves: people catch it on their hands. Ask your vet about vaccinating if it's in your flock."),
+    (r"\b(?:sheep|ewes?|rams?|lambs?|wethers?)\b[^?]*\b(?:is|are) (?:losing weight|getting thin|too thin|skinny|not gaining)\b",
+     "A sheep losing weight: check its teeth (worn or missing in older ewes), its eyelids (pale means barber pole "
+     "worms, the FAMACHA chart) and a fecal test. Ewes late in pregnancy or nursing twins need more feed. Steady loss "
+     "in a sheep that's eating is worth a vet visit: Johne's disease, OPP and CL all cause it."),
+    (r"\blambs?\b[^?]*\b(?:is|are) ready (?:to|for) (?:butcher|slaughter|process)\w*\b",
+     "Lambs are usually butchered at about 4 to 8 months, around 100 to 130 lb live for most breeds (hair sheep "
+     "lighter), and the carcass is about half the live weight. Past about a year it's hogget, then mutton, stronger "
+     "in flavor."),
+)
+
+
 CATTLE_TWO = (
     # a hundred-and-eighth mixed day (2026-12-16): the milk cow and beef cattle said as they are
     (r"\b(?:cows?|heifers?|goats?|does?)'?s? teats?\b[^?]*\b(?:cracked|chapped|sore|raw|split)\b|\b(?:cracked|chapped) teats?\b",
@@ -3329,7 +3383,7 @@ def stock_answer(words: str) -> Optional[str]:
     narrow rows (clippings, chicken feed, disbudding or not, CL, heat, bucklings, a buck's smell, wethering, yelling,
     a beard, leading); `HORSES`, a
     horse's care, next, and `HORSES_TWO`, a second horse round's narrow rows; then `DUCKS_TWO`, a second duck round's narrow rows, and `FOWL_TWO`, a second round of turkeys, quail, guineas and geese, and `FOWL`, ducks, geese, turkeys,
-    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_TWO`, a second sheep round's
+    guineas, quail and game birds; then `RABBITS_TWO`, a second rabbit round's narrow rows, and `RABBITS`; then `SHEEP_THREE`, a third sheep round's narrow rows (a cough, diarrhea, itching, an udder lump, straining, cast, out, trees, sore mouth, weight, butcher time), and `SHEEP_TWO`, a second sheep round's
     narrow rows; then `CATTLE_TWO`, a second
     cattle round's narrow rows; then `STOCK`: first, goats and sheep (hooves, feed, coughing, bloat,
     enterotoxemia, hair loss, lice, a doe's heat, castrating, CAE, salty milk, mastitis, escaping, living together, raw
@@ -3344,7 +3398,7 @@ def stock_answer(words: str) -> Optional[str]:
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
                  if re.search(pattern, said, re.I)),
                 None)
 
