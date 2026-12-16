@@ -3091,6 +3091,45 @@ CLEANING = (
 )
 
 
+HOUSE_THREE = (  # a hundred-and-fifteenth mixed day (2026-12-16): the house said as it is, last, where nothing else answers
+    (r"\b(?:house|home|place|living room|upstairs|downstairs)\b[^?]*\b(?:is |feels |stays |won'?t )?(?:too cold|freezing|so cold|cold|warm up|heat up)\b",
+     "A house that won't warm up: check the thermostat (on HEAT, set a few degrees above the room, fresh batteries), "
+     "the furnace filter (a clogged one chokes the heat), and that every vent and return is open and clear. The "
+     "furnace not running at all: its switch, its breaker, and the code its little light blinks. Running but not "
+     "keeping up: drafts at doors and windows, too little attic insulation, or a cold snap past what it was sized "
+     "for; close off rooms you aren't using. No heat in a freeze: drip the faucets and open the sink cabinets so the "
+     "pipes don't freeze."),
+    (r"\bwindows?\b[^?]*\b(?:won'?t|will not|doesn'?t|does not|can'?t) (?:close|shut|stay (?:up|open|closed)|go (?:down|up))\b|\bwindows?\b[^?]*\b(?:is |keeps )?(?:stuck|sticking)\b",
+     "A window that won't close: look for what's in the way first (a curtain, a screen out of its track, grit in the "
+     "track: vacuum it out). Then rub the tracks and the sides of the sash with a bar of soap, paraffin or a dry "
+     "silicone spray (not oil, it holds dirt). A sash that drops or binds may have a broken balance (the spring or "
+     "cord in its side), or a frame swollen with humid weather that eases when it dries; a light planing of the "
+     "edge fixes it for good. A crank window that won't close usually has a stripped operator or arm."),
+    (r"\b(?:crack|cracks|cracking)\b[^?]*\b(?:in|on) (?:the |my |a |our )?(?:wall|walls|ceiling|drywall|plaster|foundation)\b|\b(?:wall|walls|ceiling|drywall|plaster)\b[^?]*\b(?:is |are |has |have )?(?:cracked|cracking|a crack)\b",
+     "A crack in the wall: hairline cracks in drywall or plaster, often over doors and windows, are the house "
+     "settling and moving with the seasons: tape, mud and paint them. Have a structural engineer look at one wider "
+     "than about 1/4 in, wider at one end, a stair-step crack in brick or block, one that keeps growing (mark its "
+     "ends in pencil with the date), or doors and windows that start to stick: that's the foundation moving."),
+    (r"\bbasement\b[^?]*\b(?:is |keeps |gets |getting |stays )?(?:wet|damp|flooding|flooded|leaking|taking on water|has water)\b|\bwater in (?:the |my |our )?basement\b",
+     "A wet basement: most of it is surface water, so start outside: gutters clean, downspouts carried 6 to 10 ft "
+     "away, and the ground sloping away from the house. Tape a square of plastic to the wall for two days: wet "
+     "underneath means water coming through; wet on top is condensation, which a dehumidifier at about 50% fixes. "
+     "Water at the floor's edge or coming up through it needs drain tile and a sump pump. Now: a dehumidifier and "
+     "fans, and anything wet out within 48 hours, before mold starts. Water near outlets or the panel: shut that "
+     "power off first."),
+)
+# a warm fridge (the same day), checked with the appliances, before the exclusion that keeps an appliance's own door out
+FRIDGE_WARM = (
+    (r"\b(?:fridge|refrigerator)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:cold|cooling|getting cold|staying cold|keeping (?:things|food) cold)\b|\b(?:fridge|refrigerator)\b[^?]*\b(?:is )?(?:warm|too warm)\b",
+     "A fridge that isn't cold: check it's plugged in and the light comes on, and the dial wasn't bumped (about 37 F "
+     "in the fridge, 0 F in the freezer). Then pull it out and vacuum the condenser coils (underneath or behind), "
+     "check the fan beside them runs, and that the door seal holds a dollar bill. Freezer cold but the fridge warm: "
+     "the vent between them is blocked by food or frost, often a defrost fault (unplug it a day with the doors open "
+     "to melt it; it comes back, call for a repair). Meanwhile keep food in a cooler: perishables above 40 F for 2 "
+     "hours get thrown out."),
+)
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
@@ -3104,17 +3143,19 @@ def house_fix(context, words: str = "") -> Optional[str]:
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
     cleaning, and a septic field is the house's. Walls, paint, floors and trim (`INTERIOR`), then heating and cooling (`HEATING`), then plumbing (`FIXTURES`, then `PLUMBING`), then
     the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
-    context, for a rule that differs by country (`_bury_depth`)."""
+    context, for a rule that differs by country (`_bury_depth`). `HOUSE_THREE` (a cold house, a window that won't
+    close, a crack in the wall, a wet basement) is checked last, where nothing else answers; a warm fridge
+    (`FRIDGE_WARM`) last of those before the exclusion."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
         return None
-    for pattern, answer in INTERIOR + HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES:  # walls, paint and floors first (2026-12-13), heating, plumbing, then wiring
+    for pattern, answer in INTERIOR + HEATING + FIXTURES + PLUMBING + WIRING + ELECTRIC + RULES + HOUSE_THREE:  # walls, paint and floors first (2026-12-13), heating, plumbing, then wiring
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_bury_depth`)
     return None

@@ -4219,6 +4219,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-fifteenth mixed day (the house said as it is, 2026-12-16: 5 of 30 went to the model; house_fixes'
+    # HOUSE_THREE rows for a cold house, a stuck window, a crack in the wall and a wet basement; the AC had an answer.
+    # A fridge that isn't cold keeps home_trouble's food-first answer, as the forty-fourth decided)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )(?:house|home) is (?:too |so |really )?cold|(?:the |my |our )window won'?t (?:close|shut)|there'?s a crack in (?:the |my |our )?(?:wall|ceiling)|(?:the |my |our )basement is (?:wet|damp|flooding)|(?:the |my |our )(?:ac|a/c|air conditioner|air conditioning) (?:isn'?t|is not) (?:cooling|working|blowing cold)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-fourteenth mixed day (the truck said as it is, 2026-12-16: 8 of 30 went to the model, and a gas smell
     # and white smoke got the house's get-out-now reply (now core/calm_checks'); truck_facts rows for a dead battery, a
     # nail and knocking; clicking, a low tire, coolant and fogging had answers. "The battery is dead" and "the heater

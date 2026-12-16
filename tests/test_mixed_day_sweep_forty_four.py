@@ -7,7 +7,8 @@ What it does: checks each of those 17 now has a route to house_fix and its answe
 running too hot, a fridge or freezer too cold, a range hood that isn't pulling, a vacuum without suction, a full
 dehumidifier, a small appliance that won't turn on and a softener's brine tank; the dirty dishes, uneven oven and
 slow coffee maker rows widened); that a dryer running hot is told to stop and unplug; and that nearby sentences (a
-hair dryer, a full bucket, a phone that won't turn on) aren't routed or answered as appliances.
+hair dryer, a full bucket, a phone that won't turn on) aren't routed or answered as appliances; a cold house gets
+the heating answer (the hundred-and-fifteenth sweep), never an appliance's.
 How: `_own_tool_for` picks the tool and `house_fixes.house_fix` is called with the words; nothing touches the model.
 """
 
@@ -45,7 +46,7 @@ ROUTED = {
 
 # everyday sentences near the new routes, none an appliance trouble
 NEARBY = ["the dog is shaking", "the baby smells", "the weather is too hot", "the coffee is too hot",
-          "my hands are too cold", "the house is too cold", "the kids aren't getting clean", "the candle won't light",
+          "my hands are too cold", "the kids aren't getting clean", "the candle won't light",
           "the fire won't light", "the hood of the truck is dented", "the TV isn't working", "my phone won't turn on",
           "the computer won't turn on", "the pool is full", "the bucket is full", "the internet is slow",
           "the hair dryer is too hot"]
@@ -63,9 +64,14 @@ def test_everyday_sentences_near_an_appliance_trouble_are_not_routed_to_it(said)
 
 
 @pytest.mark.parametrize("said", ["the hair dryer is too hot", "my phone won't turn on", "the bucket is full",
-                                  "the house is too cold", "the TV isn't working"])
+                                  "the TV isn't working"])
 def test_a_hair_dryer_a_phone_a_bucket_or_the_house_never_gets_an_appliance_answer(said):
     assert house_fixes.house_fix(None, said) is None
+
+
+def test_a_cold_house_gets_the_heating_answer_never_an_appliances():
+    """A cold house is the furnace's (the hundred-and-fifteenth sweep gave it HOUSE_THREE's answer), never a freezer's."""
+    assert house_fixes.house_fix(None, "the house is too cold").startswith("A house that won't warm up")
 
 
 def test_a_dryer_running_too_hot_is_stopped_and_unplugged():
