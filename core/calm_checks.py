@@ -219,7 +219,7 @@ def _an_emergency(prompt: str) -> bool:
 
 def answer(prompt: str, region=None) -> Optional[str]:
     """Pure logic. The calm answer for one of these sentences, with the person's country's emergency number (the
-    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help.FROZEN_PROGRAM. None too
+    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help's frozen steps (a phone's or tablet's own first, else FROZEN_PROGRAM). None too
     with someone hurt said beside it (`_HURT`, in what's left once its own words are out) or any emergency floor
     answering the words (`_an_emergency`). Asked after the emergency
     floors have passed the turn."""
@@ -238,9 +238,9 @@ def answer(prompt: str, region=None) -> Optional[str]:
     for pattern, words, never in _ALL:
         if pattern.search(text) and (never is None or not never.search(text)):
             if words == "{frozen}":
-                from core.tech_help import FROZEN_PROGRAM
+                from core.tech_help import FROZEN_PROGRAM, tech_help
 
-                return FROZEN_PROGRAM
+                return tech_help(None, text) or FROZEN_PROGRAM
             return words.replace("{emergency}", number)
     if _LIMP_THINGS.search(text) and not _SOMEONE.search(text) and not _ANIMAL.search(text):
         return DOUGH_ANSWER if _DOUGH.search(text) else LIMP_ANSWER

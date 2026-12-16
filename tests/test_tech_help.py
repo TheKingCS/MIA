@@ -2,7 +2,8 @@
 Computer and phone help in code (DEC-0314 part 1, core/tech_help.py): everyday troubles and how-tos get the usual
 first steps, the phone's own where a phone is named; a vehicle's or an appliance's trouble and a pasted message are
 never its; its route is last, so MIA's own features keep theirs; "Excel is not responding" gets the frozen program's
-steps, never the reply for someone unconscious (core/calm_checks.py), while a person not responding keeps the floor.
+steps, never the reply for someone unconscious (core/calm_checks.py), while a person not responding keeps the floor;
+a frozen phone gets the phone's force-restart steps first.
 """
 
 from types import SimpleNamespace
@@ -84,3 +85,12 @@ def test_a_waiting_package_with_a_link_is_worth_a_careful_look():
 
     reply = scam_check.scam_check(None, "is this a scam: your package is waiting, click here")
     assert reply.startswith("Be careful with that one.")
+
+
+def test_a_frozen_phone_gets_the_phone_steps_and_never_a_person():
+    """A frozen phone gets the force-restart steps, not Task Manager; a person beside it keeps the emergency floor."""
+    from core import calm_checks
+
+    assert "Volume Down" in calm_checks.answer("my phone is frozen")
+    assert "Task Manager" in calm_checks.answer("excel is not responding")
+    assert calm_checks.answer("my husband is on the phone not responding") is None
