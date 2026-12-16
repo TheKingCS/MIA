@@ -21,7 +21,7 @@ the "her code" answers it flags in code.
 **Done from Zac's answers (2026-12-16):** DEC-0314's answers 3 to 5 (commit f7cc9ecd, core/calm_checks.py): the
 listed everyday sentences get calm answers, limp and collapsed only for people and animals, a small kitchen cut gets
 first aid. Answer 1's first part, scam spotting, is built too (commit 6270a7d0, core/scam_check.py: "is this a
-scam: ...", the Inbox's Is This A Scam? and Scam Check). Still to build: more computer and phone help.
+scam: ...", the Inbox's Is This A Scam? and Scam Check). Computer and phone help is built too (commit ea49c275, core/tech_help.py): about 40 everyday questions (frozen PC or phone, slow Wi-Fi, printer, storage, backups, passwords, 2FA, lost phone, charging) answered from its table; "Excel is not responding" gets the frozen-program steps, never the emergency reply. Windows run 49803194173 checks it.
 
 **Page looks and the dashboards built (2026-12-16):** DEC-0312 (commit 37a44c5b): each area wears its own theme
 (core/themes.AREA_LOOKS: Garage and Smart Devices the new Steel, Homestead/Kitchen/Businesses walnut and parchment,
