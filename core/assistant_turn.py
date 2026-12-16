@@ -4212,6 +4212,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-fifth mixed day (the well, the pump and the water said as they are, 2026-12-16: 11 of 30 went
+    # to the model; sand, a smelly cistern, a cracked cap, a positive coliform test, white scale, a muddy spring box
+    # and a hand pump rows; spurting and spitting air, orange stains, a frozen spigot and a jet pump had answers)
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )well water has sand in it|(?:the |my |our |a |an )water is spurting (?:from|out of) the faucets?|(?:the |my |our |a |an )faucets? (?:are|is) spitting air|(?:the |my |our |a |an )cistern (?:smells|stinks)|(?:the |my |our |a |an )hand ?pump lost (?:its |the )?prime|(?:the |my |our |a |an )well cap is cracked|(?:the |my |our |a |an )well test came back positive for (?:coliform|e\.? ?coli|bacteria)|(?:the |my |our |a |an )water stains the (?:toilet|tub|sink) orange|(?:the |my |our |a |an )water is leaving (?:white )?scale|(?:the |my |our |a |an )outdoor (?:spigot|faucet|hose bib) froze|(?:the |my |our |a |an )(?:jet )?pump lost (?:its )?prime|(?:the |my |our |a |an )spring box is muddy"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-fourth mixed day (soap, candles, tallow, leather, hides and balms said as they are, 2026-12-16:
     # 28 of 30 went to the model; seizing, oil pockets, sweating, rancid spots, trace, cloudy lye, harsh soap,
     # smoking, bloom, cracks, tallow, stiff and moldy leather, rawhide, hair slip, a stiff hide, grainy balm, lotion

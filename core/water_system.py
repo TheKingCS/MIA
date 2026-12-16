@@ -251,6 +251,37 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
     # a rain barrel overflowing (a seventh mixed sweep, 2026-12-14)
     # a twenty-ninth mixed sweep (2026-12-14): water troubles said as they are
     # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
+    # a hundred-and-fifth mixed day (2026-12-16): the well, the pump and the water said as they are
+    (r"\bcistern\b[^?]*\b(?:smells?|stinks?|smelly|green|slimy|algae)\b",
+     "A smelly cistern: leaves and dirt washed in and are rotting, algae from light getting in, or a drowned animal. "
+     "Don't drink it untreated. Drain it, scrub the walls, rinse, and shock it with unscented bleach before refilling; "
+     "screen every inlet and vent, add a first-flush diverter so the dirtiest roof water goes to waste, and keep it "
+     "dark and sealed. Filter and disinfect drinking water from it, and test it."),
+    (r"\bwell (?:cap|cover|lid|seal)\b[^?]*\b(?:cracked|broken|missing|loose|off|damaged)\b",
+     "A cracked well cap lets in insects, mice and surface water, which bring bacteria. Replace it with a sanitary "
+     "well cap (bolted on, gasketed, with a screened vent), sitting at least a foot above the ground with the soil "
+     "sloping away. Then shock chlorinate the well and test the water for coliform a week or two later."),
+    (r"\b(?:well |water )?(?:test|sample)\b[^?]*\b(?:positive|came back|showed|failed)\b[^?]*\b(?:coliform|e\.? ?coli|bacteria)\b"
+     r"|\b(?:coliform|e\.? ?coli|bacteria)\b[^?]*\b(?:in (?:the |my |our )?(?:well|water)|positive)\b",
+     "A well test positive for coliform: drink bottled or boiled water (a rolling boil for 1 minute) until a retest is "
+     "clean; with E. coli, that goes for brushing teeth and washing food too. Shock chlorinate the well: unscented "
+     "bleach poured down the well by its depth and water volume, circulated back through a hose, then run every tap "
+     "until you smell chlorine, left 12 to 24 hours, and flushed out away from the septic system and garden. Retest in "
+     "a week or two. Find the cause too: a bad cap, a cracked casing, or surface water pooling at the well."),
+    (r"\b(?:water|faucets?|taps?|kettle|shower)\b[^?]*\b(?:white (?:scale|crust|buildup|deposits?|spots|residue)|limescale|lime ?scale|calcium (?:buildup|deposits?))\b",
+     "White scale is hard water: calcium and magnesium the water carries. It's not unhealthy, just hard on fixtures "
+     "and water heaters. Soak shower heads and aerators in white vinegar and descale the kettle the same way; a water "
+     "softener, or a test to see how hard (grains per gallon), is the cure for the whole house."),
+    (r"\bspring (?:box|house)\b[^?]*\b(?:muddy|cloudy|dirty|silty|murky)\b",
+     "A muddy spring box means surface water is getting in, usually after rain: the lid isn't tight, the sides aren't "
+     "sealed, or runoff flows over it. Don't drink it until it clears and tests clean. Seal the lid and joints, dig a "
+     "diversion ditch uphill to send runoff around it, fence out animals for 50 ft or more, then clean out the box and "
+     "disinfect it."),
+    (r"\bhand ?pump\b[^?]*\b(?:lost (?:its |the )?prime|won'?t (?:prime|pump|draw)|losing (?:its )?prime|no water)\b|\bpitcher pump\b[^?]*\b(?:prime|no water)\b",
+     "A hand pump that lost its prime: pour a cup or two of water into the top and pump quickly to bring the water up. "
+     "If it loses prime again after sitting, the check valve (foot valve) or the leather cup is leaking: soak a dry "
+     "leather overnight to swell it, or replace it and the valve. In cold weather, leave the pump drained so it can't "
+     "freeze and crack."),
     (r"\b(?:stock tank|trough|waterer|float)\b[^?]*\bfloat\b[^?]*\b(?:stuck|won'?t (?:shut|stop|close)|overflow\w*)\b|\bfloat (?:valve )?is stuck\b|\b(?:stock tank|trough) float\b[^?]*\bstuck\b",
      "A stuck stock tank float: shut the water off, take off the cover and clean grit, algae and mineral off "
      "the valve and float arm (a vinegar soak for lime). Check the float isn't waterlogged or cracked, and the "
@@ -262,7 +293,8 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
      " plastic welding with the same material works; epoxy rarely holds on polyethylene. A metal tank: a two-"
      "part epoxy or tank liner on a clean, dry spot. Set any tank on a flat, firm, level base so it isn't "
      "stressed."),
-    (r"\b(?:sand|grit|sediment)\b[^?]*\b(?:in|from) (?:the |my |our )?(?:water|faucets?|taps?|toilet|well)\b",
+    (r"\b(?:sand|grit|sediment)\b[^?]*\b(?:in|from) (?:the |my |our )?(?:water|faucets?|taps?|toilet|well)\b"
+     r"|\bwell water\b[^?]*\b(?:has|is full of|is getting) (?:sand|grit|sediment)\b",
      "Sand in the water: a well pulling sand, from a worn or set-too-low pump, a screen that's failed, or the pump "
      "pulling too hard. A spin-down sediment filter right after the pressure tank catches it and saves fixtures; flush "
      "it often. Lots of sand, or more and more: call a well driller, since it wears out the pump fast."),
@@ -279,7 +311,7 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
      "A pump that runs but gives no water: turn it off now, it can burn up running dry. A jet pump has lost its prime: "
      "fill it through the priming plug and restart, and look for an air leak or a bad foot valve. A submersible: the "
      "water level dropped below it, a broken pipe or coupling in the well, or a worn pump. Call a well pro for those."),
-    (r"\b(?:faucets?|taps?|water)\b[^?]*\b(?:sputters?|sputtering|spits? air|spitting air)\b|\bair in (?:the |my )?(?:water )?(?:lines|pipes)\b",
+    (r"\b(?:faucets?|taps?|water)\b[^?]*\b(?:sputters?|sputtering|spits? air|spitting air|spurt\w*)\b|\bair in (?:the |my )?(?:water )?(?:lines|pipes)\b",
      "Water sputtering air: after work on the plumbing or the water being off, it's just air, so run each faucet "
      "until it's steady. On a well, ongoing air means the water level is dropping near the pump, a leak in the drop "
      "pipe, or a bad check valve. Milky water that clears from the bottom up is air too, and harmless."),

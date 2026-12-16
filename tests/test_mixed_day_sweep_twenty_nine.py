@@ -45,7 +45,7 @@ ROUTED = {
     'the water has a metallic taste': ('water_rule', 'A metallic taste in water: iro'),
     'the rain barrel smells': ('water_rule', 'Keeping rain barrel water fres'),
     'the cistern is low': ('water_rule', 'A low cistern: cut back on use'),
-    'the spring box is muddy': ('water_rule', 'Building a spring box: dig bac'),
+    'the spring box is muddy': ('water_rule', 'A muddy spring box means surf'),  # its own answer from a hundred-and-fifth sweep
     'the water bill is high': ('water_rule', 'A high water bill: a leak most'),
     'the shower has no hot water': ('house_fix', 'No hot water: electric, check '),
     'the pressure switch is clicking': ('water_rule', 'Most well pressure switches ar'),
