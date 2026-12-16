@@ -4212,6 +4212,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-seventh mixed day (concrete, masonry, paint and drywall said as they are, 2026-12-16: 23 of 30 went
+    # to the model; concrete that won't set, efflorescence, mortar, a leaning wall, bleed water, post-hole
+    # concrete, paint coverage, tackiness, color, roller lines, stain blocking, seams, mud, pops, corners, caulk,
+    # plaster, texture and runs rows; "the mud is cracking" could be the yard, so only drywall mud is routed)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )concrete didn'?t set|(?:the |my |our |a |an )new slab has (?:a )?white powder on it|(?:the |my |our |a |an )concrete surface is flaking|(?:the |my |our |a |an )bricks are spalling|(?:the |my |our |a |an )block wall is leaning|(?:the |my |our |a |an )concrete is too wet to finish|(?:the |my |our |a |an )post ?hole concrete won'?t harden|(?:the |my |our |a |an )paint is bubbling|(?:the |my |our |a |an )paint won'?t cover|(?:the |my |our |a |an )paint is still tacky|(?:the |my |our |a |an )paint dried (?:a )?different colou?r|(?:the |my |our |a |an )roller is leaving lines|(?:the |my |our |a |an )primer is bleeding through|(?:the |my |our |a |an )stain is coming through the paint|(?:the |my |our |a |an )drywall seams are showing|(?:the |my |our |a |an )drywall mud is cracking|(?:the |my |our |a |an )screws are popping out of the drywall|(?:the |my |our |a |an )drywall corner is dented|(?:the |my |our |a |an )caulk is cracking|(?:the |my |our |a |an )plaster is cracking|(?:the |my |our |a |an )texture doesn'?t match|(?:the |my |our |a |an )spray paint is running"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )paint has brush marks"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-sixth mixed day (sheep, pigs and cattle said as they are, 2026-12-16: 20 of 30 went to the model;
     # wool loss, flystrike, an aggressive ram, pinkeye, mastitis, a pig's diarrhea, a sow savaging, pigs out, tail
     # biting, a heifer that won't breed, cattle through the fence, lice, bawling, a pushy bull and bark eating

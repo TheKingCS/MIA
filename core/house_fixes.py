@@ -1390,6 +1390,83 @@ def _lead_paint(context) -> str:
 # and wallpaper. Checked first after the exclusion.
 INTERIOR = (
     # a sixty-second mixed sweep, 2026-12-15: floors, walls, doors and windows inside said as they are
+    # a ninety-seventh mixed day (2026-12-16): concrete, masonry, paint and drywall said as they are, each went to the model
+    (r"^(?!.*\bposts?\b)(?!.*\bpost ?hole\b)[^?]*\bconcrete\b[^?]*\b(?:didn'?t|won'?t|hasn'?t|isn'?t|not) (?:set\w*|harden\w*|cure\w*)\b",
+     "Concrete that didn't set: too much water in the mix, freezing before it cured, or old, damp-caked cement. Give "
+     "it time first: in cold weather it can take days to harden, so keep it above 50 F under blankets. If it stays soft "
+     "and crumbly after a week, break it out and pour again with a stiffer mix and fresh bags."),
+    (r"\b(?:concrete|slab|block|brick|wall|patio)\b[^?]*\bwhite (?:powder|stuff|deposit|crust|residue)\b",
+     "White powder on concrete or brick is efflorescence: salts carried up by water as it dries. It's harmless. Brush "
+     "it off dry, then wash with water (a mild vinegar solution for stubborn spots, rinsed well), and fix where the "
+     "water comes from. New slabs often bloom once and stop."),
+    (r"\bmortar\b[^?]*\b(?:crumbl\w*|falling out|loose|sandy|cracking)\b",
+     "Crumbling mortar needs repointing: rake out the loose mortar about 3/4 in deep, brush and dampen the joints, "
+     "and pack new mortar in layers, tooling it to match. On old soft brick use a lime mortar (type N or O), never a "
+     "hard cement mortar, which cracks the brick instead."),
+    (r"\b(?:block|brick|retaining|stone|concrete) wall\b[^?]*\b(?:leaning|tilting|bowing|bulging)\b",
+     "A leaning block or retaining wall is being pushed by soil and water behind it. Keep people and vehicles back "
+     "from it, and get a structural engineer or a wall contractor to look before it moves more. Drainage behind it "
+     "(gravel and a perforated pipe), weep holes, and tiebacks are the usual fixes; a tall wall must be rebuilt right."),
+    (r"\bconcrete\b[^?]*\btoo wet\b|\bbleed water\b",
+     "Concrete too wet to finish: wait until the bleed water has gone and the shine is off the surface before you "
+     "float or trowel; working water back in makes a weak, dusty surface. Never sprinkle dry cement on it. In cool "
+     "weather this can take hours. Next pour, a stiffer mix."),
+    (r"\b(?:post ?hole|fence post|post)\b[^?]*\bconcrete\b[^?]*\b(?:won'?t|didn'?t|not) (?:harden|set|cure)\b",
+     "Post-hole concrete that won't harden: fast-setting mix needs the right water (about a gallon per 50 lb bag); "
+     "too much or too little leaves it soft. Give it a day in cool weather. If it's still mush, dig it out and redo it "
+     "with mixed concrete; a post can be braced and gravel tamped round it meanwhile."),
+    (r"\bpaint\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not) cover\w*\b|\bpaint\b[^?]*\b(?:see|showing) through\b",
+     "Paint that won't cover: going over a dark or strong color, or a cheap or thin paint. Prime first with a tinted "
+     "primer (grey under reds and deep colors), then two coats, letting each dry fully. Rolled thick enough, a good "
+     "paint covers in two."),
+    (r"\bpaint\b[^?]*\b(?:still )?(?:tacky|sticky|gummy)\b",
+     "Paint still tacky: too thick, too cold or humid, latex over oil without a bonding primer, or a cheap paint. Give "
+     "it more time with heat and moving air (days in humid weather). If it stays tacky for weeks, it's a bonding "
+     "problem: sand, prime and repaint."),
+    (r"\bpaint\b[^?]*\bdried (?:a )?(?:different|wrong|darker|lighter) colou?r\b",
+     "Paint drying a different color: most paint dries a shade darker, and the sheen changes how it looks. Paint a "
+     "test patch and look at it dry, in daylight and lamplight. Stir well, use one batch (box the cans together) for a "
+     "wall, and a store can adjust the tint."),
+    (r"\broller\b[^?]*\b(?:lines|marks|streaks|lap)\b|\blap marks\b",
+     "Roller lines: the edge of the roller leaving ridges, or rolling over paint that's started to dry. Keep a wet "
+     "edge, load the roller fully, roll in a W then fill in, don't press hard, and finish each wall top to bottom in "
+     "one go. A thicker nap and good paint help."),
+    (r"\b(?:primer|stain|water stain|knots?|marker|tannin)\b[^?]*\b(?:bleed\w*|com\w* through|show\w* through)\b[^?]*\bpaint\b|\b(?:primer|stain)\b[^?]*\bbleed\w* through\b",
+     "A stain coming through the paint needs a stain-blocking primer: shellac-based (the best for water stains, knots "
+     "and smoke) or an oil-based one. Fix the leak first, let the stain dry, prime the spot, then repaint. Latex paint "
+     "alone never stops it."),
+    (r"\bdrywall\b[^?]*\b(?:seams?|joints?|tape)\b[^?]*\b(?:show\w*|visible|bubbl\w*|blister\w*|peel\w*|lifting)\b",
+     "Drywall seams showing or tape bubbling: the tape wasn't bedded in enough mud. For a bubble, cut it out, bed new "
+     "tape in mud, press it flat, then feather two thin coats wider each time and sand. For a showing seam, skim it "
+     "wider (10 to 12 in) and prime before painting."),
+    (r"\b(?:drywall|joint|taping) (?:mud|compound)\b[^?]*\bcrack\w*\b|\bdrywall\b[^?]*\bmud\b[^?]*\bcrack\w*\b|\bmud\b[^?]*\bcrack\w*\b[^?]*\bdrywall\b",
+     "Cracking drywall mud: put on too thick or dried too fast. Use thin coats and let each dry; scrape out cracked "
+     "mud, fill with setting-type compound for deep spots, then a thin topping coat. Cracks along a corner can be "
+     "movement: use paper tape and flexible corner bead."),
+    (r"\bscrews?\b[^?]*\bpopp\w*\b[^?]*\b(?:drywall|wall|ceiling|sheetrock)\b|\bscrew pops?\b",
+     "Screws or nails popping out of drywall: the framing moved as it dried. Drive a new screw an inch or two away "
+     "into the stud, pulling the board tight, then set the old one or take it out, fill both with compound, sand and "
+     "paint."),
+    (r"\bdrywall\b[^?]*\bcorners?\b[^?]*\b(?:dent\w*|dinged|damag\w*|crack\w*|broken)\b|\bcorner bead\b[^?]*\b(?:dent\w*|bent|crack\w*)\b",
+     "A dented drywall corner: if the metal bead is bent, cut out the damaged piece and put in a new one (or a "
+     "paper-faced bead), screwing or nailing it on, then mud it. A small ding fills with setting compound and a "
+     "feathered coat."),
+    (r"\bcaulk\w*\b[^?]*\b(?:crack\w*|split\w*|peel\w*|shrink\w*)\b",
+     "Cracking caulk: wrong caulk for the joint or the joint moves. Cut and scrape the old caulk out, clean and dry "
+     "the joint, and use a flexible one: silicone in wet areas (it can't be painted), a siliconized acrylic or "
+     "polyurethane where you'll paint. Use backer rod in wide gaps."),
+    (r"^(?!.*\b(?:cast|of paris|mold|figurine|statue)\b)[^?]*\bplaster\b[^?]*\b(?:crack\w*|crumbl\w*|falling)\b",
+     "Cracking plaster: fine cracks are settling; fill with setting compound over mesh tape. Plaster coming loose "
+     "from the lath (it gives when pressed) needs plaster washers screwed through to pull it back, then fill. Old "
+     "plaster may contain asbestos or lead paint: test before sanding."),
+    (r"\b(?:wall|ceiling|drywall|patch|knockdown|orange peel|popcorn)\b[^?]*\btexture\b[^?]*\b(?:doesn'?t|won'?t|not) match\w*\b|^\s*(?:the |my |our )?texture (?:doesn'?t|won'?t) match\s*[.!?]*\s*$",
+     "Texture that doesn't match: practice on cardboard first. Orange peel and knockdown come from spray texture "
+     "(a can for small patches, adjusting the nozzle and distance); thin the mud for a finer pattern. Prime and paint "
+     "the whole wall so the patch blends."),
+    (r"\bspray paint\b[^?]*\b(?:runn\w*|run|dripp\w*|sagg\w*)\b",
+     "Spray paint running: too close or too heavy a coat. Hold the can 8 to 12 in away, keep it moving in light "
+     "passes, start and stop off the piece, and build several thin coats. For a run, let it dry fully, sand it flat "
+     "and recoat."),
     (r"\b(?:hardwood|wood) floors?\b[^?]*\b(?:scratch\w*|gouged?|scuff\w*|dent\w*)\b|\bscratch\w*\b[^?]*\b(?:hardwood|wood) floors?\b",
      "A scratched hardwood floor: a light scratch only in the finish buffs out with a little floor polish or a "
      "scratch-repair marker or wax stick in the floor's color. A deeper one into the wood: a wood filler or a "
