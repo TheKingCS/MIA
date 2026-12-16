@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-first mixed day (rabbits said as they are, 2026-12-16: 22 of 30 went to the model; nesting,
+    # kits on the wire, nursing, cold kits, breeding, a jaw lump, crusted eyes, overdue, teeth grinding, weaning
+    # deaths and chewing rows; snuffles, head tilt, ear mites, stasis, hocks, fur, a dirty bottom, false
+    # pregnancy, a frozen bottle, weepy eyes and nails had answers; a bare buck or doe could be a goat)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:rabbit )?doe (?:pulled|is pulling) (?:out )?(?:all )?(?:her )?fur|(?:the |my |our |a |an )(?:rabbit )?doe had (?:her )?kits on the wire|(?:the |my |our |a |an )(?:rabbit )?doe (?:is not|isn'?t|won'?t|stopped) (?:feeding|nursing) (?:the |her )?kits|(?:one of )?(?:the |my |our )?kits? (?:is|are) cold|(?:the |my |our |a |an )rabbit buck won'?t breed (?:the |my )?does?|(?:the |my |our |a |an )rabbit doe won'?t let the buck mount her|(?:the |my |our |a |an )rabbit has a (?:runny|snotty) nose|(?:the |my |our |a |an )rabbit'?s head is tilted(?: to one side)?|(?:the |my |our |a |an )rabbit has crusty ears|(?:the |my |our |a |an )rabbit (?:isn'?t|is not|hasn'?t been) pooping|(?:the |my |our |a |an )rabbit has (?:a )?sores? on (?:its|her|his) hocks?|(?:the |my |our |a |an )rabbit'?s fur is falling out(?: in patches)?|(?:the |my |our |a |an )rabbit has a lump on (?:its|her|his) jaw|(?:the |my |our |a |an )kits'? eyes are crusted shut|(?:the |my |our |a |an )rabbit doe (?:missed|is past) her due date|(?:the |my |our |a |an )(?:rabbit )?doe is building a nest but she'?s not pregnant|(?:the |my |our |a |an )rabbit has poop stuck to (?:its|her|his) (?:bottom|butt)|(?:the |my |our |a |an )rabbit is grinding (?:its|her|his) teeth|(?:the |my |our |a |an )kits are dying after weaning|(?:the |my |our |a |an )rabbit'?s? water bottle froze|(?:the |my |our |a |an )rabbit'?s eyes? (?:is|are) weepy|(?:the |my |our |a |an )rabbit'?s nails are too long|(?:the |my |our |a |an )rabbit chewed through (?:the |its )?cage"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundredth mixed day (geese, guineas, quail, turkeys and ducks said as they are, 2026-12-16: 29 of 30 went
     # to the model; aggressive geese, a limping goose, honking, a sitting goose, guineas coming home, keets,
     # quail pecking, laying and flying, turkeys fighting, poults, limping, roosting, a tom attacking, dirty ducks,

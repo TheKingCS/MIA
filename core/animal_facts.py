@@ -824,7 +824,7 @@ RABBITS = (
      "Rabbits can live on good hay plus greens, but a meat rabbit raised on hay alone grows slowly and a doe with a "
      "litter won't milk well. Pellets (16 to 18% protein) or a mix of hay, fresh forage, grains and greens fills "
      "the gap. Change feeds slowly."),
-    (r"\b(?:keep|stay)\w*\b[^?]*\brabbits?\b[^?]*\b(?:warm|winter|cold)\b|\brabbits?\b[^?]*\b(?:in (?:the )?winter|cold)\b",
+    (r"\b(?:keep|stay)\w*\b[^?]*\brabbits?\b[^?]*\b(?:warm|winter|cold)\b|\brabbits?\b[^?]*\b(?:in (?:the )?winter|cold)\b|\brabbits?\b[^?]*\b(?:water|bottle|crock)\b[^?]*\bfr[oe]z\w*\b",
      "Rabbits handle cold far better than heat: healthy adults are fine to about 0 F or below if they're out of wind, "
      "rain and drafts, with deep hay to burrow in. Cover the hutch's windward sides (leave air), check water often "
      "(a heated bottle or two bottles swapped), and give kits a well-bedded nest box, moved indoors in deep cold."),
@@ -834,15 +834,15 @@ RABBITS = (
     (r"\bwhen\b[^?]*\bnest box\b|\bnest box\b[^?]*\bwhen\b",
      "Put the nest box in on about day 27 or 28 after breeding (kindling is about day 31), with clean straw or hay; "
      "she'll pull fur to line it. Too early and she uses it as a toilet. Take it out at about 3 to 4 weeks."),
-    (r"\bfalse pregnan\w*\b|\bpseudo ?pregnan\w*\b",
+    (r"\bfalse pregnan\w*\b|\bpseudo ?pregnan\w*\b|\bdoe\b[^?]*\b(?:building|making|pulling fur for) (?:a |her )?nest\b[^?]*\bnot pregnant\b",
      "A false pregnancy in a doe: after a sterile mating (or being mounted by another doe), she acts pregnant, pulling "
      "fur and building a nest at about day 16 to 18 instead of 28 to 31. It passes on its own; breed her again "
      "after about 18 days."),
-    (r"\bsnuffles\b|\bpasteurell\w*\b",
+    (r"\bsnuffles\b|\bpasteurell\w*\b|\brabbits?\b[^?]*\b(?:runny|snotty|snot\w*|drippy) nose\b",
      "Snuffles is Pasteurella, a bacterial respiratory infection: sneezing, thick white nasal discharge, matted front "
      "paws from wiping. Isolate the rabbit, improve ventilation (ammonia from urine sets it off), and ask a vet about "
      "antibiotics; many stay carriers, so breeders often cull. Keep a clean, airy rabbitry."),
-    (r"\bear mites?\b|\bear canker\b|\brabbits?\b[^?]*\b(?:is |keeps? )?shak\w* (?:its|her|his) head\b",
+    (r"\bear mites?\b|\bear canker\b|\brabbits?\b[^?]*\b(?:crusty|scabby) ears?\b|\brabbits?\b[^?]*\b(?:is |keeps? )?shak\w* (?:its|her|his) head\b",
      "Ear mites in rabbits: brown crusty scabs inside the ear, head shaking and scratching. Treat with a vet-advised "
      "ivermectin or selamectin, or oil in the ear to smother them, and never pick the crusts off (it hurts and "
      "bleeds). Treat every rabbit in contact and clean the cages."),
@@ -855,7 +855,7 @@ RABBITS = (
      "Coccidiosis in rabbits is a gut parasite (or a liver form): diarrhea, pot belly, poor growth and deaths in "
      "young kits around weaning. Clean cages and feeders, keep droppings away from feed, and treat with a vet-advised "
      "sulfa drug or toltrazuril (some pellets include a coccidiostat). Wire floors help."),
-    (r"\bsore hocks?\b|\bpododermatitis\b",
+    (r"\bsore hocks?\b|\bpododermatitis\b|\brabbits?\b[^?]*\bsores? on (?:its|her|his|the) (?:hocks?|back feet|feet|heels?)\b",
      "Sore hocks: sores and lost fur on the bottom of a rabbit's back feet, from wire floors, wet bedding, being "
      "heavy, or thin foot fur (Rex). Give it a resting board or mat to sit on, clean and dry bedding, and clean "
      "the sores; an infected or swollen hock needs a vet."),
@@ -900,7 +900,7 @@ STOCK = (
      "genital opening. A buck shows a round tube (a circle with a hole), a doe a slit (a V or a line) that points "
      "toward the tail. Easiest at about 8 weeks; on older bucks the testicles are plain. Kits are hard to tell before "
      "about 4 to 6 weeks: check again before you sell or separate them."),
-    (r"\b(?:gi|gut|gastrointestinal) stasis\b|\b(?:rabbit|bunny)\b[^?]*\b(?:no poop|not pooping|stopped pooping|bloat\w*)\b"
+    (r"\b(?:gi|gut|gastrointestinal) stasis\b|\b(?:rabbit|bunny)\b[^?]*\b(?:no poop|not pooping|stopped pooping|(?:isn'?t|is not|hasn'?t been|won'?t) pooping|bloat\w*)\b"
      r"|\b(?:rabbit|bunny)\b[^?]*\b(?:isn'?t|is not|not|stopped|won'?t|quit) eating\b",  # a rabbit not eating (a seventh mixed sweep)
      "GI stasis is a rabbit's gut slowing or stopping: it stops eating and pooping (or the droppings shrink), sits "
      "hunched and may grind its teeth in pain. It's an emergency: a rabbit can die within a day or two. Call a vet "
@@ -1875,6 +1875,70 @@ DUCKS_TWO = (
 
 
 RABBITS_TWO = (
+    # a hundred-and-first mixed day (2026-12-16): rabbits said as they are
+    (r"\bdoe\b[^?]*\bpull\w* (?:out )?(?:all |a lot of |most of )?(?:her )?(?:fur|hair)\b",
+     "A doe pulling her fur: she's lining her nest, and kits usually come within a day or two (often the night she "
+     "pulls). Make sure the nest box is in with clean hay, leave her quiet, and check the nest the next morning: count "
+     "the kits, take out any dead ones and the afterbirth. If she isn't due (under about 28 days from breeding, or "
+     "she was never bred), it's likely a false pregnancy."),
+    (r"\b(?:had|dropped|kindled|delivered) (?:her |the )?(?:kits|babies|litter)\b[^?]*\b(?:on|onto) the (?:wire|cage floor|floor)\b",
+     "Kits born on the wire: get them warm first. Pick up every one, cold ones too (a chilled kit that looks dead "
+     "often revives), and warm them against your skin or in a towel over a warm water bottle until they wriggle. Put "
+     "them in the nest box in a hollow of hay lined with her fur (or yours from her coat), covered over, and set the "
+     "box back in. She'll feed them there. Next time put the box in by day 27 or 28; a first-timer often does this "
+     "once and gets it right after."),
+    (r"\bdoe\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:feeding|nursing|feed|nurse) (?:the |her )?(?:kits|babies|litter)\b",
+     "A doe looking like she isn't feeding her kits: a doe nurses only once or twice a day, for a few minutes, "
+     "usually at night or dawn, so you rarely see it. Check the kits instead: fed ones have round tight bellies and "
+     "smooth skin; hungry ones are thin, wrinkled and restless. If they're hungry, hold her on the nest box once a "
+     "day and let them nurse, check her for hard hot teats (mastitis), give her all the pellets, greens and water she "
+     "wants, or foster them to another doe with a litter of the same age."),
+    (r"\b(?:one of )?(?:the |my |a )?(?:kits?|baby rabbits?|bunn(?:y|ies))\b[^?]*\b(?:is|are|feels?|got) (?:cold|chilled|freezing)\b",
+     "A cold baby rabbit: warm it now, slowly. Hold it against your skin or wrap it in a towel over a warm (not hot) "
+     "water bottle until it moves and pinks up; one that seems dead can come back. Then tuck it deep in the nest's "
+     "fur with its litter mates, with more hay and fur over them, and keep the box out of drafts. If it was out of "
+     "the nest, it was likely carried out on a teat; check that it's being fed (a round belly)."),
+    (r"\bbuck\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not) (?:breed|breeding|mount|mounting|interested)\b[^?]*\brabbits?\b"
+     r"|\brabbits?\b[^?]*\bbuck\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not) (?:breed|breeding|mount|mounting|interested)\b",
+     "A rabbit buck that won't breed: always take the doe to his cage, never him to hers. Bucks go sterile and lazy "
+     "in heat (above about 85 F, for up to two months after), so breed in the cool morning. A buck that's too fat, "
+     "too young (under 6 months), overused, or short on daylight (give 14 to 16 hours of light in winter) loses "
+     "interest too. If he tries and she won't lift, it's the doe."),
+    (r"^(?=.*\brabbits?\b).*\bdoes?\b[^?]*\b(?:won'?t|will not|doesn'?t) (?:let|lift for|accept|stand for) (?:the |a )?buck\b",
+     "A doe that won't accept the buck: check her vent, red or purple and moist means ready, pale and dry means try "
+     "again in a few days. Put her in his cage (not him in hers), early in the cool of the day. If she still won't "
+     "lift, hold her: one hand over her shoulders, the other under her belly raising her rear, and let him mount. "
+     "More light (14 to 16 hours) and fresh greens bring a doe into season; one too fat rarely takes."),
+    (r"\brabbits?\b[^?]*\b(?:lump|bump|swelling|abscess)\b[^?]*\b(?:jaw|cheek|face|chin)\b",
+     "A lump on a rabbit's jaw is most often an abscess, and on the jaw it usually comes from a tooth root. It needs "
+     "a vet: rabbit pus is thick and the abscess sits in a capsule, so lancing it at home rarely cures it and it comes "
+     "back. The vet will x-ray, remove the abscess and the bad tooth, and give antibiotics. Keep it eating (soft "
+     "greens, soaked pellets) and watch its droppings meanwhile."),
+    (r"\b(?:kits?|baby rabbits?|bunn(?:y|ies))'?\b[^?]*\beyes?\b[^?]*\b(?:crust\w*|stuck|glued|sealed|swollen) (?:shut|closed)\b",
+     "Kits with crusted, swollen eyes around 10 days old have a nest-box eye infection: dirt got under the lids "
+     "before they opened. Soak a cloth in warm water and hold it on each eye to soften the crust, then gently ease "
+     "the lids open and clean out the pus; do it twice a day. Your vet can give antibiotic eye drops. Clean out the "
+     "nest box and put in fresh, dust-free hay; caught early, the eyes are usually fine."),
+    (r"\brabbit doe\b[^?]*\b(?:past|missed|over) (?:her )?due( date)?\b|\b(?:rabbit|bunny)\b[^?]*\b(?:past|overdue|missed) (?:her )?due\b",
+     "A rabbit doe past her due date: most kindle at 31 or 32 days, 28 to 35 is normal. Past 32 days, palpate her: no "
+     "kits felt means she likely didn't take (rebreed her). If you can feel them and she's at day 33 or 34 with no "
+     "nest, call your vet: big kits can die inside and kill her, and the vet can give a shot to start kindling. Keep "
+     "the nest box in and her calm meanwhile."),
+    (r"\brabbits?\b[^?]*\b(?:grind\w*|grinding) (?:its |her |his )?teeth\b|\b(?:grind\w*) (?:its |her |his )?teeth\b[^?]*\brabbits?\b",
+     "A rabbit grinding its teeth: a soft quick chatter while you pet it is purring, a happy rabbit. Loud, slow "
+     "grinding while it sits hunched, won't eat or isn't pooping is pain, often gut stasis or bad teeth: that's a vet "
+     "today. Check for droppings, offer hay and greens, and keep it warm while you get it seen."),
+    (r"\b(?:kits|rabbits|bunnies|fryers)\b[^?]*\b(?:dying|die|dead)\b[^?]*\bwean\w*\b|\bwean\w*\b[^?]*\b(?:kits|rabbits|bunnies|fryers)\b[^?]*\b(?:dying|die|dead)\b",
+     "Kits dying after weaning: usually the gut. Sudden feed change, weaning too early, or coccidiosis brings "
+     "diarrhea, a pot belly and deaths at 4 to 8 weeks (enteritis). Wean at 6 to 8 weeks, or take the doe out and "
+     "leave the kits in the same cage a week. Keep the same pellets as the doe, give lots of grass hay, change any feed "
+     "slowly, keep the cage dry and clean, and ask your vet about a coccidiosis treatment for the litter. Separate "
+     "sick ones."),
+    (r"\brabbits?\b[^?]*\b(?:chew\w*|chewed|gnaw\w*) (?:through|up|on) (?:the |its |her |his )?(?:cage|hutch|wire|wood)\b",
+     "A rabbit chewing through its cage: rabbits have to chew, and wood or thin wire won't last. Use 14 gauge "
+     "galvanized wire (1/2 by 1 in on the floor), cover any wood edges inside with metal flashing, and give it "
+     "something better to chew: lots of grass hay, apple or willow sticks, untreated pine blocks or cardboard. A "
+     "rabbit chewing nonstop may be bored or short on hay."),
     (r"\bwhat\b[^?]*\b(?:vegetables|veggies|greens)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\beat\b[^?]*\b(?:vegetables|veggies|greens)\b",
      "Greens for rabbits: about a packed cup a day per 2 lb of rabbit, several kinds: romaine and other dark lettuces "
      "(not iceberg), cilantro, parsley, basil, dill, carrot tops, dandelion, kale and bok choy in moderation. Carrots and "
@@ -1903,11 +1967,11 @@ RABBITS_TWO = (
      "A nest box for a rabbit: a wooden box about 10 by 18 in and 10 in high for a medium doe, with a front lip about "
      "4 to 6 in high so the kits can't crawl out, and a partial top for shelter. Fill it with clean straw or hay; she "
      "pulls fur to line it. Put it in on about day 27 or 28 after breeding; take it out at about 3 to 4 weeks."),
-    (r"\bwry ?neck\b|\bhead tilt\b",
+    (r"\bwry ?neck\b|\bhead tilt\b|\brabbits?\b[^?]*\bhead\b[^?]*\btilt\w*\b",
      "Wry neck (head tilt) in rabbits: the head turns to one side and the rabbit rolls or circles. It comes from an "
      "inner-ear infection or the E. cuniculi parasite, sometimes a stroke: see a vet who treats rabbits promptly, since "
      "early treatment works best. Keep it in a small padded pen so it can't hurt itself, and help it eat and drink."),
-    (r"\bwet (?:bottom|butt|rear)\b|\burine scald\b|\bdirty (?:bottom|butt)\b",
+    (r"\bwet (?:bottom|butt|rear)\b|\burine scald\b|\bdirty (?:bottom|butt)\b|\brabbits?\b[^?]*\bpoop\w* (?:is )?(?:stuck|caked|matted) (?:to|on) (?:its|her|his) (?:bottom|butt|rear)\b",
      "A rabbit's wet or dirty bottom: urine scald, or soft droppings (cecotropes) it isn't eating, usually from too many "
      "pellets or treats and too little hay, being overweight, sore teeth or joints, or a bladder problem. Clean it "
      "gently with warm water and dry it well, cut back pellets and give unlimited hay, and see a vet. Check daily: a "
@@ -1925,7 +1989,7 @@ RABBITS_TWO = (
      "Handling a rabbit: one hand under its chest behind the front legs, the other under its rump, lifting together "
      "and holding it close against you, its feet tucked. Always support the back legs: a kick can break its back. "
      "Never lift by the ears or scruff alone. Hold it facing your elbow so it can tuck its head."),
-    (r"\brabbits?\b[^?]*\b(?:losing|lost) (?:its |her |his )?fur\b|\bfur loss\b[^?]*\brabbits?\b|\bbald (?:spots?|patch\w*)\b[^?]*\brabbits?\b",
+    (r"\brabbits?\b[^?]*\b(?:losing|lost) (?:its |her |his )?fur\b|\bfur loss\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bfur\b[^?]*\bfalling out\b|\bbald (?:spots?|patch\w*)\b[^?]*\brabbits?\b",
      "A rabbit losing fur: molting (in patches, two to four times a year, normal: brush it out); a doe pulling fur to "
      "line a nest (she may be pregnant); fur mites (dandruff-like flakes) or ringworm; or rabbits barbering each other "
      "from boredom or dominance. Bald, scabby or red skin, or loss with itching, needs a vet."),
