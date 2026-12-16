@@ -77,6 +77,14 @@ CALM = [
      "is too high for the bit, or the bit or blade is dull or gummed with pitch. Clean it (a pitch remover or oven "
      "cleaner on the cutter, then rinse), sharpen or replace it, feed at a steady pace without stopping, and take "
      "shallower passes; a light last pass cleans up a scorched edge. Cherry and maple scorch easiest."),
+    # a bit that's burning, said with nothing after it (the hundred-and-thirteenth mixed day, 2026-12-16: "the drill bit
+    # is burning" got the house-fire reply)
+    (r"\b" + _T + r"(?:drill bit|router bit|bit|saw blade|blade|hole saw|forstner bit|spade bit) (?:is |keeps )?"
+     r"(?:burning|smoking|scorching|getting (?:too )?hot)(?:\s*(?:up)?)?(?=\s*(?:$|[.!?]))",
+     "Stop and let it cool before you touch it (a bit gets hot enough to burn skin). A drill bit smoking or burning "
+     "the wood is almost always dull, spinning too fast for its size, or packed with chips: slow the drill down for "
+     "big bits and hard wood, back it out every half inch or so to clear the chips, and sharpen or replace it. Metal "
+     "needs slow speed and a drop of cutting oil. " + _CHECK_NUMBER),
     (r"\b" + _T + r"(?:smoke (?:alarm|detector)|fire alarm) (?:is |keeps |keep |started |has been )?(?:beeping|chirping)(?: every (?:minute|few minutes|so "
      r"often|once in a while)| once in a while| now and then)?(?=\s*(?:$|[.!?]|and it'?s? (?:driving|annoying)))",
      "A short chirp every minute or so is almost always a low battery: change it (or the backup battery in a wired "

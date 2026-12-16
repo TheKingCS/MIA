@@ -4219,6 +4219,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-thirteenth mixed day (the wood shop said as it is, 2026-12-16: 11 of 30 went to the model and "the
+    # drill bit is burning" got the house-fire reply; craft_rules' WOOD_FOUR rows for warping, splitting, a cloudy
+    # finish, a drying bowl, a dull blade, tearout and sap; blotchy pine, a cracked board, cloudy epoxy and a tacky oil
+    # finish had answers)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |this |a )(?:wood|board|boards|lumber|tabletop|top) (?:is|are) (?:warping|twisting|bowing)|(?:the |my |our |this |a )stain is blotchy(?: on (?:the |my )?\w+)?|(?:the |my |our |this |a )(?:finish|poly|polyurethane|lacquer) is (?:cloudy|milky)|(?:the |my |our |this |a )(?:wood|board|log|lumber) is splitting|(?:the |my |our |this |a )cutting board cracked|(?:the |my |our |this |a )bowl cracked while drying|(?:the |my |our |this |a )(?:table saw |circular saw |miter saw )?blade is dull|(?:the |my |our |this |a )(?:hand )?plane is tearing out the grain|(?:the |my |our |this |a )epoxy is cloudy|(?:the |my |our |this |a )oil finish is still tacky|(?:the |my |our |this |a )(?:pine )?sap is bleeding through the paint"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my )?band ?saw(?: blade)? (?:keeps |is )?(?:wandering|drifting)"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-twelfth mixed day (preserving troubles said as they are, 2026-12-16: 10 of 30 went to the model and
     # moldy kombucha got the house's mold; kitchen_making's PRESERVING_TWO rows for it, moldy jerky, a strong kraut and
     # soured milk; a popped lid, runny jelly, siphoning, a broken jar, floating eggs, off meat and a vinegar mother had

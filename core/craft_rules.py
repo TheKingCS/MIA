@@ -4030,6 +4030,47 @@ WOOD_THREE = (
 )
 
 
+WOOD_FOUR = (  # a hundred-and-thirteenth mixed day (2026-12-16): the wood shop's troubles said as they are, last
+    (r"\b(?:wood|board|boards|lumber|plank|planks|panel|top|tabletop)\b[^?]*\b(?:is |are |keeps? )?(?:warping|warped|twisting|twisted|bowing|bowed)\b",
+     "Warping is wood moving with moisture: the wet side swells. Let lumber sit in the shop a week or two, stacked "
+     "flat with sticks between boards so air reaches both faces, and weigh the top. Mill it in stages (rough, rest a "
+     "day, then final size), finish both sides of a piece the same, and leave room for a top to move: fasteners in "
+     "slots, never glued across the grain. A warped board can often be flattened by wetting the hollow side and "
+     "clamping or weighting it flat to dry, or by planing it flat if it's thick enough."),
+    (r"\b(?:wood|board|boards|log|logs|lumber|end grain|ends?)\b[^?]*\b(?:is |are |keeps? )?(?:splitting|checking|cracking at the ends?)\b",
+     "Wood splitting at the ends is checking: the end grain dries faster than the rest. Seal the ends of logs and "
+     "rough lumber right away with a wax end sealer (Anchorseal) or old latex paint, and dry it slowly in the shade "
+     "with air around it. Split ends get trimmed off; small checks in a finished piece can be filled with epoxy or "
+     "a glue-and-sawdust mix. Splitting at a screw or nail means it needs a pilot hole."),
+    (r"\b(?:finish|poly|polyurethane|lacquer|varnish|clear coat|shellac)\b[^?]*\b(?:is |went |turned |looks )?(?:cloudy|milky|hazy|white|foggy)\b",
+     "A cloudy or milky finish: moisture trapped as it dried (blushing), from humid air or sprayed in the cold. On "
+     "lacquer or shellac, a light pass of lacquer retarder or a hair dryer on low often clears it; on polyurethane, "
+     "let it cure, sand it smooth with 320 grit and recoat on a dry day. Water-based finish over a stain that wasn't "
+     "dry also clouds: give oil stain a full day first."),
+    (r"\bbowls?\b[^?]*\b(?:cracked|cracking|split|splitting)\b[^?]*\b(?:drying|dried|while it dried)\b|\bbowls?\b[^?]*\b(?:cracked|split) while drying\b",
+     "A turned bowl cracking as it dried: green wood dried too fast. Rough-turn it to a wall about 10% of its "
+     "diameter, even all over, seal the end grain, and dry it slowly in a paper bag with its own shavings (turn the "
+     "bag inside out every few days) or in a cool spot out of the sun for a few months, weighing it until it stops "
+     "losing weight. Then turn it to final shape. Cut the pith out of the blank: it nearly always cracks."),
+    (r"^(?!.*\b(?:knife|knives|mower|razor|skates?|scissors|axe|machete|hatchet|chisel|plane iron|wiper)\b).*\b(?:table saw |circular saw |miter saw |saw )?blade\b[^?]*\b(?:is |seems |getting )?dull\b",
+     "A dull saw blade burns the wood, needs more push, chips the edges and makes the motor labor. First clean it: "
+     "pitch build-up acts like dullness (soak it in a blade cleaner or simple green, then scrub the teeth). If it "
+     "still burns, have a carbide blade sharpened at a saw shop (much cheaper than new, several times over its "
+     "life) or replace it. Unplug the saw before you change it."),
+    (r"\b(?:plane|planer|jointer|router|wood|grain|board)\b[^?]*\b(?:is |keeps? )?(?:tearing out|tear ?out|chipping out|ripping out) (?:the )?(?:grain|wood|edges?)?\b|\btear ?out\b",
+     "Tearout comes from cutting against the grain, where fibers lift ahead of the blade instead of being cut. Read "
+     "the grain and plane or feed so the fibers run downhill away from you, flip the board if it tears, and take "
+     "lighter passes. On a hand plane: a sharp iron, the chip breaker set close (about 1/32 in), a tight mouth, and "
+     "skew the plane. On a jointer or planer: sharp knives and a slower feed. Figured wood tears either way: finish "
+     "it with a card scraper or sanding."),
+    (r"\b(?:sap|pitch|resin|knots?|tannins?)\b[^?]*\b(?:bleeding|bleeds?|coming|showing|seeping) (?:through|out|thru)\b",
+     "Sap and knots bleeding through paint: seal them first with a shellac-based primer (BIN or Zinsser's shellac "
+     "primer is made for it), two coats over the knots, then prime and paint. Oil primer helps less, and latex alone "
+     "won't stop it. Wipe weeping sap off with mineral spirits first; kiln-dried lumber, where the sap is set, "
+     "bleeds least."),
+)
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_TWO`, a mending
     basket's questions and a bird feeder, first; `MEND_HOW`, `WOOD_HOW`, then
@@ -4056,9 +4097,11 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     checked first, then `CLAY` (clay, pots, baskets, ink, paint
     and brooms), then `FIBER` (fleece to
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary); `WOOD_THREE`,
-    a third round of woodworking, is checked last."""
+    a third round of woodworking, is checked next, and `WOOD_FOUR` (the wood shop's troubles said as they are:
+    warping, splitting, a cloudy finish, a drying bowl cracking, a dull blade, tearout, sap through paint) last,
+    filling only what the older rows don't answer."""
     said = str(words or "")
-    for pattern, answer in MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
