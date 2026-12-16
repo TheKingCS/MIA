@@ -2469,6 +2469,89 @@ WOODTURN = (
 # melt-and-pour, body butter, beard oil and wax's flash point; goat milk soap's row stays HOMEMADE's.
 SOAP = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
+    # a hundred-and-fourth mixed day (2026-12-16): soap, candles, tallow, leather, hides and balms said as they are
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:seized|seizing|seize\w*|set up (?:too fast|in the pot)|turned (?:solid|to cement))\b",
+     "Soap seizing (the batter goes thick as oatmeal in seconds): usually a fragrance oil that speeds trace (florals "
+     "and spices do), or oils and lye too hot. Stop blending, glop it into the mold fast and bang out the air; it'll "
+     "look rustic but cure fine. If it set in the pot, cook it as hot process in a slow cooker until it's glossy, "
+     "then mold it. Next time test a new fragrance in a small batch and soap cooler (about 100°F)." + LYE),
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:oily|oil|liquid|wet) (?:pockets?|pools?|spots?|layer)\b|^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:separated|separating)\b",
+     "Pockets of oil or liquid in soap: the batter separated, from false trace (thick from cool oils, not real "
+     "mixing), stirring too little, or overheating. Clear liquid pockets can be lye: wear gloves, and touch a pH "
+     "strip to them; a sharp sting or a pH over about 10 means it's lye-heavy. Grate it and rebatch it (cook with a "
+     "little water until even, then pH test), or throw it out. Next time stick-blend to real trace." + LYE),
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:sweating|beading|weeping|dew|wet on (?:the )?(?:top|outside))\b",
+     "Soap sweating (little beads of water on the bars): glycerin pulling water out of humid air. It's harmless. "
+     "Wipe the bars, cure them where air moves (a fan helps), and wrap or box them only once they're cured and dry. "
+     "Soap cooked hot or with lots of honey or sugar sweats more."),
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:rancid|smells? (?:off|bad|like old oil|like crayons)|orange spots?|brown spots?|dos)\b|\bdreaded orange spots?\b",
+     "Orange spots or a rancid smell in soap (DOS): the extra, unsaponified oil went rancid. Causes: old oils, a lot of "
+     "soft oils (sunflower, grapeseed, flax), too high a superfat, humid storage, or bars touching metal. Cut out "
+     "small spots and use the soap; badly rancid soap is best tossed. Use fresh oils, keep the superfat about 5%, add "
+     "rosemary extract to the oils, and cure and store bars cool, dry and airy."),
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:won'?t|will not|isn'?t|not|never) (?:trace|tracing|coming to trace|reach(?:ing)? trace|thicken\w*)\b",
+     "Soap that won't trace: a stick blender, in short bursts with stirring between, gets most recipes there in a "
+     "few minutes; by hand it can take an hour. A lot of olive or other soft oil, extra water, or cool oils make it "
+     "slow. Check your weights against a lye calculator: too little lye never traces. Don't mistake cool oils "
+     "thickening for trace." + LYE),
+    (r"\blye (?:solution|water|mix\w*)\b[^?]*\b(?:cloudy|milky|murky|white)\b|\b(?:cloudy|milky) lye\b",
+     "Cloudy lye water: often it clears as the lye fully dissolves and cools. Lasting cloudiness or white bits are "
+     "carbonate, from minerals in tap water or old lye that took in air; use distilled water and lye from a sealed "
+     "container. Strain out undissolved bits through a stainless sieve before adding it to the oils." + LYE),
+    (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:too )?(?:harsh|drying|burns?|stings?|zaps?|lye[- ]heavy|irritat\w*)\b",
+     "Harsh soap: it may just need its cure (4 to 6 weeks for cold process; it gets milder as it dries). Test with a pH "
+     "strip on a wet lather: 8 to 10 is soap, over 10 is too much lye. Lye-heavy soap can be grated and rebatched with "
+     "extra oil (run the numbers in a lye calculator), or used for laundry. Check your scale and recipe; never measure "
+     "lye by volume." + LYE),
+    (r"\bcandles?\b[^?]*\b(?:smoking|smokes|smoky|black smoke|soot\w*)\b",
+     "A smoking candle: trim the wick to about 1/4 in before every lighting, keep it out of drafts, and blow it out "
+     "rather than letting it burn down to a long wick. A candle that still smokes with a short wick has too big a "
+     "wick for its size: go down a size next time."),
+    (r"\bbeeswax\b[^?]*\b(?:white|bloom\w*|powdery|chalky|haze|hazy)\b",
+     "White bloom on beeswax is natural and harmless, a sign of pure beeswax: some of its compounds rise to the "
+     "surface in cool weather. Rub it off with a soft cloth or warm it briefly with a hair dryer, and the shine comes "
+     "back."),
+    (r"\bcandles?\b[^?]*\b(?:cracked|cracking|cracks)\b",
+     "Cracked candles: they cooled too fast, set on a cold surface, in a draft or the fridge. Pour at the wax maker's "
+     "temperature, warm the molds or jars first, and let them cool slowly at room temperature. Beeswax cracks most; "
+     "a top-up pour of melted wax fills cracks and sinkholes."),
+    (r"\btallow\b[^?]*\b(?:smells?|stinks?|smelly|beefy|rancid)\b",
+     "Smelly tallow: render it again, wet. Melt it with an equal amount of water and a spoon of salt, simmer an hour, "
+     "strain, let it set in the fridge, lift off the clean fat cake and scrape the gunk underneath. Repeat once or "
+     "twice for soap or candles. Suet from around the kidneys smells least. Tallow that smells sour or like old oil "
+     "has gone rancid: toss it."),
+    (r"\bleather\b[^?]*\b(?:is |got |too )?(?:stiff|hard|rigid|dried out|dry)\b",
+     "Stiff leather: veg-tan is stiff by nature and softens with use. Rub in a little neat's-foot oil or a leather "
+     "conditioner, warmed, in thin coats a day apart, flexing it as it soaks in; don't drown it, too much oil goes "
+     "limp and dark. Boots and belts soften fastest by wearing. Old leather that cracks when bent may be past saving."),
+    (r"\bleather\b[^?]*\b(?:mold\w*|mildew\w*|fuzz\w*)\b",
+     "Moldy leather: take it outdoors, brush off the mold, then wipe it with equal parts rubbing alcohol and water "
+     "(or a little saddle soap), let it dry slowly away from heat and sun, and condition it after. Store leather where "
+     "air moves, never in plastic, and keep it dry; mold comes back in a damp closet."),
+    (r"\brawhide\b[^?]*\b(?:too )?(?:hard|stiff|rigid)\b",
+     "Rawhide is meant to dry hard: that's what makes it rawhide. Soak it in water until it's floppy to cut, shape or "
+     "lace it, and it hardens again as it dries. For soft hide you have to tan it (brain or bark tanning) and work it "
+     "while it dries."),
+    (r"\b(?:hide|skin|pelt)\b[^?]*\b(?:slipping|slip|losing|shedding) (?:its |the )?(?:hair|fur)\b|\bhair slip\w*\b",
+     "Hair slipping on a hide: bacteria started on it, from warmth or delay before it was salted. If you wanted hair "
+     "on, those spots won't hold: salt the rest heavily now and keep it cool, and next time skin, cool and salt the "
+     "same day. If you're making buckskin with the hair off, slip doesn't matter; carry on."),
+    (r"\b(?:hide|buckskin|deer ?skin|pelt)\b[^?]*\b(?:stiff|hard|crunchy|like cardboard)\b",
+     "A tanned hide that dried stiff wasn't worked while it dried. Wet it again (brain-tanned hides take a dip with "
+     "more brains or oil), wring it, then keep it moving as it dries: stretch, pull it over a post or a cable, rub "
+     "it, for hours, until it's fully dry. It's soft only if it never sits still drying. Smoke it after, so it stays "
+     "soft when wet."),
+    (r"\blip balm\b[^?]*\b(?:grainy|gritty|lumpy|bumpy)\b|\b(?:shea|body) butter\b[^?]*\b(?:grainy|gritty|lumpy)\b",
+     "Grainy lip balm or body butter: shea or mango butter cooled slowly and formed crystals. Melt it again, hold it "
+     "at about 175°F for 20 minutes, then pour and cool it fast in the fridge or freezer. It's still fine to use."),
+    (r"\b(?:lotion|cream|emulsion)\b[^?]*\b(?:separated|separating|split|curdl\w*|watery)\b",
+     "Lotion separating: beeswax doesn't hold water and oil together. Use an emulsifying wax (about 3 to 5% of the "
+     "batch), heat the water part and the oil part each to about 160°F, and blend them hot, then stir as it cools. Any "
+     "lotion with water in it needs a broad-spectrum preservative or the fridge and a week's use: it grows mold and "
+     "germs you can't see."),
+    (r"\b(?:salve|balm|ointment)\b[^?]*\b(?:too )?(?:hard|stiff|firm|solid)\b",
+     "A salve too hard: too much beeswax. Melt it again and stir in oil, about a tablespoon per ounce of salve, "
+     "testing a drop on a cold spoon until it's right. About 1 part beeswax to 4 or 5 parts oil makes a soft salve."),
     (r"\blye\b[^?]*\b(?:hot|heat\w*|warm\w*|steam\w*|fum\w*|boil\w*)\b",
      "Lye getting hot in the water is normal: it can come near boiling on its own. Stir with stainless steel or "
      "heat-safe plastic, outside or by an open window, and don't breathe the fumes for the first minute. Always lye "
@@ -3424,7 +3507,7 @@ MEND_TWO = (  # a sewing and mending sweep, 2026-12-13: the questions a mending 
      "Sinkholes in a homemade candle come from wax shrinking as it cools. Poke a couple of holes near the wick while "
      "it's still soft and do a second pour of the same wax a few degrees hotter to fill them, warm the jars or mold "
      "before pouring, pour at the temperature the wax maker gives, and let it cool slowly away from drafts."),
-    (r"\bcandle\b[^?]*\b(?:won'?t|doesn'?t|will not|keeps?) (?:stay lit|stay burning|going out|stay on)\b|\bcandle\b[^?]*\bkeeps? (?:going out|drowning)\b",
+    (r"\bcandle\b[^?]*\b(?:won'?t|doesn'?t|will not|keeps?) (?:stay lit|stay burning|going out|stay on)\b|\bcandle\b[^?]*\bkeeps? (?:going out|drowning)\b|\bcandle\b[^?]*\bwick\b[^?]*\b(?:is )?too (?:small|thin|short)\b",
      "A candle that won't stay lit usually has a wick too small for the wax, so it drowns in its own pool: trim the "
      "wick to a quarter inch, pour off a little of the melted wax, and for homemade candles go up a wick size. A wick "
      "that's curled under, damp, or primed poorly also goes out. Never leave a burning candle unattended."),

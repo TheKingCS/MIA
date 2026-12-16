@@ -4212,6 +4212,14 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-fourth mixed day (soap, candles, tallow, leather, hides and balms said as they are, 2026-12-16:
+    # 28 of 30 went to the model; seizing, oil pockets, sweating, rancid spots, trace, cloudy lye, harsh soap,
+    # smoking, bloom, cracks, tallow, stiff and moldy leather, rawhide, hair slip, a stiff hide, grainy balm, lotion
+    # and salve rows; soft, ash, crumbly, sinkholes, cracked leather and loose stitches had answers; "the candle wick
+    # keeps drowning" reaches the drowning floor, left for the owner to decide)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )soap is (?:too )?soft|(?:the |my |our |a |an )soap has white powder on (?:top|it)|(?:the |my |our |a |an )soap seized(?: in the pot)?|(?:the |my |our |a |an )soap is crumbly|(?:the |my |our |a |an )soap has oily pockets|(?:the |my |our |a |an )soap cracked(?: on top)?|(?:the |my |our |a |an )soap is sweating|(?:the |my |our |a |an )soap smells rancid|(?:the |my |our |a |an )soap won'?t trace|(?:the |my |our |a |an )soap has orange spots|(?:the |my |our |a |an )lye (?:solution|water) is cloudy|(?:the |my |our |a |an )soap is too harsh|(?:the |my |our |a |an )candle wick is too small|(?:the |my |our |a |an )candles? (?:have|has) sinkholes?|(?:the |my |our |a |an )candle is smoking|(?:the |my |our |a |an )beeswax candles? (?:have|has) (?:a )?white bloom|(?:the |my |our |a |an )candles? cracked|(?:the |my |our |a |an )tallow smells|(?:the |my |our |a |an )leather is too stiff|(?:the |my |our |a |an )leather cracked|(?:the |my |our |a |an )leather got moldy|(?:the |my |our |a |an )leather stitch(?:es|ing) came loose|(?:the |my |our |a |an )rawhide is too hard|(?:the |my |our |a |an )hide is slipping(?: its)? hair|(?:the |my |our |a |an )deer ?hide is stiff after tanning|(?:the |my |our |a |an )lip balm is grainy|(?:the |my |our |a |an )lotion separated|(?:the |my |our |a |an )salve is too hard"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-third mixed day (canning and preserving said as they are, 2026-12-16: 17 of 30 went to the
     # model; stiff jam, floating fruit, brown applesauce, a canner gauge, a lid unsealed in storage, blue garlic,
     # frozen corn, watery salsa, rusty rings and fat on canned meat rows; buckled lids, cracked jars, siphoning,
