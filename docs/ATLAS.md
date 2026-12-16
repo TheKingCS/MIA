@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2805 files, 577,588 lines; 2805 files describe themselves; 28,685 of 28,831 classes and functions are documented.
+2807 files, 577,881 lines; 2807 files describe themselves; 28,694 of 28,840 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-957 files, 323,813 lines; 13,643 of 13,721 classes and functions documented
+958 files, 323,999 lines; 13,645 of 13,723 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -828,6 +828,7 @@
 - `core/theme_picture.py`: A theme from a picture (prompt 24 §9, appearance phase A7, DEC-0184): "make a theme from this photo" or "from my ocean painting". The palette is read in code (Pillow's median cut), never chosen by the model, so the same picture always gives the same theme, and the result goes through the same checks
 - `core/themes.py`: MIA's themes (DEC-0136, Zac 2026-11-08: "One MIA. Multiple interface experiences. Unlimited visual possibilities."). A theme is data, not code: the design tokens it changes (colours, panels, type, shape, motion, an extra backdrop layer), the material its panels are made of, and the 3D room's light. 
 - `core/tile_fetch_worker.py`: Fetches individual missing basemap tiles off the GUI thread for gui/widgets/tile_map_view.py's live pan/zoom — same "network I/O never blocks a paint/input handler" reasoning as modules/field_kit/port_scan_worker.py's PortScanWorker, but shaped as a long-lived queue-processing thread rather than a o
+- `core/time_help.py`: Time and getting things done, said as they are, in code (a hundred-and-twenty-third mixed sweep, 2026-12-16: all 30 of 30 sentences like "I procrastinate too much", "I keep forgetting appointments" and "I never finish projects" went to the model). What it does: gives the usual first steps for procra
 - `core/today.py`: "Today" (2026-10-01): one list of what needs you today, from every app, so nobody has to open eight screens to find out. Shown at the top of Home (gui/home_dashboard.py), on the phone (`/api/today`), and by the Assistant ("what's on today?"). `week_days` is the Dashboard's Your Week (DEC-0153): toda
 - `core/tool_args.py`: A tool's arguments as he could have said them (the Fable audit, 2026-11-25: the local model fills a tool's details with placeholders, and about 65 of the tools that write records saved them: a bill named "bill reminders" for $0.00 due "null", a debt's balance set to 0, an alarm at "25:99", a sale of
 - `core/tool_loop.py`: The tool loop (DEC-0052 step 2b; docs/REASONING_PLAN.md section 3b; docs/TOOL_CALLING_RESEARCH.md R4). Before: a turn was one round; the model picked lookups, MIA said each result as it was, and nothing was combined or followed up. Now, when the model asks only to *look things up*:
@@ -1263,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1424 files, 166,880 lines; 12,590 of 12,658 classes and functions documented
+1425 files, 166,987 lines; 12,597 of 12,665 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2024,6 +2025,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_twelve.py`: The hundred-and-twelfth mixed day sweep: preserving troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty.py`: The hundred-and-twentieth mixed day sweep: sleep said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_one.py`: The hundred-and-twenty-first mixed day sweep: shopping and errands said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_twenty_three.py`: The hundred-and-twenty-third mixed day sweep: time and getting things done, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_two.py`: The hundred-and-twenty-second mixed day sweep: learning and hobbies said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_two.py`: The hundred-and-second mixed day sweep: berries, grapes, rhubarb and asparagus said as they are.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.

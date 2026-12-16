@@ -50,7 +50,8 @@
       "suggest_mission",
       "add_mission_reward",
       "count_toward_mission",
-      "make_adventure"
+      "make_adventure",
+      "time_help"
     ],
     "actions": [
       "mission.abandon",
@@ -106,7 +107,8 @@
       "mission.trophy": "act_within_grant",
       "objective.count": "act_within_grant",
       "make_adventure": "act_within_grant",
-      "mission.adventure": "act_within_grant"
+      "mission.adventure": "act_within_grant",
+      "time_help": "observe"
     },
     "outside": []
   },

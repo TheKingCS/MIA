@@ -450,7 +450,8 @@ _REMIND_FIRST = re.compile(r"^(?P<lead>\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s
 _EVERY = r"(monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
 _REMIND_EVERY = re.compile(
     r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+|would you\s+)?"
-    r"(?:remind me (?:to\s+(?P<what1>.+?)\s+)?every\s+" + _EVERY + r"(?:\s+to\s+(?P<what2>.+?))?|"
+    r"(?:remind me (?:to\s+(?P<what1>.+?)\s+)?every\s+" + _EVERY +
+    r"(?:\s+at\s+(?P<h0>\d{1,2})(?::(?P<m0>\d{2}))?\s*(?P<ap0>am|pm)?)?(?:\s+to\s+(?P<what2>.+?))?|"
     r"(?:automate|set up|add|make|create|schedule)\s+(?:a\s+)?(?:weekly\s+)?reminder\s+(?:for\s+)?every\s+"
     + _EVERY.replace("(", "(?P<day2>", 1) + r"\s+to\s+(?P<what3>.+?))"
     r"(?:\s+at\s+(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)?)?\s*[.!?]?\s*$", re.I)
@@ -556,7 +557,7 @@ def _weekly_reminder_reply(context, prompt: str):
     weekly event on his calendar from the next one of that weekday, through add_calendar_event (undoable). None
     otherwise.
     An aside (", or is that too much?") and a time said at its end ("at 9 tonight", "at noon") come out of the
-    title."""
+    title; a time can also follow the weekday ("every Sunday at 4pm to call my mom", sweep 123)."""
     from datetime import date as _date, timedelta
 
     found = _REMIND_EVERY.match(prompt.replace("’", "'"))
@@ -570,7 +571,7 @@ def _weekly_reminder_reply(context, prompt: str):
         return None
     clock = re.search(r"\s+at\s+(noon|midnight|\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?:\s+(tonight|in the (?:morning|"
                       r"afternoon|evening)|at night))?\s*$", what, re.I)
-    if clock and not found.group("h"):  # "check the filter at 9 tonight", "at noon": the time, out of the title
+    if clock and not found.group("h") and not found.group("h0"):  # "check the filter at 9 tonight", "at noon": the time, out of the title
         what = what[:clock.start()].strip()
         word, part = clock.group(1).lower(), (clock.group(4) or "").lower()
         hour = 12 if word == "noon" else 0 if word == "midnight" else int(word)
@@ -590,10 +591,11 @@ def _weekly_reminder_reply(context, prompt: str):
     args = {"title": what[:1].upper() + what[1:], "date": first.isoformat(), "recurrence": "weekly"}
     if found_time:
         args["time"] = found_time
-    if found.group("h"):
-        hour, minute = int(found.group("h")), int(found.group("m") or 0)
-        hour += 12 if (found.group("ap") or "").lower() == "pm" and hour < 12 else 0
-        hour = 0 if (found.group("ap") or "").lower() == "am" and hour == 12 else hour
+    said_h, said_m, said_ap = (("h", "m", "ap") if found.group("h") else ("h0", "m0", "ap0"))
+    if found.group(said_h):  # "at 9" at the end, or "every Sunday at 4pm to call my mom" (sweep 123)
+        hour, minute = int(found.group(said_h)), int(found.group(said_m) or 0)
+        hour += 12 if (found.group(said_ap) or "").lower() == "pm" and hour < 12 else 0
+        hour = 0 if (found.group(said_ap) or "").lower() == "am" and hour == 12 else hour
         if hour < 24 and minute < 60:
             args["time"] = f"{hour:02d}:{minute:02d}"
     try:
@@ -10112,6 +10114,41 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # time and getting things done said as they are (a hundred-and-twenty-third mixed sweep, 2026-12-16: 30 of 30
+    # went to the model); core/time_help decides ("I'm overwhelmed" and "I don't know what to do first" stay the plan
+    # mode's, core/conversation_modes._PLAN: the model helps make it smaller)
+    ("time_help", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"i (?:procrastinate|put things off)(?: too much| a lot| all the time)?|"
+                             r"i keep putting off (?:the |my )?[a-z ]{2,25}|"
+                             r"i (?:have|got) (?:too much|so much|way too much) to do|"
+                             r"i (?:keep |always )?forget(?:ting)? (?:my )?(?:appointments|meetings)|"
+                             r"i (?:keep )?miss(?:ing)? (?:appointments|deadlines)|"
+                             r"i (?:never|can'?t) finish (?:my )?projects|i start things and never finish(?: them)?|"
+                             r"i have too many projects(?: going)?|"
+                             r"i (?:waste|spend) (?:too much|so much|all my) time (?:on|scrolling) (?:my |the )?(?:phone|"
+                             r"facebook|youtube|tiktok|internet)|"
+                             r"i (?:can'?t|cannot) get (?:going|started) in the mornings?|"
+                             r"i'?m always (?:running )?late|"
+                             r"i keep getting interrupted|"
+                             r"i (?:have|got) no (?:free|spare) time|"
+                             r"i (?:keep )?forget(?:ting)? to take (?:my )?(?:vitamins|pills|meds|medicine)|"
+                             r"i (?:can'?t|cannot) say no(?: to people)?|i'?m bad at saying no|"
+                             r"i work too much|"
+                             r"the (?:house|place) is (?:a mess|messy)(?: and i can'?t keep up)?|i can'?t keep up with "
+                             r"(?:the )?(?:house|cleaning|chores)|"
+                             r"i (?:keep|always) (?:losing|misplacing) my (?:keys|wallet|glasses)|"
+                             r"i (?:keep |always )?forget(?:ting)? to water (?:the |my )?(?:plants|garden|houseplants)|"
+                             r"i (?:have a hard time|have trouble|can'?t) (?:focusing|focus|concentrating)|"
+                             r"i get nothing done on (?:the )?weekends?|"
+                             r"i (?:feel|am|'m) behind on everything|"
+                             r"i (?:keep |always )?forget(?:ting)? to call (?:my )?(?:mom|mum|dad|mother|father|parents|"
+                             r"grandma|grandpa|brother|sister)|"
+                             r"i (?:spend|waste) (?:all day|too much time|hours) on (?:email|emails)|"
+                             r"i (?:want|need) to (?:be|get) (?:more )?organi[sz]ed|"
+                             r"my to-?do list never ends|"
+                             r"i'?m bad at planning|"
+                             r"i (?:want|need) a better routine"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # practice and learning troubles said as they are (a hundred-and-twenty-second mixed sweep, 2026-12-16: 27 of 30
     # went to the model); core/practice_help decides
     ("practice_help", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -11657,7 +11694,7 @@ def found_words_need_recipes(context, said: str):
 
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
-    own gate lets it (practice help only when core/practice_help has a row for it, one of the land's sums only when
+    own gate lets it (practice help and time help only when core/practice_help or core/time_help has a row for it, one of the land's sums only when
     core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
@@ -11747,6 +11784,11 @@ def _own_tool_for(context, said: str):
 
             if _cg.grow_rule(context, said) is None:
                 continue  # a crop its table has, never any "why are my ..."
+        if name == "time_help":
+            from core import time_help as _tm
+
+            if _tm.time_help(context, said) is None:
+                continue  # a trouble its table has
         if name == "practice_help":
             from core import practice_help as _ph
 
