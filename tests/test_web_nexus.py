@@ -21,9 +21,10 @@ def test_what_needs_you_counts_in_the_owning_area_and_its_destination():
 
 
 def test_going_to_a_destination_or_subdashboard_by_its_name_or_an_everyday_name():
+    """A destination or subdashboard is found by its name or an everyday one, and opens its own page."""
     assert wants_area("Take me to the garage") == ("hub.html?area=garage", "Garage")
-    assert wants_area("open the homestead") == ("hub.html?area=homestead", "Homestead")
-    assert wants_area("open plants and animals") == ("hub.html?area=homestead", "Homestead")
+    assert wants_area("open the homestead") == ("homestead-board.html", "Homestead")  # its dashboard, DEC-0313
+    assert wants_area("open plants and animals") == ("homestead-board.html", "Homestead")
     assert wants_area("go to my money") == ("hub.html?area=finances", "Finances")
     assert wants_area("open AI tools") == ("hub.html?area=ai_tools", "AI Tools")
     assert wants_area("show me personal tools") == ("hub.html?area=personal_tools", "Personal Tools")

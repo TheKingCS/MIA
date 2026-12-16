@@ -85,6 +85,7 @@ def test_a_rooms_doors_count_todays_items_in_their_app(shop, monkeypatch):
 
 
 def test_a_subdashboards_door_counts_the_items_of_the_apps_inside_it(shop, monkeypatch):
+    """A subdashboard's door counts what's inside it and opens its page (the Homestead's dashboard since DEC-0313)."""
     import core.web_nexus as nexus
     from core.web_environments import room
 
@@ -95,5 +96,5 @@ def test_a_subdashboards_door_counts_the_items_of_the_apps_inside_it(shop, monke
         {"when": "overdue", "title": "Water the beds", "detail": "", "module_id": "greenhouse"}])
     found = room(ctx, "home")
     homestead = next(d for d in found["doors"] if d["id"] == "homestead")
-    assert homestead["needs"] == 2 and homestead["page"] == "hub.html?area=homestead"
+    assert homestead["needs"] == 2 and homestead["page"] == "homestead-board.html"  # its dashboard, DEC-0313
     assert [n["page"] for n in found["needs"]] == ["flock.html", "greenhouse.html"]
