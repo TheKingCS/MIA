@@ -10087,7 +10087,8 @@ _OWN_TOOLS = (
                              r"malware|hacked|router|modem|earbuds|headphones|airpods|speaker|browser|cache|cookies|"
                              r"storage|hard drive|disk|program|app|apps|software|uninstall|back ?up|two[- ]?(?:step|"
                              r"factor)|2fa|authenticator|sound|audio|excel|word|battery|charging|charger|won'?t charge|shortcuts?|copy and "
-                             r"paste|pop ?-?up)\b", re.I), True),
+                             r"paste|pop ?-?up|tv|television|mouse|keyboard|webcam|camera|usb|flash drive|thumb drive|sd card|external "
+                             r"drive|spam|junk mail|account|photos?|pictures?|files?|calls?)\b", re.I), True),
 )
 
 

@@ -53,10 +53,12 @@ def test_each_fix_by_its_words():
 
 def test_what_is_never_these():
     """A relationship, a computer mouse, jeans, mold on bread and an open door never a house fix; a hole in jeans is
-    mending's since the mending sweep (2026-12-11), never the house's."""
-    for words in ("how do I fix my relationship?", "why is my wife mad?", "my mouse won't click",
+    mending's since the mending sweep (2026-12-11), never the house's; a computer mouse is computer help's since
+    the hundred-and-eighteenth sweep (2026-12-16, DEC-0314), never the house's."""
+    for words in ("how do I fix my relationship?", "why is my wife mad?",
                   "the door is open", "my bread has mold", "how do I get rid of mold on my cheese?"):
         assert _route(words) is None, words
+    assert _route("my mouse won't click") == ("tech_help", True)
     assert _route("how do I fix a hole in my jeans?") == ("craft_rule", True)
 
 

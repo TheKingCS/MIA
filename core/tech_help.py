@@ -7,7 +7,10 @@ herself; a kitchen sweep, 2026-12-11, had found all 40 of a computer-and-phone p
 gives the usual first steps for everyday troubles and how-tos on a Windows computer and an Android phone (the devices
 MIA runs on, DEC-0015), with an iPhone's where it differs: a slow or frozen computer, Wi-Fi and the internet,
 Bluetooth, a printer, sound, storage, backups, screenshots, updates, viruses and scam pop-ups, passwords and
-two-step sign-in, a lost phone, charging and battery, moving files, uninstalling.
+two-step sign-in, a lost phone, charging and battery, moving files, uninstalling; and (sweep 118, 2026-12-16) a
+phone call's sound, a stuck update, a hacked account, a cracked or wet or hot phone, a loud fan, a TV with no signal,
+a mouse, a keyboard's layout, spam, a phone that won't ring, router lights, a photo deleted by accident, a webcam
+and a USB drive.
 
 How: `tech_help(context, words)` checks `RULES` in order (each a pattern needing both its subject and the trouble or
 the task) and returns the first answer, else None, so a question it has no row for goes to her model as before. Never
@@ -39,6 +42,25 @@ FROZEN_PROGRAM = ("For one program: press Ctrl+Shift+Esc for Task Manager, click
                   "button in the corner. Only if nothing answers, hold the power button for 10 seconds; anything "
                   "unsaved is lost. If it keeps happening, check Windows Update and that the disk isn't nearly full.")
 
+CALL_SOUND = ("During a call, press the volume up button (call volume is separate from media volume), and check "
+              "the call isn't going to Bluetooth earbuds or a car: tap the speaker or audio button on the call screen "
+              "to choose. Clean the earpiece and microphone holes gently with a soft dry brush, and take off a case or "
+              "screen protector that covers them. Restart the phone. If calls sound bad only at home, it may be weak "
+              "signal: try Wi-Fi calling (Settings, Connections or Network, Wi-Fi calling).")
+
+UPDATE_STUCK = ("Give it time first: a big Windows update can sit at one percentage for an hour or more, so wait at "
+                "least two hours if the drive light still flickers. Don't hold the power button mid-update unless "
+                "nothing has changed for hours, because that can break Windows. If it's truly stuck, hold power for "
+                "10 seconds, start it again, and Windows usually undoes the update by itself. Then Settings, System, "
+                "Troubleshoot, Other troubleshooters, Windows Update, and try again with the charger in.")
+
+ACCOUNT_HACKED = ("From a different device you trust: change that account's password at once (the real site, typed "
+                  "in yourself), then sign out all other sessions in its security settings and turn on two-step "
+                  "sign-in. Check its recovery email and phone haven't been changed, and look for forwarding rules in "
+                  "email settings. Change the password anywhere else you used the same one. Warn your contacts not "
+                  "to trust odd messages from it, and if money or a bank is involved, call the bank now. If you can't "
+                  "get in, use the site's \"account hacked\" or recovery page.")
+
 RULES = (
     # scam pop-ups first: "my computer says it has a virus, call this number"
     (rf"(?=.*\b(?:pop ?-?up|warning|message|screen|says?)\b)(?=.*\b(?:virus|infected|hacked|microsoft support|"
@@ -51,6 +73,11 @@ RULES = (
      "On Windows: Windows key + Shift + S lets you drag around what you want (it's copied, and a click on the "
      "notice saves it). Windows key + PrtScn saves the whole screen to Pictures, Screenshots. On an Android phone: "
      "press Power and Volume Down together for a second. On an iPhone: the side button and Volume Up together."),
+    # an update that won't finish, before a frozen computer (sweep 118: "windows is updating and stuck" got the frozen
+    # program's steps, and holding the power button mid-update is the one thing to avoid)
+    (r"(?=.*\b(?:update|updates|updating|upgrade|upgrading)\b)(?=.*\b(?:stuck|frozen|hung|won'?t finish|forever|"
+     r"taking forever|for hours|not moving|same percent(?:age)?)\b)(?!.*\b(?:app|apps)\b)",
+     UPDATE_STUCK),
     # a frozen program or computer (FROZEN_PROGRAM: also core/calm_checks' answer for "Excel is not responding")
     (rf"(?=.*\b(?:frozen|freezes?|freezing|froze|stuck|hung|not responding|won'?t respond(?:ing)?|locked up|"
      rf"unresponsive)\b)(?=.*\b(?:{_PC}|program|app|screen|browser|mouse|word|excel|game)\b)(?!.*\b{_PHONE}\b)",
@@ -105,6 +132,11 @@ RULES = (
      "devices, Printers & scanners, click the printer: Open print queue and Cancel all clears a stuck job, and "
      "\"Run the troubleshooter\" checks the rest. To add one: Add device on that same page. A paper jam: power off, "
      "open the doors and pull paper out the way it travels, never yanked against it."),
+    # a phone call's sound, before the computer's (a sweep 118, 2026-12-16: "I can't hear anyone on my phone calls"
+    # got the computer's speaker steps)
+    (rf"(?=.*\b(?:calls?|caller|callers|on the phone)\b)(?=.*\b(?:can'?t hear|cannot hear|no sound|can'?t be "
+     rf"heard|can'?t hear me|muffled|too quiet|cuts? out)\b)",
+     CALL_SOUND),
     # sound
     (rf"(?=.*\b(?:no sound|sound (?:isn'?t|is not|not) working|can'?t hear|no audio|audio (?:isn'?t|not) working|"
      rf"speakers? (?:isn'?t|aren'?t|not) working|sound stopped)\b)",
@@ -144,6 +176,10 @@ RULES = (
      "On Windows: Settings, Windows Update, Check for updates, then restart when it asks. On Android: Settings, System, "
      "Software update (Samsung: Settings, Software update). Plug in and be on Wi-Fi first. Updates fix security holes, "
      "so let them install."),
+    # an account broken into, before viruses (sweep 118: "my account got hacked" got the virus scan alone)
+    (r"(?=.*\b(?:account|email|e-mail|gmail|facebook|instagram|outlook|bank login|someone)\b)(?=.*\b(?:hacked|"
+     r"compromised|broke into|broken into|(?:logged|signed) into my|got into my|changed my password)\b)",
+     ACCOUNT_HACKED),
     # viruses
     (rf"(?=.*\b(?:virus|malware|hacked|spyware|ransomware|infected)\b)",
      "Run a full scan: Windows Security, Virus & threat protection, Scan options, Full scan (the Microsoft Defender "
@@ -208,6 +244,85 @@ RULES = (
      "Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes, Ctrl+Z undoes, Ctrl+F finds on the page, Ctrl+S saves. Alt+Tab "
      "switches windows, Windows key + D shows the desktop, Windows key + L locks the computer, Windows key + V "
      "shows what you copied lately (once turned on). On a phone, press and hold a word to copy and paste."),
+    # sweep 118 (2026-12-16): troubles that went to the model, checked last so no earlier row changes
+    (rf"(?=.*\b(?:cracked|broken|shattered|smashed)\b)(?=.*\bscreen\b)(?=.*\b(?:{_PHONE}|tablet|ipad|laptop)\b)",
+     "Back up the phone now (photos and contacts), in case the screen stops working. Put clear packing tape or a "
+     "screen protector over the crack so glass doesn't cut your finger or spread. If the touch still works, it can wait "
+     "for a repair; if it's black or touching does odd things, get it in soon. Check your carrier's insurance or the "
+     "maker's repair first: a screen usually costs less than a new phone. A swollen battery pushing the screen up is "
+     "different: stop charging it and get it out of the house to a repair shop."),
+    (r"(?=.*\b(?:fan|fans|loud|noisy|noise|whirring|whining|grinding|buzzing)\b)(?=.*\b(?:computer|pc|laptop|"
+     r"desktop)\b)"
+     rf"(?!.*\b(?:speaker|sound|audio|music)\b)",
+     "A loud fan means it's working hard or it's clogged. Press Ctrl+Shift+Esc and see what's using the CPU; end it if "
+     "it shouldn't be. Keep a laptop on a hard surface, not a bed or blanket. Power it off, unplug it, and blow the "
+     "vents out with short bursts of canned air (hold the fan still so it doesn't spin). Grinding or rattling means "
+     "a fan is failing: back up your files and have it replaced before it overheats."),
+    (r"(?=.*\b(?:tv|television)\b)(?=.*\b(?:no signal|no picture|black screen|blank screen|won'?t (?:turn on|work)|"
+     r"isn'?t working|not working|no input|lost (?:the )?channels)\b)",
+     "No signal usually means the wrong input: press Input or Source on the remote and step through HDMI 1, HDMI 2 "
+     "and TV. Check the cable or box is on and its cable is pushed in at both ends; try another HDMI port. Unplug the "
+     "TV and the box for a minute and plug them back in. On antenna, run a channel scan from the TV's menu."),
+    (r"(?=.*\bmouse\b)(?=.*\b(?:not working|isn'?t working|won'?t (?:work|move|click|connect)|stopped working|"
+     r"cursor|jumping|lagging|frozen|stuck|not moving|doesn'?t work)\b)(?!.*\b(?:trap|traps|pantry|caught|droppings|"
+     r"nest|cat|attic|walls?)\b)",
+     "Wireless: change the batteries (or charge it), check its switch is on, and plug its little USB receiver into "
+     "another port. Bluetooth: turn Bluetooth off and on, or remove and pair it again. Wired: try another USB port. A "
+     "jumpy cursor is often a glass or shiny desk: use a mouse pad. On a laptop, the touchpad works meanwhile, or "
+     "Fn plus the touchpad key turns it back on."),
+    (r"(?=.*\bkeyboard\b)(?=.*\b(?:wrong (?:letters|keys|characters|symbols)|typing (?:the )?wrong|not working|"
+     r"isn'?t working|keys? (?:stuck|sticking|don'?t work|won'?t work)|sticky|stopped working|won'?t type)\b)"
+     r"(?!.*\b(?:piano|tune|music)\b)",
+     "Wrong letters or symbols usually means the layout changed: press Windows key + Space to switch back, or "
+     "Settings, Time & language, Language & region, and remove the layout you don't use. Numbers where letters "
+     "should be on a laptop is Num Lock (Fn + NumLk). A sticky key: power off and blow it out with canned air. "
+     "Wireless: new batteries and re-pair it."),
+    (rf"(?=.*\b(?:got wet|is wet|gets wet|wet {_PHONE}|soaked|spilled|water damage|fell in|dropped (?:it|my|the)? ?"
+     rf"\w* ?in|in (?:the )?(?:water|toilet|sink|pool|puddle|creek|pond|rain|tub|bath))\b)(?=.*\b(?:{_PHONE}|tablet|"
+     rf"laptop)\b)",
+     "Turn it off now and don't charge it or press buttons. Take off the case and the SIM tray. Wipe it dry, then "
+     "stand it up with the port down in a dry place with moving air, for at least a day; skip the rice, it puts dust "
+     "in the port and dries no faster. Don't use a hair dryer. A phone in salt water or a laptop with a spilled drink "
+     "should go to a repair shop soon; the sooner the better."),
+    (r"^(?!\s*(?:hey mia,? )?(?:email|send|draft|write|tell)\b)(?=.*\b(?:spam|junk mail|junk email|scam emails)\b)",
+     "Mark them as spam (in Gmail, tick them and press the stop-sign icon; in Outlook, Report, Junk) so the filter "
+     "learns. Unsubscribe only from senders you know signed you up; for strangers, don't click anything, just mark "
+     "spam. Never answer one. Filters (Gmail: Settings, Filters and blocked addresses) can send a sender straight to "
+     "the bin. A lot of new spam can mean your address leaked: change the password and turn on two-step sign-in."),
+    (rf"(?=.*\b{_PHONE}\b)(?=.*\b(?:won'?t ring|doesn'?t ring|not ringing|isn'?t ringing|no ring|missing calls|"
+     rf"missed calls|straight to voicemail|never rings)\b)",
+     "Check Do Not Disturb (swipe down from the top) and that the ringer isn't on silent or vibrate. Turn the ring "
+     "volume up in Settings, Sound. Make sure calls aren't going to earbuds or a car over Bluetooth, and check the "
+     "caller isn't blocked or sent to voicemail in the Phone app's settings. If calls go straight to voicemail, call "
+     "forwarding may be on (Phone app, Settings, Calls); restart the phone, and call your carrier if it keeps up."),
+    (r"(?=.*\b(?:router|modem)\b)(?=.*\b(?:lights?|blinking|flashing|orange|amber|red|blinks)\b)",
+     "Orange, amber or red lights usually mean the box isn't getting internet from your provider. Unplug the modem "
+     "and router for 30 seconds, plug the modem in first and give it two to five minutes, then the router. Check the "
+     "cable into the wall is tight. Still orange: look at your provider's outage page from your phone's data, or call "
+     "them; the box's manual or the provider's site says what each colour means."),
+    (r"(?=.*\b(?:deleted|lost|erased|removed)\b)(?=.*\b(?:photos?|pictures?|videos?|files?|documents?|folders?)\b)"
+     r"(?=.*\b(?:accident|accidentally|by mistake|didn'?t mean|get (?:it|them) back|recover|restore|undelete)\b)",
+     "Look in the bin first. Google Photos keeps deleted photos in Bin (Library, Bin) for 30 days, and an iPhone's "
+     "Photos in Recently Deleted for 30 days. On Windows, open the Recycle Bin on the desktop and choose Restore. "
+     "For a file deleted from OneDrive, its own Recycle Bin online keeps it about 30 days, and File History can "
+     "bring back older copies. Stop saving new things to that drive until you've looked."),
+    (rf"(?=.*\b{_PHONE}\b)(?=.*\b(?:hot|overheating|overheats|heats up|getting warm|too warm|burning up)\b)",
+     "Take it out of the case, out of the sun and out of the car, and stop charging and gaming until it cools. "
+     "Don't put it in the fridge. Settings, Battery shows an app using a lot: close or update it. A phone that's hot "
+     "while it sits idle, or a battery that's bulging, needs a repair shop: a swollen battery can catch fire, so "
+     "keep it off the bed and away from anything that burns."),
+    (rf"\bwebcam\b|(?=.*\bcamera\b)(?=.*\b(?:{_PC}|zoom|teams|video calls?|meeting)\b)",
+     "Check the camera's privacy shutter or a key with a camera on it (on many laptops, F8 or F10). Close other apps "
+     "that may be using it, then open the Camera app to test. Settings, Privacy & security, Camera: let apps (and "
+     "the one you're using) use it. In Zoom or Teams, pick the right camera in its settings. Still nothing: restart, "
+     "and run Windows Update for a new driver."),
+    (r"(?=.*\b(?:usb|flash drive|thumb drive|external drive|external hard drive|sd card|memory card)\b)(?=.*\b(?:not "
+     r"showing|won'?t show|isn'?t showing|not recogni[sz]ed|not detected|doesn'?t show|won'?t read|can'?t see|not "
+     r"working|isn'?t working|won'?t open)\b)",
+     "Try another USB port (a back port on a desktop) and another computer. Open Disk Management (right-click Start, "
+     "Disk Management): if the drive is there with no letter, right-click it, Change Drive Letter, Add. If it shows "
+     "as unallocated or asks to format, don't format it if it holds files you need; copy them off on another "
+     "computer first. A drive that clicks or isn't seen anywhere may be failing."),
 )
 
 
@@ -225,14 +340,16 @@ def tech_help(context=None, words: str = "") -> Optional[str]:
 
 
 def register_tech_help_actions(registry) -> None:
-    """Registers tech_help (read only, his own words): the usual first steps for computer and phone help."""
+    """Registers tech_help (read only, his own words): the usual first steps for computer and phone help, the
+    hacked accounts, stuck updates, wet phones and the rest of sweep 118's troubles named in its description."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="tech_help", domain="inbox",
         description="Computer and phone help: a slow or frozen computer, Wi-Fi and the internet, Bluetooth, a printer, "
                     "sound, storage, backups, screenshots, updates, viruses and scam pop-ups, passwords and two-step "
-                    "sign-in, a lost phone, charging and battery, moving photos to the computer, uninstalling.",
+                    "sign-in, a lost phone, charging and battery, moving photos to the computer, uninstalling, a hacked "
+                    "account, a stuck update, a wet or cracked phone, spam, a TV, mouse, keyboard, webcam or USB drive.",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
         handler=lambda c, a: tech_help(c, str(a.get("question") or "")) or (
