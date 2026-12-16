@@ -15,7 +15,8 @@ without chemicals. A garden sweep two (same day): a trouble asked by its name ("
 bolting and peppers that won't turn red. A thirty-fifth mixed sweep (2026-12-14):
 "the tomatoes" heard like "my tomatoes", and small onions, unfilled corn, radishes all leaves, flowering broccoli,
 cabbage worms, yellowing peas, small pumpkins and strawberries, a bland melon, bolting spinach, woody beets, black
-spots on tomatoes, slimy compost and a dry raised bed. A garden pest sweep (2026-12-13): early blight, insecticidal soap,
+spots on tomatoes, slimy compost and a dry raised bed. A hundred-and-eleventh (2026-12-16): beans not producing, worms in the corn, a garden too wet,
+pumpkin vines dying and tall tomatoes with no fruit. A garden pest sweep (2026-12-13): early blight, insecticidal soap,
 grubs, holes in beans, crop rotation, ants, earwigs and whether neem is safe, with the question words widened (what's
 making holes, should I use, what are good bugs, what's wrong with).
 
@@ -434,6 +435,30 @@ TROUBLES = (
      " damp newspaper or a short piece of hose laid out in the evening, emptied into soapy water each morning, "
      "or a shallow can of vegetable oil with a little soy sauce sunk in the soil. Clear boards and debris where"
      " they hide by day."),
+    # a hundred-and-eleventh mixed day (2026-12-16): garden troubles said as they are
+    (r"\b(?:green |snap |pole |bush |lima )?beans\b[^?]*\b(?:aren'?t|are not|not|won'?t|isn'?t) (?:producing|making beans|setting|flowering|growing beans|bearing)\b",
+     "Beans not producing: heat is the usual cause (over about 90 F, or warm nights, and the flowers drop), so they "
+     "pick up again when it cools. Too much nitrogen (rich manure or lawn fertilizer) gives big leafy plants and few "
+     "beans; dry soil at flowering drops the blossoms too. Keep them evenly watered, and pick every day or two: "
+     "beans left to ripen tell the plant it's done."),
+    (r"\bcorn\b[^?]*\b(?:has|have|got|getting|full of) (?:worms?|caterpillars?|earworms?)\b|\bworms? in (?:the |my )?corn\b",
+     "Worms in the tips of the ears are corn earworms: they eat the tip and the rest is fine, so cut that end off. To "
+     "keep them out, put a few drops of mineral oil on the silks a few days after they appear, or spray BT on the "
+     "silks. Holes in the stalks and leaves are European corn borer; plow or pull the old stalks in fall."),
+    (r"\b(?:garden|beds?|soil|ground|yard)\b[^?]*\b(?:is |are )?(?:too wet|waterlogged|soggy|flooded|always wet|standing water)\b",
+     "A garden that stays too wet: stay off it until it dries (walking or digging wet soil packs it hard). For good, "
+     "raise the beds 8 to 12 in, work in compost to open the soil, and dig a shallow ditch or a gravel trench to "
+     "carry water away from the low spot. Plants sitting in water for days rot at the roots."),
+    (r"\b(?:pumpkin|squash|zucchini|cucumber|melon|watermelon)\b[^?]*\bvines?\b[^?]*\b(?:died|dying|dead|collapsed|wilted)\b",
+     "Pumpkin or squash vines dying, by what you find: a hole and sawdust-like mush at the base is squash vine "
+     "borer; gray bugs and yellow speckled leaves are squash bugs; wilting that comes back each evening then dies, "
+     "with sticky strands when you cut a stem, is bacterial wilt from cucumber beetles. Pull dead vines to the trash, "
+     "not the compost, and cover young plants with row cover until they flower next year."),
+    (r"\btomato(?:es| plants?)?\b[^?]*\b(?:no|not any|aren'?t setting|not setting|won'?t set|without) (?:fruit|tomatoes)\b",
+     "Tall tomato plants with no fruit: too much nitrogen (rich manure or lawn fertilizer) makes leaves instead of "
+     "fruit, so stop feeding it nitrogen. Heat over about 90 F by day or 75 F at night, or below 55 F, drops the "
+     "flowers; they set again when it eases. Give the plant a shake mid-morning to help pollinate, keep it watered "
+     "evenly, and make sure it gets at least 6 to 8 hours of sun."),
 )
 _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is (a sixth mixed sweep, 2026-12-14)
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate

@@ -4219,6 +4219,12 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-eleventh mixed day (garden troubles said as they are, 2026-12-16: 12 of 30 went to the model; rows
+    # for beans not producing, worms in the corn, a wet garden, dying pumpkin vines and tall tomatoes with no fruit;
+    # black bottoms, holed cabbage, white powder, hard soil, slugs, aphids and weeds had answers)
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )tomatoes (?:have|got) black (?:bottoms|ends)|(?:the |my |our )(?:green |pole |bush )?beans (?:aren'?t|are not) producing|(?:the |my |our )corn (?:has|have|got) worms|(?:the |my |our )cabbages? (?:has|have) holes in (?:the|its|their) leaves|(?:the |my |our )(?:leaves|squash leaves|plants) (?:have|has) (?:a )?white powder on them|(?:the |my |our )soil is too hard|(?:the |my |our )garden is too wet|(?:the |my |our )plants are getting eaten by slugs|there are aphids on (?:the |my )?\w+|(?:the |my |our )(?:pumpkin|squash) vines? died|(?:the |my |our )tomato plants are tall and (?:have )?no fruit|(?:the |my |our )weeds are taking over"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-tenth mixed day (sheep said as they are, 2026-12-16: 16 of 30 went to the model; SHEEP_THREE rows
     # for a cough, diarrhea, itching, an udder lump, straining, cast, out, trees, sore mouth, weight and butcher time; a
     # cold lamb, worms, pale eyelids and falling wool had answers)
