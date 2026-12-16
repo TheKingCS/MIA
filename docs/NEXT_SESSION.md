@@ -5,13 +5,14 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S8 and a staged walkthrough for each)*
+*Last updated: 2026-12-16 (page looks, the two dashboards, computer and phone help, the Echo's speaker program)*
 
-**Homestead dashboards (Zac, 2026-12-16):** he picked two concept images, the top of one for the Artisan Homestead business and one for managing the homestead. Brief: `docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md`, answered by DEC-0312 and DEC-0313. Not built yet; the images aren't in the repo because they show his town.
+**Homestead dashboards (Zac, 2026-12-16):** built (DEC-0313, see below); the images aren't in the repo because they show his town.
 
 **Tonight with Zac (2026-12-16):** (1) the Echo: DEC-0316, wipe Amazon's software (the Alexa skill, DEC-0315, was
 rejected and its code taken out). Find the model first, keep it off Wi-Fi, pick the unlock route in docs/ECHO_PLAN.md;
-then write MIA's small satellite program for whatever Linux it ends up running (/api/voice/turn with a device key).
+MIA's part is written (commit 1 before bd499a06): devices/speaker/mia_speaker.py pairs like MIA Pocket and talks to
+/api/pocket/v1/voice; left for the real Echo: its button's input device, mic/speaker names, lights, wake word, boot.
 (2) The ChatGPT
 comparison: `python -m tools.compare_answers work\compare\questions.txt --out mia_answers.md` on the PC (needs
 Ollama); the file opens with the brief for ChatGPT. The style instruction ChatGPT writes changes only answers marked
