@@ -2165,6 +2165,81 @@ GOATS_THREE = (
 # Turkeys, quail, guineas and geese, a second round (a poultry sweep, 2026-12-13: 21 of 40 went to the model): each
 # names its bird or its young. Checked just before `FOWL`.
 FOWL_TWO = (
+    # a hundredth mixed day (2026-12-16): geese, guineas, quail, turkeys and ducks said as they are, each went to the model
+    (r"\b(?:geese|goose|ganders?)\b[^?]*\b(?:attack\w*|aggressive|chas\w*|bit\w*|hiss\w*|mean)\b",
+     "Aggressive geese, most of all a gander in spring nesting season: they're guarding. Walk calmly toward them, "
+     "arms out wide to look big, and don't run (that invites the chase). Carry a broom to steer them, keep children "
+     "away during nesting, and give them their own fenced area. Hand-raised ganders are often the boldest."),
+    (r"\b(?:geese|goose)\b[^?]*\b(?:limp\w*|lame)\b",
+     "A limping goose: check the foot for a cut, a splinter or bumblefoot (a swollen pad with a scab), and the leg for "
+     "heat or swelling. Pen it on soft bedding with water deep enough to dip its head, and keep it off rough ground. A "
+     "swollen joint or no better in a few days: call your vet."),
+    (r"\b(?:geese|goose)\b[^?]*\bhonk\w*\b",
+     "Geese honking all night are on guard: a fox, a dog, a raccoon or a light set them off. That's part of their "
+     "value. Check for a predator, lock them in a shed at night, and they settle once they're shut in."),
+    (r"\b(?:goose|geese)\b[^?]*\b(?:sitting on|setting on|on) (?:her |the |their )?(?:eggs|nest)\b",
+     "A goose sitting on eggs: leave her be. Goose eggs take about 28 to 35 days. Give her water and feed near the "
+     "nest, mist the eggs late in the sitting if it's dry, keep the gander from bothering others (he'll guard her), and "
+     "don't disturb the nest. She'll leave it a few minutes a day to eat."),
+    (r"\bguineas?\b[^?]*\b(?:won'?t|don'?t) come (?:home|back|in)\b|\bguineas?\b[^?]*\broost\w* in (?:the )?trees\b",
+     "Guineas that won't come home or roost in the trees: they were let out before they knew home. Keep new guineas "
+     "shut in their coop for 4 to 6 weeks, then let a few out at a time, an hour before dusk, with a little millet in "
+     "the coop at night. Adults set on roosting in trees are hard to change; owls take tree roosters."),
+    (r"\bguinea keets?\b[^?]*\b(?:dying|dead|died)\b|\bkeets?\b[^?]*\b(?:dying|dead|died)\b",
+     "Guinea keets dying: they chill and drown easily. Keep them at 95 F the first week (dropping 5 F a week), dry, "
+     "on paper towels not slick floors, with marbles or stones in the water dish so they can't drown, and on a "
+     "high-protein game bird starter (24 to 28 percent). Keets die fast when wet."),
+    (r"\bquail\b[^?]*\b(?:peck\w*|picking|bullying|fighting)\b",
+     "Quail pecking each other: crowding, bright light, too many males, or low protein. Give at least 1 sq ft per bird, "
+     "dim the light, keep about 1 male to 4 to 5 females, feed game bird feed (24 percent protein), and add cover and a "
+     "dust bath. Separate an injured bird until it heals."),
+    (r"\bquail\b[^?]*\b(?:stopped|quit|aren'?t|not) laying\b",
+     "Quail that stopped laying: too little light (they need 14 to 16 hours a day), cold, stress from a move or a "
+     "predator, molt, or low protein. Add a light on a timer, keep them on game bird feed with oyster shell, and keep "
+     "them calm. Coturnix lay best in their first year."),
+    (r"\bquail\b[^?]*\b(?:flying out|flying up|escap\w*|getting out|fly\w* (?:away|off))\b",
+     "Quail flying out: coturnix shoot straight up when startled. Keep them in a covered pen, use a soft netting top so "
+     "they don't hurt their heads, and move slowly around them. A low cage (10 to 12 in) stops the flight."),
+    (r"\bturkeys?\b[^?]*\b(?:fighting|fight)\b",
+     "Turkeys fighting: toms fight to sort out rank, especially in spring. Give them more space and separate a "
+     "bleeding bird (turkeys pick at blood). Two toms with hens often need splitting; a tom on his own with the hens "
+     "settles."),
+    (r"\bturkeys?\b[^?]*\b(?:limp\w*|lame)\b",
+     "A limping turkey: heavy breeds get leg trouble from fast growth; check for bumblefoot (a swollen pad), a cut, or "
+     "a twisted leg. Give soft bedding, low roosts and a balanced feed (not too much protein late on). A hot, swollen "
+     "joint or a bird that can't stand: call your vet."),
+    (r"\bturkeys?\b[^?]*\b(?:won'?t|don'?t) go (?:in|into) (?:the )?(?:coop|barn|pen|house)\b",
+     "Turkeys that won't go in at night: they want to roost high. Give a roost 2 to 4 ft up inside, herd them in with "
+     "feed at dusk for a week, and lock them in so they learn it's home. Turkeys left out roost in trees and on roofs."),
+    (r"\b(?:the|our|my) (?:tom turkey|turkey tom|tom|turkey)\b(?! cat)[^?]*\b(?:attack\w*|aggressive|charg\w*|chas\w*)\b[^?]*\b(?:me|people|us|kids|you)\b|\bturkeys?\b[^?]*\b(?:attack\w*|charg\w*)\b[^?]*\b(?:me|people|us|kids|you)\b",
+     "A tom attacking people sees you as a rival, usually a hand-raised tom. Don't back away or run (he wins); stand "
+     "tall, push him off with a board or a broom, and keep children away. A tom that keeps attacking is often culled; "
+     "don't let him near young children."),
+    (r"^(?![^?]*\b(?:eggs?|water|pond|pool)\b)[^?]*\bducks?\b[^?]*\b(?:dirty|muddy|filthy)\b",
+     "Dirty ducks: they need water deep enough to dunk their whole head and clean their eyes and nostrils, changed "
+     "often. A kiddie pool on gravel or a slope, and moving the water around, keeps the mud down. Muddy ducks with good "
+     "water are just ducks."),
+    (r"\bducklings?\b[^?]*\b(?:wet|cold|chilled|soaked)\b",
+     "Wet, cold ducklings can die of chill: dry them gently with a towel and put them under the heat right away (90 F "
+     "the first week). Until they're about 4 weeks old and feathered, they shouldn't swim without supervision; give "
+     "water only deep enough to dip their bill, in a dish they can't climb into."),
+    (r"\bdrakes?\b[^?]*\b(?:too rough|rough|mating too much|overmating|hurting)\b",
+     "A drake too rough with the hens: too few females for him. Keep at least 4 to 5 ducks per drake, give bare-backed "
+     "or hurt hens a break in their own pen, and consider fewer drakes. Hens can drown under several drakes in water."),
+    (r"\bducks?\b[^?]*\bmuddy (?:up )?the water\b|\bducks?\b[^?]*\bwater (?:is )?(?:dirty|filthy|muddy)\b",
+     "Ducks muddy any water: give them a waterer they can dunk their heads in but not climb into, set on gravel, wire "
+     "or a drained platform, and change it daily. Move the pool now and then so the ground can recover."),
+    (r"\bducks?\b[^?]*\blay\w* (?:eggs )?in the (?:pond|water)\b",
+     "Ducks laying in the pond: they lay early in the morning wherever they are. Keep them shut in the duck house until "
+     "about 9 or 10 in the morning, with nest boxes in a dark corner and straw; they'll lay inside. Eggs from the pond "
+     "aren't safe to eat."),
+    (r"\bmuscov(?:y|ies)\b[^?]*\b(?:fly\w*|flew)\b",
+     "Muscovies fly well, especially the lighter females. Clip the flight feathers of one wing (just the long primaries) "
+     "after each molt, or keep them in a covered run. Clipping doesn't hurt."),
+    (r"\b(?:geese|goose)\b[^?]*\beat\w*\b[^?]*\bgarden\b",
+     "Geese in the garden: they graze everything green and soft. Fence the garden at 3 ft (geese rarely fly over a "
+     "fence they can't see over), or a strand of electric wire at about 8 and 16 in. They're good weeders in an orchard "
+     "or a strawberry patch after harvest."),
     (r"\bhow long\b[^?]*\b(?:to|does it take to) raise\b[^?]*\bturkeys?\b",
      "Raising a turkey to butcher: broad-breasted turkeys take about 14 to 20 weeks (hens about 16, toms about "
      "18 to 20); heritage breeds take about 24 to 28 weeks (6 to 7 months). Start poults in spring for a fall "
@@ -3983,7 +4058,7 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "(99.5 F in a forced-air incubator, checked with a second thermometer), humidity (about 45 to 55 percent, raised "
      "to 65 to 70 the last 3 days), not turning, power cuts, or old or washed eggs. Chicken eggs take 21 days, ducks "
      "28: give a few extra days before giving up."),
-    (r"\bturkeys?\b[^?]*\b(?:sick|ill|lethargic|not eating|won'?t eat|droopy|dying|died)\b",
+    (r"^(?!.*\bpoults?\b)[^?]*\bturkeys?\b[^?]*\b(?:sick|ill|lethargic|not eating|won'?t eat|droopy|dying|died)\b",
      "A sick turkey: separate it into a quiet, warm pen with water and feed. Look for yellow droppings or a darkened "
      "head (blackhead, carried by chickens and their worms, so keep turkeys apart from chickens), wheezing or swollen "
      "eyes (respiratory), or lameness. Turkeys hide illness and go downhill fast: call a poultry vet or your state's "

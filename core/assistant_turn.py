@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundredth mixed day (geese, guineas, quail, turkeys and ducks said as they are, 2026-12-16: 29 of 30 went
+    # to the model; aggressive geese, a limping goose, honking, a sitting goose, guineas coming home, keets,
+    # quail pecking, laying and flying, turkeys fighting, poults, limping, roosting, a tom attacking, dirty ducks,
+    # cold ducklings, a rough drake, muddy water, laying in the pond, muscovies and the garden rows)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )geese are attacking (?:people|us|me|the kids)|(?:the |my |our |a |an )goose is limping|(?:the |my |our |a |an )geese are honking all night|(?:the |my |our |a |an )goose is sitting on (?:her )?eggs|(?:the |my |our |a |an )gander is aggressive|(?:the |my |our |a |an )guineas are too loud|(?:the |my |our |a |an )guineas won'?t come home|(?:the |my |our |a |an )guineas are roosting in the trees|(?:the |my |our |a |an )guinea keets are dying|(?:the |my |our |a |an )quail are pecking each other|(?:the |my |our |a |an )quail stopped laying|(?:the |my |our |a |an )quail eggs won'?t hatch|(?:the |my |our |a |an )quail are flying out|(?:the |my |our |a |an )turkeys are fighting|(?:the |my |our |a |an )turkey poults are dying|(?:the |my |our |a |an )turkey has blackhead|(?:the |my |our |a |an )turkey is limping|(?:the |my |our |a |an )turkeys won'?t go in the coop|(?:the |my |our |a |an )tom is attacking me|(?:the |my |our |a |an )turkey hen is broody|(?:the |my |our |a |an )ducks are dirty|(?:the |my |our |a |an )duck can'?t walk|(?:the |my |our |a |an )ducklings are wet and cold|(?:the |my |our |a |an )drake is too rough with the hens|(?:the |my |our |a |an )ducks muddy the water|(?:the |my |our |a |an )duck eggs are dirty|(?:the |my |our |a |an )ducks are laying in the pond|(?:the |my |our |a |an )muscovy is flying away|(?:the |my |our |a |an )geese are eating the garden"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-ninth mixed day (the chainsaw and felling said as they are, 2026-12-16: 24 of 30 went to the model;
     # oiling, bogging, dust, kickback, idle, the bar, broken teeth, oil leaks, flooding, cutting
     # straight, stumps, spring poles, stretch and the sprocket rows; a bare "the chain is loose" could be a bike,
