@@ -1044,6 +1044,68 @@ BIKE_TWO = (
 # hydrostatic drive, winter storage, brands, tires and ballast, snow, augers, plowing and subsoiling, trailers,
 # speed, the road, and the hydraulic filter. Checked last, so the older rows keep theirs.
 TRACTORS = (
+    # a ninety-eighth mixed day (2026-12-16): the tractor said as it is, each went to the model
+    (r"\bhydraulics?\b[^?]*\b(?:slow|sluggish|weak|jerky)\b|\b(?:front end )?loader\b[^?]*\b(?:slow|jerky|weak|chattering)\b",
+     "Slow or jerky tractor hydraulics: check the hydraulic fluid level first (on many tractors it's the transmission "
+     "fluid), then a clogged hydraulic filter or suction screen, cold fluid (warm it up first in winter), the wrong "
+     "fluid, or air in the system (foamy fluid: a loose suction line). Run the engine at higher RPM when using the "
+     "loader."),
+    (r"\bpto\b[^?]*\b(?:won'?t|doesn'?t|not|isn'?t) (?:engage|turn|work|spin)\w*\b",
+     "A PTO that won't engage: the safety switches first (seat switch, PTO switch off at start, the parking brake on "
+     "some), then the PTO clutch adjustment or a worn clutch, a blown fuse or bad switch on an electric PTO, or low "
+     "hydraulic fluid on a hydraulic one. Engine off and the PTO shaft still before you touch anything."),
+    (r"\btractor\b[^?]*\b(?:won'?t|doesn'?t) (?:go|shift) (?:into|in) gear\b|\bgears? (?:grind\w*|won'?t engage)\b",
+     "A tractor that won't go into gear: the clutch isn't fully releasing. Push the pedal to the floor, wait a "
+     "second for the gears to stop, and try again. If it still grinds, the clutch pedal needs adjusting (free play), "
+     "or the clutch is worn. Low transmission fluid matters on hydrostatic ones."),
+    (r"\btractor\b[^?]*\bclutch\b[^?]*\b(?:slipp\w*|slips|burning)\b|\bclutch\b[^?]*\b(?:slipp\w*|slips)\b[^?]*\btractor\b",
+     "A slipping clutch (the engine revs but the tractor doesn't pull, a hot smell): first check the pedal's free "
+     "play (no free play holds it partly open), then oil or hydraulic fluid on the disc from a leaking seal, or a worn "
+     "disc. Don't ride the clutch; a worn one needs replacing (the tractor gets split)."),
+    (r"\b(?:tractor|diesel|fuel)\b[^?]*\b(?:has|got|getting) water in (?:the |its )?(?:fuel|tank|diesel)\b|\bwater in (?:the |my )?(?:tractor'?s? )?(?:fuel|diesel)(?: tank)?\b(?![^?]*\b(?:is fine|can)\b)",
+     "Water in the fuel: drain the water separator bowl (the clear one under the fuel filter) until clean fuel runs, "
+     "change the fuel filters, and keep the tank full overnight so less air condenses. A lot of water means draining "
+     "the tank. In a diesel, water ruins injectors: don't keep running it."),
+    (r"\bglow ?plugs?\b",
+     "Glow plugs: a diesel that's hard to start cold, smokes white at first and runs rough until warm often has bad "
+     "glow plugs or a bad relay. Test each plug with a meter (about 0.5 to 2 ohms; open means dead), check the relay "
+     "clicks and the plugs get 12 volts during preheat. Hold the preheat 10 to 20 seconds in the cold."),
+    (r"\btractor\b[^?]*\b(?:losing power|lost power|no power|bogg\w*|weak)\b",
+     "A tractor losing power: fuel first: a clogged fuel filter, water in the fuel or a dirty tank screen; then a "
+     "dirty air filter, a plugged exhaust, or a sticking governor. Under load, black smoke means air or overfueling; "
+     "white means fuel or cold. Change the filters before anything else."),
+    (r"\btiller\b[^?]*\b(?:bounc\w*|jump\w*|hopping|walking)\b",
+     "A tiller bouncing or jumping forward: the ground is too hard or the tines spin the wrong way for it. Set the "
+     "depth bar (drag stake) deeper so it holds the tiller back, take shallow passes, till when the soil is moist but "
+     "not wet, and hold the handles down rather than pushing."),
+    (r"\btractor (?:tires?|wheels?)\b[^?]*\b(?:spin\w*|slipping|no traction)\b|\btires\b[^?]*\bspinning\b[^?]*\btractor\b",
+     "Tractor tires spinning: add weight (liquid ballast in the rear tires, wheel weights, or a loaded implement on "
+     "the three-point), use 4WD and the diff lock if it has them, and turn the tires so the lugs face the right way "
+     "(the V points forward on top). Never ballast with the loader up."),
+    (r"\btractor\b[^?]*\bhard to steer\b|\bsteering\b[^?]*\b(?:hard|stiff|heavy)\b[^?]*\btractor\b",
+     "A tractor hard to steer: check the power steering fluid (often the hydraulic fluid), front tire pressure, a "
+     "heavy loader load (lower it), grease the front axle and kingpins, and look for a bad steering cylinder or pump. "
+     "Turning a 4WD tractor on pavement is always heavy."),
+    (r"\btractor\b[^?]*\bfuel filter\b|\bfuel filter\b[^?]*\btractor\b",
+     "A clogged tractor fuel filter: replace it (often two on a diesel, a primary and secondary), drain the water "
+     "separator, and bleed the air out of the fuel system after (open the bleed screws, pump the primer, close them). "
+     "Clean fuel cans and a filter on the fuel transfer keep it from happening again."),
+    (r"\btractor\b[^?]*\b(?:shuts? off|dies|stalls|cuts out)\b[^?]*\b(?:seat|get off|stand up|let go)\b",
+     "A tractor shutting off when you leave the seat is the seat safety switch doing its job (the PTO or mower "
+     "running, or the tractor in gear). Set the parking brake, PTO off and neutral before standing. If it cuts out "
+     "while you're seated, the switch or its wire is loose: fix it, never bypass it."),
+    (r"\bbucket\b[^?]*\b(?:won'?t|doesn'?t) (?:curl|dump|tilt)\b",
+     "A loader bucket that won't curl or dump: check the hydraulic fluid, the quick couplers are fully seated (a "
+     "half-seated coupler blocks flow), the joystick linkage, and the curl cylinder hoses for a kink or leak. One "
+     "function working and not the other is often the coupler or a valve."),
+    (r"\btractor\b[^?]*\bsurg\w*\b|\b(?:engine|diesel)\b[^?]*\bsurg\w*\b[^?]*\btractor\b",
+     "A surging tractor engine: fuel starvation is most common: a clogged filter, air in the fuel line (bleed it), a "
+     "blocked tank vent (loosen the cap: if it stops, that's it). On a gas tractor, a dirty carburetor. A sticking "
+     "governor linkage also surges."),
+    (r"\btractor\b[^?]*\bstarter\b[^?]*\bclick\w*\b|\btractor\b[^?]*\bclick\w*\b[^?]*\bstart\w*\b",
+     "A tractor starter that only clicks: a weak battery or bad connections first: clean and tighten both battery "
+     "cables and the ground strap to the frame, and charge or test the battery. If the battery's good, the starter "
+     "solenoid or the starter itself is failing. Check the neutral and clutch safety switches too."),
     (r"\bcategory (?:0|1|one|2|two)\b[^?]*\bhitch\b|\bcat(?:egory)? ?[012] hitch\b",
      "Three-point hitch categories, by pin size: Category 0 on small subcompacts (about up to 20 hp, 5/8 in "
      "pins); Category 1, the usual compact and small utility hitch (about 20 to 50 hp: 7/8 in lower pins, 3/4 "

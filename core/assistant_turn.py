@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-eighth mixed day (the tractor said as it is, 2026-12-16: 21 of 30 went to the model; slow
+    # hydraulics, the PTO, gears, the clutch, water in fuel, glow plugs, power loss, a bouncing tiller, spinning
+    # tires, steering, the fuel filter, the seat switch, the bucket, surging and a clicking starter rows; smoke,
+    # loader drift, gelled diesel and a hydraulic leak had answers; a bare "the clutch is slipping" could be a car)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )tractor is blowing (?:white|black|blue) smoke|(?:the |my |our |a |an )tractor loader is drifting down|(?:the |my |our |a |an )(?:tractor )?hydraulics are (?:slow|sluggish)|(?:the |my |our |a |an )pto won'?t engage|(?:the |my |our |a |an )tractor won'?t go into gear|(?:the |my |our |a |an )tractor clutch is slipping|(?:the |my |our |a |an )tractor has water in the fuel|(?:the |my |our |a |an )diesel (?:gelled|is gelling)|(?:the |my |our |a |an )glow ?plugs are (?:bad|shot)|(?:the |my |our |a |an )tractor is losing power|(?:the |my |our |a |an )front end loader is jerky|(?:the |my |our |a |an )tiller is bouncing|(?:the |my |our |a |an )tractor is leaking hydraulic fluid|(?:the |my |our |a |an )tractor tires are spinning|(?:the |my |our |a |an )tractor is hard to steer|(?:the |my |our |a |an )tractor fuel filter is clogged|(?:the |my |our |a |an )tractor shuts off when i (?:let go of|get off|stand up from) the seat|(?:the |my |our |a |an )(?:loader )?bucket won'?t curl|(?:the |my |our |a |an )tractor is surging|(?:the |my |our |a |an )tractor starter is clicking"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-seventh mixed day (concrete, masonry, paint and drywall said as they are, 2026-12-16: 23 of 30 went
     # to the model; concrete that won't set, efflorescence, mortar, a leaning wall, bleed water, post-hole
     # concrete, paint coverage, tackiness, color, roller lines, stain blocking, seams, mud, pops, corners, caulk,
