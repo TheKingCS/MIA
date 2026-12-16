@@ -42,6 +42,7 @@
       "file_inbox_item",
       "list_inbox",
       "scam_check",
+      "tech_help",
       "set_receipt_autofile",
       "undo_receipt"
     ],
@@ -62,6 +63,7 @@
       "list_inbox": "observe",
       "scam_check": "observe",
       "set_receipt_autofile": "act_within_grant",
+      "tech_help": "observe",
       "undo_receipt": "act_with_approval"
     },
     "outside": [

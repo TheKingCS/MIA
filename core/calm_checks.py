@@ -4,7 +4,7 @@ core.calm_checks
 
 Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a
 beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the
-carrots gone limp. Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+carrots gone limp, Excel not responding (never a person). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -47,6 +47,15 @@ _LIMP = r"(?:went limp|go(?:es|ing)? limp|(?:is|are|got|look|looks|looking) (?:a
 # (what's said, the calm answer, and words that, anywhere in the sentence, mean it isn't this after all). The answers'
 # "{emergency}" is the person's country's emergency number.
 CALM = [
+    # a program or a device that isn't responding is frozen, never a person (the tech help probe, 2026-12-16: "Excel is
+    # not responding" got the reply for someone unconscious); core/tech_help's steps
+    (r"\b" + _T + r"(?:excel|word|outlook|powerpoint|chrome|edge|firefox|safari|browser|program|app|application|game|"
+     r"windows|computer|laptop|pc|desktop|screen|touch ?screen|mouse|keyboard|printer|phone|tablet|tv|router|modem|"
+     r"website|site|server|page|teams|zoom|spotify|steam|software|system|file explorer|explorer|task ?bar|start menu)"
+     r"(?:'s| is| keeps| was| has| just)? (?:not responding|unresponsive|isn'?t responding|stopped responding|"
+     r"won'?t respond|froze|frozen|locked up)\b",
+     "{frozen}",
+     r"\b(?:he|she|they|him|her|them|someone|somebody|baby|dad|mom|grandpa|grandma|man|woman|kid|child)\b"),
     (r"\b" + _T + r"(?:lawn ?mower|mower|riding mower|tractor|weed ?eater|weed ?whacker|trimmer|chainsaw|chain saw|"
      r"leaf blower|blower|tiller|rototiller|log splitter|generator|pressure washer|four ?wheeler|atv|snow ?blower|"
      r"engine|motor) (?:is |keeps |started |was )?(?:smoking|blowing smoke|putting out smoke|giving off smoke)\b",
@@ -209,7 +218,7 @@ def _an_emergency(prompt: str) -> bool:
 
 def answer(prompt: str, region=None) -> Optional[str]:
     """Pure logic. The calm answer for one of these sentences, with the person's country's emergency number (the
-    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first. None too
+    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help.FROZEN_PROGRAM. None too
     with someone hurt said beside it (`_HURT`, in what's left once its own words are out) or any emergency floor
     answering the words (`_an_emergency`). Asked after the emergency
     floors have passed the turn."""
@@ -227,6 +236,10 @@ def answer(prompt: str, region=None) -> Optional[str]:
     number = (region or REGIONS[DEFAULT]).emergency
     for pattern, words, never in _ALL:
         if pattern.search(text) and (never is None or not never.search(text)):
+            if words == "{frozen}":
+                from core.tech_help import FROZEN_PROGRAM
+
+                return FROZEN_PROGRAM
             return words.replace("{emergency}", number)
     if _LIMP_THINGS.search(text) and not _SOMEONE.search(text) and not _ANIMAL.search(text):
         return DOUGH_ANSWER if _DOUGH.search(text) else LIMP_ANSWER

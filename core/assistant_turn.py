@@ -10018,6 +10018,14 @@ _OWN_TOOLS = (
     ("invention_design", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is| are) (?:my|the) .+ (?:doing|going|holding up)|"
                                     r"(?:how(?:'s| is) )?(?:my|the) invention\b.*|(?:show|tell) me (?:about )?my inventions?)"
                                     r"\s*[?.!]*\s*$", re.I), True),
+    # computer and phone help (DEC-0314 part 1; a probe of 40 had all gone to the model): last, so every feature of
+    # MIA's own named here first keeps its route; only when core/tech_help's table answers it
+    ("tech_help", re.compile(r"^(?!\s*what can i (?:make|print|build|do)\b).*?\b(?:computer|pc|laptop|desktop|windows|phone|android|iphone|tablet|wi-?fi|wifi|"
+                             r"internet|bluetooth|(?<!3d )printer|(?<!3d )printing|screen ?shot|print ?screen|passwords?|pin|virus|"
+                             r"malware|hacked|router|modem|earbuds|headphones|airpods|speaker|browser|cache|cookies|"
+                             r"storage|hard drive|disk|program|app|apps|software|uninstall|back ?up|two[- ]?(?:step|"
+                             r"factor)|2fa|authenticator|sound|audio|excel|word|battery|charging|charger|won'?t charge|shortcuts?|copy and "
+                             r"paste|pop ?-?up)\b", re.I), True),
 )
 
 
@@ -11449,7 +11457,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -11532,6 +11540,11 @@ def _own_tool_for(context, said: str):
 
             if _cg.grow_rule(context, said) is None:
                 continue  # a crop its table has, never any "why are my ..."
+        if name == "tech_help":
+            from core import tech_help as _th
+
+            if _th.tech_help(context, said) is None:
+                continue  # a trouble or task its table has, never any sentence naming a phone
         if name == "house_fix":
             from core import house_fixes as _hf
 

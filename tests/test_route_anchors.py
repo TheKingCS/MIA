@@ -21,6 +21,7 @@ PREFIX_ROUTES = {
     "should_i_water": "\"should I water...\" with the plant or bed named after it",
     "get_eggs": "\"how many eggs...\" with a period or a flock named after it, gated on his flock",
     "canning_time": "\"how long do I pressure can...\" with the food named after it",
+    "tech_help": "any sentence naming a computer, phone or other device, gated on core/tech_help's table answering",
 }
 
 

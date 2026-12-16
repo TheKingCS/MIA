@@ -81,7 +81,7 @@ SIGNS = [
          "texts: check the tracking on the carrier's own site.", 2,
          r"\b(?:package|parcel|shipment|delivery)\b[^.]{0,60}\b(?:could ?n[o']t be delivered|failed|on hold|held|"
          r"undeliverable|address (?:is )?incomplete|redelivery|re-delivery|customs fee|small fee|update (?:your )?"
-         r"address)\b"),
+         r"address|is waiting(?: for you)?|awaiting (?:your |collection|pickup|confirmation))\b"),
     Sign("toll", "Unpaid toll texts are a common scam: check your toll account on its own site.", 2,
          r"\b(?:unpaid|outstanding|overdue) tolls?\b|\btoll (?:balance|charges?|road (?:invoice|bill))\b|\be-?z ?pass\b|"
          r"\bsunpass\b|\bfastrak\b"),

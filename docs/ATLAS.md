@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2788 files, 574,685 lines; 2788 files describe themselves; 28,603 of 28,749 classes and functions are documented.
+2790 files, 575,042 lines; 2790 files describe themselves; 28,611 of 28,757 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-955 files, 322,316 lines; 13,635 of 13,713 classes and functions documented
+956 files, 322,586 lines; 13,637 of 13,715 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -169,7 +169,7 @@
 - `core/calendar_move.py`: "Actually, make it Sunday" (Jarvis brainstorm, round 12; smooth conversation): move a calendar event to another day or time. Before, the calendar could add and delete but not move, so "make it Sunday" after "remind me to change the truck oil next Saturday" added a second task (live check through the
 - `core/calendar_view.py`: The Calendar (Zac, 2026-10-16): "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses."
 - `core/calibration.py`: Whether MIA's "how sure" means anything (build plan step 8, DEC-0094): every question-plan answer is marked sure, likely or unsure in code, from what its fact sheet holds (core/question_plans.sureness). Each one is noted here, in the person's own folder, by its plan, its level and a fingerprint of t
-- `core/calm_checks.py`: Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the carrots gone limp. Each one had got an emergency reply (get out now,
+- `core/calm_checks.py`: Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the carrots gone limp, Excel not responding (never a person). Each one h
 - `core/canning_fix.py`: Fixing a batch of jars that was put up with the wrong count (the achievements review, 2026-11-24): "I put up 7 jars of tomatoes, not 70". The jars he has ever canned are counted from `canned` life events (core/canning_shelf.py, core/life_milestones.jars_canned), because an eaten jar leaves the pantr
 - `core/canning_shelf.py`: The canning shelf (Jarvis brainstorm, round 2): the jars he puts up, kept as batches in his pantry, said by date against the USDA's best-quality window. "I put up 7 quarts of tomatoes today" adds a batch (`put_up`); "what's on my canning shelf?" reads them back (`shelf`, `say`), oldest first, with t
 - `core/canning_times.py`: "How long do I process quarts of green beans?" (Jarvis brainstorm, round 12; canning is one of his skills): processing times from the USDA's Complete Guide to Home Canning (2015), with the pressure or the time adjusted for his altitude, worked out in code and never from the model's memory. A food no
@@ -818,6 +818,7 @@
 - `core/teamwork.py`: A project's team and workspace (T2 of `docs/mia_os/MIA_OS_SPECIALIZED_AGENT_TEAMS.md`, sections 4 and 5; DEC-0198). The workspace is the structured record of work on one project: what was found, what must be respected, what is asked, recommended, disputed, reviewed, decided and delivered. It replace
 - `core/teamwork_actions.py`: A project's workspace and team (core/teamwork.py, T2) on the action contract in core/actions.py:
 - `core/tech_blocks.py`: The building blocks of homestead tech (docs/future/HOMESTEAD_TECH_PLAN.md; Zac, 2026-11-30: "brainstorm, design and build hardware and software for all kinds of homestead tech ... affordable and efficient smart tech"). An invention (core/inventions.py) is made of these blocks; each is written here, 
+- `core/tech_help.py`: Computer and phone help, in code (DEC-0314 part 1, Zac 2026-12-16: "Sure" to MIA answering computer and phone help herself; a kitchen sweep, 2026-12-11, had found all 40 of a computer-and-phone probe going to the model). What it does: gives the usual first steps for everyday troubles and how-tos on 
 - `core/textbook_manager.py`: The textbook tutor's library (2026-09-28): "a feature where MIA gets textbooks that can be added to her that she can reference to help educate the user on subjects of their choice... understand it and assist a user in understanding it."
 - `core/textbook_study.py`: The study and quiz conversation modes of the textbook tutor (2026-09-28): which book and chapter a conversation is on, and the passages MIA answers from each turn. The library itself is core/textbook_manager.py; the tone lines are in core/conversation_modes.py (STUDY, QUIZ).
 - `core/the_loop.py`: The Loop (DEC-0047, step 1; Zac 2026-10-27): the normal week, run as the same grind every week, and MIA learning *when* it happens so she knows when to start each part and remind you.
@@ -1261,7 +1262,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1409 files, 165,517 lines; 12,516 of 12,584 classes and functions documented
+1410 files, 165,604 lines; 12,522 of 12,590 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2488,6 +2489,7 @@
 - `tests/test_tax_setaside.py`: "How much should I set aside for taxes?" (core/tax_setaside.py): self-employment tax is 15.3% of 92.35% of the profit from $400 of earnings, income tax at 12% and 22% side by side with a bracket he gives, the next 1040-ES date, a loss owes nothing, and outside the US it says it's US-only. A due date
 - `tests/test_teach_something.py`: "Teach me something" (core/teach_something.py, brainstorm round 18): a lesson from her own courses, his own stage when he's on one, a first lesson with how to start one when he isn't; never a model's trivia.
 - `tests/test_teamwork.py`: A project's workspace and team (core/teamwork.py, T2 of the specialized agent teams; DEC-0198): the person's entries are confirmed and a specialist's derived until he confirms; a specialist's entry names its model, a finding of its on a source names the source, and it can only come from a real speci
+- `tests/test_tech_help.py`: Computer and phone help in code (DEC-0314 part 1, core/tech_help.py): everyday troubles and how-tos get the usual first steps, the phone's own where a phone is named; a vehicle's or an appliance's trouble and a pasted message are never its; its route is last, so MIA's own features keep theirs; "Exce
 - `tests/test_textbook_tutor.py`: Textbook tutor: document text extraction (core/document_text.py), the library and its index (core/textbook_manager.py), study and quiz turns (core/textbook_study.py), the tools, and the Classroom page. A small real PDF is generated per test with Qt's own PDF writer.
 - `tests/test_the_loop.py`: The Loop (DEC-0047): what recurs gets a rhythm by itself, MIA learns its days and times (yours always win), plans the week's runs, reminds you at the time, and a missed day shows honestly as the share cleared.
 - `tests/test_theme_manager.py`: Unit tests for gui.theme_manager. Pure string-lookup logic — no Qt event loop needed.
