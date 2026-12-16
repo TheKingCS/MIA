@@ -10112,6 +10112,34 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # shopping and errands said as they are (a hundred-and-twenty-first mixed sweep, 2026-12-16: 25 of 30 went to the
+    # model); core/money_rules.TROUBLES decides
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"(?:groceries|food) (?:are|is) (?:so |too |really )?(?:expensive|high)(?: now| these days)?|"
+                              r"(?:i|we) spend too much (?:money )?at the (?:hardware store|lumber yard|farm store|tractor "
+                              r"supply|home depot|lowe'?s)|"
+                              r"(?:i|we) need to stock up (?:before|for) (?:the )?(?:winter|storm|snow)|"
+                              r"(?:i|we) (?:got|bought) the wrong (?:size|kind|length|type) (?:of )?[a-z ]{2,20}|"
+                              r"(?:i|we) bought too much (?:produce|fruit|vegetables)(?: and (?:it'?s|they'?re) going bad)?|"
+                              r"(?:i|we) want to (?:shop|go to (?:the )?store) less(?: often)?|"
+                              r"(?:i|we) (?:keep|always) forget(?:ting)? (?:things|stuff) at the store|(?:i|we) always "
+                              r"forget (?:my|our) (?:shopping |grocery )?list|"
+                              r"(?:the|my|our) (?:delivery|package|order) (?:never came|never arrived|didn'?t come)|"
+                              r"(?:my|our|the) (?:package|order) says (?:it was )?delivered but (?:it'?s|it is) not here|"
+                              r"(?:i|we) got (?:charged|double charged) (?:twice|two times)?(?: at the [a-z ]{2,20})?|"
+                              r"(?:i|we) lost (?:my|our|the) receipt|"
+                              r"the (?:item|thing|tool) (?:i|we) bought (?:is|was) (?:broken|defective)|"
+                              r"the store (?:won'?t|wouldn'?t) (?:take|accept) (?:my|our|the) return|"
+                              r"(?:i|we) want to (?:buy|start buying) in bulk|"
+                              r"the price of (?:gas|fuel|diesel) went up|(?:gas|fuel|diesel) prices? went up|"
+                              r"(?:i|we) need to (?:make|take) a (?:trip|run) (?:to|into) town|"
+                              r"the (?:hardware |paint )?store (?:gave me|mixed) the wrong (?:paint )?colou?r|"
+                              r"(?:i|we) bought a (?:tool|gadget) (?:i|we) never used|"
+                              r"(?:i|we) want to buy used (?:tools|equipment)|"
+                              r"the co-?op raised (?:its|their|the) (?:membership )?(?:fee|dues)|"
+                              r"the (?:store|hardware store|parts store) didn'?t have the (?:part|bolt|filter|belt) (?:i|we) "
+                              r"need(?:ed)?"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # money troubles said as they are (a hundred-and-nineteenth mixed sweep, 2026-12-16: 27 of 30 went to the model);
     # core/money_rules.TROUBLES decides, his own subscriptions and energy bills from his records
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -10194,6 +10222,10 @@ _TRIP_EVE = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do i need|should i (?:pac
                        r"(?: tomorrow)?)?|am i (?:ready|packed) for (?:my |the |tomorrow'?s )?(?:\w+ )?trip(?: tomorrow)?|"
                        r"am i packed|before i go|what(?:'s| is) left to pack(?: for (?:my |the )?(?:\w+ )?trip)?)"
                        r"\s*[?.!]*\s*$", re.I)
+# "I forgot the milk at the store": the grocery list, as "we're out of milk" (a hundred-and-twenty-first mixed sweep)
+_FORGOT_AT_STORE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i|we) forgot (?:to (?:get|buy|grab|pick up) )?(?:the |some )?"
+                              r"([a-z][a-z' ,-]{1,40}?) (?:at|from) the (?:store|grocery store|market|shop)\s*[.!]*\s*$",
+                              re.I)
 _OUT_OF = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:looks like|so|well|ugh),?\s+)?(?:we'?re|i'?m|we are|i am|we|i)\s+"
                      r"(?:all |completely |totally |almost |nearly )?(?:out of|ran out of|have run out of|are out of|"
                      r"are almost out of|almost ran out of)\s+([a-z][a-z' ,-]{1,40}?)\s*(?:again|now)?\s*[.!]*\s*$", re.I)
@@ -10608,7 +10640,8 @@ def _with_part(task: str, part: str) -> str:
 
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
-    words never reach another route; "is this a scam?" alone says how to give it her. The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    words never reach another route; "we're out of milk" and "I forgot the milk at the store" (`_FORGOT_AT_STORE`,
+    sweep 121) put it on the grocery list; "is this a scam?" alone says how to give it her. The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -10765,7 +10798,7 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't say the trip's list")
             return None
-    out = _OUT_OF.match(said)
+    out = _OUT_OF.match(said) or _FORGOT_AT_STORE.match(said)
     if out and _groceries(context, out.group(1).strip()):  # "we're out of milk": the grocery list, never the pantry
         return _run_own(context, "add_grocery_item", {"items": out.group(1).strip(), "question": said})
     if _REMEMBER_TALK.match(said):  # "do you remember what I told you yesterday?": her own record of it

@@ -7,7 +7,9 @@ hundred-and-nineteenth mixed sweep (2026-12-16) put `TROUBLES` last: money troub
 bill or the rent, insurance gone up, card debt, groceries, a bill not recognized, a late paycheck, an overdraft or a
 bounced check, saving up, a credit score, owing taxes, a lost or misused card, budgeting, a debt collector, feed
 prices, a phone or internet bill, a late fee, paying a loan off early, eating out, a vet or hospital bill, his own
-subscriptions and energy bills from his records, a raise); US programs only in the US. A content sweep
+subscriptions and energy bills from his records, a raise); US programs only in the US. A hundred-and-twenty-first
+sweep (2026-12-16) added shopping and errands said as they are to `TROUBLES`, and a store refusing his return to
+`TROUBLES_FIRST`, before the shop's own returns policy. A content sweep
 (2026-12-12) put `CONTENT` after `GROWTH`: how often and what to post, hashtags, reels, the time to post, captions,
 filming, a camera, a time-lapse, YouTube, TikTok, Pinterest, Facebook, a blog, a content calendar and batching,
 phone photos and editing, video editing, music and its rights, the process, comments, engagement, ads, influencers
@@ -1613,6 +1615,18 @@ def _energy_bill(context, said: str = "") -> str:
     return utility_bills.say(context, utility_bills.kind_of(said) or "electric")
 
 
+# a store refusing his return, before `ONLINE`'s returns policy for his own shop (sweep 121); statements only
+TROUBLES_FIRST = (
+    (r"\b(?:store|they|shop)\b.*\b(?:won'?t|wouldn'?t|refused to|didn'?t) (?:take|accept|let me) (?:my |the |it )?(?:return|back|"
+     r"refund)\b|\bwon'?t (?:take|accept) my return\b",
+     "Ask for a manager and say what's wrong with it, calmly. If it's defective, the maker's warranty is the next stop, "
+     "and your card can dispute an item that's broken or not as described. Your country's or state's consumer agency "
+     "says what a store must do. Keep the receipt, the box and photos."),
+)
+
+_LIST_TIP = ("Keep the list where you are: say \"add milk to the grocery list\" the moment you notice, and \"what's on "
+             "my grocery list?\" in the parking lot.")
+
 _ELSE_HELP = ("Your country's consumer or money-advice service (often free) can help with this, and most banks, "
               "landlords and utilities will talk about a payment plan if you call before it's due.")
 
@@ -1743,6 +1757,92 @@ TROUBLES = (
     (r"(?=.*\b(?:got|getting) a (?:raise|pay raise|bonus)\b)",
      "Well done. Before it becomes everyday spending, decide where it goes: putting at least half of the raise toward "
      "savings or debt keeps your life the same and your money growing. Update your budget's income with the new pay."),
+    # shopping and errands said as they are (a hundred-and-twenty-first mixed sweep, 2026-12-16: 25 of 30 went to the
+    # model, and "I got charged twice at the store" was kept as done)
+    (r"\b(?:groceries|grocery bill|food prices|grocery prices)\b.*\b(?:expensive|so high|too high|went up|going up|"
+     r"cost so much|crazy)\b",
+     "Cutting the grocery bill: plan the week's meals around what's on sale and what's in the pantry, freezer and "
+     "garden, and shop from a list. Compare the unit price (per pound or ounce), buy store brands, and buy staples "
+     "(rice, beans, oats, flour) in bulk. Cook from scratch and use leftovers for lunches. Eggs, greens and herbs from "
+     "your own place save the most. Set a weekly grocery amount in the budget and I'll tell you what's left."),
+    (r"\b(?:spend|spending|spent)\b.*\btoo much\b.*\b(?:hardware store|lumber yard|home depot|lowe'?s|tractor supply|"
+     r"farm store)\b",
+     "Less at the hardware store: go with a written list from the project's cut list and parts, and nothing else. "
+     "Buy fasteners in boxes (cheaper per piece), check the cull lumber cart, and buy used or borrow tools you'll "
+     "use once. Keep a parts bin of leftovers and look there first, and return the extras within the window."),
+    (r"\b(?:stock up|stocking up|stockpile|prepare|get ready)\b.*\b(?:winter|the storm|cold weather|the snow)\b",
+     "Stocking up before winter: water for a few days (a gallon a person a day, plus the animals'), two weeks or more "
+     "of food you'll eat, feed and hay to last until grass, fuel (propane filled, gas cans, firewood dry and close), "
+     "medicines refilled, batteries, lamps and a charged power bank, a shovel, salt or sand, and a full truck tank. "
+     "Ask me \"how long could we last?\" and I'll work it out from your records."),
+    (r"\b(?:got|bought|grabbed)\b.*\bwrong (?:size|kind|type|length|thread|one|part|bolts?|screws?)\b",
+     "Take the wrong ones back with the old part in hand and match it at the bin; most stores swap fasteners without "
+     "fuss. A thread gauge and calipers (cheap) settle size and pitch before you go: metric and standard look alike "
+     "until they bind. Keep the receipt in the bag with the parts until the job's done."),
+    (r"\b(?:bought|got|picked)\b.*\btoo much\b.*\b(?:produce|vegetables|fruit|veggies)\b|\b(?:produce|vegetables|"
+     r"fruit)\b.*\b(?:going bad|went bad|spoiling|rotting)\b",
+     "Use it before it goes: soups, sauces and stir-fries take a lot at once. Freeze it (blanch vegetables a couple of "
+     "minutes first; slice fruit onto a tray, then bag it), dehydrate it, or can a batch. Share or sell the extra, "
+     "and what's past it goes to the hens or the compost. Next time, buy for the meals you've planned."),
+    (r"\b(?:shop|go to (?:the )?(?:store|town))\b.*\bless (?:often)?\b",
+     "Shopping less often: one big trip a month for staples, with a small top-up for milk and fresh food. Plan meals a "
+     "week or two out, keep a pantry of what you use most (two of each, open the second and it goes on the list), and "
+     "lean on the freezer and garden. " + _LIST_TIP),
+    (r"\b(?:keep|always) forget(?:ting)?\b.*\b(?:things|stuff|my list|my shopping list|the list|at the store)\b|"
+     r"\bforget my (?:shopping |grocery )?list\b",
+     _LIST_TIP + " Sort it by the store's aisles, and check the pantry before you leave."),
+    (r"\b(?:delivery|package|order|parcel)\b.*\b(?:never (?:came|arrived|showed)|didn'?t (?:come|arrive)|says? delivered|"
+     r"marked delivered|missing|lost|not here)\b",
+     "Look around the house, the mailbox, the barn and with neighbors, and give it a day: carriers sometimes mark it "
+     "early. Then contact the seller, not the carrier: the seller is responsible for getting it to you and will "
+     "usually resend or refund. If they won't, dispute the charge with your card."),
+    (r"\bcharged (?:me )?(?:twice|double|two times)\b|\bdouble (?:charged|charge)\b",
+     "A second charge that's only pending usually drops off in a few days (it's a hold). If both post, call the store "
+     "with the receipt and ask them to refund one; if they won't, dispute the duplicate with your bank or card. Check "
+     "your statement a week later to see it's gone."),
+    (r"\b(?:lost|can'?t find|threw away|don'?t have)\b.*\breceipt\b",
+     "Most stores can find the purchase from the card you paid with or your store account, so bring that card. "
+     "Without it, many give store credit at the lowest recent price. Your card statement proves the purchase for a "
+     "warranty. Next time, ask for an emailed receipt."),
+    (r"\b(?:item|thing|it|tool|one) (?:i bought|we bought)\b.*\b(?:broken|broke|doesn'?t work|defective|stopped working)\b|"
+     r"\bbought\b.*\b(?:is|was|came) (?:broken|defective|damaged)\b",
+     "Take a photo, then return it within the store's window with the receipt or the card you used. Past the window, "
+     "the maker's warranty covers a defect: their website has a claim form, and the card's purchase protection may "
+     "help too. Don't keep using it if it's unsafe."),
+    (r"\b(?:buy|buying|shop)\b.*\bin bulk\b",
+     "Buy in bulk only what you'll use before it spoils, and compare the unit price (bulk isn't always cheaper). Store "
+     "it so it lasts: grains and beans in food-grade buckets or mylar with oxygen absorbers, flour in the freezer a few "
+     "days first, everything dated and used oldest first. Split a case with a neighbor for what you can't use."),
+    (r"\b(?:gas|fuel|diesel) (?:prices?|is|went)\b.*\b(?:went up|going up|so high|too high|expensive|up)\b|"
+     r"\bprice of (?:gas|fuel|diesel)\b.*\b(?:up|high)\b",
+     "When fuel goes up: combine errands into one trip, keep tires at the right pressure, drive a little slower (55 "
+     "uses noticeably less than 70), take the weight out of the bed, and don't idle. Logging fill-ups shows your miles "
+     "per gallon and when something's off."),
+    (r"\b(?:make|making|take|have to make) (?:a )?(?:trip|run) (?:to|into) town\b|\bgoing (?:in)?to town\b",
+     "Before the trip: ask me \"what's on my grocery list?\", add the hardware, feed and errands, and group them by "
+     "where they are. Call ahead for anything you can't do without, bring returns and receipts, and a cooler for cold "
+     "food. Gas up while you're there."),
+    (r"\bwrong (?:paint )?colou?r\b|\bpaint\b.*\bwrong\b",
+     "Tinted paint usually can't be returned, but ask: if it was mixed wrong, the store will remix it. If it's just not "
+     "right, they can tint it darker, or use it as the primer coat or for a shed, barn or the shop. Next time, buy a "
+     "sample and paint a big card first."),
+    (r"\bbought\b.*\b(?:tool|gadget|thing|machine)\b.*\bnever (?:used|use)\b",
+     "If it's still in the return window, take it back. If not, sell it on Marketplace or at a swap while it's like "
+     "new (keep the box), lend it out, or trade it for something you'll use. A rule for next time: wait a week, or "
+     "rent or borrow it first."),
+    (r"\b(?:buy|buying|find|get)\b.*\bused (?:tools?|equipment|machinery|tractor)\b",
+     "Used tools: estate sales, farm auctions, pawn shops and Marketplace have the best prices. Run it before paying: "
+     "listen for grinding bearings, check the cord and switch, the chuck or blade for wobble, and rust in the moving "
+     "parts. Old American-made hand tools are often better than new. Avoid cracked castings and anything with a "
+     "spliced cord."),
+    (r"\bco-?op\b.*\b(?:fee|dues|membership)\b|\b(?:fee|dues|membership)\b.*\bco-?op\b",
+     "Weigh it: what you save there in a year (and any dividend it pays back) against the fee. If you only use it for "
+     "a few things, compare them elsewhere. A co-op's annual meeting is where to say the fee's too high."),
+    (r"\b(?:store|they|hardware store|parts store)\b.*\b(?:didn'?t have|don'?t have|was out of|were out of|out of stock)\b"
+     r".*\b(?:part|parts|bolt|piece|filter|belt)\b",
+     "Call ahead next time, or order online for pickup. For now: a farm store, a small-engine or auto parts shop, a "
+     "salvage yard, or the maker's site with the model number. Bring the old part to match it, and ask whether "
+     "another part fits (filters and belts often cross over)."),
     (r"(?=.*\b(?:hospital|medical|doctor|er|ambulance)\b)(?=.*\bbills?\b)",
      _us_rule("Don't pay it on a credit card yet. Ask for an itemized bill and check it against your insurer's "
               "Explanation of Benefits (errors are common). Ask about financial assistance (charity care): nonprofit "
@@ -1756,11 +1856,12 @@ def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
     a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `CONTENT`, making posts and videos, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`, then
-    `TROUBLES`, money troubles said as they are, only for a statement: `_ASKED`), or None."""
+    `TROUBLES`, money troubles said as they are, only for a statement: `_ASKED`, with `TROUBLES_FIRST`, a store
+    refusing his return, before all), or None."""
     said = str(words or "")
     rules = SHIPPING + ONLINE + GROWTH + CONTENT + BOOKS + MARKET + LOCAL + RULES
     if not _ASKED.match(said):
-        rules += TROUBLES  # said as they are, never a question ("how much tax do I owe on selling my house": the review)
+        rules = TROUBLES_FIRST + rules + TROUBLES  # said as they are, never a question ("how much tax do I owe on selling my house": the review)
     for pattern, answer in rules:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
