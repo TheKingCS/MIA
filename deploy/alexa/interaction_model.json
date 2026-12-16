@@ -1,0 +1,151 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "mia",
+      "intents": [
+        {
+          "name": "AskIntent",
+          "slots": [
+            {
+              "name": "words",
+              "type": "ANYTHING"
+            }
+          ],
+          "samples": [
+            "{words}",
+            "to {words}",
+            "tell her {words}",
+            "ask her {words}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "ANYTHING",
+          "values": [
+            {
+              "name": {
+                "value": "what's on today"
+              }
+            },
+            {
+              "name": {
+                "value": "add eggs to the shopping list"
+              }
+            },
+            {
+              "name": {
+                "value": "how do I sharpen a chisel"
+              }
+            },
+            {
+              "name": {
+                "value": "remind me to feed the chickens at six"
+              }
+            },
+            {
+              "name": {
+                "value": "when should I plant garlic"
+              }
+            },
+            {
+              "name": {
+                "value": "what sold yesterday"
+              }
+            },
+            {
+              "name": {
+                "value": "tell me a joke"
+              }
+            },
+            {
+              "name": {
+                "value": "how many ounces are in a cup"
+              }
+            },
+            {
+              "name": {
+                "value": "I'm tired"
+              }
+            },
+            {
+              "name": {
+                "value": "what's the weather going to do"
+              }
+            },
+            {
+              "name": {
+                "value": "log three hours on the walnut board"
+              }
+            },
+            {
+              "name": {
+                "value": "what's left on my list today"
+              }
+            },
+            {
+              "name": {
+                "value": "explain how a heat pump works"
+              }
+            },
+            {
+              "name": {
+                "value": "my tomato leaves are turning yellow"
+              }
+            },
+            {
+              "name": {
+                "value": "good morning"
+              }
+            },
+            {
+              "name": {
+                "value": "set a timer for ten minutes"
+              }
+            },
+            {
+              "name": {
+                "value": "how much is left in the budget this month"
+              }
+            },
+            {
+              "name": {
+                "value": "what should I make for dinner"
+              }
+            },
+            {
+              "name": {
+                "value": "the goats got out"
+              }
+            },
+            {
+              "name": {
+                "value": "read me my messages"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

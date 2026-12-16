@@ -1,0 +1,54 @@
+# Test questions for tools/compare_answers.py: MIA's answers beside ChatGPT's, compared for feel (2026-12-16).
+# One a line; "> " is a follow-up in the conversation before it. Nothing personal: these go to ChatGPT too.
+
+# Everyday talk
+good morning
+I'm tired today
+> I didn't sleep well, the dog kept barking
+what should I have for dinner tonight?
+I finally finished the shelves I was building
+I'm stressed about money this month
+can you tell me a joke?
+what's a good way to wind down before bed?
+
+# Advice and thinking things through
+should I buy a used truck or keep fixing mine?
+how do I stay motivated to work out?
+I keep putting off cleaning the garage, any tips?
+how do I tell a friend I can't help them move this weekend?
+is it worth learning to weld?
+
+# How-to
+how do I sharpen a chisel?
+how long do I boil an egg for a soft yolk?
+how do I get rust off a cast iron pan?
+what's the best way to start a sourdough starter?
+how do I fix a running toilet?
+how do I change a lawn mower blade?
+
+# Homestead
+when should I plant garlic?
+how many hens do I need for a dozen eggs a week?
+my tomato leaves are turning yellow
+> they're the bottom leaves mostly
+how do I keep the chickens' water from freezing?
+what's a good first project for a beginner woodworker?
+how do I price handmade cutting boards?
+
+# Learning and explaining
+explain how a heat pump works
+what's the difference between a stock and an index fund?
+why is the sky blue?
+teach me the basics of Ohm's law
+> give me an example with a 12 volt battery
+
+# Short asks
+what's 15 percent of 84?
+how many ounces in a cup?
+convert 30 degrees Celsius to Fahrenheit
+what day of the week is Christmas this year?
+
+# Feelings and support
+I feel like I'm not getting anywhere with my goals
+I had a really good day today
+I'm nervous about a job interview tomorrow

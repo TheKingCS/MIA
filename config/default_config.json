@@ -71,6 +71,10 @@
             "8.8.8.8:53"
         ]
     },
+    "alexa": {
+        "skill_id": "",
+        "profile_id": ""
+    },
     "server": {
         "enabled": false,
         "host": "127.0.0.1",

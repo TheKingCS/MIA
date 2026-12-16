@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2776 files, 572,767 lines; 2776 files describe themselves; 28,511 of 28,657 classes and functions are documented.
+2781 files, 573,602 lines; 2781 files describe themselves; 28,565 of 28,711 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-951 files, 321,263 lines; 13,594 of 13,672 classes and functions documented
+952 files, 321,495 lines; 13,610 of 13,688 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -21,6 +21,7 @@
 - `core/adventures.py`: Adventures (docs/MISSION_SYSTEM.md section 1; roadmap item 4 in docs/future/FULL_VISION_ROADMAP.md): "anything outside the norm, built from that day's project". Three things become one: **a project started**, **a calendar event that isn't routine** (one that doesn't repeat), or **his words**, "today
 - `core/agent_activity.py`: The Dashboard's Agent Activity (DEC-0153, Zac 2026-11-11: "All of these"): what MIA did on her own and what the agents that build her are doing, in one card, each line opening where it came from.
 - `core/alarm_manager.py`: Backs the Alarm tool (modules/toolbox/tools/alarm_tool.py) — persisted to data/alarms.json, same durability pattern as core.calendar_manager.CalendarManager.
+- `core/alexa_skill.py`: MIA on an Amazon Echo (2026-12-16), through a private Alexa skill on Zac's own Amazon account: "Alexa, ask MIA ..." sends what he said to MIA's server, which answers in words for the Echo to speak. Setup and the reasons are in docs/mia_os/ECHO_PLAN.md; the skill's words are deploy/alexa/interaction_
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
@@ -962,7 +963,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,776 lines; 73 of 73 classes and functions documented
+2 files, 5,841 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1201,7 +1202,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-50 files, 5,613 lines; 170 of 170 classes and functions documented
+52 files, 5,841 lines; 181 of 181 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1210,6 +1211,7 @@
 - `tools/chronicle_panels.py`: Draws an issue's panels with the local image model (T-0036: SD-Turbo as ONNX on the GPU through DirectML). It runs in the image model's own environment, kept apart from MIA's (`%USERPROFILE%\DevTools\imagegen\.venv`), so it imports nothing from MIA:
 - `tools/ci_failures.py`: Says which tests failed in CI where anyone reading the run can see it (2026-11-10). The Actions job log needs a sign-in, but a check run's annotations don't, so this reads pytest's JUnit report and prints one GitHub `::error` annotation per failed test (name and the first lines of why), up to LIMIT 
 - `tools/cloud_tests.py`: Runs the test suite in a place without the PC's libraries (a cloud session: no PySide6, pyserial, mutagen, libzim...). Each library on STUBBED that can't be imported is replaced by an empty stand-in before pytest starts, so tests that only import a Qt module on the way (the parity checks, the voice 
+- `tools/compare_answers.py`: MIA's answers to a list of test questions, written to one file to set beside ChatGPT's (2026-12-16: Zac runs the same questions through both and has ChatGPT compare them, so it can write a style instruction that brings her replies closer to the feel he likes).
 - `tools/conversation_check.py`: The golden conversation corpus, asked for real (DEC-0067; P5 of docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md): greetings, jokes, frustration, disagreement and the rest, through the same steps a turn takes, on this computer's model, for each device she answers on. Read-only like tools/intelligence_check.p
 - `tools/css_colours.py`: Hard-coded colours in MIA's style sheets (prompt 24 phase A2, DEC-0184; `docs/mia_os/MIA_OS_APPEARANCE_ENGINE.md` D): every colour belongs in `web/tokens.css`, so a theme or colour scheme can change it and high contrast can override it. The ones written straight into the other sheets (a `#hex`, `rgb
 - `tools/data_key.py`: MIA's data key for sealed files (DEC-0126, core/at_rest.py), from the command line on the PC:
@@ -1217,6 +1219,7 @@
 - `tools/dev_window.py`: The development board in its own window (Zac, 2026-11-03: "I want this in a window that makes it all easy to view and understand the workflow and what is going on, what is building, who is building it"). The same board as `web/dev.html` inside MIA (core/work_dashboard.py), without MIA running or a s
 - `tools/docs.py`: Working down the documentation backlog (DEC-0104, core/code_atlas.py): see what a file still lacks, write the docstrings (by reading the code: what it does, and how when that isn't plain), and put them in place.
 - `tools/dump_assistant_capabilities.py`: Regenerates `docs/ASSISTANT_CAPABILITIES.md`'s tool-registry table directly from the real, live `AssistantActionRegistry` (`core/application.py`'s `_register_assistant_actions()`) — never hand-typed, so this can't silently drift the way a hand-maintained list would (this project has hit that exact s
+- `tools/echo_setup.py`: Turns on MIA's Echo skill (core/alexa_skill.py, docs/ECHO_PLAN.md) on this computer: saves the skill's id from the Alexa developer console and whose MIA the Echo talks to. With one person on this computer that's them; with more, name one. "--off" turns it off again.
 - `tools/eng_bench.py`: Runs MIA's engineering bench (core/eng_bench.py) against a model on this computer's Ollama, to see whether it can do a specialist's work (the local specialists plan, S0b; DEC-0197):
 - `tools/export_state.py`: Print (or save) a person's Life State v2 as JSON, computed from their data (core/context_assembler.py), checked against the published schema (docs/schema/life_state.schema.json). Engine Phase 1, 2026-10-05.
 - `tools/fix_report.py`: The Fix-It Log's daily report (core/failure_log.py, DEC-0049), for Claude on the PC: each person's open issues, worst first, with examples and the test to write first. The report is sealed on disk like the log it comes from (DEC-0126), so it's read through this, never opened as a file:
@@ -1256,7 +1259,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1403 files, 164,995 lines; 12,473 of 12,541 classes and functions documented
+1405 files, 165,305 lines; 12,500 of 12,568 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1284,6 +1287,7 @@
 - `tests/test_agent_activity_folded.py`: The Dashboard's Agent Activity folded to one line of hers (DEC-0298, Zac 2026-12-01): `core/agent_activity.line` says the card's counts in her words, each part with its own subject and its plural right, and nothing when there's nothing.
 - `tests/test_alarm_manager.py`: Unit tests for core.alarm_manager. Isolates _DATA_DIR/_ALARMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths). check_due() takes `now` as a plain datetime rather than reading the real clock, so firing behavior is tested with fixed timestamps 
 - `tests/test_alarm_tool.py`: Unit test for modules.toolbox.tools.alarm_tool.format_alarm_row — pure formatting logic, no Qt event loop needed.
+- `tests/test_alexa_skill.py`: The Echo's skill (core/alexa_skill.py): only Amazon's signed, fresh requests for his own skill are answered; what was said is read from each kind of request; her answer goes out as plain speech, cut at a sentence when too long. The signature is checked against a chain made here (a root and a leaf na
 - `tests/test_also_touches.py`: Every sheet has "also touches" (core/also_touches.py; UNIFIED_INTELLIGENCE step 4): a money answer gets what the business is still owed and the quotes out, a repair gets the orders due this week, the business gets filament running low, the homestead gets an invention that needs him; each from the re
 - `tests/test_ambient.py`: MIA's ambient view for the second monitor, flowing to one monitor when the other goes (core/ambient.py, gui/ambient_screens.py, DEC-0231, Zac's Q-80).
 - `tests/test_animal_emergencies.py`: Animal emergencies said as they happen: the vet first and the first thing to do, before any model.
@@ -1413,6 +1417,7 @@
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
 - `tests/test_cold_storage_sweep.py`: A cold storage sweep (2026-12-12): forty questions on keeping food cold and stored without power through whole turns; twenty-one had gone to the model and three got a course's drying page.
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
+- `tests/test_compare_answers.py`: The file for comparing MIA's answers with ChatGPT's (tools/compare_answers.py): questions read without comments, each answer marked by who wrote it, the brief to paste into ChatGPT first, and an empty place for ChatGPT's answer.
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
 - `tests/test_compost_soil_sweep.py`: A compost and soil sweep (2026-12-12): forty compost and soil questions through whole turns; thirty-one had gone to the model.
 - `tests/test_compost_soil_sweep_two.py`: A second compost and soil sweep (2026-12-13): forty compost and soil questions through whole turns; nineteen had gone to the model.

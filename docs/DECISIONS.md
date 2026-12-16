@@ -4452,3 +4452,15 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   emergency only when said about a person or an animal. The emergency floor still widens freely; these are the only
   narrowings, each held by a test.
 - Related: DEC-0001 (safety floor), core/safety_floor.py
+
+### DEC-0315: MIA on an Echo through a private Alexa skill
+- Status: PROPOSED (waiting on Zac's OK, 2026-12-16; he asked to "prepare to get MIA on the Amazon echo or dot device
+  I have", and this changes the earlier ruling that an Alexa skill is out)
+- Proposed by: claude, 2026-12-16
+- Decision: MIA answers on Zac's Echo through a private, never-published Alexa skill on his own Amazon account ("Alexa,
+  ask MIA ..."). Alexa sends the words to MIA's server through a Tailscale Funnel address that answers only `/alexa`;
+  MIA answers only requests signed by Amazon, fresh and for his skill (core/alexa_skill.py), runs the turn as his
+  profile and sends back words to say; one she can't finish in 6.5 seconds goes to his phone. What he says to the Echo
+  and her answers go through Amazon; everything else stays on the PC. Setup: docs/ECHO_PLAN.md. The Bluetooth
+  speaker stays as plan B, with nothing through Amazon.
+- Related: DEC-0015 (where MIA runs), docs/DEVICE_FABRIC_PROPOSAL.md (local-first)
