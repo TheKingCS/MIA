@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-seventh mixed day (goats said as they are, 2026-12-16: 16 of 30 went to the model; a neck lump,
+    # butting, a kid that won't nurse, a lopsided udder, buck smell, yelling, ingrown horns and shivering rows; pale
+    # eyelids, escaping, a weak kid, clots, a milk drop, hair loss, rubbing, coughing after eating and bark had answers;
+    # "the goat is pawing the ground" reaches the call-your-vet floor, left for the owner to decide)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )goat'?s eyelids are pale|(?:the |my |our |a |an )goat has a lump on (?:her|his|its) (?:neck|jaw)|(?:the |my |our |a |an )goat keeps escaping|(?:the |my |our |a |an )goat is head ?butting me|(?:the |my |our |a |an )goat kid is weak|(?:the |my |our |a |an )goat kid won'?t nurse|(?:the |my |our |a |an )goat'?s udder is lopsided|(?:the |my |our |a |an )goat milk has clots|(?:the |my |our |a |an )goat'?s milk production dropped|(?:the |my |our |a |an )(?:goat )?buck smells terrible|(?:the |my |our |a |an )goat is losing (?:her |his |its )?hair|(?:the |my |our |a |an )goat is coughing after eating|(?:the |my |our |a |an )goat is yelling all day|(?:the |my |our |a |an )goats are eating the bark off the trees|(?:the |my |our |a |an )goat'?s horns are growing into (?:her|his|its) head|(?:the |my |our |a |an )goat is shivering|(?:the |my |our |a |an )goat is rubbing on the fence"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-sixth mixed day (chickens and the coop said as they are, 2026-12-16: 16 of 30 went to the model;
     # night crowing, spraddle leg, a bare back, comb spots, a swollen eye, a damp coop, frozen water, hidden nests, the
     # garden, a full crop and feed going fast rows; pasty chicks, molting, a pale comb, pale yolks, blood spots and

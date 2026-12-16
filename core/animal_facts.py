@@ -1048,7 +1048,9 @@ STOCK = (
      "ks later, and adults once a year (does and ewes a month before birth to protect the young). Treatment is antit"
      "oxin from the vet, fast."),
     (r"\bwhy (?:is|are) (?:my |the |a )?(?:goats?|sheep) (?:losing|lose) (?:hair|its hair|their hair|fur|wool)\b|"
-     r"\b(?:goats?|sheep|does|bucks?)\b[^?]*\b(?:has|have|got) (?:lice|mites)\b",
+     r"\b(?:goats?|sheep|does|bucks?)\b[^?]*\b(?:has|have|got) (?:lice|mites)\b"
+     r"|\bgoats?\b[^?]*\b(?:is |are )?(?:losing|lost) (?:its |her |his |their )?(?:hair|fur)\b"
+     r"|\b(?:goats?|sheep)\b[^?]*\b(?:is |are |keeps? )?(?:rubbing|scratching) (?:on|against|itself)\b",
      "A goat losing hair: often lice or mites (itching, rubbing, a rough coat in winter), or a copper or zinc defici"
      "ency (a fishtail bald tip on the tail, a faded coat, bald around the eyes: loose goat minerals with copper). A"
      "lso ringworm (round, crusty patches; catching to people) or normal shedding in spring. Look closely in the hai"
@@ -2764,6 +2766,44 @@ CATTLE_TWO = (
 
 PIGS_TWO = (
     # a ninety-sixth mixed day (2026-12-16): sheep and stock troubles said as they are, after the older rows
+    # a hundred-and-seventh mixed day (2026-12-16): goats said as they are
+    (r"\b(?:goats?|sheep|does?|bucks?|wethers?|ewes?)\b[^?]*\b(?:lump|bump|swelling|abscess)\b[^?]*\b(?:neck|jaw|throat|cheek|shoulder|face)\b",
+     "A lump on a goat's or sheep's neck or jaw is often an abscess of caseous lymphadenitis (CL), which is "
+     "contagious: the pus carries it for years. Separate the animal and call your vet. Don't lance it in the barn; if "
+     "it opens, catch the pus, burn it and disinfect. A blood test confirms CL. A lump where a shot was given is usually "
+     "a harmless vaccine lump, and a soft swelling under the jaw (bottle jaw) means anemia from worms."),
+    (r"\bgoats?\b[^?]*\b(?:head ?butt\w*|butt\w* (?:me|people|us|the kids)|rams? me|charg\w* (?:me|at me))\b",
+     "A goat that butts people is pushing to the top of the herd, often a bottle-raised wether or buck that learned "
+     "it as a kid. Never push on its head or play shoving games: that's a challenge it wants. Stand tall, push it "
+     "away at the shoulder or side, and step into its space; a squirt of water works on some. Bucks in rut get pushy "
+     "and dangerous: work with them through a fence, and never turn your back."),
+    (r"\b(?:goat|newborn goat|baby goat) kids?\b[^?]*\b(?:won'?t|will not|isn'?t|not|can'?t) (?:nurse|nursing|suck\w*|latch\w*)\b|\blambs?\b[^?]*\b(?:won'?t|will not|isn'?t|not|can'?t) (?:nurse|nursing|suck\w*)\b",
+     "A newborn kid or lamb that won't nurse: put a finger in its mouth. Cold means it's chilled, and a chilled baby "
+     "can't suck: warm it first (warm water bath in a bag, or a box with a heat source), then feed. Strip the teat to "
+     "clear the waxy plug and help it latch. It needs colostrum within the first hours: milk her into a bottle, or "
+     "have your vet or a practiced keeper tube-feed one too weak to suck."),
+    (r"\b(?:goats?|does?|ewes?|cows?)'?s? udder\b[^?]*\b(?:lopsided|uneven|one[- ]sided|one side (?:bigger|smaller))\b|\budder\b[^?]*\b(?:lopsided|uneven)\b",
+     "A lopsided udder: most often the kids or calf are nursing one side, so milk out the full half every day until it evens. "
+     "If that half is hot, hard, red or painful, or the milk has clots, it's mastitis: call your vet. An udder that "
+     "stays small on one side after a past infection may have a blind (dead) half."),
+    (r"^(?!.*\b(?:rabbits?|deer|bunn(?:y|ies)|dollars?)\b).*\bbucks?\b[^?]*\b(?:smells?|stinks?|reeks?|smelly|stinky)\b|\bbuck (?:smell|odor|stink)\b",
+     "A buck's smell is normal in rut (fall to winter): scent glands at his horns, and he sprays urine on his face and "
+     "beard. It can taint milk, so keep him well away from the milking does and the milk room. Wear a coverall and "
+     "gloves to handle him, and wash with dish soap then a vinegar rinse. A wethered (castrated) buck doesn't smell."),
+    (r"\bgoats?\b[^?]*\b(?:yelling|screaming|bleating|crying|hollering|calling)\b[^?]*\b(?:all day|all night|nonstop|constantly|all the time)\b",
+     "A goat yelling all day: a doe in heat (every 18 to 21 days in fall), a lonely goat (goats need at least one other "
+     "goat), hunger or an empty water bucket, a kid just weaned, or one that learned yelling brings you. Check water, "
+     "feed and her heat; a goat alone needs a companion goat. Yelling with straining, kicking at the belly, or not "
+     "eating means sick or kidding: take her temperature."),
+    (r"\b(?:horns?|scurs?)\b[^?]*\b(?:growing|grow|curling|curving) (?:in)?to (?:its |her |his |their )?(?:head|face|skull|neck)\b",
+     "Horns or scurs growing into a goat's head: it hurts and can break the skin, so have your vet cut them back. "
+     "Horns hold blood and nerves well up from the tip; a vet cuts them with obstetrical wire and stops the bleeding. "
+     "Scurs (loose regrowth after disbudding) you can trim a little at a time with hoof trimmers, checking for blood, "
+     "or have them banded."),
+    (r"\b(?:goats?|sheep|does?|ewes?|lambs?|kids?|calf|calves|cows?)\b[^?]*\b(?:shivering|shaking|trembling)\b",
+     "A shivering goat or sheep: take its temperature first (goats 101.5 to 103.5 F, sheep 102 to 104). Low and wet "
+     "or thin, it's cold: dry it, get it out of wind and rain, give hay (digesting it makes heat) and warm water, and "
+     "a coat for a thin or old one. A fever, or shivering with a stagger or a tilted head, is sickness: call your vet."),
     (r"\b(?:sheep|ewes?|rams?|lambs?)\b[^?]*\b(?:losing|lost|shedding|dropping) (?:their |its |her |his )?wool\b|\bwool\b[^?]*\b(?:falling out|coming out|breaking)\b",
      "Sheep losing wool: hair breeds and some crosses shed in spring on their own. In wool breeds, a break in the "
      "fleece follows stress, illness or a poor diet a few months back, and patchy loss with rubbing and itching is lice "
