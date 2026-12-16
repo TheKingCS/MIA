@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2782 files, 573,451 lines; 2782 files describe themselves; 28,537 of 28,683 classes and functions are documented.
+2784 files, 573,885 lines; 2784 files describe themselves; 28,557 of 28,703 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-953 files, 321,596 lines; 13,598 of 13,676 classes and functions documented
+954 files, 321,887 lines; 13,610 of 13,688 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -727,6 +727,7 @@
 - `core/salvage_water_path.py`: Rig water from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S2; Zac, 2026-12-10, on a truck's water pump for his well: "I would want her to be able to help me rig up devices and pull from other things"). Five stages, each finished by evidence before the ne
 - `core/salvage_wind_path.py`: Build a windmill from salvage, a staged build on core/paths.py's method (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S3; Zac, 2026-12-10, after "The Boy Who Harnessed the Wind": a windmill from junkyard parts, built "right And safely"). Five stages, each finished by evidence before the next: know the wind
 - `core/savings_goals.py`: Savings goals: what's saved toward each, and what that means a month and a paycheck (the house plan's step 4, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "help me have savings goals for builds", and "smart suggestions for me to be able to save each paycheck, monthly"). The goals li
+- `core/scam_check.py`: Is this message a scam? (DEC-0314, Zac, 2026-12-16: MIA answers computer and phone help herself, starting with spotting scam emails and texts.) He pastes or forwards an email or a text ("is this a scam: Your package couldn't be delivered..."), or presses "Is this a scam?" on an emailed item in the I
 - `core/scheduler.py`: MIA's background schedule, without Qt (the MIA Runtime, DEC-0155; step 2 of `docs/mia_os/preliminary/MIA_OS_INITIAL_IMPLEMENTATION_PLAN.md`).
 - `core/schema_check.py`: A small JSON Schema checker (2026-10-05, Engine Phase 1), standard library only, for the parts of draft 2020-12 MIA's published schemas use (docs/schema/): type, enum, required, properties, additionalProperties, items, pattern and local $ref. Other surfaces can validate the same schema with any full
 - `core/script_library_manager.py`: Backs Field Kit's "Useful Scripts" tab (docs/ROADMAP.md milestone 11.4) — a categorized library of user-authored shell/Python scripts. Same persisted-JSON pattern as core.journal_manager.JournalManager: data/scripts.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save/CRUD/se
@@ -964,7 +965,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,776 lines; 73 of 73 classes and functions documented
+2 files, 5,789 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1259,7 +1260,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1406 files, 165,194 lines; 12,487 of 12,555 classes and functions documented
+1407 files, 165,299 lines; 12,495 of 12,563 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2348,6 +2349,7 @@
 - `tests/test_salvage_wind_path.py`: Build a windmill from salvage (core/salvage_wind_path.py, DEC-0310 S3): the staged build is whole and his words find it; each stage is finished by evidence (his average wind, the generator's volts spun at a known speed and the first charge's amps are counted, the rest said) before the next; its safe
 - `tests/test_sanitation_sweep.py`: A sanitation sweep (2026-12-12): forty toilet, washing, dishes, bleach, garbage, flies and water-keeping questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_savings_goals.py`: Savings goals (core/savings_goals, the house plan's step 4): the budget store keeps them, the arithmetic says a month and a paycheck by the goal's date, a house's size becomes its estimate, and "how are my savings goals?" reaches them. MIA only counts: nothing here moves money. And the second Fable 
+- `tests/test_scam_check.py`: Is this message a scam (core/scam_check.py, DEC-0314): the common scam emails and texts are named with their signs, ordinary messages and a company's real ones aren't, a pasted message reaches the check by voice before any other route, and the Inbox's screen asks the same check (/api/scam-check).
 - `tests/test_scheduler.py`: The plain-Python scheduler (core/scheduler.py, DEC-0155): jobs on intervals by a clock that's passed in, under the store lock or not now, one failure never stopping the rest, and no catching up after a sleep.
 - `tests/test_script_library_manager.py`: Unit tests for core.script_library_manager. Isolates _DATA_DIR/_SCRIPTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_journal_manager.py's isolated_paths) — same shape throughout, since ScriptLibraryManager is deliberately the same persisted-JSON CRUD pattern as JournalManager,
 - `tests/test_script_runner.py`: Unit tests for core.script_runner — genuine subprocess runs, not mocks. Unlike this project's flashing-engine/serial-monitor work (blocked on real hardware this dev sandbox doesn't have), a script's execution needs nothing special: real `bash`/the real Python interpreter are both right here, so thes
@@ -2670,7 +2672,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 25,408 lines
+128 files, 25,433 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

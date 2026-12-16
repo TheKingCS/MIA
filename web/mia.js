@@ -720,6 +720,9 @@
     inboxEmailSetup: (fields) => demo ? demoOnly() : call("POST", "/api/inbox/email", fields),
     inboxEmailUnlock: (passphrase) => demo ? demoOnly() : call("POST", "/api/inbox/email/unlock", { passphrase }),
     inboxEmailCheck: () => demo ? demoOnly() : call("POST", "/api/inbox/email/check"),
+    // Is this message a scam (core/scam_check.py, DEC-0314): read only, nothing kept
+    scamCheck: (text, sender) => demo ? Promise.resolve({ verdict: "be careful", answer: "Sample: on your own MIA, the "
+      + "signs she finds in it are named here." }) : call("POST", "/api/scam-check", { text, sender: sender || "" }),
     shop: () => read("/api/shop", "shop"),
     journal: () => read("/api/journal", "journal"),
     people: () => read("/api/people", "people"),

@@ -750,6 +750,8 @@ def create_app(context: AppContext) -> FastAPI:
     share); his Etsy shop connected: POST /api/printer/etsy/keys and /forget, GET /api/printer/etsy/connect and
     /api/printer/etsy/callback (Etsy's redirect, checked by its state); printing and pausing are actions.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
+    POST /api/scam-check names the signs of a scam in a pasted email or text (core/scam_check.py, DEC-0314; the
+    Inbox's "Is This A Scam?" and an emailed item's Scam Check), read only.
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
     /api/labs/{course}/read.
     The ESP32 simulator runs a lab on his wires at POST /api/labs/{course}/sim (core/esp32_sim).
@@ -3169,6 +3171,17 @@ def create_app(context: AppContext) -> FastAPI:
         from core.inbox_mail import check
 
         return _mail(profile_id, check)
+
+    @app.post("/api/scam-check")
+    def web_scam_check(body: dict, profile_id: str = Depends(require_profile_id)) -> dict:
+        """Is this message a scam (core/scam_check.py, DEC-0314): the signs in a pasted email or text, or an emailed
+        inbox item's subject, sender and words; read only, nothing kept."""
+        from core import scam_check
+
+        text, sender = str(body.get("text") or "")[:20000], str(body.get("sender") or "")[:300]
+        if len(text.split()) < 3:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Paste the message to check.")
+        return {"verdict": scam_check.verdict(text, sender), "answer": scam_check.describe(text, sender)}
 
     @app.get("/api/inbox/item/{item_id}/file")
     def web_inbox_file(item_id: str, name: str, profile_id: str = Depends(require_profile_id)):

@@ -41,6 +41,7 @@
       "draft_email",
       "file_inbox_item",
       "list_inbox",
+      "scam_check",
       "set_receipt_autofile",
       "undo_receipt"
     ],
@@ -54,13 +55,14 @@
       "dismiss_inbox_item": "act_within_grant",
       "draft_email": "suggest",
       "file_inbox_item": "act_within_grant",
-      "list_inbox": "observe",
-      "set_receipt_autofile": "act_within_grant",
-      "undo_receipt": "act_with_approval",
       "inbox.dismiss": "act_within_grant",
       "inbox.file": "act_within_grant",
       "inbox.note": "act_within_grant",
-      "inbox.unfile": "act_within_grant"
+      "inbox.unfile": "act_within_grant",
+      "list_inbox": "observe",
+      "scam_check": "observe",
+      "set_receipt_autofile": "act_within_grant",
+      "undo_receipt": "act_with_approval"
     },
     "outside": [
       "list_inbox"

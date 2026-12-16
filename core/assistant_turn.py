@@ -37,6 +37,13 @@ from core.conversation_manager import Conversation, ConversationMessage
 from core import adventures as _adventures
 from core import buying_prices as _buying_prices
 from core.logger import get_logger
+from core.scam_check import _ASKED as _SCAM_ASKED
+
+# "is this a scam: <the message>" (DEC-0314): at least five of the message's words after the ask
+_SCAM_PASTED = re.compile(_SCAM_ASKED.pattern + r"\S+(?:\s+\S+){4,}", re.I | re.S)
+# asked with no message given: how to give it her
+_SCAM_BARE = re.compile(r"^\s*(?:hey mia,? )?(?:is (?:this|that|it) (?:a )?(?:scam|phishing)|could (?:this|that) be a "
+                        r"scam|does (?:this|that) look like (?:a scam|phishing))\s*[?.!]*\s*$", re.I)
 from core.talk_it_out import Followup, after_fixed_reply, apply_followup, plan_followup, pre_turn, with_offer
 
 log = get_logger(__name__)
@@ -10451,7 +10458,8 @@ def _with_part(task: str, part: str) -> str:
 
 
 def _own_tool_reply(context, prompt: str):
-    """The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
+    words never reach another route; "is this a scam?" alone says how to give it her. The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -10546,6 +10554,10 @@ def _own_tool_reply(context, prompt: str):
     `_clock_of`'s time; seconds in a timer the model's; a timer's time left or cancelled, `_TIMER_ASK`; `_NOTE_THAT`: add_note, a statement only, never a recipe
     or ideas for her to write; a project's next step never by a money word, "my truck loan"). Which of `_OWN_TOOLS` answers is `_own_tool_for`'s (each route's own gate in one place). None otherwise."""
     said = prompt.replace("’", "'")
+    if _SCAM_PASTED.match(said):  # a pasted email or text asked about, first, so its words never reach another route
+        return _run_own(context, "scam_check", {"message": said})  # (DEC-0314, core/scam_check.py)
+    if _SCAM_BARE.match(said):  # "is this a scam?" with nothing pasted: how to show her
+        return _run_own(context, "scam_check", {})
     if _HOMESTEAD_HEALTH.match(said):  # "how's the homestead?": its days in one line (core/homestead_health)
         from core import homestead_health
 

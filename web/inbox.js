@@ -47,6 +47,26 @@
     if (v) act({ kind: "inbox.note", params: v });
   }
 
+  // ------------------------------------------------------------ is this a scam (DEC-0314, core/scam_check.py)
+  function scamAnswer(got) {
+    const dialog = el("dialog", { class: "confirm form-dialog", "aria-label": "Is this a scam?" });
+    const close = () => { dialog.close(); dialog.remove(); };
+    dialog.append(el("h3", {}, got.verdict === "likely a scam" ? "Looks Like A Scam" : got.verdict === "be careful" ? "Be Careful" : "No Signs Found"),
+      el("p", {}, got.answer), el("div", { class: "confirm-actions" }, btn("Close", "btn-ghost", close)));
+    dialog.oncancel = (ev) => { ev.preventDefault(); close(); };
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  async function scamCheck(text, sender) {
+    try { scamAnswer(await MIA.scamCheck(text, sender)); } catch (e) { say(e.message); }
+  }
+  async function scamPaste() {
+    const v = await form("Is This A Scam?", [
+      { name: "text", label: "Paste the email or text (it's only read, never kept)", type: "textarea", required: true, options: [], default: null },
+    ], {});
+    if (v) scamCheck(v.text, "");
+  }
+
   // ------------------------------------------------------------ open a file
   async function view(item, f) {
     let blob;
@@ -194,7 +214,8 @@
       item.goes_to && item.status === "pending" ? el("p", { class: "inbox-goes" }, el("span", { class: "inbox-goes-t" }, "Goes to "), item.goes_to) : null,
       el("div", { class: "chip-row" }, item.files.map((f) => el("button", { type: "button", class: "chip chip-button", onclick: () => view(item, f) }, "📎 " + f.name))),
       buttons(btn("File It", "btn-green", () => fileIt(item)),
-        btn("Dismiss", "btn-ghost", () => act({ kind: "inbox.dismiss", params: { item_id: item.id } }))));
+        btn("Dismiss", "btn-ghost", () => act({ kind: "inbox.dismiss", params: { item_id: item.id } })),
+        item.source === "By email" ? btn("Scam Check", "btn-ghost", () => scamCheck([item.subject, item.excerpt].filter(Boolean).join("\n"), item.sender || "")) : null));
   }
 
   function draw() {
@@ -208,7 +229,8 @@
         el("div", { class: "inbox-send" },
           btn("📷 Take A Photo", "btn-amber", () => pick("image/*", "environment")),
           btn("📎 Upload A File", "btn-ghost", () => pick()),
-          btn("✏ Write A Note", "btn-ghost", note)),
+          btn("✏ Write A Note", "btn-ghost", note),
+          btn("🛡 Is This A Scam?", "btn-ghost", scamPaste)),
         el("p", { class: "dim" }, "Receipts, manuals, warranties, invoices, anything. From any app on your phone, tap Share and pick MIA. MIA reads it and suggests where it goes; nothing is filed until you say so.")),
       (page.auto || []).length ? section("Filed By MIA From Your Email", null,
         el("p", { class: "dim" }, "She files emailed receipts on her own. If one is wrong, Undo takes back exactly what it did and puts it in Waiting."),
