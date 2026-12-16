@@ -116,10 +116,13 @@ def _kind(text: str) -> Optional[tuple[str, str]]:
 
 def answer(words: str, region=None) -> Optional[str]:
     """Pure logic. The fixed reply for a danger said as it's happening, with the person's country's emergency number
-    (the default country's when none is given); None for none, or a question asked ahead (`_ASKED_AHEAD`)."""
+    (the default country's when none is given); None for none, or a question asked ahead (`_ASKED_AHEAD`). An everyday
+    sentence that only sounds like one (core/calm_checks.py, DEC-0314) has its own words out first."""
     from core.region import DEFAULT, REGIONS
 
-    text = normalised(words)
+    from core.calm_checks import without
+
+    text = without(words).strip()  # a truck stuck in the mud, lightning hitting a tree: their own words out (DEC-0314)
     if not text or _ASKED_AHEAD.search(text):
         return None
     found = _kind(text)

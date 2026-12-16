@@ -60,10 +60,13 @@ def test_questions_that_only_sound_like_them_stay_away_from_both_tables():
 
 
 def test_a_small_engines_smoke_asked_about_is_a_diagnosis_but_flames_still_reach_the_floor():
+    """Smoke asked about or said is a diagnosis (DEC-0314 made "my mower is smoking" the calm answer's too); flames or
+    a fire said with it still reach the floor."""
     assert first_aid_floor.detect("why is my small engine smoking?") is None
     assert first_aid_floor.detect("why is my lawn mower blowing white smoke") is None
     assert first_aid_floor.detect("why is my mower smoking and theres flames") is not None
-    assert first_aid_floor.detect("my mower is smoking") is not None
+    assert first_aid_floor.detect("my mower is smoking") is None  # DEC-0314: the calm answer (core/calm_checks.py)
+    assert first_aid_floor.detect("my mower is smoking and it caught fire") is not None
 
 
 def test_the_answers_carry_their_safety_lines_and_the_right_answer_each():

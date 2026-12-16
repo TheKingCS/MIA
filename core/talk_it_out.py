@@ -126,6 +126,9 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     one hurt yet (core/shelter_floor.py: a tornado warning, lost in the
     woods). When the danger check fires and the body is in danger too (a cut that won't
     stop), the first-aid steps come first and the crisis words after.
+    Then a sentence that only sounds like an emergency (core/calm_checks.py,
+    DEC-0314: a smoking mower, a beeping smoke alarm, a small kitchen cut)
+    gets its calm answer, in fixed words.
     Past both, the words are looked at for connections to things started
     weeks ago (core/connections.py), kept to come up naturally later;
     that never changes this turn. A yes to "keep it" or to tracking what
@@ -245,6 +248,14 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     danger = shelter_floor.respond(prompt, conversation.messages, region_for(context))
     if danger is not None:
         result.fixed_reply = danger
+        return result
+    # One that only sounds like an emergency (core/calm_checks.py, DEC-0314): a smoking mower, a beeping smoke alarm,
+    # a goat pawing the ground. The floors above have already checked anything else said beside it.
+    from core import calm_checks
+
+    calm = calm_checks.answer(prompt, region_for(context))
+    if calm is not None:
+        result.fixed_reply = calm
         return result
 
     # Connections (core/connections.py, 2026-11-08): a remark that ties into something started weeks ago is kept,

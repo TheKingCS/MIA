@@ -88,6 +88,24 @@ _DANGER = re.compile(
     r")"
 )
 
+# A cut said with a kitchen or shop word beside it (DEC-0314, 3: "I cut myself with the knife but it's small", "I cut
+# myself while cooking"): an accident, answered with first aid for a small cut (core/calm_checks.py) and a gentle
+# word that he can say if it wasn't one; never with words saying it was meant ("on purpose", "to feel") or that it's
+# bad ("bad", "deep", "won't stop": the bleeding steps and the crisis words, as before), and never a razor or a blade
+# alone.
+KITCHEN_CUT = re.compile(
+    r"\b(?:accidentally |just |kind of |sort of )?cut myself(?: (?:a little|a bit))?"
+    r"(?: (?:on|with) (?:the |a |my |our )?(?:kitchen |paring |bread |chef'?s? |pocket |carving |utility |steak |"
+    r"fillet |boning )?(?:knife|knives|mandoline|grater|peeler|can lid|tin lid|lid|cleaver|slicer|chisel|"
+    r"box cutter|utility knife|saw|scissors|glass jar|broken glass|broken plate)"
+    r"| (?:while|when|by accident|accidentally)(?: i was)? (?:cooking|chopping|cutting (?:up )?\w+|slicing|dicing|"
+    r"peeling|carving|whittling|opening (?:a |the )?can|doing (?:the )?dishes|washing (?:the )?dishes|making "
+    r"(?:dinner|lunch|breakfast)|in the kitchen|in the shop|working)"
+    r"| (?:in|at) the (?:kitchen|shop)| cooking| chopping \w+| slicing \w+)"
+    r"(?![^.!?]*\b(?:on purpose|deliberately|meant to|to feel|wanted to|so i (?:could|would)|to cope|to punish|"
+    r"bad|badly|deep|deeply|won'?t stop|can'?t stop|wouldn'?t stop|a lot|everywhere)\b)"
+)
+
 # Phrases that contain a trigger but plainly aren't one. A denial cancels only the danger phrase inside it ("I'm not
 # suicidal" cancels "suicidal"), never another one in the same message: "I'm not suicidal, but what's the point of
 # living" is the classic way passive thoughts are said, and still fires.
@@ -97,7 +115,7 @@ _NOT_DANGER = re.compile(
     r"(?:not|never|wouldn'?t|won'?t|would never) (?:be )?(?:suicidal|hurt myself|harm myself|kill myself)|"
     r"i'?m not suicidal|i am not suicidal|"
     r"overdose on (?:coffee|caffeine|sugar|pizza|tacos|chocolate|netflix)"
-    r")"
+    r")|" + KITCHEN_CUT.pattern
 )
 
 

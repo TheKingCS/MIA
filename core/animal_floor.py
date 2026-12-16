@@ -182,8 +182,11 @@ def _kind(text: str) -> Optional[tuple[str, str]]:
 def answer(words: str) -> Optional[str]:
     """Pure logic. The fixed reply for an animal named in an emergency said as it's happening: the vet first, then
     the first thing to do for its kind; None for no animal, no emergency, or a question asked ahead ("how do I treat
-    bloat?", `_ASKED_AHEAD`)."""
-    text = normalised(words)
+    bloat?", `_ASKED_AHEAD`). An everyday sentence that only sounds like one (core/calm_checks.py, DEC-0314: a goat
+    pawing the ground, fish gasping at the surface) has its own words out first."""
+    from core.calm_checks import without
+
+    text = without(words).strip()  # a goat pawing, a lamb's band off: their own words out (DEC-0314)
     if not text or not _ANIMAL.search(text) or _ASKED_AHEAD.search(text):
         return None
     found = _kind(text)

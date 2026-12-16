@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2781 files, 573,602 lines; 2781 files describe themselves; 28,565 of 28,711 classes and functions are documented.
+2783 files, 573,991 lines; 2783 files describe themselves; 28,574 of 28,720 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-952 files, 321,495 lines; 13,610 of 13,688 classes and functions documented
+953 files, 321,767 lines; 13,613 of 13,691 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -170,6 +170,7 @@
 - `core/calendar_move.py`: "Actually, make it Sunday" (Jarvis brainstorm, round 12; smooth conversation): move a calendar event to another day or time. Before, the calendar could add and delete but not move, so "make it Sunday" after "remind me to change the truck oil next Saturday" added a second task (live check through the
 - `core/calendar_view.py`: The Calendar (Zac, 2026-10-16): "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses."
 - `core/calibration.py`: Whether MIA's "how sure" means anything (build plan step 8, DEC-0094): every question-plan answer is marked sure, likely or unsure in code, from what its fact sheet holds (core/question_plans.sureness). Each one is noted here, in the person's own folder, by its plan, its level and a fingerprint of t
+- `core/calm_checks.py`: Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the carrots gone limp. Each one had got an emergency reply (get out now,
 - `core/canning_fix.py`: Fixing a batch of jars that was put up with the wrong count (the achievements review, 2026-11-24): "I put up 7 jars of tomatoes, not 70". The jars he has ever canned are counted from `canned` life events (core/canning_shelf.py, core/life_milestones.jars_canned), because an eaten jar leaves the pantr
 - `core/canning_shelf.py`: The canning shelf (Jarvis brainstorm, round 2): the jars he puts up, kept as batches in his pantry, said by date against the USDA's best-quality window. "I put up 7 quarts of tomatoes today" adds a batch (`put_up`); "what's on my canning shelf?" reads them back (`shelf`, `say`), oldest first, with t
 - `core/canning_times.py`: "How long do I process quarts of green beans?" (Jarvis brainstorm, round 12; canning is one of his skills): processing times from the USDA's Complete Guide to Home Canning (2015), with the pressure or the time adjusted for his altitude, worked out in code and never from the model's memory. A food no
@@ -1259,7 +1260,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1405 files, 165,305 lines; 12,500 of 12,568 classes and functions documented
+1406 files, 165,422 lines; 12,506 of 12,574 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1373,6 +1374,7 @@
 - `tests/test_calendar_manager.py`: Unit tests for core.calendar_manager. Isolates _DATA_DIR/_EVENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_backup_manager.py's isolated_paths) so these tests never touch the real data/calendar_events.json.
 - `tests/test_calendar_move.py`: "Actually, make it Sunday" (core/calendar_move.py): the event his words name, else (no title said) the newest, moved to a weekday, "tomorrow" or an ISO date, a time kept unless he gives one; nothing to move, or no day, is said; and a title not on the calendar moves nothing.
 - `tests/test_calendar_view.py`: The Calendar (Zac, 2026-10-16: "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses"): core/calendar_view.py fills it from everything with a date, sorted Past Due / Due Today / Due Soon; your own events are actions.
+- `tests/test_calm_checks.py`: DEC-0314 (Zac, 2026-12-16): everyday sentences that only sound like emergencies get a calm answer instead of the emergency reply (core/calm_checks.py), "went limp" and "collapsed" count only for people and animals, and a small cut with a kitchen word beside it gets first aid instead of the self-harm
 - `tests/test_camera_voice.py`: The Security cameras by voice (DEC-0125, core/assistant_camera_actions.py): which cameras there are and whether each last worked, and saving a camera's picture through the screen's own Save Picture.
 - `tests/test_camping_sweep.py`: The camping sweep: everyday camping and hiking questions answered in code.
 - `tests/test_canning_fix.py`: A batch put up with the wrong count, fixed (core/canning_fix.py): the history gains the difference, so the jars he has ever canned are right again, and the jars on hand move by it; a bought can or a count that's already right is refused.

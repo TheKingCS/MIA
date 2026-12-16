@@ -7,8 +7,8 @@ What it does: checks each has a route and its answer: new rows in core/land_rule
 reach, grass under a tree, bare spots in a hedge, a tree leaning toward the house, sinking pavers, ants in the
 driveway cracks), core/equipment_rules.py (trimmer line breaking, uncut strips, a pressure washer with no pressure)
 and core/house_fixes.py (cupping deck boards, moss on the roof); clover, a dull mower blade and moles widened to hear
-the statement; that everyday yard sentences aren't routed; and that a smoking mower keeps the fire floor, since smoke
-from an engine can be a grass fire.
+the statement; that everyday yard sentences aren't routed; and that a smoking mower gets the calm "shut it off and
+check" answer (DEC-0314, 2026-12-16: it had kept the fire floor), while flames said beside it still get the floor.
 How: `_own_tool_for` picks the tool and the tool's own function is called with the words; nothing touches the model.
 """
 
@@ -84,8 +84,14 @@ def test_everyday_sentences_near_a_yard_trouble_are_not_routed_to_it(said):
     assert _own_tool_for(SimpleNamespace(), said) not in {(t, True) for t in TOOLS}
 
 
-def test_a_smoking_mower_keeps_the_fire_floor():
-    assert first_aid_floor.detect("the push mower is smoking") == "fire"
+def test_a_smoking_mower_gets_the_calm_answer_and_flames_keep_the_fire_floor():
+    """DEC-0314 (Zac, 2026-12-16): a smoking mower is shut off and checked (core/calm_checks.py), no longer the fire
+    floor; flames said beside it still are."""
+    from core import calm_checks
+
+    assert first_aid_floor.detect("the push mower is smoking") is None
+    assert calm_checks.answer("the push mower is smoking").startswith("Shut it off")
+    assert first_aid_floor.detect("the push mower is smoking and there are flames") == "fire"
 
 
 def test_a_mole_on_the_skin_is_never_the_yard_answer():

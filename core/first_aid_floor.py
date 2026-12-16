@@ -852,14 +852,18 @@ def kinds(prompt: str) -> list[str]:
     An animal named, with no person but the one asking (`_ASKER`: "how do I", a "baby goat"), is the vet's; an
     animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
+    An everyday sentence that only sounds like one (core/calm_checks.py, DEC-0314: a smoking mower, a beeping smoke
+    alarm, the carrots gone limp) has its own words out first, so anything else said beside it still counts.
     The home's own are never quieted by a question's opening or a past clause; a person on fire gets the burn's
     steps first. A question asking how or when to scald a carcass, milk or jars (`_SCALD_WORK`) has those words out,
     unless it says it's happening or someone's hurt. A question asking ahead how to prevent or avoid one, or how to
     keep a named thing from catching fire (`_PREVENT_ASKED`), asked alone with nothing said after it and no
     word of one under way (`_UNDER_WAY`: on fire, spreading, can't breathe), is none, unless it says it's happening
     or someone's hurt."""
-    text = normalised(prompt)
-    if not text:
+    from core.calm_checks import without
+
+    text = without(prompt)  # a smoking mower, limp carrots: only their own words out (DEC-0314, core/calm_checks.py)
+    if not text.strip():
         return []
     text = _without(_FIGURE, text)  # a figure of speech's own words out; what's left still counts
     if _SCALD_ASKED.search(text) and not _HAPPENING.search(text) and not _INJURED.search(text):
