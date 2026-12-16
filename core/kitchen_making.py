@@ -807,7 +807,8 @@ BREW = (
      "much better at 6 to 12, and strong sweet meads keep improving for years. Bottle only when it's clear and the "
      "reading hasn't moved for 2 weeks, or bottles can burst."),
     (r"\bscoby\b[^?]*\b(?:black|mold\w*|fuzzy|fuzz|green|blue|spots?)\b|"
-     r"\bkombucha\b[^?]*\b(?:has |got )?(?:white|black|green|blue|fuzzy) (?:spots?|fuzz|patches)\b",
+     r"\bkombucha\b[^?]*\b(?:has |got )?(?:white|black|green|blue|fuzzy) (?:spots?|fuzz|patches)\b|"
+     r"\bkombucha\b[^?]*\b(?:has|got|is|went) (?:mou?ld|mou?ldy)\b|\bmou?ld (?:on|in) (?:the |my )?kombucha\b",
      "A black or fuzzy kombucha scoby: dry, fuzzy spots of blue, green, black or white on top are mold: throw out "
      "the scoby and the whole batch, clean the jar, and start again. A scoby that's dark brown, stringy, has brown "
      "threads hanging below or is lumpy is normal yeast. A scoby that's black all over is old and worn out: "
@@ -822,7 +823,7 @@ BREW = (
      "Fizzy kombucha: a second ferment. When the first batch tastes right, bottle it in swing-top bottles with "
      "about a teaspoon of sugar, or a little juice or fruit, per 16 oz, filled to an inch from the top, and leave "
      "it 2 to 4 days at room temperature, then chill it." + _BOTTLE_BURST),
-    (r"\bvinegar mother\b|\bmother of vinegar\b|\bmother\b[^?]*\bvinegar\b|"
+    (r"\bvinegar mother\b|\bmother of vinegar\b|\bmother\b[^?]*\bvinegar\b|\bvinegar\b[^?]*\b(?:has|grew|got) a mother\b|"
      r"\bvinegar\b[^?]*\b(?:slimy|jelly|jellyfish|gooey) (?:blob|thing|disk|disc|layer|mass)\b",
      "A vinegar mother is the slimy, jelly-like mat of acetic acid bacteria that turns alcohol into vinegar. It "
      "grows on its own in raw, unpasteurized vinegar (the strands in raw cider vinegar) or on wine or cider left "
@@ -2823,10 +2824,27 @@ EGGS = (  # an egg sweep (2026-12-13): eggs in the kitchen, checked first
 )
 
 
+PRESERVING_TWO = (  # a hundred-and-twelfth mixed day (2026-12-16): preserving troubles said as they are; moldy
+    # kombucha widened the scoby row in BREW instead
+    (r"\bjerky\b[^?]*\b(?:is|got|has|went|turned) (?:a little |some )?(?:mou?ldy|mou?ld)\b|\bmou?ld (?:on|in) (?:the |my )?jerky\b",
+     "Moldy jerky: throw out everything in that bag or jar; don't cut the mold off. It wasn't dry enough or sat "
+     "in a humid spot. Next time heat the meat to 160 F (poultry 165 F), dry it until a piece bends and cracks but "
+     "doesn't snap, let it cool, and store it airtight (an oxygen absorber helps) or in the fridge or freezer."),
+    (r"\b(?:sauer)?kraut\b[^?]*\b(?:smells?|stinks?) (?:bad|awful|terrible|weird|funny|rotten|off)\b",
+     "Sauerkraut always smells strong and sour while it ferments, even a little sulfurous the first week: that's "
+     "normal. Throw it out if it's pink or dark, slimy, soft and mushy, smells rotten, or has fuzzy mold under the "
+     "brine. Keep the cabbage under the brine, at 65 to 75 F."),
+    (r"\bmilk\b[^?]*\b(?:soured|went sour|turned sour|is sour|has soured|curdled)\b(?! (?:too )?(?:fast|quick|soon|early))",
+     "Raw milk that soured by itself (clabbered) still has its good bacteria: use it in place of buttermilk for "
+     "biscuits, pancakes and cornbread, or make a soft cheese. Pasteurized milk that's gone sour spoils instead: if "
+     "it smells bad or is lumpy, throw it out; only a little tangy, it's fine for baking."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
-    eggs in the kitchen, `EGGS`, next; canning's
+    eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;
     baking's troubles, `BAKING`, next, then the
     grill, `GRILL`; then brewing and fermenting's troubles and times in
@@ -2835,7 +2853,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
     last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

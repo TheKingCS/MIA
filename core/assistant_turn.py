@@ -4219,6 +4219,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-twelfth mixed day (preserving troubles said as they are, 2026-12-16: 10 of 30 went to the model and
+    # moldy kombucha got the house's mold; kitchen_making's PRESERVING_TWO rows for it, moldy jerky, a strong kraut and
+    # soured milk; a popped lid, runny jelly, siphoning, a broken jar, floating eggs, off meat and a vinegar mother had
+    # answers)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a )lids? popped up|(?:the |my |our |a )jelly is runny|(?:the |my |our |a )jars? lost liquid in the canner|(?:the |my |our |a )jars? broke in the canner|(?:the |my |our |a )(?:sauer)?kraut smells bad|(?:the |my |our |a )jerky is moldy|(?:the |my |our |a )milk (?:soured|went sour)|(?:the |my |our |a )eggs float|(?:the |my |our |a )meat smells (?:off|bad|funny)|(?:the |my |our |a )vinegar has a mother|(?:the |my |our |a )kombucha has mold"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-eleventh mixed day (garden troubles said as they are, 2026-12-16: 12 of 30 went to the model; rows
     # for beans not producing, worms in the corn, a wet garden, dying pumpkin vines and tall tomatoes with no fruit;
     # black bottoms, holed cabbage, white powder, hard soil, slugs, aphids and weeds had answers)
