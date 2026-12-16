@@ -4454,8 +4454,8 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
 - Related: DEC-0001 (safety floor), core/safety_floor.py
 
 ### DEC-0315: MIA on an Echo through a private Alexa skill
-- Status: PROPOSED (waiting on Zac's OK, 2026-12-16; he asked to "prepare to get MIA on the Amazon echo or dot device
-  I have", and this changes the earlier ruling that an Alexa skill is out)
+- Status: REJECTED (Zac, 2026-12-16: "No we are going to wipe Amazon's software."; DEC-0316 instead. The skill's code
+  was taken out again.)
 - Proposed by: claude, 2026-12-16
 - Decision: MIA answers on Zac's Echo through a private, never-published Alexa skill on his own Amazon account ("Alexa,
   ask MIA ..."). Alexa sends the words to MIA's server through a Tailscale Funnel address that answers only `/alexa`;
@@ -4464,3 +4464,13 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   and her answers go through Amazon; everything else stays on the PC. Setup: docs/ECHO_PLAN.md. The Bluetooth
   speaker stays as plan B, with nothing through Amazon.
 - Related: DEC-0015 (where MIA runs), docs/DEVICE_FABRIC_PROPOSAL.md (local-first)
+
+### DEC-0316: The Echo is wiped of Amazon's software and becomes MIA's speaker
+- Status: APPROVED (Zac, 2026-12-16: "No we are going to wipe Amazon's software.")
+- Proposed by: zac, 2026-12-16
+- Decision: Amazon's software comes off his Echo through a public unlock for its model (firebreak, amonet, TECHO5 and
+  the like), with Linux in its place, and a small program of MIA's on it listens for a wake word or the button, sends
+  what was said to MIA's server (`/api/voice/turn`, with a linked device's key) and plays her answer in her own voice.
+  Nothing goes to Amazon. The route depends on the model, found first, with the Echo kept off Wi-Fi so it isn't
+  updated past the unlock. Bricking it is acceptable. Plan: docs/ECHO_PLAN.md.
+- Related: DEC-0315 (rejected), DEC-0015 (where MIA runs)

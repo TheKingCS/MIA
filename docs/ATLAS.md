@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2783 files, 573,991 lines; 2783 files describe themselves; 28,574 of 28,720 classes and functions are documented.
+2782 files, 573,451 lines; 2782 files describe themselves; 28,537 of 28,683 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-953 files, 321,767 lines; 13,613 of 13,691 classes and functions documented
+953 files, 321,596 lines; 13,598 of 13,676 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -21,7 +21,6 @@
 - `core/adventures.py`: Adventures (docs/MISSION_SYSTEM.md section 1; roadmap item 4 in docs/future/FULL_VISION_ROADMAP.md): "anything outside the norm, built from that day's project". Three things become one: **a project started**, **a calendar event that isn't routine** (one that doesn't repeat), or **his words**, "today
 - `core/agent_activity.py`: The Dashboard's Agent Activity (DEC-0153, Zac 2026-11-11: "All of these"): what MIA did on her own and what the agents that build her are doing, in one card, each line opening where it came from.
 - `core/alarm_manager.py`: Backs the Alarm tool (modules/toolbox/tools/alarm_tool.py) — persisted to data/alarms.json, same durability pattern as core.calendar_manager.CalendarManager.
-- `core/alexa_skill.py`: MIA on an Amazon Echo (2026-12-16), through a private Alexa skill on Zac's own Amazon account: "Alexa, ask MIA ..." sends what he said to MIA's server, which answers in words for the Echo to speak. Setup and the reasons are in docs/mia_os/ECHO_PLAN.md; the skill's words are deploy/alexa/interaction_
 - `core/also_touches.py`: Every sheet has "also touches" (docs/future/UNIFIED_INTELLIGENCE.md step 4): after a question plan gathers its sheet (core/question_plans.gather), the one or two facts from another part of his life that the answer connects to are added, each read from fields the records already have (never a stored 
 - `core/ambient.py`: MIA's ambient view (DEC-0231; Zac, 2026-11-17, Q-80: "yes", with "MIA should be adaptable and understanding of available monitors so if I turn one off she flows with just 1"). A screen to glance at, not to work in: shown full screen on his second monitor by the desktop window (gui/ambient_screens.py
 - `core/animal_care.py`: The animals' care, first steps when one is off, and the usual numbers, in code (an animal sweep, 2026-12-02: each went to the model). `care_rule` answers by what his words ask (`RULES`, each needing its animal and its subject, the urgent first): a bloated goat or cow (a vet's emergency, said first),
@@ -534,6 +533,7 @@
 - `core/model_forge.py`: MIA's model forge (DEC-0106, stage 1): where she trains small models of her own, measures them honestly, and keeps a card saying what each one is.
 - `core/model_inspection.py`: Claude inspects MIA's models before they're used (DEC-0200; Zac, 2026-11-17: "MIA should have the ability to have her models inspected by Claude to test and approve them. This is similar to the Night School detail we have discussed."). The Specialist Forge's F6 (`docs/mia_os/MIA_OS_SPECIALIST_FORGE.
 - `core/model_queue.py`: One model job at a time on this computer's GPU, the conversation first (FW-12, DEC-0204: "MIA keeps one model job per GPU at a time, conversation first, then specialists, the Workroom, background work"; REQ-HW-029: "a conversation he's in shall never wait behind background model work for more than o
+- `core/model_reach.py`: What MIA says when no model answered a turn, naming what didn't answer (Zac, 2026-12-16: on the phone, "Hey MIA, how are you?" got "my home computer isn't answering", and he asked why the phone's own model hadn't answered). On the phone her turn tries the home computer's model first and then the pho
 - `core/model_registry.py`: Which AI model MIA is running, asked of the runtime itself (2026-10-21, the intelligence spec's first slice: "What AI model are you using?" was answered with "I don't have that kind of technical information").
 - `core/model_store.py`: MIA's models, removable and fetched again (FW-12, REQ-HW-014, DEC-0193): "models and packs shall be removable and re-fetchable without touching his records; his records never share a deletion path with them."
 - `core/module_manager.py`: Discovers and manages MIA modules.
@@ -964,7 +964,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,841 lines; 73 of 73 classes and functions documented
+2 files, 5,776 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1203,7 +1203,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-52 files, 5,841 lines; 181 of 181 classes and functions documented
+51 files, 5,763 lines; 178 of 178 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1220,7 +1220,6 @@
 - `tools/dev_window.py`: The development board in its own window (Zac, 2026-11-03: "I want this in a window that makes it all easy to view and understand the workflow and what is going on, what is building, who is building it"). The same board as `web/dev.html` inside MIA (core/work_dashboard.py), without MIA running or a s
 - `tools/docs.py`: Working down the documentation backlog (DEC-0104, core/code_atlas.py): see what a file still lacks, write the docstrings (by reading the code: what it does, and how when that isn't plain), and put them in place.
 - `tools/dump_assistant_capabilities.py`: Regenerates `docs/ASSISTANT_CAPABILITIES.md`'s tool-registry table directly from the real, live `AssistantActionRegistry` (`core/application.py`'s `_register_assistant_actions()`) — never hand-typed, so this can't silently drift the way a hand-maintained list would (this project has hit that exact s
-- `tools/echo_setup.py`: Turns on MIA's Echo skill (core/alexa_skill.py, docs/ECHO_PLAN.md) on this computer: saves the skill's id from the Alexa developer console and whose MIA the Echo talks to. With one person on this computer that's them; with more, name one. "--off" turns it off again.
 - `tools/eng_bench.py`: Runs MIA's engineering bench (core/eng_bench.py) against a model on this computer's Ollama, to see whether it can do a specialist's work (the local specialists plan, S0b; DEC-0197):
 - `tools/export_state.py`: Print (or save) a person's Life State v2 as JSON, computed from their data (core/context_assembler.py), checked against the published schema (docs/schema/life_state.schema.json). Engine Phase 1, 2026-10-05.
 - `tools/fix_report.py`: The Fix-It Log's daily report (core/failure_log.py, DEC-0049), for Claude on the PC: each person's open issues, worst first, with examples and the test to write first. The report is sealed on disk like the log it comes from (DEC-0126), so it's read through this, never opened as a file:
@@ -1260,7 +1259,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1406 files, 165,422 lines; 12,506 of 12,574 classes and functions documented
+1406 files, 165,194 lines; 12,487 of 12,555 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1288,7 +1287,6 @@
 - `tests/test_agent_activity_folded.py`: The Dashboard's Agent Activity folded to one line of hers (DEC-0298, Zac 2026-12-01): `core/agent_activity.line` says the card's counts in her words, each part with its own subject and its plural right, and nothing when there's nothing.
 - `tests/test_alarm_manager.py`: Unit tests for core.alarm_manager. Isolates _DATA_DIR/_ALARMS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_calendar_manager.py's isolated_paths). check_due() takes `now` as a plain datetime rather than reading the real clock, so firing behavior is tested with fixed timestamps 
 - `tests/test_alarm_tool.py`: Unit test for modules.toolbox.tools.alarm_tool.format_alarm_row — pure formatting logic, no Qt event loop needed.
-- `tests/test_alexa_skill.py`: The Echo's skill (core/alexa_skill.py): only Amazon's signed, fresh requests for his own skill are answered; what was said is read from each kind of request; her answer goes out as plain speech, cut at a sentence when too long. The signature is checked against a chain made here (a root and a leaf na
 - `tests/test_also_touches.py`: Every sheet has "also touches" (core/also_touches.py; UNIFIED_INTELLIGENCE step 4): a money answer gets what the business is still owed and the quotes out, a repair gets the orders due this week, the business gets filament running low, the homestead gets an invention that needs him; each from the re
 - `tests/test_ambient.py`: MIA's ambient view for the second monitor, flowing to one monitor when the other goes (core/ambient.py, gui/ambient_screens.py, DEC-0231, Zac's Q-80).
 - `tests/test_animal_emergencies.py`: Animal emergencies said as they happen: the vet first and the first thing to do, before any model.
@@ -2062,6 +2060,7 @@
 - `tests/test_model_fit.py`: Her model fitted to the graphics card on whatever PC the portable drive starts (DEC-0308, core/model_fit.py): the cards read from Linux's own listing (an AMD card's memory; Intel and an NVIDIA card without its driver not usable), the step down from his choice to what fits, never up past it, a model 
 - `tests/test_model_forge.py`: MIA's model forge (core/model_forge.py, DEC-0106): the features, a router that learns from its tools' own words and is scored honestly on requests it never saw, its card, and saving and loading it.
 - `tests/test_model_inspection.py`: Claude inspects MIA's models (DEC-0200, core/model_inspection.py): every specialist's chosen model is pending until a verdict on its current bench results; a re-run of the bench makes it pending again; the inspector is shown the bench counts and the problems it got wrong, never asked to change anyth
+- `tests/test_model_reach.py`: When no model answers a turn, MIA says what didn't (core/model_reach.py, 2026-12-16): on the phone, whether its own model isn't there, isn't started, is loading or stopped; on a computer, that its own model isn't running.
 - `tests/test_model_registry.py`: MIA about herself (core/model_registry.py): "What AI model are you using?" answered from the runtime, saying where each fact came from, never from the model's guess.
 - `tests/test_model_server_address.py`: Tests for LS-08: the model server's address is written in one place (core/llm_manager.py), every module asks local_server_url() for it, and embeddings and vision go through the backend.
 - `tests/test_model_store.py`: REQ-HW-014 (FW-12): MIA's models are removed and fetched again through the model server by name, never as files, so his records never share a deletion path with them; the model she answers with can't be removed; only a model she knows can be fetched; both need his yes on a card, by voice too.
@@ -2671,7 +2670,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 25,406 lines
+128 files, 25,408 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

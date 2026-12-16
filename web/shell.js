@@ -921,7 +921,9 @@
       log.scrollTop = log.scrollHeight;
       try {
         const turn = await run();
-        if (turn.transcript) thinking.before(el("p", { class: "bubble me" }, turn.transcript));  // what she heard
+        // what she heard, for a spoken turn only: a typed one is already shown (Zac, 2026-12-16: typed messages showed
+        // twice, since /api/voice/text sends the words back as its transcript too)
+        if (turn.transcript && !asked) thinking.before(el("p", { class: "bubble me" }, turn.transcript));
         thinking.textContent = turn.reply_text || "Done.";
         playReply(turn, null, epoch);
         if (turn.open) setTimeout(() => { location.href = turn.open; }, 900);  // e.g. show-off mode's tour

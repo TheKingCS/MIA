@@ -9,10 +9,10 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 **Homestead dashboards (Zac, 2026-12-16):** he picked two concept images, the top of one for the Artisan Homestead business and one for managing the homestead. Brief: `docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md`, answered by DEC-0312 and DEC-0313. Not built yet; the images aren't in the repo because they show his town.
 
-**Tonight with Zac (2026-12-16):** (1) the Echo: DEC-0315 waits on his OK (what's said to the Echo goes through
-Amazon); steps in docs/ECHO_PLAN.md (Tailscale Funnel for /alexa only, the skill from
-deploy/alexa/interaction_model.json, `tools.echo_setup <skill id>`). Unknowns to check on the night: whether the
-console takes the one-word invocation "mia", and how well the catch-all slot hears short phrases. (2) The ChatGPT
+**Tonight with Zac (2026-12-16):** (1) the Echo: DEC-0316, wipe Amazon's software (the Alexa skill, DEC-0315, was
+rejected and its code taken out). Find the model first, keep it off Wi-Fi, pick the unlock route in docs/ECHO_PLAN.md;
+then write MIA's small satellite program for whatever Linux it ends up running (/api/voice/turn with a device key).
+(2) The ChatGPT
 comparison: `python -m tools.compare_answers work\compare\questions.txt --out mia_answers.md` on the PC (needs
 Ollama); the file opens with the brief for ChatGPT. The style instruction ChatGPT writes changes only answers marked
 "the model"; wire it into build_system_message (core/assistant_chat.py) as a base tone line, and change the wording of

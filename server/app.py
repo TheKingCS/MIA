@@ -118,10 +118,8 @@ Chats can be kept in projects, like ChatGPT's (core/web_conversations.py): a new
 
 from __future__ import annotations
 
-import asyncio
 import base64
 import io
-import json
 import secrets
 import time
 import tempfile
@@ -139,6 +137,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from core.email_drafts import as_dict as draft_as_dict
+from core.model_reach import unavailable_reply
 from core.today import describe as describe_today, today_items
 from core.mail_send import SendError, send_draft, sender_for
 from core.app_context import AppContext
@@ -179,10 +178,9 @@ _bearer_scheme = HTTPBearer(auto_error=False)
 # ~2.5 minutes of 16 kHz mono 16-bit audio — far longer than one spoken turn.
 MAX_VOICE_UPLOAD_BYTES = 5 * 1024 * 1024
 MAX_DOCUMENT_UPLOAD_BYTES = 25 * 1024 * 1024
-# Said like a person, with a way forward (Zac, 2026-10-27: "avoid her saying I don't know what to do").
-LLM_UNAVAILABLE_REPLY = ("I'm having trouble thinking that one through right now: my home computer isn't answering "
-                         "(it might be asleep or restarting). Quick things still work, like “add milk to the list” "
-                         "or “what's on today”.")
+# Said like a person, with a way forward (Zac, 2026-10-27: "avoid her saying I don't know what to do"); a turn
+# says which model didn't answer (core/model_reach.unavailable_reply, 2026-12-16), these the words when it can't tell.
+from core.model_reach import GENERAL as LLM_UNAVAILABLE_REPLY  # noqa: E402
 NOT_HEARD_REPLY = "Sorry, I didn't catch that."
 
 
@@ -752,9 +750,6 @@ def create_app(context: AppContext) -> FastAPI:
     share); his Etsy shop connected: POST /api/printer/etsy/keys and /forget, GET /api/printer/etsy/connect and
     /api/printer/etsy/callback (Etsy's redirect, checked by its state); printing and pausing are actions.
     /favicon.ico answers 204 (no icon yet) instead of a 404 in every page's console.
-    POST /alexa is the Echo's skill (core/alexa_skill.py, docs/ECHO_PLAN.md): only Amazon's signed requests for his
-    own skill, answered as `alexa.profile_id`, without her voice's audio (the Echo speaks it); a turn longer than
-    `alexa_skill.BUDGET` goes to his phone.
     A course's labs (web/course.html) read /api/labs/{course}, and reading the board to check a lab is POST
     /api/labs/{course}/read.
     The ESP32 simulator runs a lab on his wires at POST /api/labs/{course}/sim (core/esp32_sim).
@@ -1314,7 +1309,7 @@ def create_app(context: AppContext) -> FastAPI:
         return _private(conversation)
 
     def respond(profile_id: str, transcript: str, background: BackgroundTasks, hearing: Optional[float] = None,
-                surface: str = "phone", split: bool = False, voiced: bool = True) -> dict:
+                surface: str = "phone", split: bool = False) -> dict:
         # The phone user's own view: their conversations, memories, journal
         # and reasons, whoever is signed in at the desktop (core/personal_data.py).
         view = view_for(context, profile_id)
@@ -1341,7 +1336,7 @@ def create_app(context: AppContext) -> FastAPI:
             new_draft = draft_as_dict(after) if after is not None and after is not before else None
         thinking = time.monotonic() - started
         if not turn.llm_available:
-            replies = turn.replies + [LLM_UNAVAILABLE_REPLY]
+            replies = turn.replies + [unavailable_reply(context)]  # what didn't answer (core/model_reach.py)
         else:
             replies = turn.replies or ["Done."]
         # Her answer as the phone shows and says it (DEC-0067): no "Sure!" first,
@@ -1364,7 +1359,7 @@ def create_app(context: AppContext) -> FastAPI:
 
         can_voice_parts = context.voice is not None and context.voice.is_tts_available()  # the rest via /api/heavy/speak
         said_first, rest = first_part(reply_text) if split and can_voice_parts else (reply_text, "")
-        audio = speak_to_base64(said_first) if voiced else None  # the Echo says it in its own voice
+        audio = speak_to_base64(said_first)
         timings = turn_timings(hearing, thinking, time.monotonic() - started)
         log.info("Phone turn: %s", describe_timings(timings))
         return {
@@ -1480,66 +1475,6 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "Say or type something first.")
         return respond(profile_id, text, background)
 
-    # MIA on an Echo (core/alexa_skill.py, docs/mia_os/ECHO_PLAN.md): only Amazon's signed, fresh requests for his own
-    # skill (`alexa.skill_id`), answered as the person it's set up for (`alexa.profile_id`); nothing set up, it's off.
-    def alexa_to_phone(profile_id: str, text: str) -> None:
-        """Her whole answer on his phone, for one the Echo couldn't wait for or had to cut short."""
-        if context.notifications is not None:  # a reply to what he just asked: told directly, not through the gate
-            context.notifications.notify("MIA's answer", text, source="echo")
-
-    alexa_tasks: set = set()  # the Echo's late work, held so it isn't collected before it's done
-
-    def alexa_later(job) -> None:
-        """Runs `job` (a coroutine) after the Echo's answer has gone, held until it's done."""
-        task = asyncio.ensure_future(job)
-        alexa_tasks.add(task)
-        task.add_done_callback(alexa_tasks.discard)
-
-    async def alexa_finish(work, profile_id: str, background: BackgroundTasks) -> None:
-        """A turn the Echo stopped waiting for: its answer to his phone when it's ready, then its own after-tasks."""
-        try:
-            done = await work
-        except Exception:  # noqa: BLE001 - a failed late turn is logged, never raised into nothing
-            log.exception("An Echo turn failed after the Echo stopped waiting")
-            return
-        alexa_to_phone(profile_id, done.get("reply_text") or "")
-        await background()
-
-    @app.post("/alexa")
-    async def alexa(request: Request) -> dict:
-        from core import alexa_skill
-
-        body = await request.body()
-        skill_id = str(context.config.get("alexa.skill_id", "") or "")
-        profile_id = str(context.config.get("alexa.profile_id", "") or "")
-        try:
-            if not profile_id:
-                raise alexa_skill.Refused("no person set up")
-            alexa_skill.check(json.loads(body or b"{}"), skill_id)  # off, another skill or stale: before any fetch
-            await run_in_threadpool(alexa_skill.verify_signature, body,
-                                    request.headers.get("SignatureCertChainUrl", ""),
-                                    request.headers.get("Signature-256", ""))
-        except (alexa_skill.Refused, ValueError) as refused:
-            log.info("Echo request refused: %s", refused)
-            raise HTTPException(status.HTTP_400_BAD_REQUEST, "Bad request.") from None
-        asked = alexa_skill.read(json.loads(body))
-        fixed = alexa_skill.fixed(asked)
-        if fixed is not None:
-            return fixed
-        background = BackgroundTasks()  # run here, since a late turn finishes after the Echo's answer has gone
-        work = asyncio.ensure_future(run_in_threadpool(respond, profile_id, asked.words, background, None, "echo",
-                                                       False, False))
-        try:
-            done = await asyncio.wait_for(asyncio.shield(work), alexa_skill.BUDGET)
-        except asyncio.TimeoutError:
-            alexa_later(alexa_finish(work, profile_id, background))
-            return alexa_skill.speech(alexa_skill.STILL_WORKING)
-        out, cut = alexa_skill.answer(done.get("reply_text") or "")
-        if cut:
-            alexa_to_phone(profile_id, done.get("reply_text") or "")
-        alexa_later(background())
-        return out
-
     # MIA Pocket, the 3DS (DEC-0299, devices/pocket/docs/api-contract.md): its own routes only, every answer with
     # "v": 1. Pairing needs no key (a person approves the code it shows: core/pocket_pairing.py); the rest take the
     # device key, whose "pocket" scope reaches nothing else (core/linked_devices.POCKET_ROUTES).
@@ -1606,7 +1541,7 @@ def create_app(context: AppContext) -> FastAPI:
         with conversation_lock((profile_id, conversation.conversation_id)), app.state.turn_lock, waiting_cards_held():
             turn: AssistantTurn = run_assistant_turn(view, conversation, text, "pocket")
             after_phone_turn(conversation, text, view)
-        replies = turn.replies if turn.llm_available else turn.replies + [LLM_UNAVAILABLE_REPLY]
+        replies = turn.replies if turn.llm_available else turn.replies + [unavailable_reply(context)]
         replies = replies or ["Done."]
         reply = " ".join(replies[:-1] + [compose(view, replies[-1], PHONE).say])
         if turn.followup is not None:
