@@ -72,10 +72,11 @@ _TROUBLE = re.compile(r"\b(?:wrong|too much|too many|by mistake|by accident|acci
                       r"septic|and (?:it|they|everything) (?:froze|got frosted)|frost (?:got|killed)|water out of (?:my|the|our) basement|leaking|flaking|cracking|smoking|overheating|dying|"
                       r"sick|hurt|my back out|electric fence|bleach and|ammonia|frozen turkey|diesel in (?:my|the|a) "
                       r"gas|gas(?:oline)? in (?:my|the|a) diesel|they'?re (?:hot|sick|dying|bald)|scared|virus|malware|hacked|scam|"
-                      r"pop ?-?up)\b")
+                      r"pop ?-?up|late fee|(?:pay )?raise|bonus|overdraft|bill i don'?t|save (?:up )?(?:some )?(?:money )?for|"
+                      r"emergency fund)\b")
 # ...but only after a verb that doesn't mend it: "I fixed the leaking faucet" is done
 _TROUBLE_LEAD = re.compile(r"^\s*(?:and |so |then )*i (?:just |accidentally |already )?(?:put|added|bought|did|packed|got|"
-                           r"mixed|used|poured|planted|need to (?:get|know|stop))\b")
+                           r"mixed|used|poured|planted|need to (?:get|know|stop|save|build))\b")
 _YES = re.compile(r"^\s*(?:yes|yeah|yep|yup|sure|ok(?:ay)?|please|do it|go ahead|track it|count it|make it one|"
                   r"yes please)[.!\s]*$", re.I)
 _COUNTING = frozenset({"times", "time", "days", "day", "week", "weeks", "minutes", "hours"})

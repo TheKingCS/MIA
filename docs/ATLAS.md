@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2800 files, 576,544 lines; 2800 files describe themselves; 28,657 of 28,803 classes and functions are documented.
+2801 files, 576,849 lines; 2801 files describe themselves; 28,664 of 28,810 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-956 files, 323,141 lines; 13,638 of 13,716 classes and functions documented
+956 files, 323,354 lines; 13,640 of 13,718 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -549,7 +549,7 @@
 - `core/money_path.py`: Money basics, a learning program on core/paths.py's method (Zac's goal: "the ultimate tool ... for my businesses skills, finance skills"; brainstorm round 13, drills for money): where it goes, a cushion, debt in the right order, and saving for later. Stages of lessons with why and what to watch for,
 - `core/money_periods.py`: Money over a period, in code (the live sweep, 2026-11-26: "how much did I spend last month?" got "I don't have that information", "my biggest expense category this year" a guess, "what did I make from the shop this month?" the fact sheet's words). From his own records:
 - `core/money_pulse.py`: A money pulse (brainstorm round 16, 2026-11-25): once a week, his money in a line or two, never a report: the one spending category drifting furthest over its usual pace this month (core/spending_pace), what's due in the next seven days from his bills and debts, and the tightest week of the next fou
-- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A content sweep (2026-12-12) put `CONTENT` after `GROWTH`: how often and what to post, hashtags, reels, the time to post, captions, filming, a camera, a time-lapse, YouTube, TikTok, Pinterest, Facebook, 
+- `core/money_rules.py`: A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A hundred-and-nineteenth mixed sweep (2026-12-16) put `TROUBLES` last: money troubles said as they are (behind on a bill or the rent, insurance gone up, card debt, groceries, a bill not recognized, a lat
 - `core/more_actions.py`: Every change the Journal, Workshop, Expeditions, Music and Files screens make (Zac, 2026-10-16: "they are empty right now and just bring up a chat with MIA"), as action kinds on the contract in core/actions.py, most from the shared table in core/record_actions.py.
 - `core/more_sums.py`: A fifth live sweep's homestead sums, worked out in code (2026-12-01; each had been answered from the model's memory: a hive "can produce up to 50 kg of honey per year", fruit trees "a mix of 3-5", compost answered with a page of unrelated facts, a fish pond as "I don't have a trip called 'pond'"). E
 - `core/morning_briefing.py`: The morning briefing he asks for (brainstorm round 14; the live sweep, 2026-11-25: "every morning tell me the weather and my day" got a one-off answer and nothing kept): once a morning, from the hour he sets, the day's weather and his day, worked out in code from his records like the evening wrap (c
@@ -1262,7 +1262,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1420 files, 166,508 lines; 12,567 of 12,635 classes and functions documented
+1421 files, 166,600 lines; 12,572 of 12,640 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2011,6 +2011,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_four.py`: The hundred-and-fourth mixed day sweep: soap, candles, tallow, leather, hides and balms said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_fourteen.py`: The hundred-and-fourteenth mixed day sweep: the truck said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_nine.py`: The hundred-and-ninth mixed day sweep: pigs said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_nineteen.py`: The hundred-and-nineteenth mixed day sweep: money and bills said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_one.py`: The hundred-and-first mixed day sweep: rabbits said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seven.py`: The hundred-and-seventh mixed day sweep: goats said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventeen.py`: The hundred-and-seventeenth mixed day sweep: the weather said as it is.

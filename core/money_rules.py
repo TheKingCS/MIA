@@ -2,7 +2,12 @@
 core.money_rules
 ==================
 
-A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A content sweep
+A household's money rules of thumb, in code (a money sweep, 2026-12-02: each went to the model). A
+hundred-and-nineteenth mixed sweep (2026-12-16) put `TROUBLES` last: money troubles said as they are (behind on a
+bill or the rent, insurance gone up, card debt, groceries, a bill not recognized, a late paycheck, an overdraft or a
+bounced check, saving up, a credit score, owing taxes, a lost or misused card, budgeting, a debt collector, feed
+prices, a phone or internet bill, a late fee, paying a loan off early, eating out, a vet or hospital bill, his own
+subscriptions and energy bills from his records, a raise); US programs only in the US. A content sweep
 (2026-12-12) put `CONTENT` after `GROWTH`: how often and what to post, hashtags, reels, the time to post, captions,
 filming, a camera, a time-lapse, YouTube, TikTok, Pinterest, Facebook, a blog, a content calendar and batching,
 phone photos and editing, video editing, music and its rights, the process, comments, engagement, ads, influencers
@@ -1591,13 +1596,172 @@ RULES = (
 )
 
 
+def _subscriptions_add_up(context, said: str = "") -> str:
+    """His own subscriptions and their month's total (core/bills_said.subscriptions), then how to cut them."""
+    from core import bills_said
+
+    return (bills_said.subscriptions(context) + " To cut them: cancel what you haven't opened this month, rotate "
+            "streaming (one at a time, a month each), and switch yearly ones you keep to the yearly price. Tell me "
+            "\"I still use\" one and I'll stop asking about it.")
+
+
+def _energy_bill(context, said: str = "") -> str:
+    """His own energy bill against last year and his recent months (core/utility_bills.say), for the kind his words
+    name."""
+    from core import utility_bills
+
+    return utility_bills.say(context, utility_bills.kind_of(said) or "electric")
+
+
+_ELSE_HELP = ("Your country's consumer or money-advice service (often free) can help with this, and most banks, "
+              "landlords and utilities will talk about a payment plan if you call before it's due.")
+
+_ASKED = re.compile(r"^\s*(?:hey mia,? )?(?:how|what|which|when|where|why|who|is|are|do|does|did|can|could|should|"
+                    r"would|will|am)\b|.*\?\s*$", re.I)  # a question: never TROUBLES'
+
+# money troubles said as they are (a hundred-and-nineteenth mixed sweep, 2026-12-16: 27 of 30 went to the model),
+# checked last so no earlier rule changes; US programs only in the US (`_us_rule`)
+TROUBLES = (
+    (r"^(?=.*\b(?:behind on|can'?t pay|cannot pay|can'?t afford|late on|past due|shut ?off notice|disconnect\w*)\b)"
+     r"(?=.*\b(?:electric|electricity|power|water|gas|propane|utility|utilities|heating|light)\s*(?:bill|bills|company)?\b)",
+     _us_rule("Call the company before the shut-off date: most will set up a payment plan, and many have a hardship "
+              "fund. LIHEAP (through your state or 211) helps with heating and power bills, and many states won't let "
+              "power be cut in the coldest months. Pay what keeps the lights, heat, water and roof on before credit "
+              "cards.", _ELSE_HELP)),
+    (r"(?=.*\b(?:electric|electricity|power|propane|gas|heating oil|heating)\s+bill\b)(?=.*\b(?:too high|so high|"
+     r"really high|high|went up|doubled|huge|expensive)\b)(?!.*\b(?:truck|car)\b)",
+     _energy_bill),
+    (r"(?=.*\b(?:can'?t pay|cannot pay|can'?t afford|behind on|late on|short on|forgot to pay|missed)\b)"
+     r"(?=.*\b(?:rent|mortgage|house payment|landlord)\b)",
+     _us_rule("Call the landlord or the lender now, before it's late: a partial payment and a date for the rest goes "
+              "far. Lenders have hardship and forbearance options; a missed mortgage payment isn't reported until it's "
+              "30 days late, so paying within the month limits the harm. 211 knows local rent help, and a HUD housing "
+              "counselor is free. Housing comes before credit cards.", _ELSE_HELP)),
+    (r"(?=.*\b(?:insurance|premium)\b)(?=.*\b(?:went up|going up|goes up|increased|raised|too high|so high|doubled)\b)",
+     "Ask why first: a claim, a ticket, a new address or a rate change for everyone. Then get three quotes before the "
+     "renewal date, ask about discounts (bundling home and auto, paying yearly, a safe-driver app), raise the "
+     "deductible if you have it saved, and drop full coverage on an old vehicle worth little."),
+    (r"(?=.*\b(?:too much|so much|lots of|a lot of|drowning in|buried in|behind on|maxed out|max(?:ed)? out)\b)"
+     r"(?=.*\b(?:credit card|credit cards|debt|debts|cards)\b)",
+     "Stop adding to the cards first (take them out of your wallet and saved logins). Pay every minimum, then put "
+     "everything extra on the highest-rate card (it saves the most) or the smallest balance (it's paid off soonest "
+     "and keeps you going). Call each card and ask for a lower rate. Tell me each one (its balance, rate and minimum) "
+     "and I'll keep them and work out a payoff plan."),
+    (r"(?=.*\b(?:can'?t afford|no money for|short on money for|can'?t buy|running out of)\b)(?=.*\b(?:groceries|food)\b)",
+     _us_rule("Start with what's in the pantry and freezer, then cheap staples: rice, beans, oats, eggs, potatoes, "
+              "cabbage and flour go furthest. A food pantry helps without questions (211 or findhelp.org finds one), "
+              "and SNAP can be applied for online through your state. Your garden and hens count: tell me what you "
+              "have and I'll suggest meals from it.",
+              "Start with what's in the pantry and freezer, then cheap staples: rice, beans, oats, eggs, potatoes, "
+              "cabbage and flour go furthest. A local food bank helps without questions, and your country's benefits "
+              "office may help with food. Tell me what you have and I'll suggest meals from it.")),
+    (r"(?=.*\b(?:bill|charge|invoice)\b)(?=.*\b(?:don'?t recogni[sz]e|didn'?t order|never ordered|unknown|strange|"
+     r"weird|mystery)\b)",
+     "Don't pay it from the bill's own link or number. Look the company up yourself and call them, and check your "
+     "bank and card statements for the same charge. An invoice for something you never ordered is a common scam: "
+     "you don't owe for what you didn't order. If it's on your card, dispute it with the card company."),
+    (r"(?=.*\b(?:paycheck|pay ?check|wages|pay)\b)(?=.*\b(?:late|hasn'?t come|didn'?t come|missing|short)\b)"
+     r"(?!.*\b(?:bill|rent|mortgage|fee)\b)",
+     _us_rule("Ask payroll or your boss in writing (a text or email gives you a record), with the pay date and hours. "
+              "Meanwhile call any bill due before it comes and ask for a few days. If it keeps happening or isn't "
+              "paid, your state's labor department takes wage complaints for free.",
+              "Ask payroll or your boss in writing (a text or email gives you a record). Meanwhile call any bill due "
+              "before it comes and ask for a few days. If it isn't paid, your country's labour or employment office "
+              "takes wage complaints.")),
+    (r"\b(?:overdrew|overdrawn|overdraft|bounced|negative balance|nsf)\b",
+     "Put money in today to stop more fees, then call the bank and ask them to waive the fee: a first one usually is. "
+     "If a check bounced, call the person you paid, make it good and cover their fee. Then turn on a low-balance "
+     "alert in the bank's app, and consider turning overdraft off so a card is declined instead of charged a fee."),
+    (r"\b(?:need|want|trying|have|got|going|planning) to save (?:up )?(?:some )?(?:money |cash )?(?:up )?for\b",
+     "Name the amount and the month you want it by, and divide: that's what to set aside each payday. Move it on "
+     "payday automatically into a separate savings account, so it isn't spent first. Tell me the amount and the date "
+     "and I'll keep it as a savings goal and count it as you add to it."),
+    (r"(?=.*\bcredit score\b)(?=.*\b(?:dropped|went down|fell|low|bad|tanked|lower)\b)",
+     _us_rule("Get your free reports at annualcreditreport.com and look for a mistake (dispute it with the bureau). "
+              "The usual causes: card balances high against their limits (keep them under 30%, under 10% is best), a "
+              "late payment, a new account or a hard check, or a closed old card. Paying balances down raises it "
+              "fastest; a late payment fades over time.",
+              "Get your free credit report from your country's credit bureaus and look for a mistake to dispute. The "
+              "usual causes: high card balances against their limits, a late payment, a new account or a closed old "
+              "card. Paying balances down raises it fastest.")),
+    (r"(?=.*\b(?:owe|owing|have to pay|can'?t pay)\b)(?=.*\btax(?:es)?\b)",
+     _us_rule("File on time even if you can't pay: the penalty for not filing is far bigger than for paying late. Pay "
+              "what you can, then set up a payment plan at irs.gov (Online Payment Agreement). For next year, raise "
+              "your withholding (a new W-4) or pay quarterly on side income.",
+              "File on time even if you can't pay: penalties for not filing are usually bigger. Ask your country's tax "
+              "office for a payment plan, and for next year set aside part of side income as it comes in.")),
+    (r"(?=.*\b(?:lost|can'?t find|missing|stolen)\b)(?=.*\b(?:debit card|credit card|bank card|card|wallet)\b)"
+     r"(?!.*\b(?:gift card|sd card|memory card|business card|birthday card|game)\b)",
+     "Lock or freeze the card in your bank's app now (you can unlock it if it turns up), then call the number on the "
+     "bank's website to cancel it and order a new one. Look over the last few days of charges. Once the new card "
+     "comes, update anything that pays automatically from the old one."),
+    (r"(?=.*\b(?:used my|charges? on my|stole my|fraud|fraudulent|unauthori[sz]ed)\b)(?=.*\b(?:card|account|bank)\b)",
+     "Call the number on the back of your card (or in the bank's app) now and report fraud: they'll cancel the card "
+     "and dispute the charges. Reporting quickly keeps what you owe at little or nothing. Change your online banking "
+     "password, turn on alerts for every charge, and check your other accounts."),
+    (r"\b(?:start|starting|make|making|need|want)\b.*\bbudget(?:ing)?\b(?!.*\b(?:for|left|target)\b)",
+     "Start simple: write your monthly take-home pay, then the fixed bills (housing, utilities, insurance, debt "
+     "minimums), then an amount for the things that vary (groceries, fuel, feed). Whatever's left goes to savings and "
+     "debt first. Log your spending for a month and compare. The Budget screen keeps all of it, and I can tell you "
+     "what's left in a category any time."),
+    (r"(?=.*\b(?:debt collector|collections?|collection agency)\b)",
+     _us_rule("Don't pay or agree to anything on the first call. Ask for their name, company and address, and ask "
+              "them to send a validation notice in writing; you have 30 days to dispute the debt. You can tell them in "
+              "writing to stop calling. Check it's real: look the company up yourself, never by the number they gave. "
+              "Old debts can be past the time limit to sue, and paying a little can restart it.",
+              "Don't pay or agree to anything on the first call. Ask for their name and company, and ask for the debt "
+              "in writing; check the company yourself. Your country's consumer agency lists what collectors may and "
+              "may not do.")),
+    (r"(?=.*\bfeed\b)(?=.*\b(?:prices?|cost|costs|expensive|went up|going up)\b)",
+     "Cut the waste first: a good feeder and a rat-proof bin save more than any coupon. Buy in bulk (split a pallet "
+     "or a ton with a neighbor), store it dry, and compare price per pound of protein, not per bag. Let them forage "
+     "and pasture more, feed kitchen and garden scraps that are safe for them, ferment grain to stretch it, and sell "
+     "or cull animals that aren't producing."),
+    (r"(?=.*\b(?:phone|cell|internet|cable|wi-?fi)\b)(?=.*\b(?:bill|plan)\b)(?=.*\b(?:too high|so high|too much|"
+     r"cheaper|expensive|lower)\b)",
+     "Call and say you're thinking of leaving: the retention line often finds a cheaper plan. Check what you really "
+     "use (data, speed) against what you pay for, and drop add-ons like device insurance. For a phone, a prepaid "
+     "carrier on the same network often costs half. For internet, ask about a slower tier and any low-income plan."),
+    (r"\blate fees?\b",
+     "Call and ask them to take it off: a first late fee is often waived if you ask. Then set up autopay for at least "
+     "the minimum, or a reminder a few days before it's due, so it doesn't happen again."),
+    (r"(?=.*\b(?:pay off|paying off|payoff)\b)(?=.*\b(?:early|faster|sooner|extra)\b)(?=.*\b(?:truck|car|loan|"
+     r"mortgage|tractor)\b)",
+     "Check the loan has no prepayment penalty, then pay extra and mark it \"principal only\" (or the lender may count "
+     "it as next month's payment). First make sure you have an emergency fund and no higher-rate debt: paying off a "
+     "card at 25% saves more than a truck loan at 6%."),
+    (r"(?=.*\b(?:spend|spending|spent)\b)(?=.*\b(?:eating out|takeout|take-out|fast food|restaurants?|drive[- ]?thru)\b)",
+     "Plan a few quick meals for the busy nights, cook double and freeze one, and eat before trips to town. Give "
+     "eating out a set weekly amount instead of none at all, so it lasts. Logging each meal out for a month shows "
+     "where it goes."),
+    (r"(?=.*\b(?:vet|veterinary|animal hospital)\b)(?=.*\b(?:bill|cost|expensive|huge|so much)\b)",
+     "Ask for an itemized bill and check it, and ask for a payment plan. Next time ask for an estimate before the work "
+     "and which parts can wait. Set a little aside each month in an animal fund, and learn the routine care you can "
+     "do yourself (shots, hooves, wormers) with your vet's okay."),
+    (r"\bsubscriptions?\b.*\b(?:add up|adding up|too many|cost too much|so many|piling up)\b",
+     _subscriptions_add_up),
+    (r"(?=.*\b(?:got|getting) a (?:raise|pay raise|bonus)\b)",
+     "Well done. Before it becomes everyday spending, decide where it goes: putting at least half of the raise toward "
+     "savings or debt keeps your life the same and your money growing. Update your budget's income with the new pay."),
+    (r"(?=.*\b(?:hospital|medical|doctor|er|ambulance)\b)(?=.*\bbills?\b)",
+     _us_rule("Don't pay it on a credit card yet. Ask for an itemized bill and check it against your insurer's "
+              "Explanation of Benefits (errors are common). Ask about financial assistance (charity care): nonprofit "
+              "hospitals must have it, and it can cut or erase the bill. Then ask for an interest-free payment plan.",
+              "Ask for an itemized bill and check it, ask whether you qualify for help, and ask for a payment plan. "
+              "Your country's health service or consumer agency can tell you what you should owe.")),
+)
+
+
 def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
     a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `CONTENT`, making posts and videos, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
-    a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`), or
-    None."""
+    a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`, then
+    `TROUBLES`, money troubles said as they are, only for a statement: `_ASKED`), or None."""
     said = str(words or "")
-    for pattern, answer in SHIPPING + ONLINE + GROWTH + CONTENT + BOOKS + MARKET + LOCAL + RULES:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
+    rules = SHIPPING + ONLINE + GROWTH + CONTENT + BOOKS + MARKET + LOCAL + RULES
+    if not _ASKED.match(said):
+        rules += TROUBLES  # said as they are, never a question ("how much tax do I owe on selling my house": the review)
+    for pattern, answer in rules:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
     return None
