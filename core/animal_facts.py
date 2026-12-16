@@ -1939,6 +1939,47 @@ RABBITS_TWO = (
 # model), checked first in `stock_answer` after `PREDATORS`; each names its animal, so another's keeps its answer.
 STOCK_THREE = (
     # a fifty-sixth mixed sweep, 2026-12-15: goat, sheep, pig, cattle and horse troubles said as they are
+    # a ninety-sixth mixed day (2026-12-16): sheep, pigs and cattle said as they are, each went to the model
+    (r"^(?!.*\b(?:dodge|truck|pickup|1500|2500|memory|driver|highway|road)\b)[^?]*\brams?\b[^?]*\b(?:aggressive|butting|butts|charg\w*|mean|pushy)\b",
+     "An aggressive ram: never turn your back on one, and never play head games with a lamb (it teaches butting). "
+     "Carry a stick or a squirt bottle, work in pairs, and keep him in a strong pen away from people when you can. A "
+     "ram that hits people is dangerous: many keepers replace him."),
+    (r"\bsows?\b[^?]*\b(?:ate|eating|eats|kill\w*|savag\w*) (?:her |the )?piglets\b",
+     "A sow eating her piglets (savaging) is most often a nervous first-time gilt: stress, pain or no quiet place. "
+     "Take the piglets out right away and keep them warm, give them back to nurse once she's calm (a vet can give a "
+     "sedative), and give her a quiet pen next time. A sow that does it twice isn't kept for breeding."),
+    (r"^(?!.*\bguinea pigs?\b)[^?]*\b(?:pigs?|hogs?|piglets?)\b[^?]*\b(?:got out|getting out|escap\w*|loose)\b",
+     "Pigs out: they follow a feed bucket better than any chase. Shake a bucket, walk slowly back to the pen, and let "
+     "them follow; don't run at them. Then find the hole: pigs root under fences, so a hot wire about 6 to 8 in off the "
+     "ground inside the fence keeps them in."),
+    (r"\b(?:pigs?|hogs?|piglets?)\b[^?]*\b(?:biting|bit|chewing) (?:each other'?s? )?tails?\b|\btail biting\b",
+     "Tail biting in pigs: boredom, crowding, too little feed or water space, or too hot. Separate the bitten pig "
+     "(blood draws more biting) and treat the wound, give them straw, logs or toys to root and chew, more room and "
+     "feeder space, and check salt and protein in the feed."),
+    (r"\bheifers?\b[^?]*\b(?:won'?t|not|isn'?t|didn'?t) (?:breed\w*|settl\w*|take|cycl\w*|come into heat)\b|\bcows?\b[^?]*\b(?:won'?t|didn'?t) (?:breed|settle|take)\b",
+     "A heifer that won't breed: usually too thin or too young (breed at about 65 percent of grown weight, 13 to 15 "
+     "months), poor minerals, or not seen in heat. Feed for gaining condition, give a good mineral, and watch "
+     "morning and evening for standing heat. Have your vet check her if she's still open after a couple of cycles."),
+    (r"\b(?:cows?|cattle|steers?|calf|calves|bulls?|heifers?)\b[^?]*\b(?:broke|breaking|got) (?:through|out)\b",
+     "Cattle through the fence: walk them back slowly with feed rather than chasing (they scatter). Then fix why: a "
+     "dead electric line (check the charger and ground), a weak spot, or nothing left to eat on their side. Strong "
+     "corners and a hot wire offset on the inside stop most."),
+    (r"\b(?:cows?|cattle|calf|calves|steers?|heifers?|bulls?)\b[^?]*\blice\b",
+     "Lice on cattle (rubbing, hair loss on the neck and shoulders, mostly in winter): part the hair and look. Treat "
+     "the whole herd at once with a pour-on for lice, again in 2 to 3 weeks for the hatch, and feed them well; thin "
+     "cattle carry the most."),
+    (r"\b(?:cows?|heifers?)\b[^?]*\b(?:bawl\w*|bellow\w*|mooing|calling)\b",
+     "A cow bawling all night: most often she's weaned or lost her calf, is in heat, or is out of water or feed. "
+     "Check water first, then feed; a cow in heat settles in a day, and weaning calls fade in 3 to 4 days. A cow "
+     "bawling and straining or off feed needs checking for calving or illness."),
+    (r"\bbulls?\b[^?]*\b(?:pushy|aggressive|charg\w*|pawing|mean)\b",
+     "A pushy bull: never trust one, especially a dairy bull. Don't go in the pen alone, keep a barrier you can get "
+     "behind, and never let him rub or push on you (it's dominance). Bulls get more dangerous with age. Many keepers "
+     "use AI or a bull for the season only."),
+    (r"\b(?:cows?|cattle|goats?|horses?|sheep)\b[^?]*\beat\w* (?:the )?bark\b",
+     "Stock eating bark: usually short on fiber or minerals, or bored, mostly in winter. Give more long hay, a good "
+     "mineral with salt, and wrap or fence young trees (cattle and goats kill them by girdling). Some poison: never let "
+     "them at wild cherry, yew or oak in quantity."),
     (r"\b(?:goat|sheep|ewe|doe|lamb)'?s?\b[^?]*\b(?:swollen |lump\w* (?:on|under) (?:its|her|his|the) )jaw\b|\b(?:goat|sheep|ewe|doe)\b[^?]*\bjaw is swollen\b",
      "A goat or sheep with a swollen jaw: feel it. A soft, cool swelling under the jaw that's worse in the "
      "morning is bottle jaw, from anemia, usually barber pole worms: check the inner eyelids (pale pink or "
@@ -2526,6 +2567,28 @@ CATTLE_TWO = (
 
 
 PIGS_TWO = (
+    # a ninety-sixth mixed day (2026-12-16): sheep and stock troubles said as they are, after the older rows
+    (r"\b(?:sheep|ewes?|rams?|lambs?)\b[^?]*\b(?:losing|lost|shedding|dropping) (?:their |its |her |his )?wool\b|\bwool\b[^?]*\b(?:falling out|coming out|breaking)\b",
+     "Sheep losing wool: hair breeds and some crosses shed in spring on their own. In wool breeds, a break in the "
+     "fleece follows stress, illness or a poor diet a few months back, and patchy loss with rubbing and itching is lice "
+     "or mites (part the wool and look). Check body condition and treat for lice; if there are sores, call your vet."),
+    (r"\bfly ?strike\b|\bmaggots?\b[^?]*\b(?:sheep|ewes?|lambs?|rams?)\b|\b(?:sheep|ewes?|lambs?|rams?)\b[^?]*\bmaggots?\b",
+     "Flystrike (maggots in the wool, usually round a dirty rear) is urgent: it can kill in days. Clip the wool away "
+     "well beyond the edge, pick out every maggot, clean the wound and treat it with a flystrike product, and call your "
+     "vet if the sheep is dull or the area is large. Prevent it: crutch (clip) the rear, keep worms down to stop "
+     "dirty tails, and check daily in warm weather."),
+    (r"\b(?:sheep|ewes?|lambs?|cows?|cattle|calf|calves|steers?|heifers?|goats?)\b[^?]*\bpink ?eye\b|\bpink ?eye\b[^?]*\b(?:sheep|ewes?|lambs?|cows?|cattle|calf|calves|herd|flock)\b",
+     "Pinkeye in sheep or cattle (a weeping, cloudy, squinting eye): it spreads by flies, dust and tall grass. "
+     "Separate the animal, shade it, and call your vet for an eye ointment or an antibiotic shot; an eye patch on cattle "
+     "helps. Control face flies and mow tall seed heads. A white, ulcerated eye needs the vet soon to save it."),
+    (r"\b(?:ewes?|sows?|cows?|heifers?)\b[^?]*\bmastitis\b|\bmastitis\b[^?]*\b(?:ewes?|sows?|cows?|heifers?)\b",
+     "Mastitis (a hot, hard, swollen udder, odd milk, a ewe or cow off her feed or lame on that side): call your vet, "
+     "it needs the right antibiotic and can kill a ewe fast. Strip that side out often, watch the lambs or calves get "
+     "enough milk, and keep bedding clean and dry. A blue, cold udder is an emergency."),
+    (r"\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\b(?:diarrh\w*|scours|runny)\b",
+     "A pig with diarrhea: keep it drinking (electrolytes in its water) and see whether it eats. A sudden feed change, "
+     "spoiled or moldy feed, worms or an infection are the usual causes. Piglets with scours dehydrate fast. Call your "
+     "vet if there's blood, it's off feed, or several are sick."),
     (r"\bwhat\b[^?]*\b(?:can'?t|can ?not|shouldn'?t|not)\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\beat\b|\bwhat can (?:pigs|hogs) not eat\b|"
      r"\bwhat\b[^?]*\bnot (?:to )?feed\b[^?]*\b(?:pigs?|hogs?)\b",
      "What pigs shouldn't eat: meat, or food that touched meat, which in many places is against the law to feed pigs "

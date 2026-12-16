@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a ninety-sixth mixed day (sheep, pigs and cattle said as they are, 2026-12-16: 20 of 30 went to the model;
+    # wool loss, flystrike, an aggressive ram, pinkeye, mastitis, a pig's diarrhea, a sow savaging, pigs out, tail
+    # biting, a heifer that won't breed, cattle through the fence, lice, bawling, a pushy bull and bark eating
+    # rows; a rejected lamb, crushed piglets and a sunburned pig had answers)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )sheep (?:are|is) losing (?:their |its )?wool|(?:the |my |our |a |an )ewe rejected her lambs?|(?:the |my |our |a |an )lambs? won'?t nurse|(?:the |my |our |a |an )sheep (?:have|has) fly ?strike|(?:the |my |our |a |an )ram is (?:aggressive|butting)|(?:the |my |our |a |an )(?:sheep|cows?|cattle) (?:have|has) pink ?eye|(?:the |my |our |a |an )ewe has mastitis|(?:the |my |our |a |an )pigs? (?:has|have) diarrh(?:ea|oea)|(?:the |my |our |a |an )piglets are getting crushed|(?:the |my |our |a |an )pig is sunburn(?:ed|t)|(?:the |my |our |a |an )sow ate her piglets|(?:the |my |our |a |an )pigs got out|(?:the |my |our |a |an )pigs are biting (?:each other'?s? )?tails|(?:the |my |our |a |an )heifer won'?t breed|(?:the |my |our |a |an )cows broke through the fence|(?:the |my |our |a |an )cattle have lice|(?:the |my |our |a |an )cow is bawling all night|(?:the |my |our |a |an )bull is getting pushy|(?:the |my |our |a |an )cows are eating the bark off (?:the )?trees"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a ninety-fifth mixed day (the forge, welding and metalwork said as they are, 2026-12-16: 28 of 30 went to the
     # model; forge heat and smoke, edges after heat treat, brittle steel, the file test, forge welds, scale, the
     # anvil's ring and rebound, bird nesting, tungsten, plasma, a broken tap, gas forges, tongs, twists, punches
