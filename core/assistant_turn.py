@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-ninth mixed day (pigs said as they are, 2026-12-16: 22 of 30 went to the model; lameness, a sow
+    # not nursing, tipped water, biting, weight, a hernia, a boar, bedding, an ear and shaking rows; a cough, heat,
+    # cold piglets, a crushed piglet, lice and mange, smell, heat, panting, flaky skin, tails and butcher time had
+    # answers)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )pig has a cough|(?:the |my |our |a |an )pig is limping|(?:the |my |our |a |an )pigs are too hot|(?:the |my |our |a |an )piglets are cold|(?:the |my |our |a |an )sow laid on (?:a|one of her|her) piglets?|(?:the |my |our |a |an )sow won'?t let the piglets nurse|(?:the |my |our |a |an )pig has (?:lice|mange|mites)|(?:the |my |our |a |an )pig keeps tipping over the water|(?:the |my |our |a |an )pig is biting(?: me)?|(?:the |my |our |a |an )pigs smell bad|(?:the |my |our |a |an )pig is losing weight|(?:the |my |our |a |an )pig has a hernia|(?:the |my |our |a |an )(?:pig|sow|gilt) is in heat|(?:the |my |our |a |an )boar is aggressive|(?:the |my |our |a |an )pigs are eating their bedding|(?:the |my |our |a |an )pig has a swollen ear|(?:the |my |our |a |an )pig is shaking|(?:the |my |our |a |an )pig is panting|(?:the |my |our |a |an )pig'?s skin is flaky|(?:the |my |our |a |an )pigs are chewing on each other'?s tails|(?:the |my |our |a |an )pigs aren'?t growing|(?:the |my |our |a |an )pig is ready to butcher"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-eighth mixed day (the milk cow and beef cattle said as they are, 2026-12-16: 24 of 30 went to the
     # model; cracked and swollen teats, bucket feeding, a navel, onion milk, warts, weight loss, heat, a retained
     # placenta, ringworm, flies, coughing, cream, dirt eating, lumpy jaw, cross-sucking, butcher time and hooves rows;

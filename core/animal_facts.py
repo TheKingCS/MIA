@@ -1165,7 +1165,7 @@ STOCK = (
      "o kills mange and lice) a week or two after they arrive, again a month or so later if they're on dirt, and bef"
      "ore breeding and farrowing for sows. Follow the label's slaughter withdrawal time. A fecal test tells if you n"
      "eed to. Rotating their ground helps."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:sow|gilt|pig) is in heat\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:sow|gilt|pig) is in heat\b|\b(?:sows?|gilts?|pigs?) (?:is|are) in heat\b",
      "A sow in heat (every 21 days, lasting 2 to 3 days): a swollen, red vulva, restless, off feed, mounting others,"
      " and the standing test: press firmly on her back and she stands rigid, ears up. Breed her (or bring the boar) "
      "on the first day she stands and again 12 to 24 hours later. She comes back into heat 3 to 7 days after her pig"
@@ -1175,7 +1175,7 @@ STOCK = (
      "3 days before; 12 to 24 hours before she builds a nest, restless, tearing at bedding; milk can be squeezed fro"
      "m the teats within about 12 hours. Set up a farrowing pen with rails or a crate and a warm creep area for the "
      "piglets. A sow straining over 30 to 45 minutes with no piglet, or over an hour between piglets, call a vet."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:baby |newborn |the |my )?piglets warm\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) keep (?:baby |newborn |the |my )?piglets warm\b|\bpiglets?\b[^?]*\b(?:are |is |feel |seem )?(?:cold|chilled|chilly)\b",
      "Keeping piglets warm: newborns need about 90 to 95 F, dropping to 75 F by weaning; the sow is comfortable much"
      " cooler. A creep area she can't get into, with a heat lamp (firmly secured with a chain, never just a clamp, s"
      "ince heat lamps start barn fires) or a heat mat, and draft-free bedding. Piglets piled and shivering are cold;"
@@ -1399,7 +1399,7 @@ STOCK = (
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
     (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|"
-     r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b|\bwhen\b[^?]*\b(?:butcher|slaughter|process)\w*\b[^?]*\b(?:pigs?|hogs?)\b",
+     r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b|\bwhen\b[^?]*\b(?:butcher|slaughter|process)\w*\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bready (?:to|for) (?:butcher|slaughter|the butcher|processing)\b",
      "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
      "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "
      "heritage breeds a few months longer."),
@@ -2018,7 +2018,7 @@ STOCK_THREE = (
      "Pigs out: they follow a feed bucket better than any chase. Shake a bucket, walk slowly back to the pen, and let "
      "them follow; don't run at them. Then find the hole: pigs root under fences, so a hot wire about 6 to 8 in off the "
      "ground inside the fence keeps them in."),
-    (r"\b(?:pigs?|hogs?|piglets?)\b[^?]*\b(?:biting|bit|chewing) (?:each other'?s? )?tails?\b|\btail biting\b",
+    (r"\b(?:pigs?|hogs?|piglets?)\b[^?]*\b(?:biting|bit|chewing) (?:on )?(?:each other'?s? )?tails?\b|\btail biting\b",
      "Tail biting in pigs: boredom, crowding, too little feed or water space, or too hot. Separate the bitten pig "
      "(blood draws more biting) and treat the wound, give them straw, logs or toys to root and chew, more room and "
      "feeder space, and check salt and protein in the feed."),
@@ -2069,7 +2069,7 @@ STOCK_THREE = (
      "(scab must be reported in some places): part the fleece to look, and treat the whole flock. Wool coming "
      "off evenly, with no itching, a few weeks after an illness, lambing or a feed shortage is a wool break, a "
      "weak spot in the fiber from stress; it grows back. Hair sheep shed every spring, and that's normal."),
-    (r"\b(?:pigs?|hogs?|sows?|boars?|piglets?)\b[^?]*\b(?:scratch\w*|itch\w*|rubbing)\b",
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|boars?|piglets?)'?s?\b[^?]*\b(?:scratch\w*|itch\w*|rubbing|lice|mange|mites|flaky|scabby|scaly)\b",
      "A pig scratching all the time: look at the ears, neck and the inside of the legs. Crusty, red skin and "
      "rubbing is mange mites; gray lice the size of a pencil tip on the skin are lice. Treat all the pigs with "
      "an ivermectin pour-on or injection (the dose and withdrawal time for pigs, as the vet or label says), "
@@ -2081,7 +2081,7 @@ STOCK_THREE = (
      "scours in the first week is often E. coli, and gray pasty scours around 1 to 3 weeks can be coccidia: "
      "call the vet today for the right treatment, as young piglets die fast. Clean pens and vaccinating the sow"
      " before farrowing prevent most of it."),
-    (r"\bsows?\b[^?]*\b(?:lying|laying|lay|lies|lays|rolled|rolling|squash\w*|crush\w*) (?:on|over) (?:her |the )?piglets?\b|\bpiglets?\b[^?]*\b(?:crushed|squashed|laid on)\b",
+    (r"\bsows?\b[^?]*\b(?:lying|laying|lay|laid|lies|lays|rolled|rolling|squash\w*|crush\w*) (?:on|over) (?:her |the |a |one of (?:her |the )?)?piglets?\b|\bpiglets?\b[^?]*\b(?:crushed|squashed|laid on)\b",
      "A sow lying on her piglets: most piglet losses happen this way in the first week. Give her farrowing "
      "rails (a pipe or board 8 to 10 in off the floor and out from the walls) so piglets can escape, a heat "
      "lamp in a corner creep area away from her so they don't sleep against her, and dry, not deep, bedding. A "
@@ -2840,6 +2840,54 @@ CATTLE_TWO = (
 PIGS_TWO = (
     # a ninety-sixth mixed day (2026-12-16): sheep and stock troubles said as they are, after the older rows
     # a hundred-and-seventh mixed day (2026-12-16): goats said as they are
+    # a hundred-and-ninth mixed day (2026-12-16): pigs said as they are
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|boars?|gilts?)\b[^?]*\b(?:limping|lame|won'?t (?:walk|get up)|favou?ring a leg)\b",
+     "A lame pig: look at the feet for a cut, a cracked hoof or an overgrown toe, and feel the joints for heat or "
+     "swelling. Rough or slick concrete and wet pens cause most foot trouble. Hot, swollen joints with a fever "
+     "(take its temperature, normal about 101.5 to 103 F) are an infection, erysipelas or a joint ill in young pigs: "
+     "call your vet. Give a lame pig a dry, soft-bedded pen."),
+    (r"^(?!.*\bguinea\b).*\bsows?\b[^?]*\b(?:won'?t|will not|isn'?t|not) (?:let (?:the |her )?piglets (?:nurse|suck)|nursing|feeding (?:the |her )?piglets)\b",
+     "A sow that won't let her piglets nurse: feel her udder. Hot, hard teats with a fever (over about 103.5 F) and "
+     "no milk is mastitis-metritis-agalactia (MMA): call your vet, she needs treatment and the piglets need milk "
+     "now. A first-time gilt may be nervous: keep her quiet and calm, and stay while they nurse. Meanwhile give the "
+     "piglets a sow milk replacer and keep them warm."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?)\b[^?]*\b(?:tip\w*|flip\w*|knock\w*|turn\w*|spill\w*) (?:over )?(?:the |their |its )?(?:water|waterer|trough|bucket|bowl)\b",
+     "Pigs tipping their water: they play with it and wallow in it. Fix the waterer to a post or wall, use a heavy "
+     "rubber or concrete trough, or a nipple drinker plumbed to a barrel (they learn it in a day). Give them a "
+     "wallow so they don't make one of the water. They need water all day: a pig without it gets salt poisoning."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|piglets?)\b[^?]*\b(?:biting|bites|bit|nipping) (?:me|people|us|the kids|my (?:legs?|hands?|boots?))\b|^(?!.*\bguinea\b).*\b(?:pigs?|hogs?)\b (?:is|are) biting$",
+     "A pig that bites people: pigs nip to test you, and a pig fed by hand learns to mug for food. Stop hand-feeding, "
+     "put feed in the trough before you go in, and push it off with a sorting board (a sheet of plywood) rather than "
+     "your legs. Never turn your back on a big pig, and keep children out of the pen. A sow with piglets or a boar "
+     "can do real harm."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|gilts?|feeders?)\b[^?]*\b(?:losing weight|getting thin|thin|skinny|aren'?t growing|not growing|won'?t grow|growing slow\w*|stunted)\b",
+     "A pig losing weight or not growing: worms first (a fecal test, then a swine wormer), then the feed: a growing "
+     "pig needs a complete hog feed at 16 to 18% protein, about 3% of its weight a day, not scraps alone. Check every "
+     "pig gets to the trough (bullies keep small ones off), the water, lice and mange, and its temperature. A runt "
+     "in a group may never catch up; feed it apart."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|piglets?|boars?|barrows?)\b[^?]*\bhernias?\b|\bhernias?\b[^?]*\b(?:pigs?|piglets?)\b",
+     "A hernia on a pig: a soft bulge at the belly button (umbilical) or in the scrotum (scrotal, in boars) that "
+     "pushes back in. Small ones often do fine to butcher weight; keep it on soft bedding. Castrating a boar with a "
+     "scrotal hernia needs your vet, or the gut comes out. Hard, hot or the pig is off feed or straining: call your "
+     "vet now. Hernias run in families; don't keep breeders from that litter."),
+    (r"\bboars?\b[^?]*\b(?:aggressive|mean|charging|charged|attacking|attacked|dangerous)\b",
+     "An aggressive boar is dangerous: his tusks cut and he can kill. Never go in his pen alone or turn your back, "
+     "carry a sorting board between you and him, and keep an escape route. Work him through a gate where you can. "
+     "Have your vet trim his tusks. A boar that charges people stays that way: most keepers sell him for sausage or "
+     "use AI instead."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?)\b[^?]*\b(?:eating|eat|chewing) (?:the |their |its )?(?:bedding|straw|wood chips|shavings|dirt|walls?)\b",
+     "Pigs eating their bedding or chewing the pen: a little is normal rooting, but a lot means hungry, bored or "
+     "short on fiber or minerals. Check they get enough of a complete feed (pigs eat fast and fight at the trough), "
+     "add hay or pasture, a mineral, and things to root (a pile of hay, a log, a ball). Use straw, not treated wood."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|piglets?)'?s?\b[^?]*\b(?:ears?)\b[^?]*\b(?:swollen|puffy|fat|lump|balloon\w*)\b|^(?!.*\bguinea\b).*\b(?:pigs?|hogs?)\b[^?]*\bswollen ears?\b",
+     "A pig's swollen, puffy ear is usually a hematoma: a burst blood vessel from shaking its head or being bitten. "
+     "It isn't an emergency; it shrinks over weeks, often leaving a crumpled ear. Look inside for mites or an "
+     "infection (head shaking, smell, crust) that started it; a hot, painful ear with a fever needs your vet."),
+    (r"^(?!.*\bguinea\b).*\b(?:pigs?|hogs?|sows?|piglets?)\b[^?]*\b(?:shaking|shivering|trembling)\b",
+     "A shaking pig: take its temperature (normal about 101.5 to 103 F). Low, with the pig piled with others, is "
+     "cold: more dry bedding and a draft-free shelter. A fever, wobbling, or shaking with lying down a lot is "
+     "sickness: call your vet. Newborn piglets that tremble and can't nurse well may have congenital tremor; keep them "
+     "warm and help them to a teat, and most grow out of it in a few weeks."),
     (r"\b(?:goats?|sheep|does?|bucks?|wethers?|ewes?)\b[^?]*\b(?:lump|bump|swelling|abscess)\b[^?]*\b(?:neck|jaw|throat|cheek|shoulder|face)\b",
      "A lump on a goat's or sheep's neck or jaw is often an abscess of caseous lymphadenitis (CL), which is "
      "contagious: the pus carries it for years. Separate the animal and call your vet. Don't lance it in the barn; if "
@@ -2929,7 +2977,8 @@ PIGS_TWO = (
      "into in cold weather, about 8 to 10 sq ft a pig. Shade in summer matters as much: they burn and get heat stress. "
      "A pallet or hoop hut works; keep the bedding dry."),
     (r"\b(?:keep|reduce|stop|control|get rid of|cut)\w*\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\b(?:smell|odor|stink\w*)\b|"
-     r"\b(?:keep|reduce|stop|control|get rid of|cut)\w*\b[^?]*\b(?:smell|odor|stink\w*)\b[^?]*\b(?:pigs?|hogs?)\b",
+     r"\b(?:keep|reduce|stop|control|get rid of|cut)\w*\b[^?]*\b(?:smell|odor|stink\w*)\b[^?]*\b(?:pigs?|hogs?)\b"
+     r"|^(?!.*\bguinea\b).*\b(?:pigs|hogs|pig pen|pigpen|pig barn)\b[^?]*\b(?:smell bad|smells? terrible|stinks?|smell awful|reeks?)\b",
      "Keeping pig smell down: give them room (a crowded, wet pen smells most), rotate on pasture, deep carbon bedding "
      "(straw, wood chips) added often, a dry sleeping area, and spilled feed cleaned up. Pigs keep a separate toilet "
      "corner; clean that area. Locate the pen downwind from the house and neighbors."),
@@ -2940,7 +2989,7 @@ PIGS_TWO = (
     (r"\bwhat(?:'s| is) (?:a )?feeder pigs?\b",
      "A feeder pig is a young pig, weaned at about 8 weeks and 30 to 50 lb, bought to raise for meat. You grow it about "
      "4 to 5 months to a butcher weight of about 250 to 280 lb. The easiest way to start with pigs: no breeding stock."),
-    (r"\b(?:signs?|symptoms?)\b[^?]*\bheat stress\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bheat stress\b|\boverheat\w*\b[^?]*\b(?:pigs?|hogs?)\b",
+    (r"\b(?:signs?|symptoms?)\b[^?]*\bheat stress\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bheat stress\b|\boverheat\w*\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?|sows?)\b[^?]*\b(?:are |is )?(?:too hot|panting|overheated|overheating)\b",
      "Heat stress in pigs: fast, open-mouthed breathing, panting, lying flat, drooling, wobbling, and refusing to eat. "
      "Cool them now: shade, water sprayed on the legs and belly (not ice water over the back), a wallow and moving air; "
      "move them gently. A pig that collapses, foams or stops responding needs a vet. Pigs can't sweat: trouble starts "
