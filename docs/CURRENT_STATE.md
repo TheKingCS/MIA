@@ -2,8 +2,10 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-13 (outdoors, shop and homestead sweeps; home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
+session. Last updated: 2026-12-16 (mixed day sweeps 82 to 100, everyday troubles said as statements; earlier: outdoors, shop and homestead sweeps; home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
 emergencies on her safety floor, the business tools' day test), by claude.*
+
+**Latest (2026-12-15 to 16): mixed day sweeps 82 to 100.** Nineteen more rounds of thirty troubles said as statements ("the zucchini are rotting at the tip", "the pto won't engage", "the gander is aggressive"), each passing on Windows: sanitation, seeds and grain, aquaponics, horses, baking, herbs, root crops, squash and melons, tomatoes and peppers, greens and beans, seed starting and corn, the lawn, woodworking, the forge and welding, sheep, pigs and cattle, concrete and paint, the tractor, the chainsaw, and geese, guineas, quail, turkeys and ducks. Nearly every sentence now gets MIA's own answer; the few left with the model are ambiguous on purpose ("the bowl cracked while drying" could be clay, "the clutch is slipping" a car). Lessons in `work/knowledge/`: crop, tool and disease words are also food, household and story words (eggplant parmesan, a kitchen tap, a sweater's red thread), so rows carry guards; a broad new row goes after the older answers it overlaps or takes their questions (earlier sweeps' tests caught each); probe every candidate tool before writing; and unblock an older answer rather than duplicate it. A flaky test (a random id holding "900") was fixed. Still waiting on Zac: the five emergency-floor and help questions in `docs/NEXT_SESSION.md`.
 
 **Latest (2026-12-13, night): outdoors, shop and homestead sweeps.** Seven more rounds of forty everyday questions,
 all forty answered in code each time: organizing (35 of 40; kids' toys, email, photos, a week's plan and recipes left
