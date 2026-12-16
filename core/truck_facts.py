@@ -921,12 +921,35 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
 )
 
 
+TRUCK_FOUR = (  # a hundred-and-fourteenth mixed day (2026-12-16): the truck said as it is; a dead battery first, the rest
+    # last, where only these answer
+    (r"\b(?:tires?|tyres?)\b[^?]*\b(?:has|have|got|picked up) (?:a |an )?(?:nail|screw|staple|bolt)\b|\b(?:nail|screw) in (?:the |my |a )?(?:tire|tyre)\b",
+     "A nail in a tire: leave it in (it's plugging the hole) and drive gently to a tire shop. In the tread it can "
+     "usually be patched from the inside, which is cheap and the proper fix; in the sidewall or the shoulder it "
+     "can't be repaired safely, and the tire has to be replaced. Losing air fast: put the spare on. A plug kit from "
+     "the outside will get you home."),
+    (r"\b(?:truck|car|engine|motor|van|suv|jeep|pickup)\b[^?]*\b(?:is |keeps )?(?:making a )?(?:knocking|knock|pinging|rattling)(?: (?:noise|sound))?\b",
+     "A knocking engine: check the oil level first, now; low oil makes the bearings knock and can ruin the engine, "
+     "so don't drive it far low. A light pinging when you accelerate uphill is pre-ignition: use the octane the "
+     "manual says. A deep knock that gets faster with the revs is a rod bearing: stop driving it and have a mechanic "
+     "look. A light ticking from the top is often a lifter, or low oil too."),
+)
+_DEAD_NOW = (
+    (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:is|went|'s) dead\s*[.!?]*\s*$",
+     "A dead battery: jump it (both off; red to the dead battery's +, red to the good one's +, black to the good one's "
+     "-, black to bare metal on the dead truck's engine, away from the battery; start the good one, wait a few "
+     "minutes, then try). Once it runs, drive it 30 minutes or more. Dies again in a day or two: have the battery "
+     "and the alternator tested (parts stores do it free); a battery over about 4 or 5 years old is usually done."),
+)
+
+
 def truck_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SUMMER_CAR`, keeping a car from overheating in summer and
     trouble on the road now, brakes gone or a blowout, first; `DRIVING`, driving and the road, next, then `TRUCK_HOW`, led by a third vehicle sweep's rows
-    from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, last), or None."""
+    from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, then `TRUCK_FOUR`, a nail in a tire and a knocking engine, last; a battery
+    that's dead now, `_DEAD_NOW`, before all of them), or None."""
     said = str(words or "")
-    for pattern, answer in SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
+    for pattern, answer in _DEAD_NOW + SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE + TRUCK_FOUR:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
         if re.search(pattern, said, re.I):
             return answer
     return None

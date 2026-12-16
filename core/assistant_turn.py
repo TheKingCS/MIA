@@ -4219,6 +4219,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-fourteenth mixed day (the truck said as it is, 2026-12-16: 8 of 30 went to the model, and a gas smell
+    # and white smoke got the house's get-out-now reply (now core/calm_checks'); truck_facts rows for a dead battery, a
+    # nail and knocking; clicking, a low tire, coolant and fogging had answers. "The battery is dead" and "the heater
+    # isn't working" alone stay the model's: a phone's or the house's as likely)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our )(?:truck|car|van|jeep|suv|pickup) is clicking but won'?t start|(?:the |my |our )(?:truck|car|van|jeep|suv|pickup)(?:'s)? battery is dead|(?:the |my |our )(?:front |back |rear |spare )?tire is (?:low|flat|going flat)|(?:the |my |our )tire has a (?:nail|screw) in it|(?:the |my |our )(?:coolant|antifreeze) is leaking|(?:the |my |our )(?:(?:truck|car|van|jeep|suv|pickup)|engine) is making a (?:knocking|pinging) (?:noise|sound)|(?:the |my |our )windshield is fogging up"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-thirteenth mixed day (the wood shop said as it is, 2026-12-16: 11 of 30 went to the model and "the
     # drill bit is burning" got the house-fire reply; craft_rules' WOOD_FOUR rows for warping, splitting, a cloudy
     # finish, a drying bowl, a dull blade, tearout and sap; blotchy pine, a cracked board, cloudy epoxy and a tacky oil

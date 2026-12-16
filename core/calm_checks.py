@@ -77,6 +77,22 @@ CALM = [
      "is too high for the bit, or the bit or blade is dull or gummed with pitch. Clean it (a pitch remover or oven "
      "cleaner on the cutter, then rinse), sharpen or replace it, feed at a steady pace without stopping, and take "
      "shallower passes; a light last pass cleans up a scorched edge. Cherry and maple scorch easiest."),
+    # a vehicle that smells of gas, or smokes from its exhaust (the hundred-and-fourteenth mixed day, 2026-12-16: both
+    # got the house's get-out-now reply)
+    (r"\b" + _T + r"(?:truck|car|van|suv|jeep|pickup|vehicle|tractor|motorcycle|bike|four ?wheeler|atv)\b[^.?!]*\bsmells? (?:like|of) (?:gas|gasoline|fuel|petrol)\b",
+     "A gas smell from a car or truck: turn it off, don't start it, keep sparks, cigarettes and flames away, and let "
+     "it air out. Check the gas cap is on tight (a loose cap gives a smell and a check engine light), and look "
+     "underneath for drips at the fuel lines, the filter and the tank. Gas dripping or pooling: don't drive it, have "
+     "it towed. " + _CHECK_NUMBER,
+     _PEOPLE + r"|he|she|someone|somebody|garage|house|kitchen|basement|room"),
+    (r"\b" + _T + r"(?:truck|car|van|suv|jeep|pickup|vehicle|tractor|motorcycle|bike|four ?wheeler|atv)(?:'s)?(?: exhaust| tailpipe)? (?:is |keeps )?(?:smoking|blowing|puffing|putting out) (?:out )?(?:white|blue|black|gray|grey) smoke\b|"
+     r"\b(?:white|blue|black|gray|grey) smoke (?:is )?(?:coming |pouring )?(?:out of|from) (?:the |my )?(?:tailpipe|exhaust)\b",
+     "Smoke from the tailpipe, by its color: thin white vapor on a cold morning that clears as it warms up is just "
+     "water. Thick, sweet-smelling white smoke that keeps going is coolant burning (often a head gasket): check the "
+     "coolant cold and don't drive it far, it can overheat. Blue smoke is oil burning (rings or valve seals); black "
+     "smoke is too much fuel (a dirty air filter, an injector). Smoke from under the hood is different: pull over, "
+     "turn it off and get out. " + _CHECK_NUMBER,
+     _PEOPLE + r"|he|she|someone|somebody|hood|engine bay|dash|dashboard|cab|inside|flames?|fire"),
     # a bit that's burning, said with nothing after it (the hundred-and-thirteenth mixed day, 2026-12-16: "the drill bit
     # is burning" got the house-fire reply)
     (r"\b" + _T + r"(?:drill bit|router bit|bit|saw blade|blade|hole saw|forstner bit|spade bit) (?:is |keeps )?"
