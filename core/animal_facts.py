@@ -2117,7 +2117,7 @@ STOCK_THREE = (
      "abscess (heat, swelling, pus: a vet may need to open it), or a hurt leg higher up. Not putting the foot down at "
      "all, a fever, or several lame at once: call the vet."),
     (r"\bcows?\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not) (?:let(?:ting)? (?:her )?(?:milk )?down|let down)\b|"
-     r"\b(?:won'?t|not) let (?:her )?milk down\b",
+     r"\b(?:won'?t|not) let (?:her )?milk down\b|\bcows?\b[^?]*\bhold\w* (?:back )?(?:her |their )?milk\b",
      "A cow that won't let her milk down: let-down follows calm and routine. Same time, same place, same person; a "
      "little feed in front of her, quiet, and a minute or two of washing and massaging the teats with warm water "
      "before you start (that's what starts it). Fear, a new milker, a dog barking, or a sore udder hold it back. "
@@ -2129,7 +2129,7 @@ STOCK_THREE = (
      "mild one. Milk the sore quarter out often, every few hours, and call the vet for the right treatment (and how "
      "long to throw away the milk). A cow down, shivering or with a cold, blue quarter is an emergency: call now. "
      "Clean, dry bedding, a teat dip after milking and milking fully keep it away."),
-    (r"\bcalf\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not|can'?t) (?:nurse|nursing|suck\w*|drink\w*)\b",
+    (r"^(?!.*\bbucket\b).*\bcalf\b[^?]*\b(?:won'?t|will not|doesn'?t|isn'?t|not|can'?t) (?:nurse|nursing|suck\w*|drink\w*)\b",  # a bucket has its own answer
      "A calf that won't nurse: the first hours matter most, it needs colostrum within 6 hours (2 to 4 quarts by "
      "12 hours). Check it's warm (a cold calf can't suck: dry it and warm it first), help it find the teat, and "
      "check the cow has milk and her teats aren't too big or sore. Still not sucking: milk her out or use colostrum "
@@ -2699,6 +2699,78 @@ SHEEP_TWO = (
 # Cattle, a second round (a cattle sweep, 2026-12-13: 21 of 40 went to the model, and a family milk cow's breed got
 # the milking answer): each names cattle, so the others keep theirs. Checked just before `STOCK`.
 CATTLE_TWO = (
+    # a hundred-and-eighth mixed day (2026-12-16): the milk cow and beef cattle said as they are
+    (r"\b(?:cows?|heifers?|goats?|does?)'?s? teats?\b[^?]*\b(?:cracked|chapped|sore|raw|split)\b|\b(?:cracked|chapped) teats?\b",
+     "Cracked or chapped teats: cold wind and wet teats do it. Dry the teats after milking, then rub in an udder balm "
+     "(bag balm or a lanolin one); in cold weather use a teat dip with a skin conditioner and let it dry before she "
+     "goes out. Milk with dry hands. Cracks hold the germs that cause mastitis, so heal them fast."),
+    (r"\b(?:cows?|heifers?)'?s? (?:teat|quarter)\b[^?]*\b(?:swollen|lump|hard)\b|\bcows?\b[^?]*\bswollen (?:teat|quarter)\b",
+     "A cow with a swollen teat: squirt the first milk from it into a strip cup or onto a dark plate. Clots, flakes, "
+     "watery or bloody milk, or a hot, hard quarter is mastitis: call your vet. With clean milk, look for an injury "
+     "(stepped on, cut) and keep it clean and milked out gently; a hard pea in the teat that blocks the milk is a "
+     "job for the vet."),
+    (r"\bcalf\b[^?]*\b(?:won'?t|will not|doesn'?t) (?:drink|eat) (?:from|out of) (?:a |the )?bucket\b|\bbucket\b[^?]*\bcalf\b[^?]*\b(?:won'?t|refus\w*)\b",
+     "Teaching a calf to drink from a bucket: warm the milk to about 101 F, back the calf into a corner, let it suck "
+     "two fingers, and lower your hand into the milk as it sucks so its nose follows. Take your fingers out once it's "
+     "drinking. It takes a few feedings; a calf a little hungry learns faster. A nipple bucket is easier for both of "
+     "you."),
+    (r"\bcalf\b[^?]*\b(?:navel|belly button|umbilic\w*)\b[^?]*\b(?:swollen|hot|wet|lump|big|draining)\b|\b(?:swollen|infected) navel\b",
+     "A calf's swollen navel: hot, painful, wet or smelly is navel ill, an infection that can spread to the joints: "
+     "call your vet for antibiotics. A soft swelling you can push back up into the belly is a hernia; your vet decides "
+     "if it needs closing. Dip every newborn's navel in iodine right after birth, in a clean pen."),
+    (r"\b(?:cow'?s? |goat'?s? |fresh |raw )?milk\b[^?]*\btastes? (?:like |of )?(?:onions?|garlic|weeds?|bitter|grassy|cabbage|turnips?)\b",
+     "Milk tasting of onion or garlic: she ate wild onion or garlic in the pasture (spring is worst), or strong feeds "
+     "like cabbage or turnips. Keep her off that pasture for 4 to 5 hours before milking, or dig and mow out the wild "
+     "onions. Chill the milk fast, too. Bitter milk late in a lactation, or one cow's alone, can be mastitis: check it."),
+    (r"\b(?:cows?|heifers?|calf|calves|steers?|cattle)\b[^?]*\bwarts?\b",
+     "Warts on cattle are a virus, mostly in young stock, and most go away on their own within months. They spread "
+     "through cuts and shared gear: clean ear taggers, needles and halters between animals. Warts on teats that get in "
+     "the way of milking, or many big ones, are worth a call to your vet."),
+    (r"\b(?:cows?|heifers?|steers?|bulls?|cattle)\b[^?]*\b(?:losing weight|getting thin|is thin|so thin|skinny|dropping weight)\b",
+     "A cow losing weight: check her teeth (an old cow can't chew), worms (a fecal test from your vet), the hay's "
+     "quality (a forage test; pretty hay can be poor), lice, and how much milk she's giving. A thin cow with ongoing "
+     "diarrhea can have Johne's disease: call your vet. Score her body condition over the ribs, spine and tailhead "
+     "monthly."),
+    (r"\b(?:cows?|heifers?|ewes?|does?)\b[^?]*\b(?:retained|didn'?t (?:pass|drop|clean)|hasn'?t (?:passed|dropped|cleaned)|kept) (?:her |the )?(?:placenta|afterbirth|cleaning)\b",
+     "A retained placenta (not passed 12 to 24 hours after calving): don't pull it, that tears the womb and can kill "
+     "her. Take her temperature twice a day: a fever, going off feed, a foul smell or milk falling means call your vet "
+     "now. Many pass it within a week while she stays bright and eating; your vet decides whether to treat."),
+    (r"\b(?:cows?|heifers?|calf|calves|cattle)\b[^?]*\bringworm\b|\bringworm\b[^?]*\b(?:cows?|calf|calves|cattle)\b",
+     "Ringworm on cattle: round, crusty, hairless patches, mostly on calves in winter. It's a fungus that people catch "
+     "too: wear gloves and wash after handling. Sunlight and spring grass clear most cases; scrub the crusts and apply "
+     "iodine or an antifungal, and clean brushes and halters. Your vet can advise for a bad case."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|calf|calves|bulls?)\b[^?]*\bflies\b",
+     "Flies on cattle: horn flies on the back and sides cost weight and milk, and face flies spread pinkeye. Use "
+     "insecticide ear tags or a pour-on (rotate the kind each year), back rubbers or dust bags where they walk, and "
+     "fly traps. Clean up wet manure and spoiled hay where flies breed; chickens following the herd break up pats."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|calf|calves|bulls?)\b[^?]*\b(?:coughing|cough\w*)\b",
+     "A coughing cow: take her temperature (about 101 to 102.5 F). Normal, with dusty hay, is likely dust: wet the hay "
+     "or feed it outside. Coughing after a walk on wet pasture in late summer can be lungworm (your vet can test). A "
+     "fever, fast breathing, a runny nose or drooping ears is pneumonia: call your vet."),
+    (r"^(?!.*\b(?:whipp\w*|ice|sour|heavy|shaving|sun|face|hand)\b).*\bcream\b[^?]*\b(?:won'?t|will not|isn'?t|not|doesn'?t) (?:rise|separate|come up)\b",
+     "Cream that won't rise: Holstein milk has small fat globules and rises slowly; Jersey and Guernsey milk rises "
+     "fast. Let it stand undisturbed in the fridge 12 to 24 hours in a wide, shallow container, cooled quickly but not "
+     "stirred. Store-bought milk won't separate (it's homogenized). A cream separator does it in minutes."),
+    (r"\b(?:cows?|cattle|heifers?|steers?|calf|calves)\b[^?]*\b(?:eating|licking|chewing) (?:dirt|soil|clay|wood|bones?)\b",
+     "Cattle eating dirt or chewing wood are usually short on minerals, most often salt or phosphorus. Put out loose "
+     "cattle mineral and salt free choice, and check it's eaten; a forage test shows what your hay lacks. A little dirt "
+     "licking is normal."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|bulls?)\b[^?]*\b(?:hard )?(?:lump|swelling)\b[^?]*\b(?:jaw|cheek|face|neck)\b",
+     "A hard lump on a cow's jaw: a lump in the bone that doesn't move is lumpy jaw (actinomycosis), which grows and "
+     "can't be cured once large: call your vet early, treatment with iodine works best then. A soft one that moves is "
+     "usually an abscess (your vet lances it). Hard swelling under the jaw with drooling can be wooden tongue."),
+    (r"\bcal(?:f|ves)\b[^?]*\bsuck\w* (?:on )?(?:the |each )?other(?: calves)?\b|\bcross[- ]?suck\w*\b",
+     "Calves sucking on each other: the urge to suck wasn't met at feeding, common with bucket feeding. Use a nipple "
+     "bucket or bottle so feeding takes longer, keep calves apart (in stalls or with a halter tied) for 15 to 30 "
+     "minutes after, and give starter grain and hay right away. Habits that carry on can damage heifers' udders."),
+    (r"\b(?:steers?|beef|cows?|heifers?)\b[^?]*\b(?:ready (?:to|for) (?:butcher|slaughter|the butcher|processing)|finished|butcher weight)\b",
+     "A steer ready to butcher: grain-finished at about 14 to 18 months and 1,100 to 1,300 lb; grass-finished takes "
+     "18 to 30 months. Finished shows as fat over the ribs, brisket and tailhead and a full, square look behind. Book "
+     "the butcher months ahead. Hanging weight is about 60% of live weight, and the meat you take home about 40%."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|bulls?)'?s? (?:hooves|hoofs|feet|toes)\b[^?]*\b(?:long|overgrown|too long|curl\w*)\b",
+     "A cow's long hooves throw her back on her heels and lame her. Cattle need a chute or tilt table to trim safely, "
+     "so most hire a hoof trimmer once or twice a year. Check for a foul smell or swelling between the toes (foot rot) "
+     "while the feet are up."),
     (r"\bwhat do (?:cows|cattle|steers|heifers)\b[^?]*\beat\b|\bwhat\b[^?]*\bfeed\b[^?]*\b(?:my |a |the )?(?:cows?|cattle|steers?)\b",
      "What cattle eat: grass, mostly: pasture in the growing season and good grass or mixed hay in winter, "
      "about 2 to 2.5% of their body weight a day in dry matter (about 25 lb of hay for a 1,100 lb cow). Free-"
@@ -2709,7 +2781,8 @@ CATTLE_TWO = (
      "helps a cow in milk hold her condition, a steer finish faster (grass-finished takes longer), and calves "
      "grow. Bring it up slowly over a couple of weeks and never let them break into the feed: a grain overload "
      "can kill (bloat, acidosis)."),
-    (r"\b(?:know|tell)\b[^?]*\b(?:cow|heifer)\b[^?]*\bin heat\b|\bsigns?\b[^?]*\b(?:cow|heifer)\b[^?]*\bheat\b",
+    (r"\b(?:know|tell)\b[^?]*\b(?:cow|heifer)\b[^?]*\bin heat\b|\bsigns?\b[^?]*\b(?:cow|heifer)\b[^?]*\bheat\b"
+     r"|\b(?:cow|heifer)s? (?:is|are) in heat\b|\b(?:cows?|heifers?)\b[^?]*\bmount\w* (?:the )?other (?:cows|heifers)\b",
      "A cow in heat (every 21 days, lasting about 12 to 18 hours): standing still to be mounted by other cattle"
      " is the sure sign; also mounting others, restlessness, bawling, a swollen vulva with clear, stringy "
      "mucus, and a dip in milk. Breed or inseminate about 12 hours after she first stands. Watch morning and "

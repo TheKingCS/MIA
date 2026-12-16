@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-eighth mixed day (the milk cow and beef cattle said as they are, 2026-12-16: 24 of 30 went to the
+    # model; cracked and swollen teats, bucket feeding, a navel, onion milk, warts, weight loss, heat, a retained
+    # placenta, ringworm, flies, coughing, cream, dirt eating, lumpy jaw, cross-sucking, butcher time and hooves rows;
+    # kicking, holding milk, bawling, not settling and getting out had answers)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )cow is kicking when i milk her|(?:the |my |our |a |an )cow is holding (?:back )?her milk|(?:the |my |our |a |an )cow'?s teats are (?:cracked|chapped)|(?:the |my |our |a |an )cow has a swollen teat|(?:the |my |our |a |an )cow is bawling for her calf|(?:the |my |our |a |an )calf won'?t drink from the bucket|(?:the |my |our |a |an )calf has a swollen navel|(?:the |my |our |a |an )cow'?s milk tastes like (?:onions?|garlic)|(?:the |my |our |a |an )cow has warts|(?:the |my |our |a |an )cow is losing weight|(?:the |my |our |a |an )cow is in heat|(?:the |my |our |a |an )cow won'?t settle|(?:the |my |our |a |an )cow retained (?:her|the) (?:placenta|afterbirth)|(?:the |my |our |a |an )cow is mounting (?:the )?other cows|(?:the |my |our |a |an )cows got out|(?:the |my |our |a |an )cow has ringworm|(?:the |my |our |a |an )cow has flies all over her|(?:the |my |our |a |an )cow is coughing|(?:the |my |our |a |an )cow'?s cream won'?t rise|(?:the |my |our |a |an )cow is eating dirt|(?:the |my |our |a |an )cow has a hard lump on her jaw|(?:the |my |our |a |an )calf is sucking on the other calves|(?:the |my |our |a |an )steer is ready to butcher|(?:the |my |our |a |an )cow'?s hooves are (?:too )?long"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-seventh mixed day (goats said as they are, 2026-12-16: 16 of 30 went to the model; a neck lump,
     # butting, a kid that won't nurse, a lopsided udder, buck smell, yelling, ingrown horns and shivering rows; pale
     # eyelids, escaping, a weak kid, clots, a milk drop, hair loss, rubbing, coughing after eating and bark had answers;
