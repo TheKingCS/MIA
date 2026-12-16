@@ -1842,13 +1842,81 @@ def _inverter_bank(said: str) -> Optional[str]:
             f"need for 3 kWh a day?\". Size the cables and the fuse by the inverter's manual: at 12 V they're thick.")
 
 
+WEATHER_TWO = (  # a hundred-and-seventeenth mixed day (2026-12-16): the weather said as it is, last, where nothing else
+    # answers; a frost coming and a hot week take the freeze's and the heat's own answers (`_weather_two`)
+    (r"\b(?:there'?s|there is) (?:a )?(?:frost|freeze|hard frost|hard freeze) (?:coming|tonight|on the way|expected)\b|\bfrost (?:is )?coming\b", "{freeze}"),
+    (r"\b(?:going to|gonna|supposed to|will) be (?:really |very |so )?hot (?:this week|tomorrow|all week|this weekend)\b|\bhot week (?:coming|ahead)\b", "{heat}"),
+    (r"\b(?:going to|gonna|supposed to|will) snow (?:tomorrow|tonight|this week|this weekend)\b|\bsnow (?:is )?coming\b|\b(?:snowstorm|blizzard) (?:is )?coming\b",
+     "Snow on the way, a quick round: fuel in the truck and the generator, the shovel and sand or salt by the door, "
+     "feed and water where you can reach them in deep snow, hay where the animals can get it, the hens' water heater "
+     "plugged in, and phones charged. Shovel early and often; push the snow, don't lift it, and take breaks: "
+     "shoveling brings on heart attacks."),
+    (r"\b(?:it'?s|it is) (?:really |very |so )?windy\b|\b(?:high|strong|big) winds? (?:today|tonight|coming)\b",
+     "A windy day: tie down or bring in what can blow (tarps, buckets, trampolines, the hoop house's sides rolled "
+     "down), close barn and coop doors on the windward side, skip ladders and roofs, and burn nothing: wind carries "
+     "sparks. Stay clear of dead trees and big limbs. If a power line comes down, stay 35 ft away."),
+    (r"\b(?:hasn'?t|has not) rained (?:in|for) (?:weeks|days|a month|ages|a while)\b|\bno rain (?:in|for) (?:weeks|days|a month)\b|\b(?:there'?s|there is|we'?re in|we are in) (?:a )?drought\b",
+     "A dry spell: water the garden deep and less often (about an inch a week, early, at the roots: soaker hose or "
+     "drip), mulch thick, and save the water for the crops that matter most. Watch the well and the stored water, "
+     "check stock tanks twice a day, and rest the pasture (rotate, or feed hay before it's grazed to dirt). No burning: "
+     "check for a burn ban."),
+    (r"\b(?:the )?power (?:might|could|may|is going to|will probably) go out\b",
+     "If the power might go out: charge phones and power banks, fill water jugs and the bathtub (for flushing), turn "
+     "the fridge and freezer colder and keep their doors shut, put flashlights and batteries where you'll find them "
+     "in the dark, and fuel and test the generator (outside only, 20 ft from doors and windows). Say \"the power went "
+     "out\" when it goes, and I'll keep the time for the food. \"A storm is coming\" gets the checklist from your "
+     "records."),
+    (r"\btornado watch\b",
+     "A tornado watch means the weather could make one; a warning means one is happening or close, and then you "
+     "take shelter. Now: pick the shelter (a basement, or a small inside room on the lowest floor away from windows), "
+     "put shoes, a flashlight, helmets or pillows and your phone there, keep alerts or a weather radio on, and get the "
+     "animals in while there's time. A mobile home isn't safe: know where you'd go."),
+    (r"\b(?:going to|gonna|supposed to|will) (?:be|get|go) (?:below|under) zero\b|\b(?:below|sub) ?zero (?:tonight|tomorrow|this week|coming)\b",
+     "Below zero: drip the faucets on outside walls and open the sink cabinets, keep the well's pump house above "
+     "freezing, check the animals' water twice a day (heated buckets or a tank heater), give them extra hay (digesting "
+     "it warms them) and a dry shelter out of the wind, plug in the truck's block heater, and dress in layers: in "
+     "wind, frostbite starts on bare skin in minutes."),
+    (r"\b(?:too|really|so) cold (?:for|out for) (?:the |my |our )?(?:goats?|chickens?|hens|pigs?|cows?|cattle|sheep|rabbits?|horses?|animals?|livestock|ducks?|turkeys?|calves|lambs)\b",
+     "Cold for the animals: most livestock handle cold well if they're dry and out of the wind. Give a draft-free "
+     "shelter with deep, dry bedding, extra hay (digesting it makes heat), water that isn't frozen (heated buckets or "
+     "tank heaters, checked twice a day), and extra care for the very young, the old and the thin. Shivering, "
+     "huddling or ice on a wet coat: get them in and dry them."),
+    (r"\bwind\b[^?]*\b(?:knocked|blew|took|pushed) (?:over |down )?(?:the |my |our |a )?fence\b|\bfence\b[^?]*\bblew (?:over|down)\b",
+     "The wind took a fence down: get the animals in or away from the gap first, then a quick fix: stand the posts up, "
+     "brace or tie them, and run a temporary electric strand or panels across the gap. Reset the posts properly once "
+     "the ground allows: deeper, tamped in layers, with braced corners."),
+    (r"\b(?:the )?(?:driveway|steps|walk|walkway|sidewalk|porch|path) (?:is|are) (?:icy|slick|slippery|iced over)\b",
+     "An icy driveway or steps: sand, kitty litter or wood ash for grip (safe for concrete and animals), ice melt on "
+     "the paths you walk, and clear snow before it gets packed down. Walk flat-footed with short steps, and keep a "
+     "hand free for the rail."),
+    (r"\bair quality is (?:bad|poor|terrible|unhealthy)\b",
+     "Bad air (smoke or ozone): stay in with the windows shut, run the AC on recirculate and an air purifier if you "
+     "have one, skip hard outdoor work or do it early, and wear an N95 if you must work outside (a cloth mask doesn't "
+     "stop smoke). Give the animals shade, water and rest. Trouble breathing or a tight chest: call your emergency "
+     "number."),
+    (r"\b(?:it'?s|it is) (?:really |so |very )?foggy\b|\b(?:thick|heavy|dense) fog (?:out|outside|today|this morning)\b",
+     "Driving in fog: low beams (high beams bounce back at you), slow down and leave lots of room, follow the right "
+     "edge line, and put the hazards on if you pull over, well off the road. Thick fog: wait it out if you can."),
+)
+
+
+def _weather_two(answer: str) -> str:
+    """WEATHER_TWO's answer, with a frost coming given the freeze's own answer and a hot week the heat's."""
+    if answer in ("{freeze}", "{heat}"):
+        start = "A freeze tonight" if answer == "{freeze}" else "A heat wave for the animals"
+        return next(a for _, a in PREPARE + WINTER + RULES if isinstance(a, str) and a.startswith(start))
+    return answer
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
     generators (`POWER`), else water caught, stored, moved and
     cleaned (`WATER`), else radios and staying in touch (`RADIO`), else keeping clean (`SANITATION`), else winter's own (`WINTER`), else getting ready and getting through (`PREPARE`, the tornado's
     from core/storm_ready), else
-    the off-grid rule of thumb they ask about (`RULES`, first match), or None."""
+    the off-grid rule of thumb they ask about (`RULES`, first match), else the weather said as it is (`WEATHER_TWO`:
+    snow, wind, a dry spell, an outage ahead, a tornado watch, below zero, cold animals, a fence blown down, ice on the
+    steps, bad air, fog; frozen ground and deep snow are core/land_rules' and core/animal_care's), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -1869,6 +1937,9 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in RULES:
         if re.search(pattern, said, re.I):
             return answer
+    for pattern, answer in WEATHER_TWO:
+        if re.search(pattern, said, re.I):
+            return _weather_two(answer)
     return None
 
 

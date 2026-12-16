@@ -4219,6 +4219,16 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-seventeenth mixed day (the weather said as it is, 2026-12-16: 17 of 30 went to the model;
+    # offgrid_rules' WEATHER_TWO rows, a frost coming and a hot week given the freeze's and the heat's answers, and
+    # pollen the allergies' answer; "the snow is deep" and "the ground is frozen" alone stay unrouted, as the
+    # seventy-sixth and ninetieth decided)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there'?s (?:a )?(?:frost|hard frost|freeze) coming|it'?s (?:going to|gonna|supposed to) snow (?:tomorrow|tonight|this week)|it'?s (?:really |very |so )?windy(?: today| out)?|it'?s (?:going to|gonna|supposed to) be (?:really |very |so )?hot (?:this week|tomorrow|all week)|it hasn'?t rained in (?:weeks|days|a month)|there'?s (?:a )?drought|(?:the )?power (?:might|could|may) go out(?: tonight| today)?|(?:a |there'?s a )?tornado watch (?:is out|is on|tonight|today)|it'?s (?:going to|gonna|supposed to) be below zero(?: tonight| tomorrow)?|it'?s (?:too|really|so) cold for the (?:goats|chickens|hens|pigs|cows|cattle|sheep|rabbits|horses|animals)|(?:the )?wind knocked (?:over|down) (?:the|my|our) fence|(?:the )?air quality is (?:bad|poor|unhealthy)(?: today)?|it'?s (?:really |so |very )?foggy(?: out| this morning)?|(?:the )?(?:driveway|steps|porch|sidewalk|walk) (?:is|are) (?:icy|slick|iced over)"
+        r")\s*[?.!]*\s*$", re.I), True),
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"there'?s (?:a lot of|lots of|so much) pollen(?: today| out)?"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-sixteenth mixed day (everyday aches said as they are, 2026-12-16: 25 of 30 went to the model, ten
     # with an answer body_sums or fix_rules had; body_sums' BODY_THREE rows for a knee, a shoulder, feet, a cold, a
     # stomach, dry eyes, allergies, a cough, a wrist, soreness, a cramp, a cut, tiredness and breathlessness, each with

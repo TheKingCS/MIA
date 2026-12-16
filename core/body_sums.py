@@ -700,7 +700,7 @@ BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches
      "Dry eyes: blink on purpose and look away from a screen every 20 minutes, use preservative-free artificial "
      "tears, drink water, wear safety glasses in wind and dust, and run a humidifier in winter. See an eye doctor for "
      "pain, a red eye that doesn't clear, changes in vision, or something in your eye you can't rinse out."),
-    (r"\bmy allergies (?:are|have been) (?:bad|terrible|awful|acting up|killing me)\b|\ballergies are (?:bad|acting up)\b",
+    (r"\bmy allergies (?:are|have been) (?:bad|terrible|awful|acting up|killing me)\b|\ballergies are (?:bad|acting up)\b|\b(?:a lot of|lots of|high|heavy|so much) pollen\b|\bpollen (?:is|count is) (?:high|bad|terrible)\b",
      "Bad allergies: a non-drowsy antihistamine (loratadine, cetirizine or fexofenadine) and a steroid nose spray "
      "used daily through the season work best. Shower and change after outdoor work, keep windows shut on high "
      "pollen days, and wear a mask mowing or haying. Trouble breathing, wheezing, or swelling of the lips or throat "
