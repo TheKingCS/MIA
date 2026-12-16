@@ -7,6 +7,13 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S8 and a staged walkthrough for each)*
 
+**Waiting on Zac (from the mixed day sweeps, 2026-12-16).** Floors only widen without him; each of these is his call:
+1. Should MIA answer computer and phone help questions herself, starting with spotting scam emails and texts?
+2. Fish were added to the animals her first-aid answers cover. Keep them, or take them back out?
+3. "I cut myself with the knife but it's small" gets the self-harm reply. Should a kitchen word next to it ("knife", "cooking") change that?
+4. Sentences that aren't emergencies get emergency replies; should they get a calmer "stop it, step back, here's what to check" answer? The mower/tractor smoking, the carburetor leaking gas and the router burning the edge (house fire / gas leak reply); the smoke alarm beeping (house fire); the wine or the fish tank smelling like rotten eggs (gas leak); the scald water too hot (burned person); the truck stuck in the mud (car stranded in snow); lightning hit the tree (person struck); the bear got into the food (animal attack); the lamb's tail band fell off, the goat won't stand for milking, the horse won't stand for the farrier, the fish gasping at the surface ("call your vet now"); the vine choking the tree (person choking).
+5. "The carrots (lettuce, celery, plants) went limp" gets the passed-out reply and "the dough collapsed" the collapse reply. Should "went limp" and "collapsed" count only when said about a person or an animal?
+
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
 friction on schedule 40 inside diameters, head, watts, pulleys, ram pump, tank pressure, hand and bike pumping, water
