@@ -4212,6 +4212,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) keep (?:my|our|the) medicine cold without power|how do (?:i|we) stay cool without power|"
         r"what batteries should (?:i|we) keep on hand|how do (?:i|we) prepare for an earthquake"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a hundred-and-third mixed day (canning and preserving said as they are, 2026-12-16: 17 of 30 went to the
+    # model; stiff jam, floating fruit, brown applesauce, a canner gauge, a lid unsealed in storage, blue garlic,
+    # frozen corn, watery salsa, rusty rings and fat on canned meat rows; buckled lids, cracked jars, siphoning,
+    # cloudy beans, a canner not coming up, mold on jam, sticky dried fruit, freezer jam and white residue had answers)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:the |my |our |a |an )(?:canning )?lids are buckl(?:ing|ed)|(?:the |my |our |a |an )jars cracked in the canner|(?:the |my |our |a |an )liquid siphoned out of the jars|(?:the |my |our |a |an )jam is too stiff|(?:the |my |our |a |an )canned (?:peaches|pears|fruit) (?:are|is) floating|(?:the |my |our |a |an )apple ?sauce turned brown|(?:the |my |our |a |an )green beans in the jars look cloudy|(?:the |my |our |a |an )pressure canner gauge is off|(?:the |my |our |a |an )(?:pressure )?canner won'?t come up to pressure|(?:the |my |our |a |an )lid popped after a (?:week|month)|there'?s mold on top of (?:the |my )?(?:jam|jelly)|(?:the |my |our |a |an )garlic in the pickles turned (?:blue|green)|(?:the |my |our |a |an )dehydrated (?:apples|fruit) (?:are|is) sticky|(?:the |my |our |a |an )frozen corn tastes like cardboard|(?:the |my |our |a |an )freezer jam is runny|(?:the |my |our |a |an )salsa is too watery|(?:the |my |our |a |an )canning rings are rusty|(?:the |my |our |a |an )canned chicken has fat on top|(?:the |my |our |a |an )jars have white residue on the outside"
+        r")\s*[?.!]*\s*$", re.I), True),
     # a hundred-and-second mixed day (berries, grapes, rhubarb and asparagus said as they are, 2026-12-16: 23 of
     # 30 went to the model; leaf spots, yellow and dying blueberries, spreading raspberries, orange rust, ripening,
     # sour grapes, Japanese beetles, mildew, aphids, thin stalks, no fruit, dropping berries, thin clusters and

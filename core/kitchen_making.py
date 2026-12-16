@@ -2378,6 +2378,54 @@ STORAGE = (
 # tested tables, matching core/canning_times. Checked first.
 CANNING = (
     # a twenty-seventh mixed sweep (2026-12-14): canning, baking and making troubles said as they are
+    # a hundred-and-third mixed day (2026-12-16): canning and preserving said as they are
+    (r"^(?!.*\b(?:vegan|chia|pepper)\b).*\b(?:jam|jelly|preserves|marmalade)\b[^?]*\b(?:is |came out |turned out |set up )?(?:too )?(?:stiff|hard|rubbery|like rubber|too thick|solid)\b",
+     "Jam too stiff: it cooked too long or got too much pectin, so the sugar went past the gel point. It's safe. Warm "
+     "it in a pan with a little juice or water to loosen it for spreading, or use it as a filling or glaze. Next "
+     "time, test for set early with a spoonful on a cold plate and stop as soon as it wrinkles."),
+    (r"\bcanned (?:peaches|pears|fruit|cherries|apricots|plums)\b[^?]*\b(?:floating|float)\b|\b(?:peaches|pears|fruit)\b[^?]*\bfloat\w*\b[^?]*\bjars?\b",
+     "Fruit floating in the jars: it's safe, just air in the fruit and a syrup heavier than the fruit. Raw pack, "
+     "overripe fruit and heavy syrup make it worse. Next time hot pack (heat the fruit in the syrup a few minutes), "
+     "use a light or medium syrup, pack the fruit snugly, and run a spatula down the sides to free bubbles before "
+     "you put the lids on."),
+    (r"\bapple ?sauce\b[^?]*\b(?:turned |turning |is |went |going )?(?:brown|dark\w*|gr[ae]y)\b",
+     "Brown applesauce: the cut apples met the air (it's safe). Drop cut apples into water with lemon juice or "
+     "ascorbic acid while you work, and cook them quickly. Darkening only at the top of stored jars is air in too "
+     "much headspace: if the jar sealed and was processed for the full time, it's fine to eat."),
+    (r"\b(?:pressure )?canner\b[^?]*\bgauge\b[^?]*\b(?:off|wrong|inaccurate|not (?:right|accurate)|reading (?:wrong|high|low))\b",
+     "A pressure canner gauge that reads wrong: a dial gauge should be tested every year, and many county extension "
+     "offices test them free. If it's off by 2 psi or less, adjust (read it high by that much); off by more, replace "
+     "the gauge before canning again. A weighted gauge (the rocking weight) doesn't go out of true. Until it's "
+     "checked, don't trust that batch's pressure for low-acid food."),
+    (r"^(?!.*\b(?:trash|garbage|paint|bin|toilet|cooler|popped off)\b).*\blids?\b[^?]*\b(?:popped|came unsealed|came loose|unsealed|bulg\w*)\b[^?]*\b(?:after|in) (?:a |one |two |the )?(?:week|weeks|month|months|storage|days)\b"
+     r"|\bseal\b[^?]*\b(?:broke|failed|let go)\b[^?]*\b(?:after|in) (?:a |the )?(?:week|weeks|month|months|storage)\b",
+     "A lid that came unsealed in storage: treat that jar as spoiled and don't taste it. For low-acid food "
+     "(vegetables, beans, meat, soup), don't open it: put the whole jar in a sealed heavy bag in the trash, out of "
+     "reach of people and animals, then wash your hands and anything it touched with hot soapy water and a bleach "
+     "solution. A seal that fails later usually means the food spoiled inside, from short processing or a bad seal."),
+    (r"\bgarlic\b[^?]*\b(?:turned|turning|is|went) (?:blue|green|blue-green|turquoise)\b",
+     "Blue or green garlic in pickles is harmless: compounds in the garlic react with the acid (and a trace of "
+     "copper or iron in the water), more often with young garlic. It's safe to eat. Fresh, mature garlic and soft "
+     "or distilled water make it less likely."),
+    (r"\bfrozen (?:corn|beans|green beans|peas|vegetables|veggies|broccoli|carrots|peppers|spinach|greens)\b[^?]*\b(?:tastes?|tasting) (?:like cardboard|stale|off|bland|of the freezer)\b|\bfreezer burn\w*\b[^?]*\b(?:corn|beans|vegetables|peas)\b",
+     "Frozen vegetables tasting like cardboard: freezer burn (air reached them) or they weren't blanched, so their "
+     "enzymes kept working. They're safe, just flat. Blanch first (corn on the cob 7 to 11 minutes by size, cut "
+     "corn about 4, beans 3), chill in ice water, drain, pack with the air pressed out, freeze fast at 0 F and use "
+     "within 8 to 12 months."),
+    (r"^(?!.*\b(?:dip|cheese|verde|chips)\b).*\bsalsa\b[^?]*\b(?:is |came out |turned out )?(?:too )?(?:watery|runny|thin)\b",
+     "Watery salsa: slicing tomatoes are mostly juice. Use paste tomatoes (Roma and the like), and chop and drain "
+     "them before measuring. For canned salsa, keep to a tested recipe: don't add flour or cornstarch and never cut "
+     "the vinegar or lime, which keep it safe. Drain off the liquid when you open a jar, or stir in tomato paste "
+     "then."),
+    (r"\bcanning (?:rings?|bands?)\b[^?]*\b(?:rust\w*|corrod\w*)\b|\b(?:rings?|bands?)\b[^?]*\b(?:rust\w*)\b[^?]*\bjars?\b",
+     "Rusty canning rings: the rings only hold the lid while it's processed. Take them off once the jars have "
+     "sealed and cooled, wash and dry them, and store them dry; a ring left on traps water and rusts, and can hide a "
+     "failed seal. A little rust on a ring that still turns smoothly is fine; toss badly rusted ones. Rust on the "
+     "lid itself: check the seal and the food carefully before using."),
+    (r"\bcanned (?:chicken|meat|beef|pork|venison|turkey|broth|stock)\b[^?]*\b(?:fat|grease)\b",
+     "Fat on top of canned chicken or meat is normal: it rises and hardens as the jars cool, and it's safe if the "
+     "jar sealed and was pressure canned for the full time. Next time trim the fat before packing: fat on the jar "
+     "rim can stop a lid sealing."),
     (r"\bpickles?\b[^?]*\b(?:hollow|holes? in the (?:middle|center))\b",
      "Hollow pickles: the cucumbers sat too long between picking and pickling (pickle within 24 hours), grew unevenly "
      "in dry weather, or were too big. They're safe to eat. Pick them small, keep them cold, and a hollow one floats "
@@ -2623,7 +2671,8 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
      "brine. Fuzzy mold (raised, blue, green, black or pink) means throw the batch out. Slimy or mushy, or a rotten "
      "smell, too: it got too warm or too little salt (about 2 percent of the weight). Sour and crunchy is right."),
     (r"\bpressure canner\b[^?]*\b(?:gauge (?:isn'?t|not|won'?t) (?:moving|rising|going up)|hissing|steam (?:leaking|"
-     r"coming) (?:from|out of|around) the lid|leak\w*|won'?t (?:build|come up to) pressure)\b",
+     r"coming) (?:from|out of|around) the lid|leak\w*|won'?t (?:build|come up to) pressure)\b"
+     r"|\bcanner\b[^?]*\b(?:won'?t|will not|isn'?t|doesn'?t) (?:build|come up to|reach|get up to|coming up to) pressure\b",
      "A pressure canner not coming up to pressure or hissing from the lid: turn off the heat, let it come down on "
      "its own, and don't open it with pressure in it. Then check the gasket (dry, cracked or stretched: replace it), "
      "that the lid is locked the right way, and the vent pipe is clear. Vent steam 10 minutes before putting the "

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2769 files, 571,569 lines; 2769 files describe themselves; 28,480 of 28,626 classes and functions are documented.
+2770 files, 571,738 lines; 2770 files describe themselves; 28,484 of 28,630 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-951 files, 320,831 lines; 13,594 of 13,672 classes and functions documented
+951 files, 320,887 lines; 13,594 of 13,672 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1256,7 +1256,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1396 files, 164,229 lines; 12,442 of 12,510 classes and functions documented
+1397 files, 164,342 lines; 12,446 of 12,514 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1994,6 +1994,7 @@
 - `tests/test_mixed_day_sweep_ninety_two.py`: The ninety-second mixed day sweep: seed starting, sweet corn and weeds said as they are.
 - `tests/test_mixed_day_sweep_one_hundred.py`: The hundredth mixed day sweep: geese, guineas, quail, turkeys and ducks said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_one.py`: The hundred-and-first mixed day sweep: rabbits said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_three.py`: The hundred-and-third mixed day sweep: canning and preserving said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_two.py`: The hundred-and-second mixed day sweep: berries, grapes, rhubarb and asparagus said as they are.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.
 - `tests/test_mixed_day_sweep_seventeen.py`: The seventeenth mixed day sweep: 30 house troubles said as they are, each to its answer.
