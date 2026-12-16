@@ -21,12 +21,16 @@ the "her code" answers it flags in code.
 **Done from Zac's answers (2026-12-16):** DEC-0314's answers 3 to 5 (commit f7cc9ecd, core/calm_checks.py): the
 listed everyday sentences get calm answers, limp and collapsed only for people and animals, a small kitchen cut gets
 first aid. Answer 1's first part, scam spotting, is built too (commit 6270a7d0, core/scam_check.py: "is this a
-scam: ...", the Inbox's Is This A Scam? and Scam Check). Still to build: more computer and phone help, DEC-0312
-(page looks) and DEC-0313 (the dashboards).
+scam: ...", the Inbox's Is This A Scam? and Scam Check). Still to build: more computer and phone help.
 
-**Zac's answers (2026-12-16), being built:** DEC-0312 (each page its own look, themes override), DEC-0313 (the
-two dashboards; rings = today's goals done plus goals due today), DEC-0314 (scam spotting; fish kept; small kitchen
-cuts get first aid; calmer answers for the non-emergency floor matches; limp and collapsed only for people and animals).
+**Page looks and the dashboards built (2026-12-16):** DEC-0312 (commit 37a44c5b): each area wears its own theme
+(core/themes.AREA_LOOKS: Garage and Smart Devices the new Steel, Homestead/Kitchen/Businesses walnut and parchment,
+Dashboard Aquatic...), a picked theme overrides every page, "Each Page's Own" (Studio's first tile, Settings, or "back
+to each page's own look") goes back. DEC-0313 (commit 0961837e): core/homestead_boards.py, web/homestead-board.html
+(the Homestead subdashboard's page now) and web/maker-board.html (first in Businesses), each led by today's ring
+(daily missions for today plus tasks due today). Zac to try on the PC: if he once picked Aquatic himself it still
+overrides; tap Each Page's Own. Left: each area's own painted art, season yield goals, supply capacities, star
+ratings, the farm photo and script headings (Muse), weather in the dashboard header.
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
