@@ -4413,3 +4413,42 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   Market, More, with Ask MIA and Stop always on screen. Numbers the sites don't give MIA (a shop's visitors) are
   not shown; people reached by posts stands in, named as such. The concept's paintings wait for artwork.
 - Related: DEC-0125, DEC-0136, DEC-0183, H-0104
+
+### DEC-0312: Each page has its own look; themes are an override
+- Status: APPROVED (Zac, 2026-12-16: "individual pages should have their own identity and color schemes and art but
+  also have selectable themes that over ride those. The information and display of info should stay the same but the
+  color pallets could change. Homestead could have the homestead look, garage a more sharp steel look, etc. ... then
+  have the current themes and colors as a selection like the aquatic look and all the different colors.")
+- Proposed by: zac, 2026-12-16
+- Decision: By default every page (app) wears its own identity: a palette, an art backdrop and accents that fit what it
+  is (Homestead walnut and parchment, the garage sharp steel, and so on). A person can pick a theme (Aquatic, Stark,
+  Glass, the colour schemes...) in Appearance, and it overrides every page's own palette. Only colours, surfaces and
+  art change between looks: what each page shows and where stays the same (DEC-0184's rule that a theme never chooses
+  a different page or layout stands). Meaning colours (needs you, error, ok, reward) never change. Supersedes
+  DEC-0183's single default look: Aquatic becomes one of the themes to choose, not the default.
+- Related: DEC-0183, DEC-0184, DEC-0311, DEC-0023
+
+### DEC-0313: The homestead and Artisan Homestead dashboards follow Zac's concept pictures
+- Status: APPROVED (Zac, 2026-12-16: "Artisan Homestead top of the split picture and Homestead the picture that just
+  shows Homestead. Progress rings should be for daily goals accomplished plus any goal that is due that day.")
+- Proposed by: zac, 2026-12-16
+- Decision: The Artisan Homestead business dashboard takes the layout of the top half of his split concept (sales
+  overview, recent orders, inventory status, content pipeline, customer feedback, upcoming events and goals); the
+  homestead dashboard takes the full Homestead concept (overview ring and checklist, the season's yield, animals,
+  garden progress, upcoming tasks, harvest log, resources, finances). A progress ring counts today's daily goals done
+  plus any goal due today. Brief: docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md. Panels without data yet say so.
+- Related: DEC-0311, DEC-0312
+
+### DEC-0314: Answers to the sweep questions: scams, fish first aid, kitchen cuts, calmer non-emergencies
+- Status: APPROVED (Zac, 2026-12-16, answering the five questions from the mixed day sweeps: "1. Sure 2. Keep
+  3. Sure 4. Yes 5. Yes")
+- Proposed by: claude, 2026-12-15 to 16
+- Decision: (1) MIA answers computer and phone help herself, starting with spotting scam emails and texts. (2) Fish stay
+  among the animals her first-aid answers cover. (3) A small cut with a kitchen word beside it ("I cut myself with the
+  knife but it's small", "while cooking") gets first aid for a small cut instead of the self-harm reply. (4) Sentences
+  about machines, food, plants, alarms and chores that only sound like emergencies (a smoking mower, a beeping smoke
+  alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing...) get a calmer "stop it, step
+  back, here's what to check" answer instead of the emergency reply. (5) "Went limp" and "collapsed" count as an
+  emergency only when said about a person or an animal. The emergency floor still widens freely; these are the only
+  narrowings, each held by a test.
+- Related: DEC-0001 (safety floor), core/safety_floor.py

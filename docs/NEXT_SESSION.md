@@ -7,14 +7,11 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S8 and a staged walkthrough for each)*
 
-**Homestead dashboards (Zac, 2026-12-16):** he picked two concept images, the top of one for the Artisan Homestead business and one for managing the homestead. Brief and open questions: `docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md` (which homestead layout, what the progress ring sums, a new dark walnut theme or the default for those screens). Not built yet; the images aren't in the repo because they show his town.
+**Homestead dashboards (Zac, 2026-12-16):** he picked two concept images, the top of one for the Artisan Homestead business and one for managing the homestead. Brief: `docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md`, answered by DEC-0312 and DEC-0313. Not built yet; the images aren't in the repo because they show his town.
 
-**Waiting on Zac (from the mixed day sweeps, 2026-12-16).** Floors only widen without him; each of these is his call:
-1. Should MIA answer computer and phone help questions herself, starting with spotting scam emails and texts?
-2. Fish were added to the animals her first-aid answers cover. Keep them, or take them back out?
-3. "I cut myself with the knife but it's small" gets the self-harm reply. Should a kitchen word next to it ("knife", "cooking") change that?
-4. Sentences that aren't emergencies get emergency replies; should they get a calmer "stop it, step back, here's what to check" answer? The mower/tractor smoking, the carburetor leaking gas and the router burning the edge (house fire / gas leak reply); the smoke alarm beeping (house fire); the wine or the fish tank smelling like rotten eggs (gas leak); the scald water too hot (burned person); the truck stuck in the mud (car stranded in snow); lightning hit the tree (person struck); the bear got into the food (animal attack); the lamb's tail band fell off, the goat won't stand for milking, the horse won't stand for the farrier, the fish gasping at the surface ("call your vet now"); the vine choking the tree (person choking); the candle wick keeps drowning (person drowning); the goat is pawing the ground ("call your vet now").
-5. "The carrots (lettuce, celery, plants) went limp" gets the passed-out reply and "the dough collapsed" the collapse reply. Should "went limp" and "collapsed" count only when said about a person or an animal?
+**Zac's answers (2026-12-16), being built:** DEC-0312 (each page its own look, themes override), DEC-0313 (the
+two dashboards; rings = today's goals done plus goals due today), DEC-0314 (scam spotting; fish kept; small kitchen
+cuts get first aid; calmer answers for the non-emergency floor matches; limp and collapsed only for people and animals).
 
 **2026-12-10: salvage builds and improvising (DEC-0310, Zac: "yes build it, start with the water side").** Plan
 `docs/SALVAGE_BUILDS_PLAN.md`. **S1 (water) built:** core/water_sums.py (suction lift by elevation, Hazen-Williams
