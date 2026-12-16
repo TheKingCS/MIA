@@ -10112,6 +10112,38 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # practice and learning troubles said as they are (a hundred-and-twenty-second mixed sweep, 2026-12-16: 27 of 30
+    # went to the model); core/practice_help decides
+    ("practice_help", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                                 r"my (?:fingers?|fingertips|hands?) (?:hurt|are sore|ache|burn)(?: from (?:playing |"
+                                 r"practicing )?(?:the )?(?:guitar|ukulele|banjo|bass))?|"
+                                 r"i (?:can'?t|cannot) (?:get|play|do) (?:the )?(?:f|b|barre|bar) (?:chord|barre)s?|"
+                                 r"(?:i )?(?:keep )?los(?:e|ing) (?:my )?motivation(?: to (?:practice|study|play|learn))?|"
+                                 r"i (?:don'?t|never) have (?:the )?time to (?:learn|practice|study|read)(?: new things| "
+                                 r"anything)?|"
+                                 r"i (?:always )?forget (?:what|everything|most of what) i (?:read|learn|study)|"
+                                 r"i forgot everything (?:from|i learned in) (?:the |my )?(?:class|course|lesson)|"
+                                 r"my (?:guitar|ukulele|banjo) (?:is out of tune|won'?t stay in tune|keeps going out of "
+                                 r"tune)|"
+                                 r"i'?m stuck (?:at|on) the same (?:level|place|spot)|i(?:'ve)? hit a plateau(?: with "
+                                 r"[a-z ]{2,20})?|"
+                                 r"i quit (?:every|each|all my) hobb(?:y|ies)(?: after [a-z ]{2,20})?|"
+                                 r"i (?:want|need) to read more(?: books)?|"
+                                 r"i (?:get|getting) distracted (?:when|while) i (?:study|read|practice)|"
+                                 r"(?:the |my )?strings? buzz(?:es)?(?: on my (?:guitar|ukulele|banjo))?|"
+                                 r"my (?:guitar|guitar strings) (?:buzz|buzzes|rattles?)|"
+                                 r"i (?:can'?t|cannot) (?:switch|change) chords(?: fast enough| quickly| fast)?|"
+                                 r"i'?m too old to (?:learn|start|play) (?:an? |the )?[a-z ]{2,20}|"
+                                 r"i (?:can'?t|cannot|don'?t know how to) read (?:music|sheet music)|"
+                                 r"my (?:hands|fingers) are too (?:small|short) (?:for|to play) (?:the )?(?:guitar|piano)|"
+                                 r"i have too many hobbies|"
+                                 r"my (?:drawings?|sketches|art) (?:looks?|is|are) (?:bad|terrible|ugly)|"
+                                 r"i (?:can'?t|cannot) (?:keep|stay in|hold) (?:a |the )?(?:rhythm|beat|time)|"
+                                 r"i learn (?:better|best) by doing|"
+                                 r"my (?:bread|baking|bread baking|sourdough) (?:isn'?t|is not) (?:improving|getting "
+                                 r"better)|"
+                                 r"i want to (?:get better at|improve (?:at|my)) photography"
+                                 r")\s*[?.!]*\s*$", re.I), True),
     # shopping and errands said as they are (a hundred-and-twenty-first mixed sweep, 2026-12-16: 25 of 30 went to the
     # model); core/money_rules.TROUBLES decides
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
@@ -11625,7 +11657,8 @@ def found_words_need_recipes(context, said: str):
 
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
-    own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
+    own gate lets it (practice help only when core/practice_help has a row for it, one of the land's sums only when
+    core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
@@ -11714,6 +11747,11 @@ def _own_tool_for(context, said: str):
 
             if _cg.grow_rule(context, said) is None:
                 continue  # a crop its table has, never any "why are my ..."
+        if name == "practice_help":
+            from core import practice_help as _ph
+
+            if _ph.practice_help(context, said) is None:
+                continue  # a trouble its table has
         if name == "tech_help":
             from core import tech_help as _th
 

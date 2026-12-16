@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2803 files, 577,299 lines; 2803 files describe themselves; 28,677 of 28,823 classes and functions are documented.
+2805 files, 577,588 lines; 2805 files describe themselves; 28,685 of 28,831 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-956 files, 323,616 lines; 13,641 of 13,719 classes and functions documented
+957 files, 323,813 lines; 13,643 of 13,721 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -629,6 +629,7 @@
 - `core/power_picture.py`: The whole property's power (Zac, 2026-11-24: "will manage ... my power systems"; docs/future/SMART_AG_PLAN.md phase A3): what has to keep running, how long the battery carries it, what the solar has been making, and the generator's days on the fuel in his records.
 - `core/power_ready.py`: Power in "how prepared am I?" (Jarvis brainstorm, round 3): how many days his generator can run on the fuel in his records. It was the one thing the preparedness answer said it didn't count.
 - `core/power_sums.py`: Off-grid power's everyday sizing said in his words, in code (an off-grid sweep, 2026-12-02: each went to the model):
+- `core/practice_help.py`: Practice and learning troubles said as they are, in code (a hundred-and-twenty-second mixed sweep, 2026-12-16: 27 of 30 learning and hobby sentences went to the model). What it does: gives the usual first steps for a guitar's everyday troubles (sore fingertips, the F chord, buzzing strings, tuning, 
 - `core/practices.py`: MIA's best practices, a series that keeps growing (DEC-0108; Zac, 2026-11-07: "MIA should have some kind of understanding of best practices for AI building, development of any kind, honestly everything she does she should have an evolving best practices series of documentation").
 - `core/preparedness.py`: How ready he is if things go wrong (Jarvis brainstorm 4.3, first part; Zac, 2026-11-23: "survival skills, homestead skills ... offline"), worked out in code from his own pantry (core/kitchen_manager.py), never guessed:
 - `core/presence.py`: Presence (DEC-0044, docs/UX_SYSTEM_AUDIT.md): what matters now, across everything MIA keeps, in one ranked list, so nobody has to visit eight screens to find out. Each item says **why** it's there, what **kind** of thing it is (a deadline, a fact, a suggestion, progress), where it came from, where t
@@ -1262,7 +1263,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1423 files, 166,788 lines; 12,584 of 12,652 classes and functions documented
+1424 files, 166,880 lines; 12,590 of 12,658 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2023,6 +2024,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_twelve.py`: The hundred-and-twelfth mixed day sweep: preserving troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty.py`: The hundred-and-twentieth mixed day sweep: sleep said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_one.py`: The hundred-and-twenty-first mixed day sweep: shopping and errands said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_twenty_two.py`: The hundred-and-twenty-second mixed day sweep: learning and hobbies said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_two.py`: The hundred-and-second mixed day sweep: berries, grapes, rhubarb and asparagus said as they are.
 - `tests/test_mixed_day_sweep_seven.py`: The seventh mixed day sweep: 30 more homestead problems said as they are, each to its own answer.
 - `tests/test_mixed_day_sweep_seventeen.py`: The seventeenth mixed day sweep: 30 house troubles said as they are, each to its answer.
