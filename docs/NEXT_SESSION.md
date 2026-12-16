@@ -7,6 +7,8 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-10 (the portable drive passes on two PCs, the Windows app W1 to W3b, salvage builds S1 to S8 and a staged walkthrough for each)*
 
+**Homestead dashboards (Zac, 2026-12-16):** he picked two concept images, the top of one for the Artisan Homestead business and one for managing the homestead. Brief and open questions: `docs/design/HOMESTEAD_DASHBOARDS_CONCEPT.md` (which homestead layout, what the progress ring sums, a new dark walnut theme or the default for those screens). Not built yet; the images aren't in the repo because they show his town.
+
 **Waiting on Zac (from the mixed day sweeps, 2026-12-16).** Floors only widen without him; each of these is his call:
 1. Should MIA answer computer and phone help questions herself, starting with spotting scam emails and texts?
 2. Fish were added to the animals her first-aid answers cover. Keep them, or take them back out?
