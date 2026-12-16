@@ -48,14 +48,15 @@ _LIMP = r"(?:went limp|go(?:es|ing)? limp|(?:is|are|got|look|looks|looking) (?:a
 # "{emergency}" is the person's country's emergency number.
 CALM = [
     # a program or a device that isn't responding is frozen, never a person (the tech help probe, 2026-12-16: "Excel is
-    # not responding" got the reply for someone unconscious); core/tech_help's steps
+    # not responding" got the reply for someone unconscious); core/tech_help's steps. Any person named in the sentence
+    # keeps the floor ("my husband is on the phone not responding", the Windows run, 2026-12-16)
     (r"\b" + _T + r"(?:excel|word|outlook|powerpoint|chrome|edge|firefox|safari|browser|program|app|application|game|"
      r"windows|computer|laptop|pc|desktop|screen|touch ?screen|mouse|keyboard|printer|phone|tablet|tv|router|modem|"
      r"website|site|server|page|teams|zoom|spotify|steam|software|system|file explorer|explorer|task ?bar|start menu)"
      r"(?:'s| is| keeps| was| has| just)? (?:not responding|unresponsive|isn'?t responding|stopped responding|"
      r"won'?t respond|froze|frozen|locked up)\b",
      "{frozen}",
-     r"\b(?:he|she|they|him|her|them|someone|somebody|baby|dad|mom|grandpa|grandma|man|woman|kid|child)\b"),
+     _PEOPLE + r"|he|she|they|him|her|them|someone|somebody|grandpa|grandma|man|woman|guy|lady|person|patient"),
     (r"\b" + _T + r"(?:lawn ?mower|mower|riding mower|tractor|weed ?eater|weed ?whacker|trimmer|chainsaw|chain saw|"
      r"leaf blower|blower|tiller|rototiller|log splitter|generator|pressure washer|four ?wheeler|atv|snow ?blower|"
      r"engine|motor) (?:is |keeps |started |was )?(?:smoking|blowing smoke|putting out smoke|giving off smoke)\b",
