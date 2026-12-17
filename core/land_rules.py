@@ -2581,6 +2581,28 @@ LAND_THREE = (  # a hundred-and-twenty-sixth mixed day (2026-12-17): the yard's 
 )
 
 
+def _shrub(start: str) -> str:
+    """The `SHRUBS` answer that starts with `start`: one answer said two ways stays one answer (sweep 141)."""
+    return next(answer for _, answer in SHRUBS if isinstance(answer, str) and answer.startswith(start))
+
+
+YARD_FOUR = (  # a hundred-and-forty-first mixed day (2026-12-17): the yard said as it is, after everything older
+    (r"\b(?:hedges?|shrubs?|bush(?:es)?)\b[^?]*\b(?:(?:are|is|got|have gotten) )?overgrown\b",
+     _shrub("An overgrown shrub")),
+    (r"\b(?:grass|lawn|yard|weeds?)\b[^?]*\btoo (?:long|tall|high|thick) (?:to|for (?:the|my) mower to) (?:mow|cut)\b",
+     "Grass too long to mow: raise the deck to its highest and mow it at that, then lower it a notch and mow again in a "
+     "few days (never more than a third off at once, or the grass browns). Go slow, take half-width passes, and keep "
+     "the blade sharp. Knee-high or worse: a string trimmer or a scythe first, rake it off, then mow. Walk it first "
+     "for rocks, sticks, wire and animals."),
+    (r"\b(?:ground|soil|dirt|clay)\b[^?]*\b(?:too hard|hard as (?:a )?(?:rock|concrete|brick)) (?:to dig|for (?:a|the) shovel)\b|"
+     r"\b(?:can'?t|cannot) (?:get (?:a|the|my) shovel in|dig)\b[^?]*\b(?:hard|ground|clay)\b",
+     "Ground too hard to dig: soak it. Run a slow hose on the spot (or fill the started hole with water) and dig the "
+     "next day, when it's damp but not mud. A digging bar or a mattock breaks hard clay and rock far better than a "
+     "shovel; keep the shovel's edge sharp with a file. For a lot of holes, rent a power auger (two-person for "
+     "big ones). Call 811 to have lines marked before you dig."),
+)
+
+
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
     a loose fence post and mud at the barn, a pasture, hay, pond, trough and fence troubles said as they are, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
@@ -2590,7 +2612,8 @@ def land_rule(context, words: str = "") -> Optional[str]:
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
     and yard's, then `RULES`, then `LAWN_TWO`, a lawn sweep's gaps, then `LAND_THREE`, moles, gravel washing
-    out and poison ivy on the land: sweep 126), or None; a fruit tree's spacing from its own
+    out and poison ivy on the land: sweep 126, then `YARD_FOUR`, overgrown hedges, grass too long
+    to mow and ground too hard to dig: sweep 141), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -2602,7 +2625,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE + YARD_FOUR:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

@@ -10214,6 +10214,24 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # the yard said as it is (a hundred-and-forty-first mixed sweep, 2026-12-17: crabgrass, bare spots, moss, grubs,
+    # mud by the gate, potholes, overgrown hedges, grass too long to mow and hard ground went to the model, and a
+    # clogged deck and a dead riding mower battery): land_rules' older rows and YARD_FOUR, equipment_rules' rows.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:lawn|yard|grass) is (?:full of|covered in) crabgrass"
+        r"|there are bare (?:spots|patches) in (?:my|our|the) (?:yard|lawn|grass)"
+        r"|(?:my|our|the) moss is taking over (?:my|our|the) (?:lawn|yard)|moss is taking over (?:my|our|the) (?:lawn|yard)"
+        r"|there are grubs in (?:my|our|the) (?:lawn|yard|grass)"
+        r"|(?:my|our|the) yard is (?:all )?mud(?:dy)? by the (?:gate|barn)"
+        r"|(?:my|our|the) (?:gravel )?(?:driveway|drive|lane) (?:has|is full of) potholes"
+        r"|(?:my|our|the) (?:hedges?|shrubs?|bushes) (?:are|is|got) overgrown"
+        r"|(?:my|our|the) (?:grass|lawn|yard) is too (?:long|tall|high) to mow"
+        r"|(?:my|our|the) (?:ground|soil|dirt|clay) is too hard to dig"
+        r")\s*[.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) (?:mower|mower deck|deck) is (?:clogged|plugged|packed)(?: with grass)?"
+        r"|(?:my|our|the) (?:riding mower|lawn tractor|mower)(?:'s)? battery is dead"
+        r")\s*[.!]*\s*$", re.I), True),
     # plumbing said as it is (a hundred-and-fortieth mixed sweep, 2026-12-17: banging pipes, water under the sink,
     # a washer's drain overflowing, sweating pipes, a gurgle said before the drain, a hose bib leaking and a
     # dishwasher draining into the sink went to the model): house_fixes' older rows and its PLUMBING_FOUR.
