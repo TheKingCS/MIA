@@ -10260,6 +10260,17 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # the flock said as it is (a hundred-and-fifty-eighth mixed sweep, 2026-12-17: "the chicken is limping", "the
+    # chicks are dying", "the hawk got a chicken", "the hen is lethargic" went to the model, several with an answer
+    # core/animal_facts had or now has in `HENS_FOUR`); gated on animal_facts. Chicken to eat, where the flock is or
+    # lays (sweep 100), and the chickens' water, feed or coop said as a thing (sweep 101) aren't the flock's troubles.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:soup|nuggets|wings|breast|thighs|dinner|recipe|roast\w*|"
+                                r"fried|grill\w*|(?:doing|looking) (?:well|good|great|fine)|laying (?:in|on|under|behind)|chicken (?:water\w*|"
+                                r"feed\w*|coop|run|house|wire|tractor))\b)(?!(?:my|the|our) (?:\w+ )?\w+ "
+                                r"(?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) (?:\w+ )?(?:hens?|hen's|chickens?|chicken's|chicks|"
+                                r"roosters?|rooster's|pullets)\b[^?]{2,60}|(?:a|the) (?:hawk|owl|fox|coyote|raccoon) (?:got|killed|took)"
+                                r" (?:a |one of (?:the |my |our )?|my |our |the )?(?:hens?|chickens?|chicks|rooster)[^?]{0,30})"
+                                r"\s*[.!]*\s*$", re.I), True),
     # the orchard said as it is (a hundred-and-fifty-seventh mixed sweep, 2026-12-17: "the apple tree has scab", "the
     # fig froze back", "the pecans are empty", "the grapes have black rot" went to the model, several with an answer
     # core/land_rules had or now has in `ORCHARD_TWO`); gated on land_rule. Where a tree is and fruit doing well

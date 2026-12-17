@@ -3712,11 +3712,59 @@ def stock_answer(words: str) -> Optional[str]:
     keds, a dirty tail, too fat, a ewe with no milk, burrs, drooling, panting: sweep 150), then `CATTLE_THREE`,
     cattle said as they are (a navel infection, a prolapse, cattle in the pond, foot rot, a weak cold calf, craving salt,
     a hernia, a steer not gaining: sweep 156; its cattle at the fence row first of all, so they aren't told how to
-    build one), last, or None."""
+    build one), last, or None. A predator's kill of a chicken (`HENS_FOUR`'s last row, sweep 158) goes ahead of
+    `PREDATORS`, so a hawk that got one isn't told about one circling."""
     said = str(words or "")
-    return next((answer for pattern, answer in CATTLE_THREE[:1] + PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE + SHEEP_FOUR + CATTLE_THREE[1:]
+    return next((answer for pattern, answer in CATTLE_THREE[:1] + HENS_FOUR[-1:] + PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE + SHEEP_FOUR + CATTLE_THREE[1:]
                  if re.search(pattern, said, re.I)),
                 None)
+
+
+
+def _hen(start: str) -> str:
+    """Pure logic. The `HENS`, `HENS_THREE` or `FOWL_TWO` answer that starts with `start`, so a later row says it
+    without a copy."""
+    return next(answer for _, answer in HENS + HENS_THREE + FOWL_TWO if isinstance(answer, str) and answer.startswith(start))
+
+
+_FLOCK = r"\b(?:hens?|hen's|chickens?|chicken's|chicks?|roosters?|rooster's|pullets?|birds|flock)\b"
+
+HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock said as it is, after the older rows
+    (_FLOCK + r"[^?]*\b(?:limp\w*|lame|favoring (?:a|one|her|his) (?:leg|foot)|won'?t (?:put weight|walk))\b",
+     "A limping chicken: pick her up and look at the foot first. A swollen pad with a black scab is bumblefoot; a "
+     "cut, a splinter or a sprain from jumping off a high roost heal with rest in a crate a few days. Check the leg "
+     "for scaly mites (raised, crusty scales). A young bird going lame on one leg, then paralyzed with one leg forward "
+     "and one back, may be Marek's disease: separate her and ask your vet."),
+    (_FLOCK + r"[^?]*\b(?:lost|losing|missing|no) (?:her |his |their |all (?:her |his |their )?)?(?:tail )?(?:tail|feathers)\b",
+     "A hen losing her tail feathers: in late summer or fall it's most often the molt, and they grow back in 8 to 16 "
+     "weeks (feed more protein then, 18 to 20 percent). Broken-off feathers are another hen pulling them or a "
+     "predator's grab; check at night for mites and lice at the vent. Bare backs come from the rooster."),
+    (_FLOCK + r"[^?]*\b(?:drinking|drink) (?:a lot|so much|too much|more than usual|all the time)\b",
+     "Chickens drinking a lot: heat first (they drink twice as much in summer: shade and cool water), then salty "
+     "food or scraps, a laying flock's normal thirst, or diarrhea. One bird drinking a lot, with watery droppings or "
+     "weight loss, may have kidney trouble or an infection: separate her and watch her. Keep two waterers so a "
+     "bully can't guard one."),
+    (_FLOCK + r"[^?]*\b(?:soft|rubbery|shell-?less|thin-shelled) eggs?\b|\b(?:laying|laid) (?:soft|rubbery|shell-?less) eggs?\b",
+     _hen("Thin or soft shells")),
+    (r"\b(?:chicks|baby chicks|chicken babies)\b[^?]*\b(?:dying|died|keep dying|are dead)\b",
+     "Chicks dying: check the heat first: 95 F under the lamp the first week, 5 F less each week, with room to move "
+     "away (huddled and loud is too cold, spread to the edges panting is too hot). Then pasty butt (wipe their "
+     "vents), water they can reach (dip each beak on arrival), wet or moldy bedding, and drafts. Bloody droppings "
+     "from about 3 weeks is coccidiosis: medicated starter or amprolium in the water."),
+    (_FLOCK + r"[^?]*\bcombs?\b[^?]*\b(?:frostbite|frost ?bitten|froze|frozen)\b|\bfrost ?bit\w*\b[^?]*\bcombs?\b",
+     _hen("Black spots on a chicken's comb")),
+    (_FLOCK + r"[^?]*\b(?:lethargic|listless|droopy|mopey|not herself|just sitting|standing around|puffed up|hunched)\b",
+     "A droopy hen (sitting fluffed up, eyes half closed, not eating): bring her in, alone, somewhere warm and quiet "
+     "with water. Then look: feel her crop in the morning (still full or squishy is a crop problem), feel low on her "
+     "belly for an egg (egg bound), check her vent and droppings (bloody, green, watery), and under the wings for "
+     "mites. Electrolytes in her water help. Not eating or drinking for a day: ask a poultry vet."),
+    (r"\b(?:hawk|owl|fox|coyote|raccoon|dog|predator|something)\b[^?]*\b(?:got|killed|took|ate|grabbed) (?:a |one of (?:the |my |our )?|my |our |the )?(?:hens?|chickens?|chicks?|birds|rooster)\b",
+     "A predator got a chicken: lock the flock in the coop and run for a few days, since it'll be back for more. "
+     "Look at what's left: a hawk eats on the spot and leaves feathers in a circle; a missing bird with a trail is a "
+     "fox or coyote; heads gone through the wire, a raccoon. Close any gap bigger than 1 in, cover the run with "
+     "netting or wire against hawks (they're protected: never shoot or trap them), bury hardware cloth a foot out "
+     "around the run, and lock them in every night."),
+)
 
 
 def hen_answer(words: str) -> Optional[str]:
@@ -3724,9 +3772,10 @@ def hen_answer(words: str) -> Optional[str]:
     hen, scaly leg, worming, coccidiosis, pecking, roosts, free ranging, what not to feed) and no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
     light, pasty butt, grit, oyster shell, clipping a wing), then `HENS_THREE` (a dust bath, the best layers, collecting
-    eggs, an egg-bound hen, rats in the feed), or None."""
+    eggs, an egg-bound hen, rats in the feed), then `HENS_FOUR`, the flock said as it is (a limp, lost tail feathers,
+    drinking a lot, soft eggs, chicks dying, a frostbitten comb, a droopy hen, a predator's kill: sweep 158), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HENS + HENS_THREE if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in HENS + HENS_THREE + HENS_FOUR if re.search(pattern, said, re.I)), None)
 
 
 BEES_FIVE = (  # a hundred-and-thirty-third mixed day (2026-12-17): bees said as they are that no row had; checked last
