@@ -42,6 +42,7 @@
       "hatch_days",
       "lay_rate",
       "animal_facts",
+      "pet_care",
       "start_broilers",
       "broilers_status",
       "why_hens_not_laying",
@@ -126,7 +127,8 @@
       "livestock_yield": "observe",
       "broiler_cost": "observe",
       "best_layers": "observe",
-      "animal_care": "observe"
+      "animal_care": "observe",
+      "pet_care": "observe"
     },
     "outside": []
   },

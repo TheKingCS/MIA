@@ -43,6 +43,8 @@ fondant and winter feeding, supers, an excluder, robbing, stings, combining, sit
   litter box, the cold, a dog chasing chickens, a puppy's shots and house training.
   A third pet sweep (2026-12-13) adds `PETS_THREE`: training, a cat meeting a dog, the litter box, ticks,
   peanut butter, vet visits, scooting, dog smell, a bored cat, leaving a dog alone.
+  A hundred-and-twenty-seventh mixed sweep (2026-12-17) adds `PETS_FOUR`: a dog not eating, throwing up, digging,
+  shaking, skunked, or that bit someone (the person first), and `PETS_FIRST`, a barn cat that keeps disappearing.
   Then everyday care (`PETS_HOW`, a second pet sweep 2026-12-11, after the emergencies): feeding a puppy and a cat,
   crate training, the leash, jumping, come, night barking, ears, teeth, toxic foods, signs of sickness, exercise,
   introductions, warm and cool, digging, socializing, spaying, shots, a kitten's litter, scratching, barn cats,
@@ -4152,7 +4154,8 @@ PETS_THREE = (
      "swap their bedding so they learn each other's smell. Then short sightings through a baby gate or a cracked door "
      "with the dog leashed, treats for both for calm. Let the cat choose to come closer, always with a high escape. "
      "Takes days to weeks; never let the dog chase."),
-    (r"\b(?:cat|kitten)\b[^?]*\b(?:use|using|go in|peeing outside|missing)\b[^?]*\blitter ?box\b|\blitter ?box\b[^?]*\b(?:won'?t use|not using|outside)\b",
+    (r"\b(?:cat|kitten)\b[^?]*\b(?:use|using|go in|peeing outside|missing)\b[^?]*\blitter ?box\b|\blitter ?box\b[^?]*\b(?:won'?t use|not using|outside)\b|"
+     r"\b(?:cat|kitten)\b[^?]*\b(?:pee\w*|poop\w*|going) (?:outside|beside|next to) (?:the |its |her |his )?box\b",
      "A cat not using the litter box: rule out illness first (a urinary problem can be an emergency in a male that "
      "strains and can't pee: the vet now). Then: a box per cat plus one, scooped daily, unscented clumping litter, "
      "big uncovered boxes in quiet spots away from food. Clean accidents with an enzyme cleaner so it doesn't go back."),
@@ -4191,11 +4194,65 @@ PETS_THREE = (
 )
 
 
+PETS_FOUR = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): a dog's troubles said as they are
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:won'?t eat|isn'?t eating|not eating|stopped eating|off (?:his|her|its) food|"
+     r"won'?t touch (?:his|her|its) food)\b",
+     "A dog not eating: a healthy grown dog skipping a meal or two, still bright, drinking and playing, is usually "
+     "fine (heat, a new food, stress). The vet today if it won't eat for more than a day, or sooner with vomiting, "
+     "diarrhea, a swollen or tight belly, lethargy, pain, or if it may have eaten something (a toy, a bone, a "
+     "poison); a puppy or an old dog, sooner. Meanwhile water always, and offer plain boiled chicken and rice."),
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:threw up|throwing up|throws up|vomit\w*|puked|puking|keeps? gagging)\b",
+     "A dog that threw up once and is otherwise bright: no food for 6 to 12 hours, small sips of water, then small "
+     "bland meals (boiled chicken and rice) for a day or two. The vet now for: vomiting again and again, blood, "
+     "retching with nothing coming up and a swollen belly (bloat, an emergency in big deep-chested dogs), a puppy, "
+     "lethargy, or if it may have eaten something (a toy, a sock, a bone, a poison)."),
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:keeps? digging|digs|digging (?:up|holes|under))\b",
+     "A dog that digs: it's bored, hot (a cool hole), chasing moles, or trying to get out. More exercise and things to "
+     "do, shade and water in the heat, and a digging spot of its own (a sandbox with toys buried in it, praised when "
+     "it digs there). Under a fence: bury chicken wire or an L-footer along the bottom. Fill holes with its own poop "
+     "on top: most won't dig there again."),
+    (r"^\s*(?:my|the|our) (?:dog|puppy)\b[^?]{0,20}\b(?:is|keeps?|has been|won'?t stop) (?:shaking|trembling|shivering)\b"
+     r"(?!\s+(?:his|her|its) head)",
+     "A shaking dog: cold (small and short-haired dogs: a warm spot or a coat), fear (thunder, fireworks, a car "
+     "ride), excitement, or pain (hunched, won't move, cries when touched). The vet now if it may have eaten "
+     "something (chocolate, a medicine, a poison), or with vomiting, weakness, staggering, or a seizure; an old dog "
+     "shaking in its back legs, the vet soon."),
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:skunked|sprayed by a skunk|got sprayed|got into a skunk)\b",
+     "A skunked dog: check its eyes first (red, squinting: flush them with clean water). Then, outside, before it "
+     "touches anything: 1 quart of 3% hydrogen peroxide, 1/4 cup of baking soda and 1 teaspoon of dish soap, mixed "
+     "fresh and used at once (never stored in a closed bottle: it can burst). Work it into the dry coat, keeping it "
+     "out of the eyes, leave it 5 minutes, rinse well, repeat if needed. Tomato juice doesn't work. A skunk out in "
+     "daylight acting odd may have rabies: is the dog's rabies shot current?"),
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:bit|bitten|has bitten|nipped) (?:someone|somebody|a (?:kid|child|person|man|woman|"
+     r"neighbor|neighbour)|my (?:\w+)|the (?:\w+ )?(?:kid|neighbor|neighbour|mailman|delivery \w+))\b",
+     "A dog bite: for the person, wash the wound with soap and running water for 5 minutes, press to stop bleeding, "
+     "and a doctor today for punctures, a bite to the hand, face or a joint, a child, or anyone whose tetanus shot "
+     "is old; bleeding that won't stop is your emergency number. Have the dog's rabies vaccination record ready: "
+     "many places require a bite be reported and the dog watched 10 days. Then the dog: keep it apart and calm, and "
+     "a vet visit (pain is a common cause), and a trainer or behaviorist before it happens again."),
+)
+
+
+PETS_FIRST = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): before barn cats' care in `PETS_HOW`
+    (r"\b(?:barn )?cats?\b[^?]*\b(?:keeps? disappearing|disappeared|went missing|gone missing|is missing|are missing|"
+     r"keep going missing|hasn'?t come (?:back|home)|didn'?t come (?:back|home))\b",
+     "A barn cat that keeps disappearing: coyotes, foxes, owls and hawks take cats, especially at night and in "
+     "winter, and unneutered toms roam miles and fight. Neuter and spay them all, feed them at the same time each "
+     "evening and shut them in the barn or a cat room for the night, and give them high places to escape to. When one "
+     "is gone, look in sheds, garages and vehicles (cats get shut in), call softly at feeding time, and ask "
+     "neighbors; a cat often turns up after a few days."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
-    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_HOW`, then
-    `PETS_THREE`), or None."""
+    """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_FIRST`, a barn
+    cat that keeps disappearing, then `PETS_HOW`, then
+    `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone),
+    or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS + PETS_HOW + PETS_THREE if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR
+                 if re.search(pattern, said, re.I)),
+                None)
 
 
 SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pasture, lambing (supers and kidding: older rows)
@@ -4690,7 +4747,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
 
 
 def register_animal_fact_actions(registry) -> None:
-    """Registers animal_facts (read only)."""
+    """Registers animal_facts and pet_care, a dog's or cat's trouble from `pet_answer` alone (sweep 127: kept apart
+    from the livestock answers) (both read only)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -4702,3 +4760,12 @@ def register_animal_fact_actions(registry) -> None:
         handler=lambda c, a: say(c, str(a.get("question") or "")), prompt_arg="question",
         trigger_phrases=("how long are goats pregnant", "gestation", "due date", "hens per rooster",
                          "start laying")))
+    registry.register(AssistantAction(
+        name="pet_care", domain="flock",
+        description="A dog's or cat's trouble or care said as it is: not eating, throwing up, fleas, ticks, scratching, "
+                    "digging, shaking, skunked, a bite, the litter box, a barn cat gone missing; poisonings to the vet.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: pet_answer(str(a.get("question") or "")) or (
+            "Which trouble? Say what the dog or cat is doing, like \"the dog won't eat\"."),
+        prompt_arg="question", trigger_phrases=("the dog won't eat", "the cat won't eat", "dog threw up")))

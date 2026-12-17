@@ -10214,6 +10214,13 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # a dog's or cat's troubles said as they are (a hundred-and-twenty-seventh mixed sweep, 2026-12-17: "the dog won't
+    # eat", "the dog got skunked", "the dog bit someone" went to the model); core/animal_facts.pet_answer answers,
+    # gated there (nothing for "the dog is sleeping"), its own tool so a dog never gets a livestock answer; never a
+    # dated record ("my cat was bred, the vet visit is due 12/15") or a happy one ("the cat is fat and happy")
+    ("pet_care", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\d)(?![^?]*\b(?:bred|and happy|had a mouse|caught a mouse)\b)"
+                            r"(?:my|the|our) (?:dog|puppy|cat|kitten|barn cats?)(?:'s)?\b[^?]{3,60}?\s*[.!]*\s*$",
+                            re.I), True),
     # the yard and outdoor gear said as they are (a hundred-and-twenty-sixth mixed sweep, 2026-12-17: "the chainsaw
     # chain is dull", "the yard has moles", "the fence post is loose" went to the model; core/equipment_rules and
     # core/land_rules answer, each gated there); a rash ("I got poison ivy") stays first aid's, and a chain only with
@@ -11831,7 +11838,8 @@ def found_words_need_recipes(context, said: str):
 
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
-    own gate lets it (practice help and time help only when core/practice_help or core/time_help has a row for it, one of the land's sums only when
+    own gate lets it (a pet's trouble only when core/animal_facts.pet_answer has one, practice help and time help
+    only when core/practice_help or core/time_help has a row for it, one of the land's sums only when
     core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
@@ -12163,6 +12171,11 @@ def _own_tool_for(context, said: str):
             from core import garden_facts as _gf
 
             if _gf.garden_numbers(context, said).startswith("Which crop?"):
+                continue
+        if name == "pet_care":  # only a trouble its dog and cat tables answer (sweep 127)
+            from core.animal_facts import pet_answer
+
+            if pet_answer(said) is None:
                 continue
         if name == "animal_facts":  # only for an animal its tables have ("how long are llamas pregnant?": the model's)
             from core import animal_facts
