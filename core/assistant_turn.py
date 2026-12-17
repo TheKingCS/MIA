@@ -10214,6 +10214,15 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # the well and the house's water said as they are (a hundred-and-thirty-sixth mixed sweep, 2026-12-17: "the pump
+    # keeps cycling on and off", "the water is cloudy", "the well cap is loose" went to the model); core/water_system
+    # answers (`WELL_FOUR`), gated there; never a sump, pool, fuel, bilge or breast pump, and a bare "the water is
+    # cloudy" may be a fish tank's (tests/test_mixed_day_sweep_eighty_four.py)
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:sump|pool|fuel|gas|bilge|breast|insulin|bike|tire|air) pumps?\b)"
+                              r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?!(?:the |my |our )?water (?:is|"
+                              r"looks|turned|went) (?:cloudy|green|murky)\s*[.!]*\s*$)(?:(?:my|the|our) (?:\w+ )?(?:well|"
+                              r"well pump|pump|water|well water|pressure tank|pressure switch|well cap|water line|toilet tank|"
+                              r"faucets?)\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
     # wood heat said as it is (a hundred-and-thirty-fifth mixed sweep, 2026-12-17: "the chimney needs cleaning",
     # "there's creosote in the chimney", "the fire smolders" went to the model); core/offgrid_rules answers
     # (`WOODHEAT_TWO`), gated there; a smell like smoke or gas, and anything glowing, stay the floor's; a kitchen,

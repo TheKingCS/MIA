@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2819 files, 579,898 lines; 2819 files describe themselves; 28,778 of 28,924 classes and functions are documented.
+2820 files, 580,011 lines; 2820 files describe themselves; 28,783 of 28,929 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 324,973 lines; 13,647 of 13,725 classes and functions documented
+958 files, 325,018 lines; 13,647 of 13,725 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1437 files, 168,030 lines; 12,679 of 12,747 classes and functions documented
+1438 files, 168,098 lines; 12,684 of 12,752 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2025,6 +2025,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty_five.py`: The hundred-and-thirty-fifth mixed day sweep: wood heat, said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty_four.py`: The hundred-and-thirty-fourth mixed day sweep: storms and the weather's damage, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty_one.py`: The hundred-and-thirty-first mixed day sweep: laundry and mending, said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_thirty_six.py`: The hundred-and-thirty-sixth mixed day sweep: the well and the house's water, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty_three.py`: The hundred-and-thirty-third mixed day sweep: keeping bees, said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty_two.py`: The hundred-and-thirty-second mixed day sweep: a truck or car's troubles, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_three.py`: The hundred-and-third mixed day sweep: canning and preserving said as they are.

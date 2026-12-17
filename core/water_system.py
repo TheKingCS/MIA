@@ -412,12 +412,48 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
 )
 
 
+WELL_FOUR = (  # a hundred-and-thirty-sixth mixed day (2026-12-17): the water system said as it is; last of all
+    (r"\b(?:well )?pump\b[^?]*\b(?:won'?t|doesn'?t|will not|isn'?t) (?:turn on|start|come on|kick on|run)\b|\bpump (?:is )?dead\b",
+     "A well pump that won't come on, in order: the breaker (and any fuse or a separate switch at the tank); then the "
+     "pressure switch on the tank's pipe: with the power OFF at the breaker, look for burnt or pitted contacts or "
+     "ants and bugs between them (a common cause). A switch with a lever kicks the pump back on after low pressure: "
+     "hold it up a few seconds with the power on. Tap the switch: if the pump starts, the switch is worn. A "
+     "submersible that hums but won't pump, or trips the breaker, is often the pump or its control box: that's a "
+     "well contractor's job, since it's pulled up from the well."),
+    (r"\b(?:well )?pump\b[^?]*\b(?:grinding|grinds|screeching|squealing|loud|humming|hums|rattl\w*)\b",
+     "A well pump grinding or squealing: if it's a jet pump in the house, the motor's bearings are going, or the "
+     "impeller is rubbing on sand or debris: turn it off before it seizes, since a worn bearing can lock it up. A "
+     "humming with no water is a pump that can't start (a bad capacitor, a stuck impeller) or one running dry: shut it "
+     "off at the breaker so it doesn't burn out. Noise from a submersible down the well usually shows as noise in "
+     "the pipes and short cycling: a well contractor checks it."),
+    (r"\btoilet (?:tank|bowl)\b[^?]*\b(?:black|brown|dark)\b|\b(?:black|dark) (?:stuff|slime|gunk|residue|ring)\b[^?]*\btoilet\b",
+     "Black stuff in the toilet tank: most often manganese in well water, a black slime or grit that coats the tank "
+     "and stains fixtures; or mold and bacteria where water sits. Scrub the tank, then a cup of bleach left an hour "
+     "and flushed kills the slime (never mix it with a tank cleaner). Coming back fast, and black stains on "
+     "fixtures and laundry: have the water tested for manganese and iron; a filter made for them (often with the "
+     "softener) is the fix."),
+    (r"\b(?:water|it)\b[^?]*\b(?:tastes?|smells?) (?:like|of) (?:chlorine|bleach|a (?:swimming )?pool|pool water)\b",
+     "Water tasting of chlorine: on city water, it's the disinfectant they add, safe to drink; a carbon filter "
+     "(a pitcher or faucet filter) takes the taste out, and water left in an open jug in the fridge loses it "
+     "overnight. On a well, it's chlorine left from a shock treatment: run the outside faucets until the smell is "
+     "gone (onto gravel, not the septic or the garden), then the inside ones. A well that tastes of chlorine with no "
+     "shock done: have it tested."),
+    (r"\b(?:well )?water\b[^?]*\b(?:is |comes out |runs )?(?:so |really |too |ice |freezing )+cold\b|\bwater is ice cold\b|"
+     r"\bwell water (?:is|comes out|runs) cold\b",
+     "Well water is cold all year, about the ground's own temperature deep down: around 45 to 55 F in most of the "
+     "country, colder up north. That's normal and a good sign the water is from deep ground. For animals in winter, "
+     "a stock tank heater or a heated waterer keeps it from freezing; for the house, the water heater does the rest "
+     "(cold incoming water makes it work harder in winter)."),
+)
+
+
 def water_rule(words: str) -> Optional[str]:
     """Pure logic. The water-system figure his words ask about (`WELL_THREE`, a water sweep's third round: the
     pressure tank, filters, rain barrels, bleach, a spring box, the well itself; first; then `RULES`, then `RULES_TWO`,
-    a home water sweep's second round), or None."""
+    a home water sweep's second round; then `WELL_FOUR`, the system said as it is: a pump that won't come on or
+    grinds, black stuff in the toilet tank, a chlorine taste, cold well water: sweep 136), or None."""
     said = str(words or "")
-    for pattern, answer in WELL_THREE + RULES + RULES_TWO:
+    for pattern, answer in WELL_THREE + RULES + RULES_TWO + WELL_FOUR:
         if re.search(pattern, said, re.I):
             return answer
     return None
