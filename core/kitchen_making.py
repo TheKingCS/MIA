@@ -2921,6 +2921,32 @@ PRESERVING_THREE = (  # a hundred-and-thirty-seventh mixed day (2026-12-17): pre
 )
 
 
+def _baking(start: str) -> str:
+    """The `BAKING` answer that starts with `start`: one answer said two ways stays one answer (sweep 148)."""
+    return next(answer for _, answer in BAKING if isinstance(answer, str) and answer.startswith(start))
+
+BAKING_THREE = (  # a hundred-and-forty-eighth mixed day (2026-12-17): baking troubles said as they are, last
+    (r"\b(?:bread|loaf|loaves|rolls|biscuits|cookies|pizza|crust)\b[^?]*\b(?:burnt|burned|burning|too dark|black) on the bottom\b|\bbottoms? (?:of (?:the|my) (?:bread|loaf|rolls|cookies|biscuits) )?(?:are |is )?(?:burnt|burned|too dark)\b",
+     "Burnt on the bottom: the pan too close to the bottom element, a dark or thin pan, or the oven running hot. Bake on the middle rack, use a light-colored pan or slide a second sheet pan under it (double-panning), and check the oven with an oven thermometer. Cookies: parchment helps. Bread in a Dutch oven: set a baking sheet on the rack below for the last half."),
+    (r"\bdough\b[^?]*\b(?:too dry|dry and crumbly|crumbly|won'?t come together|stiff|cracking)\b",
+     "Dough too dry: add water a tablespoon at a time and knead it in, or wet your hands and keep kneading; it takes a few minutes to absorb. Flour varies and dries out in winter, so hold some flour back and add it only as needed next time. Weighing flour (about 120 to 130 g a cup) stops most dry doughs. Pie or biscuit dough: a little ice water, pressed together, not kneaded."),
+    (r"\b(?:cake|bread|loaf|muffins?|brownies|cornbread)\b[^?]*\b(?:stuck|sticking|won'?t come out) (?:to|in|of) (?:the )?(?:pan|tin|dish|mold)\b",
+     "A cake stuck in the pan: let it cool 10 minutes, run a thin knife around the edge, set the pan on a warm damp towel a few minutes, then turn it out onto a rack. Bits left behind can be patched with frosting. Next time grease the pan, line the bottom with a parchment circle and flour or cocoa the sides, or use a baking spray with flour; bundt pans need every crevice greased."),
+    (r"\bdough\b[^?]*\b(?:won'?t|doesn'?t|will not) (?:stretch|hold its shape|hold together)\b|\bdough\b[^?]*\b(?:keeps tearing|tears|snaps back|shrinks back)\b",
+     "Dough that won't stretch or snaps back: the gluten is tight, so cover it and let it rest 15 to 30 minutes, then try again. Dough that tears instead is under-kneaded or too dry: knead longer until a small piece stretches thin enough to see light through (the windowpane test). Pizza dough stretches best at room temperature."),
+    (r"\b(?:bread|sourdough|loaf)\b[^?]*\b(?:too sour|really sour|so sour|tastes sour)\b",
+     "Sourdough too sour: the starter or dough fermented long and cool, which builds acid. For milder bread: feed the starter more often and use it at its peak, use a bigger share of starter for a faster rise, keep the dough warmer (75 to 80 F), and shorten or skip the overnight cold proof. For more sour, do the opposite."),
+    (r"\byeast\b[^?]*\b(?:didn'?t|did not|won'?t|isn'?t|doesn'?t|not) (?:foam\w*|bubbl\w*|proof\w*|activat\w*|work\w*)\b",
+     "Yeast that didn't foam: the water was too hot (over about 120 F kills it; warm to the wrist, 105 to 110 F, is right) or too cold, or the yeast is old or was stored warm. Try fresh yeast with a pinch of sugar; it should foam in 5 to 10 minutes. Instant yeast doesn't need proofing at all: mix it into the flour."),
+    (r"\b(?:bottom of (?:the|my) pie|pie'?s bottom|pie crust|bottom crust)\b[^?]*\bsoggy\b|\bsoggy\b[^?]*\bbottom\b[^?]*\bpie\b",
+     _baking("A soggy pie crust")),
+    (r"\bcornbread\b[^?]*\b(?:crumbly|falls apart|falling apart|dry)\b",
+     "Crumbly cornbread: too much cornmeal to flour, too little fat or egg, or baked too long. Use about half flour and half cornmeal, add an extra egg or a few tablespoons more butter or oil, and let the batter rest 10 minutes before baking so the meal soaks up liquid. Pull it when a toothpick comes out clean and let it cool a little before cutting."),
+    (r"\b(?:rolls|bread|loaf|biscuits|top|tops)\b[^?]*\b(?:too (?:brown|dark)|browning too fast|getting too dark)\b(?:[^?]*\bon top\b)?",
+     "Too brown on top before the inside is done: tent foil loosely over it for the rest of the bake, move it down a rack, or lower the oven 25 F and bake a little longer. Sugar, milk and egg washes brown fast; skip the egg wash or use just milk. Done is about 190 F inside for soft rolls."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
@@ -2934,9 +2960,11 @@ def making_food(context, words: str = "") -> Optional[str]:
     then everyday troubles said as they are in `COOKING_TWO` (a scorched pot, dry meat, boiled eggs' time, mushy
     pasta, patties that fall apart: sweep 125), then preserving said as it is in `PRESERVING_THREE` (a canner's gauge, a
     white film on a ferment, frozen food tasting of the freezer, fruit floating, thin applesauce, rusty lids, squash
-    going soft: sweep 137), last), or None."""
+    going soft: sweep 137), then `BAKING_THREE`, baking troubles said as they are (a burnt bottom, dry dough, a
+    stuck cake, dough that won't stretch, sour bread, dead yeast, a soggy pie bottom, crumbly cornbread, tops too
+    brown: sweep 148), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

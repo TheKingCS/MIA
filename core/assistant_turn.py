@@ -10260,6 +10260,15 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # baking said as it is (a hundred-and-forty-eighth mixed sweep, 2026-12-17: "the bread is burnt on the bottom",
+    # "the yeast didn't foam", "the cake is stuck to the pan" went to the model, three with an answer
+    # core/kitchen_making had); gated on making_food. Where a loaf is and baked goods doing well aren't troubles, nor
+    # mold on bread (tests/test_seventy_sixth_sweep.py).
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:good|great|perfect|delicious|done|ready|fine)\s*[.!]*\s*$)"
+                               r"(?![^?]*\bmo(?:u)?ld\w*\b)"
+                               r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                               r"(?:\w+ )?(?:bread|loaf|rolls|dough|cake|yeast|brownies|pie|bottom of (?:the|my) pie|"
+                               r"cornbread|biscuits|cookies|muffins|crust|starter)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # ducks and geese said as they are (a hundred-and-forty-seventh mixed sweep, 2026-12-17: "the duck's eyes are
     # crusty", "the ducklings are piling up", "the duck has bumblefoot" went to the model, seven with an answer
     # core/animal_facts had); gated on `say`. Duck as food, a rubber duck, where a duck is and ducks doing well ("the ducks are
