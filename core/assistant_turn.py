@@ -151,7 +151,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
     power out (`_outage_reply`), and the small everyday answers (`_everyday_reply`), and a load's watts
     (`_load_watts_reply`), and a bill paid, a product's stock or a debt's balance (`_records_reply`), and the
     homestead's own answers (`_own_tool_reply`).
-    A weekly reminder too (`_weekly_reminder_reply`).
+    A weekly reminder too (`_weekly_reminder_reply`), and "every week", "every other week", "every March 1"
+    or cancelling one (`_period_reminder_reply`).
     What he spent too (`_spent_reply`).
     The morning briefing too (`_morning_briefing_reply`).
     A quote from a job's words too (`_job_quote_reply`).
@@ -217,6 +218,8 @@ def instant_answer(context, conversation, prompt: str) -> Optional[str]:
         walked = _monthly_reminder_reply(context, prompt)  # "remind me to change the filter every month", as in a turn
     if walked is None:
         walked = _daily_reminder_reply(context, prompt)  # "remind me every morning to ...", as in a turn
+    if walked is None:
+        walked = _period_reminder_reply(context, prompt)  # "every week", "every other week", "every March 1", cancelling one
     if walked is None:
         walked = _two_things_reply(context, prompt)  # "I spent $40 on screws and 2 hours on the shed", as in a turn
     if walked is None:
@@ -602,6 +605,94 @@ def _weekly_reminder_reply(context, prompt: str):
         return context.assistant_actions.execute(context, "add_calendar_event", args)
     except Exception:
         log.exception("Couldn't put the weekly reminder on the calendar")
+        return None
+
+
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december")
+_AT = r"(?:\s+at\s+(?P<{0}h>\d{{1,2}})(?::(?P<{0}m>\d{{2}}))?\s*(?P<{0}ap>am|pm)?)?"
+_REMIND_PERIOD = re.compile(
+    r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+|would you\s+)?remind me\s+"
+    r"(?:to\s+(?P<what1>.+?)\s+)?(?P<per>every (?:other|second) week|every (?:two|2) weeks|biweekly|"
+    r"every week|once a week|weekly|every weekday|on weekdays|every work ?day|"
+    r"(?:every year on|every|each year on|yearly on) (?P<mon>" + "|".join(_MONTHS) + r")\s+(?P<day>\d{1,2})"
+    r"(?:st|nd|rd|th)?)" + _AT.format("a") + r"(?:,?\s+to\s+(?P<what2>.+?))?" + _AT.format("b")
+    + r"\s*[.!]?\s*$", re.I)
+_CANCEL_REMINDER = re.compile(
+    r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:(?:cancel|delete|remove|stop|turn off)\s+(?:the|my)\s+"
+    r"(?:reminder|event)\s+(?:to|for|about)\s+(?P<what>.+?)|stop reminding me (?:to|about)\s+(?P<what2>.+?))"
+    r"\s*[.!]?\s*$", re.I)
+
+
+def _period_reminder_reply(context, prompt: str):
+    """The repeats the weekday, daily and monthly replies don't read, in code (sweep 124: each went to the model).
+    "Remind me every week to call my mom" is weekly from today, "every other week" (or "every two weeks") every
+    second week from today, "every year on March 1" (or "every March 1") yearly from the next March 1, each through
+    add_calendar_event (undoable), with a time when one is said ("at 7pm"). "Every weekday" says plainly that the
+    calendar has no weekdays-only repeat and how to set one up. "Cancel the reminder to call my mom" (or "stop
+    reminding me to ...") deletes the event every word of it names, and says so when none does. None otherwise."""
+    from datetime import date as _date
+    from core.calendar_move import _title_words
+
+    said = prompt.replace("’", "'")
+    cancel = _CANCEL_REMINDER.match(said)
+    if cancel:
+        what = (cancel.group("what") or cancel.group("what2") or "").strip()
+        words = _title_words(what)
+        calendar = getattr(context, "calendar", None)
+        if not words or calendar is None or "?" in what:
+            return None
+        named = [e for e in calendar.all_events() if all(w in e.title.lower() for w in words)]
+        if len(named) != 1:
+            if named:
+                return (f"More than one thing on your calendar is about {what}: "
+                        + ", ".join(f"'{e.title}'" for e in named[:5]) + ". Say which one to cancel.")
+            return f"There's no reminder to {what} on your calendar, so there's nothing to cancel."
+        try:
+            return context.assistant_actions.execute(context, "delete_calendar_event", {"title": named[0].title})
+        except Exception:
+            log.exception("Couldn't cancel the reminder")
+            return None
+    found = _REMIND_PERIOD.match(said)
+    if not found:
+        return None
+    what = (found.group("what1") or found.group("what2") or "").strip().rstrip(",")
+    if not what or "?" in what or re.search(r"\b(?:every|each)\b", what, re.I) \
+            or (found.group("ah") and found.group("bh")):
+        return None
+    per = found.group("per").lower()
+    if "weekday" in per or "work" in per:
+        return ("I can't repeat a reminder on weekdays only yet: mine repeat every day, every week, every other "
+                f"week, every month or every year. Say \"remind me every day to {what}\", or set one for each "
+                f"weekday, like \"remind me every Monday to {what}\".")
+    today = _date.today()
+    if found.group("mon"):
+        try:
+            start = _date(today.year, _MONTHS.index(found.group("mon").lower()) + 1, int(found.group("day")))
+        except ValueError:
+            return None  # "every February 30": the model asks
+        if start < today:
+            try:
+                start = start.replace(year=today.year + 1)
+            except ValueError:
+                return None  # February 29 in a year without one
+        recurrence = "yearly"
+    else:
+        start = today
+        recurrence = "biweekly" if re.search(r"other|second|two|2|biweekly", per) else "weekly"
+    args = {"title": what[:1].upper() + what[1:], "date": start.isoformat(), "recurrence": recurrence}
+    letter = "a" if found.group("ah") else "b"
+    if found.group(letter + "h"):
+        hour, minute = int(found.group(letter + "h")), int(found.group(letter + "m") or 0)
+        ap = (found.group(letter + "ap") or "").lower()
+        hour += 12 if ap == "pm" and hour < 12 else 0
+        hour = 0 if ap == "am" and hour == 12 else hour
+        if hour < 24 and minute < 60:
+            args["time"] = f"{hour:02d}:{minute:02d}"
+    try:
+        return context.assistant_actions.execute(context, "add_calendar_event", args)
+    except Exception:
+        log.exception("Couldn't put the repeating reminder on the calendar")
         return None
 
 
@@ -10004,7 +10095,12 @@ _OWN_TOOLS = (
                                         r"wednesday|thursday|friday|saturday|sunday))|(?:what do (?:i|we) have|do (?:i|we) "
                                         r"have anything)(?: going on| on| planned| scheduled| on the calendar)? (?:for )?"
                                         r"(?:today|tomorrow|tonight|this week|next week|this weekend|(?:on |this |next )?"
-                                        r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)))"
+                                        r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))|"
+                                        # sweep 124: "what's on tomorrow?", "what's tomorrow look like?" (the weekend stays the weekend plan's)
+                                        r"what(?:'s| is) on (?:for )?(?:today|tomorrow|tonight|"
+                                        r"(?:this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))|"
+                                        r"what(?:'s| is| does) (?:my )?(?:today|tomorrow|tonight|"
+                                        r"(?:this )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)) look like)"
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("set_hourly_rate", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:hourly |labor |labour |shop )?rate is \$?\s?\d{1,4}"
                                    r"(?:\.\d{1,2})?\s*(?:dollars?|bucks)?\s*(?:an|per|a|/)\s*(?:hour|hr))\s*[?.!]*\s*$",
@@ -13136,7 +13232,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     A personal or off-the-record turn's claim is never kept in the Fix-It Log.
     The model's reply is polished with his words, so a loosely copied humor example goes.
     A course's next lesson, named, in code (`_next_lesson_reply`).
-    A reminder every week goes on the calendar repeating (`_weekly_reminder_reply`).
+    A reminder every week goes on the calendar repeating (`_weekly_reminder_reply`); "every other week", "every
+    March 1" and cancelling one are `_period_reminder_reply`'s.
     What he says he spent is recorded (`_spent_reply`).
     The morning briefing he asks for, set or turned off (`_morning_briefing_reply`).
     A quote from a job's words, a draft for his yes (`_job_quote_reply`).
@@ -13277,6 +13374,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             walked = _monthly_reminder_reply(context, prompt)  # "every month": a monthly event on his calendar
         if walked is None:
             walked = _daily_reminder_reply(context, prompt)  # "every morning": a daily event on his calendar
+        if walked is None:
+            walked = _period_reminder_reply(context, prompt)  # "every week", "every other week", "every March 1", cancelling one
         if walked is None:
             walked = _two_things_reply(context, prompt)  # two logs in one sentence: each its own, said together
         if walked is None:
