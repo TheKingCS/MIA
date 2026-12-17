@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2808 files, 578,093 lines; 2808 files describe themselves; 28,706 of 28,852 classes and functions are documented.
+2809 files, 578,223 lines; 2809 files describe themselves; 28,711 of 28,857 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 324,098 lines; 13,646 of 13,724 classes and functions documented
+958 files, 324,153 lines; 13,646 of 13,724 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1426 files, 167,100 lines; 12,608 of 12,676 classes and functions documented
+1427 files, 167,175 lines; 12,613 of 12,681 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2024,6 +2024,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_three.py`: The hundred-and-third mixed day sweep: canning and preserving said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twelve.py`: The hundred-and-twelfth mixed day sweep: preserving troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty.py`: The hundred-and-twentieth mixed day sweep: sleep said as it is.
+- `tests/test_mixed_day_sweep_one_hundred_and_twenty_five.py`: The hundred-and-twenty-fifth mixed day sweep: everyday cooking, said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_four.py`: The hundred-and-twenty-fourth mixed day sweep: reminders and the calendar, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_one.py`: The hundred-and-twenty-first mixed day sweep: shopping and errands said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_three.py`: The hundred-and-twenty-third mixed day sweep: time and getting things done, said as they are.

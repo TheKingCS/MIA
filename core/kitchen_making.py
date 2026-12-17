@@ -19,7 +19,8 @@ kombucha scoby, fizzy kombucha, a vinegar mother, bursting bottles (`_BOTTLE_BUR
 a starter that won't rise. A grain sweep (2026-12-12) put `GRAIN` after it: hulling and rolling oats,
 backyard rice, nixtamal, masa and hominy (pickling lime's caution, `_LIME`), drying corn on the cob, shelling,
 storing and softening dry beans, the best acorns, nuts kept from going rancid, quinoa and its saponins, amaranth,
-roasted sunflower seeds, sprouted grain flour, malt, flour without a mill and weevils. `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
+roasted sunflower seeds, sprouted grain flour, malt, flour without a mill and weevils. A hundred-and-twenty-fifth mixed sweep (2026-12-17) put `COOKING_TWO` last: a scorched pot,
+dry meat, how long boiled eggs take, mushy pasta, patties that fall apart. `making_food` answers by what his words ask (`RULES`, each needing its subject, the safety in the answer);
 first (a kitchen sweep three, 2026-12-11): dry beans boiled hard first, a steak, a roast, a
 slow cooker, searing, stock from scraps, a buttermilk substitute, feeding sourdough,
 thickening, a roux, caramelized onions and roasted vegetables (plain recipes stay the model's); then (a putting-by
@@ -2841,6 +2842,40 @@ PRESERVING_TWO = (  # a hundred-and-twelfth mixed day (2026-12-16): preserving t
 )
 
 
+COOKING_TWO = (  # a hundred-and-twenty-fifth mixed day (2026-12-17): everyday cooking troubles said as they are
+    (r"\b(?:burn\w*|scorch\w*)\b[^?]*\b(?:beans|soup|stew|chili|rice|sauce|pot|oatmeal|milk|gravy)\b|"
+     r"\b(?:beans|soup|stew|chili|rice|sauce|oatmeal|milk|gravy)\b[^?]*\b(?:burn\w*|scorch\w*|stuck to the bottom)\b",
+     "A scorched pot: don't stir it and don't scrape the bottom. Pour or ladle the part that isn't burned into a clean "
+     "pot at once and taste it: if it tastes smoky, a little acid (vinegar or lemon) or a peeled raw potato simmered "
+     "in it for 10 minutes takes some of the edge off; if the burned taste is all through, it's lost. For the pot: "
+     "cover the bottom with water and a few spoons of baking soda, bring it to a boil, let it sit, then scrub. Next "
+     "time: a heavy pot, lower heat, and stir from the bottom, beans especially once they thicken."),
+    (r"^\s*(?:my|the|our) (?:meat|steak|beef|venison|brisket|burgers?|hamburgers?|meatloaf|lamb|pork|ham)\b[^?]{0,30}"
+     r"\b(?:dry|dried out|tough as leather)\b",
+     "Dry meat: slice it thin across the grain and serve it in its juices, a gravy, a sauce or broth, or turn it into "
+     "a stew, chili, hash or sandwiches, where moisture comes back with it. Next time: a meat thermometer and take it "
+     "off a few degrees early (it keeps rising as it rests), rest it 5 to 10 minutes before cutting, salt lean meat "
+     "ahead or brine it, and cook lean cuts (venison, loin) hot and fast or low in liquid, never long and dry."),
+    (r"\bhow long (?:do|does|should|to)\b[^?]*\b(?:hard[- ]?boil\w*|soft[- ]?boil\w*|boil\w*) (?:an? )?eggs?\b|"
+     r"\b(?:hard|soft)[- ]?boiled eggs?\b[^?]*\bhow long\b|\bhow long (?:do|does) (?:hard|soft)[- ]?boiled eggs? take\b",
+     "Boiled eggs: put them in a pot, cover with cold water by an inch, bring it to a boil, then turn off the heat and "
+     "cover: 10 to 12 minutes for hard-boiled, 6 to 7 for jammy, 4 for soft and runny. Then into ice water for a few "
+     "minutes; that stops the green ring and helps them peel. Very fresh eggs peel badly: steam them 13 minutes "
+     "instead, or use eggs a week or two old."),
+    (r"^\s*(?:my|the|our) (?:pasta|noodles|spaghetti|macaroni)\b[^?]{0,25}\b(?:mushy|soggy|gummy|sticky|stuck together)\b",
+     "Mushy pasta: it cooked too long or sat in the water. Save it by tossing it in a hot pan with a little oil or "
+     "butter to firm the outside, or bake it into a casserole. Next time: plenty of well-salted boiling water, stir in "
+     "the first minute so it doesn't stick, start tasting 2 minutes before the box says, drain it while it still has a "
+     "little bite, and sauce it right away rather than rinsing it (rinse only for a cold salad)."),
+    (r"^\s*(?:my|the|our) (?:burgers?|hamburgers?|patties|meatballs|meatloaf|salmon cakes|crab cakes)\b[^?]{0,25}"
+     r"\b(?:fall\w* apart|fell apart|crumbl\w*|break\w* apart|won't hold)\b",
+     "Patties that fall apart: too lean, too wet, or turned too soon. Use meat with some fat (80/20 for beef; mix "
+     "ground venison with pork or beef fat), chill the patties 30 minutes before cooking, press a dimple in the middle, "
+     "and don't flip until they release from the pan or grate on their own. For meatballs, meatloaf and fish cakes: an "
+     "egg and a handful of breadcrumbs per pound holds them."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
@@ -2851,9 +2886,10 @@ def making_food(context, words: str = "") -> Optional[str]:
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
-    last), or None."""
+    then everyday troubles said as they are in `COOKING_TWO` (a scorched pot, dry meat, boiled eggs' time, mushy
+    pasta, patties that fall apart: sweep 125), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

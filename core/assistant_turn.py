@@ -2820,7 +2820,11 @@ _OWN_TOOLS = (
     # and from his pantry (the eighteenth sweep: the products plan had "what can I make with what's in my pantry?")
     ("suggest_recipes", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|could) (?:i|we) (?:make|cook|have|eat|fix) "
                                    r"(?:for )?(?:dinner|supper|lunch|breakfast|tonight)(?: tonight)?|what'?s for (?:dinner|"
-                                   r"supper)(?: tonight)?|(?:any )?(?:dinner|supper) ideas|what (?:can|could|should) (?:i|we) "
+                                   r"supper)(?: tonight)?|(?:any )?(?:dinner|supper) ideas|"
+                                   # sweep 125: "I don't know what to cook tonight", "what's a quick lunch"
+                                   r"i (?:don't|do not) know what to (?:make|cook|fix|have)(?: for (?:dinner|supper|lunch|"
+                                   r"breakfast))?(?: tonight)?|what(?:'s| is) (?:a |an )?(?:quick|easy|good|simple) (?:lunch|"
+                                   r"dinner|supper|breakfast)(?: idea)?|what (?:can|could|should) (?:i|we) "
                                    r"(?:make|cook|fix) (?:with|from) (?:what (?:i|we) (?:have|got)(?: on hand)?|what(?:'s| is) "
                                    r"in (?:my|our|the) (?:pantry|kitchen|fridge)|(?:my|our|the) pantry))\s*[?.!]*\s*$",
                                    re.I), False),
@@ -10210,6 +10214,21 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # everyday cooking troubles said as they are (a hundred-and-twenty-fifth mixed sweep, 2026-12-17: "the rice came
+    # out mushy", "my steak is always tough", "I burned the beans" went to the model; core/kitchen_making answers,
+    # gated there); a live bird or animal never ("the chicken is dry and has no feathers")
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:feathers?|laying|lays?|coop|hens?|flock|sick|molt\w*|"
+                               r"broody|pasture|calf|calves|piglets?|herd)\b)(?:"
+                               r"(?:my|the|our) (?:rice|steak|cookies|cookie|eggs?|meat|chicken|pork|roast|beef|venison|brisket|burgers?|hamburgers?|patties|meatballs|meatloaf|beans|bread|loaf|cake|pie|pancakes|biscuits|sauce|soup|stew|chili|gravy|pasta|noodles|spaghetti|potatoes|fries|jerky|dough|crust|muffins|brownies|custard|oatmeal|ham|lamb)\b[^?]{0,40}?\b(?:mushy|gummy|soggy|tough|chewy|"
+                               r"dry|dried out|flat|spread\w*|stick\w*|stuck|burn\w*|scorch\w*|fell apart|fall\w* apart|"
+                               r"crumbl\w*|dense|sank|rubbery|bland|salty|lumpy|runny|thin)\b[^?]{0,30}|"
+                               r"i (?:burned|burnt|scorched) (?:the |my )?(?:rice|steak|cookies|cookie|eggs?|meat|chicken|pork|roast|beef|venison|brisket|burgers?|hamburgers?|patties|meatballs|meatloaf|beans|bread|loaf|cake|pie|pancakes|biscuits|sauce|soup|stew|chili|gravy|pasta|noodles|spaghetti|potatoes|fries|jerky|dough|crust|muffins|brownies|custard|oatmeal|ham|lamb)|"
+                               r"how (?:do|can) (?:i|we) (?:keep|stop) (?:the |my )?(?:cast iron|skillet|pan) from rusting|"
+                               r"how long (?:does|do|will|can) (?:cooked|leftover) [a-z ]{3,25}? (?:keep|last|stay good)"
+                               r"(?: in the (?:fridge|refrigerator|freezer))?|"
+                               r"how long (?:do|does) (?:hard|soft)[- ]?boiled eggs? take|"
+                               r"how long (?:do|does|should) (?:i|you) (?:hard[- ]?|soft[- ]?)?boil (?:an? )?eggs?|"
+                               r"(?:i'm|i am|we're|we are) out of buttermilk)\s*[?.!]*\s*$", re.I), True),
     # time and getting things done said as they are (a hundred-and-twenty-third mixed sweep, 2026-12-16: 30 of 30
     # went to the model); core/time_help decides ("I'm overwhelmed" and "I don't know what to do first" stay the plan
     # mode's, core/conversation_modes._PLAN: the model helps make it smaller)
