@@ -3130,6 +3130,57 @@ FRIDGE_WARM = (
 )
 
 
+LAUNDRY_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): laundry said as it is; the first two
+    # just before `LAUNDRY_TWO`, the rest after `FRIDGE_WARM`, so older rows stand
+    (r"\b(?:clothes|laundry|jeans|overalls|shirts?|jackets?|coveralls|towels|boots)\b[^?]*\b(?:manure|barn|barnyard|"
+     r"goat|pig|hog|chicken coop|livestock|cow) ?(?:smell|stink|odor)\w*\b|\b(?:smell|stink)\w* (?:like|of) (?:manure|"
+     r"the barn|goats?|pigs?|the coop)\b",
+     "Barn and manure smell in clothes: knock off what's dried, hose or rinse them outside, then wash them apart "
+     "from everything else on the hottest the fabric allows, with a half cup of baking soda in the wash and a cup of "
+     "white vinegar in the rinse (never with bleach). A pre-soak an hour in the same helps badly soaked ones. Dry "
+     "them on the line in the sun: heat from the dryer can set the smell. Keep barn clothes in their own hamper "
+     "outside the house."),
+    (r"\b(?:line[- ]dried|line dry\w*|clothesline|air[- ]dried)\b[^?]*\b(?:stiff|crunchy|scratchy|hard)\b|"
+     r"\b(?:towels|jeans|clothes)\b[^?]*\b(?:stiff|crunchy|scratchy)\b[^?]*\b(?:line|clothesline|air)\b",
+     "Stiff line-dried laundry: shake each piece hard before you hang it and again as it comes down, add a half cup "
+     "of white vinegar to the rinse to clear soap left in it, use less detergent (leftover soap is most of the "
+     "stiffness), and hang it where the wind moves it. A few minutes in the dryer on air-only fluffs towels after."),
+    (r"\b(?:clothes|laundry)\b[^?]*\b(?:static|cling\w*)\b|\bstatic\b[^?]*\b(?:clothes|laundry|dryer)\b",
+     "Static in the laundry: it comes from overdrying synthetics. Take things out while barely damp, dry synthetics "
+     "separately or hang them, and toss in wool dryer balls or a ball of aluminum foil. A little vinegar in the "
+     "rinse helps, and winter's dry air makes it worse."),
+    (r"\b(?:my |the )?(?:hat|cap|ball cap|ball ?caps?|cowboy hat)\b[^?]*\b(?:smells?|stinks?|sweat\w*|stained)\b",
+     "A smelly or sweat-stained cap: hand wash it in a sink of cool water with a little dish soap or laundry "
+     "detergent and a spoon of baking soda, scrubbing the sweatband with an old toothbrush; rinse, then dry it on "
+     "a ball or a towel-stuffed bowl so it keeps its shape, never the dryer. A felt or straw hat: just brush it and "
+     "air it, and clean the sweatband with a damp cloth."),
+    (r"\b(?:mud|muddy|dirt)\b[^?]*\b(?:jeans|pants|clothes|shirt|overalls|coat)\b|\b(?:jeans|pants|clothes)\b[^?]*\bmud\w*\b",
+     "Mud out of jeans and clothes: let it dry completely, then brush or knock off all you can (wet mud smears in). "
+     "Rinse from the back with cold water, rub laundry detergent into what's left and let it sit 15 minutes, then "
+     "wash cold or warm. Red clay may need a second go; check it's gone before the dryer, which sets it."),
+    (r"\b(?:the )?laundry\b[^?]*\b(?:piling up|piled up|pile|never ends|out of control|behind)\b",
+     "Laundry piling up: a load a day, started first thing and moved to the line or dryer at lunch, keeps it from "
+     "ever becoming a mountain. A hamper for each kind (barn, whites, everything else) sorts it as it goes. Fold "
+     "straight from the line or dryer; that's where it usually stalls."),
+    (r"\bmildew\b[^?]*\b(?:tent|tarp|canvas|awning|camper|cover)\b|\b(?:tent|tarp|canvas)\b[^?]*\bmildew\w*\b",
+     "Mildew on a tent or canvas: brush off what's loose outside, then scrub gently with a mild soap or an enzyme "
+     "cleaner made for tents (bleach and harsh scrubbing ruin the coatings), rinse, and dry it fully in the shade, "
+     "seams and corners too. The stain may stay, but it's dead once dry. Never pack it away damp, and store it loose "
+     "and dry."),
+    (r"\b(?:boots?|shoes?|sneakers)\b[^?]*\b(?:wet|soaked|damp|soggy)\b[^?]*\b(?:inside|in them|through)?",
+     "Wet boots inside: pull the insoles and loosen the laces wide, stuff them with newspaper and change it every "
+     "few hours, and set them somewhere warm with moving air, not right on a stove or heater (it cracks leather and "
+     "melts glue). A boot dryer works overnight. Once dry, condition leather boots. Wet every time: the seams or "
+     "the waterproofing let go."),
+    (r"\b(?:coat|jacket|rain ?coat|parka|gear|boots)\b[^?]*\b(?:lost|losing|isn'?t|not|no longer) (?:its |their )?"
+     r"(?:waterproof\w*|water ?resistan\w*|repel\w*)\b|\bwater (?:soaks|goes) (?:right )?through (?:my |the )?(?:coat|jacket)\b",
+     "A coat that's stopped shedding water: often it's just dirty. Wash it with a tech wash (no regular detergent or "
+     "softener, which leave water-loving residue), then tumble it warm 20 minutes: the heat revives the coating. "
+     "Still soaking through: a spray-on or wash-in waterproofing treatment, and seam sealer on the seams. Waxed "
+     "cotton gets rewaxed, warmed in."),
+)
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
@@ -3137,7 +3188,9 @@ def house_fix(context, words: str = "") -> Optional[str]:
     the outdoor water back on, sap on your hands, a hose's leaky connection, pitch on clothes, muddy boots, a clogged
     downspout, a wobbly table, the stove's glass, stains on work clothes, leveling a shed), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
-    in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry said as it is (`LAUNDRY_THREE`, sweep 131: a manure
+    smell and stiff line-dried laundry here, ahead of the musty and towel answers; static, a sweaty hat, mud, a pile, a
+    mildewed tent, wet boots and a coat that soaks through last of these, after `FRIDGE_WARM`, so older answers stand), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
@@ -3150,7 +3203,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:]:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):

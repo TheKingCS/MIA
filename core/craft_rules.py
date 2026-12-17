@@ -4071,8 +4071,48 @@ WOOD_FOUR = (  # a hundred-and-thirteenth mixed day (2026-12-16): the wood shop'
 )
 
 
+MEND_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): mending said as it is; the overalls row
+    # first, the rest last, so older rows stand
+    (r"\b(?:overalls?|bib)\b[^?]*\b(?:strap|buckle|button|clasp)\b[^?]*\b(?:broke|broken|came off|fell off|snapped|lost)\b|"
+     r"\b(?:overalls?|bib)\b[^?]*\b(?:broke|broken)\b",
+     "An overalls strap or buckle: the buckle hooks onto a button riveted or sewn to the bib. A lost or broken one "
+     "is replaced from an overall buckle kit (a fabric store or online): the no-sew kind clamps through, the sewn "
+     "kind goes on with heavy thread doubled, many stitches through a patch on the back. A torn strap: fold the end "
+     "under and stitch a box with an X through it."),
+    (r"\b(?:lost|missing|popped|came off|fell off|need to sew on|sew on)\b[^?]*\bbuttons?\b|\bbuttons?\b[^?]*\b(?:came off|"
+     r"fell off|popped off|missing|lost)\b",
+     "Sewing on a button: doubled thread knotted at the end, a few small stitches where it goes, then up and down "
+     "through the holes six to eight times over a pin or matchstick laid on top (it leaves room for the cloth "
+     "under it). Pull the pin, wind the thread around the stitches under the button a few times to make a shank, "
+     "and finish with knots on the back. Spare buttons are often sewn inside the shirt's seam or the hem."),
+    (r"\bzipper\b[^?]*\b(?:broke|broken|split|separat\w*|won'?t close|teeth|pull came off|came apart|busted)\b",
+     "A broken zipper: if the teeth split apart behind the slider, the slider is worn: squeeze its two plates a "
+     "little tighter with pliers, a bit at a time, and test. A pull that came off: a key ring or a paper clip works. "
+     "A slider off the track or missing teeth near the bottom: a zipper repair kit with new sliders and stops fixes "
+     "many; a tooth missing in the middle or a torn tape means a new zipper, sewn in or taken to a tailor."),
+    (r"\b(?:holes?|torn|worn through|ripped)\b[^?]*\b(?:work )?gloves?\b|\b(?:work )?gloves?\b[^?]*\b(?:holes?|torn|"
+     r"worn through|ripped)\b",
+     "A hole in work gloves: leather ones are worth patching: a leather patch over the hole, glued with contact "
+     "cement and stitched around with heavy waxed thread, or a split seam stitched closed with a glover's needle. "
+     "Rub them with leather conditioner and they last longer. Cheap cloth or coated gloves aren't worth it: a "
+     "hole near the fingers is the time to replace them."),
+    (r"\b(?:boots?|shoes?|work boots)\b[^?]*\b(?:falling apart|coming apart|sole (?:is )?(?:coming|came|peeling) (?:off|loose)|"
+     r"split|torn|separat\w*)\b",
+     "Boots coming apart: a sole peeling off the upper is fixed with a shoe adhesive (Shoe Goo, Barge cement): clean "
+     "and rough both sides, coat them, let it get tacky, press hard and clamp or tape it a day. Split stitching: a "
+     "cobbler restitches it cheaply, or an awl and waxed thread. Good leather boots with a worn sole can be resoled "
+     "by a cobbler; molded soles on cheap boots usually can't."),
+    (r"\b(?:pilling|pills|fuzz balls|bobbles)\b",
+     "Pilling (the little balls of fiber): a fabric shaver or sweater comb takes them off, or a disposable razor "
+     "drawn lightly over the fabric laid flat. To slow it: wash inside out on a gentle cycle, with like fabrics (not "
+     "with towels and jeans), and hang to dry. Flannel and fleece pill most in the dryer."),
+)
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_TWO`, a mending
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_THREE`, mending said as
+    it is, sweep 131: its overalls buckle first, ahead of the backpack strap, and its lost button, broken zipper, holed
+    work gloves, boots coming apart and pilling last of all, so older answers stand; `MEND_TWO`, a mending
     basket's questions and a bird feeder, first; `MEND_HOW`, `WOOD_HOW`, then
     `RULES`: an answer, or a function of his context for one with money in it), or None. `POWER_TOOLS` (saws, drills, grinders,
     sanders, nailers, compressors, batteries and bits) first, then `SEWING` (the machine, garments and quilting), then `CHAINSAW` (saws, chains,
@@ -4101,7 +4141,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     warping, splitting, a cloudy finish, a drying bowl cracking, a dull blade, tearout, sap through paint) last,
     filling only what the older rows don't answer."""
     said = str(words or "")
-    for pattern, answer in MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:]:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

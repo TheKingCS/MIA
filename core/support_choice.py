@@ -53,7 +53,8 @@ _HEAVY = re.compile(
 )
 # A thing burning out, draining or falling apart ("the UV bulb burned out", "the battery is drained",
 # "the hash browns are falling apart", sweep 88) isn't a person under strain: sweep 82 found the bulb getting the "do you want me to just
-# listen" menu. Only "the"/"our" + a noun, or "my" + a named device, with no person word between.
+# listen" menu. Only "the"/"our" + a noun, or "my" + a named device or piece of clothing or gear ("my work boots are
+# falling apart", sweep 131), with no person word between.
 _THING_SPENT = re.compile(
     r"\b(?:(?:the|our|their|his|her) (?:(?!(?:me|us|i|i'm|myself|mind|brain|body|soul|heart|team|"
     r"family|wife|husband|kids?|boss|nurses?|staff|crew|workers?|guys|everyone|everybody|people|"
@@ -61,7 +62,8 @@ _THING_SPENT = re.compile(
     r"future|career|job)\b)[a-z'-]+ ){1,5}|"
     r"my (?:[a-z-]+ ){0,2}(?:light|bulb|lamp|battery|batteries|tank|pond|pool|pump|motor|fuse|element|"
     r"fan|ballast|starter|well|pipes?|heater|filter|lines?|barrels?|cistern|trough|tub|sink|car|truck|"
-    r"tractor|phone|laptop)s? )"
+    r"tractor|phone|laptop|boots?|shoes?|sneakers|jeans|pants|coat|jacket|gloves?|hat|shirt|socks?|overalls|"
+    r"clothes|tent|tarp|chair|couch|bag|backpack|wallet|belt)s? )"
     r"(?:(?:has|have|is|are|was|were|just|all|got|been|finally|completely|already) )*"
     r"(?:drained|burn(?:ed|t) out|falling apart|fell apart)\b"
 )

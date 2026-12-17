@@ -10214,6 +10214,17 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # laundry and mending said as they are (a hundred-and-thirty-first mixed sweep, 2026-12-17: "I lost a button on my
+    # shirt", "my work boots are falling apart", "the clothes have a manure smell" went to the model); core/craft_rules
+    # mends, core/house_fixes launders, each gated there so a sentence neither answers goes on
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:\w+ )?(?:jeans|pants|shirt|socks?|sweater|coat|jacket|"
+                              r"zipper|boots?|shoes?|sneakers|gloves?|flannel|fleece|overalls?|hem|seam|button)\b[^?]{2,60}|"
+                              r"i lost (?:a |the )?button[^?]{0,30}|there'?s a hole in (?:my |the )?(?:\w+ )?(?:gloves?|"
+                              r"socks?|jeans|pants|shirt|sweater)|(?:a |the )?button (?:came|fell|popped) off[^?]{0,30})"
+                              r"\s*[.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:[\w-]+ )?(?:clothes|laundry|towels|washer|washing machine|"
+                             r"dryer|whites|jeans|shirt|hat|cap|coat|jacket|boots|tent|tarp)\b[^?]{2,60}|there'?s (?:a |some )?"
+                             r"(?:\w+ )?(?:stains?|mud|mildew|ink|blood|grease|rust)\b[^?]{2,40})\s*[.!]*\s*$", re.I), True),
     # hunting and fishing said as they are (a hundred-and-thirtieth mixed sweep, 2026-12-17: "the fish keep stealing
     # my bait", "my rifle isn't sighted in", "the deer ran off after I shot it" went to the model); core/woods_rules
     # answers, gated there; gamey or tough game and a dull skinning knife are the kitchen's, deer in the garden the
