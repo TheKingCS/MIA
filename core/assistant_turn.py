@@ -10260,6 +10260,15 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # cooking said as it is (a hundred-and-forty-ninth mixed sweep, 2026-12-17: "the onions burned", "the fish fell
+    # apart", "the hard boiled eggs won't peel" went to the model, one with an answer core/kitchen_making had);
+    # gated on making_food. Onions or garlic in the garden are the garden's, and eggs the hens lay are the flock's;
+    # curling bacon stays the model's (tests/test_seventy_eighth_sweep.py).
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:garden|bed|field|row|patch|planted|growing|coop|nest|hens?|"
+                               r"chickens?|ducks?|laid|laying)\b)"
+                               r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                               r"(?:hard[- ]boiled eggs|scrambled eggs|onions|garlic|fish)\b[^?]{2,40}\s*[.!]*\s*$",
+                               re.I), True),
     # baking said as it is (a hundred-and-forty-eighth mixed sweep, 2026-12-17: "the bread is burnt on the bottom",
     # "the yeast didn't foam", "the cake is stuck to the pan" went to the model, three with an answer
     # core/kitchen_making had); gated on making_food. Where a loaf is and baked goods doing well aren't troubles, nor

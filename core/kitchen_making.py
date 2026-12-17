@@ -2947,6 +2947,19 @@ BAKING_THREE = (  # a hundred-and-forty-eighth mixed day (2026-12-17): baking tr
 )
 
 
+COOKING_THREE = (  # a hundred-and-forty-ninth mixed day (2026-12-17): cooking troubles said as they are; watery
+    # scrambled eggs ahead of the older rubbery eggs row, the rest last
+    (r"\bscrambled eggs?\b[^?]*\b(?:watery|wet|weeping|runny liquid|puddle)\b",
+     "Watery scrambled eggs: overcooked eggs squeeze their water out, and so do wet add-ins. Cook them low and slow and take them off while still a little glossy (they finish on the plate). Cook vegetables like tomatoes, spinach or mushrooms first and drain them before the eggs go in. Salt them just before cooking or right at the end."),
+    (r"\bonions?\b[^?]*\b(?:burn\w*|scorch\w*|black)\b",
+     "Onions burning: the heat's too high or the pan's too dry. For soft or caramelized onions, cook on medium-low with enough fat to coat, stir often, and add a splash of water when the bottom starts to brown too fast; caramelizing takes 30 to 45 minutes. Burnt bits taste bitter, so pick them out or start over for a sauce."),
+    (r"\bgarlic\b[^?]*\b(?:bitter|burn\w*|brown\w*|acrid)\b",
+     "Bitter garlic is burnt garlic: it scorches in seconds. Add it to the pan after the onions or other vegetables, on medium heat, and cook only 30 to 60 seconds until it smells good, before any liquid goes in. Once it's browned dark, start that step over, since the bitterness spreads through the whole dish."),
+    (r"\bfish\b[^?]*\b(?:fell apart|falls apart|falling apart|breaks? up|flaking apart|stuck to the (?:pan|grill))\b",
+     "Fish falling apart: it was turned too soon or too often, or it's overcooked. Pat it dry, get the pan or grill hot and oiled, lay it skin side down and leave it until it releases on its own (a few minutes); turn it once with a thin, wide spatula. Delicate fish (cod, tilapia) holds together better baked, or in a grill basket or on foil."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
@@ -2962,9 +2975,10 @@ def making_food(context, words: str = "") -> Optional[str]:
     white film on a ferment, frozen food tasting of the freezer, fruit floating, thin applesauce, rusty lids, squash
     going soft: sweep 137), then `BAKING_THREE`, baking troubles said as they are (a burnt bottom, dry dough, a
     stuck cake, dough that won't stretch, sour bread, dead yeast, a soggy pie bottom, crumbly cornbread, tops too
-    brown: sweep 148), last), or None."""
+    brown: sweep 148), then `COOKING_THREE[1:]`, cooking troubles (burnt onions, bitter garlic, fish falling
+    apart (bacon curling stays the model's, sweep 78): sweep 149; its watery scrambled eggs row ahead of `COOKING`'s rubbery eggs), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:]:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None

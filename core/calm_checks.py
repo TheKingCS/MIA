@@ -4,7 +4,7 @@ core.calm_checks
 
 Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a
 beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, a horse that won't stand tied or
-for grooming (sweep 142), the
+for grooming (sweep 142), fish gasping with no surface said (sweep 149), the
 carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
 smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
@@ -214,7 +214,7 @@ CALM = [
      "untying him when he's quiet, not while he's fussing. A hay net in front of him helps. If he's fine tied but "
      "fidgets when saddled, check the saddle's fit and his back for soreness."),
     (r"\b" + _T + r"(?:fish|tilapia|catfish|trout|goldfish|koi|perch|bluegill) (?:are |is |keep |keeps )?"
-     r"(?:gasping|gulping|piping) (?:for air )?(?:at|near|on) (?:the )?(?:surface|top)\b",
+     r"(?:gasping|gulping|piping)(?: for air)?(?: (?:at|near|on) (?:the )?(?:surface|top)\b|\s*[.!]*\s*$)",
      "That's a sign of too little oxygen in the water, so add air now: turn up or add an air pump and air stone, or "
      "splash the water with a pump or a hose spray. Then do a partial water change with dechlorinated water at the "
      "same temperature, test ammonia, nitrite and temperature (warm water holds less oxygen), and stop feeding until "
