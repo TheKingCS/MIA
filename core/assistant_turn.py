@@ -10260,6 +10260,15 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # cattle said as they are (a hundred-and-fifty-sixth mixed sweep, 2026-12-17: "the cow has lice", "the calf is
+    # weak and cold", "the bull is getting aggressive", "the cow is pushing out her uterus" went to the model, most
+    # with an answer core/animal_facts had or now has in `CATTLE_THREE`); gated on animal_facts. Beef and where the
+    # herd is aren't troubles; a cow doing well neither, nor a calf that took the bottle (sweep 56), a pregnant cow
+    # (sweep 32) or a lopsided udder (sweep 107).
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:beef|steak|burgers?|butcher\w*|processor|sold|for sale|"
+                                r"(?:doing|looking) (?:well|good|great|fine)|took|pregnant|lopsided)\b)(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) "
+                                r"(?:in|on|at|by) )(?:my|the|our) (?:\w+ )?(?:cows?|cow's|calf|calf's|calves|heifers?|"
+                                r"heifer's|steers?|bulls?|bull's|cattle)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # the wood shop said as it is, two (a hundred-and-fifty-fifth mixed sweep, 2026-12-17: "the stain won't dry", "the
     # screw stripped out", "the dust collector lost suction", "the cutting board smells" went to the model, most with
     # an answer core/craft_rules had or now has in `WOOD_FIVE`); gated on craft_rule. A dull saw blade stays the

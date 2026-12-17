@@ -3626,6 +3626,59 @@ SHEEP_FOUR = (  # a hundred-and-fiftieth mixed day (2026-12-17): sheep said as t
 )
 
 
+
+def _cattle(start: str) -> str:
+    """Pure logic. The `CATTLE_TWO`, `STOCK_THREE` or `STOCK` answer that starts with `start`, so a later row says it
+    without a copy."""
+    return next(answer for _, answer in CATTLE_TWO + STOCK_THREE + STOCK if isinstance(answer, str) and answer.startswith(start))
+
+
+_CATTLE = r"\b(?:cows?|cow's|calf|calf's|calves|heifers?|steers?|bulls?|cattle|herd)\b"
+
+CATTLE_THREE = (  # a hundred-and-fifty-sixth mixed day (2026-12-17): cattle said as they are, last of the herd's
+    # first of all, so cattle at the fence aren't told how to build one
+    (_CATTLE + r"[^?]*\b(?:eating|chewing|reaching (?:through|over)|leaning on|pushing on) (?:the )?(?:fence|wire|boards?|posts?)\b",
+     "Cattle reaching through or over the fence: the grass is better on the other side, so they're short of feed. "
+     "Move them to fresh pasture or put out hay, keep salt and minerals out (chewing boards or wood often means "
+     "they're short), and run a hot wire on offset brackets on the inside, about nose height, which stops the "
+     "leaning and the stretching of wire."),
+    (_CATTLE + r"[^?]*\b(?:navel|belly button|umbilic\w*)\b",
+     "A calf's navel infected (swollen, hot, wet or smelly, the calf dull or stiff-legged): call your vet, since it "
+     "can spread to the joints and needs antibiotics. Dip every newborn's navel in 7% iodine or chlorhexidine within "
+     "the first hours and again the next day, keep the pen bedded clean and dry, and make sure it got colostrum."),
+    (_CATTLE + r"[^?]*\b(?:pushing out|pushed out|hanging out|coming out)\b[^?]*\b(?:uterus|womb|calf bed|insides)\b|"
+     r"\b(?:uterine|vaginal) prolapse\b|" + _CATTLE + r"[^?]*\bprolaps\w*\b",
+     "A prolapse is an emergency: call your vet now. Keep her quiet and standing still if she's up, keep other "
+     "animals and dogs away, and keep what's out clean and moist: wrap it in a clean wet sheet or towel and hold it "
+     "up level with her vulva so blood can drain from it. Don't try to push a whole uterus back yourself."),
+    (_CATTLE + r"[^?]*\b(?:standing|wading|lying|loafing) in (?:the |a )?(?:pond|creek|stream|water)\b",
+     "Cattle standing in the pond: they're cooling off, normal on a hot day, but it fouls the water, breaks down the "
+     "banks and spreads foot rot and mastitis. Give them shade and a clean trough, and fence the pond with one "
+     "hardened access point (gravel), or pipe water from it to a trough below. Watch for blue-green algae in late "
+     "summer, which can kill cattle."),
+    (_CATTLE + r"[^?]*\bfoot ?rot\b",
+     _cattle("A lame cow")),
+    (r"\b(?:calf|calves|newborn calf)\b[^?]*\b(?:weak|cold|chilled|can'?t stand)\b",
+     "A weak, cold calf: warm it first. Bring it in out of the wind, dry it, and warm it (a warming box, a warm "
+     "bath for a badly chilled one with its head held up, then dry it, or a heat lamp hung safely high). Its mouth "
+     "should feel warm before it eats: a cold calf can't suck or digest. Then colostrum, 2 quarts by bottle or "
+     "tube. Call your vet if it doesn't perk up within an hour or two."),
+    (_CATTLE + r"[^?]*\b(?:salt|mineral)s?(?: block| lick| tub)?\b[^?]*\b(?:a lot|all the time|constantly|so much|too much)\b|"
+     + _CATTLE + r"[^?]*\b(?:licking|chewing|eating) (?:dirt|wood|bones|the barn)\b",
+     "Cattle at the salt or mineral a lot, or chewing dirt, wood or bones: they're short of something, usually salt, "
+     "phosphorus or a trace mineral. Put out loose salt and a free-choice mineral made for cattle in your area "
+     "(blocks are hard on their tongues, so they get less), keep it under cover, and watch how fast it goes. Lush "
+     "spring grass makes them crave salt and magnesium (grass tetany): a high-magnesium mineral then."),
+    (_CATTLE + r"[^?]*\bhernia\b|\b(?:calf|calves)\b[^?]*\b(?:lump|bulge|swelling) (?:on|at|under) (?:its |his |her )?belly\b",
+     "A calf with an umbilical hernia (a soft bulge at the navel that pushes back in): small ones often close on "
+     "their own by about 6 months. Have your vet look if it's bigger than about 2 fingers, hard, hot or painful, or "
+     "won't push back in, since gut can get trapped; a big one is closed surgically, often at castration. A hot, "
+     "firm lump that won't push in is more likely a navel abscess."),
+    (r"\b(?:steers?|calf|calves|cattle|cows?|heifers?)\b[^?]*\b(?:won'?t|isn'?t|aren'?t|not|doesn'?t) (?:gain\w*|grow\w*|put\w* on)\b",
+     _cattle("A cow losing weight")),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3656,10 +3709,12 @@ def stock_answer(words: str) -> Optional[str]:
     hard: sweep 144), then `DUCKS_THREE`, ducks and geese said as they are (a drooping wing, crusty eyes, a dirty
     pool, goslings grazing, wheezing, feather pulling, ducklings piling up, weight loss, a drake's curl, frostbite:
     sweep 147), then `SHEEP_FOUR`, sheep said as they are (escaping, cloudy eyes reusing the pinkeye answer,
-    keds, a dirty tail, too fat, a ewe with no milk, burrs, drooling, panting: sweep 150),
-    last, or None."""
+    keds, a dirty tail, too fat, a ewe with no milk, burrs, drooling, panting: sweep 150), then `CATTLE_THREE`,
+    cattle said as they are (a navel infection, a prolapse, cattle in the pond, foot rot, a weak cold calf, craving salt,
+    a hernia, a steer not gaining: sweep 156; its cattle at the fence row first of all, so they aren't told how to
+    build one), last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE + SHEEP_FOUR
+    return next((answer for pattern, answer in CATTLE_THREE[:1] + PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE + SHEEP_FOUR + CATTLE_THREE[1:]
                  if re.search(pattern, said, re.I)),
                 None)
 
