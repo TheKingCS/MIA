@@ -10214,6 +10214,15 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # a truck or car's troubles said as they are (a hundred-and-thirty-second mixed sweep, 2026-12-17: "the windshield
+    # wipers streak", "the engine is knocking", "my tires are bald" went to the model); core/truck_facts answers
+    # (`TRUCK_FIVE`), gated there; a burning smell is core/calm_checks' or the floor's, never this, and a door,
+    # window, key or AC with no vehicle named may be the house's
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\bsmells?\b)(?:(?:my|the|our) (?:\w+ )?(?:truck|car|van|jeep|"
+                                  r"suv|engine|windshield(?: wipers)?|wipers|tires|gas mileage|fuel "
+                                  r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
+                                  r"the ignition|i'?m getting "
+                                  r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
     # laundry and mending said as they are (a hundred-and-thirty-first mixed sweep, 2026-12-17: "I lost a button on my
     # shirt", "my work boots are falling apart", "the clothes have a manure smell" went to the model); core/craft_rules
     # mends, core/house_fixes launders, each gated there so a sentence neither answers goes on

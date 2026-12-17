@@ -934,6 +934,41 @@ TRUCK_FOUR = (  # a hundred-and-fourteenth mixed day (2026-12-16): the truck sai
      "manual says. A deep knock that gets faster with the revs is a rod bearing: stop driving it and have a mechanic "
      "look. A light ticking from the top is often a lifter, or low oil too."),
 )
+TRUCK_FIVE = (  # a hundred-and-thirty-second mixed day (2026-12-17): a truck or car's troubles said as they are that
+    # no row had (the AC, an oil change due, mileage dropping, bald tires, a rattle over bumps), checked last
+    (r"\b(?:truck|car|van|jeep|suv|pickup|vehicle|cab)(?:'s)?\b[^?]*\b(?:ac|a/c|air conditioning|air conditioner)\b[^?]*"
+     r"\b(?:isn'?t|not|no longer|won'?t|stopped) (?:cold|cool\w*|blowing cold|working)\b|\b(?:ac|a/c|air conditioning)\b"
+     r"[^?]*\b(?:in|on) (?:the |my )?(?:truck|car|van|jeep|suv)\b[^?]*\b(?:isn'?t|not|won'?t|blows? (?:warm|hot))",
+     "A car AC that's not cold: with it on max, look under the hood whether the compressor's center clutch is "
+     "spinning. Not spinning: often low refrigerant (a slow leak), a blown fuse or relay, or the clutch itself. "
+     "Spinning but warm: low refrigerant, or a clogged condenser in front of the radiator (hose the bugs and leaves "
+     "out of it). A recharge can from the parts store with a gauge works for a little low; a lot low means a leak to "
+     "find first, and refrigerant must never be vented on purpose."),
+    (r"\b(?:truck|car|van|jeep|it|she)\b[^?]*\b(?:due|overdue|needs?|time) (?:for )?(?:an |its |the )?oil change\b|"
+     r"\boil change (?:is |light )?(?:due|overdue|coming up|light (?:is )?on)\b",
+     "An oil change: the manual's interval is the one to follow (often 5,000 to 7,500 miles with synthetic, sooner "
+     "for towing, dust, short trips or hard farm use). Doing it yourself: warm the engine a little, drain from the "
+     "plug into a pan, new crush washer, plug snug not cranked, new filter with its gasket oiled and turned on by "
+     "hand, then the oil the manual names, the amount it says. Check the dipstick, run it, check for leaks. Old oil "
+     "and the filter go to a parts store for recycling."),
+    (r"\b(?:gas|fuel) (?:mileage|economy)\b[^?]*\b(?:dropped|drop|down|worse|went down|terrible|bad)\b|\bgetting "
+     r"(?:bad|worse|terrible) (?:gas )?mileage\b",
+     "Gas mileage dropping: check the easy ones first: tire pressure (low tires cost a lot), a dirty air filter, "
+     "something heavy riding along, roof racks, and winter fuel and idling, which lower it every cold season. "
+     "Then: a check engine light, a sticking brake (one wheel hotter than the others after a drive), old spark plugs, "
+     "or an oxygen sensor going bad. A sudden big drop with a gas smell: look for a leak."),
+    (r"\b(?:tires?|tyres?)\b[^?]*\b(?:bald|worn (?:out|down|smooth)|no tread|tread is (?:low|gone|worn))\b",
+     "Bald tires: put a penny in the tread with Lincoln's head down: if you can see all of his head, the tread is "
+     "under 2/32 of an inch and the tire needs replacing; under 4/32 is poor in rain and snow. Worn on one edge "
+     "means the alignment is off; worn in the middle, overinflated; on both edges, underinflated: fix that with "
+     "the new tires, and rotate them every oil change or two."),
+    (r"\b(?:truck|car|it|front end|suspension)\b[^?]*\b(?:rattl\w*|clunk\w*|bang\w*|squeak\w*) (?:over|on|going over|when "
+     r"(?:i )?(?:hit|go over)) (?:the )?(?:bumps?|potholes?|rough roads?)\b",
+     "A rattle or clunk over bumps: start with the easy ones: something loose in the bed, cab or trunk, the spare "
+     "tire or jack, or a heat shield on the exhaust (a hose clamp fixes it). From the front end: worn sway-bar links "
+     "(the most common clunk), worn shocks or struts (bounce each corner: more than one bounce means worn), ball "
+     "joints or tie rods. Those last two steer the truck: have them checked soon."),
+)
 _DEAD_NOW = (
     (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:is|went|'s) dead\s*[.!?]*\s*$",
      "A dead battery: jump it (both off; red to the dead battery's +, red to the good one's +, black to the good one's "
@@ -946,10 +981,11 @@ _DEAD_NOW = (
 def truck_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SUMMER_CAR`, keeping a car from overheating in summer and
     trouble on the road now, brakes gone or a blowout, first; `DRIVING`, driving and the road, next, then `TRUCK_HOW`, led by a third vehicle sweep's rows
-    from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, then `TRUCK_FOUR`, a nail in a tire and a knocking engine, last; a battery
+    from 2026-12-13, then `RULES`, then `CAR_CARE`, a car care sweep's gaps, then `TRUCK_FOUR`, a nail in a tire and a knocking engine, then `TRUCK_FIVE`, the AC, an oil change due, mileage
+    dropping, bald tires and a rattle over bumps (sweep 132), last; a battery
     that's dead now, `_DEAD_NOW`, before all of them), or None."""
     said = str(words or "")
-    for pattern, answer in _DEAD_NOW + SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE + TRUCK_FOUR:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
+    for pattern, answer in _DEAD_NOW + SUMMER_CAR + DRIVING + TRUCK_HOW + RULES + CAR_CARE + TRUCK_FOUR + TRUCK_FIVE:  # driving first (2026-12-13), then a vehicle sweep's narrow rows
         if re.search(pattern, said, re.I):
             return answer
     return None

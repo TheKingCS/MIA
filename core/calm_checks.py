@@ -5,7 +5,8 @@ core.calm_checks
 Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a
 beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the
 carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
-house or garage, never with anyone ill). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
+smoke, fire or a person said, and never burning rubber or plastic, which can be wiring). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -86,6 +87,18 @@ CALM = [
      "underneath for drips at the fuel lines, the filter and the tank. Gas dripping or pooling: don't drive it, have "
      "it towed. " + _CHECK_NUMBER,
      _PEOPLE + r"|he|she|someone|somebody|garage|house|kitchen|basement|room"),
+    # a vehicle that smells of something burning, with no smoke or flame said (the hundred-and-thirty-second mixed day,
+    # 2026-12-17: "the truck smells like burning oil" got the house's get-out-now reply); smoke from the hood, a fire,
+    # the cab, or anyone hurt keeps the floor, and so does burning rubber or plastic, which can be wiring
+    # (tests/test_first_aid_floor_never_misses.py)
+    (r"\b" + _T + r"(?:truck|car|van|suv|jeep|pickup|vehicle|tractor|engine)\b[^.?!]*\bsmells? (?:like|of) (?:burning|burnt|"
+     r"hot) (?:oil|coolant|antifreeze|brakes?|clutch)\b",
+     "A burning smell from a car or truck, with no smoke or flames: pull over when it's safe, turn it off and let it "
+     "cool before you look. Burning oil is usually oil dripping on the hot exhaust (a leaking valve cover gasket, or "
+     "oil spilled at the last change); sweet and syrupy, coolant leaking; a sharp hot smell at one wheel, a sticking brake; after a hard pull or a hill, the "
+     "clutch. Check the oil and coolant levels cold before driving on. Any smoke from under the hood: get out and "
+     "away from it. " + _CHECK_NUMBER,
+     _PEOPLE + r"|he|she|someone|somebody|smoke|smoking|flames?|fire|hood|cab|inside|dash|dashboard|garage"),
     # a generator or small engine that smells of gas (the hundred-and-twenty-ninth mixed day, 2026-12-17: "the
     # generator smells like gas" got the house's get-out-now reply); a house, garage or room, or anyone feeling ill,
     # keeps the floor (carbon monoxide)
