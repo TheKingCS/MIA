@@ -10214,6 +10214,19 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # plumbing said as it is (a hundred-and-fortieth mixed sweep, 2026-12-17: banging pipes, water under the sink,
+    # a washer's drain overflowing, sweating pipes, a gurgle said before the drain, a hose bib leaking and a
+    # dishwasher draining into the sink went to the model): house_fixes' older rows and its PLUMBING_FOUR.
+    # "When was the septic last pumped" asks his records, so it isn't routed.
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
+        r"(?:my|our|the) pipes (?:are )?(?:bang\w*|knock\w*|hammer\w*)(?: when (?:i|we) (?:shut|turn) (?:the|a) (?:water|faucet|tap) off)?"
+        r"|there'?s (?:water|a puddle) under (?:my|our|the) (?:kitchen |bathroom )?sink"
+        r"|(?:my|our|the) (?:washing machine|washer)(?:'s)? drain (?:overflows|is overflowing|backs up|is backing up)"
+        r"|(?:my|our|the) pipes (?:are )?sweating(?: in the (?:basement|crawl ?space))?"
+        r"|(?:there'?s )?(?:a|the) gurgling (?:sound|noise) (?:in|from) (?:my|our|the) (?:drain|sink|toilet|tub|shower)"
+        r"|(?:my|our|the) (?:hose bibb?|spigot|outside faucet|outdoor faucet) (?:leaks|is leaking|drips|is dripping)(?: when the hose is on| at the handle)?"
+        r"|(?:my|our|the) dishwasher(?: drain)? (?:is )?(?:back\w*|drain\w*) (?:up )?into (?:my|our|the) sink"
+        r")\s*[.!]*\s*$", re.I), True),
     # the kitchen's machines said as they are (a hundred-and-thirty-ninth mixed sweep, 2026-12-17: "the dishes come out
     # dirty", "the microwave sparks", "the nonstick pan is peeling" went to the model); core/house_fixes answers
     # (`APPLIANCES_THREE`), gated there

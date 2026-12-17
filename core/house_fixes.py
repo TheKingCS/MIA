@@ -3243,6 +3243,38 @@ LAUNDRY_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): laundry 
 )
 
 
+def _fixture(start: str) -> str:
+    """The `FIXTURES` answer that starts with `start`: one answer said two ways stays one answer (sweep 140)."""
+    return next(answer for _, answer in FIXTURES if isinstance(answer, str) and answer.startswith(start))
+
+
+PLUMBING_FOUR = (  # a hundred-and-fortieth mixed day (2026-12-17): plumbing said as it is, after everything older
+    (r"^(?![^?]*\b(?:dishwasher|fridge|camper|rv|truck)\b)[^?]*\bwater\b[^?]*\bunder (?:the |my |our )?(?:kitchen |bathroom )?(?:sink|vanity)\b",
+     "Water under the sink: empty the cabinet, dry everything, then run the water and watch with a flashlight and a dry "
+     "paper towel. Wet at the supply lines or their shutoff valves: snug the nut a quarter turn, or replace the line "
+     "(braided steel). Wet at the drain while the sink empties: the slip nuts on the P-trap (hand-tighten, new washer if "
+     "it still weeps) or the drain's own seal under the basin. Wet only when the faucet runs: the faucet base or its "
+     "sprayer hose. A disposal or dishwasher there: check their hoses and clamps too. Leave a dry towel down a day to "
+     "be sure it's stopped."),
+    (r"\b(?:washing machine|washer)(?:'s)? (?:drain|standpipe)\b[^?]*\b(?:overflow\w*|backs? up|backing up|spills?|spilling)\b|"
+     r"\bstandpipe\b[^?]*\b(?:overflow\w*|backs? up|backing up)\b",
+     "A washer's standpipe overflowing: the pipe can't take water as fast as the pump pushes it. Usually lint and "
+     "soap build-up in the trap below it: snake it, or pour hot water and run a small drain auger. The drain hose "
+     "pushed too far down (more than about 8 inches) or taped tight seals it and stops air: pull it up and leave a gap. "
+     "If other drains gurgle or back up at the same time, the clog is further down the main line, or it's the septic."),
+    (r"\b(?:hose bibb?|spigot)\b[^?]*\b(?:leak\w*|drip\w*)\b",
+     _fixture("A leaking outside faucet")),
+    (r"\bdishwasher\b[^?]*\b(?:drain\w*|water)\b[^?]*\b(?:back\w* (?:up )?into|into|in) (?:the |my )?(?:kitchen )?sink\b",
+     "A dishwasher draining into the sink: the two share a drain. First run the disposal (if you have one) and clear "
+     "the sink drain, since a partial clog there backs the dishwasher's water up into the sink. If there's an air gap "
+     "(the little chrome cap behind the faucet), pull its cover and clean it out. Make sure the drain hose loops up "
+     "high under the counter before it drops to the drain. A new disposal: its knock-out plug for the dishwasher may "
+     "never have been knocked out."),
+    (r"\bgurgl\w*\b[^?]*\b(?:drains?|sinks?|toilets?|tub|shower)\b",
+     _fixture("A gurgling drain")),
+)
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
@@ -3255,7 +3287,9 @@ def house_fix(context, words: str = "") -> Optional[str]:
     mildewed tent, wet boots and a coat that soaks through last of these, after `FRIDGE_WARM`, so older answers stand;
     then `APPLIANCES_THREE`, the kitchen's machines said as they are: dirty dishes, a smelly dishwasher, a sparking
     microwave, an oven door, a toaster, a greasy hood, a door that won't seal, the alarm while cooking, a blender, a
-    cracked crock, a peeling pan: sweep 139), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    cracked crock, a peeling pan: sweep 139; then `PLUMBING_FOUR`, plumbing said as it is: water under the sink, a
+    washer's standpipe overflowing, a spigot or hose bib leaking, a dishwasher draining into the sink, a gurgle said
+    before the drain: sweep 140), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
@@ -3268,7 +3302,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE + PLUMBING_FOUR:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
