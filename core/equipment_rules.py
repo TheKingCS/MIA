@@ -1507,15 +1507,43 @@ WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in t
 )
 
 
+EQUIP_TWO = (  # a hundred-and-twenty-sixth mixed day (2026-12-17): outdoor gear's troubles said as they are
+    (r"\bchain\b[^?]*\b(?:dull|not cutting|won't cut|smok\w*|sawdust|cuts crooked|cutting crooked)\b|"
+     r"\b(?:dull|sharpen\w*)\b[^?]*\bchainsaw\b|\bchainsaw\b[^?]*\b(?:dull|won't cut|not cutting|cuts crooked)\b",
+     "A dull chainsaw chain: it makes fine dust instead of chips, you have to push it, or it smokes or cuts crooked. "
+     "Sharpen it with a round file of the chain's size (on the chain's box or the bar) in a file guide, at the angle "
+     "marked on the cutters (usually 30 degrees), the same number of strokes on every tooth, pushing away from you; "
+     "file the depth gauges down every few sharpenings. Saw off and engine stopped, gloves on. Hitting dirt or a rock "
+     "dulls it in a second: keep the tip out of the ground. A chain filed past the wear line, or with broken teeth, "
+     "is a new chain."),
+    (r"\bchain\b[^?]*\b(?:keeps? (?:coming|falling|jumping|throwing) off|came off|comes off|falls off|jumped off|"
+     r"thrown)\b[^?]*\b(?:chainsaw|saw|bar)\b|\bchainsaw\b[^?]*\bchain\b[^?]*\b(?:coming|falling|jumping|came|comes) off\b",
+     "A chainsaw chain that keeps coming off: almost always too loose. With the saw off and cool, loosen the bar nuts, "
+     "lift the bar's nose and turn the tensioner until the chain sits snug on the bar's underside but still pulls "
+     "around by hand (gloves), then tighten the nuts with the nose held up. Check it again after a few cuts; a new "
+     "chain stretches. If it still throws: a worn bar (a groove spread or a burr on its edges: file the burr, flip the "
+     "bar), a worn drive sprocket, or a chain that doesn't match the bar. Never cut with a loose chain: a thrown one "
+     "can hit you."),
+    (r"\b(?:log ?splitter|wood ?splitter|splitter)\b[^?]*\b(?:leak\w*|dripping|losing (?:oil|fluid))\b|"
+     r"\b(?:leak\w*)\b[^?]*\b(?:log ?splitter|wood ?splitter)\b",
+     "A leaking log splitter: shut it off and let the pressure off before touching anything; a pinhole leak in a "
+     "hydraulic hose can inject oil through skin (that's an emergency room visit at once), so feel for leaks with "
+     "cardboard, never a hand. Then find where it drips: a fitting (snug it, don't crank it), a hose (replace it with "
+     "one of the same pressure rating), the cylinder's rod seal (oil on the rod: it needs a seal kit), or the pump's "
+     "shaft seal. Top up with the hydraulic fluid its manual names, and check the filter."),
+)
+
+
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`SPRING_GEAR`, a mower, tiller or
     camper out of winter storage and urgent trouble, a tractor on a slope or a jam, first; `WINTER_GEAR`, a camper, a boat,
     a battery in the cold and the generator for winter, next; `BIKE`, bicycles and carts, then
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
-    second round of bicycles, then `TRACTORS`, a third round of tractors), or None."""
+    second round of bicycles, then `TRACTORS`, a third round of tractors, then `EQUIP_TWO`, a dull or thrown chainsaw
+    chain and a leaking log splitter: sweep 126), or None."""
     said = str(words or "")
-    for pattern, answer in SPRING_GEAR + WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS:
+    for pattern, answer in SPRING_GEAR + WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS + EQUIP_TWO:
         if re.search(pattern, said, re.I):
             return answer
     return None

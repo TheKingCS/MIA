@@ -2558,6 +2558,29 @@ FALL_LAND = (  # a fall sweep (2026-12-13): seed potatoes kept, hay put up for w
 )
 
 
+LAND_THREE = (  # a hundred-and-twenty-sixth mixed day (2026-12-17): the yard's troubles said as they are
+    (r"\b(?:moles?|mole hills|molehills|tunnels in the (?:yard|lawn))\b",
+     "Moles in the yard: they're after grubs and earthworms, and they aerate the soil, so many people live with them "
+     "and stamp the ridges down. To get rid of them, a scissor or harpoon trap set in an active tunnel (stamp a "
+     "ridge down and the one raised again next day is active) works best; the spikes, vibrating stakes and castor oil "
+     "rarely do. Poison baits put pets and wildlife at risk. Killing every grub doesn't reliably stop them: earthworms "
+     "are most of what they eat."),
+    (r"\bgravel\b[^?]*\b(?:wash\w* (?:out|away)|eroding|ruts?|runs? off)\b|\b(?:driveway|drive|lane)\b[^?]*\bwash\w* (?:out|away)\b",
+     "Gravel washing out: the water is running down the drive instead of across and off it. Shape it with a crown "
+     "(the middle a few inches higher) so water sheds to the sides, put ditches along the sides, and on a slope turn "
+     "the water off with a water bar or a culvert every so often before it gathers speed. Then rebuild with crushed "
+     "gravel with fines (it packs; round pea gravel rolls away), compacted in layers. Fill the ruts after rain, not "
+     "dry."),
+    (r"\bpoison (?:ivy|oak|sumac)\b[^?]*\b(?:along|on|in|by|around|growing|all over|taking over|near|up)\b[^?]*\b(?:fence|yard|"
+     r"tree|trees|garden|barn|shed|house|woods|path|driveway|property)\b|\b(?:get rid of|kill|remove|clear)\b[^?]*\bpoison (?:ivy|oak|sumac)\b",
+     "Getting rid of poison ivy: long sleeves, gloves (disposable ones over cloth), and wash everything after, tools "
+     "and gloves included; the oil stays on them for a year. Never burn it: the smoke carries the oil into lungs. "
+     "Pull or dig small plants after a rain, roots and all, bagging them; cut big vines at the base and paint the "
+     "stump at once with a brush-killer (triclopyr or glyphosate, by its label), and leave a dead vine on a tree a "
+     "few weeks before pulling it. Expect to go back for the shoots. Goats eat it without harm."),
+)
+
+
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
     a loose fence post and mud at the barn, a pasture, hay, pond, trough and fence troubles said as they are, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
@@ -2566,7 +2589,8 @@ def land_rule(context, words: str = "") -> Optional[str]:
     `BUYING`, buying land and starting out; `AQUA`, aquaponics and fish tanks; `POND`, the
     pond and its fish, then `FIELD`, hay and
     grain, then `LAWN`, the lawn
-    and yard's, then `RULES`, then `LAWN_TWO`, a lawn sweep's gaps), or None; a fruit tree's spacing from its own
+    and yard's, then `RULES`, then `LAWN_TWO`, a lawn sweep's gaps, then `LAND_THREE`, moles, gravel washing
+    out and poison ivy on the land: sweep 126), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -2578,7 +2602,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

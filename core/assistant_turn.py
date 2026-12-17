@@ -10214,6 +10214,28 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # the yard and outdoor gear said as they are (a hundred-and-twenty-sixth mixed sweep, 2026-12-17: "the chainsaw
+    # chain is dull", "the yard has moles", "the fence post is loose" went to the model; core/equipment_rules and
+    # core/land_rules answer, each gated there); a rash ("I got poison ivy") stays first aid's, and a chain only with
+    # its chainsaw named ("the chain is smoking" could be any chain)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:chainsaw|chain(?=[^?]*\bchainsaw\b)|mower|lawn ?mower|"
+                                  r"riding mower|log ?splitter|wood ?splitter|splitter)\b[^?]{0,50}?\b(?:dying|dies|"
+                                  r"stall\w*|dull|won't cut|not cutting|smok\w*|leak\w*|dripping|strips|uncut|"
+                                  r"(?:coming|falling|jumping|came|comes) off)\b[^?]{0,40})\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?!\s*i (?:got|have|caught|touched|think i)\b)(?:"
+                             r"(?:the|my|our) (?:yard|lawn|garden|field) (?:has|is full of|is covered in|has got) "
+                             r"(?:moles?|mole ?hills)|(?:there(?:'s| are| is) )?moles? (?:in|all over|tearing up) (?:the|my|"
+                             r"our) (?:yard|lawn|garden)|"
+                             r"(?:the|my|our) (?:fence ?post|post|corner post|gate ?post) (?:is|are|got|feels?) "
+                             r"(?:loose|wobbly|leaning|rotten|heaved)|"
+                             r"(?:i|we) (?:need|want|have) to clear (?:some |the |a lot of )?(?:brush|land|undergrowth|"
+                             r"thicket|brambles)|"
+                             r"(?:the|my|our) (?:stump|stumps) (?:won't|will not|isn't|aren't|doesn't|don't) (?:rot|die|"
+                             r"go away|come out)|"
+                             r"(?:the|my|our) (?:gravel|driveway|drive|lane) (?:is|keeps?|has been) (?:washing|washed|"
+                             r"eroding) (?:out|away)|"
+                             r"(?:there(?:'s| is) )?poison (?:ivy|oak|sumac) (?:along|on|in|by|around|growing on|all over|"
+                             r"taking over|near|up) [^?]{2,40})\s*[?.!]*\s*$", re.I), True),
     # everyday cooking troubles said as they are (a hundred-and-twenty-fifth mixed sweep, 2026-12-17: "the rice came
     # out mushy", "my steak is always tough", "I burned the beans" went to the model; core/kitchen_making answers,
     # gated there); a live bird or animal never ("the chicken is dry and has no feathers")
