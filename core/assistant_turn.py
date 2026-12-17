@@ -10252,6 +10252,14 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # pigs said as they are (a hundred-and-forty-fourth mixed sweep, 2026-12-17: "the pigs' water froze", "the pig
+    # pen is a mud pit", "the sow is off her feed after farrowing" went to the model, a third with an answer
+    # core/animal_facts had); gated on `say`. Pork, a guinea pig, a piggy bank and where a pig is aren't troubles.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:due date|due|breed\w*|bred|pork|bacon|ham|sausage|"
+                                r"chops|roast|guinea pigs?|piggy|pig out|me|my (?:son|daughter|wife|husband|kid))\b)"
+                                r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                                r"(?:\w+ )?(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|piglets?|pig ?pen)\b"
+                                r"[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # rabbits said as they are (a hundred-and-forty-third mixed sweep, 2026-12-17: "the rabbit has mites in her
     # ears", "the kits are out of the nest", "the rabbit is thumping" went to the model, and a head tilt and sneezing
     # got animal_care's general sick-rabbit answer though core/animal_facts had wry neck); gated on `say`. Where a

@@ -3535,6 +3535,51 @@ RABBITS_THREE = (  # a hundred-and-forty-third mixed day (2026-12-17): rabbits s
 )
 
 
+def _pig(start: str) -> str:
+    """The `PIGS_TWO` answer that starts with `start`: one answer said two ways stays one answer (sweep 144)."""
+    return next(answer for _, answer in PIGS_TWO if isinstance(answer, str) and answer.startswith(start))
+
+
+PIGS_THREE = (  # a hundred-and-forty-fourth mixed day (2026-12-17): pigs said as they are, last of the herd's
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\b(?:aren'?t|are not|isn'?t|is not|not|won'?t) (?:gaining|putting on|growing)\b",
+     _pig("A pig losing weight or not growing")),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\bwater\w*\b[^?]*\b(?:froze|frozen|freez\w*|iced? (?:up|over))\b",
+     "Pigs' water frozen: they need it twice a day at least, more on dry feed, and a pig short of water can get salt "
+     "poisoning (wobbling, blind, seizures). Break the ice morning and evening, or use a heated waterer or a "
+     "tank heater with its cord out of reach (pigs chew cords). A rubber pan tipped and stamped on sheds ice. "
+     "Nipple waterers freeze first: run heat tape on the line or switch to a heated bowl for winter."),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\b(?:chew\w*|bit\w*|nibbl\w*) (?:on )?(?:each other'?s|their|the other'?s?) ears?\b|\bear (?:biting|chewing)\b[^?]*\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b",
+     "Pigs biting ears: the same causes as tail biting: boredom, crowding, too little feed or water space, heat, or "
+     "a missing nutrient (salt and protein most often). Separate a pig with a bleeding ear (blood draws the others) "
+     "and spray the wound with a purple wound spray. Give them more room, something to root and chew (straw, a "
+     "ball, a log, a pile of dirt), and check the feed and water space."),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)(?: pen| lot| yard)?\b[^?]*\b(?:mud pit|all mud|a mud hole|muddy mess|knee deep in mud)\b|\bpig ?pen\b[^?]*\bmud\w*\b",
+     "A pig pen turned to mud: give them a dry place to lie (a shed with a raised floor or deep straw) and let them "
+     "have one wallow on purpose, away from the feeder and waterer. Move the waterer often or put it on a pad of "
+     "gravel or a pallet, since spilled water makes most of the mud. Slope or ditch water around the pen, and "
+     "rotate to fresh ground if you can: pigs on pasture should move before the ground is bare."),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\b(?:knock\w*|tip\w*|flip\w*|turn\w*) (?:over )?(?:their|the|its) (?:feeder|feed (?:pan|trough|bowl)|trough|water(?:er)?)(?: over)?\b",
+     "Pigs tipping the feeder: fasten it down: bolt or chain it to a post or the wall, or set it in a tire or on a "
+     "pallet screwed to it. A heavy rubber or concrete trough is harder to flip. A covered self-feeder fastened in "
+     "place wastes the least. They root and tip most when they're hungry, so check they're getting enough."),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\b(?:test\w*|push\w*|lean\w* on|rooting under|digging under)\b[^?]*\bfence\b",
+     "Pigs testing the fence: pigs learn a hot wire fast if they meet it first in a small pen with a solid fence "
+     "behind it, so they back off instead of pushing through. Put a hot wire inside the fence about 6 to 8 in up "
+     "(snout height) and another about 15 in for big pigs, keep weeds off it, and check its voltage (3,000 V or "
+     "more). Rooting under a woven fence: a hot wire low on the inside stops it."),
+    (r"\b(?:sows?|gilts?)\b[^?]*\b(?:off (?:her|its|their) feed|won'?t eat|not eating|isn'?t eating|stopped eating)\b[^?]*\b(?:farrow\w*|piglets|litter)\b",
+     "A sow off her feed after farrowing: take her temperature. Over about 103.5 F, hard, hot teats, or a smelly "
+     "discharge is an infection of the udder or womb (MMA): call your vet today, since her piglets go hungry too. "
+     "A sow eating little the first day is common: keep fresh water in front of her, wet her feed into a slop, "
+     "and raise it slowly over a week. Watch that the piglets are full and quiet, not squealing."),
+    (r"\b(?:pigs?|pig's|pigs'|hogs?|sows?|gilts?|boars?|barrows?|feeder pigs?)\b[^?]*\b(?:breathing (?:hard|fast|heavy|heavily)|panting)\b",
+     "A pig breathing hard: hot weather first: pigs can't sweat, so shade, a wallow or a sprinkler on them now, and "
+     "cool water to drink (never ice-cold water poured on a hot pig). Breathing hard in cool weather, with a cough, "
+     "a fever (over about 103.5 F) or off feed, is pneumonia: call your vet. Lying flat and not getting up: call "
+     "your vet now."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3560,10 +3605,12 @@ def stock_answer(words: str) -> Optional[str]:
     ticks: sweep 142, its wood chewing row ahead of `HORSES`, so a horse eating the fence isn't told about fencing),
     then `RABBITS_THREE[1:]`, rabbits said as they are (ear mites, sneezing, no nest, kits out of the nest,
     chewing the cage, too fat, thumping, an ammonia smell, refusing pellets, pulling fur, drinking a lot: sweep 143; its nest box eye row ahead of `RABBITS_TWO`, so
-    swollen eyes aren't told when kits' eyes open),
+    swollen eyes aren't told when kits' eyes open), then `PIGS_THREE`, pigs said as they are (not gaining,
+    frozen water, biting ears, a mud pit, a tipped feeder, testing the fence, a sow off feed after farrowing, breathing
+    hard: sweep 144),
     last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:]
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE
                  if re.search(pattern, said, re.I)),
                 None)
 
