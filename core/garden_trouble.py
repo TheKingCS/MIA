@@ -464,6 +464,11 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   # ...and said any other way (a sixteenth, 2026-12-14): "there are slugs everywhere", "the deer ate
                   # my beans", "something dug up my garden", "I planted too early and it froze"
                   r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) |the (?:deer|rabbits?|hornworms?|slugs?|squirrels?|"
+                  # the pests themselves said first (a hundred-and-fifty-first mixed sweep, 2026-12-17: "the aphids are
+                  # all over the kale", "the cutworms cut down my seedlings")
+                  r"aphids|(?:colorado )?potato beetles|squash bugs|cabbage worms|cucumber beetles|flea beetles|cut ?worms|"
+                  r"(?:squash )?vine borers|powdery mildew|white ?flies|spider mites|grasshoppers|ants|stink bugs|"
+                  r"leaf ?miners|raccoons|groundhogs?|woodchucks?|"
                   r"birds?|garden|beds?|weeds?|moles?|voles?|gophers?|soil|dirt|strawberr(?:y|ies)) |"
                   # a crop said as "the ..." too (a thirty-fifth mixed sweep, 2026-12-14: "the tomatoes are splitting"); a fruit tree
                   # too, a forty-second: "the fruit tree has aphids")
@@ -506,17 +511,34 @@ def _whole(pattern: str) -> str:
     return "^" + pattern[:i + 1] + "[^?]*?(?:" + pattern[i + 1:] + ")"
 
 
+TROUBLES_TWO = (  # a hundred-and-fifty-first mixed day (2026-12-17): garden pests and diseases said as they are, last
+    (r"\bsquirrels?\b[^?]*\b(?:dig\w*|dug)\b[^?]*\b(?:bulbs?|tulips?|crocus\w*|garlic|seeds?|pots?|planters?)\b",
+     "Squirrels digging up bulbs: lay chicken wire or hardware cloth flat over the bed right after planting (cover it with mulch; shoots grow through), or plant bulbs in wire cages. They leave daffodils, alliums and fritillaries alone, so mix those in. Clean up the papery skins after planting, since the smell draws them, and a sprinkle of cayenne or blood meal helps for a while."),
+    (r"^(?![^?]*\b(?:how|prevent\w*|avoid)\b)[^?]*?\btomato(?:es| plants?| leaves)?\b[^?]*\bblight\w*\b|\bblight\w*\b[^?]*\btomato\w*\b",
+     "Tomato blight: early blight starts as brown spots with rings (like a target) on the lowest leaves, moving up; late blight is fast, greasy dark patches on leaves and stems with white fuzz underneath in cool, wet weather. Pull off spotted leaves now (bag them, don't compost), mulch so soil doesn't splash up, water the soil not the leaves, and space and prune for air. A copper or chlorothalonil spray slows it. Late blight that's spreading: pull the plants. Next year: resistant varieties and plant tomatoes somewhere else."),
+    (r"\bpeppers?\b[^?]*\b(?:spots?|spotted|specks?)\b",
+     "Spots on pepper leaves: small, dark, water-soaked spots that turn brown with yellow edges are bacterial leaf spot, spread by splashing water in warm, wet weather. Pick off spotted leaves, water at the soil, mulch, and a copper spray slows it; don't work among wet plants. Pale speckles with fine webbing underneath are spider mites. Next year buy clean seed and rotate where peppers and tomatoes go."),
+    (r"\bbeans?\b[^?]*\brust\w*\b|\brust\b[^?]*\bbeans?\b",
+     "Bean rust: small, raised, rusty-brown spots (they rub off like powder) under the leaves, worst in humid weather. Pick off spotted leaves, water the soil in the morning, space the plants for air, and don't work in wet beans. A sulfur spray early slows it. Pull and bin the plants at season's end (not the compost), and next year rotate and grow a resistant variety."),
+    (r"\bstink ?bugs?\b[^?]*\b(?:tomato\w*|peppers?|garden|plants?|beans?|okra|squash|fruit)\b",
+     "Stink bugs on tomatoes and peppers leave cloudy, white or yellow spots under the skin where they sucked; the fruit is still fine to eat. Hand-pick them into soapy water early in the morning (they drop when disturbed, so hold the jar under them), check under leaves for their barrel-shaped egg clusters, and keep weeds down around the garden. Row cover keeps them off young plants."),
+    (r"\bleaf ?miners?\b|\b(?:spinach|chard|beets?|lettuce)\b[^?]*\b(?:tunnels?|trails?|squiggl\w*|blotch\w*)\b",
+     "Leaf miners: tunnels or pale blotches inside spinach, chard and beet leaves, from tiny larvae living between the leaf's layers. Pick off and bin the mined leaves (squish the larva first), cover the crop with row cover from planting so the flies can't lay eggs, and look under leaves for small white egg clusters to rub off. Sprays don't reach them inside. The rest of the leaf is safe to eat."),
+)
+
+
 def trouble(words: str) -> Optional[str]:
-    """Pure logic. The garden trouble his words name (`TROUBLES`, each row's exclusion over the whole question:
+    """Pure logic. The garden trouble his words name (`TROUBLES`, then `TROUBLES_TWO`: squirrels at the bulbs, tomato
+    blight, pepper leaf spot, bean rust, stink bugs, leaf miners, sweep 151; each row's exclusion over the whole question:
     `_whole`) when they ask what to do about it or why; None for anything else (another pest, a pet rabbit, an
     aquarium's snails, or a question that isn't about dealing with one); a trouble said as it is counts ("my
     zucchini are rotting on the end", "the tomatoes are splitting", a wilting plant, "there are slugs everywhere",
     "the deer ate my beans", "I
-    planted too early and it froze": `_ASK`)."""
+    planted too early and it froze", and a pest said first: "the aphids are all over the kale": `_ASK`)."""
     said = str(words or "")
     if not _ASK.search(said):
         return None
-    for pattern, answer in TROUBLES:
+    for pattern, answer in TROUBLES + TROUBLES_TWO:
         if re.search(_whole(pattern), said, re.I):
             return answer
     return None

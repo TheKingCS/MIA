@@ -10260,6 +10260,19 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # garden pests and diseases said as they are (a hundred-and-fifty-first mixed sweep, 2026-12-17: "the aphids are
+    # all over the kale", "the tomatoes have blight", "the leaf miners are in the spinach" went to the model, most
+    # with an answer core/garden_trouble had); gated on garden_trouble. Ants or raccoons in the house or the trash
+    # aren't the garden's, nor pests already gone; "the moles are back" stays the model's
+    # (tests/test_mixed_day_sweep_twenty_four.py).
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:kitchen|house|pantry|cupboards?|counters?|trash|"
+                                  r"garbage|attic|walls?|basement|gone|dead|under control)\b)(?:my|the|our) "
+                                  r"(?:aphids|(?:colorado )?potato beetles|squash bugs|cabbage worms|cucumber beetles|"
+                                  r"flea beetles|cut ?worms|(?:squash )?vine borers|powdery mildew|white ?flies|spider "
+                                  r"mites|grasshoppers|ants|stink ?bugs|leaf ?miners|raccoons|groundhogs?|woodchucks?|"
+                                  r"slugs|squirrels|voles|deer|rabbits|(?:tomato(?:es)?|peppers?|beans?|squash|"
+                                  r"cucumbers?|zucchini|potatoes|roses) (?:have|has|got) (?:\w+ )?(?:blight|rust|"
+                                  r"spots?|mildew|wilt|rot))\b[^?]{0,50}\s*[.!]*\s*$", re.I), True),
     # cooking said as it is (a hundred-and-forty-ninth mixed sweep, 2026-12-17: "the onions burned", "the fish fell
     # apart", "the hard boiled eggs won't peel" went to the model, one with an answer core/kitchen_making had);
     # gated on making_food. Onions or garlic in the garden are the garden's, and eggs the hens lay are the flock's;
