@@ -10260,6 +10260,13 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # farm machines said as they are (a hundred-and-fifty-ninth mixed sweep, 2026-12-17: "the loader won't lift", "the
+    # mower deck is scalping", "the hay baler isn't tying knots" went to the model, and "the disc harrow isn't
+    # cutting" had only what a harrow is); gated on equipment_rule (`EQUIP_THREE`). Where a machine is isn't a trouble.
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                                  r"(?:\w+ )?(?:loader|three[- ]point(?: hitch)?|3[- ]point(?: hitch)?|mower deck|mower|zero[- ]?turn|"
+                                  r"trailer tire|trailer tyre|(?:hay |square )?baler|tractor|disc harrow|disk harrow|disc|disk)"
+                                  r"\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # the flock said as it is (a hundred-and-fifty-eighth mixed sweep, 2026-12-17: "the chicken is limping", "the
     # chicks are dying", "the hawk got a chicken", "the hen is lethargic" went to the model, several with an answer
     # core/animal_facts had or now has in `HENS_FOUR`); gated on animal_facts. Chicken to eat, where the flock is or

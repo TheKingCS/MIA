@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2842 files, 582,406 lines; 2842 files describe themselves; 28,863 of 29,009 classes and functions are documented.
+2843 files, 582,498 lines; 2843 files describe themselves; 28,865 of 29,011 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 326,127 lines; 13,657 of 13,735 classes and functions documented
+958 files, 326,176 lines; 13,657 of 13,735 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1460 files, 169,384 lines; 12,754 of 12,822 classes and functions documented
+1461 files, 169,427 lines; 12,756 of 12,824 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2013,6 +2013,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_eight.py`: A hundred-and-fifty-eighth mixed day (2026-12-17): the flock said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_five.py`: A hundred-and-fifty-fifth mixed day (2026-12-17): the wood shop said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_four.py`: A hundred-and-fifty-fourth mixed day (2026-12-17): wood heat said as it is.
+- `tests/test_mixed_day_sweep_one_hundred_and_fifty_nine.py`: A hundred-and-fifty-ninth mixed day (2026-12-17): farm machines said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_one.py`: A hundred-and-fifty-first mixed day (2026-12-17): garden pests and diseases said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_seven.py`: A hundred-and-fifty-seventh mixed day (2026-12-17): the orchard said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_six.py`: A hundred-and-fifty-sixth mixed day (2026-12-17): cattle said as they are.

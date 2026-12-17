@@ -1534,6 +1534,46 @@ EQUIP_TWO = (  # a hundred-and-twenty-sixth mixed day (2026-12-17): outdoor gear
 )
 
 
+EQUIP_THREE = (  # a hundred-and-fifty-ninth mixed day (2026-12-17): farm machines said as they are; its disc harrow row
+    # first (a harrow that won't cut isn't told what a harrow is), the rest last
+    (r"\b(?:disc|disk)(?: harrow)?\b[^?]*\b(?:isn'?t|not|won'?t|doesn'?t) (?:cutting|cut|digging|dig|going in|penetrat\w*)\b",
+     "A disc harrow not cutting in: add weight (it needs it, especially in hard or dry ground: blocks or a weight "
+     "tray), set the gangs to a steeper angle, and check the blades: dull, worn-small discs ride on top, so measure "
+     "them against new (replace when an inch or two smaller). Go slower in sod. Ground too dry or too wet won't work "
+     "either: wait a few days after a rain."),
+    (r"\b(?:front end )?loader\b[^?]*\b(?:won'?t|doesn'?t|can'?t|not) (?:lift|raise|go up|hold|work)\w*\b",
+     "A loader that won't lift: check the hydraulic fluid first, with the bucket down (low fluid, or milky from "
+     "water, is the usual cause), then the quick couplers (fully seated; a half-seated coupler blocks flow), the "
+     "filter, and a load past its rated weight. Slow and weak when cold is thick fluid: let it warm up. Never get "
+     "under a raised loader; lower it or block it."),
+    (r"\b(?:mower|deck)\b[^?]*\bscalp\w*\b",
+     "A mower scalping: raise the deck a notch, mow bumpy spots at an angle, and slow down on uneven ground. Check the "
+     "tire pressure on both sides (a low tire tilts the deck) and that the deck is level side to side and a little "
+     "lower in front than in back (about 1/4 in). Worn or missing anti-scalp wheels let it dig in at the edges."),
+    (r"\b(?:zero[- ]?turn|ztr|mower)\b[^?]*\b(?:pulls?|pulling|drifts?|drifting|veers?|tracks?) (?:to )?(?:one side|the left|the right|left|right)\b",
+     "A zero-turn pulling to one side: check both rear tires' pressure first (they must match). Then the steering "
+     "levers' tracking adjustment (a bolt or knob at each lever, or at the pump) so both wheels turn the same speed "
+     "with the levers full forward. On a hydrostatic, low or old fluid in one side's pump, or the bypass lever left "
+     "half open, does it too."),
+    (r"\btrailer\b[^?]*\b(?:tire|tyre)\b[^?]*\b(?:blew|blown|blowout|exploded)\b|\btrailer\b[^?]*\bblow ?out\b",
+     "A trailer tire that blew: pull well off the road, hazards on, chock the wheels. Jack the frame (never the axle "
+     "unless the manual says so) or run the good tire on the same side up onto a ramp or block, swap the spare on, "
+     "and torque the lug nuts in a star pattern, then again after 50 miles. Trailer tires blow from underinflation, "
+     "overloading, heat and age: run them at the pressure on the sidewall, and replace them every 5 or 6 years "
+     "however much tread is left (the date is on the sidewall)."),
+    (r"\bbaler\b[^?]*\b(?:isn'?t|not|won'?t|doesn'?t) (?:tying|tie|knotting)\b|\bbaler\b[^?]*\bknott?er\b|\bmiss(?:ing|ed) (?:ties|knots)\b",
+     "A square baler not tying: look at what the twine does. Twine in the bale but no knot: the billhook isn't "
+     "turning or the twine disk isn't holding (tighten the twine holder spring a little). Twine broken: the tension "
+     "is too tight, or a burr on the needle or billhook. Use the twine made for your baler, thread it by the manual's "
+     "diagram, and grease the knotter. Shut it off and wait for the flywheel to stop before reaching in."),
+    (r"\btractor\b[^?]*\b(?:hard|tough|won'?t|grinds?|grinding) (?:to )?(?:shift|go into gear|get into gear)\b|\btractor\b[^?]*\bgears? (?:grind|clash)\w*\b",
+     "A tractor hard to shift: stop completely before shifting gears (most older tractors aren't synchronized), and "
+     "push the clutch all the way down. Grinding or no gear at all is a clutch that isn't fully releasing: adjust the "
+     "pedal's free play to the manual (often about an inch). Stiff in the cold is thick oil in the transmission. A "
+     "worn clutch, or linkage that's bent or loose, needs a mechanic."),
+)
+
+
 def equipment_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The machine's rule of thumb or first steps his words ask about (`SPRING_GEAR`, a mower, tiller or
     camper out of winter storage and urgent trouble, a tractor on a slope or a jam, first; `WINTER_GEAR`, a camper, a boat,
@@ -1541,9 +1581,11 @@ def equipment_rule(context, words: str = "") -> Optional[str]:
     `ENGINE`, small engines, then
     `RIGGING`, straps, chains and winches, then `TOOLCARE`, hand tools and sharpening, first, then `RULES`, then `BIKE_TWO`, a
     second round of bicycles, then `TRACTORS`, a third round of tractors, then `EQUIP_TWO`, a dull or thrown chainsaw
-    chain and a leaking log splitter: sweep 126), or None."""
+    chain and a leaking log splitter: sweep 126, then `EQUIP_THREE[1:]`, a loader that won't lift, a mower
+    scalping, a zero-turn pulling, a trailer tire that blew, a baler not tying, a tractor hard to shift: sweep 159;
+    its disc harrow not cutting first of all), or None."""
     said = str(words or "")
-    for pattern, answer in SPRING_GEAR + WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS + EQUIP_TWO:
+    for pattern, answer in EQUIP_THREE[:1] + SPRING_GEAR + WINTER_GEAR + BIKE + ENGINE + RIGGING + TOOLCARE + RULES + BIKE_TWO + TRACTORS + EQUIP_TWO + EQUIP_THREE[1:]:
         if re.search(pattern, said, re.I):
             return answer
     return None
