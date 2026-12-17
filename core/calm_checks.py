@@ -3,7 +3,8 @@ core.calm_checks
 ==================
 
 Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a
-beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the
+beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, a horse that won't stand tied or
+for grooming (sweep 142), the
 carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
 smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
@@ -205,6 +206,13 @@ CALM = [
      "each time and setting it down before he pulls it away, and let him stand with a buddy horse and hay in view. "
      "Pain makes them restless too: an abscess, sore joints or holding a leg up too high, so ask the farrier to keep "
      "the feet low and your vet to look if he favors one."),
+    (r"\b" + _T + r"(?:horse|mare|gelding|pony|donkey|mule) (?:won'?t|will not|doesn'?t|does not|refuses to) "
+     r"(?:stand|stay) (?:still )?(?:(?:to be|when|while) (?:tied|groomed|saddled|brushed)|tied|at the (?:hitching )?"
+     r"(?:post|rail)|for (?:grooming|saddling|the saddle|tacking up|a bath|the hose))\b",
+     "That's training, not an emergency: standing quietly is learned. Tie him at about the height of his withers to "
+     "something solid, with a quick-release knot or a breakaway tie, and start with short stints while you're nearby, "
+     "untying him when he's quiet, not while he's fussing. A hay net in front of him helps. If he's fine tied but "
+     "fidgets when saddled, check the saddle's fit and his back for soreness."),
     (r"\b" + _T + r"(?:fish|tilapia|catfish|trout|goldfish|koi|perch|bluegill) (?:are |is |keep |keeps )?"
      r"(?:gasping|gulping|piping) (?:for air )?(?:at|near|on) (?:the )?(?:surface|top)\b",
      "That's a sign of too little oxygen in the water, so add air now: turn up or add an air pump and air stone, or "

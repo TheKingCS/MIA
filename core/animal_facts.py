@@ -3417,6 +3417,63 @@ GOATS_FOUR = (  # a hundred-and-thirty-eighth mixed day (2026-12-17): goats said
 )
 
 
+HORSES_THREE = (  # a hundred-and-forty-second mixed day (2026-12-17): horses said as they are; the wood chewing row
+    # is checked ahead of the horse fencing row, the rest last, so older answers stand
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:chew\w*|eat\w*|gnaw\w*)\b[^?]*\b(?:fence|fences|boards?|wood|stall|barn|trees?|bark)\b",
+     "A horse chewing wood is most often boredom or too little forage: horses are built to graze 15 to 17 hours a "
+     "day. More hay (a slow feeder net stretches it out), more turnout and a buddy help most. A salt and mineral "
+     "block rules out a craving. Then protect the wood: a hot wire along the top board, metal caps on edges, or a "
+     "bitter anti-chew paint. Chewing bark off trees in winter is the same hunger; wrap the trunks. Different from "
+     "cribbing, where he grabs and sucks air."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:kicks?|kicking|pulls? away|won'?t (?:give|lift|pick up))\b[^?]*\b(?:feet|foot|hooves|hoof|legs?)\b",
+     "A horse that kicks or pulls away when you pick up his feet: stand at his shoulder facing his tail, never "
+     "behind, run your hand down the leg and lean on him to shift his weight off it. Ask, and set the foot down "
+     "yourself before he snatches it, a little longer each day; praise and release when he gives it. Hold hind "
+     "feet low and close to his body, not out to the side. If one leg is worse, or it's new, look for pain: an "
+     "abscess, sore joints or his back."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:runny|weepy|watery|teary|cloudy|swollen|goopy|crusty) eyes?\b|\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\beyes? (?:is |are )?(?:running|watering|weeping|cloudy|swollen|shut|half shut)\b",
+     "A horse with a runny eye: clear, watery tears with the eye wide open are usually dust, flies or wind: wipe "
+     "it with a clean damp cloth and put on a fly mask. Call your vet the same day if the eye is held shut or "
+     "squinting, cloudy or blue, swollen, or the discharge is thick or yellow: an eye ulcer can go bad within a day, "
+     "and never put an ointment with a steroid in it without the vet looking first."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:swollen|puffy|stocked up|stocking up|fat|filled) (?:legs?|hind legs|ankles|fetlocks)\b|\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\blegs? (?:are |is )?(?:swollen|puffy|stocked up|filled)\b",
+     "Swollen lower legs on both hind legs, cold and not sore, that go down with exercise: stocking up, fluid "
+     "pooling from standing in a stall. More turnout, hand walking, and standing wraps overnight help. One leg "
+     "swollen, hot or sore, or with a cut or lameness: infection (cellulitis) or an injury, so call your vet "
+     "today. Swelling with a fever or off feed: call the vet."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\bsweat\w*\b[^?]*\b(?:winter|cold|blanket|under (?:the|his|her) blanket)\b",
+     "A horse sweating in winter: too warm under a blanket (switch to a lighter one, or none: a healthy horse with "
+     "a winter coat and hay is fine to well below freezing) or a thick coat after work (cool him out walking, and "
+     "consider a trace clip if you ride hard). Sweating with no reason, at rest, can be pain (colic) or "
+     "Cushing's (a long, curly coat that won't shed): call your vet."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) drink\w*\b[^?]*\b(?:winter|cold)\b",
+     "A horse not drinking in winter risks impaction colic. Horses drink far less when water is icy: keep it 45 to "
+     "65 F with a tank heater or heated bucket, break ice twice a day, and add 1 to 2 tablespoons of salt to his "
+     "feed (or soak his feed in warm water). He needs about 10 gallons a day. Check his manure: small, dry balls "
+     "mean he's short; no manure, pawing or rolling: call your vet now."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:too fat|overweight|obese|getting fat|cresty neck|fat pads)\b",
+     "A horse that's too fat: feed hay by weight, about 1.5% of his ideal weight a day (15 lb for a 1,000 lb "
+     "horse), in a slow-feeder net, cut out grain (a ration balancer covers vitamins and minerals), and a grazing "
+     "muzzle on rich grass, mostly in spring. Ride or work him more. A cresty neck or fat pads put him at risk of "
+     "laminitis, so ask your vet about testing for insulin resistance."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:hay belly|pot ?belly|big belly)\b",
+     "A hay belly (a big, round gut, often with ribs or hip bones showing and a thin topline) isn't fat: it's a "
+     "lot of poor, stemmy hay that's hard to digest, worms, or too little protein. Do a fecal egg count and worm by "
+     "it, feed better hay (leafy, fine stems), add a ration balancer or a little alfalfa for protein, and have his "
+     "teeth checked. The belly shrinks as his topline fills back in over a couple of months."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)(?:'s)? (?:has|have|is covered in|are covered in|is bothered by|face (?:is|has))[^?]*\b(?:flies|gnats)\b|\b(?:flies|gnats) (?:on|around|all over|bothering) (?:the|my|our|his|her) (?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)",
+     "Flies on a horse's face: a fly mask (with ear covers for gnats) during the day, a wipe-on fly repellent around "
+     "the eyes (never sprayed at the face), and fly predators or traps around the barn. Clean stalls and manure "
+     "piles at least twice a week, since that's where they breed. Fans in the stalls keep them off. Watch for eyes "
+     "running or swollen."),
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?) (?:has|have|is covered in|picked up|got) (?:a |some )?ticks?\b|\bticks? (?:on|all over) (?:the|my|our) (?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)",
+     "Ticks on a horse: check the mane, tail head, under the jaw, chest, belly and between the hind legs after "
+     "pasture. Pull each one straight out with tweezers or a tick tool close to the skin, and wipe the spot. A "
+     "permethrin spray made for horses helps in tick season; mow the edges and keep them out of brush. Fever, "
+     "stiffness or lameness after ticks: ask your vet about Lyme or anaplasma."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3437,9 +3494,12 @@ def stock_answer(words: str) -> Optional[str]:
     breeds, minerals and copper, a temperature, urinary calculi, shelter), then `PIGS_TWO` (what not to feed, an
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
     manure, a shot, how many), then `GOATS_FOUR`, goats said as they are (scratching, refusing hay, kids butting,
-    roses eaten, a runny nose, losing weight: sweep 138), last, or None."""
+    roses eaten, a runny nose, losing weight: sweep 138), then `HORSES_THREE[1:]`, horses said as they are
+    (kicking at his feet, a runny eye, swollen legs, sweating in winter, not drinking in winter, too fat, flies,
+    ticks: sweep 142, its wood chewing row ahead of `HORSES`, so a horse eating the fence isn't told about fencing),
+    last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:]
                  if re.search(pattern, said, re.I)),
                 None)
 

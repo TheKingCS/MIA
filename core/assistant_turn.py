@@ -10252,6 +10252,15 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # horses said as they are (a hundred-and-forty-second mixed sweep, 2026-12-17: "the horse lost a shoe", "the
+    # horse is chewing the fence", "the horse has a runny eye" went to the model, a third with an answer
+    # core/animal_facts had); gated on `say`. Breeding and due dates have their own tools, a horse at a person is a
+    # hurt, and where a horse is isn't a trouble. "My horse bites" alone, flies all over him and a hoof that is
+    # trimmed stay unrouted (tests/test_mixed_day_sweep_eighty_five.py, _one_hundred_and_eight.py, _fifty_six.py).
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:due date|due|breed\w*|bred|foal\w*|me|my (?:son|daughter|wife|husband|kid)|horse ?fl(?:y|ies)|horsepower|horseradish|trailer|fences? (?:is|are) (?:down|out|broken)|flies all over|(?:is|are|was|were) (?:trimmed|shod|fed|clean|done))\b)(?![^?]*\bbites\s*[.!]*\s*$)"
+                                r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                                r"(?:\w+ )?(?:horses?|horse's|mares?|geldings?|pony|ponies|donkeys?|mules?)\b"
+                                r"[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # goats and sheep said as they are (a hundred-and-thirty-eighth mixed sweep, 2026-12-17: "the goats are
     # scratching a lot", "the lamb is rejected", "my goat is losing weight" went to the model, half with an answer
     # core/animal_facts had); gated on `say`. "The kids" alone may be children, so only goat kids or disbudding;
