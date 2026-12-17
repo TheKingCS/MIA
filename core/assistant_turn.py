@@ -10260,6 +10260,17 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # wood heat said as it is, two (a hundred-and-fifty-fourth mixed sweep, 2026-12-17: "the stove won't draw", "the
+    # firebrick cracked", "the cord of wood looks short", "the stove door won't close tight" went to the model, the
+    # door to a house door's answer); gated on offgrid_rule (`WOODHEAT_THREE`). A bare "the stove is too hot" stays
+    # unrouted (a kitchen's, sweep 68).
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:kitchen|cook|cooking|electric|gas|camp|propane) stove\b)"
+                                r"(?:my|the|our) (?:(?:wood ?)?stove(?:'?s)? (?:won'?t|doesn'?t|isn'?t|never) draw\w*|(?:wood ?)?"
+                                r"stove(?:'?s)? door (?:won'?t|doesn'?t) (?:close|shut|seal|latch)\w*|fire ?bricks? (?:is |are |got |has )?"
+                                r"crack\w*|firebox (?:is |got |has )?crack\w*|cord of (?:fire ?)?wood (?:looks?|seems?|is|was|came)"
+                                r" (?:short|small|light)|(?:wood ?pile|wood ?shed) (?:has|is full of|got) (?:mice|rats|a mouse|"
+                                r"snakes)|(?:fire ?wood|wood) is (?:too |still )?(?:green|unseasoned|not seasoned))\b[^?]{0,30}"
+                                r"\s*[.!]*\s*$", re.I), True),
     # a hive's visitors said as they are (a hundred-and-fifty-second mixed sweep, 2026-12-17: "the ants are in the
     # hive", "the skunk is scratching at the hive", "the mouse got in the hive" went to the model); gated on
     # animal_facts (bee_answer, `BEES_SIX`)

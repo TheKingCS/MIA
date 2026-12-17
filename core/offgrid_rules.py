@@ -2029,11 +2029,12 @@ STORM_TWO = (  # a hundred-and-thirty-fourth mixed day (2026-12-17): a storm's d
 
 def _same_as(start: str) -> str:
     """The answer an older row already gives, found by its first words, so a new wording reuses it: this file's
-    tables first, then core/house_fixes' (cleaning a chimney lives there; it imports nothing of this file's)."""
-    from core import house_fixes
+    tables first, then core/house_fixes' (cleaning a chimney lives there) and core/woods_rules' (wood too wet to burn,
+    sweep 154); neither imports anything of this file's."""
+    from core import house_fixes, woods_rules
 
     tables = [COLD, POWER, WATER, RADIO, SANITATION, WINTER, PREPARE, RULES]
-    tables += [t for t in vars(house_fixes).values()
+    tables += [t for module in (house_fixes, woods_rules) for t in vars(module).values()
                if isinstance(t, tuple) and t and all(isinstance(r, tuple) and len(r) == 2 for r in t)]
     return next(answer for table in tables for _, answer in table
                 if isinstance(answer, str) and answer.startswith(start))
@@ -2097,6 +2098,33 @@ WOODHEAT_TWO = (  # a hundred-and-thirty-fifth mixed day (2026-12-17): wood heat
 )
 
 
+WOODHEAT_THREE = (  # a hundred-and-fifty-fourth mixed day (2026-12-17): wood heat said as it is; last of all, older answers
+    # reused (`_same_as`)
+    (r"\b(?:wood ?stove|stove|chimney|fireplace|flue)\b[^?]*\b(?:won'?t|doesn'?t|isn'?t|not|never) draw\w*\b",
+     "A stove that won't draw: the flue is cold, blocked or starved of air. Warm it first with a rolled-up newspaper "
+     "lit and held up at the damper until you feel it pull. Open the damper and air control all the way. Crack a "
+     "window near the stove and turn off exhaust fans and the dryer, which pull against it. Still poor: check for "
+     "a blocked cap (bird nests, creosote, a screen clogged with soot) once it's cold, and have it swept. A chimney "
+     "lower than the roof's peak or on an outside wall draws badly in the cold and the wind."),
+    (r"\b(?:wood ?pile|wood ?shed|fire ?wood|wood ?stack)\b[^?]*\b(?:mice|mouse|rats?|snakes?)\b",
+     "Mice in the woodpile: they'll always find it, so keep them from bringing it inside. Stack it at least 20 ft "
+     "from the house and off the ground (on pallets or rails), bring in only a day's wood at a time and knock each "
+     "piece first, and keep the indoor rack away from walls. Set snap traps under a board or in a box at the stack. "
+     "Watch for snakes that follow the mice: wear gloves and lift pieces from the top."),
+    (r"\b(?:fire ?wood|wood|logs)\b[^?]*\b(?:(?:too|still) green|green\s*[.!]*\s*$|fresh(?:ly)? cut|unseasoned|not "
+     r"seasoned)\b(?![^?]*\bspoons?\b)",
+     _same_as("Wood too wet to burn well")),
+    (r"\bcord\b[^?]*\b(?:looks? |seems? |is |came |was )?(?:short|small|light|not (?:a )?full)\b",
+     "Checking a cord: stack it tight and measure. A full cord is 128 cubic feet, a stack 4 ft high, 4 ft deep and "
+     "8 ft long (length times height times depth). A face cord or rick is one row of 16 in pieces, 4 by 8 ft, about "
+     "a third of a cord. Loosely thrown wood in a truck takes about 180 cubic feet to make a stacked cord. Short: "
+     "show the seller the measurement and ask for the rest or a refund; many states make the seller give you a "
+     "receipt stating the amount."),
+    (r"\b(?:wood ?stove|stove|fireplace insert)'?s? door\b[^?]*\b(?:won'?t|doesn'?t|not) (?:close|shut|seal|latch)\w*\b",
+     _same_as("Replacing a wood stove's door gasket")),
+)
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
@@ -2111,7 +2139,8 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     house, a tree blown down, snowed in, a barn door blown open, a trampoline blown away, a flooded coop, a garden hit by
     hail: sweep 134), else wood heat said as it is (`WOODHEAT_TWO`: a chimney due for cleaning, creosote, a fire hard to
     start, a stove too hot or burning fast, firewood running low, a splitter that won't start, smoldering, a backward
-    draft, a smell when lit, moldy wood, no kindling: sweep 135), or None."""
+    draft, a smell when lit, moldy wood, no kindling: sweep 135; then `WOODHEAT_THREE`: a stove that won't
+    draw, mice in the woodpile, green wood, a short cord, a stove door that won't close: sweep 154), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -2135,7 +2164,7 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in WEATHER_TWO:
         if re.search(pattern, said, re.I):
             return _weather_two(answer)
-    for pattern, answer in POWER_TWO + STORM_TWO + WOODHEAT_TWO:  # solar, batteries and generators said as they are
+    for pattern, answer in POWER_TWO + STORM_TWO + WOODHEAT_TWO + WOODHEAT_THREE:  # solar, batteries and generators said as they are
         # (sweep 129), then a storm's damage (sweep 134), then wood heat (sweep 135), last
         if re.search(pattern, said, re.I):
             return answer

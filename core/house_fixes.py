@@ -3297,10 +3297,13 @@ def house_fix(context, words: str = "") -> Optional[str]:
     the wiring (`WIRING`, then `ELECTRIC`) come first after the exclusion; a row may be a function of his
     context, for a rule that differs by country (`_bury_depth`). `HOUSE_THREE` (a cold house, a window that won't
     close, a crack in the wall, a wet basement) is checked last, where nothing else answers; a warm fridge
-    (`FRIDGE_WARM`) last of those before the exclusion."""
+    (`FRIDGE_WARM`) last of those before the exclusion. A wood stove's door is never the house's (core/offgrid_rules
+    answers it: sweep 154)."""
     said = str(words or "")
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
+    if re.search(r"^(?![^?]*\b(?:kitchen|cook\w*|electric|gas|range|oven)\b)[^?]*\b(?:wood ?)?stove'?s? door\b", said, re.I):
+        return None  # a wood stove's door is core/offgrid_rules' (a hundred-and-fifty-fourth mixed day, 2026-12-17)
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
     for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE + PLUMBING_FOUR:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
