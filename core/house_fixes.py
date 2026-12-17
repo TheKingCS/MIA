@@ -3130,6 +3130,68 @@ FRIDGE_WARM = (
 )
 
 
+APPLIANCES_THREE = (  # a hundred-and-thirty-ninth mixed day (2026-12-17): the kitchen's machines said as they are;
+    # checked last of the first loop, so older rows stand
+    (r"\bdishes\b[^?]*\b(?:come out|coming out|are still|still) (?:dirty|gritty|spotty|greasy)\b|\bdishwasher\b[^?]*\b(?:isn'?t|not|won'?t) "
+     r"(?:clean\w*|washing)\b",
+     "A dishwasher leaving dishes dirty, in order: clean the filter at the bottom (twist it out and rinse it; most "
+     "need it monthly), make sure the spray arms spin freely and their holes aren't plugged (a toothpick clears "
+     "them), run the kitchen tap hot before starting, load so nothing blocks the arms, and use fresh detergent "
+     "(old powder clumps). Grit on the dishes is usually a dirty filter; a white film, hard water (rinse aid)."),
+    (r"\bdishwasher\b[^?]*\b(?:smells?|stinks?|odor)\b",
+     "A smelly dishwasher: food trapped in the filter is the usual cause: twist it out and scrub it. Wipe the door "
+     "gasket and the bottom edge of the door, where gunk hides. Then run an empty hot cycle with a cup of white "
+     "vinegar standing upright on the top rack, and a second short one with a cup of baking soda sprinkled on the "
+     "bottom. A sewer smell: check the drain hose has a high loop under the sink (or an air gap) so drain water "
+     "can't flow back."),
+    (r"\bmicrowave\b[^?]*\b(?:spark\w*|arc\w*|flash\w*)\b",
+     "A microwave sparking: stop it right away. Metal is the usual cause (foil, a twist tie, a dish with a metal "
+     "rim or paint). With nothing metal in it: look inside at the side wall for a small panel (the waveguide "
+     "cover): if it's burnt or greasy, a new one is cheap and snaps in. Chipped paint inside, or sparking with "
+     "nothing in it: stop using it, since it can damage it or start a fire. Never run it empty."),
+    (r"\boven door\b[^?]*\b(?:won'?t|doesn'?t|isn'?t) (?:close|shut|stay (?:closed|shut))\b",
+     "An oven door that won't close: the hinges are usually the fault (bent, or a broken hinge spring). Most doors "
+     "lift off: open it partway, flip up the locks at the hinges (or lift at the hinge stop), and lift it out. "
+     "Look for a hinge that's bent or loose, and replacements by the oven's model number. Check the gasket isn't "
+     "pulled out and caught, and that nothing is stuck at the bottom of the door frame."),
+    (r"\btoaster\b[^?]*\b(?:won'?t|doesn'?t) (?:stay down|stay|latch|catch|work|toast)\b",
+     "A toaster that won't stay down: unplug it first. Most need power to hold the lever, so check the outlet. "
+     "Crumbs jam the latch: turn it upside down and shake it, empty the crumb tray, and gently brush the slots. "
+     "Still won't catch: the electromagnet or latch is worn, and most toasters aren't worth fixing."),
+    (r"\b(?:range ?hood|stove ?hood|vent ?hood|hood filters?|hood vent)\b[^?]*\b(?:greasy|grease|sticky|dirty)\b",
+     "A greasy range hood: pop out the metal mesh filters and soak them 15 minutes in very hot water with dish soap "
+     "and a half cup of baking soda, scrub with a soft brush, rinse and dry (or run them through the dishwasher). "
+     "Wipe the hood with a degreaser or dish soap and hot water, a little at a time. Charcoal filters can't be "
+     "washed: replace them every few months. A clean filter is a fire safety thing too."),
+    (r"\b(?:freezer|fridge|refrigerator) door\b[^?]*\b(?:won'?t|doesn'?t|isn'?t) (?:seal|stay sealed)\b|\b(?:freezer|fridge) "
+     r"(?:door )?(?:gasket|seal) is (?:torn|loose|worn|bad)\b",  # never "won't close" (tests/test_seventy_sixth_sweep.py)
+     "A freezer or fridge door that won't seal: test it by shutting it on a dollar bill; it should drag when pulled. "
+     "Clean the gasket and the frame with warm soapy water (sticky spills stop it seating), and make sure nothing "
+     "inside is pushing the door. A gasket that's flattened or wavy: warm it with a hair dryer and pull it back into "
+     "shape. Torn: order one by model number. The fridge leaning slightly back helps the door swing shut."),
+    (r"\bsmoke (?:alarm|detector)\b[^?]*\b(?:goes off|keeps going off|going off|went off)\b[^?]*\b(?:cook\w*|toast|frying|bacon|"
+     r"steam|shower)\b",
+     "A smoke alarm going off every time you cook: move it, if you can, at least 10 ft from the stove (and away from "
+     "the bathroom door, since steam sets it off), run the range hood every time, and use a photoelectric alarm or "
+     "one with a hush button near the kitchen. Never take the battery out or leave it off. A false alarm while "
+     "cooking is different from an alarm with smoke you can't explain: then get everyone out."),
+    (r"\bblender\b[^?]*\b(?:smells?|smoking|stinks?)\b[^?]*\b(?:burn\w*|hot)?",
+     "A blender smelling of burning: stop it and unplug it. The motor is overheating from a heavy, thick load or a "
+     "long run: let it cool 30 minutes, then blend in shorter bursts with more liquid. A new blender often smells "
+     "for the first few uses. A smell with smoke, or one that keeps happening with light loads, means the motor is "
+     "going: don't keep using it."),
+    (r"\b(?:crock ?pot|slow cooker)\b[^?]*\b(?:cracked|crack|broke|chipped)\b",
+     "A cracked slow cooker crock: stop using it. A cracked stoneware insert can split while hot or let food seep "
+     "into the crack. Replacement crocks are sold by the cooker's model. To keep one from cracking: never put a "
+     "cold crock into a hot base or set a hot one on a cold, wet counter, and don't add cold water to it while hot."),
+    (r"\b(?:nonstick|non-stick|teflon) (?:pan|skillet|pot)\b[^?]*\b(?:peeling|flaking|scratched|chipping)\b",
+     "A nonstick pan that's peeling: time to replace it. Flakes aren't thought to be very harmful to swallow, but "
+     "the pan won't work well and the coating keeps coming off. Next time, use wooden or silicone tools, keep it at "
+     "low to medium heat (never empty on high), hand wash it, and store it with a cloth between pans. Cast iron or "
+     "carbon steel lasts a lifetime instead."),
+)
+
+
 LAUNDRY_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): laundry said as it is; the first two
     # just before `LAUNDRY_TWO`, the rest after `FRIDGE_WARM`, so older rows stand
     (r"\b(?:clothes|laundry|jeans|overalls|shirts?|jackets?|coveralls|towels|boots)\b[^?]*\b(?:manure|barn|barnyard|"
@@ -3190,7 +3252,10 @@ def house_fix(context, words: str = "") -> Optional[str]:
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry said as it is (`LAUNDRY_THREE`, sweep 131: a manure
     smell and stiff line-dried laundry here, ahead of the musty and towel answers; static, a sweaty hat, mud, a pile, a
-    mildewed tent, wet boots and a coat that soaks through last of these, after `FRIDGE_WARM`, so older answers stand), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    mildewed tent, wet boots and a coat that soaks through last of these, after `FRIDGE_WARM`, so older answers stand;
+    then `APPLIANCES_THREE`, the kitchen's machines said as they are: dirty dishes, a smelly dishwasher, a sparking
+    microwave, an oven door, a toaster, a greasy hood, a door that won't seal, the alarm while cooking, a blender, a
+    cracked crock, a peeling pan: sweep 139), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
@@ -3203,7 +3268,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if _HOT_ELECTRIC.search(said):
         return HOT_ELECTRIC
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:]:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):

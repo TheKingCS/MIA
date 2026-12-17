@@ -10214,6 +10214,13 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # the kitchen's machines said as they are (a hundred-and-thirty-ninth mixed sweep, 2026-12-17: "the dishes come out
+    # dirty", "the microwave sparks", "the nonstick pan is peeling" went to the model); core/house_fixes answers
+    # (`APPLIANCES_THREE`), gated there
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) "
+                             r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
+                             r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
+                             r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
     # goats and sheep said as they are (a hundred-and-thirty-eighth mixed sweep, 2026-12-17: "the goats are
     # scratching a lot", "the lamb is rejected", "my goat is losing weight" went to the model, half with an answer
     # core/animal_facts had); gated on `say`. "The kids" alone may be children, so only goat kids or disbudding;
