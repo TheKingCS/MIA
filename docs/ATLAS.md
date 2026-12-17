@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2812 files, 578,714 lines; 2812 files describe themselves; 28,729 of 28,875 classes and functions are documented.
+2813 files, 578,889 lines; 2813 files describe themselves; 28,735 of 28,881 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 324,400 lines; 13,646 of 13,724 classes and functions documented
+958 files, 324,494 lines; 13,646 of 13,724 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -169,7 +169,7 @@
 - `core/calendar_move.py`: "Actually, make it Sunday" (Jarvis brainstorm, round 12; smooth conversation): move a calendar event to another day or time. Before, the calendar could add and delete but not move, so "make it Sunday" after "remind me to change the truck oil next Saturday" added a second task (live check through the
 - `core/calendar_view.py`: The Calendar (Zac, 2026-10-16): "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses."
 - `core/calibration.py`: Whether MIA's "how sure" means anything (build plan step 8, DEC-0094): every question-plan answer is marked sure, likely or unsure in code, from what its fact sheet holds (core/question_plans.sureness). Each one is noted here, in the person's own folder, by its plan, its level and a fingerprint of t
-- `core/calm_checks.py`: Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the carrots gone limp, Excel not responding (never a person). Each one h
+- `core/calm_checks.py`: Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the carrots gone limp, Excel not responding (never a person), a generato
 - `core/canning_fix.py`: Fixing a batch of jars that was put up with the wrong count (the achievements review, 2026-11-24): "I put up 7 jars of tomatoes, not 70". The jars he has ever canned are counted from `canned` life events (core/canning_shelf.py, core/life_milestones.jars_canned), because an eaten jar leaves the pantr
 - `core/canning_shelf.py`: The canning shelf (Jarvis brainstorm, round 2): the jars he puts up, kept as batches in his pantry, said by date against the USDA's best-quality window. "I put up 7 quarts of tomatoes today" adds a batch (`put_up`); "what's on my canning shelf?" reads them back (`shelf`, `say`), oldest first, with t
 - `core/canning_times.py`: "How long do I process quarts of green beans?" (Jarvis brainstorm, round 12; canning is one of his skills): processing times from the USDA's Complete Guide to Home Canning (2015), with the pressure or the time adjusted for his altitude, worked out in code and never from the model's memory. A food no
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1430 files, 167,419 lines; 12,631 of 12,699 classes and functions documented
+1431 files, 167,500 lines; 12,637 of 12,705 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2027,6 +2027,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_eight.py`: The hundred-and-twenty-eighth mixed day sweep: seed starting and the greenhouse, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_five.py`: The hundred-and-twenty-fifth mixed day sweep: everyday cooking, said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_four.py`: The hundred-and-twenty-fourth mixed day sweep: reminders and the calendar, said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_twenty_nine.py`: The hundred-and-twenty-ninth mixed day sweep: solar, batteries and generators, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_one.py`: The hundred-and-twenty-first mixed day sweep: shopping and errands said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_seven.py`: The hundred-and-twenty-seventh mixed day sweep: the dog and the cat, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_twenty_six.py`: The hundred-and-twenty-sixth mixed day sweep: the yard and outdoor gear, said as they are.

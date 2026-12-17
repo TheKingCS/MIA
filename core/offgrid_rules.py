@@ -1908,6 +1908,72 @@ def _weather_two(answer: str) -> str:
     return answer
 
 
+POWER_TWO = (  # a hundred-and-twenty-ninth mixed day (2026-12-17): solar, batteries and generators said as they are;
+    # checked last, so the older rows' answers stand
+    (r"\bgenerator\b[^?]*\b(?:runs?|running|starts?)\b[^?]*\b(?:no (?:power|electricity|output|voltage)|nothing comes out|"
+     r"won'?t power|not putting out|isn'?t putting out|no juice)\b",
+     "A generator that runs but puts out no power: first the breakers on the generator itself (reset them) and the "
+     "outlet's GFCI button; then the cord and what's plugged in. Still nothing: a generator that sat a long time can "
+     "lose the small magnetism it needs to start making power, and is \"flashed\" back (a drill run backwards "
+     "plugged into it while it runs, or a 12 volt battery on the field leads, by its manual); after that, worn brushes "
+     "or a failed voltage regulator. Test with a meter, and only a person who knows the inside of one goes in."),
+    (r"\b(?:battery bank|batteries|battery)\b[^?]*\b(?:is |are |'s |getting |running )(?:low|almost dead|nearly dead|"
+     r"almost empty|down to \w+)\b",
+     "A low battery bank: cut the loads to the essentials now (the fridge or freezer, a few lights, the water pump "
+     "only when needed), and charge it: run the generator through the charger or inverter-charger until it's full, "
+     "not just a little. Lead-acid batteries hurt by sitting low: try not to take them below half, and bring them to "
+     "full often. Lithium can go lower, to its own cutoff. A bank low every morning is one too small for the night's "
+     "loads, or panels too small to refill it."),
+    (r"\blights?\b[^?]*\b(?:flicker\w*|dim\w*|blink\w*)\b[^?]*\b(?:pump|fridge|freezer|compressor|well|motor|saw|"
+     r"microwave|kicks? on|starts?)\b",
+     "Lights dimming or flickering when the pump or a motor starts: the motor's starting surge (several times its "
+     "running draw) pulls the voltage down for a moment. Common causes: wire too small or too long between the "
+     "batteries and the inverter, loose or corroded connections (check them warm to the touch), an inverter near its "
+     "limit, or a weak battery bank. Tighten and clean the connections, size the cables up, and a soft starter on the "
+     "pump cuts its surge. Flickering on the grid when a big motor starts is the same, and a loose neutral is the "
+     "dangerous one: an electrician."),
+    (r"^(?![^?]*\b(?:fence|gate|door|cabinet|wall|siding|curtain|privacy)\b)[^?]*\b(?:solar )?panels?\b[^?]*\b(?:less power|low output|not making (?:enough|much)|making less|under ?perform\w*|"
+     r"only (?:making|putting out|getting))\b",
+     "Panels making less than their rating is normal: in real sun they make about 70 to 80% of it, and less when hot, "
+     "low in the sky, or in winter. Beyond that, check: shade on any part (even a little on one cell cuts a whole "
+     "string), dirt, pollen or snow (wash them with water and a soft brush early or late), the tilt, and every "
+     "connection and fuse from the panels to the charge controller. Compare each string with a meter in full sun: one "
+     "low string has the fault."),
+    (r"\binverter\b[^?]*\b(?:is |gets |getting |running |feels )?(?:hot|warm|overheat\w*|too hot)\b",
+     "A hot inverter: it's working near or past its limit, or it can't breathe. Give it room and airflow (not in a "
+     "closed cabinet, its fan not blocked by dust), keep it out of the sun and a hot room, and check the load against "
+     "its continuous rating: a heater, kettle or microwave on a small inverter overheats it. Most shut down to protect "
+     "themselves; a burning smell or melting means turn it off and disconnect it."),
+    (r"\bextension cords?\b[^?]*\b(?:warm|hot|melt\w*|burning|soft)\b",
+     "A warm extension cord is carrying more than it's made for, and can start a fire: unplug it. Use a heavier one "
+     "(12 gauge for heaters, tools and anything over about 10 amps; 10 gauge for long runs), unrolled all the way "
+     "(a coiled cord heats up), never under a rug, and one thing on it rather than a power strip. A hot plug or "
+     "outlet is a loose or worn connection: replace that end or have the outlet looked at."),
+    (r"^(?![^?]*\b(?:fence|gate|door|cabinet|wall|siding|curtain|privacy)\b)[^?]*\b(?:solar )?panel\b[^?]*\b(?:cracked|broken|shattered|chipped)\b|\b(?:cracked|broken|shattered)\b[^?]*\bsolar panel\b",
+     "A cracked solar panel still makes power, so the frame and wires stay live in daylight: wear gloves, and cover "
+     "it with something opaque before you disconnect it. Water gets in through the crack and corrodes it, and it can "
+     "cause a ground fault, so plan to replace it with a matching one (same voltage and current). A clear sealant "
+     "or tape keeps water out for a while; check the warranty and home insurance for hail."),
+    (r"^(?![^?]*\b(?:fence|gate|door|cabinet|wall|siding|curtain|privacy)\b)[^?]*\b(?:solar )?panels?\b[^?]*\b(?:shade|"
+     r"shaded|shadow\w*)\b",
+     "Shade costs more than you'd think: shade on part of one panel can cut a whole string. Trim or remove what casts "
+     "it if you can, and move panels where the sun reaches 9 to 3. If the shade can't be helped: wire panels so the "
+     "shaded ones are on their own string or in parallel, or use microinverters or optimizers so one shaded panel "
+     "doesn't pull the others down. Afternoon shade costs less in the morning-sun months; track it through the year."),
+    (r"\bgenerator\b[^?]*\b(?:leak\w*|dripping|losing) (?:oil)?\b|\boil\b[^?]*\b(?:leak\w*|dripping)\b[^?]*\bgenerator\b",
+     "A generator leaking oil: on level ground, check it isn't overfilled (extra oil is pushed out the breather), "
+     "then wipe it clean and run it a few minutes to see where it starts: the drain plug and its washer, the oil "
+     "filter if it has one, the fill cap's seal, or the crankcase gasket. A tilted or tipped-over generator leaks oil "
+     "into the air filter: clean or replace it. Keep oil off the hot muffler, and don't run it low."),
+    (r"\bpropane (?:generator|heater|tank)\b[^?]*\b(?:cold|freez\w*|winter)\b|\b(?:cold|freez\w*|winter)\b[^?]*\bpropane "
+     r"(?:generator|tank)\b",
+     "Propane in the cold: below about 20 F a tank makes vapor slowly, and a small tank (a 20 or 30 lb cylinder) can't "
+     "keep up with a generator, so it sputters or quits, worse as the tank empties. Use a larger tank (100 lb or more) "
+     "or two tied together, keep it over 30% full, and keep it out of the wind; a tank blanket made for it helps. "
+     "Never heat a tank with a flame or a heat gun. Frost on the outside of the tank shows it's struggling."),
+)
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
@@ -1916,7 +1982,9 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     from core/storm_ready), else
     the off-grid rule of thumb they ask about (`RULES`, first match), else the weather said as it is (`WEATHER_TWO`:
     snow, wind, a dry spell, an outage ahead, a tornado watch, below zero, cold animals, a fence blown down, ice on the
-    steps, bad air, fog; frozen ground and deep snow are core/land_rules' and core/animal_care's), or None."""
+    steps, bad air, fog; frozen ground and deep snow are core/land_rules' and core/animal_care's), else power troubles
+    said as they are (`POWER_TWO`: a generator with no output, a low bank, flickering lights, panels making less or
+    shaded or cracked, a hot inverter or extension cord, an oil leak, propane in the cold: sweep 129), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -1940,6 +2008,9 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in WEATHER_TWO:
         if re.search(pattern, said, re.I):
             return _weather_two(answer)
+    for pattern, answer in POWER_TWO:  # solar, batteries and generators said as they are (sweep 129), last
+        if re.search(pattern, said, re.I):
+            return answer
     return None
 
 

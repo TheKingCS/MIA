@@ -4,7 +4,8 @@ core.calm_checks
 
 Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: "4. Yes 5. Yes"): a smoking mower, a
 beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the
-carrots gone limp, Excel not responding (never a person). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
+house or garage, never with anyone ill). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -85,6 +86,20 @@ CALM = [
      "underneath for drips at the fuel lines, the filter and the tank. Gas dripping or pooling: don't drive it, have "
      "it towed. " + _CHECK_NUMBER,
      _PEOPLE + r"|he|she|someone|somebody|garage|house|kitchen|basement|room"),
+    # a generator or small engine that smells of gas (the hundred-and-twenty-ninth mixed day, 2026-12-17: "the
+    # generator smells like gas" got the house's get-out-now reply); a house, garage or room, or anyone feeling ill,
+    # keeps the floor (carbon monoxide)
+    (r"\b" + _T + r"(?:generator|genny|gas can|lawn ?mower|mower|riding mower|chainsaw|chain saw|tiller|rototiller|"
+     r"snow ?blower|weed ?eater|trimmer|pressure washer|log splitter|outboard|boat motor)\b[^.?!]*\bsmells? (?:like|of) "
+     r"(?:gas|gasoline|fuel|petrol|propane)\b",
+     "Shut it off, let it cool, and keep sparks, cigarettes and flames away while it airs out outside. A gas smell "
+     "from a small engine or generator is usually a loose or cracked fuel cap, a fuel line that's cracked or slipped "
+     "off, or the carburetor dripping (a stuck float: a tap on the bowl can free it). Look for wet spots and drips "
+     "once it's cool, and don't run it until it's fixed. A propane one: close the tank valve, then brush soapy water "
+     "on the hose and fittings, and bubbles show the leak. Never run a generator inside or in a garage. "
+     + _CHECK_NUMBER,
+     _PEOPLE + r"|he|she|someone|somebody|garage|house|home|kitchen|basement|room|inside|indoors|headache|dizzy|"
+     r"sick|nause\w*|carbon monoxide|co alarm"),
     (r"\b" + _T + r"(?:truck|car|van|suv|jeep|pickup|vehicle|tractor|motorcycle|bike|four ?wheeler|atv)(?:'s)?(?: exhaust| tailpipe)? (?:is |keeps )?(?:smoking|blowing|puffing|putting out) (?:out )?(?:white|blue|black|gray|grey) smoke\b|"
      r"\b(?:white|blue|black|gray|grey) smoke (?:is )?(?:coming |pouring )?(?:out of|from) (?:the |my )?(?:tailpipe|exhaust)\b",
      "Smoke from the tailpipe, by its color: thin white vapor on a cold morning that clears as it warms up is just "

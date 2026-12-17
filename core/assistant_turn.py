@@ -10214,6 +10214,14 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # solar, batteries and generators said as they are (a hundred-and-twenty-ninth mixed sweep, 2026-12-17: "the
+    # battery bank is low", "the inverter is hot", "the power went out" went to the model); core/offgrid_rules
+    # answers, gated there; a smell of gas is core/calm_checks' or the floor's, never this, and the power going out stays the
+    # model's, which keeps its outage clock (tests/test_mixed_day_sweep_forty_five.py)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\bsmells?\b)(?!(?:my|the|our) power (?:is|went|goes|has gone|just went) "
+                                r"(?:out|off|down)\b)(?:my|the|our) (?:batteries|battery bank|"
+                                r"solar batteries|inverter|generator|propane generator|charge controller|solar panels?|"
+                                r"panels?|lights|extension cord|power)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # seed starting and the greenhouse said as they are (a hundred-and-twenty-eighth mixed sweep, 2026-12-17: "the
     # greenhouse gets too hot", "there are gnats in my seed trays", "the peppers won't germinate" went to the model);
     # core/crop_growing answers, gated there
