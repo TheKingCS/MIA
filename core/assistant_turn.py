@@ -10214,6 +10214,16 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # canning and keeping food said as they are (a hundred-and-thirty-seventh mixed sweep, 2026-12-17: "the lids are
+    # bulging", "a jar cracked in the canner", "the jelly is too runny" went to the model, most with an answer
+    # core/kitchen_making had); answered there (`PRESERVING_THREE`), gated; anything still in the garden, on the vine
+    # or the tree is the garden's
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:in the (?:garden|field|patch|bed)|on the (?:vine|tree|plant)s?)\b)"
+                               r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our|"
+                               r"a|some) (?:\w+ )?(?:jars?|lids?|jelly|jam|pickles|canner|canning|applesauce|apple butter|"
+                               r"peaches|pears|beans|corn|ferment\w*|sauerkraut|kraut|freezer bags|squash|pumpkins?|garlic|"
+                               r"apples)\b[^?]{2,60}|(?:the )?gauge on (?:my|the|our) (?:pressure )?canner[^?]{2,40})"
+                               r"\s*[.!]*\s*$", re.I), True),
     # the well and the house's water said as they are (a hundred-and-thirty-sixth mixed sweep, 2026-12-17: "the pump
     # keeps cycling on and off", "the water is cloudy", "the well cap is loose" went to the model); core/water_system
     # answers (`WELL_FOUR`), gated there; never a sump, pool, fuel, bilge or breast pump, and a bare "the water is

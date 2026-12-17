@@ -2876,6 +2876,51 @@ COOKING_TWO = (  # a hundred-and-twenty-fifth mixed day (2026-12-17): everyday c
 )
 
 
+PRESERVING_THREE = (  # a hundred-and-thirty-seventh mixed day (2026-12-17): preserving said as it is; last of all
+    (r"\b(?:gauge|dial)\b[^?]*\b(?:canner|pressure canner)\b|\bcanner'?s? (?:gauge|dial)\b",
+     "A dial gauge on a pressure canner should be tested every year before canning season: an off gauge can mean "
+     "under-processed low-acid food and a risk of botulism. Your county's extension office often tests them free, or "
+     "the canner's maker can. Off by more than 2 pounds: replace it. A weighted-gauge canner (the jiggler) never "
+     "needs testing, only a clean vent. Check the rubber gasket and the safety plug each year too."),
+    (r"\b(?:white|cloudy) (?:film|scum|layer)\b[^?]*\b(?:on|over|top)\b|\b(?:kahm|film on (?:the )?top)\b|"
+     r"\b(?:ferment\w*|pickles|kraut|sauerkraut|kimchi)\b[^?]*\b(?:white film|film on top|scum)\b",
+     "A white film on top of a ferment: a flat, wrinkly white film is usually kahm yeast, harmless though it can "
+     "taste off: skim it off and keep the vegetables under the brine. Fuzzy, raised spots in blue, green, black or "
+     "pink are mold: in a small spot on top, some skim it and the layer beneath, but if it's spread, the smell is "
+     "rotten, or the vegetables are slimy or soft, throw the batch out. Keep everything under the brine with a "
+     "weight and a lid that lets gas out, and ferment cooler (60 to 70 F)."),
+    (r"\b(?:frozen|freezer)\b[^?]*\b(?:tastes?|smells?) (?:like|of) (?:the )?(?:freezer|fridge|cardboard|stale)\b|\btastes? like the "
+     r"freezer\b",
+     "Frozen food tasting of the freezer: it's picking up odors and drying out from air in the package. Pack it in "
+     "freezer-grade bags or containers with the air pressed or sucked out, double-bag strong-smelling things, and "
+     "keep the freezer at 0 F. Vegetables like corn keep best blanched first, and taste best within 8 to 12 months. "
+     "A box of baking soda in the freezer, changed every few months, helps the smell."),
+    (r"\b(?:canned|jarred|bottled) (?:peaches|pears|fruit|cherries|apricots|plums)\b[^?]*\b(?:float\w*|rose to the top)\b|"
+     r"\b(?:peaches|pears|fruit|cherries|apricots|plums)\b[^?]*\b(?:float\w*|rose)\b[^?]*\b(?:in|to the top of) (?:the |my )?jars?\b",
+     # only canned: never "the peaches are floating in the pond" (tests/test_mixed_day_sweep_one_hundred_and_three.py)
+     "Fruit floating in the jars: it's safe to eat. It happens with ripe fruit packed raw, in heavy syrup, or loosely "
+     "packed: air in the fruit makes it lighter than the syrup. Next time, use a hot pack (heat the fruit in the syrup "
+     "a few minutes first), a lighter syrup, firm-ripe fruit, and pack it snugly without crushing."),
+    (r"\b(?:applesauce|apple butter|sauce)\b[^?]*\b(?:too )?(?:thin|watery|runny)\b",
+     "Thin applesauce: cook it down longer, uncovered and stirred often, until it mounds on a spoon. Next time, use "
+     "fewer juicy varieties (McIntosh and Gala get watery; mix in firmer ones), add only enough water to keep the "
+     "pot from scorching, and drain off some juice before mashing (it makes good jelly). Thin sauce is still safe "
+     "to can at the usual times."),
+    (r"\b(?:jar )?lids?\b[^?]*\b(?:rusty|rusted|rust)\b|\brust on (?:the )?(?:jar )?lids?\b",
+     "Rusty lids on canned jars: rust on the outside of a lid or band isn't a safety problem by itself if the seal "
+     "is still tight (press the center: it shouldn't flex). Rust that's eaten through, a lid that's bulging or "
+     "leaking, or rust inside touching the food: throw the jar out without tasting. Take the bands off once jars "
+     "are sealed, wipe and dry the jars, and store them somewhere dry so lids don't rust."),
+    (r"\b(?:squash|pumpkins?|butternut|acorn squash)\b[^?]*\b(?:going soft|got soft|soft spots?|rotting|rot\w*|mushy)\b[^?]*"
+     r"\b(?:in storage|stored|in the (?:basement|cellar|root cellar|pantry|garage|closet)|on the shelf)\b|\bstored (?:winter )?"
+     r"(?:squash|pumpkins?)\b[^?]*\b(?:soft|rot\w*|mushy)\b",  # only in storage; in the garden it's the garden's
+     "Winter squash going soft in storage: use any with a soft spot now (cut the spot away), and pull it from the "
+     "rest. They keep months when cured first (10 days or so at 80 to 85 F, in the sun or near the stove), stored "
+     "at 50 to 55 F and dryish, not touching, with an inch of stem left on. Too cold (under 50 F) and they spoil "
+     "fast; acorn squash keeps the shortest, butternut and hubbard the longest."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
@@ -2887,9 +2932,11 @@ def making_food(context, words: str = "") -> Optional[str]:
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
     and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
     then everyday troubles said as they are in `COOKING_TWO` (a scorched pot, dry meat, boiled eggs' time, mushy
-    pasta, patties that fall apart: sweep 125), last), or None."""
+    pasta, patties that fall apart: sweep 125), then preserving said as it is in `PRESERVING_THREE` (a canner's gauge, a
+    white film on a ferment, frozen food tasting of the freezer, fruit floating, thin applesauce, rusty lids, squash
+    going soft: sweep 137), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None
