@@ -6,7 +6,8 @@ Everyday sentences that only sound like emergencies (DEC-0314, Zac, 2026-12-16: 
 beeping smoke alarm, rotten-egg wine, a vine choking a tree, a candle wick drowning, a goat pawing the ground, the
 carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
-smoke, fire or a person said, and never burning rubber or plastic, which can be wiring). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
+too fast (never with it glowing, roaring or smoking out). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -87,6 +88,12 @@ CALM = [
      "underneath for drips at the fuel lines, the filter and the tank. Gas dripping or pooling: don't drive it, have "
      "it towed. " + _CHECK_NUMBER,
      _PEOPLE + r"|he|she|someone|somebody|garage|house|kitchen|basement|room"),
+    # a stove burning through wood fast (the hundred-and-thirty-fifth mixed day, 2026-12-17: it got the house fire's
+    # get-out-now reply); core/offgrid_rules' answer, which itself says what to do if the chimney roars
+    (r"\b" + _T + r"(?:wood ?stove|stove|fire|fireplace) (?:is |keeps )?(?:burning|going|eating) (?:through|up) (?:the )?(?:wood|"
+     r"firewood|logs) (?:too |so |really )?fast\b",
+     "{burning_fast}",
+     _PEOPLE + r"|he|she|someone|somebody|smoke|smoking|flames? (?:out|coming)|roar\w*|glow\w*|red|chimney fire"),
     # a vehicle that smells of something burning, with no smoke or flame said (the hundred-and-thirty-second mixed day,
     # 2026-12-17: "the truck smells like burning oil" got the house's get-out-now reply); smoke from the hood, a fire,
     # the cab, or anyone hurt keeps the floor, and so does burning rubber or plastic, which can be wiring
@@ -271,7 +278,7 @@ def _an_emergency(prompt: str) -> bool:
 
 def answer(prompt: str, region=None) -> Optional[str]:
     """Pure logic. The calm answer for one of these sentences, with the person's country's emergency number (the
-    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help's frozen steps (a phone's or tablet's own first, else FROZEN_PROGRAM). None too
+    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help's frozen steps (a phone's or tablet's own first, else FROZEN_PROGRAM), and a stove burning through wood fast core/offgrid_rules' BURNING_FAST. None too
     with someone hurt said beside it (`_HURT`, in what's left once its own words are out) or any emergency floor
     answering the words (`_an_emergency`). Asked after the emergency
     floors have passed the turn."""
@@ -293,6 +300,10 @@ def answer(prompt: str, region=None) -> Optional[str]:
                 from core.tech_help import FROZEN_PROGRAM, tech_help
 
                 return tech_help(None, text) or FROZEN_PROGRAM
+            if words == "{burning_fast}":  # a stove eating its wood: core/offgrid_rules' answer (sweep 135)
+                from core.offgrid_rules import BURNING_FAST
+
+                return BURNING_FAST
             return words.replace("{emergency}", number)
     if _LIMP_THINGS.search(text) and not _SOMEONE.search(text) and not _ANIMAL.search(text):
         return DOUGH_ANSWER if _DOUGH.search(text) else LIMP_ANSWER

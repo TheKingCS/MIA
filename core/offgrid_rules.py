@@ -2027,6 +2027,76 @@ STORM_TWO = (  # a hundred-and-thirty-fourth mixed day (2026-12-17): a storm's d
 )
 
 
+def _same_as(start: str) -> str:
+    """The answer an older row already gives, found by its first words, so a new wording reuses it: this file's
+    tables first, then core/house_fixes' (cleaning a chimney lives there; it imports nothing of this file's)."""
+    from core import house_fixes
+
+    tables = [COLD, POWER, WATER, RADIO, SANITATION, WINTER, PREPARE, RULES]
+    tables += [t for t in vars(house_fixes).values()
+               if isinstance(t, tuple) and t and all(isinstance(r, tuple) and len(r) == 2 for r in t)]
+    return next(answer for table in tables for _, answer in table
+                if isinstance(answer, str) and answer.startswith(start))
+
+
+BURNING_FAST = ("A wood stove eating through wood fast: too much air, first: once the fire is going well, turn the air "
+                "control down a step at a time until the flames are lazy but not smoky. Then the wood: small splits and "
+                "softwood burn fast, so load bigger splits of seasoned hardwood (oak, maple, hickory), packed tight, "
+                "for long burns. Air sneaking in also does it: test the door gasket with a dollar bill shut in the door "
+                "(it should drag) and look for cracks. The stovepipe glowing, roaring or the stove top red: shut the "
+                "air all the way, keep the door closed, and if the chimney roars, call your emergency number.")
+
+WOODHEAT_TWO = (  # a hundred-and-thirty-fifth mixed day (2026-12-17): wood heat said as it is; last of all, where an older
+    # row's answer fits it's reused (`_same_as`)
+    (r"\bchimney\b[^?]*\b(?:needs?|due for|overdue for) (?:a )?(?:cleaning|clean|sweep\w*)\b", _same_as("Cleaning a chimney yourself")),
+    (r"\b(?:there'?s|there is|lots of|full of|a lot of) creosote\b|\bcreosote (?:is )?(?:in|build\w*|built up)\b", _same_as("Creosote:")),
+    (r"\b(?:fire|stove)\b[^?]*\b(?:hard|tough|slow) to (?:start|light|get going)\b", _same_as("Lighting a wood stove")),
+    (r"\bwood ?stove (?:is )?(?:way |too |really |so )+hot\b|\bwood ?stove (?:is )?(?:running|getting) (?:too )?hot\b",  # a bare
+     # "the stove" may be the kitchen's (tests/test_mixed_day_sweep_sixty_eight.py)
+     _same_as("A wood stove running too hot")),
+    (r"\b(?:stove|fire|fireplace)\b[^?]*\b(?:burn\w*|go\w*|eat\w*) (?:through|up) (?:the )?(?:wood|firewood|logs) (?:too |so |really )?"
+     r"fast\b", BURNING_FAST),
+    (r"\b(?:running|getting|we'?re|i'?m) (?:low|short) on (?:fire ?wood|wood)\b|\b(?:fire ?wood|wood ?pile)\b[^?]*\b(?:running "
+     r"low|almost gone|nearly gone|won'?t last)\b",
+     "Running low on firewood: a typical house heated by wood burns 3 to 6 cords a winter, roughly a cord a month in "
+     "the cold. Buy or cut now rather than later (seasoned wood sells out by midwinter); kiln-dried bundles or "
+     "compressed wood bricks fill a gap. Green wood bought now won't burn well until next year, so mix it with dry, or "
+     "split it small and stack it near (not against) the stove to dry. Stretch what's left by closing off rooms, "
+     "sealing drafts, and burning hot fires with the air turned down once going."),
+    (r"\b(?:log )?splitter\b[^?]*\b(?:hard to start|won'?t start|doesn'?t start)\b",
+     "A log splitter that's hard to start: in the cold, the hydraulic fluid is thick, so put the lever in neutral and "
+     "let it idle a few minutes before splitting. For the engine: fresh gas (old gas is the usual cause), the choke "
+     "on cold, the fuel valve open, oil at the full mark (many shut off when low), and a clean spark plug and air "
+     "filter. Still nothing: drain the carburetor bowl; varnish from old fuel clogs it."),
+    (r"\b(?:wood|logs|fire in the (?:wood ?)?stove)\b[^?]*\b(?:smolder\w*|smoulder\w*|just smokes|won'?t flame|won'?t catch)\b",  # a
+     # bare "the fire is smoldering" may be outside (tests/test_mixed_day_sweep_thirty_four.py)
+     "A fire that smolders: it's starved of air or the wood is wet. Open the air control and damper all the way until "
+     "it flames well, and split the wood smaller. Wood that hisses or bubbles at the ends is too wet (over 20% on a "
+     "meter). Rake the coals toward the front where the air comes in, and add two or three pieces with gaps between, "
+     "never one tight log on a weak fire. Smoldering builds creosote fast, so get it burning hot."),
+    (r"\bchimney\b[^?]*\b(?:draft\w*|draw\w*|blow\w*) (?:backwards?|down|the wrong way|in)\b|\b(?:back ?draft|down ?draft)\b",
+     "A chimney drafting backwards: the house is pulling air down it. Crack a window near the stove before you light "
+     "it, and turn off exhaust fans and the dryer. Warm the flue first with a rolled-up newspaper lit and held up at "
+     "the damper until you feel the draw, then light. A chimney shorter than the roof's peak or nearby trees can "
+     "cause downdrafts in wind: a taller chimney or a wind cap fixes it. A tight new house may need an outside air "
+     "kit for the stove."),
+    (r"\bstove\b[^?]*\b(?:smells?|stinks?)\b[^?]*\b(?:when|after|as) (?:i )?(?:light|start|fire)\w*\b|\bnew stove\b[^?]*\bsmell",
+     "A stove that smells when lit: a new stove, or one newly painted, smells for the first few fires while the paint "
+     "cures: open the windows and run a few small fires, then a hot one. An old stove smelling at the first fire of "
+     "the season is dust burning off. A smell of smoke or creosote every time means a draft problem or a dirty "
+     "chimney; a sharp chemical or hot-metal smell, look for something too close to the stove."),
+    (r"\b(?:fire ?wood|wood|logs)\b[^?]*\b(?:moldy|mouldy|mold|mould|fungus|mushrooms)\b",
+     "Moldy firewood: surface mold on wood stacked outside is common and burns off, if the wood is dry inside (split "
+     "one and feel it; a meter should read under 20%). Don't bring it into the house to store, since the spores "
+     "can bother anyone with asthma or allergies, and keep only a day's wood inside. Wood that's soft, punky or "
+     "crumbling has rotted and gives little heat. Stack it off the ground, bark up, covered on top and open on the sides."),
+    (r"\b(?:out of|no|all out of|ran out of) kindling\b|\bkindling (?:is )?(?:all )?(?:gone|used up)\b",
+     "Out of kindling: split a dry piece of softwood (pine, cedar) into thin sticks, thumb-thick and smaller, with a "
+     "hatchet or a kindling splitter. Dry pine cones, fatwood, cardboard, egg cartons and dry bark all work too. "
+     "Keep a box of it by the stove and refill it while you're splitting."),
+)
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
@@ -2039,7 +2109,9 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     said as they are (`POWER_TWO`: a generator with no output, a low bank, flickering lights, panels making less or
     shaded or cracked, a hot inverter or extension cord, an oil leak, propane in the cold: sweep 129), else a storm's damage said as it is (`STORM_TWO`: a limb hanging over the
     house, a tree blown down, snowed in, a barn door blown open, a trampoline blown away, a flooded coop, a garden hit by
-    hail: sweep 134), or None."""
+    hail: sweep 134), else wood heat said as it is (`WOODHEAT_TWO`: a chimney due for cleaning, creosote, a fire hard to
+    start, a stove too hot or burning fast, firewood running low, a splitter that won't start, smoldering, a backward
+    draft, a smell when lit, moldy wood, no kindling: sweep 135), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -2063,8 +2135,8 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in WEATHER_TWO:
         if re.search(pattern, said, re.I):
             return _weather_two(answer)
-    for pattern, answer in POWER_TWO + STORM_TWO:  # solar, batteries and generators said as they are (sweep 129),
-        # then a storm's damage (sweep 134), last
+    for pattern, answer in POWER_TWO + STORM_TWO + WOODHEAT_TWO:  # solar, batteries and generators said as they are
+        # (sweep 129), then a storm's damage (sweep 134), then wood heat (sweep 135), last
         if re.search(pattern, said, re.I):
             return answer
     return None

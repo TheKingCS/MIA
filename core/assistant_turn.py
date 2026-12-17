@@ -10214,6 +10214,18 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # wood heat said as it is (a hundred-and-thirty-fifth mixed sweep, 2026-12-17: "the chimney needs cleaning",
+    # "there's creosote in the chimney", "the fire smolders" went to the model); core/offgrid_rules answers
+    # (`WOODHEAT_TWO`), gated there; a smell like smoke or gas, and anything glowing, stay the floor's; a kitchen,
+    # gas or camp stove isn't the wood stove (tests/test_mixed_day_sweep_thirty_four.py)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:smells? (?:like|of)|glow\w*|on fire|(?:kitchen|cook|cooking|"
+                                r"electric|gas|camp|propane) stove)\b)(?!(?:my|the|our) "
+                                r"(?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) (?:\w+ )?(?:chimney|stove|wood ?stove|"
+                                r"fire|fireplace|firewood|wood|wood ?pile|logs|kindling|splitter|log splitter|damper|stove ?pipe)"
+                                r"\b[^?]{2,60}|there'?s (?:a lot of |some |lots of )?creosote[^?]{0,30}|(?:i'?m|we'?re) "
+                                r"(?:running |getting )?(?:low|short) on (?:fire ?wood|wood)|(?:i'?m|we'?re) (?:all )?out of "
+                                r"kindling|(?:the |my |our )?house is (?:still )?cold (?:with|even with|and) the (?:wood ?)?stove "
+                                r"(?:going|running|lit|on)(?: all day)?)\s*[.!]*\s*$", re.I), True),
     # a storm's damage and the weather said as they are (a hundred-and-thirty-fourth mixed sweep, 2026-12-17: "the wind
     # knocked down a tree", "a limb is hanging over the house", "the chicken coop got flooded", "the pipes might
     # freeze" went to the model); core/offgrid_rules answers (`STORM_TWO`), gated there, and the pipes
