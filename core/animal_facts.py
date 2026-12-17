@@ -3604,6 +3604,28 @@ DUCKS_THREE = (  # a hundred-and-forty-seventh mixed day (2026-12-17): ducks and
 )
 
 
+SHEEP_FOUR = (  # a hundred-and-fiftieth mixed day (2026-12-17): sheep said as they are, last of the herd's
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:escap\w*|getting out|keep getting out|got out again|jumping the fence|going through the fence)\b",
+     "Sheep getting out: walk the fence and find the hole, since sheep follow the leader through the same gap. Woven wire or electric netting works best; a single hot wire won't hold sheep in wool, which insulates them, so use at least three strands with the lowest about 8 in up. A lone sheep breaks out to find others: keep at least three. Hungry sheep push hardest, so check their grass and hay."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\beyes? (?:are |is )?(?:cloudy|weepy|watery|white|blue|squint\w*|shut)\b|\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:cloudy|weepy|watery) eyes?\b",
+     _pig("Pinkeye in sheep or cattle")),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:ticks?|keds?|sheep ticks?)\b",
+     "Ticks on sheep are most often keds: wingless flies about 1/4 in long, brown, deep in the wool on the neck, shoulders and belly. They cause itching, rubbing, stained wool and anemia in lambs. Shearing removes most; then treat with a pour-on labeled for keds and lice (permethrin, or as your vet advises), treating the whole flock and any new arrivals. True ticks: pull them straight out and watch for lameness or fever."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:tail|rear|back end|bum|butt|wool)\b[^?]*\b(?:dirty|poopy|caked|crusty|matted with (?:manure|poop))\b|\bdags\b",
+     "A dirty tail end (dags): manure caked in the wool draws blowflies and fly strike, so clip it off (crutching) with shears around the tail and between the back legs, most of all before warm weather and before lambing. Then find why it's loose: worms (a fecal count, or FAMACHA for barber pole), lush spring grass, or a feed change. A sheep that stays dirty: look under the wool daily in fly season."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:too fat|overweight|obese|getting fat)\b",
+     "A sheep too fat: feel along the backbone behind the ribs (body condition score). A fat ewe has trouble lambing and is at risk of pregnancy toxemia late in pregnancy, so cut grain, feed grass hay instead of rich alfalfa, and limit lush pasture. Bring her down slowly, never by starving her in late pregnancy: in the last 6 weeks a ewe needs feed raised, not cut."),
+    (r"\b(?:ewes?|ewe's)\b[^?]*\b(?:no milk|not (?:making|producing) (?:any |enough )?milk|isn'?t making milk|dried up|bag is empty)\b",
+     "A ewe with no milk after lambing: check both teats are open (strip a little out) and feel the udder for heat or hardness (mastitis). Sometimes milk comes in a day late, especially in first-timers, so meanwhile feed the lamb colostrum, hers, another ewe's, frozen or a replacer, within its first hours. Feed her well, with good hay and grain and plenty of water. If none comes in 2 days, bottle feed the lamb or graft it on another ewe."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\b(?:burrs?|burs?|stickers|seeds|hay|vegetable matter|vm)\b[^?]*\b(?:fleece|wool)\b|\b(?:fleece|wool)\b[^?]*\b(?:burrs?|burs?|stickers)\b",
+     "Burrs in fleece: keep the sheep out of burdock, cocklebur and thistle (mow or pull them before they seed), and feed hay low or from a feeder that doesn't drop it on their necks. Coats keep a fleece clean for spinners. Burry fleece still makes felt or garden mulch; for spinning, skirt off the worst and pick or comb out the rest after washing."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\bdrool\w*\b",
+     "A sheep drooling: look in its mouth for something stuck (a stick across the roof of the mouth, a burr). Sores or scabs on the lips and mouth are sore mouth (orf), contagious to people too (wear gloves). Drooling with trouble swallowing, a swollen jaw, or acting off, or a sheep that may have eaten a poisonous plant: call your vet. Several sheep drooling with sores and lameness at once: call your vet now."),
+    (r"\b(?:sheep|sheep's|ewes?|ewe's|rams?|ram's|lambs?|lamb's|wethers?)\b[^?]*\bpant\w*\b",
+     "Sheep panting in heat: a sheep in full wool overheats easily. Give shade, a breeze and plenty of cool water, move them only in the cool of morning, and shear before summer. Panting hard with the mouth open, wobbling, or lying down and not getting up is heat stress: wet the legs and belly with cool water, shade, and call your vet. Panting in cool weather with a cough or fever: pneumonia, a vet."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3633,10 +3655,11 @@ def stock_answer(words: str) -> Optional[str]:
     frozen water, biting ears, a mud pit, a tipped feeder, testing the fence, a sow off feed after farrowing, breathing
     hard: sweep 144), then `DUCKS_THREE`, ducks and geese said as they are (a drooping wing, crusty eyes, a dirty
     pool, goslings grazing, wheezing, feather pulling, ducklings piling up, weight loss, a drake's curl, frostbite:
-    sweep 147),
+    sweep 147), then `SHEEP_FOUR`, sheep said as they are (escaping, cloudy eyes reusing the pinkeye answer,
+    keds, a dirty tail, too fat, a ewe with no milk, burrs, drooling, panting: sweep 150),
     last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE + SHEEP_FOUR
                  if re.search(pattern, said, re.I)),
                 None)
 
