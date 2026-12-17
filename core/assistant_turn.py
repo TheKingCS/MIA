@@ -10260,6 +10260,16 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # the orchard said as it is (a hundred-and-fifty-seventh mixed sweep, 2026-12-17: "the apple tree has scab", "the
+    # fig froze back", "the pecans are empty", "the grapes have black rot" went to the model, several with an answer
+    # core/land_rules had or now has in `ORCHARD_TWO`); gated on land_rule. Where a tree is and fruit doing well
+    # aren't troubles, anywhere in the sentence ("small but sweet", sweep 26).
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:delicious|sweet|ripe|beautiful|(?:doing|looking) (?:well|good|"
+                             r"great))\b)(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                             r"(?:\w+ )?(?:(?:apple|pear|peach|plum|cherry|fig|walnut|pecan|fruit|grafted|young) trees?|tree "
+                             r"bark|apples|figs?|grapes|blueberry (?:leaves|bushes)|(?:blackberry|raspberry|bramble) canes|"
+                             r"pecans|walnuts|elderberries|tent caterpillars|cedar[- ]apple rust|tree)\b[^?]{2,60}\s*[.!]*\s*$",
+                             re.I), True),
     # cattle said as they are (a hundred-and-fifty-sixth mixed sweep, 2026-12-17: "the cow has lice", "the calf is
     # weak and cold", "the bull is getting aggressive", "the cow is pushing out her uterus" went to the model, most
     # with an answer core/animal_facts had or now has in `CATTLE_THREE`); gated on animal_facts. Beef and where the

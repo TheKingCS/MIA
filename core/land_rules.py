@@ -2603,6 +2603,50 @@ YARD_FOUR = (  # a hundred-and-forty-first mixed day (2026-12-17): the yard said
 )
 
 
+ORCHARD_TWO = (  # a hundred-and-fifty-seventh mixed day (2026-12-17): the orchard said as it is; its empty pecans row
+    # first (pecans growing isn't the trouble), the rest last
+    (r"\b(?:pecans?|walnuts?|hickory nuts?|nuts)\b[^?]*\b(?:empty|hollow|no meat|nothing inside|shriveled|pops)\b",
+     "Empty nuts (pecans, walnuts, hickories): poor pollination (pecans need a second variety nearby that sheds pollen "
+     "at the right time), drought in late summer while the kernels fill (water deeply then), a heavy crop the tree "
+     "couldn't fill, or insects like the pecan weevil or stink bugs. Crack a few in late summer to see when it starts, "
+     "and thin a very heavy set."),
+    (r"\b(?:apples?|apple trees?|crabapples?|pears?)\b[^?]*\bscab\b|\bscab\b[^?]*\b(?:apples?|pears?)\b",
+     "Apple scab: olive-green to black velvety spots on leaves, then corky dark spots on the fruit; leaves drop by "
+     "summer. It lives in last year's fallen leaves, so rake and destroy them (or mow them to shreds) in fall, prune "
+     "for air, and spray sulfur or a copper fungicide from bud break through petal fall in wet springs. The fruit is "
+     "fine to eat, peeled. For new trees, plant a scab-resistant variety (Liberty, Enterprise, Freedom)."),
+    (r"\bfigs?\b[^?]*\b(?:froze|frozen|died back|winter ?kill\w*|dead (?:to|at) the ground)\b",
+     "A fig frozen back: wait. Figs often die to the ground in a hard winter and grow back from the roots, and many "
+     "varieties fruit on new wood the same year. Scratch the bark in late spring: green underneath is alive. Cut "
+     "dead wood back to live wood once leaves appear. Protect it next winter: mulch the base deep, or wrap it, or "
+     "grow a cold-hardy kind (Chicago Hardy, Celeste)."),
+    (r"\b(?:blackberr\w*|raspberr\w*|bramble)\b[^?]*\bcanes?\b[^?]*\b(?:died|dying|dead|turned brown)\b",
+     "Blackberry or raspberry canes dying after they fruited is normal: canes live two years, growing the first and "
+     "fruiting the second, then die. Cut those old canes to the ground after harvest. Canes dying before fruiting "
+     "point to cane borer (wilted tips: cut below the swelling), cane blight or winter kill: cut out and burn them."),
+    (r"\b(?:tree|trees|branch\w*)\b[^?]*\b(?:too much|so much|loaded with|heavy with|lots of) (?:fruit|apples|peaches|pears|plums)\b",
+     "Too much fruit: thin it, or the fruit stays small, branches break and the tree skips next year. When the fruit "
+     "is about the size of a nickel, a month after bloom, pick off all but one per cluster: apples and pears 6 to 8 in "
+     "apart, peaches 6 to 8 in, plums 3 to 4. Prop loaded branches with a forked stick. It feels wasteful; the fruit "
+     "left is bigger and sweeter."),
+    (r"\bcedar[- ]apple rust\b|\b(?:orange|rusty|yellow[- ]orange) spots\b[^?]*\bapple\b",
+     "Cedar-apple rust: bright yellow-orange spots on apple leaves in late spring. It needs a red cedar (juniper) "
+     "nearby to finish its life: orange jelly-like horns on galls on the cedars in wet spring weather. Remove galls "
+     "you can reach, or cedars within a few hundred yards if they're yours, spray a fungicide from pink bud to a month "
+     "after bloom, and plant resistant varieties. It weakens a tree, rarely kills it."),
+    (r"\bwalnuts?\b[^?]*\b(?:dropping|falling|drop\w*)\b[^?]*\b(?:early|green|already)\b",
+     "Walnuts dropping early: some drop in early summer is the tree shedding what it can't fill. Later, look at "
+     "the husks: black, slimy husks with maggots are walnut husk fly (the nut is usually fine, just stained); dark "
+     "spots on leaves and husks is anthracnose (rake up the leaves); a dry summer drops them too, so water a young "
+     "tree deeply."),
+    (r"\belderberr\w*\b[^?]*\b(?:aren'?t|not|won'?t|never) (?:ripening|ripen|turning)\b",
+     "Elderberries not ripening: they ripen over several weeks in late summer, the clusters turning from green to "
+     "red to deep purple-black; pick a cluster when nearly every berry is dark and it droops. Clusters that stay "
+     "green are usually short of water or sun, or the birds take the dark ones first: net them. Never eat them green "
+     "or raw in quantity: cook them, and leave out stems and leaves."),
+)
+
+
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
     a loose fence post and mud at the barn, a pasture, hay, pond, trough and fence troubles said as they are, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
@@ -2613,7 +2657,9 @@ def land_rule(context, words: str = "") -> Optional[str]:
     grain, then `LAWN`, the lawn
     and yard's, then `RULES`, then `LAWN_TWO`, a lawn sweep's gaps, then `LAND_THREE`, moles, gravel washing
     out and poison ivy on the land: sweep 126, then `YARD_FOUR`, overgrown hedges, grass too long
-    to mow and ground too hard to dig: sweep 141), or None; a fruit tree's spacing from its own
+    to mow and ground too hard to dig: sweep 141, then `ORCHARD_TWO[1:]`, apple scab, a frozen fig, dead
+    bramble canes, too much fruit, cedar-apple rust, walnuts dropping early, elderberries not ripening: sweep 157;
+    its empty nuts row first of all), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -2625,7 +2671,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE + YARD_FOUR:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in ORCHARD_TWO[:1] + SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE + YARD_FOUR + ORCHARD_TWO[1:]:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None
