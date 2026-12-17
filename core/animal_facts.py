@@ -4472,13 +4472,66 @@ PETS_FIRST = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): before ba
 )
 
 
+def _pet(start: str) -> str:
+    """The `PETS_THREE` answer that starts with `start`: one answer said two ways stays one answer (sweep 145)."""
+    return next(answer for _, answer in PETS_THREE if isinstance(answer, str) and answer.startswith(start))
+
+
+PETS_FIVE = (  # a hundred-and-forty-fifth mixed day (2026-12-17): a dog's troubles said as they are, last of the pets'
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:won'?t|doesn'?t|will not|never) stop barking\b|\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\bbarks? (?:all (?:day|night)|nonstop|constantly)\b",
+     _pet("Barking: find why first")),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\bshak\w* (?:his|her|its) head\b|\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:scratch\w* (?:at )?(?:his|her|its) ears?|ears? (?:smell\w*|stinks?|(?:is|are) red|(?:is|are) dirty))\b",
+     "A dog shaking its head or scratching an ear: look inside. Brown, smelly gunk is usually a yeast or bacterial "
+     "ear infection, which needs a vet's ear drops; dark crumbs like coffee grounds can be ear mites; a grass awn "
+     "(a foxtail) after a walk in tall grass makes them shake hard and tilt the head: a vet should get it out. Don't "
+     "put cotton swabs down the canal. A floppy, puffy ear flap from shaking is a blood blister: a vet too."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:paws?|pads?) (?:are |is )?(?:cracked|cracking|dry|rough|split|bleeding)\b",
+     "A dog's cracked paw pads: cold, salt and ice melt, hot pavement, or rough ground. Rinse and dry the paws after "
+     "walks in winter, rub in a paw balm or plain coconut oil or beeswax balm at night (a sock over it keeps the "
+     "dog off it), and use pet-safe ice melt. Boots help on salt. A deep split that bleeds, limping, or red, "
+     "swollen pads: a vet."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\beat\w* (?:its |his |her |their |the |cat |horse |chicken |goat )?(?:own )?(?:poop|poo|feces|manure|droppings|litter box)\b",
+     "A dog eating poop: common, and mostly a habit, from boredom, hunger, or a puppy copying its mother. Pick up the "
+     "yard every day, walk it on a leash and call it away the moment it sniffs, with a treat for coming. Put the "
+     "litter box where the dog can't reach it. Feed enough, twice a day. Worm it regularly, since other animals' "
+     "manure carries worms. A sudden start in a grown dog, with weight loss: a vet."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\bdrink\w* (?:a lot|so much|too much|more|tons|constantly|all the time)\b",
+     "A dog drinking a lot: hot weather, exercise, or a dry food switch can explain it. Drinking a lot and peeing a "
+     "lot for more than a day or two, with no reason, can be diabetes, kidney disease, Cushing's or, in an unspayed "
+     "female a few weeks after heat, a womb infection (pyometra, an emergency): see a vet this week, or today if "
+     "she's also off feed, throwing up or has a discharge. Never cut its water."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:losing|lost|shedding) (?:its |his |her )?(?:hair|fur)\b|\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\bbald (?:spots?|patches)\b",
+     "A dog losing hair: shedding in spring and fall is normal (brush it often). Patches of hair loss with "
+     "itching: fleas, mange mites or an allergy; round, crusty patches: ringworm (contagious to people, so wash "
+     "hands); thinning on both sides without itching, with weight gain: a hormone problem like low thyroid. "
+     "Anything but seasonal shedding: a vet, who can do a skin scraping."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:lump|growth|mass)\b(?![^?]*\b(?:from|hit|bumped|fell|banged)\b)",
+     "A lump on a dog: most are harmless fatty lumps (soft, moving under the skin), but you can't tell by feel. "
+     "Measure it and write the date; see a vet if it's new and bigger than a pea, still there after a month, "
+     "growing, hard or stuck down, red, or bleeding. The vet can take a needle sample on the spot. A lump that "
+     "came up fast after a vaccine or a bite is often a reaction or an abscess."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\bpant\w* (?:a lot|so much|too much|hard|heavily|all the time)\b",
+     "A dog panting a lot: after exercise, heat or excitement it's how it cools. In heat, panting hard with a dark red "
+     "tongue, drooling, or wobbling is heatstroke: shade, cool (not ice) water over it and a vet now. Panting at "
+     "rest, at night, or in the cool can be pain, fear, or heart, lung or hormone trouble (Cushing's): a vet, "
+     "sooner if its gums are pale or blue."),
+    (r"\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\b(?:goopy|gooey|crusty|runny|weepy|watery|red|cloudy|squinting) eyes?\b|\b(?:dogs?|dog's|pupp(?:y|ies)|puppy's|pups?)\b[^?]*\beyes? (?:are|is) (?:goopy|gooey|crusty|running|weepy|red|cloudy)\b",
+     "A dog with goopy eyes: wipe them with a clean cloth and warm water. A little clear or rust-colored crust at "
+     "the corners is normal. Yellow or green discharge is an infection (conjunctivitis), and a vet gives drops. A "
+     "red eye held shut or squinting, cloudy, or after a scratch or a run in brush: a vet today, since an ulcer "
+     "worsens fast. Never use human eye drops."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
     """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_FIRST`, a barn
     cat that keeps disappearing, then `PETS_HOW`, then
-    `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone),
+    `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone,
+    then `PETS_FIVE`: barking, head shaking, cracked pads, eating poop, drinking, hair loss, a lump, panting, goopy
+    eyes: sweep 145),
     or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR
+    return next((answer for pattern, answer in PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR + PETS_FIVE
                  if re.search(pattern, said, re.I)),
                 None)
 

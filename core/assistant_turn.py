@@ -4852,6 +4852,14 @@ _OWN_TOOLS = (
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:my|our|the) (?:side[- ]by[- ]side|utv|atv) is overheating|(?:my|our|the) trailer tire keeps going flat|(?:my|our|the) trailer (?:bearings|hubs) are hot"
         r")\s*[?.!]*\s*$", re.I), True),
+    # a dog's troubles said as they are (a hundred-and-forty-fifth mixed sweep, 2026-12-17): ahead of the older pet
+    # and poisoning routes, so a dog shaking its head gets pet_answer's ear answer and never animal_facts'
+    # (tests/test_mixed_day_sweep_fifty.py); gated on pet_answer's `PETS_FIVE`.
+    ("pet_care", re.compile(r"^\s*(?:hey mia,? )?(?:my|the|our) (?:dog|puppy)(?:'s)? (?:is shaking (?:his|her|its) head|"
+                            r"(?:paws|pads) are (?:cracked|cracking|dry|bleeding)|is eating (?:its |his |her )?(?:own )?poop|"
+                            r"is drinking (?:a lot|so much|too much)|is losing (?:its |his |her )?(?:hair|fur)|has (?:a )?"
+                            r"(?:lump|growth)|is panting (?:a lot|so much|too much)|has (?:goopy|crusty|runny|red) eyes)"
+                            r"\s*[.!]*\s*$", re.I), True),
     # a sixtieth mixed day (dog, cat and small pet troubles said as they are, 2026-12-15: 20 of 30 went to the model,
     # eight with an answer animal_facts had): animal_facts' new PETS_THREE rows (digging, a hot spot,
     # a cat off its food, watery eyes, mice brought in, cats fighting, kitten diarrhea, a biting hamster, a cloudy
