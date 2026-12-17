@@ -10260,6 +10260,16 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # ducks and geese said as they are (a hundred-and-forty-seventh mixed sweep, 2026-12-17: "the duck's eyes are
+    # crusty", "the ducklings are piling up", "the duck has bumblefoot" went to the model, seven with an answer
+    # core/animal_facts had); gated on `say`. Duck as food, a rubber duck, where a duck is and ducks doing well ("the ducks are
+    # laying well", tests/test_mixed_day_sweep_fifty.py) aren't troubles.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:due date|due|roast\w*|confit|breast|recipe|cook\w*|"
+                                r"rubber|decoys?|duck tape|duct|hunting|season|me|my (?:son|daughter|wife|husband|kid))\b)"
+                                r"(?![^?]*\b(?:well|fine|good|great|happy|healthy|beautiful)\s*[.!]*\s*$)"
+                                r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                                r"(?:\w+ )?(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b"
+                                r"[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # pigs said as they are (a hundred-and-forty-fourth mixed sweep, 2026-12-17: "the pigs' water froze", "the pig
     # pen is a mud pit", "the sow is off her feed after farrowing" went to the model, a third with an answer
     # core/animal_facts had); gated on `say`. Pork, a guinea pig, a piggy bank and where a pig is aren't troubles.

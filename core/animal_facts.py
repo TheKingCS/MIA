@@ -3580,6 +3580,30 @@ PIGS_THREE = (  # a hundred-and-forty-fourth mixed day (2026-12-17): pigs said a
 )
 
 
+DUCKS_THREE = (  # a hundred-and-forty-seventh mixed day (2026-12-17): ducks and geese said as they are, last of the herd's
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:droopy|drooping|dragging|hanging) wing\b|\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\bwing (?:is )?(?:droop\w*|dragging|hanging)\b",
+     "A duck or goose with a drooping wing: look it over for a wound or a broken bone (a lump, swelling, or the wing hanging loose at a joint): a predator grab, a fight, or catching it by the wing. A fresh break: fold the wing in its natural place and wrap it to the body with self-stick bandage (not tight across the chest), keep it quiet and confined, and see a vet who treats birds. A slight droop with no injury can be weakness from illness: watch its eating and droppings."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\beyes? (?:are |is )?(?:crusty|goopy|swollen|foamy|bubbly|cloudy|stuck shut|closed)\b|\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:crusty|goopy|swollen|foamy|bubbly) eyes?\b",
+     "A duck with crusty or swollen eyes almost always needs deeper water: ducks clean their eyes by dunking their whole head. Give a tub or bucket deep enough to submerge the head, clean water every day. Wipe the crust off with warm salt water (1 teaspoon to a cup). Bubbles or foam in the eye, or no better in 3 days: an infection, and a vet for an eye ointment."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)(?:'s|') (?:pool|pond|tub|water)\b[^?]*\b(?:filthy|dirty|gross|green|smells?|stinks?|nasty|muddy)\b|\b(?:pool|tub)\b[^?]*\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:filthy|dirty|gross)\b",
+     "A ducks' pool gets dirty in a day, so plan to dump it: a kiddie pool or a stock tank with a drain plug, set on gravel or pallets away from the house, emptied every day or two onto the garden (it's good fertilizer). Put the feeder far from the pool so less food ends up in it. A bigger pond can take a pump and a filter, or a bog filter of plants."),
+    (r"\bgoslings?\b[^?]*\b(?:eat\w*|graz\w*)\b[^?]*\bgrass\b",
+     "Goslings eating grass is just right: geese are grazers, and goslings can start on tender grass and weeds at a few days old. Keep them on chick or waterfowl starter too, with grit, for the first weeks. Grass that's been sprayed or treated is the only danger, and keep them warm and out of rain until they're feathered."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:wheez\w*|rattl\w*|gurgl\w*|sneez\w*|coughing|runny nose|snotty)\b",
+     "A duck wheezing or sneezing: first look for something simple: water in the nostrils from dabbling is normal, and dusty or moldy bedding or feed causes it too (switch to clean straw, throw out moldy feed). Wheezing with bubbles, swelling around the eyes, or a sick, fluffed-up duck is a respiratory infection: separate it and call a vet who treats birds. Breathing with the mouth open is an emergency."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:pull\w*|pluck\w*|eat\w*) (?:out )?(?:(?:their|each other'?s|its|the) )?(?:own )?feathers\b|\bfeather (?:pulling|plucking)\b[^?]*\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b",
+     "Ducks pulling feathers: too little protein (switch to a waterfowl or all-flock feed of 16 to 20%), crowding, boredom, or a drake overmating. Molting ducks also pull loose feathers while preening. Give them more room, greens and things to forage, and separate a duck that's bleeding, since the others pick at red."),
+    (r"\bducklings?\b[^?]*\b(?:pil\w* up|piling|huddl\w*|crowd\w* together)\b|\bgoslings?\b[^?]*\b(?:pil\w* up|piling|huddl\w*)\b",
+     "Ducklings piling up are cold: the ones underneath can smother. Lower the heat lamp or turn up the plate (about 90 F at first, dropping 5 degrees a week), and check they're dry, since wet ducklings chill fast. Spread around the heat in a ring is right; panting and pressed against the walls is too hot. Piling in a corner can be fright: round the corners off with cardboard."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:losing weight|lost weight|getting thin|skinny|light|keel (?:bone )?(?:is )?sharp)\b",
+     "A duck losing weight: feel the keel (breastbone): sharp means thin. Worms first (they pick them up from wet ground), then feed: enough room at the feeder, a waterfowl feed, and grit. A duck at the bottom of the pecking order may be kept off the food: feed it on its own. Thin with diarrhea, limping or lethargy: a vet who treats birds."),
+    (r"\b(?:drakes?|ducks?)\b[^?]*\b(?:curl\w*|curly) (?:tail )?feathers?\b",
+     "A curly tail feather is a drake: male ducks (all but Muscovies) grow one or more curled feathers at the top of the tail from about 3 to 4 months old. Females never do. It's the surest way to sex them before they talk: drakes have a quiet, raspy voice and females a loud quack."),
+    (r"\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b[^?]*\b(?:feet|foot|webs?)\b[^?]*\b(?:frostbit\w*|frozen|froze)\b|\bfrostbit\w*\b[^?]*\b(?:ducks?|duck's|ducks'|ducklings?|drakes?|geese|goose|goose's|goslings?|ganders?)\b",
+     "Frostbitten duck feet: pale, then red, swollen or black spots on the webs. Warm them slowly in lukewarm (not hot) water, dry them, and keep the duck on deep, dry straw out of the wind. Don't rub or pop blisters. Ducks stand fine on snow, but wet feet in wind below about 20 F freeze: give them a dry, bedded house and keep their water where they can't stand in it. Black, dry tissue: a vet."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3607,10 +3631,12 @@ def stock_answer(words: str) -> Optional[str]:
     chewing the cage, too fat, thumping, an ammonia smell, refusing pellets, pulling fur, drinking a lot: sweep 143; its nest box eye row ahead of `RABBITS_TWO`, so
     swollen eyes aren't told when kits' eyes open), then `PIGS_THREE`, pigs said as they are (not gaining,
     frozen water, biting ears, a mud pit, a tipped feeder, testing the fence, a sow off feed after farrowing, breathing
-    hard: sweep 144),
+    hard: sweep 144), then `DUCKS_THREE`, ducks and geese said as they are (a drooping wing, crusty eyes, a dirty
+    pool, goslings grazing, wheezing, feather pulling, ducklings piling up, weight loss, a drake's curl, frostbite:
+    sweep 147),
     last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:] + PIGS_THREE + DUCKS_THREE
                  if re.search(pattern, said, re.I)),
                 None)
 
