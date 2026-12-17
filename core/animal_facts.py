@@ -3474,6 +3474,67 @@ HORSES_THREE = (  # a hundred-and-forty-second mixed day (2026-12-17): horses sa
 )
 
 
+def _rabbit(start: str) -> str:
+    """The `RABBITS` answer that starts with `start`: one answer said two ways stays one answer (sweep 143)."""
+    return next(answer for _, answer in RABBITS if isinstance(answer, str) and answer.startswith(start))
+
+
+RABBITS_THREE = (  # a hundred-and-forty-third mixed day (2026-12-17): rabbits said as they are, last of the herd's
+    (r"\bkits?\b[^?]*\b(?:swollen|crusty|sealed|bulging|pus) eyes?\b|\bkits?\b[^?]*\beyes? (?:are )?(?:swollen|crusty|sealed|bulging)\b",
+     "Kits with swollen eyes before they open (about 10 days old) have nest box eye: an infection behind the "
+     "sealed lids, from a dirty or damp nest. Bathe the eyes with warm water on a cotton ball until the lids open, "
+     "gently wipe out the pus, and put in an eye ointment your vet gives you. Clean the nest box with fresh dry "
+     "bedding. Caught early, the eyes heal."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\bmites?\b[^?]*\bears?\b",
+     _rabbit("Ear mites in rabbits")),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\bsneez\w*\b",
+     "A rabbit sneezing now and then is usually dust: dusty hay or bedding, or ammonia from a dirty tray or cage. "
+     "Shake hay outside, switch to dust-free bedding, and clean more often. Sneezing with white or yellow snot, "
+     "matted front paws from wiping the nose, or noisy breathing is snuffles (Pasteurella): separate it from the "
+     "others and see a vet for antibiotics. Not eating as well: a vet today."),
+    (r"\b(?:does?|rabbits?)\b[^?]*\b(?:didn'?t|did not|won'?t|hasn'?t|has not|never) (?:make|made|build|built|pull|pulled)\b[^?]*\b(?:a )?(?:nest|fur)\b",
+     "A doe that hasn't made a nest: most build it in the last day or two, some only after the kits come, so it's "
+     "not late until she kindles. Put the nest box in at day 27 or 28 with clean straw or hay. If she kindles on "
+     "the wire, gather the kits into the box quickly, pull a little fur from her belly and dewlap yourself to line "
+     "it, and keep the box where she can reach it. First-time does often get it right the second time."),
+    (r"\bkits?\b[^?]*\b(?:out of|outside|left|fell out of|pulled out of) (?:the |their |her )?(?:nest|nest ?box|box)\b",
+     "Kits out of the nest: under about 2 weeks old, warm them first if they're cold (against your skin or over a "
+     "warm water bottle), then put them back in the box under the fur. A kit dragged out still latched on a teat "
+     "is common: just put it back. If it keeps happening, the box may be too shallow or the doe too jumpy. From "
+     "about 2 to 3 weeks, when their eyes are open, coming out to explore is normal."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\b(?:chew\w*|bit\w*|gnaw\w*)\b[^?]*\b(?:cage|bars|wire|hutch)\b",
+     "A rabbit chewing the cage bars is bored or wants out, or is telling you it's feeding time. Give it more room "
+     "and time out of the cage, unlimited hay, and things it's allowed to chew: untreated apple, willow or pine "
+     "wood, cardboard boxes, a wicker basket. Wood hutches it chews into need wire on the edges."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\b(?:too fat|fat|overweight|obese|getting fat)\b",
+     "A fat rabbit: cut pellets to about 1/4 cup per 5 lb of body weight a day (meat breeds on full feed are the "
+     "exception), unlimited grass hay, greens, and no treats like fruit, bread or crackers. More room to run. A fat "
+     "doe breeds and kindles poorly, and a fat rabbit can't clean itself, which brings flystrike."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\bthump\w*\b",
+     "Thumping is a rabbit's alarm: it heard, smelled or saw something it thinks is a danger (a dog, a cat, a hawk, "
+     "a predator at night, a loud noise) or it's annoyed. Look around the hutch for what's scaring it, especially at "
+     "night; a predator around the cages is worth fixing. Thumping a lot with no cause can be a bored rabbit."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)(?: cage| hutch| pen)?\b[^?]*\b(?:smells?|stinks?|reeks?)\b[^?]*\bammonia\b|\bammonia\b[^?]*\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)",
+     "An ammonia smell in a rabbitry is their urine building up, and it causes snuffles and sore eyes. Clean the "
+     "trays or the litter under the cages every few days, and use absorbent bedding (pine pellets, straw) or a "
+     "layer of lime or zeolite under the cages. More airflow helps a lot. Wire floors over a pit: rake it and add "
+     "dry bedding."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not|stopped) (?:eat\w*) (?:her |his |its |the )?(?:pellets|feed)\b",
+     "A rabbit that won't eat its pellets but eats hay and greens: check the pellets are fresh (stale or musty ones "
+     "get refused; buy them within 3 months of milling), and switch brands slowly over a week. Check its teeth too, "
+     "since sore teeth make hard food hard. A rabbit not eating anything, or not pooping for 12 hours, is an "
+     "emergency: a vet today."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\bpull\w* (?:her |his |its )?(?:own )?fur\b",
+     "A doe pulling her fur out is usually building a nest: she's pregnant (or thinks she is, a false pregnancy "
+     "about 17 days after a mating or a mount). Give her a nest box with straw. Pulling or chewing fur with bald "
+     "patches and no litter coming: boredom, too little fiber (more hay) or mites, and a vet if the skin is sore."),
+    (r"\b(?:rabbits?|rabbit's|bunn(?:y|ies)|bunny's)\b[^?]*\bdrink\w* (?:a lot|so much|too much|more)\b",
+     "A rabbit drinking more than usual: in hot weather or on dry pellets and hay that's normal (a rabbit drinks "
+     "about as much as a small dog). A nursing doe drinks far more. Drinking a lot with peeing more, losing weight "
+     "or not eating well can be kidney trouble or diabetes: a vet."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3497,9 +3558,12 @@ def stock_answer(words: str) -> Optional[str]:
     roses eaten, a runny nose, losing weight: sweep 138), then `HORSES_THREE[1:]`, horses said as they are
     (kicking at his feet, a runny eye, swollen legs, sweating in winter, not drinking in winter, too fat, flies,
     ticks: sweep 142, its wood chewing row ahead of `HORSES`, so a horse eating the fence isn't told about fencing),
+    then `RABBITS_THREE[1:]`, rabbits said as they are (ear mites, sneezing, no nest, kits out of the nest,
+    chewing the cage, too fat, thumping, an ammonia smell, refusing pellets, pulling fur, drinking a lot: sweep 143; its nest box eye row ahead of `RABBITS_TWO`, so
+    swollen eyes aren't told when kits' eyes open),
     last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:]
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES_THREE[:1] + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_THREE[:1] + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR + HORSES_THREE[1:] + RABBITS_THREE[1:]
                  if re.search(pattern, said, re.I)),
                 None)
 

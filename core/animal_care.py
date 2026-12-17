@@ -220,6 +220,11 @@ RULES = (
      "water stops eating, and salt poisoning follows), then heat (shade and a wallow over about 80 F), its droppings "
      "(hard, or scours), coughing, skin color, and a sow near farrowing. A pig that won't get up, or with a high "
      "fever, needs a vet that day."),
+    # a rabbit's head tilt (wry neck) and sneezing are core/animal_facts' own rows, never the general sick rabbit
+    # answer (sweep 143): looked up there when asked, so each answer stays in one place
+    (r"\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\b(?:head tilt|tilted head|head is tilted|wry neck)\b",
+     ("animal_facts", "wry neck in rabbits")),
+    (r"\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\bsneez\w*\b", ("animal_facts", "the rabbit is sneezing")),
     (r"\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\b(?:sick|not eating|won'?t eat|stopped eating|no (?:poops?|droppings)|"
      r"lethargic|head tilt|snot|sneez\w*|diarrh\w*)\b|\b(?:sick|ill)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b",
      "A rabbit that stops eating or pooping for 12 hours is an emergency (gut stasis): a vet today, and meanwhile hay, "
@@ -330,7 +335,8 @@ def _temp(said: str) -> Optional[str]:
 
 def care_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The first steps or usual figure his words ask about (`RULES`; a normal temperature by the animal,
-    `TEMPS`), or None; None too for a "kid" with no goat word said (`_CHILD`: a child)."""
+    `TEMPS`), or None; None too for a "kid" with no goat word said (`_CHILD`: a child). A rabbit's head tilt and
+    sneezing are core/animal_facts' answers, looked up there (a `("animal_facts", words)` row, sweep 143)."""
     said = str(words or "")
     if _CHILD.search(said) and not _GOAT_WORD.search(said):
         return None  # a child's, never a goat's
@@ -341,6 +347,10 @@ def care_rule(context, words: str = "") -> Optional[str]:
                 if found:
                     return found
                 continue
+            if isinstance(answer, tuple):
+                from core import animal_facts  # an answer the rabbit table owns (sweep 143)
+
+                return animal_facts.say(context, answer[1])
             return answer
     return None
 

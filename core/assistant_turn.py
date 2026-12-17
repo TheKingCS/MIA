@@ -10252,6 +10252,16 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # rabbits said as they are (a hundred-and-forty-third mixed sweep, 2026-12-17: "the rabbit has mites in her
+    # ears", "the kits are out of the nest", "the rabbit is thumping" went to the model, and a head tilt and sneezing
+    # got animal_care's general sick-rabbit answer though core/animal_facts had wry neck); gated on `say`. Where a
+    # rabbit is isn't a trouble, and a rabbit as food is the kitchen's.
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:due date|due|breed\w*|bred|stew|meat|fried|roast|recipe|"
+                                r"me|my (?:son|daughter|wife|husband|kid))\b)"
+                                r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) "
+                                r"(?:\w+ )?(?:rabbits?|rabbit's|bunny|bunnies|bunny's)\b[^?]{2,60}|(?:my|the|our) "
+                                r"(?:doe|kits) (?:didn'?t make a nest|(?:are|got) out of the nest|have (?:swollen|crusty) eyes))"
+                                r"\s*[.!]*\s*$", re.I), True),
     # horses said as they are (a hundred-and-forty-second mixed sweep, 2026-12-17: "the horse lost a shoe", "the
     # horse is chewing the fence", "the horse has a runny eye" went to the model, a third with an answer
     # core/animal_facts had); gated on `say`. Breeding and due dates have their own tools, a horse at a person is a
