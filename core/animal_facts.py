@@ -3691,10 +3691,43 @@ BEES_FIVE = (  # a hundred-and-thirty-third mixed day (2026-12-17): bees said as
 )
 
 
+
+def _bee(start: str) -> str:
+    """Pure logic. The bee answer (from `BEES`, `BEES_TWO`, `BEES_FOUR` or `BEES_FIVE`) that begins with `start`, so a
+    later row says the same thing without a copy."""
+    return next(answer for _, answer in BEES + BEES_TWO + BEES_FOUR + BEES_FIVE if answer.startswith(start))
+
+
+BEES_SIX = (  # a hundred-and-fifty-second mixed day (2026-12-17): bees said as they are that no row had; checked last
+    (r"\bqueen\b[^?]*\b(?:isn'?t|is not|not|stopped|quit|hasn'?t been|won'?t start) (?:laying|lay)\b|\bno (?:eggs|new brood)"
+     r"\b[^?]*\bhive\b",
+     "A queen not laying: first, is it a dearth, late fall or the dead of winter? Queens slow or stop then, and pick "
+     "up with a flow. Look for eggs (single, standing in the cell bottoms) before deciding she's gone. No eggs, no "
+     "young larvae in spring or summer: she's failing, lost, or a new queen not yet mated (give a new one 2 to 3 "
+     "weeks). Put in a frame of eggs from another hive: if they build queen cells on it, they're queenless; requeen "
+     "or let them raise one."),
+    (r"\bskunks?\b[^?]*\b(?:hives?|bees)\b|\b(?:hives?|bees)\b[^?]*\bskunks?\b",
+     "A skunk at the hive: scratched-up ground and muddy marks on the front, bees angry in the morning. Skunks scratch "
+     "the entrance at night and eat the bees that come out. Raise the hive 18 in or more on a stand (they won't "
+     "stretch up and expose their bellies), tack a strip of carpet tacks or chicken wire on the landing board, and "
+     "live-trap it if it keeps coming (check your state's rules first)."),
+    (r"\b(?:hive|colony|box)\b[^?]*\b(?:full of|lots of|all|too many) drones\b",
+     _bee("Only drones hatching")),
+    (r"\bsuper\b[^?]*\bempty\b|\bbees\b[^?]*\b(?:won'?t|aren'?t|not) go(?:ing)? up (?:into|in) (?:the )?(?:super|supers|honey "
+     r"super|top box)\b",
+     _bee("Bees not moving into the super")),
+    (r"\b(?:mouse|mice|rats?)\b[^?]*\b(?:hives?|bee ?boxes?)\b",
+     "A mouse in the hive: they move in when the cluster tightens in the cold, chew comb and nest in the corner. On a "
+     "warm day pull the nest and chewed comb, then put on a mouse guard (metal with 3/8 in holes) or reduce the "
+     "entrance to 3/8 in high before the nights turn cold, every fall. Mice in stored supers: keep them sealed or "
+     "stacked with screen top and bottom."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
-    among them, then `BEES`, then `BEES_FIVE`, a hive that died and bees at a hummingbird feeder: sweep 133), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
+    among them, then `BEES`, then `BEES_FIVE`, a hive that died and bees at a hummingbird feeder: sweep 133, then `BEES_SIX`, a queen not laying, a skunk, drones, an empty super, a mouse: sweep 152), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
     `say`."""
     said = str(words or "")
     first = next((answer for pattern, answer in BEES_FOUR + BEES_TWO + BEES_HOW if re.search(pattern, said, re.I)), None)
@@ -3702,7 +3735,7 @@ def bee_answer(words: str) -> Optional[str]:
         return first
     if re.search(r"\bswarm\w*\b", said, re.I):
         return None
-    return next((answer for pattern, answer in BEES + BEES_FIVE if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in BEES + BEES_FIVE + BEES_SIX if re.search(pattern, said, re.I)), None)
 
 
 RABBIT_LITTERS_A_YEAR = (4, 5)  # bred back about 2 to 4 weeks after kindling

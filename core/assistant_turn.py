@@ -10260,6 +10260,11 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # a hive's visitors said as they are (a hundred-and-fifty-second mixed sweep, 2026-12-17: "the ants are in the
+    # hive", "the skunk is scratching at the hive", "the mouse got in the hive" went to the model); gated on
+    # animal_facts (bee_answer, `BEES_SIX`)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:my|the|our|a) (?:ants|skunks?|mouse|mice|rats?)\b[^?]{0,40}\b(?:bee ?)?"
+                                r"hives?\b[^?]{0,20}\s*[.!]*\s*$", re.I), True),
     # garden pests and diseases said as they are (a hundred-and-fifty-first mixed sweep, 2026-12-17: "the aphids are
     # all over the kale", "the tomatoes have blight", "the leaf miners are in the spinach" went to the model, most
     # with an answer core/garden_trouble had); gated on garden_trouble. Ants or raccoons in the house or the trash
