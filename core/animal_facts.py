@@ -311,7 +311,9 @@ BEES_HOW = (
      " and out and piles of dead bees, wax bits on the landing board. Stop it: reduce the entrance to a bee or two w"
      "ide, close it entirely with screen for a day or so if bad, a robbing screen, and never spill syrup or leave ho"
      "ney frames out. Feed inside the hive, and open hives quickly in a dearth (late summer)."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) harvest (?:the )?honey\b|\bwhen (?:can|should|do) (?:i|we|you) (?:harvest|take|pull) (?:the )?honey\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) harvest (?:the )?honey\b|\bwhen (?:can|should|do) (?:i|we|you) (?:harvest|take|pull) (?:the )?honey\b|"
+     r"\b(?:i|we) (?:need|want|have|plan|'?m going|are going) to (?:harvest|extract|pull) (?:the |some |our |my )?honey\b|"
+     r"\b(?:it'?s )?time to (?:harvest|extract|pull) (?:the )?honey\b",  # said as he means to (sweep 133)
      "Harvesting honey: take only capped frames from the honey supers (80 percent or more capped, so the moisture is"
      " under about 18 percent and it won't ferment), usually mid to late summer, and leave the bees their own stores"
      " for winter: never from the brood boxes. Clear the bees with a bee escape board overnight or a fume board, or "
@@ -382,7 +384,8 @@ BEES = (
      "3 for mites per 100 bees. A sugar roll does the same without killing them: powdered sugar instead, roll it two "
      "minutes, and shake the mites out through a mesh lid. About 2 to 3 per 100 in summer and fall means treat. Count "
      "monthly from spring to fall."),
-    (r"\b(?:varroa|mites?)\b[^?]*\b(?:bees?|hives?|treat\w*|get rid|control\w*|kill\w*)\b|\b(?:treat\w*|get rid of)\b[^?]*\bvarroa\b|"
+    (r"\b(?:varroa|mites?)\b[^?]*\b(?:bees?|hives?|treat\w*|get rid|control\w*|kill\w*)\b|\b(?:bees|hives?)\b[^?]*\bneed"
+     r"(?:s|ing)? (?:treating|treated|a treatment) for (?:varroa )?mites\b|\b(?:treat\w*|get rid of)\b[^?]*\bvarroa\b|"
      r"\btreat\w*\b[^?]*\b(?:bees?|hives?)\b[^?]*\bmites?\b",
      "Varroa mites kill more colonies than anything else, so plan to manage them: count first (ask \"how do I do a "
      "mite count?\") and treat when they pass about 2 to 3 mites per 100 bees in summer and fall. Treatments, each by "
@@ -3415,10 +3418,27 @@ def hen_answer(words: str) -> Optional[str]:
     return next((answer for pattern, answer in HENS + HENS_THREE if re.search(pattern, said, re.I)), None)
 
 
+BEES_FIVE = (  # a hundred-and-thirty-third mixed day (2026-12-17): bees said as they are that no row had; checked last
+    (r"\b(?:bees|hive|colony)\b[^?]*\b(?:are |is )?(?:all )?dead(?: in (?:the |my |our )?(?:hive|box))?\b|\b(?:hive|colony) "
+     r"(?:died|is dead|didn'?t make it)\b|\bdead ?out\b",
+     "A hive that died: close it up so robbers don't spread whatever it had, then look before you clean it. Bees head "
+     "first in the cells with honey a few inches away: they starved in the cold, cut off from their stores. A small "
+     "cluster with no honey left: starvation. White specks (mite droppings) on the cell walls and spotty brood: "
+     "varroa, the most common cause. Brood that's sunken and ropy or smells foul: have it inspected before reusing "
+     "anything (American foulbrood spreads on the equipment). Otherwise freeze the frames two days for wax moths and "
+     "use the comb and honey for a new package or split in spring."),
+    (r"\b(?:bees|honey ?bees)\b[^?]*\b(?:hummingbird|humming bird) feeders?\b",
+     "Bees at the hummingbird feeder: it means a dearth, little nectar out there for them. Use a saucer-style feeder "
+     "with bee guards, which hummingbirds reach and bees can't, take it down for a few days so they forget it, then "
+     "hang it back in a new spot, and keep the sugar to 1 part in 4 of water (a weaker mix draws fewer bees). Never "
+     "put oil or soap on it, which hurts the hummingbirds too."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
-    among them, then `BEES`), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
+    among them, then `BEES`, then `BEES_FIVE`, a hive that died and bees at a hummingbird feeder: sweep 133), or None; any other swarm question or the winter stays BEES_SWARM's and BEES_WINTER's in
     `say`."""
     said = str(words or "")
     first = next((answer for pattern, answer in BEES_FOUR + BEES_TWO + BEES_HOW if re.search(pattern, said, re.I)), None)
@@ -3426,7 +3446,7 @@ def bee_answer(words: str) -> Optional[str]:
         return first
     if re.search(r"\bswarm\w*\b", said, re.I):
         return None
-    return next((answer for pattern, answer in BEES if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in BEES + BEES_FIVE if re.search(pattern, said, re.I)), None)
 
 
 RABBIT_LITTERS_A_YEAR = (4, 5)  # bred back about 2 to 4 weeks after kindling

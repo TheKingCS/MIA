@@ -10214,6 +10214,21 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # bees said as they are (a hundred-and-thirty-third mixed sweep, 2026-12-17: "there's a swarm in my tree", "I got
+    # stung", "the bees are dead in the hive" went to the model); core/animal_facts answers (bee_answer, `BEES_FIVE`),
+    # gated there. A plain "the smoker" (a meat smoker?) still isn't routed, and a sting is only a bee's, a wasp's or
+    # a hornet's, said alone (anything more, like swelling, is the floor's); where a thing is ("the honey is in jars")
+    # and a bare "the super" aren't routed (tests/test_mixed_day_sweep_twenty_eight.py); "I need to harvest honey" is a job
+    # (`_COMMAND_FIRST`), never routed here
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|"
+                                r"our) (?:\w+ )?(?:bees|honey ?bees|hives?|bee ?hives?|colony|queen|brood|honey(?! ?jars?\b)|"
+                                r"comb|bee smoker)\b[^?]{2,60}|there'?s a swarm\b[^?]{0,40}|"
+                                r"there are (?:\w+ )?(?:ants|wax moths|mites|beetles|hive beetles) in (?:my |the |our )?"
+                                r"hives?|(?:the )?wax moths? (?:got|are|have gotten) in\w*[^?]{0,40}|i (?:just )?(?:got|was) "
+                                r"stung(?: by (?:a |the )?(?:bee|honey ?bee|wasp|hornet|yellow ?jacket))?|(?:it'?s )?time to "
+                                r"(?:harvest|extract|pull) (?:the |some |our |my )?honey|i (?:want|'?d like|plan)"
+                                r" to (?:start|get into) (?:beekeeping|keeping bees)|a bear (?:knocked over|got into|tore up|wrecked) "
+                                r"(?:my |the |our )?(?:bee ?)?hives?)\s*[.!]*\s*$", re.I), True),
     # a truck or car's troubles said as they are (a hundred-and-thirty-second mixed sweep, 2026-12-17: "the windshield
     # wipers streak", "the engine is knocking", "my tires are bald" went to the model); core/truck_facts answers
     # (`TRUCK_FIVE`), gated there; a burning smell is core/calm_checks' or the floor's, never this, and a door,
