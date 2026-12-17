@@ -183,7 +183,9 @@ def answer(words: str) -> Optional[str]:
     """Pure logic. The fixed reply for an animal named in an emergency said as it's happening: the vet first, then
     the first thing to do for its kind; None for no animal, no emergency, or a question asked ahead ("how do I treat
     bloat?", `_ASKED_AHEAD`). An everyday sentence that only sounds like one (core/calm_checks.py, DEC-0314: a goat
-    pawing the ground, fish gasping at the surface) has its own words out first."""
+    pawing the ground, fish gasping at the surface) has its own words out first. A poisoning, bloat or quills may
+    take the animals' own fuller answer, but only one about that same emergency (`_own_answer` with its kind,
+    sweep 146)."""
     from core.calm_checks import without
 
     text = without(words).strip()  # a goat pawing, a lamb's band off: their own words out (DEC-0314)
