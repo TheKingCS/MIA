@@ -10260,6 +10260,15 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # the wood shop said as it is, two (a hundred-and-fifty-fifth mixed sweep, 2026-12-17: "the stain won't dry", "the
+    # screw stripped out", "the dust collector lost suction", "the cutting board smells" went to the model, most with
+    # an answer core/craft_rules had or now has in `WOOD_FIVE`); gated on craft_rule. A dull saw blade stays the
+    # model's (sweep 8), and green wood is the stove's (sweep 154).
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our|this) "
+                              r"(?:stain|screws?|board|table ?top|spoon blank|dovetails|pocket(?:[- ]?hole)? screws|dust "
+                              r"collector|cutting board|walnut|oil finish)\b[^?]{2,60}|(?:my|the|our) (?:circular |table |miter )?saw "
+                              r"blade (?:is |keeps )?(?:wandering|drifting)|(?:my|the|our|this) wood has (?:a )?(?:black|"
+                              r"dark|gray|grey|blue) (?:stain|mark)s?[^?]{0,30})\s*[.!]*\s*$", re.I), True),
     # wood heat said as it is, two (a hundred-and-fifty-fourth mixed sweep, 2026-12-17: "the stove won't draw", "the
     # firebrick cracked", "the cord of wood looks short", "the stove door won't close tight" went to the model, the
     # door to a house door's answer); gated on offgrid_rule (`WOODHEAT_THREE`). A bare "the stove is too hot" stays

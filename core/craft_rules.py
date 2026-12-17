@@ -4109,6 +4109,49 @@ MEND_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): mending sai
 )
 
 
+WOOD_FIVE = (  # a hundred-and-fifty-fifth mixed day (2026-12-17): the wood shop said as it is; the
+    # first two rows go first (a gappy joint isn't the how-to, a pocket hole isn't a garment's), the rest last
+    (r"\bdovetails?\b[^?]*\b(?:gaps?|gappy|sloppy|don'?t fit|won'?t close)\b|\bgaps? in (?:the |my )?dovetails?\b",
+     "Gappy dovetails: small gaps take a sliver of the same wood, glued and tapped in on the angle, then pared flush "
+     "once dry; hairline gaps fill with glue and fine sanding dust from that board. Next set: saw on the waste side "
+     "of the line, leave the line, transfer the tails with a knife (not a pencil), chop the baseline from both faces, "
+     "and pare to a test fit rather than sawing to fit."),
+    (r"\bpocket[- ]?(?:hole )?screws?\b[^?]*\b(?:poking|coming|sticking|blew|blowing) (?:through|out)\b|\bpocket holes?\b[^?]*"
+     r"\b(?:through|split\w*|blew out)\b",
+     "Pocket screws poking through: the jig's depth or the screw length doesn't match the board. Set the jig and the "
+     "drill bit's stop collar for the actual thickness (3/4 in stock with a 3/4 in setting, 1 1/4 in screws), and use "
+     "a 1 in screw in 1/2 in stock. Coarse threads for softwood and plywood, fine for hardwood. A tip already through: "
+     "back it out and grind or snip it flush, or use a shorter screw."),
+    (r"\bscrews?\b[^?]*\b(?:stripped|strips|spinning|spins|won'?t (?:tighten|bite|hold))\b|\bstripped (?:the )?(?:screw )?"
+     r"holes?\b",
+     "A stripped screw hole in wood: glue in a few wooden toothpicks or a sliver of wood (or a dowel for a big one), "
+     "snap them off flush, let it dry, and drive the screw again. A slightly longer or thicker screw works in a "
+     "pinch. Next time drill a pilot hole and stop driving when it seats; set a drill's clutch low."),
+    (r"\b(?:black|blue|gray|grey|dark) (?:stains?|marks?|lines?|streaks?)\b[^?]*\b(?:clamps?|steel|iron|nails?|screws?)\b|\b(?:clamps?)\b[^?]*\b(?:black|"
+     r"stain\w*)\b",
+     "Black stains from a clamp: iron meeting tannin in the wood (oak, walnut, cherry) and glue's water. Lighten them "
+     "with oxalic acid (wood bleach): dissolve it in warm water, brush it on, let it dry, repeat, then rinse with "
+     "water and let it dry before sanding (wear gloves and a mask for the dust). Next time put wax paper or tape on "
+     "the clamp bars."),
+    (r"\bdust collector\b[^?]*\b(?:lost|losing|no|weak|poor|not much) (?:suction|pull|air)\b|\bdust collector\b[^?]*\b(?:won'?t|"
+     r"doesn'?t|isn'?t) (?:pick|suck|pull)\w*\b",
+     "A dust collector losing suction: in order, a full bag or bin (empty it at two thirds), a clogged filter (shake, "
+     "brush or blow it out from the clean side; a caked one needs replacing), a clog in the hose or a blast gate "
+     "(feel along it; a wad at an elbow is common), blast gates left open on other machines, and leaky joints. A "
+     "long run of flex hose robs suction: keep it short."),
+    (r"\b(?:circular |table |miter |hand ?)?saw(?: blade)?\b[^?]*\b(?:wander\w*|drift\w*|won'?t cut straight|cuts? crooked)\b",
+     "A saw cut wandering: a dull or gummed blade, the wrong blade (a rip blade for along the grain), feeding too "
+     "fast or twisting the saw, or a fence or guide that isn't parallel. Clamp a straightedge as a guide for a "
+     "circular saw, keep the base flat on the board, and let the blade do the work. On a table saw, check that the "
+     "fence is parallel to the blade (or a hair open at the back) and use a splitter."),
+    (r"\bcutting boards?\b[^?]*\b(?:smells?|stinks?|odor|musty|rancid|sour)\b",
+     "A smelly cutting board: scrub it with coarse salt and half a lemon, or a paste of baking soda and water, rinse, "
+     "and stand it on edge to dry. A sour, rancid smell is the oil: never use olive or vegetable oil, which goes "
+     "rancid; use mineral oil or board butter. Deep knife grooves hold food: sand them out and re-oil. Never soak it "
+     "or run it through the dishwasher."),
+)
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_THREE`, mending said as
     it is, sweep 131: its overalls buckle first, ahead of the backpack strap, and its lost button, broken zipper, holed
@@ -4139,9 +4182,11 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     cloth) is checked first, then `LEATHER` (hides, leather and fiber), then `HOMEMADE` (soap, candles, salves and the home apothecary); `WOOD_THREE`,
     a third round of woodworking, is checked next, and `WOOD_FOUR` (the wood shop's troubles said as they are:
     warping, splitting, a cloudy finish, a drying bowl cracking, a dull blade, tearout, sap through paint) last,
-    filling only what the older rows don't answer."""
+    filling only what the older rows don't answer; then `WOOD_FIVE[2:]` (a stripped screw, a clamp's black stain, a dust
+    collector losing suction, a saw cut wandering, a smelly cutting board: sweep 155), with its gappy dovetails and
+    pocket screws poking through ahead of everything."""
     said = str(words or "")
-    for pattern, answer in MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:]:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in WOOD_FIVE[:2] + MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:] + WOOD_FIVE[2:]:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
