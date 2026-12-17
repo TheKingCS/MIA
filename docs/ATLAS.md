@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2836 files, 581,796 lines; 2836 files describe themselves; 28,848 of 28,994 classes and functions are documented.
+2837 files, 581,878 lines; 2837 files describe themselves; 28,851 of 28,997 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 325,811 lines; 13,654 of 13,732 classes and functions documented
+958 files, 325,850 lines; 13,655 of 13,733 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1454 files, 169,090 lines; 12,742 of 12,810 classes and functions documented
+1455 files, 169,133 lines; 12,744 of 12,812 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2011,6 +2011,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_fifteen.py`: The hundred-and-fifteenth mixed day sweep: the house said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty.py`: The hundred-and-fiftieth mixed day sweep: sheep, said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_one.py`: A hundred-and-fifty-first mixed day (2026-12-17): garden pests and diseases said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_fifty_three.py`: A hundred-and-fifty-third mixed day (2026-12-17): canning and keeping food said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty_two.py`: A hundred-and-fifty-second mixed day (2026-12-17): bees said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_five.py`: The hundred-and-fifth mixed day sweep: the well, the pump and the water said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_forty.py`: The hundred-and-fortieth mixed day sweep: plumbing, said as it is.

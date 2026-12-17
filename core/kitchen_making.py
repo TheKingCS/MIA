@@ -2921,6 +2921,43 @@ PRESERVING_THREE = (  # a hundred-and-thirty-seventh mixed day (2026-12-17): pre
 )
 
 
+
+def _preserving(start: str) -> str:
+    """Pure logic. The answer (from `CANNING`, `STORAGE` or `PRESERVING_THREE`) that begins with `start`, so a later row
+    says the same thing without a copy."""
+    return next(answer for _, answer in CANNING + STORAGE + PRESERVING_THREE if answer.startswith(start))
+
+
+PRESERVING_FOUR = (  # a hundred-and-fifty-third mixed day (2026-12-17): preserving and keeping food said as it is; last
+    (r"\bkombucha\b[^?]*\b(?:white|film|skin|layer|scoby|scum|fuzz\w*|mold\w*)\b",
+     "A kombucha's top: a new, pale, rubbery layer forming across the top (smooth or lumpy, with brown strings "
+     "hanging under it) is the new SCOBY, which is what you want. Mold is dry, fuzzy and raised, in round spots of "
+     "white, green, blue or black: throw the whole batch and the SCOBY out, wash everything, and start again with "
+     "more starter tea (at least 10% of the batch) so it's sour enough from the start."),
+    (r"\b(?:frozen|freezer)\b[^?]*\b(?:corn|beans|peas|broccoli|vegetables|veggies)\b[^?]*\b(?:mushy|soggy|limp|soft)\b",
+     "Mushy frozen vegetables: they weren't blanched long enough, or blanched too long, or froze slowly. Blanch by the "
+     "chart (corn on the cob 7 to 11 minutes by size, cut corn 4, green beans 3), chill in ice water just as long, "
+     "dry them, and freeze spread on a tray before bagging. Cook them from frozen, briefly; a mushy batch is still "
+     "fine in soups and casseroles."),
+    (r"\b(?:squash|pumpkins?|butternut|acorn squash)\b[^?]*\b(?:in storage|stored|in the (?:basement|cellar|root cellar|"
+     r"pantry|garage))\b[^?]*\b(?:soft|soft spots?|rot\w*|mushy)\b",
+     _preserving("Winter squash going soft in storage")),
+    (r"\b(?:fermented |sour |crock )?pickles\b[^?]*\b(?:slimy|slippery|soft and slimy)\b|\bslimy (?:fermented )?pickles\b",
+     "Slimy fermented pickles: throw them out. Slime means the wrong bacteria took over: too little salt, too warm, "
+     "or pickles poking above the brine. Next batch: about 5% brine (3 tbsp pickling salt to a quart of water), "
+     "every cucumber held under with a weight, the blossom ends cut off, and a cool spot, 60 to 75 F. A scum on top "
+     "you skim off is normal; slime on the pickles themselves isn't."),
+    (r"\b(?:jam|jelly|preserves)\b[^?]*\b(?:crystals?|crystallized|grainy|gritty|sugary)\b|\bcrystals? in (?:the |my )?"
+     r"(?:jam|jelly)\b",
+     "Crystals in jam or jelly: too much sugar, sugar left undissolved on the sides of the pot, or cooked too long or "
+     "too slowly. In grape jelly they're often tartrate crystals: let grape juice stand overnight in the fridge and "
+     "strain it before making jelly. It's safe; warm a jar in hot water to melt them. Next time stir the sugar in "
+     "until it's fully dissolved and wipe the pot's sides."),
+    (r"\b(?:beans|corn|jars?|tomatoes|vegetables)\b[^?]*\blost (?:liquid|water|juice|brine|syrup)\b",
+     _preserving("Liquid lost from jars")),
+)
+
+
 def _baking(start: str) -> str:
     """The `BAKING` answer that starts with `start`: one answer said two ways stays one answer (sweep 148)."""
     return next(answer for _, answer in BAKING if isinstance(answer, str) and answer.startswith(start))
@@ -2976,9 +3013,11 @@ def making_food(context, words: str = "") -> Optional[str]:
     going soft: sweep 137), then `BAKING_THREE`, baking troubles said as they are (a burnt bottom, dry dough, a
     stuck cake, dough that won't stretch, sour bread, dead yeast, a soggy pie bottom, crumbly cornbread, tops too
     brown: sweep 148), then `COOKING_THREE[1:]`, cooking troubles (burnt onions, bitter garlic, fish falling
-    apart (bacon curling stays the model's, sweep 78): sweep 149; its watery scrambled eggs row ahead of `COOKING`'s rubbery eggs), last), or None."""
+    apart (bacon curling stays the model's, sweep 78): sweep 149; its watery scrambled eggs row ahead of `COOKING`'s rubbery eggs), then
+    `PRESERVING_FOUR`, keeping food said as it is (kombucha's top, mushy frozen vegetables, squash soft in storage,
+    slimy fermented pickles, jam crystals, beans that lost liquid: sweep 153), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:]:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None
