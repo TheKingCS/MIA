@@ -4523,15 +4523,60 @@ PETS_FIVE = (  # a hundred-and-forty-fifth mixed day (2026-12-17): a dog's troub
 )
 
 
+PETS_SIX = (  # a hundred-and-forty-sixth mixed day (2026-12-17): a cat's troubles said as they are; the limp row
+    # ahead of the dog's limp row, the rest last of the pets'
+    (r"^(?![^?]*\b(?:ate|eaten|got into|chewed|licked|drank|swallowed|poison\w*|antifreeze)\b)[^?]*?\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\blimp\w*\b",
+     "A limping cat: look at the paw and leg for a thorn, a torn claw, or a swollen, hot, sore spot. A swelling from a bite or scratch that's tender, often with a fever and the cat hiding or off its food, is an abscess (cats fight and the punctures seal over): a vet drains it and gives antibiotics. Not putting the leg down at all, a dangling leg, or after a fall or a car: a vet today."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\babscess\w*\b",
+     "A cat abscess: a soft, warm swelling from a bite that sealed over, often on the face, legs or the base of the tail, with a fever and the cat quiet or off its food. If it's burst, flush it with warm salt water twice a day. Either way a vet should see it, since most need draining and antibiotics. Fixing a tomcat cuts the fights that cause them."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bdrool\w*\b",
+     "A cat drooling: purring and kneading on your lap, a little drool is happiness. Otherwise: bad teeth or a sore mouth (look for red gums, a broken tooth, a string caught under the tongue: never pull a string), nausea, or something it licked or chewed (a plant like a lily, a cleaner, a flea product meant for dogs): a vet today for those, now if it may have licked a poison."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:sneez\w*|runny nose|snotty|stuffy|congested)\b",
+     "A cat sneezing or with a runny nose is usually a cat cold (an upper respiratory virus): watery eyes, sneezing, clear snot. Keep it warm, wipe its nose, run a steamy shower with it in the room, and tempt it with warmed, smelly food, since a cat that can't smell may stop eating. A vet if it stops eating for a day, the snot turns thick and yellow or green, it breathes with its mouth open, or it's a kitten."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:losing weight|lost weight|getting thin|skinny|too thin)\b",
+     "A cat losing weight: in an older cat that's eating well or more, the usual causes are an overactive thyroid, diabetes or kidney disease, which a blood test sorts out. Eating less: bad teeth or illness. In a young or outdoor cat: worms (deworm it). Any steady weight loss deserves a vet visit this month, sooner if it's eating little."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bdrink\w* (?:a lot|so much|too much|more|all the time)\b",
+     "A cat drinking a lot: cats usually drink little, so a lot is worth a vet visit this week: kidney disease, diabetes and an overactive thyroid are the common causes, especially in older cats. Note whether it's peeing more (bigger clumps in the litter). Straining to pee with little coming out is different: an emergency, a vet now."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:ear mites?|mites in (?:its|his|her) ears|ears? (?:are )?(?:dirty|black|itchy))\b",
+     "Ear mites in a cat: dark, crumbly gunk like coffee grounds in the ears, scratching and head shaking, most in kittens and barn cats. A vet confirms it and gives a single-dose treatment (a spot-on or ear drops); treat every cat and dog in the house, since they pass it around. Clean the gunk out gently with an ear cleaner first."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:yowl\w*|howl\w*|crying|meowing|wailing)\b[^?]*\b(?:at night|all night|nonstop|a lot|constantly)\b",
+     "A cat yowling at night: an unspayed female in heat (spay her), a tom smelling one, a cat bored after sleeping all day (play hard with it before bed and feed its last meal late), or another cat outside. A sudden start in an older cat can be an overactive thyroid, high blood pressure or confusion with age: a vet."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bdandruff\b|\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:flaky|dry) (?:skin|coat)\b",
+     "A cat with dandruff: dry winter air, too little fat in the diet, or a cat that can't groom its back (overweight or stiff with age). Brush it a few times a week, add a fish oil for cats, and run a humidifier in dry weather. Dandruff that moves is mites (walking dandruff, contagious): a vet. Itching or bald patches: fleas first."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:grooming|licking) (?:too much|itself bald|herself bald|himself bald|a lot|constantly)\b|\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bover-?groom\w*\b",
+     "A cat grooming too much (thin or bald patches, often on the belly or legs): fleas or a flea allergy first, even if you see none (treat every pet, every month); then a food allergy, pain under the spot (licking over the bladder can be a bladder problem), or stress from a change at home. A vet if treating fleas doesn't help in a month."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bbit\w*\b[^?]*\bwhen (?:i|we) pet\b|\bpetting\b[^?]*\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bbit\w*\b",
+     "A cat that bites while you pet it (petting aggression) is saying it's had enough. Watch for the warning: the tail twitching or thumping, skin rippling, ears turning back, a still stare, and stop before the bite. Keep pets short, on the head and cheeks, not the belly or back end. Never punish it. A cat that suddenly bites when touched in one spot may be sore there: a vet."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:pooping|pooped|poops) (?:on the floor|outside the (?:litter )?box|in the house|on the rug|on the bed)\b",
+     "A cat pooping outside the box: the box first: scoop daily, one more box than cats, in a quiet spot, big enough, unscented litter, no hood or liner it dislikes. Then pain: constipation, arthritis making the box's edge hard to climb (a low-sided box), or diarrhea it can't make it with. A new cat, a move, or a dog by the box: stress. Clean spots with an enzyme cleaner so it doesn't return."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bconstipat\w*\b",
+     "A constipated cat: no poop for two days, or small, hard, dry ones. More water helps most: wet food, water added to it, a fountain. A little plain canned pumpkin (a teaspoon) in its food adds fiber, and brushing cuts hairballs. Straining in the box with nothing coming out could be a blocked bladder, not constipation: in a male cat that's an emergency, a vet now. No poop for three days, or throwing up: a vet."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bbad breath\b|\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bbreath (?:smells|stinks)\b",
+     "A cat with bad breath is almost always its teeth: tartar, red gums, or a painful tooth, very common after age 3. A vet dental cleaning fixes it; brushing with a cat toothpaste and dental treats slow it. Breath that smells like urine or ammonia can be kidney disease, and sweet or fruity can be diabetes: a vet soon."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:keeps getting out|keeps escaping|got out again|keeps slipping out|darts? out)\b",
+     "A cat that keeps getting out: find how: watch it, check screens, a dryer vent, a gap under a door or a door it darts through. Give it a place to wait away from the door and toss a treat there as you come in. A catio or a window perch gives it the outdoors safely. Spaying or neutering takes a lot of the urge away. Make sure it's chipped and wears a breakaway collar with your number."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bin heat\b",
+     "A cat in heat: yowling, rolling, rubbing, and raising her back end, every 2 to 3 weeks through spring and summer until she's bred or spayed. Keep her inside and away from toms (she can get pregnant from 4 months old). Spaying ends it and protects her from womb infections and breast cancer; most vets spay a cat in heat or wait a week after. A heating pad and play may calm her meanwhile."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:won'?t|doesn'?t|refuses to) (?:use|go through) (?:the )?(?:cat|pet) (?:door|flap)\b",
+     "Teaching a cat the cat door: tape the flap open first so it's just a hole, and toss treats or its dinner through. Then lower the flap partway, then all the way, pushing it open for it a few times while it watches. Some cats hate the flap's noise or touch: a clear flap or a lighter one helps. Never push the cat through."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\bfight\w*\b[^?]*\b(?:neighbou?r'?s|stray|other|outside|feral)\b",
+     "A cat fighting a neighbor's or stray cat: fights cause abscesses and spread FIV and feline leukemia, so make sure yours is vaccinated and neutered. Keep it in at night, when most fights happen. Block its view of the other cat from the windows if it's upset indoors. Check it over after any fight for punctures: a swelling a few days later is an abscess for the vet."),
+    (r"\b(?:cats?|cat's|kittens?|kitten's|kitty|barn cats?)\b[^?]*\b(?:lump|growth|mass)\b(?![^?]*\b(?:from|hit|bumped|fell|banged)\b)",
+     "A lump on a cat: in cats more lumps are serious than in dogs, so see a vet for any new lump, especially one that grows, is hard, or is stuck down, and one where a shot was given. A soft, warm, sore swelling after a fight is usually an abscess. A lump on a female's belly along the nipple line: a vet soon (breast tumors are common in unspayed cats)."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
     """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_FIRST`, a barn
     cat that keeps disappearing, then `PETS_HOW`, then
     `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone,
     then `PETS_FIVE`: barking, head shaking, cracked pads, eating poop, drinking, hair loss, a lump, panting, goopy
-    eyes: sweep 145),
+    eyes: sweep 145, then `PETS_SIX[1:]`: a cat's abscess, drooling, sneezing, weight loss, drinking, ear mites,
+    yowling, dandruff, overgrooming, biting when petted, pooping outside the box, constipation, breath, getting out,
+    heat, the cat door, fights, a lump: sweep 146; its limp row ahead of the dog's, so a cat isn't told about a dog),
     or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR + PETS_FIVE
+    return next((answer for pattern, answer in PETS_SIX[:1] + PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR + PETS_FIVE + PETS_SIX[1:]
                  if re.search(pattern, said, re.I)),
                 None)
 

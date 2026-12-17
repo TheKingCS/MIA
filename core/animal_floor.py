@@ -192,7 +192,7 @@ def answer(words: str) -> Optional[str]:
     found = _kind(text)
     if found is None:
         return None
-    own = _own_answer(words) if found[0] in _OWN_KINDS else None
+    own = _own_answer(words, found[0]) if found[0] in _OWN_KINDS else None
     if own is not None:
         return own
     return VET_FIRST + found[1]
@@ -203,10 +203,12 @@ def answer(words: str) -> Optional[str]:
 _OWN_KINDS = ("poison", "bloat", "quills")
 
 
-def _own_answer(words: str) -> Optional[str]:
+def _own_answer(words: str, kind: str = "") -> Optional[str]:
     """Pure logic. The animals' own specific answer for this emergency when it already sends him to the vet (a dog's
     grapes or antifreeze, a goat's bloat), so the floor never takes a fuller answer's place; None otherwise (no
-    answer, one that doesn't name the vet, a gestation's length or "which animal?")."""
+    answer, one that doesn't name the vet, a gestation's length or "which animal?"), and None too when the answer
+    isn't about this emergency's `kind` (`_ABOUT`): "my cat ate a lily and is limping" once got a limp's answer in
+    place of the poisoning's (sweep 146)."""
     from types import SimpleNamespace
 
     from core import animal_facts
@@ -217,7 +219,19 @@ def _own_answer(words: str) -> Optional[str]:
         return None
     if not own or " carries about " in own[:40] or own.startswith("Which animal?") or "vet" not in own.lower():
         return None
+    about = _ABOUT.get(kind)
+    if about is not None and not about.search(own):
+        return None  # an answer about something else said in the same breath (a limp), never the emergency's
     return own
+
+
+# What an own answer must speak of to stand in for each kind's floor (sweep 146)
+_ABOUT = {
+    "poison": re.compile(r"\b(?:poison\w*|toxic\w*|antifreeze|xylitol|chocolate|grapes|raisins|lil(?:y|ies)|"
+                         r"rat bait|bait|throw up|vomit\w*)\b", re.I),
+    "bloat": re.compile(r"\bbloat\w*\b", re.I),
+    "quills": re.compile(r"\bquills?\b|\bporcupine\b", re.I),
+}
 
 
 def respond(words: str, history: list) -> Optional[str]:
