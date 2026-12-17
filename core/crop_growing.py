@@ -2358,8 +2358,85 @@ FALL_GARDEN = (  # a fall sweep (2026-12-13): the garden into fall, spring bulbs
 )
 
 
+SEEDLINGS_TWO = (  # a hundred-and-twenty-eighth mixed day (2026-12-17): seed starting and the greenhouse said as
+    # they are; after the older tables, whose answers stand where they match
+    (r"\b(?:fungus )?gnats\b[^?]*\b(?:seed ?trays?|seedlings?|starts|flats|pots|greenhouse|potting (?:soil|mix))\b|"
+     r"\bfungus gnats\b",
+     "Fungus gnats in seed trays: their larvae live in wet mix and can chew seedling roots. Let the top half inch dry "
+     "between waterings and water from below, set yellow sticky cards just above the trays for the adults, and "
+     "for the larvae water with BTI (mosquito bits soaked in the water) or a light layer of sand on top. A fan "
+     "helps too."),
+    (r"\bpeppers?\b[^?]*\b(?:won'?t|didn'?t|aren'?t|not) (?:germinat\w*|sprout\w*|come up|coming up)\b|"
+     r"\bpepper seeds?\b[^?]*\b(?:slow|nothing|won'?t)\b",
+     "Peppers are slow and want heat: 80 to 85 F soil on a heat mat (a thermostat keeps it there), and then 7 to 14 "
+     "days, hot peppers up to 3 weeks or more. Keep the mix moist, not wet, under a dome. Old seed (past 2 or 3 years) "
+     "germinates poorly: test 10 in a damp paper towel in a bag on the mat. Cold soil is the usual reason nothing "
+     "came up."),
+    (r"\baphids?\b[^?]*\b(?:greenhouse|seedlings?|starts|indoors|grow (?:room|tent))\b|"
+     r"\b(?:greenhouse|seedlings?|starts)\b[^?]*\baphids?\b",
+     "Aphids in a greenhouse: they multiply fast with no rain or predators, so start now. Wipe or spray them off with "
+     "water, then insecticidal soap on every leaf's underside every 5 to 7 days for a few weeks; cut off the worst "
+     "shoots. Ladybugs or lacewing larvae (sold for greenhouses) work once it's closed up. Check new plants before "
+     "they come in, and go easy on nitrogen: soft lush growth draws them."),
+    (r"\bwhite ?fl(?:y|ies)\b",
+     "Whiteflies: yellow sticky cards among the plants catch the adults and show how many there are; spray the leaves' "
+     "undersides with insecticidal soap or neem every 5 to 7 days for three weeks to get each hatch; vacuum the "
+     "adults off early in the morning when they're slow. In a greenhouse, Encarsia wasps control them for good. "
+     "Throw out a badly infested plant rather than let it seed the rest."),
+    (r"\b(?:starts|seedlings?|transplants|plants)\b[^?]*\b(?:too big for (?:their|the) (?:pots?|cells?|trays?)|outgrow\w*|"
+     r"root ?bound|roots (?:coming out|out the bottom))\b",
+     "Starts too big for their pots: pot them up into the next size (a 4-inch pot or a quart), tomatoes buried "
+     "deeper up the stem (they root along it). Water them first, ease them out, and keep them out of strong sun a "
+     "day. If it's nearly planting time, harden them off and plant out instead; a cooler spot and less water slows "
+     "them a little meanwhile."),
+    (r"\bgrow ?lights?\b[^?]*\b(?:too far|too high|how (?:far|close|high))\b|\bhow (?:far|close|high)\b[^?]*\bgrow ?lights?\b",
+     "Grow lights: LED shop lights or grow lights 2 to 4 inches above the seedlings (fluorescent tubes the same; "
+     "strong LED panels 12 to 18 in, by their maker), raised as the plants grow, on 14 to 16 hours a day on a timer. "
+     "Too far and they stretch, leggy and pale; too close with a hot light and the tips bleach or crisp."),
+    (r"^(?=[^?]*\bcucumbers?\b)(?=[^?]*\bgreenhouse\b)(?=[^?]*\b(?:won'?t|aren'?t|not|no) (?:set|setting|fruit\w*|making)\b)",
+     "Greenhouse cucumbers not setting: no bees inside. Hand pollinate in the morning: pick a male flower (no tiny "
+     "cucumber behind it), peel back its petals and brush it onto the center of each female flower (the one with the "
+     "baby cucumber), or use a small brush. Or grow a parthenocarpic variety, which sets fruit without pollination. "
+     "Above about 90 F the flowers drop either way: vent and shade."),
+    (r"\b(?:lettuce|spinach|cilantro|arugula|greens)\b[^?]*\bbolt\w*\b[^?]*\bgreenhouse\b|"
+     r"\bgreenhouse\b[^?]*\b(?:lettuce|spinach|cilantro|arugula|greens)\b[^?]*\bbolt\w*\b",
+     "Greens bolting in the greenhouse: heat and long days set them off, and a greenhouse runs warm. Pull the bolted "
+     "ones (the leaves turn bitter); grow greens there in the cool months, and in spring vent hard, add 30 to 40% "
+     "shade cloth, keep them watered, and sow bolt-resistant kinds (summer crisp and romaine lettuce). Sow a little "
+     "every two weeks so there's always young ones."),
+    (r"\bonion (?:seedlings?|starts|sprouts)\b[^?]*\b(?:falling over|flopp\w*|fall over|lying down|bend\w*)\b",
+     "Onion seedlings flopping over is normal: their thin grassy tops can't stand tall. Trim them back to 3 or 4 "
+     "inches with scissors every few weeks (the trimmings are good to eat); it makes sturdier plants with thicker "
+     "necks. Pinched, dark stems at the soil line, though, is damping off: more air and less water."),
+    (r"\b(?:seedlings?|starts)\b[^?]*\b(?:growing (?:so |really |too )?slow\w*|not growing|stunted|haven'?t grown)\b",
+     "Seedlings growing slowly: usually cold (most want 65 to 75 F air, peppers and tomatoes warmer), too little "
+     "light (14 to 16 hours, lights 2 to 4 in above), or hungry once their true leaves are out (a half-strength "
+     "fertilizer every week or two: plain seed starting mix has almost no food). Soggy mix stunts roots too; let it "
+     "dry a little between waterings."),
+    (r"\bgreenhouse (?:floor|path)\b[^?]*\b(?:mud\w*|wet|puddl\w*|soggy)\b",
+     "A muddy greenhouse floor: lay landscape fabric and 3 to 4 inches of gravel or wood chips on the paths (pavers or "
+     "bricks on sand for a firmer walk), keep water from running in under the walls with a ditch or gutter outside, "
+     "and fix drips from the roof and hoses. Some damp floor in summer helps humidity; in winter it breeds mold, so "
+     "keep it drier and move the air."),
+    (r"\b(?:potting soil|potting mix|seed starting mix|seed mix|soil in (?:the|my) (?:trays?|pots))\b[^?]*\b(?:crust\w*|"
+     r"hard (?:on|on top)|caked|won'?t (?:soak|take) (?:up )?water)\b",
+     "Crusty potting mix: it dried out, or overhead watering packed the top, and seedlings struggle to push through. "
+     "Break it gently with a fork, water from below (set the tray in an inch of water 20 minutes), and keep it from "
+     "drying out. A thin top layer of vermiculite over newly sown seeds keeps it from crusting. Mix that sheds water "
+     "has gone dry: soak it from below until it's dark all through."),
+    (r"\b(?:my |the )?seeds?\b[^?]*\b(?:rotted|rotting|rot|went moldy|moldy)\b",
+     "Seeds that rot before sprouting sat too cold and too wet: in cold soil they take up water but can't grow, and "
+     "fungi move in. Start them warmer (a heat mat for most, 70 to 85 F), keep the mix moist but not soggy, use fresh "
+     "sterile seed starting mix and clean trays, and sow at the depth on the packet. Big seeds outdoors (beans, corn, "
+     "squash) wait until the soil is past about 60 F."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`SPRING_GARDEN`, beds in spring, row covers
+    """Pure logic. The growing guidance or trouble his words ask about (`SEEDLINGS_TWO`, seed starting and the greenhouse
+    said as they are: gnats, slow peppers, aphids and whiteflies, starts too big, grow light height, cucumbers not
+    setting, greens bolting, flopping onion seedlings, slow seedlings, a muddy floor, crusty mix and rotted seeds: sweep
+    128, after `INDOOR_TWO` so the older rows' fuller answers stand; `SPRING_GARDEN`, beds in spring, row covers
     off and strawberries uncovered, greenhouse and seed-starting troubles said as they are, `SUMMER_GARDEN`, drought, tomatoes in the heat and dry compost, and `FALL_GARDEN`, the garden into fall, spring bulbs,
     beans dried on the vine, a cover crop for clay, a pallet compost bin and seeds kept over winter, first; `BERRIES`, a berry patch's questions, next;
     `WATERING`, watering the garden, next; `SOIL_BASICS`, compost and soil
@@ -2372,7 +2449,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO + SEEDLINGS_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

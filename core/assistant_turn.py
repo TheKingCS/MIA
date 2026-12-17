@@ -10214,6 +10214,18 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # seed starting and the greenhouse said as they are (a hundred-and-twenty-eighth mixed sweep, 2026-12-17: "the
+    # greenhouse gets too hot", "there are gnats in my seed trays", "the peppers won't germinate" went to the model);
+    # core/crop_growing answers, gated there
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\d)(?:(?:there(?:'s| is| are) )?(?:(?:fungus )?gnats|white ?fl(?:y|ies)|"
+                             r"aphids|mold) (?:in|on|all over) (?:my|the|our) [^?]{3,40}|"
+                             r"(?:white ?fl(?:y|ies)|aphids) (?:are|is) (?:in|on|all over) (?:my|the|our) [^?]{3,40}|"
+                             r"(?:my|the|our) (?:seedlings?|seeds|starts|transplants|seed ?trays?|flats|greenhouse(?: plants?| "
+                             r"floor| tomatoes| cucumbers)?|grow ?lights?|heat mat|potting (?:soil|mix)|seed starting mix|"
+                             r"(?:pepper|tomato|onion|lettuce) (?:seeds|seedlings|starts)|peppers|cucumbers in the "
+                             r"greenhouse|(?:lettuce|spinach|greens|cilantro)(?=[^?]*\bgreenhouse\b))\b[^?]{2,50}|"
+                             r"how long (?:do|does|should) (?:my |the )?(?:seedlings|starts|transplants|plants) (?:need to )?"
+                             r"harden(?:ing)? off)\s*[?.!]*\s*$", re.I), True),
     # a dog's or cat's troubles said as they are (a hundred-and-twenty-seventh mixed sweep, 2026-12-17: "the dog won't
     # eat", "the dog got skunked", "the dog bit someone" went to the model); core/animal_facts.pet_answer answers,
     # gated there (nothing for "the dog is sleeping"), its own tool so a dog never gets a livestock answer; never a
