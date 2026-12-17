@@ -3382,6 +3382,41 @@ BEES_TWO = (
 )
 
 
+GOATS_FOUR = (  # a hundred-and-thirty-eighth mixed day (2026-12-17): goats said as they are that no row had; last
+    (r"\b(?:goats?|sheep|does?|bucks?|ewes?)\b[^?]*\b(?:scratch\w*|itch\w*|rubbing (?:on|against)|biting (?:at )?themselves)\b",
+     "Goats or sheep scratching a lot: lice are the usual cause in winter (part the hair along the back and neck in "
+     "good light: tiny gray or tan bugs, white nits on the hairs). A pour-on or a powder made for goats or sheep "
+     "treats them, repeated in 2 weeks for the hatch, the whole herd at once. Crusty, hairless patches around the "
+     "ears, face or legs are mites (mange): that needs the vet's treatment. Also check for low copper or zinc, which "
+     "shows as a rough, faded coat."),
+    (r"\b(?:goats?|sheep)\b[^?]*\b(?:won'?t|don'?t|refuse to|aren'?t|stopped) (?:eat\w*|touch\w*)(?: (?:the|their|any|this|new))? hay\b",
+     "Goats turning up their noses at hay: they're picky and won't eat hay that's been on the ground, stepped on or "
+     "breathed on, so feed it in a rack off the ground, a little at a time. Smell it: musty or dusty hay, or mold, "
+     "they rightly refuse (and it can make them sick). Coarse, stemmy hay gets picked over; a leafier cutting or some "
+     "alfalfa mixed in helps. A goat refusing everything, not just hay, is sick: take its temperature."),
+    (r"\bgoat kids\b[^?]*\b(?:butt\w*|head ?butt\w*|fight\w*|ramming)\b|\bkids\b[^?]*\bbutt\w* (?:each other|heads)\b[^?]*\b(?:goats?|"
+     r"pen|barn)\b",
+     "Goat kids butting each other is normal play and how they sort out who's boss; it's rarely a problem among "
+     "kids. Step in only if one is being kept from food or water or is hurt, or if a bigger goat is hammering a "
+     "small one: then give it its own space at feeding. Don't play pushing games with them yourself, especially "
+     "bucklings: it teaches them to butt people, which is dangerous once they're grown."),
+    (r"\b(?:goats?|sheep)\b[^?]*\b(?:ate|eaten|got into|eating)\b[^?]*\broses?\b",
+     "Roses aren't poisonous to goats; they love them, thorns and all, so expect the bushes to suffer more than the "
+     "goat. Plants that do poison goats include azaleas and rhododendrons, mountain laurel, yew, cherry leaves gone "
+     "wilted, oleander, and nightshades. Ate one of those, or something you're unsure of: call your vet now."),
+    (r"\b(?:goats?|sheep)\b[^?]*\b(?:runny|snotty|drippy) nose\b|\bnasal discharge\b",
+     "A goat with a runny nose: clear and thin, with a normal temperature (101.5 to 103.5 F) and eating well, is often "
+     "dust, a cold snap or an irritation: watch it and keep the barn aired but not drafty. Thick, yellow or green "
+     "snot, a fever, a cough, fast breathing or going off feed is pneumonia: call your vet, since it moves fast. "
+     "Snot with sneezing and head shaking in summer can be nasal bots."),
+    (r"\b(?:goats?|sheep|does?|ewes?)\b[^?]*\b(?:losing weight|lost weight|getting (?:thin|skinny)|is thin|is skinny|bony)\b",
+     "A goat losing weight, the usual causes in order: worms (check the eyelids' color with FAMACHA and do a fecal: "
+     "barber pole is the big one), not enough feed or being pushed off it by the others, teeth (an older goat that "
+     "drops wads of cud), and a heavy milker or a doe nursing twins. A thin goat that's eating well and wormed may "
+     "have Johne's or CL: your vet can test for both."),
+)
+
+
 def stock_answer(words: str) -> Optional[str]:
     """Pure logic. The herd's care his words ask (`PREDATORS`, predators and guardians, checked first; then `STOCK_THREE`, a thirty-second sweep's herd and flock
     troubles said as they are; `GOATS_THREE`, a third goat round's
@@ -3401,9 +3436,10 @@ def stock_answer(words: str) -> Optional[str]:
     rabbits' breeding, ducks, turkeys), then `GOATS_TWO` (grain, kidding, kids and hay, how many, dairy and meat
     breeds, minerals and copper, a temperature, urinary calculi, shelter), then `PIGS_TWO` (what not to feed, an
     electric fence, a wallow, piglets' iron, pasture, loading, shelter, smell, chickens, feeders, heat stress, grass,
-    manure, a shot, how many), or None."""
+    manure, a shot, how many), then `GOATS_FOUR`, goats said as they are (scratching, refusing hay, kids butting,
+    roses eaten, a runny nose, losing weight: sweep 138), last, or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO
+    return next((answer for pattern, answer in PREDATORS + STOCK_THREE + GOATS_THREE + HORSES + HORSES_TWO + DUCKS_TWO + FOWL_TWO + FOWL + RABBITS_TWO + RABBITS + SHEEP_THREE + SHEEP_TWO + CATTLE_TWO + STOCK + GOATS_TWO + PIGS_TWO + GOATS_FOUR
                  if re.search(pattern, said, re.I)),
                 None)
 

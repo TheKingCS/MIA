@@ -10214,6 +10214,16 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # goats and sheep said as they are (a hundred-and-thirty-eighth mixed sweep, 2026-12-17: "the goats are
+    # scratching a lot", "the lamb is rejected", "my goat is losing weight" went to the model, half with an answer
+    # core/animal_facts had); gated on `say`. "The kids" alone may be children, so only goat kids or disbudding;
+    # breeding and due dates have their own tools, a goat or ram at a person is a hurt, and lamb stew is food
+    # (tests/test_mixed_day_sweep_one_hundred_and_one.py, _seven.py and _ten.py)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:due date|due|breed\w*|bred|pulled (?:out )?(?:her |his )?(?:hair|"
+                                r"fur)|stew|chops|roast|meat|jerky|me|my (?:son|daughter|wife|husband|kid))\b)"
+                                r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) "
+                                r"(?:\w+ )?(?:goats?|goat's|sheep|sheep's|lambs?|ewes?|rams?|bucks?|does|wethers?|goat kids)\b"
+                                r"[^?]{2,60}|(?:the |my |our )?kids need (?:to be )?disbudd\w*)\s*[.!]*\s*$", re.I), True),
     # canning and keeping food said as they are (a hundred-and-thirty-seventh mixed sweep, 2026-12-17: "the lids are
     # bulging", "a jar cracked in the canner", "the jelly is too runny" went to the model, most with an answer
     # core/kitchen_making had); answered there (`PRESERVING_THREE`), gated; anything still in the garden, on the vine
