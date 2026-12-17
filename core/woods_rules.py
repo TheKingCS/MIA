@@ -1533,12 +1533,110 @@ CAMP = (
 )
 
 
+HUNT_TWO = (  # a hundred-and-thirtieth mixed day (2026-12-17): hunting and fishing troubles said as they are; last,
+    # so the older rows' answers stand
+    (r"\bfish\b[^?]*\b(?:steal\w*|stole|taking|take|nibbl\w*|pick\w* off)\b[^?]*\bbait\b",
+     "Fish stealing the bait: they're small fish, or the hook is too big for their mouths. Go to a smaller hook with "
+     "the bait threaded on so the point is near its end, not dangling; use a tougher bait (a piece of worm threaded "
+     "up the shank, a cut bait with skin, or a plastic); and set the hook at the first steady pull instead of waiting."),
+    (r"\b(?:los\w*|lost)\b[^?]*\bfish\b[^?]*\b(?:net|boat|bank|shore|landing)\b|\bfish\b[^?]*\b(?:come|came|comes|coming) "
+     r"(?:off|unhooked)\b",
+     "Losing fish near the net: a dull hook (touch it up with a file; it should catch on a thumbnail), a slack line "
+     "(keep the rod tip up and steady pressure), the drag set too tight (it should slip at about a third of the "
+     "line's strength), or rushing it: tire the fish and lead it head-first into the net, never stab at its tail."),
+    (r"\b(?:can'?t|cannot|couldn'?t|don'?t|didn'?t)\b[^?]*\b(?:find|see|seeing)\b[^?]*\bdeer\b|\bno deer\b|"
+     r"\bdeer\b[^?]*\b(?:hard to find|nowhere|disappeared|aren'?t (?:moving|around|out))\b",
+     "Finding deer: scout for fresh sign, not old: tracks, droppings, rubs, scrapes, and trails between where they bed "
+     "(thick cover, south slopes in the cold) and where they eat (acorns, field edges, clover, browse). Hunt the "
+     "first and last hour of light, sit the edges between, and watch the wind. Pressure pushes them to thick cover "
+     "and into moving at night: go further in, or hunt midweek."),
+    (r"\bdeer\b[^?]*\b(?:keep |keeps )?(?:seeing|spotting|smelling|winding|busting|bust|snort\w* at) me\b",
+     "Deer seeing or smelling you: hunt with the wind in your face (check it with a puff of powder or milkweed), "
+     "never with it at your back toward where they'll come from. Sit still against a tree or in cover rather than "
+     "skylined, move only when their heads are down or behind cover, and get in early and quiet. Wash clothes in "
+     "scent-free soap and keep them out of the kitchen and truck smells."),
+    (r"\b(?:rifle|gun|scope|shotgun|muzzleloader)\b[^?]*\b(?:isn'?t|not|needs to be|needs) (?:sighted|zeroed)\b|"
+     r"\bsight (?:my |the )?(?:rifle|gun|scope) in\b|\bsight\w* in (?:my |the |a )?(?:rifle|gun|scope)\b",
+     "Sighting in a rifle: on a steady rest (sandbags), at 25 yards first to get on paper, then 100. Fire three shots "
+     "slowly, look at the middle of the group, and turn the scope's dials toward where you want them to go (most are "
+     "a quarter inch at 100 yards a click; at 25 yards it takes four times as many). Many sight 1.5 to 3 inches high "
+     "at 100 for a deer rifle. A safe backstop behind the target, ear and eye protection, and the barrel cool between "
+     "groups."),
+    (r"\bscope\b[^?]*\b(?:fog\w*|frost\w*|steam\w*)\b",
+     "A scope fogging on the outside: your breath or going from a warm truck to cold air. Keep it cold (case it "
+     "outside, not in the cab), use lens covers until you shoot, breathe away from it, and an anti-fog wipe helps. "
+     "Fog inside the tubes means the seal failed: it goes back to the maker (most have a lifetime warranty)."),
+    (r"\b(?:i |we )?(?:missed|miss)\b[^?]*\b(?:deer|buck|doe|shot)\b",
+     "After a miss: first go look where the deer stood for hair or blood: you may have hit it. Nothing after a "
+     "careful look and a short way down its path is a clean miss. Then check the rifle at the range before the next "
+     "hunt (a bumped scope is common), and practice from the positions you hunt from. Shooting at a moving or far deer, "
+     "or through brush, is the usual cause."),
+    (r"\bdeer\b[^?]*\b(?:ran off|ran away|took off|kept going|bolted)\b[^?]*\b(?:shot|hit|arrow|after)\b|"
+     r"\b(?:shot|hit|arrowed)\b[^?]*\bdeer\b[^?]*\b(?:ran off|ran|took off|kept going)\b",
+     "A deer that ran after the shot: note exactly where it stood and the last place you saw it, then wait. A hit "
+     "through the lungs or heart usually falls within 100 yards; wait at least 30 minutes, and if the blood is dark "
+     "or there's stomach matter (a gut shot), wait 6 to 8 hours or it runs further. Then follow the blood slowly, "
+     "marking it, with a partner. Check your state's rules for using a tracking dog. Bright red frothy blood is lungs."),
+    (r"\btree ?stand\b[^?]*\b(?:wobbl\w*|loose|shak\w*|mov\w*|unsafe|lean\w*)\b|\bladder stand\b[^?]*\b(?:wobbl\w*|loose|shak\w*)\b",
+     "A wobbly tree stand: get down and don't use it until it's tight. Ratchet straps snug around a straight, live "
+     "tree, a ladder stand's stabilizer bar and its own straps tied off at the top, and check them each season "
+     "(straps rot in the sun). Always a full-body harness clipped to a lifeline from the ground up, never a waist belt, "
+     "and pull the gun or bow up unloaded on a rope. Most hunting injuries are falls from stands."),
+    (r"\bbuck fever\b|\b(?:shak\w*|nervous|tremble\w*)\b[^?]*\bwhen (?:a |the )?(?:deer|buck) (?:came|comes|shows)\b",
+     "Buck fever is just adrenaline. Before the shot: decide ahead you'll take only a clear broadside or quartering-"
+     "away shot, and when it comes, stop looking at the antlers and pick one spot behind the shoulder. Breathe out "
+     "slowly, squeeze, and keep the gun on the spot after it fires. Practice the routine at the range; it fades with "
+     "every season."),
+    (r"\bturkeys?\b[^?]*\b(?:won'?t|aren'?t|don'?t|not) (?:come|coming|answer\w*|respond\w*)\b",
+     "Turkeys not coming to a call: call less (a few soft yelps and purrs, then wait 15 minutes), set up where they "
+     "want to go (between the roost and a field, not across a creek or fence), and use a decoy in the open. A gobbler "
+     "with hens often won't leave them: call to the hens, or come back later in the morning when they've left him."),
+    (r"\brabbits?\b[^?]*\b(?:hard to find|can'?t find|no rabbits|aren'?t around)\b|\b(?:can'?t|cannot) find (?:any )?rabbits\b",
+     "Finding rabbits: brush piles, briars, fencerows, overgrown field edges and young clearcuts, near clover and "
+     "grass. Hunt early and late, slowly, stopping often (a stop makes a hiding rabbit bolt), after a fresh snow "
+     "to see tracks, or kick the brush piles. A beagle makes the most of it."),
+    (r"\bhooks?\b[^?]*\b(?:rust\w*|corrod\w*)\b|\b(?:rusty|rusted) hooks?\b",
+     "Rusting hooks: dry the tackle box after every trip (open it in the sun), drop in silica gel packs or a piece of "
+     "chalk, keep used hooks apart from new, and rinse them with fresh water after salt water. A rusty hook is weak "
+     "and dull: throw it out."),
+    (r"^(?![^?]*\b(?:ice cream|ice cubes?|ice maker|iced|ice box|icebox|ice pack|ice tray)\b)[^?]*\bice\b[^?]*\b(?:too thin|"
+     r"thin|thick enough|not thick|safe to (?:walk|fish|go|drive|cross|skate))\b",
+     "Ice: stay off under 4 inches of clear, hard ice. 4 inches holds a person on foot, 5 to 7 a snowmobile or "
+     "four-wheeler, 8 to 12 a car. White or cloudy ice is about half as strong, and ice near inlets, springs, docks "
+     "and moving water is thinner. Check with a spud bar as you go, never alone, with ice picks around your neck and "
+     "a rope; if you go through, face the way you came, kick and pull out flat, then roll away."),
+    (r"\b(?:trap|traps|snare|snares)\b[^?]*\b(?:isn'?t|aren'?t|not|nothing|empty|came up empty|won'?t) ?(?:catching|catch|anything)?\b",
+     "Traps or snares coming up empty: place them where the animal already travels (a trail, a gap in a fence, a "
+     "den entrance, a narrow spot it has to pass) rather than baiting it somewhere new, keep your scent off them "
+     "(gloves, boiled or waxed traps), and blend them in. Check them every day, as most places require, and know your "
+     "state's trapping season, license and allowed traps first."),
+    (r"\bbow\b[^?]*\b(?:shoot\w* (?:high|low|left|right)|hitting (?:high|low|left|right))\b",
+     "A bow shooting high: move the sight pin up (follow the arrow: shooting high, pin up; low, pin down; left, pin "
+     "left; right, pin right) in small steps, shooting a group of three each time. First make sure it's you: the "
+     "same anchor point every shot, no dropped bow arm, a relaxed grip, and the right pin for the distance (a "
+     "rangefinder helps)."),
+    (r"\barrows?\b[^?]*\b(?:flying|fly|go|going) (?:sideways|crooked|wobbly)|\barrows?\b[^?]*\b(?:fishtail\w*|porpois\w*|wobbl\w*)\b",
+     "Arrows flying sideways or wobbling: check the arrows first (a bent shaft, a loose or crooked point, torn "
+     "fletching: spin each one on its point), then the spine (too stiff or weak for your draw weight and length), "
+     "the nocking point (porpoising up and down) and the rest's center (fishtailing side to side). Paper tuning "
+     "shows which: shoot through paper at 6 feet and read the tear. Torquing the grip causes it too."),
+    (r"\b(?:need|get|buy|where do i get) (?:a |my )?(?:hunting|fishing|trapping) licen[cs]e\b",
+     "A hunting or fishing license comes from your state's wildlife or natural resources agency: online, by phone, or "
+     "at a sporting goods store. Most states need a hunter education course first if you were born after a set year "
+     "(some offer an apprentice license to try it), and tags or permits for deer and turkey on top. The agency's "
+     "regulations booklet has the seasons, limits and legal hours."),
+)
+
+
 def woods_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
-    `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking, the first that matches; a row
+    `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking,
+    then `HUNT_TWO`, hunting and fishing troubles said as they are (sweep 130: bait stolen, fish lost, finding deer,
+    being seen, sighting in, a fogged scope, a miss, a deer that ran, a wobbly stand, buck fever, turkeys, rabbits,
+    rusty hooks, thin ice, empty traps, a bow's sight, arrows that wobble, a license), the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP:
+    for pattern, answer in FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP + HUNT_TWO:
         if re.search(pattern, said, re.I):
             return answer
     return None

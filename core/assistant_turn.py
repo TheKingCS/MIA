@@ -10214,6 +10214,25 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # hunting and fishing said as they are (a hundred-and-thirtieth mixed sweep, 2026-12-17: "the fish keep stealing
+    # my bait", "my rifle isn't sighted in", "the deer ran off after I shot it" went to the model); core/woods_rules
+    # answers, gated there; gamey or tough game and a dull skinning knife are the kitchen's, deer in the garden the
+    # garden's
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:fish|line|fishing line|reel|deer|rifle|gun|scope|"
+                              r"bow|arrows?|tree ?stand|ladder stand|turkeys?|rabbits|hooks|fish ?hooks|ice|traps?|snares?)\b"
+                              r"[^?]{2,60}|(?:i|we) (?:keep losing fish|lost (?:a |the |my )?(?:fish|deer|buck)|missed "
+                              r"(?:a |the |my )?(?:deer|buck|doe|shot)|(?:can'?t|cannot|couldn'?t) find (?:any )?(?:deer|"
+                              r"rabbits|turkeys|squirrels)|got buck fever|need (?:a |my )?(?:hunting|fishing|trapping) "
+                              r"licen[cs]e)[^?]{0,30})\s*[.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:\w+ )?(?:meat|venison|deer meat|game|squirrel|rabbit|"
+                               r"duck|goose|elk) (?:smells|tastes|is|was|came out) (?:too |so |really )?(?:gamey|tough|"
+                               r"strong|chewy)\b[^?]{0,30}|(?:my|the|our) (?:skinning |hunting |butcher(?:ing)? )?knife is "
+                               r"(?:too |so |really )?dull(?: for (?:skinning|butchering|cleaning|processing)\w*)?)\s*[.!]*\s*$",
+                               re.I), True),
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:the |some )?(?:deer|rabbits|groundhogs?|raccoons|squirrels|voles|"
+                                  r"birds) (?:are|keep|keeps|have been|got into|is) (?:eating|getting into|destroying|"
+                                  r"digging up|raiding) (?:my|the|our) (?:garden|plants|beans|corn|lettuce|tomatoes|"
+                                  r"vegetables|crops)\s*[.!]*\s*$", re.I), True),
     # solar, batteries and generators said as they are (a hundred-and-twenty-ninth mixed sweep, 2026-12-17: "the
     # battery bank is low", "the inverter is hot", "the power went out" went to the model); core/offgrid_rules
     # answers, gated there; a smell of gas is core/calm_checks' or the floor's, never this, and the power going out stays the
