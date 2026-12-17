@@ -1974,6 +1974,59 @@ POWER_TWO = (  # a hundred-and-twenty-ninth mixed day (2026-12-17): solar, batte
 )
 
 
+STORM_TWO = (  # a hundred-and-thirty-fourth mixed day (2026-12-17): a storm's damage said as it is; last of all
+    (r"\b(?:limb|branch|widow ?maker)\b[^?]*\b(?:hanging|hung up|caught|cracked|broken)\b[^?]*\b(?:over|above|on|near) (?:the |my |our )?"
+     r"(?:house|roof|porch|driveway|shed|barn|coop|deck|power lines?|lines?)\b",
+     "A limb hanging over the house: stay out from under it, and keep everyone else out too (a hung limb, a "
+     "widowmaker, can drop with no warning). Never climb up to it or cut it from a ladder. Near a power line: call "
+     "the power company and stay 30 ft away. Over the roof or a building: a tree service or arborist with a bucket or "
+     "climbing gear takes it down in pieces; your insurance often pays for one that fell or is threatening the house."),
+    (r"^(?![^?]*\b(?:on|across|onto|into|through) (?:the |my |our |a )?(?:house|fence|truck|car|roof|lines?|power lines?|"
+     r"barn|shed|coop|someone|him|her|them)\b)[^?]*?(?:\b(?:wind|storm)\b[^?]*\b(?:knocked|blew|brought|took) (?:down|over)\b"
+     r"[^?]*\btrees?\b|\b(?:wind|storm)\b[^?]*\b(?:knocked|blew|brought) (?:a |the |some |two |three )?trees? (?:down|over)\b|"
+     r"\btrees? (?:blew|came|went|fell) (?:down|over)\b)",
+     "A tree down from the wind: look up and around first, for power lines in it (stay 30 ft away and call the power "
+     "company) and for limbs still hanging. Cutting a blown-down tree is the most dangerous chainsaw work there is: "
+     "the trunk and branches are bent under tension and can spring or roll. Cut the small limbs first, stand on the "
+     "uphill side, watch which way the wood is pinched, and never cut a root plate still attached (it can tip back "
+     "upright). Big or tangled ones are a job for someone with experience; it'll be firewood either way."),
+    (r"\bsnow\b[^?]*\b(?:too deep|too much)\b[^?]*\b(?:get out|go anywhere|drive|leave|get to)\b|\b(?:snowed|drifted) in\b|"
+     r"\bcan'?t get out (?:of the driveway|for the snow)\b",
+     "Snowed in: stay put if you can, since the roads are usually worse than the driveway. Clear a path to the "
+     "animals, the woodpile and the generator first, and keep the furnace, dryer and generator exhausts clear of "
+     "snow (carbon monoxide). Shovel in layers, pushing rather than lifting, and rest often: heart attacks while "
+     "shoveling are common. Water for the animals and fuel come next. If someone needs a doctor, call your emergency "
+     "number rather than try to drive out."),
+    (r"\b(?:barn|shed|coop|garage|stall|gate) (?:door )?(?:blew|blown|flew|swung) (?:open|off|shut)\b|\b(?:wind|storm)\b[^?]*\b"
+     r"(?:ripped|tore) (?:off )?(?:the |my |our )?(?:barn|shed|coop|garage) door\b",  # never "blew the door open"
+     # (tests/test_mixed_day_sweep_seventy_six.py)
+     "A barn or shed door blown open: get the animals counted and back in first, and look for anything loose they "
+     "could get into (feed, chemicals) or out through. Close it with the wind at your back, not between you and "
+     "it, and hold it with a drop pin, a hook and eye, or a board across until you can fix the latch. A sliding door "
+     "needs a stop at the bottom track so it can't swing out of it; a hinged one, a heavier hinge or a cane bolt."),
+    (r"\btrampoline\b[^?]*\b(?:blew|blown|flew|tipped|took off|went flying)\b",
+     "A trampoline that blew away: check it didn't land on a power line, a car or a fence first. Look it over before "
+     "anyone uses it again: bent legs or a torn mat make it unsafe. Next time, stake it down with a trampoline "
+     "anchor kit (corkscrew stakes and straps, one per leg) before storm season, or take it apart and lay the frame "
+     "flat when high wind is coming."),
+    (r"\b(?:coop|chicken coop|hen house|run|duck house|rabbit hutch|hutch)\b[^?]*\b(?:flooded|got flooded|under water|"
+     r"underwater|soaked|wet inside)\b",
+     "A flooded coop: get the birds onto dry ground or into a dry shed or garage first, with dry bedding, food and "
+     "water, and dry off any that are soaked (a towel and a warm spot; chicks need heat). Throw out wet bedding and "
+     "any feed that got wet, since it molds and can make them sick. Let the coop dry fully, clean and sanitize it, "
+     "then raise it on blocks or move it to higher ground before the next storm, and check the birds for a few days "
+     "for sneezing or droopiness."),
+    (r"\b(?:garden|plants|tomatoes|crops|beans|corn|squash|lettuce)\b[^?]*\b(?:hailed on|got hail|hail damage|hail "
+     r"(?:shredded|hit|beat|got|ruined|wrecked))\b|\bhail\b[^?]*\b(?:shredded|beat up|ruined|wrecked|hit|got) (?:the |my |our )?"
+     r"(?:garden|plants|tomatoes|crops)\b",
+     "A garden hit by hail: wait a few days before deciding what's lost; plants often recover more than it looks the "
+     "first morning. Trim off shredded leaves and broken stems with clean cuts (torn ones let disease in), and pick "
+     "bruised fruit before it rots. A light feeding helps them regrow. Plants snapped at the base, or young ones "
+     "flattened early in the season, are worth replanting; there's often time for a quick crop like beans, lettuce "
+     "or squash."),
+)
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
@@ -1984,7 +2037,9 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     snow, wind, a dry spell, an outage ahead, a tornado watch, below zero, cold animals, a fence blown down, ice on the
     steps, bad air, fog; frozen ground and deep snow are core/land_rules' and core/animal_care's), else power troubles
     said as they are (`POWER_TWO`: a generator with no output, a low bank, flickering lights, panels making less or
-    shaded or cracked, a hot inverter or extension cord, an oil leak, propane in the cold: sweep 129), or None."""
+    shaded or cracked, a hot inverter or extension cord, an oil leak, propane in the cold: sweep 129), else a storm's damage said as it is (`STORM_TWO`: a limb hanging over the
+    house, a tree blown down, snowed in, a barn door blown open, a trampoline blown away, a flooded coop, a garden hit by
+    hail: sweep 134), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -2008,7 +2063,8 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in WEATHER_TWO:
         if re.search(pattern, said, re.I):
             return _weather_two(answer)
-    for pattern, answer in POWER_TWO:  # solar, batteries and generators said as they are (sweep 129), last
+    for pattern, answer in POWER_TWO + STORM_TWO:  # solar, batteries and generators said as they are (sweep 129),
+        # then a storm's damage (sweep 134), last
         if re.search(pattern, said, re.I):
             return answer
     return None

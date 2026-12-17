@@ -10214,6 +10214,17 @@ _OWN_TOOLS = (
                              r"i (?:always |keep )?fall asleep on the (?:couch|sofa)|"
                              r"i (?:wake|get) up to (?:pee|go to the bathroom)(?: every night| at night)?"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # a storm's damage and the weather said as they are (a hundred-and-thirty-fourth mixed sweep, 2026-12-17: "the wind
+    # knocked down a tree", "a limb is hanging over the house", "the chicken coop got flooded", "the pipes might
+    # freeze" went to the model); core/offgrid_rules answers (`STORM_TWO`), gated there, and the pipes
+    # core/winter_house's keep_pipes; "the ground is frozen" stays unrouted (tests/test_mixed_day_sweep_ninety.py)
+    ("keep_pipes", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:water )?pipes (?:might|could|may|will|are going to|are "
+                              r"gonna|are likely to) freeze(?: tonight| this week| tomorrow)?\s*[.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|a|my|our) (?:\w+ )?(?:wind|storm|snow|limb|branch|trampoline|"
+                                r"(?:barn|shed|coop|garage|stall) door|chicken coop|coop|hen house|garden)\b[^?]{2,60}|"
+                                r"there'?s (?:a lot of |some |big |going to be )?hail (?:coming|on the way|tonight|"
+                                r"tomorrow)[^?]{0,20}|(?:we'?re|we are|i'?m|i am) (?:snowed|drifted) in)\s*[.!]*\s*$",
+                                re.I), True),
     # bees said as they are (a hundred-and-thirty-third mixed sweep, 2026-12-17: "there's a swarm in my tree", "I got
     # stung", "the bees are dead in the hive" went to the model); core/animal_facts answers (bee_answer, `BEES_FIVE`),
     # gated there. A plain "the smoker" (a meat smoker?) still isn't routed, and a sting is only a bee's, a wasp's or
