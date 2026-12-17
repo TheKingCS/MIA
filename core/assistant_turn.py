@@ -10217,8 +10217,10 @@ _OWN_TOOLS = (
     # a dog's or cat's troubles said as they are (a hundred-and-twenty-seventh mixed sweep, 2026-12-17: "the dog won't
     # eat", "the dog got skunked", "the dog bit someone" went to the model); core/animal_facts.pet_answer answers,
     # gated there (nothing for "the dog is sleeping"), its own tool so a dog never gets a livestock answer; never a
-    # dated record ("my cat was bred, the vet visit is due 12/15") or a happy one ("the cat is fat and happy")
+    # dated record ("my cat was bred, the vet visit is due 12/15") or a happy one ("the cat is fat and happy"); never
+    # something eaten or drunk ("my dog drank pond water and is throwing up" is the animal emergency's, its vet now)
     ("pet_care", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\d)(?![^?]*\b(?:bred|and happy|had a mouse|caught a mouse)\b)"
+                            r"(?![^?]*\b(?:ate|eaten|drank|drunk|swallowed|got into|licked|chewed|poison\w*|antifreeze)\b)"
                             r"(?:my|the|our) (?:dog|puppy|cat|kitten|barn cats?)(?:'s)?\b[^?]{3,60}?\s*[.!]*\s*$",
                             re.I), True),
     # the yard and outdoor gear said as they are (a hundred-and-twenty-sixth mixed sweep, 2026-12-17: "the chainsaw

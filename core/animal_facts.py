@@ -4194,14 +4194,15 @@ PETS_THREE = (
 )
 
 
-PETS_FOUR = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): a dog's troubles said as they are
-    (r"\b(?:dog|puppy)\b[^?]*\b(?:won'?t eat|isn'?t eating|not eating|stopped eating|off (?:his|her|its) food|"
+PETS_FOUR = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): a dog's troubles said as they are; not eating,
+    # throwing up or shaking with something eaten or drunk stays the animal floor's poisoning answer (core/animal_floor)
+    (r"^(?![^?]*\b(?:ate|eaten|drank|drunk|swallowed|got into|got hold of|licked|chewed|poison\w*|antifreeze|pond)\b)[^?]*?\b(?:dog|puppy)\b[^?]*\b(?:won'?t eat|isn'?t eating|not eating|stopped eating|off (?:his|her|its) food|"
      r"won'?t touch (?:his|her|its) food)\b",
      "A dog not eating: a healthy grown dog skipping a meal or two, still bright, drinking and playing, is usually "
      "fine (heat, a new food, stress). The vet today if it won't eat for more than a day, or sooner with vomiting, "
      "diarrhea, a swollen or tight belly, lethargy, pain, or if it may have eaten something (a toy, a bone, a "
      "poison); a puppy or an old dog, sooner. Meanwhile water always, and offer plain boiled chicken and rice."),
-    (r"\b(?:dog|puppy)\b[^?]*\b(?:threw up|throwing up|throws up|vomit\w*|puked|puking|keeps? gagging)\b",
+    (r"^(?![^?]*\b(?:ate|eaten|drank|drunk|swallowed|got into|got hold of|licked|chewed|poison\w*|antifreeze|pond)\b)[^?]*?\b(?:dog|puppy)\b[^?]*\b(?:threw up|throwing up|throws up|vomit\w*|puked|puking|keeps? gagging)\b",
      "A dog that threw up once and is otherwise bright: no food for 6 to 12 hours, small sips of water, then small "
      "bland meals (boiled chicken and rice) for a day or two. The vet now for: vomiting again and again, blood, "
      "retching with nothing coming up and a swollen belly (bloat, an emergency in big deep-chested dogs), a puppy, "
@@ -4211,7 +4212,7 @@ PETS_FOUR = (  # a hundred-and-twenty-seventh mixed day (2026-12-17): a dog's tr
      "do, shade and water in the heat, and a digging spot of its own (a sandbox with toys buried in it, praised when "
      "it digs there). Under a fence: bury chicken wire or an L-footer along the bottom. Fill holes with its own poop "
      "on top: most won't dig there again."),
-    (r"^\s*(?:my|the|our) (?:dog|puppy)\b[^?]{0,20}\b(?:is|keeps?|has been|won'?t stop) (?:shaking|trembling|shivering)\b"
+    (r"^(?![^?]*\b(?:ate|eaten|drank|drunk|swallowed|got into|got hold of|licked|chewed|poison\w*|antifreeze|pond)\b)\s*(?:my|the|our) (?:dog|puppy)\b[^?]{0,20}\b(?:is|keeps?|has been|won'?t stop) (?:shaking|trembling|shivering)\b"
      r"(?!\s+(?:his|her|its) head)",
      "A shaking dog: cold (small and short-haired dogs: a warm spot or a coat), fear (thunder, fireworks, a car "
      "ride), excitement, or pain (hunched, won't move, cries when touched). The vet now if it may have eaten "

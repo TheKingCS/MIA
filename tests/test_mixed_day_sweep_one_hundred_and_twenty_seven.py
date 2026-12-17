@@ -8,7 +8,8 @@ Flock manifest), and a route of pet statements gated on the dog and cat tables h
 livestock answer), the new rows (`PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked, that bit
 someone; `PETS_FIRST`: a barn cat that keeps disappearing; a cat peeing outside the box), that a bite puts the person
 first, and that ordinary sentences about a pet ("the dog is sleeping", "the cat is fat and happy", a dated breeding) aren't
-routed.
+routed. Something eaten or drunk ("my dog drank pond water and is throwing up") stays the animal emergency's
+(core/animal_floor), never the plain throwing-up answer.
 How: `_own_tool_for` picks the tool and animal_facts.say is called with the words; nothing touches the model.
 """
 
@@ -84,3 +85,9 @@ def test_pet_care_is_read_only_in_the_flock_manifest():
     manifest = json.load(open("apps/flock/manifest.json"))
     assert "pet_care" in manifest["capabilities"]["tools"]
     assert manifest["capabilities"]["tiers"]["pet_care"] == "observe"
+
+
+@pytest.mark.parametrize("said", ["my dog drank pond water and is throwing up", "the dog ate a sock and won't eat",
+                                  "the cat got into the antifreeze"])
+def test_something_eaten_or_drunk_stays_the_animal_emergencys(said):
+    assert _own_tool_for(SimpleNamespace(), said) != ("pet_care", True)
