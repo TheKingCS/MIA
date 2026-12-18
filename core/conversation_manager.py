@@ -110,7 +110,7 @@ class ConversationMessage:
 class Conversation:
     """One conversation: its messages, title, mode (companion, journal...), whether it's journaling or off the record,
     the textbook chapter it's studying, and this run's transient state (a private turn, the open journal session, an
-    offer waiting for a yes, a support choice asked), none of which is saved.
+    offer waiting for a yes or a plan waiting for "add it", a support choice asked), none of which is saved.
     It may sit in a project (`project_id`, a ChatProject), which is saved with it.
     """
     conversation_id: str
@@ -143,6 +143,8 @@ class Conversation:
     # yes on the next turn, and the message already answered by that code this turn (so it isn't offered twice).
     pending_track: Optional[dict] = field(default=None, repr=False, compare=False)
     did_handled: Optional[str] = field(default=None, repr=False, compare=False)
+    # Transient: MIA's offer to put a plan he mentioned on the calendar (core/plan_mentions.py), waiting for "add it".
+    pending_plan: Optional[dict] = field(default=None, repr=False, compare=False)
     # Transient: MIA just asked which kind of support the user wants
     # (core/support_choice.py), and when she last asked.
     awaiting_support: bool = field(default=False, repr=False, compare=False)

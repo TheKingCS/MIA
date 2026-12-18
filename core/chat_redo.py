@@ -47,7 +47,8 @@ def redoable(conversation, turn, before: tuple, after: tuple) -> bool:
 
 def rewind(conversation) -> str:
     """Takes the latest exchange off the conversation: his last message and every answer after it. Returns what he
-    said. Her offer or question waiting on that exchange goes with it. ValueError when he hasn't said anything."""
+    said. Her offer or question waiting on that exchange goes with it (a passing mention's, a track offer, a plan for the
+    calendar). ValueError when he hasn't said anything."""
     messages = conversation.messages
     last = max((i for i, m in enumerate(messages) if m.role == "user"), default=None)
     if last is None:
@@ -56,5 +57,6 @@ def rewind(conversation) -> str:
     del messages[last:]
     conversation.pending_offer = None
     conversation.pending_track = None
+    conversation.pending_plan = None
     conversation.did_handled = None
     return said

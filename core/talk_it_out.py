@@ -114,7 +114,8 @@ def _journal_ready(context: AppContext) -> bool:
 def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> PreTurn:
     """Call BEFORE adding the user's message to the conversation, so the
     message itself is stored with the privacy its own words asked for. A
-    plain yes is handled here first, in code: to the offer MIA just made,
+    plain yes is handled here first, in code: to the offer MIA just made
+    ("add it" to a plan offered for the calendar, core/plan_mentions.py),
     or to the browser step she just asked about (DEC-0117). Her browser
     hears the message first (not a private journal turn): the only words
     it may type or search for on its own (DEC-0122). After the danger
@@ -277,6 +278,18 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
         kept = None
     if kept is not None:
         result.fixed_reply = kept
+        return result
+
+    # "Add it" after MIA offered to put a plan on the calendar (core/plan_mentions.py).
+    from core.plan_mentions import answer_offer as plan_answer
+
+    try:
+        planned = plan_answer(context, conversation, prompt)
+    except Exception:
+        log.exception("Couldn't put the plan on the calendar")
+        planned = None
+    if planned is not None:
+        result.fixed_reply = planned
         return result
 
     # A yes to MIA's offer to track something they did (core/did_it.py, DEC-0148).

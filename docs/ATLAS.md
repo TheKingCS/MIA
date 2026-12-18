@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2850 files, 583,418 lines; 2850 files describe themselves; 28,891 of 29,037 classes and functions are documented.
+2852 files, 583,745 lines; 2852 files describe themselves; 28,905 of 29,051 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 326,662 lines; 13,660 of 13,738 classes and functions documented
+959 files, 326,897 lines; 13,668 of 13,746 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -615,6 +615,7 @@
 - `core/plan_actions.py`: The plan page's changes (the screens review's missing "plan's page", its material list, cut list and shopping list; DEC-0118, DEC-0125), as action kinds so the Library page and voice agree and "undo that" takes each back (the plans and projects stores write through atomic_write_text):
 - `core/plan_import.py`: "Paste a plan" (2026-10-14, Zac: "work with Muse to fill out my workouts, goals, meals, nutrition"). A whole fitness plan and its recipes as one block of plain text, the kind Muse (or anyone) writes in a chat and the person pastes into My plan on their phone. The person's details go from that chat s
 - `core/plan_library.py`: The Library's plans shelf (Zac, 2026-11-07: "references for all kinds of stuff like woodworking plans, structure blueprints, material lists"). Three kinds of plan, found together by `find()`:
+- `core/plan_mentions.py`: A plan said in passing, offered for the calendar (a hundred-and-sixty-seventh mixed sweep, 2026-12-18: all 30 of 30 sentences like "I have a dentist appointment Thursday at 2", "I need to call the plumber tomorrow" and "the library books are due Friday" went to the model, and nothing was kept unless
 - `core/plan_price.py`: What a Planner build would cost, and what to charge for it (Jarvis brainstorm 5.1; Zac, 2026-11-23: "my businesses skills"): from the build's own material list at his size (core/plan_library.detail, its quantities from core/build_calcs.py), every material priced at what it costs him (the workshop's 
 - `core/planting_now.py`: What to plant now, and when to plant one crop (Jarvis brainstorm, round 5), for crops he hasn't planned yet: "what can I plant now?", "when should I plant potatoes?", "is it too late for tomatoes?". The Planner's crop calendar (core/garden_plans.py `CROPS`, from US land-grant extension planting cale
 - `core/play_actions.py`: Recreation (core/recreation.py, DEC-0098) through the action contract (core/actions.py): `play.log` (a game or sport played) and `play.delete`. The log writes through atomic_write_text, so "undo that" takes it back. Children play too: both are child-safe.
@@ -1264,7 +1265,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1468 files, 169,861 lines; 12,779 of 12,847 classes and functions documented
+1469 files, 169,953 lines; 12,785 of 12,853 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2246,6 +2247,7 @@
 - `tests/test_plain_words.py`: Markdown out of what MIA says (core/plain_words.py).
 - `tests/test_plan_import.py`: "Paste a plan" (core/plan_import.py, 2026-10-14): a whole plan and its recipes as text, the way a chat writes it, into MIA in one undoable action. Placeholder values only (DEC-0002).
 - `tests/test_plan_library.py`: The Library's plans shelf (core/plan_library.py) and the material lists behind it (core/build_calcs.py): boards packed into stock lengths, each calculator's counts checked by hand, plans found by name, kept and read from files, a shopping list against the workshop's stock, the tools, the homestead, 
+- `tests/test_plan_mentions.py`: Tests for core/plan_mentions.py: a plan said in passing, offered for the calendar.
 - `tests/test_plan_price.py`: What a Planner build costs and what to charge (core/plan_price.py, brainstorm 5.1): its materials priced from his workshop (whole quantities: what's on hand gets used too), those with no price named, his hours at his rate, his margin, through his quotes' own arithmetic; without his labor in it, a fl *(1 undocumented)*
 - `tests/test_planting_now.py`: What to plant now and when to plant one crop (core/planting_now.py), from his last spring frost: each crop's next step (start indoors, transplant or sow) and its date, a step just past still fine, a window long past said so, the coming spring used once this one is well behind (a date saved with its 
 - `tests/test_planting_sweep.py`: A planting sweep (2026-12-11): forty everyday garden questions put through whole turns.

@@ -13600,7 +13600,9 @@ def run_assistant_turn(context: AppContext, conversation: Conversation, prompt: 
 
 
 def _traced_turn(context: AppContext, conversation: Conversation, prompt: str, surface: str) -> AssistantTurn:
-    """run_assistant_turn's work, under its trace id."""
+    """run_assistant_turn's work, under its trace id. After her reply, at most one offer: a note to keep
+    (core/life_notes.py), else something done to track (core/did_it.py), else a plan to put on the calendar
+    (core/plan_mentions.py)."""
     from core.turn_trace import record
 
     started = time.monotonic()
@@ -13629,6 +13631,17 @@ def _traced_turn(context: AppContext, conversation: Conversation, prompt: str, s
             if track:
                 add_message(conversation, "assistant", track)
                 turn.replies.append(track)
+            else:  # a plan said with its day, offered for the calendar (core/plan_mentions.py, sweep 167)
+                from core.plan_mentions import offer_after as plan_offer
+
+                try:
+                    plan = plan_offer(context, conversation, prompt)
+                except Exception:
+                    log.exception("Couldn't offer to put the plan on the calendar")
+                    plan = None
+                if plan:
+                    add_message(conversation, "assistant", plan)
+                    turn.replies.append(plan)
     record(context, conversation, prompt, turn, time.monotonic() - started, surface)
     return turn
 
