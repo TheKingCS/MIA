@@ -2647,6 +2647,31 @@ ORCHARD_TWO = (  # a hundred-and-fifty-seventh mixed day (2026-12-17): the orcha
 )
 
 
+POND_TWO = (  # a hundred-and-sixty-third mixed day (2026-12-18): the pond said as it is; its spillway and seeping dam rows first
+    # (washing out isn't the overflow pipe's how-to, a seep isn't a leaking pond), the rest last
+    (r"\bspillway\b[^?]*\b(?:erod\w*|washing (?:out|away)|washed out|cutting|gully\w*)\b",
+     "A spillway eroding: fix it before a big storm, since a spillway that cuts back can take the dam. Shape it wide "
+     "and shallow, well to one side of the dam on undisturbed ground, and keep a thick sod on it (seed and mulch bare "
+     "spots, no traffic). Where it's cutting, line it with riprap (rock bigger than a fist) over landscape fabric, and "
+     "keep trees and burrows off the dam. A big cut, or water through the dam itself: call your NRCS office."),
+    (r"\bdam\b[^?]*\b(?:seep\w*|wet (?:spot|below)|weeping|soggy)\b",
+     "A dam seeping: look at the back slope below the waterline. A damp spot with clear water that stays the same "
+     "size is common: mark its edges with flags and watch it after rains. Muddy or cloudy water coming out, a spot "
+     "that's growing, boils, or the slope slumping means water is carrying the dam away: lower the pond if you can "
+     "and call your NRCS office or an engineer now. Keep trees and burrowing animals off the dam either way."),
+    (r"\b(?:koi|goldfish|fish)\b[^?]*\b(?:jumping|jump\w*|flashing|rubbing)\b",
+     "Fish jumping or flashing (rubbing against the sides or bottom): test the water first, since ammonia, nitrite or "
+     "low oxygen makes them jump; add air and change a quarter of the water if anything reads high. Flashing with "
+     "clamped fins or white spots is parasites (ich, flukes): a salt treatment works in a pond without plants that "
+     "mind it. Koi also jump at spawning in late spring, which is normal. Net the pond if they land outside it."),
+    (r"\b(?:snails?)\b[^?]*\b(?:everywhere|all over|taking over|too many|overrun)\b|\b(?:tank|pond)\b[^?]*\b(?:full of|has) snails\b",
+     "Snails everywhere: they boom on leftover food, so feed less (only what the fish eat in 2 or 3 minutes). Pull "
+     "them out by hand, or drop in a lettuce leaf or a blanched zucchini slice overnight and lift it out full of "
+     "snails. In aquaponics snails are mostly harmless clean-up crew; never use copper snail killers, which kill fish "
+     "and shrimp too."),
+)
+
+
 def land_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SPRING_LAND`, fences after winter, a frost-heaved post,
     a loose fence post and mud at the barn, a pasture, hay, pond, trough and fence troubles said as they are, and `FALL_LAND`, seed potatoes and hay put up, first; `SHRUBS`, trees and shrubs in the yard, next; `ORCHARD`, an
@@ -2659,7 +2684,8 @@ def land_rule(context, words: str = "") -> Optional[str]:
     out and poison ivy on the land: sweep 126, then `YARD_FOUR`, overgrown hedges, grass too long
     to mow and ground too hard to dig: sweep 141, then `ORCHARD_TWO[1:]`, apple scab, a frozen fig, dead
     bramble canes, too much fruit, cedar-apple rust, walnuts dropping early, elderberries not ripening: sweep 157;
-    its empty nuts row first of all), or None; a fruit tree's spacing from its own
+    its empty nuts row first of all; then `POND_TWO[2:]`, fish jumping or flashing and snails everywhere: sweep
+    163, its eroding spillway and seeping dam first of all), or None; a fruit tree's spacing from its own
     kind's row (core/orchard.say_kind, which says its spacing with the rest), or the sizes' rule for "fruit trees"."""
     said = str(words or "")
     if _TREE_SPACING.search(said):
@@ -2671,7 +2697,7 @@ def land_rule(context, words: str = "") -> Optional[str]:
         return ("Fruit trees by their size (the rootstock on the tag): standard trees about 20 to 30 ft apart, "
                 "semi-dwarf about 12 to 15, dwarf about 6 to 10. Name the fruit (\"how far apart should I plant "
                 "peach trees?\") for its own.")
-    for pattern, answer in ORCHARD_TWO[:1] + SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE + YARD_FOUR + ORCHARD_TWO[1:]:  # trees, buying land, the pond, the field, the lawn first
+    for pattern, answer in ORCHARD_TWO[:1] + POND_TWO[:2] + SPRING_LAND + FALL_LAND + SHRUBS + ORCHARD + PROPAGATE + PERENNIAL + TREES + BUYING + AQUA + POND + FIELD + LAWN + RULES + LAWN_TWO + LAND_THREE + YARD_FOUR + ORCHARD_TWO[1:] + POND_TWO[2:]:  # trees, buying land, the pond, the field, the lawn first
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a US dollar figure, said for where he is
     return None

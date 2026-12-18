@@ -10260,6 +10260,13 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # the pond and the fish tank said as they are (a hundred-and-sixty-third mixed sweep, 2026-12-18: "the pond has
+    # algae", "the dam is seeping", "the muskrats are digging the dam", "the aquaponics pH is dropping" went to the
+    # model, most with an answer core/land_rules had); gated on land_rule. A pond doing well isn't a trouble.
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:beautiful|clear|looks? (?:great|good)|full|stocked)\s*[.!]*\s*$)"
+                             r"(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) (?:\w+ )?(?:pond|dam|"
+                             r"spillway|muskrats|beavers|aquaponics|koi|fish tank|bluegill|bass|catfish|pond weeds)\b[^?]{2,60}"
+                             r"\s*[.!]*\s*$", re.I), True),
     # the hunt and the catch said as they are (a hundred-and-sixty-second mixed sweep, 2026-12-18: "the decoys aren't
     # working", "the smoked fish is too dry", "the rabbit has spots on the liver", "the cooler won't keep ice" went to
     # the model); gated on woods_rule (`HUNT_THREE`; a rabbit's spotted liver is a tularemia warning)
