@@ -42,7 +42,8 @@
       "get_pet",
       "list_upcoming_birthdays",
       "update_person",
-      "update_pet"
+      "update_pet",
+      "caught_up_with"
     ],
     "actions": [
       "connection.allow",
@@ -71,7 +72,8 @@
       "person.edit": "act_within_grant",
       "pet.add": "act_within_grant",
       "pet.delete": "act_with_approval",
-      "pet.edit": "act_within_grant"
+      "pet.edit": "act_within_grant",
+      "caught_up_with": "act_within_grant"
     },
     "outside": []
   },

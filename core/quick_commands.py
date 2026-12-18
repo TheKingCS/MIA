@@ -40,7 +40,7 @@ TRAINING = re.compile(rf"\b(?:workout|training|work ?out|lifting|session)(?:'s)?
                       rf"|\b{FINISHED}\s+(?:my\s+|today'?s\s+|the\s+)?(?:workout|training|session)\b"
                       r"|\bi\s+(?:worked out|trained|lifted)\b")
 MEAL_DONE = re.compile(rf"\b{MEAL}(?:'s)?\s*(?:is\s+|was\s+)?(?:{DONE}|eaten)\b|\b(?:ate|had|finished|eaten)\s+"
-                       rf"(?:my\s+|today'?s\s+|the\s+)?{MEAL}\b")
+                       rf"(?:my\s+|today'?s\s+|the\s+)?{MEAL}\b(?!\s+with\b)")  # "had lunch with Mike" is company (sweep 190)
 PREP = re.compile(rf"\b(?:meal ?prep|prepping|prep)(?:'s)?\s*(?:is\s+|was\s+)?{DONE}\b|\b{FINISHED}\s+(?:the\s+|my\s+)?"
                   rf"(?:meal ?prep|prep)\b|\bweek'?s meal plans?\s*(?:is\s+|are\s+)?{DONE}\b")
 HOLD = re.compile(r"\b(\d{1,4}(?:\.\d)?)\s*(?:s|sec|secs|seconds)\b")

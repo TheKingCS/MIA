@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2881 files, 586,819 lines; 2881 files describe themselves; 29,038 of 29,184 classes and functions are documented.
+2883 files, 587,112 lines; 2883 files describe themselves; 29,052 of 29,198 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-966 files, 328,795 lines; 13,708 of 13,786 classes and functions documented
+967 files, 329,010 lines; 13,714 of 13,792 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -606,6 +606,7 @@
 - `core/pathway_manager.py`: Mission Pathways — the user-driven counterpart to the "Discovery" concept from the connective-infrastructure architecture review (deferred, Phase 6: MIA inferring a pattern from history). Here the user picks a skill and MIA hands them a structured, pre-authored sequence of real Missions that build i
 - `core/paycheck_plan.py`: A plan for his next paycheck (the house plan's step 5, docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "smart suggestions for me to be able to save each paycheck, monthly, etc and make investing and saving for those goals smooth and part of the routine"). Worked out in code from his ow
 - `core/pedal_power.py`: Electricity from a bicycle and a salvaged generator (DEC-0310, docs/SALVAGE_BUILDS_PLAN.md S5): a bike on a stand turning a treadmill motor, a direct-drive washer motor, a car alternator or a bike dynamo to charge a battery. The numbers are worked out here, never by the model:
+- `core/people_said.py`: What it is: the people he knows, said and asked about, answered in code (a hundred-and-ninetieth mixed day, 2026-12-18: of thirty sentences about people, twenty-eight went to the model). What it does, only for someone in his People by name (first name or whole name, case aside):
 - `core/person_settings.py`: Settings that belong to a person, not the device (2026-10-01, accounts): how many messages MIA may send you a day, the weekly journal reflection, whether she asks what kind of support you want (and what you usually pick), your trusted contact for the safety floor, and which apps you see first (core/
 - `core/personal_data.py`: Each person's own MIA (2026-10-01, "People and ownership" in docs/ROADMAP.md): MIA is built for any person or household, so what's personal belongs to the person, not the device.
 - `core/personality.py`: MIA's personality in one place (DEC-0067; the guide is docs/design/MIA_VOICE.md). Every prompt that speaks as her takes who she is from here: IDENTITY and CHARACTER. Zac's picks (2026-11-03): a companion, natural humor, independent initiative, with JARVIS's composure, EDITH's capability and Cortana'
@@ -1272,7 +1273,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1491 files, 171,129 lines; 12,878 of 12,946 classes and functions documented
+1492 files, 171,207 lines; 12,886 of 12,954 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2052,6 +2053,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_fourteen.py`: The hundred-and-fourteenth mixed day sweep: the truck said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_nine.py`: The hundred-and-ninth mixed day sweep: pigs said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_nineteen.py`: The hundred-and-nineteenth mixed day sweep: money and bills said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_ninety.py`: A hundred-and-ninetieth mixed day (2026-12-18): the people he knows.
 - `tests/test_mixed_day_sweep_one_hundred_and_one.py`: The hundred-and-first mixed day sweep: rabbits said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seven.py`: The hundred-and-seventh mixed day sweep: goats said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventeen.py`: The hundred-and-seventeenth mixed day sweep: the weather said as it is.

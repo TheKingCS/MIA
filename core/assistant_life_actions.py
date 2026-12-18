@@ -418,6 +418,21 @@ def _action_get_person(context: AppContext, arguments: dict) -> str:
     return reply
 
 
+def _action_caught_up_with(context: AppContext, arguments: dict) -> str:
+    """Assistant tool `caught_up_with`: he called, saw or talked to someone of his (sweep 190), so their last contact
+    is today, kept in the life-event history like the screen's "Caught up" (core/more_actions `person.caught_up`).
+    Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
+    from core import life_events
+
+    person, error = _find_person(context, str(arguments.get("name", "")))
+    if error:
+        return error
+    context.relationships.update_person(person.person_id, last_contact=date.today().isoformat())
+    life_events.record(context.relationships, "caught_up", f"Caught up with {person.name}",
+                       [f"person:{person.person_id}"], {"name": person.name})
+    return f"Noted: you caught up with {person.name} today."
+
+
 def _action_list_upcoming_birthdays(context: AppContext, arguments: dict) -> str:
     """Assistant tool `list_upcoming_birthdays`: the birthdays in the next N days (60 by default), soonest first. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
     today = date.today()
@@ -698,7 +713,8 @@ def register_life_actions(registry: AssistantActionRegistry) -> None:
     by a lift, a time or a distance, never a bare "my best", which is in "my best customers") and the names of the person's own records (exercises, people, pets, routines, courses and
     lessons).
     Where the live model picked a neighbouring tool (2026-11-24), a description names the one to use instead
-    (list_inventory and list_materials, list_trips and get_trip_route...).
+    (list_inventory and list_materials, list_trips and get_trip_route...). A catch-up with someone ("I called Sarah")
+    is caught_up_with (sweep 190), the screen's "Caught up" as a tool.
     add_course is reached by "add a course" and "i want to learn", no longer "learn about", which builds a course
     from her offline library (learn_about, core/library_course.py).
     get_workout_summary is reached by "how's my training going?" too, its subjects the training words.
@@ -780,6 +796,13 @@ def register_life_actions(registry: AssistantActionRegistry) -> None:
         parameters=_obj({"name": _s("The person.")}, ["name"]),
         handler=_action_get_person,
         trigger_phrases=("gift ideas for", "what does she like", "what does he like"),
+    ))
+    registry.register(AssistantAction(
+        name="caught_up_with", domain="relationships",
+        description="He called, saw, texted or talked to someone he knows: their last contact becomes today.",
+        parameters=_obj({"name": _s("The person.")}, ["name"]),
+        handler=_action_caught_up_with,
+        trigger_phrases=("caught up with", "talked to", "i called"),
     ))
     registry.register(AssistantAction(
         name="list_upcoming_birthdays", domain="relationships",
