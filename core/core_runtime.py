@@ -1374,10 +1374,14 @@ def _action_delete_mission(context: AppContext, arguments: dict) -> str:
 
 def _action_complete_mission(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `complete_mission`: marks a mission completed (the store credits its rewards). The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes). With more than one by that
+    name, the active one is marked (sweep 192).
     """
     name = str(arguments.get("name", "")).strip().lower()
-    match = next((m for m in context.missions.all_missions() if m.name.lower() == name), None)
+    named = [m for m in context.missions.all_missions() if m.name.lower() == name]
+    # the active one first: an old one by the same name (done or set aside) was being marked, the active left open
+    # (sweep 192)
+    match = next((m for m in named if getattr(m, "status", "active") == "active"), named[0] if named else None)
     if match is None:
         return f"I don't have a mission called '{arguments.get('name', '')}'."
     context.missions.update_mission(match.mission_id, status="completed")

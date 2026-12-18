@@ -10,6 +10,8 @@ and started a load of laundry"), MIA's own code, no model:
   Natural Momentum (core/momentum.py) can see what got done, in what order, and when;
 - **counts it** toward a household routine it names ("laundry" counts toward the Laundry routine), through the
   same `routine.log` action the Household screen uses, so "undo that" takes it back;
+- **completes** the one active mission that is that job ("I finished mowing the lawn" is the mission "Mow the
+  lawn": `mission_for`, the same job words, sweep 192), through complete_mission;
 - **offers once** what else it could count toward, one question, kept only on a yes: an open task with that name
   (`task.done`), a mission objective it matches (`objective.tick`), or, when it's something they keep doing that
   nothing tracks yet (said on another day in the last two weeks, or "I've been ..."), a new routine (`routine.add`).
@@ -492,9 +494,49 @@ def _passing(context, prompt: str) -> bool:
         return False
 
 
+_DONE_LEAD = re.compile(r"^(?:just |finally )?(?:finished|done with|completed|did|got done)\s+", re.I)
+_JOB_FILLER = {"the", "a", "an", "my", "our", "his", "her", "their", "up", "off", "out"}
+
+
+def _stem(word: str) -> str:
+    """Pure logic. A word without its -ing or -ed ("mowing" and "mowed" are mow, "cutting" is cut, "cleaned" is
+    clean), so a thing done matches the job as it was named."""
+    for end in ("ing", "ed"):
+        if word.endswith(end) and len(word) > len(end) + 2:
+            base = word[: -len(end)]
+            if len(base) > 2 and base[-1] == base[-2] and base[-1] not in "lsz":
+                base = base[:-1]  # "cutting" is cut, never "cutt"; "falling" stays fall
+            return base
+    return word
+
+
+def _job_words(text: str) -> set:
+    """Pure logic. The words that name a job ("finished mowing the lawn" and "Mow the lawn" are both {mow, lawn})."""
+    said = _DONE_LEAD.sub("", str(text or "").lower().strip())
+    return {_stem(w) for w in re.findall(r"[a-z]+", said) if w not in _JOB_FILLER}
+
+
+def mission_for(context, what: str):
+    """The one active mission of his this activity is ("finished mowing the lawn" is the mission "Mow the lawn": the
+    same job words), or None (none, or more than one)."""
+    missions = getattr(context, "missions", None)
+    if missions is None:
+        return None
+    try:
+        active = [m for m in missions.all_missions() if getattr(m, "status", "active") == "active"]
+    except Exception:  # noqa: BLE001  no missions then
+        return None
+    words = _job_words(what)
+    if not words:
+        return None
+    matched = [m for m in active if _job_words(m.name) == words]
+    return matched[0] if len(matched) == 1 else None
+
+
 def reply(context, conversation, prompt: str) -> Optional[str]:
-    """A message that's only what they did: each activity kept, routines counted, one offer for the rest, and the
-    reply in words; None when it isn't one, a passing mention is about a kept record, or it's private."""
+    """A message that's only what they did: each activity kept, routines counted, an active mission it is completed
+    (`mission_for`, sweep 192), one offer for the rest, and the reply in words; None when it isn't one, a passing
+    mention is about a kept record, or it's private."""
     if conversation is None or _private(conversation) or _passing(context, prompt):
         return None
     found, whole = activities(prompt)
@@ -505,8 +547,12 @@ def reply(context, conversation, prompt: str) -> Optional[str]:
     for what in found:
         _keep(context, what)
         template = None if habit else routine_for(context, what)
+        mission = None if habit or template is not None else mission_for(context, what)
         if template is not None:
             counted.append(_run(context, "routine.log", {"template_id": template.template_id}))
+        elif mission is not None and getattr(context, "assistant_actions", None) is not None:
+            # "I finished mowing the lawn" with the mission "Mow the lawn" open (sweep 192: only noted, still open)
+            counted.append(context.assistant_actions.execute(context, "complete_mission", {"name": mission.name}))
         else:
             noted.append(what)
     lines = counted + ([f"Noted: {', '.join(noted)}."] if noted and not habit else [])
