@@ -105,6 +105,8 @@ def _snapshot(folder: Path) -> dict:
 
 
 def test_switching_the_model_changes_neither_what_mia_knows_nor_what_she_assembles(world, tmp_path):
+    """The life state and the household's files are the same under either backend, all but the moment each state
+    was made (`generated_at`, which a second's tick can change)."""
     from datetime import date
 
     from core.context_assembler import assemble_life_state_v2
