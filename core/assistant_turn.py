@@ -688,7 +688,7 @@ _REMIND_PERIOD = re.compile(
     + r"\s*[.!]?\s*$", re.I)
 _CANCEL_REMINDER = re.compile(
     r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:(?:cancel|delete|remove|stop|turn off)\s+(?:the|my)\s+"
-    r"(?:reminder|event)\s+(?:to|for|about)\s+(?P<what>.+?)|stop reminding me (?:to|about)\s+(?P<what2>.+?))"
+    r"(?:reminder|event)\s+(?P<prep>to|for|about)\s+(?P<what>.+?)|stop reminding me (?P<prep2>to|about)\s+(?P<what2>.+?))"
     r"\s*[.!]?\s*$", re.I)
 
 
@@ -698,11 +698,26 @@ def _period_reminder_reply(context, prompt: str):
     second week from today, "every year on March 1" (or "every March 1") yearly from the next March 1, each through
     add_calendar_event (undoable), with a time when one is said ("at 7pm"). "Every weekday" says plainly that the
     calendar has no weekdays-only repeat and how to set one up. "Cancel the reminder to call my mom" (or "stop
-    reminding me to ...") deletes the event every word of it names, and says so when none does. None otherwise."""
+    reminding me to ...") deletes the event every word of it names, and says so (in the words said: "about the
+    trash") when none does. "Cancel my dentist appointment", "take the oil change off my calendar" and "I don't need
+    the haircut appointment anymore" go to core/calendar_move.cancel, a mission, task or project deleted or given
+    up by name to core/drop_said (sweep 194). None otherwise."""
     from datetime import date as _date
+    from core import calendar_move
     from core.calendar_move import _title_words
 
     said = prompt.replace("’", "'")
+    try:
+        cancelled = calendar_move.cancel(context, said)
+        if not cancelled:
+            from core import drop_said
+
+            cancelled = drop_said.reply(context, said)
+    except Exception:
+        log.exception("Couldn't cancel the calendar event")
+        cancelled = None
+    if cancelled:
+        return cancelled
     cancel = _CANCEL_REMINDER.match(said)
     if cancel:
         what = (cancel.group("what") or cancel.group("what2") or "").strip()
@@ -715,7 +730,8 @@ def _period_reminder_reply(context, prompt: str):
             if named:
                 return (f"More than one thing on your calendar is about {what}: "
                         + ", ".join(f"'{e.title}'" for e in named[:5]) + ". Say which one to cancel.")
-            return f"There's no reminder to {what} on your calendar, so there's nothing to cancel."
+            prep = (cancel.group("prep") or cancel.group("prep2") or "to").lower()
+            return f"There's no reminder {prep} {what} on your calendar, so there's nothing to cancel."
         try:
             return context.assistant_actions.execute(context, "delete_calendar_event", {"title": named[0].title})
         except Exception:

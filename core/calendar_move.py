@@ -14,6 +14,9 @@ core/weather.days_meant), the next one from today. **The time**: HH:MM when he g
 Undoable like any calendar change (core/calendar_manager.update_event writes through atomic_write).
 **What's on it** (`listing`, for list_calendar_events): the days his words name, repeats counted, else what's coming
 up from today, never what's past (live sweep, 2026-11-25: "tomorrow" had listed every event).
+**Cancelling** (`cancel_said`, `cancel`, sweep 194): "cancel my dentist appointment", "take the oil change off my
+calendar", "I don't need the haircut appointment anymore": the one upcoming event named, on the day said, deleted
+through delete_calendar_event with its day; more than one asks which, none says so.
 """
 
 from __future__ import annotations
@@ -312,3 +315,76 @@ def register_calendar_move_actions(registry) -> None:
                          "make it tuesday", "make it wednesday", "make it thursday", "make it friday",
                          "make it tomorrow", "change it to", "change that to"),
     ))
+
+
+# "cancel my dentist appointment", "take the oil change off my calendar", "I don't need the haircut appointment
+# anymore" (sweep 194: all went to the model)
+_CANCEL = re.compile(
+    r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:"
+    r"(?:cancel|delete|remove)\s+(?:the\s+|my\s+|our\s+)?(?P<a>[\w' ]+?\b(?:appointment|appt|meeting|event)s?"
+    r"(?:\s+with\s+[\w' ]+?)?)(?:\s+(?:on|for)\s+(?P<ad>[\w ,-]+?)|\s+(?P<ad2>today|tomorrow))?"
+    r"|take\s+(?:the\s+|my\s+|our\s+)(?P<b>[\w' ]+?)\s+off\s+(?:my|the|our)\s+calendar(?:\s+(?:on|for)\s+(?P<bd>[\w ,-]+?))?"
+    r"|i\s+(?:don't|do not)\s+need\s+(?:the|my|that|our)\s+(?P<c>[\w' ]+?\b(?:appointment|appt|meeting))"
+    r"\s+any\s?more)\s*[.!]?\s*$", re.I)
+_GENERIC = {"appointment", "appointments", "appt", "meeting", "meetings", "event", "events", "calendar", "with"}
+
+
+def cancel_said(said: str, events: list, today: Optional[date] = None):
+    """Pure logic. What "cancel my dentist appointment" (or "take the oil change off my calendar", "I don't need the
+    haircut appointment anymore") names: None when it isn't one of those, or names nothing but "the appointment"
+    with no day; else (what was said, the upcoming events it names). Every naming word ("appointment", "meeting"
+    and "with" aside) has to be in the event's title, and a day said ("on Friday", "tomorrow's") has to be the
+    event's day; past events are never named."""
+    from core.calendar_manager import occurs_on
+
+    found = _CANCEL.match(str(said or "").replace("’", "'"))
+    if not found:
+        return None
+    what = (found.group("a") or found.group("b") or found.group("c") or "").strip()
+    day_words = " ".join(filter(None, (found.group("ad"), found.group("ad2"), found.group("bd"), what)))
+    today = today or date.today()
+    day = day_of(day_words, today)
+    words = [w for w in _title_words(what) if w not in _GENERIC]
+    if not words and not day:
+        return None
+    named = []
+    for event in events:
+        try:
+            first = date.fromisoformat(event.date)
+        except (TypeError, ValueError):
+            continue
+        if day:
+            if not occurs_on(event, date.fromisoformat(day)):
+                continue
+        elif first < today and not event.recurrence:
+            continue
+        if all(w in event.title.lower() for w in words):
+            named.append(event)
+    return what, named, day
+
+
+def cancel(context, said: str, today: Optional[date] = None):
+    """"Cancel my dentist appointment" in code: the one upcoming event it names is deleted through
+    delete_calendar_event (undoable), with its day so a same-named one on another day stays; more than one asks
+    which; none says so, with the day when one was said ("tomorrow's appointment" is "nothing on your calendar on
+    Saturday, December 19"). None when the words aren't a cancel (`cancel_said`)."""
+    calendar = getattr(context, "calendar", None)
+    if calendar is None:
+        return None
+    read = cancel_said(said, calendar.all_events(), today)
+    if read is None:
+        return None
+    what, named, day = read
+    if not named:
+        when = (f" on {date.fromisoformat(day).strftime('%A, %B %d').replace(' 0', ' ')}" if day else "")
+        what = re.sub(r"\b(?:today|tomorrow|\w+day)'s\s+", "", what, flags=re.I)
+        if not [w for w in _title_words(what) if w not in _GENERIC]:
+            return f"There's nothing on your calendar{when}, so there's nothing to cancel."
+        return f"I don't see your {what} on your calendar{when}, so there's nothing to cancel."
+    if len(named) > 1:
+        return ("More than one thing on your calendar fits that: "
+                + ", ".join(f"'{e.title}' on {date.fromisoformat(day or e.date).strftime('%A, %B %d').replace(' 0', ' ')}" for e in named[:5])
+                + ". Say which one to cancel.")
+    event = named[0]
+    return context.assistant_actions.execute(context, "delete_calendar_event",
+                                             {"title": event.title, "date": day or event.date})

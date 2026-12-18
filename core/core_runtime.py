@@ -413,7 +413,8 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
 
 
 def _register_core_assistant_actions(context: AppContext) -> None:
-    """Registers Core's curated Assistant action subset — see this module's docstring (the inventory look-up hears
+    """Registers Core's curated Assistant action subset — see this module's docstring (delete_calendar_event takes an
+    optional day, sweep 194; the inventory look-up hears
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes her
     hands on his files, the desktop's windows and programs' controls (DEC-0305), and the read
     tools
@@ -817,7 +818,9 @@ def _register_core_assistant_actions(context: AppContext) -> None:
         description="Delete an existing Calendar event in MIA by its title.",
         parameters={
             "type": "object",
-            "properties": {"title": {"type": "string", "description": "The title of the event to delete."}},
+            "properties": {"title": {"type": "string", "description": "The title of the event to delete."},
+                           "date": {"type": "string", "description": "Optional: its day, YYYY-MM-DD, when more than "
+                                                                     "one has that title."}},
             "required": ["title"],
         },
         handler=_action_delete_calendar_event,
@@ -1195,12 +1198,36 @@ def _action_list_calendar_events(context: AppContext, arguments: dict) -> str:
     return listing(context.calendar.all_events(), str(arguments.get("question") or ""))
 
 
+def _occurs(occurs_on, event, day) -> bool:
+    """Whether a calendar event falls on `day` (a date): its repeats counted, a broken date never."""
+    try:
+        return occurs_on(event, day)
+    except (TypeError, ValueError):
+        return False
+
+
 def _action_delete_calendar_event(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `delete_calendar_event`: deletes the calendar event whose title matches. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes). With a day
+    (YYYY-MM-DD), the one by that title on that day; without, an upcoming one before a past one by the same title,
+    the soonest first (sweep 194: the first by title was deleted, an old one included).
     """
+    from datetime import date
+
+    from core.calendar_manager import occurs_on
+
     title = str(arguments.get("title", "")).strip().lower()
-    match = next((e for e in context.calendar.all_events() if e.title.lower() == title), None)
+    named = [e for e in context.calendar.all_events() if e.title.lower() == title]
+    day = str(arguments.get("date", "") or "").strip()
+    if day:
+        try:
+            on = date.fromisoformat(day)
+        except ValueError:
+            return f"I need the day as YYYY-MM-DD to know which '{arguments.get('title', '')}' to delete."
+        named = [e for e in named if _occurs(occurs_on, e, on)]
+    today = date.today().isoformat()
+    upcoming = sorted((e for e in named if e.date >= today or e.recurrence), key=lambda e: e.date)
+    match = (upcoming or named or [None])[0]
     if match is None:
         return f"I don't have a calendar event called '{arguments.get('title', '')}'."
     context.calendar.delete_event(match.event_id)

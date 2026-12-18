@@ -56,6 +56,8 @@ _SPLIT = re.compile(r"\s*(?:,\s*(?:and\s+|then\s+)?|;\s*|\s+and then\s+|\s+then\
                     + _VERB + r")\b))\s*")
 _VAGUE = re.compile(r"^(?:it|that|this|something|nothing|anything|everything|my best|wrong|so|a mistake|mistakes|"
                     r"a mess|a fool|an error|it all)\b")
+# a change of mind is never something done (sweep 194: "I changed my mind about the dentist" was kept as done, "Noted")
+_MIND = re.compile(r"\b(?:changed|made up) (?:my|our) minds?\b")
 _NEGATIVE = re.compile(r"\b(?:didn'?t|did not|never|haven'?t|wasn'?t|couldn'?t|can'?t)\b")
 # A hurt to the body is never something they did (a sweep of everyday emergencies, 2026-12-10: "I got bit by a black
 # widow" and "I got a fishhook in my eye" had been kept as done, "Noted").
@@ -140,9 +142,11 @@ def activities(text: str) -> tuple[list[str], bool]:
     day or a time ahead), a workout (`_EXERCISE`: the workout log's), a hurt to the body (`_HURT`: "I got bit by a
     spider", "a fishhook in my eye"), or something gone wrong (`_TROUBLE`: "I put diesel in my gas truck", "I did the
     oil change and now it's leaking"). How a body or a mood is (`_SYMPTOM`: "I've been sneezing all day",
-    "I've been feeling tired") is never a habit (sweep 166)."""
+    "I've been feeling tired") is never a habit (sweep 166), and a change of mind (`_MIND`: "I changed my mind about
+    the dentist") is never done (sweep 194)."""
     said = _clean(text)
     if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said) or _HURT.search(said) \
+            or _MIND.search(said) \
             or (_TROUBLE_LEAD.match(said) and _TROUBLE.search(said)):
         return [], False
     if re.match(r"^\s*(?:hey mia,? )?(?:did|have|has|do|does|was|were)\s+(?:i|we|you|they|he|she|it|someone|anyone)\b",

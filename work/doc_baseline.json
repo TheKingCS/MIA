@@ -20,6 +20,7 @@
   "tests/test_learned_week.py": 1,
   "tests/test_left_off.py": 2,
   "tests/test_market_eve.py": 2,
+  "tests/test_mixed_day_sweep_one_hundred_and_ninety_four.py": 1,
   "tests/test_money_ahead.py": 2,
   "tests/test_money_periods.py": 1,
   "tests/test_money_pulse.py": 5,

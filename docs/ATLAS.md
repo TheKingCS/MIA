@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2886 files, 587,422 lines; 2886 files describe themselves; 29,070 of 29,216 classes and functions are documented.
+2888 files, 587,730 lines; 2888 files describe themselves; 29,083 of 29,230 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-967 files, 329,139 lines; 13,718 of 13,796 classes and functions documented
+968 files, 329,336 lines; 13,723 of 13,801 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -284,6 +284,7 @@
 - `core/doc_freshness.py`: Documentation that keeps up with the code (DEC-0110; Zac, 2026-11-07: "when anything is changed it needs to be reflected in that file's documentation as well"). DEC-0104 makes sure every definition *has* a docstring; this checks that a docstring is still *true* after its code changes.
 - `core/document_text.py`: Text out of the documents the owner gives MIA: shared by the textbook tutor (core/textbook_manager.py) and the document inbox (core/inbox_manager.py). 2026-09-28.
 - `core/drills.py`: Scenario drills: the simulator for a course without a board (docs/future/INTERACTIVE_LABS_PLAN.md, step 4; Zac, 2026-11-25: the ESP32 labs "could be used as a standard for other teaching areas", and what he liked most was trying it in a simulator first). A drill puts him in a situation and asks a fe
+- `core/drop_said.py`: What it is: "delete the mission mow the lawn", "remove the task dig the pit", "cancel the greenhouse project" and "I'm not doing the greenhouse anymore" answered in code (sweep 194: each went to the model). What it does: finds the mission, task or project the words name in his own records and delete
 - `core/dungeon_actions.py`: The Dungeon's actions (DEC-0046, core/work_dungeon.py) on the action contract: proposed in plain words with the loot they bring, approved, run, undoable.
 - `core/dungeon_master.py`: Living Worlds Phase 2 (DEC-0134): a playable turn. The player says what they do; the **model proposes** narrative and the state changes it implies; **authoritative code validates and commits** them; MIA narrates the committed result. This is the spec's hardest rule (§9.1) made real — the language mo
 - `core/egg_sales.py`: "I want to start selling eggs", answered from his own flock in code (the eighteenth live sweep, 2026-12-01: it was the model asking "Should I add eggs to the grocery list?"): what his hens laid this week and how many dozen that is, what a dozen costs him in feed and a carton (his floor price, never 
@@ -1273,7 +1274,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1495 files, 171,388 lines; 12,900 of 12,968 classes and functions documented
+1496 files, 171,499 lines; 12,908 of 12,977 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2054,6 +2055,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_nine.py`: The hundred-and-ninth mixed day sweep: pigs said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_nineteen.py`: The hundred-and-nineteenth mixed day sweep: money and bills said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety.py`: A hundred-and-ninetieth mixed day (2026-12-18): the people he knows.
+- `tests/test_mixed_day_sweep_one_hundred_and_ninety_four.py`: A hundred-and-ninety-fourth mixed day (2026-12-18): cancelling and removing things by name, in code. *(1 undocumented)*
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_one.py`: A hundred-and-ninety-first mixed day (2026-12-18): planning the day and the week.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_three.py`: A hundred-and-ninety-third mixed day (2026-12-18): a mission's name acts on the current mission.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_two.py`: A hundred-and-ninety-second mixed day (2026-12-18): a job said done closes its mission.
