@@ -485,6 +485,15 @@ def _later_day(found, today):
     return _d(year, month, min(today.day, calendar.monthrange(year, month)[1]))
 
 
+# "add a meeting with the bank on Tuesday at 2", "schedule an oil change for next Thursday morning": an event said
+# as one, read as the reminder it is (sweep 191: each went to the model); never a list ("add X to my list")
+_ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|put|schedule|set up|book|make)\s+(?:an?\s+|the\s+)?"
+                        r"(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for)\s+)?(?P<when>(?:this\s+|next\s+)?"
+                        r"(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+                        r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?)"
+                        r"(?:\s+(?:on|to) (?:my|the) calendar)?\s*[.!]?\s*$", re.I)
+
+
 # "remind me tomorrow at 9 to call the vet": the day and time first, said the other way round for _REMIND_ON
 _REMIND_FIRST = re.compile(r"^(?P<lead>\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me)"
                            r"\s+(?P<when>(?:on\s+|this\s+|next\s+)?(?:today|tonight|tomorrow|monday|tuesday|wednesday|"
@@ -773,10 +782,18 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
     A day of the month ("on the 25th", "on December 28 at 10", `_REMIND_ON_DATE`, sweep 179) is read by
     core/plan_mentions: this month's or the next one coming. A stretch from today ("next month", "in 3 days", "in
-    two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day.
+    two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day. An event said as one ("add a meeting with the bank
+    on Tuesday at 2", "schedule an oil change for next Thursday morning", `_ADD_EVENT`, sweep 191) is read the same
+    way, never a list's item.
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03)."""
+    added = _ADD_EVENT.match(prompt.replace("’", "'"))
+    if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
+        # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
+        when = added.group("when")
+        what = re.sub(r"\s+(?:on|to|in)\s+(?:my|the)\s+calendar$", "", added.group("what"), flags=re.I)
+        prompt = f"remind me to {what} " + ("" if re.match(r"(?:this|next)\b", when, re.I) else "on ") + when
     later = _REMIND_LATER.match(prompt.replace("’", "'"))
     if later and not re.search(r"\b(?:every|each)\b|\b(?:before|by|until|till|after|and|or|on|for)$", later.group("what"),
                                re.I):
@@ -10294,7 +10311,10 @@ _OWN_TOOLS = (
                                         r"visit|checkup|check-up)|what time is (?:my|our|the) [a-z ]{0,20}?(?:appointment|"
                                         r"meeting) (?:on |this |next )?(?:today|tomorrow|monday|tuesday|wednesday|thursday|"
                                         r"friday|saturday|sunday))\s*[?.!]*\s*$", re.I), True),
-    ("get_today", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:left|still) (?:to do|on my list) (?:for )?today\s*[?.!]*\s*$",
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:left|still) (?:to do|on my list) (?:for )?today|"
+                             # sweep 191: each went to the model
+                             r"how many (?:tasks|things|missions) do i (?:have|still have|got) (?:left|to do)(?: today)?|"
+                             r"what(?:'s| is) next on my (?:list|to do list|to-do list))\s*[?.!]*\s*$",
                              re.I), False),
     ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes)) (?:have|did) (?:i|we) "
                                      r"practiced? (?:my )?[a-z0-9' -]{3,30}?(?: this week| today| so far| this month)?"
@@ -10826,6 +10846,18 @@ _OWN_TOOLS = (
     # (tests/test_code_routes_corpus: "move the dentist to Friday"), its tool fixed in core/calendar_move
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my )?next (?:task|thing|job)|what should i (?:work on|"
                              r"do|tackle) next|plan (?:out )?my day|help me plan (?:my|the) day)\s*[?.!]*\s*$", re.I), False),
+    # the calendar said other ways (sweep 191: each went to the model); core/calendar_move.listing reads the day or
+    # the event's words, and move_calendar_event moves a named one
+    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:happening|going on|planned) "
+                                        r"(?:today|tonight|tomorrow|this weekend|this week|next week)|is (?:there )?"
+                                        r"anything (?:due|happening|on|scheduled|planned) (?:today|tonight|tomorrow|this "
+                                        r"weekend)|what time is (?:my|our|the) [a-z' ]{2,30}?(?:appointment|meeting|"
+                                        r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) [a-z' ]{3,30}?)"
+                                        r"\s*[?.!]*\s*$", re.I), True),
+    ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:the|my|our) [a-z' ]{3,30}? "
+                                       r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"
+                                       r"tuesday|wednesday|thursday|friday|saturday|sunday))(?: (?:at \d{1,2}(?::\d{2})? ?"
+                                       r"(?:am|pm)?|morning|afternoon|evening))?\s*[?.!]*\s*$", re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:free|busy|open)|do i have (?:time|plans)) (?:on )?"
                                         r"(?:today|tonight|tomorrow|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
                                         r"thursday|friday|saturday|sunday))(?: (?:morning|afternoon|evening|night))?\s*[?.!]*\s*$|"
@@ -12721,7 +12753,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a learning path's progress only for a course he started (or "how much did I practice" or "how long have I been learning" one, whose tool says it isn't started: sweep 189), work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a move only for an event on his calendar (sweep 191), a learning path's progress only for a course he started (or "how much did I practice" or "how long have I been learning" one, whose tool says it isn't started: sweep 189), work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -13030,6 +13062,14 @@ def _own_tool_for(context, said: str):
                     not re.search(_AMOUNT + r"(?:oils?|fats?)\b", said, re.I):
                 continue  # "lye for my drain" or "my drain oil clog": never a soap recipe; "lye for 2 pounds of oil" is
 
+        if name == "move_calendar_event" and re.match(r"^\s*(?:hey mia,? )?(?:move|reschedule|push)\b", said, re.I):
+            from core import calendar_move as _cm
+
+            named = re.match(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?P<t>.+?) (?:to|until|till) ", said, re.I)
+            calendar = getattr(context, "calendar", None)
+            events = calendar.all_events() if calendar is not None else []
+            if not named or _cm.which(events, named.group("t")) is None:
+                continue  # an event not on his calendar ("move the dentist to Friday" with none): the model's (sweep 191)
         if name == "learning_progress":
             from core import paths
 

@@ -82,6 +82,11 @@ def _line(event, day: Optional[date] = None) -> str:
             + (f" (repeats {event.recurrence})" if event.recurrence else ""))
 
 
+# "what time is my dentist appointment?", "how many days until my vacation?": one event by its words (sweep 191)
+_ASKED_FOR = re.compile(r"\b(?:what time is|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:my|our|the) "
+                        r"(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
+
+
 def listing(events: list, words: str = "", today: Optional[date] = None, now=None) -> str:
     """Pure logic, given his events. "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
     listed, one from August among them): on the days his words name (core/weather.days_meant: "today", "tomorrow",
@@ -90,7 +95,9 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
     appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat; "when's
-    my next dentist appointment?" the soonest whose title names it (sweep 167)."""
+    my next dentist appointment?" the soonest whose title names it (sweep 167); "what time is my dentist
+    appointment?" or "how many days until my vacation?" the soonest whose title has his words, with the days to it
+    (`_ASKED_FOR`, sweep 191)."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -120,6 +127,22 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
             first_day.strftime("%A, %B ") + str(first_day.day)
         return f"Your next {word} appointment: {_line(first, first_day).lstrip('- ')} ({when})."
+    asked = _ASKED_FOR.search(str(words or ""))
+    if asked and not re.search(r"\bnext\b", str(words or ""), re.I):
+        # "what time is my dentist appointment?", "how many days until my vacation?" (sweep 191: the whole list came
+        # back): the soonest event whose title has his words, with the days to it
+        wanted = _title_words(asked.group("what"))
+        wanted = [w for w in wanted if w not in ("appointment", "appointments", "meeting", "event")] or wanted
+        named = [(d, e) for d, e in ahead if wanted and all(
+            re.search(rf"\b{re.escape(w[:-1] if w.endswith('s') and len(w) > 3 else w)}", str(e.title or ""), re.I)
+            for w in wanted)]
+        if not named:
+            return f"I don't see your {asked.group('what').strip()} on your calendar."
+        first_day, first = named[0]
+        gap = (first_day - today).days
+        when = "today" if gap == 0 else "tomorrow" if gap == 1 else first_day.strftime("%A, %B ") + str(
+            first_day.day) + f", in {gap} days"
+        return f"{_line(first, first_day).lstrip('- ')} ({when})."
     if not ahead:
         return "Nothing coming up on your calendar."
     if re.search(r"\bnext (?:appointment|event|meeting|thing)\b", str(words or ""), re.I):
@@ -190,7 +213,8 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
     """Moves the event (see the module's opening) and says where it is now; a span of days ("next week") moves it a
     week from its own day when the words say a week (`_A_WEEK`), else asks which day, never its first day; a
     repeating one says its whole series moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
-    is said as that (`_not_on_it`), nothing moved."""
+    is said as that (`_not_on_it`), nothing moved. A weekday said on that same weekday is next week's, unless it's
+    "this Friday" or "today" (sweep 191, as reminders already do)."""
     calendar = getattr(context, "calendar", None)
     events = calendar.all_events() if calendar is not None else []
     event = which(events, title)
@@ -208,6 +232,12 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
             return f"Moved '{event.title}' a week later, to {later:%A, %B} {later.day}."
         return f"Which day? Say one for '{event.title}', like \"move it to Tuesday\"."
     new_day = day_of(when, today)
+    base = today or date.today()
+    if new_day == base.isoformat() and re.search(r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
+                                                 str(when or ""), re.I) \
+            and not re.search(r"\b(?:today|tonight|this (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b",
+                              str(when or ""), re.I):
+        new_day = (base + timedelta(days=7)).isoformat()  # "move it to Friday" said on a Friday: next Friday (sweep 191)
     new_time = time.strip() if re.fullmatch(r"\d{1,2}:\d{2}", str(time or "").strip()) else None
     if new_day is None and new_time is None:
         return f"To when? Say a day for '{event.title}', like \"move it to Sunday\"."
