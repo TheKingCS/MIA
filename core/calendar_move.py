@@ -181,9 +181,15 @@ def event_day(date_str: str) -> Optional[str]:
     return day_of(said)
 
 
+# a week later, said as a span ("next week", "push it back a week"): the event's own day plus seven
+_A_WEEK = re.compile(r"\b(?:to |until |till )?next week\b|\b(?:a|one) week (?:later|out)\b|\b(?:back|out|forward|over) "
+                     r"(?:by )?(?:a|one) week\b|\bby a week\b", re.I)
+
+
 def move(context, title: str = "", when: str = "", time: str = "", today: Optional[date] = None) -> str:
-    """Moves the event (see the module's opening) and says where it is now; a repeating one says its whole series
-    moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
+    """Moves the event (see the module's opening) and says where it is now; a span of days ("next week") moves it a
+    week from its own day when the words say a week (`_A_WEEK`), else asks which day, never its first day; a
+    repeating one says its whole series moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
     is said as that (`_not_on_it`), nothing moved."""
     calendar = getattr(context, "calendar", None)
     events = calendar.all_events() if calendar is not None else []
@@ -192,6 +198,15 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
         return _not_on_it(context, events, str(title).strip(), day_of(when, today))
     if event is None:
         return "There's nothing on your calendar to move yet."
+    from core.weather import days_meant
+
+    if len(days_meant(str(when or ""), today or date.today()) or []) > 1:  # a span ("next week"), never its first day
+        # (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: "move the farrier to next week" moved it to today)
+        if _A_WEEK.search(str(when or "")) and _real(str(event.date)):
+            later = date.fromisoformat(str(event.date)) + timedelta(days=7)
+            calendar.update_event(event.event_id, date=later.isoformat())
+            return f"Moved '{event.title}' a week later, to {later:%A, %B} {later.day}."
+        return f"Which day? Say one for '{event.title}', like \"move it to Tuesday\"."
     new_day = day_of(when, today)
     new_time = time.strip() if re.fullmatch(r"\d{1,2}:\d{2}", str(time or "").strip()) else None
     if new_day is None and new_time is None:
@@ -226,10 +241,22 @@ def _not_on_it(context, events: list, title: str, day: Optional[str] = None) -> 
     return f"I don't see '{title}' on your calendar, so nothing was moved. On it: {some}."
 
 
+# the event his words name: "move the farrier to next week", "push my dentist back a week"
+_NAMED = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:move|push|reschedule|bump) (?:the |my |our )(?P<title>[a-z][\w' ]{1,30}?)"
+                    r"(?: (?:back|out|forward))? (?:to|till|until|by)\b", re.I)
+
+
 def _tool(context, arguments: dict) -> str:
-    """Tool move_calendar_event: `move` with what the model passed and his words."""
-    # his words first, so a day he named wins over a date the model made up
-    return move(context, str(arguments.get("title", "") or ""),
+    """Tool move_calendar_event: `move` with what the model passed and his words; with no title passed, the one his
+    words name (`_NAMED`), so a named event not on the calendar is said as that, never the newest moved."""
+    # his words first, so a day he named wins over a date the model made up; the event his words name when no title
+    # was passed (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: "move the farrier to next week", routed in code
+    # with no title, had moved the newest event, the electric bill)
+    title = str(arguments.get("title", "") or "")
+    if not title:
+        named = _NAMED.match(str(arguments.get("question") or ""))
+        title = named.group("title") if named else ""
+    return move(context, title,
                 " ".join(str(arguments.get(k) or "") for k in ("question", "date")),
                 str(arguments.get("time", "") or ""))
 

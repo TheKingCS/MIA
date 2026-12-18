@@ -443,6 +443,13 @@ _REMIND_ON = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can yo
                         r"(?:\s+at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?)?\s*[.!]?\s*$", re.I)
 
 
+# "remind me to pay the electric bill on the 25th", "...on December 28 at 10": a day of the month (sweep 179)
+_REMIND_ON_DATE = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me to\s+"
+                             r"(?P<what>.+?)\s+on\s+(?P<day>(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?|(?:january|february|march|"
+                             r"april|may|june|july|august|september|october|november|december)\s+(?:the\s+)?\d{1,2}"
+                             r"(?:st|nd|rd|th)?)(?:\s+at\s+(?P<time>\d{1,2}(?::\d{2})?\s*(?:am|pm)?|noon))?\s*[.!]?\s*$", re.I)
+
+
 # "remind me tomorrow at 9 to call the vet": the day and time first, said the other way round for _REMIND_ON
 _REMIND_FIRST = re.compile(r"^(?P<lead>\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me)"
                            r"\s+(?P<when>(?:on\s+|this\s+|next\s+)?(?:today|tonight|tomorrow|monday|tuesday|wednesday|"
@@ -712,9 +719,32 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     Friday": the cross-route review, 2026-11-26). A part of the day with no hour ("Saturday morning", "tonight") is
     that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
+    A day of the month ("on the 25th", "on December 28 at 10", `_REMIND_ON_DATE`, sweep 179) is read by
+    core/plan_mentions: this month's or the next one coming.
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03)."""
+    dated = _REMIND_ON_DATE.match(prompt.replace("’", "'"))
+    if dated and not re.search(r"\b(?:every|each)\b", dated.group("what"), re.I):
+        # "remind me to pay the electric bill on the 25th" (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: a day
+        # of the month went to the model): the day through core/plan_mentions, this month's or the next one coming
+        from datetime import date as _today
+
+        from core import plan_mentions
+
+        day = plan_mentions._day(dated.group("day").lower(), _today.today())
+        if day is None:
+            return None
+        what = dated.group("what").strip().rstrip(",")
+        args = {"title": what[:1].upper() + what[1:], "date": day}
+        clock = plan_mentions._clock(dated.group("time"))
+        if clock:
+            args["time"] = clock
+        try:
+            return context.assistant_actions.execute(context, "add_calendar_event", args)
+        except Exception:
+            log.exception("Couldn't put the reminder on the calendar")
+            return None
     first = _REMIND_FIRST.match(prompt.replace("’", "'"))
     day_words = None
     if first:
@@ -1584,7 +1614,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1625,6 +1655,11 @@ def _everyday_reply(context, prompt: str):
     books = books_said(context, said)  # "how many books have I read this year?": the ones he said he finished
     if books is not None:
         return books
+    from core import date_said
+
+    dated = date_said.answer(said)  # "what's the date next Tuesday?", "what day is January 1?" (sweep 179)
+    if dated:
+        return dated
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -10572,6 +10607,19 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the day planned (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: 12 of 30 went to the model): what's next
+    # and planning the day are today's (get_today), whether he's free a day and when something named is coming the
+    # calendar's (list_calendar_events), the weekend's weather the forecast's; moving an event stays the model's call
+    # (tests/test_code_routes_corpus: "move the dentist to Friday"), its tool fixed in core/calendar_move
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my )?next (?:task|thing|job)|what should i (?:work on|"
+                             r"do|tackle) next|plan (?:out )?my day|help me plan (?:my|the) day)\s*[?.!]*\s*$", re.I), False),
+    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:free|busy|open)|do i have (?:time|plans)) (?:on )?"
+                                        r"(?:today|tonight|tomorrow|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
+                                        r"thursday|friday|saturday|sunday))(?: (?:morning|afternoon|evening|night))?\s*[?.!]*\s*$|"
+                                        r"^\s*(?:hey mia,? )?when(?:'s| is) (?:the |my |our )(?!next\b)[a-z][\w' ]{1,30} "
+                                        r"(?:coming|scheduled|booked|happening)\s*[?.!]*\s*$", re.I), True),
+    ("get_weather", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| will) the weather (?:be )?(?:like )?(?:this|for the|over "
+                               r"the) weekend\s*[?.!]*\s*$", re.I), True),
     # fitness asked about (a hundred-and-seventy-eighth mixed sweep, 2026-12-18: 13 of 30 went to the model):
     # core/body_sums answers (`BODY_FIVE`, his BMI worked out from his height and weight, a proper squat's form),
     # gated there

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2864 files, 584,740 lines; 2864 files describe themselves; 28,943 of 29,089 classes and functions are documented.
+2866 files, 584,948 lines; 2866 files describe themselves; 28,950 of 29,096 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-960 files, 327,385 lines; 13,671 of 13,749 classes and functions documented
+961 files, 327,528 lines; 13,673 of 13,751 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -245,6 +245,7 @@
 - `core/data_logger_manager.py`: The Data Logger + Charts shared service — docs/ROADMAP.md milestone 8.1, the "Data Logger + Charts" row of the shared core services table (used by Multimeter logging, soil moisture, power usage, Lab experiments/calibration, sensor testing, vehicle diagnostics).
 - `core/data_recovery.py`: One shared helper for the visible half of data-corruption recovery. Every core/*_manager.py's own `_load()` already falls back to an empty state on a malformed JSON file (correct — the app must never fail to boot or fail to open a screen over one bad file) and logs the failure. But a log line nobody
 - `core/data_root.py`: Where MIA keeps a person's files, as one setting (the MIA Runtime's next step, DEC-0155; needed for MIA OS and the Pi, DEC-0168).
+- `core/date_said.py`: Plain date questions answered in code (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: "what's the date next Tuesday?", "what day of the week is January 1?" and "how long until the weekend?" went to the model, which can't count days reliably). `answer` reads the question and works it out from t
 - `core/deadline.py`: A deadline and the stop, for device and outside work only (DEC-0283, LS-04, docs/mia_os/MIA_UNIVERSAL_RUNTIME_CONTRACTS.md section 2). A long loop that waits on something outside MIA (a browser task, a download) asks `why_not()` between its steps, never in the middle of a write: it says why the loop
 - `core/debt_math.py`: Pure logic (DEC-0052, the "debts" question plan): when each debt is paid off at the current payments, the interest it costs, and what an extra amount a month changes. MIA never asks the model to do this arithmetic.
 - `core/debt_missions.py`: His debt payoff plan as a mission (Jarvis brainstorm 6.2; Zac, 2026-11-23: "finance skills"): the order to pay them off and the month each is gone, worked out in code (core/budget_manager.rank_debts for the order, his strategy; core/debt_math.simulate for the months, with any extra he names), made i
@@ -1266,7 +1267,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1480 files, 170,460 lines; 12,820 of 12,888 classes and functions documented
+1481 files, 170,525 lines; 12,825 of 12,893 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2043,6 +2044,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_eight.py`: A hundred-and-seventy-eighth mixed day (2026-12-18): fitness, asked about.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_five.py`: A hundred-and-seventy-fifth mixed day (2026-12-18): the kitchen, asked about.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_four.py`: A hundred-and-seventy-fourth mixed day (2026-12-18): the flock, asked about.
+- `tests/test_mixed_day_sweep_one_hundred_and_seventy_nine.py`: A hundred-and-seventy-ninth mixed day (2026-12-18): the day planned.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_one.py`: A hundred-and-seventy-first mixed day (2026-12-18): everyday how-tos around the house and shop.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_seven.py`: A hundred-and-seventy-seventh mixed day (2026-12-18): the wood shop, asked about.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_six.py`: A hundred-and-seventy-sixth mixed day (2026-12-18): winter on the place.
