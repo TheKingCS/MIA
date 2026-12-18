@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2890 files, 587,962 lines; 2890 files describe themselves; 29,095 of 29,242 classes and functions are documented.
+2892 files, 588,061 lines; 2892 files describe themselves; 29,101 of 29,248 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-969 files, 329,485 lines; 13,726 of 13,804 classes and functions documented
+970 files, 329,534 lines; 13,727 of 13,805 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -396,6 +396,7 @@
 - `core/her_asks.py`: His bare answer to her own last question, finished in code (brainstorm round 19; the live check 2026-11-26: "5 gallons" after "How much fuel?" got the question echoed back, "Springfield, Illinois" after "I don't know your town yet" a made-up forecast). Each ask is known by its own words in her last 
 - `core/hobby_progress.py`: His hobbies' progress in one answer (brainstorm round 16, 2026-11-25): this month so far, across everything he does for himself: each learning path's practice (core/paths: minutes, days and the stage he's on), the fish he caught and his best (core/catch_log), his workouts (the workout store) and the
 - `core/holidays.py`: When a holiday falls (the live sweep, 2026-11-25: "What day is Thanksgiving this year?" got "I don't have that information"), worked out in code: the ones on a fixed date (Christmas, the Fourth of July, Halloween...), the ones on a weekday of a month (Thanksgiving, the fourth Thursday of November in
+- `core/home_control_said.py`: What it is: "turn off the lights", "lock the doors", "turn up the heat" (sweep 196: each went to the model, which could say it had done it). MIA has nothing that switches the house: sensors only send her readings (core/sensors). What it does: answers in code that she can't do it from here, and what 
 - `core/home_link.py`: Supercharged online (DEC-0022, level 2): when the phone can reach MIA on the home computer (same Wi-Fi, or anywhere through Tailscale), Talk uses the computer's bigger model; when it can't, mid-conversation or not, the phone's own model answers. MIA always says which one did (`level`).
 - `core/home_trouble.py`: The house's trouble that can't wait but isn't a call to the emergency number (brainstorm round 15, 2026-11-25): a burst or frozen pipe and a flooded basement, answered in fixed words, the first thing first, the same idea as the emergency floor (core/first_aid_floor.py, which has a fire, a gas leak a
 - `core/home_urgent.py`: The home's urgent water troubles, answered in fixed words before the model (docs/future/JARVIS_BRAINSTORM.md: "a frozen or burst pipe (the main shutoff first) ... flooding in the basement (the breaker), each in fixed words"). They aren't an emergency call the way a fire or a gas leak is (core/first_
@@ -1275,7 +1276,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1497 files, 171,582 lines; 12,917 of 12,986 classes and functions documented
+1498 files, 171,632 lines; 12,922 of 12,991 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2059,6 +2060,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_five.py`: A hundred-and-ninety-fifth mixed day (2026-12-18): money owed both ways and the small sums of a day.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_four.py`: A hundred-and-ninety-fourth mixed day (2026-12-18): cancelling and removing things by name, in code. *(1 undocumented)*
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_one.py`: A hundred-and-ninety-first mixed day (2026-12-18): planning the day and the week.
+- `tests/test_mixed_day_sweep_one_hundred_and_ninety_six.py`: A hundred-and-ninety-sixth mixed day (2026-12-18): an evening at home.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_three.py`: A hundred-and-ninety-third mixed day (2026-12-18): a mission's name acts on the current mission.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_two.py`: A hundred-and-ninety-second mixed day (2026-12-18): a job said done closes its mission.
 - `tests/test_mixed_day_sweep_one_hundred_and_one.py`: The hundred-and-first mixed day sweep: rabbits said as they are.

@@ -1775,7 +1775,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1851,6 +1851,11 @@ def _everyday_reply(context, prompt: str):
     people = people_said.answer(context, said)  # "when is Sarah's birthday?", "I called Sarah today" (sweep 190)
     if people:
         return people
+    from core import home_control_said
+
+    house = home_control_said.answer(said)  # "turn off the lights", "did I lock the shop?" (sweep 196)
+    if house:
+        return house
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -10208,6 +10213,10 @@ _OWN_TOOLS = (
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
                             r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )this "
                             r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
+    # "what do I need to do before bed", "what's left tonight" (sweep 196: the model's)
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|have) (?:i|we) (?:still )?(?:got |need |have )?to do|what(?:'s| "
+                             r"is) left(?: to do)?|what else (?:do|should) (?:i|we) do) (?:before bed|tonight|this evening|"
+                             r"before i go to bed)\s*[?.!]*\s*$", re.I), False),
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what am i forgetting(?: today)?|am i forgetting (?:anything|something)"
                              r"(?: today)?|did i forget (?:anything|something)(?: today)?|anything i(?:'m| am) "
                              r"forgetting)\s*[?.!]*\s*$", re.I), False),
@@ -12809,7 +12818,7 @@ def _own_tool_for(context, said: str):
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
-    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock, a
+    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock (the eggs laid always the flock's, which says when there's none yet: sweep 196), a
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has and words it has an answer for (its "" goes to the model), a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
@@ -13172,6 +13181,7 @@ def _own_tool_for(context, said: str):
                          r"winter\w*|vaccinat\w*|breed\w*)\b", said, re.I):
                 continue  # "the cost to feed a pig" is never what a pig sells for (the review, 2026-12-02)
         if name == "get_eggs" and re.match(r"\s*(?:hey mia,? )?how many (?:eggs|dozens?|cartons)\b", said, re.I) \
+                and not re.search(r"\b(?:lay|laid|this week|this month|so far|hens|chickens|girls)\b", said, re.I) \
                 and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
             continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"
         if name == "what_to_preserve" and re.search(r"\b(?:jars|quarts|pints) of\b|\bhow much (?:[a-z]+ )?[a-z]+ (?:do|"
