@@ -82,7 +82,8 @@ def say(context, today: Optional[date] = None) -> str:
     """For "who owes me?": the total, then each unpaid order oldest due first (a delivered one said as delivered and
     unpaid; one past its date and not delivered yet said as that, never as money overdue), the delivered one longest
     past due named to chase (`to_chase`), orders with no price yet ("and N more" past three), money people owe him
-    personally (`_ious`, DEC-0301), and a rental with no rent logged yet this month (`_rent_not_in`)."""
+    personally (`_ious`, DEC-0301; said first when no order is owed, sweep 195), and a rental with no rent logged
+    yet this month (`_rent_not_in`)."""
     from core.business_actions import _paid
     from core.region import money
 
@@ -94,6 +95,9 @@ def say(context, today: Optional[date] = None) -> str:
     customers = {c.customer_id: c.name for c in getattr(book, "customers", [])}
     got = owed(list(book.orders), lambda o: _paid(context, o), today, customers)
     fmt = lambda a: money(a, ",.2f")  # noqa: E731
+    if not got["lines"] and lent and not got["unpriced"]:
+        # people who owe him, first (sweep 195: "Nobody owes you anything" came before "Owed to you: Tom $100")
+        return lent + " Nothing's owed on your orders." + _rent_not_in(context, today)
     if not got["lines"]:
         said = "Nobody owes you anything on your orders right now."
     else:

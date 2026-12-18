@@ -2386,7 +2386,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 
 def _told_reply(context, prompt: str):
-    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a harvest
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): money he owes a
+    person, said or asked (core/owe_said, sweep 195), a bill paid that isn't one of his said so (never "Noted"), a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
     the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
     with where from, never "we got 12 hens" alone, which may be what he has), a batch of meat chicks (`_CHICKS_CAME`:
@@ -2473,6 +2474,11 @@ def _told_reply(context, prompt: str):
                 if done and done.endswith("is updated."):  # the record table's own words, said as what they mean
                     return f"Marked {project.name} complete. Well done. (Say “undo that” to take it back.)"
                 return done or None
+        from core import owe_said  # money he owes a person, said or asked (sweep 195)
+
+        answered = owe_said.reply(context, said)
+        if answered:
+            return answered
         owed = _OWE_SAID.match(said)
         budget = getattr(context, "budget", None)
         if owed and has("add_debt") and budget is not None and any(
@@ -2564,6 +2570,12 @@ def _told_reply(context, prompt: str):
                 if paid.group("amt"):
                     args["amount"] = float(paid.group("amt").replace(",", ""))
                 return actions.execute(context, "mark_bill_paid", args)
+            if not re.search(r"\b(?:half|part|some|most)\b", name):
+                # none of his by that name: said so, never "Noted" as if it were marked (sweep 195)
+                from core.region import money
+
+                return (f"There's no {name} bill in your records to mark paid. Add it in Money (\"add a bill: {name} "
+                        f"{money(60)} a month\") and I'll keep track of when it's paid.")
         from core import fuel_log  # "filled up the truck with 15 gallons for $52 at 52,300 miles" (core/fuel_log)
 
         if has("log_fill_up") and fuel_log.parse(said) is not None and getattr(context, "maintenance", None) is not None \
@@ -9059,7 +9071,7 @@ _OWN_TOOLS = (
     # everyday money sums (core/money_math.everyday, sweep 180): a split, pay for hours, a tip, a unit price, some at
     # a price each; the parse gates it
     ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?"
-                              r"split(?:ting)? \$?\d[^?]{0,40}?|(?:what(?:'s| is| would be)|how much (?:is|are|would|will|"
+                              r"split(?:ting)? (?:the |a |our |this |that )?\$?\d[^?]{0,40}?|(?:what(?:'s| is| would be)|how much (?:is|are|would|will|"
                               r"do|does)|calculate|work out)? ?(?:the |a )?(?:\$?\d[\d,.]* (?:dollars |bucks )?(?:an|per|a) "
                               r"(?:hour|hr) for|\d[\d.]* (?:hours|hrs) at|(?:\d[\d.]* ?(?:%|percent) )?tip (?:on|for)|"
                               r"(?:price|cost) (?:per|a) [a-z]+ (?:if|when)|\d+ [a-z][a-z' ]{0,30}? at \$?\d)[^?]{0,60}?)"
@@ -10397,6 +10409,10 @@ _OWN_TOOLS = (
                               r"is (?:the |my |our )?[a-z ]{2,25} bill paid(?: yet)?|how much (?:do|does) (?:my|our) "
                               r"subscriptions (?:cost|come to|run|add up to)(?: (?:a|per|each) month| altogether| in all| "
                               r"together)?|"
+                              # "how much are my subscriptions a month" (sweep 195: the unchecked ones answered)
+                              r"how much (?:are|is) (?:all )?(?:my|our) subscriptions(?: (?:a|per|each) month| "
+                              r"altogether| in all| together| costing me)?|what do (?:my|our) subscriptions cost(?: "
+                              r"(?:a|per|each) month)?|"
                               r"what(?:'s| is) (?:my|our) (?:hourly|labor|labour) rate|how much do (?:i|we) charge "
                               r"(?:an|per) hour)\s*[?.!]*\s*$", re.I), True),
     # a food's nutrition and his next appointment (a life sweep, 2026-12-01: both went to the model)

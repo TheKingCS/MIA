@@ -315,6 +315,11 @@ _ASKS = (
                r" (?:each|a|every|per|from (?:each|every|my)) (?:paycheck|pay ?day|pay check|month)(?: for (?P<what>.+))?"),
     re.compile(r"how(?:'s| is) (?:my |the )?(?P<what>.+?) (?P<saving>savings? )?(?:fund|goal)"
                r"(?: (?:doing|going|coming along))?"),
+    # "how much do I have saved", "how much is in my emergency fund" (sweep 195: both went to the model)
+    re.compile(r"how much (?:money )?(?:do|have) (?:i|we) (?:got |have )?saved(?: up)?(?: so far)?"),
+    re.compile(r"how much (?:money )?(?:is|do i have|have i got) (?:in|saved in|put in) (?:my |our |the )?"
+               r"(?P<what>.+?) (?P<saving>savings? )?(?:fund|goal|savings)"),
+    re.compile(r"how much (?:money )?(?:is|do i have) in (?:my |our )?savings(?: account)?"),
 )
 
 
@@ -326,7 +331,7 @@ _WANT = re.compile(r"(?:i (?:want|need|would like|'d like|wanna) to |help me |le
 # "I want to save $5000 by summer": a goal with only a date said (the twentieth live sweep: the money plan had answered)
 _WANT_BY = re.compile(r"(?:i (?:want|need|would like|'d like|wanna) to |help me |let's |i'm going to |i'm gonna )"
                       r"(?:start )?sav(?:e|ing)(?: up)? " + _AMOUNT + r" (?P<rest>(?:by|before|in|within) .+)")
-_PUT = re.compile(r"i (?:just )?(?:put|added|moved|saved|transferred|stuck|set aside) " + _AMOUNT +
+_PUT = re.compile(r"(?:i (?:just )?)?(?:put|added|moved|saved|transferred|stuck|set aside|add) " + _AMOUNT +
                   r" (?:in|into|toward|towards|to|for) (?P<name>.+)")
 _TOOK = re.compile(r"i (?:just )?(?:took|pulled|moved|spent) " + _AMOUNT + r" (?:out of|from) (?P<name>.+)")
 
@@ -443,7 +448,9 @@ def reply(context, said: str) -> Optional[str]:
     "I want to save $5000 by summer" one named by its date (a date it reads and $100 or more; "in my emergency fund
     by June" names it);
     "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
-    (`_named_goal`: never "for house insurance"). "On track" and "<x> goal" questions need a savings word or a goal's
+    (`_named_goal`: never "for house insurance"); "put $50 in savings" with no goal named says there's none yet, or
+    asks which (sweep 195), and "how much do I have saved" or "how much is in my emergency fund" are asked questions.
+    "On track" and "<x> goal" questions need a savings word or a goal's
     own name ("am I on track for my guitar practice?" isn't one). An amount with a date or a pace said is worked out
     first (`save_for`) when it names none of his goals and asks no paycheck. None for other words, or without the
     budget store."""
@@ -502,6 +509,12 @@ def reply(context, said: str) -> Optional[str]:
     if moved:
         goal = _named_goal(budget.all_savings_goals(), moved.group("name"))  # a goal his words name as savings
         amount = _amount(moved.group("amount"))
+        if goal is None and amount and _clean_goal_words(moved.group("name")) == "" \
+                and _SAVINGS_WORD.search(moved.group("name")):
+            # "put $50 in savings" with no goal, or more than one: which (sweep 195: kept as done, "Noted")
+            goals = budget.all_savings_goals()
+            return find(goals, "")[1] if not goals else (
+                "Which savings goal? " + ", ".join(g.name for g in goals[:6]) + ".")
         if goal is None or not amount:
             return None
         return action_put_in(context, {"goal": goal.name, "amount": amount if moved.re is _PUT else -amount})

@@ -155,7 +155,9 @@ _COUNT = r"(\d+|two|three|four|five|six|seven|eight|nine|ten)"
 _SUM = r"\$?(\d[\d,]*(?:\.\d{1,2})?)(?:\s*(?:dollars|bucks))?"
 _EV_LEAD = r"^\s*(?:hey mia,?\s*)?(?:what(?:'s| is| would be)|how much (?:is|are|would|will|do|does)|calculate|work out)?\s*"
 _SPLIT = re.compile(r"^\s*(?:hey mia,?\s*)?(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?split(?:ting)? "
-                    + _SUM + r" (?:" + _COUNT + r" ways|(?:between|among|by) " + _COUNT + r"(?: (?:people|of us|ways))?)"
+                    # "split the $60 dinner three ways" (sweep 195: kept as done, "Noted")
+                    r"(?:the |a |our |this |that )?" + _SUM + r"(?: (?:dinner|lunch|breakfast|bill|check|tab|meal|"
+                    r"pizza|order|gas|groceries|rent|fee|ticket|tickets|cost|total)(?: bill)?)? (?:" + _COUNT + r" ways|(?:between|among|by) " + _COUNT + r"(?: (?:people|of us|ways))?)"
                     r"(?: each)?\s*[?.!]*\s*$", re.I)
 _WAGE = re.compile(_EV_LEAD + _SUM + r" (?:an|per|a|/) ?(?:hour|hr) (?:for|times|x) (\d+(?:\.\d+)?) (?:hours|hrs)"
                    r"(?: of work)?\s*[?.!]*\s*$", re.I)

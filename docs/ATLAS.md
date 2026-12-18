@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2888 files, 587,730 lines; 2888 files describe themselves; 29,083 of 29,230 classes and functions are documented.
+2890 files, 587,933 lines; 2890 files describe themselves; 29,094 of 29,241 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-968 files, 329,336 lines; 13,723 of 13,801 classes and functions documented
+969 files, 329,465 lines; 13,726 of 13,804 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -592,6 +592,7 @@
 - `core/outage_actions.py`: The power outage clock from the screen and by voice (core/outage.py; DEC-0125, both ways). The actions `outage.start` (the Power page's "The Power's Out", with an optional time) and `outage.end` ("The Power's Back"), and the tool `power_outage` ("the power went out at 6 am", "how long is the food go
 - `core/outage_plan.py`: Ready for the power going out (the live sweep, 2026-11-25: "What do I do if the power goes out for a week?" got a generic list that knew nothing of his own stores): the first things to do, in fixed words from Ready.gov and the USDA's food safety guidance, then his own readiness from his records (cor
 - `core/outdoor_work.py`: "Is it safe to work outside today?" (Jarvis brainstorm, round 12; asked for, so no unprompted message): the day's hourly forecast (core/weather.py `hours`) read for heat and cold, with the National Weather Service's own formulas, worked out here and never by the model.
+- `core/owe_said.py`: What it is: money he owes other people, said plainly (sweep 195): "I owe my brother 50 bucks for the tires", "I borrowed $30 from Dad", "how much do I owe Mike?", "who do I owe money to?", "I paid Mike back". Each had gone to the model, and "I paid Mike back" was kept as something done ("Noted") wit
 - `core/ownership.py`: Whose is it? (2026-10-01) In a shared household some things belong to one person: the truck is Zac's, the sewing machine is Faith's, the tractor is everyone's. A maintenance item (vehicle, tool, appliance) can name its owner (`MaintenanceAsset.owner_profile_id`; None means shared by the household).
 - `core/pack_index.py`: Her own search index for the offline packs Kiwix didn't index (core/offline_library.py). Many of the most useful ones have no full-text index of their own: iFixit's repair guides, the USDA canning guide, the LibreTexts textbooks, and the preppers' collections, which are PDFs inside the pack (water t
 - `core/pantry_said.py`: One thing in his pantry asked plainly (sweep 165, 2026-12-07: "how many jars of salsa do I have?" went to the model, which can only guess): read from the Kitchen's pantry (core/kitchen_manager.PantryItem), never made up.
@@ -1274,7 +1275,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1496 files, 171,499 lines; 12,908 of 12,977 classes and functions documented
+1497 files, 171,573 lines; 12,916 of 12,985 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2055,6 +2056,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_nine.py`: The hundred-and-ninth mixed day sweep: pigs said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_nineteen.py`: The hundred-and-nineteenth mixed day sweep: money and bills said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety.py`: A hundred-and-ninetieth mixed day (2026-12-18): the people he knows.
+- `tests/test_mixed_day_sweep_one_hundred_and_ninety_five.py`: A hundred-and-ninety-fifth mixed day (2026-12-18): money owed both ways and the small sums of a day.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_four.py`: A hundred-and-ninety-fourth mixed day (2026-12-18): cancelling and removing things by name, in code. *(1 undocumented)*
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_one.py`: A hundred-and-ninety-first mixed day (2026-12-18): planning the day and the week.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_three.py`: A hundred-and-ninety-third mixed day (2026-12-18): a mission's name acts on the current mission.
