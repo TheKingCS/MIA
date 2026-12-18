@@ -4411,6 +4411,14 @@ _OWN_TOOLS = (
     # a hundred-and-fifteenth mixed day (the house said as it is, 2026-12-16: 5 of 30 went to the model; house_fixes'
     # HOUSE_THREE rows for a cold house, a stuck window, a crack in the wall and a wet basement; the AC had an answer.
     # A fridge that isn't cold keeps home_trouble's food-first answer, as the forty-fourth decided)
+    # housework said as it is (sweep 183); gated on core/house_fixes' answer
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean|wash|dry) "
+                             r"[^?]{0,40}?(?:blood|rust stains?|sticker|label|residue|down (?:comforter|duvet|pillow|"
+                             r"jacket|coat|blanket))[^?]{0,40}?|(?:can|should) (?:i|we|you) wash (?:a |my |the )?down "
+                             r"[a-z ]{3,20}|(?:my|the|our) (?:house|home|living room|couch) smells (?:like|of) [a-z ]{2,20}|"
+                             r"(?:my|the|our) (?:clothes|laundry|towels|sheets) (?:came|come) out of the dryer [a-z ]{2,20}|"
+                             r"(?:my|the|our) (?:dryer|fridge|refrigerator) [a-z' ]{2,30}|what(?:'s| is) a good "
+                             r"(?:house )?cleaning schedule)\s*[?.!]*\s*$", re.I), True),
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:the |my |our )(?:house|home) is (?:too |so |really )?cold|(?:the |my |our )window won'?t (?:close|shut)|there'?s a crack in (?:the |my |our )?(?:wall|ceiling)|(?:the |my |our )basement is (?:wet|damp|flooding)|(?:the |my |our )(?:ac|a/c|air conditioner|air conditioning) (?:isn'?t|is not) (?:cooling|working|blowing cold)"
         r")\s*[?.!]*\s*$", re.I), True),

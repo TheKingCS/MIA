@@ -3300,6 +3300,47 @@ PLUMBING_FOUR = (  # a hundred-and-fortieth mixed day (2026-12-17): plumbing sai
 )
 
 
+CLEANING_THREE = (  # a hundred-and-eighty-third mixed day (2026-12-18): housework said as it is, last of the first round
+    (r"\b(?:house|home|room|couch|sofa|carpet)\b[^?]*\bsmells? (?:like (?:a )?(?:wet )?dogs?|of (?:wet )?dogs?)\b|"
+     r"\b(?:wet )?dog smell\b[^?]*\b(?:house|home|couch|sofa|carpet|room)\b",
+     "A house that smells like dog: wash what the dog lies on (its bed, blankets, couch covers) every week in hot "
+     "water with half a cup of baking soda. Sprinkle baking soda on carpet and upholstery, leave it a few hours or "
+     "overnight, then vacuum. Open windows and run an air filter (HEPA). Bathe the dog every 4 to 8 weeks with a dog "
+     "shampoo and dry it all the way, since a damp coat is the wet-dog smell. A strong smell from the dog itself "
+     "(its ears, mouth, skin or rear end) is worth a vet's look."),
+    (r"\bdown (?:comforters?|duvets?|blankets?|pillows?|jackets?|coats?|sleeping bags?)\b[^?]*\b(?:wash\w*|clean\w*|dry\w*)\b|"
+     r"\b(?:wash\w*|clean\w*|dry\w*)\b[^?]*\bdown (?:comforters?|duvets?|blankets?|pillows?|jackets?|coats?|sleeping bags?)\b",
+     "Washing down (a comforter, pillow or jacket): most can go in a front-loader or a top-loader without an "
+     "agitator; check the tag first, since some say dry clean only. Cold or warm water, the gentle cycle, a little "
+     "mild or down detergent, and an extra rinse. Dry it on low with 2 or 3 clean tennis or dryer balls, taking it "
+     "out every half hour to break up the clumps; it takes 2 to 4 hours and has to be dry all the way through, or it "
+     "mildews and smells. Too big for your washer: a laundromat's large machine."),
+    (r"\b(?:clothes|laundry|towels|load|jeans|sheets)\b[^?]*\bdryer\b[^?]*\b(?:still (?:wet|damp)|not dry|won'?t dry)\b|"
+     r"\bdryer\b[^?]*\b(?:not drying|isn'?t drying|won'?t dry|doesn'?t dry|takes? (?:forever|too long|two cycles)|"
+     r"leaves? (?:them|clothes|everything) (?:wet|damp))\b",
+     "Clothes still wet after the dryer: clean the lint screen (wash it with soap if dryer sheets left a film), then "
+     "check the vent. A crushed, kinked or lint-packed duct, or a stuck flap outside, is the usual cause and a fire "
+     "risk: unplug the dryer, pull the duct off, clear it with a vent brush, and check the outside flap opens while it "
+     "runs. Don't overload it, and spin the washer's load on high first. Running but cold with a clear vent: on an "
+     "electric dryer a heating element or thermal fuse, on a gas one the igniter or gas valve coils; a repair person, "
+     "or a part tested with a meter if you're handy, always unplugged."),
+    (r"\brust (?:stains?|rings?|marks?|spots?)\b[^?]*\b(?:toilets?|bowls?|sinks?|tubs?|bathtubs?|showers?)\b|"
+     r"\b(?:toilets?|sinks?|tubs?|bathtubs?)\b[^?]*\brust (?:stains?|rings?|marks?)\b|\borange (?:stains?|rings?)\b[^?]*\b(?:toilet|sink|tub)\b",
+     "Rust stains in a toilet, sink or tub (iron in the water): a paste of borax or baking soda with lemon juice or "
+     "white vinegar, left 30 minutes and scrubbed with a nylon brush; or a wet pumice stone on porcelain only, never "
+     "on plastic, fiberglass or worn enamel. For a toilet, turn the water off and flush to lower it first. A rust "
+     "remover made for it (oxalic acid, like Bar Keepers Friend, or one labeled for rust in toilets) is fastest; never "
+     "mix it, or vinegar, with bleach. If it keeps coming back, an iron filter or water softener on the well water "
+     "stops it at the source."),
+    (r"\b(?:stickers?|labels?|tape|price tags?|decals?)\b[^?]*\b(?:residue|goo|gunk|sticky|glue|adhesive)\b|"
+     r"\b(?:sticky|adhesive|glue) residue\b",
+     "Sticker or label residue: rub on cooking oil (or peanut butter), leave it 10 minutes and wipe; or rubbing "
+     "alcohol, WD-40 or a citrus cleaner (Goo Gone) on a rag. Warm a stubborn sticker with a hair dryer and peel it "
+     "slowly. A plastic scraper or an old gift card lifts what's left, and dish soap takes the oil off after. Try "
+     "solvents on a hidden spot first on paint, plastic or finished wood."),
+)
+
+
 def house_fix(context, words: str = "") -> Optional[str]:
     """Pure logic. The usual first fix his words ask about (`RULES`), or None; never for a vehicle, an appliance's
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
@@ -3314,7 +3355,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     microwave, an oven door, a toaster, a greasy hood, a door that won't seal, the alarm while cooking, a blender, a
     cracked crock, a peeling pan: sweep 139; then `PLUMBING_FOUR`, plumbing said as it is: water under the sink, a
     washer's standpipe overflowing, a spigot or hose bib leaking, a dishwasher draining into the sink, a gurgle said
-    before the drain: sweep 140), laundry and clothes (`LAUNDRY_TWO`), a second round of
+    before the drain: sweep 140; then `CLEANING_THREE`, housework said as it is: a dog smell in the house, washing
+    down, a dryer that leaves clothes wet, rust stains in a toilet or tub, sticker residue: sweep 183), laundry and clothes (`LAUNDRY_TWO`), a second round of
     cleaning (`CLEANING_TWO`), then the kitchen and laundry appliances (`APPLIANCES`, never a hair dryer's or a camper's:
     `_NOT_APPLIANCE`), cleaning (`CLEANING`), the septic system (`SEPTIC`: its field, what goes down it,
     additives, a sewage smell outside) and organizing and decluttering (`ORGANIZE`) are checked before that exclusion: a dog's skunk smell or sap on a truck is
@@ -3330,7 +3372,7 @@ def house_fix(context, words: str = "") -> Optional[str]:
     if re.search(r"^(?![^?]*\b(?:kitchen|cook\w*|electric|gas|range|oven)\b)[^?]*\b(?:wood ?)?stove'?s? door\b", said, re.I):
         return None  # a wood stove's door is core/offgrid_rules' (a hundred-and-fifty-fourth mixed day, 2026-12-17)
     appliances = () if _NOT_APPLIANCE.search(said) else APPLIANCES  # a hair dryer or a vehicle's isn't the house's
-    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE + PLUMBING_FOUR:  # the house's safety, then the appliances (2026-12-13)
+    for pattern, answer in SPRING_HOUSE + FALL_HOUSE + WINTER_HOUSE + SAFETY + ENERGY + CRITTERS_TWO + CRITTERS + appliances + LAUNDRY_THREE[:2] + LAUNDRY_TWO + CLEANING_TWO + CLEANING + SEPTIC + ORGANIZE + FRIDGE_WARM + LAUNDRY_THREE[2:] + APPLIANCES_THREE + PLUMBING_FOUR + CLEANING_THREE:  # the house's safety, then the appliances (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer  # a country's own rule (`_tax_records`)
     if _NOT_HOUSE.search(said):
