@@ -10285,6 +10285,10 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # going to town (a hundred-and-sixty-ninth mixed sweep, 2026-12-18): the grocery list read out, then the trip's
+    # habits (core/money_rules._town_trip)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:i'?m|i am|we'?re|we are) (?:heading|going|driving|running) "
+                              r"(?:in)?to town(?: (?:now|today|later|in a (?:bit|minute|few)))?\s*[.!]*\s*$", re.I), True),
     # a body's day said as it happened (a hundred-and-sixty-sixth mixed sweep, 2026-12-18: "my back is sore from
     # shoveling", "I'm sore from the gym", "I keep getting leg cramps at night" went to the model, most with an
     # answer core/fix_rules or core/body_sums had); gated on each

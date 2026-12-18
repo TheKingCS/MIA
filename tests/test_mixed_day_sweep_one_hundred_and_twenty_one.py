@@ -41,7 +41,7 @@ ROUTED = {
     'I want to buy in bulk': "Buy in bulk only what you'll u",
     'I always forget my shopping list': 'Keep the list where you are: s',
     'the price of gas went up': 'When fuel goes up: combine err',
-    'I need to make a trip to town': 'Before the trip: ask me "what\'',
+    'I need to make a trip to town': 'Your grocery list is empty',  # the list read out first since sweep 169
     'the hardware store gave me the wrong paint color': "Tinted paint usually can't be ",
     'I bought a tool I never used': "If it's still in the return wi",
     'I want to buy used tools': 'Used tools: estate sales, farm',

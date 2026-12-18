@@ -58,6 +58,12 @@ from core.textbook_study import is_study_mode, update_study_target
 
 log = get_logger(__name__)
 
+# "say that again" and the like: her last answer repeated as it was (a hundred-and-sixty-ninth mixed sweep, 2026-12-18:
+# each went to the model, which retold it in other words)
+_REPEAT = re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|could) you |please )?(?:say (?:that|it) again|repeat (?:that|it|"
+                     r"what you said|yourself)|what did you (?:just )?say|come again|one more time)(?:,? please)?"
+                     r"\s*[?.!]*\s*$", re.I)
+
 JOURNAL_TITLE = "Journal session"
 OFF_RECORD_TITLE = "Off the record"
 
@@ -116,7 +122,8 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     message itself is stored with the privacy its own words asked for. A
     plain yes is handled here first, in code: to the offer MIA just made
     ("add it" to a plan offered for the calendar, core/plan_mentions.py),
-    or to the browser step she just asked about (DEC-0117). Her browser
+    or to the browser step she just asked about (DEC-0117). "Say that
+    again" gets her last answer word for word (`_REPEAT`). Her browser
     hears the message first (not a private journal turn): the only words
     it may type or search for on its own (DEC-0122). After the danger
     check, an emergency happening now (core/first_aid_floor.py) is
@@ -279,6 +286,14 @@ def pre_turn(context: AppContext, conversation: Conversation, prompt: str) -> Pr
     if kept is not None:
         result.fixed_reply = kept
         return result
+
+    # "Say that again": her last answer word for word, never the model's retelling (sweep 169).
+    if _REPEAT.match(prompt or ""):
+        last = next((m.content for m in reversed(getattr(conversation, "messages", None) or [])
+                     if getattr(m, "role", "") == "assistant" and str(getattr(m, "content", "")).strip()), None)
+        if last:
+            result.fixed_reply = last
+            return result
 
     # "Add it" after MIA offered to put a plan on the calendar (core/plan_mentions.py).
     from core.plan_mentions import answer_offer as plan_answer

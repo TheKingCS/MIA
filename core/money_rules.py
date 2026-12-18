@@ -1615,6 +1615,21 @@ def _energy_bill(context, said: str = "") -> str:
     return utility_bills.say(context, utility_bills.kind_of(said) or "electric")
 
 
+def _town_trip(context, said: str = "") -> str:
+    """Going to town: his grocery list read out (what isn't checked off), then the trip's habits (sweep 169: "I'm
+    heading to town" went to the model, and the row only said to ask for the list)."""
+    kitchen = getattr(context, "kitchen", None)
+    try:
+        names = [g.name for g in kitchen.all_grocery_items() if not g.checked] if kitchen is not None else []
+    except Exception:  # noqa: BLE001  no list to read: the habits alone
+        log.exception("Couldn't read the grocery list")
+        names = []
+    listed = (f"On the grocery list: {', '.join(names)}. " if names else
+              "Your grocery list is empty; say \"add milk to the grocery list\" for anything you need. ")
+    return (listed + "Add the hardware, feed and errands, and group them by where they are. Call ahead for anything "
+            "you can't do without, bring returns and receipts, and a cooler for cold food. Gas up while you're there.")
+
+
 # a store refusing his return, before `ONLINE`'s returns policy for his own shop (sweep 121); statements only
 TROUBLES_FIRST = (
     (r"\b(?:store|they|shop)\b.*\b(?:won'?t|wouldn'?t|refused to|didn'?t) (?:take|accept|let me) (?:my |the |it )?(?:return|back|"
@@ -1818,10 +1833,9 @@ TROUBLES = (
      "When fuel goes up: combine errands into one trip, keep tires at the right pressure, drive a little slower (55 "
      "uses noticeably less than 70), take the weight out of the bed, and don't idle. Logging fill-ups shows your miles "
      "per gallon and when something's off."),
-    (r"\b(?:make|making|take|have to make) (?:a )?(?:trip|run) (?:to|into) town\b|\bgoing (?:in)?to town\b",
-     "Before the trip: ask me \"what's on my grocery list?\", add the hardware, feed and errands, and group them by "
-     "where they are. Call ahead for anything you can't do without, bring returns and receipts, and a cooler for cold "
-     "food. Gas up while you're there."),
+    (r"\b(?:make|making|take|have to make) (?:a )?(?:trip|run) (?:to|into) town\b|\b(?:going|heading|driving|"
+     r"running) (?:in)?to town\b",
+     _town_trip),
     (r"\bwrong (?:paint )?colou?r\b|\bpaint\b.*\bwrong\b",
      "Tinted paint usually can't be returned, but ask: if it was mixed wrong, the store will remix it. If it's just not "
      "right, they can tint it darker, or use it as the primer coat or for a shed, barn or the shop. Next time, buy a "
