@@ -10260,6 +10260,12 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # the hunt and the catch said as they are (a hundred-and-sixty-second mixed sweep, 2026-12-18: "the decoys aren't
+    # working", "the smoked fish is too dry", "the rabbit has spots on the liver", "the cooler won't keep ice" went to
+    # the model); gated on woods_rule (`HUNT_THREE`; a rabbit's spotted liver is a tularemia warning)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our|"
+                              r"this) (?:\w+ )?(?:trail ?cam(?:era)?|decoys|meat|venison|smoked fish|rabbit|squirrel|ground "
+                              r"blind|blind|cooler)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # soap, candles and salves said as they are (a hundred-and-sixty-first mixed sweep, 2026-12-18: "the candle wick
     # mushroomed", "the bath bombs aren't fizzing", "the soap is zapping my tongue" went to the model, several with an
     # answer core/craft_rules had or now has in `SOAP_TWO`); gated on craft_rule. Lye spilled is core/calm_checks'.

@@ -1628,15 +1628,92 @@ HUNT_TWO = (  # a hundred-and-thirtieth mixed day (2026-12-17): hunting and fish
 )
 
 
+
+def _hunt(start: str) -> str:
+    """Pure logic. The `HUNT_TWO` answer that starts with `start`, so a later row says it without a copy."""
+    return next(answer for _, answer in HUNT_TWO if answer.startswith(start))
+
+
+HUNT_THREE = (  # a hundred-and-sixty-second mixed day (2026-12-18): the hunt and the catch said as they are; the smoked fish
+    # and the rabbit's liver rows first (the how-to isn't the trouble, and the liver is a warning), the rest last
+    (r"\bsmoked fish\b[^?]*\b(?:too )?(?:dry|tough|hard|leathery)\b",
+     "Smoked fish too dry: it went too hot or too long. Hot smoke at about 150 to 175 F, never above 200, and pull it "
+     "when it flakes and reaches 145 F inside (check from 2 hours). Brine it first (1 cup salt and 1/2 cup brown sugar "
+     "to a gallon of water, 4 to 8 hours), let a tacky skin form, and choose oily fish (salmon, trout, mackerel) which "
+     "stay moist. Dry fish is still good flaked into a dip or chowder."),
+    (r"\b(?:rabbit|rabbit's|hare|squirrel)\b[^?]*\bliver\b[^?]*\b(?:spots?|spotted|white|yellow|specks?)\b|"
+     r"\b(?:rabbit|rabbit's|hare)\b[^?]*\b(?:spots?|specks?)\b[^?]*\bliver\b|\bspots? on "
+     r"(?:the |a |its )?(?:rabbit|rabbit's|hare)'?s? liver\b",
+     "White or yellow spots on a wild rabbit's liver can be tularemia (rabbit fever), which people catch through the "
+     "skin or by eating it. Don't eat it: bag the whole rabbit and bury it or put it in the trash, wash your hands "
+     "and knife well, and wear gloves cleaning rabbits from now on. Hunt them after a few hard frosts, and pass on any "
+     "that act sluggish. See a doctor if you get a fever or a sore on your hand in the next two weeks."),
+    (r"\bfish\b[^?]*\b(?:tastes?|smells?) (?:muddy|like mud|dirty|earthy|fishy)\b",
+     "Fish that tastes muddy: it's in the skin, the fat and the dark red strip along the side. Bleed the fish right "
+     "away (cut the gills, into cold water), ice it, skin the fillets, and cut out the dark meat. Soaking fillets in "
+     "milk or salt water a few hours helps. Fish from warm, still ponds in summer taste worse; spring and fall fish "
+     "from cold water taste cleaner."),
+    (r"\bdeer stand\b[^?]*\b(?:wobbl\w*|loose|shak\w*|unsafe|lean\w*)\b",
+     _hunt("A wobbly tree stand")),
+    (r"\bdecoys?\b[^?]*\b(?:aren'?t|not|don'?t|isn'?t) (?:working|pulling|bringing)\b",
+     "Decoys not working: birds see them as wrong. Spread them out more with a landing hole upwind, use fewer in late "
+     "season when birds are wary, add motion (a jerk cord, a spinning-wing decoy where legal, a kicker), and set up "
+     "where they want to be already, which scouting shows. Hide better: faces and shiny guns flare more birds than "
+     "bad decoys."),
+    (r"\breels?\b[^?]*\b(?:slipping|slips|keeps slipping|giving line|drag)\b",
+     "A reel slipping line: tighten the drag (the knob on top of a spinning reel's spool, the star on a baitcaster) "
+     "until the line pulls out with steady pressure, about a quarter to a third of the line's strength. A drag that "
+     "jerks or slips once tight needs its washers cleaned and lightly greased. Line slipping around the spool "
+     "itself: start the spool with a wrap of tape or a backing knot."),
+    (r"\bhooks?\b[^?]*\b(?:snag\w*|getting stuck|hang(?:ing)? up)\b",
+     "Hooks snagging: fish weedless (a Texas-rigged worm with the point tucked in, or weedless hooks), move up off "
+     "the bottom with a float or a lighter weight, and cast past cover and work it back along the edge. A snag: let "
+     "the line go slack, then snap it, or walk to the other side and pull from the opposite angle before breaking off."),
+    (r"\bdeer\b[^?]*\bhang\w*\b[^?]*\b(?:too long|long enough|how long)\b|\b(?:hanging|hung)\b[^?]*\bdeer\b[^?]*\btoo long\b",
+     "How long a deer can hang: only while it's cold, 34 to 40 F, for 3 to 7 days to age (a young deer needs less). "
+     "Above 40 F it's spoiling, not aging: cut it up and get it cold now. Sour smell, slime or green spots: trim deep "
+     "and throw out anything that smells off; the surface darkening and drying is normal."),
+    (r"\b(?:meat|venison|deer|quarters?|carcass)\b[^?]*\bhair\b",
+     "Hair on the meat: pick it off with a damp paper towel or a towel wetted in vinegar water, or singe it with a "
+     "small torch and wipe. Less next time: skin with the knife's edge out, cutting from inside the hide up toward "
+     "the hair, and rinse the knife often. A quick cold-water rinse is fine; pat it dry after."),
+    (r"\bfillets?\b[^?]*\bbones?\b|\b(?:y|pin)[- ]bones?\b",
+     "Bones in fillets: pike and pickerel have a row of Y-bones above the ribs: cut the fillet into five boneless "
+     "strips around them. Salmon and trout pin bones pull out with pliers, toward the head. Small bony fish fried "
+     "crisp, scored every quarter inch, or pressure canned soften the bones."),
+    (r"\bsquirrels?\b[^?]*\b(?:warbles?|bot ?fl(?:y|ies)|larvae|grubs?|wolves)\b",
+     "Warbles in a squirrel (bot fly larvae under the skin, common in early season): they stay in the skin, so cut "
+     "them out with a margin and the meat is fine to eat. Many hunters wait until after the first hard frost, when "
+     "they're gone."),
+    (r"\bdeer\b[^?]*\b(?:lump|lumps|abscess|knot|growth|tumou?r|warts?)\b",
+     "A lump on a deer: most are harmless. Hairless warty growths (fibromas) stay in the skin: skin the deer and the "
+     "meat is fine. A pocket of pus (an abscess): trim well around it with a clean knife and don't eat that area. A "
+     "deer that was thin, drooling or acting oddly before you shot it: report it to your state's wildlife agency and "
+     "ask about chronic wasting disease testing before eating it."),
+    (r"\b(?:ground )?blind\b[^?]*\b(?:too )?(?:hot|stuffy)\b",
+     "A ground blind too hot: open the windows on the shady side for air, set it in shade, and get in early before "
+     "the sun's up. Dress in thin layers, carry water and a small battery fan, and keep the back windows closed so you "
+     "stay a dark shape the animals can't see."),
+    (r"\bcoolers?\b[^?]*\b(?:won'?t|doesn'?t|can'?t|not) (?:keep|hold)\w* (?:ice|cold)\b|\bice\b[^?]*\bmelt\w* (?:too )?fast\b",
+     "A cooler that won't keep ice: chill it the night before with a sacrificial bag of ice, use block ice (lasts "
+     "far longer than cubes), put everything in cold, and fill the empty space. Keep it shut, in the shade, off hot "
+     "ground, with a towel over it; drain meltwater only if the meat's bagged (cold water keeps it cold). A "
+     "frozen jug for game keeps meat dry."),
+)
+
+
 def woods_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking,
     then `HUNT_TWO`, hunting and fishing troubles said as they are (sweep 130: bait stolen, fish lost, finding deer,
     being seen, sighting in, a fogged scope, a miss, a deer that ran, a wobbly stand, buck fever, turkeys, rabbits,
-    rusty hooks, thin ice, empty traps, a bow's sight, arrows that wobble, a license), the first that matches; a row
+    rusty hooks, thin ice, empty traps, a bow's sight, arrows that wobble, a license), then `HUNT_THREE[2:]` (muddy
+    fish, a deer stand wobbling, decoys, a slipping reel, snagging hooks, a deer hung too long, hair on the meat, bones
+    in fillets, warbles, a lump on a deer, a hot blind, a cooler: sweep 162; its dry smoked fish and a rabbit's spotted
+    liver, a tularemia warning, first of all), the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP + HUNT_TWO:
+    for pattern, answer in HUNT_THREE[:2] + FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP + HUNT_TWO + HUNT_THREE[2:]:
         if re.search(pattern, said, re.I):
             return answer
     return None

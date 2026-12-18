@@ -2997,8 +2997,18 @@ COOKING_THREE = (  # a hundred-and-forty-ninth mixed day (2026-12-17): cooking t
 )
 
 
+JERKY_SALTY = (  # a hundred-and-sixty-second mixed day (2026-12-18): salty jerky got "add more of everything else", first
+    (r"\bjerky\b[^?]*\b(?:too )?salty\b",
+     "Jerky too salty: it can't be fixed once dried, but it's good chopped into beans, soup or eggs, or soaked in "
+     "water a few minutes and pan-fried. Next batch: less soy, Worcestershire or salt in the marinade (low-sodium soy "
+     "helps), marinate 6 to 12 hours rather than overnight for thin strips, and taste a strip after the first hour of "
+     "drying."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (what's still safe to eat, `FOOD_SAFE`, first,
+    """Pure logic. The preserving or making step his words ask about (salty jerky, `JERKY_SALTY`, before anything:
+    sweep 162; what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;
@@ -3017,7 +3027,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     `PRESERVING_FOUR`, keeping food said as it is (kombucha's top, mushy frozen vegetables, squash soft in storage,
     slimy fermented pickles, jam crystals, beans that lost liquid: sweep 153), last), or None."""
     said = str(words or "")
-    for pattern, answer in FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in JERKY_SALTY + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
     return None
