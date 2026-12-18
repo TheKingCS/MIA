@@ -10,6 +10,8 @@ a month how much will I have in 5 years?" all went to the model, and a local mod
 - **Arithmetic** (`arithmetic`): plus, minus, times, divided by, a percent of, a percent off or on, what percent one
   number is of another; the words turned into an expression and evaluated by walking its syntax tree (numbers and
   the four operations only, never `eval`).
+- **Everyday sums** (`everyday`, sweep 180): a sum split some ways, pay for hours at a rate, a tip, a price per
+  unit from a quantity's cost, and some things at a price each.
 - **Markup and margin** (`markup`): from a buying and a selling price.
 - **Interest** (`interest`): simple, and compounded yearly and monthly, on a sum at a rate for some years.
 - **Paying something off** (`payoff`): the months a balance takes at a monthly payment, at its rate when said
@@ -148,11 +150,85 @@ def _percent_of(words: str) -> Optional[str]:
     return f"{_plain(part_n)} is {_plain(round(part_n / whole_n * 100, 2))}% of {_plain(whole_n)}."
 
 
+_COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_COUNT = r"(\d+|two|three|four|five|six|seven|eight|nine|ten)"
+_SUM = r"\$?(\d[\d,]*(?:\.\d{1,2})?)(?:\s*(?:dollars|bucks))?"
+_EV_LEAD = r"^\s*(?:hey mia,?\s*)?(?:what(?:'s| is| would be)|how much (?:is|are|would|will|do|does)|calculate|work out)?\s*"
+_SPLIT = re.compile(r"^\s*(?:hey mia,?\s*)?(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?split(?:ting)? "
+                    + _SUM + r" (?:" + _COUNT + r" ways|(?:between|among|by) " + _COUNT + r"(?: (?:people|of us|ways))?)"
+                    r"(?: each)?\s*[?.!]*\s*$", re.I)
+_WAGE = re.compile(_EV_LEAD + _SUM + r" (?:an|per|a|/) ?(?:hour|hr) (?:for|times|x) (\d+(?:\.\d+)?) (?:hours|hrs)"
+                   r"(?: of work)?\s*[?.!]*\s*$", re.I)
+_WAGE_HOURS = re.compile(_EV_LEAD + r"(\d+(?:\.\d+)?) (?:hours|hrs) at " + _SUM + r" (?:an|per|a|/) ?(?:hour|hr)"
+                         r"\s*[?.!]*\s*$", re.I)
+_TIP = re.compile(_EV_LEAD + r"(?:(?:a|the) )?(?:(\d+(?:\.\d+)?) ?(?:%|percent) )?tip (?:on|for) (?:a |the )?" + _SUM
+                  + r"(?: (?:bill|check|meal|tab))?\s*[?.!]*\s*$", re.I)
+_UNIT = r"(pounds?|lbs?|ounces?|oz|gallons?|quarts?|pints?|bags?|bales?|feet|foot|ft|yards?|dozens?|jars?|boards?)"
+_UNIT_PRICE = re.compile(_EV_LEAD + r"(?:the )?(?:price|cost) (?:per|a) " + _UNIT + r" (?:if|when) (\d+(?:\.\d+)?) "
+                       + _UNIT + r" (?:costs?|is|are|was|were|for) " + _SUM + r"\s*[?.!]*\s*$", re.I)
+_EACH = re.compile(_EV_LEAD + r"(\d+|two|three|four|five|six|seven|eight|nine|ten) ([a-z][a-z' ]{0,30}?) at " + _SUM
+                   + r" (?:each|apiece|a piece|a bag|a bale|a board|a jar)(?: (?:cost|be|come to|run))?\s*[?.!]*\s*$",
+                   re.I)
+
+
+def _count(word: str) -> float:
+    """Pure logic. A count said as a digit or a word ("three" -> 3)."""
+    return float(_COUNT_WORDS.get(word.lower(), 0) or word)
+
+
+def everyday(words: str) -> Optional[str]:
+    """Pure logic. The everyday money sums said in his words (the hundred-and-eightieth mixed sweep, 2026-12-18, each
+    had gone to the model): splitting a sum some ways (`_SPLIT`), pay for some hours at a rate (`_WAGE`,
+    `_WAGE_HOURS`), a tip at 15, 18 and 20% or at the rate said (`_TIP`), a price per unit from a quantity's cost
+    (`_UNIT_PRICE`), and some things at a price each (`_EACH`); None for anything else."""
+    from core.region import money
+
+    said = str(words or "").replace("’", "'").replace(",", "").strip()
+    found = _SPLIT.match(said)
+    if found:
+        ways = _count(found.group(2) or found.group(3))
+        if ways < 2:
+            return None
+        return f"{_money(_n(found.group(1)))} split {_plain(ways)} ways is {money(_n(found.group(1)) / ways, ',.2f')} each."
+    found = _WAGE.match(said)
+    if found:
+        rate, hours = _n(found.group(1)), float(found.group(2))
+    else:
+        found = _WAGE_HOURS.match(said)
+        if found:
+            hours, rate = float(found.group(1)), _n(found.group(2))
+    if found:
+        return (f"{_plain(hours)} hours at {_money(rate)} an hour is {money(rate * hours, ',.2f')} (before any taxes "
+                "come out).")
+    found = _TIP.match(said)
+    if found:
+        bill = _n(found.group(2))
+        rates = [float(found.group(1))] if found.group(1) else [15.0, 18.0, 20.0]
+        parts = [f"{_plain(r)}% is {money(bill * r / 100, ',.2f')} ({money(bill * (1 + r / 100), ',.2f')} in all)"
+                 for r in rates]
+        return f"On {_money(bill)}: " + "; ".join(parts) + "."
+    found = _UNIT_PRICE.match(said)
+    if found:
+        quantity, cost = float(found.group(2)), _n(found.group(4))
+        if quantity <= 0:
+            return None
+        unit = found.group(1).lower()
+        unit = {"lbs": "lb", "feet": "foot", "ft": "foot"}.get(unit, unit.rstrip("s") if unit not in ("oz",) else unit)
+        return (f"{_money(cost)} for {_plain(quantity)} {found.group(3).lower()} is {money(cost / quantity, ',.2f')} "
+                f"a {unit}.")
+    found = _EACH.match(said)
+    if found:
+        count, price = _count(found.group(1)), _n(found.group(3))
+        return f"{_plain(count)} {found.group(2).strip()} at {money(price, ',.2f')} each is {money(count * price, ',.2f')}."
+    return None
+
+
 def arithmetic(context, words: str = "") -> Optional[str]:
     """For "what is 15% of 2400?" or "128 divided by 50": the answer worked out in code (`_expression`, `_walk`), or
-    what percent one number is of another (`_percent_of`); None when his words aren't plain arithmetic, and "too big
-    to work out" when the numbers overflow (never a crash)."""
-    share = _percent_of(words)
+    what percent one number is of another (`_percent_of`), or an everyday money sum ("split 120 three ways", "the
+    tip on 64 dollars", `everyday`); None when his words aren't plain arithmetic, and "too big to work out" when the
+    numbers overflow (never a crash)."""
+    share = _percent_of(words) or everyday(words)
     if share:
         return share
     expression = _expression(words)
@@ -233,11 +309,13 @@ def _rate(said: str) -> Optional[float]:
 
 
 def _years(said: str) -> Optional[float]:
-    """Pure logic. The years his words give ("for 3 years", "in 18 months" as 1.5, "a year and a half", "2 and a
+    """Pure logic. The years his words give ("for 3 years", "for a year" as 1, "in 18 months" as 1.5, "a year and a half", "2 and a
     half years"), the one after "in", "for", "after" or "over" first ("starting in 2 months ... in 3 years" is 3);
     None when there's none."""
     if re.search(r"\b(?:a|one) year and a half\b", said):
         return 1.5
+    if re.search(r"\b(?:for|in|after|over) (?:a|one) year\b|\ba year\s*[?.!]*$", said):
+        return 1.0
     half = re.search(r"\b(\d+) and a half years?\b", said)
     if half:
         return float(half.group(1)) + 0.5

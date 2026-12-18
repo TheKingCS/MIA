@@ -822,7 +822,9 @@ _AND_HOURS = re.compile(r"\band\s+(?:i\s+\w+(?:\s+in)?\s+)?(?:\d+(?:\.\d+)?|an?|
                         r"eight|nine|ten|eleven|twelve|half an?)(?: and a half)?\s*(?:hours?|hrs?|minutes?|mins?)\b",
                         re.I)
 _AMOUNT = r"(?:\$\s?(?P<d>\d[\d,]*(?:\.\d{1,2})?)|(?P<n>\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars|bucks))"
-_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+(?:on|for)\s+(?P<what>.+?)"
+# a bare number too ("I spent 30 on hay today", sweep 180), kept only when what it was for names a category (below)
+_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?)"
+                    r"(?=\s+(?:on|for)\s))\s+(?:on|for)\s+(?P<what>.+?)"
                     r"\s*[.!]*\s*$", re.I)
 # "I spent $40 at Tractor Supply (on fencing)": a store's own name, capitalised, kept beside what it was for (a sweep,
 # 2026-12-03); never a time, a day, a season or an event ("at 3pm", "at the end of the month", "at the door": the
@@ -901,7 +903,8 @@ _DAY_LEFT = re.compile(_DAY_WORDS, re.I)
 
 
 def _spent_reply(context, prompt: str):
-    """"I spent $30 on groceries", "spent 12 dollars on gas", "bought 50 lb of layer feed for $22", in code (brainstorm
+    """"I spent $30 on groceries", "spent 12 dollars on gas", "bought 50 lb of layer feed for $22", and a bare amount
+    for a thing money buys ("I spent 30 on hay today", sweep 180; "spent 3 on the shed" may be hours, so not), in code (brainstorm
     round 14's sweep: the first went to the money month's plan and nothing was kept, the second got small talk, a
     third was only "Noted"): an expense through add_expense, in the budget's category its words name (feed, hay and
     the vet are Animals & Feed), undoable; feed with its weight goes to the flock's feed log (log_feed) when there's a
@@ -958,10 +961,13 @@ def _spent_reply(context, prompt: str):
         return None  # "spent $30 on Monday" names no thing; money for a person is a gift or a debt, not this
     if _NOT_WHOLE.search(what):
         return None  # a day it doesn't read, a debt, a retraction or a dropped bill: the model's (the Fable review)
-    amount = float((found.group("d") or found.group("n")).replace(",", ""))
+    bare = found.groupdict().get("b")
+    amount = float((found.group("d") or found.group("n") or bare).replace(",", ""))
     if amount <= 0:
         return None
     category = next((c for c, words in _SPENT_ON if re.search(words, what, re.I)), "Other")
+    if bare and category == "Other":
+        return None  # "spent 3 on the shed" may be hours: a bare number is money only for a thing money buys
     weight = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b", what, re.I)
     flock = getattr(context, "flock", None)
     try:
@@ -1406,12 +1412,14 @@ _TWO_THINGS = re.compile(
 
 
 def _one_thing(context, clause: str) -> str:
-    """Pure logic. Which of her two logging routes a clause is whole for: "money" ("I spent $40 on screws"), "time"
+    """Pure logic. Which of her two logging routes a clause is whole for: "money" ("I spent $40 on screws", a bare
+    amount only for a thing money buys), "time"
     ("I spent 2 hours on the shed", a day it reads), or "" for neither."""
     found = _SPENT.match(clause) or _BOUGHT.match(clause)
     if found and "?" not in clause and not re.search(r"\$\s?\d|\b\d+\s*(?:dollars|bucks)\b", found.group("what"),
-                                                     re.I) and not _AND_HOURS.search(found.group("what")):
-        return "money"
+                                                     re.I) and not _AND_HOURS.search(found.group("what")) and not (
+            found.groupdict().get("b") and not any(re.search(w, found.group("what"), re.I) for _c, w in _SPENT_ON)):
+        return "money"  # a bare number only for a thing money buys (sweep 180)
     for pattern in _TIME_ON:
         found = pattern.match(clause)
         if found and not re.search(r"\$\s?\d", found.group("p")) and not _DAY_LEFT.search(found.group("p")):
@@ -1614,7 +1622,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1660,6 +1668,11 @@ def _everyday_reply(context, prompt: str):
     dated = date_said.answer(said)  # "what's the date next Tuesday?", "what day is January 1?" (sweep 179)
     if dated:
         return dated
+    from core import budget_said
+
+    budgeted = budget_said.answer(context, said)  # "set my grocery budget to $400", "am I over on eating out" (sweep 180)
+    if budgeted:
+        return budgeted
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -8837,6 +8850,14 @@ _OWN_TOOLS = (
     ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is)|how much is|calculate|compute|work out) [\d$(.\-]"
                               r"[^?]{0,80}?|what (?:percent|percentage) (?:is|of) \d[^?]{0,40}?|\d[\d,.]* (?:is|out of) what "
                               r"(?:percent|percentage) of \d[\d,.]*)\s*[?.!=]*\s*$", re.I), True),
+    # everyday money sums (core/money_math.everyday, sweep 180): a split, pay for hours, a tip, a unit price, some at
+    # a price each; the parse gates it
+    ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?"
+                              r"split(?:ting)? \$?\d[^?]{0,40}?|(?:what(?:'s| is| would be)|how much (?:is|are|would|will|"
+                              r"do|does)|calculate|work out)? ?(?:the |a )?(?:\$?\d[\d,.]* (?:dollars |bucks )?(?:an|per|a) "
+                              r"(?:hour|hr) for|\d[\d.]* (?:hours|hrs) at|(?:\d[\d.]* ?(?:%|percent) )?tip (?:on|for)|"
+                              r"(?:price|cost) (?:per|a) [a-z]+ (?:if|when)|\d+ [a-z][a-z' ]{0,30}? at \$?\d)[^?]{0,60}?)"
+                              r"\s*[?.!]*\s*$", re.I), True),
     ("markup", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| would be) (?:the |my )?(?:markup|margin|profit margin|profit)|"
                           r"how much (?:profit|do i make|would i make))(?: is it| would it be)?(?: if| when) (?:i|we) (?:buy|"
                           r"pay|get) [^?]{1,40}? (?:and|then|,) (?:i |we )?sell [^?]{1,40}?\s*[?.!]*\s*$", re.I), True),
@@ -10148,6 +10169,13 @@ _OWN_TOOLS = (
                               r"(?:i|we) (?:have|paying for|pay for|subscribed to)|what(?:'s| is| are) (?:my|our) "
                               r"subscriptions|(?:list|show me) (?:my|our) subscriptions|what(?:'s| is) (?:my|our) "
                               r"(?:biggest|largest|highest|most expensive) bill|which bill (?:is|costs) (?:the )?most|"
+                              # whether a bill is paid, and the subscriptions' month (sweep 180)
+                              r"(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?[a-z ]{2,25} bill(?: yet| this "
+                              r"month)?|(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?:rent|mortgage|electric|"
+                              r"water|phone|internet|insurance|propane|car payment|truck payment)(?: yet| this month)?|"
+                              r"is (?:the |my |our )?[a-z ]{2,25} bill paid(?: yet)?|how much (?:do|does) (?:my|our) "
+                              r"subscriptions (?:cost|come to|run|add up to)(?: (?:a|per|each) month| altogether| in all| "
+                              r"together)?|"
                               r"what(?:'s| is) (?:my|our) (?:hourly|labor|labour) rate|how much do (?:i|we) charge "
                               r"(?:an|per) hour)\s*[?.!]*\s*$", re.I), True),
     # a food's nutrition and his next appointment (a life sweep, 2026-12-01: both went to the model)

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2866 files, 584,948 lines; 2866 files describe themselves; 28,950 of 29,096 classes and functions are documented.
+2868 files, 585,258 lines; 2868 files describe themselves; 28,963 of 29,109 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-961 files, 327,528 lines; 13,673 of 13,751 classes and functions documented
+962 files, 327,760 lines; 13,679 of 13,757 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -143,6 +143,7 @@
 - `core/browser_safety.py`: What MIA may do in her browser on her own, and what stops for the person (DEC-0117, Zac 2026-11-07: "read and navigate freely; anything that commits stops for your approval"). Pure logic, so it's tested exhaustively and never depends on the model: a page can't talk its way past it. `untrusted()` fra
 - `core/budget_manager.py`: MIA Home's household bookkeeping — bills, income, and expenses. Named `budget_manager`, deliberately neither `finance_manager` nor `ledger_manager` — both already exist as different concepts. `core/finance_manager.py` is a read-only watched-folder importer for externally-generated Kraken trading-age *(57 undocumented)*
 - `core/budget_nudges.py`: Pure decision logic for a proactive daily budget nudge — 2026-09-08, at the user's explicit request following up on the "Field Manual" brainstorm: "are we meeting our income needs or exceeding our planned expenses, are we paying things on time, and covering what's due next and when next expected pay
+- `core/budget_said.py`: Monthly budgets set and asked about in his own words, in code (the hundred-and-eightieth mixed sweep, 2026-12-18: "set my grocery budget to $400", the very sentence her own "no budgets yet" answer suggests, went to the model, as did "set a budget of 400 for groceries", "am I over budget on eating ou
 - `core/buffs.py`: Buffs (DEC-0028, the game layer's fifth piece): good effects you've earned by what you really did. **Never debuffs** (DEC-0014): nothing here is ever taken away as a penalty; a buff simply runs out, and earning it again brings it back.
 - `core/build_calcs.py`: Material lists worked out in code (Zac, 2026-11-07: "references for all kinds of stuff like woodworking plans, structure blueprints, material lists"). Each calculator takes a structure's size and gives what to buy and what to cut: a stud wall, a floor or deck frame, a raised garden bed, a fence run,
 - `core/build_cost.py`: What a build's materials cost, by phase (the house plan, step 2: docs/future/HOUSE_BUILD_AND_SAVINGS_PLAN.md; Zac, 2026-11-28: "be able to generate costs"). From a calculator's material list (core/build_calcs), each item priced:
@@ -1267,7 +1268,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1481 files, 170,525 lines; 12,825 of 12,893 classes and functions documented
+1482 files, 170,603 lines; 12,832 of 12,900 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2010,6 +2011,7 @@
 - `tests/test_mixed_day_sweep_one_hundred.py`: The hundredth mixed day sweep: geese, guineas, quail, turkeys and ducks said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eight.py`: The hundred-and-eighth mixed day sweep: the milk cow and beef cattle said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighteen.py`: The hundred-and-eighteenth mixed day sweep: computer and phone troubles said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty.py`: A hundred-and-eightieth mixed day (2026-12-18): money said plainly.
 - `tests/test_mixed_day_sweep_one_hundred_and_eleven.py`: The hundred-and-eleventh mixed day sweep: garden troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifteen.py`: The hundred-and-fifteenth mixed day sweep: the house said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_fifty.py`: The hundred-and-fiftieth mixed day sweep: sheep, said as they are.

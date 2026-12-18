@@ -11,6 +11,8 @@ model, which had none of his figures). Read from his records only:
   insurance bill), each with its amount, how often, and the month's equivalent.
 - **Subscriptions** (core/subscriptions.is_subscription): each with its amount and their month's total.
 - **The biggest bill**: by the month's equivalent, so a yearly bill isn't taken for a monthly one.
+- **Whether one is paid** (`paid`, sweep 180: "did I pay the water bill?"): when it was last marked paid and when
+  it's next due.
 - **His hourly rate**: `workshop.labor_rate_per_hour`, as goods pricing reads it; asked for when unset, and kept
   from "my rate is $35 an hour" (`set_rate`, the tool set_hourly_rate: there was no other way to set it).
 
@@ -98,6 +100,51 @@ def subscriptions(context) -> str:
             "Say \"I still use Netflix\" for the ones you do, and I'll leave those alone.")
 
 
+# "did I pay the water bill?", "have I paid the electric yet", "is the phone bill paid"
+_PAID_ASK = re.compile(r"^\s*(?:hey mia,?\s*)?(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?P<what>[a-z ]{2,30}?)"
+                       r"(?: bill)?(?: yet| this month)?\s*[?.!]*\s*$|^\s*(?:is|was) (?:the |my |our )?(?P<what2>[a-z ]{2,30}?)"
+                       r" bill paid(?: yet| this month)?\s*[?.!]*\s*$", re.I)
+
+
+def paid(context, words: str) -> Optional[str]:
+    """For "did I pay the water bill?": each bill his words name (by `KINDS` or the bill's own name, whole words),
+    when it was last marked paid and when it's next due (core/budget_manager.next_bill_due_date); None when his
+    words aren't that question."""
+    from core.budget_manager import next_bill_due_date
+
+    found = _PAID_ASK.match(str(words or "").replace("’", "'"))
+    if not found:
+        return None
+    what = (found.group("what") or found.group("what2") or "").strip().lower()
+    what = re.sub(r"\s+bill$", "", what)
+    kind = next((k for k, pattern in KINDS.items() if re.search(rf"\b(?:{pattern})\b", what)), None)
+    pattern = re.compile(rf"\b(?:{KINDS[kind] if kind else re.escape(what)})(?:s|es)?\b", re.I)
+    budget = getattr(context, "budget", None)
+    bills = [b for b in (budget.all_bills() if budget is not None else []) if pattern.search(f"{b.name} {b.category}")]
+    if not bills:
+        return (f"I don't have a {what} bill in your records, so I can't say. Add it in Money (\"add a bill: {what} "
+                "$60 a month\") and I'll keep track of when it's paid.").replace("$60", _sixty())
+    lines = []
+    for bill in bills:
+        nxt = next_bill_due_date(bill)
+        due = f"next due {nxt:%B} {nxt.day}" if nxt else "nothing more due"
+        if bill.last_paid_date:
+            from datetime import date as _date
+
+            last = _date.fromisoformat(bill.last_paid_date)
+            lines.append(f"{bill.name}: last paid {last:%B} {last.day}, {due}")
+        else:
+            lines.append(f"{bill.name}: not marked paid yet, {due}")
+    return "; ".join(lines) + ". Say \"I paid the " + (kind or what) + " bill\" when you pay it and I'll mark it."
+
+
+def _sixty() -> str:
+    """The example amount in his currency."""
+    from core.region import money
+
+    return money(60, ",.0f")
+
+
 def biggest(context) -> str:
     """His biggest bill by its month's equivalent."""
     from core.region import money
@@ -153,8 +200,12 @@ def set_rate(context, words: str = "") -> str:
 
 
 def say(context, words: str = "") -> str:
-    """Whichever his words ask (see the module's opening); "how much do I charge an hour?" his rate."""
+    """Whichever his words ask (see the module's opening): whether a bill is paid, his subscriptions, his biggest
+    bill, his rate ("how much do I charge an hour?"), or a bill by name."""
     said = str(words or "")
+    answered = paid(context, said)
+    if answered:
+        return answered
     if re.search(r"\bsubscriptions?\b", said, re.I):
         return subscriptions(context)
     if re.search(r"\b(?:biggest|largest|highest|most expensive)\b[^?]*\bbills?\b", said, re.I):
