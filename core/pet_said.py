@@ -85,7 +85,8 @@ def _key_words(what: str) -> list[str]:
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """For a pet's dose, weight, age or shots said or asked by his name (see the module's opening): the answer, or None
-    when his words aren't one of those or name no pet of his."""
+    when his words aren't one of those or name no pet of his. A dose or weight the update didn't keep (two pets by
+    that name) is update_pet's own words, never "Kept" (the sweep 188 Windows run)."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
     found = _GAVE.match(said)
@@ -95,7 +96,9 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         actions = getattr(context, "assistant_actions", None)
         if actions is None:
             return None
-        actions.execute(context, "update_pet", {"name": pet.name, "medical_note": f"Gave {what}"})
+        kept = actions.execute(context, "update_pet", {"name": pet.name, "medical_note": f"Gave {what}"})
+        if not str(kept or "").startswith("Updated"):
+            return kept  # not kept (two pets by that name, say): her own words, never "Kept"
         return f"Kept: {pet.name} got the {what} today."
     found = _LAST_GAVE.match(said)
     if found and _pet(context, found.group("name")) is not None:
@@ -115,7 +118,9 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         actions = getattr(context, "assistant_actions", None)
         if actions is None:
             return None
-        actions.execute(context, "update_pet", {"name": pet.name, "note": f"Weighs {found.group('n')} lb"})
+        kept = actions.execute(context, "update_pet", {"name": pet.name, "note": f"Weighs {found.group('n')} lb"})
+        if not str(kept or "").startswith("Updated"):
+            return kept  # not kept: her own words, never "Kept"
         return f"Kept: {pet.name} weighs {found.group('n')} lb."
     found = _WEIGH_ASK.match(said)
     if found and _pet(context, found.group("name")) is not None:

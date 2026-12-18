@@ -1004,7 +1004,8 @@ def _build_context() -> AppContext:
 
 
 def _seed_fixtures(context: AppContext) -> None:
-    """Fills the stores with the records the golden cases ask about."""
+    """Fills the stores with the records the golden cases ask about; Biscuit only once, since the pets' store is
+    shared between tests (a second one split sweep 182's saves from its reads)."""
     context.alarms.add_alarm(label="Wake Up", time="07:00")
     context.journal.add_entry(title="Groceries", body="buy milk and eggs")
     context.inventory.add_item(name="M3 bolts", quantity=25)
@@ -1063,7 +1064,8 @@ def _seed_fixtures(context: AppContext) -> None:
     context.products.add_product(name="Cutting Board", quantity_in_stock=3, base_price=40.0)
     context.workout.add_exercise("Back Squat", category="Legs")
     context.relationships.add_person("Sarah", relationship="Sister", birthday="2000-03-03")
-    context.relationships.add_pet("Biscuit", species="Dog")
+    if not any(p.name == "Biscuit" for p in context.relationships.all_pets()):  # never a second Biscuit in a shared store
+        context.relationships.add_pet("Biscuit", species="Dog")
     context.recurring_missions.add_template(
         name="Laundry", objective_description_template="Laundry ({target:g}x)", base_target=2,
         target_increment_per_week=0, daily_reward_xp=10, weekly_bonus_reward_xp=25,

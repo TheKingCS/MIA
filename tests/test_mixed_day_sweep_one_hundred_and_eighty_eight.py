@@ -6,7 +6,8 @@ American Heart Association's bands (core/vitals_said `band`), a question about o
 about by a supplement's name (one he hasn't listed said, never kept), weight lost and a weight goal said as "set a
 goal", ibuprofen's dose, a sore back's stretches and being tired all the time (core/body_sums `BODY_SIX`) and their
 route, and the hour said before "every night". How: through the turn's own replies on the whole app's context
-(tests/live_model_check) with a throwaway health store, and `band` on fixed readings.
+(tests/live_model_check) with a throwaway health store, and `band` on fixed readings. A pet's dose or weight
+that wasn't kept is never said as kept (the Windows run: a second Biscuit had split the saves from the reads).
 """
 
 import tempfile
@@ -72,3 +73,13 @@ def test_the_hour_said_before_every_night_is_the_reminders_time(context):
     context.assistant_actions.execute = lambda ctx, name, args: made.append(args) or "ok"
     turn._daily_reminder_reply(context, "remind me to take my medicine at 8 every night")
     assert made[0]["title"] == "Take my medicine" and made[0]["time"] == "20:00"
+
+
+def test_a_dose_that_was_not_kept_is_never_said_as_kept(context):
+    from core import pet_said
+
+    context.assistant_actions.execute = lambda ctx, name, args: "Which pet? You have two called Biscuit."
+    if not any(p.name == "Biscuit" for p in context.relationships.all_pets()):
+        context.relationships.add_pet("Biscuit", species="Dog")
+    assert pet_said.answer(context, "I gave Biscuit his heartworm pill") == "Which pet? You have two called Biscuit."
+    assert pet_said.answer(context, "Biscuit weighs 62 pounds") == "Which pet? You have two called Biscuit."
