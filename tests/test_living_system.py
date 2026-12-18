@@ -114,6 +114,8 @@ def test_switching_the_model_changes_neither_what_mia_knows_nor_what_she_assembl
     before, files = assemble_life_state_v2(world, day), _snapshot(tmp_path / "household")
     world.config.set("llm.backend", "openai")  # llama.cpp's server, as on the phone
     after = assemble_life_state_v2(world, day)
+    for state in (before, after):  # the moment it was made, which a second's tick can change (a Windows run, 2026-12-18)
+        state.pop("generated_at", None)
     assert before == after
     assert _snapshot(tmp_path / "household") == files
     source = (ROOT / "core" / "context_assembler.py").read_text(encoding="utf-8")
