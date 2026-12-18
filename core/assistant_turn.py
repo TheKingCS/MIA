@@ -810,6 +810,8 @@ _SPENT_ON = (
     ("Building Materials", r"\bchicken (?:coop|wire|run|tractor)\b|\bhardware cloth\b|\bfencing\b"),
     ("Entertainment", r"\b(?:board|video|card) games?\b"),
     ("Medical", r"\bhay fever\b|\ballerg\w*\b"),
+    # a hundred-and-sixty-fifth mixed sweep (2026-12-18): "I paid $300 for propane" had been Other
+    ("Utilities", r"\b(?:propane|heating oil|kerosene|lp gas)\b"),
     ("Groceries", r"\bchicken (?:breasts?|thighs?|wings?|legs?|drumsticks?|nuggets?|tenders?)\b|\bwhole chicken\b"),
     ("Animals & Feed", r"\b(?:feed|hay|straw|bedding|vet|chicks|scratch|oyster shell|dog food|cat food|kibble|goats?|"
                        r"(?:chicken|hen|goat|pig|pet|horse|rabbit) food|food for (?:the )?(?:dogs?|cats?|chickens|hens|"
@@ -10260,6 +10262,25 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # everyday money said as it is (a hundred-and-sixty-fifth mixed sweep, 2026-12-18: "I spent too much money this
+    # week", "I'm broke until Friday", "I forgot to pay the phone bill", "I'm saving for a tractor" went to the
+    # model); gated on money_rule (its TROUBLES and TROUBLES_TWO, statements only)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"i (?:spent|have been spending|'ve been spending) (?:way )?too much(?: money)?(?: this week| this month| lately| again)?|"
+                              r"i (?:need|want|have) to save (?:more )?money|i (?:can'?t|never) (?:seem to )?save (?:any )?money|"
+                              r"i'?m broke (?:until|till|til) (?:friday|payday|monday|next week)|"
+                              r"i (?:want|need) to pay off (?:my |the )?(?:credit cards?|cards?|debt)|"
+                              r"i keep spending (?:too much )?money on (?:fast food|eating out|takeout|restaurants)|"
+                              r"i (?:need|want|have) to (?:cut back|spend less)(?: on (?:spending|money))?|"
+                              r"i (?:want|need) to stop buying (?:things|stuff) i don'?t need|"
+                              r"i forgot to pay (?:the |my )?(?:\w+ )?bill|"
+                              r"i (?:want|need) to (?:start|build) an emergency fund|"
+                              r"i (?:have|'ve got|got) too many subscriptions|"
+                              r"i'?m saving (?:up )?for (?:a |an |the |my )?(?:new |used )?\w+|"
+                              r"i need (?:more )?money for (?:christmas|holiday|birthday) (?:presents|gifts|shopping)|"
+                              r"my taxes are (?:due|coming up)(?: soon)?|"
+                              r"i (?:want|need) to (?:make|earn) (?:some )?(?:extra|more) money(?: on the side)?"
+                              r")\s*[.!]*\s*$", re.I), True),
     # the pond and the fish tank said as they are (a hundred-and-sixty-third mixed sweep, 2026-12-18: "the pond has
     # algae", "the dam is seeping", "the muskrats are digging the dam", "the aquaponics pH is dropping" went to the
     # model, most with an answer core/land_rules had); gated on land_rule. A pond doing well isn't a trouble.

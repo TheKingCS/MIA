@@ -1752,7 +1752,7 @@ TROUBLES = (
      "Ask for an itemized bill and check it, and ask for a payment plan. Next time ask for an estimate before the work "
      "and which parts can wait. Set a little aside each month in an animal fund, and learn the routine care you can "
      "do yourself (shots, hooves, wormers) with your vet's okay."),
-    (r"\bsubscriptions?\b.*\b(?:add up|adding up|too many|cost too much|so many|piling up)\b",
+    (r"\bsubscriptions?\b.*\b(?:add up|adding up|too many|cost too much|so many|piling up)\b|\b(?:too many|so many) subscriptions\b",
      _subscriptions_add_up),
     (r"(?=.*\b(?:got|getting) a (?:raise|pay raise|bonus)\b)",
      "Well done. Before it becomes everyday spending, decide where it goes: putting at least half of the raise toward "
@@ -1852,16 +1852,75 @@ TROUBLES = (
 )
 
 
+def _saving_for(context, said: str = "") -> str:
+    """Saving toward one big thing: the amount and date divided into a monthly sum (in his currency), and how to keep
+    it apart."""
+    from core.region import money
+
+    return (f"Name the amount and the date, then divide: {money(6000, ',.0f')} in 18 months is about "
+            f"{money(335, ',.0f')} a month. Keep it in its own savings account so it isn't spent, add to it every payday, "
+            "and put windfalls (a tax refund, a good sale) straight in. Price used ones while you save; the target "
+            "often comes down.")
+
+
+# everyday money said as it is (a hundred-and-sixty-fifth mixed sweep, 2026-12-18: 16 of 30 went to the model),
+# checked after `TROUBLES`, statements only
+TROUBLES_TWO = (
+    (r"\b(?:spent|spending|spend) (?:way )?too much(?: money)?(?: this week| this month| lately| again)?\b",
+     "See where it went first: ask me \"what did I spend this week?\" Most overspending is a few categories (eating "
+     "out, the store, the farm store), so pick one and give it a weekly amount. Wait a day before any buy that isn't a "
+     "need, and pay cash for the one you're cutting so you can see it go."),
+    (r"\b(?:need|want|have) to save (?:more )?(?:money|more)\b|\b(?:can'?t|never) (?:seem to )?save (?:any )?money\b",
+     "Pay yourself first: on payday, move a set amount to a separate savings account before anything else, even a "
+     "small one, automatically if the bank can. Raise it a little each time you pay something off or get more. Keep it out of "
+     "sight of your debit card so it isn't spent. Set a monthly budget for groceries with me and I'll keep count of the rest."),
+    (r"\bbroke (?:until|till|til) (?:friday|payday|monday|the \w+|next week)\b|\bout of money (?:until|till) (?:payday|friday)\b",
+     "Get to payday on what's here: pay what keeps the lights, heat, food and the animals going first, and call about "
+     "anything else due before then (most will move a date if you ask first). Cook from the pantry and freezer, skip "
+     "trips to town, and hold off on anything that can wait. Avoid payday loans and overdraft, which cost far more."),
+    (r"\b(?:want|need|trying) to pay off (?:my |the )?(?:credit cards?|cards?|debt)\b",
+     "Stop using the card first (take it out of your wallet and saved logins). Pay every minimum, then put every extra "
+     "dollar on one card: the highest interest saves the most, the smallest balance feels best, and either works if "
+     "you keep at it. Call and ask for a lower rate; a 0% balance transfer helps if you can clear it in time."),
+    (r"\b(?:need|want|have|trying) to (?:cut back|spend less|stop spending)\b|\bstop buying (?:things|stuff) i don'?t need\b",
+     "Track a month first: tell me as you spend and I'll keep count. Then cut what you won't miss: subscriptions you "
+     "don't open, eating out, impulse buys online (delete saved cards, unsubscribe from store emails). Wait a day, or "
+     "a week for anything big, before buying, and keep a list of what you want: most of it you'll stop wanting."),
+    (r"\bforgot to pay (?:the |my )?(?:\w+ )?bill\b",
+     "Pay it now, online or by phone, and ask them to waive the late fee: a first one usually is. Then say \"I just "
+     "paid the phone bill\" (or whichever) and I'll mark it paid. Autopay for at least the minimum, or a reminder a "
+     "few days before it's due, stops it happening again."),
+    (r"\b(?:saving|save|saving up) (?:up )?for (?:a |an |the |my )?(?:new |used )?(?:tractor|truck|car|house|land|trip|"
+     r"vacation|wedding|baler|mower|camper|boat|barn|greenhouse|\w+)\b",
+     _saving_for),
+    (r"\bneed (?:more )?money for (?:christmas|holiday|birthday) (?:presents|gifts|shopping)\b",
+     "Set the total first and divide it by the people, then shop for that. Make what you can (jams, baked things, "
+     "something from the shop), draw names in a big family, and give time or help instead of things. Pay cash or "
+     "debit so nothing follows you into January, and start a little each month for next year."),
+    (r"\b(?:my |the )?taxes (?:are|is) (?:due|coming up)(?: soon)?\b",
+     _us_rule("Gather your W-2s and 1099s, last year's return and receipts for what you sold and spent. US returns "
+              "are due April 15; free filing is offered by the IRS for most incomes. If you can't finish in time, file "
+              "an extension (Form 4868): it moves the filing date, not the payment, so pay what you can by April 15.",
+              "Gather your income papers, last year's return and receipts, and check your tax office's due date. If you "
+              "can't finish in time, ask about an extension; paying what you can by the date keeps the interest down.")),
+    (r"\b(?:want|need) to (?:make|earn) (?:some )?(?:extra|more) money(?: on the side)?\b|\b(?:want|need) a side "
+     r"(?:hustle|income|job)\b",
+     "Start with what you already have: eggs, produce, plants or firewood at a stand; something you make (woodwork, "
+     "jams, soap) at a market or online; or a skill people pay for (mowing, welding, small engines, fixing things). "
+     "Ask me \"what should I charge for ...\" and keep each sale and expense with me so you see what pays."),
+)
+
+
 def money_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for the budget and his country. The rule his words ask about (`SHIPPING`, shipping and packing
     a maker's goods, first, then `ONLINE`, running an online shop, then `GROWTH`, growing a maker business, then `CONTENT`, making posts and videos, then `BOOKS`, a maker's books and taxes, then `MARKET`, selling at a farm stand,
     a market or a fair and finding customers, first, then `LOCAL`, a homestead's rules and permits, then `RULES`, then
     `TROUBLES`, money troubles said as they are, only for a statement: `_ASKED`, with `TROUBLES_FIRST`, a store
-    refusing his return, before all), or None."""
+    refusing his return, before all, and `TROUBLES_TWO`, everyday money said as it is, after them), or None."""
     said = str(words or "")
     rules = SHIPPING + ONLINE + GROWTH + CONTENT + BOOKS + MARKET + LOCAL + RULES
     if not _ASKED.match(said):
-        rules = TROUBLES_FIRST + rules + TROUBLES  # said as they are, never a question ("how much tax do I owe on selling my house": the review)
+        rules = TROUBLES_FIRST + rules + TROUBLES + TROUBLES_TWO  # said as they are, never a question ("how much tax do I owe on selling my house": the review)
     for pattern, answer in rules:  # shipping, books, selling, then a homestead's rules first (2026-12-12)
         if re.search(pattern, said, re.I):
             return answer(context, said) if callable(answer) else answer
