@@ -4,7 +4,8 @@ tests.test_did_it
 
 "I did X" (core/did_it.py, DEC-0148): what the person says they did is kept in their history, counted toward a
 routine it names (undoable), and offered once toward a task, a mission objective, or as a new routine when they keep
-doing it; never a negative, a vague or self-critical "I did", or a private conversation.
+doing it; never a negative, a vague or self-critical "I did", or a private conversation. An older note saved with
+the source "said" still exports within the Life State schema.
 """
 
 from datetime import date, datetime, timedelta
@@ -138,3 +139,16 @@ def test_the_whole_turn_counts_the_routine_without_the_model_and_a_yes_next_turn
     assert done.startswith("Added Put away dishes") and not asked
     replies = run_assistant_turn(world, conversation, "I picked up the kitchen, is it going to rain?").replies
     assert replies[0] == "Sounds good." and asked
+
+
+def test_an_older_note_saved_as_said_still_exports_within_the_schema(world):
+    """A "did" line saved with the old source "said" shows as "assistant" in the Life State, which stays valid."""
+    from core import schema_check
+    from core.context_assembler import assemble_life_state_v2
+
+    _said_yesterday(world, "swept the porch")
+    did_it.reply(world, _talk(), "I fed the chickens")
+    state = assemble_life_state_v2(world)
+    sources = {e["source"] for e in state["recent_wins"]["latest"]}
+    assert sources and sources <= set(life_events.SOURCES)
+    assert schema_check.errors(state, schema_check.load("life_state.schema.json")) == []

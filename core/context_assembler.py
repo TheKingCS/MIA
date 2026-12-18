@@ -435,7 +435,8 @@ def _missions_and_skills(context, profile_id, today: date) -> dict:
 
 def _recent_wins(context, today: date) -> dict:
     """Life state section `recent wins` (DERIVED): the last 7 days' history, counts of its wins, and the latest 15
-    events; undone changes and the undoing itself are left out (both stay in the history).
+    events; undone changes and the undoing itself are left out (both stay in the history). A stored source
+    the schema doesn't know (older "I did it" notes were saved as "said") is shown as "assistant".
     """
     from core import life_events
 
@@ -447,7 +448,8 @@ def _recent_wins(context, today: date) -> dict:
     events = [e for e in events if e.event_id not in taken_back and e.type != "undone"]
     wins = [e for e in events if e.type in life_events.WINS]
     return _section("DERIVED", "core/life_events.py", days=_RECENT_DAYS, counts=life_events.counts(wins),
-                    latest=[{"at": e.at, "type": e.type, "summary": e.summary, "refs": e.refs, "source": e.source}
+                    latest=[{"at": e.at, "type": e.type, "summary": e.summary, "refs": e.refs,
+                             "source": e.source if e.source in life_events.SOURCES else "assistant"}
                             for e in events[:15]])
 
 

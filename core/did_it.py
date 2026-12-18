@@ -439,11 +439,12 @@ def books_said(context, text: str, today: Optional[date] = None) -> Optional[str
 
 
 def _keep(context, what: str) -> None:
-    """One activity as a line in the person's own history (their personal log, else the household's)."""
+    """One activity as a line in the person's own history (their personal log, else the household's), with the
+    source "assistant", one the Life State schema knows (it was "said" before, which broke the export)."""
     from core import life_events
 
     where = getattr(context, "personal_life_events", None) or getattr(context, "life_events", None)
-    life_events.record(where, EVENT, f"Did: {what}", payload={"key": key(what)}, source="said")
+    life_events.record(where, EVENT, f"Did: {what}", payload={"key": key(what)}, source="assistant")
 
 
 def _private(conversation) -> bool:
