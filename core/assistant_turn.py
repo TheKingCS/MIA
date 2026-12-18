@@ -1641,7 +1641,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1702,6 +1702,11 @@ def _everyday_reply(context, prompt: str):
     measured = kitchen_measures.answer(said)  # "half of 3/4 cup", "how many sticks of butter is a cup" (sweep 184)
     if measured:
         return measured
+    from core import farm_weather
+
+    farmed = farm_weather.answer(context, said)  # "is it safe to cut hay this week?", "a good day to mow?" (sweep 185)
+    if farmed:
+        return farmed
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -7146,7 +7151,7 @@ _OWN_TOOLS = (
     ("next_rain", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is it|will it|'s it) (?:going to |gonna )?rain(?: next)?|when(?:'s| is| "
                              r"will)? (?:the )?next rain(?: be)?|is (?:there )?(?:any )?rain (?:coming|in the forecast)(?: this "
                              r"week)?)\s*[?.!]*\s*$", re.I), True),
-    ("burn_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) (?:a )?(?:good|safe|ok|okay) (?:day )?to burn (?:brush|the brush pile|"
+    ("burn_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) (?:a )?(?:good|safe|ok|okay|too windy) (?:day )?to burn (?:brush|the brush pile|"
                            r"(?:my |the |a )?(?:brush )?pile|leaves|slash)(?: today)?|can (?:i|we) burn (?:brush|the brush "
                            r"pile|(?:my |the |a )?(?:brush )?pile|leaves|slash) today)\s*[?.!]*\s*$", re.I), True),
     ("spray_ok", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:it|today) too windy to spray|is (?:it|today) (?:a )?(?:good|ok|okay) (?:day )?"
@@ -9982,7 +9987,11 @@ _OWN_TOOLS = (
      False),
     # the weather asked plainly, and his notes (a whole-turn sweep, 2026-12-03: each went to the model)
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the temperature(?: (?:outside|out there|right now|now))?|how "
-                               r"(?:cold|hot|warm) is it(?: (?:outside|out there|out))?|is it (?:going to|gonna) (?:rain|"
+                               r"(?:cold|hot|warm) is it(?: (?:outside|out there|out))?(?: right now| now)?|"
+                               # the day's high or low, a storm coming (sweep 185)
+                               r"what(?:'s| is| will be) (?:the|today's|tomorrow's) (?:high|low)(?: (?:today|tomorrow|"
+                               r"tonight))?|is (?:there )?a storm coming|(?:are|is) (?:there )?(?:any )?storms? coming"
+                               r"(?: this week)?|is it (?:going to|gonna) (?:rain|"
                                r"snow|storm)(?: (?:today|tonight|tomorrow|this afternoon|this week|this weekend))?|will it (?:rain|snow)(?: (?:today|"
                                r"tonight|tomorrow|this afternoon|this week|this weekend))?|do (?:i|we) need (?:a coat|an umbrella|a jacket)(?: "
                                r"today)?|"

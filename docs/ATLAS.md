@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2874 files, 585,928 lines; 2874 files describe themselves; 28,995 of 29,141 classes and functions are documented.
+2876 files, 586,181 lines; 2876 files describe themselves; 29,009 of 29,155 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-964 files, 328,223 lines; 13,693 of 13,771 classes and functions documented
+965 files, 328,410 lines; 13,701 of 13,779 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -317,6 +317,7 @@
 - `core/failure_actions.py`: The Fix-It Log's actions (DEC-0049, core/failure_log.py) on the action contract, and its screen (served as /api/failures).
 - `core/failure_log.py`: Where MIA stumbles, so it gets fixed (DEC-0049; Zac, 2026-10-27): "a log that you can be sent to audit the users interactions with MIA, see when she fails, why she fails, when the user runs into an issue and then use that information to fix her ... nearly self developing in a way that doesnt break h
 - `core/farm_prices.py`: What homestead goods sell for, typical late-2026 prices, in code (a sweep, 2026-12-01: "how much is a jar of honey worth?", "how much do microgreens sell for?", "how much could I sell a goat for?" all went to the model, which can only guess). `GOODS` is the table: each good, the words that name it, 
+- `core/farm_weather.py`: Whether the forecast suits a farm job, worked out in code (the hundred-and-eighty-fifth mixed sweep, 2026-12-18: "is it safe to cut hay this week?", "is it a good day to mow?", "is it too wet to till?", "is it warm enough to plant tomatoes?", "will the ground be frozen tomorrow?" and "should I bring
 - `core/feed_mix.py`: Mixing two feeds to a target protein, the Pearson square (Jarvis brainstorm, round 5: homestead). "How do I mix 16% layer feed and a 32% supplement to get 20%?" says how many parts of each, the share of each, and, given a batch size, the pounds of each; worked out in code, the model only says it.
 - `core/feed_runway.py`: How long the hens' feed will last (Jarvis brainstorm round 2; Zac, 2026-11-23: "homestead skills ... aware"), from his flock log (core/flock.py): the last bag bought, how much his flock really eats (from his own purchases over time, at least two weeks of them), else the usual quarter pound a hen a d
 - `core/festival_actions.py`: The festival finder's actions (core/festival_finder.py) on the action contract in core/actions.py: proposed in plain words, approved, run, undoable (each writes festivals.json, the obligations, the business book, the calendar or his settings through the atomic write).
@@ -1270,7 +1271,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1486 files, 170,810 lines; 12,850 of 12,918 classes and functions documented
+1487 files, 170,876 lines; 12,856 of 12,924 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2014,6 +2015,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_eight.py`: The hundred-and-eighth mixed day sweep: the milk cow and beef cattle said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighteen.py`: The hundred-and-eighteenth mixed day sweep: computer and phone troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty.py`: A hundred-and-eightieth mixed day (2026-12-18): money said plainly.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty_five.py`: A hundred-and-eighty-fifth mixed day (2026-12-18): weather and outdoor work.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_four.py`: A hundred-and-eighty-fourth mixed day (2026-12-18): kitchen measures and conversions.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_one.py`: A hundred-and-eighty-first mixed day (2026-12-18): the shopping list and errands.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_three.py`: A hundred-and-eighty-third mixed day (2026-12-18): housework and laundry.
