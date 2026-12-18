@@ -10294,6 +10294,11 @@ _OWN_TOOLS = (
     ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes)) (?:have|did) (?:i|we) "
                                      r"practiced? (?:my )?[a-z0-9' -]{3,30}?(?: this week| today| so far| this month)?"
                                      r"\s*[?.!]*\s*$", re.I), True),
+    # "how long have I been learning guitar", "what should I practice on guitar today" (sweep 189: the model's)
+    ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how long have (?:i|we) been (?:learning|practicing|practising|"
+                                     r"playing|studying) (?:the )?[a-z0-9' -]{3,30}?\s*[?.!]*\s*$", re.I), True),
+    ("practice_today", re.compile(r"^\s*(?:hey mia,? )?what (?:should|do|can) (?:i|we) practi[cs]e (?:on |for )?(?:my |the )?"
+                                  r"[a-z0-9' -]{3,30}?(?: today| tonight| this week)?\s*[?.!]*\s*$", re.I), True),
     ("list_missions", re.compile(r"^\s*(?:hey mia,? )?(?:what missions (?:do (?:i|we) have|have (?:i|we) got|are (?:open|active))|what(?:'s| is|"
                                  r" are) (?:my|our) (?:next |current |active |open )?missions?|(?:show|list|read) (?:me )?"
                                  r"my missions)\s*[?.!]*\s*$", re.I), False),
@@ -12711,7 +12716,7 @@ def _own_tool_for(context, said: str):
     his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
-    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
+    for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a learning path's progress only for a course he started (or "how much did I practice" or "how long have I been learning" one, whose tool says it isn't started: sweep 189), work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
@@ -13025,8 +13030,12 @@ def _own_tool_for(context, said: str):
 
             book = getattr(context, "paths", None)
             program = paths.find_program(context, said)
-            if book is None or program is None or program.id not in book.started():
-                continue  # "how's my day going?", "how's the truck coming along?": never a learning path's
+            if book is None or program is None or (program.id not in book.started() and not re.match(
+                    r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes))\b[^?]*\b(?:practic\w*|practis\w*|"
+                    r"learning)\b", said, re.I)):
+                continue  # "how's my day going?", "how's the truck coming along?": never a learning path's; "how
+                # much did I practice guitar" or "how long have I been learning guitar" with the course not started
+                # is the tool's "not started yet" (sweep 189), while "how's my guitar practice going?" stays the model's
             if not (re.search(r"\b(?:practic\w*|lessons?|course|learning|path|studying|skill)\b", said, re.I)
                     or program.name.lower() in said.lower() or re.search(rf"\b{re.escape(program.id)}\b", said, re.I)
                     or program.id.startswith("salvage_")):

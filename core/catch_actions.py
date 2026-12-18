@@ -24,7 +24,9 @@ _COUNTS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5
 _SPECIES = (r"(?:(?:largemouth|smallmouth|spotted|striped|white|rock|rainbow|brown|brook|lake|channel|flathead|blue|"
             r"yellow|black|white)\s+)?(?:bass|trout|catfish|bluegill|crappie|pike|perch|walleye|salmon|carp|muskie|musky|"
             r"sunfish|bream|panfish)")  # never a bare "cat" or "gill" (a pet, the Fable review)
-_CATCH = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:caught|landed|reeled in)\s+(?P<count>an?|one|two|three|four|five|six|seven|"
+_CATCH = re.compile(r"^\s*(?:(?:i\s+|we\s+)?went fishing(?:\s+(?:today|this (?:morning|afternoon|evening)|tonight|"
+                    r"earlier))?(?:\s+at\s+(?:the\s+)?[\w' -]{2,20}?)?\s*(?:,\s*)?(?:and\s+)?)?(?:i\s+|we\s+)?"
+                    r"(?:just\s+)?(?:caught|landed|reeled in)\s+(?P<count>an?|one|two|three|four|five|six|seven|"
                     r"eight|nine|ten|\d{1,2})\s+(?:(?P<size>\d+(?:\.\d+)?)\s*(?:-\s*)?(?P<unit>pounds?|lbs?|pound|inch(?:es)?|"
                     r"in|\")\s+)?(?P<species>" + _SPECIES + r")(?:es|s)?(?:\s+(?:at|in|from|off)\s+(?:the\s+|my\s+)"
                     r"(?P<where>[\w' -]{2,30}?))?(?:\s+(?:on|with)\s+an?\s+(?P<bait>[\w' -]{2,30}?))?(?:\s+(?:this "
@@ -39,7 +41,9 @@ _NOT_PLACE = re.compile(r"\b(?:yesterday|today|tonight|morning|afternoon|evening
 def parse(text: str):
     """Pure logic. A catch said whole as the log_catch tool's arguments ({species, count, length or weight, where,
     bait}), or None: never a day gone ("yesterday" isn't kept as one, nor a day or a hike in the place), a question,
-    a size that isn't the fish's, none caught, or something got rather than caught ("I got a cat from the shelter")."""
+    a size that isn't the fish's, none caught, or something got rather than caught ("I got a cat from the shelter").
+    "I went fishing today and caught 3 bass" is read too (sweep 189); "went fishing yesterday and..." stays the
+    model's, never kept as today's."""
     found = _CATCH.match(str(text or "").replace("\u2019", "'"))
     if not found or "?" in text:
         return None
