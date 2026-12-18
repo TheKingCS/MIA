@@ -46,6 +46,10 @@ _VERB = "|".join(sorted((re.escape(v) for v in _VERBS), key=len, reverse=True))
 _LEAD = re.compile(r"^(?:and\s+|then\s+|also\s+|so\s+)*(?:i\s+(?:just\s+|already\s+|finally\s+|also\s+|then\s+)*"
                    r"|just\s+|already\s+|finally\s+)?(" + _VERB + r")\b\s*(.*)$")
 _HABIT = re.compile(r"^i'?(?:ve| have)\s+been\s+([a-z]+ing)\b\s*(.*)$")
+# What happens to a body or a mood is never a habit to track (a hundred-and-sixty-sixth mixed sweep, 2026-12-18: "I've
+# been sneezing all day" was offered as a routine with a streak)
+_SYMPTOM = re.compile(r"^(?:sneez|cough|feel|hurt|ach|itch|bleed|vomit|throw|wheez|sweat|shak|limp|struggl|crav|"
+                      r"worr|stress|cry|hav|burp|swell|chok|strain|trembl|faint)\w*ing$", re.I)  # never running or waking up
 _SPLIT = re.compile(r"\s*(?:,\s*(?:and\s+|then\s+)?|;\s*|\s+and then\s+|\s+then\s+|\s+and\s+(?=(?:i\s+)?(?:"
                     + _VERB + r")\b))\s*")
 _VAGUE = re.compile(r"^(?:it|that|this|something|nothing|anything|everything|my best|wrong|so|a mistake|mistakes|"
@@ -133,7 +137,8 @@ def activities(text: str) -> tuple[list[str], bool]:
     a statement), a vague or self-critical object, a request (`_REQUEST`: the calendar, a reminder, a
     day or a time ahead), a workout (`_EXERCISE`: the workout log's), a hurt to the body (`_HURT`: "I got bit by a
     spider", "a fishhook in my eye"), or something gone wrong (`_TROUBLE`: "I put diesel in my gas truck", "I did the
-    oil change and now it's leaking")."""
+    oil change and now it's leaking"). How a body or a mood is (`_SYMPTOM`: "I've been sneezing all day",
+    "I've been feeling tired") is never a habit (sweep 166)."""
     said = _clean(text)
     if not said or _NEGATIVE.search(said) or _REQUEST.search(said) or _EXERCISE.search(said) or _HURT.search(said) \
             or (_TROUBLE_LEAD.match(said) and _TROUBLE.search(said)):
@@ -146,6 +151,8 @@ def activities(text: str) -> tuple[list[str], bool]:
         # statement and stays one (the fifteenth)
         return [], False
     habit = _HABIT.match(said.rstrip("?"))
+    if habit and _SYMPTOM.match(habit.group(1)):
+        return [], False  # "I've been sneezing all day" is how he is, never a routine
     if habit:
         what = f"{habit.group(1)} {habit.group(2)}".strip()
         return ([f"been {what}"], "?" not in said) if not _VAGUE.match(habit.group(2) or "x") else ([], False)

@@ -10262,6 +10262,37 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # a body's day said as it happened (a hundred-and-sixty-sixth mixed sweep, 2026-12-18: "my back is sore from
+    # shoveling", "I'm sore from the gym", "I keep getting leg cramps at night" went to the model, most with an
+    # answer core/fix_rules or core/body_sums had); gated on each
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                            r"my back is (?:sore|killing me|hurting) (?:from|after) (?:shoveling|shoveling snow|lifting|"
+                            r"bending over|working|stacking wood|splitting wood|digging)|"
+                            r"i pulled a muscle(?: (?:lifting|moving|carrying|throwing|stacking) (?:the )?\w+(?: \w+)?)?|"
+                            r"my hands are (?:cracked|chapped|cracking|split) (?:from|in) the (?:cold|winter|work)|"
+                            r"i (?:have|got) (?:a )?(?:bad )?sunburn|"
+                            r"i (?:hit|smashed) my (?:thumb|finger) with (?:a|the) hammer|"
+                            r"my neck is (?:stiff|sore)"
+                            r")\s*[.!]*\s*$", re.I), True),
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"i'?m (?:so |really )?(?:sore|stiff) (?:from|after) (?:the gym|working out|my workout|lifting|leg day|"
+                             r"my run|running)|"
+                             r"i woke up (?:at \d{1,2}(?::\d\d)? ?(?:am)?|in the middle of the night|too early) and "
+                             r"(?:couldn'?t|could not|can'?t) (?:get back to|fall back) (?:to )?sleep|"
+                             r"i (?:keep|always) waking up (?:at night|in the night|too early)|"
+                             r"i (?:keep )?(?:getting|get|have|had) (?:leg|calf) cramps(?: at night)?|"
+                             r"i'?m getting a cold sore|i (?:have|got) a cold sore|"
+                             r"i (?:feel|'m feeling|am feeling|'m) (?:so |really )?bloated|"
+                             r"i'?ve been sneezing (?:all day|a lot|nonstop)|"
+                             r"i (?:didn'?t|did not) (?:get much|get enough|sleep much|sleep well)(?: sleep)?(?: last night)?|"
+                             r"my knees (?:hurt|ache|are sore) (?:after|from) (?:working|kneeling|gardening)(?: in the garden)?|"
+                             r"my feet (?:hurt|ache|are sore) from standing(?: all day)?|"
+                             r"my eyes are (?:tired|sore|strained) from (?:the|my) (?:screen|computer|phone)|"
+                             r"i (?:have|got) a stuffy nose|"
+                             r"my shoulder (?:hurts|aches|is sore) from (?:throwing|lifting|stacking|carrying|pitching) "
+                             r"(?:the )?(?:hay|bales|wood|firewood|feed|bags)|"
+                             r"i (?:got|found|have) a tick (?:on me|on my (?:leg|arm|back|side|neck|stomach))"
+                             r")\s*[.!]*\s*$", re.I), True),
     # everyday money said as it is (a hundred-and-sixty-fifth mixed sweep, 2026-12-18: "I spent too much money this
     # week", "I'm broke until Friday", "I forgot to pay the phone bill", "I'm saving for a tractor" went to the
     # model); gated on money_rule (its TROUBLES and TROUBLES_TWO, statements only)

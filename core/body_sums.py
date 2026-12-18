@@ -833,13 +833,49 @@ BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches
 )
 
 
+BODY_FOUR = (  # a hundred-and-sixty-sixth mixed day (2026-12-18): a body's day said as it happened, last
+    (r"\b(?:sore|stiff|aching) (?:from|after) (?:the gym|working out|my workout|lifting|exercise|leg day|a run|running)\b",
+     "Sore a day or two after exercise is normal (it peaks around 48 hours): keep moving gently (a walk, light "
+     "stretching), drink water, eat some protein, and sleep. Work a different part or go lighter until it eases. "
+     "Sharp pain, swelling, or dark urine with severe soreness after a hard session is a doctor's, today."),
+    (r"\bwoke up (?:at \d{1,2}(?::\d\d)? ?(?:am|a\.m\.)?|in the middle of the night|too early)\b.*\b(?:couldn'?t|could not|can'?t) "
+     r"(?:get back to|fall back) (?:to )?sleep\b|\b(?:keep|always) waking up (?:at night|in the night|at \d|too early)\b",
+     "Waking in the night: don't check the clock or the phone. If you're awake more than about 20 minutes, get up, "
+     "keep the lights low and do something dull until sleepy, then go back. Keep the room cool and dark, skip "
+     "alcohol and caffeine late in the day, and get up at the same time anyway. If it's most nights for weeks, a "
+     "doctor can help (CBT for insomnia works well)."),
+    (r"\b(?:leg|calf|foot) cramps?\b|\bcharley horses?\b",
+     "Leg cramps at night: stretch the calf before bed (lean into a wall, heel down, 30 seconds a side), drink "
+     "enough during the day, and when one hits, pull your toes toward you or stand on that leg. Working hard in "
+     "the heat without enough water and salt brings them on. Cramps most nights, with swelling or a leg that's "
+     "red and warm, are a doctor's."),
+    (r"\b(?:getting|have|got) a cold sore\b|\bcold sores?\b",
+     "A cold sore: start a cream (docosanol, over the counter) or ask a doctor for an antiviral at the first "
+     "tingle; it shortens it. Don't touch or pick it, wash your hands, and don't share cups or kiss until it's "
+     "healed. Lip balm with sunscreen helps stop the next one, since sun and colds set them off."),
+    (r"\b(?:feel|feeling|i'?m) (?:so |really )?bloated\b",
+     "Bloating: usually gas from what you ate (beans, onions, cabbage, carbonated drinks, eating fast) and it passes "
+     "in hours. A walk helps it move, and peppermint tea eases it. Keeping a note of what came before shows what "
+     "sets it off. Bloating that lasts weeks, with weight loss, blood, or a hard painful belly, is a doctor's."),
+    (r"\bsneezing (?:all day|a lot|nonstop|so much)\b",
+     "Sneezing all day: if it's itchy eyes and a clear runny nose, it's likely allergies (dust, hay, mold, pollen): "
+     "an over-the-counter antihistamine and a saline rinse help, and a mask for hay and dusty jobs. With a sore "
+     "throat, aches or a fever, it's a cold: rest and fluids."),
+    (r"\b(?:didn'?t|did not) (?:get|sleep) (?:much|enough|well)(?: sleep)?(?: last night)?\b|\bonly (?:got|slept) "
+     r"(?:\d|a few|three|four|five) hours?\b",
+     "A short night: get daylight early and move around, have caffeine in the morning only, and do the hardest "
+     "thinking work first. A 20-minute nap before 3pm helps; a long one makes tonight worse. Be careful with "
+     "chainsaws, driving and heavy machines when you're short on sleep. Go to bed at your usual time, not hours early."),
+)
+
+
 def body_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, working nights and waking with a headache,
     then `RULES`, then `EXERCISE`, an exercise sweep's how-tos, then `SLEEP`, a sleep sweep's, then `BODY_THREE`,
-    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is;
+    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166);
     "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
-    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO:
+    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO + BODY_FOUR:
         if re.search(pattern, said, re.I):
             return answer.replace("call {emergency}", "call your emergency number").replace("{emergency}", "your emergency number")
     return None
