@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2876 files, 586,181 lines; 2876 files describe themselves; 29,009 of 29,155 classes and functions are documented.
+2880 files, 586,748 lines; 2880 files describe themselves; 29,034 of 29,180 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-965 files, 328,410 lines; 13,701 of 13,779 classes and functions documented
+966 files, 328,777 lines; 13,708 of 13,786 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -871,6 +871,7 @@
 - `core/utility_bills.py`: "Why was power so high this month?" (Jarvis brainstorm, round 10), answered from his own records: each energy bill (electric, propane, natural gas, heating oil) said against the same month last year and his last three months' average, and, when one of his energy sources has a kWh meter he logs, whet
 - `core/vault_captions.py`: Finding a photo again (the memory vault's next step, DEC-0030 phase E): each photo the computer keeps for the phone (core/memory_vault.py's VaultShelf) gets one plain sentence saying what's in it, written on this PC by the local vision model (core/sight.py's model), from a small copy of the photo. T
 - `core/video_recipe.py`: "Here's a video, what does it take to make this?" (the owner's shop, 2026-12-09): a how-to video he saved or screen-recorded on his phone and shared to MIA, turned into a draft craft recipe he checks before anything is kept.
+- `core/vitals_said.py`: What it is: his health said in passing, answered in code (a hundred-and-eighty-eighth mixed day, 2026-12-18: each of these went to the model). What it does:
 - `core/voice_catalog.py`: The curated set of selectable Piper TTS voices — 2026-07-15, at the user's explicit request: "I want to be able to pick through different voices for MIA" Piper's full voice library (`rhasspy/piper-voices` on Hugging Face) has dozens of entries; this is a small, hand-picked subset spanning a real spr
 - `core/voice_effects.py`: Post-processing DSP effects applied to Piper's raw synthesized audio — 2026-07-15, at the user's explicit request for MIA to "sound like a futuristic awesome AI companion device," not a plain human voice. Deliberately pure `numpy` (already a dependency for `core/voice_manager.py`'s recording/playbac
 - `core/voice_loop.py`: The headless Core runtime's actual voice loop: push-to-talk -> transcribe > Assistant -> speak — docs/VISION.md's 2026-07-15 "Core drops its GUI entirely" sharpening, the piece it explicitly flagged as "not built yet, and genuinely substantial when it is."
@@ -1271,7 +1272,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1487 files, 170,876 lines; 12,856 of 12,924 classes and functions documented
+1490 files, 171,076 lines; 12,874 of 12,942 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2015,9 +2016,12 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_eight.py`: The hundred-and-eighth mixed day sweep: the milk cow and beef cattle said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighteen.py`: The hundred-and-eighteenth mixed day sweep: computer and phone troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty.py`: A hundred-and-eightieth mixed day (2026-12-18): money said plainly.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty_eight.py`: A hundred-and-eighty-eighth mixed day (2026-12-18): health said in passing.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_five.py`: A hundred-and-eighty-fifth mixed day (2026-12-18): weather and outdoor work.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_four.py`: A hundred-and-eighty-fourth mixed day (2026-12-18): kitchen measures and conversions.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_one.py`: A hundred-and-eighty-first mixed day (2026-12-18): the shopping list and errands.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty_seven.py`: A hundred-and-eighty-seventh mixed day (2026-12-18): the car and truck.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty_six.py`: A hundred-and-eighty-sixth mixed day (2026-12-18): projects and builds.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_three.py`: A hundred-and-eighty-third mixed day (2026-12-18): housework and laundry.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_two.py`: A hundred-and-eighty-second mixed day (2026-12-18): the dog and the cats.
 - `tests/test_mixed_day_sweep_one_hundred_and_eleven.py`: The hundred-and-eleventh mixed day sweep: garden troubles said as they are.

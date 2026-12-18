@@ -20,7 +20,8 @@ mixed sweep (2026-12-16) added sleep said as it is: `SLEEP_FIRST` before the rul
   And (an everyday-health sweep, 2026-12-11, the last rows) falling asleep and waking at 3 a.m., cholesterol and
   blood pressure, losing weight, snoring, back pain (its emergency signs said), posture, a splinter, caffeine and
   soda, removing a tick and when to worry, cramps (a clot told apart), eating before a workout, hamstrings,
-  dandruff and a medicine cabinet.
+  dandruff and a medicine cabinet. A hundred-and-eighty-eighth mixed day (2026-12-18, `BODY_SIX`, last): ibuprofen's
+  label dose, stretches for a sore lower back (its emergency signs said) and being tired all the time.
 
 Usual guidance, said as that, never a diagnosis. Read only.
 """
@@ -947,17 +948,41 @@ def _bmi(said: str) -> Optional[str]:
             "check.")
 
 
+BODY_SIX = (  # a hundred-and-eighty-eighth mixed day (2026-12-18): each went to the model; medicines only as labeled
+    (r"\bhow (?:much|many) (?:ibuprofen|advil|motrin)\b|\b(?:ibuprofen|advil|motrin)\b[^?]*\b(?:max\w*|how many|a day|"
+     r"too much|limit|dose)\b",
+     "Ibuprofen (Advil, Motrin), adults, over the counter: follow the package. Usually 200 to 400 mg every 4 to 6 "
+     "hours, with food, and no more than 1,200 mg in 24 hours unless a doctor says otherwise. Ask a pharmacist or "
+     "doctor first with kidney or stomach trouble, ulcers, a blood thinner, high blood pressure, heart trouble, or "
+     "pregnancy. Took too much: poison control now, even if you feel fine."),
+    (r"\b(?:stretch(?:es)?|exercises?)\b[^?]*\b(?:lower |low )?back (?:pain|ache|hurts?)\b|\b(?:lower |low )?back "
+     r"(?:pain|ache)\b[^?]*\b(?:stretch(?:es)?|exercises?)\b",
+     "Stretches for a sore lower back, gently, never into sharp pain: knee to chest (lying down, one knee at a time, "
+     "30 seconds), cat-cow on hands and knees (10 slow rounds), child's pose (30 seconds), pelvic tilts (lying with "
+     "knees bent, flatten the back to the floor, 10 times), and a figure-four stretch for the hips. Keep walking a "
+     "little each day; bed rest makes it slower. Numbness in the groin, trouble with your bladder or bowels, or a leg "
+     "going weak: your emergency number. Pain past 4 to 6 weeks, after a fall, or with a fever: a doctor."),
+    (r"\b(?:i(?:'m| am)?|i feel|feeling|always|so) (?:tired|exhausted|worn out|wiped out) (?:all the time|constantly|"
+     r"every day|no matter (?:how much|what))\b|\bwhy am i (?:always|so) (?:tired|exhausted)\b",
+     "Tired all the time: the usual causes first. Sleep (7 to 9 hours, at the same times), water, meals with protein "
+     "and not just sugar, caffeine before noon only, alcohol, a screen in bed, and moving every day. If it's gone on "
+     "two weeks or more with good sleep, see a doctor: a blood test checks for low iron (anemia), thyroid, blood sugar "
+     "and vitamin D, and snoring with daytime sleepiness can be sleep apnea. Feeling down or not enjoying things too "
+     "is worth saying to them as well."),
+)
+
+
 def body_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, working nights and waking with a headache,
     then `RULES`, then `EXERCISE`, an exercise sweep's how-tos, then `SLEEP`, a sleep sweep's, then `BODY_THREE`,
-    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166), then `BODY_FIVE`, fitness asked about (sweep 178);
+    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166), then `BODY_FIVE`, fitness asked about (sweep 178), then `BODY_SIX`, ibuprofen's dose, a sore back's stretches and being tired all the time (sweep 188);
     his own BMI first, worked out from the height and weight he gives (`_bmi`);
     "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
     worked = _bmi(said)  # his own BMI from his height and weight (sweep 178)
     if worked:
         return worked
-    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO + BODY_FOUR + BODY_FIVE:
+    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO + BODY_FOUR + BODY_FIVE + BODY_SIX:
         if re.search(pattern, said, re.I):
             return answer.replace("call {emergency}", "call your emergency number").replace("{emergency}", "your emergency number")
     return None

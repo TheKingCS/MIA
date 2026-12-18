@@ -1,0 +1,161 @@
+"""
+core.vitals_said
+================
+
+What it is: his health said in passing, answered in code (a hundred-and-eighty-eighth mixed day, 2026-12-18: each of
+these went to the model). What it does:
+
+- **A blood pressure reading** ("my blood pressure is 128 over 82", "BP was 135/88 this morning") is kept as a health
+  record (add_health_record, "Blood pressure", today, "128/82 mmHg") and read by the American Heart Association's
+  adult bands (`band`); "is 128 over 82 good?" is only read, nothing kept. A reading of 180 or more, or 120 or more
+  below, never reaches here: core/first_aid_floor answers it first.
+- **A dose taken** ("I took my vitamins") through took_medication for a medication or supplement of his by its name;
+  one he hasn't listed is said, with how to add it, never a dose kept against nothing.
+- **Whether he took it** ("did I take my vitamins today?") from today's doses (`HealthManager.taken_today`).
+- **Weight lost** ("how much weight have I lost this month?") is his trend (core/weight_said.trend_said), and **a
+  goal said as "set a goal to lose 15 pounds"** is core/weight_said.set_goal.
+
+How: `answer(context, words)` tries each in that order and returns None for anything else, so the turn goes on.
+Medical figures are the AHA's published bands; a reading is never a diagnosis, and the reply says when it's a
+doctor's.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Optional
+
+from core.logger import get_logger
+
+log = get_logger(__name__)
+
+_LEAD = r"^\s*(?:hey mia,? )?"
+_PAIR = r"(?P<s>\d{2,3}) ?(?:over|/) ?(?P<d>\d{2,3})"
+_READING = re.compile(_LEAD + r"(?:my |the )?(?:blood pressure|bp)(?: reading)? (?:is|was|came out(?: at)?|read|"
+                      r"reads|'s|of) " + _PAIR + r"(?: (?:this|today|tonight|at)\b[a-z0-9: ]*)?\s*[.!]*\s*$", re.I)
+_ASK = re.compile(_LEAD + r"is (?:a )?(?:(?:blood pressure|bp) (?:of )?)?" + _PAIR + r"(?: blood pressure| bp)? "
+                  r"(?:good|ok|okay|normal|high|too high|low|bad|healthy|fine)\s*[?.!]*\s*$", re.I)
+_TOOK = re.compile(_LEAD + r"i (?:just |already )?(?:took|have taken|'ve taken) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
+                   r"(?: (?:this morning|tonight|today|already|just now|now))?\s*[.!]*\s*$", re.I)
+_DID = re.compile(_LEAD + r"did i (?:take|already take|remember to take) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
+                  r"(?: (?:today|this morning|tonight|yet))?\s*[?.!]*\s*$", re.I)
+_LOST = re.compile(_LEAD + r"how (?:much|many pounds|many kilos|many lbs?)(?: weight)? (?:have i|did i) (?:lost|lose|"
+                   r"gained|gain)(?: so far| this (?:week|month|year)| since i started)?\s*[?.!]*\s*$", re.I)
+_GOAL = re.compile(_LEAD + r"(?:set|make) (?:a |my )?(?:weight |new )?goal (?:to|of) (?:lose|losing|drop|dropping|"
+                   r"gain|gaining|get(?:ting)? down to|weigh|reach) [^?]{1,40}$", re.I)
+# words that mean every one of his medications, never one called that
+_ALL_OF_THEM = {"meds", "medicine", "medicines", "medication", "medications", "pills"}
+
+
+def band(systolic: int, diastolic: int) -> str:
+    """The American Heart Association's adult band for a reading: normal (under 120 and under 80), elevated (120 to
+    129 and under 80), stage 1 high (130 to 139 or 80 to 89), stage 2 high (140 or more, or 90 or more), and a
+    crisis at 180 or more, or 120 or more below."""
+    if systolic >= 180 or diastolic >= 120:
+        return "crisis"
+    if systolic >= 140 or diastolic >= 90:
+        return "stage 2"
+    if systolic >= 130 or diastolic >= 80:
+        return "stage 1"
+    if systolic >= 120:
+        return "elevated"
+    return "normal"
+
+
+_SAID = {
+    "normal": "normal by the American Heart Association's bands (under 120 over 80).",
+    "elevated": "elevated by the American Heart Association's bands (120 to 129 on top, under 80 below): not high "
+                "blood pressure yet, and less salt, more walking and less alcohol help keep it from becoming it.",
+    "stage 1": "in the American Heart Association's stage 1 high range (130 to 139 on top, or 80 to 89 below). One "
+               "reading isn't a diagnosis: take it a few days running, seated and rested, and bring them to your "
+               "doctor if it stays there.",
+    "stage 2": "in the American Heart Association's stage 2 high range (140 or more on top, or 90 or more below). "
+               "Take it again after 5 minutes' rest; if it stays there, see your doctor soon about it.",
+    "crisis": "a hypertensive crisis by the American Heart Association's bands. Take it again after 5 minutes' rest; "
+              "still that high, call your doctor now, and with chest pain, shortness of breath, a bad headache, "
+              "numbness or trouble speaking, call your emergency number.",
+}
+
+
+def _reading(found) -> Optional[tuple[int, int]]:
+    """(systolic, diastolic) from a match, or None when it can't be a blood pressure (the top under the bottom, or
+    outside 60 to 260 over 30 to 160)."""
+    top, bottom = int(found.group("s")), int(found.group("d"))
+    if not (60 <= top <= 260 and 30 <= bottom <= 160) or top <= bottom:
+        return None
+    return top, bottom
+
+
+def _store(context):
+    """His health store, or None."""
+    return getattr(context, "health", None)
+
+
+def _meds_named(context, what: str) -> list[dict]:
+    """His active medications and supplements the words name: all of them for "meds" or "pills", else each whose
+    name holds the word (or its singular, "vitamins" for "Vitamin D")."""
+    store = _store(context)
+    if store is None:
+        return []
+    active = [m for m in store.meds if m.get("active", True) not in (False, "no")]
+    word = what.lower().strip()
+    if word in _ALL_OF_THEM:
+        return active
+    stem = word[:-1] if word.endswith("s") and len(word) > 3 else word
+    return [m for m in active if word in m["name"].lower() or stem in m["name"].lower()]
+
+
+def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """His blood pressure kept or read, a dose taken or asked about, the weight lost, or a weight goal set (see the
+    module), or None for anything else."""
+    said = str(words or "").replace("’", "'")
+    today = today or date.today()
+    found = _READING.match(said) or _ASK.match(said)
+    if found:
+        pair = _reading(found)
+        if pair is None:
+            return None
+        top, bottom = pair
+        read = f"{top}/{bottom} is {_SAID[band(top, bottom)]}"
+        if found.re is _ASK:
+            return read[:1].upper() + read[1:]
+        try:
+            kept = context.assistant_actions.execute(context, "add_health_record", {
+                "kind": "Test result", "name": "Blood pressure", "when": today.isoformat(),
+                "value": f"{top}/{bottom} mmHg"})
+        except Exception:
+            log.exception("Couldn't keep the blood pressure reading")
+            kept = ""
+        lead = "Logged your blood pressure. " if kept and "couldn't" not in kept.lower() else ""
+        return lead + read[:1].upper() + read[1:]
+    found = _TOOK.match(said)
+    if found and _store(context) is not None:
+        what = found.group("what").strip()
+        meds = _meds_named(context, what)
+        if not meds:
+            return (f"None of your medications or supplements is called {what}. Say \"add my {what}, taken at 8 am\" "
+                    "and I'll keep it and remind you.")
+        replies = [context.assistant_actions.execute(context, "took_medication", {"name": m["name"]}) for m in meds]
+        return " ".join(r for r in replies if r)
+    found = _DID.match(said)
+    if found and _store(context) is not None:
+        what = found.group("what").strip()
+        meds = _meds_named(context, what)
+        if not meds:
+            return f"None of your medications or supplements is called {what}, so I have no doses of it."
+        lines = []
+        for med in meds:
+            n = _store(context).taken_today(med["id"], today)
+            lines.append(f"{med['name']}: " + (f"yes, {n} dose{'s' if n != 1 else ''} logged today." if n
+                                               else "no dose logged today."))
+        return " ".join(lines)
+    if _LOST.match(said):
+        from core import weight_said
+
+        return weight_said.trend_said(context, today)
+    if _GOAL.match(said):
+        from core import weight_said
+
+        return weight_said.set_goal(context, said, today)
+    return None

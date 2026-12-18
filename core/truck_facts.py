@@ -27,7 +27,8 @@ battery, washing and waxing, a frozen windshield, service, brake pads, a burning
 sweep (2026-12-13) puts `DRIVING` first: brakes failing, hydroplaning, a slide on ice, the battery and oil
 lights, foggy headlights, after an accident, fog, water on the road, tow straps, winching, a car that won't start,
 when brake pads are worn and saving fuel. A forty-third mixed sweep (2026-12-15) put at `TRUCK_HOW`'s head a
-puddle under the car read by its color and a key fob, and let one headlight out reach the bulb row.
+puddle under the car read by its color and a key fob, and let one headlight out reach the bulb row. Sweep 187 (2026-12-18)
+adds how much antifreeze to `TRUCK_HOW` and lets "put chains on my tires" reach the chains row.
 """
 
 from __future__ import annotations
@@ -617,12 +618,20 @@ TRUCK_HOW = (
      "spins, and ease on gently; rock it forward and back if it won't go. Let a little air out of the tires in sand. "
      "Being pulled: only a rated strap to frame tow points or a receiver, never a bumper or a chain to a ball (they "
      "snap and fly), and everyone well back. In snow, keep the tailpipe clear if the engine's running."),
-    (r"\b(?:put|putting) on (?:my |the )?(?:tire |snow )?chains\b|\b(?:tire|snow) chains\b[^?]*\b(?:put on|install|use)\b",
+    (r"\b(?:put|putting) on (?:my |the )?(?:tire |snow )?chains\b|\b(?:tire|snow) chains\b[^?]*\b(?:put on|install|use)\b|"
+     r"\b(?:put|putting|install|installing) (?:the |my )?(?:tire |snow )?chains on\b",  # "put chains on my tires" (sweep 187)
+
      "Putting on tire chains: practice once at home. Pull well off the road on a flat spot, hazards on. Lay each chain "
      "flat, untangled, hooks facing out; drape it over the drive tire, tuck it behind, and connect the inner fastener "
      "first, then the outer, then roll the car a few feet and tighten them (with the adjuster or rubber tensioners). "
      "Drive 25 to 30 mph at most, re-tighten after a quarter mile, and take them off on bare pavement. Check the manual: "
      "some cars allow only cables or socks, and some need them on the front."),
+    # how much antifreeze (sweep 187: went to the model)
+    (r"\bhow (?:much|many (?:gallons|jugs|quarts)(?: of)?) (?:antifreeze|coolant)\b",
+     "Antifreeze: the cooling system's capacity is in the owner's manual (about 3 to 4 gallons for a pickup, 1.5 to 2 for "
+     "a small car), but a top-up is usually under a gallon. Use the type the manual or the cap names, mixed 50/50 with "
+     "distilled water (or buy it premixed), and fill only to the overflow tank's COLD line, with the engine cold: never "
+     "open the radiator cap hot. Needing more than a quart now and then means a leak to find."),
     (r"\b(?:hook|hooking|hitch|hitching)\b (?:up )?(?:a |my |the )?(?:camper |utility |stock |horse |cattle |boat )?trailer\b|"
      r"\bhow (?:do|should|can) (?:i|we|you) (?:safely )?tow (?:a |my |the )?trailer\b",
      "Hooking up and towing a trailer: the ball the size stamped on the coupler, rated for the trailer. Back up, lower "

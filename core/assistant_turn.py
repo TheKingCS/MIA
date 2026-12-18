@@ -450,6 +450,41 @@ _REMIND_ON_DATE = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:c
                              r"(?:st|nd|rd|th)?)(?:\s+at\s+(?P<time>\d{1,2}(?::\d{2})?\s*(?:am|pm)?|noon))?\s*[.!]?\s*$", re.I)
 
 
+# "remind me to renew the registration next month", "...in 3 days", "...in two weeks": a stretch from today (sweep 187)
+_REMIND_LATER = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me to\s+"
+                           r"(?P<what>.+?)\s+(?:(?P<next>next (?:week|month|year))|in (?P<n>a|an|one|two|three|four|five|"
+                           r"six|\d{1,2}) (?P<unit>days?|weeks?|months?))\s*[.!]?\s*$", re.I)
+
+
+def _later_day(found, today):
+    """The day `_REMIND_LATER`'s stretch names from `today`: "next week" is next Monday, "next month" the 1st of the
+    next month, "next year" January 1st; "in 3 days" or "in two weeks" that many from today, and "in a month" the
+    same day of the month that many months on (the last day of a shorter month). None for none at all."""
+    import calendar
+    from datetime import date as _d, timedelta as _td
+
+    if found.group("next"):
+        unit = found.group("next").split()[1].lower()
+        if unit == "week":
+            return today + _td(days=7 - today.weekday())
+        if unit == "month":
+            return _d(today.year + (today.month == 12), today.month % 12 + 1, 1)
+        return _d(today.year + 1, 1, 1)
+    words = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+    said = found.group("n").lower()
+    n = int(said) if said.isdigit() else words[said]
+    if n <= 0:
+        return None
+    unit = found.group("unit").lower().rstrip("s")
+    if unit == "day":
+        return today + _td(days=n)
+    if unit == "week":
+        return today + _td(weeks=n)
+    month = today.month - 1 + n
+    year, month = today.year + month // 12, month % 12 + 1
+    return _d(year, month, min(today.day, calendar.monthrange(year, month)[1]))
+
+
 # "remind me tomorrow at 9 to call the vet": the day and time first, said the other way round for _REMIND_ON
 _REMIND_FIRST = re.compile(r"^(?P<lead>\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me)"
                            r"\s+(?P<when>(?:on\s+|this\s+|next\s+)?(?:today|tonight|tomorrow|monday|tuesday|wednesday|"
@@ -482,7 +517,9 @@ def _daily_reminder_reply(context, prompt: str):
     "At 12" with no am or pm sets no time; two times, or a question in the title, are the model's.
     "At 12:30" keeps its time.
     "Every night at 12:30" is half past midnight; "every evening at 12:30" sets no time.
-    "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time."""
+    "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time.
+    The hour said before the part of the day is read too ("take my medicine at 8 every night" is "Take my medicine"
+    at 8 pm: sweep 188, it had kept "at 8" in the title and set no time)."""
     from datetime import date as _date
 
     found = _REMIND_DAILY.match(prompt.replace("’", "'"))
@@ -495,9 +532,12 @@ def _daily_reminder_reply(context, prompt: str):
             or (found.group("h") and found.group("h2")) \
             or (re.search(r"\bat\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?\b", what, re.I) and (found.group("h") or found.group("h2"))):
         return None
-    args = {"title": what[:1].upper() + what[1:], "date": _date.today().isoformat(), "recurrence": "daily"}
     hour_said, minute_said, ap = (found.group("h") or found.group("h2"), found.group("m") or found.group("m2"),
                                   (found.group("ap") or found.group("ap2") or "").lower())
+    before = re.match(r"(.+?)\s+at\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$", what, re.I)
+    if before and not hour_said:  # "take my medicine at 8 every night": the hour said before the part of the day
+        what, hour_said, minute_said, ap = before.group(1), before.group(2), before.group(3), (before.group(4) or "").lower()
+    args = {"title": what[:1].upper() + what[1:], "date": _date.today().isoformat(), "recurrence": "daily"}
     if hour_said and int(hour_said) == 12 and not ap and not minute_said:
         hour_said = None  # "every night at 12": noon or midnight? no time rather than a wrong one ("12:30" is kept)
     part = (found.group("part") or "").lower()
@@ -732,10 +772,27 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
     A day of the month ("on the 25th", "on December 28 at 10", `_REMIND_ON_DATE`, sweep 179) is read by
-    core/plan_mentions: this month's or the next one coming.
+    core/plan_mentions: this month's or the next one coming. A stretch from today ("next month", "in 3 days", "in
+    two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day.
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03)."""
+    later = _REMIND_LATER.match(prompt.replace("’", "'"))
+    if later and not re.search(r"\b(?:every|each)\b|\b(?:before|by|until|till|after|and|or|on|for)$", later.group("what"),
+                               re.I):
+        # "remind me to renew the truck registration next month" (sweep 187: went to the model): `_later_day`
+        from datetime import date as _today
+
+        day = _later_day(later, _today.today())
+        if day is None:
+            return None
+        what = later.group("what").strip().rstrip(",")
+        try:
+            return context.assistant_actions.execute(context, "add_calendar_event", {
+                "title": what[:1].upper() + what[1:], "date": day.isoformat()})
+        except Exception:
+            log.exception("Couldn't put the reminder on the calendar")
+            return None
     dated = _REMIND_ON_DATE.match(prompt.replace("’", "'"))
     if dated and not re.search(r"\b(?:every|each)\b", dated.group("what"), re.I):
         # "remind me to pay the electric bill on the 25th" (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: a day
@@ -1041,7 +1098,9 @@ _DUE = re.compile(r"^\s*when(?:'s| is| are|s)?\s+(?:my|the|our)\s+(?P<asset>[\w'
 # a task with no asset named ("when is my next oil change?", a sweep, 2026-12-01: it went to the model)
 _DUE_ANY = re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| are|s)\s+(?:my|the|our)\s+next\s+(?P<task>[\w' -]+?)"
                       r"(?:\s+due)?|when (?:do|should) (?:i|we) (?:need to )?(?:do |get )?(?:my |the |our |an? )?(?:next )?"
-                      r"(?P<task2>[\w' -]+?)(?: done)?(?: next| again)?)\s*\??\s*$", re.I)
+                      r"(?P<task2>[\w' -]+?)(?: done)?(?: next| again)?|how (?:many|much) (?:miles|hours|longer)(?: is it| do i "
+                      r"have| have i got)? (?:until|till|to|before) (?:my |the |our )?next (?P<task3>[\w' -]+?))\s*\??\s*$",
+                      re.I)  # "how many miles is it to the next oil change" (sweep 187)
 _NEEDS = re.compile(r"^\s*(?:my\s+|the\s+|our\s+)(?P<asset>[\w' -]+?)\s+needs\s+(?:a\s+|an\s+|new\s+|its\s+)?"
                     r"(?P<what>[\w' ,-]+?)\s*[.!]?\s*$", re.I)  # "its 30,000 mile service"
 # what a need never is: a repeat, a day, a number, a question word, or no task at all (the fifteenth review)
@@ -1108,7 +1167,8 @@ def _task_line(context, asset: str, task: str, same: bool = False):
 def _upkeep_reply(context, prompt: str):
     """His upkeep in code (the live sweep, 2026-11-25): "when is my truck due for an oil change?" is that task's line
     from his own maintenance (the model had asked for the truck's make and model, or added a task), and "when is my
-    next oil change?" with no asset named the line of each asset that has that task (`_DUE_ANY`); "the truck needs
+    next oil change?" with no asset named the line of each asset that has that task (`_DUE_ANY`, "how many miles is it
+    to the next oil change" too: sweep 187); "the truck needs
     new brakes" adds the task for that asset (it had tried to mark one complete), only when the asset is one of his
     ("the mower" is his Riding Mower: the said words the end of only one asset's name, never a modifier).
     None otherwise.
@@ -1130,7 +1190,7 @@ def _upkeep_reply(context, prompt: str):
         return f"{line}.{tail}"
     found = _DUE_ANY.match(said)
     if found and assets:  # no asset named: the task on each of his assets that has it, or the model's
-        task = found.group("task") or found.group("task2")
+        task = found.group("task") or found.group("task2") or found.group("task3")
         lines = [ln for ln in (_task_line(context, a, task) for a in assets) if ln]
         if lines:
             tail = (" Log its reading (its miles or hours) and I'll say when it's due."
@@ -1360,6 +1420,23 @@ _WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|h
                          r"week|last week)\s*\??\s*$", re.I)
 
 
+# "start a project called Shed" (her own words when a project isn't there), "start a new project to build a greenhouse"
+_START_PROJECT = re.compile(r"^\s*(?:hey mia,?\s*)?(?:please\s+)?(?:can you\s+)?(?:start|create|make|add|begin|set up|open) "
+                            r"(?:a |me a )?(?:new )?project(?: called| named| for| to build| to make| to fix| to)?:? "
+                            r"(?P<name>[a-z0-9][a-z0-9 '&-]{1,40}?)\s*[.!]*\s*$", re.I)
+# "mark the shed as done", "the shed is finished", "pause the greenhouse project", "resume the shed", "rename the
+# greenhouse project to hoop house": update_project, only for a project of his (sweep 186)
+_PROJECT_STATUS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:please\s+)?(?:(?:mark|set) (?P<p>[a-z0-9 '&-]{2,40}?)(?: project)? (?:as )?"
+                             r"(?P<verb>done|complete|completed|finished|on hold)|(?P<verb2>pause|hold|resume|restart|"
+                             r"unpause|reopen) (?P<p2>[a-z0-9 '&-]{2,40}?)(?: project)?|(?P<p3>[a-z0-9 '&-]"
+                             r"{2,40}?)(?: project)? is (?:done|finished|complete)|rename (?P<p4>[a-z0-9 '&-]{2,40}?)"
+                             r"(?: project)? (?:to|as) (?P<new>[a-z0-9 '&-]{2,40}?))\s*[.!]*\s*$", re.I)
+# "show me my project list", "show my projects"
+_LIST_PROJECTS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:show (?:me )?|list |read (?:me )?)?(?:my|the|our) (?:project list|"
+                            r"list of projects|projects)\s*[?.!]*\s*$|^\s*show (?:me )?(?:my|the|our) projects\s*[?.!]*\s*$",
+                            re.I)
+
+
 def _project_time_reply(context, prompt: str):
     """The hours he puts into his projects, in code (the live sweep, 2026-11-25: "log 2 hours on the shed build" had
     been a maintenance reading, and "what did I work on yesterday?" read as his workouts): "log 2 hours on the shed",
@@ -1370,7 +1447,8 @@ def _project_time_reply(context, prompt: str):
     machine's ("the mower") stays its engine hours, and an oven timer or guitar practice is never one. A day it
     doesn't read is the model's (the Fable review). Money in the project's words ("the shed and $40 on screws") is
     `_two_things_reply`'s, never one project's hours. "What's left to do on the barn?" is its open tasks (`left_on`,
-    a sweep, 2026-12-03), only for a project of his. None otherwise."""
+    a sweep, 2026-12-03), only for a project of his. "Start a project called Shed" (the words her own answers suggest)
+    runs add_project, and "show me my project list" list_projects (sweep 186). None otherwise."""
     from core import project_time
     from core.budget_manager import read_date
 
@@ -1378,6 +1456,29 @@ def _project_time_reply(context, prompt: str):
     actions = getattr(context, "assistant_actions", None)
     if actions is None:
         return None
+    started = _START_PROJECT.match(said)  # "start a project called Shed", her own suggestion (sweep 186)
+    if started:
+        name = re.sub(r"^(?:a|an|the|my|our)\s+", "", started.group("name").strip(), flags=re.I)
+        name = re.sub(r"\s+project$", "", name, flags=re.I)
+        if 1 < len(name) <= 40 and not re.search(r"\b(?:that|it|this|something)\b", name, re.I):
+            if any(p.name.lower() == name.lower() for p in context.projects.all_projects()) \
+                    if getattr(context, "projects", None) is not None else False:
+                return f"You already have a project called {name}."
+            return actions.execute(context, "add_project", {"name": name[:1].upper() + name[1:]})
+    if _LIST_PROJECTS.match(said):
+        return actions.execute(context, "list_projects", {})
+    changed = _PROJECT_STATUS.match(said)  # "mark the shed as done", "pause the greenhouse project" (sweep 186)
+    if changed and getattr(context, "projects", None) is not None:
+        named = changed.group("p") or changed.group("p2") or changed.group("p3") or changed.group("p4")
+        project = project_time.project_named(context, named)
+        if project is not None:
+            verb = (changed.group("verb") or changed.group("verb2") or "").lower()
+            status = "On Hold" if verb in ("pause", "hold", "on hold") else "Active" if verb in (
+                "resume", "restart", "unpause", "reopen") else "Complete"
+            args = {"name": project.name, "status": status}
+            if changed.group("new"):
+                args = {"name": project.name, "new_name": changed.group("new").strip()}
+            return actions.execute(context, "update_project", args)
     try:
         for n, pattern in enumerate(_TIME_ON):
             found = pattern.match(said)
@@ -1641,7 +1742,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1707,6 +1808,11 @@ def _everyday_reply(context, prompt: str):
     farmed = farm_weather.answer(context, said)  # "is it safe to cut hay this week?", "a good day to mow?" (sweep 185)
     if farmed:
         return farmed
+    from core import vitals_said
+
+    vitals = vitals_said.answer(context, said)  # "my blood pressure is 128 over 82", "I took my vitamins" (sweep 188)
+    if vitals:
+        return vitals
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -4428,6 +4534,22 @@ _OWN_TOOLS = (
     # a hundred-and-fifteenth mixed day (the house said as it is, 2026-12-16: 5 of 30 went to the model; house_fixes'
     # HOUSE_THREE rows for a cold house, a stuck window, a crack in the wall and a wet basement; the AC had an answer.
     # A fridge that isn't cold keeps home_trouble's food-first answer, as the forty-fourth decided)
+    # health said in passing (sweep 188): ibuprofen's dose, a sore back's stretches, tired all the time, a knee that
+    # hurts in a squat; gated on core/body_sums' answer
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:much|many) (?:ibuprofen|advil|motrin)(?: pills)? (?:can|"
+                             r"should) (?:i|you) take(?: a day| at once| in a day)?|what(?:'s| is| are) (?:a )?good "
+                             r"(?:stretch(?:es)?|exercises?) for (?:my )?(?:lower |low )?back (?:pain|ache)|i (?:feel|am|"
+                             r"'m) (?:tired|exhausted|worn out) all the time|why am i (?:always|so) (?:tired|exhausted)|"
+                             r"my knees? hurts? when i (?:squat|do squats))\s*[?.!]*\s*$", re.I), True),
+    # tire chains put on, how much antifreeze, a truck's tire pressure and a coolant leak's smell, said that way
+    # (sweep 187: each went to the model)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:put|install) (?:the |my )?"
+                              r"(?:tire |snow )?chains on(?: (?:my|the|our) (?:tires|truck|car|wheels))?|how (?:much|many "
+                              r"(?:gallons|jugs|quarts)(?: of)?) (?:antifreeze|coolant) (?:do (?:i|we) need|does (?:my|the|"
+                              r"our) (?:truck|car|van|jeep|suv|pickup) (?:take|need|hold))|what (?:tire )?pressure should "
+                              r"(?:my|the|our) (?:truck|car|van|jeep|suv|pickup)(?:'s)?(?: tires)? (?:be(?: at)?|run|have)|"
+                              r"what does (?:a |an )?(?:coolant|antifreeze|radiator) leak smell like)\s*[?.!]*\s*$", re.I),
+     True),
     # housework said as it is (sweep 183); gated on core/house_fixes' answer
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean|wash|dry) "
                              r"[^?]{0,40}?(?:blood|rust stains?|sticker|label|residue|down (?:comforter|duvet|pillow|"
