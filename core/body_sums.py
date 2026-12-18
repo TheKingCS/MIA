@@ -417,7 +417,8 @@ EXERCISE = (
      "A push-up: hands a little wider than the shoulders, under them, body in one straight line from head to heels "
      "(squeeze the glutes and brace the belly, no sagging hips). Lower until the chest is a fist above the floor, elbows "
      "about 45 degrees from the body, then press up. Too hard: hands on a bench or the wall, or knees down."),
-    (r"\bsquats?\b[^?]*\b(?:correct\w*|proper\w*|right|form)\b|\bhow (?:do|to)\b[^?]*\bdo (?:a )?squats?\b",
+    (r"\bsquats?\b[^?]*\b(?:correct\w*|proper\w*|right|form)\b|\bhow (?:do|to)\b[^?]*\bdo (?:a )?(?:proper |correct |good |"
+     r"right )?squats?\b",
      "A squat: feet shoulder-width, toes turned out a little. Push the hips back and bend the knees together, chest up, "
      "knees tracking over the toes, weight in the whole foot. Down until the thighs are about level with the floor (or "
      "as deep as you can with a flat back), then stand by pushing the floor away. A chair behind you to sit to helps learn it."),
@@ -867,15 +868,96 @@ BODY_FOUR = (  # a hundred-and-sixty-sixth mixed day (2026-12-18): a body's day 
      "thinking work first. A 20-minute nap before 3pm helps; a long one makes tonight worse. Be careful with "
      "chainsaws, driving and heavy machines when you're short on sleep. Go to bed at your usual time, not hours early."),
 )
+BODY_FIVE = (  # a hundred-and-seventy-eighth mixed day (2026-12-18): fitness asked about, last of all
+    (r"\b(?:workouts?|exercises?|routine)\b[^?]*\b(?:for (?:my |the )?(?:back|lats|upper back))\b|\bback (?:workout|exercises?|day)\b",
+     "A back workout: rows (dumbbell, barbell or a band, 3 sets of 8 to 12), pull-ups or lat pulldowns (assisted or "
+     "negatives to start), face pulls or reverse flyes for the upper back and shoulders, and for the lower back a "
+     "hip hinge (Romanian deadlift, light) and back extensions or bird dogs. Twice a week, a day of rest between, "
+     "the weight light enough to keep a flat back. Sharp pain or pain down a leg means stop."),
+    (r"\b(?:get rid of|relieve|help|ease|fix|cure)\b[^?]*\bsore (?:muscles?|legs?|arms?)\b|\bsore muscles?\b[^?]*\b(?:help|remedy|relief)\b",
+     "Sore muscles (it peaks a day or two after): keep moving gently, a walk or an easy version of the same exercise, "
+     "which eases it faster than resting still. Light stretching, a foam roller, a warm bath or shower, water, protein "
+     "and sleep help; an anti-inflammatory takes the edge off if you need it. It goes in 3 to 5 days, less as you get "
+     "used to the work. Sharp pain, swelling, or dark urine with severe soreness is a doctor's, today."),
+    (r"\b(?:ok|okay|bad|safe|fine|good)\b[^?]*\b(?:work ?out|exercis\w*|lift\w*|train\w*) every day\b|\b(?:work ?out|"
+     r"exercis\w*|lift\w*) every day\b[^?]*\b(?:ok|okay|bad|safe|fine)\b",
+     "Working out every day: moving every day is good (walking, easy cardio, mobility). Hard training of the same "
+     "muscles wants about 48 hours between, so a daily lifter splits it (upper one day, lower the next) and keeps one "
+     "or two easy days a week. Signs you need more rest: soreness that doesn't clear, worse sleep, a higher resting "
+     "heart rate, and lifts going backward."),
+    (r"\bwhat(?:'s| is) a good warm[- ]?up\b|\bhow (?:do|should) (?:i|you) warm up\b|\bwarm[- ]?up routine\b",
+     "A good warm-up, 5 to 10 minutes: a few minutes of easy cardio (a brisk walk, a bike, jumping jacks) until "
+     "you're a little warm, then moving stretches for what you'll use (leg swings, arm circles, hip circles, walking "
+     "lunges, bodyweight squats), then a light set or two of your first lift before the real ones. Hold-still "
+     "stretches belong after."),
+    (r"\bcreatine\b",
+     "Creatine monohydrate is the most studied supplement there is: about 3 to 5 grams a day, any time, with water, "
+     "no loading needed. It helps strength and short, hard efforts a little, and adds a few pounds of water to the "
+     "muscles. It's considered safe for healthy adults; with kidney disease, or on medicines for the kidneys, ask a "
+     "doctor first. Food, sleep and training matter far more."),
+    (r"\b(?:more energy|tired|sleepy|slump|crash|drag\w*)\b[^?]*\bafternoon\b|\bafternoon\b[^?]*\b(?:slump|crash|tired|sleepy|energy)\b",
+     "The afternoon slump: a lunch with protein and fiber rather than mostly sugar or white bread, water (thirst feels "
+     "like tiredness), a 10-minute walk outside in daylight, and caffeine before about 2 pm only, so it doesn't cost "
+     "tonight's sleep. A 10 to 20 minute nap works if you can. A slump every day despite enough sleep is worth a "
+     "doctor's look (iron, thyroid, sleep apnea)."),
+    (r"\b(?:stop|quit|cut out|curb)\b[^?]*\b(?:snack\w*|eating)\b[^?]*\b(?:at )?night\b|\b(?:late[- ]night|night ?time|night) snack\w*\b",
+     "Night snacking: eat enough in the day, with protein at each meal, since most of it is plain hunger by evening. "
+     "Have a set end to the kitchen (brush your teeth after dinner), keep the snacks you graze on out of the house, "
+     "and plan one small evening snack if you want one. Tired and bored count too: a walk, tea, or bed earlier."),
+    (r"\b(?:good|simple|daily|basic|easy)\b[^?]*\bstretch\w* (?:routine|program)\b|\bstretch\w* routine\b",
+     "A simple stretching routine, after exercise or before bed, each held 30 seconds, breathing slowly, never to "
+     "pain: hamstrings (one leg out, reach to the toes), hip flexors (a long lunge, hips forward), quads (heel to "
+     "glute), glutes (figure four), calves (against a wall), chest (a hand on a doorway, turn away), shoulders (arm "
+     "across the body), and the back (child's pose, then a gentle twist lying down). Ten minutes, most days, "
+     "is what makes it work."),
+)
+
+
+_MY_BMI = re.compile(r"\b(?:my|i)\b[^?]*\bbmi\b|\bbmi\b[^?]*\b(?:i'?m|i am|for me|at)\b", re.I)
+
+
+def _bmi(said: str) -> Optional[str]:
+    """His BMI from the height and weight in his words ("I'm 6 foot and 200 pounds, what's my BMI?": 27.1, the
+    overweight range), or the ask for them when "my BMI" comes without both; None when the words aren't his BMI."""
+    if not _MY_BMI.search(said):
+        return None
+    inches = None
+    feet = re.search(r"\b(\d)\s*(?:'|ft|foot|feet)\s*(?:(\d{1,2})(?!\d)\s*(?:\"|in(?:ch(?:es)?)?)?)?", said, re.I)
+    if feet:
+        inches = int(feet.group(1)) * 12 + int(feet.group(2) or 0)
+    elif re.search(r"\b(\d{2,3})\s*(?:in|inches)\b", said, re.I):
+        inches = int(re.search(r"\b(\d{2,3})\s*(?:in|inches)\b", said, re.I).group(1))
+    elif re.search(r"\b(\d{3})\s*cm\b", said, re.I):
+        inches = int(re.search(r"\b(\d{3})\s*cm\b", said, re.I).group(1)) / 2.54
+    pounds = None
+    lb = re.search(r"\b(\d{2,3}(?:\.\d)?)\s*(?:pounds?|lbs?)\b", said, re.I)
+    kg = re.search(r"\b(\d{2,3}(?:\.\d)?)\s*(?:kg|kilos?|kilograms?)\b", said, re.I)
+    if lb:
+        pounds = float(lb.group(1))
+    elif kg:
+        pounds = float(kg.group(1)) * 2.20462
+    if not inches or not pounds or not 48 <= inches <= 90:
+        return ("Tell me your height and weight (\"I'm 5 foot 10 and 180 pounds, what's my BMI?\") and I'll work it "
+                "out: 18.5 to 24.9 is the usual healthy range.")
+    value = 703 * pounds / inches ** 2
+    band = ("underweight" if value < 18.5 else "the healthy range" if value < 25 else "overweight" if value < 30
+            else "obese")
+    return (f"Your BMI is {value:.1f}, {band} by the usual bands (18.5 to 24.9 healthy, 25 to 29.9 overweight, 30 and up "
+            "obese). It misjudges muscular people and older adults; a waist under half your height is another quick "
+            "check.")
 
 
 def body_rule(words: str) -> Optional[str]:
     """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, working nights and waking with a headache,
     then `RULES`, then `EXERCISE`, an exercise sweep's how-tos, then `SLEEP`, a sleep sweep's, then `BODY_THREE`,
-    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166);
+    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166), then `BODY_FIVE`, fitness asked about (sweep 178);
+    his own BMI first, worked out from the height and weight he gives (`_bmi`);
     "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
-    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO + BODY_FOUR:
+    worked = _bmi(said)  # his own BMI from his height and weight (sweep 178)
+    if worked:
+        return worked
+    for pattern, answer in SLEEP_FIRST + RULES + EXERCISE + SLEEP + BODY_THREE + SLEEP_TWO + BODY_FOUR + BODY_FIVE:
         if re.search(pattern, said, re.I):
             return answer.replace("call {emergency}", "call your emergency number").replace("{emergency}", "your emergency number")
     return None

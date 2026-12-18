@@ -10572,6 +10572,20 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # fitness asked about (a hundred-and-seventy-eighth mixed sweep, 2026-12-18: 13 of 30 went to the model):
+    # core/body_sums answers (`BODY_FIVE`, his BMI worked out from his height and weight, a proper squat's form),
+    # gated there
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                             r"what(?:'s| is) a good (?:workout|routine|exercises?) for (?:my |the )?(?:back|upper back)|"
+                             r"how (?:do|can) (?:i|we|you) (?:get rid of|relieve|help|ease) (?:my )?sore muscles|"
+                             r"is it (?:ok|okay|bad|safe|fine) to (?:work ?out|exercise|lift) every day|"
+                             r"what(?:'s| is) a good warm[- ]?up|how (?:do|should) (?:i|you) do a (?:proper |correct |good |"
+                             r"right )?squat|[^?]{0,50}\b(?:what(?:'s| is)|work out|figure out|calculate) my bmi\b[^?]{0,40}|"
+                             r"(?:should|do) (?:i|we) (?:take|use|need) creatine|how (?:do|can) (?:i|we|you) get more "
+                             r"energy in the afternoon|how (?:do|can) (?:i|we|you) (?:stop|quit) (?:snacking|eating) at "
+                             r"night|what(?:'s| is) a good stretching routine|how (?:do|can) (?:i|we|you) fix (?:my )?"
+                             r"(?:lower )?back pain from lifting|(?:my )?knees hurt when (?:i )?squat"
+                             r")\s*[?.!]*\s*$", re.I), True),
     # the wood shop asked about (a hundred-and-seventy-seventh mixed sweep, 2026-12-18: 16 of 30 went to the model,
     # eight with a row; "how do I stop burn marks on the table saw" got the first aid for burns, fixed in
     # core/first_aid_floor): core/craft_rules answers, its WOOD_SIX rows new, gated there
