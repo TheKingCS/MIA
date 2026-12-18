@@ -10583,6 +10583,20 @@ _OWN_TOOLS = (
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|the|our) (?:[\w-]+ )?(?:clothes|laundry|towels|washer|washing machine|"
                              r"dryer|whites|jeans|shirt|hat|cap|coat|jacket|boots|tent|tarp)\b[^?]{2,60}|there'?s (?:a |some )?"
                              r"(?:\w+ )?(?:stains?|mud|mildew|ink|blood|grease|rust)\b[^?]{2,40})\s*[.!]*\s*$", re.I), True),
+    # everyday how-tos (a hundred-and-seventy-first mixed sweep, 2026-12-18: 6 of 30 went to the model, four with an
+    # answer already written): oil on concrete, a recaulked tub, wax in carpet and a woodstove's window are
+    # house_fixes', a stuck bolt the shop's, a dirty grill the kitchen's
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you)|what'?s the best way to) "
+                             r"(?:get|clean|remove|re-?caulk|recaulk)\b[^?]*?(?:\b(?:oil|grease) (?:stains? )?(?:out of |off |"
+                             r"from |on )(?:the |my |our )?(?:concrete|driveway|garage floor|shop floor)|\b(?:the |my |our |a )?"
+                             r"(?:tub|bathtub|shower)\b|\b(?:candle )?wax (?:out of|off|from) (?:the |my |a )?(?:carpet|rug|"
+                             r"couch)|\b(?:glass|window) (?:on|of) (?:the |my |our )?(?:wood ?stove|stove|fireplace insert))"
+                             r"\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) (?:get|remove|loosen|break loose|"
+                             r"take off|undo)\b[^?]*\b(?:stuck|seized|rusted|rusty|frozen)\b[^?]*\b(?:bolts?|nuts?|lug nuts?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) clean (?:a |the |my |our )?"
+                               r"(?:dirty |greasy |rusty )?(?:grill|grill grates?|barbecue|bbq)\s*[?.!]*\s*$", re.I), True),
     # hunting and fishing said as they are (a hundred-and-thirtieth mixed sweep, 2026-12-17: "the fish keep stealing
     # my bait", "my rifle isn't sighted in", "the deer ran off after I shot it" went to the model); core/woods_rules
     # answers, gated there; gamey or tough game and a dull skinning knife are the kitchen's, deer in the garden the

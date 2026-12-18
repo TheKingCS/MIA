@@ -762,7 +762,7 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "glide or a felt pad; on an uneven floor, a folded shim under the short leg. Wobbling at the joints means loose "
      "legs: tighten the bolts or corner brackets underneath, or for a glued joint, work wood glue in, clamp it square "
      "overnight, and add a corner block screwed in for strength."),
-    (r"\b(?:wood ?stove|stove|fireplace|insert)\b[^?]*\bglass\b|\bglass\b[^?]*\b(?:wood ?stove|stove door)\b",
+    (r"\b(?:wood ?stove|stove|fireplace|insert)\b[^?]*\b(?:glass|window)\b|\b(?:glass|window)\b[^?]*\b(?:wood ?stove|stove door)\b",
      "Woodstove glass: clean it cold with a damp paper towel dipped in the fine white ash from the stove, rubbed in "
      "circles, then wiped clean, which takes the black off without scratching; or a stove glass cleaner. Never "
      "abrasive pads or water on hot glass. It stays clean with dry wood (under 20%) and a hot fire with the air open: "
@@ -2972,6 +2972,15 @@ CLEANING = (
      "running water, then rub in a little dish soap or salt paste, or dab 3% hydrogen peroxide on it (test a hidden "
      "spot first on colors: it can bleach), and rinse. Dried, soak it in cold water with an enzyme detergent for an hour "
      "or overnight. Check it's gone before the dryer: drying sets what's left."),
+    # oil on concrete (a hundred-and-seventy-first mixed sweep, 2026-12-18: "oil stains out of concrete" got the
+    # clothes answer)
+    (r"\b(?:oil|grease|motor oil|transmission fluid)\b[^?]*\b(?:concrete|driveway|garage floor|shop floor|"
+     r"pavers?|sidewalk)\b",
+     "Oil on concrete: soak up what's fresh first with cat litter (clay), sawdust or cornstarch, ground in with your "
+     "shoe and left a few hours, then swept up. Then scrub with a stiff brush and a degreaser or strong dish soap in "
+     "hot water, and rinse. An old stain: a paste of powdered laundry detergent or TSP and water, scrubbed in and left "
+     "to sit, or a poultice of cat litter and acetone (outdoors, no flame) to draw it out. A pressure washer finishes "
+     "it. Keep runoff out of the storm drain, and a drip pan under the car keeps it from coming back."),
     (r"\b(?:grease|oil|motor oil|cooking oil|butter)\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:clothes|shirt|pants|jeans|"
      r"fabric|carpet|couch|clothing)\b|\b(?:grease|oil) stains?\b",
      "Grease or oil out of clothes: blot off what you can, cover it with baking soda or cornstarch for 15 to 30 minutes "
