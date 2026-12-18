@@ -1532,7 +1532,14 @@ _CONVERT = re.compile(r"^\s*(?:please\s+)?(?:convert|change|turn)\s+(?P<v>\d[\d,
                       r"^\s*how many\s+(?P<t2>[a-z°][\w° .-]*?)\s+(?:are |is )?in\s+(?:a\s+|an\s+)?(?P<v2>\d[\d,]*(?:\.\d+)?)?"
                       r"\s*(?P<f2>[a-z°][\w° .-]*?)\s*\??\s*$|"
                       r"^\s*what(?:'s| is)\s+(?P<v3>\d[\d,]*(?:\.\d+)?)\s*(?P<f3>[a-z°][\w° .-]*?)\s+in\s+"
-                      r"(?P<t3>[a-z°][\w° .-]*?)\s*\??\s*$", re.I)
+                      r"(?P<t3>[a-z°][\w° .-]*?)\s*\??\s*$|"
+                      # "how many inches is 30 cm", "how many tablespoons is 1/4 cup", "how long is 90 minutes in hours"
+                      # (sweep 184); a fabric or such after the unit ("yards of fabric") left out
+                      r"^\s*how many\s+(?P<t4>[a-z°][\w°.-]*?(?:\s+(?:feet|foot|inches|meters|yards|miles|ounces|"
+                      r"cups|pounds))?)(?:\s+of\s+[a-z]+)?\s+(?:is|are|make|makes|in)\s+(?P<v4>\d[\d,]*(?:\.\d+)?(?:/\d+)?"
+                      r"|a|an|one)\s*(?P<f4>[a-z°][\w° .-]*?)\s*\??\s*$|"
+                      r"^\s*how long is\s+(?P<v5>\d[\d,]*(?:\.\d+)?)\s*(?P<f5>[a-z]+)\s+in\s+(?P<t5>[a-z]+)\s*\??\s*$",
+                      re.I)
 
 
 _FISH_WHEN = re.compile(r"\b(?:when(?:'s|s| is)?|what(?:'s| is))\s+(?:a\s+|the\s+)?(?:good|best|right)\s+time\s+(?:of\s+day\s+)?"
@@ -1634,7 +1641,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1690,6 +1697,11 @@ def _everyday_reply(context, prompt: str):
     pets = pet_said.answer(context, said)  # "I gave Biscuit his heartworm pill", "how old is Biscuit" (sweep 182)
     if pets:
         return pets
+    from core import kitchen_measures
+
+    measured = kitchen_measures.answer(said)  # "half of 3/4 cup", "how many sticks of butter is a cup" (sweep 184)
+    if measured:
+        return measured
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -13589,15 +13601,27 @@ def _home_trouble_reply(context, prompt: str):
 
 
 def _convert_reply(context, prompt: str):
-    """"Convert 5 gallons to liters", "how many cups in a gallon?", "what's 70 degrees fahrenheit in celsius?", in code
+    """"Convert 5 gallons to liters", "how many cups in a gallon?", "what's 70 degrees fahrenheit in celsius?", "how many
+    inches is 30 cm?", "how many tablespoons is 1/4 cup?" (a fraction read, sweep 184), in code
     through convert_units (the live sweep, 2026-11-25: the model said only "The conversion is complete."). None when
     the words aren't a conversion or the units aren't ones it knows (the model's then)."""
     found = _CONVERT.match(prompt.replace("’", "'"))
     if not found:
         return None
-    value = found.group("v") or found.group("v2") or found.group("v3") or "1"
-    from_unit = (found.group("f") or found.group("f2") or found.group("f3") or "").strip()
-    to_unit = (found.group("t") or found.group("t2") or found.group("t3") or "").strip()
+    value = found.group("v") or found.group("v2") or found.group("v3") or found.group("v4") or found.group("v5") or "1"
+    if value.lower() in ("a", "an", "one"):
+        value = "1"
+    if "/" in value:  # "1/4 cup" (sweep 184)
+        from fractions import Fraction
+
+        try:
+            value = str(float(Fraction(value.replace(",", ""))))
+        except (ValueError, ZeroDivisionError):
+            return None
+    from_unit = (found.group("f") or found.group("f2") or found.group("f3") or found.group("f4") or found.group("f5")
+                 or "").strip()
+    to_unit = (found.group("t") or found.group("t2") or found.group("t3") or found.group("t4") or found.group("t5")
+               or "").strip()
     from_unit = re.sub(r"^degrees?\s+", "", from_unit, flags=re.I)
     to_unit = re.sub(r"^degrees?\s+", "", to_unit, flags=re.I)
     try:

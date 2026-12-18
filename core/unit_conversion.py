@@ -31,6 +31,8 @@ LENGTH_UNITS = {
     "Feet (ft)": _linear(0.3048),
     "Yards (yd)": _linear(0.9144),
     "Inches (in)": _linear(0.0254),
+    "Centimeters (cm)": _linear(0.01),  # sweep 184: "how many inches is 30 cm" had no unit to find
+    "Millimeters (mm)": _linear(0.001),
     "Kilometers (km)": _linear(1000.0),
     "Miles (mi)": _linear(1609.344),
 }

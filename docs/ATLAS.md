@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2872 files, 585,709 lines; 2872 files describe themselves; 28,985 of 29,131 classes and functions are documented.
+2874 files, 585,928 lines; 2874 files describe themselves; 28,995 of 29,141 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-963 files, 328,055 lines; 13,687 of 13,765 classes and functions documented
+964 files, 328,223 lines; 13,693 of 13,771 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -443,6 +443,7 @@
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
 - `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). An egg sweep (2026-12-13) puts `EGGS` ahead of all: fresh eggs peeled, eggs frozen, dried (cooked first), kept long, and duck eggs. A pantry staples sweep (2026-12-12) added home
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
+- `core/kitchen_measures.py`: Kitchen measures said in his words, worked out in code (the hundred-and-eighty-fourth mixed sweep, 2026-12-18: "what's half of 3/4 cup?", "double 2/3 cup", "I need to triple a recipe that calls for 1/3 cup oil", "how many sticks of butter is a cup?", "how much does a gallon of water weigh?", "how ma
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
 - `core/kitchen_swaps.py`: A kitchen's weights and substitutions, in code (a kitchen sweep, 2026-12-02: each went to the model). `cup_weight` answers "how many grams in a cup of flour?" or "how many cups in a pound of sugar?" from `CUP_GRAMS` (the usual weight of a cup of each ingredient, spooned and levelled); `kitchen_swap`
 - `core/lab_actions.py`: The development lab's changes as action kinds (DEC-0058, core/dev_lab.py): start a proposal (lab, write, check), approve one into the running MIA, reject one. Grown-ups only, never from the glasses; the long steps (the coder, the test suite) run in the background and say when they're done. "Approve"
@@ -1269,7 +1270,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1485 files, 170,759 lines; 12,846 of 12,914 classes and functions documented
+1486 files, 170,810 lines; 12,850 of 12,918 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2013,6 +2014,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_eight.py`: The hundred-and-eighth mixed day sweep: the milk cow and beef cattle said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighteen.py`: The hundred-and-eighteenth mixed day sweep: computer and phone troubles said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty.py`: A hundred-and-eightieth mixed day (2026-12-18): money said plainly.
+- `tests/test_mixed_day_sweep_one_hundred_and_eighty_four.py`: A hundred-and-eighty-fourth mixed day (2026-12-18): kitchen measures and conversions.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_one.py`: A hundred-and-eighty-first mixed day (2026-12-18): the shopping list and errands.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_three.py`: A hundred-and-eighty-third mixed day (2026-12-18): housework and laundry.
 - `tests/test_mixed_day_sweep_one_hundred_and_eighty_two.py`: A hundred-and-eighty-second mixed day (2026-12-18): the dog and the cats.
