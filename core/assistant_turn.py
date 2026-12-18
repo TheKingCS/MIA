@@ -10572,6 +10572,16 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the truck asked about (a hundred-and-seventy-second mixed sweep, 2026-12-18: 4 of 30 went to the model): what a
+    # serpentine belt does, a dent, a diesel's oil and "my AC blows warm in the car" (never a bare "my AC", which
+    # may be the house's); core/truck_facts answers, gated
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:does|do) (?:a |the |my )?(?:serpentine|drive|fan) belts? do|"
+                              r"what(?:'s| is) (?:a |the )?serpentine belt|how (?:do|can|should) (?:i|we|you) (?:get|pull|pop|"
+                              r"fix|take) (?:a |the )?dents? (?:out of|in) (?:the |my |a )?(?:\w+ )?(?:door|fender|hood|bumper|"
+                              r"tailgate|car|truck|van)|what (?:kind of |type of )?oil (?:does|should) (?:a |my |the )?"
+                              r"diesel (?:take|use|need)|my (?:ac|a/c|air conditioning) (?:blows|is blowing|is) (?:warm|hot|"
+                              r"not cold)\b[^?]{0,20}\b(?:in|on) (?:the |my |our )?(?:car|truck|van|jeep|suv|pickup))\s*[?.!]*\s*$",
+                              re.I), True),
     # laundry and mending said as they are (a hundred-and-thirty-first mixed sweep, 2026-12-17: "I lost a button on my
     # shirt", "my work boots are falling apart", "the clothes have a manure smell" went to the model); core/craft_rules
     # mends, core/house_fixes launders, each gated there so a sentence neither answers goes on

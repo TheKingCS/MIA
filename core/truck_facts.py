@@ -182,7 +182,7 @@ RULES = (
      "whole time, and test a firm pedal before driving. Brake fluid lifts paint: wipe spills right away. If the pedal "
      "still sinks, it goes to a shop."),
     # the oil's kind only: how much his truck holds is his own record's (the suite), a tractor's the equipment's
-    (r"\b(?:what|which)\b[^?]*\boil\b[^?]*\b(?:truck|car|vehicle)\b[^?]*\b(?:take|use|need)\b",
+    (r"\b(?:what|which)\b[^?]*\boil\b[^?]*\b(?:truck|car|vehicle|diesel)\b[^?]*\b(?:take|use|need)\b",
      "Your truck's oil is on the oil filler cap or in the owner's manual: most newer gas trucks take 0W-20 or 5W-30 "
      "synthetic, diesels 15W-40 or 5W-40 (a diesel-rated oil), and most hold about 5 to 8 quarts with the filter. Tell "
      "me yours (\"the truck takes 6 quarts of 5W-30\") and I'll keep it with its oil change."),
@@ -968,6 +968,22 @@ TRUCK_FIVE = (  # a hundred-and-thirty-second mixed day (2026-12-17): a truck or
      "tire or jack, or a heat shield on the exhaust (a hose clamp fixes it). From the front end: worn sway-bar links "
      "(the most common clunk), worn shocks or struts (bounce each corner: more than one bounce means worn), ball "
      "joints or tie rods. Those last two steer the truck: have them checked soon."),
+    # a hundred-and-seventy-second mixed sweep (2026-12-18): what a serpentine belt does and a dent, asked
+    (r"\bwhat\b[^?]*\b(?:serpentine|drive|fan) belt\b[^?]*\bdo(?:es)?\b|\bwhat(?:'s| is) (?:a |the )?serpentine belt\b",
+     "A serpentine belt is the one long belt on the front of the engine that turns the alternator (charging), the "
+     "power steering pump, the AC compressor and often the water pump, off the crankshaft. When it breaks the "
+     "battery light comes on, steering gets heavy and, with a belt-driven water pump, the engine overheats: pull over "
+     "soon. Look at it every oil change: cracks across the ribs, fraying or glazing mean replace it (about every "
+     "60,000 to 100,000 miles), and a squeal at startup means worn or loose. The routing diagram is usually on a "
+     "sticker under the hood; take a photo before you take the old one off."),
+    (r"\b(?:get|pull|pop|fix|remove|take)\w*\b[^?]*\bdents?\b[^?]*\b(?:door|fender|hood|quarter panel|tailgate|"
+     r"bumper|car|truck|van|panel|roof)\b|\b(?:door|fender|hood|tailgate|bumper|car|truck)\b[^?]*\bdent(?:ed)?\b",
+     "A dent in a car or truck: a shallow round one with no crease and the paint not cracked is the kind you can "
+     "do at home. Clean it and try a suction cup dent puller, or a glue-tab pulling kit (hot glue, pull, then peel "
+     "the tab off with rubbing alcohol). A plastic bumper often pops back with very hot water or a heat gun on low, "
+     "pushed from behind. Sharp creases, dents on a body line or edge, or cracked paint (which rusts) are a body "
+     "shop's or a paintless dent repair tech's, who is often cheaper than you'd think. Never hammer a door from "
+     "outside: it stretches the metal."),
 )
 _DEAD_NOW = (
     (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:is|went|'s) dead\s*[.!?]*\s*$",
