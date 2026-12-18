@@ -56,7 +56,11 @@ KINDS: list[tuple] = [  # choking's and bloat's advice is by the animal (`_BY_AN
                           r"rat bait|mouse bait|slug bait|azaleas?|rhododendrons?|yew|oleander|foxglove|nightshade|"
                           r"wild cherry|cherry leaves|laurel|hemlock|bracken|lily|lilies|sago palm|tylenol|ibuprofen|"
                           r"pills|medicine|chocolate|xylitol|grapes|raisins|onions?|fertili[sz]er|pesticide|insecticide|"
-                          r"weed killer|lead|paint|moldy|mouldy|pond water|algae|scum)\b|\bpoisoned\b|\bfoaming at the mouth\b"),
+                          r"weed killer|lead|paint|moldy|mouldy|pond water|algae|scum|lye|drain cleaner|bleach|caustic soda|"
+                          r"sodium hydroxide|ammonia|battery acid)\b|\b(?:lye|drain cleaner|bleach|caustic soda|sodium "
+                          r"hydroxide|battery acid)\b.{0,60}\b(?:licked|ate|drank|swallowed|chewed)\b|\bpoisoned\b|"
+                          r"\bfoaming at the mouth\b"),  # caustics, either way round (a hundred-and-sixty-first mixed day,
+                          # 2026-12-18: "the lye spilled on the counter and the dog licked it" got nothing)
      "Keep the package, or a piece of the plant, to show the vet, and say what it ate, how much and when. Don't make "
      "it throw up unless the vet tells you to. Livestock: take it off that feed or pasture now, and check the rest."),
     ("grain", re.compile(r"\b(?:got into|broke into)\b.{0,20}\b(?:the )?(?:grain|feed|corn)(?: bin| barrel| room| "
@@ -230,7 +234,7 @@ def _own_answer(words: str, kind: str = "") -> Optional[str]:
 # What an own answer must speak of to stand in for each kind's floor (sweep 146)
 _ABOUT = {
     "poison": re.compile(r"\b(?:poison\w*|toxic\w*|antifreeze|xylitol|chocolate|grapes|raisins|lil(?:y|ies)|"
-                         r"rat bait|bait|throw up|vomit\w*)\b", re.I),
+                         r"rat bait|bait|throw up|vomit\w*|lye|caustic|bleach|drain cleaner)\b", re.I),
     "bloat": re.compile(r"\bbloat\w*\b", re.I),
     "quills": re.compile(r"\bquills?\b|\bporcupine\b", re.I),
 }

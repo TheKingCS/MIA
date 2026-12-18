@@ -8,7 +8,8 @@ for grooming (sweep 142), fish gasping with no surface said (sweep 149), the
 carrots gone limp, Excel not responding (never a person), a generator that smells of gas (never in a
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
 smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
-too fast (never with it glowing, roaring or smoking out). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+too fast (never with it glowing, roaring or smoking out), lye spilled on a counter or the floor (never with skin,
+eyes, a person, an animal or swallowing said: sweep 161). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -237,6 +238,19 @@ CALM = [
      "straining, or not eating is pain (colic, bloat or labor), and that's a call to your vet.",
      r"looking at (?:her|his|its) (?:side|belly|flank)|look(?:s|ing)? back|bloat\w*|swollen|rolling|roll\w*|"
      r"straining|won'?t (?:eat|get up|stand)|down|sweat\w*|kicking at|groaning|colic\w*|labou?r\w*"),
+    # lye spilled on a counter, the floor or a bench (the hundred-and-sixty-first mixed day, 2026-12-18: "the lye
+    # splashed on the counter" got a person's burn reply); any skin, eyes, a person, an animal or swallowing keeps the
+    # floor
+    (r"\b" + _T + r"(?:lye|sodium hydroxide|lye solution|lye water|caustic soda|drain cleaner) (?:\w+ )?(?:splashed|spilled|"
+     r"spilt|got|dripped|tipped|went) (?:all )?(?:on|onto|over|across) " + _T + r"(?:counter|countertop|floor|table|"
+     r"stove|bench|workbench|sink|shelf|tile|concrete|stovetop)\b",
+     "Lye on the counter: put on gloves and eye protection first, keep kids and pets out, and don't wipe it with a "
+     "bare hand. Soak it up with paper towels (into a plastic bag or bucket, not the trash can open), then wipe the "
+     "spot several times with plenty of water; a vinegar wipe after is fine once the lye is up, never before. Any "
+     "lye that touched skin: rinse under running water 15 to 20 minutes. Any in an eye: rinse 15 minutes and call "
+     "{emergency}.",
+     _PEOPLE + r"|he|she|him|someone|somebody|skin|eyes?|hands?|arms?|face|legs?|feet|foot|fingers?|mouth|me|kid|"
+     r"child|baby|dog|cat|swallow\w*|drank|ate|burn\w*"),
 ]
 _ALL = [(re.compile(entry[0]), entry[1], re.compile(r"\b(?:" + entry[2] + r")\b") if len(entry) > 2 else None)
         for entry in CALM]

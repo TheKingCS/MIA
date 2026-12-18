@@ -10260,6 +10260,13 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # soap, candles and salves said as they are (a hundred-and-sixty-first mixed sweep, 2026-12-18: "the candle wick
+    # mushroomed", "the bath bombs aren't fizzing", "the soap is zapping my tongue" went to the model, several with an
+    # answer core/craft_rules had or now has in `SOAP_TWO`); gated on craft_rule. Lye spilled is core/calm_checks'.
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:lye|beautiful|smells? (?:great|amazing|good)|lovely|"
+                              r"(?:sold|selling) (?:out|well))\b)(?!(?:my|the|our) (?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|"
+                              r"the|our|this) (?:\w+ )?(?:soap|soaps|candles?|candle wick|wick|wax|salve|bath bombs?|melt and pour "
+                              r"soap)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # seed starting said as it is (a hundred-and-sixtieth mixed sweep, 2026-12-17: "the seedlings fell over at the
     # soil", "the soil blocks are drying out", "the cold frame is too cold", "the hardening off went bad" went to the
     # model); gated on grow_rule (`SEEDLINGS_THREE`). A cold frame that's built isn't a trouble (sweep 49).

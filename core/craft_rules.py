@@ -4152,6 +4152,67 @@ WOOD_FIVE = (  # a hundred-and-fifty-fifth mixed day (2026-12-17): the wood shop
 )
 
 
+SOAP_TWO = (  # a hundred-and-sixty-first mixed day (2026-12-18): soap, candles and salves said as they are; the bath bomb
+    # rows first (a bath bomb crumbling isn't told the recipe), the rest last
+    (r"\bbath bombs?\b[^?]*\b(?:crumbl\w*|falling apart|fell apart|won'?t hold|cracking|cracked)\b",
+     "Bath bombs crumbling: the mix is too dry. It should hold together like damp sand when squeezed: spritz it with "
+     "witch hazel or alcohol a little at a time while mixing (water starts the fizz), pack the molds hard and overfill "
+     "them, and leave them in the molds an hour or two. A spoon of cornstarch or a little melted cocoa butter or oil "
+     "helps them hold."),
+    (r"\bbath bombs?\b[^?]*\b(?:aren'?t|not|won'?t|don'?t|didn'?t|barely) (?:fizz\w*)\b|\bbath bombs?\b[^?]*\bno fizz\b",
+     "Bath bombs not fizzing: the citric acid reacted already, from too much water while mixing or humid storage. Keep "
+     "the ratio at 2 parts baking soda to 1 citric acid, add liquid only by spritzing, and store them sealed in plastic "
+     "wrap or a jar with a desiccant pack. Old ones still soften water."),
+    (r"\bmelt[- ]and[- ]pour\b[^?]*\b(?:bubbles?|foam\w*)\b|\bbubbles?\b[^?]*\bmelt[- ]and[- ]pour\b",
+     "Bubbles on melt-and-pour soap: spritz the top with rubbing alcohol (99 or 91 percent) right after pouring, and "
+     "again between layers so they stick. Melt it gently (short bursts in the microwave or a double boiler, never "
+     "boiling), stir slowly rather than whisking, and pour at about 130 to 140 F."),
+    (r"\bsoap\b[^?]*\b(?:zap\w*|stings?|burn\w*) (?:my |the |your )?(?:tongue|skin)\b|\bsoap\b[^?]*\blye[- ]heavy\b",
+     "Soap that zaps your tongue is lye-heavy: don't use it on skin. Check the recipe and your weights in a lye "
+     "calculator first; if it was only young, wait out the full 4 to 6 week cure and test again. Still zapping: "
+     "rebatch it, grated, with a little more oil (about 5 percent of the batch's oil weight) melted in, or use it to "
+     "clean the floor. Wear gloves handling it."),
+    (r"\bsoap\b[^?]*\b(?:smells? like nothing|has no (?:smell|scent)|lost (?:its|the) (?:smell|scent)|scent (?:faded|is gone|disappeared))\b",
+     "Soap that lost its scent: lye eats some fragrances, especially citrus essential oils, and the scent fades over "
+     "the cure. Use 3 to 5 percent essential oil or a fragrance oil made for cold process soap (check its usage rate), "
+     "add it at light trace, anchor citrus with clay or a base note (patchouli, litsea), and cure the bars wrapped "
+     "loosely, out of the sun."),
+    (r"\bsoap\b[^?]*\b(?:won'?t|doesn'?t|can'?t) (?:come|get it|pop|release)\w* (?:out|loose|free)\b|\bstuck in (?:the )?mold\b",
+     "Soap stuck in the mold: give it time, 2 or 3 days more for a soft recipe. Then put the mold in the freezer for an "
+     "hour or two and it releases easier. Next time line wooden or plastic molds with freezer paper, add a little "
+     "sodium lactate (1 tsp per pound of oils) to firm it, or use more hard oils (coconut, palm or lard)."),
+    (r"\b(?:candle )?wicks?\b[^?]*\bmushroom\w*\b",
+     "A mushrooming wick (a carbon knob on the tip): the wick is too big for the candle, or it's burned too long at "
+     "once. Trim it to 1/4 in before every lighting (break off the mushroom), burn it no more than 3 or 4 hours at a "
+     "time, and try a size smaller wick in the next batch. Fragrance and dye overloads make it worse."),
+    (r"\bcandles?\b[^?]*\b(?:frost\w*|white (?:bloom|crystals|film|spots))\b",
+     "Frosting on a candle (white crystals on the surface): soy wax does it naturally and it's only looks. Less of it: "
+     "pour cooler (about 135 F for soy), warm the jars first, cool them slowly away from drafts, and don't over-stir. "
+     "A heat gun or hair dryer passed over the top smooths it once."),
+    (r"\bcandles?\b[^?]*\b(?:pull\w*|pulled) away from (?:the )?(?:jar|glass|sides?|container)\b|\bwet spots?\b[^?]*\bcandles?\b",
+     "A candle pulling away from the jar (wet spots): wax shrinks as it cools. Warm the jars before pouring (an oven "
+     "on its lowest setting or a heat gun), pour a little cooler, cool them slowly away from drafts, and make sure the "
+     "jars are clean and dry. It doesn't change how it burns."),
+    (r"\bcandles?\b[^?]*\b(?:smells? (?:weak|faint)|no (?:smell|scent|throw)|weak (?:smell|scent|throw)|doesn'?t smell)\b",
+     "A candle with a weak smell: add the fragrance at the right heat (about 185 F for soy), stir 2 minutes so it "
+     "binds, use 6 to 10 percent fragrance oil by weight (within the wax's limit), and let it cure: soy candles need 1 "
+     "to 2 weeks before the scent comes out. A wick too small also gives a weak throw: the melt pool should reach the "
+     "edges within 2 or 3 hours."),
+    (r"\b(?:candle )?wax\b[^?]*\b(?:crack\w*|split\w*)\b|\bcandles?\b[^?]*\bcrack\w*\b",
+     "Wax cracking as it sets: it cooled too fast. Pour at the wax's pouring temperature (not hotter), cool candles "
+     "at room temperature away from drafts and never in the fridge, and warm the jars or molds first. A crack in a "
+     "pillar fills with a second pour a little hotter than the first."),
+    (r"\bbeeswax candles?\b[^?]*\b(?:drip\w*|run\w*|tunnel\w*)\b",
+     "A beeswax candle dripping: the wick is too big, or it's in a draft. Trim the wick to 1/4 in, keep it out of "
+     "moving air, and set it upright. Beeswax wants a cotton square-braid wick sized for the diameter, often a size "
+     "bigger than paraffin but smaller than soy; drips usually mean one size too large."),
+    (r"\bsalves?\b[^?]*\b(?:too )?(?:greasy|oily|soft|runny)\b",
+     "A salve too greasy or soft: too little beeswax. Melt it again and add beeswax, about a teaspoon per ounce, "
+     "testing a spoonful in the freezer until it's as firm as you want. The usual start is 1 part beeswax to 4 or 5 "
+     "parts oil by weight; a little arrowroot powder makes it feel less greasy."),
+)
+
+
 def craft_rule(context, words: str = "") -> Optional[str]:
     """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_THREE`, mending said as
     it is, sweep 131: its overalls buckle first, ahead of the backpack strap, and its lost button, broken zipper, holed
@@ -4184,9 +4245,12 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     warping, splitting, a cloudy finish, a drying bowl cracking, a dull blade, tearout, sap through paint) last,
     filling only what the older rows don't answer; then `WOOD_FIVE[2:]` (a stripped screw, a clamp's black stain, a dust
     collector losing suction, a saw cut wandering, a smelly cutting board: sweep 155), with its gappy dovetails and
-    pocket screws poking through ahead of everything."""
+    pocket screws poking through ahead of everything; then `SOAP_TWO[3:]` (lye-heavy soap, soap that lost its scent
+    or won't leave the mold, a mushrooming wick, frosting, a candle pulling from the jar, a weak smell, cracking wax, a
+    dripping beeswax candle, a greasy salve: sweep 161), its bath bombs crumbling or not fizzing and bubbles on melt-and-pour
+    soap first of all."""
     said = str(words or "")
-    for pattern, answer in WOOD_FIVE[:2] + MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:] + WOOD_FIVE[2:]:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in SOAP_TWO[:3] + WOOD_FIVE[:2] + MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:] + WOOD_FIVE[2:] + SOAP_TWO[3:]:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None
