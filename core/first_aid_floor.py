@@ -1002,6 +1002,12 @@ _NOT_FIRST_AID = re.compile(r"\bbleed\w*\s+(?:the\s+|a\s+|my\s+|an\s+)?(?:radiat
                             r"rubber|clutch|in\b)|"
                             # woodburning a design is a craft (a woodworking sweep, 2026-12-11: "how do I burn a design
                             # into wood?" got the first aid for burns); a person hurt beside it is still first aid
+                            # burn marks on wood from a blade or bit, and a saw or router burning the
+                            # wood (a hundred-and-seventy-seventh mixed sweep, 2026-12-18: "how do I stop burn marks on
+                            # the table saw" got the first aid for burns)
+                            r"\bburn (?:marks?|spots?|lines?)\b(?![^?]*\b(?:skin|arm|hand|leg|face|finger|body)\b)|"
+                            r"\b(?:saw|router|bit|blade|planer|jointer|drill)\w*\b[^?]{0,20}\bburn\w*\b[^?]{0,20}\b(?:wood|"
+                            r"edge|board|cut|maple|cherry|walnut|oak)\b|"
                             r"\bburn\w*\s+(?:a\s+|the\s+)?(?:designs?|patterns?|pictures?|letters?|names?|logos?|art)\s+"
                             r"(?:in|into|on|onto)\b|\bwood ?burn\w*|\bpyrograph\w*|\bchok\w*\s+up\b|\bchok\w*\s+(?:the\s+|a\s+|my\s+)?(?:chainsaw|saw|"
                             r"engine|motor|mower|carb\w*)\b|\bwound up\b|\bwind(?:ing)? up\b|"

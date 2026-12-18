@@ -4211,10 +4211,74 @@ SOAP_TWO = (  # a hundred-and-sixty-first mixed day (2026-12-18): soap, candles 
      "testing a spoonful in the freezer until it's as firm as you want. The usual start is 1 part beeswax to 4 or 5 "
      "parts oil by weight; a little arrowroot powder makes it feel less greasy."),
 )
+WOOD_SIX = (  # a hundred-and-seventy-seventh mixed day (2026-12-18): the wood shop asked about; last of all
+    (r"^(?![^?]*\b(?:skin|arm|hand|leg|face|finger)\b)[^?]*?(?:\bburn(?:ing)? (?:marks?|spots?|lines?)\b[^?]*\b(?:saw|"
+     r"router|table saw|bit|blade|wood|board|maple|cherry)\b|\b(?:table saw|saw|router|blade|bit)\b[^?]*\bburn(?:ing|s)?\b"
+     r"[^?]*\b(?:wood|edge|board|cut|maple|cherry)\b)",
+     "Burn marks from a saw: a dull or pitch-coated blade (clean it with a blade cleaner or simple green, sharpen or "
+     "replace it), feeding too slowly or stopping mid-cut, the fence toed in toward the back of the blade so the wood "
+     "binds (set it parallel or a hair open at the back), or a crosscut blade used for ripping (use a 24-tooth rip "
+     "blade). Cherry and maple burn easiest. Wax on the top and fence helps the board slide. Take the marks off with "
+     "a card scraper or a hand plane; sanding takes long and rounds the edge. A router: a sharp bit, a steady feed, "
+     "and a last light pass."),
+    (r"\bmineral oil\b[^?]*\b(?:cure|dry|set)\w*\b|\b(?:cure|dry)\w*\b[^?]*\bmineral oil\b",
+     "Mineral oil never cures: it's a non-drying oil that stays liquid in the wood, which is why it's food safe and "
+     "why a board needs it again every few weeks. Flood it on, let it soak 20 minutes to a few hours, wipe off what's "
+     "left, and the board can be used once it's dry to the touch, usually the next day. Board butter (oil and "
+     "beeswax) is the same, with a little more water resistance. Oils that cure harden in the wood: pure tung oil and "
+     "raw or polymerized linseed, dry to the touch in a day or two and fully cured in about 30 days."),
+    (r"\b(?:bowls?|blanks?|platters?|vases?)\b[^?]*\b(?:crack\w*|split\w*|check\w*)\b",
+     "A turned bowl cracking: wet wood dried too fast, or the pith left in it. Next time cut the pith out, rough-turn "
+     "green wood to walls about 10% of the bowl's diameter, seal the end grain, and dry it slowly (a paper bag with "
+     "its shavings, out of sun and drafts, weighed each week until the weight stops dropping, often 2 to 4 months), "
+     "then turn it to final. A small crack in this one can be filled: thin CA glue or epoxy with fine sanding dust or "
+     "a colored powder wicked in, or butterfly keys across it. A crack that goes through the bottom is firewood or "
+     "decoration, never for food."),
+    (r"\b(?:square|flatten|joint|straighten)\w*\b[^?]*\bwithout a jointer\b|\bno jointer\b",
+     "Squaring a board with no jointer: flatten one face with a planer sled (a flat board under it, with shims or hot "
+     "glue under the high spots so it doesn't rock), plane it, then flip and plane the other face. For an edge, screw "
+     "a straight board to it as a guide and run that against the table saw fence, or use a router with a straight "
+     "edge clamped on. A hand plane does it all slower. Then rip the second edge parallel and crosscut the ends "
+     "square."),
+    (r"\b(?:is|are)\b[^?]*\b(?:cherry|walnut|maple|oak|beech|birch|pine|cedar|olive|teak|mahogany)\b[^?]*\bfood[- ]safe\b|"
+     r"\b(?:cherry|walnut|maple|oak|cedar|pine)\b[^?]*\b(?:safe|ok)\b[^?]*\b(?:for|on) (?:food|cutting boards?|"
+     r"spoons?|bowls?)\b",
+     "Food-safe woods: cherry, hard maple, walnut, beech, birch and olive are the usual for boards, spoons and bowls, "
+     "close-grained and hard. Red oak is safe but open-grained, so it holds food and water. Skip cedar, pine (soft, "
+     "resinous) and most exotics with a known toxicity (some rosewoods and cocobolo irritate the skin and lungs). The "
+     "finish matters too: mineral oil, board butter, or a cured oil. On the farm, wilted wild cherry leaves are a "
+     "poison to livestock; the wood is fine."),
+    (r"\b(?:spoons?|boards?|bowls?|wood)\b[^?]*\b(?:fuzzy|rough|furry|grain raised|raised grain)\b[^?]*\b(?:wash\w*|wet)\b|"
+     r"\b(?:raised grain|grain raising)\b",
+     "Fuzzy after washing is raised grain: water swells the cut fibers. Fix it once and it mostly stays fixed: wet "
+     "the piece, let it dry, then sand lightly with 320 or rub it with a brown paper bag or a smooth stick to "
+     "burnish it, and oil it again. On a new piece, do that (whisker it) once or twice before the last sanding and "
+     "the first oil."),
+    (r"\b(?:dry\w*|season\w*)\b[^?]*\b(?:bowl blanks?|turning blanks?|green bowls?|blanks?)\b",
+     "Drying a bowl blank: either rough-turn it green to walls about 10% of its diameter and dry that slowly (a "
+     "paper bag with its own shavings, or buried in them, out of sun and drafts, weighed weekly until the weight "
+     "stops dropping, usually 2 to 4 months), or seal a whole blank's end grain with a wax sealer (Anchorseal) and "
+     "wait about a year per inch of thickness. Cut the pith out first or it cracks from there. Then turn it to final "
+     "and finish."),
+    (r"\b(?:best|what|which)\b[^?]*\bglue\b[^?]*\b(?:cutting boards?|butcher block|boards?)\b",
+     "Glue for a cutting board: Titebond III, which is waterproof and approved for indirect food contact once cured; "
+     "Titebond II works too. Glue the faces fresh from the planer, a thin even coat on both, clamped until a little "
+     "squeeze-out beads (not starved, not crushed), and wait 24 hours before planing or using it. Epoxy is "
+     "unnecessary for ordinary woods; oily exotics like teak take a wipe of acetone first."),
+    (r"\b(?:sharpen\w*|hon\w*|burnish\w*|tune)\b[^?]*\b(?:card )?scrapers?\b",
+     "Sharpening a card scraper: file the edges straight and square (the file held flat, the scraper in a vise), hone "
+     "the edge and both faces flat on a stone to take the file marks off, then draw a burnisher (or a hard screwdriver "
+     "shank) along each face a few times to push the steel out, and along the edge at about 5 to 10 degrees to turn "
+     "the hook. Light pressure turns a better hook than heavy. It should take shavings, not dust; when it dulls, "
+     "flatten the hook and turn it again, then re-file after several times."),
+)
+
 
 
 def craft_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic but for his country. The craft or trade's first steps his words ask about (`MEND_THREE`, mending said as
+    """Pure logic but for his country. The craft or trade's first steps his words ask about (`WOOD_SIX`, the wood shop
+    asked about, sweep 177, last of all: mineral oil's cure, a cracked bowl, no jointer, food-safe woods, raised grain,
+    a bowl blank, the glue for a board, a card scraper and a saw's burn marks; `MEND_THREE`, mending said as
     it is, sweep 131: its overalls buckle first, ahead of the backpack strap, and its lost button, broken zipper, holed
     work gloves, boots coming apart and pilling last of all, so older answers stand; `MEND_TWO`, a mending
     basket's questions and a bird feeder, first; `MEND_HOW`, `WOOD_HOW`, then
@@ -4250,7 +4314,7 @@ def craft_rule(context, words: str = "") -> Optional[str]:
     dripping beeswax candle, a greasy salve: sweep 161), its bath bombs crumbling or not fizzing and bubbles on melt-and-pour
     soap first of all."""
     said = str(words or "")
-    for pattern, answer in SOAP_TWO[:3] + WOOD_FIVE[:2] + MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:] + WOOD_FIVE[2:] + SOAP_TWO[3:]:  # soap, candles and salves, mending, the wood shop
+    for pattern, answer in SOAP_TWO[:3] + WOOD_FIVE[:2] + MEND_THREE[:1] + MEND_TWO + POWER_TOOLS + SEWING + CHAINSAW + WELDING + EPOXY + PRINTING + BOARDS + KNIVES + POTTERY + WORKSHOP + FINISHING + LEATHERGOODS + JOINERY + LUMBER + WOODTURN + SOAP + CLAY + FIBER + LEATHER + HOMEMADE + MEND_HOW + WOOD_HOW + RULES + WOOD_THREE + WOOD_FOUR + MEND_THREE[1:] + WOOD_FIVE[2:] + SOAP_TWO[3:] + WOOD_SIX:  # soap, candles and salves, mending, the wood shop
         if re.search(pattern, said, re.I):
             return answer(context) if callable(answer) else answer
     return None

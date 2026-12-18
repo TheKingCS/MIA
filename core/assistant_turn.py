@@ -10572,6 +10572,26 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the wood shop asked about (a hundred-and-seventy-seventh mixed sweep, 2026-12-18: 16 of 30 went to the model,
+    # eight with a row; "how do I stop burn marks on the table saw" got the first aid for burns, fixed in
+    # core/first_aid_floor): core/craft_rules answers, its WOOD_SIX rows new, gated there
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
+                              r"how long (?:does|do|will) (?:mineral oil|(?:the )?oil|board butter|tung oil|linseed oil) "
+                              r"(?:take to )?(?:cure|dry)|how (?:do|can) (?:i|we|you) (?:stop|keep) (?:the )?wood from "
+                              r"(?:cracking|splitting|checking)[^?]{0,20}|(?:my|the) (?:bowl|blank|platter) (?:cracked|split|"
+                              r"is cracking)[^?]{0,25}|how (?:do|should) (?:i|we|you) glue up (?:an? )?(?:end[- ]grain )?"
+                              r"(?:cutting )?board|why is (?:my|the) (?:finish|stain) (?:blotchy|splotchy|uneven)|how (?:do|can) "
+                              r"(?:i|we|you) get a (?:smooth|glass|mirror|glossy) finish on (?:a |the |my )?\w+|how (?:do|can) "
+                              r"(?:i|we|you) (?:square|flatten|joint) (?:up )?(?:a |the )?boards? without a jointer|how long "
+                              r"(?:between|in between) coats(?: of \w+)?|is (?:cherry|walnut|maple|oak|beech|birch|olive) "
+                              r"(?:wood )?food[- ]safe|(?:my|the) (?:spoon|board|bowl|cutting board) (?:got|is|went|turned) "
+                              r"(?:fuzzy|rough|furry)[^?]{0,25}|how (?:do|should) (?:i|we|you) (?:dry|season) (?:a |the )?"
+                              r"(?:bowl|turning) blanks?|what is wood movement|how (?:do|can) (?:i|we|you) (?:remove|get off|"
+                              r"clean up) (?:the )?(?:dried |dry )?glue[^?]{0,20}|what(?:'s| is) the best glue for (?:a )?"
+                              r"(?:cutting boards?|butcher block)|how (?:do|should) (?:i|we|you) sharpen (?:a |the |my )?"
+                              r"(?:card )?scraper|how (?:do|can) (?:i|we|you) (?:stop|prevent|avoid|get rid of) burn marks "
+                              r"(?:on|from) (?:the )?(?:table saw|saw|router|wood|board)"
+                              r")\s*[?.!]*\s*$", re.I), True),
     # winter on the place (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: 9 of 30 went to the model): a tractor
     # (equipment_rule) or chainsaw (fix_rule) that won't start in the cold, goats kept warm and a horse's blanket
     # (animal_facts), ice dams (offgrid_rule), salt or sand and how cold freezes pipes (house_fix), a truck in snow
