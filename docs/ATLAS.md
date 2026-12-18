@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2854 files, 583,949 lines; 2854 files describe themselves; 28,915 of 29,061 classes and functions are documented.
+2856 files, 584,085 lines; 2856 files describe themselves; 28,923 of 29,069 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-959 files, 326,964 lines; 13,669 of 13,747 classes and functions documented
+960 files, 327,042 lines; 13,670 of 13,748 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -182,6 +182,7 @@
 - `core/carpentry.py`: Carpentry, the first of Trade Master's apprentice programs (DEC-0149; Zac, 2026-11-08: "She should become a Trade master and be able to teach an entry level Apprentice"). A learning path on core/paths.py's method, the same as guitar (core/guitar.py): stages of lessons, each with steps, why and what 
 - `core/catch_actions.py`: His catch log from the screen and by voice (core/catch_log.py; DEC-0125, both ways): the action `catch.log` (Expeditions, Log A Catch) and the tools `log_catch` ("caught an 18 inch bass on a jig at the pond") and `whats_biting` ("what's been biting?"). Taking one back is "undo that". `parse(text)` r
 - `core/catch_log.py`: His fishing (Jarvis brainstorm, round 11: knowledgeable about his hobbies; fishing is one of his own, docs/VISION.md): each fish he catches kept, and what his own catches say about what's biting.
+- `core/chance.py`: A coin, a die and a number picked at random, in code (a hundred-and-seventieth mixed sweep, 2026-12-18: "flip a coin", "roll a die" and "pick a number between 1 and 10" went to the model, which can't be random: it tends to give the same answer).
 - `core/change_history.py`: The lasting history of what MIA changed, with undo by time and subject (prompt 23's review, UI-3; DEC-0188; REQ-TRU-001, REQ-TRU-002; `docs/mia_os/MIA_OS_UNIVERSAL_INTELLIGENCE_REVIEW.md` sections 3 and 14). "Undo that" (core/undo_log.py) keeps the last 20 changes in memory, so it's for "oops, just 
 - `core/channel_profit.py`: True profit by channel and by event, and break-even before applying to one (docs/future/MAKER_BUSINESS_OS_PLAN.md section 6, "Money"). Sales alone flatter Etsy and festivals; what he keeps is the sales less the channel's fees, the booth, the gas, the materials of what sold, against his hours.
 - `core/character_stats.py`: Real character stats (DEC-0028, the game layer's fourth piece): six RPG attributes, each 1 to 20, made from what the person has really done. Every point says where it came from.
@@ -1265,7 +1266,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1471 files, 170,090 lines; 12,794 of 12,862 classes and functions documented
+1472 files, 170,148 lines; 12,801 of 12,869 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2038,6 +2039,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_one.py`: The hundred-and-first mixed day sweep: rabbits said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seven.py`: The hundred-and-seventh mixed day sweep: goats said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventeen.py`: The hundred-and-seventeenth mixed day sweep: the weather said as it is.
+- `tests/test_mixed_day_sweep_one_hundred_and_seventy.py`: A hundred-and-seventieth mixed day (2026-12-18): short spoken commands, as said to a speaker.
 - `tests/test_mixed_day_sweep_one_hundred_and_six.py`: The hundred-and-sixth mixed day sweep: chickens and the coop said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_sixteen.py`: The hundred-and-sixteenth mixed day sweep: everyday aches said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_sixty.py`: A hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is.

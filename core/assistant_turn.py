@@ -11022,7 +11022,12 @@ _AT_TIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?r
 # "add eggs and milk to my shopping list", "put eggs on the grocery list" (a sweep, 2026-12-03: the first went to the
 # model, the second was kept as a thing done)
 _ADD_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<items>[\w ,'&.-]{2,80}?) "
-                          r"(?:to|on|onto) (?:my|the|our) (?:shopping|grocery|groceries) list\s*[.!?]*\s*$", re.I)
+                          r"(?:to|on|onto) (?:my|the|our) (?P<kind>(?:shopping|grocery|groceries) )?list\s*[.!?]*\s*$", re.I)
+# "remove eggs from the list", "cross the milk off my shopping list" (a hundred-and-seventieth mixed sweep, 2026-12-18:
+# each went to the model; "add ... to the list" with no "grocery" did too): checked off, as bought
+_REMOVE_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:remove|take|cross|check|scratch|"
+                             r"delete) (?P<items>[\w ,'&.-]{2,60}?) (?:off|from|off of) (?:my|the|our) (?:(?:shopping|"
+                             r"grocery|groceries) )?list\s*[.!?]*\s*$", re.I)
 # a timer, an alarm at a time, and a note said plainly (a whole-turn sweep, 2026-12-03: each went to the model)
 _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the |an? )?timer for (?P<spec>[\w .-]{1,25}?"
                     r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
@@ -11283,7 +11288,9 @@ def _own_tool_reply(context, prompt: str):
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
     a time with no day ("remind me to feed the chickens at 6pm": core/reminders_view.at_time) and a list's items read
-    from his words into add_grocery_item ("add milk and eggs to my shopping list", a sweep of 2026-12-03),
+    from his words into add_grocery_item ("add milk and eggs to my shopping list", a sweep of 2026-12-03; "to the list"
+    too) or check_off_grocery_item ("remove eggs from the list", `_REMOVE_GROCERY`, sweep 170), a coin, a die or a
+    number drawn in code (core/chance),
     her grants (list_grants). "How's the homestead?" is its days in one line (core/homestead_health), "how's my
     money this week?" its pulse (core/money_pulse), "what did you learn this week?" the week's learning
     (core/learned_week), "how should I rotate my beds next year?" (core/crop_rotation, a crop's rule for "can I plant
@@ -11666,6 +11673,8 @@ def _own_tool_reply(context, prompt: str):
         if found:
             return found
     grocery = _ADD_GROCERY.match(said)
+    if grocery and not grocery.group("kind") and not _groceries(context, grocery.group("items")):
+        grocery = None  # "add fix the gate to my list" is a job, a mission's (sweep 159); "the list" alone is food's
     if grocery and getattr(context, "assistant_actions", None) is not None:  # the items read from his words
         whole = grocery.group("items")
         # one thing named with "and" stays whole (the review)
@@ -11682,6 +11691,20 @@ def _own_tool_reply(context, prompt: str):
                 return context.assistant_actions.execute(context, "add_grocery_item", {"items": items, "question": said})
             except Exception:
                 log.exception("Couldn't add to the grocery list")
+    removed = _REMOVE_GROCERY.match(said)
+    if removed and getattr(context, "assistant_actions", None) is not None:
+        items = [re.sub(r"^(?:the|some|a|an)\s+", "", i.strip(), flags=re.I)
+                 for i in re.split(r",|\s+and\s+|\s+&\s+", removed.group("items")) if i.strip()]
+        if items and not any(re.fullmatch(r"(?:that|it|this|those|them|these|everything)", i, re.I) for i in items):
+            try:
+                return context.assistant_actions.execute(context, "check_off_grocery_item", {"items": items})
+            except Exception:
+                log.exception("Couldn't take it off the grocery list")
+    from core.chance import answer as chance  # a coin, a die, a number: drawn in code, never the model's guess
+
+    drawn = chance(said)
+    if drawn:
+        return drawn
     timer = _TIMER.match(said)
     if timer and not re.search(r"\bsec(?:ond)?s?\b", said, re.I):  # "set a timer for 10 minutes": an alarm that far ahead (core/reminders_view; a sweep, 2026-12-03)
         from core import reminders_view
