@@ -529,11 +529,17 @@ _REMIND_MONTHLY = re.compile(
     r"(?:\s+on the (?P<day>\d{1,2})(?:st|nd|rd|th)?)?\s*[.!]?\s*$", re.I)
 
 
+_ORDINAL_DAYS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
+                 "ninth": 9, "tenth": 10, "fifteenth": 15, "twentieth": 20}
+_DAY_OF_MONTH = re.compile(r"\s+on the (\d{1,2}|" + "|".join(_ORDINAL_DAYS) + r")(?:st|nd|rd|th)?(?: day)? of$", re.I)
+
+
 def _monthly_reminder_reply(context, prompt: str):
     """"Remind me to change the furnace filter every month" (or "remind me every month to ..."), in code (the live
     sweep, 2026-11-25: the model called
     add_maintenance_task for a furnace he hasn't listed, and it was refused): a monthly event on his calendar, from
-    today, or from the next day of the month he names ("on the 1st"), through add_calendar_event (undoable). None
+    today, or from the next day of the month he names ("on the 1st", or "on the first of every month", sweep 182),
+    through add_calendar_event (undoable). None
     otherwise, and None for a bill (his bill tools remind him of those)."""
     from datetime import date as _date
 
@@ -541,13 +547,19 @@ def _monthly_reminder_reply(context, prompt: str):
     if not found:
         return None
     what = (found.group("what") or found.group("what2") or found.group("what3") or "").strip().rstrip(",")
+    day_said = found.group("day")
+    # "... on the first of every month" (sweep 182: the title had kept "on the first of" and it started today)
+    of_month = _DAY_OF_MONTH.search(what)
+    if of_month:
+        day_said = of_month.group(1) if of_month.group(1).isdigit() else str(_ORDINAL_DAYS[of_month.group(1).lower()])
+        what = what[:of_month.start()].strip()
     if not what or "?" in what or re.search(r"\b(?:pay|bills?|rent|mortgage|loan)\b", what, re.I) \
             or re.search(r"\b(?:every|each)\b", what, re.I):
         return None
     today = _date.today()
     start = today
-    if found.group("day"):
-        day = int(found.group("day"))
+    if day_said:
+        day = int(day_said)
         if not 1 <= day <= 28:
             return None  # the 29th to the 31st aren't in every month: the model asks
         start = today.replace(day=day)
@@ -1622,7 +1634,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1673,6 +1685,11 @@ def _everyday_reply(context, prompt: str):
     budgeted = budget_said.answer(context, said)  # "set my grocery budget to $400", "am I over on eating out" (sweep 180)
     if budgeted:
         return budgeted
+    from core import pet_said
+
+    pets = pet_said.answer(context, said)  # "I gave Biscuit his heartworm pill", "how old is Biscuit" (sweep 182)
+    if pets:
+        return pets
     if _TIME_NOW.match(said):
         now = _dt.now()
         if re.search(r"\b(?:date|day|today)\b", said, re.I):
@@ -4910,6 +4927,10 @@ _OWN_TOOLS = (
     # a dog's troubles said as they are (a hundred-and-forty-fifth mixed sweep, 2026-12-17): ahead of the older pet
     # and poisoning routes, so a dog shaking its head gets pet_answer's ear answer and never animal_facts'
     # (tests/test_mixed_day_sweep_fifty.py); gated on pet_answer's `PETS_FIVE`.
+    # a dog's feeding by weight, chocolate's dose, a breed's exercise (sweep 182); gated on animal_facts' answer
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:much|long|far|often) (?:should (?:i|we) (?:feed|walk)|(?:dark |milk |"
+                            r"baking )?chocolate (?:is|can|could|will)|exercise does|walking does) [^?]{2,50}?\s*[?.!]*\s*$",
+                            re.I), True),
     ("pet_care", re.compile(r"^\s*(?:hey mia,? )?(?:my|the|our) (?:dog|puppy)(?:'s)? (?:is shaking (?:his|her|its) head|"
                             r"(?:paws|pads) are (?:cracked|cracking|dry|bleeding)|is eating (?:its |his |her )?(?:own )?poop|"
                             r"is drinking (?:a lot|so much|too much)|is losing (?:its |his |her )?(?:hair|fur)|has (?:a )?"

@@ -4072,8 +4072,13 @@ def due_date(animal: str, bred: date, today: date) -> str:
 _EATERS = (("chicken", r"chickens?|hens?|chicks?|roosters?|pullets?|ducks?|ducklings?|poultry|flock"),
            ("goat", r"goats?|goat kids|bucklings?|doelings?"),  # never "kids" or "does": people and a verb ("pig", r"pigs?|hogs?|piglets?|sows?"),
            ("rabbit", r"rabbits?|bunn(?:y|ies)"), ("dog", r"dogs?|pupp(?:y|ies)"),
-           ("cow", r"cows?|cattle|calf|calves|steers?|heifers?"), ("horse", r"horses?|ponies|pony|donkeys?"))
+           ("cow", r"cows?|cattle|calf|calves|steers?|heifers?"), ("horse", r"horses?|ponies|pony|donkeys?"),
+           ("cat", r"cats?|kittens?|kitty"))  # a cat (sweep 182: "can cats eat tuna?" went to the model)
 CAN_EAT = (
+    (r"tuna|canned fish|sardines?",
+     {"cat": "a little now and then, packed in water, not oil or brine; not as its food, since tuna alone lacks what "
+             "a cat needs and too much brings mercury", "dog": "a little plain tuna in water now and then, yes; not "
+             "often (mercury)", "chicken": "a little, yes", "pig": "a little, yes"}),
     (r"potato (?:peels?|skins?|peelings)|raw potato(?:es)?|green potato(?:es)?",
      {"chicken": "cooked peels, yes; raw peels and anything green or sprouted, no (solanine)",
       "goat": "no: raw peels and green or sprouted potato carry solanine", "pig": "cooked, yes; raw and green, no",
@@ -4209,7 +4214,7 @@ PETS = (
      "A tick on a dog: fine-tipped tweezers or a tick hook, grasped right at the skin, pulled straight out with steady "
      "pressure, no twisting; clean the spot. No matches, petroleum jelly or nail polish. Watch for weeks: lameness, "
      "fever or not eating can mean Lyme or another tick disease, so tell the vet. A monthly tick preventive helps."),
-    (r"^(?![^?]*\b(?:cats?|kittens?|pupp(?:y|ies)|pups?)\b)(?:[^?]*\bhow much\b[^?]*\bfeed\b[^?]*\b" + _PET + r"\b|[^?]*\bhow much\b[^?]*\b" + _PET + r"\b[^?]*\beat\b)",
+    (r"^(?![^?]*\b(?:cats?|kittens?|pupp(?:y|ies)|pups?|chocolate|grapes?|raisins?|xylitol)\b)(?:[^?]*\bhow much\b[^?]*\bfeed\b[^?]*\b" + _PET + r"\b|[^?]*\bhow much\b[^?]*\b" + _PET + r"\b[^?]*\beat\b)",
      "Feeding a dog: start with the chart on its food bag for its ideal weight, split into two meals, then adjust by "
      "its body: you should feel the ribs easily under a thin layer, with a waist seen from above. Working farm dogs "
      "need more, older and fixed ones less. Treats under 10 percent."),
@@ -4715,6 +4720,11 @@ PETS_FIVE = (  # a hundred-and-forty-fifth mixed day (2026-12-17): a dog's troub
      "the corners is normal. Yellow or green discharge is an infection (conjunctivitis), and a vet gives drops. A "
      "red eye held shut or squinting, cloudy, or after a scratch or a run in brush: a vet today, since an ulcer "
      "worsens fast. Never use human eye drops."),
+    # a hundred-and-eighty-second mixed day (2026-12-18): how much chocolate, a lab's exercise
+    (r"\bhow much (?:dark |milk |baking )?chocolate\b[^?]*\b(?:toxic|poison\w*|kill|dangerous|too much|hurt|bad)\b[^?]*\b(?:dogs?|pupp(?:y|ies)|pups?)\b|\bhow much (?:dark |milk |baking )?chocolate (?:can|could|will) (?:a |my |the )?(?:dogs?|pupp(?:y|ies)|pups?)\b",
+     "How much chocolate harms a dog depends on the dog's weight and the kind: baking chocolate and cocoa powder are the worst, dark chocolate next, milk chocolate least, white chocolate barely. Rough guide: about 1 ounce of milk chocolate per pound of the dog's weight can be serious, but a third of that in dark chocolate, and under a tenth of an ounce per pound of baking chocolate. Signs (vomiting, restlessness, a racing heart, tremors) show in 6 to 12 hours. If yours ate some, call your vet or an animal poison control line now with its weight, the kind and how much: they'll say whether it needs to be made sick."),
+    (r"\bhow much (?:exercise|walking|activity|running)\b[^?]*\b(?:labs?|labradors?|retrievers?|shepherds?|border collies?|collies?|heelers?|huskies|husky|pointers?|setters?|spaniels?|dogs?|pupp(?:y|ies))\b|\bhow (?:long|far|often) should (?:i|we) walk (?:a |my |the |our )?(?:dogs?|labs?|pupp(?:y|ies))\b",
+     "Exercise for a dog: a young, healthy working breed (a lab, a shepherd, a collie, a heeler, a husky) needs 1 to 2 hours a day of walking, running, swimming or fetch, plus something for its brain (training, a puzzle feeder, a sniff walk); a small or older dog 30 to 60 minutes. A puppy: about 5 minutes per month of age, twice a day, of walking (no long runs or jumping until its growth plates close, 12 to 18 months for a big breed). A bored dog digs, chews and barks; a tired one doesn't."),
 )
 
 
