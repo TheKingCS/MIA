@@ -6,6 +6,7 @@ Time and getting things done, said as they are, in code (a hundred-and-twenty-th
 of 30 sentences like "I procrastinate too much", "I keep forgetting appointments" and "I never finish projects" went
 to the model). What it does: gives the usual first steps for procrastinating, too much to do, forgetting things,
 unfinished projects, mornings, the phone, interruptions, running late, saying no, working too much, a messy house,
+oversleeping and late nights, a messy desk, a full inbox, a missed workout (sweep 164),
 focus, weekends, email, getting organized, planning, deadlines and a routine, each pointing to what MIA already does
 for it ("what should I do today?", a repeating reminder, her projects and missions), so the advice is something he
 can use at once.
@@ -66,7 +67,7 @@ RULES = (
     (r"\b(?:don'?t|do not) know (?:what to do|where to start) first\b|\bwhat to do first\b",
      "Do what's overdue first, then what has a deadline or something waiting on it (animals, weather, other people), "
      "then what moves your biggest goal forward. " + _TODAY),
-    (r"\bforget (?:to )?(?:take )?(?:my )?(?:vitamins|pills|meds|medicine|medication)\b",
+    (r"\bforg[eo]t(?:ting)? (?:to )?(?:take )?(?:my )?(?:vitamins|pills|meds|medicine|medication)\b",
      "Tie it to something you never skip: put the bottle by the coffee maker or the toothbrush. And say \"remind me "
      "every day at 8 to take my vitamins\" and I'll make it a daily reminder. A weekly pill box shows at a glance "
      "whether today's is done."),
@@ -82,10 +83,43 @@ RULES = (
      "Do small and daily instead of big and rare: 15 minutes a day on a timer, one room or one job. A short reset each "
      "evening (dishes done, counters clear, things back where they live) keeps it from piling up. Give things a home, "
      "get rid of what has none, and set chores as repeating tasks so they come round without remembering."),
+    (r"\b(?:overslept|slept (?:in|through (?:my|the) alarm))\b|\b(?:keep|always) (?:snoozing|hitting snooze)\b",
+     "Put the alarm across the room so you have to get up to stop it, and set one alarm, not a string of snoozes "
+     "(snoozing leaves you groggier). Go to bed at the same time each night and get light first thing. If you "
+     "overslept today: pick the one thing that has to happen and start with that; the rest can move."),
+    (r"\bstayed up (?:too |way too )?late\b|\b(?:can'?t|never) go to bed on time\b",
+     "Set a bedtime alarm an hour before bed: screens off, lights low, tomorrow's things laid out. Put the phone to "
+     "charge outside the bedroom. Get up at the same time even after a late night, so the next night comes easier; a "
+     "short nap before 3pm is fine if you need it."),
+    (r"\b(?:been on|use|using|on) my phone too much\b|\bphone (?:all day|too much)\b",
+     "Make it harder to pick up: notifications off except calls and messages from people, the apps that eat time off "
+     "the home screen, and the phone in another room while you work or eat. Decide what you'll do instead (a book, a "
+     "walk, a chore) so there's something to reach for. Your phone's screen time page shows where the hours go."),
+    (r"\b(?:desk|workbench|office|shop) is (?:a mess|messy|a disaster|cluttered)\b",
+     "Clear it in one go: everything off, wipe it down, put back only what you use every day. The rest gets a home "
+     "in a drawer, a bin or the trash. Then a two-minute reset at the end of each day keeps it that way. A tray for "
+     "papers that need doing stops piles from growing."),
+    (r"\b(?:inbox|email) is (?:out of control|overflowing|a mess|too full)\b|\btoo many (?:emails|unread emails)\b",
+     "Don't try to read it all: archive everything older than two weeks in one go (anything important comes back). "
+     "Unsubscribe from what you never open as it arrives, answer what takes under two minutes, and turn the rest "
+     "into tasks. Then check it at set times instead of all day."),
+    (r"\b(?:can'?t|cannot) (?:decide|choose|pick) what to (?:work on|do)(?: first| next| today)?\b",
+     "Pick by what's due, what's waiting on it (animals, weather, other people), then what moves your biggest goal. "
+     "If two are still even, do the shorter one first to get going. " + _TODAY),
+    (r"\bwasted (?:the|my) (?:whole |entire )?(?:afternoon|morning|day|evening)\b",
+     "It happens; the day isn't gone yet. Pick one small thing you can finish in the next half hour and do it. "
+     "Tomorrow, decide the night before what the first thing is, and start it before checking the phone."),
+    (r"\b(?:can'?t|cannot|never) (?:stick to|keep) (?:a |my )?routine\b",
+     "Start smaller than seems worth it: one habit, tied to something you already do (after coffee, after feeding the "
+     "animals), for two weeks before adding another. Missing a day is fine; missing two starts a new habit, so get "
+     "back on the next day. Say \"remind me every day at 7 to ...\" and I'll make it a daily reminder."),
+    (r"\bmissed my (?:workout|run|walk|exercise|gym)\b",
+     "One missed workout doesn't matter; two in a row starts a new habit, so do something today, even ten minutes. "
+     "Tell me \"log a 10 minute walk\" and it counts. Next time, set it for a time that's harder to skip, like first thing."),
     (r"\b(?:keep|always) (?:losing|forgetting|misplacing) (?:my )?(?:keys|wallet|glasses|phone)\b",
      "Give them one home: a hook or a bowl by the door, and put them there every time you come in, even when it feels "
      "like a bother. Keep a spare key somewhere safe. A small tracker tag finds keys and wallets from your phone."),
-    (r"\bforget (?:to )?water (?:the |my )?(?:plants|garden|houseplants|seedlings)\b",
+    (r"\bforg[eo]t(?:ting)? (?:to )?water (?:the |my )?(?:plants|garden|houseplants|seedlings)\b",
      "Water on a set day (Sunday and Wednesday, say) and say \"remind me every Sunday to water the plants\" (and "
      "another for Wednesday). Check the soil with a finger first: dry an inch down means water. Self-watering pots or a drip line on "
      "a timer for the garden take the remembering out of it."),
@@ -97,7 +131,7 @@ RULES = (
     (r"\b(?:get|got) nothing done on (?:the )?weekends?\b|\bweekends? (?:are|get) wasted\b",
      "Pick one or two things for the weekend on Friday, and do one Saturday morning before anything else. Leave the "
      "rest of the weekend for rest; you need it too. A loose plan beats none, and a full one never gets done."),
-    (r"\bforget(?:ting)? (?:to )?call (?:my )?(?:mom|mum|dad|mother|father|parents|grandma|grandpa|brother|sister|friends?)\b",
+    (r"\bforg[eo]t(?:ting)? (?:to )?call (?:my )?(?:mom|mum|dad|mother|father|parents|grandma|grandpa|brother|sister|friends?)\b",
      "Put it on a rhythm: say \"remind me every Sunday at 4pm to call my mom\" and I'll make it a weekly reminder. A call "
      "on the drive or while doing chores counts. Short and often beats long and rare."),
     (r"\b(?:spend|waste) (?:all day|too much time|hours) on (?:email|emails|messages)\b",

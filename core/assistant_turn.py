@@ -10622,7 +10622,21 @@ _OWN_TOOLS = (
                              r"i (?:want|need) to (?:be|get) (?:more )?organi[sz]ed|"
                              r"my to-?do list never ends|"
                              r"i'?m bad at planning|"
-                             r"i (?:want|need) a better routine"
+                             r"i (?:want|need) a better routine|"
+                             # a hundred-and-sixty-fourth mixed sweep (2026-12-18): said as it happened today
+                             r"i'?m procrastinating|i (?:have|got) (?:too much|so much) to do (?:today|this week)|"
+                             r"i (?:can'?t|cannot) focus (?:today|right now)|"
+                             r"i (?:keep |always )?forg[eo]t(?:ting)? to (?:take my (?:vitamins|pills|meds)|water the plants|"
+                             r"call my (?:mom|mum|dad|mother|father|parents|grandma|grandpa|brother|sister)(?: back)?)|"
+                             r"i overslept(?: again| today)?|i (?:keep|always) (?:snoozing|hitting snooze on) (?:my |the )?alarm|"
+                             r"i stayed up (?:too |way too )?late(?: again| last night)?|"
+                             r"i'?ve been on my phone too much(?: today| lately)?|"
+                             r"my (?:desk|office|workbench) is (?:a mess|messy|a disaster|cluttered)|"
+                             r"my (?:email )?inbox is (?:out of control|overflowing|a mess)|"
+                             r"i (?:can'?t|cannot) decide what to (?:work on|do)(?: first| next| today)?|"
+                             r"i wasted (?:the|my) (?:whole |entire )?(?:afternoon|morning|day|evening)|"
+                             r"i (?:can'?t|cannot) stick to a routine|"
+                             r"i missed my (?:workout|run|walk|exercise)(?: today| this morning)?"
                              r")\s*[?.!]*\s*$", re.I), True),
     # practice and learning troubles said as they are (a hundred-and-twenty-second mixed sweep, 2026-12-16: 27 of 30
     # went to the model); core/practice_help decides
