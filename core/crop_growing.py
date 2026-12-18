@@ -885,7 +885,7 @@ HERB_GARDEN = (
      "Growing sage: full sun, well-drained soil, 18 to 24 in apart; start from a plant or a cutting. Water little "
      "once settled. Pick leaves through the summer, lightest in its first year, and cut it back by a third in "
      "spring to keep it from going woody; replace it after 4 to 5 years."),
-    (r"\brosemary\b[^?]*\b(?:winter|cold|frost|freez\w*|survive|hardy)\b",
+    (r"\brosemary\b[^?]*\b(?:winter|cold|frost|freez\w*|survive|hardy)\b|\bover-?winter\w*\b[^?]*\brosemary\b",
      "Rosemary in winter: most kinds die below about 15 to 20 F; Arp and Madeline Hill are hardier, to about 0 F, in "
      "a sheltered spot, a south wall, and dry, well-drained soil. North of zone 7, grow it in a pot and bring it in "
      "to a cool, bright window (40 to 60 F), watering only when the top inch is dry: indoors it dies of wet roots "
@@ -1872,7 +1872,12 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
      "and peppers should be eaten within days (they won't store). Pull the plants and compost them unless they "
      "were diseased. Next fall, cover them with a sheet or row cover on a frosty night and they'll often get "
      "through a light frost or two."),
-    (r"\bgreen tomato(?:es)?\b[^?]*\b(?:won'?t|aren'?t|not|never) (?:ripen\w*|turn\w* red|turning)\b",
+    # what to do with them at the season's end (a hundred-and-seventy-third mixed sweep, 2026-12-18: it went to the
+    # model); rotting ones stay core/kitchen_making's
+    (r"\bgreen tomato(?:es)?\b[^?]*\b(?:won'?t|aren'?t|not|never) (?:ripen\w*|turn\w* red|turning)\b|"
+     r"^(?![^?]*\b(?:rott\w*|mold\w*|spoil\w*|recipe|fr(?:y|ied)|pickl\w*|can(?:ning)?)\b)[^?]*?(?:\bwhat (?:do|should|can) "
+     r"(?:i|we) do with\b[^?]*\bgreen tomato(?:es)?\b|\bgreen tomato(?:es)?\b[^?]*\b(?:end of (?:the )?season|before "
+     r"(?:the |a )?(?:frost|freeze)|frost (?:is )?coming|ripen\w*)\b|\bripen\w*\b[^?]*\bgreen tomato(?:es)?\b)",
      "Green tomatoes ripening indoors: only full-sized ones with a glossy look or a hint of color ripen well; "
      "small, hard green ones won't (fry or pickle them). Wrap each in newspaper or set them in a single layer "
      "in a box at 60 to 70 F, with an apple or a ripe banana to speed them up, out of sun, and check every few "

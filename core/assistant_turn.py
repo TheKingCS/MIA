@@ -10572,6 +10572,13 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the garden asked about (a hundred-and-seventy-third mixed sweep, 2026-12-18: 3 of 30 went to the model, each with
+    # a row): rosemary overwintered, squash flowers dropping, green tomatoes at the season's end; core/crop_growing
+    # answers, gated there
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:over-?winter|ripen) [^?]{3,40}|"
+                             r"(?:my|the|our) (?:zucchini|squash|cucumbers?|pumpkins?|melons?)(?: plants?)? (?:flowers?|"
+                             r"blossoms?) [^?]{3,50}|what (?:do|should|can) (?:i|we) do with (?:my |the |our |all )?(?:these )?"
+                             r"green tomato(?:es)?\b[^?]{0,40})\s*[?.!]*\s*$", re.I), True),
     # the truck asked about (a hundred-and-seventy-second mixed sweep, 2026-12-18: 4 of 30 went to the model): what a
     # serpentine belt does, a dent, a diesel's oil and "my AC blows warm in the car" (never a bare "my AC", which
     # may be the house's); core/truck_facts answers, gated
