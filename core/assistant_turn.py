@@ -10260,6 +10260,13 @@ _OWN_TOOLS = (
                              r"(?:\w+ )?(?:dishes|dishwasher|microwave|oven|oven door|toaster|range ?hood|stove ?hood|freezer "
                              r"door|fridge door|smoke (?:alarm|detector)|blender|crock ?pot|slow cooker|(?:nonstick|non-stick) "
                              r"(?:pan|skillet))\b[^?]{2,60})\s*[.!]*\s*$", re.I), True),
+    # seed starting said as it is (a hundred-and-sixtieth mixed sweep, 2026-12-17: "the seedlings fell over at the
+    # soil", "the soil blocks are drying out", "the cold frame is too cold", "the hardening off went bad" went to the
+    # model); gated on grow_rule (`SEEDLINGS_THREE`). A cold frame that's built isn't a trouble (sweep 49).
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:built|finished|done|ready|up)\s*[.!]*\s*$)(?!(?:my|the|our) "
+                             r"(?:\w+ )?\w+ (?:is|are) (?:in|on|at|by) )(?:my|the|our) "
+                             r"(?:\w+ )?(?:seedlings|seeds|soil blocks|cold ?frame|hardening(?: them)? off|transplants|seed "
+                             r"trays)\b[^?]{2,60}\s*[.!]*\s*$", re.I), True),
     # farm machines said as they are (a hundred-and-fifty-ninth mixed sweep, 2026-12-17: "the loader won't lift", "the
     # mower deck is scalping", "the hay baler isn't tying knots" went to the model, and "the disc harrow isn't
     # cutting" had only what a harrow is); gated on equipment_rule (`EQUIP_THREE`). Where a machine is isn't a trouble.

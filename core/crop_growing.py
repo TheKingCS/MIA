@@ -2432,8 +2432,70 @@ SEEDLINGS_TWO = (  # a hundred-and-twenty-eighth mixed day (2026-12-17): seed st
 )
 
 
+
+def _seedling(start: str) -> str:
+    """Pure logic. The `SEEDLINGS_TWO`, `SPRING_GARDEN` or `INDOOR_TWO` answer that starts with `start`, so a later row
+    says it without a copy."""
+    return next(answer for _, answer in SEEDLINGS_TWO + SPRING_GARDEN + INDOOR_TWO
+                if isinstance(answer, str) and answer.startswith(start))
+
+
+_STARTS = r"\b(?:seedlings?|seedling's|starts|transplants|seed ?trays?|flats|soil blocks|seed starting mix)\b"
+
+SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is; checked first of all, each
+    # row narrow (flopping onion seedlings aren't transplant shock, a cold frame too cold isn't how to build one)
+    (_STARTS + r"[^?]*\b(?:fell over|falling over|keel\w* over|collaps\w*|pinched|thin and dark) (?:at|near|by) (?:the )?"
+     r"(?:soil|base|stem|soil line)\b|\bdamping[- ]off\b",
+     "Seedlings falling over at the soil line, the stem pinched thin and dark: damping off, a fungus in wet, cool, "
+     "still conditions. The ones down won't recover. Save the rest: let the mix dry a little between waterings and "
+     "water from below, run a small fan for air, keep them warmer (70 F), and thin crowded ones. A dusting of "
+     "cinnamon on the surface helps. Next time: fresh sterile seed mix, clean trays, and don't cover the seeds too "
+     "deep or keep a dome on after they're up."),
+    (r"\bonion (?:seedlings?|starts|sprouts)\b[^?]*\b(?:falling over|flopp\w*|fall over|lying down|bend\w*)\b",
+     _seedling("Onion seedlings flopping over is normal")),
+    (r"^(?![^?]*\bfungus gnats\b)(?:[^?]*\bgnats\b[^?]*" + _STARTS + r"|[^?]*" + _STARTS + r"[^?]*\bgnats\b)",  # "fungus
+     # gnats" keeps its older answer (sweeps 49 and 92)
+     _seedling("Fungus gnats in seed trays")),
+    (_STARTS + r"[^?]*\b(?:mold|mould|fuzz|fuzzy)\b",
+     _seedling("White fuzz or mold on seed starting mix")),
+    (r"\b(?:cucumber|squash|melon|pumpkin|zucchini) (?:seedlings?|starts|transplants)\b[^?]*\b(?:curl\w*|cupp\w*|twist\w*)\b",
+     "Cucumber or squash seedlings with curled leaves: most often cold (they sulk below about 60 F nights) or "
+     "the shock of moving out; also aphids under the leaves (look) or overwatering. Keep them warm, wait to plant "
+     "out until nights stay above 55 F, cover them with row cover the first week, and water only when the top inch "
+     "is dry. New leaves coming in flat means it's passed."),
+    (r"\bsoil blocks?\b[^?]*\b(?:dry\w*|crumbl\w*|falling apart)\b",
+     "Soil blocks drying out: they dry fast from every side, so water from below: set the tray in a half inch of "
+     "water for 10 to 15 minutes, then pour off the rest. Pack them in tight so they touch, cover them with a dome "
+     "until the seeds sprout, and mist the tops. Blocks that crumble need a wetter, peat- or coir-heavy mix, mixed "
+     "to the feel of wet chocolate cake and pressed firm."),
+    (r"\b(?:transplants|seedlings?|starts|plants)\b[^?]*\b(?:got frost\w*|got frozen|froze|frost ?bitten|frost ?damaged)\b",
+     "Frosted transplants: wait a day or two before deciding. Leaves gone dark, limp and translucent are dead, but "
+     "the plant may live if the stem and growing tip are firm and green: snip off the dead leaves. Tomatoes, "
+     "peppers, squash and basil usually don't come back from a hard frost; replant. Cabbage family, onions, lettuce "
+     "and peas shrug off a light one. Watch the forecast and cover them with a sheet or buckets on frosty nights."),
+    (r"\b(?:cold ?frame|hoop ?house|low tunnel)\b[^?]*\b(?:too cold|freezing|froze|not warm)\b",
+     "A cold frame too cold at night: close it before sunset to trap the day's heat, bank soil, straw bales or leaves "
+     "around the outside, and lay an old blanket or a tarp over the glass on the coldest nights. Jugs of water "
+     "inside soak up the sun and give heat back at night; a second layer of plastic or row cover over the plants "
+     "adds several degrees. Cold-hardy crops only (greens, onions, cabbage family) until spring warms up."),
+    (r"\bhardening(?: them)? off\b[^?]*\b(?:went bad|went wrong|failed|didn'?t work|killed|burned|wilted)\b",
+     "Hardening off gone wrong (leaves bleached white or burned, plants wilted): they got too much sun or wind too "
+     "soon. Move them back into shade and let them recover a few days; new leaves will come in fine, the burned ones "
+     "won't green up. Then start over slowly: an hour of morning sun the first day in a sheltered spot, adding an "
+     "hour or two a day over 7 to 10 days, back in at night while it's below 50 F."),
+    (_STARTS + r"[^?]*\b(?:brown|crispy|burnt|burned) (?:edges|tips|leaf edges)\b|\b(?:brown|crispy) (?:edges|tips)\b[^?]*" + _STARTS,
+     "Seedlings with brown, crispy leaf edges: too much fertilizer (salts burn the edges: flush the pots with plain "
+     "water and feed at quarter strength), drying out between waterings, or a light too close or a heat mat too "
+     "hot. Water from below when the top is dry, and keep LED lights 2 to 4 in above. The damaged leaves stay brown; "
+     "watch the new ones."),
+)
+
+
 def grow_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The growing guidance or trouble his words ask about (`SEEDLINGS_TWO`, seed starting and the greenhouse
+    """Pure logic. The growing guidance or trouble his words ask about (`SEEDLINGS_THREE`, seed starting said as it
+    is, first of all: damping off, flopping onion seedlings, gnats and mold in trays, curled cucumber seedlings, soil
+    blocks drying, frosted transplants, a cold frame too cold, hardening off gone wrong, brown edges: sweep 160;
+    `SEEDLINGS_TWO`, seed starting and the greenhouse
     said as they are: gnats, slow peppers, aphids and whiteflies, starts too big, grow light height, cucumbers not
     setting, greens bolting, flopping onion seedlings, slow seedlings, a muddy floor, crusty mix and rotted seeds: sweep
     128, after `INDOOR_TWO` so the older rows' fuller answers stand; `SPRING_GARDEN`, beds in spring, row covers
@@ -2449,7 +2511,7 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
     (the companions' rows, checked first)."""
     said = str(words or "")
-    for pattern, answer in SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO + SEEDLINGS_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
+    for pattern, answer in SEEDLINGS_THREE + SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO + SEEDLINGS_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):

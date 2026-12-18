@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2843 files, 582,498 lines; 2843 files describe themselves; 28,865 of 29,011 classes and functions are documented.
+2844 files, 582,615 lines; 2844 files describe themselves; 28,868 of 29,014 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-958 files, 326,176 lines; 13,657 of 13,735 classes and functions documented
+958 files, 326,245 lines; 13,658 of 13,736 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1264,7 +1264,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1461 files, 169,427 lines; 12,756 of 12,824 classes and functions documented
+1462 files, 169,475 lines; 12,758 of 12,826 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2039,6 +2039,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_seventeen.py`: The hundred-and-seventeenth mixed day sweep: the weather said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_six.py`: The hundred-and-sixth mixed day sweep: chickens and the coop said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_sixteen.py`: The hundred-and-sixteenth mixed day sweep: everyday aches said as they are.
+- `tests/test_mixed_day_sweep_one_hundred_and_sixty.py`: A hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_ten.py`: The hundred-and-tenth mixed day sweep: sheep said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirteen.py`: The hundred-and-thirteenth mixed day sweep: the wood shop said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_thirty.py`: The hundred-and-thirtieth mixed day sweep: hunting and fishing, said as they are.
