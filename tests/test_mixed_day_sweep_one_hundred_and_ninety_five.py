@@ -6,7 +6,7 @@ was said as "at 0% APR"; "how much are my subscriptions a month" answered which 
 person, asked, and his savings, asked, went to the model.
 What it does: checks core/owe_said (a debt to a person added, asked, listed and paid back), the paid-bill reply for
 a bill he doesn't have, the split, the savings questions and "put $50 in savings", the subscriptions route, and
-"who owes me money" leading with the people. How: on the whole app's context (tests/live_model_check) with names
+"who owes me money" leading with the people, and eggs sold with no count. How: on the whole app's context (tests/live_model_check) with names
 used only here, removed afterwards; the turn's code paths (`_told_reply`, `savings_goals.reply`,
 `money_math.everyday`, `_own_tool_for`).
 """
@@ -72,3 +72,12 @@ def test_the_subscriptions_month_goes_to_the_bills(ctx):
     from core.assistant_turn import _own_tool_for
 
     assert _own_tool_for(ctx, "how much are my subscriptions a month")[0] == "bills_said"
+
+
+def test_eggs_sold_with_no_count_are_kept_as_egg_sales():
+    from core.assistant_turn import _SOLD_EGGS_SOME
+
+    assert _SOLD_EGGS_SOME.match("I sold eggs for $25")
+    found = _SOLD_EGGS_SOME.match("we sold some duck eggs to Sarah for $12 at the market")
+    assert found.group("k") == "duck" and found.group("who") == "Sarah" and found.group("a") == "12"
+    assert not _SOLD_EGGS_SOME.match("I sold 3 dozen eggs for $15")  # a count: the older route's

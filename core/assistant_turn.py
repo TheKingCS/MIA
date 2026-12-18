@@ -2266,6 +2266,10 @@ _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|f
                        r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for "
                        r"\$\s?(?P<a>\d+(?:\.\d{1,2})?)(?: (?:at|on) (?:the )?(?:market|farmers market|etsy|stand))?"
                        r"\s*[.!]?\s*$", re.I)
+# "I sold eggs for $25": no count said (sweep 195: went to the model)
+_SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |a few |a bunch of )?(?:(?P<k>[a-z]+) )?eggs"
+                             r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for \$\s?(?P<a>\d+(?:\.\d{1,2})?)"
+                             r"(?: (?:today|this morning|at (?:the )?(?:market|farmers market|stand)))?\s*[.!]?\s*$", re.I)
 # "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money)
 _GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
                        r"(?: (?P<d>today|this morning|yesterday))?(?: (?:for|to) (?:the |my |some )?(?P<f>[a-z0-9][a-z0-9' -]"
@@ -2387,7 +2391,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): money he owes a
-    person, said or asked (core/owe_said, sweep 195), a bill paid that isn't one of his said so (never "Noted"), a harvest
+    person, said or asked (core/owe_said, sweep 195), a bill paid that isn't one of his said so (never "Noted"), eggs
+    sold with no count (`_SOLD_EGGS_SOME`: income as egg sales, or the count asked when an egg good counts them), a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
     the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
     with where from, never "we got 12 hens" alone, which may be what he has), a batch of meat chicks (`_CHICKS_CAME`:
@@ -2670,6 +2675,21 @@ def _told_reply(context, prompt: str):
                 return None
             # through the tool, so "undo that" takes it back (the review: run_as_tool alone left no undo)
             return actions.execute(context, "hen_lost", {"by": found.group("by") or found.group("by2") or ""})
+        found = _SOLD_EGGS_SOME.match(said)
+        if found and (found.group("k") or "").lower() not in ("chocolate", "easter", "plastic", "deviled", "scotch"):
+            from core.region import money
+
+            amount = float(found.group("a"))
+            if _egg_goods(context) and has("sell_goods"):  # they come off what's on hand: the count is needed
+                return f"How many dozen was that? Say \"sold 3 dozen eggs for {money(amount)}\" and I'll take them " \
+                       "off what's on hand."
+            if has("add_income"):
+                who = (found.group("who") or "").strip()
+                to = f" to {who[:1].upper() + who[1:]}" if who else ""
+                kept = str(actions.execute(context, "add_income", {"amount": amount, "category": "Other",
+                                                                   "description": f"Egg sales{to}"}))
+                return kept + (" Kept as egg sales; say how many dozen next time and I'll count those too."
+                               if kept.startswith("Recorded") else "")
         found = _SOLD_ONE.match(said)
         if found:
             from core.assistant_tools import by_name
