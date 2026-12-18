@@ -10572,6 +10572,17 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
+    # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
+    # its animal) and a named predator's kill (core/animal_care's animal_care)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:one of )?(?:my|the|our) (?:\w+ )?hens? (?:is|are|has gone|went|"
+                                r"keeps? going) broody\b[^?]{0,30}|how (?:do|can) (?:i|we|you) tell (?:if )?(?:an |the )?eggs? "
+                                r"(?:is |are )?fertile|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:a |my |the |our )?"
+                                r"rooster from (?:attacking|flogging|charging|chasing)\b[^?]{0,20}|what(?:'s| is) the best "
+                                r"bedding for (?:my |the |our )?(?:chickens|hens|coop|chicks))\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:an?|the|something) (?:raccoon|coon|fox|possum|opossum|weasel|mink|"
+                             r"skunk|hawk|owl|coyote|snake|rat|bobcat|dog|animal|predator)s? (?:killed|got|ate|took)\b[^?]{0,40}"
+                             r"\b(?:chickens?|hens?|ducks?|birds?|chicks?)\s*[.!]*\s*$", re.I), True),
     # the garden asked about (a hundred-and-seventy-third mixed sweep, 2026-12-18: 3 of 30 went to the model, each with
     # a row): rosemary overwintered, squash flowers dropping, green tomatoes at the season's end; core/crop_growing
     # answers, gated there

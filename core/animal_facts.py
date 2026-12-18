@@ -1476,6 +1476,14 @@ STOCK = (
 # The flock's everyday care (a chicken sweep, 2026-12-11: 20 of 40 went to the model), each by its subject; the
 # flock's own numbers (feed, laying, life) stay the constants above
 HENS = (
+    # a coop's bedding (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: it went to the model)
+    (r"^(?![^?]*\bdeep[- ]litter\b)[^?]*?(?:\b(?:bedding|litter)\b[^?]*\b(?:chickens?|hens?|coop|chicken house|"
+     r"nest(?:ing)? box\w*|chicks?)\b|\b(?:chickens?|hens?|coop|chicks?)\b[^?]*\b(?:bedding|litter)\b)",
+     "Bedding for chickens: pine shavings are the easy standard (absorbent, dry fast, smell clean); straw is cheap and "
+     "good in nest boxes, but holds wet and mites if left; sand on the coop floor is scraped like a litter box and stays "
+     "dry, but is cold in winter and needs a dry spot. Hemp is the most absorbent, at a price. Never cedar shavings "
+     "(their oils hurt hens' lungs), hay (it molds) or newspaper alone (slick, chicks splay their legs on it). For "
+     "chicks, paper towels the first few days, then shavings."),
     # an egg sweep (2026-12-13): pale yolks, double yolks, a fertile egg on the plate
     (r"\b(?:pale|light|yellow|orange|dark)\b[^?]*\byolks?\b|\byolks?\b[^?]*\b(?:pale|light|so yellow|orange|dark)\b",
      "Yolk color is the hen's diet: greens, grass, bugs, yellow corn, alfalfa and marigold petals make deep orange "

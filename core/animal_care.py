@@ -272,7 +272,10 @@ RULES = (
      "predators (tiny wasps, released monthly from spring), sticky traps and jug traps, fans in the barn, and a "
      "feed-through larvicide for cattle or horses. On the animals, only a spray or pour-on labeled for that species "
      "(a cattle product can be wrong for goats), and never on dairy animals without checking the milk withdrawal."),
-    (r"\b(?:what|who|something|an? animal|a predator)\b[^?]*\b(?:kill\w*|ate|eating|taking|getting)\b[^?]*\b(?:chickens?|"
+    # a named predator (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: "a raccoon killed two of my hens" went to
+    # the model)
+    (r"\b(?:what|who|something|an? animal|a predator|(?:an?|the) (?:raccoon|coon|fox|possum|opossum|weasel|mink|skunk|"
+     r"hawk|owl|coyote|snake|rat|bobcat|dog)s?)\b[^?]*\b(?:kill\w*|ate|eating|taking|getting|got)\b[^?]*\b(?:chickens?|"
      r"hens?|birds?|ducks?)\b",
      "Reading what got the birds: head gone and the body left inside the run, a raccoon (they reach through wire) or "
      "an owl; many killed with bites at the neck and little eaten, a weasel or mink (they get in through a 1 inch gap) "
