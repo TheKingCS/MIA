@@ -10572,6 +10572,26 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # winter on the place (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: 9 of 30 went to the model): a tractor
+    # (equipment_rule) or chainsaw (fix_rule) that won't start in the cold, goats kept warm and a horse's blanket
+    # (animal_facts), ice dams (offgrid_rule), salt or sand and how cold freezes pipes (house_fix), a truck in snow
+    # (truck_rule); each gated by its own module's answer
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we|you) (?:get|make) (?:the |my |our )?"
+                                  r"tractor (?:to )?start in (?:the )?cold|(?:my|the|our) tractor (?:won'?t|doesn'?t|will "
+                                  r"not) start in (?:the )?cold)\b[^?]{0,20}\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:my|the|our) (?:chainsaw|chain saw|snow ?blower|generator|log splitter)"
+                            r" (?:won'?t|doesn'?t|will not) start in (?:the )?cold\b[^?]{0,20}\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) keep (?:the |my |our )?(?:goats|"
+                                r"sheep) warm\b[^?]{0,20}|(?:should|do) (?:i|we) (?:need to )?blanket (?:my |the |our )?"
+                                r"horses?\b[^?]{0,30})\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) (?:clear|get rid of|stop|prevent|"
+                                r"fix|break up) (?:the )?ice dams?\b[^?]{0,20}\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:use )?(?:salt|sand) (?:the )?[^?]{0,30}\bor\b"
+                             r"[^?]{0,30}|how cold (?:does it|do it|has it) (?:have|need) to (?:be|get) for (?:the )?pipes to "
+                             r"freeze|what temperature do pipes freeze(?: at)?)\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) (?:make|get) (?:my |the |our )?(?:truck|pickup)"
+                              r" (?:better|to (?:grip|handle) better|more traction) (?:in|on) (?:the )?(?:snow|ice)\s*[?.!]*\s*$",
+                              re.I), True),
     # the kitchen asked about (a hundred-and-seventy-fifth mixed sweep, 2026-12-18: 9 of 30 went to the model, six with
     # a row): a baked potato's time, guacamole kept green, a roast's minutes a pound, soda against powder, a floating
     # egg, a new cast iron pan seasoned, a dull knife; core/kitchen_making answers, gated there (pancakes from scratch

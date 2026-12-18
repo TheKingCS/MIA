@@ -984,6 +984,15 @@ TRUCK_FIVE = (  # a hundred-and-thirty-second mixed day (2026-12-17): a truck or
      "pushed from behind. Sharp creases, dents on a body line or edge, or cracked paint (which rusts) are a body "
      "shop's or a paintless dent repair tech's, who is often cheaper than you'd think. Never hammer a door from "
      "outside: it stretches the metal."),
+    # a pickup in snow (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: it went to the model)
+    (r"\b(?:truck|pickup|car|van|suv)\b[^?]*\b(?:better|grip|traction|handle\w*|drive|driving|stuck)\b[^?]*\b(?:in|on) "
+     r"(?:the )?(?:snow|ice)\b|\b(?:traction|grip)\b[^?]*\b(?:truck|pickup)\b[^?]*\b(?:snow|ice|winter)\b",
+     "A pickup in snow: the empty bed leaves the rear wheels light. Weight over the rear axle, ahead of it (sandbags, "
+     "tube sand or a few concrete blocks, about 300 to 500 lb, strapped so they can't slide forward in a stop), helps "
+     "most. Good tires matter more than four-wheel drive: winter tires, or all-terrains with the snowflake on the "
+     "mountain symbol, and chains for deep snow or a steep drive. Use 4H on snow and ice, never on dry pavement. "
+     "Four-wheel drive helps you go, not stop: leave far more room and brake gently. Keep a shovel, sand or kitty "
+     "litter and a tow strap in the cab."),
 )
 _DEAD_NOW = (
     (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:is|went|'s) dead\s*[.!?]*\s*$",

@@ -32,7 +32,11 @@ STEPS = ("Keep the fridge and freezer shut: a closed fridge keeps food cold abou
          "than candles, unplug electronics so the surge when it comes back doesn't take them, and report it to the "
          "power company.")
 # asked ahead, never happening now ("the power went out" is the outage clock's, core/outage.py)
-_ASKED = re.compile(r"\bwhat (?:do|should) (?:i|we) (?:need|have|keep) (?:for|in case of) (?:a |the )?(?:long )?(?:power "
+# "the power is out, what do I do first?" (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: it went to the model)
+# gets the same first things; the clock is still started only by its own words
+_ASKED = re.compile(r"\b(?:the )?(?:power|electricity)(?:'s| is| went) out\b\W{0,3}(?:so )?what (?:do|should) (?:i|we) do"
+                    r"(?: first| now)?\b|"
+                    r"\bwhat (?:do|should) (?:i|we) (?:need|have|keep) (?:for|in case of) (?:a |the )?(?:long )?(?:power "
                     r"outage|blackout|outage)\b|\b(?:what (?:do|should|would|can) (?:i|we) do|how (?:do|should|can) (?:i|we) (?:prepare|get ready|be "
                     r"ready)|what (?:do|should) (?:i|we) (?:need|have))\b.{0,30}\b(?:if|when)\b.{0,10}\b(?:the )?(?:power|"
                     r"electricity|grid) (?:goes|go|went|were to go) (?:out|down)\b|\bif (?:the )?(?:power|electricity|grid) (?:goes|go|were to go|went) (?:out|"

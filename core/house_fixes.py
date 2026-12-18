@@ -841,6 +841,22 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
+    # how cold freezes pipes, and salt or sand (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: each went to the
+    # model)
+    (r"\bhow cold\b[^?]*\bpipes?\b[^?]*\bfreez\w*\b|\bwhat temperature\b[^?]*\bpipes?\b[^?]*\bfreez\w*\b|\bpipes?\b"
+     r"[^?]*\bfreez\w* at what temperature\b",
+     "Pipes freeze when the air around them stays at or below about 20 F for several hours (the usual rule from the "
+     "Red Cross and insurers), and sooner where wind reaches them: in an outside wall, a crawl space, an attic or an "
+     "unheated garage. Water itself freezes at 32 F, so an exposed pipe can go at a few hours just under it. On those "
+     "nights let the faucets on outside walls drip, open the cabinet doors under the sinks, keep the heat at 55 F or "
+     "more even when away, and wrap or heat-tape the pipes that froze before."),
+    (r"\b(?:salt|ice melt\w*)\b[^?]*\bor\b[^?]*\b(?:sand|kitty litter|ash(?:es)?)\b|\b(?:sand|kitty litter|ash(?:es)?)\b"
+     r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b",
+     "Salt or sand: salt (or an ice melt) melts the ice, sand only gives grip on top of it. Rock salt works down to "
+     "about 15 F; calcium or magnesium chloride far colder, and they're easier on concrete. Sand or chicken grit is "
+     "better when it's too cold for salt to work, on concrete under a year old, near plants and lawns, and where "
+     "animals walk (salt burns paws and hooves). It gets tracked inside, so a mat at the door. Many use both: a melt "
+     "on the steps to the house, sand on the paths and the drive. Wood ash gives grip too, but it's messy."),
     (r"\bdrafts?\b[^?]*\b(?:under|bottom of|around) (?:the |a |my )?doors?\b|\bdoors?\b[^?]*\b(?:drafty|drafts?|cold air)\b",
      "Drafts under a door: a door sweep screwed to the bottom of the door (adjust it to just brush the threshold), or "
      "raise an adjustable threshold to meet it; new weatherstripping (foam or V-strip, or a kerf-in seal) around the "

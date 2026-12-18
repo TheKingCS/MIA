@@ -1261,7 +1261,8 @@ STOCK = (
      "ndle cold well that way, and huddle together (keep at least two). Feed more in the cold, and keep water from f"
      "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick."),
     # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
-    (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
+    (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\bkeep\w* (?:the |my |our )?(?:goats?|"
+     r"sheep) warm\b|\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
      r"\b(?:winter|cold)\b[^?]*\b(?:goats?|sheep)\b)",  # how cold is too cold stays COLD's
      "Goats and sheep in winter: a dry, draft-free shelter open away from the wind (they handle cold well, but not wet "
      "and wind), deep dry bedding, and plenty of good hay: digesting it keeps them warm, so feed more in cold snaps. "
