@@ -2225,7 +2225,7 @@ COOKING = (
      "peppercorns, covered with cold water. Bring it just to a simmer (never a hard boil, which clouds it), skim the "
      "foam, and simmer gently 3 to 4 hours. Strain, cool quickly, and refrigerate; lift off the fat. Keeps 4 days, or "
      "months frozen."),
-    (r"\bavocado\w*\b[^?]*\b(?:brown\w*|turning)\b",
+    (r"\b(?:avocado\w*|guacamole|guac)\b[^?]*\b(?:brown\w*|turning)\b",  # guacamole too (sweep 175, 2026-12-18)
      "Keeping a cut avocado green: leave the pit in, brush the cut side with lemon or lime juice, wrap it tightly in "
      "plastic touching the flesh, and refrigerate. Guacamole: press plastic wrap onto its surface, or a thin layer of "
      "water on top, poured off before serving. Any brown layer can be scraped off."),
@@ -3001,6 +3001,16 @@ COOKING_THREE = (  # a hundred-and-forty-ninth mixed day (2026-12-17): cooking t
      "Bitter garlic is burnt garlic: it scorches in seconds. Add it to the pan after the onions or other vegetables, on medium heat, and cook only 30 to 60 seconds until it smells good, before any liquid goes in. Once it's browned dark, start that step over, since the bitterness spreads through the whole dish."),
     (r"\bfish\b[^?]*\b(?:fell apart|falls apart|falling apart|breaks? up|flaking apart|stuck to the (?:pan|grill))\b",
      "Fish falling apart: it was turned too soon or too often, or it's overcooked. Pat it dry, get the pan or grill hot and oiled, lay it skin side down and leave it until it releases on its own (a few minutes); turn it once with a thin, wide spatula. Delicate fish (cod, tilapia) holds together better baked, or in a grill basket or on foil."),
+    # a roast's time by the pound (a hundred-and-seventy-fifth mixed sweep, 2026-12-18: it went to the model)
+    (r"\b(?:how long|minutes?|hours?|time)\b[^?]*\b(?:per|a|each) (?:pound|lb)\b[^?]*\b(?:roast|turkey|chicken|ham|"
+     r"pork|beef|prime rib|leg of lamb)\b|\b(?:roast|turkey|chicken|ham|pork loin|prime rib|leg of lamb)\b[^?]*\b(?:per|a|"
+     r"each) (?:pound|lb)\b",
+     "Roasting time by the pound, a guide only (a thermometer in the thickest part decides): a beef roast at 325 F, "
+     "about 20 minutes a pound for medium-rare (pull at 130 to 135 F), 25 for medium; a pork loin at 350 F, about 20 "
+     "to 25 minutes a pound to 145 F; a whole chicken at 375 F, about 20 minutes a pound to 165 F in the thigh; a "
+     "turkey at 325 F, about 13 to 15 minutes a pound unstuffed to 165 F; a fully cooked ham at 325 F, about 10 to 15 "
+     "minutes a pound to 140 F. Rest it 10 to 20 minutes before carving. A pot roast is the other way: low and long "
+     "until it pulls apart."),
 )
 
 

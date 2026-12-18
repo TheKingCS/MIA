@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2860 files, 584,302 lines; 2860 files describe themselves; 28,932 of 29,078 classes and functions are documented.
+2861 files, 584,361 lines; 2861 files describe themselves; 28,934 of 29,080 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-960 files, 327,125 lines; 13,670 of 13,748 classes and functions documented
+960 files, 327,149 lines; 13,670 of 13,748 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1266,7 +1266,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1476 files, 170,282 lines; 12,810 of 12,878 classes and functions documented
+1477 files, 170,317 lines; 12,812 of 12,880 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2040,6 +2040,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_seven.py`: The hundred-and-seventh mixed day sweep: goats said as they are.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventeen.py`: The hundred-and-seventeenth mixed day sweep: the weather said as it is.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy.py`: A hundred-and-seventieth mixed day (2026-12-18): short spoken commands, as said to a speaker.
+- `tests/test_mixed_day_sweep_one_hundred_and_seventy_five.py`: A hundred-and-seventy-fifth mixed day (2026-12-18): the kitchen, asked about.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_four.py`: A hundred-and-seventy-fourth mixed day (2026-12-18): the flock, asked about.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_one.py`: A hundred-and-seventy-first mixed day (2026-12-18): everyday how-tos around the house and shop.
 - `tests/test_mixed_day_sweep_one_hundred_and_seventy_three.py`: A hundred-and-seventy-third mixed day (2026-12-18): the garden, asked about.

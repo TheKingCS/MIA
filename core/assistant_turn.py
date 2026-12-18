@@ -10572,6 +10572,20 @@ _OWN_TOOLS = (
                                   r"economy|ignition|tailgate)\b[^?]{2,60}|(?:the |my )?key (?:won'?t|doesn'?t) turn in "
                                   r"the ignition|i'?m getting "
                                   r"(?:bad|worse|terrible) (?:gas )?mileage)\s*[.!]*\s*$", re.I), True),
+    # the kitchen asked about (a hundred-and-seventy-fifth mixed sweep, 2026-12-18: 9 of 30 went to the model, six with
+    # a row): a baked potato's time, guacamole kept green, a roast's minutes a pound, soda against powder, a floating
+    # egg, a new cast iron pan seasoned, a dull knife; core/kitchen_making answers, gated there (pancakes from scratch
+    # and leftover rice ideas stay the model's: plain recipes are)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should) (?:i|we|you) (?:bake|cook) (?:a |the )?"
+                               r"(?:baked )?potato(?:es)?\b[^?]{0,20}|how (?:do|can) (?:i|we|you) keep (?:the |my )?"
+                               r"(?:guacamole|guac|avocados?) from (?:turning |going )?brown\w*|how (?:long|many minutes) "
+                               r"(?:do|should) (?:i|we|you) (?:cook|roast) (?:a |the |my )?\w*(?: \w+)? (?:per|a) "
+                               r"(?:pound|lb)|how (?:long|many minutes) (?:per|a) (?:pound|lb) (?:for|to (?:cook|roast)) (?:a |the |my )?\w+(?: \w+)?|"
+                               r"what(?:'s| is) the difference between baking soda and baking powder|"
+                               r"(?:can|should) (?:i|we|you) (?:eat|use) (?:an |the )?eggs? (?:that|which) floats?|"
+                               r"how (?:do|should) (?:i|we|you) season (?:a |my |the )?(?:new )?cast iron(?: pan| skillet)?|"
+                               r"how (?:do|can) (?:i|we|you) sharpen (?:a |my |the )?dull (?:kitchen )?knife(?: quickly| "
+                               r"fast)?)\s*[?.!]*\s*$", re.I), True),
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
