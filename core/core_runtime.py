@@ -1308,13 +1308,12 @@ def _action_add_objective(context: AppContext, arguments: dict) -> str:
     An objective counted from records is count_toward_mission's (it names what it counts), so a records metric here
     becomes a tally, as does any linked one (a course_check, structure_built or project_task: each made with what
     it's linked to, never here).
-    A target of 0 or less asks.
+    A target of 0 or less asks. With more than one by that name, the active one gets it (sweep 193).
     """
-    mission_name = str(arguments.get("mission_name", "")).strip().lower()
     description = str(arguments.get("description", "")).strip()
     if not description:
         return "I need a description to add an objective."
-    mission = next((m for m in context.missions.all_missions() if m.name.lower() == mission_name), None)
+    mission = _mission_named(context, arguments.get("mission_name", ""))
     if mission is None:
         return f"I don't have a mission called '{arguments.get('mission_name', '')}'."
     metric_type = str(arguments.get("metric_type", "") or "tally").strip()
@@ -1334,10 +1333,10 @@ def _action_add_objective(context: AppContext, arguments: dict) -> str:
 
 def _action_log_mission_progress(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `log_mission_progress`: adds to a mission's tally objective (the only one, or the one named). The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes). With more than one by
+    that name, the active one gets it (sweep 193).
     """
-    mission_name = str(arguments.get("mission_name", "")).strip().lower()
-    mission = next((m for m in context.missions.all_missions() if m.name.lower() == mission_name), None)
+    mission = _mission_named(context, arguments.get("mission_name", ""))
     if mission is None:
         return f"I don't have a mission called '{arguments.get('mission_name', '')}'."
 
@@ -1360,12 +1359,20 @@ def _action_log_mission_progress(context: AppContext, arguments: dict) -> str:
     return f"Logged progress on '{objective.description}': {new_progress:g} of {objective.target:g}.{done_note}"
 
 
+def _mission_named(context: AppContext, name: str):
+    """The mission called `name` (any case), the active one first when an old one, done or set aside, has the same
+    name; None when there's none (sweep 193: delete, complete and log progress all took the first by name)."""
+    name = str(name or "").strip().lower()
+    named = [m for m in context.missions.all_missions() if m.name.lower() == name]
+    return next((m for m in named if getattr(m, "status", "active") == "active"), named[0] if named else None)
+
+
 def _action_delete_mission(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `delete_mission`: deletes the mission whose name matches. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes). With more than one by that
+    name, the active one is deleted (sweep 193).
     """
-    name = str(arguments.get("name", "")).strip().lower()
-    match = next((m for m in context.missions.all_missions() if m.name.lower() == name), None)
+    match = _mission_named(context, arguments.get("name", ""))
     if match is None:
         return f"I don't have a mission called '{arguments.get('name', '')}'."
     context.missions.delete_mission(match.mission_id)
@@ -1375,13 +1382,11 @@ def _action_delete_mission(context: AppContext, arguments: dict) -> str:
 def _action_complete_mission(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `complete_mission`: marks a mission completed (the store credits its rewards). The same behavior as core/application.py's handler, kept here so headless Core never
     imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes). With more than one by that
-    name, the active one is marked (sweep 192).
+    name, the active one is marked (sweep 192), found by `_mission_named` (sweep 193).
     """
-    name = str(arguments.get("name", "")).strip().lower()
-    named = [m for m in context.missions.all_missions() if m.name.lower() == name]
     # the active one first: an old one by the same name (done or set aside) was being marked, the active left open
     # (sweep 192)
-    match = next((m for m in named if getattr(m, "status", "active") == "active"), named[0] if named else None)
+    match = _mission_named(context, arguments.get("name", ""))
     if match is None:
         return f"I don't have a mission called '{arguments.get('name', '')}'."
     context.missions.update_mission(match.mission_id, status="completed")

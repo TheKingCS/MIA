@@ -52,14 +52,15 @@ def _get_bosses(context, arguments: dict) -> str:
 
 
 def _find_mission(context, words: str):
-    """The active mission the words name, or None."""
+    """The mission the words name, not a set-aside one, the active one first (sweep 193: a finished one by the same
+    name came first), or None."""
     missions = getattr(context, "missions", None)
     said = " ".join(str(words or "").lower().split())
     if missions is None or not said:
         return None
     found = [m for m in missions.all_missions() if m.status != "abandoned"
              and (said in m.name.lower() or m.name.lower() in said)]
-    return found[0] if found else None
+    return next((m for m in found if m.status == "active"), found[0] if found else None)
 
 
 def _make_boss(context, arguments: dict) -> str:
