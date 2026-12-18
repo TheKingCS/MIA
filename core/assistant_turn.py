@@ -9972,7 +9972,10 @@ _OWN_TOOLS = (
     ("list_grocery_list", re.compile(r"^\s*(?:hey mia,? )?(?:what do (?:i|we) (?:need to (?:buy|get|pick up)|need) (?:at|"
                                      r"from) the (?:store|grocery store|market)|what(?:'s| is) on (?:my|the|our) "
                                      r"(?:shopping|grocery) list|what do (?:i|we) need to (?:buy|get) (?:this week|today|"
-                                     r"in town))\s*[?.!]*\s*$", re.I), False),
+                                     r"in town)|(?:i'?m|we'?re|i am|we are) (?:going|heading|stopping) (?:to|by|at) "
+                                     r"(?:the )?[a-z' ]{2,25}?,? (?:so )?what do (?:i|we) need|what do (?:i|we) need "
+                                     r"(?:at|from) (?:walmart|aldi|kroger|costco|target|the grocery|town))\s*[?.!]*\s*$",
+                                     re.I), False),
     # what's ready to pick: his confirmed garden plans' week (core/garden_week; a whole-turn sweep, 2026-12-03: it went
     # to the model); never the honey, a hog or a deer
     ("garden_this_week", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:ready|due) (?:to (?:harvest|pick)|for "
@@ -11051,7 +11054,8 @@ _FORGOT_AT_STORE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i|we) forgot (?:to (?:ge
                               re.I)
 _OUT_OF = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:looks like|so|well|ugh),?\s+)?(?:we'?re|i'?m|we are|i am|we|i)\s+"
                      r"(?:all |completely |totally |almost |nearly )?(?:out of|ran out of|have run out of|are out of|"
-                     r"are almost out of|almost ran out of)\s+([a-z][a-z' ,-]{1,40}?)\s*(?:again|now)?\s*[.!]*\s*$", re.I)
+                     r"are almost out of|almost ran out of|(?:are |is )?(?:running |getting )?low on|(?:are )?running out "
+                     r"of)\s+([a-z][a-z' ,-]{1,40}?)\s*(?:again|now)?\s*[.!]*\s*$", re.I)
 # The foods "we're out of ..." takes for the grocery list without asking (the Fable review: a deny-list let "out of
 # the woods", "out of hope" and "out of diesel" through); anything else is the model's, unless it's already in his
 # pantry or on his list.
@@ -11062,7 +11066,8 @@ _GROCERY_WORDS = frozenset(
     "creamer honey syrup jam jelly peanut ketchup mustard mayo mayonnaise ranch dressing vinegar spices cinnamon "
     "vanilla yeast baking soda powder crackers cookies snacks popcorn tortillas buns bagels muffins broth "
     "soup sauce salsa pickles olives peas spinach broccoli cabbage celery peppers mushrooms avocados avocado "
-    "toilet paper towels napkins dish soap detergent foil wrap trash diapers wipes shampoo toothpaste".split())
+    "toilet paper towels napkins dish soap detergent foil wrap trash diapers wipes shampoo toothpaste "
+    "dog cat food litter treats".split())  # "dog food", "cat litter" (sweep 181)
 _NOT_GROCERIES = re.compile(r"^(?:the |a |an |my |our |here\b|this\b|that\b)|\b(?:feed|hope|reasons?|patience|time|"
                             r"options|ideas|energy|luck|money|cash|gas|fuel|diesel|propane|oil for|firewood|hay)\b", re.I)
 
@@ -11214,6 +11219,50 @@ _ADD_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you
 _REMOVE_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:remove|take|cross|check|scratch|"
                              r"delete) (?P<items>[\w ,'&.-]{2,60}?) (?:off|from|off of) (?:my|the|our) (?:(?:shopping|"
                              r"grocery|groceries) )?list\s*[.!?]*\s*$", re.I)
+# "I got the milk", "we picked up eggs and bread" (sweep 181: "Noted: got the milk." and the list unchanged): checked
+# off only when each is an open line on his list (`_on_grocery_list`)
+_GOT_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:ok(?:ay)?,? )?(?:i|we) (?:just |already |finally )?(?:got|bought|picked "
+                          r"up|grabbed) (?:the |some )?(?P<items>[a-z][a-z ,'&-]{1,60}?)(?: (?:at|from) the (?:store|"
+                          r"market)| already| today| too)?\s*[.!]*\s*$", re.I)
+# "did I already get milk?", "did we get the eggs"
+_GOT_GROCERY_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:did|have) (?:i|we) (?:already )?(?:get|got|buy|bought|pick up|picked "
+                              r"up) (?:the |some |any )?(?P<item>[a-z][a-z '-]{1,30}?)(?: yet| already)?\s*[?.!]*\s*$",
+                              re.I)
+
+
+def _grocery_named(context, words: str, checked: Optional[bool]):
+    """The grocery list line his words name (case and a plural's "s" aside), open, checked or either; None when none."""
+    kitchen = getattr(context, "kitchen", None)
+    if kitchen is None:
+        return None
+    want = re.sub(r"^(?:the|some|a|an)\s+", "", str(words or "").strip().lower()).rstrip("s")
+    try:
+        rows = kitchen.all_grocery_items()
+    except Exception:  # noqa: BLE001  no list then
+        return None
+    return next((g for g in rows if (checked is None or bool(g.checked) == checked)
+                 and g.name.strip().lower().rstrip("s") == want), None)
+
+
+def _on_grocery_list(context, words: str) -> list:
+    """The items his words name ("the milk", "eggs and bread"), only when every one is an open line on his grocery
+    list; [] otherwise, so "I got the mail" or "I got a raise" is never a thing checked off."""
+    items = [i.strip() for i in re.split(r",|\s+and\s+|\s+&\s+", str(words or "")) if i.strip()]
+    found = [_grocery_named(context, i, False) for i in items]
+    return [g.name for g in found] if items and all(found) else []
+
+
+def _grocery_got(context, words: str) -> Optional[str]:
+    """For "did I already get milk?": checked off his list, or still on it; None when it's on neither."""
+    done = _grocery_named(context, words, True)
+    if done is not None and _grocery_named(context, words, False) is None:
+        return f"Yes, {done.name} is checked off your list."
+    still = _grocery_named(context, words, False)
+    if still is not None:
+        return f"Not yet: {still.name} is still on your list."
+    return None
+
+
 # a timer, an alarm at a time, and a note said plainly (a whole-turn sweep, 2026-12-03: each went to the model)
 _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the |an? )?timer for (?P<spec>[\w .-]{1,25}?"
                     r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
@@ -11475,7 +11524,8 @@ def _own_tool_reply(context, prompt: str):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
     a time with no day ("remind me to feed the chickens at 6pm": core/reminders_view.at_time) and a list's items read
     from his words into add_grocery_item ("add milk and eggs to my shopping list", a sweep of 2026-12-03; "to the list"
-    too) or check_off_grocery_item ("remove eggs from the list", `_REMOVE_GROCERY`, sweep 170), a coin, a die or a
+    too) or check_off_grocery_item ("remove eggs from the list", `_REMOVE_GROCERY`, sweep 170; "I got the milk" only when it's an open
+    line on his list, `_GOT_GROCERY`, and "did I already get milk?" said from the list, sweep 181), a coin, a die or a
     number drawn in code (core/chance),
     her grants (list_grants). "How's the homestead?" is its days in one line (core/homestead_health), "how's my
     money this week?" its pulse (core/money_pulse), "what did you learn this week?" the week's learning
@@ -11877,6 +11927,16 @@ def _own_tool_reply(context, prompt: str):
                 return context.assistant_actions.execute(context, "add_grocery_item", {"items": items, "question": said})
             except Exception:
                 log.exception("Couldn't add to the grocery list")
+    bought = _GOT_GROCERY.match(said)  # "I got the milk": checked off when it's on his list (sweep 181)
+    if bought and getattr(context, "assistant_actions", None) is not None:
+        items = _on_grocery_list(context, bought.group("items"))
+        if items:
+            return context.assistant_actions.execute(context, "check_off_grocery_item", {"items": items})
+    asked = _GOT_GROCERY_ASK.match(said)
+    if asked:
+        answered = _grocery_got(context, asked.group("item"))
+        if answered:
+            return answered
     removed = _REMOVE_GROCERY.match(said)
     if removed and getattr(context, "assistant_actions", None) is not None:
         items = [re.sub(r"^(?:the|some|a|an)\s+", "", i.strip(), flags=re.I)
