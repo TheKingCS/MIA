@@ -2879,8 +2879,13 @@ _OWN_TOOLS = (
         r"\s*[?.!]*\s*$", re.I), True),
     # "what time is sunset?": her sun and moon for his town, never a waypoint search (the weather conversation check)
     ("get_sun_moon_info", re.compile(r"^\s*(?:hey mia,? )?(?:what time is|when is|when's|what time's) (?:the )?(?:sunset|sunrise|sun ?up|"
-                                     r"sun ?down)(?: today| tonight)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:when|what "
-                                     r"time) (?:does|will) the sun (?:set|rise|go down|come up)(?: today| tonight)?\s*[?.!]*\s*$|"
+                                     r"sun ?down)(?: today| tonight| tomorrow(?: morning| night)?)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:when|what "
+                                     r"time) (?:does|will|is) the sun (?:set|rise|go down|come up|going to (?:set|rise|come up))"
+                                     r"(?: today| tonight| tomorrow(?: morning| night)?)?\s*[?.!]*\s*$|"
+                                     # the moon (a hundred-and-sixty-eighth mixed sweep, 2026-12-18): moon_tonight says it
+                                     r"^\s*(?:hey mia,? )?(?:when(?:'s| is) the (?:next )?(?:full|new) moon|what(?:'s| is) the "
+                                     r"moon(?: phase)?(?: tonight)?|what phase is the moon(?: in)?(?: tonight)?|is (?:there|it) a "
+                                     r"full moon tonight|how many days (?:until|till|to) the (?:next )?full moon)\s*[?.!]*\s*$|"
                                      r"^\s*(?:hey mia,? )?how much (?:day)?light (?:is |do i have )?left(?: today)?\s*[?.!]*\s*$|"
                                      r"^\s*(?:hey mia,? )?when (?:does|will) it get (?:dark|light)(?: today| tonight| out)?\s*[?.!]*\s*$",
                                      re.I), True),
@@ -9361,6 +9366,10 @@ _OWN_TOOLS = (
                                r"(?:bake|cook) chicken(?: (?:breasts?|thighs?|legs?|drumsticks?|wings?))?(?: (?:at|in the "
                                r"oven)[^?]{0,20})?|how long (?:to|does it take to) (?:bake|cook) chicken (?:breasts?|"
                                r"thighs?|legs?|drumsticks?|wings?)(?: (?:at|in the oven)[^?]{0,20})?|"
+                               # pork chops (sweep 168, 2026-12-18)
+                               r"how long (?:do|should) (?:i|we|you) (?:cook|bake|fry|pan[- ]?fry|sear) (?:a |the )?pork "
+                               r"chops?(?: (?:at|in the oven|on the stove|in a pan)[^?]{0,20})?|how long (?:to|does it take to) "
+                               r"(?:cook|bake|fry) (?:a )?pork chops?(?: (?:at|in the oven|on the stove)[^?]{0,20})?|"
                                # yogurt's time (a sweep, 2026-12-02: it went to the model)
                                r"how long (?:does it take )?to make (?:homemade )?yogh?urt|how long does (?:homemade )?"
                                r"yogh?urt take(?: to make| to set)?|can (?:i|we|you) re-?use (?:my |the )?(?:canning )?lids|why (?:didn'?t|"
@@ -9879,7 +9888,17 @@ _OWN_TOOLS = (
                                r"(?:cold|hot|warm) is it(?: (?:outside|out there|out))?|is it (?:going to|gonna) (?:rain|"
                                r"snow|storm)(?: (?:today|tonight|tomorrow|this afternoon|this week|this weekend))?|will it (?:rain|snow)(?: (?:today|"
                                r"tonight|tomorrow|this afternoon|this week|this weekend))?|do (?:i|we) need (?:a coat|an umbrella|a jacket)(?: "
-                               r"today)?)\s*[?.!]*\s*$", re.I), True),
+                               r"today)?|"
+                               # the forecast, the week's cold and the wind (a hundred-and-sixty-eighth mixed sweep,
+                               # 2026-12-18: each went to the model; say_days gives each day's gusts)
+                               r"what(?:'s| is) the (?:forecast|weather forecast)(?: (?:for )?(?:today|tomorrow|this week|"
+                               r"this weekend|the week))?|"
+                               r"how (?:cold|hot|warm) (?:will it|is it going to|is it gonna) get(?: (?:today|tonight|"
+                               r"tomorrow|this week|this weekend))?|"
+                               r"how windy (?:is it|will it be|is it going to be)(?: (?:today|tonight|tomorrow|this "
+                               r"week))?|is it (?:windy|going to be windy)(?: (?:today|tonight|tomorrow))?|"
+                               r"what(?:'s| is) the wind(?: speed)?(?: (?:today|tonight|tomorrow))?"
+                               r")\s*[?.!]*\s*$", re.I), True),
     ("list_notes", re.compile(r"^\s*(?:hey mia,? )?(?:what notes do (?:i|we) have|(?:show|read)(?: me)? my notes|what(?:'s| is| are) "
                               r"in my notes)\s*[?.!]*\s*$", re.I), False),
     # his budget for the month (a whole-turn sweep, 2026-12-03: it went to the model)
@@ -10018,6 +10037,10 @@ _OWN_TOOLS = (
     # a whole-turn sweep, 2026-12-04 (sweep 160): each went to the model; each its own row, so the older ones stay
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:do|work on|get done|tackle) (?:today|this "
                              r"morning)\s*[?.!]*\s*$", re.I), False),
+    # what to do first (a hundred-and-sixty-eighth mixed sweep, 2026-12-18): the day's list puts what's overdue first;
+    # "I don't know what to do first" stays plan mode's (sweep 123)
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:do|work on|tackle|start (?:on|with)) first"
+                             r"(?: today| this morning)?\s*[?.!]*\s*$", re.I), False),
     ("solar_made", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my|our|the) solar (?:making|producing|putting out|"
                               r"generating)(?: (?:today|right now|now))?\s*[?.!]*\s*$", re.I), False),
     # sweep 167 (2026-12-09, an ordinary weekday): each went to the model, its answer in his records

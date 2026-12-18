@@ -553,6 +553,13 @@ RULES = (
      "drumsticks 35 to 45, wings 40 to 50 (turned once); a whole chicken about 20 minutes a pound at 350 F (tell me its "
      "weight). Done is 165 F inside at the thickest part, never touching bone: a thermometer, not the clock. Rest it 5 "
      "minutes."),
+    # pork chops, on the stove or in the oven (a hundred-and-sixty-eighth mixed sweep, 2026-12-18: it went to the
+    # model); never smoked, kept or a dog's
+    (r"^(?![^?]*\b(?:smok\w*|last|keep|fridge|freez\w*|dogs?|cats?|leftover|cooked)\b)[^?]*\bhow long\b[^?]*\b(?:cook|"
+     r"bake|fry|pan[- ]?fry|sear|roast)\w*\b[^?]*\bpork chops?\b",
+     "Pork chops: about 1 inch thick, sear 4 to 5 minutes a side in a hot pan, or bake at 400 F for 15 to 20 minutes "
+     "(bone-in a little longer, thin ones less). Done is 145 F inside at the thickest part, then rest 3 minutes: a "
+     "little pink is fine at that temperature. A thermometer, not the clock, keeps them from drying out."),
     # on the stove, never cooked rice or a pressure cooker's (the review)
     (r"^(?![^?]*\b(?:cooked|leftover|sit|out|pressure|instant pot|rice cooker|microwave)\b)[^?]*?(?:\bhow (?:do|should|"
      r"can|to) (?:i |we |you )?(?:cook|make) (?:white |brown |plain )?rice\b|\bhow (?:much water|long)\b[^?]*\b(?:cook|"

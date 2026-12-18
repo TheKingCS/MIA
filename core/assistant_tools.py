@@ -3027,7 +3027,7 @@ class AssistantTools:
     def _action_get_sun_moon_info(context: AppContext, arguments: dict) -> str:
         """Assistant tool `get_sun_moon_info`: today's sunrise, sunset and moon phase (the Navigation module's
         summary) with the moon tonight (core/sun_moon.moon_tonight: days to the full or new moon, moonrise and
-        moonset), at a named waypoint, else his town (core/weather.place; his town's own exact name given as a
+        moonset), for tomorrow when his words say so, at a named waypoint, else his town (core/weather.place; his town's own exact name given as a
         waypoint is his town, a saved waypoint's name always the waypoint), with the daylight left when his words ask. Returns the reply in words (an unknown waypoint, or no town yet, says so; nothing changes).
         One reading of the moon: the summary's four-bucket phase line is left out, so the reply never says Full Moon
         beside 6 days past it."""
@@ -3054,6 +3054,10 @@ class AssistantTools:
                         "or name a saved waypoint.")
             lat, lon, label = town["lat"], town["lon"], town["name"] or "your town"
         today = _date.today()
+        if re.search(r"\btomorrow\b", str(arguments.get("question") or ""), re.I):  # sunrise tomorrow (sweep 168)
+            from datetime import timedelta as _td
+
+            today, label = today + _td(days=1), f"{label}, tomorrow"
         sun_lines = [line for line in format_sun_moon_summary(lat, lon, today).splitlines()
                      if not line.startswith("Moon phase:")]  # one reading of the moon: moon_tonight's (review 2026-11-24)
         said = f"For {label}: " + "\n".join(sun_lines + [moon_tonight(lat, lon, today)])

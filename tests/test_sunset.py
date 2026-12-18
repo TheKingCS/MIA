@@ -13,12 +13,16 @@ from core import assistant_turn
 
 
 def test_the_words_reach_the_sun():
+    """Sunset, sunrise (today's or tomorrow's) and the daylight left reach the sun tool; a sunset cruise and a sunrise
+    service never do."""
     pattern = next(p for n, p, _w in assistant_turn._OWN_TOOLS if n == "get_sun_moon_info")
     for words in ("what time is sunset?", "when is sunrise?", "when does the sun go down?",
                   "how much daylight is left?"):
         assert pattern.match(words), words
     assert not pattern.match("what time is the sunset cruise?")
-    assert not pattern.match("when is sunrise tomorrow?")  # today's only: the model's
+    # tomorrow is the tool's since sweep 168 (2026-12-18): it reads "tomorrow" and answers for that day
+    assert pattern.match("when is sunrise tomorrow?")
+    assert not pattern.match("when is the sunrise service tomorrow?")
 
 
 def test_his_town_given_as_a_waypoint_is_his_town(monkeypatch):
