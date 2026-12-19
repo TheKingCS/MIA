@@ -38,6 +38,30 @@ _ASK = re.compile(_LEAD + r"is (?:a )?(?:(?:blood pressure|bp) (?:of )?)?" + _PA
                   r"(?:good|ok|okay|normal|high|too high|low|bad|healthy|fine)\s*[?.!]*\s*$", re.I)
 _TOOK = re.compile(_LEAD + r"i (?:just |already )?(?:took|have taken|'ve taken) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
                    r"(?: (?:this morning|tonight|today|already|just now|now))?\s*[.!]*\s*$", re.I)
+# "add my blood pressure pill, taken at 8 am": the sentence her own reply tells him to say (sweep 208: it went to the
+# model); one or two times, each with am or pm or an hour of the clock
+_TIME = r"\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?"
+_ADD = re.compile(_LEAD + r"(?:please )?add my (?P<what>[a-z][a-z0-9 -]{1,30}?),? (?:taken |take it |i take it )?(?:at|every "
+                  r"day at|each day at|daily at) (?P<t1>" + _TIME + r")(?: and (?:at )?(?P<t2>" + _TIME + r"))?"
+                  r"\s*[.!]*\s*$", re.I)
+_SUPPLEMENT = re.compile(r"\b(?:vitamins?|supplements?|fish oil|magnesium|zinc|iron|calcium|probiotics?|multivitamins?|"
+                         r"melatonin|creatine|protein)\b", re.I)
+
+
+def _clock(said: str) -> Optional[str]:
+    """Pure logic. "8 am" is 08:00, "8:30 pm" 20:30, "20:00" itself; an hour alone (1 to 12, no am or pm) is the
+    morning's; None when it isn't a time of day."""
+    found = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?", said.strip(), re.I)
+    if not found:
+        return None
+    hour, minute, half = int(found.group(1)), int(found.group(2) or 0), (found.group(3) or "").lower()[:1]
+    if half == "p" and hour < 12:
+        hour += 12
+    elif half == "a" and hour == 12:
+        hour = 0
+    return f"{hour:02d}:{minute:02d}" if hour < 24 and minute < 60 else None
+
+
 _DID = re.compile(_LEAD + r"did i (?:take|already take|remember to take) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
                   r"(?: (?:today|this morning|tonight|yet))?\s*[?.!]*\s*$", re.I)
 _LOST = re.compile(_LEAD + r"how (?:much|many pounds|many kilos|many lbs?)(?: weight)? (?:have i|did i) (?:lost|lose|"
@@ -107,8 +131,9 @@ def _meds_named(context, what: str) -> list[dict]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """His blood pressure kept or read, a dose taken or asked about, the weight lost, or a weight goal set (see the
-    module), or None for anything else."""
+    """His blood pressure kept or read, a medication added with its times ("add my blood pressure pill, taken at 8
+    am", `_ADD`, sweep 208), a dose taken or asked about, the weight lost, or a weight goal set (see the module), or
+    None for anything else."""
     said = str(words or "").replace("’", "'")
     today = today or date.today()
     found = _READING.match(said) or _ASK.match(said)
@@ -129,6 +154,14 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             kept = ""
         lead = "Logged your blood pressure. " if kept and "couldn't" not in kept.lower() else ""
         return lead + read[:1].upper() + read[1:]
+    added = _ADD.match(said)
+    if added and _store(context) is not None:  # "add my blood pressure pill, taken at 8 am" (sweep 208)
+        times = [t for t in (_clock(added.group("t1")), _clock(added.group("t2") or "")) if t]
+        if times:
+            what = added.group("what").strip()
+            return context.assistant_actions.execute(context, "add_medication", {
+                "name": what, "times": ", ".join(times),
+                "kind": "Supplement" if _SUPPLEMENT.search(what) else "Medication"})
     found = _TOOK.match(said)
     if found and _store(context) is not None:
         what = found.group("what").strip()

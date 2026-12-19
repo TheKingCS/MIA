@@ -306,12 +306,15 @@ def log_words(problems: list[dict]) -> str:
 
 def reply(context, text: str) -> Optional[str]:
     """"check my PC", "check the network", "is there room for a big download?": the check-up, in plain lines; "any
-    errors in your log?": the log's newest problems (log_words)."""
+    errors in your log?": the log's newest problems (log_words). A checkup said without the PC, the computer or MIA
+    ("when is my next checkup") is his doctor's, never this (sweep 208)."""
     low = " ".join(str(text or "").lower().split())
     if any(w in low for w in _LOG_ASK):
         return log_words(recent_problems())
     if not any(w in low for w in ("check", "diagnos", "room for", "is my pc", "is the pc")):
         return None
+    if re.search(r"\bcheck-?ups?\b", low) and not re.search(r"\b(?:pc|computer|system|yourself|mia|machine)\b", low):
+        return None  # "when is my next checkup" is his doctor's (sweep 208: it got the PC's check-up)
     for key, words in _ASK:
         if any(w in low for w in words):
             try:
