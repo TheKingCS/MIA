@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2892 files, 588,061 lines; 2892 files describe themselves; 29,101 of 29,248 classes and functions are documented.
+2894 files, 588,336 lines; 2894 files describe themselves; 29,116 of 29,263 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-970 files, 329,534 lines; 13,727 of 13,805 classes and functions documented
+971 files, 329,718 lines; 13,733 of 13,811 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -692,6 +692,7 @@
 - `core/receipt_match.py`: A scanned receipt fills in a recipe's Bought It (Zac, 2026-10-17; the next step after crafting recipes, DEC-0030). The inbox already reads a receipt's lines (core/inbox_classify.receipt_items: description, amount, quantity, unit price) and keeps them on the expense it files into the Budget. Here eac
 - `core/receivables.py`: Who owes him money (Jarvis brainstorm, round 3: his businesses). "Who owes me?" (`say`) reads his orders (core/business_book.py) for what's still unpaid: each order's price less the payments taken on it (the workshop ledger's revenue entries, as `order.pay` records them), never a cancelled one, olde
 - `core/receiver_indicators.py`: The Protocol boundary between `core/voice_loop.py` and the Receiver's physical feedback hardware (recording LED, e-paper status display, vibration motor — docs/HARDWARE.md's "Modular Backpack" section).
+- `core/recipe_said.py`: What it is: a saved recipe read out, and his recipes found by what's in them (sweep 197): "show me the venison chili recipe", "double the biscuit recipe", "halve the cornbread recipe", "what recipes use squash". Each had gone to the model, which has no way to read his recipe book and could make one 
 - `core/record_actions.py`: The shared machinery behind the web's "add, edit, delete anything" (2026-10-06, DEC-0017). A screen's records are described once, as a `Record` with its `Field`s and the store methods that add, update and delete it; from that come its action kinds on the contract in core/actions.py (Propose → Approv
 - `core/record_import.py`: A file nobody planned for becomes a record set and a screen (ACAF step 4, DEC-0088/0089; `docs/ACAF_REVIEW.md` section 6: "an import with no store becomes a record set and a screen"). A spec, not code: a CSV's columns are read by code, each given a type from what's in it (a date, money, a number, a 
 - `core/record_sets.py`: A home for information MIA has no store for (DEC-0089; ACAF, `docs/ACAF_REVIEW.md` section 3.4). Every other store is made for one thing: bills, the flock, workouts. A *record set* is a typed list a person or MIA defines: its fields (text, number, money, date, choice, yes/no) and whose it is. "The s
@@ -1276,7 +1277,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1498 files, 171,632 lines; 12,922 of 12,991 classes and functions documented
+1499 files, 171,723 lines; 12,931 of 13,000 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2060,6 +2061,7 @@
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_five.py`: A hundred-and-ninety-fifth mixed day (2026-12-18): money owed both ways and the small sums of a day.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_four.py`: A hundred-and-ninety-fourth mixed day (2026-12-18): cancelling and removing things by name, in code. *(1 undocumented)*
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_one.py`: A hundred-and-ninety-first mixed day (2026-12-18): planning the day and the week.
+- `tests/test_mixed_day_sweep_one_hundred_and_ninety_seven.py`: A hundred-and-ninety-seventh mixed day (2026-12-18): cooking and meals.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_six.py`: A hundred-and-ninety-sixth mixed day (2026-12-18): an evening at home.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_three.py`: A hundred-and-ninety-third mixed day (2026-12-18): a mission's name acts on the current mission.
 - `tests/test_mixed_day_sweep_one_hundred_and_ninety_two.py`: A hundred-and-ninety-second mixed day (2026-12-18): a job said done closes its mission.

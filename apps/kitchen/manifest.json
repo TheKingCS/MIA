@@ -83,7 +83,9 @@
       "canned_this_year",
       "cup_weight",
       "kitchen_swap",
-      "making_food"
+      "making_food",
+      "show_recipe",
+      "recipes_using"
     ],
     "actions": [
       "cooking.back",
@@ -198,7 +200,9 @@
       "canned_this_year": "observe",
       "cup_weight": "observe",
       "kitchen_swap": "observe",
-      "making_food": "observe"
+      "making_food": "observe",
+      "show_recipe": "observe",
+      "recipes_using": "observe"
     },
     "outside": []
   },

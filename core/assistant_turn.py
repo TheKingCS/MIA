@@ -488,7 +488,7 @@ def _later_day(found, today):
 # "add a meeting with the bank on Tuesday at 2", "schedule an oil change for next Thursday morning": an event said
 # as one, read as the reminder it is (sweep 191: each went to the model); never a list ("add X to my list")
 _ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|put|schedule|set up|book|make)\s+(?:an?\s+|the\s+)?"
-                        r"(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for)\s+)?(?P<when>(?:this\s+|next\s+)?"
+                        r"(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to)\s+)?(?P<when>(?:this\s+|next\s+)?"
                         r"(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
                         r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?)"
                         r"(?:\s+(?:on|to) (?:my|the) calendar)?\s*[.!]?\s*$", re.I)
@@ -783,7 +783,8 @@ def _period_reminder_reply(context, prompt: str):
 def _reminder_reply(context, prompt: str, titled: bool = False):
     """"Remind me to check the oil Saturday", in code (live sweep, 2026-11-25: offered the alarms, the model called no
     tool and said "You've been reminded"): what and the day his words name (and a time, when said) go on his calendar
-    through add_calendar_event, so it's undoable like any change of hers. A time with no day stays the alarms'; a
+    through add_calendar_event, so it's undoable like any change of hers ("add tacos to Tuesday" puts a saved recipe of
+    his on that day's dinner in the meal plan instead, core/recipe_said.plan_said, sweep 197). A time with no day stays the alarms'; a
     repeating one ("every Saturday") the model's. None otherwise.
     "Tonight" or "evening" with an hour and no am or pm is the evening's.
     Evening only for "tonight" or a day's evening; "tonight at 12" sets no time.
@@ -809,6 +810,11 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
         when = added.group("when")
         what = re.sub(r"\s+(?:on|to|in)\s+(?:my|the)\s+calendar$", "", added.group("what"), flags=re.I)
+        from core import recipe_said
+
+        planned = recipe_said.plan_said(context, what, when)  # "add tacos to Tuesday": a recipe of his, the meal plan
+        if planned:
+            return planned
         prompt = f"remind me to {what} " + ("" if re.match(r"(?:this|next)\b", when, re.I) else "on ") + when
     later = _REMIND_LATER.match(prompt.replace("’", "'"))
     if later and not re.search(r"\b(?:every|each)\b|\b(?:before|by|until|till|after|and|or|on|for)$", later.group("what"),
@@ -10213,6 +10219,17 @@ _OWN_TOOLS = (
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
                             r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )this "
                             r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
+    # a saved recipe read out or scaled, and recipes by a food (core/recipe_said, sweep 197: the model's); the gate
+    # needs a saved recipe of his by that name
+    ("show_recipe", re.compile(r"^\s*(?:hey mia,?\s+)?(?:can you\s+|please\s+)?(?:(?:show|read|give|tell|pull up|bring up|"
+                               r"open)\s+(?:me\s+)?(?:the\s+|my\s+|our\s+)?(?:recipe for\s+)?[a-z' -]{2,40}?\s+recipe|"
+                               r"(?:show|read|give|tell|pull up)\s+(?:me\s+)?the recipe for\s+[a-z' -]{2,40}?|"
+                               r"(?:double|triple|quadruple|halve|half)\s+(?:the\s+|my\s+|our\s+)?[a-z' -]{2,40}?\s+recipe"
+                               r"(?:\s+for\s+\d{1,2}(?:\s+people)?)?|(?:show|read|give)\s+(?:me\s+)?the\s+[a-z' -]{2,40}?"
+                               r"\s+recipe\s+for\s+\d{1,2}(?:\s+people)?)\s*[?.!]*\s*$", re.I), True),
+    ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what|which) (?:of my |of our )?recipes (?:use|have|call for|"
+                                 r"need|include|are made with|with)\s+[a-z' -]{2,30}?(?:\s+in (?:them|it))?\s*[?.!]*\s*$",
+                                 re.I), True),
     # "what do I need to do before bed", "what's left tonight" (sweep 196: the model's)
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|have) (?:i|we) (?:still )?(?:got |need |have )?to do|what(?:'s| "
                              r"is) left(?: to do)?|what else (?:do|should) (?:i|we) do) (?:before bed|tonight|this evening|"
@@ -12818,7 +12835,7 @@ def _own_tool_for(context, said: str):
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
-    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, eggs on hand only with a flock (the eggs laid always the flock's, which says when there's none yet: sweep 196), a
+    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, a saved recipe read out only when he has one by that name (core/recipe_said, sweep 197), eggs on hand only with a flock (the eggs laid always the flock's, which says when there's none yet: sweep 196), a
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has and words it has an answer for (its "" goes to the model), a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
@@ -13184,6 +13201,11 @@ def _own_tool_for(context, said: str):
                 and not re.search(r"\b(?:lay|laid|this week|this month|so far|hens|chickens|girls)\b", said, re.I) \
                 and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
             continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"
+        if name == "show_recipe":
+            from core import recipe_said
+
+            if recipe_said.show(context, said) is None:
+                continue  # no saved recipe of his by that name: the model's (sweep 197)
         if name == "what_to_preserve" and re.search(r"\b(?:jars|quarts|pints) of\b|\bhow much (?:[a-z]+ )?[a-z]+ (?:do|"
                                                     r"should|would) (?:i|we)\b", said, re.I):  # one crop's form
             from core import food_plan
