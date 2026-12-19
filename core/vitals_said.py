@@ -38,6 +38,12 @@ _ASK = re.compile(_LEAD + r"is (?:a )?(?:(?:blood pressure|bp) (?:of )?)?" + _PA
                   r"(?:good|ok|okay|normal|high|too high|low|bad|healthy|fine)\s*[?.!]*\s*$", re.I)
 _TOOK = re.compile(_LEAD + r"i (?:just |already )?(?:took|have taken|'ve taken) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
                    r"(?: (?:this morning|tonight|today|already|just now|now))?\s*[.!]*\s*$", re.I)
+# "what medications do I take?", "when do I take my next pill?": his list with its times and today's doses (sweep 209:
+# the model's)
+_MEDS_ASK = re.compile(_LEAD + r"(?:what (?:medications?|meds|medicines?|pills|prescriptions|supplements|vitamins) "
+                       r"(?:do i take|am i (?:on|taking)|do i have)|what am i taking|when (?:do|should) i take my next "
+                       r"(?:pill|dose|med(?:ication|icine)?s?)|(?:list|read me|show me) my (?:medications|meds|pills|"
+                       r"supplements))\s*[?.!]*\s*$", re.I)
 # "add my blood pressure pill, taken at 8 am": the sentence her own reply tells him to say (sweep 208: it went to the
 # model); one or two times, each with am or pm or an hour of the clock
 _TIME = r"\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?"
@@ -131,7 +137,7 @@ def _meds_named(context, what: str) -> list[dict]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """His blood pressure kept or read, a medication added with its times ("add my blood pressure pill, taken at 8
+    """His blood pressure kept or read, his medications asked (`_MEDS_ASK`, sweep 209), a medication added with its times ("add my blood pressure pill, taken at 8
     am", `_ADD`, sweep 208), a dose taken or asked about, the weight lost, or a weight goal set (see the module), or
     None for anything else."""
     said = str(words or "").replace("’", "'")
@@ -154,6 +160,8 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             kept = ""
         lead = "Logged your blood pressure. " if kept and "couldn't" not in kept.lower() else ""
         return lead + read[:1].upper() + read[1:]
+    if _MEDS_ASK.match(said) and _store(context) is not None:  # his medications and their times (sweep 209)
+        return context.assistant_actions.execute(context, "get_health", {"what": "meds"})
     added = _ADD.match(said)
     if added and _store(context) is not None:  # "add my blood pressure pill, taken at 8 am" (sweep 208)
         times = [t for t in (_clock(added.group("t1")), _clock(added.group("t2") or "")) if t]

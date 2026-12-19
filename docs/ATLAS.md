@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2906 files, 589,105 lines; 2906 files describe themselves; 29,164 of 29,311 classes and functions are documented.
+2907 files, 589,139 lines; 2907 files describe themselves; 29,166 of 29,313 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-972 files, 330,051 lines; 13,743 of 13,821 classes and functions documented
+972 files, 330,059 lines; 13,743 of 13,821 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1278,7 +1278,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1510 files, 172,159 lines; 12,969 of 13,038 classes and functions documented
+1511 files, 172,185 lines; 12,971 of 13,040 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2170,6 +2170,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_eight.py`: A two-hundred-and-eighth mixed day (2026-12-19): medications and the doctor.
 - `tests/test_mixed_day_sweep_two_hundred_and_five.py`: A two-hundred-and-fifth mixed day (2026-12-19): practice and learning.
 - `tests/test_mixed_day_sweep_two_hundred_and_four.py`: A two-hundred-and-fourth mixed day (2026-12-19): house chores on a rainy day.
+- `tests/test_mixed_day_sweep_two_hundred_and_nine.py`: A two-hundred-and-ninth mixed day (2026-12-19): his medications asked.
 - `tests/test_mixed_day_sweep_two_hundred_and_one.py`: A two-hundred-and-first mixed day (2026-12-19): an evening at home.
 - `tests/test_mixed_day_sweep_two_hundred_and_seven.py`: A two-hundred-and-seventh mixed day (2026-12-19): a project's day.
 - `tests/test_mixed_day_sweep_two_hundred_and_six.py`: A two-hundred-and-sixth mixed day (2026-12-19): plans, events and people.
