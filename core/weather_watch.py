@@ -393,19 +393,23 @@ def rain_inches(said: str) -> Optional[float]:
 _RAIN_ASK = re.compile(r"^\s*(?:hey mia,? )?how much (?:rain|rainfall) (?:did|have) (?:we|i) (?:get|got|gotten|had|have)"
                        r"(?: (?P<when>today|yesterday|this week|this month|this year|so far(?: this (?:week|month|year))?|"
                        r"lately))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how much (?:rain|rainfall) (?:fell|came down)"
-                       r"(?: (?P<when2>today|yesterday|this week|this month|this year|lately))?\s*[?.!]*\s*$", re.I)
+                       r"(?: (?P<when2>today|yesterday|this week|this month|this year|lately))?\s*[?.!]*\s*$|"
+                       # said short ("how much rain this month?", sweep 222: it went to the model)
+                       r"^\s*(?:hey mia,? )?how much (?:rain|rainfall)(?: (?:have we had|so far))? (?P<when3>today|"
+                       r"yesterday|this week|this month|this year)\s*[?.!]*\s*$", re.I)
 
 
 def rain_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
     """What his rain gauge logged, said (a period asked: today, yesterday, this week (the last seven days), this month,
-    this year; "lately" and none said are the week): the total, the days it fell, the biggest day. None when the words
+    this year; "lately" and none said are the week; "how much rain this month?" said short too, sweep 222): the
+    total, the days it fell, the biggest day. None when the words
     aren't a rain question or there's no data logger; with nothing logged, how to log it."""
     found = _RAIN_ASK.match((text or "").replace("\u2019", "'"))
     logger = getattr(context, "data_logger", None)
     if not found or logger is None:
         return None
     today = today or date.today()
-    when = (found.group("when") or found.group("when2") or "this week").lower().replace("so far this ", "this ")
+    when = (found.group("when") or found.group("when2") or found.group("when3") or "this week").lower().replace("so far this ", "this ")
     when = {"so far": "this year", "lately": "this week"}.get(when, when)
     start = {"today": today, "yesterday": today - timedelta(days=1), "this week": today - timedelta(days=6),
              "this month": today.replace(day=1), "this year": today.replace(month=1, day=1)}[when]
@@ -421,7 +425,7 @@ def rain_said(context, text: str, today: Optional[date] = None) -> Optional[str]
                 "keep it for the garden's watering.")
     total = round(sum(days.values()), 2)
     wettest = max(days.items(), key=lambda kv: kv[1])
-    line = f"{total:g} inches of rain logged {span}"
+    line = f"{total:g} {'inch' if total == 1 else 'inches'} of rain logged {span}"  # never "1 inches" (sweep 222)
     if len(days) > 1:
         line += f", over {len(days)} days; the most was {wettest[1]:g} inches on {date.fromisoformat(wettest[0]):%A, %B} " \
                 f"{date.fromisoformat(wettest[0]).day}"

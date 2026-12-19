@@ -64,7 +64,7 @@ def test_what_isnt_a_log():
 
 
 def test_rain_said_in_inches_right():
-    """"1 inch", never "1 inches"."""
+    """"1 inch", never "1 inches"; the week's only rain said as its first (sweep 222)."""
     from core import assistant_today_actions, weather_watch
 
     class Logger:
@@ -89,7 +89,7 @@ def test_rain_said_in_inches_right():
         said = assistant_today_actions._action_log_rain(context, {"amount": "an inch"})
     finally:
         weather_watch.rain_this_week = real
-    assert said == "Logged 1 inch of rain. That's 1 this week."
+    assert said == "Logged 1 inch of rain, the first this week."  # the week's only rain (sweep 222's wording)
 
 
 def test_what_the_review_found():

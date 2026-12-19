@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2920 files, 590,045 lines; 2920 files describe themselves; 29,215 of 29,362 classes and functions are documented.
+2921 files, 590,125 lines; 2921 files describe themselves; 29,220 of 29,367 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 330,490 lines; 13,747 of 13,825 classes and functions documented
+973 files, 330,509 lines; 13,747 of 13,825 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1523 files, 172,660 lines; 13,016 of 13,085 classes and functions documented
+1524 files, 172,721 lines; 13,021 of 13,090 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2188,6 +2188,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_twelve.py`: A two-hundred-and-twelfth mixed day (2026-12-19): money in an ordinary week.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty.py`: A two-hundred-and-twentieth mixed day (2026-12-19): Saturday errands and the truck.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty_one.py`: A two-hundred-and-twenty-first mixed day (2026-12-19): bills, subscriptions and papers.
+- `tests/test_mixed_day_sweep_two_hundred_and_twenty_two.py`: A two-hundred-and-twenty-second mixed day (2026-12-19): the weather.
 - `tests/test_mixed_day_sweep_two_hundred_and_two.py`: A two-hundred-and-second mixed day (2026-12-19): planning the garden in winter.
 - `tests/test_model_bench.py`: The model test (core/model_bench.py) and the llama.cpp backend (core/llm_manager.OpenAIBackend), 2026-10-07, DEC-0019: scoring follows the live check's rules, the frozen cases match the golden set, and the backend speaks llama-server's chat API, tested against a tiny fake server on 127.0.0.1.
 - `tests/test_model_fit.py`: Her model fitted to the graphics card on whatever PC the portable drive starts (DEC-0308, core/model_fit.py): the cards read from Linux's own listing (an AMD card's memory; Intel and an NVIDIA card without its driver not usable), the step down from his choice to what fits, never up past it, a model 

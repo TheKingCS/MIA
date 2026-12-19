@@ -283,7 +283,8 @@ def _action_set_weather_place(context, arguments: dict) -> str:
 def _action_log_rain(context, arguments: dict) -> str:
     """Rainfall off his gauge, kept in the data logger in inches (core/weather_watch.RAIN_SERIES), dated the day it fell
     when he says ("Saturday"); the same amount again within a day is said, not added twice; a trace isn't counted.
-    Said back with the week's total, "1 inch" never "1 inches"."""
+    Said back with the week's total in inches ("1 inch" never "1 inches"), or as the week's first when it's the only
+    rain logged this week (sweep 222)."""
     from core import weather_watch as ww
 
     from datetime import datetime, timedelta
@@ -312,7 +313,11 @@ def _action_log_rain(context, arguments: dict) -> str:
                        profile_id=person_id(context))
     week = ww.rain_this_week(context)
     unit = "inch" if inches == 1 else "inches"  # "1 inch", never "1 inches" (a sweep, 2026-12-03)
-    return f"Logged {inches:g} {unit} of rain. That's {week:g} this week." if week else f"Logged {inches:g} {unit}."
+    if not week:
+        return f"Logged {inches:g} {unit}."
+    if abs(week - inches) < 0.005:  # the week's only rain (sweep 222: "That's 1 this week" after logging 1 inch)
+        return f"Logged {inches:g} {unit} of rain, the first this week."
+    return f"Logged {inches:g} {unit} of rain. That's {week:g} {'inch' if week == 1 else 'inches'} this week."
 
 
 def _action_should_i_water(context, arguments: dict) -> str:

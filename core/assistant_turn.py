@@ -7508,7 +7508,10 @@ _OWN_TOOLS = (
                                  r"(?:there|it) (?:a )?(?:frost|freeze) (?:tonight|coming tonight|warning tonight)|(?:should|do) "
                                  r"(?:i|we) (?:need to )?cover (?:my |the |our )?(?:plants|garden|tomatoes|peppers|beds|crops)(?: "
                                  r"tonight)?|is it (?:going to be )?cold enough (?:tonight )?to (?:kill|hurt|frost) (?:my |the )?"
-                                 r"(?:plants|garden|tomatoes))\s*[?.!]*\s*$", re.I), True),
+                                 r"(?:plants|garden|tomatoes)|"
+                                 # potted plants brought in (sweep 222: it went to the model)
+                                 r"(?:should|do) (?:i|we) (?:need to )?bring (?:in )?(?:my |the |our )?(?:potted )?(?:plants|"
+                                 r"pots|flowers|herbs|houseplants)(?: in| inside)?(?: tonight)?)\s*[?.!]*\s*$", re.I), True),
     ("next_freeze", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| will)? (?:the )?next (?:freeze|frost|hard freeze)(?: be)?|when "
                                r"(?:is|will) it (?:freeze|frost) next)\s*[?.!]*\s*$", re.I), True),
     ("next_rain", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:is it|will it|'s it) (?:going to |gonna )?rain(?: next)?|when(?:'s| is| "
@@ -10370,7 +10373,14 @@ _OWN_TOOLS = (
                                r"tomorrow|this week|this weekend))?|"
                                r"how windy (?:is it|will it be|is it going to be)(?: (?:today|tonight|tomorrow|this "
                                r"week))?|is it (?:windy|going to be windy)(?: (?:today|tonight|tomorrow))?|"
-                               r"what(?:'s| is) the wind(?: speed)?(?: (?:today|tonight|tomorrow))?"
+                               r"what(?:'s| is) the wind(?: speed)?(?: (?:today|tonight|tomorrow))?|"
+                               # the weather asked plainly, the humidity and the snow coming (sweep 222: each went to
+                               # the model while the rest of the forecast didn't)
+                               r"(?:what(?:'s| is)|how(?:'s| is)) the weather(?: like)?(?: (?:today|tonight|tomorrow|"
+                               r"outside|out there|right now|this weekend|this week))?|what(?:'s| is) it like "
+                               r"(?:outside|out there)|what(?:'s| is) the humidity(?: (?:today|right now|now))?|"
+                               r"how much snow (?:are we (?:getting|supposed to get)|will we get|is (?:coming|on the way|"
+                               r"forecast))(?: (?:today|tonight|tomorrow|this week|this weekend))?"
                                r")\s*[?.!]*\s*$", re.I), True),
     ("list_notes", re.compile(r"^\s*(?:hey mia,? )?(?:what notes do (?:i|we) have|(?:show|read)(?: me)? my notes|what(?:'s| is| are) "
                               r"in my notes)\s*[?.!]*\s*$", re.I), False),

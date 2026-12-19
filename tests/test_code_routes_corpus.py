@@ -33,7 +33,9 @@ EVERYDAY = (
     "I lit a fire in the wood stove", "the creek is up after the rain", "how's the garden doing?",
     # ("is it going to freeze tonight?" is the forecast's frost tonight since the ninety-seventh sweep, like "will it
     # frost tonight?": tests/test_ninety_seventh_sweep.py)
-    "what's the weather tomorrow?", "I started the tomato seeds today",
+    # ("what's the weather tomorrow?" is the forecast's get_weather since sweep 222, with the rest of the forecast:
+    # tests/test_mixed_day_sweep_two_hundred_and_twenty_two.py)
+    "I started the tomato seeds today",
     "the fire pit project is going well", "how much feed is left?", "the goats got out again",
     "how do i tell if my dog has mites", "what should i do about head lice", "how do I clean the water tank",
     # ("how do I build a fire pit" is kept in code now, shop_facts' OUTDOOR row with its burn rules and distances: an
