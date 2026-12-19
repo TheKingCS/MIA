@@ -11810,6 +11810,71 @@ _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the 
                     r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
                     r"(?:minutes?|mins?|hours?|hrs?)) timer)(?: for (?:the )?(?P<what>[a-z][a-z ]{1,30}?))?\s*[.!]*\s*$",
                     re.I)
+# "turn off my alarm", "turn off the wake up alarm", "turn off all my alarms", "delete the 5:30 alarm", "cancel my
+# alarm" (sweep 226: each went to the model): switch_alarm (kept, just off) or delete_alarm, never a timer's
+_ALARM_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?P<verb>turn off|turn on|switch off|switch on|shut off|disable|"
+                         r"enable|delete|remove|cancel|get rid of) (?P<all>all (?:of )?)?(?:my |the |our )?(?:(?P<label>[a-z][a-z' ]"
+                         r"{1,25}?) |(?P<time>\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?) )?alarms?"
+                         r"(?: (?:for|at) (?P<time2>\d{1,2}(?::\d{2})?\s*(?:am|pm)?))?(?: for (?:tomorrow|tonight))?)\s*[.!]?\s*$",
+                         re.I)
+
+
+def _alarm_said(context, said: str):
+    """For "turn off my alarm", "turn on the wake up alarm", "turn off all my alarms", "delete the 5:30 alarm" (sweep
+    226): the alarm named by its label or its time, else his one alarm on, through switch_alarm (off, kept) or
+    delete_alarm; two or more and none named are listed and asked about, never guessed. None when the words aren't
+    that or there's no alarm store or tool."""
+    found = _ALARM_SAID.match(said.replace("’", "'"))
+    store = getattr(context, "alarms", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or store is None or actions is None:
+        return None
+    verb = found.group("verb").lower()
+    delete = verb in ("delete", "remove", "cancel", "get rid of")
+    on = verb in ("turn on", "switch on", "enable")
+    try:
+        alarms = list(store.all_alarms())
+    except Exception:  # noqa: BLE001  no alarms then
+        return None
+    if not alarms:
+        return "You don't have any alarms set."
+    label = (found.group("label") or "").strip().lower()
+    if label in ("timer", "kitchen", "focus"):
+        return None  # a timer's, never an alarm's
+    clock = found.group("time") or found.group("time2")
+    if clock:
+        h, _, m = clock.lower().replace(".", "").replace(" ", "").rstrip("apm").partition(":")
+        hour, minute = int(h), int(m or 0)
+        pm = "p" in clock.lower()
+        if pm and hour < 12:
+            hour += 12
+        wanted = {f"{hour:02d}:{minute:02d}"} | ({f"{hour + 12:02d}:{minute:02d}"} if not pm and hour < 12 and
+                                                  "a" not in clock.lower() else set())
+        chosen = [a for a in alarms if a.time in wanted]
+    elif label and label not in ("my", "the"):
+        chosen = [a for a in alarms if a.label.lower() == label] or [a for a in alarms if label in a.label.lower()]
+    elif found.group("all"):
+        chosen = [a for a in alarms if a.enabled != on] if not delete else alarms
+    else:
+        live = [a for a in alarms if a.enabled != on] if not delete else alarms
+        if len(live) > 1:
+            names = "; ".join(f"{a.label} at {a.time}" for a in live)
+            return f"Which one? {names}."
+        chosen = live
+    if not chosen:
+        return ("I don't have that alarm. Your alarms: "
+                + "; ".join(f"{a.label} at {a.time}" + ("" if a.enabled else " (off)") for a in alarms) + ".")
+    if len(chosen) > 1 and not found.group("all"):
+        return "Which one? " + "; ".join(f"{a.label} at {a.time}" for a in chosen) + "."
+    said_back = []
+    for alarm in chosen:
+        if delete:
+            said_back.append(actions.execute(context, "delete_alarm", {"label": alarm.label}))
+        else:
+            said_back.append(actions.execute(context, "switch_alarm", {"label": alarm.label, "on": "yes" if on else "no"}))
+    return " ".join(str(s) for s in said_back)
+
+
 _TIMER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:much time|long)(?: is)? (?:left|to go) on|how long until|when (?:does|"
                         r"will)) (?:the|my) (?:(?P<what>[a-z]+) )?timer(?: go off| (?:is )?done)?|(?P<stop>cancel|stop|turn "
                         r"off|clear|kill) (?:the|my) (?:(?P<what2>[a-z]+) )?timer)\s*[?.!]*\s*$", re.I)
@@ -12069,7 +12134,9 @@ def _own_tool_reply(context, prompt: str):
     minutes", sweep 219). Sweep 223: "add the ingredients for venison chili to the grocery list" is his saved recipe's
     missing ingredients (a dish he has no recipe for asked about, never listed as words), "add the venison chili to
     Thursday's dinner" that day's meal in the plan (`_MEAL_DAY_SAID`), and "do I have eggs?" his pantry's line when he
-    has one (`_PANTRY_HAVE`, never a "no" for a thing he hasn't listed). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    has one (`_PANTRY_HAVE`, never a "no" for a thing he hasn't listed). Sweep 226: "turn off my alarm", "turn on the
+    wake up alarm", "turn off all my alarms" and "delete the 5:30 alarm" are switch_alarm or delete_alarm on the alarm
+    named by label or time (`_alarm_said`; two and none named are asked about). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12555,6 +12622,9 @@ def _own_tool_reply(context, prompt: str):
             found = None
         if found:
             return found
+    switched = _alarm_said(context, said)  # "turn off my alarm", "delete the 5:30 alarm" (sweep 226)
+    if switched:
+        return switched
     timing = _TIMER_ASK.match(said)
     if timing:  # "how much time is left on the timer?", "cancel the timer" (core/reminders_view; a sweep, 2026-12-03)
         from core import reminders_view
