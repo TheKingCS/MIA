@@ -17,7 +17,8 @@ His reminders and the small everyday turns around them, in code (the live sweep,
   morning briefing's day when it's morning (core/morning_briefing.briefing);
 - `yesterday`: "what did I do yesterday?" (it had said nothing's kept): yesterday's wins in a few words
   (core/life_events.WINS, as the evening wrap counts them), never something taken back since; `week` the same for
-  "what did I get done this week?" or "last week" (sweep 165), `today` for "what did I get done today?" (sweep 167);
+  "what did I get done this week?" or "last week" (sweep 165), `today` for "what did I get done today?" (sweep 167),
+  `past_weekday` for "what did I do last Saturday?" (sweep 229);
 - `last_done` ("when did I last change the oil?", from his maintenance record) and `in_a_while` ("remind me in 2
   hours to ...", the clock worked out in code), from the full sweep of 2026-11-26; and `at_time` ("remind me to feed
   the chickens at 6pm", a time with no day: an alarm at the next time that hour comes, a sweep of 2026-12-03); a
@@ -221,6 +222,21 @@ def yesterday(context, today: Optional[date] = None) -> str:
     back since, counted by `done_between` as the week's are."""
     day = (today or date.today()) - timedelta(days=1)
     return done_between(context, day, day, f"yesterday ({day:%A})", "Yesterday")
+
+
+def past_weekday(context, words: str, today: Optional[date] = None) -> str:
+    """For "what did I do last Saturday?" or "on Tuesday?" (sweep 229: they went to the model): that weekday's wins,
+    the latest one before today ("last Saturday" said on a Saturday is a week ago), counted as `yesterday` counts a
+    day."""
+    today = today or date.today()
+    names = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    wanted = next((i for i, n in enumerate(names) if n in str(words).lower()), None)
+    if wanted is None:
+        return yesterday(context, today)
+    back = (today.weekday() - wanted) % 7 or 7
+    day = today - timedelta(days=back)
+    named = f"{day:%A}, {day:%B} {day.day}"
+    return done_between(context, day, day, named, named)
 
 
 def today(context, today: Optional[date] = None) -> str:

@@ -11187,7 +11187,11 @@ _OWN_TOOLS = (
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:(?:the|my|our) )?[a-z' ]{3,30}? "
                                        r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"
-                                       r"tuesday|wednesday|thursday|friday|saturday|sunday))(?: (?:at \d{1,2}(?::\d{2})? ?"
+                                       r"tuesday|wednesday|thursday|friday|saturday|sunday)|"
+                                       # a day of the month or a time alone ("to Dec 30", "to 2pm": sweep 229)
+                                       r"(?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.? (?:the )?\d{1,2}"
+                                       r"(?:st|nd|rd|th)?|the \d{1,2}(?:st|nd|rd|th)|\d{1,2}(?::\d{2})? ?(?:am|pm))"
+                                       r"(?: (?:at \d{1,2}(?::\d{2})? ?"
                                        r"(?:am|pm)?|morning|afternoon|evening))?\s*[?.!]*\s*$", re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:free|busy|open)|do i have (?:time|plans)) (?:on )?"
                                         r"(?:today|tonight|tomorrow|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
@@ -11679,7 +11683,8 @@ _EVENT_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|rem
 _GREETING = re.compile(r"^\s*(?:good (?:morning|afternoon|evening)|morning|hi|hello|hey|howdy|yo)(?:,? (?:mia|there))?"
                        r"\s*[.!]*\s*$", re.I)
 _YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?) "
-                        r"(?P<when>yesterday|today|this week|last week)\s*[?.!]*\s*$", re.I)
+                        r"(?P<when>yesterday|today|this week|last week|(?:on |last )?(?:monday|tuesday|wednesday|"
+                        r"thursday|friday|saturday|sunday))\s*[?.!]*\s*$", re.I)  # a weekday past: sweep 229
 _DUE_MONTH = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have| do i have) (?:due|coming due|"
                         r"coming up)(?: for)? (?:this month|the rest of the month|in the next (?:30|thirty) days|next "
                         r"month|this coming month)\s*[?.!]*\s*$|^\s*what bills are due (?:this month|the rest of the "
@@ -11840,6 +11845,39 @@ _ALARM_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?P<verb>turn off|t
 # "when is my haircut?", "when's the dentist?" (sweep 227: they went to the model): his calendar's soonest event with
 # those words; asked about something not on it, the other routes and the model have it
 _EVENT_WHEN = re.compile(r"^\s*(?:hey mia,? )?when(?:'s| is) (?:my|our|the) (?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
+
+
+# "when was my last dentist appointment?", "when did I last have a haircut?" (sweep 229: the model's): the latest
+# event before today on his calendar with those words
+_EVENT_LAST = re.compile(r"^\s*(?:hey mia,? )?(?:when was (?:my|our|the) last |when did (?:i|we) last (?:have|go to|see) "
+                         r"(?:a |an |my |the |our )?)(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
+
+
+def _event_last(context, said: str):
+    """For "when was my last dentist appointment?" (sweep 229): the latest calendar event before today whose title has
+    every word he said (appointment words aside), with how long ago; None when none has them, so the upkeep and
+    workout routes ("when did I last change the oil") keep theirs."""
+    from datetime import date as _date
+
+    found = _EVENT_LAST.match(said.replace("’", "'"))
+    calendar = getattr(context, "calendar", None)
+    if not found or calendar is None:
+        return None
+    words = [w for w in re.findall(r"[a-z']+", found.group("what").lower())
+             if w not in ("appointment", "appointments", "visit")] or found.group("what").lower().split()
+    today = _date.today().isoformat()
+    try:
+        past = [e for e in calendar.all_events() if (e.date or "")[:10] < today and not e.recurrence
+                and all(re.search(rf"\b{re.escape(w)}", str(e.title or ""), re.I) for w in words)]
+    except Exception:  # noqa: BLE001  no calendar to read
+        return None
+    if not past:
+        return None
+    last = max(past, key=lambda e: e.date)
+    day = _date.fromisoformat(last.date[:10])
+    gap = (_date.today() - day).days
+    ago = "yesterday" if gap == 1 else f"{gap} days ago" if gap < 60 else f"about {round(gap / 30.4)} months ago"
+    return f"Your last {last.title.lower() if last.title[:1].isupper() else last.title}: {day:%A, %B} {day.day}, {day.year} ({ago})."
 
 
 def _event_when(context, said: str):
@@ -12264,7 +12302,8 @@ def _own_tool_reply(context, prompt: str):
     named by label or time (`_alarm_said`; two and none named are asked about). Sweep 227: said within the hour after a
     repeating alarm rang, "turn off my alarm" leaves it set for next time unless "for good"; "snooze" is an alarm 9
     minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). Sweep 228:
-    "change my wake up alarm to 6:30" is set_alarm_time (`_alarm_retime_said`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    "change my wake up alarm to 6:30" is set_alarm_time (`_alarm_retime_said`). Sweep 229: "when was my last dentist
+    appointment?" is his latest past event with those words (`_event_last`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12543,6 +12582,8 @@ def _own_tool_reply(context, prompt: str):
                     return reminders_view.yesterday(context)
                 if when == "today":  # sweep 167
                     return reminders_view.today(context)
+                if when not in ("this week", "last week"):  # "what did I do last Saturday?" (sweep 229)
+                    return reminders_view.past_weekday(context, when)
                 return reminders_view.week(context, last=when == "last week")
             found = reminders_view.cancel(context, stopping.group("what"))
             if found:
@@ -12759,7 +12800,8 @@ def _own_tool_reply(context, prompt: str):
     switched = _alarm_said(context, said)  # "turn off my alarm", "delete the 5:30 alarm" (sweep 226)
     if switched:
         return switched
-    booked = _event_when(context, said)  # "when is my haircut?" (sweep 227)
+    booked = _event_when(context, said) or _event_last(context, said)  # "when is my haircut?" (sweep 227), "when
+    # was my last dentist appointment?" (sweep 229)
     if booked:
         return booked
     timing = _TIMER_ASK.match(said)

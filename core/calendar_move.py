@@ -10,7 +10,9 @@ truck oil next Saturday" added a second task (live check through the whole turn,
 the one added most recently (core/calendar_manager.py all_events keeps the order added): "it" and "that" are what was
 just said. A title that names none of them is said as not on the calendar, never another event moved in its place.
 **The day** (`day_of`): a date as YYYY-MM-DD, else a day in his words ("Sunday", "tomorrow", "the day after",
-core/weather.days_meant), the next one from today. **The time**: HH:MM when he gives one; else it keeps its own.
+core/weather.days_meant), the next one from today, else a day of the month ("December 30", "Dec 30" through
+`full_months`, "the 30th": sweep 229). **The time**: HH:MM when he gives one, else one in his words ("to 2pm",
+`_said_time`, sweep 229); else it keeps its own.
 Undoable like any calendar change (core/calendar_manager.update_event writes through atomic_write).
 **What's on it** (`listing`, for list_calendar_events): the days his words name, repeats counted, else what's coming
 up from today, never what's past (live sweep, 2026-11-25: "tomorrow" had listed every event).
@@ -57,16 +59,34 @@ def _title_words(title: str) -> list:
     return out
 
 
+_SHORT = {"jan": "january", "feb": "february", "mar": "march", "apr": "april", "jun": "june", "jul": "july",
+          "aug": "august", "sep": "september", "sept": "september", "oct": "october", "nov": "november", "dec": "december"}
+
+
+def full_months(said: str) -> str:
+    """Pure logic. A short month before a day spelled out, lower case ("Dec 30" is "december 30", sweep 229)."""
+    return re.sub(r"\b(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.?(?=\s+(?:the\s+)?\d)",
+                  lambda m: _SHORT[m.group(1).lower()], str(said or ""), flags=re.I)
+
+
 def day_of(text: str, today: Optional[date] = None) -> Optional[str]:
     """Pure logic. A day his words give, as YYYY-MM-DD: a weekday, "tomorrow", "the day after" first (the model passed
-    "Monday" as 2024-01-01: live check, 2026-11-24), else an ISO date that exists."""
+    "Monday" as 2024-01-01: live check, 2026-11-24), else an ISO date that exists, else a day of the month ("December
+    30", "Dec 30", "the 30th": core/plan_mentions, this year's or the next one coming; sweep 229)."""
     from core.weather import days_meant
 
     days = days_meant(str(text or ""), today or date.today())
     if days:
         return days[0].isoformat()
     found = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", str(text or ""))
-    return found.group(1) if found and _real(found.group(1)) else None  # never 2026-02-30 (the Fable review)
+    if found:
+        return found.group(1) if _real(found.group(1)) else None  # never 2026-02-30 (the Fable review)
+    dated = _MONTH_DAY.search(full_months(text))
+    if dated:
+        from core import plan_mentions
+
+        return plan_mentions._day(dated.group("day").lower(), today or date.today())
+    return None
 
 
 def _real(iso: str) -> bool:
@@ -115,7 +135,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
     appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat; "when's
-    my next dentist appointment?" the soonest whose title names it (sweep 167); "what time is my dentist
+    my next dentist appointment?" the soonest whose title names it (sweep 167); a short month is spelled out first
+    ("on Dec 30", `full_months`, sweep 229); "what time is my dentist
     appointment?", "when is my haircut?" (sweep 227) or "how many days until my vacation?" the soonest whose title has
     his words, with the days to it (`_ASKED_FOR`, sweep 191)."""
     from core.calendar_manager import occurs_on
@@ -124,6 +145,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     today = today or date.today()
     if not events:
         return "You have no calendar events."
+    words = full_months(words)  # "what's on my calendar on Dec 30" (sweep 229)
     days = _range(str(words or "").lower(), today) or days_meant(str(words or ""), today) or _month_day(words, today)
     if days:
         found = [(d, e) for d in days for e in events if occurs_on(e, d)]
@@ -302,7 +324,8 @@ _NAMED = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:move|push|reschedule|bum
 
 def _tool(context, arguments: dict) -> str:
     """Tool move_calendar_event: `move` with what the model passed and his words; with no title passed, the one his
-    words name (`_NAMED`), so a named event not on the calendar is said as that, never the newest moved."""
+    words name (`_NAMED`), so a named event not on the calendar is said as that, never the newest moved; a time he
+    said with no time passed is read from his words (`_said_time`, sweep 229)."""
     # his words first, so a day he named wins over a date the model made up; the event his words name when no title
     # was passed (a hundred-and-seventy-ninth mixed sweep, 2026-12-18: "move the farrier to next week", routed in code
     # with no title, had moved the newest event, the electric bill)
@@ -312,7 +335,25 @@ def _tool(context, arguments: dict) -> str:
         title = named.group("title") if named else ""
     return move(context, title,
                 " ".join(str(arguments.get(k) or "") for k in ("question", "date")),
-                str(arguments.get("time", "") or ""))
+                str(arguments.get("time", "") or "") or _said_time(str(arguments.get("question") or "")))
+
+
+def _said_time(words: str) -> str:
+    """Pure logic. The clock time his words move it to, HH:MM ("to 2pm", "at 3:30", "to 10 am"; sweep 229: a time
+    alone had gone to the model), or "" for none; an hour with no am or pm from 1 to 6 is the afternoon's."""
+    found = re.search(r"\b(?:to|at)\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm|a\.m\.|p\.m\.)?(?=\s*[?.!]*\s*$|\s+(?:on|instead)\b)",
+                      str(words or ""), re.I)
+    if not found or (not found.group(2) and not found.group(3) and not re.search(r"\bat\s+\d", words, re.I)):
+        return ""  # "move it to 30" isn't a time
+    hour, minute = int(found.group(1)), int(found.group(2) or 0)
+    half = (found.group(3) or "").lower().replace(".", "")
+    if half == "pm" and hour < 12:
+        hour += 12
+    elif half == "am" and hour == 12:
+        hour = 0
+    elif not half and 1 <= hour <= 6:
+        hour += 12
+    return f"{hour:02d}:{minute:02d}" if hour < 24 and minute < 60 else ""
 
 
 def register_calendar_move_actions(registry) -> None:
