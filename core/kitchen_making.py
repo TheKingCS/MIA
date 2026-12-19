@@ -2199,6 +2199,22 @@ COOKING = (
      "Rice kept safe: cooked rice can carry spores (Bacillus cereus) that survive cooking and grow at room temperature, "
      "so cool it within an hour, keep it in the fridge, and eat it within a day or so. Reheat it once only, until "
      "steaming hot all through (165 F), with a splash of water and a cover. Rice left out overnight: throw it out."),
+    # a cooked dish kept or frozen (sweep 215: "how long does chili last in the fridge" and "can I freeze cooked rice"
+    # went to the model); USDA's leftovers and freezing guidance. Cooked chicken, meat and rice in the fridge keep
+    # their own rows.
+    (r"\b(?:can|should|do) (?:i|we|you) freeze\b[^?]*\b(?:cooked|leftover|chili|soup|stew|casserole|lasagna|spaghetti|"
+     r"sauce|pizza|rice|pasta|mashed potatoes|cooked chicken|turkey|ham|meatloaf|pulled pork|beans)\b",  # how long in the freezer is freezer_life's
+     "Freezing cooked food: almost any cooked dish freezes (chili, soups, stews, sauces, casseroles, cooked meat, cooked "
+     "rice and beans). Cool it fast in shallow containers and freeze within 3 to 4 days of cooking (rice within a day). "
+     "Leave room in the container for it to expand, label it with the date, and use it within 2 to 3 months for the "
+     "best taste (it stays safe frozen, only drier). Thaw it in the fridge and reheat to steaming, 165 F, once only. "
+     "Cream sauces, mayonnaise dishes, raw salad greens and cooked potatoes in soups go grainy or watery."),
+    (r"^(?![^?]*\bcooked\b)[^?]*\bhow long\b[^?]*\b(?:chili|soup|stew|casserole|lasagna|spaghetti|sauce|meatloaf|pulled "
+     r"pork|pot roast|pizza)\b[^?]*\b(?:last|keep|good)\b|\bhow long\b[^?]*\b(?:last|keep|good)\b[^?]*\b(?:chili|soup|"
+     r"stew|casserole|lasagna)\b",
+     "A cooked dish in the fridge (chili, soup, stew, a casserole, cooked meat): 3 to 4 days, cooled within 2 hours in "
+     "shallow containers (USDA). Reheat it to steaming, 165 F. To keep it longer, freeze it within those days: 2 to 3 "
+     "months for the best taste. Throw it out if it smells sour or grows mold, never tasting to check."),
     (r"\bhow long\b[^?]*\bleftovers?\b|\bleftovers?\b[^?]*\bhow long\b",
      "Leftovers in the fridge: 3 to 4 days for most cooked food (soups, meats, casseroles, pizza, cooked rice a day or "
      "two), in shallow covered containers, in the fridge within 2 hours of cooking (1 hour if it's over 90 F). Freeze "
@@ -3033,7 +3049,8 @@ def making_food(context, words: str = "") -> Optional[str]:
     grill, `GRILL`; then brewing and fermenting's troubles and times in
     `BREW` first, grains, beans and nuts by hand in `GRAIN`, cooking over fire, coals and smoke in `FIRE` next, then butchering and meat in `MEAT` (led by
     smoking, curing and brining rows from a 2026-12-13 sweep), then milk
-    and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING`, then keeping food in `STORAGE`,
+    and cheese in `DAIRY`, then `RULES`, then everyday cooking's gaps in `COOKING` (a cooked dish frozen or kept in the
+    fridge among them: sweep 215), then keeping food in `STORAGE`,
     then everyday troubles said as they are in `COOKING_TWO` (a scorched pot, dry meat, boiled eggs' time, mushy
     pasta, patties that fall apart: sweep 125), then preserving said as it is in `PRESERVING_THREE` (a canner's gauge, a
     white film on a ferment, frozen food tasting of the freezer, fruit floating, thin applesauce, rusty lids, squash

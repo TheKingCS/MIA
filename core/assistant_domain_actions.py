@@ -422,14 +422,14 @@ def _action_add_recipe(context: AppContext, arguments: dict) -> str:
 
 
 def _action_list_recipes(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `list_recipes`: the recipes (by name or category), marking locked ones, at most 15 named. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
+    """Assistant tool `list_recipes`: the recipes (by name or category), marking locked ones, at most 15 named ("1 recipe", "2 recipes", never "recipe(s)": sweep 215). Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
     query = str(arguments.get("query", "") or "").strip().lower()
     recipes = [r for r in context.kitchen.all_recipes() if not query or query in r.name.lower() or query == r.category.lower()]
     if not recipes:
         return "No recipes match that." if query else "You haven't saved any recipes yet."
     names = ", ".join(f"{r.name}{' (locked)' if r.locked else ''}" for r in recipes[:15])
     more = f", and {len(recipes) - 15} more" if len(recipes) > 15 else ""
-    return f"You have {len(recipes)} recipe(s): {names}{more}."
+    return f"You have {len(recipes)} recipe{'' if len(recipes) == 1 else 's'}: {names}{more}."
 
 
 _MADE_WITH = re.compile(r"\b(?:make|cook|fix|do)\b[^?]*?\bwith (?!what\b)(?!(?:my |our |the )?(?:pantry|fridge|kitchen|freezer|"

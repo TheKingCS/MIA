@@ -6478,7 +6478,13 @@ _OWN_TOOLS = (
         r"how do (?:i|we) cook frozen vegetables|how do (?:i|we) reheat rice safely|how long do leftovers last in the fridge|"
         r"how do (?:i|we) thaw chicken quickly|how do (?:i|we) make scrambled eggs fluffy|how do (?:i|we) make an omelet(?:te)?|"
         r"how do (?:i|we) cook salmon|how do (?:i|we) make chicken stock|how do (?:i|we) keep (?:an )?avocados? from turning brown|"
-        r"how do (?:i|we) ripen an avocado fast"
+        r"how do (?:i|we) ripen an avocado fast|"
+        # a cooked dish kept or frozen (sweep 215: each went to the model)
+        r"how long (?:does|do|will|is|are) (?:the |my |our |a |some )?(?:leftover )?(?:chili|soup|stew|casserole|lasagna|"
+        r"spaghetti|sauce|meatloaf|pulled pork|pot roast|pizza)(?: (?:last|keep|stay good|good))"
+        r"(?: in the (?:fridge|refrigerator))?|(?:can|should) (?:i|we|you) freeze (?:the |my |our |some )?(?:leftover )?"
+        r"(?:cooked [a-z]+|chili|soup|stew|casserole|lasagna|spaghetti|sauce|pizza|rice|pasta|mashed potatoes|meatloaf|"
+        r"pulled pork|beans)"
         r")\s*[?.!]*\s*$", re.I), True),
     # houseplants, a second round (a houseplant sweep, 2026-12-13: 25 of 40 went to the model): crop_growing's
     # `INDOOR_TWO`, checked after the older houseplant rows.
@@ -10318,7 +10324,14 @@ _OWN_TOOLS = (
                                r"(?:show|read|give|tell|pull up)\s+(?:me\s+)?the recipe for\s+[a-z' -]{2,40}?|"
                                r"(?:double|triple|quadruple|halve|half)\s+(?:the\s+|my\s+|our\s+)?[a-z' -]{2,40}?\s+recipe"
                                r"(?:\s+for\s+\d{1,2}(?:\s+people)?)?|(?:show|read|give)\s+(?:me\s+)?the\s+[a-z' -]{2,40}?"
-                               r"\s+recipe\s+for\s+\d{1,2}(?:\s+people)?)\s*[?.!]*\s*$", re.I), True),
+                               r"\s+recipe\s+for\s+\d{1,2}(?:\s+people)?|"
+                               # "what's in my chili recipe" (sweep 215: it went to the model)
+                               r"what(?:'s| is| goes) in (?:the\s+|my\s+|our\s+)[a-z' -]{2,40}?\s+recipe)\s*[?.!]*\s*$",
+                               re.I), True),
+    # his recipes listed (sweep 215: "what recipes do I have" went to the model)
+    ("list_recipes", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what recipes (?:do|have) (?:i|we)(?: got| saved| have)?|(?:list|"
+                                r"show(?: me)?|read(?: me)?) (?:all )?(?:of )?(?:my|our) (?:saved )?recipes|what(?:'s| is| are) "
+                                r"in (?:my|our) recipe (?:box|book)|what recipes are saved)\s*[?.!]*\s*$", re.I), False),
     ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what|which) (?:of my |of our )?recipes (?:use|have|call for|"
                                  r"need|include|are made with|with)\s+[a-z' -]{2,30}?(?:\s+in (?:them|it))?\s*[?.!]*\s*$",
                                  re.I), True),
