@@ -804,7 +804,9 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     way, never a list's item.
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
-    day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03)."""
+    day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
+    thing at an hour from 4 to 11 without am or pm is the evening ("dinner with the Smiths Saturday at 6" is 6 pm, sweep
+    206), never breakfast."""
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
@@ -891,7 +893,12 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
         # "morning" in the day and time, never in the task ("check the morning glories saturday at 4", the nineteenth)
         morning = re.search(r"\bmorning\b", day_words, re.I)
         small = not half_said and not morning and 1 <= hour <= 5  # "tomorrow at 3" is the afternoon (the eighteenth)
-        hour += 12 if ((half_said or "").lower() == "pm" or (evening and not half_said) or small) \
+        # an evening thing at an hour without am or pm: "dinner with the Smiths Saturday at 6" is 6 pm (sweep 206: it
+        # had been 6 in the morning); never breakfast, and never before 4
+        supper = not half_said and not morning and 4 <= hour <= 11 and re.search(
+            r"\b(?:dinner|supper|date night|party|movie|concert|game night|happy hour|cookout|bonfire|show|"
+            r"bible study|choir practice)\b", what, re.I) and not re.search(r"\bbreakfast\b", what, re.I)
+        hour += 12 if ((half_said or "").lower() == "pm" or (evening and not half_said) or small or supper) \
             and hour < 12 else 0  # "tonight at 9" is 9 pm (the seventh review)
         hour = 0 if (half_said or "").lower() == "am" and hour == 12 else hour
         if hour < 24 and minute < 60:
@@ -10989,7 +10996,7 @@ _OWN_TOOLS = (
                                         r"weekend)|what time is (?:my|our|the) [a-z' ]{2,30}?(?:appointment|meeting|"
                                         r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) [a-z' ]{3,30}?)"
                                         r"\s*[?.!]*\s*$", re.I), True),
-    ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:the|my|our) [a-z' ]{3,30}? "
+    ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:(?:the|my|our) )?[a-z' ]{3,30}? "
                                        r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"
                                        r"tuesday|wednesday|thursday|friday|saturday|sunday))(?: (?:at \d{1,2}(?::\d{2})? ?"
                                        r"(?:am|pm)?|morning|afternoon|evening))?\s*[?.!]*\s*$", re.I), True),

@@ -274,8 +274,9 @@ def _not_on_it(context, events: list, title: str, day: Optional[str] = None) -> 
     return f"I don't see '{title}' on your calendar, so nothing was moved. On it: {some}."
 
 
-# the event his words name: "move the farrier to next week", "push my dentist back a week"
-_NAMED = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:move|push|reschedule|bump) (?:the |my |our )(?P<title>[a-z][\w' ]{1,30}?)"
+# the event his words name: "move the farrier to next week", "push my dentist back a week", "move dinner with the
+# Smiths to Sunday" (no "the" before it: sweep 206)
+_NAMED = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:move|push|reschedule|bump) (?:the |my |our )?(?P<title>[a-z][\w' ]{1,30}?)"
                     r"(?: (?:back|out|forward))? (?:to|till|until|by)\b", re.I)
 
 
