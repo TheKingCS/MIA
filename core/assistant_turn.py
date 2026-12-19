@@ -10219,6 +10219,14 @@ _OWN_TOOLS = (
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
                             r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )this "
                             r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
+    # his meal plan read out (core/meal_plan.say, sweep 198: "what's for supper tomorrow" went to the model); today's
+    # with nothing planned stays what he can make (the gate)
+    ("get_meal_plan", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| are we having| do we have| am i having| are we "
+                                 r"eating)(?:\s+for)?\s+(?:breakfast|lunch|dinner|supper)(?:\s+(?:tonight|today|tomorrow(?: "
+                                 r"night)?|(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?))?|"
+                                 r"what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) meal plan|what are "
+                                 r"we (?:eating|having)|(?:show|read) me (?:the|my|our) meal plan)(?:\s+(?:this week|next week|"
+                                 r"today|tomorrow|for (?:this|next) week))?\s*[?.!]*\s*$", re.I), True),
     # a saved recipe read out or scaled, and recipes by a food (core/recipe_said, sweep 197: the model's); the gate
     # needs a saved recipe of his by that name
     ("show_recipe", re.compile(r"^\s*(?:hey mia,?\s+)?(?:can you\s+|please\s+)?(?:(?:show|read|give|tell|pull up|bring up|"
@@ -12835,7 +12843,7 @@ def _own_tool_for(context, said: str):
     runtime or a controller only when core/power_sums
     reads its figures, a sum or a
     loan's payoff or the sales a target takes only when core/money_math works it out, a
-    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, a saved recipe read out only when he has one by that name (core/recipe_said, sweep 197), eggs on hand only with a flock (the eggs laid always the flock's, which says when there's none yet: sweep 196), a
+    product's margin only for a product of his (or "what sells best?", core/product_pricing.RANK_ASK), one crop's year put by only for a crop the food plan puts by, a saved recipe read out only when he has one by that name (core/recipe_said, sweep 197), today's planned meal only when one is planned (else what he can make: sweep 198), eggs on hand only with a flock (the eggs laid always the flock's, which says when there's none yet: sweep 196), a
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has and words it has an answer for (its "" goes to the model), a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
@@ -13201,6 +13209,17 @@ def _own_tool_for(context, said: str):
                 and not re.search(r"\b(?:lay|laid|this week|this month|so far|hens|chickens|girls)\b", said, re.I) \
                 and not list(getattr(getattr(context, "flock", None), "flocks", None) or []):
             continue  # "how many eggs do I have?" with no flock: the pantry's, never "No flock in MIA yet"
+        if name == "get_meal_plan" and not re.search(r"\b(?:tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|"
+                                                     r"sunday|meal plan|week|eating|having)\b", said, re.I):
+            from datetime import date as _date
+
+            from core import meal_plan
+
+            fit = getattr(context, "fitness", None)
+            asked = re.search(r"\b(breakfast|lunch|dinner|supper)\b", said, re.I)
+            meal = (asked.group(1).lower() if asked else "dinner").replace("supper", "dinner")
+            if fit is None or meal not in fit.planned(_date.today().isoformat()):
+                continue  # "what's for dinner?" with nothing planned: what he can make (suggest_recipes)
         if name == "show_recipe":
             from core import recipe_said
 

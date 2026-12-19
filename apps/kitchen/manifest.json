@@ -85,7 +85,8 @@
       "kitchen_swap",
       "making_food",
       "show_recipe",
-      "recipes_using"
+      "recipes_using",
+      "get_meal_plan"
     ],
     "actions": [
       "cooking.back",
@@ -202,7 +203,8 @@
       "kitchen_swap": "observe",
       "making_food": "observe",
       "show_recipe": "observe",
-      "recipes_using": "observe"
+      "recipes_using": "observe",
+      "get_meal_plan": "observe"
     },
     "outside": []
   },

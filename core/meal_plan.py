@@ -19,6 +19,9 @@ Suggesting a week: no model. From the person's unlocked recipes that
 avoid their dislikes and allergies, lunches follow their lunch rotation
 if they set one, and each day's dinner is picked to bring the day's
 protein closest to the target without going far over the calories.
+
+Said (sweep 198): `say` reads the plan for "what's for supper tomorrow?" or "what's on the meal plan this week?",
+and nothing planned is said so with a sentence that plans one; it's the read-only tool get_meal_plan.
 """
 
 from __future__ import annotations
@@ -202,3 +205,85 @@ def suggest_week(context, day: date, meals: tuple = ("lunch", "dinner")) -> list
             day_kcal += f.get("kcal") or 0
             out.append({"date": key, "meal": meal, "recipe_id": choice.recipe_id, "name": choice.name, "servings": 1})
     return out
+
+
+# ------------------------------------------------------------------ said (sweep 198)
+
+_ASK_DAY = re.compile(r"^\s*(?:hey mia,?\s+)?what(?:'s| is| are we having| do we have| am i having| are we eating)"
+                      r"(?:\s+for)?\s+(?P<meal>breakfast|lunch|dinner|supper)\s*(?P<when>tonight|today|tomorrow(?: night)?|"
+                      r"(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?)?\s*[?.!]*\s*$",
+                      re.I)
+_ASK_WEEK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) "
+                       r"meal plan|what are we (?:eating|having)|show me (?:the|my|our) meal plan|read me (?:the|my|our) "
+                       r"meal plan)\s*(?P<when>this week|next week|today|tomorrow|for (?:this|next) week)?\s*[?.!]*\s*$",
+                       re.I)
+
+
+def _said_day(words: str, today: date) -> date:
+    """The day his words name ("tomorrow", "Tuesday"), else today."""
+    from core.calendar_move import day_of
+
+    found = day_of(str(words or ""), today)
+    return date.fromisoformat(found) if found else today
+
+
+def _line(day_plan_: dict, meal: str = "") -> str:
+    """One day's meals said plainly ("dinner: Venison Chili"), or "" when none is planned."""
+    meals = [m for m in day_plan_["meals"] if not meal or m["meal"] == meal]
+    return ", ".join(f"{m['meal']}: {m['name']}" + (" (eaten)" if m["eaten"] else "") for m in meals)
+
+
+def say(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """For "what's for supper tomorrow?" or "what's on the meal plan this week?": his own meal plan read out; when
+    nothing is planned, said so with how to plan one. None for other words, or without the plan's store."""
+    if getattr(context, "fitness", None) is None:
+        return None
+    today = today or date.today()
+    said = str(words or "").replace("’", "'")
+    found = _ASK_DAY.match(said)
+    if found:
+        meal = "dinner" if found.group("meal").lower() == "supper" else found.group("meal").lower()
+        day = _said_day(found.group("when") or "", today)
+        when = "today" if day == today else ("tomorrow" if day == today + timedelta(days=1) else f"{day:%A}")
+        line = _line(day_plan(context, day), meal)
+        if line:
+            return f"{when[:1].upper() + when[1:]}, {line}."
+        say_day = {"today": "tonight" if meal == "dinner" else "today"}.get(when, when)
+        return (f"Nothing's planned for {meal} {when}. Say \"add {_a_recipe(context)} for {say_day}\" with one of your "
+                "recipes, or ask what you can make.")
+    found = _ASK_WEEK.match(said)
+    if found:
+        when = (found.group("when") or "this week").lower().replace("for ", "")
+        if when in ("today", "tomorrow"):
+            day = today if when == "today" else today + timedelta(days=1)
+            line = _line(day_plan(context, day))
+            return f"{when[:1].upper() + when[1:]}: {line}." if line else f"Nothing's planned for {when}."
+        start = today + timedelta(days=7) if when == "next week" else today
+        week = week_plan(context, start)
+        lines = [f"{date.fromisoformat(d['date']):%A}: {_line(d)}" for d in week["days"] if d["meals"]]
+        if not lines:
+            return f"Nothing's on the meal plan for {when} yet."
+        return f"The meal plan for {when}: " + "; ".join(lines) + "."
+    return None
+
+
+def _a_recipe(context) -> str:
+    """One of his recipes' names in lower case for an example, or "the chili"."""
+    kitchen = getattr(context, "kitchen", None)
+    recipes = [r for r in (kitchen.all_recipes() if kitchen is not None else []) if not getattr(r, "locked", False)]
+    return recipes[0].name.lower() if recipes else "the chili"
+
+
+def register_meal_plan_said_actions(registry) -> None:
+    """Registers get_meal_plan (kitchen, read only): his meal plan for a day's meal or the week, in his words."""
+    from core.assistant_actions import AssistantAction
+
+    registry.register(AssistantAction(
+        name="get_meal_plan", domain="kitchen",
+        description="What's planned in his meal plan: a day's breakfast, lunch or dinner (\"what's for supper "
+                    "tomorrow\"), or the week's.",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        prompt_arg="question",
+        handler=lambda c, a: say(c, str(a.get("question") or "")) or say(c, "what's on the meal plan this week"),
+        trigger_phrases=("meal plan", "for supper tomorrow", "for dinner tomorrow")))
