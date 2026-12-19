@@ -811,7 +811,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
     thing at an hour from 4 to 11 without am or pm is the evening ("dinner with the Smiths Saturday at 6" is 6 pm, sweep
-    206), never breakfast."""
+    206), never breakfast. A saved recipe said with its meal ("make the garden omelette for breakfast on Saturday",
+    sweep 223) is that day's meal in the plan, never an event."""
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
@@ -819,6 +820,11 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
         what = re.sub(r"\s+(?:on|to|in)\s+(?:my|the)\s+calendar$", "", added.group("what"), flags=re.I)
         from core import recipe_said
 
+        dish = re.match(r"(?P<dish>.+?) for (?P<meal>breakfast|lunch|dinner|supper)$", what, re.I)  # "make the
+        if dish and not added.group("date"):  # garden omelette for breakfast on Saturday": that day's breakfast (sweep 223)
+            planned = recipe_said.plan_said(context, dish.group("dish"), f"{when} {dish.group('meal')}")
+            if planned:
+                return planned
         planned = None if added.group("date") else recipe_said.plan_said(context, what, when)  # "add tacos to
         if planned:  # Tuesday": a recipe of his, the meal plan
             return planned
@@ -11716,6 +11722,16 @@ _AT_TIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?r
 # model, the second was kept as a thing done)
 _ADD_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<items>[\w ,'&.-]{2,80}?) "
                           r"(?:to|on|onto) (?:my|the|our) (?P<kind>(?:shopping|grocery|groceries) )?list\s*[.!?]*\s*$", re.I)
+# "do I have eggs?", "do we have any milk left?": his pantry's line, only when he has one for it (sweep 223)
+_PANTRY_HAVE = re.compile(r"^\s*(?:hey mia,? )?(?:do|have) (?:i|we) (?:still )?(?:got |have )?(?:any |some )?"
+                          r"(?P<what>[a-z][a-z' -]{1,25}?)(?: left| in the (?:pantry|fridge|freezer))?\s*\??\s*$", re.I)
+# "add the venison chili to Thursday's dinner", "put tacos on tomorrow's supper", "make the chili for dinner on Friday":
+# a saved recipe on a day's meal (sweep 223: it went to the model; "add tacos to Tuesday" was already the plan's)
+_MEAL_DAY_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|put|plan|make|schedule) (?:the |my |our )?(?P<what>[\w' -]{2,40}?)"
+                            r"(?: recipe)? (?:(?:to|on|for) (?P<day>today|tonight|tomorrow|monday|tuesday|wednesday|thursday|"
+                            r"friday|saturday|sunday)'s (?P<meal>breakfast|lunch|dinner|supper)|for (?P<meal2>breakfast|lunch|"
+                            r"dinner|supper) (?:on |this |next )?(?P<day2>today|tonight|tomorrow|monday|tuesday|wednesday|"
+                            r"thursday|friday|saturday|sunday))\s*[.!]?\s*$", re.I)
 # "remove eggs from the list", "cross the milk off my shopping list" (a hundred-and-seventieth mixed sweep, 2026-12-18:
 # each went to the model; "add ... to the list" with no "grocery" did too): checked off, as bought
 _REMOVE_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:remove|take|cross|check|scratch|"
@@ -12026,7 +12042,10 @@ def _own_tool_reply(context, prompt: str):
     words never reach another route; "we're out of milk" and "I forgot the milk at the store" (`_FORGOT_AT_STORE`,
     sweep 121) put it on the grocery list; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
-    minutes", sweep 219). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    minutes", sweep 219). Sweep 223: "add the ingredients for venison chili to the grocery list" is his saved recipe's
+    missing ingredients (a dish he has no recipe for asked about, never listed as words), "add the venison chili to
+    Thursday's dinner" that day's meal in the plan (`_MEAL_DAY_SAID`), and "do I have eggs?" his pantry's line when he
+    has one (`_PANTRY_HAVE`, never a "no" for a thing he hasn't listed). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12419,6 +12438,47 @@ def _own_tool_reply(context, prompt: str):
     grocery = _ADD_GROCERY.match(said)
     if grocery and not grocery.group("kind") and not _groceries(context, grocery.group("items")):
         grocery = None  # "add fix the gate to my list" is a job, a mission's (sweep 159); "the list" alone is food's
+    have = _PANTRY_HAVE.match(said)
+    kitchen = getattr(context, "kitchen", None)
+    if have and kitchen is not None:  # "do I have eggs?" (sweep 223: it went to the model): his pantry's line for it
+        stem = re.sub(r"(?:es|s)$", "", have.group("what").lower().strip()) or have.group("what").lower()
+        try:
+            rows = [p for p in kitchen.all_pantry_items() if re.search(rf"\b{re.escape(stem)}(?:es|s)?\b", p.name, re.I)]
+        except Exception:  # noqa: BLE001  no pantry then
+            rows = []
+        if rows:
+            parts = []
+            for p in rows[:4]:
+                amount = f"{p.quantity:g}" + (f" {p.unit}" if p.unit else "")
+                parts.append(f"{p.name}, {amount}" if p.quantity else f"{p.name}, none left")
+            some = any(p.quantity for p in rows)
+            return ("Yes, in the pantry: " if some else "Not by the pantry: ") + "; ".join(parts) + "."
+    meal = _MEAL_DAY_SAID.match(said)
+    if meal:  # "add the venison chili to Thursday's dinner" (sweep 223): his saved recipe on that day's meal
+        from core import recipe_said
+
+        planned = recipe_said.plan_said(context, meal.group("what"), f"{meal.group('day') or meal.group('day2')} "
+                                                                     f"{meal.group('meal') or meal.group('meal2')}")
+        if planned:
+            return planned
+    for_dish = re.match(r"(?:the |all the )?(?:ingredients|stuff|things|everything|what (?:i|we) need) (?:for|to make) "
+                        r"(?:the |my |our |a )?(?P<dish>[\w' -]{2,40}?)(?: recipe)?$", grocery.group("items"), re.I) \
+        if grocery else None
+    if for_dish and getattr(context, "assistant_actions", None) is not None:
+        # "add the ingredients for venison chili to the grocery list" (sweep 223: the words themselves went on the
+        # list): what his saved recipe needs; a dish he has no recipe for is asked about, never listed as words
+        from core import recipe_said
+
+        dish = for_dish.group("dish").strip()
+        if recipe_said._named(context, dish) is None:
+            return (f"I don't have a recipe for {dish} saved, so I don't know its ingredients. Name the things you "
+                    "need (\"add ground beef and beans to the list\"), or save the recipe first.")
+        try:
+            return context.assistant_actions.execute(context, "add_recipe_ingredients_to_grocery_list",
+                                                     {"recipe_name": dish})
+        except Exception:
+            log.exception("Couldn't add the recipe's ingredients")
+            return None
     if grocery and getattr(context, "assistant_actions", None) is not None:  # the items read from his words
         whole = grocery.group("items")
         # one thing named with "and" stays whole (the review)
