@@ -1404,6 +1404,9 @@ _SPENT_ON_ASK = re.compile(r"^\s*(?:how much (?:money )?(?:did|have) (?:i|we) (?
 _PLANT_WHEN = re.compile(r"^\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+(?:need to\s+|have to\s+)?(?:start|plant|sow|"
                          r"transplant|put out|set out)"
                          r"\b(?P<rest>.+?)\s*\??\s*$", re.I)
+# "when can I put tomatoes out": the crop between, read as "put out tomatoes" (sweep 217: it went to the model)
+_PUT_OUT = re.compile(r"^(\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+)(?:put|set|move)\s+(?:the\s+|my\s+|our\s+)?"
+                      r"([a-z' ]{2,30}?)\s+(?:out|outside|in the ground|out in the garden)(\s*\??\s*)$", re.I)
 _PLANT_NOW = re.compile(r"^\s*what (?:should|can|could|do) (?:i|we) (?:plant|sow|grow|start (?:planting|seeds|in the "
                         r"garden|now|this month|indoors))(?: (?:now|in the spring|this "
                         r"spring|this month|this week|next|soon|in the garden|this time of year))?\s*\??\s*$", re.I)
@@ -1439,8 +1442,9 @@ def _garden_kit_reply(context, prompt: str):
     `_PLANT_NOW`); "what should I plant in the fall?" the fall garden from his first frost (planting_now.say_fall,
     `_PLANT_FALL`); "what should I plant in March?" that month's (`_PLANT_IN_MONTH`, fall's from July to October);
     "when should I order seeds?" a month before his first indoor start (planting_now.say_order_seeds); "when should I plant garlic?" is fall's, from his first frost (planting_now.say_garlic); "my last
-    frost is April 20" is kept as his frost date (planting_now.keep_frost)."""
-    found = _PLANT_WHEN.match(prompt)
+    frost is April 20" is kept as his frost date (planting_now.keep_frost). "When can I put tomatoes out?" is read as
+    "put out tomatoes" (`_PUT_OUT`, sweep 217)."""
+    found = _PLANT_WHEN.match(_PUT_OUT.sub(r"\1put out \2\3", prompt))  # "put tomatoes out" (sweep 217)
     try:
         from core import planting_now as _planting
 
@@ -9794,7 +9798,9 @@ _OWN_TOOLS = (
                              r"watermelons?|cantaloupes?|lettuce|beans|corn|basil|herbs|kale|collards|broccoli|"
                              r"cauliflower|cabbages?|spinach|peas|beets|radish(?:es)?|sunflowers?|"
                              r"seedlings?|starts|together)\b)\s*(?:hey mia,? )?(?:how (?:do|can|should|would) "
-                             r"(?:i|we|you) (?:grow|plant|raise|start) [^?]{3,40}?|what (?:ph|soil) (?:do|does|should) "
+                             r"(?:i|we|you) (?:grow|plant|raise|start) [^?]{3,40}?|what(?:'s| is) the (?:best )?(?:ph|soil) (?:for|of) "
+                             # "what's the pH for blueberries" (sweep 217: it went to the model)
+                             r"[^?]{3,30}?|what (?:ph|soil) (?:do|does|should) "
                              r"[^?]{3,30}?(?: need| want| like| grow in)?|how far apart (?:should|do) (?:i|we) plant "
                              r"[^?]{3,30}?|(?:when|how soon) (?:can|do|should) (?:i|we) (?:harvest|cut|pick) [^?]{3,30}?|why "
                              r"(?:are|is|do|does|won'?t|aren'?t|isn'?t) (?:my |the |our )?[^?]{3,50}?|what (?:can|should|"
