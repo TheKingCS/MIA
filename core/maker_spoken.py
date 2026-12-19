@@ -79,7 +79,8 @@ _PRICE = re.compile(r"(?:\$|£|€)\s*" + _NUM + r"|" + _NUM + r"\s*(?:dollars|e
 
 def consign_params(words: str) -> Optional[dict]:
     """Pure logic. "I left 4 walnut spoons at the gallery, they take 30%": {product, quantity, shop, cut_pct, price}
-    for `consign.place` (the cut and price when said); None otherwise."""
+    for `consign.place` (the cut and price when said); None otherwise, and None for a place at home (`_HOME_PLACE`:
+    "I put 2 chickens in the freezer", sweep 210)."""
     found = _CONSIGN.search(str(words or ""))
     if not found:
         return None
@@ -91,7 +92,15 @@ def consign_params(words: str) -> Optional[dict]:
     price = _PRICE.search(rest)
     if price:
         out["price"] = price.group(1) or price.group(2)
+    if _HOME_PLACE.match(out["shop"]):
+        return None  # "I put 2 chickens in the freezer" is his food, never goods left at a shop (sweep 210)
     return out if out["product"] and out["shop"] else None
+
+
+# places at home, never a shop he leaves goods with: "I put 2 chickens in the freezer", "put 3 jars in the pantry"
+_HOME_PLACE = re.compile(r"^(?:my |our )?(?:(?:chest |deep |upright )?freezer|fridge|refrigerator|pantry|cellar|root "
+                         r"cellar|basement|garage|barn|shed|truck|car|kitchen|closet|attic|cabinet|cupboard|"
+                         r"coop|oven|smoker|dehydrator|canner|jar|bucket|bin|house|mail|mailbox)\b", re.I)
 
 
 _CLASS = re.compile(r"^\s*(?:add|set up|schedule|put on)\s+" + _ART + r"(?P<title>[^?,]+?\bclass)\b(?P<rest>.*)$", re.I)

@@ -2182,11 +2182,12 @@ def _battery_charge_kept(context, pct: float):
 
 
 # "add 12 lb of venison to the freezer", "put 6 packs of ground beef in the freezer": kept in the pantry (the seventh
-# sweep: the model said it was already there and nothing was kept)
+# sweep: the model said it was already there and nothing was kept); "add 4 jars of honey to the pantry", the sentence
+# her own "nothing in your pantry records" reply suggests, the same way (sweep 210: it went to the model)
 _FREEZER_ADD = re.compile(r"^\s*(?:please\s+)?(?:add|put|i put|we put)\s+(?P<q>\d+(?:\.\d+)?)\s*(?P<u>lbs|lb|pounds?|ounces?|"
                           r"oz|kilograms?|kilos?|kg|packages?|packs?|bags?|quarts?|pints?|jars?|bottles?|boxes|box|"
                           r"cans?)?\b\s*(?:of\s+)?(?:the\s+)?(?P<n>[a-z][a-z' -]{1,40}?)\s+(?:to|in|into)\s+(?:the|my|"
-                          r"our)\s+(?:chest\s+|deep\s+)?freezer\s*[.!]?\s*$", re.I)
+                          r"our)\s+(?:chest\s+|deep\s+)?(?P<place>freezer|pantry)\s*[.!]?\s*$", re.I)
 # "drove 34 miles to the Maple duplex for the business": a business trip logged (the seventh sweep: the model chatted)
 _BUSINESS_DRIVE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?drove\s+(?P<m>\d+(?:\.\d+)?)\s*miles?\s+(?:to\s+(?P<w>[\w' -]{2,40}?)\s+)?"
                              r"for\s+(?:the\s+|my\s+|a\s+)?(?:business|client)(?:\s+in\s+(?:the|my)\s+"
@@ -2839,8 +2840,8 @@ def _told_reply(context, prompt: str):
 
 
 def _kept_said_reply(context, prompt: str):
-    """What he says he put in the freezer (`_FREEZER_ADD`: add_pantry_item, filed as Meat for meat
-    (core/kitchen_manager.is_meat), else Frozen, in the unit he says, added to what's already there in that unit) and
+    """What he says he put in the freezer or the pantry (`_FREEZER_ADD`: add_pantry_item, filed as Meat for meat
+    (core/kitchen_manager.is_meat), else Frozen for the freezer and no category for the pantry, sweep 210, in the unit he says, added to what's already there in that unit) and
     a business drive (`_BUSINESS_DRIVE`: log_business_use in miles, only "for the business" or "for a client", never
     "for work", which may be his commute; for whom when he says, in the vehicle he names); None otherwise or when the
     tool isn't there."""
@@ -2865,7 +2866,8 @@ def _kept_said_reply(context, prompt: str):
         try:
             return actions.execute(context, "add_pantry_item", {
                 "name": name, "quantity": quantity, "unit": unit,
-                "category": "Meat" if is_meat(name) else "Frozen", "question": prompt})
+                "category": "Meat" if is_meat(name) else ("Frozen" if found.group("place").lower() == "freezer"
+                                                          else ""), "question": prompt})
         except Exception:
             log.exception("Couldn't keep what went in the freezer")
             return None
