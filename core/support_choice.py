@@ -48,7 +48,11 @@ _HEAVY = re.compile(
     r"miserable|defeated|discouraged)|"
     r"(?:sick|tired) of (?:this|it|everything|work|my job|doing)|hate (?:my job|this job|work|this)|"
     r"(?:work|today|everything|this) sucks|falling apart|can'?t (?:do this|take (?:it|this))|"
-    r"want to quit|same thing every (?:single )?day|what a day)\b",
+    # "want to quit" alone or a job, never quitting a course, a habit or a hobby: "I want to quit learning Spanish"
+    # (sweep 205), "want to quit smoking" are their own asks
+    r"want to quit(?! (?:learning|practicing|my (?:\w+ )?(?:course|lessons?|class)|the (?:\w+ )?(?:course|lessons?|class)|"
+    r"smoking|vaping|drinking|chewing|dipping|sugar|soda|coffee|caffeine|guitar|piano|spanish|french))|"
+    r"same thing every (?:single )?day|what a day)\b",
     re.IGNORECASE,
 )
 # A thing burning out, draining or falling apart ("the UV bulb burned out", "the battery is drained",
