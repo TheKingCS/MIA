@@ -1400,6 +1400,11 @@ _SPENT_ON_ASK = re.compile(r"^\s*(?:how much (?:money )?(?:did|have) (?:i|we) (?
                            r"(?:in|for|during) (?:january|february|march|april|may|june|july|august|september|october|"
                            r"november|december)(?:,? \d{4})?))?\s*\??\s*$", re.I)
 
+# "how much feed did I buy this month?": money spent on it, said as buying (sweep 220: it went to the model)
+_BOUGHT_ASK = re.compile(r"^\s*how much (?P<what>feed|hay|gas|fuel|diesel|groceries|food|lumber|seed|seeds|propane|"
+                         r"firewood|chicken feed|layer feed|dog food|cat food|straw|fertili[sz]er) (?:did|have) (?:i|we) "
+                         r"(?:buy|bought|get|got)(?:\s+(?P<when>(?:so far )?(?:this|last) (?:week|month|year)|today|"
+                         r"yesterday|so far))?\s*\??\s*$", re.I)
 
 _PLANT_WHEN = re.compile(r"^\s*when\s+(?:should|do|can|would)\s+(?:i|we)\s+(?:need to\s+|have to\s+)?(?:start|plant|sow|"
                          r"transplant|put out|set out)"
@@ -1833,7 +1838,7 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1890,6 +1895,11 @@ def _everyday_reply(context, prompt: str):
     pets = pet_said.answer(context, said)  # "I gave Biscuit his heartworm pill", "how old is Biscuit" (sweep 182)
     if pets:
         return pets
+    from core import renewal_said
+
+    renewed = renewal_said.answer(context, said)  # "the truck registration is due March 15", asked back (sweep 220)
+    if renewed:
+        return renewed
     from core import kitchen_measures
 
     measured = kitchen_measures.answer(said)  # "half of 3/4 cup", "how many sticks of butter is a cup" (sweep 184)
@@ -2307,7 +2317,10 @@ _UPKEEP_DONE = re.compile(r"^\s*(?:i |we )?(?:just )?(?:changed|replaced|rotated
                           r"flushed|inspected|did|swapped|topped off|put new) (?:the |a |new )?(?P<what>[a-z' -]{2,30}?) "
                           r"(?:on|in|of|for) (?:the |my |our )?(?P<asset>[a-z' -]{2,25}?)(?: (?:for|it was|cost(?: me)?)"
                           r"\s*\$?(?P<cost>\d[\d,]*(?:\.\d{1,2})?)| \$(?P<cost2>\d[\d,]*(?:\.\d{1,2})?))?(?: (?:today|"
-                          r"this morning))?\s*[.!]?\s*$", re.I)  # a cost said with "$", "for" or "cost", never "at 84000"
+                          r"this morning))?"
+                          # its meter said ("... today at 41,200 miles", sweep 220: it went to the model)
+                          r"(?:,? at (?P<meter>\d[\d,]*(?:\.\d)?)\s*(?P<meter_k>k)?\s*(?:miles|mi|hours|hrs)"
+                          r"(?: (?:today|this morning))?)?\s*[.!]?\s*$", re.I)  # a cost said with "$", "for" or "cost"
 # a job done whose verb fits the task: "inspected" or "cleaned" completes only a task named for that work (the review)
 _UPKEEP_VERB_TASK = {"rotated": "rotat", "sharpened": "sharpen", "cleaned": "clean", "greased": "greas",
                      "flushed": "flush", "inspected": "inspect"}
@@ -2491,7 +2504,8 @@ def _told_reply(context, prompt: str):
     and (a whole-turn sweep, 2026-12-03) the solar's, propane's or generator's reading (`_ENERGY_SAID`:
     log_energy_reading, "the solar made 12 kWh today"; a battery bank's charge is `_BATTERY_CHARGE`'s), rain off the
     gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars); an upkeep job done
-    (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks), a machine's meter read (`_METER_SAID`:
+    (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks, with the miles or hours it was done at
+    when said: sweep 220), a machine's meter read (`_METER_SAID`:
     log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
     mark_bill_paid, only one of his), a project of his finished (`_PROJECT_DONE`: project.edit to Complete, as the
     Projects page does), a debt to a person said with a name and an amount (`_OWE_SAID`: add_debt,
@@ -2641,6 +2655,8 @@ def _told_reply(context, prompt: str):
                 cost = done.group("cost") or done.group("cost2")
                 if cost:
                     args["cost"] = float(cost.replace(",", ""))
+                if done.group("meter"):  # "at 41,200 miles": the reading it was done at
+                    args["meter_value"] = float(done.group("meter").replace(",", "")) * (1000 if done.group("meter_k") else 1)
                 return actions.execute(context, "complete_maintenance_task", args)
         meter = _METER_SAID.match(said)
         if meter and has("log_maintenance_reading") and getattr(context, "maintenance", None) is not None:
@@ -14101,7 +14117,8 @@ def _spent_on_reply(context, prompt: str):
     with a period said ("this month" is the model's).
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book). "How much do I spend on gas?" is his usual
-    (`_usual_spend`: the last three whole months averaged)."""
+    (`_usual_spend`: the last three whole months averaged). "How much feed did I buy this month?" (`_BOUGHT_ASK`,
+    sweep 220) is what he spent on it."""
     if _OVER_BUDGET.match(prompt):  # "am I over budget anywhere?": his budgets, from budget_left (the live sweep)
         try:
             return context.assistant_actions.execute(context, "budget_left", {})
@@ -14116,6 +14133,10 @@ def _spent_on_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't work out his usual spending")
             return None
+    bought = _BOUGHT_ASK.match(prompt.replace("’", "'"))
+    if bought:  # "how much feed did I buy this month?" (sweep 220): what he spent on it
+        prompt = f"how much did I spend on {bought.group('what')}" + (f" {bought.group('when')}" if bought.group("when")
+                                                                       else "")
     found = _SPENT_ON_ASK.match(prompt.replace("’", "'"))
     book = getattr(context, "budget", None)
     if not found or book is None or not hasattr(book, "total_expenses_by_category"):

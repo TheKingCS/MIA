@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2917 files, 589,737 lines; 2917 files describe themselves; 29,203 of 29,350 classes and functions are documented.
+2919 files, 589,913 lines; 2919 files describe themselves; 29,209 of 29,356 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-972 files, 330,301 lines; 13,745 of 13,823 classes and functions documented
+973 files, 330,419 lines; 13,747 of 13,825 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -705,6 +705,7 @@
 - `core/relationships_manager.py`: Relationship Profiles and Pet Profiles — docs/VISION.md's own "structured extensions of the same idea" as Memory Palace (core/user_memory_manager.py). One manager, two related dataclasses, same shape as core/kitchen_manager.py.
 - `core/relevance.py`: The Personal Relevance Engine (World Intelligence W2, DEC-0170; the proposal's section 4): how much a find matters to this person, worked out in code from their own records, never guessed by a model. Every point comes with a reason that names the record it came from, so "why is this here?" always ha
 - `core/reminders_view.py`: His reminders and the small everyday turns around them, in code (the live sweep, 2026-11-26):
+- `core/renewal_said.py`: A renewal's due date said and asked in his words (the two-hundred-and-twentieth mixed sweep, 2026-12-19: "the truck registration is due March 15" and "when is the truck registration due?" both went to the model, which keeps nothing and knows no date of his):
 - `core/rent_collected.py`: "How much rent did I collect this month?" (Jarvis brainstorm, round 12; his rentals): his rental income by property from his records (core/real_estate_manager.py income_for_property), for this month, last month, this year or a month he names (`span_of`, a follow-up's own words first), with the total
 - `core/repertoire.py`: The songs he can play (the game layer, Zac 2026-11-24: "sometimes its a song unlocked on the guitar"). A song learned on an instrument is a `song_learned` life event in his own history, so it's dated, undone by "undo that" (`life_events.reversed_ids`), and never kept twice. The list (`songs`) and it
 - `core/repertoire_actions.py`: His songbook from the screen and by voice (core/repertoire.py; DEC-0125, both ways): the action `song.learned` (Music's "Can Play" tab, I Learned A Song) and the tools `learned_a_song` ("I learned Wagon Wheel on guitar") and `songs_i_can_play`. Taking one back is "undo that".
@@ -1278,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1521 files, 172,541 lines; 13,006 of 13,075 classes and functions documented
+1522 files, 172,599 lines; 13,010 of 13,079 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2185,6 +2186,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_thirteen.py`: A two-hundred-and-thirteenth mixed day (2026-12-19): the house and its upkeep.
 - `tests/test_mixed_day_sweep_two_hundred_and_three.py`: A two-hundred-and-third mixed day (2026-12-19): a morning of household money.
 - `tests/test_mixed_day_sweep_two_hundred_and_twelve.py`: A two-hundred-and-twelfth mixed day (2026-12-19): money in an ordinary week.
+- `tests/test_mixed_day_sweep_two_hundred_and_twenty.py`: A two-hundred-and-twentieth mixed day (2026-12-19): Saturday errands and the truck.
 - `tests/test_mixed_day_sweep_two_hundred_and_two.py`: A two-hundred-and-second mixed day (2026-12-19): planning the garden in winter.
 - `tests/test_model_bench.py`: The model test (core/model_bench.py) and the llama.cpp backend (core/llm_manager.OpenAIBackend), 2026-10-07, DEC-0019: scoring follows the live check's rules, the frozen cases match the golden set, and the backend speaks llama-server's chat API, tested against a tiny fake server on 127.0.0.1.
 - `tests/test_model_fit.py`: Her model fitted to the graphics card on whatever PC the portable drive starts (DEC-0308, core/model_fit.py): the cards read from Linux's own listing (an AMD card's memory; Intel and an NVIDIA card without its driver not usable), the step down from his choice to what fits, never up past it, a model 

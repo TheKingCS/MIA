@@ -4091,7 +4091,8 @@ class AssistantTools:
     @staticmethod
     def _action_list_maintenance_tasks(context: AppContext, arguments: dict) -> str:
         """Assistant tool `list_maintenance_tasks`: maintenance tasks with when they're due and the latest reading (a
-        meter task done without a reading says when it was done and asks for its reading, sweep 200); a query naming a kind of thing ("vehicle") matches everything of that kind, not only names. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        meter task done without a reading says when it was done and asks for its reading, sweep 200; one done at a
+        reading with none logged since says the reading it's next due at, sweep 220); a query naming a kind of thing ("vehicle") matches everything of that kind, not only names. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         query = str(arguments.get("query", "") or "").strip().lower()
         # A query that names a kind of thing matches everything of that kind (2026-10-30, live: "vehicle"
         # found nothing because the truck has its own name, and MIA said nothing was overdue).
@@ -4128,6 +4129,12 @@ class AssistantTools:
                               f"(\"the truck is at 52,300 miles\") and I'll say when it's next due")
                 elif task.last_completed_meter_value is None:
                     status = "never done"
+                elif not readings and task.meter_interval:
+                    # done at a reading, none logged since (sweep 220: "changed the oil at 41,200 miles" was then
+                    # "no readings logged"): due at that reading plus its interval
+                    done_at = task.last_completed_meter_value
+                    status = (f"done at {done_at:,.0f} {unit}, next due at {done_at + task.meter_interval:,.0f} {unit}; "
+                              f"tell me its {unit} now and I'll say how far off that is")
                 elif not readings:
                     status = "no readings logged"
                 else:
