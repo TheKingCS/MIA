@@ -1734,6 +1734,12 @@ _AREA = re.compile(r"\b(?:square (?:footage|feet|foot)|sq\.? ?ft)\b.{0,25}?(?<![
 # a measure that isn't feet, a quote, lumber or a rug's size is the model's (the Fable review)
 _NOT_AREA = re.compile(r"\b(?:meters?|metres?|inch(?:es)?|cm|mm|tiles?|rugs?|area code|quote|dollars?|\$|lumber|boards?|"
                        r"2 by 4|2x4|long)\b|\b\d+\s*(?:ft|feet|')\s*\d", re.I)
+# "I walked 2 miles", "ran a 5k this morning": a distance done is a workout (sweep 201: it was only noted), never
+# "I ran out of milk" or "walked the dog"
+_DISTANCE_DONE = re.compile(r"^\s*(?:i |we )?(?:just )?(?P<did>walked|ran|jogged|biked|hiked|rode my bike|swam) (?:about |"
+                            r"around )?(?P<n>\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven|eight|nine|ten|half a) "
+                            r"(?P<unit>miles?|mi|km|kilometers?|k|laps?)(?:\s+(?P<day>yesterday|today|this morning|"
+                            r"this afternoon|tonight|last night))?\s*[.!]?\s*$", re.I)
 _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.\d+)?)[- ]?(?P<unit>minutes?|mins?|hours?|"
                            r"hrs?) (?P<what>walk|run|jog|hike|bike ride|ride|swim|workout|yoga|stretch(?:ing)?|"
                            r"lift(?:ing)?|row(?:ing)?)(?:\s+(?P<day>yesterday|today|this morning|last night))?\s*[.!]?\s*$",
@@ -1795,7 +1801,8 @@ def _everyday_reply(context, prompt: str):
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
     Only what's its own (the Fable review): today's date for "what's today", a holiday itself in days or weeks, feet
-    only (never meters, a rug or a quote), a walk of up to a day (yesterday's too), and what he should charge for
+    only (never meters, a rug or a quote), a walk of up to a day (yesterday's too), a distance walked, run, biked or swum kept as a workout ("I walked 2
+    miles", `_DISTANCE_DONE`, sweep 201), and what he should charge for
     his own eggs, never a store's price. And (a whole-turn sweep, 2026-12-03) a night's sleep said ("I slept 6 hours
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
@@ -1995,6 +2002,19 @@ def _everyday_reply(context, prompt: str):
             return context.assistant_actions.execute(context, "get_health", {"what": "sleep"})
         except Exception:
             log.exception("Couldn't read the sleep")
+            return None
+    distance = _DISTANCE_DONE.match(said)
+    if distance and "log_workout" in tools and getattr(context, "workout", None) is not None:
+        line = f"{distance.group('did').lower()} {distance.group('n').lower()} {distance.group('unit').lower()}"
+        args = {"exercises": [line]}
+        if (distance.group("day") or "").lower() in ("yesterday", "last night"):
+            from core.budget_manager import read_date
+
+            args["date"] = read_date("yesterday")
+        try:
+            return context.assistant_actions.execute(context, "log_workout", args)
+        except Exception:
+            log.exception("Couldn't log the distance")
             return None
     found = _LOG_ACTIVITY.match(said)
     if found:
