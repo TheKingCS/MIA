@@ -594,7 +594,7 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "a zinc sulfate mix) on a dry day, wait for it to die, and brush off what's loose gently from the top down. Trim "
      "branches for more sun, keep the gutters clear, and a strip of zinc or copper along the ridge keeps it off. Work "
      "from a ladder or with a harness: wet moss is slick."),
-    (r"\b(?:fridge|refrigerator|freezer)\b[^?]*\b(?:smells?|stinks?|odou?r)\b|\b(?:smell|stink|odou?r)\b[^?]*\bin (?:the |my |our )?(?:fridge|refrigerator|freezer)\b",
+    (r"\b(?:fridge|refrigerator|freezer)\b[^?]*\b(?:smells?|stinks?|odou?r)\b|\b(?:smell|stink|odou?r)\b[^?]*\b(?:in|out of) (?:the |my |our )?(?:fridge|refrigerator|freezer)\b",
      "A smelly fridge: take everything out and throw away what's off (check the back of every shelf and the crisper "
      "drawers, where things hide). Wash the shelves and drawers in warm water with a spoon of baking soda per quart, "
      "and wipe the door gaskets. Empty and wash the drip pan underneath if you can reach it. Leave an open box of "

@@ -6,12 +6,15 @@ His pets' own records said and asked in his words, in code (the hundred-and-eigh
 "how old is Biscuit?", "I gave Biscuit his heartworm pill", "when did I last give Biscuit his flea medicine?",
 "Biscuit weighs 62 pounds", "how much does Biscuit weigh?" and "when is Biscuit due for shots?" all went to the
 model, which has no pet's records). Only for a pet of his by name (core/relationships_manager.Pet), so a person's
-name is never taken for one:
+name is never taken for one; "the dog" or "my cat" is his pet's name when he has just one of that kind (`_named`,
+sweep 219):
 
 - **A dose given** (`_GAVE`): kept as a dated medical note through the tool update_pet ("Gave heartworm pill").
 - **The last dose** (`_LAST_GAVE`): the newest dated medical line naming it, with the days since.
 - **His weight** (`_WEIGHS`, `_WEIGH_ASK`): kept as a dated note ("Weighs 62 lb"); asked, the newest one.
 - **His age** (`_AGE_ASK`): from his birthday (or adoption day), else asks for it.
+- **A dose due** (`_DUE_DOSE`, sweep 219): flea, tick, heartworm or wormer: the last one kept and a month on.
+- **The last vet visit** (`_VET_ASK`, sweep 219): the newest dated medical line naming the vet, a checkup or exam.
 - **Shots** (`_SHOTS_ASK`): the newest vaccine line and what's usual (yearly or every three years, by the vaccine
   and the vet), never a due date made up.
 
@@ -55,6 +58,38 @@ def _pet(context, name: str):
         return None
 
 
+_THE_PET = re.compile(r"\b(?:the|my|our) (?P<kind>dog|puppy|pup|cat|kitten|kitty)(?P<own>'s)?(?=\W|$)", re.I)
+_KINDS = {"dog": "dog", "puppy": "dog", "pup": "dog", "cat": "cat", "kitten": "cat", "kitty": "cat"}
+
+
+def _named(context, said: str) -> str:
+    """His words with "the dog" (or "my cat", "the dog's") put as his pet's name, when he has exactly one pet of that
+    kind (sweep 219: "when was the dog's last vet visit?" went to the model); unchanged otherwise, so two dogs are
+    never guessed between."""
+    rel = getattr(context, "relationships", None)
+    if rel is None:
+        return said
+    try:
+        pets = list(rel.all_pets())
+    except Exception:  # noqa: BLE001  no pets then
+        return said
+
+    def put(found):
+        kind = _KINDS[found.group("kind").lower()]
+        same = [p for p in pets if _KINDS.get((p.species or "").strip().lower(), (p.species or "").strip().lower()) == kind]
+        if len(same) != 1:
+            return found.group(0)
+        return same[0].name + (found.group("own") or "")
+    return _THE_PET.sub(put, said)
+
+
+_DUE_DOSE = re.compile(r"^\s*when (?:is|'s) " + _NAME + r" due (?:for )?(?:his |her |its |their |the |a |an )?(?:next )?"
+                       r"(?P<what>(?:flea|tick|heartworm|flea and tick|worm(?:ing|er)?|dewormer)[a-z -]{0,25}?)\s*[?.!]*\s*$",
+                       re.I)
+_VET_ASK = re.compile(r"^\s*when (?:was|did) (?P<name>[A-Z][a-zA-Z-]{1,20})(?:'s)? (?:last )?(?:vet (?:visit|appointment|checkup)|(?:go|went|"
+                      r"see|saw) (?:to )?the vet)(?: last)?\s*[?.!]*\s*$", re.I)
+
+
 def _dated(text: str) -> list[tuple[date, str]]:
     """Pure logic. The dated lines of a pet's notes ("2026-12-18: Gave heartworm pill"), oldest first."""
     rows = []
@@ -84,11 +119,39 @@ def _key_words(what: str) -> list[str]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For a pet's dose, weight, age or shots said or asked by his name (see the module's opening): the answer, or None
+    """For a pet's dose (given, last or due), weight, age, shots or last vet visit said or asked by his name, or as
+    "the dog" when he has one (see the module's opening): the answer, or None
     when his words aren't one of those or name no pet of his. A dose or weight the update didn't keep (two pets by
     that name) is update_pet's own words, never "Kept" (the sweep 188 Windows run)."""
-    said = str(words or "").replace("’", "'").strip()
+    said = _named(context, str(words or "").replace("’", "'").strip())  # "the dog" as his one dog's name
     today = today or date.today()
+    found = _DUE_DOSE.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        # "when is the dog due for her flea medicine?" (sweep 219): the last dose kept, and a month on from it
+        from datetime import timedelta
+
+        pet = _pet(context, found.group("name"))
+        what = found.group("what").strip()
+        keys = _key_words(what)
+        rows = [(d, t) for d, t in _dated(pet.medical_notes)
+                if all(re.search(rf"\b{re.escape(k)}", t, re.I) for k in keys)]
+        usual = "most are monthly, some every 12 weeks: the box says which"
+        if not rows:
+            return (f"I don't have {pet.name}'s {what} in the records ({usual}). Say \"I gave {pet.name} the {what}\" "
+                    "when you do, and I'll keep the day.")
+        day, _text = rows[-1]
+        nxt = day + timedelta(days=30)
+        return (f"{pet.name} last had the {what} on {day:%B} {day.day} ({_ago(day, today)}). If it's a monthly one, "
+                f"the next is due about {nxt:%B} {nxt.day}; {usual}.")
+    found = _VET_ASK.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        pet = _pet(context, found.group("name"))  # "when was the dog's last vet visit?" (sweep 219)
+        rows = [(d, t) for d, t in _dated(pet.medical_notes) if re.search(r"\bvet\b|check-?up|exam|visit", t, re.I)]
+        if not rows:
+            return (f"I don't have a vet visit for {pet.name} in the records. Tell me (\"{pet.name} went to the vet today "
+                    "for a checkup\") and I'll keep it.")
+        day, text = rows[-1]
+        return f"{pet.name}'s last vet visit I have: {day:%B} {day.day}, {day.year} ({_ago(day, today)}): {text}."
     found = _GAVE.match(said)
     if found and _pet(context, found.group("name")) is not None:
         pet = _pet(context, found.group("name"))

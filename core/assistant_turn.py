@@ -2155,15 +2155,18 @@ _PROJECT_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?next 
                            r"my |our )?(?P<what2>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?|what(?:'s| is) left (?:to do )?on "
                            r"(?:the |my |our )?(?P<what3>[a-z0-9][a-z0-9' -]{1,40}?)(?: project)?)\s*[?.!]*\s*$", re.I)
 # "add fix the gate to my list": a job is a mission (DEC-0300, Zac 2026-12-04: "basically all tasks are missions"); only
-# a job said with its verb, so "add milk to my list" (groceries?) stays the model's to ask
+# a job said with its verb, so "add milk to my list" (groceries?) stays the model's to ask; "to my chores" is the same
+# list (sweep 219)
 _JOB_VERBS = (r"fix|repair|clean|call|build|paint|mow|split|stack|order|check|replace|change|finish|start|plant|prune|"
               r"weed|haul|move|sort|organi[sz]e|wash|sharpen|oil|grease|patch|seal|hang|install|clear|cut|trim|dig|"
               r"pick up|drop off|return|mail|email|text|write|sell|list|post|price|measure|inspect|winteri[sz]e|"
               r"cover|feed|water|harvest|can|freeze|split|chop|cook|bake|research|look into|set up|tune up|test|"
-              r"service|sweep|vacuum|declutter|tidy|deworm|vaccinate|trim|shear|butcher|fence|frame|roof|pour")
+              r"service|sweep|vacuum|declutter|tidy|deworm|vaccinate|trim|shear|butcher|fence|frame|roof|pour|"
+              # house chores (sweep 219: "add mop the kitchen to my chores" went to the model)
+              r"mop|dust|scrub|wipe(?: down)?|empty|fold|take out|unload|load|defrost|descale")
 _JOB_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:add|put) (?P<what>(?:" + _JOB_VERBS +
                       r")\b[\w' ,-]{1,60}?) (?:to|on|onto) (?:my|the) (?:to[- ]?do |task |job |chore |mission(?:s)? )?"
-                      r"(?:list|missions)\s*[.!?]*\s*$|^\s*(?:hey mia,? )?(?:please )?(?:make|add|start|create) (?:a )?"
+                      r"(?:list|missions|chores)\s*[.!?]*\s*$|^\s*(?:hey mia,? )?(?:please )?(?:make|add|start|create) (?:a )?"
                       r"(?:mission|task|to[- ]?do) (?:to |for )?(?P<what2>(?:" + _JOB_VERBS + r")\b[\w' ,-]{1,60}?)\s*"
                       r"[.!?]*\s*$", re.I)
 # "when is Mike's order due?": that customer's open orders (list_orders, a sweep, 2026-12-03: it went to the model)
@@ -4720,7 +4723,11 @@ _OWN_TOOLS = (
                              r"jacket|coat|blanket))[^?]{0,40}?|(?:can|should) (?:i|we|you) wash (?:a |my |the )?down "
                              r"[a-z ]{3,20}|(?:my|the|our) (?:house|home|living room|couch) smells (?:like|of) [a-z ]{2,20}|"
                              r"(?:my|the|our) (?:clothes|laundry|towels|sheets) (?:came|come) out of the dryer [a-z ]{2,20}|"
-                             r"(?:my|the|our) (?:dryer|fridge|refrigerator) [a-z' ]{2,30}|what(?:'s| is) a good "
+                             r"(?:my|the|our) (?:dryer|fridge|refrigerator) [a-z' ]{2,30}|"
+                             # sweep 219: a smell got out of a thing, and a wash temperature, went to the model
+                             r"how (?:do|can|should) (?:i|we|you) get (?:the |a |that |this )?(?:smell|stink|odou?r) out "
+                             r"of (?:the |my |our |a )?[a-z' ]{2,30}|what (?:temperature|temp|setting) (?:should|do) (?:i|we|"
+                             r"you) wash (?:the |my |our )?[a-z ]{2,25}?(?: (?:at|in|on))?|what(?:'s| is) a good "
                              r"(?:house )?cleaning schedule)\s*[?.!]*\s*$", re.I), True),
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:the |my |our )(?:house|home) is (?:too |so |really )?cold|(?:the |my |our )window won'?t (?:close|shut)|there'?s a crack in (?:the |my |our )?(?:wall|ceiling)|(?:the |my |our )basement is (?:wet|damp|flooding)|(?:the |my |our )(?:ac|a/c|air conditioner|air conditioning) (?:isn'?t|is not) (?:cooling|working|blowing cold)"
@@ -11718,8 +11725,12 @@ def _clock_of(hour: str, minute: str, half: str) -> str:
     return f"{h:02d}:{m:02d}"
 
 
-_IN_A_WHILE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?remind me in (?P<spec>[\w .-]{1,40}?"
+_IN_A_WHILE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:can you |could you )?(?:remind me in (?P<spec>[\w .-]{1,40}?"
                          r"(?:minutes?|mins?|hours?|hrs?|half an hour|a half hour|half hour|and a half)) to (?P<what>.+?)"
+                         # the task first ("remind me to switch the laundry in 40 minutes", sweep 219: the model's)
+                         r"|remind me to (?P<what2>.+?) in (?P<spec2>(?:a|an|one|\d{1,3}|\d{1,2}\.\d|a couple of|"
+                         r"two|three|four|five|ten|fifteen|twenty|thirty|forty|forty[- ]five|half an?)\s*(?:minutes?|mins?|"
+                         r"hours?|hrs?)(?: and a half)?|half an hour|a half hour))"
                          r"\s*[.!?]*\s*$", re.I)
 _MOTIVATION = re.compile(r"^\s*(?:hey mia,? )?(?:i (?:really )?need (?:some )?motivation|motivate me|give me (?:some )?"
                          r"motivation|i'?m (?:feeling )?(?:so |really )?unmotivated|i can'?t get motivated|i have no "
@@ -11938,7 +11949,9 @@ def _with_part(task: str, part: str) -> str:
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; "we're out of milk" and "I forgot the milk at the store" (`_FORGOT_AT_STORE`,
-    sweep 121) put it on the grocery list; "is this a scam?" alone says how to give it her. The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    sweep 121) put it on the grocery list; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
+    check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
+    minutes", sweep 219). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12414,11 +12427,12 @@ def _own_tool_reply(context, prompt: str):
             log.exception("Couldn't keep the note")
             return None
     later = _IN_A_WHILE.match(said)
-    if later:  # "remind me in 2 hours to check the oven": the clock worked out in code
+    if later:  # "remind me in 2 hours to check the oven" (or the task first): the clock worked out in code
         from core import reminders_view
 
         try:
-            found = reminders_view.in_a_while(context, later.group("spec"), "", later.group("what"))
+            found = reminders_view.in_a_while(context, later.group("spec") or later.group("spec2"), "",
+                                              later.group("what") or later.group("what2"))
         except Exception:
             log.exception("Couldn't set the reminder")
             found = None
