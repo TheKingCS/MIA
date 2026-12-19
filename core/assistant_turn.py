@@ -7310,7 +7310,8 @@ _OWN_TOOLS = (
                                   r"|why won'?t (?:my |the )?(?:squash|zucchini|pumpkins?|cucumbers?|melons?)(?: plants?)? (?:set|make|grow) (?:any )?fruit"
                                   r")\s*[?.!]*\s*$", re.I), True),
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:get rid of|stop|control|kill|keep|deal "
-                                  r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|what causes "
+                                  r"with|prevent|treat) [^?]{3,50}?|what(?:'s| is) (?:eating|causing) [^?]{3,50}?|something(?:'s| is)? eating "
+                                  r"(?:my |the |our )[^?]{3,40}?|what causes "
                                   r"[^?]{3,40}?|why (?:are|is|do|does) (?:my |the |our )?[^?]{3,50}?|"
                                   # a wilting vine said as it is (a garden sweep, 2026-12-10)
                                   r"(?:my|the|our) (?:squash|zucchini|pumpkin|cucumber|melon)s?(?: plants?| vines?)? (?:are|is|keep) "
