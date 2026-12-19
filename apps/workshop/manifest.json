@@ -70,7 +70,8 @@
       "video_recipe",
       "start_curing",
       "start_drying",
-      "log_wood"
+      "log_wood",
+      "find_in_shop"
     ],
     "actions": [
       "component.add",
@@ -198,7 +199,8 @@
       "wood.link": "act_within_grant",
       "start_curing": "act_within_grant",
       "start_drying": "act_within_grant",
-      "log_wood": "act_within_grant"
+      "log_wood": "act_within_grant",
+      "find_in_shop": "observe"
     },
     "outside": []
   },

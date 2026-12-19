@@ -162,6 +162,7 @@ from core.animal_facts import register_animal_fact_actions
 from core.bills_said import register_bills_said_actions
 from core.recipe_said import register_recipe_said_actions
 from core.meal_plan import register_meal_plan_said_actions
+from core.shop_said import register_shop_said_actions
 from core.nutrition_said import register_nutrition_actions
 from core.wood_sell import register_wood_sell_actions
 from core.morning_briefing import register_briefing_actions
@@ -415,7 +416,7 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
 
 
 def _register_core_assistant_actions(context: AppContext) -> None:
-    """Registers Core's curated Assistant action subset — see this module's docstring (get_meal_plan, sweep 198;
+    """Registers Core's curated Assistant action subset — see this module's docstring (find_in_shop, where his things are, sweep 199; get_meal_plan, sweep 198;
     show_recipe and recipes_using, sweep 197; delete_calendar_event takes an
     optional day, sweep 194; the inventory look-up hears
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes her
@@ -545,6 +546,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_bills_said_actions(registry)  # a bill by name, subscriptions, his rate
     register_recipe_said_actions(registry)  # a saved recipe read out or scaled, recipes by a food (sweep 197)
     register_meal_plan_said_actions(registry)  # his meal plan read out (sweep 198)
+    register_shop_said_actions(registry)  # where his things are and how many (sweep 199)
     register_nutrition_actions(registry)  # calories and protein in a food
     register_wood_sell_actions(registry)  # what to make and sell from wood
     register_briefing_actions(registry)  # a status report, any time
