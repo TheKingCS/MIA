@@ -2264,6 +2264,26 @@ _IOU_SAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:" + _IOU_WHO + r" (?:still 
 _IOU_PAID = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?" + _IOU_WHO + r" (?:paid|gave) me (?:back )?(?:\$\s?(?P<n>\d[\d,]*(?:\.\d\d)?) "
                        r"back|back(?: \$\s?(?P<n2>\d[\d,]*(?:\.\d\d)?))?|the (?:money|\$\s?(?P<n3>\d[\d,]*(?:\.\d\d)?)) (?:back|he owed|she "
                        r"owed|they owed))(?: for (?P<what>[a-z][a-z0-9' -]{1,60}?))?\s*[.!]?\s*$")  # "...for the saw"
+# "add a bill for internet, $70 on the 12th every month", "add my phone bill, $45, due the 3rd": a bill with its amount
+# and day (sweep 221)
+_ADD_BILL_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set up|new) (?:a |my |our |the )?(?:monthly )?"
+                            r"(?:bill for (?:the |my |our )?(?P<name>[a-z][a-z' &-]{1,30}?)|(?P<name2>[a-z][a-z' &-]{1,30}?) "
+                            r"bill)(?: for)?,? \$\s?(?P<n>\d{1,3}(?:,\d{3})*(?:\.\d\d)?|\d+(?:\.\d\d)?),?(?: (?:a|per) month)?(?: (?:due|on|due on))*"
+                            r" (?P<day>(?:the )?\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|"
+                            r"september|october|november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)(?: of the month)?"
+                            r"(?P<every>,? (?:every month|each month|monthly))?\s*[.!]?\s*$", re.I)
+# "the truck title is in the gray file box", "I put the spare key under the mat": where a paper, a key or a manual is
+# kept (sweep 221: it went to the model, and "where is the truck title?" had nothing to find); only those, so "the dog
+# is in the yard" or "the truck is in the shop" stay the model's
+_KEPT_THINGS = (r"titles?|deeds?|passports?|birth certificates?|social security cards?|wills?|papers|documents|manuals?|"
+                r"warrant(?:y|ies)(?: papers)?|receipts?|keys?|spare keys?|key fob|tax returns?|tax papers|insurance "
+                r"(?:papers|cards?|policy)|policy|certificates?|registration(?: card)?|records|checkbook|"
+                r"safe deposit key|lockbox key")
+_KEPT_IN = re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|my|our) (?P<thing>(?:[a-z][a-z' -]{0,25}? )?(?:" + _KEPT_THINGS + r"))"
+                      r" (?:is|are) (?:now |kept )?|i (?:put|keep|left|stored|filed) (?:the |my |our )"
+                      r"(?P<thing2>(?:[a-z][a-z' -]{0,25}? )?(?:" + _KEPT_THINGS + r")) )"
+                      r"(?P<place>(?:in|on|under|behind|inside|in top of|on top of|above|below|next to|with) "
+                      r"(?:the|my|our|a) [a-z][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
 _IOU_ASK = re.compile(r"^\s*(?:[Hh]ey [Mm]ia,? )?(?:[Hh]ow much (?:money )?(?:does|do) " + _IOU_WHO + r" (?:still )?owe me|[Ww]hat "
                       r"(?:does|do) " + _IOU_WHO.replace("?P<who>", "?P<who2>") + r" (?:still )?owe me|[Dd]oes "
                       + _IOU_WHO.replace("?P<who>", "?P<who3>") + r" (?:still )?owe me (?:anything|money))\s*\??\s*$")
@@ -2486,7 +2506,9 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 
 def _told_reply(context, prompt: str):
-    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): money he owes a
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a bill said with
+    its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221), where a paper or a
+    key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
     person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
     $200 on the credit card", `_PAID_ON_DEBT`, sweep 203), a bill paid that isn't one of his said so (never "Noted"), eggs
     sold with no count (`_SOLD_EGGS_SOME`: income as egg sales, or the count asked when an egg good counts them), a harvest
@@ -2728,6 +2750,30 @@ def _told_reply(context, prompt: str):
             who = owes.group("who") or owes.group("who2")
             return actions.execute(context, "add_iou", {"who": who[:1].upper() + who[1:], "what": owes.group("what") or "",
                                                          "amount": float(owes.group("n").replace(",", ""))})
+        bill = _ADD_BILL_SAID.match(said)
+        if bill and has("add_bill"):
+            # "add a bill for internet, $70 on the 12th every month" (sweep 221: it went to the model): a day of the
+            # month alone repeats monthly, a month named once is one time unless "every month" is said
+            from datetime import date as _date
+
+            from core import plan_mentions
+
+            day = plan_mentions._day(bill.group("day").lower(), _date.today())
+            if day is not None:
+                name = (bill.group("name") or bill.group("name2")).strip()
+                monthly = bill.group("every") or not re.match(r"[a-z]", bill.group("day").replace("the ", ""), re.I)
+                args = {"name": name[:1].upper() + name[1:], "amount": float(bill.group("n").replace(",", "")),
+                        "due_date": day}
+                if monthly:
+                    args["recurrence"] = "monthly"
+                return actions.execute(context, "add_bill", args)
+        put = _KEPT_IN.match(said)
+        if put and has("add_inventory_item") and getattr(context, "inventory", None) is not None:
+            # "the truck title is in the gray file box" (sweep 221): where a paper or a key is kept, found again by
+            # "where is the truck title?" (core/shop_said)
+            thing = (put.group("thing") or put.group("thing2")).strip()
+            return actions.execute(context, "add_inventory_item", {"name": thing,
+                                                                    "location": put.group("place").strip()})
         repaid = _IOU_PAID.match(said)
         book = getattr(context, "ious", None)
         if repaid and has("iou_paid") and book is not None and book.owed_by(repaid.group("who")):
@@ -10570,7 +10616,10 @@ _OWN_TOOLS = (
                               r"coming (?:due|up)) (?:this week|next week|soon|this weekend|in the next (?:week|7 days|few "
                               r"days))|what(?:'s| is|s) (?:due|coming due) this week for bills|(?:are|is) (?:any|my) bills? "
                               r"(?:due|overdue)(?: soon| this week)?|do (?:i|we) have any bills (?:due|overdue|coming up)(?: "
-                              r"soon| this week)?|what bills are coming up)\s*[?.!]*\s*$", re.I), True),
+                              r"soon| this week)?|what bills are coming up|"
+                              # sweep 221: overdue bills asked by count or by which
+                              r"(?:how many|what|which) bills (?:are|do (?:i|we) have) (?:overdue|late|past due|unpaid))"
+                              r"\s*[?.!]*\s*$", re.I), True),
     # what an energy bill usually runs, from his own expenses (core/utility_bills.usual; a whole-turn sweep,
     # 2026-12-03: it went to the model)
     ("why_bill_high", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much|what) (?:is|does) (?:my|our|the) (?:electric|"

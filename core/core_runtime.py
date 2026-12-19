@@ -55,6 +55,8 @@ wiring point) — see that file if these two ever need to be reconciled.
 
 from __future__ import annotations
 
+import re
+
 from core.activity_log_manager import ActivityLogManager
 from core.usage_tracker import UsageTracker
 from core.alarm_manager import AlarmManager
@@ -416,7 +418,7 @@ def build_core_context(config: ConfigManager, events: EventBus) -> AppContext:
 
 
 def _register_core_assistant_actions(context: AppContext) -> None:
-    """Registers Core's curated Assistant action subset — see this module's docstring (find_in_shop, where his things are, sweep 199; get_meal_plan, sweep 198;
+    """Registers Core's curated Assistant action subset — see this module's docstring (add_inventory_item takes where a thing is kept, sweep 221; find_in_shop, where his things are, sweep 199; get_meal_plan, sweep 198;
     show_recipe and recipes_using, sweep 197; delete_calendar_event takes an
     optional day, sweep 194; the inventory look-up hears
     "where did I put the post hole digger?" as well as "do I have...", never "where is my wife?"). It includes her
@@ -725,6 +727,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
             "properties": {
                 "name": {"type": "string", "description": "The item's name."},
                 "quantity": {"type": "integer", "description": "How many to add."},
+                "location": {"type": "string", "description": "Where it's kept, if said ('the gray file box')."},
             },
             "required": ["name"],
         },
@@ -1113,8 +1116,10 @@ def _action_delete_note(context: AppContext, arguments: dict) -> str:
 
 
 def _action_add_inventory_item(context: AppContext, arguments: dict) -> str:
-    """Core's voice tool `add_inventory_item`: adds an inventory item with a quantity. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    """Core's voice tool `add_inventory_item`: adds an inventory item with a quantity, and where it's kept when said;
+    a location said for an item he already has (by its exact name) moves that one instead of adding another ("the
+    truck title is in the gray file box", sweep 221). The same behavior as core/application.py's handler, kept here so
+    headless Core never imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
     """
     name = str(arguments.get("name", "")).strip()
     if not name:
@@ -1123,6 +1128,16 @@ def _action_add_inventory_item(context: AppContext, arguments: dict) -> str:
         quantity = int(arguments.get("quantity", 0) or 0)
     except (TypeError, ValueError):
         quantity = 0
+    location = str(arguments.get("location", "") or "").strip()
+    where = location if re.match(r"(?:in|on|under|behind|inside|above|below|next to|with|at|by)\b", location, re.I) \
+        else f"in {location}"  # "under the mat" said as it is, "the gray file box" as "in the gray file box"
+    if location:
+        have = [i for i in context.inventory.all_items() if i.name.lower() == name.lower()]
+        if len(have) == 1:
+            context.inventory.update_item(have[0].item_id, location=location)
+            return f"Kept: the {name} is {where}."
+        context.inventory.add_item(name=name[:1].upper() + name[1:], quantity=quantity, location=location)
+        return f"Kept: the {name} is {where}."  # in his own words
     item = context.inventory.add_item(name=name, quantity=quantity)
     return f"Added {item.quantity}x '{item.name}' to inventory."
 

@@ -26,6 +26,8 @@ _ASK = re.compile(r"^(?!.*\b(?:hens?|chickens?|roosters?|ducks?|geese|turkeys?|r
                   r"|how (?:many|much) (?P<c>[a-z0-9][a-z0-9' x./-]{1,40}?) (?:do|have) (?:i|we) (?:got|have|got left|"
                   r"have left)(?: left| on hand)?)\s*[?.!]*\s*$", re.I)
 _SMALL = {"the", "a", "an", "my", "our", "of", "inch", "in", "and"}
+# a place said with its own word ("under the mat", "on the hook"): never put "in" before it
+_PLACED = r"(?:in|on|under|behind|inside|above|below|next to|with|at|by)\b"
 
 
 def _words(text: str) -> set:
@@ -44,8 +46,9 @@ def _fits(name: str, notes: str, wanted: set) -> bool:
 
 
 def find(context, words: str) -> Optional[str]:
-    """His inventory items and workshop materials the words ask about, with how many and where; None when the
-    words aren't that question or nothing of his matches."""
+    """His inventory items and workshop materials the words ask about, with how many and where (an item counted 0, a
+    paper or a key kept by its place, just where; a place said as "under the mat" as it is); None when the words
+    aren't that question or nothing of his matches."""
     found = _ASK.match(str(words or "").replace("’", "'"))
     if not found:
         return None
@@ -55,8 +58,10 @@ def find(context, words: str) -> Optional[str]:
     inventory = getattr(context, "inventory", None)
     for item in (inventory.all_items() if inventory is not None else []):
         if _fits(item.name, f"{item.category} {item.notes}", wanted):
-            where = f", in {item.location}" if item.location else ", no place saved"
-            lines.append(f"{item.name}: {item.quantity}{where}")
+            loc = item.location.strip()
+            where = (loc if re.match(_PLACED, loc, re.I) else f"in {loc}") if loc else "no place saved"
+            # a paper or a key kept by its place has no count (sweep 221: "Spare key: 0, in under the mat")
+            lines.append(f"{item.name}: " + (f"{item.quantity}, {where}" if item.quantity else where))
     materials = getattr(context, "materials", None)
     for m in (materials.all_materials() if materials is not None else []):
         if _fits(m.name, m.notes, wanted):
