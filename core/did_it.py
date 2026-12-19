@@ -112,7 +112,12 @@ _REQUEST = re.compile(r"\b(?:on|to|in|onto) (?:the|my) (?:to[- ]?do |task |job |
                       # a command to her, never a thing he did (a sweep, 2026-12-03: "read my messages" was noted done)
                       r"^\s*(?:hey mia,? )?(?:please )?(?:read|show|tell|give|check|open|play|list|find|get)(?: me)? "
                       r"(?:my|the|our|any) (?:new )?(?:messages|texts|e-?mails?|mail|notes|inbox|news|notifications|"
-                      r"alarms|timers|calendar|list|reminders)\b(?:\s+please)?\s*[.!?]*\s*$", re.I)  # the whole message
+                      r"alarms|timers|calendar|list|reminders)\b(?:\s+please)?\s*[.!?]*\s*$|"
+                      # "read me my last note", "find my note about the pump", "show me the latest list" (sweep 231: "read
+                      # me my last note" was kept as a thing he did): an asking start, never a past activity
+                      r"^\s*(?:hey mia,? )?(?:please )?(?:(?:read|show|tell|give|find|get|play) me\b|(?:read|show|find|"
+                      r"open|delete|remove) (?:my|the|our) (?:last|latest|newest|recent|first|note|notes|list)\b)",
+                      re.I)  # the whole message
 
 
 # A workout is the workout log's (log_workout), never a noted activity: "I did 30 pushups and a 2 mile run" was noted

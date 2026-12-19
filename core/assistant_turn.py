@@ -2303,6 +2303,14 @@ _ADD_BILL_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set up
                             r" (?P<day>(?:the )?\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|"
                             r"september|october|november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)(?: of the month)?"
                             r"(?P<every>,? (?:every month|each month|monthly))?\s*[.!]?\s*$", re.I)
+# "add a $15 bill for the water on the 3rd", "add a $70 internet bill due the 12th" (sweep 231: the amount first went to
+# the model): the same groups as _ADD_BILL_SAID
+_ADD_BILL_FIRST = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set up) (?:a |an )?\$\s?(?P<n>\d{1,3}(?:,\d{3})*"
+                             r"(?:\.\d\d)?|\d+(?:\.\d\d)?) (?:monthly )?(?:bill for (?:the |my |our )?(?P<name>[a-z][a-z' &-]{1,30}?)|"
+                             r"(?P<name2>[a-z][a-z' &-]{1,30}?) bill)(?: (?:due|on|due on))* (?P<day>(?:the )?\d{1,2}"
+                             r"(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|september|october|"
+                             r"november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)(?: of the month)?"
+                             r"(?P<every>,? (?:every month|each month|monthly))?\s*[.!]?\s*$", re.I)
 # "the truck title is in the gray file box", "I put the spare key under the mat": where a paper, a key or a manual is
 # kept (sweep 221: it went to the model, and "where is the truck title?" had nothing to find); only those, so "the dog
 # is in the yard" or "the truck is in the shop" stay the model's
@@ -2538,7 +2546,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a bill said with
-    its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221), where a paper or a
+    its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
+    `_ADD_BILL_FIRST`, sweep 231), where a paper or a
     key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
     person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
     $200 on the credit card", `_PAID_ON_DEBT`, sweep 203), a bill paid that isn't one of his said so (never "Noted"), eggs
@@ -2781,7 +2790,7 @@ def _told_reply(context, prompt: str):
             who = owes.group("who") or owes.group("who2")
             return actions.execute(context, "add_iou", {"who": who[:1].upper() + who[1:], "what": owes.group("what") or "",
                                                          "amount": float(owes.group("n").replace(",", ""))})
-        bill = _ADD_BILL_SAID.match(said)
+        bill = _ADD_BILL_SAID.match(said) or _ADD_BILL_FIRST.match(said)  # the amount first too (sweep 231)
         if bill and has("add_bill"):
             # "add a bill for internet, $70 on the 12th every month" (sweep 221: it went to the model): a day of the
             # month alone repeats monthly, a month named once is one time unless "every month" is said
@@ -10418,7 +10427,10 @@ _OWN_TOOLS = (
     # his budget for the month (a whole-turn sweep, 2026-12-03: it went to the model)
     ("get_budget_summary", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|our) (?:monthly )?budget(?: (?:this|for "
                                       r"the) month| look(?:ing)? like)?|how(?:'s| is) (?:my|our) budget(?: (?:this month|"
-                                      r"looking|doing))?|show me (?:my|our) budget)\s*[?.!]*\s*$", re.I), False),
+                                      r"looking|doing))?|show me (?:my|our) budget|"
+                                      # "how much (money) do I have left in the budget" (sweep 231: the model's)
+                                      r"how much (?:money )?(?:do (?:i|we) have|is) left (?:in|of) (?:my|our|the) "
+                                      r"budget(?: this month)?)\s*[?.!]*\s*$", re.I), False),
     # his week, his day, the store list and the hens' feed asked plainly (a whole-turn sweep, 2026-12-03: each went to
     # the model)
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
@@ -11991,6 +12003,74 @@ def _event_rename_said(context, said: str):
     return actions.execute(context, "rename_calendar_event", {"title": old, "new_title": new})
 
 
+# "read me my last note", "what was my last note", "delete my last note", "find my note about the well pump", "do I
+# have a note about the fence" (sweep 231: one was kept as a note of its own words, the rest went to the model)
+_NOTE_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?P<read>read(?: me)?|show me|what (?:was|is|'s)|what's) (?:my|the) "
+                       r"(?:last|latest|newest|most recent) note|(?P<delete>delete|remove|get rid of) (?:my|the) (?:last|"
+                       r"latest|newest|most recent) note|(?:find|show me|read(?: me)?|pull up|open) (?:my|the) notes? "
+                       r"(?:about|on|for) (?P<about>[\w' -]{2,40}?)|do i have (?:a|any) notes? (?:about|on) "
+                       r"(?P<about2>[\w' -]{2,40}?))\s*[?.!]*\s*$", re.I)
+
+
+def _note_ask(context, said: str):
+    """For "read me my last note", "delete my last note" and "find my note about the well pump" (sweep 231): his
+    newest note (by when it was written, a tie the one added later) read back or deleted through delete_note, or list_notes with the words;
+    None when the words aren't that or there are no notes to read."""
+    found = _NOTE_ASK.match(said.replace("’", "'"))
+    journal = getattr(context, "journal", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or journal is None or actions is None:
+        return None
+    about = (found.group("about") or found.group("about2") or "").strip()
+    if about:
+        return actions.execute(context, "list_notes", {"query": about})
+    try:
+        entries = list(journal.all_entries())
+    except Exception:  # noqa: BLE001  no notes to read
+        return None
+    if not entries:
+        return "You have no notes yet."
+    # the newest written; two in the same second: the one added later (all_entries keeps the order added for a tie)
+    last = max(enumerate(entries), key=lambda pair: (pair[1].created_at or "", pair[0]))[1]
+    if found.group("delete"):
+        return actions.execute(context, "delete_note", {"title": last.title})
+    return f"Your last note, '{last.title}'" + (f": {last.body}" if last.body and last.body != last.title else ".")
+
+
+# "how much is the electric bill?", "when is the water bill due?" (sweep 231: one went to the model, the other listed
+# every bill): the one bill of his named, its amount and when it's next due
+_BILL_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?P<much>how much is|what(?:'s| is)) (?:my|our|the) (?P<a>[a-z][a-z' &-]{1,30}?) "
+                       r"bill(?: this month)?|when(?:'s| is) (?:my|our|the) (?P<b>[a-z][a-z' &-]{1,30}?) bill(?: due)?)"
+                       r"\s*[?.!]*\s*$", re.I)
+
+
+def _bill_ask(context, said: str):
+    """For "how much is the electric bill?" and "when is the water bill due?" (sweep 231): the one bill whose name
+    holds his words (core/reminders_view._bill_named), its amount in his money and its next due day with how far
+    off or overdue (core/budget_manager); None when no one bill of his is named, so the other bill routes keep it."""
+    from datetime import date as _date
+
+    from core import budget_manager, reminders_view
+    from core.region import money
+
+    found = _BILL_ASK.match(said.replace("’", "'"))
+    if not found or re.search(r"\bnext\b", found.group("a") or found.group("b") or ""):
+        return None
+    bill = reminders_view._bill_named(context, found.group("a") or found.group("b"))
+    if bill is None:
+        return None
+    due = budget_manager.next_bill_due_date(bill)
+    gap = budget_manager.days_until_bill_due(bill, _date.today())
+    if due is None or gap is None:
+        when = "with no due day set"
+    elif gap < 0:
+        when = f"overdue since {due:%B} {due.day} ({-gap} days)"
+    else:
+        when = ("due today" if gap == 0 else "due tomorrow" if gap == 1 else
+                f"due {due:%A, %B} {due.day} (in {gap} days)")
+    return f"{bill.name}: {money(bill.amount, ',.2f')}, {when}."
+
+
 # "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
 _SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
                      r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
@@ -12346,7 +12426,9 @@ def _own_tool_reply(context, prompt: str):
     minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). Sweep 228:
     "change my wake up alarm to 6:30" is set_alarm_time (`_alarm_retime_said`). Sweep 229: "when was my last dentist
     appointment?" is his latest past event with those words (`_event_last`). Sweep 230: "rename the haircut to
-    barber" is rename_calendar_event when that event is on his calendar (`_event_rename_said`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    barber" is rename_calendar_event when that event is on his calendar (`_event_rename_said`). Sweep 231: "read me
+    my last note", "delete my last note" and "find my note about the pump" are his notes' (`_note_ask`); "how much is
+    the electric bill?" and "when is the water bill due?" that one bill's amount and day (`_bill_ask`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12837,6 +12919,12 @@ def _own_tool_reply(context, prompt: str):
     snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
     if snoozed:
         return snoozed
+    billed = _bill_ask(context, said)  # "how much is the electric bill?" (sweep 231)
+    if billed:
+        return billed
+    noted = _note_ask(context, said)  # "read me my last note", "find my note about the pump" (sweep 231)
+    if noted:
+        return noted
     renamed = _event_rename_said(context, said)  # "rename the haircut to barber" (sweep 230)
     if renamed:
         return renamed
