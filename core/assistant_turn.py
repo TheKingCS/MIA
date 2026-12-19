@@ -791,6 +791,18 @@ def _period_reminder_reply(context, prompt: str):
         return None
 
 
+_SHORT_MONTHS = {"jan": "january", "feb": "february", "mar": "march", "apr": "april", "jun": "june", "jul": "july",
+                 "aug": "august", "sep": "september", "sept": "september", "oct": "october", "nov": "november",
+                 "dec": "december"}
+
+
+def _full_months(said: str) -> str:
+    """Pure logic. A short month before a day spelled out ("Dec 28", "Sept. 3" become "december 28", "september 3"),
+    so the date routes read it (sweep 227); every other word left as said."""
+    return re.sub(r"\b(jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\.?(?=\s+(?:the\s+)?\d)",
+                  lambda m: _SHORT_MONTHS[m.group(1).lower()], said, flags=re.I)
+
+
 def _reminder_reply(context, prompt: str, titled: bool = False):
     """"Remind me to check the oil Saturday", in code (live sweep, 2026-11-25: offered the alarms, the model called no
     tool and said "You've been reminded"): what and the day his words name (and a time, when said) go on his calendar
@@ -808,7 +820,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     Friday": the cross-route review, 2026-11-26). A part of the day with no hour ("Saturday morning", "tonight") is
     that part's usual time: 8am, 2pm, 6pm, 8pm, never one already gone today ("tonight" said at 9pm sets no time).
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
-    A day of the month ("on the 25th", "on December 28 at 10", `_REMIND_ON_DATE`, sweep 179) is read by
+    A day of the month ("on the 25th", "on December 28 at 10", "on Dec 28" spelled out first by `_full_months`
+    in sweep 227, `_REMIND_ON_DATE`, sweep 179) is read by
     core/plan_mentions: this month's or the next one coming. A stretch from today ("next month", "in 3 days", "in
     two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day, and so is an event booked that far off ("schedule
     a haircut in 4 weeks", `_ADD_LATER`, sweep 225). An event said as one ("add a meeting with the bank
@@ -821,6 +834,7 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     thing at an hour from 4 to 11 without am or pm is the evening ("dinner with the Smiths Saturday at 6" is 6 pm, sweep
     206), never breakfast. A saved recipe said with its meal ("make the garden omelette for breakfast on Saturday",
     sweep 223) is that day's meal in the plan, never an event."""
+    prompt = _full_months(prompt)  # "on Dec 28" is "on December 28" (sweep 227: it went to the model)
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
@@ -11650,7 +11664,10 @@ _DEBT_FIRST = re.compile(r"^\s*(?:hey mia,? )?(?:(?:should|do) i pay (?:off |dow
                          r"[\w ]{2,30}? first|which (?:debt|one|loan|card) (?:should|do) i pay (?:off |down )?first|what "
                          r"should i pay (?:off |down )?first|which debt first)\s*[?.!]*\s*$", re.I)
 _REMINDERS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:reminders|alarms) do i have|what are my reminders|(?:list|show)"
-                             r" (?:me )?my reminders|what am i being reminded (?:of|about)|my reminders)\s*[?.!]*\s*$", re.I)
+                             r" (?:me )?my reminders|what am i being reminded (?:of|about)|my reminders|"
+                             # "how many reminders do I have", "what's my next reminder" (sweep 227: the model's)
+                             r"how many (?:reminders|alarms) do i have(?: set)?|what(?:'s| is) my next reminder|"
+                             r"do i have any (?:reminders|alarms)(?: set)?)\s*[?.!]*\s*$", re.I)
 _REMINDER_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|remove|stop|turn off|kill|drop)\s+(?P<what>"
                               r"(?:all (?:of )?(?:my |the )?reminders|every reminder|(?:the |my )?[\w' -]{2,40}? "
                               r"(?:reminder|alarm)s?))\s*[.!]*\s*$", re.I)
@@ -11815,15 +11832,92 @@ _TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the 
 _ALARM_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?P<verb>turn off|turn on|switch off|switch on|shut off|disable|"
                          r"enable|delete|remove|cancel|get rid of) (?P<all>all (?:of )?)?(?:my |the |our )?(?:(?P<label>[a-z][a-z' ]"
                          r"{1,25}?) |(?P<time>\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?) )?alarms?"
-                         r"(?: (?:for|at) (?P<time2>\d{1,2}(?::\d{2})?\s*(?:am|pm)?))?(?: for (?:tomorrow|tonight))?)\s*[.!]?\s*$",
+                         r"(?: (?:for|at) (?P<time2>\d{1,2}(?::\d{2})?\s*(?:am|pm)?))?(?: for (?:tomorrow|tonight))?"
+                         r"(?P<good> for good| completely| altogether)?)\s*[.!]?\s*$",
                          re.I)
+
+
+# "when is my haircut?", "when's the dentist?" (sweep 227: they went to the model): his calendar's soonest event with
+# those words; asked about something not on it, the other routes and the model have it
+_EVENT_WHEN = re.compile(r"^\s*(?:hey mia,? )?when(?:'s| is) (?:my|our|the) (?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
+
+
+def _event_when(context, said: str):
+    """For "when is my haircut?" (sweep 227): the soonest calendar event to come whose title holds every word he said,
+    through list_calendar_events (core/calendar_move.listing); None when no event of his to come has them, so "when is
+    my rent due" and the like stay with their own routes."""
+    from datetime import date as _date, timedelta as _td
+
+    found = _EVENT_WHEN.match(said.replace("’", "'"))
+    calendar = getattr(context, "calendar", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or calendar is None or actions is None:
+        return None
+    what = found.group("what").strip().lower()
+    if re.search(r"\b(?:next|due|birthday|anniversary)\b", what):
+        return None
+    words = [w for w in re.findall(r"[a-z']+", what) if w not in ("appointment", "appointments")] or what.split()
+    today = _date.today().isoformat()
+    end = (_date.today() + _td(days=400)).isoformat()
+    try:
+        events = [e for e in calendar.all_events() if today <= (e.date or "")[:10] <= end]
+    except Exception:  # noqa: BLE001  no calendar to read
+        return None
+    if not any(all(re.search(rf"\b{re.escape(w)}", str(e.title or ""), re.I) for w in words) for e in events):
+        return None
+    return actions.execute(context, "list_calendar_events", {"question": said})
+
+
+def _just_rang(alarms, now=None):
+    """Pure logic. The alarm of these that rang in the last hour (last_triggered today, its time up to 60 minutes
+    gone), or None (sweep 227)."""
+    from datetime import datetime as _dt
+
+    now = now or _dt.now()
+    for alarm in alarms:
+        if alarm.last_triggered != now.strftime("%Y-%m-%d"):
+            continue
+        try:
+            hour, minute = (int(x) for x in alarm.time.split(":"))
+        except ValueError:
+            continue
+        gone = now.hour * 60 + now.minute - (hour * 60 + minute)
+        if 0 <= gone <= 60:
+            return alarm
+    return None
+
+
+# "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
+_SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
+                     r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
+
+
+def _snooze_said(context, said: str):
+    """For "snooze" and "snooze for 10 minutes" (sweep 227): a one-time alarm that many minutes ahead (9 when none
+    said), named for the alarm that just rang, through core/reminders_view.in_a_while (add_alarm, undoable). None
+    when the words aren't that."""
+    found = _SNOOZE.match(said)
+    if not found:
+        return None
+    n = {"five": "5", "ten": "10", "fifteen": "15", "twenty": "20"}.get((found.group("n") or "").lower(),
+                                                                       found.group("n") or "9")
+    store = getattr(context, "alarms", None)
+    try:
+        rang = _just_rang(store.all_alarms()) if store is not None else None
+    except Exception:  # noqa: BLE001  no alarms to read
+        rang = None
+    from core import reminders_view
+
+    label = f"{rang.label} snooze" if rang else "Snooze"
+    return reminders_view.in_a_while(context, n, "minutes", label)
 
 
 def _alarm_said(context, said: str):
     """For "turn off my alarm", "turn on the wake up alarm", "turn off all my alarms", "delete the 5:30 alarm" (sweep
     226): the alarm named by its label or its time, else his one alarm on, through switch_alarm (off, kept) or
-    delete_alarm; two or more and none named are listed and asked about, never guessed. None when the words aren't
-    that or there's no alarm store or tool."""
+    delete_alarm; two or more and none named are listed and asked about, never guessed. Said within the hour after a
+    repeating alarm rang (`_just_rang`), "turn off my alarm" is stopping that one and keeps it set for next time
+    unless he says "for good" (sweep 227). None when the words aren't that or there's no alarm store or tool."""
     found = _ALARM_SAID.match(said.replace("’", "'"))
     store = getattr(context, "alarms", None)
     actions = getattr(context, "assistant_actions", None)
@@ -11838,6 +11932,12 @@ def _alarm_said(context, said: str):
         return None
     if not alarms:
         return "You don't have any alarms set."
+    rang = _just_rang(alarms)
+    if verb in ("turn off", "switch off", "shut off") and not found.group("good") and not found.group("all") and rang \
+            and rang.days and (not found.group("label") or found.group("label").strip().lower() in rang.label.lower()):
+        # said just after a repeating alarm rang, "turn off my alarm" is stopping it, never tomorrow's (sweep 227)
+        return (f"“{rang.label}” rang at {rang.time}; it's still set for next time. To stop it for good, say "
+                f"\"turn off the {rang.label.lower()} alarm for good\".")
     label = (found.group("label") or "").strip().lower()
     if label in ("timer", "kitchen", "focus"):
         return None  # a timer's, never an alarm's
@@ -11880,7 +11980,8 @@ _TIMER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:much time|long)(?: is)
                         r"off|clear|kill) (?:the|my) (?:(?P<what2>[a-z]+) )?timer)\s*[?.!]*\s*$", re.I)
 _WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the )?alarm (?:for|at)|wake me(?: up)? at|get me up "
                       r"at) (?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?(?: (?:tomorrow|tomorrow "
-                      r"morning|in the morning))?\s*[.!]*\s*$", re.I)
+                      r"morning|in the morning))?(?:,? (?:called|named|labeled|labelled|for) (?P<name>[a-z][a-z' ]{1,30}))?\s*[.!]*\s*$",
+                      re.I)  # "..., called wake up" names it (sweep 227: it went to the model)
 # a statement only (the review): never "note that down", a question, or something for her to write ("write down a
 # recipe for bread", "jot down some ideas": the model's)
 _NOTE_THAT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:make a )?note that|take a note:|make a note:|(?:jot|write) "
@@ -12136,7 +12237,9 @@ def _own_tool_reply(context, prompt: str):
     Thursday's dinner" that day's meal in the plan (`_MEAL_DAY_SAID`), and "do I have eggs?" his pantry's line when he
     has one (`_PANTRY_HAVE`, never a "no" for a thing he hasn't listed). Sweep 226: "turn off my alarm", "turn on the
     wake up alarm", "turn off all my alarms" and "delete the 5:30 alarm" are switch_alarm or delete_alarm on the alarm
-    named by label or time (`_alarm_said`; two and none named are asked about). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    named by label or time (`_alarm_said`; two and none named are asked about). Sweep 227: said within the hour after a
+    repeating alarm rang, "turn off my alarm" leaves it set for next time unless "for good"; "snooze" is an alarm 9
+    minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12622,9 +12725,15 @@ def _own_tool_reply(context, prompt: str):
             found = None
         if found:
             return found
+    snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
+    if snoozed:
+        return snoozed
     switched = _alarm_said(context, said)  # "turn off my alarm", "delete the 5:30 alarm" (sweep 226)
     if switched:
         return switched
+    booked = _event_when(context, said)  # "when is my haircut?" (sweep 227)
+    if booked:
+        return booked
     timing = _TIMER_ASK.match(said)
     if timing:  # "how much time is left on the timer?", "cancel the timer" (core/reminders_view; a sweep, 2026-12-03)
         from core import reminders_view
@@ -12642,8 +12751,10 @@ def _own_tool_reply(context, prompt: str):
         clock = _clock_of(wake.group("h"), wake.group("m"), wake.group("ap"))
         if clock:  # "set an alarm for 6am", "wake me up at 5:30": add_alarm at that time (a sweep, 2026-12-03)
             try:
+                name = (wake.group("name") or "").strip()
                 return context.assistant_actions.execute(context, "add_alarm", {
-                    "label": "Wake up" if re.search(r"\bwake\b", said, re.I) else "Alarm", "time": clock})
+                    "label": name[:1].upper() + name[1:] if name else
+                    "Wake up" if re.search(r"\bwake\b", said, re.I) else "Alarm", "time": clock})
             except Exception:
                 log.exception("Couldn't set the alarm")
                 return None

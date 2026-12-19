@@ -85,8 +85,9 @@ def _line(event, day: Optional[date] = None) -> str:
             + (f" (repeats {event.recurrence})" if event.recurrence else ""))
 
 
-# "what time is my dentist appointment?", "how many days until my vacation?": one event by its words (sweep 191)
-_ASKED_FOR = re.compile(r"\b(?:what time is|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:my|our|the) "
+# "what time is my dentist appointment?", "how many days until my vacation?": one event by its words (sweep 191);
+# "when is my haircut?" too (sweep 227)
+_ASKED_FOR = re.compile(r"\b(?:what time is|when(?:'s| is)|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:my|our|the) "
                         r"(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
 
 
@@ -115,8 +116,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
     appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat; "when's
     my next dentist appointment?" the soonest whose title names it (sweep 167); "what time is my dentist
-    appointment?" or "how many days until my vacation?" the soonest whose title has his words, with the days to it
-    (`_ASKED_FOR`, sweep 191)."""
+    appointment?", "when is my haircut?" (sweep 227) or "how many days until my vacation?" the soonest whose title has
+    his words, with the days to it (`_ASKED_FOR`, sweep 191)."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 

@@ -72,7 +72,7 @@ def _when(event, today: date) -> str:
 
 def listing(context, today: Optional[date] = None) -> str:
     """For "what reminders do I have?": his calendar reminders, then his alarms on (one with no name of its own said
-    as "an alarm at 05:30")."""
+    as "an alarm at 05:30", one already ending in "alarm" never said twice)."""
     today = today or date.today()
     events = sorted(_events(context, today), key=lambda e: (not e.recurrence, e.date or ""))
     alarms = _alarms(context)
@@ -81,6 +81,7 @@ def listing(context, today: Optional[date] = None) -> str:
     parts = [f"{e.title} ({_when(e, today)})" for e in events[:SHOWN]]
     # an alarm called "Alarm" (or nothing) is "an alarm at 05:30", never "the Alarm alarm" (sweep 225)
     parts += [f"an alarm at {a.time}" if str(a.label or "").strip().lower() in ("", "alarm") else
+              f"the {a.label} at {a.time}" if str(a.label).lower().endswith("alarm") else
               f"the {a.label} alarm at {a.time}" for a in alarms[:SHOWN]]
     more = len(events) + len(alarms) - len(parts)
     return "Your reminders: " + "; ".join(parts) + (f"; and {more} more" if more > 0 else "") + "."
