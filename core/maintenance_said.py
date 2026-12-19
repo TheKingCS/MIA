@@ -343,11 +343,12 @@ def due(context, today: Optional[date] = None) -> str:
 _DUE_FOR = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:due|coming up|next|overdue) (?:on|for) (?:the |my |our )?"
                       r"(?P<thing>[a-z0-9][a-z0-9' -]{1,30}?)|what (?:does|do) (?:the |my |our )?(?P<thing2>[a-z0-9][a-z0-9' -]"
                       r"{1,30}?) need(?: next| done)?|what maintenance (?:does|do) (?:the |my |our )?(?P<thing3>[a-z0-9]"
-                      r"[a-z0-9' -]{1,30}?) need)\s*[?.!]*\s*$", re.I)
+                      r"[a-z0-9' -]{1,30}?) need|what (?:maintenance|upkeep|service|work) is (?:due|coming up|overdue) (?:on|for) "
+                      r"(?:the |my |our )?(?P<thing4>[a-z0-9][a-z0-9' -]{1,30}?))\s*[?.!]*\s*$", re.I)
 
 
 def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
-    """For "what's due on the truck?": every task of the one thing of his the words name (its name's words all said,
+    """For "what's due on the truck?" (and, sweep 211, "what maintenance is due on the truck"): every task of the one thing of his the words name (its name's words all said,
     one asset only), each with when it's next due by the calendar (overdue first), or by its meter, when it was
     last done (a meter task with no reading yet), or that it was never logged. None when the words aren't this or name none of his things (or two), so the model has it."""
     from core.maintenance_manager import calendar_fallback_due_date, is_meter_task_due, next_due_date
@@ -356,7 +357,7 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
     maint = getattr(context, "maintenance", None)
     if not found or maint is None:
         return None
-    thing = _words(found.group("thing") or found.group("thing2") or found.group("thing3") or "")
+    thing = _words(found.group("thing") or found.group("thing2") or found.group("thing3") or found.group("thing4") or "")
     named = [a for a in maint.all_assets() if thing and thing <= _words(a.name) | _words(getattr(a, "category", "") or "")]
     if len(named) != 1:
         return None

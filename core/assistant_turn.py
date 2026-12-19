@@ -983,7 +983,10 @@ _SPENT_ON = (
     ("Building Materials", r"\b(?:lumber|2x\d+s?|plywood|screws|nails|concrete|fence|posts?|shingles|boards?)\b"),
     ("Tools & Equipment", r"\b(?:tools?|saw|drill|bits?|blade|clamps?|sander|router)\b"),
     ("Medical", r"\b(?:doctor|dentist|pharmacy|prescription|meds|medicine)\b"),
-    ("Entertainment", r"\b(?:movie|movies|game|games|concert|streaming)\b"),
+    # eating out is Entertainment, as her budgets file it (core/budget_said; sweep 212: "I spent 12 on lunch" had gone
+    # to the model)
+    ("Entertainment", r"\b(?:movie|movies|game|games|concert|streaming|lunch|eating out|restaurants?|takeout|"
+                      r"take-out|fast food|drive[- ]thru)\b"),
 )
 # A bill, rent, a loan, a card or a utility is a bill paid (mark_bill_paid and the debt tools), never a stray
 # expense; money paid back isn't spending; a quote, an offer, a refund or a job is money that wasn't spent (the
@@ -1374,7 +1377,8 @@ def _led_reply(context, prompt: str):
 
 
 _SPENT_ON_ASK = re.compile(r"^\s*(?:how much (?:money )?(?:did|have) (?:i|we) (?:spend|spent|spended)|what (?:did|have) (?:i|we) "
-                           r"(?:spend|spent)) (?:on|at) (?P<what>[\w&' -]+?)"  # a store too (a sweep, 2026-12-03)
+                           r"(?:spend|spent)) (?:(?:on|at) (?P<what>[\w&' -]+?)|(?P<what2>eating out))"  # a store too (a sweep,
+                           # 2026-12-03); "eating out" said with no "on" (sweep 212)
                            r"(?:\s+(?P<when>(?:so far )?(?:this|last) (?:week|month|year)|today|yesterday|so far|"
                            r"(?:in|for|during) (?:january|february|march|april|may|june|july|august|september|october|"
                            r"november|december)(?:,? \d{4})?))?\s*\??\s*$", re.I)
@@ -2323,8 +2327,9 @@ _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|f
 _SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |a few |a bunch of )?(?:(?P<k>[a-z]+) )?eggs"
                              r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for \$\s?(?P<a>\d+(?:\.\d{1,2})?)"
                              r"(?: (?:today|this morning|at (?:the )?(?:market|farmers market|stand)))?\s*[.!]?\s*$", re.I)
-# "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money)
-_GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
+# "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money);
+# the "$" may be left out ("I got paid 1200 today", sweep 212: only noted, then "nothing came in this month")
+_GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$?\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
                        r"(?: (?P<d>today|this morning|yesterday))?(?: (?:for|to) (?:the |my |some )?(?P<f>[a-z0-9][a-z0-9' -]"
                        r"{1,40}?))?(?: (?P<d2>today|yesterday))?(?:,? (?:but|and) [^?]{2,60})?\s*[.!]?\s*$", re.I)
 _PAY_PERIOD = re.compile(r"^(?:last |this |the |my )?(?:week|month|two weeks|pay ?period|paycheck|shift|overtime)$", re.I)
@@ -5595,7 +5600,8 @@ _OWN_TOOLS = (
         r"(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup) )?battery keeps dying|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup)'?s? )?(?:ac|a/c|air conditioning) is blowing (?:warm|hot)(?: air)?|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup)'?s? )?heater (?:blows|is blowing) cold(?: air)?|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) pulls to the (?:right|left)|(?:my|our|the) tires are wearing on the (?:edges|outside|inside)|(?:my|our|the) windshield is (?:cracked|chipped)|(?:my|our|the) wipers are (?:streaking|smearing|chattering)|(?:my|our|the) exhaust is (?:loud|really loud|roaring)|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking) at idle|(?:my|our|the) steering wheel is (?:off center|crooked)|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup)(?:'s)? doors? won'?t lock|(?:my|our|the) tailgate won'?t latch|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) won'?t go into (?:four|4) ?(?:wheel drive|wd|x4)|(?:my|our|the) transmission is slipping|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) is burning oil|(?:my|our|the) tire pressure light is on|(?:my|our|the) key is stuck in the ignition|(?:my|our|the) (?:fuel|gas) gauge (?:doesn'?t|isn'?t) work(?:ing)?|(?:my|our|the) horn (?:doesn'?t|isn'?t) work(?:ing)?|(?:my|our|the) radiator is leaking|(?:my|our|the) (?:serpentine |fan )?belt is squealing|(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) hesitates when i (?:accelerate|step on (?:it|the gas))|(?:my|our|the) (?:(?:car|truck|van|suv|jeep|pickup) )?window won'?t roll up"
         r")\s*[?.!]*\s*$", re.I), True),
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
-        r"(?:my|our|the) check engine light is on"
+        r"(?:my|our|the) check engine light (?:is on|came on|just came on|is lit)(?: (?:in|on) (?:my|our|the) "
+        r"(?:truck|car|van|suv|jeep|pickup|tractor))?(?: (?:again|today|this morning))?"
         r")\s*[?.!]*\s*$", re.I), True),
     # a twenty-first mixed day (off-grid troubles said as they are, 2026-12-14: 19 of 30 went to the model; "the
     # power is out" stays the model's, which starts the outage clock with its own tool, core/outage_actions.py).
@@ -14021,7 +14027,9 @@ def _spent_on_reply(context, prompt: str):
     names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
     of his things named ("the truck", "my mower") is what's tagged to it (core/homestead_costs.say_asset_spent), or
     with nothing tagged, what his expenses' own words say ("mower blades"). Asked "at" a store ("what did I spend at
-    Tractor Supply?"), its expenses' words, or that none names it. "How much do I spend on gas?" is his usual, never
+    Tractor Supply?"), its expenses' words, or that none names it, never the category its name is recorded under
+    (sweep 212: "at Walmart" had answered with all of Groceries, Kroger's too).
+    "How much did I spend eating out this week?" needs no "on": eating out is Entertainment, as her budgets file it. "How much do I spend on gas?" is his usual, never
     with a period said ("this month" is the model's).
     Animals & Feed adds the flock book's feed beyond what the budget has (a bag logged in both counted once; a sweep,
     2026-12-01: "how much did I spend on feed?" had said nothing was logged with feed in the flock book). "How much do I spend on gas?" is his usual
@@ -14049,12 +14057,14 @@ def _spent_on_reply(context, prompt: str):
     from core.budget_manager import EXPENSE_CATEGORIES
     from core.region import money
 
-    what = found.group("what").strip()
+    what = (found.group("what") or found.group("what2")).strip()
     if re.search(r"\b(?:last|yesterday|today|week|weekend|year|month|ago|since|in (?:jan|feb|mar|apr|may|jun|jul|aug|"
                  r"sep|oct|nov|dec)\w*|\d{4}|and|or)\b|,", what, re.I):
         return None  # a period it doesn't read ("last week"), or two things: the model's (the eighteenth review)
+    at_store = re.search(r"\bspen[dt] at\b", prompt, re.I)
     category = next((c for c in EXPENSE_CATEGORIES if c.lower() == what.lower()), None)
-    category = category or next((c for c, words in _SPENT_ON if re.search(words, what, re.I)), None)
+    if not at_store:  # "at Walmart" is that store's own spending, never all Groceries (sweep 212)
+        category = category or next((c for c, words in _SPENT_ON if re.search(words, what, re.I)), None)
     today = _date.today()
     if category is None:  # one of his things ("the truck"): what's tagged to it; else what names it
         from core import homestead_costs
@@ -14074,7 +14084,7 @@ def _spent_on_reply(context, prompt: str):
                     return worded
             return homestead_costs.say_asset_spent(context, asset, start, end, label)
         worded = _spent_by_words(book, what, found.group("when") or "this year", today)
-        if worded is None and re.search(r"\bspen[dt] at\b", prompt, re.I):  # a store (a sweep, 2026-12-03)
+        if worded is None and at_store:  # a store (a sweep, 2026-12-03)
             return (f"Nothing logged {(found.group('when') or 'this year').lower()} names {what} in what it was for. "
                     f"Say the store as you buy (\"I spent $40 at {what}\") and I'll keep count of it.")
         return worded

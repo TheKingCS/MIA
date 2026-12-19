@@ -4408,7 +4408,7 @@ class AssistantTools:
         from core.budget_manager import _today_iso
 
         on = "" if entry.date == _today_iso() else f" on {entry.date}"
-        return f"Recorded {money(entry.amount, '.2f')} of income ({entry.category}){on}."
+        return f"Recorded {money(entry.amount)} of income ({entry.category}){on}."  # "$1,200.00" (sweep 212)
 
     @staticmethod
     def _action_add_expense(context: AppContext, arguments: dict) -> str:

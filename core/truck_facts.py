@@ -1004,7 +1004,8 @@ TRUCK_FIVE = (  # a hundred-and-thirty-second mixed day (2026-12-17): a truck or
      "litter and a tow strap in the cab."),
 )
 _DEAD_NOW = (
-    (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:is|went|'s) dead\s*[.!?]*\s*$",
+    (r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:truck|car|van|tractor)(?:'s)? )?battery (?:(?:is|went|'s) dead|died)"
+     r"(?: (?:this morning|today|last night|overnight|again))?\s*[.!?]*\s*$",
      "A dead battery: jump it (both off; red to the dead battery's +, red to the good one's +, black to the good one's "
      "-, black to bare metal on the dead truck's engine, away from the battery; start the good one, wait a few "
      "minutes, then try). Once it runs, drive it 30 minutes or more. Dies again in a day or two: have the battery "
