@@ -10582,7 +10582,12 @@ _OWN_TOOLS = (
     ("get_character", re.compile(r"^\s*(?:hey mia,? )?(?:what level am i(?: at)?(?: now)?|what(?:'s| is) my level(?: now)?|how "
                                  r"much (?:more )?xp (?:do i need|until|to get)(?: (?:for|to|until) (?:the )?next level| to "
                                  r"level up)?|how (?:far|close) am i (?:from|to) (?:the )?next level|how many missions (?:have|"
-                                 r"did) i (?:finish|finished|complete|completed|done))\s*[?.!]*\s*$", re.I), True),
+                                 r"did) i (?:finish|finished|complete|completed|done)|"
+                                 # sweep 224: his XP said plainly, and missions "done" (all of them: the character
+                                 # keeps no week, so "this week" stays the model's)
+                                 r"how much xp (?:do i have|have i got|have i earned)|what(?:'s| is) my xp|how many "
+                                 r"missions (?:have|did) i (?:do|done))"
+                                 r"\s*[?.!]*\s*$", re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our) next [a-z]{3,20} (?:appointment|"
                                         r"visit|checkup|check-up)|what time is (?:my|our|the) [a-z ]{0,20}?(?:appointment|"
                                         r"meeting) (?:on |this |next )?(?:today|tomorrow|monday|tuesday|wednesday|thursday|"
@@ -11782,7 +11787,8 @@ def _grocery_got(context, words: str) -> Optional[str]:
 
 
 # a timer, an alarm at a time, and a note said plainly (a whole-turn sweep, 2026-12-03: each went to the model)
-_TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the |an? )?timer for (?P<spec>[\w .-]{1,25}?"
+_TIMER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:set|start) (?:a |the |an? )?(?:focus |pomodoro |kitchen |work |"
+                    r"study |break )?timer for (?P<spec>[\w .-]{1,25}?"
                     r"(?:minutes?|mins?|hours?|hrs?|seconds?|secs?))|(?:set|start) (?:a |an )?(?P<spec2>\d{1,3} "
                     r"(?:minutes?|mins?|hours?|hrs?)) timer)(?: for (?:the )?(?P<what>[a-z][a-z ]{1,30}?))?\s*[.!]*\s*$",
                     re.I)

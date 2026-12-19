@@ -281,7 +281,8 @@ def _action_practice_today(context, arguments: dict) -> str:
     """Tool practice_today: what to practise today on a path (the one named, else every one started), read only:
     today's minutes from the plan and whether today is already in, this week so far, and the next step with its
     lesson (core/paths.next_step, stats). Nothing is written, so MIA can answer it herself (the model gave generic
-    guitar advice instead: live check through the whole turn, 2026-11-25)."""
+    guitar advice instead: live check through the whole turn, 2026-11-25). A path he names but hasn't started is
+    said as that, never another path's day (sweep 224)."""
     from datetime import date
 
     book = _book(context)
@@ -289,6 +290,10 @@ def _action_practice_today(context, arguments: dict) -> str:
         return "Learning paths aren't on this MIA."
     words = " ".join(str(arguments.get(k) or "") for k in ("path", "question"))
     chosen = _which(context, book, words) if words.strip() else None
+    named = paths.find_program(context, words) if words.strip() and chosen is None else None
+    if named is not None:  # a path he named but hasn't started is never another one's day (sweep 224: guitar asked,
+        # woodworking answered)
+        return paths.next_step(book, named)  # its own "Say \"start Guitar\"...", as when nothing is started
     programs = [chosen] if chosen else [paths.program_of(context, p) for p in book.started()]
     programs = [p for p in programs if p is not None]
     if not programs:

@@ -387,6 +387,10 @@ BOOKS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many books (?:have|did) (?:i|
                        r"(?:have|did) (?:i|we) (?:read|finish(?:ed)?))(?: (?P<when>this year|this month|so far(?: this "
                        r"year)?|lately|in \d{4}))?\s*[?.!]*\s*$", re.I)
 _BOOK_DONE = re.compile(r"^(?:finished reading|finished the book|read the book|done reading) (?P<title>.{2,80})$", re.I)
+_BOOK_STARTED = re.compile(r"^(?:started|began|am|i'm) (?:reading|on) (?P<title>(?!(?:the|a|my|this|that) book$|it$).{2,80})$",
+                           re.I)
+# a finished book said without its title ("I finished reading the book", "done reading it")
+_NO_TITLE = re.compile(r"(?:the|a|my|this|that|his|her) (?:book|novel|audiobook)|it|that|this", re.I)
 
 
 _SMALL = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or", "the", "to", "with"}
@@ -403,7 +407,9 @@ def _title(said: str) -> str:
 def books_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
     """For "how many books have I read this year?": the books he said he finished ("I finished reading ...", kept as
     his `did` history) in the period asked (this year by default, this month, a year named), each once, newest
-    first. None when the words aren't this; with none, how to tell her."""
+    first. A book finished without its title ("I finished reading the book") is the one he last said he started
+    ("I started reading Dune"), else left out (sweep 224: it had been kept as "The Book"). None when the words aren't
+    this; with none, how to tell her."""
     from core.life_events import events_for
 
     found = BOOKS_ASK.match((text or "").replace("\u2019", "'"))
@@ -426,12 +432,23 @@ def books_said(context, text: str, today: Optional[date] = None) -> Optional[str
         log.exception("Couldn't read the books finished")
         return None
     titles: dict = {}
-    for e in sorted(events, key=lambda e: e.at, reverse=True):
+    reading = ""  # the book he last said he started ("I started reading Dune"), for "I finished the book"
+    for e in sorted(events, key=lambda e: e.at):
         what = str(e.summary or "").removeprefix("Did: ").strip().rstrip(".")
+        started = _BOOK_STARTED.match(what)
+        if started:
+            reading = started.group("title").strip()
+            continue
         book = _BOOK_DONE.match(what)
         if book:
             title = book.group("title").strip()
-            titles.setdefault(title.lower(), (title, e.at[:10]))
+            if _NO_TITLE.fullmatch(title):  # "the book", "it": the one he started, else no title to keep (sweep 224:
+                if not reading:  # "I finished reading the book" was kept as "The Book")
+                    continue
+                title, reading = reading, ""
+            titles.pop(title.lower(), None)
+            titles[title.lower()] = (title, e.at[:10])  # the newest finish last, read newest first below
+    titles = dict(reversed(list(titles.items())))
     if not titles:
         return (f"No books finished {span} that you've told me about. When you finish one, say \"I finished reading "
                 "The Encyclopedia of Country Living\" and I'll keep it.")
