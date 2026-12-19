@@ -87,8 +87,34 @@ def _switch_alarm(context, arguments: dict) -> str:
         return str(problem)
 
 
+def _set_alarm_time(context, arguments: dict) -> str:
+    """Tool set_alarm_time: moves the alarm with that label (exact, else the one whose label holds the words) to a new
+    clock time, through the Toolbox's `alarm.retime` action (sweep 228); two that match are asked about."""
+    from core.actions import ACTION_TYPES, ActionError
+
+    store = getattr(context, "alarms", None)
+    if store is None:
+        return "Alarms aren't on this MIA."
+    label = str(arguments.get("label") or "").strip().lower()
+    alarms = store.all_alarms()
+    found = [a for a in alarms if a.label.lower() == label] or [a for a in alarms if label and label in a.label.lower()]
+    if not found and not label and len(alarms) == 1:
+        found = alarms
+    if not found:
+        return f"I don't have an alarm called '{arguments.get('label', '')}'."
+    if len(found) > 1:
+        return "Which one? " + "; ".join(f"{a.label} at {a.time}" for a in found) + "."
+    params = {"alarm_id": found[0].alarm_id, "time": str(arguments.get("time") or "")}
+    try:
+        ACTION_TYPES["alarm.retime"].describe(context, params)
+        return ACTION_TYPES["alarm.retime"].execute(context, params)
+    except ActionError as problem:
+        return str(problem)
+
+
 def register_toolbox_actions(registry) -> None:
-    """Registers the Toolbox's voice tools: calculate_board_feet, calculate_concrete and switch_alarm."""
+    """Registers the Toolbox's voice tools: calculate_board_feet, calculate_concrete, switch_alarm and
+    set_alarm_time."""
     n = {"type": "number"}
     registry.register(AssistantAction(
         name="calculate_board_feet", domain="toolbox",
@@ -124,5 +150,16 @@ def register_toolbox_actions(registry) -> None:
         handler=_switch_alarm,
         trigger_phrases=("turn off my alarm", "turn on my alarm", "turn off the alarm", "turn on the alarm",
                          "disable the alarm", "enable the alarm", "switch off the alarm"),
+        subjects=("alarm",),
+    ))
+    registry.register(AssistantAction(
+        name="set_alarm_time", domain="alarms",
+        description="Change the time an alarm rings, keeping its name and days.",
+        parameters={"type": "object", "properties": {
+            "label": {"type": "string", "description": "The alarm's name as they said it."},
+            "time": {"type": "string", "description": "The new time, like 6:30 or 5:45 am."}},
+            "required": ["label", "time"]},
+        handler=_set_alarm_time,
+        trigger_phrases=("change my alarm to", "move my alarm to", "change the alarm to", "set my alarm to"),
         subjects=("alarm",),
     ))

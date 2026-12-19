@@ -100,7 +100,14 @@
       el("span", { class: "tb-alarm-time" }, a.time),
       el("span", { class: "tb-alarm-what" }, el("span", {}, a.label), el("span", { class: "dim" }, a.repeat)),
       el("span", { class: "switch" }, box, el("span", { "aria-hidden": "true" })),
+      btn("Change time", "btn-ghost btn-small", () => retimeAlarm(a)),
       btn("Delete", "btn-ghost btn-small", () => act({ kind: "alarm.delete", params: { alarm_id: a.id } })));
+  }
+  // the time an alarm rings changed, its name and days kept (alarm.retime, sweep 228)
+  async function retimeAlarm(a) {
+    const v = await form("Change " + a.label, [{ name: "time", label: "New time (7:30, 6:15 pm...)", type: "text",
+      required: true, options: [], default: a.time }], {});
+    if (v) act({ kind: "alarm.retime", params: { alarm_id: a.id, time: v.time } });
   }
   function alarms() {
     if (!page.can_alarm) return null;

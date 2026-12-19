@@ -11887,6 +11887,30 @@ def _just_rang(alarms, now=None):
     return None
 
 
+# "change my wake up alarm to 6:30", "move my alarm to 5:45", "set the feed alarm to 7 pm" (sweep 228: they went to
+# the model): set_alarm_time on the alarm named, or his only one
+_ALARM_RETIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:change|move|set|push|switch|reset|make) (?:my |the |our )?"
+                           r"(?:(?P<label>[a-z][a-z' ]{1,25}?) )?alarm (?:to|for) (?P<time>\d{1,2}(?::\d{2})?\s*"
+                           r"(?:am|pm|a\.m\.|p\.m\.)?)(?: instead)?\s*[.!]?\s*$", re.I)
+
+
+def _alarm_retime_said(context, said: str):
+    """For "change my wake up alarm to 6:30" (sweep 228): set_alarm_time on the alarm named (or his only one); none
+    named with two or more set is asked about by the tool. None when the words aren't that or there's no tool."""
+    found = _ALARM_RETIME.match(said.replace("’", "'"))
+    actions = getattr(context, "assistant_actions", None)
+    if not found or actions is None or getattr(context, "alarms", None) is None:
+        return None
+    label = (found.group("label") or "").strip()
+    if label.lower() in ("timer", "kitchen", "focus"):
+        return None
+    if not label:
+        alarms = context.alarms.all_alarms()
+        if len(alarms) > 1:
+            return "Which one? " + "; ".join(f"{a.label} at {a.time}" for a in alarms) + "."
+    return actions.execute(context, "set_alarm_time", {"label": label, "time": found.group("time")})
+
+
 # "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
 _SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
                      r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
@@ -12239,7 +12263,8 @@ def _own_tool_reply(context, prompt: str):
     wake up alarm", "turn off all my alarms" and "delete the 5:30 alarm" are switch_alarm or delete_alarm on the alarm
     named by label or time (`_alarm_said`; two and none named are asked about). Sweep 227: said within the hour after a
     repeating alarm rang, "turn off my alarm" leaves it set for next time unless "for good"; "snooze" is an alarm 9
-    minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). Sweep 228:
+    "change my wake up alarm to 6:30" is set_alarm_time (`_alarm_retime_said`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12728,6 +12753,9 @@ def _own_tool_reply(context, prompt: str):
     snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
     if snoozed:
         return snoozed
+    retimed = _alarm_retime_said(context, said)  # "change my wake up alarm to 6:30" (sweep 228)
+    if retimed:
+        return retimed
     switched = _alarm_said(context, said)  # "turn off my alarm", "delete the 5:30 alarm" (sweep 226)
     if switched:
         return switched

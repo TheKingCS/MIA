@@ -112,6 +112,29 @@ def _delete(context, params) -> str:
     return f"Deleted the alarm “{a.label}”."
 
 
+def _new_time(params) -> str:
+    """The new clock time for `alarm.retime`, or ActionError."""
+    try:
+        return clock_time(params.get("time"))
+    except ValueError as problem:
+        raise ActionError(str(problem)) from None
+
+
+def _describe_retime(context, params) -> str:
+    """The sentence for `alarm.retime`."""
+    a = _alarm(context, params)
+    return f"Move the alarm “{a.label}” from {a.time} to {_new_time(params)}"
+
+
+def _retime(context, params) -> str:
+    """Does `alarm.retime`: the alarm rings at the new time, its name and days kept, and it's switched on (sweep 228:
+    "change my wake up alarm to 6:30" had gone to the model)."""
+    a = _alarm(context, params)
+    at = _new_time(params)
+    _need(context, "alarms").update_alarm(a.alarm_id, time=at, enabled=True, last_triggered=None)
+    return f"“{a.label}” now rings at {at}."
+
+
 ALARM_FIELDS = [
     {"name": "label", "label": "What it's for", "type": "text", "required": False, "options": [], "default": "Alarm"},
     {"name": "time", "label": "Time (7:30, 6:15 pm...)", "type": "text", "required": True, "options": [], "default": None},
@@ -124,6 +147,8 @@ _KINDS = [
     ActionType("alarm.switch", "Turn Alarm On or Off", {"alarm_id": "the alarm", "on": "yes or no"},
                _describe_switch, _switch),
     ActionType("alarm.delete", "Delete Alarm", {"alarm_id": "the alarm"}, _describe_delete, _delete),
+    ActionType("alarm.retime", "Change Alarm Time", {"alarm_id": "the alarm", "time": "the new clock time"},
+               _describe_retime, _retime),
 ]
 TOOLBOX_ACTIONS = {k.kind: k for k in _KINDS}
 ACTION_TYPES.update(TOOLBOX_ACTIONS)

@@ -62,7 +62,8 @@
     "actions": [
       "alarm.add",
       "alarm.delete",
-      "alarm.switch"
+      "alarm.switch",
+      "alarm.retime"
     ],
     "tiers": {
       "calculate_board_feet": "observe",
@@ -88,6 +89,7 @@
       "alarm.add": "act_within_grant",
       "alarm.delete": "act_with_approval",
       "alarm.switch": "act_within_grant",
+      "alarm.retime": "act_within_grant",
       "craft_rule": "observe"
     },
     "outside": []

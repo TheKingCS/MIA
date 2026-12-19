@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2926 files, 590,732 lines; 2926 files describe themselves; 29,254 of 29,401 classes and functions are documented.
+2927 files, 590,895 lines; 2927 files describe themselves; 29,266 of 29,413 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 330,805 lines; 13,752 of 13,830 classes and functions documented
+973 files, 330,895 lines; 13,757 of 13,835 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1529 files, 173,032 lines; 13,050 of 13,119 classes and functions documented
+1530 files, 173,098 lines; 13,057 of 13,126 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2187,6 +2187,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_three.py`: A two-hundred-and-third mixed day (2026-12-19): a morning of household money.
 - `tests/test_mixed_day_sweep_two_hundred_and_twelve.py`: A two-hundred-and-twelfth mixed day (2026-12-19): money in an ordinary week.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty.py`: A two-hundred-and-twentieth mixed day (2026-12-19): Saturday errands and the truck.
+- `tests/test_mixed_day_sweep_two_hundred_and_twenty_eight.py`: Mixed day sweep two hundred and twenty eight (2026-12-19): an alarm's time changed by voice and on the screen.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty_five.py`: A two-hundred-and-twenty-fifth mixed day (2026-12-19): the calendar, the clock and alarms.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty_four.py`: A two-hundred-and-twenty-fourth mixed day (2026-12-19): learning, goals and the character.
 - `tests/test_mixed_day_sweep_two_hundred_and_twenty_one.py`: A two-hundred-and-twenty-first mixed day (2026-12-19): bills, subscriptions and papers.
@@ -2813,7 +2814,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-129 files, 25,568 lines
+129 files, 25,575 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
