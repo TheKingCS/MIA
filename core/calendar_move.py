@@ -109,7 +109,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     """Pure logic, given his events. "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
     listed, one from August among them): on the days his words name (core/weather.days_meant: "today", "tomorrow",
     "Friday", "this week", and a day of the month, `_month_day`: "the 30th"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
-    nothing then and the next one coming up; with no day named, what's coming up from today (never what's past), the
+    nothing then (the span named as he said it, "this week", or its dates: sweep 225) and the next one coming up; with
+    no day named, what's coming up from today (never what's past), the
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
     appointment?" the soonest one alone, still ahead of `now` (his clock unless given) and never a daily repeat; "when's
@@ -127,7 +128,10 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         found = [(d, e) for d in days for e in events if occurs_on(e, d)]
         if found:
             return "On your calendar:\n" + "\n".join(_line(e, d) for d, e in found)
-        named = days[0].strftime("%A, %B ") + str(days[0].day) if len(days) == 1 else "then"
+        span = re.search(r"\b(?:this|next) (?:week|weekend)\b", str(words or ""), re.I)
+        # "this week" said back as the span asked ("Nothing on your calendar for then": sweep 225), else its dates
+        named = (days[0].strftime("%A, %B ") + str(days[0].day) if len(days) == 1 else span.group(0).lower() if span
+                 else f"{days[0]:%B} {days[0].day} to {days[-1]:%B} {days[-1].day}")
         ahead = _coming(events, days[-1] + timedelta(days=1))
         return f"Nothing on your calendar for {named}." + (f" Next: {ahead[0][1].title} on {ahead[0][0].isoformat()}."
                                                             if ahead else "")

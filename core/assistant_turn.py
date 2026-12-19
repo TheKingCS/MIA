@@ -456,6 +456,13 @@ _REMIND_LATER = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can
                            r"six|\d{1,2}) (?P<unit>days?|weeks?|months?))\s*[.!]?\s*$", re.I)
 
 
+# "schedule a haircut in 4 weeks", "book the vet for next month": an event a stretch from today (sweep 225)
+_ADD_LATER = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|schedule|book|set up|make) (?:an? |the |my )?"
+                        r"(?P<what>(?!.*\b(?:list|reminder|alarm|timer)\b)[a-z][\w' -]{2,40}?)(?: appointment)? "
+                        r"(?:for )?(?P<when>next (?:week|month|year)|in (?:a|an|one|two|three|four|five|six|\d{1,2}) "
+                        r"(?:days?|weeks?|months?))\s*[.!]?\s*$", re.I)
+
+
 def _later_day(found, today):
     """The day `_REMIND_LATER`'s stretch names from `today`: "next week" is next Monday, "next month" the 1st of the
     next month, "next year" January 1st; "in 3 days" or "in two weeks" that many from today, and "in a month" the
@@ -803,7 +810,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     A weekday said on that same weekday is next week's ("on Monday" said on a Monday), unless it's "this Monday".
     A day of the month ("on the 25th", "on December 28 at 10", `_REMIND_ON_DATE`, sweep 179) is read by
     core/plan_mentions: this month's or the next one coming. A stretch from today ("next month", "in 3 days", "in
-    two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day. An event said as one ("add a meeting with the bank
+    two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day, and so is an event booked that far off ("schedule
+    a haircut in 4 weeks", `_ADD_LATER`, sweep 225). An event said as one ("add a meeting with the bank
     on Tuesday at 2", "schedule an oil change for next Thursday morning", `_ADD_EVENT`, sweep 191) is read the same
     way, never a list's item; one on a day of the month ("add a haircut on the 30th at 2pm", sweep 214) as a dated
     reminder.
@@ -829,6 +837,9 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
         if planned:  # Tuesday": a recipe of his, the meal plan
             return planned
         prompt = f"remind me to {what} " + ("" if re.match(r"(?:this|next)\b", when, re.I) else "on ") + when
+    booked = _ADD_LATER.match(prompt.replace("’", "'"))
+    if booked:  # "schedule a haircut in 4 weeks" (sweep 225: it went to the model): as "remind me to ... in 4 weeks"
+        prompt = f"remind me to {booked.group('what')} {booked.group('when')}"
     later = _REMIND_LATER.match(prompt.replace("’", "'"))
     if later and not re.search(r"\b(?:every|each)\b|\b(?:before|by|until|till|after|and|or|on|for)$", later.group("what"),
                                re.I):
@@ -10681,6 +10692,7 @@ _OWN_TOOLS = (
                                 re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my|our) next (?:appointment|event|"
                                         r"meeting)|what(?:'s| is) (?:my|our) next (?:appointment|event|meeting)|"
+                                        r"how long (?:until|till|before) (?:my|our) next (?:appointment|event|meeting)|"
                                         # a day's (a whole-turn sweep, 2026-12-03: "what's on my calendar tomorrow?"
                                         # went to the model); core/calendar_move.listing reads the day
                                         r"what(?:'s| is) on (?:my|our|the) calendar(?: for)? (?:today|tomorrow|tonight|"
@@ -11151,7 +11163,13 @@ _OWN_TOOLS = (
                                         # for tomorrow" went to the model)
                                         r"(?:what are|what're|list|show me) my reminders (?:for |on )?(?:today|tonight|"
                                         r"tomorrow|this week|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
-                                        r"thursday|friday|saturday|sunday)))"
+                                        r"thursday|friday|saturday|sunday))|"
+                                        # sweep 225: appointments, his schedule and what's coming up, asked by a span
+                                        r"(?:what|which) (?:appointments|meetings|events|plans) (?:do (?:i|we) have|have (?:i|we) "
+                                        r"got|are there)(?: (?:on|for))? (?:today|tomorrow|this week|next week|this weekend|"
+                                        r"next weekend)|what(?:'s| is| does) (?:my|our) schedule(?: look like)?(?: for)? "
+                                        r"(?:today|tomorrow|this week|next week|this weekend)|what(?:'s| is) coming up "
+                                        r"(?:today|tomorrow|this weekend|next week))"
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:(?:the|my|our) )?[a-z' ]{3,30}? "
                                        r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"
