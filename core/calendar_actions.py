@@ -86,10 +86,33 @@ def _delete(context, params) -> str:
     return f"Removed {event.title}."
 
 
+def _new_title(params) -> str:
+    """The new title for `event.rename`, trimmed, or ActionError for none."""
+    title = re.sub(r"\s+", " ", str(params.get("title") or "")).strip(" .!?")
+    if not title:
+        raise ActionError("What should it be called?")
+    return title[:1].upper() + title[1:80]
+
+
+def _describe_rename(context, params) -> str:
+    """The sentence for `event.rename`."""
+    return f"Rename \"{_event(context, params).title}\" to \"{_new_title(params)}\""
+
+
+def _rename(context, params) -> str:
+    """Does `event.rename`: the event keeps its day, time and repeats under the new title (sweep 230: "rename the
+    haircut to barber" had gone to the model, and nothing could rename one)."""
+    event = _event(context, params)
+    title, was = _new_title(params), event.title  # the old name read first: update_event changes this same record
+    context.calendar.update_event(event.event_id, title=title)
+    return f"Renamed '{was}' to '{title}'."
+
+
 for _a in (
     ActionType("event.add", "Add Event", {"title": "what it is", "date": "YYYY-MM-DD", "time": "optional: 14:30",
                                          "recurrence": "optional: daily, weekly, biweekly, monthly, yearly",
                                          "notes": "optional"}, _describe_add, _add),
     ActionType("event.delete", "Remove", {"event_id": "the event"}, _describe_delete, _delete),
+    ActionType("event.rename", "Rename", {"event_id": "the event", "title": "the new name"}, _describe_rename, _rename),
 ):
     ACTION_TYPES[_a.kind] = _a

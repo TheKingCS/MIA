@@ -36,11 +36,13 @@
       "add_calendar_event",
       "delete_calendar_event",
       "list_calendar_events",
-      "move_calendar_event"
+      "move_calendar_event",
+      "rename_calendar_event"
     ],
     "actions": [
       "event.add",
-      "event.delete"
+      "event.delete",
+      "event.rename"
     ],
     "tiers": {
       "add_calendar_event": "act_within_grant",
@@ -48,7 +50,9 @@
       "list_calendar_events": "observe",
       "event.add": "act_within_grant",
       "event.delete": "act_with_approval",
-      "move_calendar_event": "act_within_grant"
+      "move_calendar_event": "act_within_grant",
+      "rename_calendar_event": "act_within_grant",
+      "event.rename": "act_within_grant"
     },
     "outside": []
   },

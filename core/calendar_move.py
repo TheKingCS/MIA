@@ -19,6 +19,8 @@ up from today, never what's past (live sweep, 2026-11-25: "tomorrow" had listed 
 **Cancelling** (`cancel_said`, `cancel`, sweep 194): "cancel my dentist appointment", "take the oil change off my
 calendar", "I don't need the haircut appointment anymore": the one upcoming event named, on the day said, deleted
 through delete_calendar_event with its day; more than one asks which, none says so.
+**Renaming** (`_rename_tool`, rename_calendar_event, sweep 230): "rename the haircut to barber": the event named gets
+the new title through `event.rename` (core/calendar_actions), its day and time kept.
 """
 
 from __future__ import annotations
@@ -356,8 +358,27 @@ def _said_time(words: str) -> str:
     return f"{hour:02d}:{minute:02d}" if hour < 24 and minute < 60 else ""
 
 
+def _rename_tool(context, arguments: dict) -> str:
+    """Tool rename_calendar_event: the event his words name (`which`, every word of the title passed) gets the new
+    title through `event.rename` (sweep 230); one not on the calendar is said as that, nothing renamed."""
+    from core.actions import ACTION_TYPES, ActionError
+
+    calendar = getattr(context, "calendar", None)
+    events = calendar.all_events() if calendar is not None else []
+    title = str(arguments.get("title") or "").strip()
+    event = which(events, title) if title and _title_words(title) else None
+    if event is None:
+        return f"I don't see '{title}' on your calendar, so nothing was renamed."
+    params = {"event_id": event.event_id, "title": str(arguments.get("new_title") or "")}
+    try:
+        ACTION_TYPES["event.rename"].describe(context, params)
+        return ACTION_TYPES["event.rename"].execute(context, params)
+    except ActionError as problem:
+        return str(problem)
+
+
 def register_calendar_move_actions(registry) -> None:
-    """Registers move_calendar_event."""
+    """Registers move_calendar_event and rename_calendar_event."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -376,6 +397,17 @@ def register_calendar_move_actions(registry) -> None:
                          "actually make it", "make it sunday", "make it saturday", "make it monday",
                          "make it tuesday", "make it wednesday", "make it thursday", "make it friday",
                          "make it tomorrow", "change it to", "change that to"),
+    ))
+    registry.register(AssistantAction(
+        name="rename_calendar_event", domain="calendar",
+        description="Rename an event already on his calendar, keeping its day and time (\"rename the haircut to "
+                    "barber\").",
+        parameters={"type": "object", "properties": {
+            "title": {"type": "string", "description": "the event's title now, as he said it"},
+            "new_title": {"type": "string", "description": "the new name"}},
+            "required": ["title", "new_title"]},
+        handler=_rename_tool,
+        trigger_phrases=("rename the", "rename my", "change the name of"),
     ))
 
 

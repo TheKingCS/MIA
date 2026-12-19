@@ -22,6 +22,7 @@
     const sub = [showDate ? longDay(item.date) : null, item.time || null, item.detail || null].filter(Boolean).join(" · ");
     const actions = [];
     if (item.action) actions.push(btn(item.action.label, "btn-green", () => act({ kind: item.action.kind, params: item.action.params })));
+    if (item.event_id) actions.push(btn("Rename", "btn-ghost", () => renameEvent(item)));  // event.rename (sweep 230)
     if (item.event_id) actions.push(btn("Remove", "btn-ghost", () => act({ kind: "event.delete", params: { event_id: item.event_id } })));
     return el("div", { class: "row cal-row" + (item.due && item.date < page.as_of ? " overdue" : "") },
       el("span", { class: "cal-ico", "aria-hidden": "true" }, icon),
@@ -33,6 +34,12 @@
   }
   const list = (items, showDate, empty) => items.length
     ? el("div", { class: "rows" }, items.map((i) => row(i, showDate))) : el("p", { class: "empty" }, empty);
+
+  async function renameEvent(item) {
+    const v = await form("Rename " + item.title, [{ name: "title", label: "New name", type: "text", required: true,
+      options: [], default: item.title }], {});
+    if (v) act({ kind: "event.rename", params: { event_id: item.event_id, title: v.title } });
+  }
 
   async function addEvent(day) {
     const v = await form("Add Event", page.forms.event.fields, day ? { date: day } : {});

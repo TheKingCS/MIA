@@ -11949,6 +11949,48 @@ def _alarm_retime_said(context, said: str):
     return actions.execute(context, "set_alarm_time", {"label": label, "time": found.group("time")})
 
 
+# "rename the haircut to barber", "change the name of the haircut to barber", "call the haircut barber instead" (sweep
+# 230: they went to the model): rename_calendar_event on the event named, when it's on his calendar
+_EVENT_RENAME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:rename (?:the |my |our )?(?P<a>[a-z][\w' ]{1,40}?)"
+                           r"(?: (?:appointment|event))? (?:to|as) (?P<na>[\w' &-]{2,60}?)|change the name of (?:the |my |our )?"
+                           r"(?P<b>[a-z][\w' ]{1,40}?) to (?P<nb>[\w' &-]{2,60}?)|call (?:the |my |our )?(?P<c>[a-z][\w' ]{1,40}?)"
+                           r" (?P<nc>[\w' &-]{2,60}?) instead)\s*[.!]?\s*$", re.I)
+
+
+def _event_rename_said(context, said: str):
+    """For "rename the haircut to barber" (sweep 230): rename_calendar_event, only when an event on his calendar has
+    every word of the old name (a project, a chat or an alarm renamed stays with its own route); None otherwise."""
+    from core import calendar_move
+
+    found = _EVENT_RENAME.match(said.replace("’", "'"))
+    calendar = getattr(context, "calendar", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or calendar is None or actions is None:
+        return None
+    old = found.group("a") or found.group("b") or found.group("c")
+    new = found.group("na") or found.group("nb") or found.group("nc")
+    if found.group("c"):  # "call the quill cut haircut instead": the split whose first part names an event wholly
+        words = f"{found.group('c')} {found.group('nc')}".split()
+        try:
+            titles = [str(e.title).lower() for e in calendar.all_events()]
+        except Exception:  # noqa: BLE001
+            titles = []
+        for n in range(len(words) - 1, 0, -1):
+            head = calendar_move._title_words(" ".join(words[:n]))
+            if head and any(all(w in t for w in head) for t in titles):
+                old, new = " ".join(words[:n]), " ".join(words[n:])
+                break
+    if re.search(r"\b(?:chat|conversation|project|alarm|list|folder|file)\b", old, re.I):
+        return None
+    try:
+        event = calendar_move.which(calendar.all_events(), old) if calendar_move._title_words(old) else None
+    except Exception:  # noqa: BLE001  no calendar to read
+        return None
+    if event is None:
+        return None
+    return actions.execute(context, "rename_calendar_event", {"title": old, "new_title": new})
+
+
 # "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
 _SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
                      r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
@@ -12303,7 +12345,8 @@ def _own_tool_reply(context, prompt: str):
     repeating alarm rang, "turn off my alarm" leaves it set for next time unless "for good"; "snooze" is an alarm 9
     minutes on (`_snooze_said`); "when is my haircut?" his soonest event with those words (`_event_when`). Sweep 228:
     "change my wake up alarm to 6:30" is set_alarm_time (`_alarm_retime_said`). Sweep 229: "when was my last dentist
-    appointment?" is his latest past event with those words (`_event_last`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    appointment?" is his latest past event with those words (`_event_last`). Sweep 230: "rename the haircut to
+    barber" is rename_calendar_event when that event is on his calendar (`_event_rename_said`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12794,6 +12837,9 @@ def _own_tool_reply(context, prompt: str):
     snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
     if snoozed:
         return snoozed
+    renamed = _event_rename_said(context, said)  # "rename the haircut to barber" (sweep 230)
+    if renamed:
+        return renamed
     retimed = _alarm_retime_said(context, said)  # "change my wake up alarm to 6:30" (sweep 228)
     if retimed:
         return retimed
