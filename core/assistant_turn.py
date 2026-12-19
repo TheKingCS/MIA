@@ -10414,6 +10414,7 @@ _OWN_TOOLS = (
     # one group for the three (a test found its first two unanchored: tests/test_route_anchors.py)
     # today's whole list asked as chores (core/today; a whole-turn sweep, 2026-12-03: it went to the model)
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:chores|errands) (?:do|have) (?:i|we)(?: got| have)?(?: today| this morning)?|"
+                             r"what (?:chores|errands) are (?:left|still left|left to do)(?: today)?|"
                              r"what needs doing (?:today|this morning)|what(?:'s| is) on (?:my|the) (?:list|plate|to-?do "
                              r"list) (?:for )?today|what (?:do|have) (?:i|we) got (?:going on )?today)\s*[?.!]*\s*$", re.I),
      False),

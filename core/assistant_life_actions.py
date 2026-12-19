@@ -104,19 +104,26 @@ _REPS_ONLY = re.compile(r"^(\d+)\s+(?!x\b)", re.I)
 _CARDIO = re.compile(r"\b(miles?|mi|km|kilomet\w+|k run|minutes?|mins?|hours?|laps?)\b|\b(ran|run|running|jog\w*|"
                      r"walk\w*|hik\w*|bik\w*|cycl\w*|swim\w*)\b", re.I)
 # "I did 30 pushups and a 2 mile run": logged from his own words, in code (`spoken_workout`)
+# a count of chores or work done is never an exercise: "I did 3 loads of laundry" had been logged as 1x3 "Loads Of
+# Laundry", a new exercise (sweep 204)
+_NOT_EXERCISE = re.compile(r"\b(?:loads?|laundry|dish(?:es)?|rooms?|trips?|errands?|calls?|emails?|pages?|chapters?|"
+                           r"things?|chores?|batch(?:es)?|jars?|quarts?|pints?|loaves|beds?|rows?|bales?|cords?|"
+                           r"orders?|invoices?|deliveries|hours of (?:work|overtime)|shifts?|jobs?|repairs?|"
+                           r"lessons?|tasks?|projects?|homework|dozen)\b", re.I)
 _SPOKEN = re.compile(r"^\s*(?:i|just)\s+(?:just\s+)?(?:did|finished|got in|knocked out|did my)\s+(.+?)[.!]?\s*$", re.I)
 
 
 def spoken_workout(context, text: str) -> Optional[str]:
     """"I did 30 pushups and a 2 mile run" logged in code from his words (each part an exercise or cardio), never the
     model's lines: it passed "30x10 Push-Ups at 120" (live check through the whole turn, 2026-11-25). None when the
-    words aren't all exercise."""
+    words aren't all exercise, or any part is chores or work counted (`_NOT_EXERCISE`: "3 loads of laundry", sweep 204)."""
     found = _SPOKEN.match(text or "")
     if not found or getattr(context, "workout", None) is None:
         return None
     parts = [p.strip(" ,.") for p in re.split(r",|\band\b|\bthen\b|\bplus\b", found.group(1)) if p.strip(" ,.")]
     parts = [re.sub(r"^(?:a|an|some)\s+", "", p, flags=re.I) for p in parts]
-    if not parts or not all(_CARDIO.search(p) or parse_exercise_line(p)["sets"] for p in parts):
+    if not parts or not all(_CARDIO.search(p) or parse_exercise_line(p)["sets"] for p in parts) \
+            or any(_NOT_EXERCISE.search(p) for p in parts):
         return None
     return _action_log_workout(context, {"exercises": parts})
 
