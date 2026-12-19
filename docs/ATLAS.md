@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2897 files, 588,674 lines; 2897 files describe themselves; 29,138 of 29,285 classes and functions are documented.
+2898 files, 588,738 lines; 2898 files describe themselves; 29,142 of 29,289 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-972 files, 329,923 lines; 13,742 of 13,820 classes and functions documented
+972 files, 329,938 lines; 13,742 of 13,820 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1278,7 +1278,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1501 files, 171,856 lines; 12,944 of 13,013 classes and functions documented
+1502 files, 171,905 lines; 12,948 of 13,017 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2166,6 +2166,7 @@
 - `tests/test_mixed_day_sweep_twenty_three.py`: The twenty-third mixed day sweep: 30 laundry and mending troubles said as they are, each to its answer.
 - `tests/test_mixed_day_sweep_twenty_two.py`: The twenty-second mixed day sweep: 30 car troubles said as they are, each to its answer.
 - `tests/test_mixed_day_sweep_two.py`: The second mixed day sweep: 30 more everyday questions from all over a homestead day, each to its own answer.
+- `tests/test_mixed_day_sweep_two_hundred.py`: A two-hundredth mixed day (2026-12-19): errands and the truck.
 - `tests/test_model_bench.py`: The model test (core/model_bench.py) and the llama.cpp backend (core/llm_manager.OpenAIBackend), 2026-10-07, DEC-0019: scoring follows the live check's rules, the frozen cases match the golden set, and the backend speaks llama-server's chat API, tested against a tiny fake server on 127.0.0.1.
 - `tests/test_model_fit.py`: Her model fitted to the graphics card on whatever PC the portable drive starts (DEC-0308, core/model_fit.py): the cards read from Linux's own listing (an AMD card's memory; Intel and an NVIDIA card without its driver not usable), the step down from his choice to what fits, never up past it, a model 
 - `tests/test_model_forge.py`: MIA's model forge (core/model_forge.py, DEC-0106): the features, a router that learns from its tools' own words and is scored honestly on requests it never saw, its card, and saving and loading it.

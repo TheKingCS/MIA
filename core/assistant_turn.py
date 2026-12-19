@@ -939,6 +939,12 @@ _SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _
 # review), which stay the model's
 _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
                        r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
+# "I spent $42 at the feed store": a kind of store in plain words (sweep 200: the model's), kept like a store's name
+# (never "the gas station": snacks there aren't gas, the twenty-second review)
+_SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+the\s+(?P<store>"
+                           r"[a-z][a-z'-]*(?: [a-z][a-z'-]*){0,2} (?:store|shop|market|co-op|mill|stand|supply|"
+                           r"pharmacy|bakery|butcher|nursery|auction|sale barn|flea market))"
+                           r"(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$", re.I)
 _NOT_A_STORE = re.compile(r"^(?:Christmas|Easter|Thanksgiving|Halloween|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|"
                           r"Sunday|January|February|March|April|May|June|July|August|September|October|November|"
                           r"December|Noon|Midnight|Lunch|Dinner|Breakfast|Closing|Church|School|Work|Home)\b")
@@ -948,6 +954,8 @@ _BOUGHT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:bought|purchased)\s+(?P<what>
 _SPENT_ON = (
     # the Fable review (2026-11-25): "chicken wire" and "the chicken coop" had been Groceries, "a board game" lumber
     ("Building Materials", r"\bchicken (?:coop|wire|run|tractor)\b|\bhardware cloth\b|\bfencing\b"),
+    # sweep 200: "$30 at the hardware store on hinges" had been Other
+    ("Building Materials", r"\bhardware store\b|\blumber ?yard\b|\bhinges?\b|\b(?:deck |wood )?screws\b|\bnails\b"),
     ("Entertainment", r"\b(?:board|video|card) games?\b"),
     ("Medical", r"\bhay fever\b|\ballerg\w*\b"),
     # a hundred-and-sixty-fifth mixed sweep (2026-12-18): "I paid $300 for propane" had been Other
@@ -1029,7 +1037,8 @@ def _spent_reply(context, prompt: str):
     on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s.
     Gas bought by the gallon for one of his vehicles ("I bought 10 gallons of gas for $35") is a fill-up
     (core/fuel_log: the gallons and odometer kept with the money). "I spent $60 at Walmart on groceries" is kept as
-    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door")."""
+    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"); a kind of store in plain
+    words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way."""
     said = prompt.replace("’", "'").strip()
     actions = getattr(context, "assistant_actions", None)
     try:
@@ -1039,7 +1048,7 @@ def _spent_reply(context, prompt: str):
             return actions.execute(context, "log_fill_up", {"question": said})
     except Exception:
         log.exception("Couldn't keep the fill-up")
-    at = _SPENT_AT.match(said)
+    at = _SPENT_AT.match(said) or _SPENT_AT_THE.match(said)
     if at and not _NOT_A_STORE.match(at.group("store")):  # the store kept beside what it was for (its category's)
         amount = at.group("d") or at.group("n")
         said = f"I spent ${amount} on " + (f"{at.group('what').strip()} at " if at.group("what") else "") + \
@@ -10368,7 +10377,7 @@ _OWN_TOOLS = (
                                      r"best money ?maker|what(?:'s| is) my most profitable (?:product|thing|item))\s*[?.!]*\s*$", re.I), True),
     # one group for the three (a test found its first two unanchored: tests/test_route_anchors.py)
     # today's whole list asked as chores (core/today; a whole-turn sweep, 2026-12-03: it went to the model)
-    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what chores (?:do|have) (?:i|we)(?: got| have)?(?: today| this morning)?|"
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:chores|errands) (?:do|have) (?:i|we)(?: got| have)?(?: today| this morning)?|"
                              r"what needs doing (?:today|this morning)|what(?:'s| is) on (?:my|the) (?:list|plate|to-?do "
                              r"list) (?:for )?today|what (?:do|have) (?:i|we) got (?:going on )?today)\s*[?.!]*\s*$", re.I),
      False),

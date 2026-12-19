@@ -4090,7 +4090,8 @@ class AssistantTools:
 
     @staticmethod
     def _action_list_maintenance_tasks(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `list_maintenance_tasks`: maintenance tasks with when they're due and the latest reading; a query naming a kind of thing ("vehicle") matches everything of that kind, not only names. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `list_maintenance_tasks`: maintenance tasks with when they're due and the latest reading (a
+        meter task done without a reading says when it was done and asks for its reading, sweep 200); a query naming a kind of thing ("vehicle") matches everything of that kind, not only names. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         query = str(arguments.get("query", "") or "").strip().lower()
         # A query that names a kind of thing matches everything of that kind (2026-10-30, live: "vehicle"
         # found nothing because the truck has its own name, and MIA said nothing was overdue).
@@ -4120,7 +4121,12 @@ class AssistantTools:
             elif task.is_meter_task:
                 unit = task.meter_unit or "units"
                 readings = context.maintenance.readings_for_task(task.task_id)
-                if task.last_completed_meter_value is None:
+                if task.last_completed_meter_value is None and task.last_completed:
+                    # done, but no reading said with it (sweep 200: "I changed the oil" then "never done")
+                    done_on = date.fromisoformat(task.last_completed[:10])
+                    status = (f"last done {done_on:%b} {done_on.day}, {done_on.year}; tell me its {unit} "
+                              f"(\"the truck is at 52,300 miles\") and I'll say when it's next due")
+                elif task.last_completed_meter_value is None:
                     status = "never done"
                 elif not readings:
                     status = "no readings logged"
