@@ -937,6 +937,11 @@ _SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _
 # "I spent $40 at Tractor Supply (on fencing)": a store's own name, capitalised, kept beside what it was for (a sweep,
 # 2026-12-03); never a time, a day, a season or an event ("at 3pm", "at the end of the month", "at the door": the
 # review), which stay the model's
+# "I paid $200 on the credit card", "put $500 toward the truck loan": a payment on one of his debts (sweep 203: it
+# was only noted, and the card's balance stayed); the debt itself found by core/debt_math.debt_named, else not this
+_PAID_ON_DEBT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:paid|put|sent|made a payment of) " + _AMOUNT +
+                           r" (?:on|toward|towards|to|into|against) (?:the |my |our )(?P<what>[a-z][a-z' -]{1,40}?)"
+                           r"(?: today| this morning)?\s*[.!]?\s*$", re.I)
 _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
                        r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
 # "I spent $42 at the feed store": a kind of store in plain words (sweep 200: the model's), kept like a store's name
@@ -2431,7 +2436,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): money he owes a
-    person, said or asked (core/owe_said, sweep 195), a bill paid that isn't one of his said so (never "Noted"), eggs
+    person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
+    $200 on the credit card", `_PAID_ON_DEBT`, sweep 203), a bill paid that isn't one of his said so (never "Noted"), eggs
     sold with no count (`_SOLD_EGGS_SOME`: income as egg sales, or the count asked when an egg good counts them), a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
     the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
@@ -2519,6 +2525,15 @@ def _told_reply(context, prompt: str):
                 if done and done.endswith("is updated."):  # the record table's own words, said as what they mean
                     return f"Marked {project.name} complete. Well done. (Say “undo that” to take it back.)"
                 return done or None
+        paid_debt = _PAID_ON_DEBT.match(said)  # "I paid $200 on the credit card": that debt's payment (sweep 203)
+        if paid_debt and has("record_debt_payment") and getattr(context, "budget", None) is not None:
+            from core.debt_math import debt_named
+
+            debt = debt_named(context.budget.all_debts(), paid_debt.group("what"))
+            if debt is not None:
+                amount = float((paid_debt.group("d") or paid_debt.group("n")).replace(",", ""))
+                if amount > 0:
+                    return actions.execute(context, "record_debt_payment", {"debt_name": debt.name, "amount": amount})
         from core import owe_said  # money he owes a person, said or asked (sweep 195)
 
         answered = owe_said.reply(context, said)
