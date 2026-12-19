@@ -490,7 +490,11 @@ def _later_day(found, today):
 _ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|put|schedule|set up|book|make)\s+(?:an?\s+|the\s+)?"
                         r"(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to)\s+)?(?P<when>(?:this\s+|next\s+)?"
                         r"(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
-                        r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?)"
+                        r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?|"
+                        # a day of the month ("add a haircut on the 30th at 2pm", sweep 214: it went to the model)
+                        r"(?P<date>(?:the\s+)?\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|"
+                        r"august|september|october|november|december)\s+(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?)"
+                        r"(?:\s+at\s+(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?|noon))?)"
                         r"(?:\s+(?:on|to) (?:my|the) calendar)?\s*[.!]?\s*$", re.I)
 
 
@@ -801,7 +805,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     core/plan_mentions: this month's or the next one coming. A stretch from today ("next month", "in 3 days", "in
     two weeks", `_REMIND_LATER`, sweep 187) is `_later_day`'s day. An event said as one ("add a meeting with the bank
     on Tuesday at 2", "schedule an oil change for next Thursday morning", `_ADD_EVENT`, sweep 191) is read the same
-    way, never a list's item.
+    way, never a list's item; one on a day of the month ("add a haircut on the 30th at 2pm", sweep 214) as a dated
+    reminder.
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
@@ -814,8 +819,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
         what = re.sub(r"\s+(?:on|to|in)\s+(?:my|the)\s+calendar$", "", added.group("what"), flags=re.I)
         from core import recipe_said
 
-        planned = recipe_said.plan_said(context, what, when)  # "add tacos to Tuesday": a recipe of his, the meal plan
-        if planned:
+        planned = None if added.group("date") else recipe_said.plan_said(context, what, when)  # "add tacos to
+        if planned:  # Tuesday": a recipe of his, the meal plan
             return planned
         prompt = f"remind me to {what} " + ("" if re.match(r"(?:this|next)\b", when, re.I) else "on ") + when
     later = _REMIND_LATER.match(prompt.replace("’", "'"))
@@ -11018,7 +11023,17 @@ _OWN_TOOLS = (
                                         r"(?:today|tonight|tomorrow|this weekend|this week|next week)|is (?:there )?"
                                         r"anything (?:due|happening|on|scheduled|planned) (?:today|tonight|tomorrow|this "
                                         r"weekend)|what time is (?:my|our|the) [a-z' ]{2,30}?(?:appointment|meeting|"
-                                        r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) [a-z' ]{3,30}?)"
+                                        r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) [a-z' ]{3,30}?|"
+                                        # a day of the month (sweep 214: "what's on the 30th?" went to the model)
+                                        r"(?:what(?:'s| is) (?:on |happening )?(?:(?:my|the) calendar )?|what do (?:i|we) "
+                                        r"have (?:going on |on |planned )?|am i (?:free|busy) |anything )(?:on|for) (?:the "
+                                        r"\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|"
+                                        r"september|october|november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)|"
+                                        # his reminders on a day are its calendar (sweep 214: "what are my reminders
+                                        # for tomorrow" went to the model)
+                                        r"(?:what are|what're|list|show me) my reminders (?:for |on )?(?:today|tonight|"
+                                        r"tomorrow|this week|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
+                                        r"thursday|friday|saturday|sunday)))"
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:(?:the|my|our) )?[a-z' ]{3,30}? "
                                        r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"

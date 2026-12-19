@@ -90,10 +90,25 @@ _ASKED_FOR = re.compile(r"\b(?:what time is|how (?:many days|long) (?:is it )?(?
                         r"(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
 
 
+_MONTH_DAY = re.compile(r"\b(?P<day>(?:(?:january|february|march|april|may|june|july|august|september|october|"
+                        r"november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?|the \d{1,2}(?:st|nd|rd|th)))\b", re.I)
+
+
+def _month_day(words: str, today: date) -> Optional[list]:
+    """Pure logic. The one day of the month his words name ("the 30th", "December 30", "January 5th"), today or
+    after (core/plan_mentions._day: this month's or the next one that has it), as a one-day list; None for none (sweep
+    214: "what's on the 30th?" had gone to the model)."""
+    from core.plan_mentions import _day
+
+    found = _MONTH_DAY.search(str(words or ""))
+    day = _day(found.group("day").lower(), today) if found else None
+    return [date.fromisoformat(day)] if day else None
+
+
 def listing(events: list, words: str = "", today: Optional[date] = None, now=None) -> str:
     """Pure logic, given his events. "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
     listed, one from August among them): on the days his words name (core/weather.days_meant: "today", "tomorrow",
-    "Friday", "this week"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
+    "Friday", "this week", and a day of the month, `_month_day`: "the 30th"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
     nothing then and the next one coming up; with no day named, what's coming up from today (never what's past), the
     soonest first.
     "This week", "next week", the weekends and "next Friday" are their own days (`_range`); "when's my next
@@ -107,7 +122,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     today = today or date.today()
     if not events:
         return "You have no calendar events."
-    days = _range(str(words or "").lower(), today) or days_meant(str(words or ""), today)
+    days = _range(str(words or "").lower(), today) or days_meant(str(words or ""), today) or _month_day(words, today)
     if days:
         found = [(d, e) for d in days for e in events if occurs_on(e, d)]
         if found:
