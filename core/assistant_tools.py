@@ -4388,7 +4388,8 @@ class AssistantTools:
         """Assistant tool `add_income`: records income with a category and date. Returns the reply in words (a missing or unknown name says so, nothing changes).
         A day other than today is said in the reply.
         A day said that doesn't read is asked, never today in its place.
-        A zero or missing amount asks, never $0.00 saved."""
+        A zero or missing amount asks, never $0.00 saved. The amount is said with its thousands comma
+        ("$1,200.00", sweep 212)."""
         amount = arguments.get("amount")
         try:
             amount = float(amount) if amount is not None else None
