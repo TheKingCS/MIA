@@ -128,12 +128,23 @@ def _log_tool(context, arguments: dict) -> str:
     return f"Logged {hours:g} hours on {project.name}{when}. {total(project):g} hours on it in all."
 
 
+# "how much time have I spent on the garage rewire?", "how many hours have I put into the shed": one project's hours
+# asked (sweep 207: the model's); the project itself must be his (`project_named`), else the rest of MIA's
+_TIME_ON = re.compile(r"^\s*(?:hey mia,? )?how (?:much time|many hours|long) (?:have|did) (?:i|we) (?:spent|put|worked|"
+                      r"spend|put in|work) (?:in |into |on )(?:the |my |our )?(?P<p>[a-z0-9][a-z0-9' -]{1,40}?)"
+                      r"(?: project)?(?: so far| in all| altogether)?\s*[?.!]*\s*$", re.I)
+
+
 def _hours_tool(context, arguments: dict) -> str:
     """Tool project_hours: one project's hours (all, and this week), or what he worked on this week, from his logs.
-    A period it doesn't keep ("this month") is said so, never answered as a week."""
+    A project asked in his words ("how much time have I spent on the garage rewire", `_TIME_ON`, passed as the
+    question) is that project's. A period it doesn't keep ("this month") is said so, never answered as a week."""
     today = date.today()
     monday = today - timedelta(days=today.weekday())
     named = str(arguments.get("project") or "").strip()
+    asked = _TIME_ON.match(str(arguments.get("question") or ""))
+    if not named and asked:  # "how much time have I spent on the garage rewire" routed in code (sweep 207)
+        named = asked.group("p")
     if named:
         project = project_named(context, named)
         if project is None:
@@ -161,7 +172,7 @@ def _hours_tool(context, arguments: dict) -> str:
 
 
 def register_project_time_actions(registry) -> None:
-    """Registers log_project_time and project_hours."""
+    """Registers log_project_time and project_hours (which takes his words as its question, sweep 207)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -184,7 +195,9 @@ def register_project_time_actions(registry) -> None:
                     "from the hours he logged.",
         parameters={"type": "object", "properties": {
             "project": {"type": "string", "description": "The project, if he named one"},
-            "period": {"type": "string", "description": "today, yesterday, this week or last week"}}, "required": []},
+            "period": {"type": "string", "description": "today, yesterday, this week or last week"},
+            "question": {"type": "string", "description": "his words"}}, "required": []},
+        prompt_arg="question",
         handler=_hours_tool,
         trigger_phrases=("hours have i put", "hours have i spent", "hours did i put", "what did i work on",
                          "worked on this week", "worked on yesterday"),

@@ -10279,6 +10279,8 @@ _OWN_TOOLS = (
                                  r"what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) meal plan|what are "
                                  r"we (?:eating|having)|(?:show|read) me (?:the|my|our) meal plan)(?:\s+(?:this week|next week|"
                                  r"today|tomorrow|for (?:this|next) week))?\s*[?.!]*\s*$", re.I), True),
+    # one project's hours asked (core/project_time, sweep 207: the model's); the gate needs a project of his by name
+    ("project_hours", __import__("core.project_time", fromlist=["_TIME_ON"])._TIME_ON, True),
     # where one of his things is and how many he has (core/shop_said, sweep 199: the model's); the gate needs an
     # inventory item or workshop material of his that matches, so pantry and people questions pass by
     ("find_in_shop", __import__("core.shop_said", fromlist=["_ASK"])._ASK, True),
@@ -12887,7 +12889,7 @@ def found_words_need_recipes(context, said: str):
 
 def _own_tool_for(context, said: str):
     """Which of `_OWN_TOOLS` answers these words: (name, pass the words) for the first whose pattern matches and whose
-    own gate lets it (where his things are only when core/shop_said finds an item or material of his, a pet's trouble only when core/animal_facts.pet_answer has one, practice help and time help
+    own gate lets it (a project's hours only for a project of his, core/project_time.project_named, where his things are only when core/shop_said finds an item or material of his, a pet's trouble only when core/animal_facts.pet_answer has one, practice help and time help
     only when core/practice_help or core/time_help has a row for it, one of the land's sums only when
     core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
@@ -13276,6 +13278,12 @@ def _own_tool_for(context, said: str):
             meal = (asked.group(1).lower() if asked else "dinner").replace("supper", "dinner")
             if fit is None or meal not in fit.planned(_date.today().isoformat()):
                 continue  # "what's for dinner?" with nothing planned: what he can make (suggest_recipes)
+        if name == "project_hours":
+            from core import project_time
+
+            asked = project_time._TIME_ON.match(said)
+            if not asked or project_time.project_named(context, asked.group("p")) is None:
+                continue  # not one of his projects ("how long have I spent on the phone"): the model's (sweep 207)
         if name == "find_in_shop":
             from core import shop_said
 
