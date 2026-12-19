@@ -32,7 +32,8 @@ disinfecting without bleach and a cast iron sink (never the pan's answer). A hea
 thermostat settings, an AC not cooling or freezing up, cleaning a condenser and a window unit, sizing a room AC, a
 heat pump, SEER, a lower heating bill, R-values (window and door drafts widened on their older rows), smart thermostats, indoor humidity,
 condensation, cooling without AC, a ceiling fan in winter, a mini-split, heating a garage or a room cheaply and
-radiant floors. A plumbing sweep (same day, `PLUMBING`, after those) added a drain snake, a toilet's water level,
+radiant floors. Sweep 213 (2026-12-19) added a leak under a sink (the trap, the supply lines, the faucet) and let a
+furnace that "isn't kicking on" reach its row. A plumbing sweep (same day, `PLUMBING`, after those) added a drain snake, a toilet's water level,
 sweating and rocking, a fill valve and flapper, replacing a faucet, a P-trap, the main shutoff (a running outdoor spigot
 widened on core/water_system's leaking-faucet row), push-fit fittings, PEX, low hot water pressure, a water heater's life and size, tankless, a shower valve, cleaning a
 shower head and a backflow preventer (banging pipes and a slow sink widened on their older rows).
@@ -281,6 +282,16 @@ RULES = (
      "above all on a septic system; if one's already in the pipe, don't plunge or snake it (it splashes back and "
      "burns): goggles and gloves, never mix cleaners, and tell a plumber what's in there. "
      "Every drain in the house slow at once is the main line or the septic: a plumber."),
+    # a leak under a sink (sweep 213: "there's a leak under the bathroom sink" went to the model)
+    (r"\b(?:leak\w*|drip\w*|water|wet|puddle)\b[^?]*\bunder (?:the |my |our )?(?:kitchen |bathroom |bath |vanity )?sink\b|"
+     r"\b(?:kitchen |bathroom )?sink\b[^?]*\bleak\w* (?:underneath|under it|below)\b",
+     "A leak under a sink: towel it up and put a pan under it, then dry everything and run the water to watch where it "
+     "starts. At the drain (the curved trap and its slip nuts): hand-tighten the nuts a quarter turn; still dripping, "
+     "take the trap off over a bucket and replace its washers or the trap. At the supply lines or shutoff valves: snug "
+     "the nut a little with a wrench; a braided line that's old or bulging gets replaced (cheap, a few minutes, both "
+     "valves shut first). Water coming down from the faucet's base or sprayer hose is the faucet, not the pipes. A "
+     "valve that weeps at its stem: a small turn on its packing nut. Swollen or soft cabinet floor: let it dry out "
+     "before you close it up."),
     (r"\b(?:leak\w*|drip\w*)\b[^?]*\bfaucets?\b|\bfaucets?\b[^?]*\b(?:leak\w*|drip\w*)\b|\brunning faucets?\b|\bfaucets? (?:is |keeps )?running\b",
      "A dripping faucet: shut the valves under the sink, plug the drain, and take the handle off (a screw under the "
      "cap). A two-handle faucet drips from a worn washer or seat; a single-handle one has a cartridge (or a ball) with "
@@ -381,7 +392,7 @@ RULES = (
      "wait 5 minutes for gas to clear, turn it to PILOT, hold the knob down and press the igniter (or hold a long "
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
      "won't stay lit, the thermocouple is the usual part; a gas line or valve is a pro's."),
-    (r"\bfurnace\b[^?]*\b(?:not (?:turning on|working|coming on|heating|kicking on)|won'?t (?:turn on|start|come on|heat|kick "
+    (r"\bfurnace\b[^?]*\b(?:(?:not|isn'?t|is not|ain'?t) (?:turning on|working|coming on|heating|kicking on)|won'?t (?:turn on|start|come on|heat|kick "
      r"on)|no heat)\b|"  # "kick on" (a sixth mixed sweep, 2026-12-14)
      r"\bwon'?t (?:my |the |our )?furnace (?:turn on|start|come on|heat|kick on)\b|"
      r"\b(?:house|home|my place)\b[^?]*\bno heat\b|\bno heat\b[^?]*\b(?:in|at) (?:the |my |our )?(?:house|home)\b",

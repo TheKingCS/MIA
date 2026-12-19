@@ -14,8 +14,9 @@ anything else, a question about the topic ("how do I keep pipes from freezing?")
 the model's. Written from the American Red Cross's flood safety, FEMA's Ready.gov, and plumbers' and insurers' common
 burst-pipe steps. And no water from the well ("the well pump quit"): the water on hand first, then the breaker, the
 pressure gauge and switch (never opened live), and when it's a well pro's job; a pump that won't stop, its own (the
-leak, the gauge, a waterlogged tank). And a freezer failing or noisy (the
-meat in it first: the door kept shut, USDA's 48 and 24 hours, then the fans, the coils and the compressor).
+leak, the gauge, a waterlogged tank). And a freezer failing (the
+meat in it first: the door kept shut, USDA's 48 and 24 hours, then the fans, the coils and the compressor);
+a fridge only noisy and still cold starts with the fans (sweep 213); a freezer's noise keeps the meat first.
 """
 
 from __future__ import annotations
@@ -87,6 +88,21 @@ TROUBLE = (
      "stuck contacts, but never open that box with the breaker on: it's live. A pump that runs and runs, or clicks on "
      "and off at every glass, is a waterlogged tank or a leak; one that runs with no water may be a dry well or a broken "
      "pipe. A submersible pump down the well is a well pro's job."),
+    # a fridge only noisy, still cold (sweep 213: "the fridge is making a buzzing noise" had opened with how long food
+    # keeps in an outage); a freezer's noise stays the meat first (the twentieth sweep: a freezer full of meat may be
+    # failing), and one that's warm or stopped is the row after
+    ("freezer noise", re.compile(r"^(?![^?]*\b(?:warm|thaw\w*|not (?:cold|cooling|freezing)|stopped|quit|died)\b)[^?]*\b"
+                                 r"(?:garage |basement |kitchen )?(?:fridge|refrigerator)"
+                                 r"(?: (?:in|out in|down in) the (?:garage|basement|barn|shop|kitchen))? (?:is |'s |keeps? )?"
+                                 r"(?:(?:making|started making) (?:a |an )?(?:weird|loud|strange|funny|odd|new|grinding|"
+                                 r"rattling|buzzing|clicking|humming)? ?(?:noise|sound)|(?:really |very |so )?(?:loud|"
+                                 r"noisy)(?! for)|buzzing|rattling|grinding|clicking|squealing|humming)\b"),
+     "A noisy fridge that's still cold: most often a fan. The one inside (behind the back panel in the "
+     "freezer) catching on ice, or the condenser fan at the bottom back catching on dust or wearing out. Unplug it, clear "
+     "the ice or dust, and listen again. Then check it's level and not touching the wall, and vacuum the condenser "
+     "coils. A steady low hum is normal; a loud buzz with clicking on and off every few minutes, and it starts to warm "
+     "up, is the compressor's starter, a repair shop's job. Check a thermometer inside: 37 F in the fridge and 0 F in "
+     "the freezer are right."),
     # a freezer (or fridge) failing, with the meat in it (the twentieth live sweep: "the freezer is making a weird
     # noise" got "have you checked its contents?"); USDA's food safety in a power outage and appliance makers' checks
     ("freezer", re.compile(r"\b(?:chest |upright |deep |big |garage |basement )?(?:freezer|deep freeze|fridge|"

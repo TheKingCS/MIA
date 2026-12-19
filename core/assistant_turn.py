@@ -962,6 +962,12 @@ _NOT_A_STORE = re.compile(r"^(?:Christmas|Easter|Thanksgiving|Halloween|Monday|T
                           r"December|Noon|Midnight|Lunch|Dinner|Breakfast|Closing|Church|School|Work|Home)\b")
 _BOUGHT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:bought|purchased)\s+(?P<what>.+?)\s+for\s+" + _AMOUNT +
                      r"\s*[.!]*\s*$", re.I)
+# "I paid the plumber 180 dollars", "paid $90 to the electrician": a trade paid for work (sweep 213: only noted)
+_TRADES = (r"plumber|electrician|mechanic|roofer|handyman|contractor|exterminator|hvac (?:guy|tech|company)|"
+           r"furnace (?:guy|tech)|septic (?:guy|company|service)|well (?:guy|driller)|locksmith|carpenter|painter")
+_PAID_TRADE = re.compile(r"^\s*(?:i |we )?(?:just )?paid (?:(?:the|my|our|a) (?P<who>" + _TRADES + r") \$?\s?(?P<a>\d[\d,]*"
+                         r"(?:\.\d{1,2})?)(?: dollars| bucks)?|\$?\s?(?P<a2>\d[\d,]*(?:\.\d{1,2})?)(?: dollars| bucks)? to "
+                         r"(?:the|my|our|a) (?P<who2>" + _TRADES + r"))(?: (?P<day>today|yesterday))?\s*[.!]*\s*$", re.I)
 # What it was for, by its words: the budget's categories (core/budget_manager.EXPENSE_CATEGORIES)
 _SPENT_ON = (
     # the Fable review (2026-11-25): "chicken wire" and "the chicken coop" had been Groceries, "a board game" lumber
@@ -978,7 +984,8 @@ _SPENT_ON = (
                        r"goats|pigs|horses|rabbits|animals|pets)|pet supplies|"
                        r"horses?|pigs?|piglets?|livestock|lambs?|calf|calves)\b"),
     ("Groceries", r"\b(?:groceries|grocery|milk|bread|eggs|meat|produce|chicken|food|walmart|aldi|kroger|costco)\b"),
-    ("Maintenance", r"\b(?:repairs?|fix(?:ing|ed)?|plumber|electrician|mechanic|parts)\b"),
+    ("Maintenance", r"\b(?:repairs?|fix(?:ing|ed)?|plumber|electrician|mechanic|parts|roofer|handyman|contractor|"
+                    r"exterminator|hvac|furnace (?:guy|tech)|septic|well (?:guy|driller)|locksmith|carpenter|painter)\b"),
     ("Transportation", r"\b(?:gas|fuel|diesel|gasoline|oil change|tires?|parking|toll)\b"),
     ("Building Materials", r"\b(?:lumber|2x\d+s?|plywood|screws|nails|concrete|fence|posts?|shingles|boards?)\b"),
     ("Tools & Equipment", r"\b(?:tools?|saw|drill|bits?|blade|clamps?|sander|router)\b"),
@@ -1041,7 +1048,8 @@ def _spent_reply(context, prompt: str):
     the vet are Animals & Feed), undoable; feed with its weight goes to the flock's feed log (log_feed) when there's a
     flock. Never a question, a bill, rent, a loan, a card or money paid to a person (their own tools). None otherwise.
     Never a quote, an offer, a refund, "it" or two amounts at once; a repair is Maintenance, grocery chicken
-    Groceries, goat feed never the hens', and "yesterday" dates it.
+    Groceries, goat feed never the hens', and "yesterday" dates it. A trade paid for work ("I paid the plumber 180
+    dollars", `_PAID_TRADE`, sweep 213) is spending on that trade, Maintenance.
     Never money for a person ("for Sarah", "on him"); a weekday said after ("on Monday") is the one just gone.
     A name is a person only when he knows them (`_known_person`): Netflix and Costco are purchases; "last week" or a
     day alone is the model's to ask.
@@ -1063,6 +1071,10 @@ def _spent_reply(context, prompt: str):
             return actions.execute(context, "log_fill_up", {"question": said})
     except Exception:
         log.exception("Couldn't keep the fill-up")
+    paid = _PAID_TRADE.match(said)
+    if paid:  # "I paid the plumber 180 dollars": spending on that trade (sweep 213: it had only been noted)
+        said = (f"I spent ${paid.group('a') or paid.group('a2')} on the {paid.group('who') or paid.group('who2')}"
+                + (" yesterday" if paid.group("day") == "yesterday" else ""))
     at = _SPENT_AT.match(said) or _SPENT_AT_THE.match(said)
     if at and not _NOT_A_STORE.match(at.group("store")):  # the store kept beside what it was for (its category's)
         amount = at.group("d") or at.group("n")
@@ -9824,7 +9836,9 @@ _OWN_TOOLS = (
                              r"patch|repair|relight|light|clean|get rid of|keep|deal with|(?:re)?caulk|find|bleed)|"
                              r"what(?:'s| is) (?:that|the) (?:clicking|ticking|knocking|banging|popping)|why (?:is|does|won'?t|are|do|"
                              r"isn'?t|doesn'?t) (?:my |the |our )?|what (?:do|should|can) (?:i|we) do (?:about|if|when|with) "
-                             r"(?:my |the |our |a )?|my |the |our )[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
+                             r"(?:my |the |our |a )?|my |the |our |there'?s (?:a |some )?(?:leak|water|drip) "
+                             # "there's a leak under the bathroom sink" (sweep 213); the table still decides
+                             r")[^?]{2,60}?)\s*[?.!]*\s*$", re.I), True),
     # the animals' care and first steps (core/animal_care, a sweep 2026-12-02: each went to the model); the table
     # decides, so a route here only needs an animal and a care question's shape
     # a homestead dog (core/animal_care; a whole-turn sweep, 2026-12-03: it went to the model)
