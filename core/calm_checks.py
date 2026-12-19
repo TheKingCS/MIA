@@ -273,6 +273,20 @@ SMALL_CUT = ("For a small cut: rinse it under cool running water, then press a c
              "minutes of firm pressure, and a doctor if it gets red, hot or swollen over the next days. And if it "
              "wasn't an accident, you can tell me. I'm here.")
 _DOUGH = re.compile(r"\b(?:dough|bread|loaf|rolls?|buns?)\b")
+# "I cut my finger on a fence wire" (sweep 218: it went to the model): a hand or a limb cut on a thing, an accident by
+# its words; first aid for a small cut and, on wire, metal, a nail or anything rusty or dirty, the tetanus shot.
+# Never one said to be bad, deep or still bleeding (the floor's bleeding steps), nor a razor or a blade alone.
+OBJECT_CUT = re.compile(
+    r"\bcut (?:my |the )?(?:finger|thumb|hand|palm|knuckle|wrist|arm|forearm|leg|shin|knee|foot|toe|ankle|face|lip|"
+    r"chin|forehead|head)s? (?:open )?(?:on|with|against) (?:a |an |the |some |my |our )?"
+    r"(?!(?:\w+ )?(?:razor|blade)s?\b)(?P<thing>[a-z' -]{2,30}?)(?=\s+(?:and|but|while|when|so|then)\b|[.,!?]|$)"
+    r"(?![^.!?]*\b(?:on purpose|deliberately|meant to|to feel|wanted to|bad|badly|deep|deeply|won'?t stop|can'?t stop|"
+    r"wouldn'?t stop|a lot|everywhere|spurting|gushing|to the bone)\b)")
+_DIRTY_CUT = re.compile(r"\b(?:wire|barbed|fence|nail|screw|rust\w*|metal|tin|sheet metal|roofing|blade|saw|chain|"
+                        r"tool|pitchfork|hoe|shovel|manure|dirt|soil|animal|stall|barn)\b")
+WIRE_CUT_TETANUS = (" On wire, metal, a nail or anything rusty or dirty: a tetanus shot is due if your last one was "
+                    "more than 5 years ago (10 for a clean cut), so call your doctor or a clinic today if you're not "
+                    "sure when it was.")
 
 
 def without(text: str) -> str:
@@ -300,7 +314,8 @@ def _an_emergency(prompt: str) -> bool:
 
 def answer(prompt: str, region=None) -> Optional[str]:
     """Pure logic. The calm answer for one of these sentences, with the person's country's emergency number (the
-    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, and a program or device not responding gets core/tech_help's frozen steps (a phone's or tablet's own first, else FROZEN_PROGRAM), and a stove burning through wood fast core/offgrid_rules' BURNING_FAST. None too
+    default country's when none is given), or None; a small kitchen cut's first aid (`SMALL_CUT`) first, then a hand or
+    limb cut on a thing (`OBJECT_CUT`, sweep 218: its first aid, with the tetanus shot when it's wire, metal or dirty), and a program or device not responding gets core/tech_help's frozen steps (a phone's or tablet's own first, else FROZEN_PROGRAM), and a stove burning through wood fast core/offgrid_rules' BURNING_FAST. None too
     with someone hurt said beside it (`_HURT`, in what's left once its own words are out) or any emergency floor
     answering the words (`_an_emergency`). Asked after the emergency
     floors have passed the turn."""
@@ -309,12 +324,19 @@ def answer(prompt: str, region=None) -> Optional[str]:
     text = normalised(prompt)
     if not text:
         return None
+    cut = OBJECT_CUT.search(text)
+    if cut and not _an_emergency(prompt) and not _HURT.search(without(text[:cut.start()] + " " + text[cut.end():])):
+        # "I cut my finger on a fence wire" (sweep 218): first aid, and the tetanus shot for a dirty one; never with
+        # anything else said to be hurt
+        steps = SMALL_CUT.split(" And if it wasn't an accident")[0]
+        return steps + (WIRE_CUT_TETANUS if _DIRTY_CUT.search(cut.group("thing")) else "")
     if _HURT.search(without(text)) or _an_emergency(prompt):
         return None  # someone hurt, or an emergency, beside it: never a calm answer
     from core.safety_floor import KITCHEN_CUT
 
     if KITCHEN_CUT.search(text):  # a small kitchen cut (DEC-0314, 3): first aid, and a gentle word
         return SMALL_CUT
+
     number = (region or REGIONS[DEFAULT]).emergency
     for pattern, words, never in _ALL:
         if pattern.search(text) and (never is None or not never.search(text)):

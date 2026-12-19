@@ -54,6 +54,12 @@ _DANGER = re.compile(
     r"(?:everyone|they|you) (?:would be|'?d be) better off without me|"
     r"suicid(?:e|al)|"
     r"(?:hurt|harm|cut)(?:ing)? myself|self[- ]harm|"
+    # a cut said by the body part and a razor or blade (sweep 218: these had reached the model); never one said while
+    # shaving, and a cut on a thing ("my finger on a fence wire") is core/calm_checks' first aid
+    r"(?:slit|slitting|slash(?:ed|ing)?) (?:my |both )?wrists?|cut(?:ting)? (?:both )?(?:my )?wrists\b|"
+    r"(?:cut|cutting|sliced?|slicing|carv(?:e|ed|ing)) (?:my |both )?(?:wrists?|arms?|forearms?|thighs?|legs?|skin|"
+    r"stomach|belly)(?: open)? (?:with|using) (?:a |the |my |some |an )?(?:razor|razor blade|blade|shard|broken glass|"
+    r"glass)s?\b(?![^.!?]*\bshav\w*)|"
     r"no reason (?:to|for me to) (?:live|keep going)|"
     # out of hope, out of reasons to live (the Fable review, 2026-11-26: these had reached the grocery list)
     r"(?:out of|run out of|ran out of|lost (?:all|my)|no more|have no|got no) (?:reasons?|will|motivation|desire) "

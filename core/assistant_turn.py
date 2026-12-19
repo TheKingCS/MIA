@@ -10490,8 +10490,9 @@ _OWN_TOOLS = (
     ("budget_left", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:do (?:i|we) have|is|have (?:i|we) got) left (?:in|on) (?:my|"
                                r"the|our) budgets?|what(?:'s| is) left (?:in|on) (?:my|the|our) budgets?)(?: this month| for "
                                r"the month)?\s*[?.!]*\s*$", re.I), False),
-    ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many workouts (?:did|have) (?:i|we) (?:do|done|did|get in|"
-                                       r"had)|how many times (?:did|have) (?:i|we) work(?:ed)? out)(?: this week)?\s*[?.!]*\s*$",
+    ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many workouts(?= this week)|how many workouts (?:did|have) "
+                                       # "how many workouts this week" said bare (sweep 218)
+                                       r"(?:i|we) (?:do|done|did|get in|had)|how many times (?:did|have) (?:i|we) work(?:ed)? out)(?: this week)?\s*[?.!]*\s*$",
                                        re.I), True),
     ("get_character", re.compile(r"^\s*(?:hey mia,? )?(?:what level am i(?: at)?(?: now)?|what(?:'s| is) my level(?: now)?|how "
                                  r"much (?:more )?xp (?:do i need|until|to get)(?: (?:for|to|until) (?:the )?next level| to "
