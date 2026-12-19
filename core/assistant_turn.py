@@ -2337,12 +2337,13 @@ _HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|m
                        r"our|the) (?:hen|chicken))"
                        r"(?: last night| today| overnight)?\s*[.!]?\s*$", re.I)
 _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?)"
-                       r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for "
-                       r"\$\s?(?P<a>\d+(?:\.\d{1,2})?)(?: (?:at|on) (?:the )?(?:market|farmers market|etsy|stand))?"
+                       r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for "  # "$15" or "15 dollars" (sweep 216)
+                       r"\$?\s?(?P<a>\d+(?:\.\d{1,2})?)(?: dollars| bucks)?(?: (?:at|on) (?:the )?(?:market|farmers market|"
+                       r"etsy|stand))?"
                        r"\s*[.!]?\s*$", re.I)
 # "I sold eggs for $25": no count said (sweep 195: went to the model)
 _SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |a few |a bunch of )?(?:(?P<k>[a-z]+) )?eggs"
-                             r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for \$\s?(?P<a>\d+(?:\.\d{1,2})?)"
+                             r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for \$?\s?(?P<a>\d+(?:\.\d{1,2})?)(?: dollars| bucks)?"
                              r"(?: (?:today|this morning|at (?:the )?(?:market|farmers market|stand)))?\s*[.!]?\s*$", re.I)
 # "got paid $1200": income with its amount (the eighteenth sweep: "I did X" had kept it as an activity, no money);
 # the "$" may be left out ("I got paid 1200 today", sweep 212: only noted, then "nothing came in this month")
@@ -3134,7 +3135,10 @@ _OWN_TOOLS = (
     ("why_hens_not_laying", re.compile(r"^(?!.*\b(?:neighbou?r'?s?|book|video|sheep|cows?|goats?|so much|more)\b)(?:.*\b(?:why|"
                                        r"how come)\b.{0,40}\b(?:hens?|chickens?|flock|girls)\b.{0,30}\b(?:not|aren'?t|isn'?t|"
                                        r"stopped|stop|quit|haven'?t been) laying\b|.*\b(?:my|our|the) (?:hens?|chickens?|flock)\b"
-                                       r".{0,15}\b(?:stopped|quit) laying\b|.*\bwhy (?:am|are) (?:i|we) not getting (?:any |"
+                                       r".{0,15}\b(?:stopped|quit|(?:are|is) not|aren'?t|isn'?t|haven'?t been) laying\b(?! (?:in|on|under|"
+                                       r"outside|behind|where))|"
+                                       # "the hens aren't laying" (sweep 216: it went to the model)
+                                       r".*\bwhy (?:am|are) (?:i|we) not getting (?:any |"
                                        r"many )?eggs\b|.*\bwhy (?:aren'?t|isn'?t|haven'?t) (?:my|the|our) (?:hens?|chickens?|"
                                        r"flock|girls)\b.{0,20}\blaying\b)", re.I), False),
     # the garden's water only, never paint, the dog or the horses
@@ -10829,10 +10833,11 @@ _OWN_TOOLS = (
     # chicks are dying", "the hawk got a chicken", "the hen is lethargic" went to the model, several with an answer
     # core/animal_facts had or now has in `HENS_FOUR`); gated on animal_facts. Chicken to eat, where the flock is or
     # lays (sweep 100), and the chickens' water, feed or coop said as a thing (sweep 101) aren't the flock's troubles.
+    # "One of my hens is limping" is one of them (sweep 216).
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?![^?]*\b(?:soup|nuggets|wings|breast|thighs|dinner|recipe|roast\w*|"
                                 r"fried|grill\w*|(?:doing|looking) (?:well|good|great|fine)|laying (?:in|on|under|behind)|chicken (?:water\w*|"
                                 r"feed\w*|coop|run|house|wire|tractor))\b)(?!(?:my|the|our) (?:\w+ )?\w+ "
-                                r"(?:is|are) (?:in|on|at|by) )(?:(?:my|the|our) (?:\w+ )?(?:hens?|hen's|chickens?|chicken's|chicks|"
+                                r"(?:is|are) (?:in|on|at|by) )(?:(?:(?:one|two|a couple|some) of )?(?:my|the|our) (?:\w+ )?(?:hens?|hen's|chickens?|chicken's|chicks|"
                                 r"roosters?|rooster's|pullets)\b[^?]{2,60}|(?:a|the) (?:hawk|owl|fox|coyote|raccoon) (?:got|killed|took)"
                                 r" (?:a |one of (?:the |my |our )?|my |our |the )?(?:hens?|chickens?|chicks|rooster)[^?]{0,30})"
                                 r"\s*[.!]*\s*$", re.I), True),
