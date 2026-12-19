@@ -1869,7 +1869,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
-    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
+    planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -1993,6 +1994,8 @@ def _everyday_reply(context, prompt: str):
     asked_did = did_it.did_ask(context, said) if did_it.DID_ASK.match(said) else None
     if not asked_did and did_it.LAST_ASK.match(said):  # "when did I last feed the fish?" (did_it.last_did)
         asked_did = did_it.last_did(context, said)
+    if not asked_did and did_it.WHAT_ASK.match(said):  # "what did I plant this year?" (did_it.what_did, sweep 232)
+        asked_did = did_it.what_did(context, said)
     if asked_did:  # "did I feed the chickens today?": what he said he did (core/did_it; a sweep, 2026-12-03)
         return asked_did
     if _TANK_FULL.match(said):  # "is my water tank full?": its last logged level (core/water_budget.tank_said)
@@ -2351,6 +2354,28 @@ _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?
                         r"picked up) (?P<n3>\d{1,3}) eggs?(?: from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
                         r"morning| tonight)?| (?:today|this morning|tonight))\s*[.!]?\s*$|^\s*(?:please )?(?:log|record|"
                         r"add) (?P<n4>\d{1,3}) eggs?(?: (?:today|this morning|tonight|for today))?\s*[.!]?\s*$", re.I)
+_EGG_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+              "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+              "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
+
+
+def _egg_count_words(said: str) -> str:
+    """Pure logic. An egg count in words as digits ("a dozen eggs" is "12 eggs", "half a dozen" 6, "two dozen" 24, "a
+    dozen and a half" 18, "eight eggs" 8), so `_EGGS_LAID` reads it (sweep 232: "I collected a dozen eggs this
+    morning" was kept as a plain note); anything else left as said."""
+    def dozens(m):
+        """The dozens said as a number of eggs."""
+        lead = (m.group("lead") or "a").lower()
+        n = {"a": 1, "one": 1, "half a": 0.5}.get(lead, _EGG_WORDS.get(lead, 0) or (int(lead) if lead.isdigit() else 0))
+        n += 0.5 if m.group("half") else 0
+        return f"{int(n * 12)} eggs" if n else m.group(0)
+
+    said = re.sub(r"\b(?P<lead>half a|a|one|two|three|four|five|\d{1,2}) dozen(?P<half> and a half)?(?: eggs?)?\b",
+                  dozens, said, flags=re.I)
+    return re.sub(r"\b(" + "|".join(_EGG_WORDS) + r") eggs?\b", lambda m: f"{_EGG_WORDS[m.group(1).lower()]} eggs",
+                  said, flags=re.I)
+
+
 # "log 12 eggs today" (a whole-turn sweep, 2026-12-03: it went to the model); "got 12 eggs" alone
 # may be bought: "from the coop" or the day's time says they were collected (the eighth sweep; a sweep, 2026-12-03)
 # readings and logs he says as he goes (a whole-turn sweep, 2026-12-03: each went to the model, though a tool keeps it)
@@ -2547,7 +2572,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
-    `_ADD_BILL_FIRST`, sweep 231), where a paper or a
+    `_ADD_BILL_FIRST`, sweep 231), eggs collected said in words ("a dozen", `_egg_count_words`, sweep 232), where a
+    paper or a
     key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
     person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
     $200 on the credit card", `_PAID_ON_DEBT`, sweep 203), a bill paid that isn't one of his said so (never "Noted"), eggs
@@ -2860,7 +2886,7 @@ def _told_reply(context, prompt: str):
             n = int(count) if count.isdigit() else _COUNTS.get(count, 0)
             if product is not None and 1 <= n <= 500:
                 return actions.execute(context, "adjust_product_stock", {"name": product.name, "delta": n})
-        found = _EGGS_LAID.match(said)
+        found = _EGGS_LAID.match(_egg_count_words(said))  # "a dozen", "eight" too (sweep 232)
         if found and has("log_eggs"):
             return actions.execute(context, "log_eggs", {"count": int(found.group("n") or found.group("n2")
                                                                       or found.group("n3") or found.group("n4"))})

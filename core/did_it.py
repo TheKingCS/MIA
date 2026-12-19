@@ -21,7 +21,7 @@ usual, and afterwards the activities are kept and the one offer made (`offer_aft
 there (the model may already have). The answer to an offer is read before the next turn (`answer_offer`). Never in a
 private, journal or personal conversation; never "I did something stupid" (no vague or self-critical objects),
 never "I didn't", and never a hurt to the body ("I got bit by a black widow", "I got a nosebleed"). "Did I feed the chickens today?" is read back from that history (`did_ask`), and "when did I last
-feed the fish?" too (`last_did`), and "how many books have I read this year?" from the books he said he finished
+feed the fish?" too (`last_did`), "what did I plant this year?" (`what_did`, sweep 232), and "how many books have I read this year?" from the books he said he finished
 (`books_said`).
 """
 
@@ -300,6 +300,60 @@ _PAST = {"feed": "fed", "do": "did", "take": "took", "make": "made", "run": "ran
 LAST_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:when did (?:i|we) last|when was the last time (?:i|we)) (?P<what>[a-z][a-z' -]{2,40}?)"
                       r"\s*\??\s*$", re.I)
 LAST_DAYS = 365
+# "what did I plant this year?", "what have I fixed this month?" (sweep 232: the model's): the things of that kind
+# he said he did in the span; money's verbs ("make", "buy", "spend") stay with the money routes
+WHAT_ASK = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?P<verb>plant|harvest|fix|repair|build|paint|sow|"
+                      r"plant(?:ed)?|harvest(?:ed)?|fix(?:ed)?|repair(?:ed)?|buil[dt]|paint(?:ed)?|sow(?:n|ed)?)"
+                      r"(?: so far)? (?P<span>this (?:year|month|week|season|spring|summer|fall)|last (?:year|month|week))"
+                      r"\s*[?.!]*\s*$", re.I)
+_VERB_PAST = {"plant": "planted", "harvest": "harvested", "fix": "fixed", "repair": "repaired", "build": "built",
+              "built": "built", "paint": "painted", "sow": "sowed", "sown": "sowed", "sowed": "sowed"}
+
+
+def what_did(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """For "what did I plant this year?" (sweep 232): each thing he said he planted (harvested, fixed, built...) in
+    that span, the newest first with its day, each said once; None when his words don't ask it or nothing he said
+    matches, so the model and the other records keep it."""
+    from core.life_events import events_for
+
+    found = WHAT_ASK.match(str(words or ""))
+    if not found:
+        return None
+    raw = found.group("verb").lower()
+    verb = _VERB_PAST.get(raw) or _VERB_PAST.get(re.sub(r"(?:ed|n)$", "", raw), raw)
+    today = today or date.today()
+    span = found.group("span").lower()
+    if span.endswith("week"):
+        first = today - timedelta(days=today.weekday()) - (timedelta(days=7) if span.startswith("last") else timedelta())
+    elif span.endswith("month"):
+        first = today.replace(day=1)
+        if span.startswith("last"):
+            first = (first - timedelta(days=1)).replace(day=1)
+    else:  # a year or a season: since the year began (last year's whole year)
+        first = today.replace(month=1, day=1) if not span.startswith("last") else today.replace(year=today.year - 1,
+                                                                                               month=1, day=1)
+    end = today if span.startswith("this") else {"week": first + timedelta(days=6),
+                                                  "month": today.replace(day=1) - timedelta(days=1),
+                                                  "year": today.replace(month=1, day=1) - timedelta(days=1)}[span.split()[1]]
+    try:
+        events = events_for(context, since=first.isoformat(), until=end.isoformat(), types=[EVENT])
+    except Exception:  # noqa: BLE001  no history to read: the model's
+        log.exception("Couldn't read what he did")
+        return None
+    seen, lines = set(), []
+    for e in sorted(events, key=lambda e: e.at, reverse=True):
+        what = re.sub(r"^Did:\s*", "", str(e.summary or ""))
+        rest = re.sub(rf"^{verb}\s+", "", what, flags=re.I)
+        if rest == what:
+            continue
+        rest = re.sub(r"\s+(?:today|yesterday|this morning|this afternoon|tonight)$", "", rest, flags=re.I)
+        if rest.lower() in seen:
+            continue
+        seen.add(rest.lower())
+        lines.append(f"{rest} ({_day_said(e.at[:10], today)})")
+    if not lines:
+        return None
+    return f"You told me you {verb}: " + "; ".join(lines[:12]) + "."
 
 
 def last_did(context, words: str, today: Optional[date] = None) -> Optional[str]:
