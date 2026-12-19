@@ -69,7 +69,8 @@ def find(context, words: str) -> Optional[str]:
 
 
 def register_shop_said_actions(registry) -> None:
-    """Registers find_in_shop (inventory, read only): where something of his is and how many he has."""
+    """Registers find_in_shop (inventory, read only): where something of his is and how many he has; its one trigger
+    phrase is "where did i put" ("do i have any" fires inside other apps' sentences: tests/test_trigger_hygiene)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -81,4 +82,4 @@ def register_shop_said_actions(registry) -> None:
         prompt_arg="question",
         handler=lambda c, a: find(c, str(a.get("question") or "")) or "I don't see that in your inventory or "
                                                                        "workshop materials.",
-        trigger_phrases=("where did i put", "do i have any")))
+        trigger_phrases=("where did i put",)))
