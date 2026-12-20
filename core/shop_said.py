@@ -10,7 +10,10 @@ many and where) and the workshop's materials (core/material_manager: how much on
 matching its words whole (never his animals, plants, feed, money or people, which have their own answers), a plural either way ("2x4s" is the 2x4 stud, "screws" Deck Screws). It answers only when
 something of his matches: "do I have any eggs?" (the pantry's) or "where is my wife?" find nothing here and stay
 with the rest of MIA.
-How: read only; the tool find_in_shop, taking his words.
+Electronics parts are searched too ("do I have any 10k resistors?", sweep 245). `used` takes some off ("I used
+4 deck screws") and `put` keeps where a thing is ("the torque wrench is in the red toolbox"), each through its own
+undoable tool (sweep 245).
+How: the tool find_in_shop, taking his words, read only; `used` and `put` run the stores' own tools.
 """
 
 import re
@@ -46,7 +49,7 @@ def _fits(name: str, notes: str, wanted: set) -> bool:
 
 
 def find(context, words: str) -> Optional[str]:
-    """His inventory items and workshop materials the words ask about, with how many and where (an item counted 0, a
+    """His inventory items, electronics parts (sweep 245) and workshop materials the words ask about, with how many and where (an item counted 0, a
     paper or a key kept by its place, just where; a place said as "under the mat" as it is); None when the words
     aren't that question or nothing of his matches."""
     found = _ASK.match(str(words or "").replace("’", "'"))
@@ -62,6 +65,11 @@ def find(context, words: str) -> Optional[str]:
             where = (loc if re.match(_PLACED, loc, re.I) else f"in {loc}") if loc else "no place saved"
             # a paper or a key kept by its place has no count (sweep 221: "Spare key: 0, in under the mat")
             lines.append(f"{item.name}: " + (f"{item.quantity}, {where}" if item.quantity else where))
+    components = getattr(context, "components", None)
+    for c in (components.all_components() if components is not None else []):  # electronics parts (sweep 245)
+        if _fits(f"{c.value} {c.name}", f"{c.category} {c.package} {c.notes}", wanted):
+            label = f"{c.value} {c.name}".strip() if c.value and c.value.lower() not in c.name.lower() else c.name
+            lines.append(f"{label}: {c.quantity}" + (f", in {c.location}" if c.location else ""))
     materials = getattr(context, "materials", None)
     for m in (materials.all_materials() if materials is not None else []):
         if _fits(m.name, m.notes, wanted):
@@ -71,6 +79,81 @@ def find(context, words: str) -> Optional[str]:
     if not lines:
         return None
     return "; ".join(lines[:8]) + "."
+
+
+# "I used 4 deck screws", "I used up 2 sheets of plywood" (sweep 245: the model's)
+_USED = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i|we) (?:just )?(?:used|used up|went through) (?P<n>\d+(?:\.\d+)?) "
+                   r"(?:(?:sheets?|pieces?|boxes?|bags?|feet|ft|lbs?|pounds?) of )?(?P<thing>[a-z0-9][a-z0-9' x./-]{1,40}?)"
+                   r"(?: (?:on|for|in) (?:the |my |a )?[a-z][a-z' -]{1,30})?\s*[.!]?\s*$", re.I)
+# "the torque wrench is in the red toolbox", "I put the tile saw in the shed" (sweep 245; papers and keys are
+# assistant_turn's _KEPT_IN, sweep 221)
+_PUT = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:the|my|our) (?P<a>[a-z0-9][a-z0-9' -]{1,30}?) (?:is|are) (?:now |kept )?|"
+                  r"i (?:put|keep|left|stored|hung|moved) (?:the |my |our )(?P<b>[a-z0-9][a-z0-9' -]{1,30}?) )"
+                  r"(?P<place>(?:in|on|under|behind|inside|on top of|above|below|next to|by|to) (?:the|my|our|a) "
+                  r"[a-z][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
+_STORAGE = re.compile(r"\b(?:box|toolbox|tool box|chest|drawer|shelf|shelves|bin|cabinet|garage|shed|shop|barn|closet|"
+                      r"tote|bench|workbench|pegboard|basement|attic|rack|bucket|crate|trailer|truck bed|cupboard|"
+                      r"pantry|loft|corner|hook|wall|room|kitchen|office|desk|porch|cellar|nightstand|dresser|bag|case|"
+                      r"glovebox|glove box|console|safe|locker|tub|can|jar)\b", re.I)
+
+
+def used(context, words: str) -> Optional[str]:
+    """"I used 4 deck screws" (`_USED`, sweep 245): the one material, part or inventory item of his the words name
+    (whole words, as `find` matches) goes down by that much through its own tool (adjust_material_quantity,
+    adjust_component_quantity, adjust_inventory_quantity), so it's undoable. None when the words aren't that, or
+    name nothing of his or more than one thing (the model asks which)."""
+    found = _USED.match(str(words or "").replace("’", "'"))
+    actions = getattr(context, "assistant_actions", None)
+    if not found or actions is None:
+        return None
+    wanted = _words(found.group("thing"))
+    n = float(found.group("n"))
+    hits = []
+    materials = getattr(context, "materials", None)
+    for m in (materials.all_materials() if materials is not None else []):
+        if _fits(m.name, m.notes, wanted):
+            hits.append(("adjust_material_quantity", {"name": m.name, "delta": -n}))
+    components = getattr(context, "components", None)
+    for c in (components.all_components() if components is not None else []):
+        if _fits(f"{c.value} {c.name}", f"{c.category} {c.package} {c.notes}", wanted) and n == int(n):
+            hits.append(("adjust_component_quantity", {"name": f"{c.value} {c.name}".strip(), "delta": -int(n)}))
+    inventory = getattr(context, "inventory", None)
+    for item in (inventory.all_items() if inventory is not None else []):
+        if _fits(item.name, f"{item.category} {item.notes}", wanted) and n == int(n):
+            hits.append(("adjust_inventory_quantity", {"name": item.name, "delta": -int(n)}))
+    if len(hits) != 1:
+        return None
+    tool, args = hits[0]
+    return actions.execute(context, tool, args)
+
+
+def put(context, words: str) -> Optional[str]:
+    """"The torque wrench is in the red toolbox" (`_PUT`, sweep 245): where a thing of his is kept, through
+    add_inventory_item with its place (one he has by that name is moved, undoable). Only an inventory item he
+    already has or a new one, and only put somewhere things are stored (a box, a shelf, the shed: `_STORAGE`,
+    so never "is in a good mood"); never a
+    vehicle or machine he tracks ("the truck is in the shop" is the machine's), and never a person. None otherwise."""
+    found = _PUT.match(str(words or "").replace("’", "'"))
+    actions = getattr(context, "assistant_actions", None)
+    inventory = getattr(context, "inventory", None)
+    if not found or actions is None or inventory is None:
+        return None
+    thing = (found.group("a") or found.group("b")).strip()
+    place = re.sub(r"^to ", "in ", found.group("place").strip(), flags=re.I)
+    wanted = _words(thing)
+    maintenance = getattr(context, "maintenance", None)
+    machines = maintenance.all_assets() if maintenance is not None and hasattr(maintenance, "all_assets") else []
+    if any(_words(a.name) & wanted for a in machines):
+        return None
+    people = getattr(context, "relationships", None)
+    if people is not None and hasattr(people, "all_people") and any(
+            _words(getattr(p, "name", "")) & wanted for p in people.all_people()):
+        return None
+    mine = [i for i in inventory.all_items() if _words(i.name) == wanted]
+    if not _STORAGE.search(place):  # never "is in a good mood"
+        return None
+    name = mine[0].name if mine else thing[:1].upper() + thing[1:]
+    return actions.execute(context, "add_inventory_item", {"name": name, "location": place})
 
 
 def register_shop_said_actions(registry) -> None:

@@ -134,7 +134,8 @@ def test_offer_then_yes_records_it(ctx):
 
 def test_yes_to_a_task_offer_marks_it_done(ctx):
     conversation = ctx.conversations.create_conversation()
-    turn(ctx, conversation, "I sharpened the mower blades this morning")
+    # said plainly ("I sharpened the mower blades") it's marked done at once (sweep 245); a passing mention is offered
+    turn(ctx, conversation, "Finally got the mower blades sharpened this morning")
     [done] = turn(ctx, conversation, "sure")
     assert ctx.maintenance.get_task(ctx.blades.task_id).last_completed
     assert "Sharpen blades" in done

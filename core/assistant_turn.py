@@ -2443,6 +2443,25 @@ def _part_word(part: str) -> str:
     return part[:1].upper() + part[1:]
 
 
+_DONE_VERB = re.compile(r"^(?P<lead>\s*(?:i |we )?(?:just )?(?:changed|replaced|rotated|sharpened|cleaned|serviced|"
+                        r"greased|flushed|inspected|swapped|topped off)) (?:the |my |our )(?P<rest>[a-z' -]{3,50}?)"
+                        r"(?P<tail>(?: today| this morning)?\s*[.!]?)\s*$", re.I)
+
+
+def _machine_first(context, said: str) -> str:
+    """"I sharpened the mower blades" said as "I sharpened the blades on the mower" (sweep 245: the machine before the
+    job went to the model): the first words that name one machine of his (`_his_asset`) moved after the job, so
+    `_UPKEEP_DONE` reads it; the words unchanged when none do or nothing is left for the job."""
+    found = _DONE_VERB.match(str(said or ""))
+    if not found or getattr(context, "maintenance", None) is None:
+        return said
+    words = found.group("rest").split()
+    for k in range(len(words) - 1, 0, -1):
+        if _his_asset(context, " ".join(words[:k])) is not None:
+            return f"{found.group('lead')} the {' '.join(words[k:])} on the {' '.join(words[:k])}{found.group('tail')}"
+    return said
+
+
 def _his_asset(context, said: str):
     """His one machine those words name: its whole name, or its name's last words ("the truck" is his Ford Truck),
     never a plant or a garden bed ("the bed" is never the Tomato Bed: sweep 240's review), else None."""
@@ -2671,7 +2690,8 @@ def _told_reply(context, prompt: str):
     and (a whole-turn sweep, 2026-12-03) the solar's, propane's or generator's reading (`_ENERGY_SAID`:
     log_energy_reading, "the solar made 12 kWh today"; a battery bank's charge is `_BATTERY_CHARGE`'s), rain off the
     gauge (`_RAIN_SAID`: log_rain) and jars put up (`_JARS_SAID`: put_up_jars); an upkeep job done
-    (`_UPKEEP_DONE`: complete_maintenance_task, only one of his own tasks, with the miles or hours it was done at
+    (`_UPKEEP_DONE`, the machine said first read the same: "I sharpened the mower blades", `_machine_first`, sweep
+    245: complete_maintenance_task, only one of his own tasks, with the miles or hours it was done at
     when said: sweep 220), a machine's meter read (`_METER_SAID`:
     log_maintenance_reading, only his own machine) and a bill paid with its amount (`_PAID_BILL_SAID`:
     mark_bill_paid, only one of his), a project of his finished (`_PROJECT_DONE`: project.edit to Complete, as the
@@ -2803,7 +2823,7 @@ def _told_reply(context, prompt: str):
             if size:
                 args["size"] = size
             return actions.execute(context, "put_up_jars", args)
-        done = _UPKEEP_DONE.match(said)
+        done = _UPKEEP_DONE.match(said) or _UPKEEP_DONE.match(_machine_first(context, said))
         if done and re.search(r"\b(?:last|ago|yesterday|week|month|year|at \d)\b", done.group("asset"), re.I):
             done = None  # a day or a reading said after the machine is the model's (the review)
         if done and has("complete_maintenance_task") and getattr(context, "maintenance", None) is not None:
@@ -12820,7 +12840,8 @@ def _own_tool_reply(context, prompt: str):
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list; sweep 237: "plan the chili for dinner tomorrow"
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
-    dinner" is planned the same (sweep 244: a task added to a project by name, `_project_task`; missions finished
+    dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
+    toolbox", core/shop_said.used and .put; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13010,6 +13031,11 @@ def _own_tool_reply(context, prompt: str):
         if reply and reply.startswith("I don't see a recipe called"):
             reply += " Only your saved recipes go on the meal plan."
         return reply
+    from core import shop_said
+
+    shop = shop_said.used(context, said) or shop_said.put(context, said)
+    if shop:  # "I used 4 deck screws", "the torque wrench is in the red toolbox" (sweep 245: the model's)
+        return shop
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
