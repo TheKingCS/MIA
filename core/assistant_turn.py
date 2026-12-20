@@ -10902,10 +10902,15 @@ _OWN_TOOLS = (
                              r"how many (?:tasks|things|missions) do i (?:have|still have|got) (?:left|to do)(?: today)?|"
                              r"what(?:'s| is) next on my (?:list|to do list|to-do list))\s*[?.!]*\s*$",
                              re.I), False),
+    # (the thing optional: "how much have I practiced this week", sweep 265)
     ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes)) (?:have|did) (?:i|we) "
-                                     r"practiced? (?:my )?[a-z0-9' -]{3,30}?(?: this week| today| so far| this month)?"
+                                     r"practiced?(?: (?:my )?[a-z0-9' -]{3,30}?)?(?: this week| today| so far| this month)?"
                                      r"\s*[?.!]*\s*$", re.I), True),
     # "how long have I been learning guitar", "what should I practice on guitar today" (sweep 189: the model's)
+    # what he's working toward, his reasons (sweep 265: "what are my goals" went to the model)
+    ("show_my_why", re.compile(r"^\s*(?:hey mia,? )?(?:what are my (?:goals|big goals|reasons|life goals)(?: again)?|what am i "
+                               r"working (?:toward|towards|for)|remind me what i'?m working (?:toward|towards|for)|why am i "
+                               r"doing (?:all )?this)\s*[?.!]*\s*$", re.I), False),
     ("learning_progress", re.compile(r"^\s*(?:hey mia,? )?how long have (?:i|we) been (?:learning|practicing|practising|"
                                      r"playing|studying) (?:the )?[a-z0-9' -]{3,30}?\s*[?.!]*\s*$", re.I), True),
     ("practice_today", re.compile(r"^\s*(?:hey mia,? )?what (?:should|do|can) (?:i|we) practi[cs]e (?:on |for )?(?:my |the )?"
@@ -12231,7 +12236,8 @@ def _task_due(context, said: str):
     said so. None when the words name no one job of his (the model, or another route, answers), sweep 254. Word
     forms don't matter ("when is the mower blade sharpening due" is Sharpen blades, sweep 255). "When is the truck's
     next oil change" is read as "... due", and a mileage job is said by the reading it's next due at and how far off
-    from the latest (`_latest_meter`), sweep 264."""
+    from the latest (`_latest_meter`), sweep 264. A job's noun and its verb are one word ("tire rotation" is Rotate
+    tires, sweep 265)."""
     said = said.replace("’", "'")
     # "when is the truck's next oil change", "when is the next oil change on the truck" (sweep 264: the model's):
     # read as "... due"
@@ -12249,7 +12255,7 @@ def _task_due(context, said: str):
         """Its words with -ing, -ed and a plural s off ("blade sharpening" is blade, sharpen: sweep 255)."""
         out = set()
         for w in re.findall(r"[a-z0-9]+", re.sub(r"'s\b", "", text.lower())):
-            for end in ("ing", "ed", "s"):
+            for end in ("ation", "ate", "ing", "ed", "es", "e", "s"):  # "rotation" and "rotate" both "rot" (sweep 265)
                 if w.endswith(end) and len(w) - len(end) >= 3 and not w.endswith("ss"):
                     w = w[:-len(end)]
                     break
@@ -14717,7 +14723,8 @@ def _own_tool_for(context, said: str):
     good's price only for a good core/farm_prices knows, a purchase's price only for one core/buying_prices has, a 3D print's figures only when asked (core/print_sums), a cooking time only when one is asked (core/kitchen_sums.cook_time), a load's cost for one of his or a common appliance (core/power_picture.COMMON), a livestock fact only for an animal core/animal_facts has and words it has an answer for (its "" goes to the model), a
     garden number only for a crop the food plan has,
     his tank's level only for a source he tracks that his words
-    name, a learning path's progress only for one he's started (a salvage build
+    name, a learning path's progress only for one he's started (or each he's started, asked "how much have I
+    practiced this week?" with none named, sweep 265; a salvage build
     by its own name, "my windmill"), a
     soap's lye only for soap, a batch, his oils or an amount of oil (never "my drain oil clog"), meat, smoking and hanging only for an animal or cut
     core/butchering knows (a smoking wood for a meat it has woods for), a crop's keeping only for a crop it has or fresh
@@ -15031,6 +15038,10 @@ def _own_tool_for(context, said: str):
 
             book = getattr(context, "paths", None)
             program = paths.find_program(context, said)
+            if program is None and book is not None and book.started() and re.match(
+                    r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes)) (?:have|did) (?:i|we) practi[cs]ed?"
+                    r"(?: this week| today| so far| this month)?\s*[?.!]*\s*$", said, re.I):
+                return name, words  # "how much have I practiced this week?", no course named: each he's started (sweep 265)
             if book is None or program is None or (program.id not in book.started() and not re.match(
                     r"^\s*(?:hey mia,? )?how (?:long|much|many (?:hours|minutes))\b[^?]*\b(?:practic\w*|practis\w*|"
                     r"learning)\b", said, re.I)):
