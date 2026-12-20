@@ -4196,7 +4196,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_log_maintenance_reading(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `log_maintenance_reading`: logs a reading against a task, or against an item's meter ("120 hours on the mower": its one meter task in that unit, else its own meter). Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `log_maintenance_reading`: logs a reading against a task, or against an item's meter ("120 hours on the mower": its one meter task in that unit, else its own meter); a meter task done today with no reading takes this one as the reading it was done at, and says when it's next due (sweep 233). Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         title = str(arguments.get("title", "") or "").strip()
         asset_name = str(arguments.get("asset_name", "") or "").strip()
         value = arguments.get("value")
@@ -4232,6 +4232,14 @@ class AssistantTools:
                 return error
         reading = context.maintenance.log_reading(task.task_id, value, unit=unit)
         unit_part = f" {reading.unit}" if reading.unit else ""
+        if task.is_meter_task and task.last_completed_meter_value is None and \
+                str(task.last_completed or "")[:10] == date.today().isoformat():
+            # done today with no reading, then the reading said ("I changed the oil", "the truck is at 84,500 miles":
+            # sweep 233, it still asked for the miles): that's the reading it was done at
+            context.maintenance.update_task(task.task_id, last_completed_meter_value=reading.value)
+            if task.meter_interval:
+                return (f"Logged {reading.value:,.0f}{unit_part} for '{task.title}', done today at that, so it's next "
+                        f"due at {reading.value + task.meter_interval:,.0f}{unit_part}.")
         return f"Logged {reading.value:g}{unit_part} for '{task.title}'."
 
     @staticmethod
@@ -4425,7 +4433,8 @@ class AssistantTools:
         """Assistant tool `add_expense`: records an expense with a category and date. Returns the reply in words (a missing or unknown name says so, nothing changes).
         A day other than today is said in the reply.
         A day said that doesn't read is asked, never today in its place.
-        A zero or missing amount asks, never $0.00 saved."""
+        A zero or missing amount asks, never $0.00 saved.
+        One tracked item named in what it was for ("truck parts") gets it counted toward that item (sweep 233)."""
         amount = arguments.get("amount")
         try:
             amount = float(amount) if amount is not None else None
@@ -4441,11 +4450,21 @@ class AssistantTools:
         if date_str and date_str.lower() not in ("null", "none", "today", "now") and not read_date(date_str):
             return ("Which day was that? Say a date like 2026-11-20, \"yesterday\" or \"last Friday\", and I'll "
                     "record it.")  # never today in its place, unsaid (the Fable review, 2026-11-25)
-        entry = context.budget.add_expense(amount=float(amount), category=category, description=description, date=date_str)
+        # one tracked item named in what it was for ("truck parts", sweep 233: it wasn't counted toward the truck)
+        maintenance = getattr(context, "maintenance", None)
+        try:
+            named = [a for a in (maintenance.all_assets() if maintenance is not None else [])
+                     if a.name and re.search(rf"\b{re.escape(a.name.lower())}\b", description.lower())]
+        except Exception:  # noqa: BLE001  no items to tag
+            named = []
+        asset = named[0] if len(named) == 1 else None
+        entry = context.budget.add_expense(amount=float(amount), category=category, description=description, date=date_str,
+                                           **({"asset_id": asset.asset_id} if asset is not None else {}))
         from core.budget_manager import _today_iso
 
         on = "" if entry.date == _today_iso() else f" on {entry.date}"  # a day other than today, said
-        return f"Recorded {money(entry.amount, '.2f')} expense ({entry.category}){on}."
+        toward = f", toward the {asset.name}" if asset is not None else ""
+        return f"Recorded {money(entry.amount, '.2f')} expense ({entry.category}{toward}){on}."
 
     @staticmethod
     def _action_get_budget_summary(context: AppContext, arguments: dict) -> str:

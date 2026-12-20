@@ -10461,7 +10461,10 @@ _OWN_TOOLS = (
     # the model)
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
                             r"happening) (?:for |on )?(?:me )?this week|what do (?:i|we) have (?:going on |coming up )this "
-                            r"week|what(?:'s| is) my week (?:look(?:ing)? like|got))\s*[?.!]*\s*$", re.I), False),
+                            r"week|what(?:'s| is) my week (?:look(?:ing)? like|got)|"
+                            # "what needs to be done this week" (sweep 233: the model's)
+                            r"what (?:needs|has) to (?:be|get) done this week|what do (?:i|we) (?:need|have) to do this "
+                            r"week)\s*[?.!]*\s*$", re.I), False),
     # his meal plan read out (core/meal_plan.say, sweep 198: "what's for supper tomorrow" went to the model); today's
     # with nothing planned stays what he can make (the gate)
     ("get_meal_plan", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| are we having| do we have| am i having| are we "
@@ -12097,6 +12100,52 @@ def _bill_ask(context, said: str):
     return f"{bill.name}: {money(bill.amount, ',.2f')}, {when}."
 
 
+# "how many miles are on the truck?", "how many hours are on the mower?", "what's the mileage on the truck?" (sweep 233:
+# the model's): the highest reading logged for that item, on its tasks or its own meter
+_METER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many (?P<unit>miles|hours|kilometers|km) (?:are|is|does|do) "
+                        r"(?:there )?(?:on|have on)? ?(?:the|my|our) (?P<a>[a-z][\w' -]{1,30}?)(?: have| got)?|what(?:'s| is) "
+                        r"the (?P<unit2>mileage|odometer|hours?|hour meter) (?:on|of|for) (?:the|my|our) "
+                        r"(?P<b>[a-z][\w' -]{1,30}?))\s*[?.!]*\s*$", re.I)
+
+
+def _meter_ask(context, said: str):
+    """For "how many miles are on the truck?" (sweep 233): the item's highest reading in that unit (miles for mileage
+    and the odometer, hours for the hour meter), from its meter tasks and its own meters, with the day it was
+    logged; None when no item of his is named or none has a reading, so the model keeps it."""
+    from core.assistant_tools import resolve_by_name
+
+    found = _METER_ASK.match(said.replace("’", "'"))
+    store = getattr(context, "maintenance", None)
+    if not found or store is None:
+        return None
+    unit = (found.group("unit") or found.group("unit2") or "").lower()
+    unit = "hour" if unit.startswith("hour") else "km" if unit in ("kilometers", "km") else "mile"
+    try:
+        asset, error = resolve_by_name(store.all_assets(), found.group("a") or found.group("b"), lambda a: a.name,
+                                       "tracked item")
+    except Exception:  # noqa: BLE001  nothing to read
+        return None
+    if error or asset is None:
+        return None
+    readings = []
+    for task in store.tasks_for_asset(asset.asset_id):
+        if task.is_meter_task and str(task.meter_unit or "").lower().rstrip("s").startswith(unit):
+            readings += list(store.readings_for_task(task.task_id))
+    for meter in store.asset_meter_names(asset.asset_id):
+        readings += [r for r in store.asset_readings(asset.asset_id, meter)
+                     if str(r.unit or "").lower().rstrip("s").startswith(unit)
+                     or (not r.unit and meter.lower() == ("odometer" if unit != "hour" else "engine hours"))]
+    if not readings:
+        return None
+    top = max(readings, key=lambda r: r.value)
+    words = {"mile": "miles", "hour": "hours", "km": "km"}[unit]
+    when = str(top.timestamp or "")[:10]
+    from datetime import date as _date
+
+    day = f", logged {_date.fromisoformat(when):%b} {_date.fromisoformat(when).day}" if when else ""
+    return f"The {asset.name}: {top.value:,.0f} {words}{day}."
+
+
 # "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
 _SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
                      r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
@@ -12454,7 +12503,8 @@ def _own_tool_reply(context, prompt: str):
     appointment?" is his latest past event with those words (`_event_last`). Sweep 230: "rename the haircut to
     barber" is rename_calendar_event when that event is on his calendar (`_event_rename_said`). Sweep 231: "read me
     my last note", "delete my last note" and "find my note about the pump" are his notes' (`_note_ask`); "how much is
-    the electric bill?" and "when is the water bill due?" that one bill's amount and day (`_bill_ask`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    the electric bill?" and "when is the water bill due?" that one bill's amount and day (`_bill_ask`). Sweep 233: "how
+    many miles are on the truck?" its highest reading (`_meter_ask`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12945,6 +12995,9 @@ def _own_tool_reply(context, prompt: str):
     snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
     if snoozed:
         return snoozed
+    metered = _meter_ask(context, said)  # "how many miles are on the truck?" (sweep 233)
+    if metered:
+        return metered
     billed = _bill_ask(context, said)  # "how much is the electric bill?" (sweep 231)
     if billed:
         return billed
