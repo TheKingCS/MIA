@@ -18,7 +18,12 @@ sweep 219):
 - **Shots** (`_SHOTS_ASK`): the newest vaccine line and what's usual (yearly or every three years, by the vaccine
   and the vet), never a due date made up.
 
-`answer` gives None for anything else. Only update_pet changes anything.
+- **A pet added** (`_ADD_PET`, sweep 235): "add my dog Rex", "we got a puppy named Rex", through add_pet, never twice.
+- **A vet appointment** (`_VET_ON`, sweep 235): "Rex goes to the vet on January 5 at 2pm" put on his calendar
+  ("Rex vet appointment", add_calendar_event, the day read by core/plan_mentions), and **the next one** asked
+  (`_VET_NEXT`), from his calendar.
+
+`answer` gives None for anything else. Only update_pet, add_pet and add_calendar_event change anything.
 """
 
 from __future__ import annotations
@@ -45,6 +50,71 @@ _SHOTS_ASK = re.compile(r"^\s*(?:when is|is) " + _NAME + r" due (?:for )?(?:his 
                         + r" (?:last )?(?:get|have|got|had) (?:his |her |its )?(?:shots|vaccines|rabies shot)(?: last)?"
                         r"\s*[?.!]*\s*$", re.I)
 _VACCINE = re.compile(r"\b(?:shots?|vaccin\w*|rabies|dhpp|distemper|parvo|bordetella|lepto\w*|fvrcp|felv)\b", re.I)
+
+
+_SPECIES = {"dog": "Dog", "puppy": "Dog", "pup": "Dog", "cat": "Cat", "kitten": "Cat", "horse": "Horse", "goat": "Goat",
+            "rabbit": "Rabbit", "bunny": "Rabbit", "bird": "Bird", "parrot": "Bird", "hamster": "Hamster",
+            "guinea pig": "Guinea pig", "pig": "Pig", "cow": "Cow", "lizard": "Lizard", "snake": "Snake", "turtle": "Turtle"}
+_ADD_PET = re.compile(r"^\s*(?:please )?(?:add|we got|i got|we adopted|i adopted|we have|i have) (?:my|our|a new|a|the) "
+                      r"(?:new )?(?P<kind>" + "|".join(sorted(_SPECIES, key=len, reverse=True)) + r")(?: named| called|,)? "
+                      r"(?P<name>[A-Z][a-zA-Z'-]{1,20})(?: to (?:my |the )?pets)?\s*[.!]*\s*$", re.I)
+_VET_ON = re.compile(r"^\s*(?P<name>[A-Z][a-zA-Z-]{1,20}) (?:goes|is going|has to go|needs to go|has an? (?:vet appointment|"
+                     r"appointment at the vet|vet visit)|has a checkup)(?: to the vet)? (?:on |this |next )?(?P<when>[a-z]+"
+                     r"(?: \d{1,2}(?:st|nd|rd|th)?)?|the \d{1,2}(?:st|nd|rd|th)?)(?: at (?P<time>\d{1,2}(?::\d\d)? ?"
+                     r"(?:am|pm)))?\s*[.!]*\s*$", re.I)
+_VET_NEXT = re.compile(r"^\s*when(?:'s| is) (?P<name>[A-Z][a-zA-Z-]{1,20})(?:'s)? (?:next )?(?:vet (?:appointment|visit|"
+                       r"checkup)|checkup|appointment at the vet)\s*[?.!]*\s*$", re.I)
+
+
+def _clock_24(said: str) -> str:
+    """"2pm" or "9:30 am" as "14:00" / "09:30"; "" when none is said."""
+    found = re.fullmatch(r"(\d{1,2})(?::(\d\d))? ?(am|pm)", (said or "").strip().lower())
+    if not found:
+        return ""
+    hour = int(found.group(1)) % 12 + (12 if found.group(3) == "pm" else 0)
+    return f"{hour:02d}:{found.group(2) or '00'}"
+
+
+def _calendar_said(context, said: str, today: date) -> Optional[str]:
+    """A pet added, a vet appointment put on the calendar, or the next one read from it (sweep 235); None otherwise."""
+    actions = getattr(context, "assistant_actions", None)
+    added = _ADD_PET.match(said)
+    if added and actions is not None and getattr(context, "relationships", None) is not None:
+        name = added.group("name")[:1].upper() + added.group("name")[1:]
+        if _pet(context, name) is not None:
+            return f"{name} is already in Pets."
+        return actions.execute(context, "add_pet", {"name": name, "species": _SPECIES[added.group("kind").lower()]})
+    found = _VET_ON.match(said)
+    if found and actions is not None and _pet(context, found.group("name")) is not None:
+        from core.plan_mentions import _day
+
+        day = _day(found.group("when").lower(), today)
+        if day is None:
+            return None
+        pet = _pet(context, found.group("name"))
+        args = {"title": f"{pet.name} vet appointment", "date": day}
+        if _clock_24(found.group("time") or ""):
+            args["time"] = _clock_24(found.group("time"))
+        return actions.execute(context, "add_calendar_event", args)
+    found = _VET_NEXT.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        pet = _pet(context, found.group("name"))
+        try:
+            events = sorted([e for e in context.calendar.all_events() if (e.date or "")[:10] >= today.isoformat()
+                             and pet.name.lower() in str(e.title).lower()
+                             and re.search(r"\b(?:vet|checkup)\b", str(e.title), re.I)],
+                            key=lambda e: (e.date, getattr(e, "time", "") or ""))
+        except Exception:  # noqa: BLE001  no calendar to read
+            return None
+        if not events:
+            return (f"I don't have a vet appointment for {pet.name} on your calendar. Say \"{pet.name} goes to the vet "
+                    "on January 5\" and I'll put it there.")
+        day = date.fromisoformat(events[0].date[:10])
+        days = (day - today).days
+        at = f" at {events[0].time}" if getattr(events[0], "time", "") else ""
+        return (f"{pet.name}'s vet appointment is {day:%A, %b} {day.day}{at}, "
+                + ("today." if days == 0 else "tomorrow." if days == 1 else f"in {days} days."))
+    return None
 
 
 def _pet(context, name: str):
@@ -119,12 +189,15 @@ def _key_words(what: str) -> list[str]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For a pet's dose (given, last or due), weight, age, shots or last vet visit said or asked by his name, or as
+    """For a pet added, a vet appointment said or asked (`_calendar_said`, sweep 235), a pet's dose (given, last or due), weight, age, shots or last vet visit said or asked by his name, or as
     "the dog" when he has one (see the module's opening): the answer, or None
     when his words aren't one of those or name no pet of his. A dose or weight the update didn't keep (two pets by
     that name) is update_pet's own words, never "Kept" (the sweep 188 Windows run)."""
-    said = _named(context, str(words or "").replace("’", "'").strip())  # "the dog" as his one dog's name
     today = today or date.today()
+    added = _calendar_said(context, str(words or "").replace("’", "'").strip(), today)  # sweep 235
+    if added is not None:
+        return added
+    said = _named(context, str(words or "").replace("’", "'").strip())  # "the dog" as his one dog's name
     found = _DUE_DOSE.match(said)
     if found and _pet(context, found.group("name")) is not None:
         # "when is the dog due for her flea medicine?" (sweep 219): the last dose kept, and a month on from it

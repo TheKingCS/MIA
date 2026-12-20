@@ -16,6 +16,11 @@ his People by name (first name or whole name, case aside):
   ("what does Sarah like?"), and **news** ("Sarah got a new job", a dated note through update_person), with "what's
   new with Sarah?" read from the newest notes.
 - **Who owes him money** ("does anyone owe me money?"), through list_ious (his IOUs, DEC-0301).
+- Sweep 235 (2026-12-20, each went to the model): **someone added** ("add Sarah to my people, she's my sister", "add
+  my sister Sarah") through add_person, only with "to my people" or a relationship said, so "add Eggs" stays the
+  list's; **a birthday kept** ("Sarah's birthday is March 14") and **an email** kept or asked, through update_person;
+  **gift ideas** asked ("gift ideas for Sarah", "what should I get Sarah for Christmas?"), from what she likes and
+  the ideas kept; and **whose birthday is next** named however far off it is.
 
 How: `answer(context, words)` tries each in that order and returns None for anything else (a name not in his
 People, a question that isn't one of these), so the turn goes on. Changes go through the tools, so "undo that"
@@ -59,6 +64,18 @@ _NEWS = re.compile(_LEAD + _NAME + r" (?:just )?(?P<what>(?:got|is getting|has) 
                    r"[a-zA-Z ]{1,30})?|graduated)" + _END, re.I)
 _OWED = re.compile(_LEAD + r"(?:does anyone|do any of them|who|who all|does anybody) (?:still )?owes? me(?: any)?(?: money| "
                    r"anything)?" + _END, re.I)
+_REL = (r"(?:best friend|friend|sister|brother|mom|mother|dad|father|wife|husband|son|daughter|aunt|uncle|cousin|niece|"
+        r"nephew|grandma|grandmother|grandpa|grandfather|neighbor|coworker|boss|girlfriend|boyfriend|partner|"
+        r"(?:sister|brother|mother|father|son|daughter)-in-law|stepmom|stepdad|godmother|godfather)")
+_ADD = re.compile(_LEAD + r"(?:add|save|put) (?:my (?P<rel1>" + _REL + r") )?" + _NAME + r"(?P<to> to (?:my )?(?:people|"
+                  r"contacts))?(?:,? (?:she's|he's|they're|she is|he is|they are|as|who's|-) (?:my |a )?(?P<rel2>" + _REL +
+                  r"))?" + _END, re.I)
+_BIRTHDAY_SET = re.compile(_LEAD + _NAME + r"'s birthday is (?:on )?(?P<when>[a-z]+\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|"
+                           r"\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}(?:/\d{2,4})?)" + _END, re.I)
+_EMAIL_ASK = re.compile(_LEAD + r"what(?:'s| is) " + _NAME + r"'s email(?: address)?" + _END, re.I)
+_EMAIL_SET = re.compile(_LEAD + _NAME + r"'s email(?: address)? is (?P<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)" + _END, re.I)
+_GIFT_ASK = re.compile(_LEAD + r"(?:(?:any |got any |what are some )?gift ideas? for|what (?:should|can|could) i (?:get|buy|"
+                       r"give)) " + _NAME + r"(?: for (?:(?:his|her|their) birthday|christmas|the holidays))?" + _END, re.I)
 _NEWS_ASK = re.compile(_LEAD + r"what(?:'s| is) (?:new|going on|happening) with " + _NAME + _END, re.I)
 
 
@@ -129,15 +146,30 @@ def _since(iso: str, today: date) -> Optional[int]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """Who owes him money, a birthday, the age turning, birthdays coming up, a contact kept or asked about, who he hasn't talked to, what
-    someone likes (kept or asked) and their news (kept or asked), for someone in his People (see the module); None
-    otherwise."""
+    """Who owes him money, a birthday (asked, or kept, sweep 235), the age turning, birthdays coming up (whose is next),
+    someone added, a contact kept or asked about, who he hasn't talked to, what someone likes (kept or asked) or gift
+    ideas for them, their email (kept or asked) and their news (kept or asked), for someone in his People (see the
+    module); None otherwise."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
     if _OWED.match(said):  # "does anyone owe me money?": his IOUs (DEC-0301)
         return _run(context, "list_ious", {})
     if _UPCOMING.match(said):
+        if re.search(r"\bnext\b", said, re.I):  # "whose birthday is next": the nearest, however far off (sweep 235)
+            from core.assistant_life_actions import days_until
+
+            rel = getattr(context, "relationships", None)
+            ahead = sorted(((days_until(p.birthday, today), p.name, p) for p in (rel.all_people() if rel else [])
+                            if p.birthday), key=lambda t: (t[0] is None, t[0] or 0, t[1]))
+            if ahead and ahead[0][0] is not None:
+                return "Next up: " + _birthday(ahead[0][2], today)
+            return "I don't have anyone's birthday yet. Say \"Sarah's birthday is March 3\" and I'll keep it."
         return _run(context, "list_upcoming_birthdays", {})
+    added = _ADD.match(said)
+    if added and (added.group("to") or added.group("rel1") or added.group("rel2")):
+        name = added.group("name").strip()
+        rel = (added.group("rel1") or added.group("rel2") or "").title()
+        return _run(context, "add_person", {"name": name[:1].upper() + name[1:], "relationship": rel})
     if _STALE.match(said):
         rel = getattr(context, "relationships", None)
         people = list(rel.all_people()) if rel is not None else []
@@ -150,7 +182,8 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             parts.append(f"{p.name} (" + ("no catch-up logged" if days is None else "today" if days == 0 else
                                           "yesterday" if days == 1 else f"{days} days ago") + ")")
         return "Longest since you caught up: " + ", ".join(parts) + "."
-    for pattern in (_BIRTHDAY, _TURNING, _CAUGHT, _LAST, _LIKES, _LIKES_ASK, _NEWS, _NEWS_ASK):
+    for pattern in (_BIRTHDAY, _TURNING, _CAUGHT, _LAST, _LIKES, _LIKES_ASK, _NEWS, _NEWS_ASK, _BIRTHDAY_SET, _EMAIL_ASK,
+                    _EMAIL_SET, _GIFT_ASK):
         found = pattern.match(said)
         if not found:
             continue
@@ -170,7 +203,14 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
                                                                  "yesterday." if days == 1 else f"{days} days ago.")
         if pattern is _LIKES:
             return _run(context, "update_person", {"name": person.name, "favorite_thing": found.group("what").strip()})
-        if pattern is _LIKES_ASK:
+        if pattern is _BIRTHDAY_SET:
+            return _run(context, "update_person", {"name": person.name, "birthday": found.group("when")})
+        if pattern is _EMAIL_SET:
+            return _run(context, "update_person", {"name": person.name, "email": found.group("email")})
+        if pattern is _EMAIL_ASK:
+            return (f"{person.name}'s email is {person.email}." if person.email else
+                    f"I don't have {person.name}'s email. Say \"{person.name}'s email is ...\" and I'll keep it.")
+        if pattern in (_LIKES_ASK, _GIFT_ASK):
             likes = [ln for ln in person.favorite_things.strip().splitlines() if ln.strip()]
             ideas = [ln for ln in person.gift_ideas.strip().splitlines() if ln.strip()]
             if not likes and not ideas:

@@ -616,7 +616,7 @@ def mission_for(context, what: str):
 
 def reply(context, conversation, prompt: str) -> Optional[str]:
     """A message that's only what they did: each activity kept, routines counted, an active mission it is completed
-    (`mission_for`, sweep 192), one offer for the rest, and the reply in words; None when it isn't one, a passing
+    (`mission_for`, sweep 192), one offer for the rest, and the reply in words (in his own capitals, sweep 235); None when it isn't one, a passing
     mention is about a kept record, or it's private."""
     if conversation is None or _private(conversation) or _passing(context, prompt):
         return None
@@ -636,7 +636,9 @@ def reply(context, conversation, prompt: str) -> Optional[str]:
             counted.append(context.assistant_actions.execute(context, "complete_mission", {"name": mission.name}))
         else:
             noted.append(what)
-    lines = counted + ([f"Noted: {', '.join(noted)}."] if noted and not habit else [])
+    # his own words' capitals said back ("fed Rex", never "fed rex": sweep 235); what was kept stays as kept
+    shown = [(re.search(re.escape(w), prompt.replace("’", "'"), re.I) or [w])[0] for w in noted]
+    lines = counted + ([f"Noted: {', '.join(shown)}."] if noted and not habit else [])
     if habit:
         lines.append(f"Good to know you've {found[0]}.")
     if counted:
