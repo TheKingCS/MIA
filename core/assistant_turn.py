@@ -12332,13 +12332,16 @@ def _just_rang(alarms, now=None):
 
 # "change my wake up alarm to 6:30", "move my alarm to 5:45", "set the feed alarm to 7 pm" (sweep 228: they went to
 # the model): set_alarm_time on the alarm named, or his only one
-_ALARM_RETIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:change|move|set|push|switch|reset|make) (?:my |the |our )?"
+# never "set an alarm for 6am", a new one (sweep 248: it got "I don't have an alarm called 'an'")
+_ALARM_RETIME = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?!set (?:an|a|another|one more) )(?:change|move|set|push|"
+                           r"switch|reset|make) (?:my |the |our )?"
                            r"(?:(?P<label>[a-z][a-z' ]{1,25}?) )?alarm (?:to|for) (?P<time>\d{1,2}(?::\d{2})?\s*"
                            r"(?:am|pm|a\.m\.|p\.m\.)?)(?: instead)?\s*[.!]?\s*$", re.I)
 
 
 def _alarm_retime_said(context, said: str):
-    """For "change my wake up alarm to 6:30" (sweep 228): set_alarm_time on the alarm named (or his only one); none
+    """For "change my wake up alarm to 6:30" (sweep 228; never "set an alarm for 6am", a new one: sweep 248):
+    set_alarm_time on the alarm named (or his only one); none
     named with two or more set is asked about by the tool. None when the words aren't that or there's no tool."""
     found = _ALARM_RETIME.match(said.replace("’", "'"))
     actions = getattr(context, "assistant_actions", None)
@@ -12645,10 +12648,10 @@ def _alarm_said(context, said: str):
 _TIMER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?:how (?:much time|long)(?: is)? (?:left|to go) on|how long until|when (?:does|"
                         r"will)) (?:the|my) (?:(?P<what>[a-z]+) )?timer(?: go off| (?:is )?done)?|(?P<stop>cancel|stop|turn "
                         r"off|clear|kill) (?:the|my) (?:(?P<what2>[a-z]+) )?timer)\s*[?.!]*\s*$", re.I)
-_WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the )?alarm (?:for|at)|wake me(?: up)? at|get me up "
+_WAKE_AT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:set (?:an |my |the |another |a second |one more )?alarm (?:for|at)|wake me(?: up)? at|get me up "
                       r"at) (?P<h>\d{1,2})(?::(?P<m>\d\d))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?(?: (?:tomorrow|tomorrow "
                       r"morning|in the morning))?(?:,? (?:called|named|labeled|labelled|for) (?P<name>[a-z][a-z' ]{1,30}))?\s*[.!]*\s*$",
-                      re.I)  # "..., called wake up" names it (sweep 227: it went to the model)
+                      re.I)  # "..., called wake up" names it (sweep 227: it went to the model); "another" (sweep 248)
 # a statement only (the review): never "note that down", a question, or something for her to write ("write down a
 # recipe for bread", "jot down some ideas": the model's)
 _NOTE_THAT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:make a )?note that|take a note:|make a note:|(?:jot|write) "
