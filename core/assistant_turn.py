@@ -12200,12 +12200,44 @@ _TASK_DUE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:when(?:'s| is| will)|when d
                            r"(?: (?:again|next))?\s*[?.!]*\s*$", re.I)
 
 
+def _latest_meter(store, asset, unit: str):
+    """(value, ISO day) of the newest reading in this unit across the machine's meter tasks and its own meters, or
+    None (sweep 264)."""
+    best = None
+    one = lambda u: str(u or "").lower().rstrip("s")  # noqa: E731
+    try:
+        series = [store.readings_for_task(t.task_id) for t in store.tasks_for_asset(asset.asset_id)
+                  if t.is_meter_task and one(t.meter_unit) == one(unit)]
+        series += [store.asset_readings(asset.asset_id, m) for m in store.asset_meter_names(asset.asset_id)]
+    except Exception:  # noqa: BLE001  no readings to read
+        return None
+    for readings in series:
+        for r in readings:
+            if r.unit and one(r.unit) != one(unit):
+                continue
+            if best is None or (r.timestamp or "") > best[1]:
+                best = (float(r.value), r.timestamp or "")
+    for t in store.tasks_for_asset(asset.asset_id):  # a reading said with the job done counts too
+        if t.is_meter_task and one(t.meter_unit) == one(unit) and t.last_completed_meter_value is not None:
+            when = str(t.last_completed or "")
+            if best is None or (when > best[1] and t.last_completed_meter_value >= best[0]):
+                best = (float(t.last_completed_meter_value), when)
+    return best
+
+
 def _task_due(context, said: str):
     """One upkeep job asked about by its machine and its own name, in either order ("when is the truck's oil change
     due", "when is the oil change due on the truck"): when it's next due, from when it was last done; never done
     said so. None when the words name no one job of his (the model, or another route, answers), sweep 254. Word
-    forms don't matter ("when is the mower blade sharpening due" is Sharpen blades, sweep 255)."""
-    found = _TASK_DUE_ASK.match(said.replace("’", "'"))
+    forms don't matter ("when is the mower blade sharpening due" is Sharpen blades, sweep 255). "When is the truck's
+    next oil change" is read as "... due", and a mileage job is said by the reading it's next due at and how far off
+    from the latest (`_latest_meter`), sweep 264."""
+    said = said.replace("’", "'")
+    # "when is the truck's next oil change", "when is the next oil change on the truck" (sweep 264: the model's):
+    # read as "... due"
+    said = re.sub(r"^(\s*(?:hey mia,?\s+)?when(?:'s| is) (?:the |my |our )?)([a-z][\w -]{1,30}?'s )?next (.+?)\s*[?.!]*\s*$",
+                  lambda m: f"{m.group(1)}{m.group(2) or ''}{m.group(3)} due", said, flags=re.I)
+    found = _TASK_DUE_ASK.match(said)
     store = getattr(context, "maintenance", None)
     if not found or store is None:
         return None
@@ -12237,6 +12269,19 @@ def _task_due(context, said: str):
         return None
     asset, task = fits[0]
     days = days_until_due(task, _date.today())
+    if task.is_meter_task and task.meter_interval and task.last_completed_meter_value is not None:
+        # a mileage job (sweep 264): the reading it's next due at, and how far off from the latest one
+        unit = task.meter_unit or "miles"
+        due_at = task.last_completed_meter_value + task.meter_interval
+        out = f"{task.title} ({asset.name}) is next due at {due_at:,.0f} {unit}"
+        now = _latest_meter(store, asset, unit)
+        if now is not None:
+            gap = due_at - now[0]
+            out += (f": {gap:,.0f} {unit} to go from {now[0]:,.0f}" if gap > 0 else
+                    f": {-gap:,.0f} {unit} past it at {now[0]:,.0f}" if gap < 0 else ": that's now")
+        if days is not None:
+            out += f", or in {days} days by the calendar" if days > 0 else ", and it's due by the calendar too"
+        return out + "."
     if days is None:
         return (f"{task.title} ({asset.name}) has never been logged as done, so it has no due date yet. Tell me when "
                 "it's done and I'll count from then.")
@@ -13005,7 +13050,7 @@ def _bill_ask(context, said: str):
 
 # "how many miles are on the truck?", "how many hours are on the mower?", "what's the mileage on the truck?" (sweep 233:
 # the model's): the highest reading logged for that item, on its tasks or its own meter
-_METER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many (?P<unit>miles|hours|kilometers|km) (?:are|is|does|do) "
+_METER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many (?P<unit>miles|hours|kilometers|km) (?:(?:are|is|does|do) )?"
                         r"(?:there )?(?:on|have on)? ?(?:the|my|our) (?P<a>[a-z][\w' -]{1,30}?)(?: have| got)?|what(?:'s| is) "
                         r"the (?P<unit2>mileage|odometer|hours?|hour meter) (?:on|of|for) (?:the|my|our) "
                         r"(?P<b>[a-z][\w' -]{1,30}?))\s*[?.!]*\s*$", re.I)
@@ -13014,7 +13059,8 @@ _METER_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how many (?P<unit>miles|hours|ki
 def _meter_ask(context, said: str):
     """For "how many miles are on the truck?" (sweep 233): the item's highest reading in that unit (miles for mileage
     and the odometer, hours for the hour meter), from its meter tasks and its own meters, with the day it was
-    logged; None when no item of his is named or none has a reading, so the model keeps it."""
+    logged, else the reading a job was last done at (`_latest_meter`, sweep 264: "how many miles on the truck" with
+    no "are", and a reading kept only on the oil change, went to the model); None when no item of his is named or none has a reading, so the model keeps it."""
     from core.assistant_tools import resolve_by_name
 
     found = _METER_ASK.match(said.replace("’", "'"))
@@ -13038,10 +13084,15 @@ def _meter_ask(context, said: str):
         readings += [r for r in store.asset_readings(asset.asset_id, meter)
                      if str(r.unit or "").lower().rstrip("s").startswith(unit)
                      or (not r.unit and meter.lower() == ("odometer" if unit != "hour" else "engine hours"))]
-    if not readings:
-        return None
-    top = max(readings, key=lambda r: r.value)
     words = {"mile": "miles", "hour": "hours", "km": "km"}[unit]
+    if not readings:  # a reading said with a job done is kept on the job alone ("the truck has 84000 miles", sweep 264)
+        kept = _latest_meter(store, asset, words)
+        if kept is None:
+            return None
+        from types import SimpleNamespace
+
+        readings = [SimpleNamespace(value=kept[0], timestamp=kept[1])]
+    top = max(readings, key=lambda r: r.value)
     when = str(top.timestamp or "")[:10]
     from datetime import date as _date
 
@@ -13065,9 +13116,15 @@ _TASK_TO_EVERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|set up|make|
                             r"(?P<a2>[a-z][\w -]{1,30}?)) (?P<every>every .+)$", re.I)
 
 
+_TASK_TO_EVERY_BARE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|set up|make|create) (?:a |an )?(?:task|reminder|"
+                                 r"job|maintenance task) to (?P<verb>[a-z]+) (?:the |my |our )?(?P<rest>[a-z][\w -]{2,60}?) "
+                                 r"(?P<every>every .+)$", re.I)
+
+
 def _upkeep_every_said(context, said: str):
     """For "add an air filter change every 12000 miles for the truck" (sweep 234), or "add a task to change the
-    truck's air filter every 6 months" (`_TASK_TO_EVERY`, sweep 255: it became a mission): add_maintenance_task for
+    truck's air filter every 6 months" (`_TASK_TO_EVERY`, sweep 255: it became a mission), or "add a task to rotate
+    the truck tires every 6 months" (a machine of his named first, `_TASK_TO_EVERY_BARE`, sweep 264): add_maintenance_task for
     the item named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); None when no item
     of his is named, so a reminder or the model keeps it."""
     from core.assistant_tools import resolve_by_name
@@ -13077,6 +13134,19 @@ def _upkeep_every_said(context, said: str):
     if task:  # "add a task to change the truck's air filter every 6 months" (sweep 255: a mission was made)
         said = (f"add {task.group('verb')} {task.group('t') or task.group('t2')} for the "
                 f"{task.group('a') or task.group('a2')} {task.group('every')}")
+    bare = _TASK_TO_EVERY_BARE.match(said) if not task else None
+    store = getattr(context, "maintenance", None)
+    if bare and store is not None:  # "add a task to rotate the truck tires every 6 months" (sweep 264): a machine of
+        rest = bare.group("rest").strip()  # his named first, the rest the job
+        for asset in sorted(store.all_assets(), key=lambda a: -len(a.name)):
+            for name in {asset.name.lower(), asset.name.lower().split()[-1]}:
+                if rest.lower().startswith(name + " ") and len(rest) > len(name) + 2:
+                    said = (f"add {bare.group('verb')} {rest[len(name):].strip()} for the {asset.name} "
+                            f"{bare.group('every')}")
+                    break
+            else:
+                continue
+            break
     found = _UPKEEP_EVERY.match(said)
     store = getattr(context, "maintenance", None)
     actions = getattr(context, "assistant_actions", None)

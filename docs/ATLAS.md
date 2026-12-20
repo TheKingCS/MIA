@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2962 files, 595,050 lines; 2962 files describe themselves; 29,482 of 29,629 classes and functions are documented.
+2963 files, 595,165 lines; 2963 files describe themselves; 29,487 of 29,634 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 333,314 lines; 13,818 of 13,896 classes and functions documented
+973 files, 333,384 lines; 13,819 of 13,897 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1565 files, 174,827 lines; 13,212 of 13,281 classes and functions documented
+1566 files, 174,872 lines; 13,216 of 13,285 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2203,6 +2203,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_six.py`: A two-hundred-and-sixth mixed day (2026-12-19): plans, events and people.
 - `tests/test_mixed_day_sweep_two_hundred_and_sixteen.py`: A two-hundred-and-sixteenth mixed day (2026-12-19): the animals on an ordinary day.
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty.py`: Mixed day sweep two hundred and sixty (2026-12-20), health: water asked "today", a past weigh-in, the last workout.
+- `tests/test_mixed_day_sweep_two_hundred_and_sixty_four.py`: Mixed day sweep two hundred and sixty-four (2026-12-20), the truck: "when is the truck's next oil change", "how many miles on the truck" (the reading kept only on the oil change) and "add a task to rotate the truck tires every 6 months" went to the model. Now the next oil change is said by its miles
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_one.py`: Mixed day sweep two hundred and sixty-one (2026-12-20), the household: an event put on the calendar was said as "Calendar event 'Call the vet' added for 2026-12-21 at 09:00", "we're out of flour" left the pantry saying 10 lb, and "when is my doctor appointment?" with only a past one went to the mode
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_three.py`: Mixed day sweep two hundred and sixty-three (2026-12-20), money: "add a bill for internet 60 dollars due on the 15th" went on the calendar as an event called "Bill for internet 60 dollars due", a bill added was said as "due 2027-01-15", and "how much is left in my budget" gave the year's income and 
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_two.py`: Mixed day sweep two hundred and sixty-two (2026-12-20), the garden and the hens: "I have 6 hens" went to the model, every egg reply with no flock sent him to a screen, and "how much have I harvested this year?" with no grow lab said there were no harvests though he'd told her one. Now "I have 6 hens
