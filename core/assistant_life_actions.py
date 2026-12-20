@@ -480,7 +480,8 @@ def _action_add_person(context: AppContext, arguments: dict) -> str:
 
 
 def _action_update_person(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `update_person`: saves what was said about someone (relationship, birthday, email, notes and the like); a birthday it
+    """Assistant tool `update_person`: saves what was said about someone (relationship, birthday, email, phone number
+    (sweep 257: only one with 7 or more digits), notes and the like); a birthday it
     can't read is asked about. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
     """
     person, error = _find_person(context, str(arguments.get("name", "")))
@@ -501,6 +502,10 @@ def _action_update_person(context: AppContext, arguments: dict) -> str:
     if email:
         fields["email"] = email[0]
         said.append(f"email {email[0]}")
+    phone = " ".join(str(arguments.get("phone", "") or "").split())
+    if phone and len(re.sub(r"\D", "", phone)) >= 7:  # a number, never "her cell" (sweep 257)
+        fields["phone"] = phone
+        said.append(f"phone {phone}")
     for key, field, label, dated in (
         ("favorite_thing", "favorite_things", "likes", False),
         ("gift_idea", "gift_ideas", "gift idea", False),
@@ -828,7 +833,7 @@ def _action_get_learning_progress(context: AppContext, arguments: dict) -> str:
 def register_life_actions(registry: AssistantActionRegistry) -> None:
     # -- workout -------------------------------------------------------------
     """Registers every tool above with the Assistant's registry, with descriptions, parameters and trigger
-    phrases, plus each domain's everyday words (a workout's include cardio and lifts said plainly: "I ran 3 miles",
+    phrases (update_person takes a phone number, sweep 257), plus each domain's everyday words (a workout's include cardio and lifts said plainly: "I ran 3 miles",
     "I benched 185"; never bare "miles" or "cycling", the truck's mileage and the fish tank's cycle; a personal record
     by a lift, a time or a distance, never a bare "my best", which is in "my best customers") and the names of the person's own records (exercises, people, pets, routines, courses and
     lessons).
@@ -904,11 +909,11 @@ def register_life_actions(registry: AssistantActionRegistry) -> None:
         parameters=_obj({
             "name": _s("The person."), "relationship": _s("Relationship, if stated."), "birthday": _s("Birthday, if stated."),
             "favorite_thing": _s("Something they like."), "gift_idea": _s("A gift idea for them."), "note": _s("Any other news or memory."),
-            "email": _s("Their email address, if given."),
+            "email": _s("Their email address, if given."), "phone": _s("Their phone number, if given."),
         }, ["name"]),
         handler=_action_update_person,
         trigger_phrases=("'s birthday is", "birthday is on", "gift idea", "would love", "email address is",
-                         "'s email is", "email is"),
+                         "'s email is", "email is", "'s number is", "'s phone number is"),
     ))
     registry.register(AssistantAction(
         name="get_person", domain="relationships",

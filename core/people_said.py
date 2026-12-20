@@ -18,7 +18,8 @@ his People by name (first name or whole name, case aside):
 - **Who owes him money** ("does anyone owe me money?"), through list_ious (his IOUs, DEC-0301).
 - Sweep 235 (2026-12-20, each went to the model): **someone added** ("add Sarah to my people, she's my sister", "add
   my sister Sarah") through add_person, only with "to my people" or a relationship said, so "add Eggs" stays the
-  list's; **a birthday kept** ("Sarah's birthday is March 14") and **an email** kept or asked, through update_person;
+  list's; **a birthday kept** ("Sarah's birthday is March 14") and **an email** kept or asked, through update_person
+  (**a phone number** too, "Tom's number is 555-0142", sweep 257);
   **gift ideas** asked ("gift ideas for Sarah", "what should I get Sarah for Christmas?"), from what she likes and
   the ideas kept; and **whose birthday is next** named however far off it is.
 
@@ -73,6 +74,10 @@ _ADD = re.compile(_LEAD + r"(?:add|save|put) (?:my (?P<rel1>" + _REL + r") )?" +
 _BIRTHDAY_SET = re.compile(_LEAD + _NAME + r"'s birthday is (?:on )?(?P<when>[a-z]+\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|"
                            r"\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}(?:/\d{2,4})?)" + _END, re.I)
 _EMAIL_ASK = re.compile(_LEAD + r"what(?:'s| is) " + _NAME + r"'s email(?: address)?" + _END, re.I)
+# a phone number kept or asked (sweep 257: both went to the model)
+_PHONE_ASK = re.compile(_LEAD + r"what(?:'s| is) " + _NAME + r"'s (?:phone |cell |cell phone |mobile )?number" + _END, re.I)
+_PHONE_SET = re.compile(_LEAD + _NAME + r"'s (?:phone |cell |cell phone |mobile |new )?(?:number|phone) is (?P<phone>\+?[\d(]"
+                        r"[\d ().-]{5,20}\d)" + _END, re.I)
 _EMAIL_SET = re.compile(_LEAD + _NAME + r"'s email(?: address)? is (?P<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)" + _END, re.I)
 _GIFT_ASK = re.compile(_LEAD + r"(?:(?:any |got any |what are some )?gift ideas? for|what (?:should|can|could) i (?:get|buy|"
                        r"give)) " + _NAME + r"(?: for (?:(?:his|her|their) birthday|christmas|the holidays))?" + _END, re.I)
@@ -148,7 +153,7 @@ def _since(iso: str, today: date) -> Optional[int]:
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """Who owes him money, a birthday (asked, or kept, sweep 235), the age turning, birthdays coming up (whose is next),
     someone added, a contact kept or asked about, who he hasn't talked to, what someone likes (kept or asked) or gift
-    ideas for them, their email (kept or asked) and their news (kept or asked), for someone in his People (see the
+    ideas for them, their email or phone number (kept or asked) and their news (kept or asked), for someone in his People (see the
     module); None otherwise."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
@@ -183,7 +188,7 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
                                           "yesterday" if days == 1 else f"{days} days ago") + ")")
         return "Longest since you caught up: " + ", ".join(parts) + "."
     for pattern in (_BIRTHDAY, _TURNING, _CAUGHT, _LAST, _LIKES, _LIKES_ASK, _NEWS, _NEWS_ASK, _BIRTHDAY_SET, _EMAIL_ASK,
-                    _EMAIL_SET, _GIFT_ASK):
+                    _EMAIL_SET, _GIFT_ASK, _PHONE_ASK, _PHONE_SET):
         found = pattern.match(said)
         if not found:
             continue
@@ -207,6 +212,11 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             return _run(context, "update_person", {"name": person.name, "birthday": found.group("when")})
         if pattern is _EMAIL_SET:
             return _run(context, "update_person", {"name": person.name, "email": found.group("email")})
+        if pattern is _PHONE_SET:
+            return _run(context, "update_person", {"name": person.name, "phone": found.group("phone")})
+        if pattern is _PHONE_ASK:
+            return (f"{person.name}'s number is {person.phone}." if getattr(person, "phone", "") else
+                    f"I don't have {person.name}'s number. Say \"{person.name}'s number is ...\" and I'll keep it.")
         if pattern is _EMAIL_ASK:
             return (f"{person.name}'s email is {person.email}." if person.email else
                     f"I don't have {person.name}'s email. Say \"{person.name}'s email is ...\" and I'll keep it.")

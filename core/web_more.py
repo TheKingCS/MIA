@@ -479,7 +479,7 @@ def catch_up(people: list) -> Optional[dict]:
 
 
 def people_page(context, today: Optional[date] = None) -> dict:
-    """The data the People screen shows, assembled here (the web only draws it); {"available": False} when there's no relationships store. People and pets with their details, days since last
+    """The data the People screen shows, assembled here (the web only draws it); {"available": False} when there's no relationships store. People and pets with their details (a person's phone number too), days since last
     contact, and next birthday; birthdays in the next 60 days, soonest first; the one person to catch up with
     (`catch_up`); counts and forms.
     """
@@ -498,11 +498,11 @@ def people_page(context, today: Optional[date] = None) -> dict:
                 since = (today - date.fromisoformat(p.last_contact)).days
             except ValueError:
                 since = None
-        card = {"id": p.person_id, "name": p.name, "relationship": p.relationship, "email": p.email,
+        card = {"id": p.person_id, "name": p.name, "relationship": p.relationship, "email": p.email, "phone": p.phone,
                 "birthday": p.birthday, "favorites": p.favorite_things, "gifts": p.gift_ideas, "notes": p.notes,
                 "last_contact": p.last_contact, "days_since": since,
                 "birthday_in": nb[1] if nb else None, "turning": nb[2] if nb else None,
-                "values": {f: getattr(p, f) for f in ("name", "relationship", "birthday", "email", "favorite_things",
+                "values": {f: getattr(p, f) for f in ("name", "relationship", "birthday", "email", "phone", "favorite_things",
                                                        "gift_ideas", "notes")}}
         people.append(card)
         if nb and nb[1] <= 60:

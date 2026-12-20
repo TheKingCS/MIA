@@ -98,6 +98,7 @@ RECORDS["person"] = Record("person", "person", "person_id", "get_person", "add_p
                                Field("relationship", "Who they are (sister, friend…)", "text", say="who"),
                                Field("birthday", "Birthday", "date"),
                                Field("email", "Email", "text"),
+                               Field("phone", "Phone", "text", say="phone"),
                                Field("favorite_things", "Favorite things", "textarea", say="favorites"),
                                Field("gift_ideas", "Gift ideas", "textarea", say="gift ideas"),
                                Field("notes", "Notes and memories", "textarea", say="notes"),

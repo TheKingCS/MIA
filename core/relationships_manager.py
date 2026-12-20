@@ -55,7 +55,7 @@ _PETS_FILE = _DATA_DIR / "relationships_pets.json"
 @dataclass
 class Person:
     """Someone in the person's life: relationship, birthday, favorite things, gift ideas, shared memories (notes), email
-    (so MIA can address a draft by name) and when they last caught up.
+    (so MIA can address a draft by name), phone number (sweep 257) and when they last caught up.
     """
     person_id: str
     name: str
@@ -67,19 +67,21 @@ class Person:
     created_at: str = ""
     email: str = ""          # 2026-10-01: so MIA can address email drafts by name
     last_contact: str = ""   # 2026-10-17: ISO date you last caught up (People & Pets, Charisma)
+    phone: str = ""          # sweep 257: "Tom's number is 555-0142", read back by voice
 
     def to_dict(self) -> dict:
-        """The record as the plain dict saved in its JSON file."""
+        """The record as the plain dict saved in its JSON file, phone number included."""
         return {
             "person_id": self.person_id, "name": self.name, "relationship": self.relationship,
             "birthday": self.birthday, "favorite_things": self.favorite_things,
             "gift_ideas": self.gift_ideas, "notes": self.notes, "created_at": self.created_at,
-            "email": self.email, "last_contact": self.last_contact,
+            "email": self.email, "last_contact": self.last_contact, "phone": self.phone,
         }
 
     @staticmethod
     def from_dict(data: dict) -> "Person":
-        """A record from its saved dict; a missing field takes its default, so older files load."""
+        """A record from its saved dict; a missing field (a phone number before sweep 257) takes its default, so older
+        files load."""
         return Person(
             person_id=data.get("person_id", uuid.uuid4().hex[:10]),
             name=data.get("name", ""),
@@ -91,6 +93,7 @@ class Person:
             created_at=data.get("created_at", ""),
             email=data.get("email", ""),
             last_contact=data.get("last_contact", ""),
+            phone=data.get("phone", ""),
         )
 
 
@@ -210,9 +213,9 @@ class RelationshipsManager:
     @life_events.on_change("person_added", "a person", "person")
     def add_person(
         self, name: str, relationship: str = "", birthday: str = "",
-        favorite_things: str = "", gift_ideas: str = "", notes: str = "", email: str = "",
+        favorite_things: str = "", gift_ideas: str = "", notes: str = "", email: str = "", phone: str = "",
     ) -> Person:
-        """Adds a person (their email kept lowercase)."""
+        """Adds a person (their email kept lowercase, a phone number as said)."""
         person = Person(
             person_id=uuid.uuid4().hex[:10],
             name=name,
@@ -222,6 +225,7 @@ class RelationshipsManager:
             gift_ideas=gift_ideas,
             notes=notes,
             email=email.strip().lower(),
+            phone=" ".join(str(phone or "").split()),
             created_at=datetime.now().isoformat(timespec="seconds"),
         )
         self._people.append(person)
