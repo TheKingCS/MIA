@@ -12210,6 +12210,54 @@ def _task_due(context, said: str):
     return f"{task.title} ({asset.name}) is due {when}" + (f", {day}." if days > 1 and day else ".")
 
 
+# some of a pantry food used, in its own unit or by the cup (sweep 259: "I used 2 cups of flour" went to the model)
+_PANTRY_USED = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i |we )?(?:just )?(?:used|baked with|cooked with|went through) (?P<n>\d+"
+                          r"(?:\.\d+)?|a|one|two|three|four|half a) (?P<u>cups?|lbs?|pounds?|ounces?|oz|cans?|jars?|"
+                          r"bags?|dozen|quarts?|pints?|gallons?)(?: of)? (?:the |my |our )?(?P<what>[a-z][a-z' -]{1,30}?)"
+                          r"(?: today| this morning| tonight)?\s*[.!]*\s*$", re.I)
+_POUND = {"lb": 1.0, "lbs": 1.0, "pound": 1.0, "pounds": 1.0, "oz": 1 / 16, "ounce": 1 / 16, "ounces": 1 / 16}
+
+
+def _pantry_used(context, said: str):
+    """Some of a pantry food used (sweep 259): taken off what's left, in the item's own unit, or by the cup for a
+    pound-kept food whose cup weight is known (core/kitchen_swaps.CUP_GRAMS: 2 cups of flour is about 0.53 lb);
+    update_pantry_item, never below 0. None when it's no pantry item of his or the units don't meet."""
+    found = _PANTRY_USED.match(said.replace("’", "'"))
+    kitchen = getattr(context, "kitchen", None)
+    if not found or kitchen is None:
+        return None
+    want = re.sub(r"(?<=[a-z])s$", "", found.group("what").strip().lower())
+    items = [i for i in kitchen.all_pantry_items() if re.sub(r"(?<=[a-z])s$", "", i.name.strip().lower()) == want]
+    if len(items) != 1:
+        return None
+    item = items[0]
+    raw = found.group("n").lower()
+    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "half a": 0.5}.get(raw) or float(raw)
+    said_unit = found.group("u").lower()
+    have_unit = (item.unit or "").strip().lower()
+    one = lambda u: re.sub(r"(?<=[a-z])s$", "", u)  # noqa: E731 - "cups" is cup
+    if one(said_unit) == one(have_unit) or (not have_unit and said_unit in ("can", "cans", "jar", "jars", "bag", "bags")):
+        used, about = n, ""
+    elif said_unit in _POUND and have_unit in _POUND:
+        used, about = n * _POUND[said_unit] / _POUND[have_unit], ""
+    elif one(said_unit) == "cup" and have_unit in _POUND:
+        from core.kitchen_swaps import _ingredient
+
+        cup = _ingredient(item.name)
+        if cup is None:
+            return None
+        used = n * cup[1] / 453.6 / _POUND[have_unit]
+        about = f" (about {used:.2f} {have_unit})"
+    else:
+        return None
+    left = max(0.0, round(float(item.quantity or 0) - used, 2))
+    done = _run_own(context, "update_pantry_item", {"name": item.name, "quantity": left, "unit": item.unit})
+    if done is None:
+        return None
+    unit_said = found.group("u").lower()
+    return f"Took {n:g} {unit_said}{about} of {item.name} off the pantry: {left:g} {item.unit} left.".replace("  ", " ")
+
+
 # what he's done to one of his machines (sweep 256: "what did I do to the truck last" went to the model)
 _MACHINE_HISTORY = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what (?:did|have) (?:i|we) (?:do|done) (?:to|on|with) (?:the |my |our )?"
                               r"(?P<a>[a-z0-9][a-z0-9' -]{1,30}?)(?P<last> last| most recently)?(?: lately| recently)?|"
@@ -13327,7 +13375,7 @@ def _own_tool_reply(context, prompt: str):
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
-    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13541,8 +13589,8 @@ def _own_tool_reply(context, prompt: str):
         if named.lower() not in ("my", "the", "monthly", "whole", "total", "overall", "budget", "budgets",
                                  "my budget", "the budget"):  # "left in my budget" is every budget's (its own route)
             return _run_own(context, "budget_left", {"category": named})
-    task_due = _task_due(context, said) or _machine_history(context, said)
-    if task_due:  # sweeps 254 and 256: the model's
+    task_due = _task_due(context, said) or _machine_history(context, said) or _pantry_used(context, said)
+    if task_due:  # sweeps 254, 256 and 259: the model's
         return task_due
     if _GARDEN_DUE.match(said) and getattr(context, "maintenance", None) is not None:  # sweep 246: the model's
         return _garden_due(context)

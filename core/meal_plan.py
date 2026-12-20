@@ -237,8 +237,9 @@ def _line(day_plan_: dict, meal: str = "") -> str:
 
 
 def say(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For "what's for supper tomorrow?" or "what's on the meal plan this week?": his own meal plan read out; when
-    nothing is planned, said so with how to plan one. None for other words, or without the plan's store."""
+    """For "what's for supper tomorrow?" or "what's on the meal plan this week?": his own meal plan read out ("this
+    week" the seven days from today, "next week" the seven after, sweep 259); when nothing is planned, said so with
+    how to plan one. None for other words, or without the plan's store."""
     if getattr(context, "fitness", None) is None:
         return None
     today = today or date.today()
@@ -261,9 +262,11 @@ def say(context, words: str, today: Optional[date] = None) -> Optional[str]:
             day = today if when == "today" else today + timedelta(days=1)
             line = _line(day_plan(context, day))
             return f"{when[:1].upper() + when[1:]}: {line}." if line else f"Nothing's planned for {when}."
+        # the seven days from today ("this week" on a Sunday is the week ahead, never the one ending: sweep 259), or
+        # the seven after that
         start = today + timedelta(days=7) if when == "next week" else today
-        week = week_plan(context, start)
-        lines = [f"{date.fromisoformat(d['date']):%A}: {_line(d)}" for d in week["days"] if d["meals"]]
+        days = [day_plan(context, start + timedelta(days=n)) for n in range(7)]
+        lines = [f"{date.fromisoformat(d['date']):%A}: {_line(d)}" for d in days if d["meals"]]
         if not lines:
             return f"Nothing's on the meal plan for {when} yet."
         return f"The meal plan for {when}: " + "; ".join(lines) + "."
