@@ -10,6 +10,7 @@ on hand?", "Sold 3 loaves of banana bread", "How close am I to freedom?",
 pages in core/web_flock.py, core/freedom.py, core/web_compliance.py), so
 the numbers match and "undo that" takes a change back.
 Eggs over last week, this month or last month are counted from the flock's log (`eggs_between`).
+With no flock, "how many eggs do we have" is the pantry's eggs (sweep 237); `own_words` is a tool's question as said.
 """
 
 from __future__ import annotations
@@ -30,17 +31,35 @@ def _run(context, kind: str, params: dict) -> str:
 # ---------------------------------------------------------------- chickens
 
 
+def own_words(arguments: dict) -> str:
+    """His own words a tool was handed (its question), lower case, without a follow-up's "(after: ...)" tail."""
+    return str(arguments.get("question", "") or "").lower().split(" (after:")[0]
+
+
 def _get_eggs(context, arguments: dict) -> str:
     """Tool get_eggs: for each flock, eggs today and this week, the lay rate from its hens, loose eggs, cartons on
     hand and feed cost a dozen, read from the Chickens page, and when they're laying far below their own normal, that
     with what to check (core/unusual.py), and how long the feed will last (core/feed_runway.py). Asked about last
     week or this month (his words, a follow-up's own first): those eggs from the log (`eggs_between`). Asked whether
-    they pay for the feed with no feed cost logged, that's said.
+    they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237).
     """
     from core.web_flock import flock_page
 
     page = flock_page(context)
     if not page.get("available") or not page["flocks"]:
+        kitchen = getattr(context, "kitchen", None)
+        kept = [p for p in (kitchen.all_pantry_items() if kitchen is not None else [])
+                if re.fullmatch(r"eggs?", p.name.strip(), re.I)]
+        if kept:  # no flock, eggs in the pantry: those (sweep 237: "how many eggs do we have" was "No flock")
+            from core.assistant_domain_actions import _qty
+
+            item = kept[0]
+            return (f"{item.name}: {_qty(item.quantity, item.unit)} in the pantry." if item.quantity else
+                    f"{item.name}: none left in the pantry.")
+        if kitchen is not None and re.search(r"\b(?:do (?:we|i) have|have (?:we|i) got|left|pantry|fridge)\b",
+                                             own_words(arguments)):  # asked what's on hand, never the flock's lay
+            return ("No eggs in your pantry. Say \"we have 2 dozen eggs\" and I'll keep count, or add your flock "
+                    "under Apps → Chickens.")
         return "No flock in MIA yet: add it under Apps → Chickens."
     own = str(arguments.get("question", "") or "").lower().split(" (after:")[0]
     span = _egg_span(own)

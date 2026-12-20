@@ -213,7 +213,10 @@ _ASK_DAY = re.compile(r"^\s*(?:hey mia,?\s+)?what(?:'s| is| are we having| do we
                       r"(?:\s+for)?\s+(?P<meal>breakfast|lunch|dinner|supper)\s*(?P<when>tonight|today|tomorrow(?: night)?|"
                       r"(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?)?\s*[?.!]*\s*$",
                       re.I)
-_ASK_WEEK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) "
+_ASK_WEEK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| do we have| have i got) planned for (?:breakfast|lunch|"
+                       r"dinner|supper|meals)|what(?:'s| is) for (?:breakfast|lunch|dinner|supper)(?= (?:this|next) week)|"
+                       # sweep 237: "what's planned for dinner this week" (the model's)
+                       r"what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) "
                        r"meal plan|what are we (?:eating|having)|show me (?:the|my|our) meal plan|read me (?:the|my|our) "
                        r"meal plan)\s*(?P<when>this week|next week|today|tomorrow|for (?:this|next) week)?\s*[?.!]*\s*$",
                        re.I)

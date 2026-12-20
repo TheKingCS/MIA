@@ -583,9 +583,17 @@ def _action_list_grocery_list(context: AppContext, arguments: dict) -> str:
 
 
 def _action_check_off_grocery_item(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `check_off_grocery_item`: checks items off the grocery list, each matched to one open line. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
+    """Assistant tool `check_off_grocery_item`: checks items off the grocery list, each matched to one open line, or
+    every open line with `everything` ("clear the grocery list", sweep 237). Returns the sentence to say back; an
+    unclear or ambiguous name is asked about, nothing changes."""
     items = _as_list(arguments.get("items")) or _as_list(arguments.get("name"))
     open_items = [g for g in context.kitchen.all_grocery_items() if not g.checked]
+    if str(arguments.get("everything") or "").strip().lower() in ("yes", "true", "1", "all"):
+        if not open_items:
+            return "The grocery list is already empty."
+        for item in open_items:
+            context.kitchen.set_grocery_item_checked(item.item_id, True)
+        return f"Checked off all {len(open_items)} item{'s' if len(open_items) != 1 else ''} on the grocery list."
     if not items:
         return "Which item did you get?"
     done, problems = [], []
@@ -975,6 +983,7 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     """Registers every tool above with the Assistant's registry, with its description, parameters and trigger
     phrases, plus each domain's everyday words and the names of the person's own records (assets, debts, recipes,
     pantry, parts, materials, products), so plain speech reaches the right tools without a trigger phrase.
+    check_off_grocery_item takes `everything` for the whole list (sweep 237), so its items are no longer required.
     add_grocery_item and add_pantry_item are given his words (their guards read them); whats_in_the_freezer reads the
     freezer (core/kitchen_manager.say_freezer). Among
     them money_ahead, the next 13 weeks of money (core/money_ahead.py), budget_left ("am I over budget"; this month's budgets, spent and
@@ -1262,7 +1271,8 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     registry.register(AssistantAction(
         name="check_off_grocery_item", domain="groceries",
         description="Check items off the grocery list once the user has bought them.",
-        parameters=_obj({"items": _list("Items bought.")}, ["items"]),
+        parameters=_obj({"items": _list("Items bought."),
+                          "everything": _s("'yes' to check off the whole list (\"clear the grocery list\").")}, []),
         handler=_action_check_off_grocery_item,
         trigger_phrases=("check off", "i bought the", "cross off"),
     ))

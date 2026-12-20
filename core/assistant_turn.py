@@ -10497,7 +10497,8 @@ _OWN_TOOLS = (
                                  r"eating)(?:\s+for)?\s+(?:breakfast|lunch|dinner|supper)(?:\s+(?:tonight|today|tomorrow(?: "
                                  r"night)?|(?:on\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?))?|"
                                  r"what(?:'s| is) on (?:the|my|our) meal plan|what(?:'s| is) (?:the|my|our) meal plan|what are "
-                                 r"we (?:eating|having)|(?:show|read) me (?:the|my|our) meal plan)(?:\s+(?:this week|next week|"
+                                 r"we (?:eating|having)|what(?:'s| is| do we have| have i got) planned for (?:breakfast|lunch|dinner|supper|meals)|what(?:'s| is) for "
+                                 r"(?:breakfast|lunch|dinner|supper)(?= (?:this|next) week)|(?:show|read) me (?:the|my|our) meal plan)(?:\s+(?:this week|next week|"
                                  r"today|tomorrow|for (?:this|next) week))?\s*[?.!]*\s*$", re.I), True),
     # one project's hours asked (core/project_time, sweep 207: the model's); the gate needs a project of his by name
     ("project_hours", __import__("core.project_time", fromlist=["_TIME_ON"])._TIME_ON, True),
@@ -11679,7 +11680,24 @@ _FORGOT_AT_STORE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i|we) forgot (?:to (?:ge
 _OUT_OF = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:looks like|so|well|ugh),?\s+)?(?:we'?re|i'?m|we are|i am|we|i)\s+"
                      r"(?:all |completely |totally |almost |nearly )?(?:out of|ran out of|have run out of|are out of|"
                      r"are almost out of|almost ran out of|(?:are |is )?(?:running |getting )?low on|(?:are )?running out "
-                     r"of)\s+([a-z][a-z' ,-]{1,40}?)\s*(?:again|now)?\s*[.!]*\s*$", re.I)
+                     r"of|(?:just )?used (?:up )?the last of|finished (?:off )?the last of|used up)\s+(?:the |our |my )?"
+                     # "I used the last of the eggs" (sweep 237: the model's)
+                     r"([a-z][a-z' ,-]{1,40}?)\s*(?:again|now|today|this morning)?\s*[.!]*\s*$", re.I)
+# "plan tacos for dinner tomorrow", "let's have the chili for supper on Friday" (sweep 237: the model's): plan_meal
+_PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?ll have|i'?ll make|we'?re having) (?P<recipe>"
+                             r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
+                             r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
+                             r"(?: night)?\s*[.!]*\s*$", re.I)
+# "we have 2 dozen eggs", "we've got 10 lbs of flour" (sweep 237: the model's): the pantry's count of a food
+_HAVE_FOOD = re.compile(r"^\s*(?:hey mia,?\s+)?(?:we|i) (?:have|'ve got|have got|got|bought|picked up) (?:about |around )?"
+                        r"(?P<n>\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven|eight|nine|ten|a half)(?: (?P<dozen>dozen))?"
+                        r"(?: (?P<unit>lbs?|pounds?|gallons?|cans?|boxes?|bags?|jars?|loaves|bottles?)(?: of)?)? (?P<food>[a-z][a-z "
+                        r"]{1,30}?)(?: (?:in|left in) the (?:pantry|fridge|freezer))?(?: left| now)?\s*[.!]*\s*$", re.I)
+_FOOD_NUMBERS = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+                 "ten": 10, "a half": 0.5}
+# "clear the grocery list" (sweep 237: the model's): every open line checked off, so "undo that" brings them back
+_CLEAR_GROCERIES = re.compile(r"^\s*(?:hey mia,?\s+)?(?:clear|empty|wipe|reset|check off everything on) (?:out )?(?:my |the |"
+                              r"our )?(?:whole |entire )?(?:grocery|shopping) list\s*[.!]*\s*$", re.I)
 # The foods "we're out of ..." takes for the grocery list without asking (the Fable review: a deny-list let "out of
 # the woods", "out of hope" and "out of diesel" through); anything else is the model's, unless it's already in his
 # pantry or on his list.
@@ -12566,8 +12584,10 @@ def _with_part(task: str, part: str) -> str:
 
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
-    words never reach another route; "we're out of milk" and "I forgot the milk at the store" (`_FORGOT_AT_STORE`,
-    sweep 121) put it on the grocery list; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
+    words never reach another route; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
+    store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list; sweep 237: "plan the chili for dinner tomorrow"
+    plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
+    eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
     minutes", sweep 219). Sweep 223: "add the ingredients for venison chili to the grocery list" is his saved recipe's
     missing ingredients (a dish he has no recipe for asked about, never listed as words), "add the venison chili to
@@ -12743,6 +12763,28 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't say the trip's list")
             return None
+    planned = _PLAN_MEAL_SAID.match(said)
+    if planned and getattr(context, "fitness", None) is not None:  # "plan tacos for dinner tomorrow" (sweep 237)
+        meal = planned.group("meal").lower().replace("supper", "dinner")
+        day = (planned.group("day") or "tonight").lower()
+        reply = _run_own(context, "plan_meal", {"recipe": planned.group("recipe").strip(), "meal": meal,
+                                                "day": "today" if day == "tonight" else day})
+        if reply and reply.startswith("I don't see a recipe called"):
+            reply += " Only your saved recipes go on the meal plan."
+        return reply
+    have = _HAVE_FOOD.match(said)
+    if have and getattr(context, "kitchen", None) is not None and _groceries(context, have.group("food").strip()) \
+            and " and " not in have.group("food"):  # "we have 2 dozen eggs" (sweep 237): its count in the pantry
+        n = have.group("n").lower()
+        count = (float(n) if n[0].isdigit() else _FOOD_NUMBERS[n]) * (12 if have.group("dozen") else 1)
+        unit = (have.group("unit") or "").lower()
+        unit = {"pound": "lbs", "pounds": "lbs", "lb": "lbs", "loaves": "loaves"}.get(unit, unit)
+        food = have.group("food").strip()
+        return _run_own(context, "add_pantry_item", {"name": food[:1].upper() + food[1:], "quantity": count,
+                                                      "unit": unit})
+    if _CLEAR_GROCERIES.match(said) and getattr(context, "kitchen", None) is not None:  # sweep 237: the model's
+        reply = _run_own(context, "check_off_grocery_item", {"everything": "yes"})
+        return reply + (" Say \"undo that\" to bring them back." if reply and reply.startswith("Checked off") else "")
     out = _OUT_OF.match(said) or _FORGOT_AT_STORE.match(said)
     if out and _groceries(context, out.group(1).strip()):  # "we're out of milk": the grocery list, never the pantry
         return _run_own(context, "add_grocery_item", {"items": out.group(1).strip(), "question": said})
