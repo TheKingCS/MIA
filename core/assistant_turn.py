@@ -811,7 +811,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     """"Remind me to check the oil Saturday", in code (live sweep, 2026-11-25: offered the alarms, the model called no
     tool and said "You've been reminded"): what and the day his words name (and a time, when said) go on his calendar
     through add_calendar_event, so it's undoable like any change of hers ("add tacos to Tuesday" puts a saved recipe of
-    his on that day's dinner in the meal plan instead, core/recipe_said.plan_said, sweep 197). A time with no day stays the alarms'; a
+    his on that day's dinner in the meal plan instead, core/recipe_said.plan_said, sweep 197; "add a bill for internet 60
+    dollars due on the 15th" is a bill's, never an event, sweep 263). A time with no day stays the alarms'; a
     repeating one ("every Saturday") the model's. None otherwise.
     "Tonight" or "evening" with an hour and no am or pm is the evening's.
     Evening only for "tonight" or a day's evening; "tonight at 12" sets no time.
@@ -842,6 +843,9 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     # "at noon" is 12 pm for every pattern below ("add lunch with Sarah on Tuesday at noon", sweep 242: the model's)
     prompt = re.sub(r"\bat noon\b", "at 12 pm", prompt, flags=re.I)
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
+    if added and re.search(r"\bbills?\b", added.group("what"), re.I) and re.search(r"\$\s?\d|\b\d+(?:\.\d\d)? (?:dollars|bucks)\b",
+                                                                                prompt, re.I):
+        added = None  # "add a bill for internet 60 dollars due on the 15th" is a bill, never an event (sweep 263)
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
         when = added.group("when")
@@ -2370,6 +2374,8 @@ _ADD_BILL_SAID = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set up
                             r" (?P<day>(?:the )?\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|"
                             r"september|october|november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)(?: of the month)?"
                             r"(?P<every>,? (?:every month|each month|monthly))?\s*[.!]?\s*$", re.I)
+# an amount said in words, "60 dollars", "75 bucks" (sweep 263), read as "$60" by the bill routes
+_DOLLARS_SAID = re.compile(r"(?<![$\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d\d)?|\d+(?:\.\d\d)?) (?:dollars|bucks)\b", re.I)
 # "add a $15 bill for the water on the 3rd", "add a $70 internet bill due the 12th" (sweep 231: the amount first went to
 # the model): the same groups as _ADD_BILL_SAID
 _ADD_BILL_FIRST = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set up) (?:a |an )?\$\s?(?P<n>\d{1,3}(?:,\d{3})*"
@@ -2722,7 +2728,7 @@ def _told_reply(context, prompt: str):
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
-    `_ADD_BILL_FIRST`, sweep 231), an upkeep job done whose plural or verb kept it from the task's name ("I rotated
+    `_ADD_BILL_FIRST`, sweep 231; "60 dollars" or "35 bucks" as the amount, `_DOLLARS_SAID`, sweep 263), an upkeep job done whose plural or verb kept it from the task's name ("I rotated
     the tires" is "Tire rotation", sweep 234), eggs collected said in words ("a dozen", `_egg_count_words`, sweep 232), where a
     paper or a
     key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
@@ -3025,7 +3031,8 @@ def _told_reply(context, prompt: str):
             who = owes.group("who") or owes.group("who2")
             return actions.execute(context, "add_iou", {"who": who[:1].upper() + who[1:], "what": owes.group("what") or "",
                                                          "amount": float(owes.group("n").replace(",", ""))})
-        bill = _ADD_BILL_SAID.match(said) or _ADD_BILL_FIRST.match(said)  # the amount first too (sweep 231)
+        dollared = _DOLLARS_SAID.sub(r"$\1", said)  # "60 dollars" as "$60" (sweep 263: it went on the calendar)
+        bill = _ADD_BILL_SAID.match(dollared) or _ADD_BILL_FIRST.match(dollared)  # the amount first too (sweep 231)
         if bill and has("add_bill"):
             # "add a bill for internet, $70 on the 12th every month" (sweep 221: it went to the model): a day of the
             # month alone repeats monthly, a month named once is one time unless "every month" is said
@@ -12629,7 +12636,7 @@ def _paid_this_time(bill, today):
 _MONEY_LEFT = re.compile(r"^\s*(?:hey mia,? )?(?:and\s+|so\s+|ok(?:ay)?,?\s+)?(?:how much money (?:is|do (?:i|we) have|have (?:i|we) "
                          r"got) left(?: over)?(?:\s+(?:this month|for the month|after (?:the |my |those )?bills|to spend))*|"
                          r"(?:how much (?:is|do (?:i|we) have|have (?:i|we) got) left(?: over)?|what(?:'s| is) left)(?:\s+(?:this "
-                         r"month|for the month|after (?:the |my |those )?bills|to spend|in the budget))+)\s*[?.!]*\s*$", re.I)
+                         r"month|for the month|after (?:the |my |those )?bills|to spend|in (?:the|my|our) budget))+)\s*[?.!]*\s*$", re.I)
 _SIDE_HUSTLE = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| would be) a good side (?:hustle|business|gig|income)(?: for "
                           r"me)?|how (?:can|could) i (?:make|earn) (?:some )?(?:extra|side) (?:money|income|cash)|"
                           r"what (?:side hustle|side business) (?:should|could|can) i (?:do|start|try))\s*[?.!]*\s*$", re.I)

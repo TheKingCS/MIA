@@ -4349,7 +4349,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_add_bill(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `add_bill`: adds a bill with an amount, due date, category and recurrence. Returns the reply in words (a missing or unknown name says so, nothing changes).
+        """Assistant tool `add_bill`: adds a bill with an amount, due date, category and recurrence. Returns the reply in words ("Added the Internet bill: $60.00, due Friday, Jan 15, 2027, repeating monthly.", sweep 263: never the ISO date; a missing or unknown name says so, nothing changes).
         Never added with no amount, a generic name ("bill reminders") or a day that doesn't read."""
         name = str(arguments.get("name", "")).strip()
         if not name:
@@ -4377,7 +4377,16 @@ class AssistantTools:
             name=name, amount=float(amount), due_date=due_date, category=category, recurrence=recurrence,
         )
         recurrence_part = f", repeating {bill.recurrence}" if bill.recurrence else ""
-        return f"Bill '{bill.name}' added for {money(bill.amount, '.2f')} due {bill.due_date}{recurrence_part}."
+        from datetime import date as _date
+
+        from core.calendar_move import day_said
+
+        try:  # the day in words, never "2027-01-15" (sweep 263)
+            due = day_said(_date.fromisoformat(str(bill.due_date)[:10]))
+        except ValueError:
+            due = str(bill.due_date)
+        said = re.sub(r"\s*bill$", "", bill.name, flags=re.I) or bill.name
+        return f"Added the {said} bill: {money(bill.amount, '.2f')}, due {due}{recurrence_part}."
 
     @staticmethod
     def _action_list_bills(context: AppContext, arguments: dict) -> str:
