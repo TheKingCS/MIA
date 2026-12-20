@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2956 files, 594,398 lines; 2956 files describe themselves; 29,446 of 29,593 classes and functions are documented.
+2957 files, 594,524 lines; 2957 files describe themselves; 29,451 of 29,598 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 332,941 lines; 13,808 of 13,886 classes and functions documented
+973 files, 333,026 lines; 13,810 of 13,888 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1559 files, 174,548 lines; 13,186 of 13,255 classes and functions documented
+1560 files, 174,589 lines; 13,189 of 13,258 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2173,6 +2173,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_eleven.py`: A two-hundred-and-eleventh mixed day (2026-12-19): the truck and the garage.
 - `tests/test_mixed_day_sweep_two_hundred_and_fifteen.py`: A two-hundred-and-fifteenth mixed day (2026-12-19): cooking and the kitchen.
 - `tests/test_mixed_day_sweep_two_hundred_and_fifty.py`: Mixed day sweep two hundred and fifty (2026-12-20), the shop's products: "what's the price of the cutting board", "what products do I have" and "add a new product: cherry spoon, $25" went to the model. A product of his asked by price says its price and stock (a plural either way), what he has for sa
+- `tests/test_mixed_day_sweep_two_hundred_and_fifty_eight.py`: Mixed day sweep two hundred and fifty-eight (2026-12-20), more about people: "how old is Sarah", "Sarah was born in 1990", "add a gift idea for Sarah: a cast iron skillet", "what gift ideas do I have for Sarah", "Sarah is my sister", "who is Sarah" and "how many people do I have" went to the model. 
 - `tests/test_mixed_day_sweep_two_hundred_and_fifty_five.py`: Mixed day sweep two hundred and fifty-five (2026-12-20), the truck and the mower: "add a task to change the truck's air filter every 6 months" became a mission, "what maintenance is due this week" listed a job due in 12 days, and "when is the mower blade sharpening due" went to the model. "Add a tas
 - `tests/test_mixed_day_sweep_two_hundred_and_fifty_four.py`: Mixed day sweep two hundred and fifty-four (2026-12-20), an ordinary Sunday: "move my dentist appointment to friday" moved the Doctor Appointment (they share only "appointment"), and "when is the truck's oil change due", "when do I need to renew the tags on the truck" and "how long until thanksgivin
 - `tests/test_mixed_day_sweep_two_hundred_and_fifty_one.py`: Mixed day sweep two hundred and fifty-one (2026-12-20), more of the shop: "mark the cutting board sold out", "I sold 2 cutting boards at the craft fair for $160", "how much did I make at the craft fair", "how much have cutting boards made me this year", "set the cutting board price to $45" and "what

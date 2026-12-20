@@ -81,6 +81,19 @@ _PHONE_SET = re.compile(_LEAD + _NAME + r"'s (?:phone |cell |cell phone |mobile 
 _EMAIL_SET = re.compile(_LEAD + _NAME + r"'s email(?: address)? is (?P<email>[\w.+-]+@[\w-]+(?:\.[\w-]+)+)" + _END, re.I)
 _GIFT_ASK = re.compile(_LEAD + r"(?:(?:any |got any |what are some )?gift ideas? for|what (?:should|can|could) i (?:get|buy|"
                        r"give)) " + _NAME + r"(?: for (?:(?:his|her|their) birthday|christmas|the holidays))?" + _END, re.I)
+# sweep 258 (each went to the model): how old someone is now, the year they were born, a gift idea kept and the ideas
+# asked, who they are to him, who someone is, how many people he has and someone taken off
+_AGE_NOW = re.compile(_LEAD + r"how old is " + _NAME + r"(?: now)?" + _END, re.I)
+_BORN_IN = re.compile(_LEAD + _NAME + r" was born in (?P<year>(?:19|20)\d\d)" + _END, re.I)
+_GIFT_SET = re.compile(_LEAD + r"(?:add|save|put down|note) (?:a )?gift idea for " + _NAME + r"(?::|,| -)? (?:an? |the |some )?"
+                       r"(?P<what>[a-z][a-z0-9 ,'&-]{2,60}?)" + _END, re.I)
+_GIFT_IDEAS_ASK = re.compile(_LEAD + r"what gift ideas? (?:do i have|have i got|did i save) for " + _NAME + _END, re.I)
+_IS_MY = re.compile(_LEAD + _NAME + r" is my (?P<rel>" + r"(?:best friend|friend|sister|brother|mom|mother|dad|father|wife|"
+                    r"husband|son|daughter|aunt|uncle|cousin|niece|nephew|grandma|grandmother|grandpa|grandfather|"
+                    r"neighbor|coworker|boss|girlfriend|boyfriend|partner)" + r")" + _END, re.I)
+_WHO_IS = re.compile(_LEAD + r"who(?:'s| is) " + _NAME + _END, re.I)
+_PEOPLE_COUNT = re.compile(_LEAD + r"how many (?:people|contacts) (?:do i have|are in my (?:people|contacts)|have i "
+                           r"(?:got|saved))" + _END, re.I)
 _NEWS_ASK = re.compile(_LEAD + r"what(?:'s| is) (?:new|going on|happening) with " + _NAME + _END, re.I)
 
 
@@ -142,6 +155,43 @@ def _birthday(person, today: date, age: bool = False) -> str:
     return out
 
 
+def _age_now(person, today: date) -> str:
+    """How old someone is today, from a birthday with its year; without one, what's known and how to give the year
+    (sweep 258)."""
+    from core.assistant_life_actions import _NO_YEAR
+
+    if not person.birthday:
+        return (f"I don't have {person.name}'s birthday. Say \"{person.name}'s birthday is March 3, 1990\" and I'll "
+                "know the age.")
+    try:
+        born = date.fromisoformat(person.birthday)
+    except ValueError:
+        return f"I can't read {person.name}'s birthday ({person.birthday}) as a date."
+    if born.year == _NO_YEAR:
+        return (f"I have {person.name}'s birthday ({born:%B} {born.day}) but not the year. Say \"{person.name} was "
+                "born in 1990\" and I'll know the age.")
+    age = today.year - born.year - (1 if (today.month, today.day) < (born.month, born.day) else 0)
+    return f"{person.name} is {age}."
+
+
+def _who_is(person, today: date) -> str:
+    """Who someone is to him, from his People: who they are, their birthday, what they like and their latest news
+    (sweep 258)."""
+    from core.assistant_life_actions import speak_birthday
+
+    parts = [f"{person.name} is your {person.relationship}." if person.relationship else
+             f"{person.name} is in your People."]
+    if person.birthday:
+        parts.append(f"Birthday {speak_birthday(person.birthday).split(',')[0]}.")
+    likes = [ln for ln in person.favorite_things.strip().splitlines() if ln.strip()]
+    if likes:
+        parts.append("Likes " + ", ".join(likes[-3:]) + ".")
+    news = [ln for ln in person.notes.strip().splitlines() if ln.strip()]
+    if news:
+        parts.append("Latest: " + news[-1] + ".")
+    return " ".join(parts)
+
+
 def _since(iso: str, today: date) -> Optional[int]:
     """Days since an ISO date, or None when there's none."""
     try:
@@ -154,7 +204,8 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """Who owes him money, a birthday (asked, or kept, sweep 235), the age turning, birthdays coming up (whose is next),
     someone added, a contact kept or asked about, who he hasn't talked to, what someone likes (kept or asked) or gift
     ideas for them, their email or phone number (kept or asked) and their news (kept or asked), for someone in his People (see the
-    module); None otherwise."""
+    module); how old someone is now, the year they were born, a gift idea kept and the ideas asked, who they are to
+    him, who someone is and how many people he has (sweep 258); None otherwise."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
     if _OWED.match(said):  # "does anyone owe me money?": his IOUs (DEC-0301)
@@ -187,8 +238,16 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             parts.append(f"{p.name} (" + ("no catch-up logged" if days is None else "today" if days == 0 else
                                           "yesterday" if days == 1 else f"{days} days ago") + ")")
         return "Longest since you caught up: " + ", ".join(parts) + "."
+    people_store = getattr(context, "relationships", None)
+    if _PEOPLE_COUNT.match(said) and people_store is not None:
+        names = sorted(p.name for p in people_store.all_people())
+        if not names:
+            return "You don't have anyone in People yet. Say \"add my sister Sarah\" to start."
+        return (f"{len(names)} {'person' if len(names) == 1 else 'people'} in your People: " + ", ".join(names[:10])
+                + (f", and {len(names) - 10} more." if len(names) > 10 else "."))
     for pattern in (_BIRTHDAY, _TURNING, _CAUGHT, _LAST, _LIKES, _LIKES_ASK, _NEWS, _NEWS_ASK, _BIRTHDAY_SET, _EMAIL_ASK,
-                    _EMAIL_SET, _GIFT_ASK, _PHONE_ASK, _PHONE_SET):
+                    _EMAIL_SET, _GIFT_ASK, _PHONE_ASK, _PHONE_SET, _AGE_NOW, _BORN_IN, _GIFT_SET, _GIFT_IDEAS_ASK,
+                    _IS_MY, _WHO_IS):
         found = pattern.match(said)
         if not found:
             continue
@@ -212,6 +271,32 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             return _run(context, "update_person", {"name": person.name, "birthday": found.group("when")})
         if pattern is _EMAIL_SET:
             return _run(context, "update_person", {"name": person.name, "email": found.group("email")})
+        if pattern is _AGE_NOW:
+            return _age_now(person, today)
+        if pattern is _BORN_IN:
+            from core.assistant_life_actions import _NO_YEAR
+
+            if not person.birthday:
+                return (f"I don't have {person.name}'s birthday yet, only the year. Say \"{person.name}'s birthday is "
+                        f"March 3, {found.group('year')}\" and I'll keep it whole.")
+            day = date.fromisoformat(person.birthday)
+            if day.year != _NO_YEAR and day.year != int(found.group("year")):
+                return (f"I have {person.name}'s birthday as {person.birthday}. Say \"{person.name}'s birthday is "
+                        f"{day:%B} {day.day}, {found.group('year')}\" to change it.")
+            return _run(context, "update_person", {"name": person.name,
+                                                   "birthday": f"{found.group('year')}-{day:%m-%d}"})
+        if pattern is _GIFT_SET:
+            return _run(context, "update_person", {"name": person.name, "gift_idea": found.group("what").strip()})
+        if pattern is _IS_MY:
+            return _run(context, "update_person", {"name": person.name, "relationship": found.group("rel").lower()})
+        if pattern is _WHO_IS:
+            return _who_is(person, today)
+        if pattern is _GIFT_IDEAS_ASK:
+            ideas = [ln for ln in person.gift_ideas.strip().splitlines() if ln.strip()]
+            if not ideas:
+                return (f"No gift ideas saved for {person.name} yet. Say \"add a gift idea for {person.name}: a cast "
+                        "iron skillet\" and I'll keep it.")
+            return f"Gift ideas for {person.name}: " + "; ".join(ideas[-6:]) + "."
         if pattern is _PHONE_SET:
             return _run(context, "update_person", {"name": person.name, "phone": found.group("phone")})
         if pattern is _PHONE_ASK:
