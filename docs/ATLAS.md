@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2948 files, 593,542 lines; 2948 files describe themselves; 29,409 of 29,556 classes and functions are documented.
+2949 files, 593,629 lines; 2949 files describe themselves; 29,414 of 29,561 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 332,390 lines; 13,795 of 13,873 classes and functions documented
+973 files, 332,445 lines; 13,797 of 13,875 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1551 files, 174,243 lines; 13,162 of 13,231 classes and functions documented
+1552 files, 174,275 lines; 13,165 of 13,234 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2172,6 +2172,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_eighteen.py`: A two-hundred-and-eighteenth mixed day (2026-12-19): health, sleep and how he feels.
 - `tests/test_mixed_day_sweep_two_hundred_and_eleven.py`: A two-hundred-and-eleventh mixed day (2026-12-19): the truck and the garage.
 - `tests/test_mixed_day_sweep_two_hundred_and_fifteen.py`: A two-hundred-and-fifteenth mixed day (2026-12-19): cooking and the kitchen.
+- `tests/test_mixed_day_sweep_two_hundred_and_fifty.py`: Mixed day sweep two hundred and fifty (2026-12-20), the shop's products: "what's the price of the cutting board", "what products do I have" and "add a new product: cherry spoon, $25" went to the model. A product of his asked by price says its price and stock (a plural either way), what he has for sa
 - `tests/test_mixed_day_sweep_two_hundred_and_five.py`: A two-hundred-and-fifth mixed day (2026-12-19): practice and learning.
 - `tests/test_mixed_day_sweep_two_hundred_and_forty.py`: Mixed day sweep two hundred and forty (2026-12-20): the house and his machines said in everyday words.
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_eight.py`: Mixed day sweep two hundred and forty-eight (2026-12-20), the everyday: "set an alarm for 6am" was read as moving an alarm called "an" ("I don't have an alarm called 'an'"), and "set another alarm for 6:30" went to the model. A new alarm said with "an" or "another" is a new one; moving one by name s

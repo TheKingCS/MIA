@@ -11839,6 +11839,50 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# his products, asked and added (sweep 250: each went to the model): a product's price, what he has for sale, and
+# "add a new product: cherry spoon, $25"
+_PRODUCT_PRICE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) the price (?:of|on) (?:the |my |a |an )?"
+                                r"(?P<a>[a-z][a-z' -]{1,40}?)|how much do (?:i|we) (?:sell|charge for|get for) (?:the |my |a |an )?"
+                                r"(?P<b>[a-z][a-z' -]{1,40}?)(?: for)?|what do (?:i|we) (?:charge|get|ask) for (?:the |my |a |an )?"
+                                r"(?P<c>[a-z][a-z' -]{1,40}?)|what(?:'s| is| are) (?:my |the )?(?P<d>[a-z][a-z' -]{1,40}?) "
+                                r"(?:selling|going) for)\s*[?.!]*\s*$", re.I)
+_PRODUCTS_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what products do (?:i|we) (?:have|make|sell)|what do (?:i|we) have "
+                           r"(?:for sale|in stock|to sell)|what(?:'s| is) (?:for sale|in stock)|how much (?:inventory|stock) "
+                           r"do (?:i|we) have(?: for sale| to sell)?|(?:list|show me) (?:my|our) products)\s*[?.!]*\s*$",
+                           re.I)
+_ADD_PRODUCT = re.compile(r"^\s*(?:hey mia,?\s+)?add (?:a |another )?(?:new )?product(?::| called| named|,)?\s+"
+                          r"(?P<name>[a-z][a-z' -]{1,40}?)(?:,| for| at| priced at)\s*\$\s?(?P<price>\d[\d,]*(?:\.\d{1,2})?)"
+                          r"(?: each)?\s*[.!]?\s*$", re.I)
+
+
+def _product_named(context, words: str):
+    """His one product those words name: its whole name, any case, a plural either way ("cutting boards" is
+    Cutting Board); None when none or more than one fits."""
+    products = getattr(context, "products", None)
+    if products is None:
+        return None
+    want = re.sub(r"(?<=[a-z])s$", "", words.strip().lower())
+    fits = [p for p in products.all_products() if re.sub(r"(?<=[a-z])s$", "", p.name.strip().lower()) == want]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _product_price(context, said: str):
+    """A product of his asked by price (`_PRODUCT_PRICE_ASK`, sweep 250): its price and how many are in stock; one
+    with no price said so; None when the words aren't that or name no product of his (the store prices keep it)."""
+    found = _PRODUCT_PRICE_ASK.match(said)
+    if not found:
+        return None
+    product = _product_named(context, next(g for g in found.groups() if g))
+    if product is None:
+        return None
+    from core.region import money
+
+    stock = f" {product.quantity_in_stock:g} in stock." if product.quantity_in_stock else " None in stock right now."
+    if not product.base_price:
+        return f"{product.name} has no price saved yet. Say \"the {product.name.lower()} sells for $40\" to set one.{stock}"
+    return f"{product.name}: {money(product.base_price, ',.2f')} each.{stock}"
+
+
 # one budget asked by name (sweep 247: "what's my budget for groceries" went to the model): budget_left with it
 _BUDGET_FOR = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:my|the|our) (?:monthly )?budget (?:for|on) "
                          r"(?P<a>[a-z][a-z' &-]{1,25}?)|what(?:'s| is) (?:my|the|our) (?P<b>[a-z][a-z' &-]{1,25}?) budget|how "
@@ -12905,7 +12949,8 @@ def _own_tool_reply(context, prompt: str):
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
     toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; "what's my
-    budget for groceries", `_BUDGET_FOR`, sweep 247; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
+    `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13103,6 +13148,16 @@ def _own_tool_reply(context, prompt: str):
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
+    priced = _product_price(context, said)
+    if priced:  # sweep 250: the model's
+        return priced
+    if _PRODUCTS_ASK.match(said) and getattr(context, "products", None) is not None:  # sweep 250: the model's
+        return _run_own(context, "list_products", {})
+    new_product = _ADD_PRODUCT.match(said)
+    if new_product and getattr(context, "products", None) is not None:  # sweep 250: the model's
+        name = new_product.group("name").strip()
+        return _run_own(context, "add_product", {"name": name[:1].upper() + name[1:],
+                                                 "base_price": float(new_product.group("price").replace(",", ""))})
     budget_asked = _BUDGET_FOR.match(said)
     if budget_asked and getattr(context, "budget", None) is not None:  # sweep 247: the model's
         named = next(g for g in budget_asked.groups() if g).strip()
