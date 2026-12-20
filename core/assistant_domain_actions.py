@@ -797,6 +797,24 @@ def _action_adjust_product_stock(context: AppContext, arguments: dict) -> str:
     return f"{verb} {abs(delta):g} {product.name}. {updated.quantity_in_stock:g} in stock."
 
 
+def _action_set_product_price(context: AppContext, arguments: dict) -> str:
+    """Assistant tool `set_product_price`: sets a finished product's own selling price (its listings keep theirs), as
+    the Workshop screen's product edit does. Returns the sentence to say back; an unclear name or a price below zero
+    is asked about, nothing changes."""
+    product, error = resolve_by_name(context.products.all_products(), str(arguments.get("name", "")), lambda p: p.name, "product")
+    if error:
+        return error
+    price = _num(arguments.get("price"))
+    if price is None or price < 0:
+        return f"What should {product.name} sell for?"
+    from core.region import money
+
+    was = product.base_price
+    context.products.update_product(product.product_id, base_price=float(price))
+    before = f" (was {money(was, ',.2f')})" if was else ""
+    return f"{product.name} now sells for {money(price, ',.2f')}{before}."
+
+
 def _run_action(context, kind: str, params: dict) -> str:
     """Runs an action kind as its screen would (its describe checks it first); a refusal is said back."""
     from core.actions import run_as_tool
@@ -983,6 +1001,7 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     """Registers every tool above with the Assistant's registry, with its description, parameters and trigger
     phrases, plus each domain's everyday words and the names of the person's own records (assets, debts, recipes,
     pantry, parts, materials, products), so plain speech reaches the right tools without a trigger phrase.
+    set_product_price sets a product's own price (sweep 251).
     check_off_grocery_item takes `everything` for the whole list (sweep 237), so its items are no longer required.
     add_grocery_item and add_pantry_item are given his words (their guards read them); whats_in_the_freezer reads the
     freezer (core/kitchen_manager.say_freezer). Among
@@ -1384,6 +1403,13 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
         parameters=_obj({"name": _s("The product."), "delta": _n("Change in stock, e.g. 5 or -1.")}, ["name", "delta"]),
         handler=_action_adjust_product_stock,
         trigger_phrases=("made more", "in stock", "more cutting boards"),
+    ))
+    registry.register(AssistantAction(
+        name="set_product_price", domain="products",
+        description="Set a finished product's own selling price (not a listing's price on one platform).",
+        parameters=_obj({"name": _s("The product."), "price": _n("The new price.")}, ["name", "price"]),
+        handler=_action_set_product_price,
+        trigger_phrases=("sells for", "set the price", "change the price", "raise the price", "lower the price"),
     ))
     registry.register(AssistantAction(
         name="list_product", domain="products",

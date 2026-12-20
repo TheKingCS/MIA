@@ -72,7 +72,8 @@ def test_a_product_sold_and_cords_cut_are_kept():
     products = E(all_products=lambda: [E(name="Cutting Board")])
     assistant_turn._told_reply(E(assistant_actions=actions, products=products, craft_recipes=None),
                                "sold a cutting board for $45 at the market")
-    assert actions.ran[0] == ("record_sale", {"product_name": "Cutting Board", "quantity": 1.0, "amount": 45.0})
+    assert actions.ran[0] == ("record_sale", {"product_name": "Cutting Board", "quantity": 1.0, "amount": 45.0,
+                                              "where": "the market"})  # where it sold is kept (sweep 251)
     items = []
     inventory = E(all_items=lambda: items)
     real = actions.execute

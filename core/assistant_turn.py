@@ -19,7 +19,8 @@ A model reply that only says the person's words back (`echoes`) is replaced by a
 that claims a change no tool made is said honestly (core/claim_check.py). A tool's date the model fills is the day
 his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes on his calendar in code
 (`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`), and whether a
-saved recipe of his uses the foods he names (`found_words_need_recipes`).
+saved recipe of his uses the foods he names (`found_words_need_recipes`). His shop by voice, a product sold out,
+its price set and the takings at a place or from one product, is `_shop_said` (sweep 251).
 """
 
 from __future__ import annotations
@@ -2541,11 +2542,14 @@ _HEN_LOST = re.compile(r"^\s*(?:one of (?:the|my|our) (?:hens|chickens)|(?:the|m
                        r"opossum|weasel|bobcat) (?:got|killed|took) (?:one of (?:the|my|our) (?:hens|chickens)|(?:a|my|"
                        r"our|the) (?:hen|chicken))"
                        r"(?: last night| today| overnight)?\s*[.!]?\s*$", re.I)
+# where it sold, before or after the amount ("at the craft fair", "on Etsy", sweep 251: the model's), kept with a
+# product sale; never a day ("on Monday")
+_SOLD_WHERE = (r"(?: (?:at|on) (?!(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|the weekend|today|"
+               r"yesterday)\b)(?P<{}>(?:the )?[a-z][a-z' -]{{1,30}}?))?")
 _SOLD_ONE = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?P<q>an?|one|two|three|four|five|\d+) (?P<n>[a-z][a-z' -]{1,40}?)"
-                       r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for "  # "$15" or "15 dollars" (sweep 216)
-                       r"\$?\s?(?P<a>\d+(?:\.\d{1,2})?)(?: dollars| bucks)?(?: (?:at|on) (?:the )?(?:market|farmers market|"
-                       r"etsy|stand))?"
-                       r"\s*[.!]?\s*$", re.I)
+                       r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))?" + _SOLD_WHERE.format("w") + " for "  # "15 dollars" (sweep 216)
+                       r"\$?\s?(?P<a>\d+(?:\.\d{1,2})?)(?: dollars| bucks)?" + _SOLD_WHERE.format("w2") +
+                       r"(?: today| yesterday| this morning)?\s*[.!]?\s*$", re.I)
 # "I sold eggs for $25": no count said (sweep 195: went to the model)
 _SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |a few |a bunch of )?(?:(?P<k>[a-z]+) )?eggs"
                              r"(?: to (?P<who>[a-z]+(?: [a-z]+)?))? for \$?\s?(?P<a>\d+(?:\.\d{1,2})?)(?: dollars| bucks)?"
@@ -2691,7 +2695,8 @@ def _told_reply(context, prompt: str):
     (`_EGGS_LAID`: log_eggs, "log 12 eggs today" too; never eggs he got at the store), one hen lost (`_HEN_LOST`: the hen_lost tool, so undo
     takes it back, with what took her; never a plural, which is the model's), one of his products sold (`_SOLD_ONE`:
     record_sale for a product, sell_goods for a batch good, by its own name; "to Sarah" read, said back when a product
-    sale can't keep who bought it) and cords of firewood cut or bought
+    sale can't keep who bought it; where it sold, "at the craft fair" or "on Etsy" before or after the amount, kept
+    with a product sale, sweep 251) and cords of firewood cut or bought
     (`_CORDS_CUT`: his one firewood record by the cord, or a new one; never wood stacked or split, already counted)
     or burned (`_CORDS_BURNED`: off that one record, whole cords; none or two such records are the model's),
     and (a whole-turn sweep, 2026-12-03) the solar's, propane's or generator's reading (`_ENERGY_SAID`:
@@ -3072,8 +3077,11 @@ def _told_reply(context, prompt: str):
             products = getattr(context, "products", None)
             product = by_name(products.all_products(), name) if products is not None else None
             if product is not None and has("record_sale"):  # its own name: "shelves" is the Shelf
+                where = (found.group("w") or found.group("w2") or "").strip()
+                if where and not where.lower().startswith("the "):
+                    where = where.title()  # "on etsy": Etsy
                 done = actions.execute(context, "record_sale", {"product_name": product.name, "quantity": qty,
-                                                                "amount": amount})
+                                                                "amount": amount, **({"where": where} if where else {})})
                 who = (found.group("who") or "").strip()
                 if who and str(done).startswith("Recorded"):  # a product sale keeps no buyer: said, never dropped unsaid
                     done += (f" Who bought it isn't kept with a product sale: add {who.title()} in Business, Customers, "
@@ -11883,6 +11891,128 @@ def _product_price(context, said: str):
     return f"{product.name}: {money(product.base_price, ',.2f')} each.{stock}"
 
 
+# his shop by voice (sweep 251: each went to the model): a product sold out, its price set, and the takings at a place
+# or from one product
+_NAME = r"[a-z][a-z' -]{1,40}?"
+_SOLD_OUT = re.compile(r"^\s*(?:hey mia,?\s+)?(?:mark (?:the |my |our )?(?P<a>" + _NAME + r") (?:as )?sold out|(?:we'?re|i'?m|"
+                       r"we are|i am) (?:all |completely )?(?:out of|sold out of) (?:the |my |our )?(?P<b>" + _NAME + r")|"
+                       r"(?:the |my |our )?(?P<c>" + _NAME + r") (?:is|are) sold out)(?: now| again)?\s*[.!]*\s*$", re.I)
+_SET_PRICE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:set|change|make|raise|lower|drop) (?:the )?price (?:of|on|for) (?:the |"
+                        r"my |our )?(?P<a>" + _NAME + r") to|(?:set|change|raise|lower|drop) (?:the |my |our )?(?P<b>" + _NAME
+                        + r") (?:price )?to|(?:the |my |our )?(?P<c>" + _NAME + r") (?:sells?|goes|go) for|(?:the |my |our )?"
+                        r"(?P<d>" + _NAME + r") price (?:is|should be))\s*\$\s?(?P<p>\d[\d,]*(?:\.\d{1,2})?)"
+                        r"(?: each| apiece)?(?: now| from now on)?\s*[.!]*\s*$", re.I)
+_SPAN = r"(?P<span> today| this (?:week|month|year)| last (?:week|month|year)| so far(?: this year)?)?"
+_TAKINGS = re.compile(r"^\s*(?:hey mia,?\s+)?(?:how much did (?:i|we) (?:make|take in|bring in|earn|sell) (?:at|on|from) "
+                      r"(?:the |my |our )?(?P<a>[a-z][a-z' -]{1,30}?)|what(?:'s| is| was| were) (?:my|our) (?P<b>[a-z][a-z' -]"
+                      r"{1,30}?) (?:revenue|sales|takings|income)|how much (?:have|has|did) (?:the |my |our )?(?P<c>" + _NAME
+                      + r") (?:made|brought in|earned)(?: me| us)?)" + _SPAN + r"\s*[?.!]*\s*$", re.I)
+# a place asked for with nothing sold there yet is still his shop's, said so (never "at work", which is the model's)
+_SHOP_PLACE = re.compile(r"\b(?:etsy|fair|market|show|festival|stand|booth|shop|online|website|marketplace|bazaar|"
+                         r"expo|pop-?up)\b", re.I)
+
+
+def _since(span: str, today=None):
+    """The first day a span covers ("this month": the 1st) and its last, as ISO dates; everything when no span."""
+    from datetime import date, timedelta
+
+    today = today or date.today()
+    span = (span or "").strip().lower()
+    if span == "today":
+        return today.isoformat(), today.isoformat()
+    if span == "this week":
+        return (today - timedelta(days=today.weekday())).isoformat(), today.isoformat()
+    if span == "last week":
+        start = today - timedelta(days=today.weekday() + 7)
+        return start.isoformat(), (start + timedelta(days=6)).isoformat()
+    if span == "this month":
+        return today.replace(day=1).isoformat(), today.isoformat()
+    if span == "last month":
+        end = today.replace(day=1) - timedelta(days=1)
+        return end.replace(day=1).isoformat(), end.isoformat()
+    if span in ("this year", "so far", "so far this year"):
+        return today.replace(month=1, day=1).isoformat(), today.isoformat()
+    if span == "last year":
+        return date(today.year - 1, 1, 1).isoformat(), date(today.year - 1, 12, 31).isoformat()
+    return "", "9999-12-31"
+
+
+def money_said(amount) -> str:
+    """An amount in his currency with cents, as the shop's replies say it."""
+    from core.region import money
+
+    return money(float(amount or 0), ',.2f')
+
+
+def _product_named_as(name: str, product_name: str) -> bool:
+    """Whether a name is a product's, any case, a plural either way."""
+    def one(text: str) -> str:
+        """The name lowercased, without a plural s."""
+        return re.sub(r"(?<=[a-z])s$", "", text.strip().lower())
+
+    return one(name) == one(product_name)
+
+
+def _shop_said(context, said: str):
+    """His shop by voice (sweep 251): a product marked sold out (its stock to 0, adjust_product_stock; "we're out of
+    eggs" stays the grocery list's when his pantry has them too), its own price
+    set (set_product_price), and what sold at a place (sales kept "Sold at <place>" by record_sale) or from one
+    product, over a span. None when the words aren't that or name no product of his; a place with nothing sold there
+    is answered only when it's a shop's (`_SHOP_PLACE`), so "how much did I make at work" stays the model's."""
+    if getattr(context, "products", None) is None:
+        return None
+    found = _SOLD_OUT.match(said)
+    if found:
+        product = _product_named(context, next(g for g in found.groups() if g))
+        if product is None:
+            return None
+        kitchen = getattr(context, "kitchen", None)
+        if found.group("b") and "sold out" not in said.lower() and kitchen is not None and any(
+                _product_named_as(item.name, product.name) for item in kitchen.all_pantry_items()):
+            return None  # "we're out of eggs" with eggs in his pantry too: the grocery list's (`_OUT_OF`)
+        if not product.quantity_in_stock:
+            return f"{product.name} is already at 0 in stock."
+        had = product.quantity_in_stock
+        done = _run_own(context, "adjust_product_stock", {"name": product.name, "delta": -had})
+        return (f"{product.name} is marked sold out: 0 in stock (there were {had:g})."
+                if done and str(done).startswith("Removed") else done)
+    found = _SET_PRICE.match(said)
+    if found:
+        product = _product_named(context, next(g for g in found.groups()[:4] if g))
+        if product is None:
+            return None
+        if abs(float(product.base_price or 0) - float(found.group("p").replace(",", ""))) < 0.005:
+            return f"{product.name} already sells for {money_said(product.base_price)}."
+        return _run_own(context, "set_product_price", {"name": product.name,
+                                                       "price": float(found.group("p").replace(",", ""))})
+    found = _TAKINGS.match(said)
+    ledger = getattr(context, "ledger", None)
+    if not found or ledger is None:
+        return None
+    from core.region import money
+
+    words = next(g for g in (found.group("a"), found.group("b"), found.group("c")) if g).strip()
+    start, end = _since(found.group("span"))
+    span = (found.group("span") or "").strip()
+    when = f" {span}" if span else ""
+    entries = [e for e in ledger.all_revenue() if start <= (e.date or "")[:10] <= end]
+    product = _product_named(context, words)
+    if product is not None:
+        sold = [e for e in entries if e.product_id == product.product_id]
+        if not sold:
+            return f"No {product.name} sales recorded{when}."
+        count = sum(e.quantity_sold for e in sold)
+        return (f"{product.name} brought in {money(sum(e.amount for e in sold), ',.2f')}{when}: {count:g} sold over "
+                f"{len(sold)} sale{'s' if len(sold) != 1 else ''}.")
+    place = re.sub(r"^(?:the|my|our) ", "", words.lower())
+    shown = place.title() if " " not in place else f"the {place}"  # "Etsy", "the craft fair"
+    sold = [e for e in entries if place in f"{e.description} {e.notes}".lower()]
+    if not sold:
+        return f"No sales at {shown} recorded{when}." if _SHOP_PLACE.search(place) else None
+    return (f"You took in {money(sum(e.amount for e in sold), ',.2f')} at {shown}{when}, over {len(sold)} "
+            f"sale{'s' if len(sold) != 1 else ''}.")
+
+
 # one budget asked by name (sweep 247: "what's my budget for groceries" went to the model): budget_left with it
 _BUDGET_FOR = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:my|the|our) (?:monthly )?budget (?:for|on) "
                          r"(?P<a>[a-z][a-z' &-]{1,25}?)|what(?:'s| is) (?:my|the|our) (?P<b>[a-z][a-z' &-]{1,25}?) budget|how "
@@ -12950,7 +13080,8 @@ def _own_tool_reply(context, prompt: str):
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
     toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; "what's my
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
-    `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
+    a place or from one product, `_shop_said`, sweep 251; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13148,8 +13279,8 @@ def _own_tool_reply(context, prompt: str):
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
-    priced = _product_price(context, said)
-    if priced:  # sweep 250: the model's
+    priced = _product_price(context, said) or _shop_said(context, said)
+    if priced:  # sweeps 250 and 251: the model's
         return priced
     if _PRODUCTS_ASK.match(said) and getattr(context, "products", None) is not None:  # sweep 250: the model's
         return _run_own(context, "list_products", {})
