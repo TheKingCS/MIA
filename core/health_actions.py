@@ -83,14 +83,15 @@ OZ_PER = {"glass": 8, "glasses": 8, "cup": 8, "cups": 8, "oz": 1, "ounce": 1, "o
 
 
 def _water_log(context, params) -> str:
-    """Does water.log: an amount in a unit (glasses, cups, bottles, ounces, liters...) added to the day's water."""
+    """Does water.log: an amount in a unit (glasses, cups, bottles, ounces, liters...) added to the day's water, said back
+    as the day's ounces and about how many glasses ("about 8", never "8.0": sweep 244)."""
     amount = _num(params.get("amount"))
     unit = str(params.get("unit") or "glass").strip().lower()
     if not amount or amount <= 0 or unit not in OZ_PER:
         raise ActionError("How much water, in glasses, cups, bottles, ounces or liters?")
     _call(_store(context).log_water, amount * OZ_PER[unit], params.get("day") or None)
     total = _store(context).water_on(params.get("day") or None)
-    return f"Logged. {total:g} oz of water today (about {total / 8:.1f} glasses)." if not params.get("day") else \
+    return f"Logged. {total:g} oz of water today (about {round(total / 8, 1):g} glasses)." if not params.get("day") else \
         f"Logged. {total:g} oz of water on {params['day']}."
 
 

@@ -75,7 +75,7 @@ def _add_record(context, a: dict) -> str:
 
 def _summary(context, a: dict) -> str:
     """Tool get_health: the week's sleep, today's water and steps with the week's average (DEC-0302; none at all is
-    said for today and the week), the medications and doses today, visits coming up, or the records."""
+    said for today and the week; glasses as "about 8", never "8.0": sweep 244), the medications and doses today, visits coming up, or the records."""
     store = _store(context)
     if store is None:
         return "Health isn't set up on this MIA."
@@ -88,7 +88,7 @@ def _summary(context, a: dict) -> str:
                      if logged else "Sleep: no nights logged this week.")
     if what in ("water", "all"):  # DEC-0302
         oz = store.water_on()
-        parts.append(f"Water today: {oz:g} oz (about {oz / 8:.1f} glasses)." if oz else "Water: none logged today.")
+        parts.append(f"Water today: {oz:g} oz (about {round(oz / 8, 1):g} glasses)." if oz else "Water: none logged today.")
     if what in ("steps", "all"):
         today_steps, week = store.steps_on(), store.steps_week()
         parts.append((f"Steps today: {today_steps:,}." if today_steps is not None else

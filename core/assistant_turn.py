@@ -1837,7 +1837,7 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
                     r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night)?\s*[.!]?\s*$", re.I)
 # water drunk and steps walked (DEC-0302, Zac 2026-12-04): said and asked
 _COUNT_WORD = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "half a": 0.5}
-_DRANK = re.compile(r"^\s*(?:i |i've |i have )?(?:just )?(?:drank|drunk|had|finished) (?:another )?(?P<n>\d+(?:\.\d+)?|a|an|"
+_DRANK = re.compile(r"^\s*(?:i |i've |i have )?(?:just )?(?:drank|drunk|had|finished|log|add|record) (?:another )?(?P<n>\d+(?:\.\d+)?|a|an|"
                     r"one|two|three|four|five|six|half a) (?P<unit>glass(?:es)?|cups?|bottles?|oz|ounces?|liters?|litres?|"
                     r"quarts?|pints?) of water(?: today| this morning| so far)?\s*[.!]?\s*$", re.I)
 _STEPS_SAID = re.compile(r"^\s*(?:i |i've |i have )?(?:walked|did|got|hit|took|logged) (?P<n>\d{1,3}(?:,\d{3})+|\d{3,6}) steps"
@@ -2081,7 +2081,7 @@ def _everyday_reply(context, prompt: str):
     health_ok = getattr(context, "health", None) is not None
     tools = getattr(getattr(context, "assistant_actions", None), "_actions", {})
     drank = _DRANK.match(said)
-    if drank and health_ok and "log_water" in tools:  # "I drank 2 glasses of water" (DEC-0302)
+    if drank and health_ok and "log_water" in tools:  # "I drank 2 glasses of water" (DEC-0302); "log 8 glasses of water" (sweep 244)
         n = drank.group("n").lower()
         return context.assistant_actions.execute(context, "log_water", {
             "amount": float(n) if n[0].isdigit() else _COUNT_WORD.get(n, 1), "unit": drank.group("unit").lower()})
@@ -11806,6 +11806,91 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# "how many missions did I finish this week", "what's my streak" (sweep 244: both the model's)
+_MISSIONS_DONE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?how many (?:missions|quests) (?:did|have) (?:i|we) (?:finish(?:ed)?|"
+                                r"complete(?:d)?|do(?:ne)?|beat(?:en)?)(?: (?P<span>today|this week|this month|this year))?"
+                                r"\s*[?.!]*\s*$", re.I)
+_STREAK_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| are) my (?:current )?streaks?|how(?:'s| is| long is) my "
+                         r"streak|am i on a streak|do i have (?:a|any) streaks?)\s*[?.!]*\s*$", re.I)
+
+
+# "add a task to the chicken coop project: buy hardware cloth", "add buy hardware cloth to the chicken coop project"
+# (sweep 244: the model's, though her own reply tells him to say it that way)
+_PROJECT_TASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:add|put) (?:a |another )?(?:task|step|to-?do) (?:to|on|for|under) "
+                           r"(?:the |my |our )?(?P<p>[a-z0-9][\w' -]{1,50}?)(?: project)?\s*[:,-]\s*(?P<t>.+?)\s*[.!]?\s*$|"
+                           r"^\s*(?:hey mia,?\s+)?(?:add|put) (?P<t2>.+?) (?:to|on|under) (?:the |my |our )?"
+                           r"(?P<p2>[a-z0-9][\w' -]{1,50}?) project\s*[.!]?\s*$", re.I)
+
+
+def _project_task(context, said: str):
+    """A task added under one of his projects by name (`_PROJECT_TASK`, sweep 244) through add_task (undoable), the
+    project matched by its whole name, any case; None when no project of his has that name, so other lists keep
+    "add milk to the shopping list"."""
+    found = _PROJECT_TASK.match(said)
+    projects = getattr(context, "projects", None)
+    if not found or projects is None or getattr(context, "tasks", None) is None:
+        return None
+    name = (found.group("p") or found.group("p2")).strip().lower()
+    title = (found.group("t") or found.group("t2")).strip()
+    project = next((p for p in projects.all_projects() if p.name.strip().lower() in (name, re.sub(r" project$", "", name))),
+                   None)
+    if project is None or not title:
+        return None
+    return context.assistant_actions.execute(context, "add_task", {"project_name": project.name,
+                                                                   "title": title[:1].upper() + title[1:]})
+
+
+def _missions_done(context, span: str) -> str:
+    """How many missions he finished today, this week (from Monday), this month or this year, from his history's
+    mission_completed events (core/life_events), any undone left out, with the latest named (sweep 244)."""
+    from datetime import date as _date, timedelta as _days
+
+    from core import life_events
+
+    today = _date.today()
+    span = (span or "this week").lower()
+    start = {"today": today, "this week": today - _days(days=today.weekday()), "this month": today.replace(day=1),
+             "this year": today.replace(month=1, day=1)}[span]
+    events = life_events.events_for(context, since=start.isoformat(), types=("mission_completed",))
+    undone = life_events.reversed_ids(life_events.events_for(context, since=start.isoformat()))
+    done = [e for e in events if e.event_id not in undone]
+    if not done:
+        return f"No missions finished {span} yet."
+    latest = f" The latest: {done[0].summary}." if getattr(done[0], "summary", "") else ""
+    return f"{len(done)} mission{'s' if len(done) != 1 else ''} finished {span}.{latest}"
+
+
+def _streaks(context) -> str:
+    """His streaks today: each course practised on a run of days (core/paths.stats) and each routine of his on a run
+    of days or weeks (core/recurring_mission_manager), longest first; none said plainly (sweep 244)."""
+    from datetime import date as _date
+
+    today = _date.today()
+    runs = []
+    book = getattr(context, "paths", None)
+    if book is not None:
+        from core import paths
+
+        for path_id in book.started():
+            program = paths.program_of(context, path_id)
+            if program is not None:
+                streak = paths.stats(book, program, today)["streak"]
+                if streak:
+                    runs.append((streak, f"{program.name}: {streak} day{'s' if streak != 1 else ''} in a row"))
+    routines = getattr(context, "recurring_missions", None)
+    if routines is not None:
+        for template in routines.all_templates():
+            if not template.active:
+                continue
+            streak = routines.current_streak_for_template(template.template_id, today)
+            if streak:
+                unit = "week" if template.recurrence == "weekly" else "day"
+                runs.append((streak, f"{template.name}: {streak} {unit}{'s' if streak != 1 else ''} in a row"))
+    if not runs:
+        return "No streaks going right now. Finish a routine or practise a course two days running and one starts."
+    return "; ".join(text for _n, text in sorted(runs, key=lambda r: -r[0])) + "."
+
+
 # "what's expiring soon", "what's about to go bad", "what should I use up first" (sweep 243: the model's)
 _EXPIRING = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is)(?: in the (?:pantry|fridge|freezer))? (?:expiring|"
                        r"about to expire|going (?:bad|off)|about to go (?:bad|off))(?: soon| this week)?|what (?:food )?"
@@ -12735,7 +12820,8 @@ def _own_tool_reply(context, prompt: str):
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list; sweep 237: "plan the chili for dinner tomorrow"
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
-    dinner" is planned the same, "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
+    dinner" is planned the same (sweep 244: a task added to a project by name, `_project_task`; missions finished
+    in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
     minutes", sweep 219). Sweep 223: "add the ingredients for venison chili to the grocery list" is his saved recipe's
@@ -12924,6 +13010,14 @@ def _own_tool_reply(context, prompt: str):
         if reply and reply.startswith("I don't see a recipe called"):
             reply += " Only your saved recipes go on the meal plan."
         return reply
+    added_task = _project_task(context, said)
+    if added_task:  # sweep 244: the model's
+        return added_task
+    missions_asked = _MISSIONS_DONE_ASK.match(said)
+    if missions_asked:  # sweep 244: the model's
+        return _missions_done(context, missions_asked.group("span") or "this week")
+    if _STREAK_ASK.match(said):  # sweep 244: the model's
+        return _streaks(context)
     if _EXPIRING.match(said) and getattr(context, "kitchen", None) is not None:  # sweep 243: the model's
         return _expiring(context)
     from core.kitchen_making import his_recipe
