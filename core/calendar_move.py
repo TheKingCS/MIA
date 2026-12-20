@@ -33,17 +33,23 @@ from typing import Optional
 def which(events: list, title: str):
     """Pure logic. The event a title names (every word of it in the event's); the newest only when no title is said
     ("make it Sunday"); None without any, or when the title names none of them (the nineteenth live sweep: "move the
-    oil change to Saturday" had moved the Doctor Appointment, the newest)."""
+    oil change to Saturday" had moved the Doctor Appointment, the newest). One event sharing a word is that one, but
+    never by a word any event could have (`_GENERIC`: sweep 254, "move my dentist appointment" had moved the Doctor
+    Appointment)."""
     words = _title_words(title)
     if words:
         named = [e for e in events if all(w in e.title.lower() for w in words)]
         if named:
             return named[-1]
-        some = [e for e in events if any(len(w) > 2 and w in e.title.lower() for w in words)]
+        some = [e for e in events if any(len(w) > 2 and w not in _GENERIC and w in e.title.lower() for w in words)]
         return some[0] if len(some) == 1 else None  # one event shares a word ("doctor on friday"): that one
     return events[-1] if events else None
 
 
+# words any event's title could hold: sharing one never names an event
+_GENERIC = {"appointment", "appointments", "appt", "meeting", "call", "visit", "checkup", "check", "up", "lesson",
+            "class", "party", "dinner", "lunch", "breakfast", "date", "session", "practice", "game", "trip", "day",
+            "time", "with", "and"}
 _FILLER = {"the", "my", "a", "an", "it", "that", "this", "thing", "event", "on", "at", "for", "to", "in", "next",
            "reminder", "one", "our", "today", "tomorrow", "morning", "afternoon", "evening", "night", "am", "pm",
            "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}

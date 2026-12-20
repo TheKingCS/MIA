@@ -21,7 +21,8 @@ his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes
 (`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`), and whether a
 saved recipe of his uses the foods he names (`found_words_need_recipes`). His shop by voice, a product sold out,
 its price set and the takings at a place or from one product, is `_shop_said` (sweep 251); his customers, their
-orders and the shop's revenue and profit over a span, `_customers_said` (sweep 252).
+orders and the shop's revenue and profit over a span, `_customers_said` (sweep 252). One upkeep job's
+due date, by its machine and its own name, is `_task_due` (sweep 254).
 """
 
 from __future__ import annotations
@@ -1837,8 +1838,9 @@ def _fish_when_reply(context, prompt: str):
 _TIME_NOW = re.compile(r"^\s*(?:hey\s+mia[,:]?\s+)?(?:what(?:'s| is)? (?:the )?time(?: is it)?(?: (?:now|right now))?|what time "
                        r"is it(?: (?:now|right now))?|(?:do you know )?what time it is|what(?:'s| is) (?:the |today'?s )?"
                        r"date(?: today)?|what day is (?:it|today)|what(?:'s| is) today)\s*\??\s*$", re.I)
-_DAYS_UNTIL = re.compile(r"^\s*how (?:many|much) (?P<unit>days|weeks|time)(?: is it| are there| left| do i have)? (?:until|"
-                         r"till|til|to)\s+(?P<what>.+?)\s*\??\s*$", re.I)
+# "how long until Thanksgiving?" too (sweep 254: the model's): the same as "how much time"
+_DAYS_UNTIL = re.compile(r"^\s*how (?:(?:many|much) (?P<unit>days|weeks|time)|long)(?: is it| are there| left| do i have)? "
+                         r"(?:until|till|til|to|before)\s+(?P<what>.+?)\s*\??\s*$", re.I)
 _NUM = r"\d[\d,]*(?:\.\d+)?"
 _AREA = re.compile(r"\b(?:square (?:footage|feet|foot)|sq\.? ?ft)\b.{0,25}?(?<![\d,.])(?P<a>" + _NUM + r")\s*(?:'|ft|feet|foot)?\s*"
                    r"(?:by|x)\s*(?P<b>" + _NUM + r")\b|(?<![\d,.])(?P<a2>" + _NUM + r")\s*(?:by|x)\s*(?P<b2>" + _NUM +
@@ -1913,7 +1915,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
     time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
-    planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud),
+    planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud; "how long until
+    Thanksgiving?" too, sweep 254),
     a floor's square footage ("12 by 16": the model had listed a shed's materials), "log a 30 minute walk" through
     log_workout (the model had only said "I'll log it"), and an egg price from his own feed cost per dozen
     (core/flock.figures). None otherwise.
@@ -2023,7 +2026,7 @@ def _everyday_reply(context, prompt: str):
         label = name.split(" (")[0]
         if not days:
             return f"{label} is today."
-        if found.group("unit").lower() == "weeks":
+        if (found.group("unit") or "").lower() == "weeks":
             return f"About {days / 7:.1f} weeks ({days} days) until {label} ({when:%A}, {when:%B} {when.day})."
         return f"{days} day{'' if days == 1 else 's'} until {label} ({when:%A}, {when:%B} {when.day})."
     found = _AREA.search(said)
@@ -12148,6 +12151,52 @@ _GARDEN_DUE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what (?:needs|has) (?:to be )
                          r"(?: (?:this|next) week| today)?\s*[?.!]*\s*$", re.I)
 
 
+# one upkeep job asked by its machine and its own name (sweep 254: "when is the truck's oil change due" went to the model)
+_TASK_DUE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:when(?:'s| is| will)|when do (?:i|we) (?:need to|have to)|when should (?:i|"
+                           r"we)) (?:the |my |our )?(?P<what>[a-z0-9][a-z0-9' -]{2,60}?)(?: be)? (?:due|coming up|next due|"
+                           r"needed|next)(?: (?:on|for) (?:the |my |our )?(?P<on>[a-z0-9][a-z0-9' -]{1,40}?))?\s*[?.!]*\s*$|"
+                           r"^\s*(?:hey mia,?\s+)?when (?:do|should) (?:i|we)(?: need to| have to)? (?P<what2>(?:do|get|"
+                           r"renew|change|replace|sharpen|clean|service|check|flush|rotate|grease)\b[a-z0-9' -]{2,60}?)"
+                           r"(?: (?:again|next))?\s*[?.!]*\s*$", re.I)
+
+
+def _task_due(context, said: str):
+    """One upkeep job asked about by its machine and its own name, in either order ("when is the truck's oil change
+    due", "when is the oil change due on the truck"): when it's next due, from when it was last done; never done
+    said so. None when the words name no one job of his (the model, or another route, answers), sweep 254."""
+    found = _TASK_DUE_ASK.match(said.replace("’", "'"))
+    store = getattr(context, "maintenance", None)
+    if not found or store is None:
+        return None
+    from datetime import date as _date
+
+    from core.maintenance_manager import days_until_due, next_due_date
+
+    said_words = f"{found.group('what') or found.group('what2')} {found.group('on') or ''}".lower()
+    words = set(re.findall(r"[a-z0-9]+", re.sub(r"'s\b", "", said_words)))
+    words -= {"the", "my", "our", "a", "an", "on", "for", "of", "in", "do", "get"}
+    fits = []
+    for asset in store.all_assets():
+        machine = set(re.findall(r"[a-z0-9]+", asset.name.lower()))
+        for task in store.tasks_for_asset(asset.asset_id):
+            job = set(re.findall(r"[a-z0-9]+", task.title.lower()))
+            if job and job <= words and machine & words and words <= job | machine:
+                fits.append((asset, task))
+    if len(fits) != 1:
+        return None
+    asset, task = fits[0]
+    days = days_until_due(task, _date.today())
+    if days is None:
+        return (f"{task.title} ({asset.name}) has never been logged as done, so it has no due date yet. Say \"I did "
+                f"the {task.title.lower()} on the {asset.name.lower()}\" when you do it.")
+    on = next_due_date(task)
+    day = f"{on:%A}, {on:%B} {on.day}" if on else ""
+    if days < 0:
+        return f"{task.title} ({asset.name}) is {-days} day{'s' if days != -1 else ''} overdue: it was due {day}."
+    when = "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days"
+    return f"{task.title} ({asset.name}) is due {when}" + (f", {day}." if days > 1 and day else ".")
+
+
 def _garden_due(context) -> str:
     """The upkeep jobs on his garden beds and plants (the Garden/Plant machines' tasks, core/maintenance_manager),
     overdue and soonest first, with those never done said as undated; none said plainly (sweep 246)."""
@@ -13202,7 +13251,7 @@ def _own_tool_reply(context, prompt: str):
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
-    `_customers_said`, sweep 252; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13416,6 +13465,9 @@ def _own_tool_reply(context, prompt: str):
         if named.lower() not in ("my", "the", "monthly", "whole", "total", "overall", "budget", "budgets",
                                  "my budget", "the budget"):  # "left in my budget" is every budget's (its own route)
             return _run_own(context, "budget_left", {"category": named})
+    task_due = _task_due(context, said)
+    if task_due:  # sweep 254: the model's
+        return task_due
     if _GARDEN_DUE.match(said) and getattr(context, "maintenance", None) is not None:  # sweep 246: the model's
         return _garden_due(context)
     missions_asked = _MISSIONS_DONE_ASK.match(said)
