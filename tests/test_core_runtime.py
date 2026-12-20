@@ -334,7 +334,7 @@ def test_add_calendar_event_requires_a_date(context):
 
 def test_add_calendar_event_creates_with_time(context):
     result = _action_add_calendar_event(context, {"title": "Dentist", "date": "2026-09-01", "time": "14:00"})
-    assert "Dentist" in result and "2026-09-01" in result and "14:00" in result
+    assert "Dentist" in result and "Sep 1" in result and "2 PM" in result
     assert len(context.calendar.all_events()) == 1
 
 

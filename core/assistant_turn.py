@@ -12754,10 +12754,32 @@ def _event_last(context, said: str):
     return f"Your last {last.title.lower() if last.title[:1].isupper() else last.title}: {day:%A, %B} {day.day}, {day.year} ({ago})."
 
 
+def _out_of_pantry(context, food: str, added):
+    """After "we're out of flour" put flour on the grocery list (sweep 261: the pantry still said 10 lb, so "how much
+    flour do I have?" said 10): the one pantry item of that name still showing some is set to none
+    (update_pantry_item, undoable), and the reply says so. The grocery reply as it was otherwise."""
+    kitchen = getattr(context, "kitchen", None)
+    if not added or kitchen is None or not str(added).startswith("Added"):
+        return added
+    want = re.sub(r"(?<=[a-z])s$", "", food.strip().lower())
+    try:
+        items = [i for i in kitchen.all_pantry_items() if re.sub(r"(?<=[a-z])s$", "", i.name.strip().lower()) == want]
+    except Exception:  # noqa: BLE001  no pantry to read
+        return added
+    if len(items) != 1 or not float(items[0].quantity or 0) > 0:
+        return added
+    item = items[0]
+    had, unit = float(item.quantity), item.unit  # read first: the update changes the item itself
+    if _run_own(context, "update_pantry_item", {"name": item.name, "quantity": 0, "unit": unit}) is None:
+        return added
+    return f"{added} Your pantry had {had:g} {unit}; I've set it to none.".replace(" ;", ";")
+
+
 def _event_when(context, said: str):
     """For "when is my haircut?" (sweep 227): the soonest calendar event to come whose title holds every word he said,
-    through list_calendar_events (core/calendar_move.listing); None when no event of his to come has them, so "when is
-    my rent due" and the like stay with their own routes."""
+    through list_calendar_events (core/calendar_move.listing); with none to come, the last past one in a year that has
+    them, said as past (`_event_was`, sweep 261); None when neither, so "when is my rent due" and the like stay with
+    their own routes."""
     from datetime import date as _date, timedelta as _td
 
     found = _EVENT_WHEN.match(said.replace("’", "'"))
@@ -12776,8 +12798,29 @@ def _event_when(context, said: str):
     except Exception:  # noqa: BLE001  no calendar to read
         return None
     if not any(all(re.search(rf"\b{re.escape(w)}", str(e.title or ""), re.I) for w in words) for e in events):
-        return None
+        return _event_was(calendar, words)
     return actions.execute(context, "list_calendar_events", {"question": said})
+
+
+def _event_was(calendar, words: list, today=None):
+    """For "when is my doctor appointment?" with none to come (sweep 261: it went to the model): the latest past
+    event in the last year whose title holds every word, said as past, never one that repeats. None when there's none."""
+    from datetime import date as _date, timedelta as _td
+    from core.calendar_move import day_said
+
+    today = today or _date.today()
+    start = (today - _td(days=366)).isoformat()
+    try:
+        past = [e for e in calendar.all_events() if start <= (e.date or "")[:10] < today.isoformat()
+                and not getattr(e, "recurrence", None)
+                and all(re.search(rf"\b{re.escape(w)}", str(e.title or ""), re.I) for w in words)]
+    except Exception:  # noqa: BLE001  no calendar to read
+        return None
+    if not past:
+        return None
+    last = max(past, key=lambda e: e.date)
+    return (f"Your {last.title} was on {day_said(_date.fromisoformat(last.date[:10]), today)}; there's nothing for it "
+            f"on your calendar after that. Tell me the day of the next one and I'll add it.")
 
 
 def _just_rang(alarms, now=None):
@@ -13381,7 +13424,8 @@ def _with_part(task: str, part: str) -> str:
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
-    store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list; sweep 237: "plan the chili for dinner tomorrow"
+    store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
+    some is set to none (`_out_of_pantry`, sweep 261); sweep 237: "plan the chili for dinner tomorrow"
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
@@ -13634,8 +13678,9 @@ def _own_tool_reply(context, prompt: str):
         reply = _run_own(context, "check_off_grocery_item", {"everything": "yes"})
         return reply + (" Say \"undo that\" to bring them back." if reply and reply.startswith("Checked off") else "")
     out = _OUT_OF.match(said) or _FORGOT_AT_STORE.match(said)
-    if out and _groceries(context, out.group(1).strip()):  # "we're out of milk": the grocery list, never the pantry
-        return _run_own(context, "add_grocery_item", {"items": out.group(1).strip(), "question": said})
+    if out and _groceries(context, out.group(1).strip()):  # "we're out of milk": the grocery list
+        added = _run_own(context, "add_grocery_item", {"items": out.group(1).strip(), "question": said})
+        return _out_of_pantry(context, out.group(1).strip(), added)
     if _REMEMBER_TALK.match(said):  # "do you remember what I told you yesterday?": her own record of it
         return _run_own(context, "list_past_conversations", {"question": said})
     low = said.lower()

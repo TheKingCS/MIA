@@ -46,7 +46,7 @@ def test_a_stretch_from_today_gives_the_right_day():
 
 def test_a_reminder_for_next_month_goes_on_his_calendar(context):
     reply = turn._reminder_reply(context, "remind me to renew the truck registration next month")
-    assert reply.startswith("Calendar event 'Renew the truck registration' added for ")
+    assert reply.startswith("Added \"Renew the truck registration\" to your calendar for ")
     assert turn._reminder_reply(context, "remind me to pay rent before next month") is None
 
 

@@ -63,7 +63,7 @@ def test_a_pet_is_added_once_and_its_vet_appointment_kept():
     assert pet_said.answer(ctx, "add my dog Quillrex", TODAY) == "Added Quillrex the dog to Pets."
     assert pet_said.answer(ctx, "add my dog Quillrex", TODAY) == "Quillrex is already in Pets."
     reply = pet_said.answer(ctx, "Quillrex goes to the vet on January 5 at 2pm", TODAY)
-    assert "'Quillrex vet appointment' added for 2027-01-05 at 14:00" in reply
+    assert "\"Quillrex vet appointment\" to your calendar for Tuesday, Jan 5, 2027 at 2 PM" in reply
     assert pet_said.answer(ctx, "when is Quillrex's vet appointment", TODAY) == \
         "Quillrex's vet appointment is Tuesday, Jan 5 at 14:00, in 16 days."
     assert pet_said.answer(ctx, "Quillnobody goes to the vet on Tuesday", TODAY) is None

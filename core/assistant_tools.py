@@ -3466,7 +3466,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_add_calendar_event(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `add_calendar_event`: adds a calendar event with a date, optional time, notes and recurrence (an unknown recurrence is dropped); a date passed as words ("Friday at 2pm") is read as its day (core/calendar_move.day_of), never kept as words. Returns the reply in words (a missing or unknown name says so, nothing changes).
+        """Assistant tool `add_calendar_event`: adds a calendar event with a date, optional time, notes and recurrence (an unknown recurrence is dropped); a date passed as words ("Friday at 2pm") is read as its day (core/calendar_move.day_of), never kept as words. Returns the reply in words (core/calendar_move.added_said, sweep 261: the day and time as said, never ISO; a missing or unknown name says so, nothing changes).
         A title that's only "reminder" or "event" asks what it's for."""
         title = str(arguments.get("title", "")).strip()
         date_str = str(arguments.get("date", "") or "").strip()
@@ -3490,9 +3490,9 @@ class AssistantTools:
         if recurrence not in (None, *CALENDAR_RECURRENCE_TYPES):
             recurrence = None
         event = context.calendar.add_event(title=title, date=date_str, time=time_str, notes=notes, recurrence=recurrence)
-        time_part = f" at {event.time}" if event.time else ""
-        recurrence_part = f", repeating {event.recurrence}" if event.recurrence else ""
-        return f"Calendar event '{event.title}' added for {event.date}{time_part}{recurrence_part}."
+        from core.calendar_move import added_said
+
+        return added_said(event)
 
     @staticmethod
     def _action_list_calendar_events(context: AppContext, arguments: dict) -> str:

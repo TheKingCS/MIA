@@ -21,6 +21,8 @@ calendar", "I don't need the haircut appointment anymore": the one upcoming even
 through delete_calendar_event with its day; more than one asks which, none says so.
 **Renaming** (`_rename_tool`, rename_calendar_event, sweep 230): "rename the haircut to barber": the event named gets
 the new title through `event.rename` (core/calendar_actions), its day and time kept.
+**Said in words** (`added_said`, `day_said`, `clock_said`, sweep 261): an event added is "Added "Call the vet" to
+your calendar for tomorrow (Monday, Dec 21) at 9 AM.", never "2026-12-21 at 09:00".
 """
 
 from __future__ import annotations
@@ -213,6 +215,46 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
             first_day.strftime("%A, %B ") + str(first_day.day)
         return f"Your next one: {_line(first, first_day).lstrip('- ')} ({when})."
     return "Coming up on your calendar:\n" + "\n".join(_line(e, d) for d, e in ahead[:10])
+
+
+def clock_said(hhmm: str) -> str:
+    """Pure logic. "09:00" as "9 AM", "14:30" as "2:30 PM", "12:00" as "noon"; anything else as given (sweep 261)."""
+    found = re.fullmatch(r"(\d{1,2}):(\d{2})(?::\d{2})?", str(hhmm or "").strip())
+    if not found:
+        return str(hhmm or "")
+    hour, minute = int(found.group(1)), int(found.group(2))
+    if hour == 12 and minute == 0:
+        return "noon"
+    if hour == 0 and minute == 0:
+        return "midnight"
+    half = "AM" if hour < 12 else "PM"
+    hour = hour % 12 or 12
+    return f"{hour}:{minute:02d} {half}" if minute else f"{hour} {half}"
+
+
+def day_said(day: date, today: Optional[date] = None) -> str:
+    """Pure logic. A day in words: "today (Sunday, Dec 20)", "tomorrow (Monday, Dec 21)", "Friday, Dec 25", with the
+    year when it isn't this one (sweep 261)."""
+    today = today or date.today()
+    named = f"{day:%A, %b} {day.day}" + (f", {day.year}" if day.year != today.year else "")
+    gap = (day - today).days
+    return f"today ({named})" if gap == 0 else f"tomorrow ({named})" if gap == 1 else named
+
+
+def added_said(event, today: Optional[date] = None) -> str:
+    """The reply when an event is put on his calendar (sweep 261: it had been "Calendar event 'Call the vet' added for
+    2026-12-21 at 09:00"): "Added "Call the vet" to your calendar for tomorrow (Monday, Dec 21) at 9 AM.", with how
+    it repeats. A date that isn't a real day is said as given."""
+    try:
+        when = day_said(date.fromisoformat(str(event.date)[:10]), today)
+    except ValueError:
+        when = str(event.date)
+    out = f"Added \"{event.title}\" to your calendar for {when}"
+    if getattr(event, "time", None):
+        out += f" at {clock_said(event.time)}"
+    if getattr(event, "recurrence", None):
+        out += f", repeating {event.recurrence}"
+    return out + "."
 
 
 def _range(said: str, today: date) -> Optional[list]:

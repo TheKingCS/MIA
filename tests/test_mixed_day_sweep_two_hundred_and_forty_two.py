@@ -17,7 +17,7 @@ def _routes(said):
 def test_lunch_with_someone_at_noon_goes_on_the_calendar_and_comes_off_again():
     context = live_model_check._build_context()
     added = assistant_turn._reminder_reply(context, "add lunch with Quillmara on Tuesday at noon")
-    assert "'Lunch with Quillmara'" in added and "at 12:00" in added
+    assert "\"Lunch with Quillmara\"" in added and "at noon" in added
     assert assistant_turn._period_reminder_reply(context, "cancel lunch with Quillmara") == \
         "Deleted the calendar event 'Lunch with Quillmara'."
     again = assistant_turn._period_reminder_reply(context, "cancel lunch with Quillmara")

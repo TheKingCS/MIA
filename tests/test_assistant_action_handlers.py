@@ -675,7 +675,7 @@ def test_add_calendar_event_creates_event(context):
     result = MIAApplication._action_add_calendar_event(
         context, {"title": "Doctor Appointment", "date": "2026-08-14", "time": "09:00"}
     )
-    assert "Doctor Appointment" in result and "2026-08-14" in result
+    assert "Doctor Appointment" in result and "Aug 14" in result
     assert len(context.calendar.all_events()) == 1
 
 

@@ -1184,8 +1184,8 @@ def _action_adjust_inventory_quantity(context: AppContext, arguments: dict) -> s
 
 def _action_add_calendar_event(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `add_calendar_event`: adds a calendar event with a date (words like "Friday at 2pm" read as their day, core/calendar_move.event_day), optional time and notes. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
-    Its repeat too, as the desktop's.
+    imports the Qt app. Returns the reply in words (core/calendar_move.added_said: "tomorrow (Monday, Dec 21) at 9 AM",
+    sweep 261; an unknown name says so, nothing changes). Its repeat too, as the desktop's.
     """
     title = str(arguments.get("title", "")).strip()
     date_str = str(arguments.get("date", "") or "").strip()
@@ -1206,9 +1206,9 @@ def _action_add_calendar_event(context: AppContext, arguments: dict) -> str:
     if recurrence not in (None, *CALENDAR_RECURRENCE_TYPES):
         recurrence = None  # the desktop's rule: an unknown repeat is none (the twelfth review: it was dropped here)
     event = context.calendar.add_event(title=title, date=date_str, time=time_str, notes=notes, recurrence=recurrence)
-    time_part = f" at {event.time}" if event.time else ""
-    recurrence_part = f", repeating {event.recurrence}" if event.recurrence else ""
-    return f"Calendar event '{event.title}' added for {event.date}{time_part}{recurrence_part}."
+    from core.calendar_move import added_said
+
+    return added_said(event)
 
 
 def _action_list_calendar_events(context: AppContext, arguments: dict) -> str:

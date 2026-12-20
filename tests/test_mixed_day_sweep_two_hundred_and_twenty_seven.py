@@ -32,7 +32,7 @@ def test_an_appointment_on_a_short_month_goes_on_the_calendar():
     """"add a quill haircut appointment on Dec 28 at 10am" is a calendar event at 10:00."""
     ctx = _ctx()
     reply = assistant_turn._reminder_reply(ctx, "add a quill haircut appointment on Dec 28 at 10am")
-    assert "added" in reply and "10:00" in reply
+    assert reply.startswith("Added") and "10 AM" in reply
     assert any(e.title.lower().startswith("quill haircut") for e in ctx.calendar.all_events())
 
 

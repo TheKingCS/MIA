@@ -30,7 +30,7 @@ def context():
 
 def test_the_first_of_every_month_is_the_reminder_s_day_not_part_of_its_title(context):
     said = _monthly_reminder_reply(context, "remind me to give Biscuit his flea medicine on the first of every month")
-    assert said.startswith("Calendar event 'Give Biscuit his flea medicine' added for ")
+    assert said.startswith("Added \"Give Biscuit his flea medicine\" to your calendar for ")
     event = next(e for e in context.calendar.all_events() if e.title == "Give Biscuit his flea medicine")
     assert event.date.endswith("-01") and event.recurrence == "monthly"
 

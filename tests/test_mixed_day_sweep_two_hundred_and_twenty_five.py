@@ -34,8 +34,8 @@ def test_span_questions_reach_the_calendar():
 
 def test_an_event_booked_a_stretch_away_lands_that_far_on(context):
     said = turn._reminder_reply(context, "schedule a quill haircut in 4 weeks")
-    day = (date.today() + timedelta(weeks=4)).isoformat()
-    assert said.startswith(f"Calendar event 'Quill haircut' added for {day}")
+    day = date.today() + timedelta(weeks=4)
+    assert said.startswith(f"Added \"Quill haircut\" to your calendar for {day:%A, %b} {day.day}")
     assert turn._ADD_LATER.match("add milk to my list next week") is None
 
 

@@ -44,7 +44,7 @@ def test_a_job_done_with_its_miles_says_when_it_is_next_due(context):
 def test_a_renewal_s_due_date_is_kept_and_read_back(context):
     today = date(2026, 12, 19)
     said = renewal_said.answer(context, "the Quilltruck registration is due March 15", today=today)
-    assert said.startswith("Calendar event 'Quilltruck registration due' added for 2027-03-15")
+    assert said.startswith("Added \"Quilltruck registration due\" to your calendar for Monday, Mar 15, 2027")
     said = renewal_said.answer(context, "when is the Quilltruck registration due", today=today)
     assert said.startswith("Quilltruck registration due: March 15, 2027 (86 days away)")
     assert renewal_said.answer(context, "when is the Quillboat insurance due", today=today).startswith(
