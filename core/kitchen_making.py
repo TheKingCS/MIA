@@ -3,7 +3,8 @@ core.kitchen_making
 =====================
 
 Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the
-model). An egg sweep (2026-12-13) puts `EGGS` ahead of all: fresh eggs peeled, eggs frozen, dried (cooked first),
+model). One of his own saved recipes named ("how do I make the venison chili?", `his_recipe`, sweep 243) is read
+back from the Kitchen before any of the general answers. An egg sweep (2026-12-13) puts `EGGS` ahead of all: fresh eggs peeled, eggs frozen, dried (cooked first),
 kept long, and duck eggs. A pantry staples sweep (2026-12-12) added homemade mayonnaise's raw egg to `RULES` (its recipe, like every
 plain recipe, stays the model's). A canning sweep (2026-12-13) puts `CANNING` first of all: green beans' pressure
 canner, headspace, jars that break, lemon juice in tomatoes, doubling jam, pectin, table salt and vinegar for
@@ -3039,8 +3040,40 @@ JERKY_SALTY = (  # a hundred-and-sixty-second mixed day (2026-12-18): salty jerk
 )
 
 
+_HOW_MAKE = re.compile(r"\b(?:how (?:do|should|can) (?:i|we|you) (?:make|cook|bake|fix)|how to (?:make|cook|bake)|"
+                       r"(?:what'?s|what is|read me|give me|show me) (?:the |my )?recipe for)\s+(?:the |my |our |a |an |"
+                       r"some )?(?P<what>[a-z][a-z' -]{1,50}?)\s*[?.!]*\s*$", re.I)
+
+
+def his_recipe(context, words: str = "") -> Optional[str]:
+    """"How do I make the garden omelette?" when that's one of his saved recipes (sweep 243: the general omelet
+    answer came back instead): its ingredients and instructions, read from the Kitchen (core/kitchen_manager).
+    Only a whole recipe name said counts, so "how do I make an omelette" keeps the general answer. None otherwise."""
+    found = _HOW_MAKE.search(str(words or "").replace("’", "'"))
+    kitchen = getattr(context, "kitchen", None)
+    if not found or kitchen is None:
+        return None
+    what = found.group("what").strip().lower()
+    recipe = next((r for r in kitchen.all_recipes()
+                   if not getattr(r, "locked", False) and r.name.strip().lower() in (what, re.sub(r"s$", "", what))),
+                  None)
+    if recipe is None:
+        return None
+    parts = []
+    for item in recipe.ingredients or []:
+        amount = " ".join(str(x) for x in (item.get("quantity") or "", item.get("unit") or "") if str(x).strip())
+        amount = re.sub(r"\.0\b", "", amount)
+        parts.append(f"{amount} {item.get('name', '')}".strip())
+    steps = (recipe.instructions or "").strip()
+    if not parts and not steps:
+        return f"Your {recipe.name} recipe has no ingredients or steps saved yet: add them in the Kitchen."
+    reply = f"{recipe.name}: " + (", ".join(parts) + "." if parts else "no ingredients saved.")
+    return reply + (f" {steps}" if steps else " No steps saved with it yet: add them in the Kitchen.")
+
+
 def making_food(context, words: str = "") -> Optional[str]:
-    """Pure logic. The preserving or making step his words ask about (salty jerky, `JERKY_SALTY`, before anything:
+    """The preserving or making step his words ask about (one of his saved recipes named, `his_recipe`, first of
+    all, and when it has no steps saved, it followed by the general answer: sweep 243; salty jerky, `JERKY_SALTY`, before anything:
     sweep 162; what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
@@ -3061,10 +3094,15 @@ def making_food(context, words: str = "") -> Optional[str]:
     `PRESERVING_FOUR`, keeping food said as it is (kombucha's top, mushy frozen vegetables, squash soft in storage,
     slimy fermented pickles, jam crystals, beans that lost liquid: sweep 153), last), or None."""
     said = str(words or "")
+    mine = his_recipe(context, said)
+    if mine and "add them in the Kitchen" not in mine:  # one of his saved recipes by name, first (sweep 243)
+        return mine
     for pattern, answer in JERKY_SALTY + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
-            return answer  # a row with no answer (meat dried) leaves it to its own tool or the model
-    return None
+            # his recipe with nothing saved to cook from: it, then the usual way (sweep 243)
+            return f"{mine} The usual way: {answer}" if mine and answer else answer or mine
+            # a row with no answer (meat dried) leaves it to its own tool or the model
+    return mine
 
 
 def register_kitchen_making_actions(registry) -> None:

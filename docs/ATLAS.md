@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2941 files, 592,865 lines; 2941 files describe themselves; 29,372 of 29,519 classes and functions are documented.
+2942 files, 593,004 lines; 2942 files describe themselves; 29,380 of 29,527 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 331,988 lines; 13,785 of 13,863 classes and functions documented
+973 files, 332,067 lines; 13,787 of 13,865 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -444,7 +444,7 @@
 - `core/kind_grants.py`: "Approve From Now On" (DEC-0215, amended by Zac 2026-11-17: "MIA should offer an approve for now or Approve going forward option"). On a card for a change MIA may make within a grant, the person can approve this once, or approve it from now on: then each time MIA herself proposes that kind of change
 - `core/kitchen_actions.py`: Every change the Kitchen screen makes (2026-10-06, DEC-0017/0018), as action kinds on the contract in core/actions.py, from the shared table in core/record_actions.py: recipes (add, edit, delete, their ingredients written one per line), the pantry (add, edit, delete), the grocery list (add, check of
 - `core/kitchen_blueprint.py`: Kitchen recipes as blueprints (DEC-0028 #9, the kitchen half; Zac, 2026-10-17), the same way Workshop recipes work (core/craft_recipes.py): the recipe is the blueprint, the pantry is the materials.
-- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). An egg sweep (2026-12-13) puts `EGGS` ahead of all: fresh eggs peeled, eggs frozen, dried (cooked first), kept long, and duck eggs. A pantry staples sweep (2026-12-12) added home
+- `core/kitchen_making.py`: Putting food by and making it from the homestead's own, in code (a preserving sweep, 2026-12-02: each went to the model). One of his own saved recipes named ("how do I make the venison chili?", `his_recipe`, sweep 243) is read back from the Kitchen before any of the general answers. An egg sweep (20
 - `core/kitchen_manager.py`: MIA's Kitchen Module — recipes, a pantry/inventory list, a grocery list, and a meal log, plus the logic that connects them: which recipes are makeable right now from what's in the pantry, and adding a recipe's missing ingredients to the grocery list in one action.
 - `core/kitchen_measures.py`: Kitchen measures said in his words, worked out in code (the hundred-and-eighty-fourth mixed sweep, 2026-12-18: "what's half of 3/4 cup?", "double 2/3 cup", "I need to triple a recipe that calls for 1/3 cup oil", "how many sticks of butter is a cup?", "how much does a gallon of water weigh?", "how ma
 - `core/kitchen_sums.py`: The kitchen's and the dairy's everyday figures, in code (a kitchen sweep, 2026-12-02: each went to the model, and a safe temperature is no place for a guess):
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1544 files, 173,968 lines; 13,135 of 13,204 classes and functions documented
+1545 files, 174,028 lines; 13,141 of 13,210 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2175,6 +2175,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_five.py`: A two-hundred-and-fifth mixed day (2026-12-19): practice and learning.
 - `tests/test_mixed_day_sweep_two_hundred_and_forty.py`: Mixed day sweep two hundred and forty (2026-12-20): the house and his machines said in everyday words.
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_one.py`: Mixed day sweep two hundred and forty one (2026-12-20): the animals' feed, said in everyday words.
+- `tests/test_mixed_day_sweep_two_hundred_and_forty_three.py`: Mixed day sweep two hundred and forty-three (2026-12-20), the kitchen: "how do I make the garden omelette" gave the general omelet answer instead of his saved recipe, and "plan tacos for Thursday dinner" and "what's expiring soon" went to the model. A saved recipe named is read back (ingredients, th
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_two.py`: Mixed day sweep two hundred and forty-two (2026-12-20), the calendar and the bills: each sentence here went to the model in a whole-turn probe. Lunch with someone at noon goes on the calendar ("at noon" is 12 pm), cancelling lunch with someone deletes it, "how busy is next week" reads the calendar, 
 - `tests/test_mixed_day_sweep_two_hundred_and_four.py`: A two-hundred-and-fourth mixed day (2026-12-19): house chores on a rainy day.
 - `tests/test_mixed_day_sweep_two_hundred_and_fourteen.py`: A two-hundred-and-fourteenth mixed day (2026-12-19): planning the week.

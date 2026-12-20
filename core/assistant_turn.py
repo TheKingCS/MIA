@@ -11806,6 +11806,35 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# "what's expiring soon", "what's about to go bad", "what should I use up first" (sweep 243: the model's)
+_EXPIRING = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is)(?: in the (?:pantry|fridge|freezer))? (?:expiring|"
+                       r"about to expire|going (?:bad|off)|about to go (?:bad|off))(?: soon| this week)?|what (?:food )?"
+                       r"(?:should|do) (?:i|we) (?:need to )?use (?:up )?first|is anything (?:in the (?:pantry|fridge) )?"
+                       r"(?:expiring|about to expire|going bad)(?: soon)?)\s*[?.!]*\s*$", re.I)
+
+
+def _expiring(context) -> str:
+    """What in the pantry runs out its date within a week, soonest first, with any already past (core/kitchen_manager
+    .days_until_expiration; sweep 243). Only dates he tracked count, so nothing is guessed."""
+    from datetime import date as _date
+
+    from core.kitchen_manager import days_until_expiration
+
+    today = _date.today()
+    dated = [(days_until_expiration(p, today), p) for p in context.kitchen.all_pantry_items() if p.quantity > 0]
+    dated = sorted(((d, p) for d, p in dated if d is not None and d <= 7), key=lambda x: x[0])
+    if not dated:
+        tracked = any(p.expiration_date for p in context.kitchen.all_pantry_items())
+        return ("Nothing in your pantry expires in the next week." if tracked else
+                "None of your pantry has a date on it, so I can't say. Add an expiration date to an item in the "
+                "Kitchen and I'll watch it.")
+
+    def when(days):
+        """The days left said plainly."""
+        return ("expired" if days < 0 else "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days")
+    return "Use these first: " + "; ".join(f"{p.name} ({when(d)})" for d, p in dated) + "."
+
+
 # "we have 2 dozen eggs", "we've got 10 lbs of flour" (sweep 237: the model's): the pantry's count of a food
 _HAVE_FOOD = re.compile(r"^\s*(?:hey mia,?\s+)?(?:we|i) (?:have|'ve got|have got|got|bought|picked up) (?:about |around )?"
                         r"(?P<n>\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven|eight|nine|ten|a half)(?: (?P<dozen>dozen))?"
@@ -12705,7 +12734,9 @@ def _own_tool_reply(context, prompt: str):
     words never reach another route; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list; sweep 237: "plan the chili for dinner tomorrow"
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
-    eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
+    eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
+    dinner" is planned the same, "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
+    do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
     minutes", sweep 219). Sweep 223: "add the ingredients for venison chili to the grocery list" is his saved recipe's
     missing ingredients (a dish he has no recipe for asked about, never listed as words), "add the venison chili to
@@ -12881,7 +12912,10 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't say the trip's list")
             return None
-    planned = _PLAN_MEAL_SAID.match(said)
+    # "plan tacos for Thursday dinner": the day before the meal, said the other way (sweep 243: the model's)
+    planned = _PLAN_MEAL_SAID.match(re.sub(r"\b(for|on) (tonight|today|tomorrow|monday|tuesday|wednesday|thursday|"
+                                           r"friday|saturday|sunday)(?:'s)? (breakfast|lunch|dinner|supper)\b",
+                                           r"for \3 \2", said, flags=re.I))
     if planned and getattr(context, "fitness", None) is not None:  # "plan tacos for dinner tomorrow" (sweep 237)
         meal = planned.group("meal").lower().replace("supper", "dinner")
         day = (planned.group("day") or "tonight").lower()
@@ -12890,6 +12924,13 @@ def _own_tool_reply(context, prompt: str):
         if reply and reply.startswith("I don't see a recipe called"):
             reply += " Only your saved recipes go on the meal plan."
         return reply
+    if _EXPIRING.match(said) and getattr(context, "kitchen", None) is not None:  # sweep 243: the model's
+        return _expiring(context)
+    from core.kitchen_making import his_recipe
+
+    mine = his_recipe(context, said)  # one of his saved recipes by name, never "how do I make money" (sweep 243)
+    if mine and "no ingredients or steps saved" not in mine:  # an empty one: making_food adds the usual way
+        return mine
     have = _HAVE_FOOD.match(said)
     if have and getattr(context, "kitchen", None) is not None and _groceries(context, have.group("food").strip()) \
             and " and " not in have.group("food"):  # "we have 2 dozen eggs" (sweep 237): its count in the pantry
