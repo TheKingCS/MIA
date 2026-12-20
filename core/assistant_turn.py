@@ -2572,7 +2572,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
-    `_ADD_BILL_FIRST`, sweep 231), eggs collected said in words ("a dozen", `_egg_count_words`, sweep 232), where a
+    `_ADD_BILL_FIRST`, sweep 231), an upkeep job done whose plural or verb kept it from the task's name ("I rotated
+    the tires" is "Tire rotation", sweep 234), eggs collected said in words ("a dozen", `_egg_count_words`, sweep 232), where a
     paper or a
     key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
     person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
@@ -2732,14 +2733,32 @@ def _told_reply(context, prompt: str):
 
             task, _error = AssistantTools._resolve_maintenance_task_tolerant(context, done.group("what"),
                                                                            done.group("asset"))
-            title = str(getattr(task, "title", "")).lower()
             verb = said.lower().split()
             stem = next((s for v, s in _UPKEEP_VERB_TASK.items() if v in verb), "")
             words = [w for w in re.findall(r"[a-z]+", done.group("what").lower()) if w not in ("the", "a", "new")]
+            fell_back = False
+            if task is None and stem:
+                # "I rotated the tires" with the task "Tire rotation" (sweep 234: the plural and the verb kept it from
+                # matching): the item's one task whose name has every job word, singular, and the verb's stem
+                from core.assistant_tools import resolve_by_name
+
+                try:
+                    asset_obj, _e = resolve_by_name(context.maintenance.all_assets(), done.group("asset"),
+                                                    lambda a: a.name, "tracked item")
+                    mine = context.maintenance.tasks_for_asset(asset_obj.asset_id) if asset_obj is not None else []
+                except Exception:  # noqa: BLE001
+                    mine = []
+                fits = [t for t in mine if stem in t.title.lower()
+                        and all(w.rstrip("s") in t.title.lower() for w in words)]
+                if len(fits) == 1:
+                    task = fits[0]
+                    fell_back = True
+            title = str(getattr(task, "title", "")).lower()
             # one of his own tasks, never "the sheets on the bed"; every word of the job in its name ("oil filter" is
             # never "Oil Change") and a verb that fits it ("inspected the oil" never completes the change: the review)
             if task is not None and all(w.rstrip("s") in title for w in words) and (not stem or stem in title):
-                args = {"title": done.group("what"), "asset_name": done.group("asset")}
+                # his words, or the task's own name when only the fallback found it (sweep 234)
+                args = {"title": task.title if fell_back else done.group("what"), "asset_name": done.group("asset")}
                 cost = done.group("cost") or done.group("cost2")
                 if cost:
                     args["cost"] = float(cost.replace(",", ""))
@@ -12146,6 +12165,50 @@ def _meter_ask(context, said: str):
     return f"The {asset.name}: {top.value:,.0f} {words}{day}."
 
 
+# "add an air filter change every 12000 miles for the truck", "the mower needs a blade sharpening every 25 hours",
+# "add a tire rotation for the truck every 6 months" (sweep 234: the model's): add_maintenance_task by its interval
+_UPKEEP_EVERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:add|set up|track) (?:a |an )?(?P<what>[a-z][\w' -]{2,40}?) "
+                           r"(?:(?:for|on) (?:the |my |our )?(?P<asset>[a-z][\w' -]{1,30}?) )?every (?P<n>\d{1,3}(?:,\d{3})*"
+                           r"|\d+|a|one|two|three|four|six) (?P<unit>miles?|hours?|days?|weeks?|months?|years?)(?: (?:for|on) "
+                           r"(?:the |my |our )?(?P<asset2>[a-z][\w' -]{1,30}?))?|(?:the |my |our )?(?P<asset3>[a-z][\w' -]{1,30}?)"
+                           r" needs (?:a |an |its )?(?P<what2>[a-z][\w' -]{2,40}?) every (?P<n2>\d{1,3}(?:,\d{3})*|\d+|a|one|two|"
+                           r"three|four|six) (?P<unit2>miles?|hours?|days?|weeks?|months?|years?))\s*[.!]?\s*$", re.I)
+
+
+def _upkeep_every_said(context, said: str):
+    """For "add an air filter change every 12000 miles for the truck" (sweep 234): add_maintenance_task for the item
+    named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); None when no item
+    of his is named, so a reminder or the model keeps it."""
+    from core.assistant_tools import resolve_by_name
+
+    found = _UPKEEP_EVERY.match(said.replace("’", "'"))
+    store = getattr(context, "maintenance", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or store is None or actions is None:
+        return None
+    name = found.group("asset") or found.group("asset2") or found.group("asset3")
+    if not name:
+        return None
+    try:
+        asset, error = resolve_by_name(store.all_assets(), name, lambda a: a.name, "tracked item")
+    except Exception:  # noqa: BLE001
+        return None
+    if error or asset is None:
+        return None
+    what = (found.group("what") or found.group("what2")).strip()
+    raw = (found.group("n") or found.group("n2")).lower().replace(",", "")
+    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6}.get(raw) or int(raw)
+    unit = (found.group("unit") or found.group("unit2")).lower().rstrip("s")
+    args = {"asset_name": asset.name, "title": what[:1].upper() + what[1:]}
+    if unit == "mile":
+        args["every_miles"] = n
+    elif unit == "hour":
+        args["every_hours"] = n
+    else:
+        args["interval_days"] = n * {"day": 1, "week": 7, "month": 30, "year": 365}[unit]
+    return actions.execute(context, "add_maintenance_task", args)
+
+
 # "snooze", "snooze for 10 minutes", "snooze it" (sweep 227: they went to the model): the alarm again that far ahead
 _SNOOZE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?snooze(?: (?:it|that|the alarm|my alarm))?(?: (?:for )?"
                      r"(?P<n>\d{1,2}|five|ten|fifteen|twenty) (?:more )?min(?:ute)?s?)?\s*[.!]?\s*$", re.I)
@@ -12504,7 +12567,8 @@ def _own_tool_reply(context, prompt: str):
     barber" is rename_calendar_event when that event is on his calendar (`_event_rename_said`). Sweep 231: "read me
     my last note", "delete my last note" and "find my note about the pump" are his notes' (`_note_ask`); "how much is
     the electric bill?" and "when is the water bill due?" that one bill's amount and day (`_bill_ask`). Sweep 233: "how
-    many miles are on the truck?" its highest reading (`_meter_ask`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
+    many miles are on the truck?" its highest reading (`_meter_ask`). Sweep 234: "add an air filter change every 12000
+    miles for the truck" is add_maintenance_task by that interval (`_upkeep_every_said`). The homestead's own read-only answers by the words that are their question (the live sweep, 2026-11-25: "why
     aren't my hens laying?" was asked about stress, "how much feed do I have left?" asked what feed, "should I water
     the garden?" said there was no garden, and "how do I can tomatoes?" got back "How to can tomatoes."):
     why_hens_not_laying, should_i_water, get_eggs (its feed runway) and canning_time; and what she may do on her own,
@@ -12995,6 +13059,9 @@ def _own_tool_reply(context, prompt: str):
     snoozed = _snooze_said(context, said)  # "snooze", "snooze for 10 minutes" (sweep 227)
     if snoozed:
         return snoozed
+    upkeep = _upkeep_every_said(context, said)  # "add an air filter change every 12000 miles for the truck" (sweep 234)
+    if upkeep:
+        return upkeep
     metered = _meter_ask(context, said)  # "how many miles are on the truck?" (sweep 233)
     if metered:
         return metered

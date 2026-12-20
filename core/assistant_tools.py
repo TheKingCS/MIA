@@ -317,7 +317,8 @@ class AssistantTools:
         """
         Register the built-in actions the Assistant can invoke via
         core/llm_manager.py's chat_with_tools() — docs/ROADMAP.md
-        milestone 5.5 (add_inventory_item takes where a thing is kept, sweep 221; where his things are and how many, find_in_shop, core/shop_said, sweep 199; his meal plan read out, get_meal_plan, sweep 198; a saved recipe read out or scaled and recipes by a food, core/recipe_said, sweep 197; delete_calendar_event's optional day, sweep 194; a project marked done, paused or renamed, update_project, sweep 186; MIA OS's settings pages and Linux apps among them, FW-11; her hands on his files, the
+        milestone 5.5 (add_maintenance_task takes an interval in miles or engine hours, sweep 234; add_inventory_item
+        takes where a thing is kept, sweep 221; where his things are and how many, find_in_shop, core/shop_said, sweep 199; his meal plan read out, get_meal_plan, sweep 198; a saved recipe read out or scaled and recipes by a food, core/recipe_said, sweep 197; delete_calendar_event's optional day, sweep 194; a project marked done, paused or renamed, update_project, sweep 186; MIA OS's settings pages and Linux apps among them, FW-11; her hands on his files, the
         desktop's windows and programs' controls, DEC-0305, core/assistant_computer_files_actions.py,
         core/assistant_window_actions.py and core/assistant_access_actions.py; her offline library's look-ups and fetches, core/assistant_library_actions.py; his 3D printer, core/assistant_printer_actions.py; a 3D print's usual cost, filament and time, core/print_sums.py; the cheapest way to heat, core/heat_cost.py; pricing his goods, core/goods_price.py; the land self-sufficiency takes, core/land_need.py; what quitting his job takes, core/quit_runway.py; fruit trees, hives, compost and a fish pond, core/more_sums.py; a generator's and a battery's size, canning plants, a pig, a well and more, core/homestead_estimates.py; what going off grid costs, core/offgrid_cost.py; what homestead goods sell for, core/farm_prices.py; a log's board feet and a sawmill's sums, core/log_scale.py; fill-ups and gas mileage, core/fuel_log.py; the jars a bushel makes, core/canning_yield.py; a soap batch's lye, core/soap_said.py; the pieces a board gives, core/cut_yield.py; meat yields, smoking and hanging, core/butchering.py; buy a tool or rent it, core/buy_or_rent.py; paint, stain, candle wax, a cutting board's finish, two-stroke mix and wire size, core/shop_sums.py; drywall, gravel, block, shingles and a house's rules of thumb, core/house_sums.py; arithmetic, markup, interest, a loan's payoff, savings growth and the sales a target takes, core/money_math.py; safe cooking temperatures, sauerkraut salt, jerky, bread's yeast, butter and cheese from milk and honey from a frame, core/kitchen_sums.py; a battery's runtime, a charge controller, an inverter and a bank's amp-hours, core/power_sums.py; dripping the faucets tonight from the forecast, pipes and the well kept from freezing, propane's days and banking a stove, core/winter_house.py; pilot holes, joist spans and the shop's rules of thumb, core/shop_facts.py; tongue weight, towing, payload, loads, hitch balls, trailer tires, greasing a tractor, jump-starting and a trip's fuel, core/truck_facts.py; mulch, seed and fertilizer by the acre, hay an acre, clearing an acre and land's price, core/land_sums.py; his money on hand and what he's ahead for a period, core/money_now.py; what work burns, water a day, sleep and exercise, core/body_sums.py; frost tonight, the next freeze and rain, burning brush, spraying and the hens tonight from the forecast, core/weather_calls.py; wine's sugar, a sourdough starter, mushrooms on logs, saving seed, beeswax and lard, core/making_facts.py; the garden's pests and problems, the gentlest way first, core/garden_trouble.py; a well's and a house's water system, core/water_system.py; salvaged parts and rigging water from them, core/improvise.py; a cup's weight and kitchen substitutions, core/kitchen_swaps.py; what a side job usually charges, core/service_rates.py; what a homestead purchase usually costs, core/buying_prices.py; money's rules of thumb (an emergency fund, 50/30/20, side income's tax, cottage food), core/money_rules.py; whether a pasted email or text is a scam, core/scam_check.py; computer and phone help, core/tech_help.py; practice and learning troubles, core/practice_help.py; time and getting things done, core/time_help.py; what to check when an engine won't start or a stove smokes, warmth without power, water, a first aid kit, core/fix_rules.py; the land's rules of thumb (ash, soil, lime, cover crops, fruit trees, grafting, swales, ponds, greenhouses), core/land_rules.py; what a homestead enterprise usually makes and the best bets, core/enterprise_sums.py; the animals' care and first steps when one is off, core/animal_care.py; the house's everyday fixes, core/house_fixes.py; how to grow a crop and its common troubles, core/crop_growing.py; putting food by and making it, core/kitchen_making.py; off-grid systems' rules of thumb, core/offgrid_rules.py; the woods, the wild and the hunt, core/woods_rules.py; crafts and trades, core/craft_rules.py; the homestead's machines, core/equipment_rules.py; livestock facts (gestation and due dates, breeding age, litters, lifespans), core/animal_facts.py; a bill by name, his subscriptions and his rate, core/bills_said.py; calories and protein in a food, core/nutrition_said.py; where his money leaks, core/money_leaks.py; his upkeep's last and next, core/maintenance_said.py; money people owe him, core/assistant_iou_actions.py; pairing MIA Pocket by its code, core/pocket_pairing.py; plans made together, core/assistant_project_plan_actions.py; their trigger phrases cover everyday ways of
         asking, "spent $120 at the feed store", "I bought 3 bags of chicken feed", "how's my budget looking", "where did I
@@ -2179,6 +2180,8 @@ class AssistantTools:
                     },
                     "date": {"type": "string",
                              "description": "The day, for a one-time thing he said a day for ('next Saturday')"},
+                    "every_miles": {"type": "number", "description": "Repeat every N miles, when he said miles."},
+                    "every_hours": {"type": "number", "description": "Repeat every N engine hours, when he said hours."},
                 },
                 "required": ["asset_name", "title"],
             },
@@ -4062,7 +4065,8 @@ class AssistantTools:
     @staticmethod
     def _action_add_maintenance_task(context: AppContext, arguments: dict) -> str:
         """Assistant tool `add_maintenance_task`: adds a task for a tracked item, repeating every N days or one-time; a one-time thing with a day ("next Saturday") goes on the calendar instead (live check, 2026-11-24). Returns the reply in words (a missing or unknown name says so, nothing changes).
-        An interval of 0 days is one-time."""
+        An interval of 0 days is one-time. Every N miles or engine hours (`every_miles`, `every_hours`, sweep 234) is a
+        task due by that meter."""
         asset_name = str(arguments.get("asset_name", "")).strip()
         asset, error = resolve_by_name(context.maintenance.all_assets(), asset_name, lambda a: a.name, "tracked item")
         if error:
@@ -4085,6 +4089,17 @@ class AssistantTools:
                 context.calendar.add_event(title=f"{title} ({asset.name})", date=day)
                 on = _date.fromisoformat(day)
                 return f"On your calendar for {on:%A, %B} {on.day}: {title} ({asset.name})."
+        for key, trigger, unit in (("every_miles", "mileage", "miles"), ("every_hours", "runtime", "hours")):
+            try:
+                every = float(str(arguments.get(key) or 0).replace(",", ""))
+            except (TypeError, ValueError):
+                every = 0
+            if every > 0:  # "every 12,000 miles" (sweep 234: no way to say one), due by its meter
+                task = context.maintenance.add_task(asset_id=asset.asset_id, title=title, trigger_type=trigger,
+                                                    meter_unit=unit, meter_interval=every)
+                example = "done at 84,500 miles" if unit == "miles" else "done at 120 hours"
+                return (f"Added '{task.title}' for {asset.name}, every {every:,.0f} {unit}. Tell me its {unit} when "
+                        f"you do it (\"{example}\") and I'll say when it's next due.")
         task = context.maintenance.add_task(asset_id=asset.asset_id, title=title, interval_days=interval_days)
         if interval_days:
             return f"Added '{task.title}' for {asset.name}, repeating every {interval_days} days."
