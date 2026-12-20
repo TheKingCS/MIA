@@ -976,9 +976,10 @@ _AND_HOURS = re.compile(r"\band\s+(?:i\s+\w+(?:\s+in)?\s+)?(?:\d+(?:\.\d+)?|an?|
                         re.I)
 _AMOUNT = r"(?:\$\s?(?P<d>\d[\d,]*(?:\.\d{1,2})?)|(?P<n>\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars|bucks))"
 # a bare number too ("I spent 30 on hay today", sweep 180), kept only when what it was for names a category (below)
-_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?)"
+_SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped|log|add|record)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?)"
                     r"(?=\s+(?:on|for)\s))\s+(?:on|for)\s+(?P<what>.+?)"
                     r"\s*[.!]*\s*$", re.I)
+# ("log $32 for gas" is spending said as a command, sweep 247: it went to the model; a bare number needs "spent")
 # "I spent $40 at Tractor Supply (on fencing)": a store's own name, capitalised, kept beside what it was for (a sweep,
 # 2026-12-03); never a time, a day, a season or an event ("at 3pm", "at the end of the month", "at the door": the
 # review), which stay the model's
@@ -1086,7 +1087,9 @@ def _spent_reply(context, prompt: str):
     round 14's sweep: the first went to the money month's plan and nothing was kept, the second got small talk, a
     third was only "Noted"): an expense through add_expense, in the budget's category its words name (feed, hay and
     the vet are Animals & Feed), undoable; feed with its weight goes to the flock's feed log (log_feed) when there's a
-    flock. Never a question, a bill, rent, a loan, a card or money paid to a person (their own tools). None otherwise.
+    flock. "Log $32 for gas" is the same, said as a command, but only with "$" or "dollars" ("add 2 for dinner" is
+    never money: sweep 247). Never a question, a bill, rent, a loan, a card or money paid to a person (their own
+    tools). None otherwise.
     Never a quote, an offer, a refund, "it" or two amounts at once; a repair is Maintenance, grocery chicken
     Groceries, goat feed never the hens', and "yesterday" dates it. A trade paid for work ("I paid the plumber 180
     dollars", `_PAID_TRADE`, sweep 213) is spending on that trade, Maintenance.
@@ -1124,6 +1127,9 @@ def _spent_reply(context, prompt: str):
     found = _SPENT.match(said) or _BOUGHT.match(said)
     if not found or "?" in said:
         return None
+    if re.match(r"^\s*(?:i\s+)?(?:just\s+)?(?:log|add|record)\b", said, re.I) and \
+            not re.search(r"\$\s?\d|\b\d[\d,.]*\s*(?:dollars|bucks)\b", said, re.I):
+        return None  # "add 2 for dinner" is never money: said as a command, spending needs "$" or "dollars" (sweep 247)
     what = found.group("what").strip().rstrip(",.")
     if _NOT_SPENDING.search(what) or re.search(r"\$\s?\d|\b\d+\s*(?:dollars|bucks)\b", what, re.I) \
             or re.fullmatch(r"(?:it|that|this|them|one)", what, re.I) or _AND_HOURS.search(what):
@@ -2674,7 +2680,8 @@ def _told_reply(context, prompt: str):
     paper or a
     key is kept (`_KEPT_IN`: add_inventory_item with its place, sweep 221), money he owes a
     person, said or asked (core/owe_said, sweep 195), a payment said on one of his debts recorded on it ("I paid
-    $200 on the credit card", `_PAID_ON_DEBT`, sweep 203), a bill paid that isn't one of his said so (never "Noted"), eggs
+    $200 on the credit card", `_PAID_ON_DEBT`, sweep 203; "I made a $300 payment on the truck loan" the same, sweep
+    247), a bill paid that isn't one of his said so (never "Noted"), eggs
     sold with no count (`_SOLD_EGGS_SOME`: income as egg sales, or the count asked when an egg good counts them), a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
     the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
@@ -2764,7 +2771,11 @@ def _told_reply(context, prompt: str):
                 if done and done.endswith("is updated."):  # the record table's own words, said as what they mean
                     return f"Marked {project.name} complete. Well done. (Say “undo that” to take it back.)"
                 return done or None
-        paid_debt = _PAID_ON_DEBT.match(said)  # "I paid $200 on the credit card": that debt's payment (sweep 203)
+        # "I made a $300 payment on the truck loan" is "I paid $300 on the truck loan" (sweep 247: it was only noted as
+        # something done, never paid on the loan)
+        paid_debt = _PAID_ON_DEBT.match(re.sub(r"\bmade (?:a|my|another) (\$\s?\d[\d,]*(?:\.\d{1,2})?) payment "
+                                               r"(?:on|to|toward|towards|for|against)\b", r"paid \1 on", said, flags=re.I))
+        # "I paid $200 on the credit card": that debt's payment (sweep 203)
         if paid_debt and has("record_debt_payment") and getattr(context, "budget", None) is not None:
             from core.debt_math import debt_named
 
@@ -11828,6 +11839,14 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# one budget asked by name (sweep 247: "what's my budget for groceries" went to the model): budget_left with it
+_BUDGET_FOR = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:my|the|our) (?:monthly )?budget (?:for|on) "
+                         r"(?P<a>[a-z][a-z' &-]{1,25}?)|what(?:'s| is) (?:my|the|our) (?P<b>[a-z][a-z' &-]{1,25}?) budget|how "
+                         r"much (?:is|do (?:i|we) have|have (?:i|we) got) left (?:in|on|for) (?:my |the |our )?"
+                         r"(?P<c>[a-z][a-z' &-]{1,25}?)(?: budget)?|am i (?:over|under|on) (?:budget|my budget) (?:on|for|"
+                         r"in) (?P<d>[a-z][a-z' &-]{1,25}?))(?: this month| for the month)?\s*[?.!]*\s*$", re.I)
+
+
 # "what needs doing in the garden", "what's due in the garden" (sweep 246: the model's)
 _GARDEN_DUE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what (?:needs|has) (?:to be )?(?:doing|done|doing|work) (?:in|on|around) "
                          r"(?:the|my|our) (?:garden|beds|orchard|yard)|what(?:'s| is) (?:due|overdue) (?:in|on) (?:the|my|our) "
@@ -12882,7 +12901,8 @@ def _own_tool_reply(context, prompt: str):
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
-    toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; "what's my
+    budget for groceries", `_BUDGET_FOR`, sweep 247; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13080,6 +13100,12 @@ def _own_tool_reply(context, prompt: str):
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
+    budget_asked = _BUDGET_FOR.match(said)
+    if budget_asked and getattr(context, "budget", None) is not None:  # sweep 247: the model's
+        named = next(g for g in budget_asked.groups() if g).strip()
+        if named.lower() not in ("my", "the", "monthly", "whole", "total", "overall", "budget", "budgets",
+                                 "my budget", "the budget"):  # "left in my budget" is every budget's (its own route)
+            return _run_own(context, "budget_left", {"category": named})
     if _GARDEN_DUE.match(said) and getattr(context, "maintenance", None) is not None:  # sweep 246: the model's
         return _garden_due(context)
     missions_asked = _MISSIONS_DONE_ASK.match(said)
