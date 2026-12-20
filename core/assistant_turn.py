@@ -985,7 +985,9 @@ _SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _
 _PAID_ON_DEBT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:paid|put|sent|made a payment of) " + _AMOUNT +
                            r" (?:on|toward|towards|to|into|against) (?:the |my |our )(?P<what>[a-z][a-z' -]{1,40}?)"
                            r"(?: today| this morning)?\s*[.!]?\s*$", re.I)
-_SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
+_SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?)"
+                       r"(?=\s+at\s+[A-Z]))"  # a bare number at a store's own name: "I spent 120 at Walmart" (sweep 239)
+                       r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
                        r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
 # "I spent $42 at the feed store": a kind of store in plain words (sweep 200: the model's), kept like a store's name
 # (never "the gas station": snacks there aren't gas, the twenty-second review)
@@ -1096,7 +1098,8 @@ def _spent_reply(context, prompt: str):
     on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s.
     Gas bought by the gallon for one of his vehicles ("I bought 10 gallons of gas for $35") is a fill-up
     (core/fuel_log: the gallons and odometer kept with the money). "I spent $60 at Walmart on groceries" is kept as
-    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"); a kind of store in plain
+    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"; a bare number too,
+    "I spent 120 at Walmart", sweep 239); a kind of store in plain
     words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way."""
     said = prompt.replace("’", "'").strip()
     actions = getattr(context, "assistant_actions", None)
@@ -1113,7 +1116,7 @@ def _spent_reply(context, prompt: str):
                 + (" yesterday" if paid.group("day") == "yesterday" else ""))
     at = _SPENT_AT.match(said) or _SPENT_AT_THE.match(said)
     if at and not _NOT_A_STORE.match(at.group("store")):  # the store kept beside what it was for (its category's)
-        amount = at.group("d") or at.group("n")
+        amount = at.group("d") or at.group("n") or at.groupdict().get("b")
         said = f"I spent ${amount} on " + (f"{at.group('what').strip()} at " if at.group("what") else "") + \
             at.group("store")
     found = _SPENT.match(said) or _BOUGHT.match(said)
@@ -10482,7 +10485,11 @@ _OWN_TOOLS = (
                                       r"looking|doing))?|show me (?:my|our) budget|"
                                       # "how much (money) do I have left in the budget" (sweep 231: the model's)
                                       r"how much (?:money )?(?:do (?:i|we) have|is) left (?:in|of) (?:my|our|the) "
-                                      r"budget(?: this month)?)\s*[?.!]*\s*$", re.I), False),
+                                      r"budget(?: this month)?|"
+                                      # sweep 239: "did I go over budget this month" (the model's)
+                                      r"(?:did|have) (?:i|we) (?:go|gone|went) over (?:my |our |the )?budget|am i over "
+                                      r"(?:my |the )?budget|(?:am i|are we) (?:on|under|within) (?:my |our |the )?budget)"
+                                      r"(?: this month| yet| so far)?\s*[?.!]*\s*$", re.I), False),
     # his week, his day, the store list and the hens' feed asked plainly (a whole-turn sweep, 2026-12-03: each went to
     # the model)
     ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) focus on this week|what(?:'s| is) (?:on|coming up|"
@@ -10711,6 +10718,12 @@ _OWN_TOOLS = (
                                  r"my missions)\s*[?.!]*\s*$", re.I), False),
     ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
                                      r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
+    # sweep 239: "how close am I to the tractor goal", "how's my tractor fund coming" (the model's)
+    ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:close|far) (?:am i|are we) (?:to|from) (?:the |my |our )?"
+                                     r"[a-z][a-z' -]{1,30}? (?:goal|fund|savings)|how(?:'s| is) (?:the |my |our )?[a-z][a-z' "
+                                     r"-]{1,30}? (?:goal|fund|savings)(?: (?:coming|coming along|going|doing))?|how(?:'s| are) "
+                                     r"(?:my|our) savings goals?(?: (?:coming|coming along|going|doing))?)\s*[?.!]*\s*$", re.I),
+     False),
     # his shop asked plainly (sweep 164, 2026-12-04: each went to the model): one product's cost, hour or time a piece
     # (product_margin reads his finished jobs for the one his words name), the open orders, and what to make more of
     ("product_margin", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my|the) (?:cost|hourly(?: rate)?) (?:to make|on|for) "
@@ -10763,7 +10776,11 @@ _OWN_TOOLS = (
                               r"(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?[a-z ]{2,25} bill(?: yet| this "
                               r"month)?|(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?:rent|mortgage|electric|"
                               r"water|phone|internet|insurance|propane|car payment|truck payment)(?: yet| this month)?|"
-                              r"is (?:the |my |our )?[a-z ]{2,25} bill paid(?: yet)?|how much (?:do|does) (?:my|our) "
+                              r"is (?:the |my |our )?[a-z ]{2,25} bill paid(?: yet)?|"
+                              # sweep 239: "how much do I spend on subscriptions" (it reached farm_price)
+                              r"how much (?:do|am) (?:i|we) (?:spend|spending|pay|paying) (?:on|for) (?:my |our )?"
+                              r"(?:subscriptions|streaming)(?: (?:a|per|each) month| in all| altogether)?|"
+                              r"how much (?:do|does) (?:my|our) "
                               r"subscriptions (?:cost|come to|run|add up to)(?: (?:a|per|each) month| altogether| in all| "
                               r"together)?|"
                               # "how much are my subscriptions a month" (sweep 195: the unchecked ones answered)
