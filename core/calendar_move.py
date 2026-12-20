@@ -416,7 +416,9 @@ def register_calendar_move_actions(registry) -> None:
 _CANCEL = re.compile(
     r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:"
     r"(?:cancel|delete|remove)\s+(?:the\s+|my\s+|our\s+)?(?P<a>[\w' ]+?\b(?:appointment|appt|meeting|event)s?"
-    r"(?:\s+with\s+[\w' ]+?)?)(?:\s+(?:on|for)\s+(?P<ad>[\w ,-]+?)|\s+(?P<ad2>today|tomorrow))?"
+    r"(?:\s+with\s+[\w' ]+?)?"
+    # a meal, coffee or call with someone (sweep 242: "cancel lunch with Sarah" went to the model)
+    r"|(?:breakfast|lunch|dinner|supper|coffee|drinks|call|date)\s+with\s+[\w' ]+?)(?:\s+(?:on|for)\s+(?P<ad>[\w ,-]+?)|\s+(?P<ad2>today|tomorrow))?"
     r"|take\s+(?:the\s+|my\s+|our\s+)(?P<b>[\w' ]+?)\s+off\s+(?:my|the|our)\s+calendar(?:\s+(?:on|for)\s+(?P<bd>[\w ,-]+?))?"
     r"|i\s+(?:don't|do not)\s+need\s+(?:the|my|that|our)\s+(?P<c>[\w' ]+?\b(?:appointment|appt|meeting))"
     r"\s+any\s?more)\s*[.!]?\s*$", re.I)
@@ -427,7 +429,8 @@ def cancel_said(said: str, events: list, today: Optional[date] = None):
     """Pure logic. What "cancel my dentist appointment" (or "take the oil change off my calendar", "I don't need the
     haircut appointment anymore") names: None when it isn't one of those, or names nothing but "the appointment"
     with no day; else (what was said, the upcoming events it names). Every naming word ("appointment", "meeting"
-    and "with" aside) has to be in the event's title, and a day said ("on Friday", "tomorrow's") has to be the
+    and "with" aside) has to be in the event's title ("cancel lunch with Sarah" names a meal, coffee or call with
+    someone, sweep 242), and a day said ("on Friday", "tomorrow's") has to be the
     event's day; past events are never named."""
     from core.calendar_manager import occurs_on
 

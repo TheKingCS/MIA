@@ -13,6 +13,8 @@ model, which had none of his figures). Read from his records only:
 - **The biggest bill**: by the month's equivalent, so a yearly bill isn't taken for a monthly one.
 - **Whether one is paid** (`paid`, sweep 180: "did I pay the water bill?"): when it was last marked paid and when
   it's next due.
+- **What one was a past month** (`was`, sweep 242: "how much was the electric bill last month?"): what was paid
+  on it that month, from the expenses marking it paid recorded.
 - **His hourly rate**: `workshop.labor_rate_per_hour`, as goods pricing reads it; asked for when unset, and kept
   from "my rate is $35 an hour" (`set_rate`, the tool set_hourly_rate: there was no other way to set it).
 
@@ -199,11 +201,56 @@ def set_rate(context, words: str = "") -> str:
     return f"Kept: your rate is {money(rate)} an hour. I'll price your builds, goods and quotes with it."
 
 
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december")
+_WAS_ASK = re.compile(r"^\s*(?:hey mia,?\s*)?how much (?:was|did (?:i|we) pay (?:for|on)) (?:the |my |our )?"
+                      r"(?P<what>[a-z ]{2,30}?)(?: bill)? (?:last month|in (?P<month>" + "|".join(_MONTHS) + r"))"
+                      r"\s*[?.!]*\s*$", re.I)
+
+
+def was(context, words: str, today=None) -> Optional[str]:
+    """For "how much was the electric bill last month?" (or "in November", sweep 242: it went to the model): what
+    was paid on each bill his words name in that month, from the expenses marking it paid recorded (`bill_id`, or
+    the bill's name as the expense's description); that nothing was when none was. None when his words aren't
+    that question or name no bill of his."""
+    from datetime import date as _date
+
+    found = _WAS_ASK.match(str(words or "").replace("’", "'"))
+    if not found:
+        return None
+    today = today or _date.today()
+    if found.group("month"):
+        month = _MONTHS.index(found.group("month").lower()) + 1
+        year = today.year if month <= today.month else today.year - 1
+    else:
+        month, year = (12, today.year - 1) if today.month == 1 else (today.month - 1, today.year)
+    what = found.group("what").strip().lower()
+    kind = next((k for k, pattern in KINDS.items() if re.search(rf"\b(?:{pattern})\b", what)), None)
+    pattern = re.compile(rf"\b(?:{KINDS[kind] if kind else re.escape(what)})(?:s|es)?\b", re.I)
+    budget = getattr(context, "budget", None)
+    bills = [b for b in (budget.all_bills() if budget is not None else []) if pattern.search(f"{b.name} {b.category}")]
+    if not bills:
+        return None
+    from core.region import money
+
+    span = f"{_date(year, month, 1):%B}"
+    lines = []
+    for bill in bills:
+        paid_then = [e for e in budget.all_expenses()
+                     if (e.bill_id == bill.bill_id or (not e.bill_id and e.description.strip().lower() == bill.name.lower()))
+                     and str(e.date)[:7] == f"{year:04d}-{month:02d}"]
+        if paid_then:
+            lines.append(f"{bill.name} in {span}: {money(sum(e.amount for e in paid_then))}")
+        else:
+            lines.append(f"Nothing paid on {bill.name} in {span} in your records")
+    return "; ".join(lines) + "."
+
+
 def say(context, words: str = "") -> str:
-    """Whichever his words ask (see the module's opening): whether a bill is paid, his subscriptions, his biggest
+    """Whichever his words ask (see the module's opening): whether a bill is paid, what one was a past month (`was`), his subscriptions, his biggest
     bill, his rate ("how much do I charge an hour?"), or a bill by name."""
     said = str(words or "")
-    answered = paid(context, said)
+    answered = paid(context, said) or was(context, said)
     if answered:
         return answered
     if re.search(r"\bsubscriptions?\b", said, re.I):

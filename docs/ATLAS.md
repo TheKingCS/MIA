@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2939 files, 592,704 lines; 2939 files describe themselves; 29,362 of 29,509 classes and functions are documented.
+2941 files, 592,865 lines; 2941 files describe themselves; 29,372 of 29,519 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 331,921 lines; 13,784 of 13,862 classes and functions documented
+973 files, 331,988 lines; 13,785 of 13,863 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1542 files, 173,874 lines; 13,126 of 13,195 classes and functions documented
+1544 files, 173,968 lines; 13,135 of 13,204 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2174,6 +2174,8 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_fifteen.py`: A two-hundred-and-fifteenth mixed day (2026-12-19): cooking and the kitchen.
 - `tests/test_mixed_day_sweep_two_hundred_and_five.py`: A two-hundred-and-fifth mixed day (2026-12-19): practice and learning.
 - `tests/test_mixed_day_sweep_two_hundred_and_forty.py`: Mixed day sweep two hundred and forty (2026-12-20): the house and his machines said in everyday words.
+- `tests/test_mixed_day_sweep_two_hundred_and_forty_one.py`: Mixed day sweep two hundred and forty one (2026-12-20): the animals' feed, said in everyday words.
+- `tests/test_mixed_day_sweep_two_hundred_and_forty_two.py`: Mixed day sweep two hundred and forty-two (2026-12-20), the calendar and the bills: each sentence here went to the model in a whole-turn probe. Lunch with someone at noon goes on the calendar ("at noon" is 12 pm), cancelling lunch with someone deletes it, "how busy is next week" reads the calendar, 
 - `tests/test_mixed_day_sweep_two_hundred_and_four.py`: A two-hundred-and-fourth mixed day (2026-12-19): house chores on a rainy day.
 - `tests/test_mixed_day_sweep_two_hundred_and_fourteen.py`: A two-hundred-and-fourteenth mixed day (2026-12-19): planning the week.
 - `tests/test_mixed_day_sweep_two_hundred_and_nine.py`: A two-hundred-and-ninth mixed day (2026-12-19): his medications asked.

@@ -827,7 +827,7 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     a haircut in 4 weeks", `_ADD_LATER`, sweep 225). An event said as one ("add a meeting with the bank
     on Tuesday at 2", "schedule an oil change for next Thursday morning", `_ADD_EVENT`, sweep 191) is read the same
     way, never a list's item; one on a day of the month ("add a haircut on the 30th at 2pm", sweep 214) as a dated
-    reminder.
+    reminder. "At noon" is read as 12 pm everywhere (sweep 242).
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
@@ -835,6 +835,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     206), never breakfast. A saved recipe said with its meal ("make the garden omelette for breakfast on Saturday",
     sweep 223) is that day's meal in the plan, never an event."""
     prompt = _full_months(prompt)  # "on Dec 28" is "on December 28" (sweep 227: it went to the model)
+    # "at noon" is 12 pm for every pattern below ("add lunch with Sarah on Tuesday at noon", sweep 242: the model's)
+    prompt = re.sub(r"\bat noon\b", "at 12 pm", prompt, flags=re.I)
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
@@ -10869,6 +10871,10 @@ _OWN_TOOLS = (
                               r"month)?|(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?:rent|mortgage|electric|"
                               r"water|phone|internet|insurance|propane|car payment|truck payment)(?: yet| this month)?|"
                               r"is (?:the |my |our )?[a-z ]{2,25} bill paid(?: yet)?|"
+                              # sweep 242: what a bill was a past month (core/bills_said.was)
+                              r"how much (?:was|did (?:i|we) pay (?:for|on)) (?:the |my |our )?[a-z ]{2,25}? bill "
+                              r"(?:last month|in (?:january|february|march|april|may|june|july|august|september|october|"
+                              r"november|december))|"
                               # sweep 239: "how much do I spend on subscriptions" (it reached farm_price)
                               r"how much (?:do|am) (?:i|we) (?:spend|spending|pay|paying) (?:on|for) (?:my |our )?"
                               r"(?:subscriptions|streaming)(?: (?:a|per|each) month| in all| altogether)?|"
@@ -11368,7 +11374,10 @@ _OWN_TOOLS = (
                                         r"got|are there)(?: (?:on|for))? (?:today|tomorrow|this week|next week|this weekend|"
                                         r"next weekend)|what(?:'s| is| does) (?:my|our) schedule(?: look like)?(?: for)? "
                                         r"(?:today|tomorrow|this week|next week|this weekend)|what(?:'s| is) coming up "
-                                        r"(?:today|tomorrow|this weekend|next week))"
+                                        r"(?:today|tomorrow|this weekend|next week)|"
+                                        # how full a span is (sweep 242: "how busy is next week" went to the model)
+                                        r"how (?:busy|full|packed) (?:is|does) (?:my |our )?(?:today|tomorrow|this week|"
+                                        r"next week|this weekend|next weekend)(?: look)?)"
                                         r"\s*[?.!]*\s*$", re.I), True),
     ("move_calendar_event", re.compile(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?:(?:the|my|our) )?[a-z' ]{3,30}? "
                                        r"(?:to|until|till) (?:today|tonight|tomorrow|next week|(?:this |next )?(?:monday|"
@@ -15050,7 +15059,8 @@ _SPEND_USUALLY = re.compile(r"^\s*(?:hey mia,? )?how much (?:money )?do (?:i|we)
 
 def _usual_spend(context, what: str, per: str = "month") -> Optional[str]:
     """For "how much do I spend on gas?": the budget category his words name (`_SPENT_ON`'s words, or a category's own
-    name), averaged over the last three whole months (a week's is that over 13), with the three months said; None
+    name), averaged over the last three whole months (a week's is that over 13), with the three months said; with
+    none of those, this month's so far (sweep 241); None
     when his words name no category or there's no budget (the model's)."""
     from datetime import date as _date, timedelta
 
@@ -15072,6 +15082,11 @@ def _usual_spend(context, what: str, per: str = "month") -> Optional[str]:
         months.append(book.total_expenses_by_category(start.isoformat(), end.isoformat()).get(category, 0.0))
         end = start - timedelta(days=1)
     if not any(months):
+        today = _date.today()
+        so_far = book.total_expenses_by_category(today.replace(day=1).isoformat(), today.isoformat()).get(category, 0.0)
+        if so_far:  # only this month's so far (sweep 241: "$54 of feed today" was "nothing logged")
+            return (f"Only this month so far: {money(so_far)} on {category}. Nothing in the three whole months before, "
+                    "so there's no usual amount yet.")
         return (f"Nothing logged under {category} in the last three months, so I can't say what you usually spend. "
                 f"Tell me as you spend (\"I spent {money(40)} on {what}\") and I'll keep count.")
     monthly = sum(months) / 3

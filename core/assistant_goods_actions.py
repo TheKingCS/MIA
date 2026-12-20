@@ -41,7 +41,8 @@ def _get_eggs(context, arguments: dict) -> str:
     hand and feed cost a dozen, read from the Chickens page, and when they're laying far below their own normal, that
     with what to check (core/unusual.py), and how long the feed will last (core/feed_runway.py). Asked about last
     week or this month (his words, a follow-up's own first): those eggs from the log (`eggs_between`). Asked whether
-    they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237).
+    they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237), only when eggs
+    are what he asked about or he asked nothing: "how much feed do I have" gets the no-flock answer (sweep 241).
     """
     from core.web_flock import flock_page
 
@@ -50,14 +51,15 @@ def _get_eggs(context, arguments: dict) -> str:
         kitchen = getattr(context, "kitchen", None)
         kept = [p for p in (kitchen.all_pantry_items() if kitchen is not None else [])
                 if re.fullmatch(r"eggs?", p.name.strip(), re.I)]
-        if kept:  # no flock, eggs in the pantry: those (sweep 237: "how many eggs do we have" was "No flock")
+        asked = own_words(arguments)
+        if kept and (not asked or re.search(r"\beggs?\b", asked)):  # never "how much feed" (sweep 241); no flock, eggs in the pantry: those (sweep 237: "how many eggs do we have" was "No flock")
             from core.assistant_domain_actions import _qty
 
             item = kept[0]
             return (f"{item.name}: {_qty(item.quantity, item.unit)} in the pantry." if item.quantity else
                     f"{item.name}: none left in the pantry.")
-        if kitchen is not None and re.search(r"\b(?:do (?:we|i) have|have (?:we|i) got|left|pantry|fridge)\b",
-                                             own_words(arguments)):  # asked what's on hand, never the flock's lay
+        if kitchen is not None and re.search(r"\beggs?\b", own_words(arguments)) and \
+                re.search(r"\b(?:do (?:we|i) have|have (?:we|i) got|left|pantry|fridge)\b", own_words(arguments)):  # asked what's on hand, never the flock's lay
             return ("No eggs in your pantry. Say \"we have 2 dozen eggs\" and I'll keep count, or add your flock "
                     "under Apps → Chickens.")
         return "No flock in MIA yet: add it under Apps → Chickens."
