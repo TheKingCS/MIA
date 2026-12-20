@@ -1003,6 +1003,14 @@ _SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+"
 _NOT_A_STORE = re.compile(r"^(?:Christmas|Easter|Thanksgiving|Halloween|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|"
                           r"Sunday|January|February|March|April|May|June|July|August|September|October|November|"
                           r"December|Noon|Midnight|Lunch|Dinner|Breakfast|Closing|Church|School|Work|Home)\b")
+# money said to be the shop's (sweep 253: "add $45 for sandpaper to the shop expenses" went in the household budget)
+_SHOP_WORDS = r"(?:the |my |our )?(?:shop|workshop|business|craft business)(?: expenses?| costs?)?"
+_SHOP_COST = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:add|log|put|record) \$\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: for "
+                        r"(?P<w>[a-z][a-z0-9' -]{1,40}?))? (?:to|on|under|in|as) " + _SHOP_WORDS + r"|(?:add|log|record) "
+                        r"an? (?:shop|business|workshop) (?:expense|cost) of \$\s?(?P<a2>\d[\d,]*(?:\.\d{1,2})?)"
+                        r"(?: for (?P<w2>[a-z][a-z0-9' -]{1,40}?))?|(?:i |we )?(?:just )?(?:spent|paid) \$\s?(?P<a3>\d[\d,]*"
+                        r"(?:\.\d{1,2})?) (?:on|for) (?P<w3>[a-z][a-z0-9' -]{1,40}?) for " + _SHOP_WORDS + r")"
+                        r"(?: today)?\s*[.!]*\s*$", re.I)
 _BOUGHT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:bought|purchased)\s+(?P<what>.+?)\s+for\s+" + _AMOUNT +
                      r"\s*[.!]*\s*$", re.I)
 # "I paid the plumber 180 dollars", "paid $90 to the electrician": a trade paid for work (sweep 213: only noted)
@@ -1107,9 +1115,18 @@ def _spent_reply(context, prompt: str):
     (core/fuel_log: the gallons and odometer kept with the money). "I spent $60 at Walmart on groceries" is kept as
     "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"; a bare number too,
     "I spent 120 at Walmart", sweep 239); a kind of store in plain
-    words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way."""
+    words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way.
+    Money said to be the shop's ("add $45 for sandpaper to the shop expenses", "I spent $120 on walnut for the shop",
+    `_SHOP_COST`, sweep 253: it went in the household budget) goes in the shop's ledger (add_shop_expense); "I bought
+    $120 of walnut" is spending on walnut."""
     said = prompt.replace("’", "'").strip()
     actions = getattr(context, "assistant_actions", None)
+    shop = _SHOP_COST.match(said)
+    if shop and "?" not in said:
+        what = (shop.group("w") or shop.group("w2") or shop.group("w3") or "").strip()
+        return _run_own(context, "add_shop_expense", {"amount": float((shop.group("a") or shop.group("a2")
+                                                                       or shop.group("a3")).replace(",", "")),
+                                                      "description": what})
     try:
         from core import fuel_log
 
@@ -1126,6 +1143,9 @@ def _spent_reply(context, prompt: str):
         amount = at.group("d") or at.group("n") or at.groupdict().get("b")
         said = f"I spent ${amount} on " + (f"{at.group('what').strip()} at " if at.group("what") else "") + \
             at.group("store")
+    # "I bought $120 of walnut", "got $30 worth of screws" (sweep 253: the model's) is spending on it
+    said = re.sub(r"^(\s*(?:i\s+|we\s+)?(?:just\s+)?)(?:bought|got|picked up|grabbed) (\$\s?\d[\d,]*(?:\.\d{1,2})?|\d[\d,]*"
+                  r"(?:\.\d{1,2})? (?:dollars|bucks)) (?:worth )?of ", r"\1spent \2 on ", said, flags=re.I)
     found = _SPENT.match(said) or _BOUGHT.match(said)
     if not found or "?" in said:
         return None
@@ -12031,7 +12051,10 @@ _WHAT_ORDERED = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what did (?P<a>" + _WHO + r
                            + r")'s orders?|what orders? does (?P<c>" + _WHO + r") have)\s*[?.!]*\s*$", re.I)
 _SHOP_MONEY = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| was) (?:my|our|the shop's|the business's) (?P<a>revenue|"
                          r"(?:net )?profit|sales)|how much (?P<b>(?:net )?profit|revenue) did (?:i|we|the shop|the "
-                         r"business) (?:make|bring in|have)|how much did the (?:shop|business) (?P<c>make|bring in))"
+                         r"business) (?:make|bring in|have)|how much did the (?:shop|business) (?P<c>make|bring in)|"
+                         r"what (?:are|were) (?:my|our|the) (?P<x>shop|business|workshop) expenses|(?:what|how much) "
+                         r"(?:did|have) (?:i|we) (?:spend|spent) on (?:the )?(?P<y>shop|business|workshop|materials|shop "
+                         r"materials|supplies))"
                          + _SPAN + r"\s*[?.!]*\s*$", re.I)
 
 
@@ -12046,7 +12069,8 @@ def _customer_named(context, words: str):
 def _customers_said(context, said: str):
     """His customers and orders by voice (sweep 252): a customer added, his customers listed, an order marked shipped (order_status,
     Delivered; `_ORDER_MARK` keeps ready, delivered and cancelled, and `_ORDER_ORDERED` takes an order), a customer's payment on their order (order_paid), what a customer ordered (list_orders), and the
-    shop's revenue or profit over a span from the ledger. Every order sentence needs a customer he has, by whole
+    shop's revenue or profit, or its costs (all of them, or the Materials kind's, sweep 253), over a span from the
+    ledger. Every order sentence needs a customer he has, by whole
     name, so "Sarah paid me $90" for a friend stays the model's; None when the words aren't these."""
     book = getattr(context, "business", None)
     if book is None:
@@ -12087,6 +12111,20 @@ def _customers_said(context, said: str):
     start, end = _since(found.group("span"))
     span = (found.group("span") or "").strip()
     when = f" {span}" if span else " so far"
+    if found.group("x") or found.group("y"):  # the shop's spending; "materials" is the Materials category's alone
+        only = "Materials" if re.search(r"material|suppl", found.group("y") or "", re.I) else ""
+        spent = [e for e in ledger.all_expenses() if (not start or e.date >= start) and e.date <= end
+                 and (not only or e.category == only)]
+        what = "on materials" if only else "for the shop"
+        if not spent:
+            return (f"No {'materials' if only else 'shop costs'} logged{when}. Spending said without \"for the shop\" "
+                    "goes in your household budget.")
+        kinds = {}
+        for e in spent:
+            kinds[e.category or "Other"] = kinds.get(e.category or "Other", 0) + e.amount
+        split = "" if only or len(kinds) < 2 else " (" + ", ".join(
+            f"{k} {money_said(v)}" for k, v in sorted(kinds.items(), key=lambda kv: -kv[1])) + ")"
+        return f"You spent {money_said(sum(e.amount for e in spent))} {what}{when}{split}."
     revenue = ledger.total_revenue(start or None, end)
     expenses = ledger.total_expenses(start or None, end)
     if "profit" in (found.group("a") or found.group("b") or "").lower():

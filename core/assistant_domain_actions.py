@@ -815,6 +815,36 @@ def _action_set_product_price(context: AppContext, arguments: dict) -> str:
     return f"{product.name} now sells for {money(price, ',.2f')}{before}."
 
 
+_SHOP_MATERIALS = re.compile(r"\b(?:wood|lumber|boards?|walnut|maple|cherry|oak|pine|cedar|ash|birch|plywood|sandpaper|"
+                             r"sanding|finish|oil|wax|glue|epoxy|resin|stain|screws?|nails?|hardware|leather|yarn|fabric|"
+                             r"clay|glaze|paint|blanks?)\b", re.I)
+
+
+def _action_add_shop_expense(context: AppContext, arguments: dict) -> str:
+    """Assistant tool `add_shop_expense`: a cost for his shop, kept in the shop's ledger (never the household budget),
+    as the Workshop screen's Add Cost (`shop_expense.add`). The kind is one of the ledger's (Materials, Tools,
+    Shipping, Fees, Overhead, Other); not said, postage and labels are Shipping, a booth or listing fee Fees, and
+    wood, sandpaper, finish, glue and the like Materials. Returns the
+    sentence to say back; an amount that isn't above zero is asked about, nothing changes."""
+    from core.ledger_manager import EXPENSE_CATEGORIES
+    from core.region import money
+
+    amount = _num(arguments.get("amount"))
+    if amount is None or amount <= 0:
+        return "How much was it?"
+    what = " ".join(str(arguments.get("description") or "").split()).strip(" .")
+    said = str(arguments.get("category") or "").strip().title()
+    kind = said if said in EXPENSE_CATEGORIES else (
+        "Shipping" if re.search(r"\b(?:shipping|postage|labels?|boxes|mailers?|packaging)\b", what, re.I) else
+        "Fees" if re.search(r"\b(?:fees?|commission|booth|table fee|listing)\b", what, re.I) else
+        "Materials" if _SHOP_MATERIALS.search(what) else "Other")
+    done = _run_action(context, "shop_expense.add", {"amount": amount, "category": kind, "description": what})
+    if not str(done).startswith("Added"):
+        return done
+    return f"Added {money(amount, ',.2f')} to the shop's costs ({kind}){' for ' + what if what else ''}." + \
+        (" (Say “undo that” to take it back.)" if "undo that" in str(done) else "")
+
+
 def _run_action(context, kind: str, params: dict) -> str:
     """Runs an action kind as its screen would (its describe checks it first); a refusal is said back."""
     from core.actions import run_as_tool
@@ -1001,7 +1031,8 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     """Registers every tool above with the Assistant's registry, with its description, parameters and trigger
     phrases, plus each domain's everyday words and the names of the person's own records (assets, debts, recipes,
     pantry, parts, materials, products), so plain speech reaches the right tools without a trigger phrase.
-    set_product_price sets a product's own price (sweep 251).
+    set_product_price sets a product's own price (sweep 251); add_shop_expense keeps a shop cost in the ledger (sweep
+    253).
     check_off_grocery_item takes `everything` for the whole list (sweep 237), so its items are no longer required.
     add_grocery_item and add_pantry_item are given his words (their guards read them); whats_in_the_freezer reads the
     freezer (core/kitchen_manager.say_freezer). Among
@@ -1403,6 +1434,16 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
         parameters=_obj({"name": _s("The product."), "delta": _n("Change in stock, e.g. 5 or -1.")}, ["name", "delta"]),
         handler=_action_adjust_product_stock,
         trigger_phrases=("made more", "in stock", "more cutting boards"),
+    ))
+    registry.register(AssistantAction(
+        name="add_shop_expense", domain="products",
+        description="Add a cost for his shop or craft business to the shop's ledger (wood, sandpaper, shipping, fees), "
+                    "not a household expense (that's add_expense).",
+        parameters=_obj({"amount": _n("How much."), "description": _s("What it was for."),
+                         "category": _s("Materials, Tools, Shipping, Fees, Overhead or Other, only if he says.")},
+                        ["amount"]),
+        handler=_action_add_shop_expense,
+        trigger_phrases=("shop expense", "shop cost", "business expense", "for the shop", "shop expenses"),
     ))
     registry.register(AssistantAction(
         name="set_product_price", domain="products",
