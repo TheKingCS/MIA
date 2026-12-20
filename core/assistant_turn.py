@@ -22,7 +22,8 @@ his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes
 saved recipe of his uses the foods he names (`found_words_need_recipes`). His shop by voice, a product sold out,
 its price set and the takings at a place or from one product, is `_shop_said` (sweep 251); his customers, their
 orders and the shop's revenue and profit over a span, `_customers_said` (sweep 252). One upkeep job's
-due date, by its machine and its own name, is `_task_due` (sweep 254).
+due date, by its machine and its own name, is `_task_due` (sweep 254); a machine's history, `_machine_history`
+(sweep 256).
 """
 
 from __future__ import annotations
@@ -12209,6 +12210,57 @@ def _task_due(context, said: str):
     return f"{task.title} ({asset.name}) is due {when}" + (f", {day}." if days > 1 and day else ".")
 
 
+# what he's done to one of his machines (sweep 256: "what did I do to the truck last" went to the model)
+_MACHINE_HISTORY = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what (?:did|have) (?:i|we) (?:do|done) (?:to|on|with) (?:the |my |our )?"
+                              r"(?P<a>[a-z0-9][a-z0-9' -]{1,30}?)(?P<last> last| most recently)?(?: lately| recently)?|"
+                              r"what(?:'s| has) been done (?:to|on) (?:the |my |our )?(?P<b>[a-z0-9][a-z0-9' -]{1,30}?)"
+                              r"(?: lately| recently)?|what work (?:have|did) (?:i|we) do(?:ne)? on (?:the |my |our )?"
+                              r"(?P<c>[a-z0-9][a-z0-9' -]{1,30}?)(?: lately| recently)?|(?:show me |what(?:'s| is) )?(?:the |"
+                              r"my )?(?P<d>[a-z0-9][a-z0-9' -]{1,30}?)'s (?:history|service history|maintenance history))"
+                              r"\s*[?.!]*\s*$", re.I)
+
+
+def _machine_history(context, said: str):
+    """What he's done to one of his machines, newest first (sweep 256): its upkeep jobs by when each was last done,
+    and its dated notes ("I put new tires on the truck"); "last" says the newest alone. None when no machine of his
+    is named (the model answers)."""
+    found = _MACHINE_HISTORY.match(said.replace("’", "'"))
+    store = getattr(context, "maintenance", None)
+    if not found or store is None:
+        return None
+    from core.assistant_tools import resolve_by_name
+
+    name = next(g for g in (found.group(k) for k in "abcd") if g)
+    try:
+        asset, error = resolve_by_name(store.all_assets(), name, lambda a: a.name, "tracked item")
+    except Exception:  # noqa: BLE001
+        return None
+    if error or asset is None:
+        return None
+    done = [(str(t.last_completed)[:10], t.title) for t in store.tasks_for_asset(asset.asset_id) if t.last_completed]
+    for line in str(asset.notes or "").splitlines():
+        dated = re.match(r"^\s*(\d{4}-\d{2}-\d{2}):\s*(.+?)\s*$", line)
+        if dated:
+            done.append((dated.group(1), dated.group(2)))
+    if not done:
+        return (f"Nothing is logged as done on the {asset.name} yet. Tell me when you do something to it (\"I changed "
+                f"the oil in the {asset.name.lower()}\") and I'll keep it.")
+    done.sort(key=lambda d: d[0], reverse=True)
+
+    def day(iso: str) -> str:
+        """The day said plainly."""
+        try:
+            from datetime import date as _date
+
+            on = _date.fromisoformat(iso)
+            return f"{on:%B} {on.day}" + ("" if on.year == _date.today().year else f", {on.year}")
+        except ValueError:
+            return iso
+    if found.group("last"):
+        return f"The last thing done on the {asset.name}: {done[0][1]}, {day(done[0][0])}."
+    return f"On the {asset.name}, newest first: " + "; ".join(f"{what} ({day(on)})" for on, what in done[:6]) + "."
+
+
 def _garden_due(context) -> str:
     """The upkeep jobs on his garden beds and plants (the Garden/Plant machines' tasks, core/maintenance_manager),
     overdue and soonest first, with those never done said as undated; none said plainly (sweep 246)."""
@@ -13275,7 +13327,7 @@ def _own_tool_reply(context, prompt: str):
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
-    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13489,8 +13541,8 @@ def _own_tool_reply(context, prompt: str):
         if named.lower() not in ("my", "the", "monthly", "whole", "total", "overall", "budget", "budgets",
                                  "my budget", "the budget"):  # "left in my budget" is every budget's (its own route)
             return _run_own(context, "budget_left", {"category": named})
-    task_due = _task_due(context, said)
-    if task_due:  # sweep 254: the model's
+    task_due = _task_due(context, said) or _machine_history(context, said)
+    if task_due:  # sweeps 254 and 256: the model's
         return task_due
     if _GARDEN_DUE.match(said) and getattr(context, "maintenance", None) is not None:  # sweep 246: the model's
         return _garden_due(context)
