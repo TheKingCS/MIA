@@ -21,7 +21,7 @@ calendar", "I don't need the haircut appointment anymore": the one upcoming even
 through delete_calendar_event with its day; more than one asks which, none says so.
 **Renaming** (`_rename_tool`, rename_calendar_event, sweep 230): "rename the haircut to barber": the event named gets
 the new title through `event.rename` (core/calendar_actions), its day and time kept.
-**Said in words** (`added_said`, `day_said`, `clock_said`, sweep 261): an event added is "Added "Call the vet" to
+**Said in words** (`added_said`, `day_said`, `clock_said`, sweep 261; `alarm_set_said`, sweep 266): an event added is "Added "Call the vet" to
 your calendar for tomorrow (Monday, Dec 21) at 9 AM.", never "2026-12-21 at 09:00".
 """
 
@@ -230,6 +230,19 @@ def clock_said(hhmm: str) -> str:
     half = "AM" if hour < 12 else "PM"
     hour = hour % 12 or 12
     return f"{hour}:{minute:02d} {half}" if minute else f"{hour} {half}"
+
+
+def alarm_set_said(label: str, hhmm: str) -> str:
+    """The reply when an alarm or timer is set (sweep 266: it had been "Alarm 'Timer' set for 23:41" and "Alarm
+    'Alarm' set for 06:00"): "Timer set: it goes off at 11:41 PM.", "Alarm set for 6 AM.", or "Alarm “Feed the
+    chickens” set for 6 PM."."""
+    name = str(label or "").strip()
+    at = clock_said(hhmm)
+    if name.lower() == "timer":
+        return f"Timer set: it goes off at {at}."
+    if name.lower() in ("", "alarm"):
+        return f"Alarm set for {at}."
+    return f"Alarm “{name}” set for {at}."
 
 
 def day_said(day: date, today: Optional[date] = None) -> str:

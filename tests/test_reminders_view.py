@@ -30,7 +30,7 @@ def _context(ran=None):
 
 def test_the_reminders_are_listed_with_the_calendars():
     said = reminders_view.listing(_context(), TODAY)
-    assert said == "Your reminders: Check the oil (every week); Call the vet (tomorrow at 09:00); the Wake Up alarm at 07:00."
+    assert said == "Your reminders: Check the oil (every week); Call the vet (tomorrow at 09:00); the Wake Up alarm at 7 AM."
 
 
 def test_one_is_cancelled_by_its_words_never_all_at_once():

@@ -73,7 +73,8 @@ def _when(event, today: date) -> str:
 
 def listing(context, today: Optional[date] = None) -> str:
     """For "what reminders do I have?": his calendar reminders, then his alarms on (one with no name of its own said
-    as "an alarm at 05:30", one already ending in "alarm" never said twice)."""
+    as "an alarm at 5:30 AM", one already ending in "alarm" never said twice, a timer as "the timer for 11:41 PM";
+    times in words, sweep 266)."""
     today = today or date.today()
     events = sorted(_events(context, today), key=lambda e: (not e.recurrence, e.date or ""))
     alarms = _alarms(context)
@@ -81,9 +82,12 @@ def listing(context, today: Optional[date] = None) -> str:
         return "You don't have any reminders. Say one, like \"remind me every Friday to check the oil\"."
     parts = [f"{e.title} ({_when(e, today)})" for e in events[:SHOWN]]
     # an alarm called "Alarm" (or nothing) is "an alarm at 05:30", never "the Alarm alarm" (sweep 225)
-    parts += [f"an alarm at {a.time}" if str(a.label or "").strip().lower() in ("", "alarm") else
-              f"the {a.label} at {a.time}" if str(a.label).lower().endswith("alarm") else
-              f"the {a.label} alarm at {a.time}" for a in alarms[:SHOWN]]
+    from core.calendar_move import clock_said
+
+    parts += [f"an alarm at {clock_said(a.time)}" if str(a.label or "").strip().lower() in ("", "alarm") else
+              f"the timer for {clock_said(a.time)}" if str(a.label).strip().lower() == "timer" else
+              f"the {a.label} at {clock_said(a.time)}" if str(a.label).lower().endswith("alarm") else
+              f"the {a.label} alarm at {clock_said(a.time)}" for a in alarms[:SHOWN]]
     more = len(events) + len(alarms) - len(parts)
     return "Your reminders: " + "; ".join(parts) + (f"; and {more} more" if more > 0 else "") + "."
 

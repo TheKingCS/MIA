@@ -2835,11 +2835,13 @@ class AssistantTools:
 
     @staticmethod
     def _action_list_alarms(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `list_alarms`: every alarm with its time, marking disabled ones. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `list_alarms`: every alarm with its time ("6 AM", sweep 266), marking disabled ones. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         alarms = context.alarms.all_alarms()
         if not alarms:
             return "You have no alarms set."
-        lines = [f"- '{a.label}' at {a.time}" + ("" if a.enabled else " (disabled)") for a in alarms]
+        from core.calendar_move import clock_said
+
+        lines = [f"- '{a.label}' at {clock_said(a.time)}" + ("" if a.enabled else " (disabled)") for a in alarms]
         return "Your alarms:\n" + "\n".join(lines)
 
     @staticmethod

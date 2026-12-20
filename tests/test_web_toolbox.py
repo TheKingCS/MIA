@@ -78,7 +78,7 @@ def test_a_clock_time_is_read_any_common_way():
 
 def test_alarms_are_set_switched_and_deleted_as_actions_and_by_voice(home):
     said, done = run(home, "alarm.add", label="Wake up", time="6:30 am", repeat="Weekdays")
-    assert said == "Set an alarm “Wake up” for 06:30, weekdays" and done == "Alarm “Wake up” set for 06:30."
+    assert said == "Set an alarm “Wake up” for 6:30 AM, weekdays" and done == "Alarm “Wake up” set for 6:30 AM."
     with pytest.raises(ActionError):
         run(home, "alarm.add", time="later")
     page = toolbox_page(home)

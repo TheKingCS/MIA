@@ -69,17 +69,22 @@ def _add_parts(params) -> tuple[str, str, list]:
 
 
 def _describe_add(context, params) -> str:
-    """The sentence the approval card shows for `alarm.add`; ActionError when it can't be done."""
+    """The sentence the approval card shows for `alarm.add` (its time as "6:30 AM", sweep 266); ActionError when it
+    can't be done."""
     _need(context, "alarms")
     label, at, days = _add_parts(params)
-    return f"Set an alarm “{label}” for {at}" + ("" if not days else f", {repeat_word(days).lower()}")
+    from core.calendar_move import clock_said
+
+    return f"Set an alarm “{label}” for {clock_said(at)}" + ("" if not days else f", {repeat_word(days).lower()}")
 
 
 def _add(context, params) -> str:
-    """Does `alarm.add` once approved."""
+    """Does `alarm.add` once approved; says it as core/calendar_move.alarm_set_said does (sweep 266)."""
     label, at, days = _add_parts(params)
     _need(context, "alarms").add_alarm(label=label, time=at, days=days)
-    return f"Alarm “{label}” set for {at}."
+    from core.calendar_move import alarm_set_said
+
+    return alarm_set_said(label, at)
 
 
 def _on(params) -> bool:

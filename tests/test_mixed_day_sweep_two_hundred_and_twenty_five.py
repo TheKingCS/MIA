@@ -50,4 +50,4 @@ def test_an_unnamed_alarm_is_an_alarm_at():
               SimpleNamespace(label="Wake Up", time="07:00", enabled=True)]
     context = SimpleNamespace(alarms=SimpleNamespace(all_alarms=lambda: alarms), calendar=None)
     said = reminders_view.listing(context, today=date(2026, 12, 19))
-    assert "an alarm at 05:30" in said and "the Wake Up alarm at 07:00" in said and "Alarm alarm" not in said
+    assert "an alarm at 5:30 AM" in said and "the Wake Up alarm at 7 AM" in said and "Alarm alarm" not in said

@@ -155,7 +155,7 @@ def test_registered_actions_dispatch_through_execute_to_the_real_handler(context
     itself works in isolation (the tests below), but that the real
     registry.execute() dispatch path actually reaches it."""
     result = context.assistant_actions.execute(context, "add_alarm", {"label": "Wake Up", "time": "07:00"})
-    assert "Wake Up" in result and "07:00" in result
+    assert "Wake Up" in result and "7 AM" in result
     assert len(context.alarms.all_alarms()) == 1
 
 
@@ -171,7 +171,7 @@ def test_add_alarm_requires_a_time(context):
 
 def test_add_alarm_creates_alarm(context):
     result = _action_add_alarm(context, {"label": "Wake Up", "time": "07:00"})
-    assert "Wake Up" in result and "07:00" in result
+    assert "Wake Up" in result and "7 AM" in result
     assert len(context.alarms.all_alarms()) == 1
 
 
@@ -184,8 +184,8 @@ def test_list_alarms_returns_all(context):
     context.alarms.add_alarm(label="Wake Up", time="07:00")
     context.alarms.add_alarm(label="Lunch", time="12:00")
     result = _action_list_alarms(context, {})
-    assert "Wake Up" in result and "07:00" in result
-    assert "Lunch" in result and "12:00" in result
+    assert "Wake Up" in result and "7 AM" in result
+    assert "Lunch" in result and "noon" in result
 
 
 def test_delete_alarm_removes_matching_alarm(context):

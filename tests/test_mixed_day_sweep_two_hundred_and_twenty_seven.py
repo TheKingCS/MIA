@@ -81,4 +81,4 @@ def test_reminder_count_and_next_questions_list_them_and_alarm_names_arent_doubl
         assert assistant_turn._REMINDERS_LIST.match(said), said
     ctx = _ctx()
     ctx.alarms.add_alarm("Quill alarm", "06:00")
-    assert "the Quill alarm at 06:00" in reminders_view.listing(ctx)
+    assert "the Quill alarm at 6 AM" in reminders_view.listing(ctx)

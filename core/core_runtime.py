@@ -1046,24 +1046,29 @@ def _register_core_assistant_actions(context: AppContext) -> None:
 
 def _action_add_alarm(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `add_alarm`: sets an alarm at HH:MM with a label. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words, the time as "6 AM" (core/calendar_move.alarm_set_said, sweep 266;
+    an unknown name says so, nothing changes).
     """
     label = str(arguments.get("label", "") or "Alarm").strip() or "Alarm"
     time_str = str(arguments.get("time", "")).strip()
     if not time_str:
         return "I need a time (HH:MM) to set an alarm."
     alarm = context.alarms.add_alarm(label=label, time=time_str)
-    return f"Alarm '{alarm.label}' set for {alarm.time}."
+    from core.calendar_move import alarm_set_said
+
+    return alarm_set_said(alarm.label, alarm.time)
 
 
 def _action_list_alarms(context: AppContext, arguments: dict) -> str:
-    """Core's voice tool `list_alarms`: every alarm with its time, marking disabled ones. The same behavior as core/application.py's handler, kept here so headless Core never
+    """Core's voice tool `list_alarms`: every alarm with its time ("7 AM", sweep 266), marking disabled ones. The same behavior as core/application.py's handler, kept here so headless Core never
     imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
     """
     alarms = context.alarms.all_alarms()
     if not alarms:
         return "You have no alarms set."
-    lines = [f"- '{a.label}' at {a.time}" + ("" if a.enabled else " (disabled)") for a in alarms]
+    from core.calendar_move import clock_said
+
+    lines = [f"- '{a.label}' at {clock_said(a.time)}" + ("" if a.enabled else " (disabled)") for a in alarms]
     return "Your alarms:\n" + "\n".join(lines)
 
 
