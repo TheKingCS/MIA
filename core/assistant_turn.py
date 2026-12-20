@@ -4195,7 +4195,8 @@ _OWN_TOOLS = (
                                    r"^\s*(?:hey mia,? )?(?:what(?:'s| is) overdue (?:on|around) (?:the|my|our) (?:house|"
                                    r"place|homestead|farm|property|vehicles|equipment)|what (?:needs|has) (?:to be )?done "
                                    r"(?:around|on|to) (?:the|my|our) (?:house|place|homestead|farm|property)(?: this "
-                                   r"(?:week|month))?)\s*[?.!]*\s*$", re.I), False),
+                                   r"(?:week|month))?)\s*[?.!]*\s*$", re.I), True),  # his words: "this week" is 7
+    # days (sweep 255)
     # the seventeenth live sweep (2026-12-01): his weight goal, his calories and his weight's trend, in code
     ("set_weight_goal", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we) (?:want|need|would like|'d like|wanna|hope|plan|"
                                    r"am trying|'m trying|am going|'m going|gotta|have) to |i'?m (?:trying|going|aiming) to |i'd (?:like|love) to "
@@ -12163,7 +12164,8 @@ _TASK_DUE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:when(?:'s| is| will)|when d
 def _task_due(context, said: str):
     """One upkeep job asked about by its machine and its own name, in either order ("when is the truck's oil change
     due", "when is the oil change due on the truck"): when it's next due, from when it was last done; never done
-    said so. None when the words name no one job of his (the model, or another route, answers), sweep 254."""
+    said so. None when the words name no one job of his (the model, or another route, answers), sweep 254. Word
+    forms don't matter ("when is the mower blade sharpening due" is Sharpen blades, sweep 255)."""
     found = _TASK_DUE_ASK.match(said.replace("’", "'"))
     store = getattr(context, "maintenance", None)
     if not found or store is None:
@@ -12172,14 +12174,24 @@ def _task_due(context, said: str):
 
     from core.maintenance_manager import days_until_due, next_due_date
 
-    said_words = f"{found.group('what') or found.group('what2')} {found.group('on') or ''}".lower()
-    words = set(re.findall(r"[a-z0-9]+", re.sub(r"'s\b", "", said_words)))
+    def stems(text: str) -> set:
+        """Its words with -ing, -ed and a plural s off ("blade sharpening" is blade, sharpen: sweep 255)."""
+        out = set()
+        for w in re.findall(r"[a-z0-9]+", re.sub(r"'s\b", "", text.lower())):
+            for end in ("ing", "ed", "s"):
+                if w.endswith(end) and len(w) - len(end) >= 3 and not w.endswith("ss"):
+                    w = w[:-len(end)]
+                    break
+            out.add(w)
+        return out
+
+    words = stems(f"{found.group('what') or found.group('what2')} {found.group('on') or ''}")
     words -= {"the", "my", "our", "a", "an", "on", "for", "of", "in", "do", "get"}
     fits = []
     for asset in store.all_assets():
-        machine = set(re.findall(r"[a-z0-9]+", asset.name.lower()))
+        machine = stems(asset.name)
         for task in store.tasks_for_asset(asset.asset_id):
-            job = set(re.findall(r"[a-z0-9]+", task.title.lower()))
+            job = stems(task.title)
             if job and job <= words and machine & words and words <= job | machine:
                 fits.append((asset, task))
     if len(fits) != 1:
@@ -12187,8 +12199,8 @@ def _task_due(context, said: str):
     asset, task = fits[0]
     days = days_until_due(task, _date.today())
     if days is None:
-        return (f"{task.title} ({asset.name}) has never been logged as done, so it has no due date yet. Say \"I did "
-                f"the {task.title.lower()} on the {asset.name.lower()}\" when you do it.")
+        return (f"{task.title} ({asset.name}) has never been logged as done, so it has no due date yet. Tell me when "
+                "it's done and I'll count from then.")
     on = next_due_date(task)
     day = f"{on:%A}, {on:%B} {on.day}" if on else ""
     if days < 0:
@@ -12866,13 +12878,25 @@ _UPKEEP_EVERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?:add|set up|tra
                            r"three|four|six) (?P<unit2>miles?|hours?|days?|weeks?|months?|years?))\s*[.!]?\s*$", re.I)
 
 
+_TASK_TO_EVERY = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|set up|make|create) (?:a |an )?(?:task|reminder|job|"
+                            r"maintenance task) to (?P<verb>[a-z]+) (?:the |my |our )?(?:(?P<a>[a-z][\w -]{1,30}?)'s "
+                            r"(?P<t>[a-z][\w -]{1,30}?)|(?P<t2>[a-z][\w -]{1,30}?) (?:on|for|in) (?:the |my |our )?"
+                            r"(?P<a2>[a-z][\w -]{1,30}?)) (?P<every>every .+)$", re.I)
+
+
 def _upkeep_every_said(context, said: str):
-    """For "add an air filter change every 12000 miles for the truck" (sweep 234): add_maintenance_task for the item
-    named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); None when no item
+    """For "add an air filter change every 12000 miles for the truck" (sweep 234), or "add a task to change the
+    truck's air filter every 6 months" (`_TASK_TO_EVERY`, sweep 255: it became a mission): add_maintenance_task for
+    the item named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); None when no item
     of his is named, so a reminder or the model keeps it."""
     from core.assistant_tools import resolve_by_name
 
-    found = _UPKEEP_EVERY.match(said.replace("’", "'"))
+    said = said.replace("’", "'")
+    task = _TASK_TO_EVERY.match(said)
+    if task:  # "add a task to change the truck's air filter every 6 months" (sweep 255: a mission was made)
+        said = (f"add {task.group('verb')} {task.group('t') or task.group('t2')} for the "
+                f"{task.group('a') or task.group('a2')} {task.group('every')}")
+    found = _UPKEEP_EVERY.match(said)
     store = getattr(context, "maintenance", None)
     actions = getattr(context, "assistant_actions", None)
     if not found or store is None or actions is None:

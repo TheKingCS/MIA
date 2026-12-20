@@ -283,9 +283,24 @@ def typical(words: str) -> Optional[str]:
     return None
 
 
-def due(context, today: Optional[date] = None) -> str:
+def _span_days(words: str) -> Optional[int]:
+    """Pure logic. The days a span in his words covers for what's due: today 0, this week 7, this month 31; None
+    (two weeks) when none is said."""
+    said = str(words or "").lower()
+    if re.search(r"\btoday\b", said):
+        return 0
+    if re.search(r"\b(?:this|the) week\b", said):
+        return 7
+    if re.search(r"\b(?:this|the) month\b", said):
+        return 31
+    return None
+
+
+def due(context, today: Optional[date] = None, within: Optional[int] = None) -> str:
     """For "what maintenance is due?": tasks due by their meter or reading, calendar tasks (or a calendar fallback)
-    overdue or due within two weeks, most overdue first, open one-time jobs, and the ones never logged."""
+    overdue or due within two weeks (or `within` days: "this week" is 7, sweep 255, when it had said one due in 12),
+    most overdue first, open one-time jobs, and the ones never logged."""
+    soon = SOON_DAYS if within is None else within
     from core.maintenance_manager import next_due_date
 
     today = today or date.today()
@@ -321,7 +336,7 @@ def due(context, today: Optional[date] = None) -> str:
                     open_once.append(name)
                 continue
             days = (when - today).days
-            if days <= SOON_DAYS:
+            if days <= soon:
                 rows.append((days, f"{asset.name}'s {task.title.lower()} " + (f"{-days} days overdue" if days < 0 else
                                                                               "due today" if days == 0 else
                                                                               f"due in {days} days")))
@@ -330,7 +345,7 @@ def due(context, today: Optional[date] = None) -> str:
     if rows:
         parts.append("Due: " + "; ".join(r for _d, r in rows[:8]) + ".")
     else:
-        parts.append(f"Nothing is due in the next {SOON_DAYS} days.")
+        parts.append(f"Nothing is due in the next {soon} days." if soon else "Nothing is due today.")
     if open_once:
         parts.append("One-time jobs still open: " + ", ".join(open_once[:5]) + ".")
     if never:
@@ -418,7 +433,8 @@ def _last_done_tool(context, arguments: dict) -> str:
 def register_maintenance_said_actions(registry) -> None:
     """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only). Asked of something
     that's no upkeep task of his, maintenance_last_done (`_last_done_tool`) says when he said he last did it, else
-    that it's no upkeep task and how to keep it, never "which task on which thing?" (a sweep, 2026-12-03)."""
+    that it's no upkeep task and how to keep it, never "which task on which thing?" (a sweep, 2026-12-03).
+    maintenance_due reads the span in his words ("this week" is 7 days, sweep 255)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
@@ -441,7 +457,9 @@ def register_maintenance_said_actions(registry) -> None:
     ))
     registry.register(AssistantAction(
         name="maintenance_due", domain="maintenance",
-        description="What maintenance is overdue or due in the next two weeks.",
-        parameters={"type": "object", "properties": {}, "required": []},
-        handler=lambda c, a: due(c), trigger_phrases=("maintenance is due", "maintenance due", "upkeep is due"),
+        description="What maintenance is overdue or due in the next two weeks (or the span he says).",
+        parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
+                    "required": []},
+        handler=lambda c, a: due(c, within=_span_days(str(a.get("question") or ""))), prompt_arg="question",
+        trigger_phrases=("maintenance is due", "maintenance due", "upkeep is due"),
     ))
