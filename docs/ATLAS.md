@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2958 files, 594,603 lines; 2958 files describe themselves; 29,454 of 29,601 classes and functions are documented.
+2959 files, 594,772 lines; 2959 files describe themselves; 29,465 of 29,612 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 333,077 lines; 13,811 of 13,889 classes and functions documented
+973 files, 333,173 lines; 13,813 of 13,891 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1561 files, 174,617 lines; 13,191 of 13,260 classes and functions documented
+1562 files, 174,690 lines; 13,200 of 13,269 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2202,6 +2202,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_seventeen.py`: A two-hundred-and-seventeenth mixed day (2026-12-19): planning the garden in winter.
 - `tests/test_mixed_day_sweep_two_hundred_and_six.py`: A two-hundred-and-sixth mixed day (2026-12-19): plans, events and people.
 - `tests/test_mixed_day_sweep_two_hundred_and_sixteen.py`: A two-hundred-and-sixteenth mixed day (2026-12-19): the animals on an ordinary day.
+- `tests/test_mixed_day_sweep_two_hundred_and_sixty.py`: Mixed day sweep two hundred and sixty (2026-12-20), health: water asked "today", a past weigh-in, the last workout.
 - `tests/test_mixed_day_sweep_two_hundred_and_ten.py`: A two-hundred-and-tenth mixed day (2026-12-19): the pantry and food storage.
 - `tests/test_mixed_day_sweep_two_hundred_and_thirteen.py`: A two-hundred-and-thirteenth mixed day (2026-12-19): the house and its upkeep.
 - `tests/test_mixed_day_sweep_two_hundred_and_thirty.py`: Mixed day sweep two hundred and thirty (2026-12-19): a calendar event renamed by voice and on the Calendar page.

@@ -18,6 +18,8 @@ calories a gram, and "how's my weight going?" was "I don't have any information 
   he trains or is losing fat, the RDA's 0.36 the floor (a sweep, 2026-12-01: it went to the model).
 - **The trend** (`trend_said`): his last weigh-in, the 7-day average, the weekly rate, the change since he started,
   and when he's on track to reach his goal.
+- **A past weigh-in** (`weighed_on`, sweep 260): "what did I weigh last week?" is the weigh-in nearest that day,
+  with the change since.
 
 The plan's units (lb or kg) are used throughout; a weight said in the other unit is converted.
 """
@@ -326,6 +328,47 @@ def trend_said(context, today: Optional[date] = None) -> str:
             out += f" Goal {_num(target)}: {_num(abs(gap))} to go, and the trend is heading the other way for now."
         else:
             out += f" Goal {_num(target)}: {_num(abs(gap))} to go."
+    return out
+
+
+_AGO = re.compile(r"\b(?:(a|one|two|three|four|\d{1,2}) (day|week|month)s? ago|last (week|month)|(yesterday))\b", re.I)
+_AGO_N = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4}
+
+
+def weighed_on(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """For "what did I weigh last week?" (sweep 260): the weigh-in nearest the day meant (yesterday, N days, weeks or
+    months ago, last week or month), within half that span, said with its date and the change since. None when no
+    day is named; says so when there's no weigh-in near it."""
+    found = _AGO.search(text or "")
+    if not found:
+        return None
+    today = today or date.today()
+    if found.group(4):
+        back = 1
+    elif found.group(3):
+        back = 7 if found.group(3).lower() == "week" else 30
+    else:
+        n = found.group(1).lower()
+        back = (_AGO_N.get(n) or int(n)) * {"day": 1, "week": 7, "month": 30}[found.group(2).lower()]
+    fit = _fit(context)
+    if fit is None:
+        return "Fitness isn't on this MIA."
+    weighs = fit.weigh_ins()
+    if not weighs:
+        return "No weigh-ins yet. Say \"I weigh 212\" (your number) to log one, and I'll keep the trend."
+    aim = today - timedelta(days=back)
+    near = min(weighs, key=lambda w: abs((date.fromisoformat(w["date"]) - aim).days))
+    on = date.fromisoformat(near["date"])
+    if abs((on - aim).days) > max(1, back // 2):
+        return f"No weigh-in near {aim:%b} {aim.day}. The closest is {_num(near['weight'])} {near['unit']} on {_day(on, today)}."
+    out = f"{_num(near['weight'])} {near['unit']} on {_day(on, today)}."
+    latest = weighs[-1]
+    if latest["date"] != near["date"]:
+        change = latest["weight"] - near["weight"]
+        if abs(change) < 0.1:
+            out += " The same as now."
+        else:
+            out += f" You're {'down' if change < 0 else 'up'} {_num(abs(change))} since then."
     return out
 
 

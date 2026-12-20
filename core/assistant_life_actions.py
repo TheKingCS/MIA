@@ -14,7 +14,8 @@ exercise's reps over the period (`exercise_total`; "how many workouts" is the we
 last go for a run?" his newest session whose notes say it (`last_activity`, sweep 167). A workout said with its
 time ("I worked out for 45 minutes", "I walked for half an hour") is logged with its minutes (`timed_workout`, sweep
 235), and his workouts counted over a month or a year, how far he walked or ran, and his longest walk are read from
-the log (`workout_question`).
+the log (`workout_question`). "What did I do at the gym last time?" is the last workout's exercises and sets
+(`last_workout`, sweep 260).
 """
 
 from __future__ import annotations
@@ -411,7 +412,8 @@ def last_activity(context, words: str, today: Optional[date] = None) -> Optional
 
 
 def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `get_workout_summary`: how many workouts this week and what the last one was; asked how many of
+    """Assistant tool `get_workout_summary`: how many workouts this week ("1 workout", never "workout(s)", sweep 260)
+    and what the last one was; asked how many of
     one exercise ("how many pushups did I do this week?"), its reps over the period (`exercise_total`); his workouts over
     another period, how far he walked or ran, or his longest walk (`workout_question`). Returns the
     sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
@@ -431,7 +433,44 @@ def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:
     days_ago = (today - date.fromisoformat(last.date)).days
     when = "today" if days_ago == 0 else ("yesterday" if days_ago == 1 else f"{days_ago} days ago")
     what = f" ({', '.join(last_exercises)})" if last_exercises else ""
-    return f"{len(this_week)} workout(s) this week. Your last one was {when}{what}."
+    n = len(this_week)
+    return f"{n} workout{'s' if n != 1 else ''} this week. Your last one was {when}{what}."
+
+
+def last_workout(context, today: Optional[date] = None) -> str:
+    """For "what did I do at the gym last time?" (sweep 260): the last workout's day, length, each exercise with its
+    sets ("Pushups 3 sets of 10") and its notes, from his log. Says so when none is logged."""
+    today = today or date.today()
+    sessions = sorted(context.workout.all_sessions(), key=lambda s: s.date, reverse=True)
+    if not sessions:
+        return "No workouts logged yet. Tell me what you did and I'll keep it."
+    last = sessions[0]
+    day = date.fromisoformat(last.date)
+    gap = (today - day).days
+    when = "today" if gap == 0 else "yesterday" if gap == 1 else f"on {day:%A, %b} {day.day}"
+    names = {e.exercise_id: e.name for e in context.workout.all_exercises()}
+    parts = {}
+    for entry in last.sets_logged:
+        parts.setdefault(names.get(entry.get("exercise_id"), "exercise"), []).append(entry)
+    said = []
+    for name, sets in parts.items():
+        reps = {s.get("reps") for s in sets}
+        line = name
+        if len(reps) == 1 and next(iter(reps)):
+            line += f" {len(sets)} set{'s' if len(sets) != 1 else ''} of {next(iter(reps))}"
+        elif any(s.get("reps") for s in sets):
+            line += " " + ", ".join(str(s.get("reps") or 0) for s in sets)
+        weights = {s.get("weight") for s in sets if s.get("weight")}
+        if len(weights) == 1:
+            line += f" at {next(iter(weights)):g}"
+        said.append(line)
+    out = f"Your last workout was {when}"
+    if last.duration_minutes:
+        out += f", {last.duration_minutes:g} minutes"
+    out += (": " + "; ".join(said) + ".") if said else "."
+    if last.notes:
+        out += f" Notes: {last.notes.strip().rstrip('.')}."
+    return out
 
 
 def _action_get_personal_record(context: AppContext, arguments: dict) -> str:

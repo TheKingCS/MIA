@@ -114,10 +114,10 @@ def test_log_workout_reuses_existing_exercise_and_reports_pr(ctx):
 
 
 def test_workout_summary(ctx):
-    """With no workouts it says so; after one, it's this week's count and the last one."""
+    """With no workouts it says so; after one, it's this week's count ("1 workout", no plural) and the last one."""
     assert "No workouts logged yet" in say(ctx, "get_workout_summary")
     say(ctx, "log_workout", exercises=["20 push-ups"])
-    assert say(ctx, "get_workout_summary") == "1 workout(s) this week. Your last one was today (Push-Ups)."
+    assert say(ctx, "get_workout_summary") == "1 workout this week. Your last one was today (Push-Ups)."
 
 
 # ------------------------------------------------------------------ people & pets

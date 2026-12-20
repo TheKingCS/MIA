@@ -1877,8 +1877,14 @@ _STEPS_SAID = re.compile(r"^\s*(?:i |i've |i have )?(?:walked|did|got|hit|took|l
 _WATER_STEPS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?P<water>water) (?:have i|did i) (?:drunk|drink|drank|had)(?: today)?|"
                               r"how many (?P<steps>steps) (?:have i|did i) (?:taken|take|walked|walk|done|do|got|get)"
                               r"(?: today| this week)?|how many (?P<steps2>steps) (?:today|this week)|how(?:'s| is) my "
-                              r"(?P<water2>water) today)\s*"
+                              r"(?P<water2>water) today|how much (?P<water3>water)(?: have i had| did i have| did i drink)? (?:today|so far(?: today)?))\s*"
                               r"[?.!]*\s*$", re.I)
+# what he weighed on a past day, and what his last workout was (sweep 260: both went to the model)
+_WEIGHED_ON = re.compile(r"^\s*(?:hey mia,? )?(?:what|how much) did i weigh (?:last (?:week|month)|(?:a|one|two|three|four|\d{1,2}) "
+                         r"(?:days?|weeks?|months?) ago|yesterday)\s*[?.!]*\s*$", re.I)
+_LAST_WORKOUT = re.compile(r"^\s*(?:hey mia,? )?(?:what did i do (?:at the gym |for my workout |in my workout )?(?:last time|"
+                           r"last workout)|what(?:'s| is| was) my last workout|what was (?:my )?last workout|what did i "
+                           r"(?:do|work on|train) (?:at the gym|in my last workout)(?: last time)?)\s*[?.!]*\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping)"
                         r"|how much (?:did|have) i (?:been )?(?:sleep|slept|sleeping)|how many hours (?:of sleep )?(?:did|have) i (?:been )?"
@@ -1929,7 +1935,7 @@ def _everyday_reply(context, prompt: str):
     "last night", since a nap would replace the night) and the week's asked ("how did I
     sleep this week?": get_health's sleep), whether he did something he'd tell her he did ("did I feed the chickens
     today?": core/did_it.did_ask; "when did I last feed the fish?", did_it.last_did), water drunk and steps walked said
-    and asked (`_DRANK`, `_STEPS_SAID`, `_WATER_STEPS_ASK`: log_water, log_steps, get_health; DEC-0302), what to learn next (core/paths.learn_next), whether to run the generator (from his
+    and asked (`_DRANK`, `_STEPS_SAID`, `_WATER_STEPS_ASK`: log_water, log_steps, get_health; DEC-0302; "how much water today" too, sweep 260), a past weigh-in ("what did I weigh last week?", `_WEIGHED_ON`: core/weight_said.weighed_on) and the last workout ("what did I do at the gym last time?", `_LAST_WORKOUT`: last_workout), sweep 260, what to learn next (core/paths.learn_next), whether to run the generator (from his
     battery's charge: core/power_picture.run_generator), his water tank's level (core/water_budget.tank_said), the
     day's power (core/power_picture.use_today), and his flock's head count ("how many chickens do I have?", from his
     Chickens records, only when he keeps one), the rain his gauge logged ("how much rain did we get this month?",
@@ -2123,8 +2129,16 @@ def _everyday_reply(context, prompt: str):
             "steps": int((walked.group("n") or walked.group("n2")).replace(",", ""))})
     asked_body = _WATER_STEPS_ASK.match(said)
     if asked_body and health_ok and "get_health" in tools:
-        what = "water" if (asked_body.group("water") or asked_body.group("water2")) else "steps"
+        what = "water" if (asked_body.group("water") or asked_body.group("water2") or asked_body.group("water3")) else "steps"
         return context.assistant_actions.execute(context, "get_health", {"what": what})
+    if _WEIGHED_ON.match(said) and getattr(context, "fitness", None) is not None:
+        from core import weight_said
+        answer = weight_said.weighed_on(context, said)
+        if answer:
+            return answer
+    if _LAST_WORKOUT.match(said) and getattr(context, "workout", None) is not None:
+        from core.assistant_life_actions import last_workout
+        return last_workout(context)
     if _SLEEP_ASK.match(said) and getattr(context, "health", None) is not None and "get_health" in getattr(context.assistant_actions, "_actions", {"get_health": 1}):
         try:
             return context.assistant_actions.execute(context, "get_health", {"what": "sleep"})
