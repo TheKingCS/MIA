@@ -25,6 +25,7 @@ pay (a sweep, 2026-12-01: it went to the model).
 
 **One crop** (`crop_said`, sweep 165): "how many tomatoes did we get this year?" that crop's row of `year`, and "when
 did I plant the tomatoes?" his batches of it with their dates and places; honey and milk say where they're kept.
+**What's growing** (`growing_said`, sweep 238): his batches still growing, else what he said he planted this year.
 """
 
 from __future__ import annotations
@@ -346,9 +347,44 @@ def _his_crop(context, words: str):
     return "Garlic" if names_garlic(words) else None
 
 
+GROWING_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:growing|planted|in the ground|coming up)|what do (?:i|we) "
+                         r"have (?:growing|planted|in the ground)|what(?:'s| is) in (?:the|my|our) (?:garden|greenhouse|"
+                         r"beds?))(?: (?:in|out in) (?:the|my|our) (?:garden|greenhouse|beds?|yard))?(?: right now| now)?"
+                         r"\s*[?.!]*\s*$", re.I)
+
+
+def growing_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
+    """"What's growing in the garden?" (sweep 238: the model's): his batches still growing, each with its place and
+    how long since it went in, newest first; with none kept, what he said he planted this year (core/did_it.what_did);
+    with neither, how to keep them. None for other words."""
+    if not GROWING_ASK.match(str(text or "").replace("’", "'")):
+        return None
+    today = today or date.today()
+    lab = getattr(context, "grow_lab", None)
+    growing = sorted((b for b in (lab.batches if lab is not None else []) if (b.status or "Growing") == "Growing"),
+                     key=lambda b: b.planted or "", reverse=True)
+    if growing:
+        rows = []
+        for b in growing[:8]:
+            place = lab.place_name(b.asset_id or b.system) if (b.asset_id or b.system) else ""
+            when = date.fromisoformat(b.planted[:10]) if b.planted else None
+            rows.append((b.variety + " " if b.variety else "") + b.crop.lower() + (f" in {place}" if place else "")
+                        + (f" ({(today - when).days} days in)" if when else ""))
+        more = f", and {len(growing) - 8} more" if len(growing) > 8 else ""
+        return f"Growing now: {'; '.join(rows)}{more}."
+    from core import did_it
+
+    said = did_it.what_did(context, "what did I plant this year", today)
+    if said and not said.lower().startswith("no"):
+        return said + " (None of it is in the Greenhouse records, so I can't say what's still in the ground.)"
+    return ("Nothing growing is in your records. Say \"I planted tomatoes\" as you plant, or add each planting in the "
+            "Greenhouse with its day, and I'll keep track.")
+
+
 def crop_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
     """For "how many tomatoes did we get this year?" (this year's harvest of that crop, from `year`) and "when did I
-    plant the tomatoes?" (his batches of it, each with its date and place, newest first). Honey, eggs, milk and meat
+    plant the tomatoes?" (his batches of it, each with its date and place, newest first; none, the day he said he
+    planted it, sweep 238). Honey, eggs, milk and meat
     aren't crops: honey's and milk's say where they're kept, eggs and meat are left to their own answers. None when
     the words name no crop of his or MIA's."""
     today = today or date.today()
@@ -370,6 +406,11 @@ def crop_said(context, text: str, today: Optional[date] = None) -> Optional[str]
         batches = sorted((b for b in (lab.batches if lab is not None else []) if _same_crop(b.crop, crop)),
                          key=lambda b: b.planted or "", reverse=True)
         if not batches:
+            from core import did_it
+
+            said = did_it.last_did(context, f"when did I last plant {words}", today)  # "I planted tomatoes" (sweep 238)
+            if said:
+                return said
             return (f"No {singular(crop)} planting is in your records. Add it in the Greenhouse with the day it went in, "
                     "or log a harvest of it and I'll ask when it was planted.")
         rows = []

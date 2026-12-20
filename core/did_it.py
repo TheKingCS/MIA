@@ -43,7 +43,10 @@ _VERBS = ("did", "finished", "made", "cleaned", "washed", "started", "put away",
           "loaded", "unloaded", "ran", "walked", "practiced", "practised", "worked on", "painted", "sanded", "stained",
           "baked", "canned", "ordered", "paid", "scrubbed", "tidied", "dusted", "hung", "repotted", "weeded", "split",
           "stacked", "hauled", "collected", "delegated", "wrote", "read", "studied", "brewed", "packed", "charged",
-          "cleared", "trimmed", "pruned", "replaced", "installed", "sorted", "filed", "got", "put")
+          "cleared", "trimmed", "pruned", "replaced", "installed", "sorted", "filed", "got", "put",
+          # the yard and the garden (sweep 238: "I spread 3 yards of mulch", "I pulled the onions" went to the model)
+          "spread", "pulled", "dug", "tilled", "fertilized", "mulched", "raked", "edged", "seeded", "sprayed",
+          "limed", "transplanted", "staked", "thinned", "turned")
 _VERB = "|".join(sorted((re.escape(v) for v in _VERBS), key=len, reverse=True))
 _LEAD = re.compile(r"^(?:and\s+|then\s+|also\s+|so\s+)*(?:i\s+(?:just\s+|already\s+|finally\s+|also\s+|then\s+)*"
                    r"|just\s+|already\s+|finally\s+)?(" + _VERB + r")\b\s*(.*)$")
@@ -61,7 +64,7 @@ _MIND = re.compile(r"\b(?:changed|made up) (?:my|our) minds?\b")
 _NEGATIVE = re.compile(r"\b(?:didn'?t|did not|never|haven'?t|wasn'?t|couldn'?t|can'?t)\b")
 # A hurt to the body is never something they did (a sweep of everyday emergencies, 2026-12-10: "I got bit by a black
 # widow" and "I got a fishhook in my eye" had been kept as done, "Noted").
-_HURT = re.compile(r"\bgot (?:bit|bitten|stung|hurt|injured|cut|burn\w*|shocked|zapped|kicked|hit|stabbed|scratched|sick|"
+_HURT = re.compile(r"\bpulled (?:a|my) (?:muscle|back|hamstring|groin|calf|shoulder|neck)\b|\bgot (?:bit|bitten|stung|hurt|injured|cut|burn\w*|shocked|zapped|kicked|hit|stabbed|scratched|sick|"
                    r"poisoned|knocked|run over|stepped on|attacked|mauled|gored|trampled|crushed|caught)\b|\b(?:in|into) "
                    r"(?:my|his|her|their|the) (?:eyes?|ears?|nose|throat|mouth)\b|\b(?:fish ?hook|hook|splinter|nail|glass|"
                    r"thorn)\b.{0,25}\b(?:in|through|into) (?:my|his|her|their)\b|\bgot (?:a|an) (?:concussion|infection|"
@@ -358,7 +361,8 @@ def what_did(context, words: str, today: Optional[date] = None) -> Optional[str]
 
 def last_did(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """For "when did I last feed the fish?": the last day he said he did it (his `did` history, by the activity's
-    words, the verb in its past form) within LAST_DAYS; None when his words don't ask it or nothing matches (an upkeep
+    words, the verb in its past form; a verb alone, "when did I last mow?", finds what he mowed: sweep 238) within
+    LAST_DAYS; None when his words don't ask it or nothing matches (an upkeep
     task's last time is core/maintenance_said's, a bill's the budget's)."""
     from core.life_events import events_for
 
@@ -366,9 +370,9 @@ def last_did(context, words: str, today: Optional[date] = None) -> Optional[str]
     if not found:
         return None
     asked = found.group("what").lower().split()
-    verb = _PAST.get(asked[0], asked[0])
+    verb = _PAST.get(asked[0]) or next((asked[0] + end for end in ("ed", "d") if asked[0] + end in _VERBS), asked[0])
     wanted = set(key(" ".join([verb] + asked[1:])).split())
-    if len(wanted) < 2:
+    if not wanted or (len(wanted) < 2 and verb == asked[0]):  # one word only when it's a verb ("mow", sweep 238)
         return None
     today = today or date.today()
     try:
@@ -376,10 +380,16 @@ def last_did(context, words: str, today: Optional[date] = None) -> Optional[str]
     except Exception:  # noqa: BLE001  no history to read: the model's
         log.exception("Couldn't read what he did")
         return None
-    hits = sorted((e.at for e in events if wanted <= set(str((e.payload or {}).get("key", "")).split())), reverse=True)
+    hits = sorted(((e.at, e) for e in events if wanted <= set(str((e.payload or {}).get("key", "")).split())),
+                  key=lambda h: h[0], reverse=True)
     if not hits:
         return None
-    return f"The last time you told me you {' '.join([verb] + asked[1:])} was {_day_said(hits[0][:10], today)}."
+    what = " ".join([verb] + asked[1:])
+    if len(asked) == 1:  # "when did I last mow?": what he said he mowed ("mowed the lawn"), never "you mowed was"
+        said = re.sub(r"^Did:\s*", "", str(getattr(hits[0][1], "summary", "") or getattr(hits[0][1], "title", "") or ""))
+        said = re.sub(r"\s+(?:today|yesterday|this morning|this afternoon|tonight)$", "", said.strip())
+        what = said or what
+    return f"The last time you told me you {what} was {_day_said(hits[0][0][:10], today)}."
 
 
 def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:

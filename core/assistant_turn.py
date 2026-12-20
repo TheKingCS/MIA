@@ -12641,7 +12641,7 @@ def _own_tool_reply(context, prompt: str):
     off the card or the truck first?" his own debts compared (get_debt_payoff_plan), his reminders listed and one
     cancelled by its words (never all on one sentence), "good morning" back in kind with the day, and "what did I do
     yesterday?" (or today, this week, or last week: sweeps 165 and 167) (core/reminders_view), his hens counted or when they came
-    (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), "what did I sell last week?" the
+    (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said), what's growing now (growing_said, sweep 238), "what did I sell last week?" the
     period's sales (core/money_periods.sold_in), and last, after every other route, a build's materials, lumber,
     tools or progress (core/build_questions), his hay (core/hay_said) and one thing in his pantry (core/pantry_said), "what's due this month?" to the month's end, overdue first
     (core/assistant_today_actions.due_through), and the automation asks she can't or mustn't claim (core/reminders_view:
@@ -12874,11 +12874,13 @@ def _own_tool_reply(context, prompt: str):
             return found
     from core import flock as _flock, harvest_log as _harvest_log
 
-    if _flock.HENS_ASK.match(said) or _harvest_log.CROP_YEAR_ASK.match(said) or _harvest_log.PLANTED_ASK.match(said):
+    if _flock.HENS_ASK.match(said) or _harvest_log.CROP_YEAR_ASK.match(said) or _harvest_log.PLANTED_ASK.match(said) \
+            or _harvest_log.GROWING_ASK.match(said):
         # his hens counted or their age (core/flock.hens_said), one crop's year or planting (core/harvest_log.crop_said):
         # sweep 165, 2026-12-07, each had gone to the model
         try:
-            found = _flock.hens_said(context, said) or _harvest_log.crop_said(context, said)
+            found = _flock.hens_said(context, said) or _harvest_log.crop_said(context, said) or \
+                _harvest_log.growing_said(context, said)  # "what's growing in the garden?" (sweep 238)
         except Exception:  # noqa: BLE001 - the model answers instead
             log.exception("Couldn't answer about the hens or a crop")
             found = None
