@@ -50,6 +50,37 @@ _TIME = r"\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?"
 _ADD = re.compile(_LEAD + r"(?:please )?add my (?P<what>[a-z][a-z0-9 -]{1,30}?),? (?:taken |take it |i take it )?(?:at|every "
                   r"day at|each day at|daily at) (?P<t1>" + _TIME + r")(?: and (?:at )?(?P<t2>" + _TIME + r"))?"
                   r"\s*[.!]*\s*$", re.I)
+# "what was my blood pressure last time", "what's my blood pressure been" (sweep 249: the model's)
+_BP_ASK = re.compile(_LEAD + r"(?:what(?: was| were| is|'s) my (?:last |latest |most recent )?(?:blood pressure|bp)(?: "
+                     r"(?:reading|readings|number|numbers))?(?: last time| been(?: lately)?| lately| this week| last "
+                     r"week)?|when did i (?:last )?(?:check|take|log) my (?:blood pressure|bp))\s*[?.!]*\s*$", re.I)
+
+
+def _bp_last(context) -> str:
+    """His blood pressure readings kept as records ("Blood pressure", the way "my blood pressure is 128 over 82"
+    keeps them): the latest with its day, and up to the two before it; none said, with how to log one (sweep 249)."""
+    rows = [r for r in _store(context).records if str(r.get("name", "")).lower() == "blood pressure" and r.get("value")]
+    if not rows:
+        return "No blood pressure readings logged yet. Say \"my blood pressure is 128 over 82\" when you take one."
+    rows.sort(key=lambda r: r.get("when") or "", reverse=True)
+
+    def said(row) -> str:
+        """One reading with its day."""
+        when = row.get("when") or ""
+        if when:
+            day = date.fromisoformat(when)
+            return f"{row['value']} on {day:%B} {day.day}"
+        return row["value"]
+    reply = f"Your last blood pressure: {said(rows[0])}."
+    if len(rows) > 1:
+        reply += " Before that: " + "; ".join(said(r) for r in rows[1:3]) + "."
+    return reply
+
+
+# "add ibuprofen 400mg as needed", "add my allergy pill, as needed" (sweep 249): kept with no reminder times
+_ADD_AS_NEEDED = re.compile(_LEAD + r"(?:please )?add (?:my )?(?P<what>[a-z][a-z -]{1,30}?)(?: (?P<dose>\d+(?:\.\d+)? ?"
+                            r"(?:mg|mcg|g|ml|iu|units?)))?,? (?:taken |to take )?(?:as needed|when needed|as necessary|"
+                            r"prn)\s*[.!]*\s*$", re.I)
 _SUPPLEMENT = re.compile(r"\b(?:vitamins?|supplements?|fish oil|magnesium|zinc|iron|calcium|probiotics?|multivitamins?|"
                          r"melatonin|creatine|protein)\b", re.I)
 
@@ -142,8 +173,9 @@ def _meds_named(context, what: str) -> list[dict]:
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """His blood pressure kept or read, his medications asked (`_MEDS_ASK`, sweep 209), a medication added with its times ("add my blood pressure pill, taken at 8
-    am", `_ADD`, sweep 208), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235), the weight lost, or a weight goal set (see the module), or
-    None for anything else."""
+    am", `_ADD`, sweep 208; or "as needed", `_ADD_AS_NEEDED`, sweep 249), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235;
+    "my meds" with none listed says so, sweep 249), the last blood pressure readings (`_bp_last`, sweep 249), the
+    weight lost, or a weight goal set (see the module), or None for anything else."""
     said = str(words or "").replace("’", "'")
     today = today or date.today()
     found = _READING.match(said) or _ASK.match(said)
@@ -164,8 +196,16 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             kept = ""
         lead = "Logged your blood pressure. " if kept and "couldn't" not in kept.lower() else ""
         return lead + read[:1].upper() + read[1:]
+    if _BP_ASK.match(said) and _store(context) is not None:  # sweep 249: the model's
+        return _bp_last(context)
     if _MEDS_ASK.match(said) and _store(context) is not None:  # his medications and their times (sweep 209)
         return context.assistant_actions.execute(context, "get_health", {"what": "meds"})
+    as_needed = _ADD_AS_NEEDED.match(said)
+    if as_needed and _store(context) is not None:  # "add ibuprofen 400mg as needed" (sweep 249: the model's)
+        what = as_needed.group("what").strip()
+        return context.assistant_actions.execute(context, "add_medication", {
+            "name": what[:1].upper() + what[1:], "dose": (as_needed.group("dose") or "").strip(), "times": "",
+            "notes": "As needed", "kind": "Supplement" if _SUPPLEMENT.search(what) else "Medication"})
     added = _ADD.match(said)
     if added and _store(context) is not None:  # "add my blood pressure pill, taken at 8 am" (sweep 208)
         times = [t for t in (_clock(added.group("t1")), _clock(added.group("t2") or "")) if t]
@@ -183,6 +223,9 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     if found and _store(context) is not None:
         what = found.group("what").strip()
         meds = _meds_named(context, what)
+        if not meds and what.lower() in _ALL_OF_THEM:  # "I took my meds" with none listed (sweep 249)
+            return ("You don't have any medications or supplements listed yet. Say \"add my blood pressure pill, "
+                    "taken at 8 am\" for each and I'll keep them and remind you.")
         if not meds:
             return (f"None of your medications or supplements is called {what}. Say \"add my {what}, taken at 8 am\" "
                     "and I'll keep it and remind you.")
@@ -192,6 +235,9 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     if found and _store(context) is not None:
         what = found.group("what").strip()
         meds = _meds_named(context, what)
+        if not meds and what.lower() in _ALL_OF_THEM:  # "did I take my meds" with none listed (sweep 249)
+            return ("You don't have any medications or supplements listed yet, so there are no doses to check. Say "
+                    "\"add my blood pressure pill, taken at 8 am\" for each and I'll keep them.")
         if not meds:
             return f"None of your medications or supplements is called {what}, so I have no doses of it."
         lines = []
