@@ -175,7 +175,9 @@ def handle(context, text: str) -> Optional[str]:
     """Does it, if it's a quick command; returns MIA's reply, or None. Words to a waiting card ("approve it",
     "approve it from now on", core/spoken_approval.py) are heard first.
     "I burn about 4 cords a winter" is kept here too (core/firewood.reply).
-    A spoken workout is logged here from his words (core/assistant_life_actions.spoken_workout)."""
+    A spoken workout is logged here from his words (core/assistant_life_actions.spoken_workout), and one said with its
+    time ("I worked out for 45 minutes", `timed_workout`); "I worked out" on a day with no training planned is logged as
+    a workout (sweep 235: it was told "No training is planned today")."""
     from core.actions import ActionError
     from core.person_settings import person_id
 
@@ -215,6 +217,11 @@ def handle(context, text: str) -> Optional[str]:
     from core.assistant_life_actions import spoken_workout
 
     said = spoken_workout(context, text)  # "I did 30 pushups and a 2 mile run", from his words
+    if said is not None:
+        return said
+    from core.assistant_life_actions import timed_workout
+
+    said = timed_workout(context, text)  # "I worked out for 45 minutes" (sweep 235), its minutes logged
     if said is not None:
         return said
     from core.firewood import reply as firewood_reply
@@ -259,6 +266,10 @@ def handle(context, text: str) -> Optional[str]:
     if found is None:
         return None
     kind, params = found
+    if kind == "fitness.training_done" and training is None and getattr(context, "workout", None) is not None:
+        from core.assistant_life_actions import _action_log_workout
+
+        return _action_log_workout(context, {"notes": "Worked out"})  # no plan today: his workout, never "rest counts"
     if kind == "undo":
         from core.undo_log import undo_last
 

@@ -11,7 +11,10 @@ core.assistant_lookup, never delete, and return one sentence to speak.
 A spoken workout ("I did 30 pushups and a 2 mile run") is logged from his words in code (`spoken_workout`), and
 cardio with a distance or a time is a note, never sets (`_CARDIO`). "How many pushups did I do this week?" is that
 exercise's reps over the period (`exercise_total`; "how many workouts" is the week's count instead), and "when did I
-last go for a run?" his newest session whose notes say it (`last_activity`, sweep 167).
+last go for a run?" his newest session whose notes say it (`last_activity`, sweep 167). A workout said with its
+time ("I worked out for 45 minutes", "I walked for half an hour") is logged with its minutes (`timed_workout`, sweep
+235), and his workouts counted over a month or a year, how far he walked or ran, and his longest walk are read from
+the log (`workout_question`).
 """
 
 from __future__ import annotations
@@ -111,6 +114,114 @@ _NOT_EXERCISE = re.compile(r"\b(?:loads?|laundry|dish(?:es)?|rooms?|trips?|erran
                            r"orders?|invoices?|deliveries|hours of (?:work|overtime)|shifts?|jobs?|repairs?|"
                            r"lessons?|tasks?|projects?|homework|dozen)\b", re.I)
 _SPOKEN = re.compile(r"^\s*(?:i|just)\s+(?:just\s+)?(?:did|finished|got in|knocked out|did my)\s+(.+?)[.!]?\s*$", re.I)
+
+
+_NUMBER_WORDS = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                 "nine": 9, "ten": 10, "half a": 0.5, "half an": 0.5}
+# "I worked out for 45 minutes" (sweep 235: it was told "No training is planned today"), "I walked for half an hour"
+_TIMED = re.compile(r"^\s*(?:i |we )?(?:just )?(?P<did>worked out|exercised|lifted|trained|did yoga|stretched|walked|ran|"
+                    r"jogged|biked|hiked|swam|rode my bike|went for a (?:walk|run|jog|hike|bike ride|swim)) (?:for )?"
+                    r"(?:about |around |almost |over )?(?P<n>\d+(?:\.\d+)?|an?|one|two|three|half an) (?P<unit>minutes?|"
+                    r"mins?|hours?|hrs?)(?:\s+(?P<day>today|yesterday|this morning|this afternoon|tonight|last night))?"
+                    r"\s*[.!]?\s*$", re.I)
+_TIMED_NOUN = {"worked out": "workout", "exercised": "workout", "trained": "workout", "lifted": "lifting", "did yoga": "yoga",
+               "stretched": "stretching", "walked": "walk", "ran": "run", "jogged": "jog", "biked": "bike ride",
+               "rode my bike": "bike ride", "hiked": "hike", "swam": "swim"}
+
+
+def timed_workout(context, text: str) -> Optional[str]:
+    """"I worked out for 45 minutes", "I walked for half an hour yesterday": logs a session of those minutes, its line
+    "45 minute workout" (a note, so "how far"/"when did I last walk" still read it). None when the words aren't one,
+    there's no workout log, or the time is none or over a day (the model's to ask)."""
+    found = _TIMED.match(text or "")
+    if not found or getattr(context, "workout", None) is None:
+        return None
+    n = found.group("n").lower()
+    amount = float(n) if n[0].isdigit() else _NUMBER_WORDS.get(n, 1)
+    minutes = amount * (60 if found.group("unit").lower().startswith("h") else 1)
+    if not 0 < minutes <= 24 * 60:
+        return None
+    did = found.group("did").lower()
+    noun = did.rsplit(" ", 1)[-1] if did.startswith("went for") else _TIMED_NOUN[did]
+    noun = "bike ride" if did.endswith("bike ride") else noun
+    args = {"exercises": [f"{minutes:g} minute {noun}"], "duration_minutes": minutes}
+    if (found.group("day") or "").lower() in ("yesterday", "last night"):
+        args["date"] = (date.today() - timedelta(days=1)).isoformat()
+    return _action_log_workout(context, args)
+
+
+_WHEN = r"(?: (?P<when>today|yesterday|this week|last week|this month|last month|this year))?"
+_WORKOUT_COUNT = re.compile(r"\bhow many (?:workouts|times (?:did|have) (?:i|we) work(?:ed)? out)(?: (?:did|have) (?:i|we) "
+                            r"(?:do|done|did|get in|had))?" + _WHEN + r"\s*[?.!]*\s*$", re.I)
+_DISTANCE_ASK = re.compile(r"\bhow (?:far|many miles) (?:have|did) (?:i|we) (?P<what>walk|walked|run|ran|jog|jogged|hike|"
+                           r"hiked|bike|biked|ride|ridden|swim|swum)" + _WHEN + r"\s*[?.!]*\s*$", re.I)
+_LONGEST = re.compile(r"\b(?:what(?:'s| is| was) )?my (?:longest|farthest|furthest) (?P<what>walk|run|jog|hike|bike ride|"
+                      r"ride|swim)\b", re.I)
+_DISTANCE_IN = re.compile(r"(?P<n>\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven|eight|nine|ten|half a)[- ]"
+                          r"(?P<unit>miles?|mi|km|kilometers?|k)\b", re.I)
+_ASK_KIND = {"walk": "walk", "walked": "walk", "run": "run", "ran": "run", "jog": "jog", "jogged": "jog", "hike": "hike",
+             "hiked": "hike", "bike": "ride", "biked": "ride", "ride": "ride", "ridden": "ride", "bike ride": "ride",
+             "swim": "swim", "swum": "swim"}
+
+
+def _period(when: str, today: date) -> tuple:
+    """The first and last day his words' period means ("this week" from Monday, "last month", "this year")."""
+    monday = today - timedelta(days=today.weekday())
+    first = today.replace(day=1)
+    last_month_end = first - timedelta(days=1)
+    return {"today": (today, today), "yesterday": (today - timedelta(days=1),) * 2, "this week": (monday, today),
+            "last week": (monday - timedelta(days=7), monday - timedelta(days=1)), "this month": (first, today),
+            "last month": (last_month_end.replace(day=1), last_month_end),
+            "this year": (today.replace(month=1, day=1), today)}[when]
+
+
+def _miles(line: str) -> float:
+    """The distance one logged line says, in miles (km turned to miles); 0 when it says none."""
+    found = _DISTANCE_IN.search(line)
+    if not found:
+        return 0.0
+    n = found.group("n").lower()
+    amount = float(n) if n[0].isdigit() else _NUMBER_WORDS.get(n, 1)
+    return amount * (0.621371 if found.group("unit").lower().startswith("k") else 1)
+
+
+def workout_question(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """Sweep 235 (each went to the model): "how many workouts this month?" counts his sessions over the period said;
+    "how far have I walked this month?" adds up the distances of the sessions whose notes say that activity; "what's
+    my longest walk?" is the farthest one logged, and its day. None when his words ask none of these."""
+    said = str(words or "")
+    workout = getattr(context, "workout", None)
+    if workout is None:
+        return None
+    today = today or date.today()
+    counted = _WORKOUT_COUNT.search(said)
+    if counted and (counted.group("when") or "this week") != "this week":
+        when = counted.group("when").lower()
+        start, end = _period(when, today)
+        n = sum(1 for s in workout.all_sessions() if start <= date.fromisoformat(s.date[:10]) <= end)
+        return f"{n} workout{'s' if n != 1 else ''} {when}." if n else f"No workouts logged {when}."
+    asked, longest = _DISTANCE_ASK.search(said), _LONGEST.search(said)
+    if not (asked or longest):
+        return None
+    kind = _ASK_KIND[(asked or longest).group("what").lower()]
+    pattern = _ACTIVITY_WORDS.get(kind, _ACTIVITY_WORDS["ride"] if kind == "ride" else r"$^")
+    trips = []  # (day, miles, line)
+    for session in workout.all_sessions():
+        for line in (session.notes or "").splitlines():
+            if re.search(pattern, line, re.I) and _miles(line):
+                trips.append((date.fromisoformat(session.date[:10]), _miles(line), line.strip()))
+    if longest:
+        if not trips:
+            return f"No {kind} with a distance logged yet. Tell me one (\"I walked 3 miles\") and I'll keep it."
+        day, miles, line = max(trips, key=lambda t: (t[1], t[0]))
+        return f"Your longest {kind} is {round(miles, 1):g} miles, on {day:%A, %b} {day.day}: {line}."
+    when = (asked.group("when") or "this week").lower()
+    start, end = _period(when, today)
+    inside = [t for t in trips if start <= t[0] <= end]
+    if not inside:
+        return f"No {kind} with a distance logged {when}."
+    total = round(sum(t[1] for t in inside), 1)
+    return f"{total:g} miles {when}, in {len(inside)} {kind}{'s' if len(inside) != 1 else ''}."
 
 
 def spoken_workout(context, text: str) -> Optional[str]:
@@ -301,9 +412,11 @@ def last_activity(context, words: str, today: Optional[date] = None) -> Optional
 
 def _action_get_workout_summary(context: AppContext, arguments: dict) -> str:
     """Assistant tool `get_workout_summary`: how many workouts this week and what the last one was; asked how many of
-    one exercise ("how many pushups did I do this week?"), its reps over the period (`exercise_total`). Returns the
+    one exercise ("how many pushups did I do this week?"), its reps over the period (`exercise_total`); his workouts over
+    another period, how far he walked or ran, or his longest walk (`workout_question`). Returns the
     sentence to say back; an unclear or ambiguous name is asked about, nothing changes."""
-    counted = exercise_total(context, str(arguments.get("question") or ""))
+    counted = exercise_total(context, str(arguments.get("question") or "")) or \
+        workout_question(context, str(arguments.get("question") or ""))
     if counted:
         return counted
     today = date.today()

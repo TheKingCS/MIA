@@ -76,6 +76,7 @@ _GOAL = re.compile(_LEAD + r"(?:set|make) (?:a |my )?(?:weight |new )?goal (?:to
                    r"gain|gaining|get(?:ting)? down to|weigh|reach) [^?]{1,40}$", re.I)
 # words that mean every one of his medications, never one called that
 _ALL_OF_THEM = {"meds", "medicine", "medicines", "medication", "medications", "pills"}
+_ONE_OF_THEM = {"pill", "med", "tablet", "prescription"}  # one, unnamed (sweep 235)
 
 
 def band(systolic: int, diastolic: int) -> str:
@@ -124,7 +125,8 @@ def _store(context):
 
 def _meds_named(context, what: str) -> list[dict]:
     """His active medications and supplements the words name: all of them for "meds" or "pills", else each whose
-    name holds the word (or its singular, "vitamins" for "Vitamin D")."""
+    name holds the word (or its singular, "vitamins" for "Vitamin D"); "my pill" is his one medication
+    when he keeps only one (sweep 235: it was "none is called pill"), and none named when he keeps several."""
     store = _store(context)
     if store is None:
         return []
@@ -132,13 +134,15 @@ def _meds_named(context, what: str) -> list[dict]:
     word = what.lower().strip()
     if word in _ALL_OF_THEM:
         return active
+    if word in _ONE_OF_THEM:  # "my pill": his only one, never a guess among several
+        return active if len(active) == 1 else []
     stem = word[:-1] if word.endswith("s") and len(word) > 3 else word
     return [m for m in active if word in m["name"].lower() or stem in m["name"].lower()]
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """His blood pressure kept or read, his medications asked (`_MEDS_ASK`, sweep 209), a medication added with its times ("add my blood pressure pill, taken at 8
-    am", `_ADD`, sweep 208), a dose taken or asked about, the weight lost, or a weight goal set (see the module), or
+    am", `_ADD`, sweep 208), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235), the weight lost, or a weight goal set (see the module), or
     None for anything else."""
     said = str(words or "").replace("’", "'")
     today = today or date.today()
@@ -170,6 +174,11 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             return context.assistant_actions.execute(context, "add_medication", {
                 "name": what, "times": ", ".join(times),
                 "kind": "Supplement" if _SUPPLEMENT.search(what) else "Medication"})
+    found = _TOOK.match(said) or _DID.match(said)
+    if found and _store(context) is not None and found.group("what").strip().lower() in _ONE_OF_THEM:
+        active = [m["name"] for m in _store(context).meds if m.get("active", True) not in (False, "no")]
+        if len(active) > 1:  # "I took my pill" with several kept: which one, never all of them logged
+            return "Which one: " + ", ".join(active[:-1]) + f" or {active[-1]}?"
     found = _TOOK.match(said)
     if found and _store(context) is not None:
         what = found.group("what").strip()

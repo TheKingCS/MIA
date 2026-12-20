@@ -1812,7 +1812,9 @@ _NOT_AREA = re.compile(r"\b(?:meters?|metres?|inch(?:es)?|cm|mm|tiles?|rugs?|are
 _DISTANCE_DONE = re.compile(r"^\s*(?:i |we )?(?:just )?(?P<did>walked|ran|jogged|biked|hiked|rode my bike|swam) (?:about |"
                             r"around )?(?P<n>\d+(?:\.\d+)?|a|one|two|three|four|five|six|seven|eight|nine|ten|half a) "
                             r"(?P<unit>miles?|mi|km|kilometers?|k|laps?)(?:\s+(?P<day>yesterday|today|this morning|"
-                            r"this afternoon|tonight|last night))?\s*[.!]?\s*$", re.I)
+                            r"this afternoon|tonight|last night))?(?: in (?P<mins>\d+(?:\.\d+)?) (?:minutes?|mins?))?"
+                            r"(?:\s+(?P<day2>yesterday|today|this morning|this afternoon|tonight|last night))?\s*[.!]?\s*$",
+                            re.I)  # "I ran 2 miles in 20 minutes" (sweep 235), its minutes kept
 _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.\d+)?)[- ]?(?P<unit>minutes?|mins?|hours?|"
                            r"hrs?) (?P<what>walk|run|jog|hike|bike ride|ride|swim|workout|yoga|stretch(?:ing)?|"
                            r"lift(?:ing)?|row(?:ing)?)(?:\s+(?P<day>yesterday|today|this morning|last night))?\s*[.!]?\s*$",
@@ -1836,7 +1838,9 @@ _WATER_STEPS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?P<water>water) 
                               r"(?P<water2>water) today)\s*"
                               r"[?.!]*\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
-                        r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping))"
+                        r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping)"
+                        r"|how much (?:did|have) i (?:been )?(?:sleep|slept|sleeping)|how many hours (?:of sleep )?(?:did|have) i (?:been )?"
+                        r"(?:sleep|slept|sleeping|get|got))"  # sweep 235: "how much did I sleep this week"
                         r"(?: (?:this|the last|the past) week| lately| recently| last night)?\s*[?.!]*\s*$", re.I)
 # his water tank's level and the day's power (a whole-turn sweep, 2026-12-03: each went to the model)
 _TANK_FULL = re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern|barrels?)s? (?:full|"
@@ -1876,7 +1880,7 @@ def _everyday_reply(context, prompt: str):
     (core/flock.figures). None otherwise.
     Only what's its own (the Fable review): today's date for "what's today", a holiday itself in days or weeks, feet
     only (never meters, a rug or a quote), a walk of up to a day (yesterday's too), a distance walked, run, biked or swum kept as a workout ("I walked 2
-    miles", `_DISTANCE_DONE`, sweep 201), and what he should charge for
+    miles", `_DISTANCE_DONE`, sweep 201; "in 20 minutes" kept with it, sweep 235), and what he should charge for
     his own eggs, never a store's price. And (a whole-turn sweep, 2026-12-03) a night's sleep said ("I slept 6 hours
     last night": log_sleep; "got" only with "of sleep", never more than 16 hours, "just" or "finally" only with
     "last night", since a nap would replace the night) and the week's asked ("how did I
@@ -2088,7 +2092,10 @@ def _everyday_reply(context, prompt: str):
     if distance and "log_workout" in tools and getattr(context, "workout", None) is not None:
         line = f"{distance.group('did').lower()} {distance.group('n').lower()} {distance.group('unit').lower()}"
         args = {"exercises": [line]}
-        if (distance.group("day") or "").lower() in ("yesterday", "last night"):
+        if distance.group("mins"):  # "in 20 minutes": the time with the distance
+            args = {"exercises": [f"{line} in {distance.group('mins')} minutes"],
+                    "duration_minutes": float(distance.group("mins"))}
+        if (distance.group("day") or distance.group("day2") or "").lower() in ("yesterday", "last night"):
             from core.budget_manager import read_date
 
             args["date"] = read_date("yesterday")
@@ -10664,6 +10671,14 @@ _OWN_TOOLS = (
                                        # "how many workouts this week" said bare (sweep 218)
                                        r"(?:i|we) (?:do|done|did|get in|had)|how many times (?:did|have) (?:i|we) work(?:ed)? out)(?: this week)?\s*[?.!]*\s*$",
                                        re.I), True),
+    # sweep 235: workouts over another period, how far he walked or ran, his longest walk (workout_question)
+    ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:workouts|times (?:did|have) (?:i|we) work(?:ed)? "
+                                       r"out)(?: (?:did|have) (?:i|we) (?:do|done|did|get in|had))? (?:today|yesterday|last "
+                                       r"week|this month|last month|this year)|how (?:far|many miles) (?:have|did) (?:i|we) "
+                                       r"(?:walk|walked|run|ran|jog|jogged|hike|hiked|bike|biked|ride|ridden|swim|swum)(?: "
+                                       r"(?:today|yesterday|this week|last week|this month|last month|this year))?|(?:what(?:'s|"
+                                       r" is| was) )?my (?:longest|farthest|furthest) (?:walk|run|jog|hike|bike ride|ride|"
+                                       r"swim))\s*[?.!]*\s*$", re.I), True),
     ("get_character", re.compile(r"^\s*(?:hey mia,? )?(?:what level am i(?: at)?(?: now)?|what(?:'s| is) my level(?: now)?|how "
                                  r"much (?:more )?xp (?:do i need|until|to get)(?: (?:for|to|until) (?:the )?next level| to "
                                  r"level up)?|how (?:far|close) am i (?:from|to) (?:the )?next level|how many missions (?:have|"
