@@ -11378,7 +11378,9 @@ _OWN_TOOLS = (
                                         r"(?:today|tonight|tomorrow|this weekend|this week|next week)|is (?:there )?"
                                         r"anything (?:due|happening|on|scheduled|planned) (?:today|tonight|tomorrow|this "
                                         r"weekend)|what time is (?:my|our|the) [a-z' ]{2,30}?(?:appointment|meeting|"
-                                        r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) [a-z' ]{3,30}?|"
+                                        r"visit|checkup)|how many days (?:until|till|to|before) (?:my|our) (?![a-z' ]*\b(?:are|is|will be|get) "
+                                        # never a crop's readiness ("until my tomatoes are ready", sweep 246)
+                                        r"(?:ready|ripe|done)\b)[a-z' ]{3,30}?|"
                                         # a day of the month (sweep 214: "what's on the 30th?" went to the model)
                                         r"(?:what(?:'s| is) (?:on |happening )?(?:(?:my|the) calendar )?|what do (?:i|we) "
                                         r"have (?:going on |on |planned )?|am i (?:free|busy) |anything )(?:on|for) (?:the "
@@ -11826,6 +11828,45 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# "what needs doing in the garden", "what's due in the garden" (sweep 246: the model's)
+_GARDEN_DUE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what (?:needs|has) (?:to be )?(?:doing|done|doing|work) (?:in|on|around) "
+                         r"(?:the|my|our) (?:garden|beds|orchard|yard)|what(?:'s| is) (?:due|overdue) (?:in|on) (?:the|my|our) "
+                         r"(?:garden|beds|orchard)|what garden (?:chores|jobs|work|tasks) (?:are|is) (?:due|left|coming up))"
+                         r"(?: (?:this|next) week| today)?\s*[?.!]*\s*$", re.I)
+
+
+def _garden_due(context) -> str:
+    """The upkeep jobs on his garden beds and plants (the Garden/Plant machines' tasks, core/maintenance_manager),
+    overdue and soonest first, with those never done said as undated; none said plainly (sweep 246)."""
+    from datetime import date as _date
+
+    from core.maintenance_manager import days_until_due
+
+    today = _date.today()
+    store = context.maintenance
+    dated, undated = [], []
+    for asset in store.all_assets():
+        if str(getattr(asset, "category", "")) != "Garden/Plant":
+            continue
+        for task in store.tasks_for_asset(asset.asset_id):
+            days = days_until_due(task, today)
+            (undated if days is None else dated).append((days, f"{task.title} ({asset.name})"))
+    if not dated and not undated:
+        return "No garden jobs in your upkeep list yet. Add one to a bed or plant (\"water the tomato bed every 3 days\")."
+
+    def when(days):
+        """The days left said plainly."""
+        return (f"{-days} day{'s' if days != -1 else ''} overdue" if days < 0 else "due today" if days == 0 else
+                "due tomorrow" if days == 1 else f"due in {days} days")
+    parts = [f"{what}: {when(days)}" for days, what in sorted(dated)]
+    if not dated:
+        return ("In the garden: " + ", ".join(what for _d, what in undated)
+                + ". None is logged as done yet, so none has a date; say \"I watered the tomato bed\" when you do one.")
+    if undated:
+        parts.append("never logged, so not dated: " + ", ".join(what for _d, what in undated))
+    return "In the garden: " + "; ".join(parts) + "."
+
+
 # "how many missions did I finish this week", "what's my streak" (sweep 244: both the model's)
 _MISSIONS_DONE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?how many (?:missions|quests) (?:did|have) (?:i|we) (?:finish(?:ed)?|"
                                 r"complete(?:d)?|do(?:ne)?|beat(?:en)?)(?: (?P<span>today|this week|this month|this year))?"
@@ -12841,7 +12882,7 @@ def _own_tool_reply(context, prompt: str):
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
-    toolbox", core/shop_said.used and .put; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13039,6 +13080,8 @@ def _own_tool_reply(context, prompt: str):
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
+    if _GARDEN_DUE.match(said) and getattr(context, "maintenance", None) is not None:  # sweep 246: the model's
+        return _garden_due(context)
     missions_asked = _MISSIONS_DONE_ASK.match(said)
     if missions_asked:  # sweep 244: the model's
         return _missions_done(context, missions_asked.group("span") or "this week")

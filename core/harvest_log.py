@@ -349,7 +349,8 @@ def _his_crop(context, words: str):
 
 GROWING_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:growing|planted|in the ground|coming up)|what do (?:i|we) "
                          r"have (?:growing|planted|in the ground)|what(?:'s| is) in (?:the|my|our) (?:garden|greenhouse|"
-                         r"beds?))(?: (?:in|out in) (?:the|my|our) (?:garden|greenhouse|beds?|yard))?(?: right now| now)?"
+                         r"beds?))(?: (?:in|out in) (?:the|my|our) (?:garden|greenhouse|beds?|yard|[a-z]+ (?:bed|row|patch|plot)))?"
+                         r"(?: right now| now)?"
                          r"\s*[?.!]*\s*$", re.I)
 
 

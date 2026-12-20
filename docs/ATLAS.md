@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2944 files, 593,295 lines; 2944 files describe themselves; 29,394 of 29,541 classes and functions are documented.
+2945 files, 593,376 lines; 2945 files describe themselves; 29,399 of 29,546 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 332,271 lines; 13,793 of 13,871 classes and functions documented
+973 files, 332,315 lines; 13,794 of 13,872 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1547 files, 174,115 lines; 13,149 of 13,218 classes and functions documented
+1548 files, 174,152 lines; 13,153 of 13,222 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2177,6 +2177,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_five.py`: Mixed day sweep two hundred and forty-five (2026-12-20), the shop: "do I have any 10k resistors", "I used 4 deck screws", "the torque wrench is in the red toolbox" and "I sharpened the mower blades" each went to the model. His electronics parts are searched with the rest of the shop, using some take
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_four.py`: Mixed day sweep two hundred and forty-four (2026-12-20), projects and progress: "add a task to the chicken coop project: buy hardware cloth" went to the model, though her own reply tells him to say it that way; so did "how many missions did I finish this week", "what's my streak" and "log 8 glasses 
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_one.py`: Mixed day sweep two hundred and forty one (2026-12-20): the animals' feed, said in everyday words.
+- `tests/test_mixed_day_sweep_two_hundred_and_forty_six.py`: Mixed day sweep two hundred and forty-six (2026-12-20), the garden: "how many days until my tomatoes are ready" was read as a calendar countdown and answered "I don't see your tomatoes are ready on your calendar"; "what needs doing in the garden" and "what's growing in the tomato bed" went to the mo
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_three.py`: Mixed day sweep two hundred and forty-three (2026-12-20), the kitchen: "how do I make the garden omelette" gave the general omelet answer instead of his saved recipe, and "plan tacos for Thursday dinner" and "what's expiring soon" went to the model. A saved recipe named is read back (ingredients, th
 - `tests/test_mixed_day_sweep_two_hundred_and_forty_two.py`: Mixed day sweep two hundred and forty-two (2026-12-20), the calendar and the bills: each sentence here went to the model in a whole-turn probe. Lunch with someone at noon goes on the calendar ("at noon" is 12 pm), cancelling lunch with someone deletes it, "how busy is next week" reads the calendar, 
 - `tests/test_mixed_day_sweep_two_hundred_and_four.py`: A two-hundred-and-fourth mixed day (2026-12-19): house chores on a rainy day.
