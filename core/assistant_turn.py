@@ -1217,6 +1217,8 @@ _DUE_ANY = re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| are|s)\s+(?:my|the|
                       re.I)  # "how many miles is it to the next oil change" (sweep 187)
 _NEEDS = re.compile(r"^\s*(?:my\s+|the\s+|our\s+)(?P<asset>[\w' -]+?)\s+needs\s+(?:a\s+|an\s+|new\s+|its\s+)?"
                     r"(?P<what>[\w' ,-]+?)\s*[.!]?\s*$", re.I)  # "its 30,000 mile service"
+_ADD_JOB_TO = re.compile(r"^\s*(?:please\s+)?(?:add|put) (?:a |an |new )?(?P<what>[a-z][\w' -]{2,30}?) (?:to|for|on) "
+                         r"(?:the |my |our )(?P<asset>[a-z][\w' -]{1,25}?)(?:'s (?:list|jobs|to-?do))?\s*[.!]?\s*$", re.I)
 # what a need never is: a repeat, a day, a number, a question word, or no task at all (the fifteenth review)
 _NOT_A_TASK = re.compile(r"^\s*(?:gas|fuel|gasoline|diesel|work)\s*$|\d+\s*(?:days?|weeks?|months?|years?|st|nd|rd|th)\b|"
                          r"\b(?:to|be|more|some|every|each|soon|today|tomorrow|tonight|next|this|week|month|year|"
@@ -1282,7 +1284,8 @@ def _upkeep_reply(context, prompt: str):
     """His upkeep in code (the live sweep, 2026-11-25): "when is my truck due for an oil change?" is that task's line
     from his own maintenance (the model had asked for the truck's make and model, or added a task), and "when is my
     next oil change?" with no asset named the line of each asset that has that task (`_DUE_ANY`, "how many miles is it
-    to the next oil change" too: sweep 187); "the truck needs
+    to the next oil change" too: sweep 187); "add a brake job to the truck" is said as the truck needing it (sweep 240);
+    "the truck needs
     new brakes" adds the task for that asset (it had tried to mark one complete), only when the asset is one of his
     ("the mower" is his Riding Mower: the said words the end of only one asset's name, never a modifier).
     None otherwise.
@@ -1310,6 +1313,9 @@ def _upkeep_reply(context, prompt: str):
             tail = (" Log its reading (its miles or hours) and I'll say when it's due."
                     if any("no readings" in ln.lower() for ln in lines) else "")
             return "; ".join(lines) + "." + tail
+    added = _ADD_JOB_TO.match(said)  # "add a brake job to the truck" (sweep 240): as "the truck needs a brake job"
+    if added:
+        said = f"the {added.group('asset')} needs {added.group('what')}"
     found = _NEEDS.match(said)
     if found and found.group("asset").lower() not in assets:
         # "the mower" is his Riding Mower: the said words the end of one asset's name, never a modifier ("the house"
@@ -2415,6 +2421,64 @@ _UPKEEP_DONE = re.compile(r"^\s*(?:i |we )?(?:just )?(?:changed|replaced|rotated
                           # its meter said ("... today at 41,200 miles", sweep 220: it went to the model)
                           r"(?:,? at (?P<meter>\d[\d,]*(?:\.\d)?)\s*(?P<meter_k>k)?\s*(?:miles|mi|hours|hrs)"
                           r"(?: (?:today|this morning))?)?\s*[.!]?\s*$", re.I)  # a cost said with "$", "for" or "cost"
+# a part's size or kind kept on one of his machines and asked back (sweep 240: both went to the model): "the truck's
+# tires are 265/70R17", "the mower takes a U1 battery"; "what size tires does the truck have"
+_PARTS = r"(?P<part>tires?|tire size|battery|oil filter|air filter|oil|wiper blades?|wipers|headlight bulbs?|bulbs?|belt|" \
+         r"blades?|spark plugs?|filter)"
+_PART_SAID = re.compile(r"^\s*(?:the |my |our )(?P<asset>[a-z][\w -]{1,25}?)(?:'s| takes| uses)(?: (?:a|an))? " + _PARTS +
+                        r"(?: (?:is|are|size is))? (?P<value>[0-9][\w/.-]{1,20}(?: [\w/.-]{1,12}){0,2})\s*[.!]?\s*$", re.I)
+_PART_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:size|kind of|type of|brand of)?\s*" + _PARTS + r" (?:does|do) (?:the |my "
+                       r"|our )(?P<asset>[a-z][\w -]{1,25}?) (?:have|take|use|need)|what(?:'s| is| are) (?:the |my |our )"
+                       r"(?P<asset2>[a-z][\w -]{1,25}?)'s " + _PARTS.replace("?P<part>", "?P<part2>") + r"(?: size)?)"
+                       r"\s*[?.!]*\s*$", re.I)
+
+
+def _part_word(part: str) -> str:
+    """A part's name as kept: "Tires", "Battery", "Oil filter" (plurals and "size" off)."""
+    part = part.lower().replace(" size", "")
+    part = {"tire": "tires", "wiper blade": "wiper blades", "wipers": "wiper blades", "bulb": "bulbs",
+            "headlight bulb": "headlight bulbs", "blade": "blades", "spark plug": "spark plugs"}.get(part, part)
+    return part[:1].upper() + part[1:]
+
+
+def _his_asset(context, said: str):
+    """His one machine those words name: its whole name, or its name's last words ("the truck" is his Ford Truck),
+    never a plant or a garden bed ("the bed" is never the Tomato Bed: sweep 240's review), else None."""
+    words = str(said or "").lower().split()
+    try:
+        machines = [a for a in context.maintenance.all_assets()
+                    if str(getattr(a, "category", "")) not in ("Garden/Plant", "Property")]
+    except Exception:  # noqa: BLE001
+        return None
+    fits = [a for a in machines if words and a.name.lower().split()[-len(words):] == words]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _part_said(context, found) -> Optional[str]:
+    """Keeps "Tires: 265/70R17" as a dated note on his machine; None when the machine isn't his."""
+    asset = _his_asset(context, found.group("asset"))
+    if asset is None:
+        return None
+    return context.assistant_actions.execute(context, "add_asset_note", {
+        "asset_name": asset.name, "note": f"{_part_word(found.group('part'))}: {found.group('value').strip()}"})
+
+
+def _part_asked(context, found) -> Optional[str]:
+    """The newest kept "Tires: ..." note on his machine for the part asked; None when there's none, so the general
+    answer (the owner's manual, the door sticker) stays."""
+    asset = _his_asset(context, found.group("asset") or found.group("asset2"))
+    if asset is None:
+        return None
+    part = _part_word(found.group("part") or found.group("part2"))
+    kept = [ln for ln in (asset.notes or "").splitlines() if re.search(rf"\b{re.escape(part)}:\s", ln, re.I)]
+    if not kept:
+        return None
+    line = kept[-1]
+    value = line.split(f"{part}:", 1)[-1].strip() if f"{part}:" in line else line.split(":", 2)[-1].strip()
+    day = line[:10] if re.match(r"\d{4}-\d\d-\d\d", line) else ""
+    return f"{asset.name}'s {part.lower()}: {value}" + (f" (noted {day})." if day else ".")
+
+
 # a job done whose verb fits the task: "inspected" or "cleaned" completes only a task named for that work (the review)
 _UPKEEP_VERB_TASK = {"rotated": "rotat", "sharpened": "sharpen", "cleaned": "clean", "greased": "greas",
                      "flushed": "flush", "inspected": "inspect"}
@@ -2580,7 +2644,9 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 
 def _told_reply(context, prompt: str):
-    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable): a bill said with
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable). Sweep 240: a part
+    replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
+    kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
     `_ADD_BILL_FIRST`, sweep 231), an upkeep job done whose plural or verb kept it from the task's name ("I rotated
     the tires" is "Tire rotation", sweep 234), eggs collected said in words ("a dozen", `_egg_count_words`, sweep 232), where a
@@ -2775,6 +2841,26 @@ def _told_reply(context, prompt: str):
                 if done.group("meter"):  # "at 41,200 miles": the reading it was done at
                     args["meter_value"] = float(done.group("meter").replace(",", "")) * (1000 if done.group("meter_k") else 1)
                 return actions.execute(context, "complete_maintenance_task", args)
+            if task is None and has("add_asset_note") and not (done.group("cost") or done.group("cost2")):
+                # "I replaced the battery in the truck" with no task for it (sweep 240: the model's): a dated note on
+                # his own machine, so "when did I replace the truck's battery" and its history have it
+                asset_obj = _his_asset(context, done.group("asset"))
+                if asset_obj is not None:
+                    job = re.sub(r"^(?:i |we )?(?:just )?", "", said.strip().rstrip(".!"), flags=re.I)
+                    job = re.split(r"\s+(?:on|in|of|for)\s+(?:the |my |our )?" + re.escape(done.group("asset")), job,
+                                   flags=re.I)[0]
+                    return actions.execute(context, "add_asset_note", {"asset_name": asset_obj.name,
+                                                                       "note": job[:1].upper() + job[1:]})
+        spec = _PART_SAID.match(said)
+        if spec and has("add_asset_note") and getattr(context, "maintenance", None) is not None:
+            reply = _part_said(context, spec)  # "the truck's tires are 265/70R17" (sweep 240)
+            if reply:
+                return reply
+        asked = _PART_ASK.match(said)
+        if asked and getattr(context, "maintenance", None) is not None:
+            reply = _part_asked(context, asked)  # "what size tires does the truck have" (sweep 240)
+            if reply:
+                return reply
         meter = _METER_SAID.match(said)
         if meter and has("log_maintenance_reading") and getattr(context, "maintenance", None) is not None:
             word = meter.group("asset").lower().split()[-1]
@@ -4038,7 +4124,13 @@ _OWN_TOOLS = (
                                    r"(?:place|homestead|farm)))?\s*[?.!]*\s*$|"
                                    r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "
-                                   r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$", re.I), False),
+                                   r"any|what) maintenance (?:due|overdue)\s*[?.!]*\s*$|"
+                                   # sweep 240: "what's overdue on the house", "what needs done around the house this
+                                   # week" (the model's)
+                                   r"^\s*(?:hey mia,? )?(?:what(?:'s| is) overdue (?:on|around) (?:the|my|our) (?:house|"
+                                   r"place|homestead|farm|property|vehicles|equipment)|what (?:needs|has) (?:to be )?done "
+                                   r"(?:around|on|to) (?:the|my|our) (?:house|place|homestead|farm|property)(?: this "
+                                   r"(?:week|month))?)\s*[?.!]*\s*$", re.I), False),
     # the seventeenth live sweep (2026-12-01): his weight goal, his calories and his weight's trend, in code
     ("set_weight_goal", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i|we) (?:want|need|would like|'d like|wanna|hope|plan|"
                                    r"am trying|'m trying|am going|'m going|gotta|have) to |i'?m (?:trying|going|aiming) to |i'd (?:like|love) to "
