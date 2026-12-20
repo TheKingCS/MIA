@@ -20,7 +20,8 @@ that claims a change no tool made is said honestly (core/claim_check.py). A tool
 his words name (`with_his_day`, `named_day`), and "remind me to X on a day" goes on his calendar in code
 (`_reminder_reply`). What's left on one of his projects is said from its tasks in code (`left_on`), and whether a
 saved recipe of his uses the foods he names (`found_words_need_recipes`). His shop by voice, a product sold out,
-its price set and the takings at a place or from one product, is `_shop_said` (sweep 251).
+its price set and the takings at a place or from one product, is `_shop_said` (sweep 251); his customers, their
+orders and the shop's revenue and profit over a span, `_customers_said` (sweep 252).
 """
 
 from __future__ import annotations
@@ -12013,6 +12014,87 @@ def _shop_said(context, said: str):
             f"sale{'s' if len(sold) != 1 else ''}.")
 
 
+# his customers and their orders, and the shop's money over a span (sweep 252: each went to the model)
+_WHO = r"[a-z][a-z'.-]*(?: [a-z][a-z'.-]*)?"
+_ADD_CUSTOMER = re.compile(r"^\s*(?:hey mia,?\s+)?(?:add (?P<a>" + _WHO + r") (?:as|to) (?:a |my )?(?:new )?customers?|add a "
+                           r"(?:new )?customer(?::| called| named|,)?\s+(?P<b>" + _WHO + r")|(?P<c>" + _WHO + r") is a new "
+                           r"customer)\s*[.!]*\s*$", re.I)
+_CUSTOMERS_LIST = re.compile(r"^\s*(?:hey mia,?\s+)?(?:who are (?:my|our|all my) customers|(?:list|show me) (?:my|our|all "
+                             r"my) customers|what customers do (?:i|we) have)\s*[?.!]*\s*$", re.I)
+# shipped, which `_ORDER_MARK` (ready, delivered, cancelled) doesn't take
+_ORDER_DONE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:mark (?P<a>" + _WHO + r")'s order (?:as )?shipped|(?:i|we) (?:just )?"
+                         r"(?:shipped|mailed|sent(?: out)?) (?P<b>" + _WHO + r")'s order|(?P<c>" + _WHO + r")'s order (?:is|"
+                         r"was|got) (?:shipped|mailed|sent(?: out)?))(?: today| now)?\s*[.!]*\s*$", re.I)
+_ORDER_PAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?P<c>" + _WHO + r") (?:just )?paid(?: me| us)? \$\s?(?P<a>\d[\d,]*"
+                         r"(?:\.\d{1,2})?)(?: for (?:their|her|his|the) order)?(?: today)?\s*[.!]*\s*$", re.I)
+_WHAT_ORDERED = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what did (?P<a>" + _WHO + r") order|what(?:'s| is| are) (?P<b>" + _WHO
+                           + r")'s orders?|what orders? does (?P<c>" + _WHO + r") have)\s*[?.!]*\s*$", re.I)
+_SHOP_MONEY = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| was) (?:my|our|the shop's|the business's) (?P<a>revenue|"
+                         r"(?:net )?profit|sales)|how much (?P<b>(?:net )?profit|revenue) did (?:i|we|the shop|the "
+                         r"business) (?:make|bring in|have)|how much did the (?:shop|business) (?P<c>make|bring in))"
+                         + _SPAN + r"\s*[?.!]*\s*$", re.I)
+
+
+def _customer_named(context, words: str):
+    """His one customer those words name, whole name any case ("Sarah's" too); None when none or more than one."""
+    book = getattr(context, "business", None)
+    want = re.sub(r"'s$", "", (words or "").strip().lower())
+    fits = [c for c in (getattr(book, "customers", None) or []) if c.name.strip().lower() == want]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _customers_said(context, said: str):
+    """His customers and orders by voice (sweep 252): a customer added, his customers listed, an order marked shipped (order_status,
+    Delivered; `_ORDER_MARK` keeps ready, delivered and cancelled, and `_ORDER_ORDERED` takes an order), a customer's payment on their order (order_paid), what a customer ordered (list_orders), and the
+    shop's revenue or profit over a span from the ledger. Every order sentence needs a customer he has, by whole
+    name, so "Sarah paid me $90" for a friend stays the model's; None when the words aren't these."""
+    book = getattr(context, "business", None)
+    if book is None:
+        return None
+    found = _ADD_CUSTOMER.match(said)
+    if found:
+        name = next(g for g in found.groups() if g).strip()
+        if _customer_named(context, name) is not None:
+            return f"{_customer_named(context, name).name} is already one of your customers."
+        return _run_own(context, "add_customer", {"name": " ".join(w[:1].upper() + w[1:] for w in name.split())})
+    if _CUSTOMERS_LIST.match(said):
+        names = sorted(c.name for c in (getattr(book, "customers", None) or []))
+        if not names:
+            return "You don't have any customers saved yet. Say \"add Dana as a customer\" to add one."
+        shown = ", ".join(names[:12]) + (f", and {len(names) - 12} more" if len(names) > 12 else "")
+        return f"You have {len(names)} customer{'s' if len(names) != 1 else ''}: {shown}."
+    found = _ORDER_DONE.match(said)
+    if found:
+        customer = _customer_named(context, next(g for g in found.groups() if g))
+        if customer is None:
+            return None
+        said_back = _run_own(context, "order_status", {"order": customer.name, "status": "delivered"})
+        return said_back.replace(": delivered.", ": shipped (marked delivered).", 1) if said_back else said_back
+    found = _ORDER_PAID.match(said)
+    if found:
+        customer = _customer_named(context, found.group("c"))
+        if customer is None or not any(o.customer_id == customer.customer_id for o in getattr(book, "orders", [])):
+            return None
+        return _run_own(context, "order_paid", {"order": customer.name, "amount": found.group("a").replace(",", "")})
+    found = _WHAT_ORDERED.match(said)
+    if found:
+        customer = _customer_named(context, next(g for g in found.groups() if g))
+        return None if customer is None else _run_own(context, "list_orders", {"customer": customer.name})
+    found = _SHOP_MONEY.match(said)
+    ledger = getattr(context, "ledger", None)
+    if not found or ledger is None:
+        return None
+    start, end = _since(found.group("span"))
+    span = (found.group("span") or "").strip()
+    when = f" {span}" if span else " so far"
+    revenue = ledger.total_revenue(start or None, end)
+    expenses = ledger.total_expenses(start or None, end)
+    if "profit" in (found.group("a") or found.group("b") or "").lower():
+        return (f"The shop's profit{when}: {money_said(revenue - expenses)} ({money_said(revenue)} in, "
+                f"{money_said(expenses)} spent).")
+    return f"The shop took in {money_said(revenue)}{when}."
+
+
 # one budget asked by name (sweep 247: "what's my budget for groceries" went to the model): budget_left with it
 _BUDGET_FOR = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:my|the|our) (?:monthly )?budget (?:for|on) "
                          r"(?P<a>[a-z][a-z' &-]{1,25}?)|what(?:'s| is) (?:my|the|our) (?P<b>[a-z][a-z' &-]{1,25}?) budget|how "
@@ -13081,7 +13163,8 @@ def _own_tool_reply(context, prompt: str):
     toolbox", core/shop_said.used and .put; "what needs doing in the garden", `_garden_due`, sweep 246; "what's my
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
-    a place or from one product, `_shop_said`, sweep 251; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
+    `_customers_said`, sweep 252; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -13279,8 +13362,8 @@ def _own_tool_reply(context, prompt: str):
     added_task = _project_task(context, said)
     if added_task:  # sweep 244: the model's
         return added_task
-    priced = _product_price(context, said) or _shop_said(context, said)
-    if priced:  # sweeps 250 and 251: the model's
+    priced = _product_price(context, said) or _shop_said(context, said) or _customers_said(context, said)
+    if priced:  # sweeps 250 to 252: the model's
         return priced
     if _PRODUCTS_ASK.match(said) and getattr(context, "products", None) is not None:  # sweep 250: the model's
         return _run_own(context, "list_products", {})

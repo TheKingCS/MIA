@@ -46,7 +46,7 @@ def _run(context, kind: str, params: dict) -> str:
 
 def _one(items, said: str, name_of, what: str):
     """Pure logic. The one item whose name holds the words said (an exact name wins), else a question as a str: which
-    one, or that there's none."""
+    one, or that there's none ("an order", "a quote")."""
     said = " ".join(str(said or "").lower().split())
     if not said:
         return f"Which {what}?"
@@ -55,7 +55,7 @@ def _one(items, said: str, name_of, what: str):
     if len(found) == 1:
         return found[0]
     if not found:
-        return f"I don't see a {what} called {said}."
+        return f"I don't see {'an' if what[:1] in 'aeiou' else 'a'} {what} called {said}."  # "an order"
     return f"Which {what}? " + ", ".join(name_of(i) for i in found[:6]) + "."
 
 
