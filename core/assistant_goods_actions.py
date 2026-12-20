@@ -38,7 +38,8 @@ def own_words(arguments: dict) -> str:
 
 def _get_eggs(context, arguments: dict) -> str:
     """Tool get_eggs: for each flock, eggs today and this week, the lay rate from its hens, loose eggs, cartons on
-    hand and feed cost a dozen, read from the Chickens page, and when they're laying far below their own normal, that
+    hand and feed cost a dozen, read from the Chickens page (with no flock, how to start one by voice: "I have 6
+    hens", sweep 262), and when they're laying far below their own normal, that
     with what to check (core/unusual.py), and how long the feed will last (core/feed_runway.py). Asked about last
     week or this month (his words, a follow-up's own first): those eggs from the log (`eggs_between`). Asked whether
     they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237), only when eggs
@@ -62,7 +63,7 @@ def _get_eggs(context, arguments: dict) -> str:
                 re.search(r"\b(?:do (?:we|i) have|have (?:we|i) got|left|pantry|fridge)\b", own_words(arguments)):  # asked what's on hand, never the flock's lay
             return ("No eggs in your pantry. Say \"we have 2 dozen eggs\" and I'll keep count, or add your flock "
                     "under Apps → Chickens.")
-        return "No flock in MIA yet: add it under Apps → Chickens."
+        return "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
     own = str(arguments.get("question", "") or "").lower().split(" (after:")[0]
     span = _egg_span(own)
     if span is not None:
@@ -126,10 +127,11 @@ def _eggs_in_span(context, span) -> str:
 
 
 def _log_eggs(context, arguments: dict) -> str:
-    """Tool log_eggs: proposes `flock.eggs` for the flock named (or the only one), asking which when it can't tell."""
+    """Tool log_eggs: proposes `flock.eggs` for the flock named (or the only one), asking which when it can't tell;
+    with no flock, says how to start one ("I have 6 hens", sweep 262)."""
     book = getattr(context, "flock", None)
     if book is None or not book.flocks:
-        return "No flock in MIA yet: add it under Apps → Chickens."
+        return "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
     name = str(arguments.get("flock") or "").strip().lower()
     flock = next((f for f in book.flocks if name and name in f.name.lower()), book.flocks[0] if len(book.flocks) == 1 else None)
     if flock is None:
@@ -167,10 +169,24 @@ def _hen_lost(context, arguments: dict) -> str:
 
 def _hens_added(context, arguments: dict) -> str:
     """Tool hens_added: hens or pullets added to the flock named (or the only one) through `flock.birds`; asks which
-    flock when it can't tell."""
+    flock when it can't tell. With no flock yet, they start one ("Chickens", through `flock.add`, sweep 262: "I have 6
+    hens" had gone to the model)."""
     book = getattr(context, "flock", None)
-    if book is None or not book.flocks:
-        return "No flock in MIA yet: add it under Apps → Chickens (with these hens), and I'll keep its count."
+    if book is None:
+        return "Chickens aren't on this MIA."
+    if not book.flocks:
+        try:
+            count = int(float(arguments.get("count") or 0))
+        except (TypeError, ValueError):
+            count = 0
+        if not 0 < count <= 500:
+            return "How many hens?"
+        done = _run(context, "flock.add", {"name": str(arguments.get("flock") or "").strip().title() or "Chickens",
+                                           "hens": count})
+        if not book.flocks:
+            return done
+        return (f"Started your flock, {book.flocks[0].name}, with {count} hen{'s' if count != 1 else ''}. Tell me the "
+                "eggs as you collect them (\"we got 8 eggs today\"). (Say \"undo that\" if it's wrong.)")
     name = str(arguments.get("flock") or "").strip().lower()
     flock = next((f for f in book.flocks if name and name in f.name.lower()),
                  book.flocks[0] if len(book.flocks) == 1 else None)

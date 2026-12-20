@@ -2635,6 +2635,10 @@ def _is_crop(context, crop: str) -> bool:
         return False
 
 
+# what he has, said (sweep 262: "I have 6 hens" went to the model): starts his flock when there's none
+_HENS_HAVE = re.compile(r"^\s*(?:i|we)(?:'ve got| have got| have| got| keep| own) (?P<n>\d{1,3}|two|three|four|five|six|seven|"
+                        r"eight|nine|ten|a dozen) (?:laying )?(?:hens|chickens|layers|pullets)(?: now| right now| at the "
+                        r"moment)?\s*[.!]?\s*$", re.I)
 _HENS_ADDED = re.compile(r"^\s*(?:i |we )?(?:just )?(?:(?:bought|picked up|brought home) (?P<n>\d{1,3}|two|three|four|five|six) "
                          r"(?:new )?(?:laying )?(?:hens|pullets)(?: (?:from|at) (?P<w>(?!the (?:grocery|store)\b)"
                          r"[\w' -]{2,30}?))?|(?:got|added) (?P<n2>\d{1,3}|two|three|four|five|six) (?:new )?(?:laying )?"
@@ -2727,7 +2731,8 @@ def _told_reply(context, prompt: str):
     247), a bill paid that isn't one of his said so (never "Noted"), eggs
     sold with no count (`_SOLD_EGGS_SOME`: income as egg sales, or the count asked when an egg good counts them), a harvest
     (`_HARVESTED`: log_harvest, the record production counts; only a crop, `_is_crop`, never "a fight" or "3 weeds";
-    the bed he names, "a dozen ears"; yesterday's is the model's), hens added (`_HENS_ADDED`: hens_added, bought or
+    the bed he names, "a dozen ears"; yesterday's is the model's), hens he has ("I have 6 hens", `_HENS_HAVE`, sweep
+    262: with no flock, hens_added starts one; with one, checked against his count, never changed), hens added (`_HENS_ADDED`: hens_added, bought or
     with where from, never "we got 12 hens" alone, which may be what he has), a batch of meat chicks (`_CHICKS_CAME`:
     start_broilers, "chicks" said, dated to processing day), each only when its record is on this MIA, eggs
     collected
@@ -2989,6 +2994,18 @@ def _told_reply(context, prompt: str):
             if (found.group("day") or "").lower() in ("yesterday", "last night"):
                 return None  # a day it doesn't log: the model asks
             return actions.execute(context, "log_harvest", args)
+        found = _HENS_HAVE.match(said)
+        if found and has("hens_added") and getattr(context, "flock", None) is not None:
+            word = found.group("n").lower()
+            n = {"a dozen": 12, "seven": 7, "eight": 8, "nine": 9, "ten": 10}.get(word) or int(_said_number(word))
+            flocks = list(getattr(context.flock, "flocks", []) or [])
+            if not flocks:
+                return actions.execute(context, "hens_added", {"count": n})
+            kept = sum(int(f.hens or 0) for f in flocks)
+            if kept != n:
+                return (f"Your records say {kept} hen{'s' if kept != 1 else ''}. If some were added or lost, say \"we "
+                        "bought 2 hens\" or \"we lost a hen\" and I'll change the count.")
+            return f"That matches your records: {kept} hens."
         found = _HENS_ADDED.match(said)
         if found and has("hens_added") and list(getattr(getattr(context, "flock", None), "flocks", []) or []):
             if "got" in said.lower() and not (found.group("w2") or re.search(r"\bnew\b|to the flock", said, re.I)):

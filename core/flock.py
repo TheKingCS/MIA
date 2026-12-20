@@ -329,7 +329,8 @@ def _ago(then: date, today: date) -> str:
 def hens_said(context, text: str, today: Optional[date] = None) -> Optional[str]:
     """For "how many hens do I have?" and "how old are my chickens?" (sweep 165, 2026-12-07: both went to the model):
     each flock's hens and roosters from his Chickens page, or when it came to him and how long ago. A flock's
-    `started` is when it came, not when it hatched, so its age is never claimed. None when the words ask neither."""
+    `started` is when it came, not when it hatched, so its age is never claimed; with no flock, how to start one ("I have
+    6 hens", sweep 262). None when the words ask neither."""
     asked = HENS_ASK.match(text or "")
     if not asked:
         return None
@@ -337,7 +338,7 @@ def hens_said(context, text: str, today: Optional[date] = None) -> Optional[str]
     book = getattr(context, "flock", None)
     flocks = list(getattr(book, "flocks", None) or [])
     if not flocks:
-        return "No flock in MIA yet: add your hens under Apps → Chickens and I'll keep their count."
+        return "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
     if asked.group("count"):
         rows = [f"{f.name}: {f.hens} hen{'s' if f.hens != 1 else ''}" + (
             f" and {f.roosters} rooster{'s' if f.roosters != 1 else ''}" if f.roosters else "") +

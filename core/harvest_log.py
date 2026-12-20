@@ -216,12 +216,16 @@ def _amount(row: dict) -> str:
 def say_year(context, today: Optional[date] = None) -> str:
     """This year's harvest in words, with what it would cost at his recorded store prices beside what its plantings
     cost (never called savings when their cost isn't recorded), and what isn't valued; the greenhouse's fish said on
-    their own, never as produce or priced. With none logged, an example to say, worded so a bare "ok" never logs it."""
+    their own, never as produce or priced. With no grow lab, what he told her he harvested this year (core/did_it,
+    sweep 262). With none logged, an example to say, worded so a bare "ok" never logs it."""
     from core.region import money
 
     today = today or date.today()
     if getattr(context, "grow_lab", None) is None and not _node_harvests(context, today):
-        return "The grow lab isn't on this MIA, so there are no harvests to add up."
+        from core.did_it import what_did
+
+        said = what_did(context, "what did I harvest this year", today)  # sweep 262: what he told her he harvested
+        return said or "The grow lab isn't on this MIA, so there are no harvests to add up."
     every = year(context, today)
     rows = [r for r in every if not r["fish"]]
     fish = [r for r in every if r["fish"]]
