@@ -13709,6 +13709,73 @@ def _low_stock(context) -> str:
     return " ".join(parts)
 
 
+# his shop materials by voice (sweep 300: each went to the model): "what materials do I have", "how much walnut do
+# I have", "I used 2 boards of walnut", "add 10 boards of walnut to my materials" (`_materials_said`)
+_MATERIALS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|shop supplies|building supplies|lumber) do (?:i|we) "
+                             r"have(?: on hand| in the shop)?|(?:list|show)(?: me)? (?:my|our|the) (?:materials|shop "
+                             r"supplies)|what(?:'s| is) in (?:my|our|the) materials)\s*[?.!]*\s*$", re.I)
+_MATERIAL_UNITS = (r"(?:boards?|sheets?|pieces?|pcs|sticks?|spools?|rolls?|bags?|boxes?|pounds?|lbs?|feet|foot|ft|"
+                   r"board feet|yards?|kg|grams?|g|ounces?|oz|gallons?|quarts?|bottles?|tubes?|cans?|units?)")
+_MATERIAL_HOW_MUCH = re.compile(r"^\s*(?:hey mia,? )?how (?:much|many)(?: " + _MATERIAL_UNITS + r" of)? (?P<what>[a-z][a-z' -]"
+                                r"{1,30}?) (?:do|have) (?:i|we)(?: got| have)?(?: left| on hand| in the shop)?\s*[?.!]*\s*$", re.I)
+_MATERIAL_USED = re.compile(r"^\s*(?:hey mia,? )?(?:i|we) (?:just )?(?:used|used up|cut up|went through) (?P<n>\d+(?:\.\d+)?) "
+                            r"(?:" + _MATERIAL_UNITS + r" (?:of )?)?(?P<what>[a-z][a-z' -]{1,30}?)(?: (?:on|for) (?:the |my |"
+                            r"our )?[a-z][a-z' -]{1,30})?\s*[.!]?\s*$", re.I)
+_MATERIAL_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?add (?P<n>\d+(?:\.\d+)?) (?:(?P<unit>" + _MATERIAL_UNITS + r") "
+                           r"(?:of )?)?(?P<what>[a-z][a-z' -]{1,30}?) to (?:my|our|the) (?:materials|shop supplies|material "
+                           r"list)\s*[.!]?\s*$", re.I)
+
+
+def _material_named(context, words: str):
+    """His one material whose name holds each of his words (a plural's s aside), or None (none, or more than one)."""
+    materials = getattr(context, "materials", None)
+    said = [w.rstrip("s") for w in re.findall(r"[a-z]+", str(words or "").lower()) if w not in ("the", "my", "our")]
+    if materials is None or not said:
+        return None
+    found = [m for m in materials.all_materials()
+             if all(w in [x.rstrip("s") for x in re.findall(r"[a-z]+", m.name.lower())] for w in said)]
+    return found[0] if len(found) == 1 else None
+
+
+def _materials_said(context, said: str):
+    """His shop materials by voice (sweep 300): the list (list_materials); how much of one is on hand, only for a
+    material of his by name ("how much flour do I have" stays the pantry's); some used (adjust_material_quantity, a
+    negative amount) only for a material of his; and some added to his materials (adjust_material_quantity when he
+    has it, add_material with its amount and unit when he doesn't). None otherwise, so the words go on as before."""
+    actions = getattr(context, "assistant_actions", None)
+    if getattr(context, "materials", None) is None or actions is None:
+        return None
+    if _MATERIALS_LIST.match(said):
+        return actions.execute(context, "list_materials", {})
+    asked = _MATERIAL_HOW_MUCH.match(said)
+    if asked:
+        material = _material_named(context, asked.group("what"))
+        if material is None:
+            return None
+        unit = f" {material.unit}" if material.unit else ""
+        low = (" That's at or below your reorder level." if material.reorder_threshold
+               and material.quantity_on_hand <= material.reorder_threshold else "")
+        return f"{material.name}: {material.quantity_on_hand:g}{unit} on hand.{low}"
+    used = _MATERIAL_USED.match(said)
+    if used:
+        material = _material_named(context, used.group("what"))
+        if material is None:
+            return None
+        return actions.execute(context, "adjust_material_quantity", {"name": material.name,
+                                                                     "delta": -float(used.group("n"))})
+    added = _MATERIAL_ADD.match(said)
+    if added:
+        material = _material_named(context, added.group("what"))
+        if material is not None:
+            return actions.execute(context, "adjust_material_quantity", {"name": material.name,
+                                                                         "delta": float(added.group("n"))})
+        what = added.group("what").strip()
+        unit = (added.group("unit") or "").lower()  # as he said it ("boards": "8 boards on hand")
+        return actions.execute(context, "add_material", {"name": what[:1].upper() + what[1:], "unit": unit,
+                                                         "quantity_on_hand": float(added.group("n"))})
+    return None
+
+
 # "start a build of 3 birdhouses", "let's make 2 batches of hot honey": a craft.start card for his yes (a sweep,
 # 2026-12-03: it went to the model); only a recipe of his
 _BUILD_START = re.compile(r"^\s*(?:hey mia,? )?(?:(?:please )?(?:start|begin|set up|queue up) (?:a |the |an? new )?(?:build|batch|job) "
@@ -14067,7 +14134,8 @@ def _own_tool_reply(context, prompt: str):
     only for a product of his, sweep 267; an order marked by what it's for ("mark the cutting board order shipped",
     `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297, its customer added
     first when it's his product, sweep 298; "what's low in stock" (`_low_stock`) and "when is the next craft fair"
-    (core/maker_marketing.next_text), sweep 298; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
+    (`_materials_said`), sweep 300; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14799,6 +14867,13 @@ def _own_tool_reply(context, prompt: str):
             answer = None
         if answer:
             return answer
+    try:  # his shop materials (sweep 300)
+        materials_said = _materials_said(context, said)
+    except Exception:
+        log.exception("Couldn't read his materials")
+        materials_said = None
+    if materials_said:
+        return materials_said
     if _LOW_STOCK_ASK.match(said) and (getattr(context, "products", None) is not None
                                        or getattr(context, "materials", None) is not None):
         try:  # "what's low in stock?" (sweep 298)
