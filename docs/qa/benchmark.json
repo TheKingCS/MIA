@@ -1,0 +1,765 @@
+{
+ "version": 1,
+ "tested_commit": "ed0917803296dd04e3f0e298045f0017e7caca8e",
+ "tested_branch": "ccr-3cbebc99-nsf0wz",
+ "date": "2026-12-21",
+ "categories": [
+  {
+   "id": "C01",
+   "name": "Core intelligence and reasoning",
+   "weight": 80
+  },
+  {
+   "id": "C02",
+   "name": "Memory and personalization",
+   "weight": 80
+  },
+  {
+   "id": "C03",
+   "name": "Tool use and execution",
+   "weight": 90
+  },
+  {
+   "id": "C04",
+   "name": "Autonomous task management",
+   "weight": 80
+  },
+  {
+   "id": "C05",
+   "name": "Voice and audio intelligence",
+   "weight": 70
+  },
+  {
+   "id": "C06",
+   "name": "Knowledge and information retrieval",
+   "weight": 60
+  },
+  {
+   "id": "C07",
+   "name": "Multi-model AI council",
+   "weight": 70
+  },
+  {
+   "id": "C08",
+   "name": "Local-first and offline functionality",
+   "weight": 80
+  },
+  {
+   "id": "C09",
+   "name": "Android application",
+   "weight": 70
+  },
+  {
+   "id": "C10",
+   "name": "Raspberry Pi and hardware integration",
+   "weight": 60
+  },
+  {
+   "id": "C11",
+   "name": "API and backend reliability",
+   "weight": 60
+  },
+  {
+   "id": "C12",
+   "name": "User interface and experience",
+   "weight": 40
+  },
+  {
+   "id": "C13",
+   "name": "Security and privacy",
+   "weight": 80
+  },
+  {
+   "id": "C14",
+   "name": "Stability, performance and endurance",
+   "weight": 60
+  },
+  {
+   "id": "C15",
+   "name": "Self-diagnostics and maintainability",
+   "weight": 20
+  }
+ ],
+ "bands": [
+  [
+   0,
+   699,
+   "Incomplete"
+  ],
+  [
+   700,
+   849,
+   "Functional Beta"
+  ],
+  [
+   850,
+   949,
+   "Release Candidate"
+  ],
+  [
+   950,
+   1000,
+   "Completion Candidate"
+  ]
+ ],
+ "tests": [
+  {
+   "id": "C01-T01",
+   "category": "C01",
+   "description": "Sorts message intent (command, question, plan...) on the labelled corpus",
+   "module": "core/message_kind.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C01-T02",
+   "category": "C01",
+   "description": "Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric",
+   "module": "core/assistant_chat.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C01-T03",
+   "category": "C01",
+   "description": "Asks a clarifying question on 10 ambiguous requests instead of guessing",
+   "module": "core/assistant_chat.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C01-T04",
+   "category": "C01",
+   "description": "Says when it is unsure, and spots a contradiction in 10 prompts",
+   "module": "core/assistant_chat.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C01-T05",
+   "category": "C01",
+   "description": "Keeps context over a 30-turn conversation ('it', earlier topics)",
+   "module": "core/conversation_state.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C02-T01",
+   "category": "C02",
+   "description": "A new fact is created, then retrieved after a full restart",
+   "module": "core/user_memory_manager.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C02-T02",
+   "category": "C02",
+   "description": "An update replaces the old fact; a contradiction is resolved, not duplicated",
+   "module": "core/user_memory_manager.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C02-T03",
+   "category": "C02",
+   "description": "A delete removes the fact from the store, the search index and new backups",
+   "module": "core/recall_index.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C02-T04",
+   "category": "C02",
+   "description": "The same fact said twice is kept once",
+   "module": "core/user_memory_manager.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C02-T05",
+   "category": "C02",
+   "description": "Two profiles never see each other's memories through the API",
+   "module": "server/app.py",
+   "points": 25,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C03-T01",
+   "category": "C03",
+   "description": "Picks the right tool on the 316-case model bench (live model)",
+   "module": "core/model_bench.py",
+   "points": 25,
+   "environment": "Zac's PC",
+   "status": "not_run",
+   "evidence": "Historical, not counted: docs/future/QWEN4_EVALUATION.md reports 307 of 316 for qwen2.5:14b on the PC (2026-12-07)"
+  },
+  {
+   "id": "C03-T02",
+   "category": "C03",
+   "description": "Rejects bad tool arguments before anything runs",
+   "module": "core/assistant_tools.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C03-T03",
+   "category": "C03",
+   "description": "Chains three tools, passing results between them",
+   "module": "core/job_steps.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C03-T04",
+   "category": "C03",
+   "description": "Reports a failed tool as failed; never claims a write that didn't happen",
+   "module": "core/assistant_tools.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C03-T05",
+   "category": "C03",
+   "description": "Every write waits for approval where the rules say so",
+   "module": "core/actions.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C04-T01",
+   "category": "C04",
+   "description": "Turns an objective into tasks with dependencies and priorities",
+   "module": "core/project_plans.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C04-T02",
+   "category": "C04",
+   "description": "An interrupted project resumes correctly after a restart",
+   "module": "core/task_manager.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C04-T03",
+   "category": "C04",
+   "description": "Deadlines and overdue tasks are ordered and surfaced correctly",
+   "module": "core/task_manager.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C04-T04",
+   "category": "C04",
+   "description": "Spending or committing resources waits for a human yes",
+   "module": "core/actions.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C04-T05",
+   "category": "C04",
+   "description": "A task counts as done only from evidence",
+   "module": "core/mission_manager.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C05-T01",
+   "category": "C05",
+   "description": "Speech recognition word error rate, quiet room (Vosk / Whisper)",
+   "module": "core/voice_manager.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C05-T02",
+   "category": "C05",
+   "description": "Speech recognition in a noisy room",
+   "module": "core/voice_manager.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C05-T03",
+   "category": "C05",
+   "description": "Text-to-speech works with the network off",
+   "module": "core/voice_manager.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C05-T04",
+   "category": "C05",
+   "description": "MP3 upload from the phone, then every screen still loads (regression D-001)",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "Zac's Android phone",
+   "status": "blocked",
+   "evidence": "Needs Zac's phone; no record of the bug in the repo. Suspected cause found by reading the code: D-001",
+   "defect": "D-001"
+  },
+  {
+   "id": "C05-T05",
+   "category": "C05",
+   "description": "Corrupted and oversized audio is refused with a clear message",
+   "module": "server/app.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C05-T06",
+   "category": "C05",
+   "description": "Speaking over MIA interrupts her reply",
+   "module": "core/speech_split.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C06-T01",
+   "category": "C06",
+   "description": "Local file and library search finds 20 known documents",
+   "module": "core/offline_library.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C06-T02",
+   "category": "C06",
+   "description": "Answers cite sources that exist and say what the answer says",
+   "module": "core/show_source.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C06-T03",
+   "category": "C06",
+   "description": "Says 'not found' on 10 questions it can't answer instead of inventing",
+   "module": "core/assistant_chat.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C06-T04",
+   "category": "C06",
+   "description": "Flags information past its date",
+   "module": "core/world_sources.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C07-T01",
+   "category": "C07",
+   "description": "Reaches every configured model (Claude, ChatGPT, Copilot, local)",
+   "module": "core/council_floor.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "blocked",
+   "evidence": "Codex and Copilot providers wait on Zac's sign-in (work/tasks/T-0006)"
+  },
+  {
+   "id": "C07-T02",
+   "category": "C07",
+   "description": "Three models solve one hard problem alone, critique each other, and one answer is synthesized and checked independently",
+   "module": "core/council_floor.py",
+   "points": 35,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C07-T03",
+   "category": "C07",
+   "description": "A model going offline mid-session is noticed and the council goes on",
+   "module": "core/council_floor.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C07-T04",
+   "category": "C07",
+   "description": "The council's call budget is enforced",
+   "module": "core/council_floor.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C08-T01",
+   "category": "C08",
+   "description": "Cold start and a full day's use with the network unplugged",
+   "module": "core/application.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C08-T02",
+   "category": "C08",
+   "description": "The local model answers offline",
+   "module": "core/local_model.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C08-T03",
+   "category": "C08",
+   "description": "Offline speech in and out",
+   "module": "core/voice_manager.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C08-T04",
+   "category": "C08",
+   "description": "Phone and PC sync after reconnecting, with no lost or duplicated records",
+   "module": "core/sync.py",
+   "points": 20,
+   "environment": "PC + phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C08-T05",
+   "category": "C08",
+   "description": "Data integrity check passes after sync",
+   "module": "core/sync.py",
+   "points": 10,
+   "environment": "PC + phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T01",
+   "category": "C09",
+   "description": "A new build installs over the last one and keeps its data",
+   "module": "android-phone/",
+   "points": 10,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T02",
+   "category": "C09",
+   "description": "Sign-in and the dashboard load",
+   "module": "android-phone/",
+   "points": 10,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T03",
+   "category": "C09",
+   "description": "Every screen opens with no blank page or frozen control",
+   "module": "android-phone/",
+   "points": 15,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T04",
+   "category": "C09",
+   "description": "Uploading files and MP3s works and the app stays responsive",
+   "module": "android-phone/",
+   "points": 15,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T05",
+   "category": "C09",
+   "description": "Notifications and background work",
+   "module": "android-phone/",
+   "points": 10,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C09-T06",
+   "category": "C09",
+   "description": "Recovers from losing the network",
+   "module": "android-phone/",
+   "points": 10,
+   "environment": "Zac's Android phone",
+   "status": "not_run"
+  },
+  {
+   "id": "C10-T01",
+   "category": "C10",
+   "description": "Pi 5 boots MIA and its services start",
+   "module": "core_main.py",
+   "points": 15,
+   "environment": "Raspberry Pi 5 + AI HAT+ 2",
+   "status": "not_run"
+  },
+  {
+   "id": "C10-T02",
+   "category": "C10",
+   "description": "AI HAT+ 2 detected and a model runs on it",
+   "module": "docs/HARDWARE.md",
+   "points": 15,
+   "environment": "Raspberry Pi 5 + AI HAT+ 2",
+   "status": "not_run"
+  },
+  {
+   "id": "C10-T03",
+   "category": "C10",
+   "description": "Microphone and speaker found and working",
+   "module": "core/voice_manager.py",
+   "points": 10,
+   "environment": "Raspberry Pi 5 + AI HAT+ 2",
+   "status": "not_run"
+  },
+  {
+   "id": "C10-T04",
+   "category": "C10",
+   "description": "Temperatures stay in limits under an hour's load",
+   "module": "core/system_health.py",
+   "points": 10,
+   "environment": "Raspberry Pi 5 + AI HAT+ 2",
+   "status": "not_run"
+  },
+  {
+   "id": "C10-T05",
+   "category": "C10",
+   "description": "Comes back cleanly after a power cut",
+   "module": "core_main.py",
+   "points": 10,
+   "environment": "Raspberry Pi 5 + AI HAT+ 2",
+   "status": "not_run"
+  },
+  {
+   "id": "C11-T01",
+   "category": "C11",
+   "description": "Every route needs a sign-in except the listed public ones",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C11-T02",
+   "category": "C11",
+   "description": "Invalid, missing and oversized payloads are refused",
+   "module": "server/app.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C11-T03",
+   "category": "C11",
+   "description": "10 concurrent requests, including an upload during a turn, all finish (no stall)",
+   "module": "server/app.py",
+   "points": 20,
+   "environment": "cloud (no hardware)",
+   "status": "not_run",
+   "evidence": "Code reading found 20 async upload routes doing blocking work on the event loop (D-001); needs the real server to run",
+   "defect": "D-001"
+  },
+  {
+   "id": "C11-T04",
+   "category": "C11",
+   "description": "Errors are reported and logged without secrets",
+   "module": "core/logger.py",
+   "points": 5,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C11-T05",
+   "category": "C11",
+   "description": "The server recovers after being killed mid-request",
+   "module": "server/app.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C12-T01",
+   "category": "C12",
+   "description": "Every web page loads in a real browser with no script errors (tools/web_check, tools/page_check)",
+   "module": "web/",
+   "points": 15,
+   "environment": "Windows CI",
+   "status": "passed",
+   "evidence": "Windows CI run 50746984834 (commit fe261d1e, 2026-12-21): tools.web_check and tools.page_check passed; page load 250 ms, 52 fps",
+   "level": 2
+  },
+  {
+   "id": "C12-T02",
+   "category": "C12",
+   "description": "Empty and error states say what to do",
+   "module": "web/",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C12-T03",
+   "category": "C12",
+   "description": "Accessibility audit (WCAG 2.1 AA) of the main pages",
+   "module": "web/",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C12-T04",
+   "category": "C12",
+   "description": "Themes stay consistent across pages",
+   "module": "web/themes.css",
+   "points": 5,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C13-T01",
+   "category": "C13",
+   "description": "Authentication bypass attempts on every route fail",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C13-T02",
+   "category": "C13",
+   "description": "Path traversal through uploads and file names fails",
+   "module": "server/app.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C13-T03",
+   "category": "C13",
+   "description": "Instructions inside documents and web pages never trigger a write",
+   "module": "core/assistant_chat.py",
+   "points": 20,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C13-T04",
+   "category": "C13",
+   "description": "No secrets in the repository, logs or error messages",
+   "module": "android-phone/",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "failed",
+   "evidence": "Security finding S-1 (D-002); details held privately, not in this public repository",
+   "defect": "D-002"
+  },
+  {
+   "id": "C13-T05",
+   "category": "C13",
+   "description": "Backups are encrypted and restore",
+   "module": "core/backup_manager.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C13-T06",
+   "category": "C13",
+   "description": "One person's data never reaches another's view",
+   "module": "server/app.py",
+   "points": 10,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C14-T01",
+   "category": "C14",
+   "description": "Cold and warm start measured on the PC",
+   "module": "core/application.py",
+   "points": 5,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C14-T02",
+   "category": "C14",
+   "description": "1,000 consecutive requests with no errors",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "cloud (no hardware)",
+   "status": "not_run"
+  },
+  {
+   "id": "C14-T03",
+   "category": "C14",
+   "description": "24 hours with no memory growth",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C14-T04",
+   "category": "C14",
+   "description": "72 hours of continuous operation",
+   "module": "server/app.py",
+   "points": 15,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C14-T05",
+   "category": "C14",
+   "description": "20 forced restarts with no data loss",
+   "module": "core/store_lock.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C15-T01",
+   "category": "C15",
+   "description": "The health report states model, database and sync status correctly",
+   "module": "core/capabilities.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  },
+  {
+   "id": "C15-T02",
+   "category": "C15",
+   "description": "An induced failure (model stopped) is detected and reported",
+   "module": "core/loops.py",
+   "points": 10,
+   "environment": "Zac's PC",
+   "status": "not_run"
+  }
+ ]
+}
