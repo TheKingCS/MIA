@@ -2762,7 +2762,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 
 def _told_reply(context, prompt: str):
-    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable). Sweep 240: a part
+    """What he tells MIA about the homestead, kept through its own tools and actions (each undoable; money owed to him
+    with the amount in words, "owes me 20 dollars", sweep 271). Sweep 240: a part
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
@@ -3064,7 +3065,7 @@ def _told_reply(context, prompt: str):
 
             return actions.execute(context, "start_broilers", {"birds": int(found.group("n")),
                                                                "breed": breed_of(found.group("b")) or "cornish cross"})
-        owes = _IOU_SAID.match(said)
+        owes = _IOU_SAID.match(said) or _IOU_SAID.match(_DOLLARS_SAID.sub(r"$\1", said))  # "owes me 20 dollars" (sweep 271)
         if owes and has("add_iou"):  # "Mike owes me $50 for the saw": kept, undoable (DEC-0301)
             who = owes.group("who") or owes.group("who2")
             return actions.execute(context, "add_iou", {"who": who[:1].upper() + who[1:], "what": owes.group("what") or "",
@@ -3094,7 +3095,7 @@ def _told_reply(context, prompt: str):
             thing = (put.group("thing") or put.group("thing2")).strip()
             return actions.execute(context, "add_inventory_item", {"name": thing,
                                                                     "location": put.group("place").strip()})
-        repaid = _IOU_PAID.match(said)
+        repaid = _IOU_PAID.match(said) or _IOU_PAID.match(_DOLLARS_SAID.sub(r"$\1", said))  # "...20 bucks back" (sweep 271)
         book = getattr(context, "ious", None)
         if repaid and has("iou_paid") and book is not None and book.owed_by(repaid.group("who")):
             # only someone who owes him: an order's payment isn't this; "the $20 back" pays $20, not all of it

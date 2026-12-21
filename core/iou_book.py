@@ -9,7 +9,7 @@ since when, and what's been paid back, in part or all; customer orders stay the 
 record an IOU, written through `atomic_write_text` so "undo that" restores it. Paying back more than is left is
 refused, never a negative balance; paying the rest closes it, and a closed IOU stays in the file as history.
 
-**Read** (`open_ious`, `owed_by`, `say`): the open ones, oldest first, by person (each word of a person's name said:
+**Read** (`open_ious`, `owed_by`, `say`, its days in words by `since_said`): the open ones, oldest first, by person (each word of a person's name said:
 "Mike" is Mike Smith's, never Mikey's), and the total; amounts in his currency (core/region.money). Facts in code;
 the model only phrases them. Changes are actions (core/iou_actions.py: iou.add, iou.paid, iou.delete).
 """
@@ -170,16 +170,35 @@ def paying_left(iou: Iou) -> str:
     return money(iou.left)
 
 
+def since_said(day: str, today=None) -> str:
+    """Pure logic. The day an IOU began, in words (sweep 271: it had been "since 2026-12-21"): "today", "yesterday",
+    "Nov 1", with the year when it isn't this one; a day that isn't a date is said as given."""
+    from datetime import date
+
+    today = today or date.today()
+    try:
+        when = date.fromisoformat(str(day)[:10])
+    except ValueError:
+        return str(day)
+    gap = (today - when).days
+    if gap == 0:
+        return "today"
+    if gap == 1:
+        return "yesterday"
+    return f"{when:%b} {when.day}" + (f", {when.year}" if when.year != today.year else "")
+
+
 def say(book: IouBook, who: str = "") -> str:
     """For "who owes me money?" (everyone) or "how much does Mike owe me?" (one person): each open IOU, oldest first,
-    with what it was for and since when, and the total; that nobody (or that person) owes him anything otherwise."""
+    with what it was for and since when (in words, `since_said`, sweep 271), and the total; that nobody (or that
+    person) owes him anything otherwise."""
     from core.region import money
 
     rows = book.owed_by(who) if who else book.open_ious()
     if not rows:
         return f"{who.strip().title()} doesn't owe you anything I know of." if who else "Nobody owes you money that I know of."
-    parts = [f"{i.who} {money(i.left)}" + (f" for {i.what}" if i.what else "") + (f" (since {i.owed_on})" if i.owed_on
-                                                                                     else "") for i in rows]
+    parts = [f"{i.who} {money(i.left)}" + (f" for {i.what}" if i.what else "") + (f" (since {since_said(i.owed_on)})"
+                                                                                     if i.owed_on else "") for i in rows]
     total = sum(i.left for i in rows)
     head = "Owed to you: " if not who else ""
     return head + "; ".join(parts) + (f". {money(total)} in all." if len(rows) > 1 else ".")

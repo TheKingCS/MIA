@@ -39,11 +39,14 @@ def test_a_birthday_and_an_email_are_kept_and_read():
 
 
 def test_gift_ideas_come_from_what_they_like():
-    """"Gift ideas for X" and "what should I get X for Christmas" read what she likes and the ideas kept."""
+    """"Gift ideas for X" and "what should I get X for Christmas" read what she likes and the ideas kept (none kept:
+    how to keep one)."""
     ctx = live_model_check._build_context()
     ctx.relationships.add_person(name="Quillgift", favorite_things="pottery")
-    assert people_said.answer(ctx, "gift ideas for Quillgift", TODAY) == "Quillgift likes: pottery."
-    assert people_said.answer(ctx, "what should I get Quillgift for Christmas", TODAY) == "Quillgift likes: pottery."
+    for said in ("gift ideas for Quillgift", "what should I get Quillgift for Christmas"):
+        # and, with no idea kept yet, how to keep one (sweep 271)
+        assert people_said.answer(ctx, said, TODAY) == ("Quillgift likes: pottery. No gift ideas saved for Quillgift "
+                                                        "yet: say \"add a gift idea for Quillgift: ...\" and I'll keep it.")
 
 
 def test_whose_birthday_is_next_names_the_nearest_however_far():

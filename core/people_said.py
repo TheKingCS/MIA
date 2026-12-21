@@ -41,7 +41,9 @@ log = get_logger(__name__)
 _NAME = r"(?P<name>[A-Z][a-zA-Z'-]+(?: [A-Z][a-zA-Z'-]+)?)"
 _LEAD = r"^\s*(?:hey mia,? )?"
 _END = r"\s*[?.!]*\s*$"
-_BIRTHDAY = re.compile(_LEAD + r"(?:when(?:'s| is)|what(?:'s| is)(?: the date of)?) " + _NAME + r"'s? birthday" + _END, re.I)
+_BIRTHDAY = re.compile(_LEAD + r"(?:(?:when(?:'s| is)|what(?:'s| is)(?: the date of)?) |how (?:many days|long)(?: is it| do i "
+                       r"have)? (?:until|till|til|to|before) )" + _NAME + r"'s? birthday" + _END, re.I)  # "how many days
+# until Sarah's birthday" (sweep 271: the model's)
 _TURNING = re.compile(_LEAD + r"how old (?:is|will) " + _NAME + r" (?:turning|going to be|be|turn)(?: this year| on "
                       r"(?:his|her|their) birthday)?" + _END, re.I)
 _UPCOMING = re.compile(_LEAD + r"(?:(?:whose|who(?:'s| has a| has)) birthdays? (?:is |are )?(?:coming up|next|soon)|"
@@ -130,6 +132,14 @@ def _run(context, tool: str, arguments: dict) -> Optional[str]:
         return None
 
 
+def _away(person, today: date) -> str:
+    """Pure logic. How far off a person's birthday is: "today", "tomorrow", "in 83 days" (sweep 271)."""
+    from core.assistant_life_actions import days_until
+
+    days = days_until(person.birthday, today)
+    return "" if days is None else "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days"
+
+
 def _birthday(person, today: date, age: bool = False) -> str:
     """A person's birthday said: the day, the days until it and the age turning when the year is known; asked the
     age (`age`) with no year kept, that the year isn't known and how to give it."""
@@ -201,7 +211,8 @@ def _since(iso: str, today: date) -> Optional[int]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """Who owes him money, a birthday (asked, or kept, sweep 235), the age turning, birthdays coming up (whose is next),
+    """Who owes him money, a birthday (asked, or kept, sweep 235; "how many days until X's birthday", and a gift asked
+    for a birthday said with when it is and how to keep an idea, sweep 271), the age turning, birthdays coming up (whose is next),
     someone added, a contact kept or asked about, who he hasn't talked to, what someone likes (kept or asked) or gift
     ideas for them, their email or phone number (kept or asked) and their news (kept or asked), for someone in his People (see the
     module); how old someone is now, the year they were born, a gift idea kept and the ideas asked, who they are to
@@ -312,7 +323,14 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
                 return (f"I don't have anything {person.name} likes yet. Say \"{person.name} likes gardening\" and "
                         "I'll keep it.")
             out = f"{person.name} likes: {'; '.join(likes)}." if likes else ""
-            return (out + (f" Gift ideas: {'; '.join(ideas)}." if ideas else "")).strip()
+            out = (out + (f" Gift ideas: {'; '.join(ideas)}." if ideas else "")).strip()
+            if pattern is _GIFT_ASK:  # the day it's for and how to keep an idea (sweep 271: only the likes were said)
+                if person.birthday and re.search(r"\bbirthday\b", said, re.I):
+                    out = _birthday(person, today).split(" That's")[0].rstrip(".") + f" ({_away(person, today)}). " + out
+                if not ideas:
+                    out += (f" No gift ideas saved for {person.name} yet: say \"add a gift idea for {person.name}: ...\" "
+                            "and I'll keep it.")
+            return out
         if pattern is _NEWS:
             return _run(context, "update_person", {"name": person.name, "note": found.group("what").strip()})
         notes = [ln for ln in person.notes.strip().splitlines() if ln.strip()]

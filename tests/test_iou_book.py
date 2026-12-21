@@ -21,12 +21,14 @@ from core.iou_book import IouBook
 
 
 def test_owed_paid_back_and_said(tmp_path):
-    """Added, paid back in part then the rest, said by person and in all; more than is left refused."""
+    """Added, paid back in part then the rest, said by person and in all (the day owed since in words); more than is
+    left refused."""
     book = IouBook(E(), data_dir=tmp_path)
     mike = book.add("Mike Smith", 50, "the saw", "2026-11-01")
     book.add("My brother", 200, owed_on="2026-11-20")
-    assert iou_book.say(book) == ("Owed to you: Mike Smith $50.00 for the saw (since 2026-11-01); My brother $200.00 "
-                                  "(since 2026-11-20). $250.00 in all.")
+    since = iou_book.since_said  # "Nov 1", with the year once it isn't this one (sweep 271)
+    assert iou_book.say(book) == (f"Owed to you: Mike Smith $50.00 for the saw (since {since('2026-11-01')}); My "
+                                  f"brother $200.00 (since {since('2026-11-20')}). $250.00 in all.")
     assert book.pay(mike.iou_id, 20).left == 30
     with pytest.raises(ValueError):
         book.pay(mike.iou_id, 40)
