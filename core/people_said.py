@@ -52,7 +52,8 @@ _CAUGHT = re.compile(_LEAD + r"i (?:just )?(?:called|phoned|texted|talked to|tal
                      r"caught up with|had (?:lunch|dinner|breakfast|coffee|a beer|drinks) with|went (?:out )?to "
                      r"(?:lunch|dinner) with) " + _NAME + r"(?: (?:today|this (?:morning|afternoon|evening)|tonight|"
                      r"just now|earlier))?" + _END, re.I)
-_LAST = re.compile(_LEAD + r"when (?:did|was the last time) i (?:last )?(?:talk(?:ed)? to|talk(?:ed)? with|call(?:ed)?|"
+_LAST = re.compile(_LEAD + r"(?:when (?:did|was the last time) i (?:last )?|how long (?:has it been|is it) since i (?:last )?)"
+                   r"(?:talk(?:ed)? to|talk(?:ed)? with|call(?:ed)?|"  # "how long has it been since I saw X" (sweep 278)
                    r"see|saw|speak to|spoke to|catch up with|caught up with|hear from|heard from) " + _NAME +
                    r"(?: last)?" + _END, re.I)
 _STALE = re.compile(_LEAD + r"(?:who (?:haven't|havent) i (?:talked to|called|seen|caught up with|heard from) in "
@@ -93,7 +94,8 @@ _GIFT_IDEAS_ASK = re.compile(_LEAD + r"what gift ideas? (?:do i have|have i got|
 _IS_MY = re.compile(_LEAD + _NAME + r" is my (?P<rel>" + r"(?:best friend|friend|sister|brother|mom|mother|dad|father|wife|"
                     r"husband|son|daughter|aunt|uncle|cousin|niece|nephew|grandma|grandmother|grandpa|grandfather|"
                     r"neighbor|coworker|boss|girlfriend|boyfriend|partner)" + r")" + _END, re.I)
-_WHO_IS = re.compile(_LEAD + r"who(?:'s| is) " + _NAME + _END, re.I)
+_WHO_IS = re.compile(_LEAD + r"(?:who(?:'s| is)|what do (?:i|you) know about|tell me about) " + _NAME + _END, re.I)
+# "what do I know about Sarah?" is what his People holds on her (sweep 278: it went to the model)
 _PEOPLE_COUNT = re.compile(_LEAD + r"how many (?:people|contacts) (?:do i have|are in my (?:people|contacts)|have i "
                            r"(?:got|saved))" + _END, re.I)
 _NEWS_ASK = re.compile(_LEAD + r"what(?:'s| is) (?:new|going on|happening) with " + _NAME + _END, re.I)
@@ -186,10 +188,11 @@ def _age_now(person, today: date) -> str:
 
 def _who_is(person, today: date) -> str:
     """Who someone is to him, from his People: who they are, their birthday, what they like and their latest news
-    (sweep 258)."""
+    (sweep 258); with their number, when he last caught up with them and how many gift ideas he's saved (sweep 278,
+    for "what do I know about Sarah?")."""
     from core.assistant_life_actions import speak_birthday
 
-    parts = [f"{person.name} is your {person.relationship}." if person.relationship else
+    parts = [f"{person.name} is your {person.relationship.lower()}." if person.relationship else
              f"{person.name} is in your People."]
     if person.birthday:
         parts.append(f"Birthday {speak_birthday(person.birthday).split(',')[0]}.")
@@ -199,6 +202,14 @@ def _who_is(person, today: date) -> str:
     news = [ln for ln in person.notes.strip().splitlines() if ln.strip()]
     if news:
         parts.append("Latest: " + news[-1] + ".")
+    if getattr(person, "phone", ""):
+        parts.append(f"Number {person.phone}.")
+    days = _since(getattr(person, "last_contact", "") or "", today)
+    if days is not None:
+        parts.append("Last caught up " + ("today." if days == 0 else "yesterday." if days == 1 else f"{days} days ago."))
+    ideas = [ln for ln in (getattr(person, "gift_ideas", "") or "").strip().splitlines() if ln.strip()]
+    if ideas:
+        parts.append(f"{len(ideas)} gift idea{'s' if len(ideas) != 1 else ''} saved.")
     return " ".join(parts)
 
 
@@ -213,7 +224,8 @@ def _since(iso: str, today: date) -> Optional[int]:
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """Who owes him money, a birthday (asked, or kept, sweep 235; "how many days until X's birthday", and a gift asked
     for a birthday said with when it is and how to keep an idea, sweep 271), the age turning, birthdays coming up (whose is next),
-    someone added, a contact kept or asked about, who he hasn't talked to, what someone likes (kept or asked) or gift
+    someone added, a contact kept or asked about ("how long has it been since I saw X", sweep 278), who he hasn't
+    talked to (everyone caught up this week said so, sweep 278), what someone likes (kept or asked) or gift
     ideas for them, their email or phone number (kept or asked) and their news (kept or asked), for someone in his People (see the
     module); how old someone is now, the year they were born, a gift idea kept and the ideas asked, who they are to
     him, who someone is and how many people he has (sweep 258); None otherwise."""
@@ -243,6 +255,8 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         if not people:
             return None
         ranked = sorted(people, key=lambda p: (p.last_contact or "0000-00-00", p.name))[:3]
+        if all(_since(p.last_contact, today) is not None and _since(p.last_contact, today) <= 7 for p in ranked):
+            return "You've caught up with everyone in the last week."  # never "longest since: Sarah (today)" (sweep 278)
         parts = []
         for p in ranked:
             days = _since(p.last_contact, today)
