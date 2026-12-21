@@ -1010,7 +1010,8 @@ _SPENT = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped|log|add|rec
 # review), which stay the model's
 # "I paid $200 on the credit card", "put $500 toward the truck loan": a payment on one of his debts (sweep 203: it
 # was only noted, and the card's balance stayed); the debt itself found by core/debt_math.debt_named, else not this
-_PAID_ON_DEBT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:paid|put|sent|made a payment of) " + _AMOUNT +
+_PAID_ON_DEBT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:paid|put|sent|made a payment of) (?:" + _AMOUNT +
+                           r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?))" +  # a bare number too, sweep 295: "I paid 200 on the chase card"
                            r" (?:on|toward|towards|to|into|against) (?:the |my |our )(?P<what>[a-z][a-z' -]{1,40}?)"
                            r"(?: today| this morning)?\s*[.!]?\s*$", re.I)
 _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?)"
@@ -2913,7 +2914,8 @@ def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable; money owed to him
     with the amount in words, "owes me 20 dollars", sweep 271; a job said as its verb on one of his items, "I watered
     the tomato bed", marks its one task of that job done, `_upkeep_on_item`, sweep 277; a refund with its amount,
-    "I got a 40 dollar refund from Amazon", is income, `_GOT_REFUND`, sweep 288). Sweep 240: a part
+    "I got a 40 dollar refund from Amazon", is income, `_GOT_REFUND`, sweep 288; a payment on a debt said without "$",
+    "I paid 200 on the chase card", is that debt's, sweep 295). Sweep 240: a part
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
@@ -3025,7 +3027,7 @@ def _told_reply(context, prompt: str):
 
             debt = debt_named(context.budget.all_debts(), paid_debt.group("what"))
             if debt is not None:
-                amount = float((paid_debt.group("d") or paid_debt.group("n")).replace(",", ""))
+                amount = float((paid_debt.group("d") or paid_debt.group("n") or paid_debt.group("b")).replace(",", ""))
                 if amount > 0:
                     return actions.execute(context, "record_debt_payment", {"debt_name": debt.name, "amount": amount})
         from core import owe_said  # money he owes a person, said or asked (sweep 195)
@@ -11205,6 +11207,12 @@ _OWN_TOOLS = (
                               r"subscriptions|(?:list|show me) (?:my|our) subscriptions|what(?:'s| is) (?:my|our) "
                               r"(?:biggest|largest|highest|most expensive) bill|which bill (?:is|costs) (?:the )?most|"
                               # whether a bill is paid, and the subscriptions' month (sweep 180)
+                              # sweep 295: the month's bills paid, and what his bills come to a month
+                              r"(?:what|which) bills (?:have|did) (?:i|we) (?:paid|pay)(?: this month| so far(?: this "
+                              r"month)?)?|how much (?:do|did) (?:i|we) (?:spend|pay) (?:on|for) bills(?: (?:a|per|each|"
+                              r"every) month| monthly)?|what do (?:my|our) bills (?:come to|add up to|cost)(?: (?:a|per|"
+                              r"each) month)?|how much are (?:my|our) bills(?: (?:a|per|each) month| monthly| in total| "
+                              r"altogether)?|"
                               r"(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?[a-z ]{2,25} bill(?: yet| this "
                               r"month)?|(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?:rent|mortgage|electric|"
                               r"water|phone|internet|insurance|propane|car payment|truck payment)(?: yet| this month)?|"
@@ -15729,6 +15737,7 @@ def _did_work_out(context, found) -> Optional[str]:
 
 
 _DEBT_ASK = re.compile(r"^\s*(?:how much (?:is|do (?:i|we) (?:still )?owe on|is left on|do (?:i|we) have left on)|"
+                       r"what do (?:i|we) (?:still )?owe on|"  # sweep 295: "what do I owe on the chase card"
                        r"what(?:'s| is) (?:the balance on|left on)) (?:my|the|our) "
                        r"(?P<debt>[\w' -]+?)(?: balance)?\s*\??\s*$|^\s*what(?:'s| is) (?:my|the|our) "
                        r"(?P<debt2>[\w' -]+?) balance\s*\??\s*$", re.I)  # "what's my credit card balance?" (sweep 275)
@@ -15740,7 +15749,8 @@ def _debt_line(context, prompt: str):
     and minimum. None otherwise.
     Only with a debt word said (loan, card, owe, balance): "how much is my truck?" is its value. "My card" alone is his
     one credit card (none when he has two). "What's my credit card balance?" and "what's the balance on the truck
-    loan?" read the same (sweep 275)."""
+    loan?" read the same (sweep 275). A name said only in part ("the chase card") is the debt core/debt_math.debt_named
+    finds, as a payment on it is (sweep 295)."""
     found = _DEBT_ASK.match(prompt.replace("’", "'"))
     debt = (found.group("debt") or found.group("debt2") or "") if found else ""
     budget = getattr(context, "budget", None)
@@ -15752,6 +15762,11 @@ def _debt_line(context, prompt: str):
     named = [d for d in budget.all_debts() if said and said == set(re.findall(r"[a-z0-9]+", d.name.lower())) - generic]
     if not said and re.search(r"\bcard\b", debt, re.I):  # "my card": his one credit card
         named = [d for d in budget.all_debts() if "card" in str(getattr(d, "debt_type", "") or "").lower()]
+    if not named and said:  # "the chase card" is Chase Freedom, as a payment on it reads (sweep 295)
+        from core.debt_math import debt_named
+
+        found_debt = debt_named(budget.all_debts(), debt)
+        named = [found_debt] if found_debt is not None else []
     if len(named) != 1:
         return None
     from core.region import money

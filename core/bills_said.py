@@ -15,6 +15,8 @@ model, which had none of his figures). Read from his records only:
   it's next due.
 - **What one was a past month** (`was`, sweep 242: "how much was the electric bill last month?"): what was paid
   on it that month, from the expenses marking it paid recorded.
+- **The month's bills paid and his bills' total** (`paid_this_month`, `monthly_total`, sweep 295): each marked
+  paid since the 1st and what's still due this month; what they come to a month.
 - **His hourly rate**: `workshop.labor_rate_per_hour`, as goods pricing reads it; asked for when unset, and kept
   from "my rate is $35 an hour" (`set_rate`, the tool set_hourly_rate: there was no other way to set it).
 
@@ -246,13 +248,64 @@ def was(context, words: str, today=None) -> Optional[str]:
     return "; ".join(lines) + "."
 
 
+_PAID_THIS_MONTH = re.compile(r"\b(?:what|which) bills (?:have|did) (?:i|we) (?:paid|pay)\b", re.I)
+_BILLS_TOTAL = re.compile(r"\b(?:spend|pay) (?:on|for) bills\b|\bbills (?:come to|add up to|cost)\b|\bhow much are "
+                          r"(?:my|our) bills\b", re.I)
+
+
+def paid_this_month(context, today=None) -> str:
+    """For "what bills have I paid this month?" (sweep 295: the model's): each bill marked paid since the 1st, with
+    its amount and day, and what's still to pay this month."""
+    from datetime import date as _date
+
+    from core.budget_manager import next_bill_due_date
+    from core.region import money
+
+    today = today or _date.today()
+    budget = getattr(context, "budget", None)
+    bills = budget.all_bills() if budget is not None else []
+    if not bills:
+        return "No bills in your records yet."
+    first = today.replace(day=1).isoformat()
+    done = sorted((b for b in bills if (b.last_paid_date or "") >= first), key=lambda b: b.last_paid_date)
+    left = [b for b in bills if b not in done and (nxt := next_bill_due_date(b)) is not None
+            and nxt.year == today.year and nxt.month == today.month]
+    out = ("Paid this month: " + "; ".join(
+        f"{b.name} {money(b.amount)} ({_date.fromisoformat(b.last_paid_date):%b} "
+        f"{_date.fromisoformat(b.last_paid_date).day})" for b in done) + "."
+           if done else "No bills marked paid this month yet.")
+    if left:
+        out += " Still to pay this month: " + ", ".join(f"{b.name} {money(b.amount)}" for b in left) + "."
+    return out
+
+
+def monthly_total(context) -> str:
+    """For "how much do I spend on bills a month?" (sweep 295: the model's): his bills' month's equivalent added up
+    (`a_month`: a yearly one a twelfth, a weekly one about 4.3), with the biggest."""
+    from core.region import money
+
+    budget = getattr(context, "budget", None)
+    bills = budget.all_bills() if budget is not None else []
+    if not bills:
+        return "No bills in your records yet."
+    total = sum(a_month(b.amount, b.recurrence) for b in bills)
+    top = max(bills, key=lambda b: a_month(b.amount, b.recurrence))
+    return (f"Your {len(bills)} bill{'s' if len(bills) != 1 else ''} come to about {money(total)} a month; the "
+            f"biggest is {top.name} ({money(a_month(top.amount, top.recurrence))} a month).")
+
+
 def say(context, words: str = "") -> str:
-    """Whichever his words ask (see the module's opening): whether a bill is paid, what one was a past month (`was`), his subscriptions, his biggest
+    """Whichever his words ask (see the module's opening): whether a bill is paid, what one was a past month (`was`), the month's bills paid
+    (`paid_this_month`) or what his bills come to a month (`monthly_total`, sweep 295), his subscriptions, his biggest
     bill, his rate ("how much do I charge an hour?"), or a bill by name."""
     said = str(words or "")
     answered = paid(context, said) or was(context, said)
     if answered:
         return answered
+    if _PAID_THIS_MONTH.search(said):  # sweep 295
+        return paid_this_month(context)
+    if _BILLS_TOTAL.search(said):
+        return monthly_total(context)
     if re.search(r"\bsubscriptions?\b", said, re.I):
         return subscriptions(context)
     if re.search(r"\b(?:biggest|largest|highest|most expensive)\b[^?]*\bbills?\b", said, re.I):
