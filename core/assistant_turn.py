@@ -2382,13 +2382,14 @@ _DAY_WORD = (r"today|tomorrow|(?:this |next )?(?:monday|tuesday|wednesday|thursd
 # a price "at" is each, "for" the whole order unless said each (the review); a day with or without "due"; when it was
 # ordered is never part of what was ordered ("yesterday", "from me": the review)
 _ORDER_TAIL = (r"(?i:(?: (?:from|with) (?:me|us))?(?: (?:yesterday|today|this (?:morning|afternoon|week)|last (?:night|"
-               r"week)))?(?: (?:for \$?(?P<price>\d[\d,]*(?:\.\d\d)?)(?: (?:total|all together|for (?:all|both|the lot)))?|"
-               r"(?:at|for) \$?(?P<each>\d[\d,]*(?:\.\d\d)?)(?: (?:each|apiece|a piece))?(?<=each|iece)|at \$?(?P<each2>"
+               r"week)))?(?: (?:for \$?(?P<price>\d[\d,]*(?:\.\d\d)?)(?: dollars| bucks)?(?: (?:total|all together|for (?:all|both|the lot)))?|"
+               r"(?:at|for) \$?(?P<each>\d[\d,]*(?:\.\d\d)?)(?: dollars| bucks)? (?:each|apiece|a piece)|at \$?(?P<each2>"
                r"\d[\d,]*(?:\.\d\d)?)))?(?: (?:due |by |on )?(?P<due>" + _DAY_WORD + r"))?)\s*[.!]?\s*$")
+# ("for 40 dollars" too: sweep 297, it went to the model)
 # a name's second word is never a day said after it ("for Sarah tomorrow": the review)
 _NAME_2 = r"(?: (?!(?:today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|this|due|by|on|for|at)\b)"
 _ORDER_ADD = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|take|put in|write up|new) (?:an |a new |a |the )?order (?:for )?"
-                        r"(?:(?P<n>" + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?) for (?P<who>[a-z]+" + _NAME_2 +
+                        r"(?:an? (?!(?:dozen|couple|pair|few|half)\b))?(?:(?P<n>" + _COUNT + r") )?(?P<what>[a-z][a-z' -]{1,40}?) for (?P<who>[a-z]+" + _NAME_2 +
                         r"[a-z]+)?)" + _ORDER_TAIL, re.I)
 # "Mike ordered 2 birdhouses": a capitalised name, only for a customer of his and a product he makes (the gate in
 # _own_tool_reply: "Mike ordered lunch" is never an order)
@@ -2398,6 +2399,10 @@ _ORDER_MARK = re.compile(r"^\s*(?:hey mia,? )?(?:mark (?P<who>[A-Za-z][a-z]+(?: 
                          r"done|delivered|finished|cancell?ed|picked up)|(?P<who2>[A-Za-z][a-z]+(?: [A-Za-z][a-z]+)?)'s "
                          r"order is (?P<st2>ready|done|delivered|finished|cancell?ed|picked up)|(?P<who3>[A-Z][a-z]+(?: "
                          r"[A-Z][a-z]+)?) (?P<st3>picked up) (?:his|her|their) order)\s*[.!]?\s*$", re.I)
+# "mark the spoon order shipped": an order said by what it's for, not who (sweep 297: only a customer's name worked,
+# and "shipped" was never a status)
+_ORDER_MARK_THING = re.compile(r"^\s*(?:hey mia,? )?(?:mark|set) (?:the |my |our )?(?P<what>[a-z][a-z -]{1,40}?) order (?:as )?"
+                               r"(?P<st>shipped|sent|ready|delivered|done|finished|cancell?ed|picked up)\s*[.!]?\s*$", re.I)
 # "what's the next step on the shed?": his project's first open task (core/project_manager.next_step; a sweep,
 # 2026-12-03: it went to the model)
 _PROJECT_NEXT = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?next (?:step )?(?:on|for|with) (?:the |my |our )?"
@@ -11176,7 +11181,13 @@ _OWN_TOOLS = (
                                   r"pays (?:me )?(?:best|most) for my time|rank my products)\s*[?.!]*\s*$", re.I), True),
     ("list_orders", re.compile(r"^\s*(?:hey mia,? )?(?:what orders (?:are|do (?:i|we) have) (?:open|outstanding|waiting|left)|"
                                r"what(?:'s| is) (?:due|left) to (?:ship|deliver|make)(?: this week| soon)?|(?:show|list) "
-                               r"(?:me )?(?:my )?open orders)\s*[?.!]*\s*$", re.I), False),
+                               r"(?:me )?(?:my )?open orders"
+                               # sweep 297: "what orders do I have to ship", "do I have any orders", "how many orders are
+                               # waiting" went to the model
+                               r"|what orders (?:do|have) (?:i|we) (?:got |have |need )?(?:to|left to) (?:ship|send|deliver|make|fill)"
+                               r"|(?:do|have) (?:i|we) (?:got |have )?any (?:new |open )?orders(?: (?:waiting|to (?:ship|fill)|"
+                               r"right now|today))?|how many (?:open )?orders (?:are|do (?:i|we) have) (?:waiting|open|left|"
+                               r"outstanding|to (?:ship|fill)))\s*[?.!]*\s*$", re.I), False),
     ("what_to_make_next", re.compile(r"^\s*(?:hey mia,? )?what should (?:i|we) (?:make|build) more of(?: for the (?:shop|"
                                      r"market))?\s*[?.!]*\s*$", re.I), False),
     ("homestead_paying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:is|does) (?:the |my |our )?(?:homestead|farm|place) (?:paying|pay) "
@@ -13997,7 +14008,8 @@ def _own_tool_reply(context, prompt: str):
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
     `_customers_said`, sweep 252; "Sarah ordered a cutting board" keeps Sarah as a customer first when she isn't one,
-    only for a product of his, sweep 267; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    only for a product of his, sweep 267; an order marked by what it's for ("mark the cutting board order shipped",
+    `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -15102,11 +15114,12 @@ def _own_tool_reply(context, prompt: str):
 
     low = said.lower()
     if _COMMAND_FIRST.match(said) and not _HURT.search(low) and \
-            not (_TROUBLE_LEAD.match(low) and _TROUBLE.search(low)):
+            not (_TROUBLE_LEAD.match(low) and _TROUBLE.search(low)) and not _ORDER_ADD.match(said.replace("’", "'")):
         # "remind me to ask the vet why the hens aren't laying" is the reminder's, not the diagnosis; only the maker's
         # own whole-sentence commands ("log 3 hours on the business today", core/maker_said) are answered here; a hurt
         # to the body said with "I got" goes on to its first aid (a fourteenth mixed sweep, 2026-12-14: "I got stung
-        # by a bee" reached only the maker's commands)
+        # by a bee" reached only the maker's commands); "add an order for 2 birdhouses for Mike" goes on to the order
+        # (sweep 297: it had stopped at the maker's commands and gone to the model)
         from core import maker_said
 
         return maker_said.said(context, said)
@@ -15179,6 +15192,15 @@ def _own_tool_reply(context, prompt: str):
             except Exception:
                 log.exception("Couldn't mark the order")
                 return None
+    thing = _ORDER_MARK_THING.match(said.replace("’", "'"))
+    if thing and "order_status" in getattr(actions, "_actions", {"order_status": 1}):
+        status = thing.group("st").lower()
+        status = {"done": "ready", "finished": "ready", "shipped": "delivered", "sent": "delivered"}.get(status, status)
+        try:  # sweep 297: "mark the spoon order shipped", found by its title
+            return actions.execute(context, "order_status", {"order": thing.group("what"), "status": status})
+        except Exception:
+            log.exception("Couldn't mark the order")
+            return None
     stepped = _PROJECT_NEXT.match(said)
     if stepped and not re.search(r"\b(?:loan|payments?|bills?|budget|balance|debt|card|mortgage|note|lease)\b", said,
                                  re.I):

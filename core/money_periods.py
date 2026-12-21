@@ -463,10 +463,10 @@ def sold_of(context, product, words: str = "", today: Optional[date] = None) -> 
     return f"{units:g} {product.name} sold {said_when}, {_money(money_in)} in all."
 
 
-SOLD_ASK = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:sell|sold)(?: at (?:the )?(?:farmers'? )?(?:market|"
+SOLD_ASK = re.compile(r"^\s*(?:hey mia,? )?what (?:(?:did|have) (?:i|we) (?:sell|sold)|(?:has |items? |things? )?sold)(?: at (?:the )?(?:farmers'? )?(?:market|"
                       r"shop|stand|sale|fair))?(?P<when> (?:today|yesterday|this (?:week|month|year)|last (?:week|month|"
                       r"year)|in (?:january|february|march|april|may|june|july|august|september|october|november|"
-                      r"december)(?: \d{4})?))\s*[?.!]*\s*$", re.I)
+                      r"december)(?: \d{4})?))\s*[?.!]*\s*$", re.I)  # "what sold this week" too (sweep 297)
 
 
 def sold_in(context, words: str, today: Optional[date] = None) -> str:
