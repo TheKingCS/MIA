@@ -2771,6 +2771,12 @@ _SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |
 _GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$?\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
                        r"(?: (?P<d>today|this morning|yesterday))?(?: (?:for|to) (?:the |my |some )?(?P<f>[a-z0-9][a-z0-9' -]"
                        r"{1,40}?))?(?: (?P<d2>today|yesterday))?(?:,? (?:but|and) [^?]{2,60})?\s*[.!]?\s*$", re.I)
+# sweep 288: "I got a 40 dollar refund from Amazon" (only noted): money back, kept as income
+_GOT_REFUND = re.compile(r"^\s*(?:i |we )?(?:just )?(?:got|received) (?:a |an )?\$?\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars?)?"
+                         r" refund(?: back)?(?: (?:from|for) (?P<f>[A-Za-z0-9][\w' &-]{1,30}?))?(?: (?P<d>today|yesterday))?"
+                         r"\s*[.!]?\s*$|^\s*(?:i |we )?(?:just )?got (?:a |an )?refund (?:of )?\$?\s?(?P<a2>\d[\d,]*(?:\.\d{1,2})?)"
+                         r"(?: dollars?)?(?: (?:from|for) (?P<f2>[A-Za-z0-9][\w' &-]{1,30}?))?(?: (?P<d2>today|yesterday))?"
+                         r"\s*[.!]?\s*$", re.I)
 _PAY_PERIOD = re.compile(r"^(?:last |this |the |my )?(?:week|month|two weeks|pay ?period|paycheck|shift|overtime)$", re.I)
 _CORDS_CUT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:cut|bought|got|picked up) (?P<n>\d{1,2}|a|one|two|three|four|"
                         r"five|six) (?:full )?cords? of (?:fire)?wood(?: today| this week)?\s*[.!]?\s*$", re.I)
@@ -2893,7 +2899,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable; money owed to him
     with the amount in words, "owes me 20 dollars", sweep 271; a job said as its verb on one of his items, "I watered
-    the tomato bed", marks its one task of that job done, `_upkeep_on_item`, sweep 277). Sweep 240: a part
+    the tomato bed", marks its one task of that job done, `_upkeep_on_item`, sweep 277; a refund with its amount,
+    "I got a 40 dollar refund from Amazon", is income, `_GOT_REFUND`, sweep 288). Sweep 240: a part
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
@@ -3343,6 +3350,14 @@ def _told_reply(context, prompt: str):
             eggs = bool(re.search(r"\beggs?\b", for_what, re.I))
             args = {"amount": paid, "category": "Salary" if wage else "Other",
                     "description": "Egg sales" if eggs else "Paid" if wage else for_what[:1].upper() + for_what[1:]}
+            if "yesterday" in ((found.group("d") or "") + (found.group("d2") or "")).lower():
+                args["date"] = "yesterday"
+            return actions.execute(context, "add_income", args)
+        found = _GOT_REFUND.match(said)
+        if found and has("add_income") and getattr(context, "budget", None) is not None:
+            source = (found.group("f") or found.group("f2") or "").strip()
+            args = {"amount": float((found.group("a") or found.group("a2")).replace(",", "")), "category": "Other",
+                    "description": "Refund" + (f" from {source}" if source else "")}
             if "yesterday" in ((found.group("d") or "") + (found.group("d2") or "")).lower():
                 args["date"] = "yesterday"
             return actions.execute(context, "add_income", args)
@@ -8085,7 +8100,12 @@ _OWN_TOOLS = (
                                   r"(?:this|last) (?:year|month)| so far)?|(?:am|are) (?:i|we) (?:ahead|behind)(?: on money| "
                                   r"financially)?(?: (?:this|last) (?:year|month)| so far(?: this (?:year|month))?)|(?:am|are) "
                                   r"(?:i|we) (?:ahead|behind) (?:on money|financially)|did (?:i|we) "
-                                  r"(?:come out ahead|make money) (?:this|last) (?:year|month))\s*[?.!]*\s*$", re.I), True),
+                                  r"(?:come out ahead|make money) (?:this|last) (?:year|month)"
+                                  # sweep 288: "how much did I spend vs make this month", "money in vs out"
+                                  r"|how much did (?:i|we) (?:spend|make) (?:vs\.?|versus|and|compared to) (?:spend|make)"
+                                  r"(?: (?:this|last) (?:year|month))?|(?:what(?:'s| is| was) (?:my|our) )?money in "
+                                  r"(?:vs\.?|versus|and) (?:money )?out(?: (?:this|last) (?:year|month))?)\s*[?.!]*\s*$",
+                                  re.I), True),
     # upkeep and trouble on the road (a vehicle sweep, 2026-12-11: 25 of 40 went to the model); truck_facts.TRUCK_HOW; a second vehicle sweep the same day
     # added sixteen more (the oil, the check engine light and transmission fluid stay
     # equipment_rules')

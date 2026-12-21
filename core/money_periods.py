@@ -273,14 +273,26 @@ def _thing_rows(context, thing: str, start: date, end: date) -> list:
     return sorted(((k, v) for k, v in got.items() if v), key=lambda kv: -kv[1])
 
 
+_ALL_SALES = re.compile(r"^(?:my |the |our )?(?:sales?|selling|selling things|the shop|my shop|shop sales|the business)$",
+                        re.I)
+
+
 def made(context, words: str = "", today: Optional[date] = None, every: bool = False) -> str:
     """For "how much money did I make this month?": everything he took in for the period (this month when none is
     said), household income and the shop's sales, with where the most came from (`every`: each source, for "where did
     it come from?"); with a thing named ("selling eggs"), the part from it (`from_thing`), else that none says it and
-    the whole."""
+    the whole; "sales" said alone, sweep 288: every sale, the shop's with them)."""
     today = today or date.today()
     start, end, label = period(words, today) or (today.replace(day=1), today, "this month")
     thing = "" if every else from_thing(words)
+    if thing and _ALL_SALES.match(thing):
+        # "how much have I made from sales this month?" (sweep 288): every sale, the shop's and income named a sale
+        rows = [(k, v) for k, v in _sources(context, start, end) if k == "the shop's sales"]
+        rows += [(k, v) for k, v in _thing_rows(context, "sales", start, end)]
+        total = sum(v for _k, v in rows)
+        if total:
+            return (f"From sales {label}: {_money(total)}. That's every sale logged; a sale that wasn't told to me "
+                    "isn't in it.")
     if thing:
         mine = _thing_rows(context, thing, start, end)
         if mine:

@@ -396,7 +396,8 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """For "did I feed the chickens today?": whether he said he did it that day (his `did` history, by the activity's
     words, the verb in its past form), else when he last did, within REPEAT_DAYS; None when his words don't ask this,
     name nothing he could have said he did (a feeling, a thought) or a dose (his health record's), or when nothing he's
-    said he did matches (pay, mail, eggs and the stove are other records' or the model's: the fourteenth review)."""
+    said he did matches (pay, mail, eggs and the stove are other records' or the model's: the fourteenth review).
+    "This week" says how many times and the last one ("the last today", never "on today": `_on`, sweep 288)."""
     from core.life_events import events_for
 
     found = DID_ASK.match(str(words or ""))
@@ -428,8 +429,8 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
     if when == "this week":
         start = (today - timedelta(days=today.weekday())).isoformat()
         week = [at for at in hits if at[:10] >= start]
-        return (f"Yes: you said you {what} {len(week)} time{'s' if len(week) != 1 else ''} this week, the last on "
-                f"{_day_said(week[0][:10], today)}." if week else
+        return (f"Yes: you said you {what} {len(week)} time{'s' if len(week) != 1 else ''} this week, the last "
+                f"{_on(_day_said(week[0][:10], today))}." if week else
                 f"Not that you've told me this week. The last time you said you {what} was {_day_said(hits[0][:10], today)}.")
     on_day = [at for at in hits if at[:10] == day.isoformat()]
     if on_day:
@@ -437,6 +438,11 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
         return f"Yes: you said you {what} {when}" + (f", at {clock}." if clock else ".")
     return (f"Not that you've told me {when}. The last time you said you {what} was "
             f"{_day_said(hits[0][:10], today)}.")
+
+
+def _on(day: str) -> str:
+    """Pure logic. A said day with "on" before it, but "today" and "yesterday" bare (sweep 288: "the last on today")."""
+    return day if day in ("today", "yesterday") else "on " + day
 
 
 def _day_said(iso: str, today: date) -> str:
