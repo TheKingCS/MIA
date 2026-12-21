@@ -1,6 +1,6 @@
 """A two-hundred-and-ninety-second mixed day (2026-12-21): the kitchen.
 
-What it is: sweep 292 found "we're low on quillmeal" setting the pantry's 10 lb of flour to none (as "we're out of flour"
+What it is: sweep 292 found "we're low on quillbran" setting the pantry's 10 lb of flour to none (as "we're out of flour"
 does), and "add venison chili to the meal plan for Thursday" made a calendar event titled "Venison chili to the meal
 plan" instead of planning the meal.
 What it does: checks "low on" puts it on the grocery list and keeps the pantry's count, "out of" still sets it to
@@ -26,11 +26,11 @@ def _flour(context, name):
 
 
 def test_low_on_keeps_the_pantry_s_count():
-    context = _context("Quillmeal")
-    had = float(_flour(context, "Quillmeal").quantity)
-    said = assistant_turn._own_tool_reply(context, "we're low on quillmeal")
+    context = _context("Quillbran")
+    had = float(_flour(context, "Quillbran").quantity)
+    said = assistant_turn._own_tool_reply(context, "we're low on quillbran")
     assert said and "grocery list" in said and "set it to none" not in said
-    assert float(_flour(context, "Quillmeal").quantity) == had
+    assert float(_flour(context, "Quillbran").quantity) == had
 
 
 def test_out_of_still_sets_it_to_none():
