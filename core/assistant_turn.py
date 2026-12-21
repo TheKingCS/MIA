@@ -555,6 +555,7 @@ def _daily_reminder_reply(context, prompt: str):
     "At 12:30" keeps its time.
     "Every night at 12:30" is half past midnight; "every evening at 12:30" sets no time.
     "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time.
+    A time already gone today starts it tomorrow (sweep 302).
     The hour said before the part of the day is read too ("take my medicine at 8 every night" is "Take my medicine"
     at 8 pm: sweep 188, it had kept "at 8" in the title and set no time)."""
     from datetime import date as _date
@@ -591,6 +592,12 @@ def _daily_reminder_reply(context, prompt: str):
         hour = 0 if ap == "am" and hour == 12 else hour
         if hour < 24 and minute < 60:
             args["time"] = f"{hour:02d}:{minute:02d}"
+            from datetime import datetime as _datetime, timedelta as _timedelta
+
+            now = _datetime.now()
+            if (hour, minute) <= (now.hour, now.minute):  # gone today: it starts tomorrow (sweep 299's evening probe,
+                # "every morning at 7" said at 9 PM was "for today at 7 AM")
+                args["date"] = (_date.today() + _timedelta(days=1)).isoformat()
     try:
         return context.assistant_actions.execute(context, "add_calendar_event", args)
     except Exception:
@@ -3717,7 +3724,10 @@ _OWN_TOOLS = (
     # the garden's water only, never paint, the dog or the horses
     ("should_i_water", re.compile(r"^\s*(?:should|do) i (?:water|need to water) (?:the |my )?(?:garden|beds|plants|tomatoes|"
                                   r"vegetables|lawn|seedlings|peppers|squash|flowers)\b|^\s*should i water(?: today| this "
-                                  r"week| tomorrow)?\s*\??\s*$|\b(?:does|do) (?:the |my )?(?:garden|beds|plants|tomatoes|"
+                                  r"week| tomorrow)?\s*\??\s*$"
+                                  # sweep 302: "do I need to water today", "do I have to water"
+                                  r"|^\s*(?:hey mia,? )?(?:do|will) (?:i|we) (?:need|have) to water(?: (?:today|this week|"
+                                  r"tomorrow|tonight))?\s*[?.!]*\s*$|\b(?:does|do) (?:the |my )?(?:garden|beds|plants|tomatoes|"
                                   r"peppers|seedlings) need (?:water|watering)\b|^\s*is it time to water\b", re.I), False),
     # the flock's feed only: never the dog's or the pigs', a what-if, or last week's (the Fable review)
     ("get_eggs", re.compile(r"^(?!.*\b(?:dogs?|cats?|pigs?|goats?|horses?|cattle|cows?|rabbits?|if|last week|yesterday)\b)(?:.*"
