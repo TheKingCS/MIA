@@ -520,7 +520,7 @@ def needs_for(context: AppContext, dish: str) -> Optional[str]:
 
 def _action_log_meal(context: AppContext, arguments: dict) -> str:
     """Assistant tool `log_meal`: records that a recipe was made (the kitchen's log_meal: XP, the unlock mission, the history) and how many
-    times it has been. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
+    times it has been, in words ("the first time", never "1 time(s)"; the day said when it isn't today: sweep 281). Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
     """
     recipe, error = _find_recipe(context, str(arguments.get("recipe_name", "")))
     if error:
@@ -528,7 +528,13 @@ def _action_log_meal(context: AppContext, arguments: dict) -> str:
     when = str(arguments.get("date", "") or "").strip() or None
     context.kitchen.log_meal(recipe.recipe_id, date_str=when, notes=str(arguments.get("notes", "") or ""))
     times = context.kitchen.times_made(recipe.recipe_id)
-    return f"Logged {recipe.name}. That's {times} time(s) you've made it."
+    day = ""
+    if when and when != date.today().isoformat():
+        from core.calendar_move import day_said
+
+        day = f" for {day_said(date.fromisoformat(when))}"
+    return (f"Logged {recipe.name}{day}. " + ("That's the first time you've made it." if times == 1 else
+                                              f"That's {times} times you've made it."))
 
 
 # ---------------------------------------------------------------------------

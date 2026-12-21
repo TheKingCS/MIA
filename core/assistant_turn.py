@@ -12779,12 +12779,18 @@ _NOT_GROCERIES = re.compile(r"^(?:the |a |an |my |our |here\b|this\b|that\b)|\b(
                             r"options|ideas|energy|luck|money|cash|gas|fuel|diesel|propane|oil for|firewood|hay)\b", re.I)
 
 
+_GROCERY_AMOUNT = re.compile(r"^(?:(?:a|an|one|two|three|four|five|six|\d+(?:\.\d+)?)\s+)?(?:(?:pounds?|lbs?|ounces?|oz|"
+                             r"dozen|gallons?|quarts?|cans?|bags?|boxes?|jars?|bottles?|packs?|loaves|loaf|sticks?|"
+                             r"bunch(?:es)?|heads?)\s+(?:of\s+)?)?", re.I)
+
+
 def _groceries(context, said: str) -> bool:
     """Whether "out of" names groceries: every item a food or household word (`_GROCERY_WORDS`), or already in his
-    pantry or on his grocery list; never an idiom or a supply that isn't bought at the store."""
+    pantry or on his grocery list; never an idiom or a supply that isn't bought at the store. An amount said first
+    ("2 pounds of butter", "a dozen eggs", `_GROCERY_AMOUNT`, sweep 281) is read past to the food."""
     if _NOT_GROCERIES.search(said):
         return False
-    items = [i.strip() for i in re.split(r",|\band\b", said) if i.strip()]
+    items = [_GROCERY_AMOUNT.sub("", i.strip()).strip() for i in re.split(r",|\band\b", said) if i.strip()]
     kitchen = getattr(context, "kitchen", None)
     known = set()
     if kitchen is not None:
@@ -13707,6 +13713,57 @@ def _event_time_asked(context, said: str):
     return calendar_move.listing(events, said)
 
 
+_MADE_RECIPE = re.compile(r"^\s*(?:hey mia,? )?(?:i|we) (?:just )?(?:made|cooked|had|ate) (?:the |some |our |my )?(?P<dish>[a-z][\w' -]{2,40}?)"
+                          r"(?: for (?:breakfast|lunch|dinner|supper))?(?P<when> tonight| today| last night| yesterday)?"
+                          r"\s*[.!]*\s*$", re.I)
+_ATE_ASKED = re.compile(r"^\s*(?:hey mia,? )?what did (?:i|we) (?:have|eat|make|cook) for (?:breakfast|lunch|dinner|supper)"
+                        r"(?: last night| yesterday| tonight| today)?\s*[?.!]*\s*$", re.I)
+
+
+def _meals_said(context, said: str) -> Optional[str]:
+    """"What did we have for dinner last night?" (sweep 281): the meals logged that day (yesterday for "last night" or
+    "yesterday", else today), from his history; none logged then says so with his latest one (core/reminders_view)."""
+    from datetime import date as _date, timedelta
+
+    from core import life_events, reminders_view
+
+    back = bool(re.search(r"\b(?:last night|yesterday)\b", said, re.I))
+    day = _date.today() - timedelta(days=1 if back else 0)
+    events = life_events.events_for(context, types=("meal_logged", "undone"))
+    taken_back = life_events.reversed_ids(events)
+    meals = [e for e in events if e.type == "meal_logged" and e.event_id not in taken_back
+             and str((e.payload or {}).get("date") or e.at)[:10] == day.isoformat()]
+    when = "yesterday" if back else "today"
+    if meals:
+        names = [re.sub(r"^Cooked ", "", str(e.summary or "")).rstrip(".") for e in meals]
+        return f"Logged {when}: " + ", ".join(n for n in names if n) + "."
+    last = reminders_view.last_in_history(context, "cooked")
+    return f"No meal logged {when}." + (f" {last}" if last and not last.startswith("I don't") else "")
+
+
+def _made_recipe(context, said: str):
+    """"I made venison chili for dinner" (sweep 281: it was only a noted activity, never the Kitchen's meal log): when
+    the dish is one of his saved recipes by its whole name, log_meal for it (yesterday's for "last night"). None
+    otherwise, so any other food said stays a noted activity."""
+    found = _MADE_RECIPE.match(said.replace("’", "'"))
+    kitchen = getattr(context, "kitchen", None)
+    if not found or kitchen is None:
+        return None
+    dish = found.group("dish").lower().strip()
+    try:
+        recipes = [r for r in kitchen.all_recipes() if r.name.lower() == dish]
+    except Exception:  # noqa: BLE001 - no recipes, no meal to log
+        return None
+    if len(recipes) != 1:
+        return None
+    args = {"recipe_name": recipes[0].name}
+    if (found.group("when") or "").strip() in ("last night", "yesterday"):
+        from datetime import date as _date, timedelta
+
+        args["date"] = (_date.today() - timedelta(days=1)).isoformat()
+    return _run_own(context, "log_meal", args)
+
+
 def _run_own(context, name: str, arguments: dict):
     """Runs one of her tools for a code route, or None when it isn't on this MIA or fails (the model then answers)."""
     actions = getattr(context, "assistant_actions", None)
@@ -13770,7 +13827,8 @@ def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; a note put on one of his items or its notes asked are its page's
     (`_asset_notes_said`, sweep 272); "what time is the dentist?" its event's day and time when he has one by that name
-    (`_event_time_asked`, sweep 280); "did I work out today?" / "have I worked out this week?" his history or the
+    (`_event_time_asked`, sweep 280); "I made venison chili for dinner" one of his recipes logged as a meal, and
+    "what did we have for dinner last night?" his latest meal logged (sweep 281); "did I work out today?" / "have I worked out this week?" his history or the
     week's summary (`_did_work_out`, sweep 276); "what's due tomorrow?" (or "my plan for tomorrow") is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
@@ -14670,6 +14728,17 @@ def _own_tool_reply(context, prompt: str):
     timed = _event_time_asked(context, said)  # "what time is the dentist?" for an event he has (sweep 280)
     if timed is not None:
         return timed
+    cooked = _made_recipe(context, said)  # "I made venison chili for dinner": the meal logged (sweep 281)
+    if cooked is not None:
+        return cooked
+    if _ATE_ASKED.match(said):  # "what did we have for dinner last night?": that day's meals logged (sweep 281)
+        try:
+            ate = _meals_said(context, said)
+        except Exception:
+            log.exception("Couldn't read his meals")
+            ate = None
+        if ate:
+            return ate
     if _DUE_TOMORROW.match(said):  # "what do I have to do tomorrow?" (sweep 269)
         from core import today as _today
 

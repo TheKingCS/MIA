@@ -238,12 +238,13 @@ def test_set_budget_target_matches_category_loosely(ctx):
 
 
 def test_add_recipe_with_ingredients_then_log_meal(ctx):
+    """A recipe saved with its ingredients, then made: the meal logged says how many times in words (sweep 281)."""
     reply = say(ctx, "add_recipe", name="Venison Chili", category="dinner",
                 ingredients=["2 lb ground venison", "1 can black beans", "chili powder"])
     assert reply == "Saved Venison Chili as a dinner recipe with 3 ingredients."
     recipe = ctx.kitchen.all_recipes()[0]
     assert recipe.ingredients[0]["name"] == "ground venison" and recipe.ingredients[0]["unit"] == "lb"
-    assert "1 time" in say(ctx, "log_meal", recipe_name="the chili")
+    assert "the first time" in say(ctx, "log_meal", recipe_name="the chili")  # in words since sweep 281
 
 
 def test_add_recipe_duplicate_is_refused(ctx):
