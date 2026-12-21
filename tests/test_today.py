@@ -105,8 +105,9 @@ def test_a_broken_source_never_hides_the_rest(ctx):
 
 
 def test_assistant_phone_and_home_card(ctx, monkeypatch):
+    """The Assistant's get_today says today's things (a time as "2 PM"), and the phone and the Home card show them."""
     ctx.calendar.add_event(title="Dentist", date=iso(), time="14:00")
-    assert "14:00 Dentist" in _action_get_today(ctx, {})
+    assert "2 PM Dentist" in _action_get_today(ctx, {})
 
     from PySide6.QtWidgets import QApplication
 
