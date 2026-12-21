@@ -137,7 +137,8 @@ def _month_day(words: str, today: date) -> Optional[list]:
 
 
 def listing(events: list, words: str = "", today: Optional[date] = None, now=None) -> str:
-    """Pure logic, given his events. "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
+    """Pure logic, given his events (the next one, and the next appointment of a kind, with its day in words, sweep
+    273). "What's on my calendar tomorrow?" (live sweep, 2026-11-25: every event was
     listed, one from August among them): on the days his words name (core/weather.days_meant: "today", "tomorrow",
     "Friday", "this week", and a day of the month, `_month_day`: "the 30th"), the events on them, repeats counted (core/calendar_manager.occurs_on), or that there's
     nothing then (the span named as he said it, "this week", or its dates: sweep 225) and the next one coming up; with
@@ -166,8 +167,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         named = (days[0].strftime("%A, %B ") + str(days[0].day) if len(days) == 1 else span.group(0).lower() if span
                  else f"{days[0]:%B} {days[0].day} to {days[-1]:%B} {days[-1].day}")
         ahead = _coming(events, days[-1] + timedelta(days=1))
-        return f"Nothing on your calendar for {named}." + (f" Next: {ahead[0][1].title} on {ahead[0][0].isoformat()}."
-                                                            if ahead else "")
+        return f"Nothing on your calendar for {named}." + (f" Next: {ahead[0][1].title}, {day_said(ahead[0][0], today)}."
+                                                            if ahead else "")  # the day in words (sweep 273)
     ahead = _coming(events, today)
     kind = re.search(r"\bnext (?P<kind>[a-z]{3,20}) (?:appointment|visit|checkup|check-up)\b", str(words or ""), re.I)
     if kind and kind.group("kind").lower() not in ("big", "real", "one", "important"):
@@ -179,9 +180,9 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         if not named:
             return f"No {word} appointment on your calendar."
         first_day, first = named[0]
-        when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
-            first_day.strftime("%A, %B ") + str(first_day.day)
-        return f"Your next {word} appointment: {_line(first, first_day).lstrip('- ')} ({when})."
+        # "Doctor appointment, Tuesday, Jan 5, 2027 at 10 AM" (sweep 273: it had been "'...' on 2027-01-05 at 10:00")
+        at = f" at {clock_said(first.time)}" if getattr(first, "time", "") else ""
+        return f"Your next {word} appointment: {first.title}, {day_said(first_day, today)}{at}."
     asked = _ASKED_FOR.search(str(words or ""))
     if asked and not re.search(r"\bnext\b", str(words or ""), re.I):
         # "what time is my dentist appointment?", "how many days until my vacation?" (sweep 191: the whole list came

@@ -70,11 +70,12 @@ def test_remind_me_on_a_day_goes_on_the_calendar():
 
 
 def test_the_calendar_says_the_day_asked_and_only_whats_coming():
+    """A day asked is that day's events or nothing, with the next one coming said by its day in words."""
     events = [CalendarEvent("1", "Doctor", "2026-08-14", "09:00"), CalendarEvent("2", "Vet", "2026-11-27", "14:00"),
               CalendarEvent("3", "Mom's birthday", "1960-12-02", None, "", "yearly")]
     today = date(2026, 11, 25)
     assert listing(events, "What's on my calendar tomorrow?", today) == \
-        "Nothing on your calendar for Thursday, November 26. Next: Vet on 2026-11-27."
+        "Nothing on your calendar for Thursday, November 26. Next: Vet, Friday, Nov 27."
     assert listing(events, "anything Friday?", today) == "On your calendar:\n- 'Vet' on 2026-11-27 at 14:00"
     coming = listing(events, "what's on my calendar", today)
     assert "Doctor" not in coming and "'Mom's birthday' on 2026-12-02 (repeats yearly)" in coming
