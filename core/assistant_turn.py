@@ -1281,7 +1281,8 @@ _DUE_ANY = re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is| are|s)\s+(?:my|the|
 _NEEDS = re.compile(r"^\s*(?:my\s+|the\s+|our\s+)(?P<asset>[\w' -]+?)\s+needs\s+(?:a\s+|an\s+|new\s+|its\s+)?"
                     r"(?P<what>[\w' ,-]+?)\s*[.!]?\s*$", re.I)  # "its 30,000 mile service"
 _ADD_JOB_TO = re.compile(r"^\s*(?:please\s+)?(?:add|put) (?:a |an |new )?(?P<what>[a-z][\w' -]{2,30}?) (?:to|for|on) "
-                         r"(?:the |my |our )(?P<asset>[a-z][\w' -]{1,25}?)(?:'s (?:list|jobs|to-?do))?\s*[.!]?\s*$", re.I)
+                         r"(?:the |my |our )(?P<asset>[a-z][\w' -]{1,25}?)(?:(?:'s)? (?:list|jobs|to-?do(?: list)?))?\s*[.!]?\s*$", re.I)
+# (sweep 287: "add wiper blades to the truck list", no "'s")
 # what a need never is: a repeat, a day, a number, a question word, or no task at all (the fifteenth review)
 _NOT_A_TASK = re.compile(r"^\s*(?:gas|fuel|gasoline|diesel|work)\s*$|\d+\s*(?:days?|weeks?|months?|years?|st|nd|rd|th)\b|"
                          r"\b(?:to|be|more|some|every|each|soon|today|tomorrow|tonight|next|this|week|month|year|"
@@ -2677,17 +2678,18 @@ def _part_asked(context, found) -> Optional[str]:
 # the job said as the verb, done to one of his tracked items (sweep 277: "I watered the tomato bed" went to the model,
 # "I watered the tomatoes" was only noted): its one task whose name has the verb's stem
 _UPKEEP_ON_ITEM = re.compile(r"^\s*(?:i |we )?(?:just |finally )?(?P<verb>watered|mowed|weeded|pruned|fertilized|mulched|"
-                             r"washed|tilled|greased|serviced|cleaned|sharpened|fed|limed|sprayed|trimmed) (?:the |my |our )"
+                             r"washed|tilled|greased|serviced|cleaned|sharpened|fed|limed|sprayed|trimmed|renewed|registered|inspected) (?:the |my |our )"
                              r"(?P<asset>[a-z' -]{2,25}?)(?: (?:today|this morning|this evening|tonight))?\s*[.!]?\s*$", re.I)
 _UPKEEP_ON_ITEM_STEM = {"watered": "water", "mowed": "mow", "weeded": "weed", "pruned": "prun", "fertilized": "fertiliz",
                         "mulched": "mulch", "washed": "wash", "tilled": "till", "greased": "greas", "serviced": "servic",
                         "cleaned": "clean", "sharpened": "sharpen", "fed": "feed", "limed": "lim", "sprayed": "spray",
-                        "trimmed": "trim"}
+                        "trimmed": "trim", "renewed": "renew", "registered": "regist", "inspected": "inspect"}
 
 
 def _upkeep_on_item(context, said: str):
     """"I watered the tomato bed" (sweep 277): the one tracked item his words name (exactly, or its plural said:
-    "the tomatoes" is the Tomato Bed only when it's his one item starting so) and its one task whose name has the verb's
+    "the tomatoes" is the Tomato Bed only when it's his one item starting so, or, sweep 287, "I renewed the truck tags":
+    the item and then a word of the task's own name) and its one task whose name has the verb's
     stem, marked done (complete_maintenance_task). None when his words aren't that, no item or no single task fits:
     the noted-activity route has it then."""
     found = _UPKEEP_ON_ITEM.match(said)
@@ -2703,6 +2705,13 @@ def _upkeep_on_item(context, said: str):
         root = re.sub(r"(?:oes|es|s)$", "", said_asset)
         hits = [a for a in assets if a.name.lower().split()[0] in (said_asset, root, root + "o")
                 or a.name.lower() in (root, root + "o")]
+    if not hits and " " in said_asset:
+        # "I renewed the truck tags" (sweep 287): the item said before the task's own word, which must be in the task
+        said_asset, hint = said_asset.rsplit(" ", 1)
+        hint = re.sub(r"s$", "", hint)
+        hits = [a for a in assets if a.name.lower() == said_asset
+                and any(stem in t.title.lower() and hint in t.title.lower()
+                        for t in maintenance.tasks_for_asset(a.asset_id))]
     if len(hits) != 1:
         return None
     tasks = [t for t in maintenance.tasks_for_asset(hits[0].asset_id) if stem in t.title.lower()]

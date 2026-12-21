@@ -388,7 +388,8 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
     """For "what's due on the truck?" (and, sweep 211, "what maintenance is due on the truck"; sweep 277, "what needs
     to be done on the mower"): every task of the one thing of his the words name (its name's words all said,
     one asset only), each with when it's next due by the calendar (overdue first), or by its meter, when it was
-    last done (a meter task with no reading yet), or that it was never logged. None when the words aren't this or name none of his things (or two), so the model has it."""
+    last done (a meter task with no reading since; done at a reading, sweep 287, the reading it's next due at), or that
+    it was never logged. None when the words aren't this or name none of his things (or two), so the model has it."""
     from core.maintenance_manager import calendar_fallback_due_date, is_meter_task_due, next_due_date
 
     found = _DUE_FOR.match((text or "").replace("\u2019", "'"))
@@ -422,8 +423,13 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
             if task.last_completed:  # done, its next set by a meter with no reading yet: when it was last done
                 done = date.fromisoformat(str(task.last_completed)[:10])
                 unit = getattr(task, "meter_unit", "") or ""
-                rows.append((10**6, f"{title} last done {done:%b} {done.day}, {done.year}"
-                             + (f" (next by its {unit}: log a reading)" if unit else "")))
+                done_at = getattr(task, "last_completed_meter_value", None)
+                every = getattr(task, "meter_interval", None)
+                if unit and done_at is not None and every:  # sweep 287: done at a reading, so due at one
+                    nxt = f" (done at {done_at:,.0f} {unit}, next due at {done_at + every:,.0f} {unit})"
+                else:
+                    nxt = f" (next by its {unit}: log a reading)" if unit else ""
+                rows.append((10**6, f"{title} last done {done:%b} {done.day}, {done.year}" + nxt))
             else:
                 never.append(title)
             continue
