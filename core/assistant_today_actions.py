@@ -7,7 +7,8 @@ the person today, across every app, in one answer. And the rest of the
 Dashboard by voice (DEC-0153, 2026-11-11): "what's this week?" (Your
 Week, core/today.week_days), "what's the weather?" and "my town is
 Springfield, Illinois" (core/weather.py; setting the town goes through the
-action `weather.place`, so it's undoable).
+action `weather.place`, so it's undoable). "What's due this month?" and this week
+(`due_through`), and one weekday's due list, "what's due Friday?" (`due_on_day`, sweep 282).
 """
 
 from __future__ import annotations
@@ -245,6 +246,36 @@ def due_through(context, words: str, today=None) -> str:
                                     "for the rest of the month.") if not minimums
                 else minimums)
     return describe_week(found, today) + (f" {minimums}" if minimums else "")
+
+
+_DAY_ASKED = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) (?:due|on (?:my )?(?:list|plate)) (?:on |for )?(?P<next>this |next )?"
+                        r"(?P<day>monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s*[?.!]*\s*$", re.I)
+
+
+def due_on_day(context, words: str, today=None):
+    """"What's due Friday?" (sweep 282: it went to the model): what falls due on that weekday, the next one from today
+    ("next Friday" a week on from it), from the Dashboard's sources (core.today.week_days), alarms left out; that
+    nothing is when none. None when the words aren't that."""
+    from datetime import timedelta
+
+    from core.today import is_alarm, week_days
+
+    found = _DAY_ASKED.match(words or "")
+    if not found:
+        return None
+    today = today or date.today()
+    names = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+    gap = (names.index(found.group("day").lower()) - today.weekday()) % 7
+    if (found.group("next") or "").strip().lower() == "next":
+        gap += 7 if gap else 7
+    target = (today + timedelta(days=gap)).isoformat()
+    for d in week_days(context, today, days=gap + 1):
+        if d["date"] == target:
+            items = [i for i in d["items"] if not is_alarm(i) and i.get("when") != "overdue"]
+            if items:
+                return describe_week([dict(d, items=items)], today)
+    day = date.fromisoformat(target)
+    return f"Nothing's due {day:%A, %b} {day.day}."
 
 
 def _minimums_due(context, today) -> str:

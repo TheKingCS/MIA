@@ -500,7 +500,7 @@ def _later_day(found, today):
 # as one, read as the reminder it is (sweep 191: each went to the model); never a list ("add X to my list")
 _ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|put|schedule|set up|book|make)\s+(?:an?\s+|the\s+)?"
                         # "add a task to weed the bed Saturday" is "Weed the bed", never "Task to weed..." (sweep 270)
-                        r"(?:(?:task|reminder|job|to-?do)\s+to\s+)?(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to)\s+)?(?P<when>(?:this\s+|next\s+)?"
+                        r"(?:(?:task|reminder|job|to-?do)\s+to\s+)?(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to|by)\s+)?(?P<when>(?:this\s+|next\s+)?"
                         r"(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
                         r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?|"
                         # a day of the month ("add a haircut on the 30th at 2pm", sweep 214: it went to the model)
@@ -12846,7 +12846,8 @@ _EVENT_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|rem
                            r"tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?\s*[.!]*\s*$", re.I)
 _GREETING = re.compile(r"^\s*(?:good (?:morning|afternoon|evening)|morning|hi|hello|hey|howdy|yo)(?:,? (?:mia|there))?"
                        r"\s*[.!]*\s*$", re.I)
-_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?)|"
+_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?|"
+                        r"finish(?:ed)?|complete(?:d)?)|"  # "what did I finish this week?" (sweep 282)
                         r"how did (?:i|we) do) "  # "how did I do today?" (sweep 276)
                         r"(?P<when>yesterday|today|this week|last week|(?:on |last )?(?:monday|tuesday|wednesday|"
                         r"thursday|friday|saturday|sunday))\s*[?.!]*\s*$", re.I)  # a weekday past: sweep 229
@@ -13828,7 +13829,8 @@ def _own_tool_reply(context, prompt: str):
     words never reach another route; a note put on one of his items or its notes asked are its page's
     (`_asset_notes_said`, sweep 272); "what time is the dentist?" its event's day and time when he has one by that name
     (`_event_time_asked`, sweep 280); "I made venison chili for dinner" one of his recipes logged as a meal, and
-    "what did we have for dinner last night?" his latest meal logged (sweep 281); "did I work out today?" / "have I worked out this week?" his history or the
+    "what did we have for dinner last night?" his latest meal logged (sweep 281); "what's due Friday?" that day's due
+    list (core/assistant_today_actions.due_on_day, sweep 282); "did I work out today?" / "have I worked out this week?" his history or the
     week's summary (`_did_work_out`, sweep 276); "what's due tomorrow?" (or "my plan for tomorrow") is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
@@ -14410,7 +14412,10 @@ def _own_tool_reply(context, prompt: str):
     if removed and getattr(context, "assistant_actions", None) is not None:
         items = [re.sub(r"^(?:the|some|a|an)\s+", "", i.strip(), flags=re.I)
                  for i in re.split(r",|\s+and\s+|\s+&\s+", removed.group("items")) if i.strip()]
-        if items and not any(re.fullmatch(r"(?:that|it|this|those|them|these|everything)", i, re.I) for i in items):
+        food = bool(re.search(r"\b(?:shopping|grocery|groceries) list\b", said, re.I)) or \
+            _groceries(context, removed.group("items")) or bool(_on_grocery_list(context, removed.group("items")))
+        if items and food and not any(re.fullmatch(r"(?:that|it|this|those|them|these|everything)", i, re.I)
+                                      for i in items):  # "remove call the plumber from my list": a job, never food (sweep 282)
             try:
                 return context.assistant_actions.execute(context, "check_off_grocery_item", {"items": items})
             except Exception:
@@ -14728,6 +14733,15 @@ def _own_tool_reply(context, prompt: str):
     timed = _event_time_asked(context, said)  # "what time is the dentist?" for an event he has (sweep 280)
     if timed is not None:
         return timed
+    from core.assistant_today_actions import due_on_day
+
+    try:
+        on_day = due_on_day(context, said)  # "what's due Friday?" (sweep 282)
+    except Exception:
+        log.exception("Couldn't say what's due that day")
+        on_day = None
+    if on_day:
+        return on_day
     cooked = _made_recipe(context, said)  # "I made venison chili for dinner": the meal logged (sweep 281)
     if cooked is not None:
         return cooked
