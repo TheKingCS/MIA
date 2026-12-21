@@ -1978,6 +1978,13 @@ _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.
                            r"hrs?) (?P<what>walk|run|jog|hike|bike ride|ride|swim|workout|yoga|stretch(?:ing)?|"
                            r"lift(?:ing)?|row(?:ing)?)(?:\s+(?P<day>yesterday|today|this morning|last night))?\s*[.!]?\s*$",
                            re.I)
+# "I went for a 30 minute bike ride" (sweep 294: the model's), said as "log a 30 minute bike ride"
+_NOT_MONEY_GOAL = (r"(?:running|run|walking|walk|workout|exercise|fitness|weight(?: loss)?|steps?|miles?|mileage|lifting|"
+                   r"reading|sleep|protein|water|practice|guitar|step count|calorie|calories) goal\b")
+_WENT_FOR = re.compile(r"^\s*(?:i |we )?(?:just )?(?:went for|did|took|had) (?:a |an )?(?P<n>\d+(?:\.\d+)?)[- ]?(?P<unit>"
+                       r"minutes?|mins?|hours?|hrs?) (?:long )?(?P<what>walk|run|jog|hike|bike ride|ride|swim|workout|yoga|"
+                       r"stretch(?:ing)?|row(?:ing)?)(?P<day>\s+(?:yesterday|today|this morning|last night))?\s*[.!]?\s*$",
+                       re.I)
 # a night's sleep said, and the week's asked (a whole-turn sweep, 2026-12-03: both went to the model); "got" only with
 # "of sleep" ("I got 6 hours of overtime" is never sleep), and only last night's, no night or a weekday's said ("I slept
 # 6 hours on Friday": the latest Friday night before today, sweep 269)
@@ -2042,7 +2049,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
-    night's, sweep 269): the time and the date ("I'm not sure what
+    night's, sweep 269; a timed outing said "I went for a 30 minute bike ride" logged as a workout, `_WENT_FOR`, sweep
+    294): the time and the date ("I'm not sure what
     time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
     planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud; "how long until
     Thanksgiving?" too, sweep 254),
@@ -2291,7 +2299,7 @@ def _everyday_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't log the distance")
             return None
-    found = _LOG_ACTIVITY.match(said)
+    found = _LOG_ACTIVITY.match(_WENT_FOR.sub(r"log a \g<n> \g<unit> \g<what>\g<day>", said))
     if found:
         minutes = float(found.group("n")) * (60 if found.group("unit").lower().startswith("h") else 1)
         if not 0 < minutes <= 24 * 60:
@@ -11084,7 +11092,10 @@ _OWN_TOOLS = (
                                r"the month)?\s*[?.!]*\s*$", re.I), False),
     ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many workouts(?= this week)|how many workouts (?:did|have) "
                                        # "how many workouts this week" said bare (sweep 218)
-                                       r"(?:i|we) (?:do|done|did|get in|had)|how many times (?:did|have) (?:i|we) work(?:ed)? out)(?: this week)?\s*[?.!]*\s*$",
+                                       r"(?:i|we) (?:do|done|did|get in|had)|how many times (?:did|have) (?:i|we) work(?:ed)? out"
+                                       # sweep 294: "what workouts did I do this week"
+                                       r"|what (?:workouts|exercise) (?:did|have) (?:i|we) (?:do|done|did|get in|had))"
+                                       r"(?: this week)?\s*[?.!]*\s*$",
                                        re.I), True),
     # sweep 235: workouts over another period, how far he walked or ran, his longest walk (workout_question)
     ("get_workout_summary", re.compile(r"^\s*(?:hey mia,? )?(?:how many (?:workouts|times (?:did|have) (?:i|we) work(?:ed)? "
@@ -11136,8 +11147,12 @@ _OWN_TOOLS = (
     ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
                                      r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
     # sweep 239: "how close am I to the tractor goal", "how's my tractor fund coming" (the model's)
-    ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:close|far) (?:am i|are we) (?:to|from) (?:the |my |our )?"
-                                     r"[a-z][a-z' -]{1,30}? (?:goal|fund|savings)|how(?:'s| is) (?:the |my |our )?[a-z][a-z' "
+    # (never a fitness or habit goal: "how close am I to my running goal" had been "You don't have a savings goal",
+    # sweep 294)
+    ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:close|far) (?:am i|are we) (?:to|from) "
+                                     r"(?!(?:the |my |our )?" + _NOT_MONEY_GOAL + r")(?:the |my |our )?"
+                                     r"[a-z][a-z' -]{1,30}? (?:goal|fund|savings)|how(?:'s| is) (?!(?:the |my |our )?"
+                                     + _NOT_MONEY_GOAL + r")(?:the |my |our )?[a-z][a-z' "
                                      r"-]{1,30}? (?:goal|fund|savings)(?: (?:coming|coming along|going|doing))?|how(?:'s| are) "
                                      r"(?:my|our) savings goals?(?: (?:coming|coming along|going|doing))?)\s*[?.!]*\s*$", re.I),
      False),
