@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2983 files, 596,818 lines; 2983 files describe themselves; 29,576 of 29,723 classes and functions are documented.
+2984 files, 596,983 lines; 2984 files describe themselves; 29,587 of 29,734 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 334,232 lines; 13,841 of 13,919 classes and functions documented
+973 files, 334,320 lines; 13,842 of 13,920 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1586 files, 175,677 lines; 13,283 of 13,352 classes and functions documented
+1587 files, 175,754 lines; 13,293 of 13,362 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2171,6 +2171,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_eight.py`: A two-hundred-and-eighth mixed day (2026-12-19): medications and the doctor.
 - `tests/test_mixed_day_sweep_two_hundred_and_eighteen.py`: A two-hundred-and-eighteenth mixed day (2026-12-19): health, sleep and how he feels.
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty.py`: Mixed day sweep two hundred and eighty (2026-12-21), the calendar: "what time is the dentist?", "push the meeting with Sarah back an hour", "add church every Sunday at 10", "what's my first thing tomorrow?" and "how busy am I this week?" went to the model, and an event asked for was said as "'Dentis
+- `tests/test_mixed_day_sweep_two_hundred_and_eighty_five.py`: A two-hundred-and-eighty-fifth mixed day (2026-12-21): the dog.
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty_four.py`: Mixed day sweep two hundred and eighty-four (2026-12-21), projects: "put the chicken coop on hold" and "I finished framing the walls" were only noted (the coop stayed active, its step "Frame the walls" open), and "what projects are on hold?" and "how long did the chicken coop take?" went to the mode
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty_one.py`: Mixed day sweep two hundred and eighty-one (2026-12-21), groceries and meals: "add 2 pounds of butter to the list" went to the model (its amount kept it from reading as food), "I made venison chili for dinner" was only a noted activity though the chili is a saved recipe, "what did we have for dinner
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty_three.py`: Mixed day sweep two hundred and eighty-three (2026-12-21), health: "log my blood pressure 128 over 82" and "what's my average sleep this week?" went to the model, and two blood pressure readings on the same day said the earlier one as the last. Now a reading said with "log" or "record" is kept, the 

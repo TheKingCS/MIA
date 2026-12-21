@@ -23,6 +23,11 @@ sweep 219):
   ("Rex vet appointment", add_calendar_event, the day read by core/plan_mentions), and **the next one** asked
   (`_VET_NEXT`), from his calendar.
 
+- **A shot's due date** (`_SHOT_DUE_SAID`, `_SHOT_DUE_ASK`, sweep 285): "Rex's rabies shot is due in March" kept as a
+  dated medical note and given back, never counted as a shot given.
+- **His pets and their food** (`_pets_said`, sweep 285): "what pets do I have?", "Rex eats Purina" kept, "what does
+  Rex eat?" asked.
+
 `answer` gives None for anything else. Only update_pet, add_pet and add_calendar_event change anything.
 """
 
@@ -39,8 +44,21 @@ log = get_logger(__name__)
 _NAME = r"(?P<name>[A-Z][a-zA-Z'-]{1,20})"
 _GAVE = re.compile(r"^\s*(?:i |we )?(?:just )?gave " + _NAME + r" (?:his|her|its|the|a|an|their) (?P<what>[a-z][a-z -]{2,40}?)"
                    r"(?: today| this morning| tonight)?\s*[.!]*\s*$", re.I)
-_LAST_GAVE = re.compile(r"^\s*when (?:did|was the last time) (?:i|we) (?:last )?(?:give|gave) " + _NAME + r" (?:his|her|its|the|"
-                        r"a|an|their) (?P<what>[a-z][a-z -]{2,40}?)(?: last)?\s*[?.!]*\s*$", re.I)
+_LAST_GAVE = re.compile(r"^\s*when (?:did|was the last time) (?:i|we) (?:last )?(?:give|gave) " + _NAME + r" (?:(?:his|her|its|the|"
+                        r"a|an|their) )?(?P<what>[a-z][a-z -]{2,40}?)(?: last)?\s*[?.!]*\s*$", re.I)
+# sweep 285: "Biscuit's rabies shot is due in March" kept; "when is Biscuit's rabies shot due?" asked
+_SHOT_DUE_SAID = re.compile(r"^\s*" + _NAME + r"'s (?P<what>(?:rabies|distemper|parvo|dhpp|bordetella|lepto|fvrcp|felv|"
+                            r"booster)[a-z ]{0,20}?) (?:is|are) due (?P<when>(?:in|on|by|next) [A-Za-z0-9 ,]{2,30}?)"
+                            r"\s*[.!]*\s*$")
+_SHOT_DUE_ASK = re.compile(r"^\s*when (?:is|are|'s) " + _NAME + r"'s (?:next )?(?:rabies|distemper|parvo|dhpp|bordetella|"
+                           r"lepto|fvrcp|felv|booster)?[a-z ]{0,20}?(?:shots?|vaccines?|booster)? due\s*[?.!]*\s*$", re.I)
+# sweep 285: "what pets do I have?"; "Biscuit eats Purina" kept and "what does Biscuit eat?" asked
+_PETS_ASK = re.compile(r"^\s*(?:what|which) (?:pets|animals) do (?:i|we) have\s*[?.!]*\s*$|^\s*(?:list|show me) "
+                       r"(?:my|our) pets\s*[?.!]*\s*$", re.I)
+_EATS = re.compile(r"^\s*" + _NAME + r" (?:eats|is (?:on|eating)) (?P<food>(?!\d)[A-Za-z0-9][A-Za-z0-9 &'-]{1,40}?)"
+                   r"(?: food)?\s*[.!]*\s*$")
+_EATS_ASK = re.compile(r"^\s*what (?:food )?does " + _NAME + r" eat\s*[?.!]*\s*$|^\s*what (?:food )?is "
+                       + _NAME.replace("name", "name2") + r" (?:on|eating)\s*[?.!]*\s*$", re.I)
 _WEIGHS = re.compile(r"^\s*" + _NAME + r" (?:weighs|is|was|weighed in at) (?P<n>\d{1,3}(?:\.\d)?) ?(?:pounds|lbs?)(?: now| today)?"
                      r"\s*[.!]*\s*$")
 _WEIGH_ASK = re.compile(r"^\s*(?:how much does|what does) " + _NAME + r" weigh(?: now)?\s*[?.!]*\s*$", re.I)
@@ -189,7 +207,8 @@ def _key_words(what: str) -> list[str]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For a pet added, a vet appointment said or asked (`_calendar_said`, sweep 235), a pet's dose (given, last or due), weight, age, shots or last vet visit said or asked by his name, or as
+    """For his pets listed or a pet's food said or asked (`_pets_said`, sweep 285), a shot's due date said or asked,
+    a pet added, a vet appointment said or asked (`_calendar_said`, sweep 235), a pet's dose (given, last or due), weight, age, shots or last vet visit said or asked by his name, or as
     "the dog" when he has one (see the module's opening): the answer, or None
     when his words aren't one of those or name no pet of his. A dose or weight the update didn't keep (two pets by
     that name) is update_pet's own words, never "Kept" (the sweep 188 Windows run)."""
@@ -198,6 +217,9 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     if added is not None:
         return added
     said = _named(context, str(words or "").replace("’", "'").strip())  # "the dog" as his one dog's name
+    pets = _pets_said(context, said)
+    if pets is not None:
+        return pets
     found = _DUE_DOSE.match(said)
     if found and _pet(context, found.group("name")) is not None:
         # "when is the dog due for her flea medicine?" (sweep 219): the last dose kept, and a month on from it
@@ -281,15 +303,81 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         years, rest = divmod(months, 12)
         return f"{pet.name} is {years} year{'s' if years != 1 else ''}" + (
             f" and {rest} month{'s' if rest != 1 else ''}" if rest else "") + " old."
-    found = _SHOTS_ASK.match(said)
+    found = _SHOT_DUE_SAID.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        pet = _pet(context, found.group("name"))  # sweep 285: a due date he was told, kept as he said it
+        actions = getattr(context, "assistant_actions", None)
+        if actions is None:
+            return None
+        what = found.group("what").strip()
+        what = what if re.search(r"shot|vaccine|booster", what, re.I) else what + " shot"
+        kept = actions.execute(context, "update_pet", {"name": pet.name,
+                                                       "medical_note": f"{what[0].upper() + what[1:]} due {found.group('when').strip()}"})
+        if not str(kept or "").startswith("Updated"):
+            return kept
+        return f"Kept: {pet.name}'s {what} is due {found.group('when').strip()}."
+    found = _SHOT_DUE_ASK.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        pet = _pet(context, found.group("name"))
+        due = [(d, t) for d, t in _dated(pet.medical_notes) if _VACCINE.search(t) and re.search(r"\bdue\b", t, re.I)]
+        if due:
+            day, text = due[-1]
+            text = re.sub(r"\s+due\s+", " is due ", text[0].lower() + text[1:], count=1)
+            return f"You told me on {day:%B} {day.day}: {pet.name}'s {text}."
+        found = _SHOTS_ASK.match(f"when is {pet.name} due for shots")
+    else:
+        found = _SHOTS_ASK.match(said)
     name = (found.group("name") or found.group("name2")) if found else None
     if found and _pet(context, name) is not None:
         pet = _pet(context, name)
-        rows = [(d, t) for d, t in _dated(pet.medical_notes) if _VACCINE.search(t)]
+        rows = [(d, t) for d, t in _dated(pet.medical_notes)
+                if _VACCINE.search(t) and not re.search(r"\bdue\b", t, re.I)]  # a due date said isn't a shot given
         usual = ("Most core vaccines (rabies, distemper-parvo) are boosted every year or every three years, by the "
                  "vaccine and your state's rabies rule; your vet's reminder card has the exact date.")
         if not rows:
+            due = [t for _d, t in _dated(pet.medical_notes) if _VACCINE.search(t) and re.search(r"\bdue\b", t, re.I)]
+            if due:  # sweep 285: only the due date he told her
+                return f"You told me {pet.name}'s " + re.sub(r"\s+due\s+", " is due ", due[-1][0].lower() + due[-1][1:],
+                                                             count=1) + "."
             return f"I don't have {pet.name}'s shots in the records. {usual}"
         day, text = rows[-1]
         return f"{pet.name}'s last shots I have: {day:%B} {day.day}, {day.year} ({text}). {usual}"
+    return None
+
+
+def _pets_said(context, said: str) -> Optional[str]:
+    """Sweep 285: "what pets do I have?" (his pets by name and kind), "Biscuit eats Purina" (kept as a dated note
+    through update_pet) and "what does Biscuit eat?" (the newest such note, else how to tell her); None for anything
+    else or a name that's no pet of his."""
+    if _PETS_ASK.match(said):
+        rel = getattr(context, "relationships", None)
+        try:
+            pets = list(rel.all_pets()) if rel is not None else []
+        except Exception:  # noqa: BLE001  no pets then
+            pets = []
+        if not pets:
+            return "You don't have any pets in the records. Say \"add my dog Rex\" and I'll keep him."
+        named = [p.name + (f" ({p.species.strip().lower()})" if (p.species or "").strip() else "") for p in pets]
+        return (f"You have {len(pets)} pet{'s' if len(pets) != 1 else ''}: "
+                + (named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]) + ".")
+    found = _EATS.match(said)
+    if found and _pet(context, found.group("name")) is not None:
+        pet = _pet(context, found.group("name"))
+        actions = getattr(context, "assistant_actions", None)
+        if actions is None:
+            return None
+        food = found.group("food").strip()
+        kept = actions.execute(context, "update_pet", {"name": pet.name, "note": f"Eats {food}"})
+        if not str(kept or "").startswith("Updated"):
+            return kept
+        return f"Kept: {pet.name} eats {food}."
+    found = _EATS_ASK.match(said)
+    name = (found.group("name") or found.group("name2")) if found else None
+    if found and _pet(context, name) is not None:
+        pet = _pet(context, name)
+        rows = [(d, t) for d, t in _dated(pet.notes) if re.match(r"eats ", t, re.I)]
+        if not rows:
+            return f"I don't have what {pet.name} eats. Say \"{pet.name} eats Purina Pro Plan\" and I'll keep it."
+        day, text = rows[-1]
+        return f"{pet.name} {text[0].lower() + text[1:]} (as of {day:%B} {day.day})."
     return None
