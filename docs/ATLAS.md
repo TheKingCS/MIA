@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2978 files, 596,335 lines; 2978 files describe themselves; 29,549 of 29,696 classes and functions are documented.
+2980 files, 596,508 lines; 2980 files describe themselves; 29,560 of 29,707 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-51 files, 5,763 lines; 178 of 178 classes and functions documented
+52 files, 5,862 lines; 182 of 182 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1265,6 +1265,7 @@
 - `tools/pc_check.py`: Is this computer ready to be MIA's home base? (DEC-0022, DEC-0033.) Everything the phone, the glasses and the cameras need from it, each with what to do if it isn't there yet:
 - `tools/pc_model_check.py`: Which model should MIA's home computer run? (DEC-0022.) Runs each model through MIA's golden set (core/model_bench.py) with Ollama on this computer, on its graphics card, exactly as Talk calls it, and writes what it found to `pc-check/models.md` (paste that file's contents to Claude, or just say "do
 - `tools/publish_glasses.py`: Copies MIA's glasses interface to the public page (DEC-0062).
+- `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).
 - `tools/tak_export.py`: MIA's waypoints as a TAK data package (core/tak.py, DEC-0099): open it in ATAK-CIV, iTAK or WinTAK (Import, then the file) and the places show on the TAK map with their names, notes and MGRS grid references. Nothing is sent: it's a file you carry to the TAK app.
@@ -1279,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1581 files, 175,463 lines; 13,264 of 13,333 classes and functions documented
+1582 files, 175,537 lines; 13,271 of 13,340 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2430,6 +2431,7 @@
 - `tests/test_publish_queue.py`: The approval queue (core/publish_queue.py) and its actions (core/studio_actions.py): drafts wait for his yes; approved Page and Instagram posts go out through Meta when their time comes (Meta stood in for); TikTok, Marketplace, Etsy and Reddit are never published, only packaged for him (Reddit's wit
 - `tests/test_push_subscription_manager.py`: Unit tests for core.push_subscription_manager — same isolation pattern as tests/test_notification_manager.py (monkeypatch _DATA_DIR/_*_FILE into tmp_path, a minimal fake config since these tests never touch it).
 - `tests/test_putting_by_sweep.py`: A putting-by sweep (2026-12-11): forty canning, freezing, storing and curing questions put through whole turns.
+- `tests/test_qa_benchmark.py`: The Master Benchmark's scoring (tools/qa_benchmark.py, docs/qa/): only a passed test with evidence earns points, blocked stays apart from failed, the weights add to 1,000, and a failed security test or an open Critical defect stops certification whatever the total.
 - `tests/test_question_plans.py`: Question plans (DEC-0052 step 2a, core/question_plans.py): the right plan for a question, lookups gathered by code onto a marked sheet, and an answer that never states a number MIA didn't look up; and the weekend's plan with each day's forecast, reached only by a weekend ahead; and the winter plan w
 - `tests/test_questlines.py`: Questlines and seasons (DEC-0028): linked chapters, each one a mission; finishing a chapter opens the next with MIA's line for it; seasons follow the date and the hemisphere; and the same by voice (core/assistant_game_actions.py).
 - `tests/test_quick_capture.py`: Quick capture (core/quick_capture.py, gui/quick_capture_dialog.py), 2026-10-01: type anything, MIA files it; nothing is ever lost.
