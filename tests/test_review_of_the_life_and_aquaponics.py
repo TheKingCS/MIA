@@ -66,11 +66,11 @@ def test_the_aquaponics_lessons_keep_to_aquaponics():
 
 
 def test_the_next_appointment_is_still_ahead_and_never_a_daily_alarm():
-    """At 3 pm a 9 am vet visit is past; a daily wake-up alarm never counts."""
+    """At 3 pm a 9 am vet visit is past; a daily wake-up alarm never counts. Its day and time are said in words since sweep 280."""
     events = [N(title="Wake Up", date="2026-01-01", time="06:00", recurrence="daily"),
               N(title="Vet", date="2026-12-02", time="09:00", recurrence=None),
               N(title="Feed store", date="2026-12-03", time="", recurrence=None)]
     assert calendar_move.listing(events, "when's my next appointment?", today=date(2026, 12, 2),
-                                 now=datetime(2026, 12, 2, 15, 0)) == "Your next one: 'Feed store' on 2026-12-03 (tomorrow)."
+                                 now=datetime(2026, 12, 2, 15, 0)) == "Your next one: 'Feed store' is tomorrow (Thursday, Dec 3)."
     assert calendar_move.listing(events, "when's my next appointment?", today=date(2026, 12, 2),
-                                 now=datetime(2026, 12, 2, 8, 0)) == "Your next one: 'Vet' on 2026-12-02 at 09:00 (today)."
+                                 now=datetime(2026, 12, 2, 8, 0)) == "Your next one: 'Vet' is today (Wednesday, Dec 2) at 9 AM."

@@ -44,10 +44,11 @@ def test_an_event_said_as_one_goes_on_the_calendar(context):
 
 
 def test_one_event_is_found_by_its_words_with_the_days_to_it(context):
+    """Said in words since sweep 280."""
     events = context.calendar.all_events()
     assert calendar_move.listing(events, "what time is my dentist appointment", FRIDAY) == (
-        "'Dentist Appointment' on 2026-12-22 at 10:30 (Tuesday, December 22, in 4 days).")
-    assert calendar_move.listing(events, "how many days until my vacation", FRIDAY).endswith("in 23 days).")
+        "'Dentist Appointment' is Tuesday, Dec 22 at 10:30 AM, in 4 days.")
+    assert calendar_move.listing(events, "how many days until my vacation", FRIDAY).endswith("in 23 days.")
     assert calendar_move.listing(events, "what time is my haircut appointment", FRIDAY) == (
         "I don't see your haircut appointment on your calendar.")
 

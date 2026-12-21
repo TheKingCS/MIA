@@ -117,6 +117,13 @@ def _line(event, day: Optional[date] = None) -> str:
 
 # "what time is my dentist appointment?", "how many days until my vacation?": one event by its words (sweep 191);
 # "when is my haircut?" too (sweep 227)
+def _said_line(event, day: date, today: date) -> str:
+    """Pure logic. One event said in words (sweep 280: "'Dentist' on 2026-12-24 at 14:00" had been said back): "'Dentist'
+    is Thursday, Dec 24 at 2 PM", "'Vet' is today (Wednesday, Dec 2) at 9 AM", with its repeat."""
+    return (f"'{event.title}' is {day_said(day, today)}" + (f" at {clock_said(event.time)}" if event.time else "")
+            + (f" (repeats {event.recurrence})" if event.recurrence else ""))
+
+
 _ASKED_FOR = re.compile(r"\b(?:what time is|when(?:'s| is)|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:my|our|the) "
                         r"(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
 
@@ -149,7 +156,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     my next dentist appointment?" the soonest whose title names it (sweep 167); a short month is spelled out first
     ("on Dec 30", `full_months`, sweep 229); "what time is my dentist
     appointment?", "when is my haircut?" (sweep 227) or "how many days until my vacation?" the soonest whose title has
-    his words, with the days to it (`_ASKED_FOR`, sweep 191)."""
+    his words, with the days to it (`_ASKED_FOR`, sweep 191). The asked-for one and the next one are said in words,
+    "'Dentist' is Thursday, Dec 24 at 2 PM, in 3 days." (`_said_line`, sweep 280)."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -196,9 +204,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
             return f"I don't see your {asked.group('what').strip()} on your calendar."
         first_day, first = named[0]
         gap = (first_day - today).days
-        when = "today" if gap == 0 else "tomorrow" if gap == 1 else first_day.strftime("%A, %B ") + str(
-            first_day.day) + f", in {gap} days"
-        return f"{_line(first, first_day).lstrip('- ')} ({when})."
+        return _said_line(first, first_day, today) + (f", in {gap} days" if gap > 1 else "") + "."
     if not ahead:
         return "Nothing coming up on your calendar."
     if re.search(r"\bnext (?:appointment|event|meeting|thing)\b", str(words or ""), re.I):
@@ -212,9 +218,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
         if not real:
             return "Nothing coming up on your calendar."
         first_day, first = real[0]
-        when = "today" if first_day == today else "tomorrow" if first_day == today + timedelta(days=1) else \
-            first_day.strftime("%A, %B ") + str(first_day.day)
-        return f"Your next one: {_line(first, first_day).lstrip('- ')} ({when})."
+        return f"Your next one: {_said_line(first, first_day, today)}."
     return "Coming up on your calendar:\n" + "\n".join(_line(e, d) for d, e in ahead[:10])
 
 
@@ -325,7 +329,8 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
     week from its own day when the words say a week (`_A_WEEK`), else asks which day, never its first day; a
     repeating one says its whole series moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
     is said as that (`_not_on_it`), nothing moved. A weekday said on that same weekday is next week's, unless it's
-    "this Friday" or "today" (sweep 191, as reminders already do)."""
+    "this Friday" or "today" (sweep 191, as reminders already do). "Back an hour", "up 30 minutes" (`_SHIFT`, sweep
+    280) shift its time on the same day; one with no time, or pushed past midnight, asks instead."""
     calendar = getattr(context, "calendar", None)
     events = calendar.all_events() if calendar is not None else []
     event = which(events, title)
@@ -333,6 +338,21 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
         return _not_on_it(context, events, str(title).strip(), day_of(when, today))
     if event is None:
         return "There's nothing on your calendar to move yet."
+    shift = _SHIFT.search(str(when or ""))
+    if shift:  # "push the meeting back an hour" (sweep 280): the same day, its time shifted
+        if not re.fullmatch(r"\d{1,2}:\d{2}", str(event.time or "")):
+            return f"'{event.title}' has no time to move. Say one, like \"move it to 3pm\"."
+        n = shift.group("n").lower()
+        amount = 0.5 if n == "half an" else 1 if n in ("a", "an", "one") else {"two": 2, "three": 3}.get(n) or int(n)
+        minutes = round(amount * (60 if shift.group("unit").lower().startswith("h") else 1))
+        minutes = -minutes if shift.group("dir").lower() in ("forward", "up", "earlier") else minutes
+        hour, minute = (int(x) for x in str(event.time).split(":"))
+        total = hour * 60 + minute + minutes
+        if not 0 <= total < 24 * 60:
+            return f"That would move '{event.title}' to another day. Say the day and time, like \"move it to Friday at 9am\"."
+        new_time = f"{total // 60:02d}:{total % 60:02d}"
+        calendar.update_event(event.event_id, time=new_time)
+        return f"Moved '{event.title}' to {clock_said(new_time)}, the same day."
     from core.weather import days_meant
 
     if len(days_meant(str(when or ""), today or date.today()) or []) > 1:  # a span ("next week"), never its first day
@@ -385,7 +405,11 @@ def _not_on_it(context, events: list, title: str, day: Optional[str] = None) -> 
 # the event his words name: "move the farrier to next week", "push my dentist back a week", "move dinner with the
 # Smiths to Sunday" (no "the" before it: sweep 206)
 _NAMED = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:move|push|reschedule|bump) (?:the |my |our )?(?P<title>[a-z][\w' ]{1,30}?)"
-                    r"(?: (?:back|out|forward))? (?:to|till|until|by)\b", re.I)
+                    r"(?:(?: (?:back|out|forward))? (?:to|till|until|by)\b| (?:back|later|forward|up|earlier) (?:by )?"
+                    r"(?:an?|one|two|three|\d{1,3}|half an) (?:hours?|minutes?|mins?|week)\b)", re.I)
+# "back an hour", "up 30 minutes", "half an hour later" (sweep 280): its time shifted, its day kept
+_SHIFT = re.compile(r"\b(?P<dir>back|later|forward|up|earlier) (?:by )?(?P<n>an?|one|two|three|\d{1,3}|half an) "
+                    r"(?P<unit>hours?|minutes?|mins?)\b", re.I)
 
 
 def _tool(context, arguments: dict) -> str:

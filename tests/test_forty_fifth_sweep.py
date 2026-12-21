@@ -41,11 +41,11 @@ def test_a_food_s_nutrition_from_the_table_with_its_match_said():
 
 
 def test_the_next_appointment_is_the_soonest_one_alone():
-    """Only the next event, its day said plainly."""
+    """Only the next event, its day said plainly. Its day is said in words since sweep 280."""
     events = [N(title="Dentist", date="2026-12-09", time="10:00", recurrence=None),
               N(title="Feed store", date="2026-12-03", time="", recurrence=None)]
     said = calendar_move.listing(events, "when's my next appointment?", today=date(2026, 12, 2))
-    assert said == "Your next one: 'Feed store' on 2026-12-03 (tomorrow)."
+    assert said == "Your next one: 'Feed store' is tomorrow (Thursday, Dec 3)."
     for words, name in (("how many calories in a dozen eggs?", "nutrition_in"),
                         ("when's my next appointment?", "list_calendar_events")):
         assert _route(words) == name, words

@@ -524,7 +524,10 @@ _REMIND_EVERY = re.compile(
     r"(?:\s+(?P<part0>morning|afternoon|evening|night))?"  # "every Tuesday night" (sweep 274: the model's)
     r"(?:\s+at\s+(?P<h0>\d{1,2})(?::(?P<m0>\d{2}))?\s*(?P<ap0>am|pm)?)?(?:\s+to\s+(?P<what2>.+?))?|"
     r"(?:automate|set up|add|make|create|schedule)\s+(?:a\s+)?(?:weekly\s+)?reminder\s+(?:for\s+)?every\s+"
-    + _EVERY.replace("(", "(?P<day2>", 1) + r"\s+to\s+(?P<what3>.+?))"
+    + _EVERY.replace("(", "(?P<day2>", 1) + r"\s+to\s+(?P<what3>.+?)|"
+    # "add church every Sunday at 10" (sweep 280: the model's): an event put on the calendar weekly
+    r"(?:add|put|schedule)\s+(?P<what4>(?:(?!\b(?:list|cart|reminder)\b).)+?)(?:\s+(?:on|to) (?:my|the) calendar)?\s+every\s+"
+    + _EVERY.replace("(", "(?P<day3>", 1) + r"s?)"
     r"(?:\s+at\s+(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>am|pm)?)?\s*[.!?]?\s*$", re.I)
 
 
@@ -646,14 +649,16 @@ def _weekly_reminder_reply(context, prompt: str):
     otherwise.
     An aside (", or is that too much?") and a time said at its end ("at 9 tonight", "at noon") come out of the
     title; a time can also follow the weekday ("every Sunday at 4pm to call my mom", sweep 123), and a part of the day
-    with no hour ("every Tuesday night") is that part's usual time (sweep 274)."""
+    with no hour ("every Tuesday night") is that part's usual time (sweep 274). "Add church every Sunday at 10" is the
+    same weekly event (sweep 280), never one for a list ("add milk to the list every Sunday" isn't one)."""
     from datetime import date as _date, timedelta
 
     found = _REMIND_EVERY.match(prompt.replace("’", "'"))
     if not found:
         return None
-    what = (found.group("what1") or found.group("what2") or found.group("what3") or "").strip().rstrip(",")
-    weekday = (found.group(2) or found.group("day2") or "").lower()
+    what = (found.group("what1") or found.group("what2") or found.group("what3") or found.group("what4") or ""
+            ).strip().rstrip(",")
+    weekday = (found.group(2) or found.group("day2") or found.group("day3") or "").lower()
     # an aside or a question is no part of it (the tenth review: "..., or is that too much?" had been the title)
     what = re.sub(r",?\s+(?:or|and|but)\s+(?:is|would|should|will|do|does|can)\b.*$", "", what, flags=re.I).strip()
     if not what or not weekday or "?" in what:
@@ -10801,7 +10806,10 @@ _OWN_TOOLS = (
     ("biggest_loads", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| uses| draws) (?:using |drawing )?(?:the )?most "
                                  r"(?:power|electricity|energy)(?: (?:in|around|at) (?:my|the|our) (?:house|home|place|"
                                  r"homestead|farm))?\s*[?.!]*\s*$", re.I), False),
-    ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$", re.I),
+    ("get_week", re.compile(r"^\s*(?:hey mia,? )?(?:help me |can you |let'?s )?plan (?:out )?my week\s*[?.!]*\s*$|"
+                            # "how busy am I this week?" (sweep 280: the model's)
+                            r"^\s*(?:hey mia,? )?how (?:busy|full|packed) (?:am i|is my (?:week|schedule|calendar))(?: this "
+                            r"week)?\s*[?.!]*\s*$", re.I),
      False),
     # the weather asked plainly, and his notes (a whole-turn sweep, 2026-12-03: each went to the model)
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the temperature(?: (?:outside|out there|right now|now))?|how "
@@ -11657,12 +11665,19 @@ _OWN_TOOLS = (
                                        r"(?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.? (?:the )?\d{1,2}"
                                        r"(?:st|nd|rd|th)?|the \d{1,2}(?:st|nd|rd|th)|\d{1,2}(?::\d{2})? ?(?:am|pm))"
                                        r"(?: (?:at \d{1,2}(?::\d{2})? ?"
-                                       r"(?:am|pm)?|morning|afternoon|evening))?\s*[?.!]*\s*$", re.I), True),
+                                       r"(?:am|pm)?|morning|afternoon|evening))?\s*[?.!]*\s*$|"
+                                       # "push the meeting back an hour" (sweep 280: the model's): its time shifted
+                                       r"^\s*(?:hey mia,? )?(?:move|push|bump) (?:(?:the|my|our) )?[a-z' ]{3,30}? (?:back|later|"
+                                       r"forward|up|earlier) (?:by )?(?:an?|one|two|three|\d{1,3}|half an) (?:hours?|minutes?|"
+                                       r"mins?|week)\s*[?.!]*\s*$", re.I), True),
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:am i (?:free|busy|open)|do i have (?:time|plans)) (?:on )?"
                                         r"(?:today|tonight|tomorrow|this weekend|(?:this |next )?(?:monday|tuesday|wednesday|"
                                         r"thursday|friday|saturday|sunday))(?: (?:morning|afternoon|evening|night))?\s*[?.!]*\s*$|"
                                         r"^\s*(?:hey mia,? )?when(?:'s| is) (?:the |my |our )(?!next\b)[a-z][\w' ]{1,30} "
-                                        r"(?:coming|scheduled|booked|happening)\s*[?.!]*\s*$", re.I), True),
+                                        r"(?:coming|scheduled|booked|happening)\s*[?.!]*\s*$|"
+                                        # "what's my first thing tomorrow?" (sweep 280): that day's, in order
+                                        r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my )?first (?:thing|appointment|event|"
+                                        r"meeting)(?: on my calendar)? (?:today|tomorrow)\s*[?.!]*\s*$", re.I), True),
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| will) the weather (?:be )?(?:like )?(?:this|for the|over "
                                r"the) weekend\s*[?.!]*\s*$", re.I), True),
     # fitness asked about (a hundred-and-seventy-eighth mixed sweep, 2026-12-18: 13 of 30 went to the model):
@@ -13671,6 +13686,27 @@ _MONEY_PULSE = re.compile(r"^\s*(?:(?:give me |what's |what is )?(?:my |the )?(?
                           r"(?:on|with) money this week)\s*[?.!]*\s*$", re.I)
 
 
+_EVENT_TIME_ASKED = re.compile(r"^\s*(?:hey mia,? )?(?:what time is|when(?:'s| is)) (?:the|my|our) (?P<what>[a-z][a-z' ]{1,30}?)"
+                               r"\s*[?.!]*\s*$", re.I)
+
+
+def _event_time_asked(context, said: str):
+    """"What time is the dentist?" (sweep 280: without "appointment" it went to the model): only when every word he
+    named is in the title of an event on his calendar (never "the game" or "sunset"), the calendar's own answer for it
+    (core/calendar_move.listing, its day and time). None otherwise."""
+    found = _EVENT_TIME_ASKED.match(said.replace("’", "'"))
+    calendar = getattr(context, "calendar", None)
+    if not found or calendar is None:
+        return None
+    wanted = set(re.findall(r"[a-z]+", found.group("what").lower()))
+    events = list(calendar.all_events())
+    if not wanted or not any(wanted <= set(re.findall(r"[a-z]+", str(e.title).lower())) for e in events):
+        return None
+    from core import calendar_move
+
+    return calendar_move.listing(events, said)
+
+
 def _run_own(context, name: str, arguments: dict):
     """Runs one of her tools for a code route, or None when it isn't on this MIA or fails (the model then answers)."""
     actions = getattr(context, "assistant_actions", None)
@@ -13733,7 +13769,8 @@ def _with_part(task: str, part: str) -> str:
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; a note put on one of his items or its notes asked are its page's
-    (`_asset_notes_said`, sweep 272); "did I work out today?" / "have I worked out this week?" his history or the
+    (`_asset_notes_said`, sweep 272); "what time is the dentist?" its event's day and time when he has one by that name
+    (`_event_time_asked`, sweep 280); "did I work out today?" / "have I worked out this week?" his history or the
     week's summary (`_did_work_out`, sweep 276); "what's due tomorrow?" (or "my plan for tomorrow") is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
@@ -14630,6 +14667,9 @@ def _own_tool_reply(context, prompt: str):
     noted = _asset_notes_said(context, said)  # "add a note to the truck that...", its notes asked (sweep 272)
     if noted is not None:
         return noted
+    timed = _event_time_asked(context, said)  # "what time is the dentist?" for an event he has (sweep 280)
+    if timed is not None:
+        return timed
     if _DUE_TOMORROW.match(said):  # "what do I have to do tomorrow?" (sweep 269)
         from core import today as _today
 
@@ -14978,7 +15018,8 @@ def _own_tool_for(context, said: str):
     a firewood's heat only with a wood, a cord or burning said, a learning path only with a lesson word or its name),
     and
     that's
-    registered; None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
+    registered (an event moved only when his words name one of his, "push the meeting back an hour" too, sweep 280);
+    None for the model. `_own_tool_reply` runs it and `_why_reply` asks it which answer a "why?"
     follows."""
     actions = getattr(context, "assistant_actions", None)
     for name, pattern, words in _OWN_TOOLS:
@@ -15285,7 +15326,9 @@ def _own_tool_for(context, said: str):
         if name == "move_calendar_event" and re.match(r"^\s*(?:hey mia,? )?(?:move|reschedule|push)\b", said, re.I):
             from core import calendar_move as _cm
 
-            named = re.match(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?P<t>.+?) (?:to|until|till) ", said, re.I)
+            named = re.match(r"^\s*(?:hey mia,? )?(?:move|reschedule|push(?: back)?) (?P<t>.+?) (?:to|until|till) ", said, re.I) \
+                or re.match(r"^\s*(?:hey mia,? )?(?:move|push|bump) (?P<t>.+?) (?:back|later|forward|up|earlier) ", said,
+                            re.I)  # "push the meeting back an hour" (sweep 280)
             calendar = getattr(context, "calendar", None)
             events = calendar.all_events() if calendar is not None else []
             if not named or _cm.which(events, named.group("t")) is None:
