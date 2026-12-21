@@ -521,6 +521,7 @@ _EVERY = r"(monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
 _REMIND_EVERY = re.compile(
     r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+|would you\s+)?"
     r"(?:remind me (?:to\s+(?P<what1>.+?)\s+)?every\s+" + _EVERY +
+    r"(?:\s+(?P<part0>morning|afternoon|evening|night))?"  # "every Tuesday night" (sweep 274: the model's)
     r"(?:\s+at\s+(?P<h0>\d{1,2})(?::(?P<m0>\d{2}))?\s*(?P<ap0>am|pm)?)?(?:\s+to\s+(?P<what2>.+?))?|"
     r"(?:automate|set up|add|make|create|schedule)\s+(?:a\s+)?(?:weekly\s+)?reminder\s+(?:for\s+)?every\s+"
     + _EVERY.replace("(", "(?P<day2>", 1) + r"\s+to\s+(?P<what3>.+?))"
@@ -644,7 +645,8 @@ def _weekly_reminder_reply(context, prompt: str):
     weekly event on his calendar from the next one of that weekday, through add_calendar_event (undoable). None
     otherwise.
     An aside (", or is that too much?") and a time said at its end ("at 9 tonight", "at noon") come out of the
-    title; a time can also follow the weekday ("every Sunday at 4pm to call my mom", sweep 123)."""
+    title; a time can also follow the weekday ("every Sunday at 4pm to call my mom", sweep 123), and a part of the day
+    with no hour ("every Tuesday night") is that part's usual time (sweep 274)."""
     from datetime import date as _date, timedelta
 
     found = _REMIND_EVERY.match(prompt.replace("’", "'"))
@@ -678,11 +680,17 @@ def _weekly_reminder_reply(context, prompt: str):
     args = {"title": what[:1].upper() + what[1:], "date": first.isoformat(), "recurrence": "weekly"}
     if found_time:
         args["time"] = found_time
+    elif found.group("part0"):  # "every Tuesday night": that part's usual time, as a day's is (sweep 274)
+        args["time"] = {"morning": "08:00", "afternoon": "14:00", "evening": "18:00", "night": "20:00"}[
+            found.group("part0").lower()]
     said_h, said_m, said_ap = (("h", "m", "ap") if found.group("h") else ("h0", "m0", "ap0"))
     if found.group(said_h):  # "at 9" at the end, or "every Sunday at 4pm to call my mom" (sweep 123)
         hour, minute = int(found.group(said_h)), int(found.group(said_m) or 0)
         hour += 12 if (found.group(said_ap) or "").lower() == "pm" and hour < 12 else 0
         hour = 0 if (found.group(said_ap) or "").lower() == "am" and hour == 12 else hour
+        if not found.group(said_ap) and hour < 12 and (found.group("part0") or "").lower() in ("afternoon", "evening",
+                                                                                                 "night"):
+            hour += 12  # "every Tuesday night at 9" is 9 pm (sweep 274)
         if hour < 24 and minute < 60:
             args["time"] = f"{hour:02d}:{minute:02d}"
     try:
@@ -4367,7 +4375,11 @@ _OWN_TOOLS = (
     ("list_household_routines", re.compile(r"^\s*(?:hey mia,? )?(?:how am i doing (?:on|with) (?:my )?(?:habits|routines|streaks)|"
                                            r"how are my (?:habits|routines|streaks)(?: going| doing)?|what are my "
                                            r"(?:habits|routines|streaks)|(?:show me |check )?my (?:habit|routine)s? "
-                                           r"(?:streaks?|progress))\s*[?.!]*\s*$", re.I), False),
+                                           r"(?:streaks?|progress)|"
+                                           # "what chores do I have this week?", "what's my cleaning schedule?" (sweep 274)
+                                           r"what (?:chores|routines) do (?:i|we) have (?:left )?this week|what(?:'s| is) "
+                                           r"my (?:cleaning|chore|chores) (?:schedule|list|routine)|what are my chores "
+                                           r"this week)\s*[?.!]*\s*$", re.I), False),
     # his weight said back (a whole-turn sweep, 2026-12-03: it went to the model)
     ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how much do i weigh(?: now)?|what(?:'s| is| was) my (?:last |latest "
                                 r"|current )?weight|what did i weigh(?: last)?)\s*[?.!]*\s*$", re.I), False),
