@@ -4222,7 +4222,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_log_maintenance_reading(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `log_maintenance_reading`: logs a reading against a task, or against an item's meter ("120 hours on the mower": its one meter task in that unit, else its own meter); a meter task done today with no reading takes this one as the reading it was done at, and says when it's next due (sweep 233). Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `log_maintenance_reading`: logs a reading against a task, or against an item's meter ("120 hours on the mower": its one meter task in that unit, else its own meter); a meter task done today with no reading takes this one as the reading it was done at, and says when it's next due (sweep 233); otherwise said on the item it's for, "Logged 84,000 miles on the Truck (its Oil Change)." (sweep 272). Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         title = str(arguments.get("title", "") or "").strip()
         asset_name = str(arguments.get("asset_name", "") or "").strip()
         value = arguments.get("value")
@@ -4266,6 +4266,10 @@ class AssistantTools:
             if task.meter_interval:
                 return (f"Logged {reading.value:,.0f}{unit_part} for '{task.title}', done today at that, so it's next "
                         f"due at {reading.value + task.meter_interval:,.0f}{unit_part}.")
+        owner = next((a.name for a in context.maintenance.all_assets() if a.asset_id == task.asset_id), "")
+        if owner:  # "Logged 84,000 miles on the Truck (its Oil Change)." (sweep 272: it had been "for 'Oil Change'")
+            shown = f"{reading.value:,.0f}" if float(reading.value).is_integer() else f"{reading.value:,.1f}"
+            return f"Logged {shown}{unit_part} on the {owner} (its {task.title})."
         return f"Logged {reading.value:g}{unit_part} for '{task.title}'."
 
     @staticmethod

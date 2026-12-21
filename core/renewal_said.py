@@ -11,7 +11,8 @@ nothing and knows no date of his):
   (undoable like any change of hers). The day is read by core/plan_mentions (this month's or the next one coming;
   a month and day this year or the next).
 - **Asked** (`_ASK`): "when is the truck registration due?", "when does my insurance expire?": the next calendar
-  event naming that renewal (and its thing, when said), else where to tell her it.
+  event naming that renewal (and its thing, when said), else the one upkeep task that renews it ("Renew Tags" on the
+  truck, `_upkeep_due`, sweep 272), else where to tell her it.
 
 `answer` gives None for anything else. Only add_calendar_event changes anything.
 """
@@ -44,8 +45,38 @@ def _title(thing: str, kind: str) -> str:
     return words[:1].upper() + words[1:] + " due"
 
 
+def _upkeep_due(context, kind: str, thing: list, today: date) -> Optional[str]:
+    """A renewal kept as an upkeep task instead of on the calendar (sweep 272: "when do my tags expire?" with the Truck's
+    "Renew Tags" task said there was nothing): the one task naming the kind (and the thing, when said), with its item
+    and next due date in words; None when none or more than one."""
+    maintenance = getattr(context, "maintenance", None)
+    if maintenance is None:
+        return None
+    from core.maintenance_manager import next_due_date
+
+    try:
+        assets = {a.asset_id: a.name for a in maintenance.all_assets()}
+        tasks = [t for t in maintenance.all_tasks() if kind in str(t.title).lower()
+                 and all(w in (str(t.title) + " " + assets.get(t.asset_id, "")).lower() for w in thing)]
+    except Exception:  # noqa: BLE001  no upkeep to read
+        return None
+    if len(tasks) != 1:
+        return None
+    task = tasks[0]
+    due = next_due_date(task)
+    owner = assets.get(task.asset_id, "")
+    head = f"{task.title}" + (f" ({owner})" if owner else "")
+    if due is None:
+        return f"{head} has no date yet. Tell me the day (\"the tags are due March 15\") and I'll put it on the calendar."
+    left = (due - today).days
+    when = f"{due:%B} {due.day}, {due.year}"
+    return (f"{head} is due {when}" + (" (today)." if left == 0 else f" ({left} days away)." if left > 0
+                                        else f", {-left} days ago."))
+
+
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For a renewal's due date said or asked (see the module's opening): the event added, or the day it's on; None
+    """For a renewal's due date said or asked (see the module's opening): the event added, or the day it's on (none
+    on the calendar: an upkeep task that renews it, `_upkeep_due`, sweep 272); None
     when his words aren't one of those, the day isn't one there is, or the tools aren't there."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
@@ -80,7 +111,11 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
                         and str(getattr(e, "date", "")) >= today.isoformat()), key=lambda e: str(e.date))
         what = f"{(found.group('thing') or '').strip()} {found.group('kind').lower()}".strip()  # in his own words
         if not named:
-            return (f"I don't have the {what} on your calendar. Tell me (\"the {what} is due March 15\") and I'll "
+            upkeep = _upkeep_due(context, kind, thing, today)  # the Truck's "Renew Tags" task (sweep 272)
+            if upkeep:
+                return upkeep
+            verb = "are" if what.endswith("s") else "is"  # "the tags are due" (sweep 272: "the tags is due")
+            return (f"I don't have the {what} on your calendar. Tell me (\"the {what} {verb} due March 15\") and I'll "
                     "put it there.")
         event = named[0]
         day = date.fromisoformat(str(event.date)[:10])

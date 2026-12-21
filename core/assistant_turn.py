@@ -1099,7 +1099,8 @@ _DAY_LEFT = re.compile(_DAY_WORDS, re.I)
 
 
 def _spent_reply(context, prompt: str):
-    """"I spent $30 on groceries", "spent 12 dollars on gas", "bought 50 lb of layer feed for $22", and a bare amount
+    """"I spent $30 on groceries", "spent 12 dollars on gas", "bought 50 lb of layer feed for $22" ("I filled up the
+    truck for 60 dollars" with no gallons is gas money toward it, sweep 272), and a bare amount
     for a thing money buys ("I spent 30 on hay today", sweep 180; "spent 3 on the shed" may be hours, so not), in code (brainstorm
     round 14's sweep: the first went to the money month's plan and nothing was kept, the second got small talk, a
     third was only "Noted"): an expense through add_expense, in the budget's category its words name (feed, hay and
@@ -1139,6 +1140,18 @@ def _spent_reply(context, prompt: str):
 
         if actions is not None and "?" not in said and fuel_log.parse(said) is not None                 and fuel_log.vehicle_named(context, said)[0] is not None:
             return actions.execute(context, "log_fill_up", {"question": said})
+        filled = fuel_log._FILLED.match(said)
+        costs = list(fuel_log._COST.finditer(said)) if filled else []
+        if filled and len(costs) == 1 and "?" not in said and not fuel_log._GALLONS.search(said) and \
+                not fuel_log._NOT_FUEL.search(said) and getattr(context, "maintenance", None) is not None:
+            car = fuel_log.vehicle_named(context, said)[0]
+            thing = re.match(r"\s*(?:the|my|our)\s+([a-z' -]+?)\s+(?:for|with|at|today)\b", said[filled.end():], re.I)
+            if thing and car is not None and thing.group(1).lower() not in ("tank", "gas tank") and not (
+                    set(thing.group(1).lower().split()) & set(car.name.lower().split())):
+                car = None  # "filled up the pool": not his vehicle, so never gas money
+            if car is not None:  # "I filled up the truck for 60 dollars", no gallons: the gas money, toward it (sweep 272)
+                amount = (costs[0].group(1) or costs[0].group(2)).replace(",", "")
+                return _spent_reply(context, f"I spent ${amount} on gas for the {car.name}")
     except Exception:
         log.exception("Couldn't keep the fill-up")
     paid = _PAID_TRADE.match(said)
@@ -1602,6 +1615,56 @@ _PROJECT_STATUS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:please\s+)?(?:(?:mark|set
 _LIST_PROJECTS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:show (?:me )?|list |read (?:me )?)?(?:my|the|our) (?:project list|"
                             r"list of projects|projects)\s*[?.!]*\s*$|^\s*show (?:me )?(?:my|the|our) projects\s*[?.!]*\s*$",
                             re.I)
+
+
+# "add a note to the truck that the brakes squeak", "put a note on the mower: belt is fraying" (sweep 272: the model's),
+# and "what notes do I have on the truck?" read back
+_NOTE_ON = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|put|make|leave|write) (?:a )?note (?:to|on|for|about) (?:the |my |our )"
+                      r"(?P<a>[a-z0-9][a-z0-9' -]{1,30}?)(?: that|:|,| -)\s+(?P<note>.{3,200}?)\s*[.!]?\s*$", re.I)
+_NOTES_ON_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:notes )?(?:do i have|have i (?:got|written|noted)) (?:on|for|"
+                           r"about) (?:the |my |our )(?P<a>[a-z0-9][a-z0-9' -]{1,30}?)|(?:show|read|tell) me (?:the |my )?"
+                           r"notes (?:on|for|about) (?:the |my |our )(?P<a2>[a-z0-9][a-z0-9' -]{1,30}?)|what(?:'s| are) the "
+                           r"notes (?:on|for) (?:the |my |our )(?P<a3>[a-z0-9][a-z0-9' -]{1,30}?))\s*[?.!]*\s*$", re.I)
+
+
+def _asset_named(context, words: str):
+    """The one tracked item (a machine, a plant or a bed) those words name: its whole name, or its name's last words
+    ("the truck" is his Ford Truck); None when none or more than one."""
+    said = str(words or "").lower().split()
+    try:
+        assets = list(context.maintenance.all_assets())
+    except Exception:  # noqa: BLE001  no upkeep store
+        return None
+    whole = [a for a in assets if a.name.lower().split() == said]
+    fits = whole or [a for a in assets if said and a.name.lower().split()[-len(said):] == said]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _asset_notes_said(context, said: str) -> Optional[str]:
+    """A note put on one of his items, or its notes read back (sweep 272: both went to the model): add_asset_note
+    (undoable) for "add a note to the truck that the brakes squeak"; "what notes do I have on the truck?" says each
+    dated line kept on its page, the newest last, or that there are none; None when no one item of his is named."""
+    added = _NOTE_ON.match(said)
+    asked = _NOTES_ON_ASK.match(said) if not added else None
+    if not (added or asked) or getattr(context, "maintenance", None) is None:
+        return None
+    asset = _asset_named(context, added.group("a") if added else (asked.group("a") or asked.group("a2")
+                                                                  or asked.group("a3")))
+    if asset is None:
+        return None
+    if added:
+        note = added.group("note").strip()
+        return context.assistant_actions.execute(context, "add_asset_note", {"asset_name": asset.name,
+                                                                             "note": note[:1].upper() + note[1:]})
+    lines = [ln.strip() for ln in str(asset.notes or "").splitlines() if ln.strip()]
+    if not lines:
+        return f"No notes on the {asset.name} yet. Say \"add a note to the {asset.name.lower()} that ...\" and I'll keep it."
+    from core.iou_book import since_said  # a dated line's day in words: "today", "Dec 21"
+
+    shown = [re.sub(r"^(\d{4}-\d\d-\d\d):", lambda m: since_said(m.group(1)).capitalize() + ":", ln)
+             for ln in lines[-6:]]
+    return (f"Notes on the {asset.name}" + (f" (the last {len(shown)} of {len(lines)})" if len(lines) > 6 else "")
+            + ": " + "; ".join(shown) + ".")
 
 
 def _task_or_mission_done(context, actions, named: str):
@@ -13079,7 +13142,12 @@ _NOTE_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:(?P<read>read(?: me)?
 def _note_ask(context, said: str):
     """For "read me my last note", "delete my last note" and "find my note about the well pump" (sweep 231): his
     newest note (by when it was written, a tie the one added later) read back or deleted through delete_note, or list_notes with the words;
-    None when the words aren't that or there are no notes to read."""
+    "the notes on the mower", one of his items, is that item's page (`_asset_notes_said`, sweep 272); None when the
+    words aren't that or there are no notes to read."""
+    if _NOTES_ON_ASK.match(said):  # "show me the notes on the mower": one of his items' own notes (sweep 272)
+        on_item = _asset_notes_said(context, said)
+        if on_item is not None:
+            return on_item
     found = _NOTE_ASK.match(said.replace("’", "'"))
     journal = getattr(context, "journal", None)
     actions = getattr(context, "assistant_actions", None)
@@ -13608,7 +13676,8 @@ def _with_part(task: str, part: str) -> str:
 
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
-    words never reach another route; "what's due tomorrow?" is tomorrow's list (core/today.due_tomorrow_said, sweep
+    words never reach another route; a note put on one of his items or its notes asked are its page's
+    (`_asset_notes_said`, sweep 272); "what's due tomorrow?" is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
     some is set to none (`_out_of_pantry`, sweep 261); "I'm making the venison chili tonight" plans tonight's dinner,
@@ -14494,6 +14563,9 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't say what's due today")
             return None
+    noted = _asset_notes_said(context, said)  # "add a note to the truck that...", its notes asked (sweep 272)
+    if noted is not None:
+        return noted
     if _DUE_TOMORROW.match(said):  # "what do I have to do tomorrow?" (sweep 269)
         from core import today as _today
 

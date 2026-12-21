@@ -113,9 +113,11 @@ def test_log_reading_to_assets_own_meter_when_no_task(ctx):
 
 
 def test_log_reading_goes_to_the_assets_meter_task(ctx):
+    """A reading said on an item goes to its one meter task, said on the item ("on the Riding Mower (its Change oil)")."""
     _, mower = _truck_and_mower(ctx)
     task = ctx.maintenance.add_task(mower.asset_id, "Change oil", trigger_type="runtime", meter_unit="hours", meter_interval=50)
-    assert say(ctx, "log_maintenance_reading", asset_name="mower", value="130", unit="hours") == "Logged 130 hours for 'Change oil'."
+    assert say(ctx, "log_maintenance_reading", asset_name="mower", value="130", unit="hours") == ("Logged 130 hours on the Riding Mower "
+                                                                                                  "(its Change oil).")
     assert ctx.maintenance.readings_for_task(task.task_id)[-1].value == 130
 
 
