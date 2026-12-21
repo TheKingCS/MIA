@@ -26,6 +26,7 @@ def _flour(context, name):
 
 
 def test_low_on_keeps_the_pantry_s_count():
+    """Its pantry item a name of its own (Quillbran: sweep 261's Quillmeal shares the grocery list)."""
     context = _context("Quillbran")
     had = float(_flour(context, "Quillbran").quantity)
     said = assistant_turn._own_tool_reply(context, "we're low on quillbran")
