@@ -442,13 +442,11 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
 
 
 def _clock(hhmm: str) -> str:
-    """Pure logic. "15:06" as "3:06 PM", "09:00" as "9 AM" (sweep 290: "at 15:06"); "" when it isn't a time."""
-    found = re.fullmatch(r"(\d{1,2}):(\d{2})", hhmm or "")
-    if not found:
-        return ""
-    hour, minute = int(found.group(1)), found.group(2)
-    twelve = hour % 12 or 12
-    return f"{twelve}{'' if minute == '00' else ':' + minute} {'AM' if hour < 12 else 'PM'}"
+    """Pure logic. "15:06" as "3:06 PM", "09:00" as "9 AM" (sweep 290: "at 15:06"; calendar_move.clock_said's words);
+    "" when it isn't a time."""
+    from core.calendar_move import clock_said
+
+    return clock_said(hhmm) if re.fullmatch(r"\d{1,2}:\d{2}", hhmm or "") else ""
 
 
 def _on(day: str) -> str:

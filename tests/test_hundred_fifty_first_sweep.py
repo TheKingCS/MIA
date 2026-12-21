@@ -27,13 +27,13 @@ def _context(ran):
 
 def test_the_time_left_and_cancelling():
     """The soonest still to go, rounded up; the bread's by name; none running said; the running one cancelled by its
-    id."""
+    id. Times said in words since sweep 291 ("12:34 PM", "9 AM")."""
     now = datetime(2026, 12, 3, 12, 24, 30)
     ran = []
-    assert reminders_view.timer_left(_context(ran), "", now) == "About 10 minutes left: it goes off at 12:34."
+    assert reminders_view.timer_left(_context(ran), "", now) == "About 10 minutes left: it goes off at 12:34 PM."
     assert reminders_view.timer_left(_context(ran), "bread", now).startswith("About 20 minutes left")
     assert reminders_view.timer_left(_context(ran), "oven", now) == "No oven timer running."
-    assert reminders_view.cancel_timer(_context(ran), "", now) == "Cancelled the timer for 12:34."
+    assert reminders_view.cancel_timer(_context(ran), "", now) == "Cancelled the timer for 12:34 PM."
     assert ran == ["t1"]  # the running one by its id, never the old timer of the same name (the review)
     late = datetime(2026, 12, 3, 13, 0)
     assert reminders_view.timer_left(_context(ran), "", late) == "No timer running."
@@ -66,12 +66,12 @@ def test_the_seasons_first_days():
 
 def test_the_twenty_fourth_reviews_cases():
     """A timer past midnight is found; "fall" is the season; a product made counts a dozen and a couple, and only
-    when his words are its own name (a fresh review of 23804b18 and da4967ef)."""
+    when his words are its own name (a fresh review of 23804b18 and da4967ef). Times said in words since sweep 291 ("12:34 PM", "9 AM")."""
     from core import holidays
 
     late = [E(alarm_id="m", label="Timer", time="00:15", enabled=True)]
     assert reminders_view.timer_left(E(alarms=E(all_alarms=lambda: late)), "", datetime(2026, 12, 3, 23, 55)) == (
-        "About 20 minutes left: it goes off at 00:15.")
+        "About 20 minutes left: it goes off at 12:15 AM.")
     assert holidays.reply(None, "when is fall?", date(2026, 12, 3)).startswith("The first day of fall is")
     ran = []
     products = [E(name="Birdhouse", base_price=25.0), E(name="Cutting board", base_price=40.0)]

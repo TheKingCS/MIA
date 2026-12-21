@@ -62,13 +62,15 @@ def _alarms(context) -> list:
 
 
 def _when(event, today: date) -> str:
-    """Pure logic. "every week", "every two weeks", "tomorrow at 09:00", "on Dec 3"."""
+    """Pure logic. "every week", "every two weeks", "tomorrow at 9 AM", "on Dec 3". Times in words ("at 3:52 PM", "at noon": calendar_move.clock_said, sweep 291)."""
     if event.recurrence:
         return {"daily": "every day", "weekly": "every week", "biweekly": "every two weeks", "monthly": "every month",
                 "yearly": "every year"}.get(event.recurrence, f"every {event.recurrence}")
     day = date.fromisoformat(event.date[:10])
     said = "today" if day == today else "tomorrow" if day == today + timedelta(days=1) else f"on {day:%b} {day.day}"
-    return said + (f" at {event.time}" if event.time else "")
+    from core.calendar_move import clock_said
+
+    return said + (f" at {clock_said(event.time)}" if event.time else "")  # "at noon", never "at 12:00" (sweep 291)
 
 
 def listing(context, today: Optional[date] = None) -> str:
@@ -157,12 +159,26 @@ def cancel(context, words: str, today: Optional[date] = None) -> Optional[str]:
     its id through the action contract (undoable); the choice when several fit; for "all", the list and a question.
     None when no words are left to match or none fits (the model's then); with no actions engine here, where to
     remove it. The one titled exactly his words wins over others that hold them, unless something of the other kind
-    (an alarm beside an event) fits too; it's deleted by its id (`_delete`)."""
+    (an alarm beside an event) fits too; it's deleted by its id (`_delete`). An alarm said by its time ("cancel my 6
+    am alarm", `_alarms_at`, sweep 291) is the one at that time."""
     today = today or date.today()
     if re.search(r"\b(?:all|every|everything)\b", words or "", re.I):
         found = listing(context, today)
         return found + " Which should I cancel? Say \"cancel the ... reminder\" for each, so none goes by accident."
     want = _words(words)
+    by_time = _alarms_at(context, words)
+    if by_time is not None:  # "cancel my 6 am alarm" (sweep 291: no words of a name, so it went unmatched)
+        if len(by_time) == 1:
+            from core.calendar_move import clock_said
+
+            alarm = by_time[0]
+            name = "the alarm" if str(alarm.label or "").strip().lower() in ("", "alarm") else f"the {alarm.label} alarm"
+            return _delete(context, "alarm.delete", {"alarm_id": alarm.alarm_id}, f"{name} at {clock_said(alarm.time)}",
+                           alarm.time)
+        if by_time:
+            from core.calendar_move import clock_said
+
+            return "Which one? " + "; ".join(f"the {a.label or 'alarm'} at {clock_said(a.time)}" for a in by_time) + "."
     if not want:
         return None
     # every word he said is in its title (never one shared word: "the oil change reminder" isn't "Change the filter")
@@ -183,6 +199,33 @@ def cancel(context, words: str, today: Optional[date] = None) -> Optional[str]:
     if len(hits) > 1:
         return "Which one? " + "; ".join(f"{name} ({when})" for _k, _p, name, when in hits) + "."
     return _delete(context, *hits[0])
+
+
+_ALARM_TIME = re.compile(r"\b(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>[ap])\.?\s?m\b\.?|\b(?P<h2>\d{1,2}):(?P<m2>\d{2})\b|"
+                         r"\b(?P<h3>\d{1,2})(?= (?:o'?clock )?alarm\b)", re.I)
+
+
+def _alarms_at(context, words: str):
+    """His alarms at the time his words give ("my 6 am alarm", "the 6:30 alarm", "my 6 alarm": 6 AM or 6 PM), for
+    an alarm said by its time; None when his words name no alarm by a time (sweep 291)."""
+    if not re.search(r"\balarm\b", words or "", re.I):
+        return None
+    found = _ALARM_TIME.search(words or "")
+    if not found:
+        return None
+    hour = int(found.group("h") or found.group("h2") or found.group("h3"))
+    minute = int(found.group("m") or found.group("m2") or 0)
+    if hour > 23 or minute > 59:
+        return None
+    ap = (found.group("ap") or "").lower()
+    if ap:
+        hours = {hour % 12 + (12 if ap == "p" else 0)}
+    elif found.group("h2") is not None and hour > 12:
+        hours = {hour}
+    else:
+        hours = {hour % 12, hour % 12 + 12}
+    wanted = {f"{h:02d}:{minute:02d}" for h in hours}
+    return [a for a in _alarms(context) if str(a.time or "")[:5] in wanted]
 
 
 def _delete(context, kind: str, params: dict, name: str, when: str) -> str:
@@ -483,19 +526,21 @@ def _timers(context, what: str = "", now: Optional[datetime] = None) -> list:
 
 def timer_left(context, what: str = "", now: Optional[datetime] = None) -> str:
     """For "how much time is left on the timer?" (a whole-turn sweep, 2026-12-03: it went to the model): the soonest
-    timer still to go (`_timers`), in minutes, and when it goes off; that there's none running otherwise."""
+    timer still to go (`_timers`), in minutes, and when it goes off; that there's none running otherwise. Times in words ("at 3:52 PM", "at noon": calendar_move.clock_said, sweep 291)."""
     found = _timers(context, what, now)
     if not found:
         return f"No {what.strip().lower() + ' ' if what.strip() else ''}timer running."
     alarm, minutes = found[0]
     whole = int(minutes) + (1 if minutes % 1 else 0)
     more = f" ({len(found) - 1} more after it)" if len(found) > 1 else ""
-    return f"About {whole} minute{'s' if whole != 1 else ''} left: it goes off at {alarm.time}.{more}"
+    from core.calendar_move import clock_said
+
+    return f"About {whole} minute{'s' if whole != 1 else ''} left: it goes off at {clock_said(alarm.time)}.{more}"
 
 
 def cancel_timer(context, what: str = "", now: Optional[datetime] = None) -> str:
     """For "cancel the timer": the soonest timer still to go (`_timers`), deleted by its own id (an old timer has the
-    same name); that there's none running otherwise."""
+    same name); that there's none running otherwise. Times in words ("at 3:52 PM", "at noon": calendar_move.clock_said, sweep 291)."""
     found = _timers(context, what, now)
     if not found:
         return f"No {what.strip().lower() + ' ' if what.strip() else ''}timer running."
@@ -505,7 +550,9 @@ def cancel_timer(context, what: str = "", now: Optional[datetime] = None) -> str
     except Exception:  # noqa: BLE001  said, never claimed
         log.exception("Couldn't cancel the timer")
         return "I couldn't cancel it; it's on the Alarms page."
-    return f"Cancelled the {alarm.label.lower()} for {alarm.time}."
+    from core.calendar_move import clock_said
+
+    return f"Cancelled the {alarm.label.lower()} for {clock_said(alarm.time)}."
 
 
 def at_time(context, hour: int, minute: int, half: str, part: str, what: str,

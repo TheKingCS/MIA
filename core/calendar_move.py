@@ -330,7 +330,8 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
     repeating one says its whole series moved, and one stored with a day that doesn't exist asks for a day (the Fable review); a title not on the calendar
     is said as that (`_not_on_it`), nothing moved. A weekday said on that same weekday is next week's, unless it's
     "this Friday" or "today" (sweep 191, as reminders already do). "Back an hour", "up 30 minutes" (`_SHIFT`, sweep
-    280) shift its time on the same day; one with no time, or pushed past midnight, asks instead."""
+    280) shift its time on the same day; one with no time, or pushed past midnight, asks instead. The new time is
+    said in words ("at 3 PM", sweep 291)."""
     calendar = getattr(context, "calendar", None)
     events = calendar.all_events() if calendar is not None else []
     event = which(events, title)
@@ -381,8 +382,8 @@ def move(context, title: str = "", when: str = "", time: str = "", today: Option
     moved = date.fromisoformat(fields.get("date", event.date))
     series = (f" It repeats {event.recurrence}, so the whole series now starts then."
               if new_day and getattr(event, "recurrence", "") else "")  # said, never a series moved unsaid
-    return (f"Moved '{event.title}' to {moved:%A, %B} {moved.day}" + (f" at {new_time}" if new_time else "") + "."
-            + series)
+    return (f"Moved '{event.title}' to {moved:%A, %B} {moved.day}" + (f" at {clock_said(new_time)}" if new_time else "") + "."
+            + series)  # "at 3 PM", never "at 15:00" (sweep 291)
 
 
 def _not_on_it(context, events: list, title: str, day: Optional[str] = None) -> str:
