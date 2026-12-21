@@ -191,7 +191,10 @@ def key(what: str) -> str:
 
 
 def _singular(word: str) -> str:
-    """Pure logic. A word without a plural ending, roughly (dishes -> dish, plants -> plant)."""
+    """Pure logic. A word without a plural ending, roughly (dishes -> dish, plants -> plant, tomatoes -> tomato and
+    potatoes -> potato, sweep 293: they had been "tomatoe", never meeting "12 tomato seedlings")."""
+    if len(word) > 5 and word.endswith("oes"):
+        return word[:-2]
     if len(word) > 4 and word.endswith("es") and word[-3] in "sxhz":
         return word[:-2]
     return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word

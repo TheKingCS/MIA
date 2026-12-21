@@ -2545,11 +2545,12 @@ _MADE_PRODUCT = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|finished|built|com
                            r"(?:more )?(?P<what>[a-z][a-z' -]{2,40}?)(?: (?:today|this morning|this afternoon|tonight|"
                            r"yesterday|for the shop|to sell))?\s*[.!]?\s*$", re.I)
 _EGGS_LAID = re.compile(r"^\s*(?:the |my |our )?(?:hens|chickens|girls|flock) (?:laid|gave (?:us |me )?)\s*(?P<n>\d{1,3}) eggs?"
-                        r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered) (?P<n2>\d{1,3}) "
+                        r"(?: today| this morning| tonight)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:collected|gathered|picked) (?P<n2>\d{1,3}) "
                         r"eggs?(?: today| this morning| tonight| from the coop)?\s*[.!]?\s*$|^\s*(?:i |we )?(?:got|"
                         r"picked up) (?P<n3>\d{1,3}) eggs?(?: from the (?:coop|hens|nest(?: boxes)?)(?: today| this "
                         r"morning| tonight)?| (?:today|this morning|tonight))\s*[.!]?\s*$|^\s*(?:please )?(?:log|record|"
                         r"add) (?P<n4>\d{1,3}) eggs?(?: (?:today|this morning|tonight|for today))?\s*[.!]?\s*$", re.I)
+# ("picked", sweep 293: "I picked 2 dozen eggs" went to the model)
 _EGG_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
               "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
               "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20}
