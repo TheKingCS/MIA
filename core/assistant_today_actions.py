@@ -207,7 +207,9 @@ def due_through(context, words: str, today=None) -> str:
     """"What's due this month?" (the live sweep, 2026-11-26: it had named one thing 36 days off and left out an
     overdue bill): everything overdue now, then each day to the month's end with what falls due (core.today.week_days,
     the Dashboard's sources), alarms left out; "in the next 30 days" or "next month" (from its 1st) read too; "bills"
-    alone keeps the budget's bills (never a payday), with his debts' minimums not yet paid this month."""
+    alone keeps the budget's bills (never a payday), with his debts' minimums not yet paid this month. "This week" (sweep
+    275: "what bills are due this week?" had listed every bill) runs to Sunday, "the next 7 days" a week on; overdue
+    still comes first, and the month's debt minimums stay out of a week's answer."""
     import calendar
     import re
     from datetime import timedelta
@@ -216,7 +218,10 @@ def due_through(context, words: str, today=None) -> str:
 
     today = today or date.today()
     said = (words or "").lower()
-    if re.search(r"\bnext (?:30|thirty) days\b|\bnext month\b|\bcoming month\b", said):
+    week = bool(re.search(r"\bweek\b|\bnext (?:7|seven) days\b", said))
+    if week:
+        days = 7 if re.search(r"\bnext (?:7|seven) days\b", said) else 7 - today.weekday()
+    elif re.search(r"\bnext (?:30|thirty) days\b|\bnext month\b|\bcoming month\b", said):
         days = 31 if "next month" not in said else (calendar.monthrange(today.year, today.month)[1] - today.day + 1
                                                     + calendar.monthrange(today.year + (today.month == 12),
                                                                           today.month % 12 + 1)[1])
@@ -234,9 +239,10 @@ def due_through(context, words: str, today=None) -> str:
             i.get("module_id") == "budget" and str(i.get("title", "")).startswith("Pay ")))]
         if items:
             found.append(dict(d, items=items))
-    minimums = _minimums_due(context, today) if only_bills and first is None else ""
+    minimums = _minimums_due(context, today) if only_bills and first is None and not week else ""
     if not found:
-        return ("Nothing's due " + ("in that time." if days > 7 else "for the rest of the month.") if not minimums
+        return ("Nothing's due " + ("this week." if week else "in that time." if days > 7 else
+                                    "for the rest of the month.") if not minimums
                 else minimums)
     return describe_week(found, today) + (f" {minimums}" if minimums else "")
 

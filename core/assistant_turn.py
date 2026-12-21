@@ -12788,8 +12788,9 @@ _YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:do|do
                         r"thursday|friday|saturday|sunday))\s*[?.!]*\s*$", re.I)  # a weekday past: sweep 229
 _DUE_MONTH = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have| do i have) (?:due|coming due|"
                         r"coming up)(?: for)? (?:this month|the rest of the month|in the next (?:30|thirty) days|next "
-                        r"month|this coming month)\s*[?.!]*\s*$|^\s*what bills are due (?:this month|the rest of the "
-                        r"month)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what bills (?:are|do i have) (?:still (?:due|left|"
+                        r"month|this coming month)\s*[?.!]*\s*$|^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have) "
+                        r"(?:due|coming due)(?: for)? (?:this week|the rest of the week|in the next (?:7|seven) days)\s*[?.!]*\s*$|^\s*what bills are due (?:this month|this week|the rest of the "
+                        r"(?:month|week))\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:what bills (?:are|do i have) (?:still (?:due|left|"
                         r"unpaid)|left(?: to pay)?|unpaid)|what(?:'s| is) still (?:due|left to pay))(?: this month)?\s*[?.!]*\s*$",
                         re.I)  # "what bills are still due?" too (the money conversation check)
 _NEED_FOR = re.compile(r"^\s*(?:hey mia,? )?what (?:do|would) (?:i|we) (?:still )?need (?:for|to make|to cook) (?:the |my |a "
@@ -15377,8 +15378,10 @@ _TEACH_ABOUT = re.compile(r"^\s*(?:hey mia,? )?(?:teach me(?: about| how to| abo
                           r"(?P<x>.+)$", re.I)
 
 
-_DEBT_ASK = re.compile(r"^\s*how much (?:is|do (?:i|we) (?:still )?owe on|is left on|do (?:i|we) have left on) (?:my|the|our) "
-                       r"(?P<debt>[\w' -]+?)(?: balance)?\s*\??\s*$", re.I)
+_DEBT_ASK = re.compile(r"^\s*(?:how much (?:is|do (?:i|we) (?:still )?owe on|is left on|do (?:i|we) have left on)|"
+                       r"what(?:'s| is) (?:the balance on|left on)) (?:my|the|our) "
+                       r"(?P<debt>[\w' -]+?)(?: balance)?\s*\??\s*$|^\s*what(?:'s| is) (?:my|the|our) "
+                       r"(?P<debt2>[\w' -]+?) balance\s*\??\s*$", re.I)  # "what's my credit card balance?" (sweep 275)
 
 
 def _debt_line(context, prompt: str):
@@ -15386,16 +15389,18 @@ def _debt_line(context, prompt: str):
     maintenance tools, and the model said the balance wasn't in them): the one debt his words name, its balance, rate
     and minimum. None otherwise.
     Only with a debt word said (loan, card, owe, balance): "how much is my truck?" is its value. "My card" alone is his
-    one credit card (none when he has two)."""
+    one credit card (none when he has two). "What's my credit card balance?" and "what's the balance on the truck
+    loan?" read the same (sweep 275)."""
     found = _DEBT_ASK.match(prompt.replace("’", "'"))
+    debt = (found.group("debt") or found.group("debt2") or "") if found else ""
     budget = getattr(context, "budget", None)
     if not found or budget is None or not hasattr(budget, "all_debts") or not re.search(
             r"\b(?:loan|card|debt|balance|owe|left on)\b", prompt, re.I):
         return None  # "how much is my truck?" is its value (the Fable review)
     generic = {"loan", "card", "debt", "balance", "the", "my", "credit"}
-    said = set(re.findall(r"[a-z0-9]+", found.group("debt").lower())) - generic
+    said = set(re.findall(r"[a-z0-9]+", debt.lower())) - generic
     named = [d for d in budget.all_debts() if said and said == set(re.findall(r"[a-z0-9]+", d.name.lower())) - generic]
-    if not said and re.search(r"\bcard\b", found.group("debt"), re.I):  # "my card": his one credit card
+    if not said and re.search(r"\bcard\b", debt, re.I):  # "my card": his one credit card
         named = [d for d in budget.all_debts() if "card" in str(getattr(d, "debt_type", "") or "").lower()]
     if len(named) != 1:
         return None

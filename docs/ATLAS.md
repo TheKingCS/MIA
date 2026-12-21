@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2974 files, 596,023 lines; 2974 files describe themselves; 29,531 of 29,678 classes and functions are documented.
+2975 files, 596,086 lines; 2975 files describe themselves; 29,535 of 29,682 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 333,836 lines; 13,830 of 13,908 classes and functions documented
+973 files, 333,847 lines; 13,830 of 13,908 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1577 files, 175,278 lines; 13,249 of 13,318 classes and functions documented
+1578 files, 175,330 lines; 13,253 of 13,322 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2201,6 +2201,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_seven.py`: A two-hundred-and-seventh mixed day (2026-12-19): a project's day.
 - `tests/test_mixed_day_sweep_two_hundred_and_seventeen.py`: A two-hundred-and-seventeenth mixed day (2026-12-19): planning the garden in winter.
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy.py`: Mixed day sweep two hundred and seventy (2026-12-21), the garden: "I fertilized the tomato bed" (a bed with its own page) went to the model, "add a task to weed the tomato bed saturday" put "Task to weed the tomato bed" on the calendar, and "mark weed the tomato bed done" went to the model. Now the 
+- `tests/test_mixed_day_sweep_two_hundred_and_seventy_five.py`: Mixed day sweep two hundred and seventy-five (2026-12-21), money: "what bills are due this week?" listed every bill ever tracked, and "what's my credit card balance?" went to the model. Now a week's question runs to Sunday (the next 7 days when said so), overdue first, without the month's debt minim
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_four.py`: Mixed day sweep two hundred and seventy-four (2026-12-21), the house: "remind me to take the trash out every Tuesday night" and "what chores do I have this week?" / "what's my cleaning schedule?" went to the model. Now the weekly reminder is set at that part of the day's usual time (an hour said wit
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_one.py`: Mixed day sweep two hundred and seventy-one (2026-12-21), people: "Sarah owes me 20 dollars" and "how many days until Sarah's birthday" went to the model, "what should I get Sarah for her birthday" said only her likes, and money owed was "since 2026-12-21". Now the amount in words is kept, the birth
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_three.py`: Mixed day sweep two hundred and seventy-three (2026-12-21), health: "when did I last take ibuprofen?" got an upkeep answer, "how much ibuprofen have I taken today?" and "I'm out of ibuprofen" went to the model, and the next appointment was said "on 2027-01-05 at 10:00". Now the doses are read from h
