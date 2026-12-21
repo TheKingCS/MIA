@@ -38,11 +38,12 @@ def _history(monkeypatch, *events):
 
 
 def test_what_he_said_he_did(monkeypatch):
-    """Today's, a day before; none at all, a dose and a feeling are never answered from this history."""
+    """Today's (its time on a 12-hour clock, sweep 290), a day before; none at all, a dose and a feeling are never
+    answered from this history."""
     today = date(2026, 12, 3)
     _history(monkeypatch, ("2026-12-03T07:44:00", "fed chicken"), ("2026-12-01T18:00:00", "watered garden"))
     assert did_it.did_ask(None, "did I feed the chickens today?", today) == (
-        "Yes: you said you fed the chickens today, at 07:44.")
+        "Yes: you said you fed the chickens today, at 7:44 AM.")
     assert did_it.did_ask(None, "did I water the garden today?", today) == (
         "Not that you've told me today. The last time you said you watered the garden was Tuesday.")
     assert did_it.did_ask(None, "did I mow the lawn?", today) is None  # nothing he said matches: never a guess

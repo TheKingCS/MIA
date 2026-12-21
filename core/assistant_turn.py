@@ -11123,7 +11123,12 @@ _OWN_TOOLS = (
                                   r"[a-z0-9' -]{3,30}?(?: today| tonight| this week)?\s*[?.!]*\s*$", re.I), True),
     ("list_missions", re.compile(r"^\s*(?:hey mia,? )?(?:what missions (?:do (?:i|we) have|have (?:i|we) got|are (?:open|active))|what(?:'s| is|"
                                  r" are) (?:my|our) (?:next |current |active |open )?missions?|(?:show|list|read) (?:me )?"
-                                 r"my missions)\s*[?.!]*\s*$", re.I), False),
+                                 r"my missions"
+                                 # sweep 290: a chore added is a mission ("add clean the gutters to my chores"), so
+                                 # "list my chores" and "what chores are left this week" are the missions
+                                 r"|(?:show|list|read) (?:me )?(?:my|our) (?:house ?work |house )?chores|what (?:chores|"
+                                 r"housework) (?:are|is) (?:still )?(?:left|open|undone|not done)(?: this week)?)"
+                                 r"\s*[?.!]*\s*$", re.I), False),
     ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
                                      r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
     # sweep 239: "how close am I to the tractor goal", "how's my tractor fund coming" (the model's)

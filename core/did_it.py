@@ -397,7 +397,8 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
     words, the verb in its past form), else when he last did, within REPEAT_DAYS; None when his words don't ask this,
     name nothing he could have said he did (a feeling, a thought) or a dose (his health record's), or when nothing he's
     said he did matches (pay, mail, eggs and the stove are other records' or the model's: the fourteenth review).
-    "This week" says how many times and the last one ("the last today", never "on today": `_on`, sweep 288)."""
+    "This week" says how many times and the last one ("the last today", never "on today": `_on`, sweep 288); a day's
+    yes gives the time on a 12-hour clock ("at 3:06 PM", `_clock`, sweep 290)."""
     from core.life_events import events_for
 
     found = DID_ASK.match(str(words or ""))
@@ -434,10 +435,20 @@ def did_ask(context, words: str, today: Optional[date] = None) -> Optional[str]:
                 f"Not that you've told me this week. The last time you said you {what} was {_day_said(hits[0][:10], today)}.")
     on_day = [at for at in hits if at[:10] == day.isoformat()]
     if on_day:
-        clock = on_day[0][11:16]
+        clock = _clock(on_day[0][11:16])
         return f"Yes: you said you {what} {when}" + (f", at {clock}." if clock else ".")
     return (f"Not that you've told me {when}. The last time you said you {what} was "
             f"{_day_said(hits[0][:10], today)}.")
+
+
+def _clock(hhmm: str) -> str:
+    """Pure logic. "15:06" as "3:06 PM", "09:00" as "9 AM" (sweep 290: "at 15:06"); "" when it isn't a time."""
+    found = re.fullmatch(r"(\d{1,2}):(\d{2})", hhmm or "")
+    if not found:
+        return ""
+    hour, minute = int(found.group(1)), found.group(2)
+    twelve = hour % 12 or 12
+    return f"{twelve}{'' if minute == '00' else ':' + minute} {'AM' if hour < 12 else 'PM'}"
 
 
 def _on(day: str) -> str:
