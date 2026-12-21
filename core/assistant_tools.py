@@ -3582,7 +3582,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_add_product(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `add_product`: adds a product with stock and base price. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `add_product`: adds a product with stock and base price. Returns the reply in words ("Added Walnut Spoon to your products at $18.00 (0 in stock).", sweep 267; a missing or unknown name says so, nothing changes)."""
         name = str(arguments.get("name", "")).strip()
         if not name:
             return "I need a name to add a product."
@@ -3595,7 +3595,11 @@ class AssistantTools:
         except (TypeError, ValueError):
             base_price = 0.0
         product = context.products.add_product(name=name, quantity_in_stock=quantity_in_stock, base_price=base_price)
-        return f"Product '{product.name}' added (qty {product.quantity_in_stock:g})."
+        price = float(getattr(product, "base_price", 0) or 0)
+        from core.region import money
+
+        return (f"Added {product.name} to your products" + (f" at {money(price, ',.2f')}" if price else "")
+                + f" ({product.quantity_in_stock:g} in stock).")
 
     @staticmethod
     def _action_list_products(context: AppContext, arguments: dict) -> str:

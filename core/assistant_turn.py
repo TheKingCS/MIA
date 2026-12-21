@@ -1123,13 +1123,13 @@ def _spent_reply(context, prompt: str):
     "I spent 120 at Walmart", sweep 239); a kind of store in plain
     words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way.
     Money said to be the shop's ("add $45 for sandpaper to the shop expenses", "I spent $120 on walnut for the shop",
-    `_SHOP_COST`, sweep 253: it went in the household budget) goes in the shop's ledger (add_shop_expense); "I bought
+    `_SHOP_COST`, sweep 253: it went in the household budget; "30 dollars" too, sweep 267) goes in the shop's ledger (add_shop_expense); "I bought
     $120 of walnut" is spending on walnut."""
     said = prompt.replace("’", "'").strip()
     actions = getattr(context, "assistant_actions", None)
-    shop = _SHOP_COST.match(said)
+    shop = _SHOP_COST.match(_DOLLARS_SAID.sub(r"$\1", said))  # "30 dollars on wood for the shop" too (sweep 267)
     if shop and "?" not in said:
-        what = (shop.group("w") or shop.group("w2") or shop.group("w3") or "").strip()
+        what = (shop.group("w") or shop.group("w2") or shop.group("w3") or "").strip()  # noqa: the $-read words
         return _run_own(context, "add_shop_expense", {"amount": float((shop.group("a") or shop.group("a2")
                                                                        or shop.group("a3")).replace(",", "")),
                                                       "description": what})
@@ -11969,8 +11969,8 @@ _SOLD_OUT = re.compile(r"^\s*(?:hey mia,?\s+)?(?:mark (?:the |my |our )?(?P<a>" 
 _SET_PRICE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:set|change|make|raise|lower|drop) (?:the )?price (?:of|on|for) (?:the |"
                         r"my |our )?(?P<a>" + _NAME + r") to|(?:set|change|raise|lower|drop) (?:the |my |our )?(?P<b>" + _NAME
                         + r") (?:price )?to|(?:the |my |our )?(?P<c>" + _NAME + r") (?:sells?|goes|go) for|(?:the |my |our )?"
-                        r"(?P<d>" + _NAME + r") price (?:is|should be))\s*\$\s?(?P<p>\d[\d,]*(?:\.\d{1,2})?)"
-                        r"(?: each| apiece)?(?: now| from now on)?\s*[.!]*\s*$", re.I)
+                        r"(?P<d>" + _NAME + r") price (?:is|should be))\s*\$?\s?(?P<p>\d[\d,]*(?:\.\d{1,2})?)"
+                        r"(?: dollars| bucks)?(?: each| apiece)?(?: now| from now on)?\s*[.!]*\s*$", re.I)
 _SPAN = r"(?P<span> today| this (?:week|month|year)| last (?:week|month|year)| so far(?: this year)?)?"
 _TAKINGS = re.compile(r"^\s*(?:hey mia,?\s+)?(?:how much did (?:i|we) (?:make|take in|bring in|earn|sell) (?:at|on|from) "
                       r"(?:the |my |our )?(?P<a>[a-z][a-z' -]{1,30}?)|what(?:'s| is| was| were) (?:my|our) (?P<b>[a-z][a-z' -]"
@@ -12022,14 +12022,33 @@ def _product_named_as(name: str, product_name: str) -> bool:
     return one(name) == one(product_name)
 
 
+# a product added by voice (sweep 267: "add a product: walnut spoon 18 dollars" went to the model)
+_ADD_PRODUCT_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:add (?:a )?(?:new )?product(?::| called| named|,)?\s+(?P<a>[a-z][a-z0-9' -]{1,40}?)"
+                          r"|add (?:the |a |an )?(?P<b>[a-z][a-z0-9' -]{1,40}?) (?:to|as) (?:my |our |the )?(?:products|"
+                          r"shop|product list)|i(?:'m| am) (?:now )?(?:making|selling) (?P<c>[a-z][a-z0-9' -]{1,40}?) (?:now )?)"
+                          r"(?:,?\s*(?:(?:for|at|priced at|selling for)\s+)?\$?\s?(?P<p>\d[\d,]*(?:\.\d{1,2})?)(?: dollars| bucks)?"
+                          r"(?: each| apiece)?)?\s*[.!]*\s*$", re.I)
+
+
 def _shop_said(context, said: str):
-    """His shop by voice (sweep 251): a product marked sold out (its stock to 0, adjust_product_stock; "we're out of
+    """His shop by voice (sweep 251): a product added with its price ("add a product: walnut spoon 18 dollars",
+    `_ADD_PRODUCT_SAID`, sweep 267; "I'm selling X" only with a price), a product marked sold out (its stock to 0, adjust_product_stock; "we're out of
     eggs" stays the grocery list's when his pantry has them too), its own price
     set (set_product_price), and what sold at a place (sales kept "Sold at <place>" by record_sale) or from one
     product, over a span. None when the words aren't that or name no product of his; a place with nothing sold there
     is answered only when it's a shop's (`_SHOP_PLACE`), so "how much did I make at work" stays the model's."""
     if getattr(context, "products", None) is None:
         return None
+    found = _ADD_PRODUCT_SAID.match(said)  # sweep 250's _ADD_PRODUCT (a "$" price) is matched further on
+    if found and not (found.group("c") and not found.group("p")):  # "I'm making dinner": only with a price
+        name = next(g for g in (found.group("a"), found.group("b"), found.group("c")) if g).strip()
+        name = re.sub(r"^(?:a|an|the|some) ", "", name, flags=re.I)
+        if _product_named(context, name) is not None:
+            return f"{_product_named(context, name).name} is already one of your products."
+        args = {"name": " ".join(w[:1].upper() + w[1:] for w in name.split())}
+        if found.group("p"):
+            args["base_price"] = float(found.group("p").replace(",", ""))
+        return _run_own(context, "add_product", args)
     found = _SOLD_OUT.match(said)
     if found:
         product = _product_named(context, next(g for g in found.groups() if g))
@@ -12054,6 +12073,11 @@ def _shop_said(context, said: str):
             return f"{product.name} already sells for {money_said(product.base_price)}."
         return _run_own(context, "set_product_price", {"name": product.name,
                                                        "price": float(found.group("p").replace(",", ""))})
+    # "how much did I make this week from the shop" (sweep 267: the model's): the span after the place, as the pattern
+    # reads it
+    said = re.sub(r"^(\s*(?:hey mia,?\s+)?how much did (?:i|we) (?:make|take in|bring in|earn|sell))((?: today| this (?:week|"
+                  r"month|year)| last (?:week|month|year)| so far)) ((?:at|on|from) [a-z][a-z' -]{1,40}?)(\s*[?.!]*\s*)$",
+                  r"\1 \3\2\4", said, flags=re.I)
     found = _TAKINGS.match(said)
     ledger = getattr(context, "ledger", None)
     if not found or ledger is None:
@@ -12074,6 +12098,11 @@ def _shop_said(context, said: str):
         return (f"{product.name} brought in {money(sum(e.amount for e in sold), ',.2f')}{when}: {count:g} sold over "
                 f"{len(sold)} sale{'s' if len(sold) != 1 else ''}.")
     place = re.sub(r"^(?:the|my|our) ", "", words.lower())
+    if place in ("shop", "business", "workshop", "shop's sales"):  # "from the shop": every sale (sweep 267)
+        if not entries:
+            return f"No sales recorded{when}."
+        return (f"The shop took in {money(sum(e.amount for e in entries), ',.2f')}{when}, over {len(entries)} "
+                f"sale{'s' if len(entries) != 1 else ''}.")
     shown = place.title() if " " not in place else f"the {place}"  # "Etsy", "the craft fair"
     sold = [e for e in entries if place in f"{e.description} {e.notes}".lower()]
     if not sold:
@@ -13533,7 +13562,8 @@ def _own_tool_reply(context, prompt: str):
     budget for groceries", `_BUDGET_FOR`, sweep 247; a product's price, what he has for sale and a product added,
     `_product_price`, `_PRODUCTS_ASK`, `_ADD_PRODUCT`, sweep 250; a product sold out, its price set, and the takings at
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
-    `_customers_said`, sweep 252; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_customers_said`, sweep 252; "Sarah ordered a cutting board" keeps Sarah as a customer first when she isn't one,
+    only for a product of his, sweep 267; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14617,19 +14647,25 @@ def _own_tool_reply(context, prompt: str):
             return weighed
     added = _ORDER_ADD.match(said.replace("’", "'"))
     ordered = None if added else _ORDER_ORDERED.match(said.replace("’", "'"))
-    if ordered and not any(all(w in name for w in ordered.group("who").lower().split()) for name in customers):
-        ordered = None  # "Grandma ordered pizza": only a customer of his ordering is an order
     if ordered:
         from core.assistant_business_voice_actions import product_exactly
 
         if product_exactly(context, ordered.group("what")) is None:
-            ordered = None  # "Mike ordered lunch": only a product he makes (the review)
+            ordered = None  # "Mike ordered lunch", "Grandma ordered pizza": only a product he makes (the review); a
+            # person not yet a customer ordering one is still an order, and add_order keeps them (sweep 267)
     added = added or ordered
     if added and "add_order" in getattr(actions, "_actions", {"add_order": 1}) and added.group("who").lower().split()[
             0] not in ("me", "him", "her", "them", "us", "it", "the", "my", "our", "his", "their", "today", "tomorrow",
                        "next", "this", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"):  # "an order of feed for the hens" is his own shopping, never a customer's
         try:  # "add an order for 2 birdhouses for Mike": kept, undoable (a sweep, 2026-12-03)
-            return actions.execute(context, "add_order", {
+            who = added.group("who").strip()
+            first = ""
+            if ordered is not None and not any(all(w in name for w in who.lower().split()) for name in customers) \
+                    and "add_customer" in getattr(actions, "_actions", {"add_customer": 1}):
+                # "Sarah ordered a cutting board" with Sarah not a customer yet: kept as one first (sweep 267)
+                made = actions.execute(context, "add_customer", {"name": " ".join(w[:1].upper() + w[1:] for w in who.split())})
+                first = (made.split(" (Say")[0].rstrip(".") + ". ") if made else ""  # one undo hint, the order's
+            return first + actions.execute(context, "add_order", {
                 "what": added.group("what"), "quantity": added.group("n") or "1", "customer": added.group("who"),
                 "price": added.group("price") or "", "each": added.group("each") or added.group("each2") or "",
                 "due": added.group("due") or ""})
