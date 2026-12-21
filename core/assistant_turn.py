@@ -1605,8 +1605,9 @@ _LEFT_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:still )?(?:left
                        r"do)|what (?:do|have) (?:i|we) (?:still )?(?:got |have |need )?(?:left )?to do|what(?:'s| is) "
                        r"next) (?:on|for|with) (?:the |my |our )?(?P<p>[a-z0-9' -]{2,40}?)(?: project| build| job)?\s*"
                        r"[?.!]*\s*$", re.I)
-_HOURS_ASK = re.compile(r"^\s*how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked|work)\s+(?:in\s+)?"
-                        r"(?:into|on|in)\s+(?P<p>.+?)\s*\??\s*$", re.I)
+_HOURS_ASK = re.compile(r"^\s*(?:how many hours (?:have|did) (?:i|we) (?:put|spent|spend|logged|log|worked|work)\s+(?:in\s+)?"
+                        r"(?:into|on|in)\s+(?P<p>.+?)|how long did (?P<p_took>.+?) take(?: me| us)?(?: to (?:build|make|"
+                        r"finish))?)\s*\??\s*$", re.I)  # "how long did the chicken coop take?" (sweep 284)
 _WORKED_ASK = re.compile(r"^\s*(?:what (?:did|have) i (?:work|been working) on|how (?:many hours|much|long) (?:did|have) i "
                          r"(?:work(?:ed)?|put in|logged)(?: on (?:my )?projects| in (?:the|my) (?:work)?shop)?)\s+"
                          r"(?P<when>today|yesterday|this "
@@ -1622,7 +1623,8 @@ _START_PROJECT = re.compile(r"^\s*(?:hey mia,?\s*)?(?:please\s+)?(?:can you\s+)?
 _PROJECT_STATUS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:please\s+)?(?:(?:mark|set) (?P<p>[a-z0-9 '&-]{2,40}?)(?: project)? (?:as )?"
                              r"(?P<verb>done|complete|completed|finished|on hold)|(?P<verb2>pause|hold|resume|restart|"
                              r"unpause|reopen) (?P<p2>[a-z0-9 '&-]{2,40}?)(?: project)?|(?P<p3>[a-z0-9 '&-]"
-                             r"{2,40}?)(?: project)? is (?:done|finished|complete)|rename (?P<p4>[a-z0-9 '&-]{2,40}?)"
+                             r"{2,40}?)(?: project)? is (?:done|finished|complete)|(?:put|place) (?P<p5>[a-z0-9 '&-]{2,40}?)"
+                             r"(?: project)? (?P<verb3>on hold|on pause)|rename (?P<p4>[a-z0-9 '&-]{2,40}?)"
                              r"(?: project)? (?:to|as) (?P<new>[a-z0-9 '&-]{2,40}?))\s*[.!]*\s*$", re.I)
 # "show me my project list", "show my projects"
 _LIST_PROJECTS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:show (?:me )?|list |read (?:me )?)?(?:my|the|our) (?:project list|"
@@ -1706,7 +1708,8 @@ def _project_time_reply(context, prompt: str):
     mission of that name instead, `_task_or_mission_done`, sweep 270; the live sweep, 2026-11-25: "log 2 hours on the
     shed build" had been a maintenance reading, and "what did I work on yesterday?" read as his workouts): "log 2 hours on the shed",
     "I spent 3 hours on the deck yesterday" or "I worked on the coop for an hour" run log_project_time, only for a
-    project of his (core/project_time.project_named); "how many hours have I put into the shed?" and "what did I work
+    project of his (core/project_time.project_named); "put the coop on hold" pauses it (sweep 284); "how many hours have
+    I put into the shed?" ("how long did the coop take?", sweep 284) and "what did I work
     on this week?" (or "how many hours did I work this week?", the fifth sweep) run project_hours. "Log 2 hours on" something that's neither a project nor one of his machines is
     said as no such project, with his projects' names, only when the words say it's a project ("the shed build"); a
     machine's ("the mower") stays its engine hours, and an oven timer or guitar practice is never one. A day it
@@ -1734,11 +1737,12 @@ def _project_time_reply(context, prompt: str):
         return actions.execute(context, "list_projects", {})
     changed = _PROJECT_STATUS.match(said)  # "mark the shed as done", "pause the greenhouse project" (sweep 186)
     if changed and getattr(context, "projects", None) is not None:
-        named = changed.group("p") or changed.group("p2") or changed.group("p3") or changed.group("p4")
+        named = changed.group("p") or changed.group("p2") or changed.group("p3") or changed.group("p4") or \
+            changed.group("p5")  # "put the chicken coop on hold" (sweep 284: only noted)
         project = project_time.project_named(context, named)
         if project is not None:
-            verb = (changed.group("verb") or changed.group("verb2") or "").lower()
-            status = "On Hold" if verb in ("pause", "hold", "on hold") else "Active" if verb in (
+            verb = (changed.group("verb") or changed.group("verb2") or changed.group("verb3") or "").lower()
+            status = "On Hold" if verb in ("pause", "hold", "on hold", "on pause") else "Active" if verb in (
                 "resume", "restart", "unpause", "reopen") else "Complete"
             args = {"name": project.name, "status": status}
             if changed.group("new"):
@@ -1772,8 +1776,9 @@ def _project_time_reply(context, prompt: str):
                     args["date"] = read_date("yesterday") or ""
                 return actions.execute(context, "log_project_time", args)
         found = _HOURS_ASK.match(said)
-        if found and project_time.project_named(context, found.group("p")) is not None:
-            return actions.execute(context, "project_hours", {"project": found.group("p")})
+        asked_p = (found.group("p") or found.group("p_took")) if found else None
+        if found and project_time.project_named(context, asked_p) is not None:
+            return actions.execute(context, "project_hours", {"project": asked_p})
         found = _LEFT_ASK.match(said)
         project = project_time.project_named(context, found.group("p")) if found else None
         if project is not None and getattr(context, "tasks", None) is not None:
@@ -13743,6 +13748,72 @@ def _meals_said(context, said: str) -> Optional[str]:
     return f"No meal logged {when}." + (f" {last}" if last and not last.startswith("I don't") else "")
 
 
+_STEP_FINISHED = re.compile(r"^\s*(?:hey mia,? )?(?:i|we) (?:just |finally )?(?:finished|completed|got done with|am done with|"
+                            r"'m done with) (?:the |my )?(?P<x>[a-z][a-z' -]{2,40}?)(?: today| this morning)?\s*[.!]*\s*$",
+                            re.I)
+
+
+def _step_words(text: str) -> set:
+    """Pure logic. A step's words, each verb's -ing read as its root ("framing" is "frame", "cutting" "cut"), "the" left
+    out, so "framing the walls" and "Frame the walls" are the same step."""
+    out = set()
+    for w in re.findall(r"[a-z]+", text.lower()):
+        if w in ("the", "a", "an", "my", "our"):
+            continue
+        if w.endswith("ing") and len(w) > 5:
+            root = w[:-3]
+            root = root[:-1] if len(root) > 2 and root[-1] == root[-2] else root  # cutting: cut
+            out.add(root)
+            out.add(root + "e")
+        else:
+            out.add(w)
+    return out
+
+
+def _step_finished(context, said: str) -> Optional[str]:
+    """"I finished framing the walls" (sweep 284: only noted, though "Frame the walls" was an open step of his chicken
+    coop): the one open task whose every word his words have (verbs' -ing read as their roots, `_step_words`),
+    marked done (mark_task_done). None when no task or more than one fits, so it stays a noted activity."""
+    found = _STEP_FINISHED.match(said.replace("’", "'"))
+    tasks = getattr(context, "tasks", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or tasks is None or actions is None:
+        return None
+    said_words = _step_words(found.group("x"))
+    try:
+        fits = [t for t in tasks.all_tasks() if not getattr(t, "done", False)
+                and {w for w in re.findall(r"[a-z]+", t.title.lower()) if w not in ("the", "a", "an", "my", "our")}
+                <= said_words]
+    except Exception:  # noqa: BLE001 - no tasks to read
+        return None
+    if len(fits) != 1:
+        return None
+    return actions.execute(context, "mark_task_done", {"title": fits[0].title})
+
+
+_PROJECTS_STATUS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what|which) projects (?:are|do i have|have i got)\s+(?P<s>on hold|"
+                                  r"paused|done|finished|complete|completed|active|going|in progress|planned|planning)"
+                                  r"\s*[?.!]*\s*$", re.I)
+_PROJECT_STATUS_WORDS = {"on hold": "On Hold", "paused": "On Hold", "done": "Complete", "finished": "Complete",
+                         "complete": "Complete", "completed": "Complete", "active": "Active", "going": "Active",
+                         "in progress": "Active", "planned": "Planning", "planning": "Planning"}
+
+
+def _projects_by_status(context, said: str) -> Optional[str]:
+    """"What projects are on hold?" (sweep 284: the model's): his projects with that status, by name; that none are
+    when none. None when the words aren't that or there's no project store."""
+    found = _PROJECTS_STATUS_ASK.match(said)
+    store = getattr(context, "projects", None)
+    if not found or store is None:
+        return None
+    asked = found.group("s").lower()
+    status = _PROJECT_STATUS_WORDS[asked]
+    names = [p.name for p in store.all_projects() if str(p.status) == status]
+    if not names:
+        return f"No projects are {asked} right now."
+    return f"{len(names)} {'project is' if len(names) == 1 else 'projects are'} {asked}: " + ", ".join(names) + "."
+
+
 def _made_recipe(context, said: str):
     """"I made venison chili for dinner" (sweep 281: it was only a noted activity, never the Kitchen's meal log): when
     the dish is one of his saved recipes by its whole name, log_meal for it (yesterday's for "last night"). None
@@ -13830,7 +13901,8 @@ def _own_tool_reply(context, prompt: str):
     words never reach another route; a note put on one of his items or its notes asked are its page's
     (`_asset_notes_said`, sweep 272); "what time is the dentist?" its event's day and time when he has one by that name
     (`_event_time_asked`, sweep 280); "I made venison chili for dinner" one of his recipes logged as a meal, and
-    "what did we have for dinner last night?" his latest meal logged (sweep 281); "what's due Friday?" that day's due
+    "what did we have for dinner last night?" his latest meal logged (sweep 281); "what projects are on hold?" his
+    projects with that status (`_projects_by_status`, sweep 284); "what's due Friday?" that day's due
     list (core/assistant_today_actions.due_on_day, sweep 282); "did I work out today?" / "have I worked out this week?" his history or the
     week's summary (`_did_work_out`, sweep 276); "what's due tomorrow?" (or "my plan for tomorrow") is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
@@ -14743,6 +14815,12 @@ def _own_tool_reply(context, prompt: str):
         on_day = None
     if on_day:
         return on_day
+    step = _step_finished(context, said)  # "I finished framing the walls": that open step marked done (sweep 284)
+    if step is not None:
+        return step
+    by_status = _projects_by_status(context, said)  # "what projects are on hold?" (sweep 284)
+    if by_status is not None:
+        return by_status
     cooked = _made_recipe(context, said)  # "I made venison chili for dinner": the meal logged (sweep 281)
     if cooked is not None:
         return cooked
