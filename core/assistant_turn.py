@@ -1997,7 +1997,8 @@ _LAST_WORKOUT = re.compile(r"^\s*(?:hey mia,? )?(?:what did i do (?:at the gym |
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping)"
                         r"|how much (?:did|have) i (?:been )?(?:sleep|slept|sleeping)|how many hours (?:of sleep )?(?:did|have) i (?:been )?"
-                        r"(?:sleep|slept|sleeping|get|got))"  # sweep 235: "how much did I sleep this week"
+                        r"(?:sleep|slept|sleeping|get|got)|what(?:'s| is) my (?:average|avg) (?:sleep|hours of sleep))"
+                        # sweep 235: "how much did I sleep this week"; sweep 283: "what's my average sleep this week"
                         r"(?: (?:this|the last|the past) week| lately| recently| last night)?\s*[?.!]*\s*$", re.I)
 # his water tank's level and the day's power (a whole-turn sweep, 2026-12-03: each went to the model)
 _TANK_FULL = re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my|our|the) (?:water |rain ?water )?(?:tank|cistern|barrels?)s? (?:full|"

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2981 files, 596,664 lines; 2981 files describe themselves; 29,566 of 29,713 classes and functions are documented.
+2982 files, 596,698 lines; 2982 files describe themselves; 29,569 of 29,716 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 334,150 lines; 13,838 of 13,916 classes and functions documented
+973 files, 334,154 lines; 13,838 of 13,916 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1584 files, 175,605 lines; 13,276 of 13,345 classes and functions documented
+1585 files, 175,635 lines; 13,279 of 13,348 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2172,6 +2172,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_eighteen.py`: A two-hundred-and-eighteenth mixed day (2026-12-19): health, sleep and how he feels.
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty.py`: Mixed day sweep two hundred and eighty (2026-12-21), the calendar: "what time is the dentist?", "push the meeting with Sarah back an hour", "add church every Sunday at 10", "what's my first thing tomorrow?" and "how busy am I this week?" went to the model, and an event asked for was said as "'Dentis
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty_one.py`: Mixed day sweep two hundred and eighty-one (2026-12-21), groceries and meals: "add 2 pounds of butter to the list" went to the model (its amount kept it from reading as food), "I made venison chili for dinner" was only a noted activity though the chili is a saved recipe, "what did we have for dinner
+- `tests/test_mixed_day_sweep_two_hundred_and_eighty_three.py`: Mixed day sweep two hundred and eighty-three (2026-12-21), health: "log my blood pressure 128 over 82" and "what's my average sleep this week?" went to the model, and two blood pressure readings on the same day said the earlier one as the last. Now a reading said with "log" or "record" is kept, the 
 - `tests/test_mixed_day_sweep_two_hundred_and_eighty_two.py`: Mixed day sweep two hundred and eighty-two (2026-12-21), tasks: "remove call the plumber from my list" said "I don't have a grocery list item called 'call the plumber'", "add a task to clean the gutters by Friday" made a mission named "Clean the gutters by Friday" with no day, and "what's due Friday
 - `tests/test_mixed_day_sweep_two_hundred_and_eleven.py`: A two-hundred-and-eleventh mixed day (2026-12-19): the truck and the garage.
 - `tests/test_mixed_day_sweep_two_hundred_and_fifteen.py`: A two-hundred-and-fifteenth mixed day (2026-12-19): cooking and the kitchen.

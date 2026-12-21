@@ -32,8 +32,9 @@ log = get_logger(__name__)
 
 _LEAD = r"^\s*(?:hey mia,? )?"
 _PAIR = r"(?P<s>\d{2,3}) ?(?:over|/) ?(?P<d>\d{2,3})"
-_READING = re.compile(_LEAD + r"(?:my |the )?(?:blood pressure|bp)(?: reading)? (?:is|was|came out(?: at)?|read|"
-                      r"reads|'s|of) " + _PAIR + r"(?: (?:this|today|tonight|at)\b[a-z0-9: ]*)?\s*[.!]*\s*$", re.I)
+_READING = re.compile(_LEAD + r"(?:(?:log|record|save|add) (?:my |a |the )?(?:blood pressure|bp)(?: reading)?(?: of| as| at)?|"
+                      r"(?:my |the )?(?:blood pressure|bp)(?: reading)? (?:is|was|came out(?: at)?|read|"
+                      r"reads|'s|of)) " + _PAIR + r"(?: (?:this|today|tonight|at)\b[a-z0-9: ]*)?\s*[.!]*\s*$", re.I)
 _ASK = re.compile(_LEAD + r"is (?:a )?(?:(?:blood pressure|bp) (?:of )?)?" + _PAIR + r"(?: blood pressure| bp)? "
                   r"(?:good|ok|okay|normal|high|too high|low|bad|healthy|fine)\s*[?.!]*\s*$", re.I)
 _TOOK = re.compile(_LEAD + r"i (?:just |already )?(?:took|have taken|'ve taken) my (?P<what>[a-z][a-z0-9 -]{1,30}?)"
@@ -58,11 +59,13 @@ _BP_ASK = re.compile(_LEAD + r"(?:what(?: was| were| is|'s) my (?:last |latest |
 
 def _bp_last(context) -> str:
     """His blood pressure readings kept as records ("Blood pressure", the way "my blood pressure is 128 over 82"
-    keeps them): the latest with its day, and up to the two before it; none said, with how to log one (sweep 249)."""
+    keeps them): the latest with its day, and up to the two before it (the one kept later first on the same day, sweep
+    283); none said, with how to log one (sweep 249)."""
     rows = [r for r in _store(context).records if str(r.get("name", "")).lower() == "blood pressure" and r.get("value")]
     if not rows:
         return "No blood pressure readings logged yet. Say \"my blood pressure is 128 over 82\" when you take one."
-    rows.sort(key=lambda r: r.get("when") or "", reverse=True)
+    rows = [r for _i, r in sorted(enumerate(rows), key=lambda t: (t[1].get("when") or "", t[0]), reverse=True)]
+    # the later one kept first on the same day (sweep 283: two readings today had said the earlier as the last)
 
     def said(row) -> str:
         """One reading with its day."""
