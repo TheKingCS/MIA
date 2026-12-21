@@ -75,7 +75,7 @@ def _add_record(context, a: dict) -> str:
 
 def _summary(context, a: dict) -> str:
     """Tool get_health: the week's sleep, today's water and steps with the week's average (DEC-0302; none at all is
-    said for today and the week; glasses as "about 8", never "8.0": sweep 244), the medications and doses today, visits coming up, or the records."""
+    said for today and the week; glasses as "about 8", never "8.0": sweep 244), the medications (their times as "8 AM", sweep 301) and doses today, visits coming up, or the records."""
     store = _store(context)
     if store is None:
         return "Health isn't set up on this MIA."
@@ -96,10 +96,12 @@ def _summary(context, a: dict) -> str:
                      + (f" This week, {week['logged']} day{'s' if week['logged'] != 1 else ''} logged, averaging "
                         f"{week['average']:,}." if week["logged"] else ""))
     if what in ("meds", "medications", "all"):
+        from core.calendar_move import clock_said  # "8 AM", not "08:00" (sweep 301)
+
         active = [m for m in store.meds if m.get("active", True)]
         parts.append("Medications and supplements: " + "; ".join(
             f"{m['name']}{' ' + m['dose'] if m['dose'] else ''}"
-            + (f" at {', '.join(m['times'])}" if m["times"] else "") + f" ({store.taken_today(m['id'])} taken today)"
+            + (f" at {', '.join(clock_said(t) for t in m['times'])}" if m["times"] else "") + f" ({store.taken_today(m['id'])} taken today)"
             for m in active) + "." if active else "No medications or supplements listed.")
     if what in ("visits", "all"):
         due = [d for d in store.due() if d["what"] == "visit"]

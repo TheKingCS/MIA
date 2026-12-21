@@ -51,6 +51,17 @@ _TIME = r"\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?"
 _ADD = re.compile(_LEAD + r"(?:please )?add my (?P<what>[a-z][a-z0-9 -]{1,30}?),? (?:taken |take it |i take it )?(?:at|every "
                   r"day at|each day at|daily at) (?P<t1>" + _TIME + r")(?: and (?:at )?(?P<t2>" + _TIME + r"))?"
                   r"\s*[.!]*\s*$", re.I)
+# "add my blood pressure pill 10 mg every morning", "add my vitamin d at night" (sweep 301: the model's): a part of
+# the day for its time (morning 8 AM, afternoon 2 PM, evening 6 PM, night or bedtime 9 PM), a dose kept when said
+_PARTS_OF_DAY = {"morning": "08:00", "afternoon": "14:00", "evening": "18:00", "night": "21:00", "bedtime": "21:00"}
+_ADD_PART = re.compile(_LEAD + r"(?:please )?add my (?P<what>[a-z][a-z0-9 -]{1,30}?),?(?: (?P<dose>\d+(?:\.\d+)? ?(?:mg|mcg|"
+                       r"g|ml|iu|units?|tablets?|pills?|capsules?)))?,? (?:taken |take it |i take it )?(?:(?:every|each) "
+                       r"(?P<p1>morning|afternoon|evening|night)|in the (?P<p2>morning|afternoon|evening)|at (?P<p3>night|"
+                       r"bedtime)|(?:at|every day at|each day at|daily at) (?P<t1>" + _TIME + r"))(?: and (?:every |each |"
+                       r"in the |at )?(?P<q>morning|afternoon|evening|night|bedtime))?\s*[.!]*\s*$", re.I)
+# "when do I take my blood pressure pill?" (sweep 301: the model's): its times, from his list
+_WHEN_TAKE = re.compile(_LEAD + r"(?:when|what time) (?:do|should) i take (?:my |the )?(?P<what>[a-z][a-z0-9 -]{1,30}?)"
+                        r"\s*[?.!]*\s*$", re.I)
 # "what was my blood pressure last time", "what's my blood pressure been" (sweep 249: the model's)
 _BP_ASK = re.compile(_LEAD + r"(?:what(?: was| were| is|'s) my (?:last |latest |most recent )?(?:blood pressure|bp)(?: "
                      r"(?:reading|readings|number|numbers))?(?: last time| been(?: lately)?| lately| this week| last "
@@ -226,7 +237,8 @@ def _doses_said(context, said: str, today: date) -> Optional[str]:
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """His blood pressure kept or read, a medication's last dose and today's doses asked or one run out
     (`_doses_said`, sweep 273), his medications asked (`_MEDS_ASK`, sweep 209), a medication added with its times ("add my blood pressure pill, taken at 8
-    am", `_ADD`, sweep 208; or "as needed", `_ADD_AS_NEEDED`, sweep 249), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235;
+    am", `_ADD`, sweep 208; or "as needed", `_ADD_AS_NEEDED`, sweep 249; or with a dose and a part of the day, "10 mg every
+    morning", `_ADD_PART`, sweep 301), when one is taken ("when do I take my pill?", `_WHEN_TAKE`, sweep 301), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235;
     "my meds" with none listed says so, sweep 249), the last blood pressure readings (`_bp_last`, sweep 249), the
     weight lost, or a weight goal set (see the module), or None for anything else."""
     said = str(words or "").replace("’", "'")
@@ -259,6 +271,29 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         return context.assistant_actions.execute(context, "add_medication", {
             "name": what[:1].upper() + what[1:], "dose": (as_needed.group("dose") or "").strip(), "times": "",
             "notes": "As needed", "kind": "Supplement" if _SUPPLEMENT.search(what) else "Medication"})
+    parted = None if _ADD.match(said) else _ADD_PART.match(said)
+    if parted and _store(context) is not None:  # "add my blood pressure pill 10 mg every morning" (sweep 301)
+        first = parted.group("p1") or parted.group("p2") or parted.group("p3")
+        times = [t for t in (_PARTS_OF_DAY.get((first or "").lower()) or _clock(parted.group("t1") or ""),
+                             _PARTS_OF_DAY.get((parted.group("q") or "").lower())) if t]
+        if times:
+            what = parted.group("what").strip()
+            return context.assistant_actions.execute(context, "add_medication", {
+                "name": what, "dose": (parted.group("dose") or "").strip(), "times": ", ".join(dict.fromkeys(times)),
+                "kind": "Supplement" if _SUPPLEMENT.search(what) else "Medication"})
+    when = _WHEN_TAKE.match(said)
+    if when and _store(context) is not None:  # "when do I take my blood pressure pill?" (sweep 301)
+        meds = _meds_named(context, when.group("what").strip())
+        if not meds:
+            return None
+        from core.calendar_move import clock_said
+
+        lines = []
+        for med in meds:
+            times = [t for t in (med.get("times") or []) if t]
+            lines.append(f"{med['name'][:1].upper()}{med['name'][1:]}: " + (" and ".join(clock_said(t) for t in times)
+                                                if times else "as needed, no set time"))
+        return "; ".join(lines) + "."
     added = _ADD.match(said)
     if added and _store(context) is not None:  # "add my blood pressure pill, taken at 8 am" (sweep 208)
         times = [t for t in (_clock(added.group("t1")), _clock(added.group("t2") or "")) if t]

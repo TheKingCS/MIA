@@ -156,7 +156,7 @@ def _visit_delete(context, params) -> str:
 # ---------------------------------------------------------------- medications
 def _med_add(context, params) -> str:
     """Does med.add; its times read the common ways ("8am", "20:00", "8 in the evening"), and one that doesn't
-    asks (the Fable re-audit)."""
+    asks (the Fable re-audit); the reminder times are said back as a clock says them ("8 AM", sweep 301)."""
     times = params.get("times") or ""
     if times:
         from core.tool_args import a_time
@@ -170,7 +170,9 @@ def _med_add(context, params) -> str:
     m = _call(_store(context).add_med, str(params.get("name") or ""), str(params.get("dose") or ""),
               times, str(params.get("kind") or "Medication"), _num(params.get("refills"), int),
               str(params.get("refill_on") or ""), str(params.get("notes") or ""))
-    times = (" Reminders at " + ", ".join(m["times"]) + ".") if m["times"] else ""
+    from core.calendar_move import clock_said  # "8 AM", not "08:00" (sweep 301)
+
+    times = (" Reminders at " + ", ".join(clock_said(t) for t in m["times"]) + ".") if m["times"] else ""
     return f"Added {m['name']}{' (' + m['dose'] + ')' if m['dose'] else ''}.{times}"
 
 

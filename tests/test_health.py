@@ -55,8 +55,9 @@ def test_a_night_logged_twice_is_replaced_and_the_week_averages_what_was_logged(
 
 
 def test_a_medication_gets_daily_alarms_that_never_say_its_name(context):
+    """Its reminder times are said as a clock says them ("8 AM, 8 PM", sweep 301), and its alarms never name it."""
     said = run(context, "med.add", name="Vitamin D3", dose="2000 IU", times="8:00, 20:00", kind="Supplement")
-    assert "Reminders at 08:00, 20:00" in said
+    assert "Reminders at 8 AM, 8 PM" in said
     alarms = context.alarms.all_alarms()
     assert {a.time for a in alarms} == {"08:00", "20:00"} and {a.label for a in alarms} == {DOSE_LABEL}
     med = context.health.meds[0]
