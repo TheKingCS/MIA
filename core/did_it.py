@@ -626,13 +626,21 @@ def mission_for(context, what: str):
 
 def reply(context, conversation, prompt: str) -> Optional[str]:
     """A message that's only what they did: each activity kept, routines counted, an active mission it is completed
-    (`mission_for`, sweep 192), one offer for the rest, and the reply in words (in his own capitals, sweep 235); None when it isn't one, a passing
-    mention is about a kept record, or it's private."""
-    if conversation is None or _private(conversation) or _passing(context, prompt):
+    (`mission_for`, sweep 192), one offer for the rest, and the reply in words (in his own capitals, sweep 235); None when
+    it isn't one or it's private. When the one thing said is about a kept record's page ("I fertilized the tomato bed"
+    with a Tomato Bed page: a note offer), that offer is the one made, asked after "Noted: ..." and marked shown so a yes carries it out
+    (sweep 270: it had stepped aside, sending the whole message to the model); any other passing offer (a bill paid,
+    a cost) or more than one thing said still steps aside for the model."""
+    if conversation is None or _private(conversation):
         return None
     found, whole = activities(prompt)
     if not found or not whole:
         return None
+    passing = getattr(conversation, "pending_offer", None)
+    if passing is not None and (getattr(passing, "kind", "") != "note" or len(found) != 1):
+        return None  # a bill paid, a cost, two things: the model's, which can run each (as before sweep 270)
+    if passing is None and _passing(context, prompt):
+        return None  # an offer this turn didn't set up (no pre-turn ran): the model's, with it, as before
     habit = found[0].startswith("been ")
     counted, noted = [], []
     for what in found:
@@ -656,6 +664,11 @@ def reply(context, conversation, prompt: str) -> Optional[str]:
     from core import momentum
 
     following = None if momentum.in_flow(context) else momentum.next_in_chain(context, key(found[-1]))
+    if passing is not None and not getattr(passing, "shown", False) and getattr(passing, "question", ""):
+        passing.shown = True  # the record's own offer (a page note, a bill paid), read on his yes (core/talk_it_out)
+        lines.append(passing.question)
+        conversation.did_handled = prompt
+        return " ".join(lines)
     offer = _offer_for(context, conversation, found, habit)
     if offer:
         lines.append(offer)

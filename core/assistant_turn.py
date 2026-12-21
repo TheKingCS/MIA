@@ -499,7 +499,8 @@ def _later_day(found, today):
 # "add a meeting with the bank on Tuesday at 2", "schedule an oil change for next Thursday morning": an event said
 # as one, read as the reminder it is (sweep 191: each went to the model); never a list ("add X to my list")
 _ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|put|schedule|set up|book|make)\s+(?:an?\s+|the\s+)?"
-                        r"(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to)\s+)?(?P<when>(?:this\s+|next\s+)?"
+                        # "add a task to weed the bed Saturday" is "Weed the bed", never "Task to weed..." (sweep 270)
+                        r"(?:(?:task|reminder|job|to-?do)\s+to\s+)?(?P<what>(?!.*\blist\b)[a-z][\w' -]{2,50}?)\s+(?:(?:on|for|to)\s+)?(?P<when>(?:this\s+|next\s+)?"
                         r"(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
                         r"(?:\s+(?:morning|afternoon|evening|night))?(?:\s+at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?|"
                         # a day of the month ("add a haircut on the 30th at 2pm", sweep 214: it went to the model)
@@ -1603,9 +1604,31 @@ _LIST_PROJECTS = re.compile(r"^\s*(?:hey mia,?\s*)?(?:show (?:me )?|list |read (
                             re.I)
 
 
+def _task_or_mission_done(context, actions, named: str):
+    """For "mark weed the tomato bed done" with no project of that name (sweep 270: the model's): an open task of
+    that title marked done (mark_task_done), else the one active mission it is (core/did_it.mission_for, the same
+    job words) completed; None when neither, so the words go on as before."""
+    title = re.sub(r"^(?:the|my|our)\s+", "", str(named or "").strip(), flags=re.I).lower()
+    tasks = getattr(context, "tasks", None)
+    try:
+        task = next((t for t in tasks.all_tasks() if t.title.lower() == title and not getattr(t, "done", False)),
+                    None) if tasks is not None else None
+    except Exception:  # noqa: BLE001  no tasks to read
+        task = None
+    if task is not None:
+        return actions.execute(context, "mark_task_done", {"title": task.title})
+    from core.did_it import mission_for
+
+    mission = mission_for(context, title)
+    if mission is not None:
+        return actions.execute(context, "complete_mission", {"name": mission.name})
+    return None
+
+
 def _project_time_reply(context, prompt: str):
-    """The hours he puts into his projects, in code (the live sweep, 2026-11-25: "log 2 hours on the shed build" had
-    been a maintenance reading, and "what did I work on yesterday?" read as his workouts): "log 2 hours on the shed",
+    """The hours he puts into his projects, in code ("mark X done" with no project named X completes an open task or
+    mission of that name instead, `_task_or_mission_done`, sweep 270; the live sweep, 2026-11-25: "log 2 hours on the
+    shed build" had been a maintenance reading, and "what did I work on yesterday?" read as his workouts): "log 2 hours on the shed",
     "I spent 3 hours on the deck yesterday" or "I worked on the coop for an hour" run log_project_time, only for a
     project of his (core/project_time.project_named); "how many hours have I put into the shed?" and "what did I work
     on this week?" (or "how many hours did I work this week?", the fifth sweep) run project_hours. "Log 2 hours on" something that's neither a project nor one of his machines is
@@ -1645,6 +1668,10 @@ def _project_time_reply(context, prompt: str):
             if changed.group("new"):
                 args = {"name": project.name, "new_name": changed.group("new").strip()}
             return actions.execute(context, "update_project", args)
+        if project is None and changed.group("p") and (changed.group("verb") or "").lower() != "on hold":
+            done = _task_or_mission_done(context, actions, changed.group("p"))  # "mark weed the bed done" (sweep 270)
+            if done is not None:
+                return done
     try:
         for n, pattern in enumerate(_TIME_ON):
             found = pattern.match(said)
