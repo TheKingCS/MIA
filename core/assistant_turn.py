@@ -13658,6 +13658,49 @@ _RESTOCK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|supplies|lum
                           r"do we)? (?:low on|running low on|need to (?:re)?order|need to restock|need to buy more of)|"
                           r"what (?:do|should) (?:i|we) need to restock|(?:am i|are we) (?:low|running low) on (?:any )?"
                           r"(?:materials|supplies)|what(?:'s| is) low in the shop)\s*[?.!]*\s*$", re.I)
+# "what's low in stock?": his products with LOW_LEFT or fewer in stock, and his materials at their reorder levels
+# (sweep 298: it went to the model)
+_LOW_STOCK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are)(?: (?:running|getting))? low (?:in|on) "
+                            r"(?:stock|inventory)|what(?:'s| is) (?:out of|almost out of) stock|what (?:am i|are we) "
+                            r"(?:low on|running low on|out of) in the shop|what (?:do|should) (?:i|we) (?:need to )?make "
+                            r"more of before (?:i|we) run out|(?:am i|are we) low on (?:any )?stock|what(?:'s| is) "
+                            r"(?:my|our) stock (?:like|looking like))\s*[?.!]*\s*$", re.I)
+LOW_LEFT = 2  # a product with this many or fewer in stock is low (no reorder level is kept on products)
+# "when is the next craft fair?": his next market day, accepted festival or selling event (core/maker_marketing,
+# sweep 298: it went to the model); "where is the next show" is left to the locator that answers "where is" first
+_NEXT_SHOW_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:the |my |our )?next (?P<kind>craft fair|craft show|"
+                            r"fair|show|market(?: day)?|farmers'? market|festival|event|vendor event|selling event|"
+                            r"booth)|what(?:'s| is) (?:the |my |our )?next "
+                            r"(?:craft fair|craft show|market(?: day)?|festival|vendor event|selling event))\s*[?.!]*\s*$",
+                            re.I)
+
+
+def _low_stock(context) -> str:
+    """Pure logic over his stores. His products with LOW_LEFT or fewer in stock (out of stock first) and his
+    materials at their reorder levels (core/material_manager.say_restock), or that nothing is low."""
+    parts = []
+    products = getattr(context, "products", None)
+    if products is not None:
+        low = sorted((p for p in products.all_products() if (p.quantity_in_stock or 0) <= LOW_LEFT),
+                     key=lambda p: ((p.quantity_in_stock or 0), p.name))
+        out = [p.name for p in low if (p.quantity_in_stock or 0) <= 0]
+        few = [f"{p.name} ({p.quantity_in_stock:g} left)" for p in low if (p.quantity_in_stock or 0) > 0]
+        if out:
+            parts.append("Out of stock: " + ", ".join(out) + ".")
+        if few:
+            parts.append("Low: " + ", ".join(few) + ".")
+    materials = getattr(context, "materials", None)
+    if materials is not None:
+        from core.material_manager import materials_needing_restock, say_restock
+
+        found = materials.all_materials()
+        if [m for m in materials_needing_restock(found) if m.reorder_threshold > 0 or m.quantity_on_hand <= 0]:
+            parts.append("Materials " + say_restock(found)[0].lower() + say_restock(found)[1:])
+    if not parts:
+        return f"Nothing's low: every product has more than {LOW_LEFT} in stock, and no material is at its reorder level."
+    return " ".join(parts)
+
+
 # "start a build of 3 birdhouses", "let's make 2 batches of hot honey": a craft.start card for his yes (a sweep,
 # 2026-12-03: it went to the model); only a recipe of his
 _BUILD_START = re.compile(r"^\s*(?:hey mia,? )?(?:(?:please )?(?:start|begin|set up|queue up) (?:a |the |an? new )?(?:build|batch|job) "
@@ -14009,7 +14052,9 @@ def _own_tool_reply(context, prompt: str):
     a place or from one product, `_shop_said`, sweep 251; customers, their orders and the shop's revenue and profit,
     `_customers_said`, sweep 252; "Sarah ordered a cutting board" keeps Sarah as a customer first when she isn't one,
     only for a product of his, sweep 267; an order marked by what it's for ("mark the cutting board order shipped",
-    `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297, its customer added
+    first when it's his product, sweep 298; "what's low in stock" (`_low_stock`) and "when is the next craft fair"
+    (core/maker_marketing.next_text), sweep 298; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14741,6 +14786,23 @@ def _own_tool_reply(context, prompt: str):
             answer = None
         if answer:
             return answer
+    if _LOW_STOCK_ASK.match(said) and (getattr(context, "products", None) is not None
+                                       or getattr(context, "materials", None) is not None):
+        try:  # "what's low in stock?" (sweep 298)
+            return _low_stock(context)
+        except Exception:
+            log.exception("Couldn't check his stock")
+            return None
+    show = _NEXT_SHOW_ASK.match(said)
+    if show:
+        from core import maker_marketing
+
+        try:  # "when is the next craft fair?" (sweep 298)
+            kind = "market" if "market" in (show.group("kind") or "").lower() and "fair" not in said.lower() else ""
+            return maker_marketing.next_text(context, kind=kind)
+        except Exception:
+            log.exception("Couldn't read his next event")
+            return None
     if _RESTOCK_ASK.match(said) and getattr(context, "materials", None) is not None:
         from core.material_manager import say_restock
 
@@ -15169,9 +15231,14 @@ def _own_tool_reply(context, prompt: str):
         try:  # "add an order for 2 birdhouses for Mike": kept, undoable (a sweep, 2026-12-03)
             who = added.group("who").strip()
             first = ""
-            if ordered is not None and not any(all(w in name for w in who.lower().split()) for name in customers) \
+            from core.assistant_business_voice_actions import product_exactly as _product_exactly
+
+            if (ordered is not None or _product_exactly(context, added.group("what")) is not None) \
+                    and not any(all(w in name for w in who.lower().split()) for name in customers) \
                     and "add_customer" in getattr(actions, "_actions", {"add_customer": 1}):
-                # "Sarah ordered a cutting board" with Sarah not a customer yet: kept as one first (sweep 267)
+                # "Sarah ordered a cutting board" with Sarah not a customer yet: kept as one first (sweep 267); "add an
+                # order for a cutting board for Mike" too when it's a product of his (sweep 297's left-over: it asked
+                # for Mike as a customer first)
                 made = actions.execute(context, "add_customer", {"name": " ".join(w[:1].upper() + w[1:] for w in who.split())})
                 first = (made.split(" (Say")[0].rstrip(".") + ". ") if made else ""  # one undo hint, the order's
             return first + actions.execute(context, "add_order", {

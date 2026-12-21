@@ -9,7 +9,8 @@ another person is a draft: posts go through his approval, emails through core/em
 **Where we'll be** (`where_we_will_be`): his market days still ahead (core/business_book.MarketDay, dated today or
 later) and the festivals he was accepted to (core/festival_finder.py, status accepted, when that module is on this
 MIA; one already made into a market day isn't said twice), in date order, as post text signed with his brand name
-(core/brand_kit.py) when he set one.
+(core/brand_kit.py) when he set one. `next_text` says only the first of them ("when is the next craft fair?",
+sweep 298), with how many days off.
 
 **Restock notes** (`restock_drafts`, action `restock.draft`): when a product is back in stock, an email draft to each
 customer in his business book who ordered it before (an order on its recipe, or titled with its name) and has an
@@ -103,6 +104,25 @@ def upcoming(context, today: Optional[date] = None, days: int = AHEAD_DAYS) -> l
         out.append({"date": when, "place": place, "source": "event"})
         taken.add(when)
     return sorted(out, key=lambda x: (x["date"], x["place"]))
+
+
+def next_text(context, today: Optional[date] = None, kind: str = "") -> str:
+    """For "when is the next craft fair?" (sweep 298: it went to the model): the first of `upcoming` (his market
+    days, accepted festivals and selling events, a month ahead), with how many days off; with `kind` "market", only
+    a market day. None coming up is said, with how to add one."""
+    today = today or date.today()
+    found = [e for e in upcoming(context, today) if kind != "market" or e["source"] == "market"]
+    if not found:
+        what = "market day" if kind == "market" else "market day, festival or selling event"
+        return (f"No {what} of yours in the next {AHEAD_DAYS} days. Tell me one (\"we're selling at the Holiday Craft "
+                f"Fair on December 20\") and I'll keep it.")
+    first = found[0]
+    away = (first["date"] - today).days
+    when = "today" if away == 0 else "tomorrow" if away == 1 else f"in {away} days"
+    said = f"Next: {first['place']}, {first['date']:%A, %B} {first['date'].day} ({when})."
+    if len(found) > 1:
+        said += f" Then {len(found) - 1} more this month."
+    return said
 
 
 def where_text(events: list, brand: str = "") -> str:
