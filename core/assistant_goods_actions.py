@@ -87,11 +87,13 @@ def _get_eggs(context, arguments: dict) -> str:
 
 
 def _egg_span(words: str):
-    """Pure logic. (label, first day back, last day back) for "last week" (7 to 13 days ago), "this month" or "last
-    month" (by the calendar), else None."""
+    """Pure logic. (label, first day back, last day back) for "yesterday" (sweep 296), "last week" (7 to 13 days
+    ago), "this month" or "last month" (by the calendar), else None."""
     from datetime import date, timedelta
 
     today = date.today()
+    if "yesterday" in words:  # sweep 296: "how many eggs did we get yesterday" had been today's
+        return "yesterday", today - timedelta(days=1), today - timedelta(days=1)
     if "last week" in words:
         return "last week", today - timedelta(days=13), today - timedelta(days=7)
     if "this month" in words:

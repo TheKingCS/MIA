@@ -1122,8 +1122,8 @@ def _spent_reply(context, prompt: str):
     for a thing money buys ("I spent 30 on hay today", sweep 180; "spent 3 on the shed" may be hours, so not), in code (brainstorm
     round 14's sweep: the first went to the money month's plan and nothing was kept, the second got small talk, a
     third was only "Noted"): an expense through add_expense, in the budget's category its words name (feed, hay and
-    the vet are Animals & Feed), undoable; feed with its weight goes to the flock's feed log (log_feed) when there's a
-    flock. "Log $32 for gas" is the same, said as a command, but only with "$" or "dollars" ("add 2 for dinner" is
+    the vet are Animals & Feed), undoable; feed with its weight, or by the bag with its cost alone (sweep 296), goes to the
+    flock's feed log (log_feed) when there's a flock. "Log $32 for gas" is the same, said as a command, but only with "$" or "dollars" ("add 2 for dinner" is
     never money: sweep 247). Never a question, a bill, rent, a loan, a card or money paid to a person (their own
     tools). None otherwise.
     Never a quote, an offer, a refund, "it" or two amounts at once; a repair is Maintenance, grocery chicken
@@ -1224,10 +1224,13 @@ def _spent_reply(context, prompt: str):
     try:
         poultry = not re.search(r"\b(?:goats?|horses?|pigs?|hogs?|cattle|cows?|rabbits?|dogs?|cats?|sheep|llamas?|"
                                 r"alpacas?)\b", what, re.I)
-        if category == "Animals & Feed" and weight and re.search(r"\bfeed\b", what, re.I) and poultry \
+        # by the bag too, its cost alone (sweep 296: "2 bags of layer feed for 40 dollars" was only the budget's, so
+        # the eggs' cost a dozen never knew of it)
+        if category == "Animals & Feed" and (weight or re.search(r"\bbags?\b", what, re.I)) and \
+                re.search(r"\bfeed\b", what, re.I) and poultry \
                 and flock is not None and getattr(flock, "flocks", None):  # goat feed never counts for the hens
-            return context.assistant_actions.execute(context, "log_feed", {"pounds": float(weight.group(1)),
-                                                                           "cost": amount})
+            return context.assistant_actions.execute(context, "log_feed", {
+                "pounds": float(weight.group(1)) if weight else None, "cost": amount})
         budget = getattr(context, "budget", None)
         bills = budget.all_bills() if budget is not None and hasattr(budget, "all_bills") else []
         thing = re.sub(r"^(?:the|my|our)\s+", "", what.lower()).strip()
@@ -7962,8 +7965,8 @@ _OWN_TOOLS = (
                              r"\s*[?.!]*\s*$", re.I), True),
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?) (?:did|have) (?:we|i|they|the hens|the "
                             r"chickens|the girls|my hens|our hens|the flock) (?:get|got|gotten|collect(?:ed)?|gather(?:ed)?|"
-                            r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|so far(?: this week| this month)?|"
-                            r"this month|last week|last month))?\s*[?.!]*\s*$", re.I), True),
+                            r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|yesterday|so far(?: this week| this "
+                            r"month)?|this month|last week|last month))?\s*[?.!]*\s*$", re.I), True),
     ("amp_hours_needed", re.compile(r"^\s*(?:hey mia,? )?how (?:many|big a|much) (?:batteries|battery(?: bank)?|battery "
                                     r"storage) (?:do|would|will|should) (?:i|we) (?:need|get|have) (?:for|to (?:get|last|"
                                     r"run)(?: me)?(?: through)?) (?:\d|a |one |two |three |four |five )[^?]{0,40}?\bdays?\b"
@@ -11058,7 +11061,10 @@ _OWN_TOOLS = (
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|our|the) (?:egg )?costs? (?:per|a) dozen(?: "
                             r"eggs)?|how much (?:does|do) (?:a|each|one) dozen(?: eggs)? cost (?:me|us)(?: to (?:produce|"
                             r"make|raise))?|what do (?:my|our) eggs (?:really )?cost (?:me|us)(?: a dozen)?|how much "
-                            r"(?:do|does) (?:my|our) eggs cost (?:me|us)(?: a dozen)?)\s*[?.!]*\s*$", re.I), True),
+                            r"(?:do|does) (?:my|our) eggs cost (?:me|us)(?: a dozen)?"
+                            # sweep 296: "how much does it cost me per dozen eggs"
+                            r"|how much (?:does|do) it cost (?:me|us) (?:per|a|for a|to (?:produce|raise|make|get) a) "
+                            r"dozen(?: eggs)?)\s*[?.!]*\s*$", re.I), True),
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:chicken |layer )?feed (?:do|does) (?:the|my|our) (?:chickens|"
                             r"hens|birds|flock|layers) have(?: left)?|how much (?:chicken|layer) feed is left|how long "
                             r"will the (?:chickens'|hens') feed last)\s*[?.!]*\s*$", re.I), True),
