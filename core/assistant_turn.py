@@ -2001,7 +2001,8 @@ _LAST_WORKOUT = re.compile(r"^\s*(?:hey mia,? )?(?:what did i do (?:at the gym |
                            r"(?:do|work on|train) (?:at the gym|in my last workout)(?: last time)?)\s*[?.!]*\s*$", re.I)
 _SLEEP_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how (?:did|have) i (?:been )?sleep(?:ing)?|how(?:'s| is| has) my sleep(?: "
                         r"been)?|how much (?:sleep (?:have i been getting|did i get|am i getting)|have i been sleeping)"
-                        r"|how much (?:did|have) i (?:been )?(?:sleep|slept|sleeping)|how many hours (?:of sleep )?(?:did|have) i (?:been )?"
+                        r"|how much (?:did|have) i (?:been )?(?:sleep|slept|sleeping)|did i sleep (?:well|enough|ok|okay|good)"
+                        r"|how many hours (?:of sleep )?(?:did|have) i (?:been )?"
                         r"(?:sleep|slept|sleeping|get|got)|what(?:'s| is) my (?:average|avg) (?:sleep|hours of sleep))"
                         # sweep 235: "how much did I sleep this week"; sweep 283: "what's my average sleep this week"
                         r"(?: (?:this|the last|the past) week| lately| recently| last night)?\s*[?.!]*\s*$", re.I)
@@ -11634,7 +11635,13 @@ _OWN_TOOLS = (
     # calendar's (list_calendar_events), the weekend's weather the forecast's; moving an event stays the model's call
     # (tests/test_code_routes_corpus: "move the dentist to Friday"), its tool fixed in core/calendar_move
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:my )?next (?:task|thing|job)|what should i (?:work on|"
-                             r"do|tackle) next|plan (?:out )?my day|help me plan (?:my|the) day)\s*[?.!]*\s*$", re.I), False),
+                             r"do|tackle) next|plan (?:out )?my day|help me plan (?:my|the) day"
+                             # sweep 286: "what's the first thing I should do today", "what's my top priority today",
+                             # "how many things are due today"
+                             r"|what(?:'s| is| should be) (?:the )?first thing (?:i should do|to do|i need to do)"
+                             r"(?: today| this morning)?|what(?:'s| is| are) my (?:top |biggest |main )?priorit(?:y|ies)"
+                             r"(?: for)?(?: today| this morning)?|how many (?:things|items) (?:are |do i have )?due today"
+                             r"|what(?:'s| is) due today)\s*[?.!]*\s*$", re.I), False),
     # the calendar said other ways (sweep 191: each went to the model); core/calendar_move.listing reads the day or
     # the event's words, and move_calendar_event moves a named one
     ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:happening|going on|planned) "
