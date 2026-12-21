@@ -510,6 +510,14 @@ _ADD_EVENT = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:add|pu
                         r"(?:\s+(?:on|to) (?:my|the) calendar)?\s*[.!]?\s*$", re.I)
 
 
+# "lock up reminder at 10", "set a trash reminder for 8 tonight": the thing first, said as "remind me to lock up at 10"
+# for _REMIND_ON (sweep 299: it went to the model)
+_THING_REMINDER = re.compile(r"^\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:set|add|make|put in)?\s*(?:a |an |my )?"
+                             r"(?P<what>(?!(?:a|an|the|my|new|daily|weekly|set|add|make|put|another|one|that|this|is|are|was|what|when|"
+                             r"which|where|do|did|any|there|no|cancel|delete|remove|change|move)\b)[a-z][a-z']+(?: (?!(?:a|an|"
+                             r"the|there|my|any|is|are)\b)[a-z][a-z']*){0,3}) reminder (?:at|for) "
+                             r"(?P<t>\d{1,2}(?::\d\d)?\s*(?:am|pm|a\.m\.|p\.m\.)?)(?:\s+(?P<day>tonight|tomorrow|today|"
+                             r"this (?:morning|afternoon|evening)))?\s*[.!]?\s*$", re.I)
 # "remind me tomorrow at 9 to call the vet": the day and time first, said the other way round for _REMIND_ON
 _REMIND_FIRST = re.compile(r"^(?P<lead>\s*(?:(?:hey\s+)?mia[,:]?\s+)?(?:please\s+)?(?:can you\s+|could you\s+)?remind me)"
                            r"\s+(?P<when>(?:on\s+|this\s+|next\s+)?(?:today|tonight|tomorrow|monday|tuesday|wednesday|"
@@ -13994,7 +14002,8 @@ def reshaped(prompt: str) -> str:
     """Pure logic. A sentence put in the shape her routes read, its meaning kept (the cross-route review,
     2026-11-26): a greeting before a question set aside ("good morning, what's my week look like?" is the question);
     the weekday first ("every Monday remind me to ...") and a part of the day after it ("every Saturday morning")
-    read as "remind me every Saturday to ... at 8am", a bare hour kept in its part of the day (`_with_part`)."""
+    read as "remind me every Saturday to ... at 8am", a bare hour kept in its part of the day (`_with_part`); the
+    thing first ("lock up reminder at 10", `_THING_REMINDER`, sweep 299) as "remind me to lock up at 10"."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14008,6 +14017,10 @@ def reshaped(prompt: str) -> str:
                     r"(.+?)\s*[.!]?\s*$", said, re.I)
     if part:
         return f"Remind me every {part.group(1)} to {_with_part(part.group(3), part.group(2))}"
+    thing = _THING_REMINDER.match(said.replace("’", "'"))
+    if thing:  # sweep 299: "lock up reminder at 10" is "remind me to lock up at 10"
+        return (f"remind me to {thing.group('what').strip()} at {thing.group('t').strip()}"
+                + (f" {thing.group('day')}" if thing.group("day") else ""))
     return said
 
 
