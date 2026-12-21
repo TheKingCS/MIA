@@ -2662,6 +2662,43 @@ def _part_asked(context, found) -> Optional[str]:
 
 
 # a job done whose verb fits the task: "inspected" or "cleaned" completes only a task named for that work (the review)
+# the job said as the verb, done to one of his tracked items (sweep 277: "I watered the tomato bed" went to the model,
+# "I watered the tomatoes" was only noted): its one task whose name has the verb's stem
+_UPKEEP_ON_ITEM = re.compile(r"^\s*(?:i |we )?(?:just |finally )?(?P<verb>watered|mowed|weeded|pruned|fertilized|mulched|"
+                             r"washed|tilled|greased|serviced|cleaned|sharpened|fed|limed|sprayed|trimmed) (?:the |my |our )"
+                             r"(?P<asset>[a-z' -]{2,25}?)(?: (?:today|this morning|this evening|tonight))?\s*[.!]?\s*$", re.I)
+_UPKEEP_ON_ITEM_STEM = {"watered": "water", "mowed": "mow", "weeded": "weed", "pruned": "prun", "fertilized": "fertiliz",
+                        "mulched": "mulch", "washed": "wash", "tilled": "till", "greased": "greas", "serviced": "servic",
+                        "cleaned": "clean", "sharpened": "sharpen", "fed": "feed", "limed": "lim", "sprayed": "spray",
+                        "trimmed": "trim"}
+
+
+def _upkeep_on_item(context, said: str):
+    """"I watered the tomato bed" (sweep 277): the one tracked item his words name (exactly, or its plural said:
+    "the tomatoes" is the Tomato Bed only when it's his one item starting so) and its one task whose name has the verb's
+    stem, marked done (complete_maintenance_task). None when his words aren't that, no item or no single task fits:
+    the noted-activity route has it then."""
+    found = _UPKEEP_ON_ITEM.match(said)
+    maintenance = getattr(context, "maintenance", None)
+    actions = getattr(context, "assistant_actions", None)
+    if not found or maintenance is None or actions is None:
+        return None
+    said_asset = found.group("asset").lower().strip()
+    stem = _UPKEEP_ON_ITEM_STEM[found.group("verb").lower()]
+    assets = maintenance.all_assets()
+    hits = [a for a in assets if a.name.lower() == said_asset]
+    if not hits:
+        root = re.sub(r"(?:oes|es|s)$", "", said_asset)
+        hits = [a for a in assets if a.name.lower().split()[0] in (said_asset, root, root + "o")
+                or a.name.lower() in (root, root + "o")]
+    if len(hits) != 1:
+        return None
+    tasks = [t for t in maintenance.tasks_for_asset(hits[0].asset_id) if stem in t.title.lower()]
+    if len(tasks) != 1:
+        return None
+    return actions.execute(context, "complete_maintenance_task", {"title": tasks[0].title, "asset_name": hits[0].name})
+
+
 _UPKEEP_VERB_TASK = {"rotated": "rotat", "sharpened": "sharpen", "cleaned": "clean", "greased": "greas",
                      "flushed": "flush", "inspected": "inspect"}
 _METER_SAID = re.compile(r"^\s*(?:the |my |our )?(?P<asset>truck|car|van|suv|jeep|tractor|mower|riding mower|atv|utv|side "
@@ -2834,7 +2871,8 @@ def _eggs_sold(context, actions, has, eggs: float, amount: float, said_kind: str
 
 def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable; money owed to him
-    with the amount in words, "owes me 20 dollars", sweep 271). Sweep 240: a part
+    with the amount in words, "owes me 20 dollars", sweep 271; a job said as its verb on one of his items, "I watered
+    the tomato bed", marks its one task of that job done, `_upkeep_on_item`, sweep 277). Sweep 240: a part
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
     its amount and day (`_ADD_BILL_SAID`: add_bill, a day of the month alone monthly, sweep 221; the amount first,
@@ -2999,6 +3037,10 @@ def _told_reply(context, prompt: str):
             if size:
                 args["size"] = size
             return actions.execute(context, "put_up_jars", args)
+        if has("complete_maintenance_task"):
+            on_item = _upkeep_on_item(context, said)  # "I watered the tomato bed" (sweep 277)
+            if on_item:
+                return on_item
         done = _UPKEEP_DONE.match(said) or _UPKEEP_DONE.match(_machine_first(context, said))
         if done and re.search(r"\b(?:last|ago|yesterday|week|month|year|at \d)\b", done.group("asset"), re.I):
             done = None  # a day or a reading said after the machine is the model's (the review)
@@ -4334,7 +4376,7 @@ _OWN_TOOLS = (
                               r"our) (?:propane|lp|heating oil) (?:level|tank (?:at|level|reading)|at|reading)|how full is "
                               r"(?:the|my|our) (?:propane|lp|heating oil|fuel oil) tank)\s*[?.!]*\s*$", re.I), True),
     ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:needs|still needs) (?:fixing|fixed|repair(?:ing)?|"
-                                   r"to be fixed|work)(?: (?:around here|around the (?:place|house|homestead|farm)|on the "
+                                   r"to be fixed|work|watering|mowing|weeding|mulching|pruning|fertilizing)(?: (?:around here|around the (?:place|house|homestead|farm)|on the "
                                    r"(?:place|homestead|farm)))?\s*[?.!]*\s*$|"
                                    r"^\s*(?:hey mia,? )?what (?:maintenance|upkeep|maintenance work) is (?:due|coming up|"
                                    r"overdue)(?: (?:this|next) (?:week|month))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is "

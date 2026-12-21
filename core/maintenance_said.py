@@ -296,10 +296,11 @@ def _span_days(words: str) -> Optional[int]:
     return None
 
 
-def due(context, today: Optional[date] = None, within: Optional[int] = None) -> str:
+def due(context, today: Optional[date] = None, within: Optional[int] = None, job: str = "") -> str:
     """For "what maintenance is due?": tasks due by their meter or reading, calendar tasks (or a calendar fallback)
     overdue or due within two weeks (or `within` days: "this week" is 7, sweep 255, when it had said one due in 12),
-    most overdue first, open one-time jobs, and the ones never logged."""
+    most overdue first, open one-time jobs, and the ones never logged. `job` ("water" for "what needs watering?",
+    sweep 277) keeps only the tasks whose name has it, and says "Nothing needs watering ..." when none is due."""
     soon = SOON_DAYS if within is None else within
     from core.maintenance_manager import next_due_date
 
@@ -312,6 +313,8 @@ def due(context, today: Optional[date] = None, within: Optional[int] = None) -> 
     rows, never, open_once = [], [], []
     for asset in maint.all_assets():
         for task in maint.tasks_for_asset(asset.asset_id) if hasattr(maint, "tasks_for_asset") else []:
+            if job and job not in task.title.lower():
+                continue
             name = f"{asset.name}'s {task.title.lower()}"
             try:  # due by its meter or its sensor (hours on the mower, a filter's pressure)
                 readings = maint.readings_for_task(task.task_id) if hasattr(maint, "readings_for_task") else []
@@ -345,7 +348,9 @@ def due(context, today: Optional[date] = None, within: Optional[int] = None) -> 
     if rows:
         parts.append("Due: " + "; ".join(r for _d, r in rows[:8]) + ".")
     else:
-        parts.append(f"Nothing is due in the next {soon} days." if soon else "Nothing is due today.")
+        doing = _JOB_ING.get(job, "")
+        parts.append((f"Nothing needs {doing} in the next {soon} days." if soon else f"Nothing needs {doing} today.")
+                     if doing else f"Nothing is due in the next {soon} days." if soon else "Nothing is due today.")
     if open_once:
         parts.append("One-time jobs still open: " + ", ".join(open_once[:5]) + ".")
     if never:
@@ -354,16 +359,34 @@ def due(context, today: Optional[date] = None, within: Optional[int] = None) -> 
     return " ".join(parts)
 
 
+# "what needs watering?" (sweep 277): the job's stem in his task names, and how it's said back
+_JOB_ING = {"water": "watering", "mow": "mowing", "weed": "weeding", "feed": "feeding", "mulch": "mulching",
+            "prun": "pruning", "fertiliz": "fertilizing", "sharpen": "sharpening", "clean": "cleaning"}
+_JOB_ASKED = re.compile(r"\bneeds? (?P<ing>watering|mowing|weeding|feeding|mulching|pruning|fertilizing|sharpening|"
+                        r"cleaning)\b", re.I)
+
+
+def _job_asked(question: str) -> str:
+    """The job's stem from "what needs watering?" ("water"), or "" when no job is named (sweep 277)."""
+    found = _JOB_ASKED.search(question or "")
+    if not found:
+        return ""
+    ing = found.group("ing").lower()
+    return next(stem for stem, said in _JOB_ING.items() if said == ing)
+
+
 # "what's due on the truck?", "what does the mower need?" (a whole-turn sweep, 2026-12-04: it went to the model)
 _DUE_FOR = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:due|coming up|next|overdue) (?:on|for) (?:the |my |our )?"
                       r"(?P<thing>[a-z0-9][a-z0-9' -]{1,30}?)|what (?:does|do) (?:the |my |our )?(?P<thing2>[a-z0-9][a-z0-9' -]"
-                      r"{1,30}?) need(?: next| done)?|what maintenance (?:does|do) (?:the |my |our )?(?P<thing3>[a-z0-9]"
+                      r"{1,30}?) need(?: next| done)?|what needs (?:to be )?done (?:on|to) (?:the |my |our )?(?P<thing5>[a-z0-9]"
+                      r"[a-z0-9' -]{1,30}?)|what maintenance (?:does|do) (?:the |my |our )?(?P<thing3>[a-z0-9]"
                       r"[a-z0-9' -]{1,30}?) need|what (?:maintenance|upkeep|service|work) is (?:due|coming up|overdue) (?:on|for) "
                       r"(?:the |my |our )?(?P<thing4>[a-z0-9][a-z0-9' -]{1,30}?))\s*[?.!]*\s*$", re.I)
 
 
 def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
-    """For "what's due on the truck?" (and, sweep 211, "what maintenance is due on the truck"): every task of the one thing of his the words name (its name's words all said,
+    """For "what's due on the truck?" (and, sweep 211, "what maintenance is due on the truck"; sweep 277, "what needs
+    to be done on the mower"): every task of the one thing of his the words name (its name's words all said,
     one asset only), each with when it's next due by the calendar (overdue first), or by its meter, when it was
     last done (a meter task with no reading yet), or that it was never logged. None when the words aren't this or name none of his things (or two), so the model has it."""
     from core.maintenance_manager import calendar_fallback_due_date, is_meter_task_due, next_due_date
@@ -372,7 +395,8 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
     maint = getattr(context, "maintenance", None)
     if not found or maint is None:
         return None
-    thing = _words(found.group("thing") or found.group("thing2") or found.group("thing3") or found.group("thing4") or "")
+    thing = _words(found.group("thing") or found.group("thing2") or found.group("thing3") or found.group("thing4")
+                   or found.group("thing5") or "")
     named = [a for a in maint.all_assets() if thing and thing <= _words(a.name) | _words(getattr(a, "category", "") or "")]
     if len(named) != 1:
         return None
@@ -431,7 +455,8 @@ def _last_done_tool(context, arguments: dict) -> str:
 
 
 def register_maintenance_said_actions(registry) -> None:
-    """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only). Asked of something
+    """Registers maintenance_last_done, maintenance_how_often and maintenance_due (read only; maintenance_due keeps to
+    the job his words name, "what needs watering?", sweep 277). Asked of something
     that's no upkeep task of his, maintenance_last_done (`_last_done_tool`) says when he said he last did it, else
     that it's no upkeep task and how to keep it, never "which task on which thing?" (a sweep, 2026-12-03).
     maintenance_due reads the span in his words ("this week" is 7 days, sweep 255)."""
@@ -460,6 +485,7 @@ def register_maintenance_said_actions(registry) -> None:
         description="What maintenance is overdue or due in the next two weeks (or the span he says).",
         parameters={"type": "object", "properties": {"question": {"type": "string", "description": "his words"}},
                     "required": []},
-        handler=lambda c, a: due(c, within=_span_days(str(a.get("question") or ""))), prompt_arg="question",
+        handler=lambda c, a: due(c, within=_span_days(str(a.get("question") or "")),
+                                 job=_job_asked(str(a.get("question") or ""))), prompt_arg="question",
         trigger_phrases=("maintenance is due", "maintenance due", "upkeep is due"),
     ))
