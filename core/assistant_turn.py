@@ -1016,7 +1016,8 @@ _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?
                        r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
 # "I spent $42 at the feed store": a kind of store in plain words (sweep 200: the model's), kept like a store's name
 # (never "the gas station": snacks there aren't gas, the twenty-second review)
-_SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+" + _AMOUNT + r"\s+at\s+the\s+(?P<store>"
+_SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?))"
+                           r"\s+at\s+the\s+(?P<store>"  # a bare number too: "I spent 45 at the feed store" (sweep 289)
                            r"[a-z][a-z'-]*(?: [a-z][a-z'-]*){0,2} (?:store|shop|market|co-op|mill|stand|supply|"
                            r"pharmacy|bakery|butcher|nursery|auction|sale barn|flea market))"
                            r"(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$", re.I)
