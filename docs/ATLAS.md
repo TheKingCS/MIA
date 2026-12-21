@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2975 files, 596,086 lines; 2975 files describe themselves; 29,535 of 29,682 classes and functions are documented.
+2976 files, 596,165 lines; 2976 files describe themselves; 29,539 of 29,686 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 333,847 lines; 13,830 of 13,908 classes and functions documented
+973 files, 333,881 lines; 13,831 of 13,909 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1578 files, 175,330 lines; 13,253 of 13,322 classes and functions documented
+1579 files, 175,375 lines; 13,256 of 13,325 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2204,6 +2204,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_five.py`: Mixed day sweep two hundred and seventy-five (2026-12-21), money: "what bills are due this week?" listed every bill ever tracked, and "what's my credit card balance?" went to the model. Now a week's question runs to Sunday (the next 7 days when said so), overdue first, without the month's debt minim
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_four.py`: Mixed day sweep two hundred and seventy-four (2026-12-21), the house: "remind me to take the trash out every Tuesday night" and "what chores do I have this week?" / "what's my cleaning schedule?" went to the model. Now the weekly reminder is set at that part of the day's usual time (an hour said wit
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_one.py`: Mixed day sweep two hundred and seventy-one (2026-12-21), people: "Sarah owes me 20 dollars" and "how many days until Sarah's birthday" went to the model, "what should I get Sarah for her birthday" said only her likes, and money owed was "since 2026-12-21". Now the amount in words is kept, the birth
+- `tests/test_mixed_day_sweep_two_hundred_and_seventy_six.py`: Mixed day sweep two hundred and seventy-six (2026-12-21), the evening: "have I worked out this week" (no "?") logged a workout, the quick command reading "I worked out" inside the question; "did I work out today?", "how did I do today?", "what's my plan for tomorrow?" and "log 7 hours of sleep last 
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_three.py`: Mixed day sweep two hundred and seventy-three (2026-12-21), health: "when did I last take ibuprofen?" got an upkeep answer, "how much ibuprofen have I taken today?" and "I'm out of ibuprofen" went to the model, and the next appointment was said "on 2027-01-05 at 10:00". Now the doses are read from h
 - `tests/test_mixed_day_sweep_two_hundred_and_seventy_two.py`: Mixed day sweep two hundred and seventy-two (2026-12-21), the truck: "I filled up the truck for 60 dollars" (no gallons) went to the model, a reading was "Logged 84000 miles for 'Oil Change'", "when do my tags expire?" said the tags weren't kept with a Renew Tags task on the truck (and "the tags is 
 - `tests/test_mixed_day_sweep_two_hundred_and_six.py`: A two-hundred-and-sixth mixed day (2026-12-19): plans, events and people.

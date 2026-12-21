@@ -1966,7 +1966,7 @@ _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.
 # a night's sleep said, and the week's asked (a whole-turn sweep, 2026-12-03: both went to the model); "got" only with
 # "of sleep" ("I got 6 hours of overtime" is never sleep), and only last night's, no night or a weekday's said ("I slept
 # 6 hours on Friday": the latest Friday night before today, sweep 269)
-_SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|got) (?:about |around |maybe |only |just |"
+_SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|got|log(?:ged)?) (?:about |around |maybe |only |just |"
                     r"barely |like )?(?P<n>\d{1,2}(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
                     r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night| (?:on )?(?P<night>"
                     r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?)?\s*[.!]?\s*$", re.I)
@@ -12783,7 +12783,8 @@ _EVENT_CANCEL = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:cancel|delete|rem
                            r"tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?\s*[.!]*\s*$", re.I)
 _GREETING = re.compile(r"^\s*(?:good (?:morning|afternoon|evening)|morning|hi|hello|hey|howdy|yo)(?:,? (?:mia|there))?"
                        r"\s*[.!]*\s*$", re.I)
-_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?) "
+_YESTERDAY = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|have) (?:i|we) (?:do|done|get done|got(?:ten)? done|accomplish(?:ed)?)|"
+                        r"how did (?:i|we) do) "  # "how did I do today?" (sweep 276)
                         r"(?P<when>yesterday|today|this week|last week|(?:on |last )?(?:monday|tuesday|wednesday|"
                         r"thursday|friday|saturday|sunday))\s*[?.!]*\s*$", re.I)  # a weekday past: sweep 229
 _DUE_MONTH = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| bills are| bills do i have| do i have) (?:due|coming due|"
@@ -13570,7 +13571,7 @@ _DUE_TODAY = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)|whats|what do i h
 # "what's due tomorrow?", "what do I have to do tomorrow?", "anything due tomorrow" (sweep 269: the model's)
 _DUE_TOMORROW = re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is)|whats|what do i have|is (?:there )?anything|anything) "
                            r"due (?:for )?tomorrow|what (?:do|have) (?:i|we) (?:got |need |have )?to do tomorrow|"
-                           r"what(?:'s| is) (?:on )?(?:my )?(?:list|plate|to-?do list) (?:for )?tomorrow)\s*[?.!]*\s*$", re.I)
+                           r"what(?:'s| is) (?:on )?(?:my )?(?:list|plate|to-?do list|plan|plans) (?:for )?tomorrow)\s*[?.!]*\s*$", re.I)
 _REPORTS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|which) (?:reports|updates) (?:do|will) you (?:send|give) me|what (?:are )?"
                            r"my (?:standing |scheduled )?reports|what do you (?:send|tell) me on a schedule|list my "
                            r"(?:standing |scheduled )?reports)\s*[?.!]*\s*$", re.I)
@@ -13690,7 +13691,8 @@ def _with_part(task: str, part: str) -> str:
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; a note put on one of his items or its notes asked are its page's
-    (`_asset_notes_said`, sweep 272); "what's due tomorrow?" is tomorrow's list (core/today.due_tomorrow_said, sweep
+    (`_asset_notes_said`, sweep 272); "did I work out today?" / "have I worked out this week?" his history or the
+    week's summary (`_did_work_out`, sweep 276); "what's due tomorrow?" (or "my plan for tomorrow") is tomorrow's list (core/today.due_tomorrow_said, sweep
     269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
     some is set to none (`_out_of_pantry`, sweep 261); "I'm making the venison chili tonight" plans tonight's dinner,
@@ -14156,6 +14158,13 @@ def _own_tool_reply(context, prompt: str):
             return reminders_view.bill_reminder(found.group("what"), found.group("day1") or found.group("day2") or "")
         except Exception:
             log.exception("Couldn't answer %s", name)
+            return None
+    worked = _DID_WORK_OUT.match(said)
+    if worked:  # "did I work out today?" / "have I worked out this week?" (sweep 276: a quick command had logged one)
+        try:
+            return _did_work_out(context, worked)
+        except Exception:
+            log.exception("Couldn't say whether he worked out")
             return None
     done = _LAST_DONE.match(said)
     if done:  # "when did I last change the oil?": his maintenance record, never a guess (core/reminders_view)
@@ -15376,6 +15385,30 @@ def _own_tool_for(context, said: str):
 _TEACH_ABOUT = re.compile(r"^\s*(?:hey mia,? )?(?:teach me(?: about| how to| about how to)?|i(?: want| would like|['’]d like) "
                           r"to learn(?: about| how to)?|help me learn(?: about)?|how do i get started (?:with|in))\s+"
                           r"(?P<x>.+)$", re.I)
+
+
+_DID_WORK_OUT = re.compile(r"^\s*(?:hey mia,? )?(?:did|have|has) (?:i|we) (?:already )?(?:work(?:ed)? out|exercised?|"
+                           r"(?:go|gone|went|been) to the gym|train(?:ed)?|lift(?:ed)?|(?:do|done|did|finish(?:ed)?|"
+                           r"get|got)(?: in)? (?:my|a|the|today'?s) workout)(?P<when> today| yet(?: today)?| this week)?"
+                           r"\s*[?.!]*\s*$", re.I)
+
+
+def _did_work_out(context, found) -> Optional[str]:
+    """"Did I work out today?" (sweep 276: "have I worked out this week?" had logged a workout, the quick command
+    reading "I worked out" inside the question): "this week" is the week's summary (get_workout_summary); otherwise
+    yes or not yet today, with his last one from his history (core/reminders_view.last_in_history). None when
+    there's nothing to read."""
+    if (found.group("when") or "").strip() == "this week":
+        actions = getattr(context, "assistant_actions", None)
+        return actions.execute(context, "get_workout_summary", {}) if actions is not None else None
+    from core import reminders_view
+
+    last = reminders_view.last_in_history(context, "work out")
+    if not last:
+        return None
+    if last.startswith("I don't have"):
+        return "No workout logged yet. Tell me when you do, and I'll keep it."
+    return ("Yes. " if "(today)" in last else "Not yet today. ") + last
 
 
 _DEBT_ASK = re.compile(r"^\s*(?:how much (?:is|do (?:i|we) (?:still )?owe on|is left on|do (?:i|we) have left on)|"

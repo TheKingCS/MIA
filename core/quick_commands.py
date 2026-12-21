@@ -63,12 +63,13 @@ def _number(word: str) -> int:
 def parse(text: str, plan: Optional[dict] = None, today_training: Optional[dict] = None,
           planned: Optional[dict] = None) -> Optional[tuple[str, dict]]:
     """Pure logic. What a short sentence asks for, or None (let the model
-    have it). Long messages and questions are never commands, and a weight wished for ("my goal weight is 190")
-    is never a weigh-in."""
+    have it). Long messages and questions are never commands ("have I worked out this week" asked without its "?" too:
+    sweep 276, it had logged a workout), and a weight wished for ("my goal weight is 190") is never a weigh-in."""
     said = _clean(text)
     if not said or len(said.split()) > 14 or said.endswith("?") or text.strip().endswith("?"):
         return None
-    if said.startswith(("how ", "what ", "when ", "why ", "should ", "can ", "could ", "do ", "does ", "is ", "are ")):
+    if said.startswith(("how ", "what ", "when ", "why ", "should ", "can ", "could ", "do ", "does ", "is ", "are ",
+                        "did i ", "did we ", "have i ", "have we ", "has ", "where ", "which ", "who ", "will ")):
         return None
     if UNDO.match(said):
         return ("undo", {})
