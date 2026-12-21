@@ -11916,6 +11916,10 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+# "I'm making the venison chili tonight" (sweep 268: the model's): tonight's dinner, only for a saved recipe of his
+_MAKING_TONIGHT = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i'?m|i am|we'?re|we are) (?:making|cooking|having) (?:the |some |my "
+                             r"|our )?(?P<r>[a-z][a-z' -]{1,40}?) (?:tonight|for dinner(?: tonight)?|for supper)\s*[.!]*\s*$",
+                             re.I)
 # his products, asked and added (sweep 250: each went to the model): a product's price, what he has for sale, and
 # "add a new product: cherry spoon, $25"
 _PRODUCT_PRICE_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) the price (?:of|on) (?:the |my |a |an )?"
@@ -13554,7 +13558,8 @@ def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
-    some is set to none (`_out_of_pantry`, sweep 261); sweep 237: "plan the chili for dinner tomorrow"
+    some is set to none (`_out_of_pantry`, sweep 261); "I'm making the venison chili tonight" plans tonight's dinner,
+    a saved recipe only (`_MAKING_TONIGHT`, sweep 268); "the venison chili ingredients" are the recipe's (sweep 268); sweep 237: "plan the chili for dinner tomorrow"
     plans a saved recipe (`_PLAN_MEAL_SAID`), "clear the grocery list" checks every line off, and "we have 2 dozen
     eggs" keeps a food's count in the pantry (`_HAVE_FOOD`, foods only); sweep 243: "plan tacos for Thursday
     dinner" is planned the same (sweep 245: "I used 4 deck screws" and "the torque wrench is in the red
@@ -13742,6 +13747,12 @@ def _own_tool_reply(context, prompt: str):
             log.exception("Couldn't say the trip's list")
             return None
     # "plan tacos for Thursday dinner": the day before the meal, said the other way (sweep 243: the model's)
+    making = _MAKING_TONIGHT.match(said)
+    if making and getattr(context, "kitchen", None) is not None:
+        from core import recipe_said
+
+        if recipe_said._named(context, making.group("r").strip()) is not None:  # only a saved recipe of his (sweep 268)
+            said = f"plan {making.group('r').strip()} for dinner tonight"
     planned = _PLAN_MEAL_SAID.match(re.sub(r"\b(for|on) (tonight|today|tomorrow|monday|tuesday|wednesday|thursday|"
                                            r"friday|saturday|sunday)(?:'s)? (breakfast|lunch|dinner|supper)\b",
                                            r"for \3 \2", said, flags=re.I))
@@ -14069,14 +14080,15 @@ def _own_tool_reply(context, prompt: str):
         if planned:
             return planned
     for_dish = re.match(r"(?:the |all the )?(?:ingredients|stuff|things|everything|what (?:i|we) need) (?:for|to make) "
-                        r"(?:the |my |our |a )?(?P<dish>[\w' -]{2,40}?)(?: recipe)?$", grocery.group("items"), re.I) \
-        if grocery else None
+                        r"(?:the |my |our |a )?(?P<dish>[\w' -]{2,40}?)(?: recipe)?$|(?:the |all the |my )?(?P<dish2>[\w' -]{2,40}?)"
+                        r"(?:'s)? (?:recipe )?ingredients$", grocery.group("items"), re.I) \
+        if grocery else None  # "the venison chili ingredients" too (sweep 268: the words went on the list)
     if for_dish and getattr(context, "assistant_actions", None) is not None:
         # "add the ingredients for venison chili to the grocery list" (sweep 223: the words themselves went on the
         # list): what his saved recipe needs; a dish he has no recipe for is asked about, never listed as words
         from core import recipe_said
 
-        dish = for_dish.group("dish").strip()
+        dish = (for_dish.group("dish") or for_dish.group("dish2")).strip()
         if recipe_said._named(context, dish) is None:
             return (f"I don't have a recipe for {dish} saved, so I don't know its ingredients. Name the things you "
                     "need (\"add ground beef and beans to the list\"), or save the recipe first.")
@@ -14748,7 +14760,7 @@ def _own_tool_for(context, said: str):
     core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`) and never when tonight's meal is already planned (the meal plan answers, sweep 268), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a move only for an event on his calendar (sweep 191), a learning path's progress only for a course he started (or "how much did I practice" or "how long have I been learning" one, whose tool says it isn't started: sweep 189), work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -15052,6 +15064,17 @@ def _own_tool_for(context, said: str):
 
             if propane_order(context, said) is None:
                 continue  # when to order, with no readings of his tank: the model's, never "how many gallons?"
+        if name == "suggest_recipes" and re.search(r"\bfor (?:dinner|supper|lunch|breakfast)\b", said, re.I) and \
+                re.search(r"\b(?:tonight|today)\b|^\s*(?:hey mia,? )?what(?:'s| is) for (?:dinner|supper)", said, re.I):
+            from datetime import date as _d
+
+            fit = getattr(context, "fitness", None)
+            meal = next((m for m in ("dinner", "lunch", "breakfast") if m in said.lower()), "dinner")
+            try:
+                if fit is not None and fit.planned(_d.today().isoformat()).get(meal):
+                    continue  # tonight's dinner already planned: the meal plan's answer (sweep 268), never ideas
+            except Exception:  # noqa: BLE001  no plan to read
+                pass
         if name == "suggest_recipes" and found_words_need_recipes(context, said) is False:
             continue  # foods named with no saved recipe of his using them all: the model's general ideas
         if name == "soap_lye_said":

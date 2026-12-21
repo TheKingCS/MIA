@@ -506,13 +506,16 @@ def _describe_plan_meal(context, params) -> str:
 
 
 def _plan_meal(context, params) -> str:
-    """Does `meal.plan` once approved: plans (or clears) one day's meal and brings the missions up to date, and says what happened."""
+    """Does `meal.plan` once approved: plans (or clears) one day's meal and brings the missions up to date, and says what happened ("Planned Venison Chili for dinner Tue Dec 22.", sweep 268)."""
     from core.fitness_missions import ensure
 
     day, meal, recipe_id, servings = _meal_slot(context, params)
     _fit(context).plan_meal(day, meal, recipe_id or None, servings)
     ensure(context)
-    return "Planned." if recipe_id else "Cleared."
+    if not recipe_id:
+        return f"Cleared {meal} {_on_day(day)}."
+    recipe = context.kitchen.get_recipe(recipe_id)
+    return f"Planned {recipe.name if recipe is not None else 'it'} for {meal} {_on_day(day)}."  # never a bare "Planned." (sweep 268)
 
 
 def _covers(params) -> list[str]:
