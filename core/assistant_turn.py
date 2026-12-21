@@ -852,7 +852,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
     thing at an hour from 4 to 11 without am or pm is the evening ("dinner with the Smiths Saturday at 6" is 6 pm, sweep
     206), never breakfast. A saved recipe said with its meal ("make the garden omelette for breakfast on Saturday",
-    sweep 223) is that day's meal in the plan, never an event."""
+    sweep 223) is that day's meal in the plan, never an event; so is a recipe added "to the meal plan for Thursday"
+    (`_MEAL_PLAN_ADD`, sweep 292), left to the meal plan's own route."""
     prompt = _full_months(prompt)  # "on Dec 28" is "on December 28" (sweep 227: it went to the model)
     # "at noon" is 12 pm for every pattern below ("add lunch with Sarah on Tuesday at noon", sweep 242: the model's)
     prompt = re.sub(r"\bat noon\b", "at 12 pm", prompt, flags=re.I)
@@ -860,6 +861,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     if added and re.search(r"\bbills?\b", added.group("what"), re.I) and re.search(r"\$\s?\d|\b\d+(?:\.\d\d)? (?:dollars|bucks)\b",
                                                                                 prompt, re.I):
         added = None  # "add a bill for internet 60 dollars due on the 15th" is a bill, never an event (sweep 263)
+    if added and _MEAL_PLAN_ADD.match(prompt):
+        added = None  # "add venison chili to the meal plan for Thursday" is the meal plan's (sweep 292), never an event
     if added and not re.search(r"\b(?:list|reminder|alarm|timer)\b", added.group("what"), re.I):
         # "add a meeting with the bank on Tuesday at 2" (sweep 191): the same as "remind me to ... on Tuesday at 2"
         when = added.group("when")
@@ -12140,6 +12143,9 @@ _PLAN_MEAL_SAID = re.compile(r"^\s*(?:hey mia,?\s+)?(?:plan|put|let'?s have|we'?
                              r"[a-z][a-z' -]{1,40}?) (?:for|as) (?P<meal>breakfast|lunch|dinner|supper)(?: (?:on )?(?P<day>"
                              r"tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?"
                              r"(?: night)?\s*[.!]*\s*$", re.I)
+_MEAL_PLAN_ADD = re.compile(r"^\s*(?:hey mia,?\s+)?(?:add|put) (?P<r>[a-z][a-z' -]{1,40}?) (?:to|on|in) (?:the|my|our) meal "
+                            r"plan (?:for |on )?(?P<day>tonight|today|tomorrow|monday|tuesday|wednesday|thursday|friday|"
+                            r"saturday|sunday)(?:'s)?(?: (?:for )?(?P<meal>breakfast|lunch|dinner|supper))?\s*[.!]*\s*$", re.I)
 # "I'm making the venison chili tonight" (sweep 268: the model's): tonight's dinner, only for a saved recipe of his
 _MAKING_TONIGHT = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i'?m|i am|we'?re|we are) (?:making|cooking|having) (?:the |some |my "
                              r"|our )?(?P<r>[a-z][a-z' -]{1,40}?) (?:tonight|for dinner(?: tonight)?|for supper)\s*[.!]*\s*$",
@@ -13939,7 +13945,9 @@ def _with_part(task: str, part: str) -> str:
 
 
 def _own_tool_reply(context, prompt: str):
-    """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
+    """"We're low on flour" puts it on the grocery list and keeps the pantry's count ("out of" sets it to none), and a
+    recipe added "to the meal plan for Thursday" is that day's meal (`_MEAL_PLAN_ADD`), sweep 292.
+    A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
     words never reach another route; a note put on one of his items or its notes asked are its page's
     (`_asset_notes_said`, sweep 272); "what time is the dentist?" its event's day and time when he has one by that name
     (`_event_time_asked`, sweep 280); "I made venison chili for dinner" one of his recipes logged as a meal, and
@@ -14144,6 +14152,8 @@ def _own_tool_reply(context, prompt: str):
 
         if recipe_said._named(context, making.group("r").strip()) is not None:  # only a saved recipe of his (sweep 268)
             said = f"plan {making.group('r').strip()} for dinner tonight"
+    said = _MEAL_PLAN_ADD.sub(lambda m: f"plan {m.group('r')} for {(m.group('meal') or 'dinner')} {m.group('day')}",
+                              said)  # "add venison chili to the meal plan for Thursday" (sweep 292: a calendar event)
     planned = _PLAN_MEAL_SAID.match(re.sub(r"\b(for|on) (tonight|today|tomorrow|monday|tuesday|wednesday|thursday|"
                                            r"friday|saturday|sunday)(?:'s)? (breakfast|lunch|dinner|supper)\b",
                                            r"for \3 \2", said, flags=re.I))
@@ -14212,6 +14222,8 @@ def _own_tool_reply(context, prompt: str):
     out = _OUT_OF.match(said) or _FORGOT_AT_STORE.match(said)
     if out and _groceries(context, out.group(1).strip()):  # "we're out of milk": the grocery list
         added = _run_own(context, "add_grocery_item", {"items": out.group(1).strip(), "question": said})
+        if re.search(r"\b(?:low|running out|almost out|nearly out|getting low|short)\b", said, re.I):
+            return added  # "we're low on flour" (sweep 292): some left, so the pantry's count stays
         return _out_of_pantry(context, out.group(1).strip(), added)
     if _REMEMBER_TALK.match(said):  # "do you remember what I told you yesterday?": her own record of it
         return _run_own(context, "list_past_conversations", {"question": said})
