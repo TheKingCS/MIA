@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2968 files, 595,432 lines; 2968 files describe themselves; 29,501 of 29,648 classes and functions are documented.
+2969 files, 595,587 lines; 2969 files describe themselves; 29,509 of 29,656 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 333,490 lines; 13,820 of 13,898 classes and functions documented
+973 files, 333,581 lines; 13,822 of 13,900 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1571 files, 175,033 lines; 13,229 of 13,298 classes and functions documented
+1572 files, 175,097 lines; 13,235 of 13,304 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2206,6 +2206,7 @@
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_eight.py`: Mixed day sweep two hundred and sixty-eight (2026-12-21), the kitchen: "add the venison chili ingredients to my grocery list" put those words on the list, a meal planned was said only as "Planned.", "I'm making the venison chili tonight" went to the model, and "what's for dinner tonight" gave recipe
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_five.py`: Mixed day sweep two hundred and sixty-five (2026-12-20), goals and learning: "what are my goals" and "how much have I practiced this week" (no course named) went to the model, and "when is the tire rotation due on the truck" found no task called "Rotate tires" (rotation and rotate were different wor
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_four.py`: Mixed day sweep two hundred and sixty-four (2026-12-20), the truck: "when is the truck's next oil change", "how many miles on the truck" (the reading kept only on the oil change) and "add a task to rotate the truck tires every 6 months" went to the model. Now the next oil change is said by its miles
+- `tests/test_mixed_day_sweep_two_hundred_and_sixty_nine.py`: Mixed day sweep two hundred and sixty-nine (2026-12-21), the evening wind-down: "what time is my alarm", "what do I have to do today/tomorrow", "what's due tomorrow" and "mark the eggs as bought" went to the model; an alarm cancelled was "Deleted the alarm 'Alarm'.", a night slept was "the night of 
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_one.py`: Mixed day sweep two hundred and sixty-one (2026-12-20), the household: an event put on the calendar was said as "Calendar event 'Call the vet' added for 2026-12-21 at 09:00", "we're out of flour" left the pantry saying 10 lb, and "when is my doctor appointment?" with only a past one went to the mode
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_seven.py`: Mixed day sweep two hundred and sixty-seven (2026-12-21), the shop: "add a product: walnut spoon 18 dollars", "how much did I make this week from the shop", "raise the price of cutting boards to 45" (no "$") and "Sarah ordered a cutting board" (Sarah not a customer yet) went to the model or were ref
 - `tests/test_mixed_day_sweep_two_hundred_and_sixty_six.py`: Mixed day sweep two hundred and sixty-six (2026-12-20), alarms and timers: "set a timer for 10 minutes" was "Alarm 'Timer' set for 23:41", "set an alarm for 6am" was "Alarm 'Alarm' set for 06:00", and the alarms were listed at "07:00". Now a timer says when it goes off, an alarm's time is said in wo

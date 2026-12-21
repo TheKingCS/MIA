@@ -32,7 +32,8 @@ Maintenance on something that belongs to someone else in the household
 Facts only, assembled in code; the Assistant only phrases them. Every
 source is optional, so a store this MIA doesn't have is just left out.
 `overdue_said` is "what's overdue?": everything overdue on the list, and an overdue filing from Compliance;
-`due_today_said` is "what's due today?": today's things, then what's overdue.
+`due_today_said` is "what's due today?": today's things, then what's overdue; `due_tomorrow_said` is "what's due
+tomorrow?": tomorrow's things with their times, and how much is already overdue (sweep 269).
 """
 
 from __future__ import annotations
@@ -369,6 +370,34 @@ def due_today_said(context, today: Optional[date] = None) -> str:
     return " ".join(parts) if parts else "Nothing's due today, and nothing's overdue."
 
 
+def due_tomorrow_said(context, today: Optional[date] = None) -> str:
+    """For "what's due tomorrow?" and "what do I have to do tomorrow?" (sweep 269: both went to the model): what falls
+    due tomorrow from the same sources as Your Week (WEEK_SOURCES), timed things first with their time, and how much is
+    already overdue so it isn't forgotten; else that nothing is."""
+    from core.calendar_move import clock_said, day_said
+
+    today = today or date.today()
+    day = today + timedelta(days=1)
+    found = []
+    for name, gather in _SOURCES:
+        if name in WEEK_SOURCES:
+            found += [i for i in _safe(name, lambda g=gather: g(context, day)) if i.when == TODAY]
+    found.sort(key=lambda i: (i.time == "", i.time))
+    seen, due = set(), []
+    for i in found:
+        if (i.module_id, i.record_id, i.title) not in seen:
+            seen.add((i.module_id, i.record_id, i.title))
+            due.append(i)
+    when = day_said(day, today)
+    said = (f"Due {when}: " + "; ".join(f"{i.title} at {clock_said(i.time)}" if i.time else i.title
+                                       for i in due[:8]) + ".") if due else f"Nothing's due {when}."
+    late = [i for i in today_items(context, today) if i.when == OVERDUE]
+    if late:
+        said += f" {len(late)} thing{'s are' if len(late) != 1 else ' is'} overdue already: " + "; ".join(
+            i.title for i in late[:3]) + ("..." if len(late) > 3 else ".")
+    return said
+
+
 def overdue_said(context, today: Optional[date] = None) -> str:
     """For "what's overdue?" (the live sweep, 2026-11-26: it went to the tax deadlines): everything overdue on his
     list (bills, upkeep, tasks, from `today_items`), the most overdue first as the list orders it, and an overdue
@@ -398,7 +427,8 @@ def overdue_said(context, today: Optional[date] = None) -> str:
 
 
 def describe(items: list[TodayItem], limit: int = 8) -> str:
-    """Pure logic. What MIA says for "what's on today?"."""
+    """Pure logic. What MIA says for "what's on today?": overdue, today's (a time said as "7 AM", sweep 269), what's
+    waiting."""
     if not items:
         return "Nothing needs you today. Enjoy it."
     parts = []
@@ -407,7 +437,9 @@ def describe(items: list[TodayItem], limit: int = 8) -> str:
         parts.append("Overdue: " + "; ".join(f"{i.title} ({i.detail})" for i in overdue[:limit]) + ".")
     today = [i for i in items if i.when == TODAY]
     if today:
-        parts.append("Today: " + "; ".join((f"{i.time} " if i.time else "") + i.title + (f" ({i.detail})" if i.detail and i.when == TODAY and not i.time else "")
+        from core.calendar_move import clock_said  # "7 AM Wake Up", not "07:00 Wake Up" (sweep 269)
+
+        parts.append("Today: " + "; ".join((f"{clock_said(i.time)} " if i.time else "") + i.title + (f" ({i.detail})" if i.detail and i.when == TODAY and not i.time else "")
                                            for i in today[:limit]) + ".")
     waiting = [i for i in items if i.when == WAITING]
     if waiting:

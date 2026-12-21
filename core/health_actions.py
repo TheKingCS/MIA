@@ -66,14 +66,32 @@ def _fields(params: dict, names: tuple) -> dict:
 
 # ---------------------------------------------------------------- sleep
 def _sleep_log(context, params) -> str:
-    """Does sleep.log; no hours said asks, never 0 hours logged (the Fable audit)."""
+    """Does sleep.log; no hours said asks, never 0 hours logged (the Fable audit). The night is said in words: "last
+    night (Sunday, Dec 20)", or "the night of Friday, Dec 18" (sweep 269: it had been "the night of 2026-12-20")."""
     hours = _num(params.get("hours"))
     if not hours or hours <= 0:
         raise ActionError("How many hours did you sleep?")
     entry = _call(_store(context).log_sleep, hours, _num(params.get("rested"), int),
                   params.get("night") or None, str(params.get("note") or ""))
     rested = f", rested {entry['rested']} of 5" if entry["rested"] else ""
-    return f"Logged {entry['hours']:g} hours for the night of {entry['night']}{rested}."
+    return f"Logged {entry['hours']:g} hours for {_night_said(entry['night'])}{rested}."
+
+
+def _night_said(night) -> str:
+    """A slept night in words, from its YYYY-MM-DD (sweep 269): "last night (Sunday, Dec 20)" for yesterday's,
+    otherwise "the night of Friday, Dec 18"; a night that isn't a real date is said as given."""
+    from datetime import date
+
+    from core.calendar_move import day_said
+
+    try:
+        day = date.fromisoformat(str(night)[:10])
+    except ValueError:
+        return f"the night of {night}"
+    said = day_said(day)  # "yesterday (Sunday, Dec 20)", "today (...)" or "Friday, Dec 18"
+    if said.startswith("yesterday ("):
+        return "last night" + said[len("yesterday"):]
+    return "the night of " + (said.split("(", 1)[1].rstrip(")") if "(" in said else said)
 
 
 # a drink said in his words, as fluid ounces (DEC-0302)

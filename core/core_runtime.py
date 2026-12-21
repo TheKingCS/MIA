@@ -1074,14 +1074,19 @@ def _action_list_alarms(context: AppContext, arguments: dict) -> str:
 
 def _action_delete_alarm(context: AppContext, arguments: dict) -> str:
     """Core's voice tool `delete_alarm`: deletes the alarm whose label matches. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    imports the Qt app. Returns the reply in words, with the alarm's time ("Deleted your 6:30 AM alarm." for an unnamed
+    one, sweep 269); an unknown name says so, nothing changes.
     """
     label = str(arguments.get("label", "")).strip().lower()
     match = next((a for a in context.alarms.all_alarms() if a.label.lower() == label), None)
     if match is None:
         return f"I don't have an alarm called '{arguments.get('label', '')}'."
     context.alarms.delete_alarm(match.alarm_id)
-    return f"Deleted the alarm '{match.label}'."
+    from core.calendar_move import clock_said
+
+    if match.label.strip().lower() in ("", "alarm"):  # sweep 269: "Deleted the alarm 'Alarm'."
+        return f"Deleted your {clock_said(match.time)} alarm."
+    return f"Deleted the alarm '{match.label}' ({clock_said(match.time)})."
 
 
 def _action_add_note(context: AppContext, arguments: dict) -> str:

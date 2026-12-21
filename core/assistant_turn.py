@@ -1866,10 +1866,12 @@ _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.
                            r"lift(?:ing)?|row(?:ing)?)(?:\s+(?P<day>yesterday|today|this morning|last night))?\s*[.!]?\s*$",
                            re.I)
 # a night's sleep said, and the week's asked (a whole-turn sweep, 2026-12-03: both went to the model); "got" only with
-# "of sleep" ("I got 6 hours of overtime" is never sleep), and only last night's or no night said
+# "of sleep" ("I got 6 hours of overtime" is never sleep), and only last night's, no night or a weekday's said ("I slept
+# 6 hours on Friday": the latest Friday night before today, sweep 269)
 _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|got) (?:about |around |maybe |only |just |"
                     r"barely |like )?(?P<n>\d{1,2}(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
-                    r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night)?\s*[.!]?\s*$", re.I)
+                    r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night| (?:on )?(?P<night>"
+                    r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?)?\s*[.!]?\s*$", re.I)
 # water drunk and steps walked (DEC-0302, Zac 2026-12-04): said and asked
 _COUNT_WORD = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "half a": 0.5}
 _DRANK = re.compile(r"^\s*(?:i |i've |i have )?(?:just )?(?:drank|drunk|had|finished|log|add|record) (?:another )?(?P<n>\d+(?:\.\d+)?|a|an|"
@@ -1924,7 +1926,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 
 def _everyday_reply(context, prompt: str):
-    """The small everyday answers, in code (the live sweep, 2026-11-25): the time and the date ("I'm not sure what
+    """The small everyday answers, in code (the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
+    night's, sweep 269): the time and the date ("I'm not sure what
     time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
     planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud; "how long until
     Thanksgiving?" too, sweep 254),
@@ -2115,8 +2118,16 @@ def _everyday_reply(context, prompt: str):
             word = ""  # "I just slept 2 hours" may be a nap: never put over last night's
         hours = (float(_WORD_HOURS.get(word, word)) + (0.5 if slept.group("half") else 0)) if word else 0
         if 0 < hours <= 16:  # never "slept 20 hours": the model's to ask
+            args = {"hours": hours}
+            if slept.group("night"):  # "on Friday": the latest Friday before today (sweep 269)
+                from datetime import date, timedelta
+
+                wanted = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"].index(
+                    slept.group("night").lower())
+                back = (date.today().weekday() - wanted - 1) % 7 + 1
+                args["night"] = (date.today() - timedelta(days=back)).isoformat()
             try:
-                return context.assistant_actions.execute(context, "log_sleep", {"hours": hours})
+                return context.assistant_actions.execute(context, "log_sleep", args)
             except Exception:
                 log.exception("Couldn't log the sleep")
                 return None
@@ -10730,7 +10741,12 @@ _OWN_TOOLS = (
     # "what do I need to do before bed", "what's left tonight" (sweep 196: the model's)
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|have) (?:i|we) (?:still )?(?:got |need |have )?to do|what(?:'s| "
                              r"is) left(?: to do)?|what else (?:do|should) (?:i|we) do) (?:before bed|tonight|this evening|"
-                             r"before i go to bed)\s*[?.!]*\s*$", re.I), False),
+                             r"before i go to bed|today)\s*[?.!]*\s*$", re.I), False),  # "today": sweep 269
+    # "what are my alarms?", "what time is my alarm set for?", "do I have an alarm set?" (sweep 269: the model's)
+    ("list_alarms", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| are| is) my alarms?|what alarms (?:do i have|are set)|"
+                               r"(?:what time|when) is my alarm(?: set)?(?: for)?(?: tomorrow)?|(?:do|did) i (?:have|set) "
+                               r"(?:an|any|my) alarms?(?: set)?(?: for tomorrow)?|list my alarms|show (?:me )?my alarms)"
+                               r"\s*[?.!]*\s*$", re.I), False),
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what am i forgetting(?: today)?|am i forgetting (?:anything|something)"
                              r"(?: today)?|did i forget (?:anything|something)(?: today)?|anything i(?:'m| am) "
                              r"forgetting)\s*[?.!]*\s*$", re.I), False),
@@ -12770,6 +12786,10 @@ _GOT_GROCERY = re.compile(r"^\s*(?:hey mia,? )?(?:ok(?:ay)?,? )?(?:i|we) (?:just
                           r"up|grabbed) (?:the |some )?(?P<items>[a-z][a-z ,'&-]{1,60}?)(?: (?:at|from) the (?:store|"
                           r"market)| already| today| too)?\s*[.!]*\s*$", re.I)
 # "did I already get milk?", "did we get the eggs"
+# "mark the eggs as bought", "check off the milk and bread" (sweep 269: the model's): checked off when each is open on
+# his list (`_on_grocery_list`), as "I got the eggs" is
+_MARK_BOUGHT = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:mark|check off|tick off|cross off) (?:the |my )?(?P<items>[a-z]"
+                          r"[a-z ,'&-]{1,60}?)(?: (?:as )?(?:bought|got|gotten|purchased|done|picked up))?\s*[.!]*\s*$", re.I)
 _GOT_GROCERY_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:did|have) (?:i|we) (?:already )?(?:get|got|buy|bought|pick up|picked "
                               r"up) (?:the |some |any )?(?P<item>[a-z][a-z '-]{1,30}?)(?: yet| already)?\s*[?.!]*\s*$",
                               re.I)
@@ -13438,6 +13458,10 @@ _RENT_IN = re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:tenants?|rent
                       r"(?: (?:today|this month|just now))?\s*[.!]*\s*$", re.I)
 _DUE_TODAY = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)|whats|what do i have) due (?:today|for today)\s*[?.!]*\s*$|"
                         r"^\s*(?:hey mia,? )?what(?:'s| is) (?:on )?(?:my )?(?:list|plate) (?:for )?today\s*[?.!]*\s*$", re.I)
+# "what's due tomorrow?", "what do I have to do tomorrow?", "anything due tomorrow" (sweep 269: the model's)
+_DUE_TOMORROW = re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is)|whats|what do i have|is (?:there )?anything|anything) "
+                           r"due (?:for )?tomorrow|what (?:do|have) (?:i|we) (?:got |need |have )?to do tomorrow|"
+                           r"what(?:'s| is) (?:on )?(?:my )?(?:list|plate|to-?do list) (?:for )?tomorrow)\s*[?.!]*\s*$", re.I)
 _REPORTS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|which) (?:reports|updates) (?:do|will) you (?:send|give) me|what (?:are )?"
                            r"my (?:standing |scheduled )?reports|what do you (?:send|tell) me on a schedule|list my "
                            r"(?:standing |scheduled )?reports)\s*[?.!]*\s*$", re.I)
@@ -13556,7 +13580,8 @@ def _with_part(task: str, part: str) -> str:
 
 def _own_tool_reply(context, prompt: str):
     """A pasted email or text asked about ("is this a scam: ...", DEC-0314) goes to core/scam_check first, so its
-    words never reach another route; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
+    words never reach another route; "what's due tomorrow?" is tomorrow's list (core/today.due_tomorrow_said, sweep
+    269), and "mark the eggs as bought" checks off a listed grocery as "I got the eggs" does; "we're out of milk", "I used the last of the eggs" and "I forgot the milk at the
     store" (`_FORGOT_AT_STORE`, sweep 121) put it on the grocery list, and a pantry item of that name still showing
     some is set to none (`_out_of_pantry`, sweep 261); "I'm making the venison chili tonight" plans tonight's dinner,
     a saved recipe only (`_MAKING_TONIGHT`, sweep 268); "the venison chili ingredients" are the recipe's (sweep 268); sweep 237: "plan the chili for dinner tomorrow"
@@ -14114,7 +14139,8 @@ def _own_tool_reply(context, prompt: str):
                 return context.assistant_actions.execute(context, "add_grocery_item", {"items": items, "question": said})
             except Exception:
                 log.exception("Couldn't add to the grocery list")
-    bought = _GOT_GROCERY.match(said)  # "I got the milk": checked off when it's on his list (sweep 181)
+    bought = _GOT_GROCERY.match(said) or _MARK_BOUGHT.match(said)  # "I got the milk" (sweep 181), "mark the eggs
+    # as bought" (sweep 269): checked off when it's on his list
     if bought and getattr(context, "assistant_actions", None) is not None:
         items = _on_grocery_list(context, bought.group("items"))
         if items:
@@ -14439,6 +14465,14 @@ def _own_tool_reply(context, prompt: str):
             return _today.due_today_said(context)
         except Exception:
             log.exception("Couldn't say what's due today")
+            return None
+    if _DUE_TOMORROW.match(said):  # "what do I have to do tomorrow?" (sweep 269)
+        from core import today as _today
+
+        try:
+            return _today.due_tomorrow_said(context)
+        except Exception:
+            log.exception("Couldn't say what's due tomorrow")
             return None
     if _REPORTS_LIST.match(said):  # "what reports do you send me?": her own list (core/standing_reports)
         return _run_own(context, "list_standing_reports", {})

@@ -246,11 +246,13 @@ def alarm_set_said(label: str, hhmm: str) -> str:
 
 
 def day_said(day: date, today: Optional[date] = None) -> str:
-    """Pure logic. A day in words: "today (Sunday, Dec 20)", "tomorrow (Monday, Dec 21)", "Friday, Dec 25", with the
-    year when it isn't this one (sweep 261)."""
+    """Pure logic. A day in words: "today (Sunday, Dec 20)", "tomorrow (Monday, Dec 21)", "yesterday (Saturday, Dec
+    19)" (sweep 269), "Friday, Dec 25", with the year when it isn't this one (sweep 261)."""
     today = today or date.today()
     named = f"{day:%A, %b} {day.day}" + (f", {day.year}" if day.year != today.year else "")
     gap = (day - today).days
+    if gap == -1:
+        return f"yesterday ({named})"
     return f"today ({named})" if gap == 0 else f"tomorrow ({named})" if gap == 1 else named
 
 

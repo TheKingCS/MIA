@@ -59,6 +59,7 @@ def test_an_empty_day():
 
 
 def test_everything_that_needs_you_in_order(ctx):
+    """Overdue, today's (its times said as "8:30 AM"), waiting and soon, each from its own store, in that order."""
     ctx.calendar.add_event(title="Dentist", date=iso(), time="14:00")
     ctx.calendar.add_event(title="Breakfast", date=iso(), time="08:30")
     ctx.calendar.add_event(title="All-day fair", date=iso())
@@ -85,7 +86,7 @@ def test_everything_that_needs_you_in_order(ctx):
     assert "Payday: Paycheck" in titles and "Order lumber" in titles and "Use up soon" in titles
     assert "1 email draft not sent" in titles and "Next week" not in titles
     spoken = describe(items)
-    assert spoken.startswith("Overdue: Pay Electric") and "08:30 Breakfast" in spoken and "Coming up:" in spoken
+    assert spoken.startswith("Overdue: Pay Electric") and "8:30 AM Breakfast" in spoken and "Coming up:" in spoken
 
 
 def test_done_and_paid_things_drop_off(ctx):
@@ -125,6 +126,7 @@ def test_assistant_phone_and_home_card(ctx, monkeypatch):
 
 
 def test_the_phone_gets_today(ctx, tmp_path, monkeypatch):
+    """The phone's /api/today needs a sign-in, then gives today's items and the spoken day (times as "2 PM")."""
     from fastapi.testclient import TestClient
 
     import core.profile_manager as profile_module
@@ -141,7 +143,7 @@ def test_the_phone_gets_today(ctx, tmp_path, monkeypatch):
     token = client.post("/api/login", json={"profile_id": "robin@example.com", "password": "pw"}).json()["token"]
     body = client.get("/api/today", headers={"Authorization": f"Bearer {token}"}).json()
     assert body["items"][0]["title"] == "Dentist" and body["items"][0]["time"] == "14:00"
-    assert "14:00 Dentist" in body["spoken"]
+    assert "2 PM Dentist" in body["spoken"]
 
 
 def test_an_empty_day_still_shows_the_card(ctx):
