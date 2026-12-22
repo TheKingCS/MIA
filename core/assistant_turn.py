@@ -13808,6 +13808,50 @@ _ASSET_PARTS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what parts (?:does|do) (?:
 # to say it that way, and it went to the model), only when the asset is one of his
 _ASSET_USES = re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )(?P<a>[a-z][a-z0-9' -]{1,30}?) (?:uses|takes) (?:the |a |an |"
                          r"that )?(?P<p>[a-z0-9][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
+# "the pH is 7.2", "ammonia is 0.5" (sweep 315: the model's): a water reading for his one tank or bed in the grow lab
+_GROW_READING = re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:(?:tank|fish tank|aquaponics|system|water)(?:'s)? )?"
+                           r"(?P<m>ph|ammonia|nitrites?|nitrates?|dissolved oxygen|ec)(?: levels?)? (?:is|was|are|were|reads|read|"
+                           r"came out at|tested at|at) (?P<v>\d{1,3}(?:\.\d{1,2})?)(?: ?ppm| ?mg/l)?(?: today| now| this "
+                           r"morning)?\s*[.!]*\s*$", re.I)
+_GROW_MEASURE = {"ph": "ph", "ammonia": "ammonia", "nitrite": "nitrite", "nitrites": "nitrite", "nitrate": "nitrate",
+                 "nitrates": "nitrate", "dissolved oxygen": "oxygen", "ec": "ec"}
+
+
+def _grow_reading_said(context, said: str) -> Optional[str]:
+    """"The pH is 7.2" (sweep 315): the reading logged for his tank or bed through `grow.reading`, said with the
+    page's own line (its range, high or low, `_reading_describe`), as the Greenhouse
+    page logs one (undoable), when his grow lab has exactly one place (a Greenhouse asset of his, or a name typed
+    before places were assets: web_grow's list); with more, the page named to pick; None when the
+    words aren't a reading or there's no grow lab here."""
+    found = _GROW_READING.match(said)
+    lab = getattr(context, "grow_lab", None)
+    if not found or lab is None:
+        return None
+    from core.web_grow import GREENHOUSE_CATEGORIES
+
+    maintenance = getattr(context, "maintenance", None)  # the Greenhouse page's places: its assets, then typed names
+    assets = [a for a in maintenance.all_assets() if a.category in GREENHOUSE_CATEGORIES] if maintenance else []
+    ids = {a.name: a.asset_id for a in assets}
+    places = sorted(ids, key=str.lower) + [n for n in getattr(lab, "systems", []) or []
+                                           if n.lower() not in {a.lower() for a in ids}]
+    if not places:
+        return None
+    if len(places) > 1:
+        return ("You have more than one tank or bed (" + ", ".join(places[:-1]) + " and " + places[-1] + "), so log "
+                "it on the Greenhouse page, where you pick which.")
+    from core.assistant_goods_actions import _run
+    from core.grow_actions import _reading_describe
+
+    params = {"place": ids.get(places[0], places[0]), "measure": _GROW_MEASURE[found.group("m").lower()],
+              "value": found.group("v")}
+    try:  # the page's own line, its range said ("Quilltank: pH 7.6 (that's high: your range is 6.8 to 7.2)")
+        line = _reading_describe(context, params)
+    except Exception:  # noqa: BLE001  - the action says why it can't
+        line = ""
+    done = _run(context, "grow.reading", params)
+    return f"Logged: {line}." if line and str(done).endswith(" logged for " + places[0] + ".") else done
+
+
 # His job's shifts and pay (the Dungeon, core/assistant_dungeon_actions; sweep 311: each went to the model):
 # "I worked 9 hours today" is log_shift, "I work tomorrow from 6 to 2" plan_shift, "how much will I make this week"
 # get_dungeon_loot. Only when his work dungeon is kept here (`_shift_said`), so project hours keep their own words.
@@ -14310,7 +14354,8 @@ def _own_tool_reply(context, prompt: str):
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
     (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what's my homework?" from his
-    learning paths (`_HOMEWORK_ASK`), sweep 307; his job's shifts and pay (`_shift_said`), sweep 311; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    learning paths (`_HOMEWORK_ASK`), sweep 307; his job's shifts and pay (`_shift_said`), sweep 311; a tank's water reading
+    (`_grow_reading_said`), sweep 315; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -15068,6 +15113,13 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    try:  # "the pH is 7.2" for his one tank (sweep 315)
+        grow_reading = _grow_reading_said(context, said)
+    except Exception:
+        log.exception("Couldn't log the reading")
+        grow_reading = None
+    if grow_reading:
+        return grow_reading
     try:  # his job's shifts and pay (sweep 311)
         shift = _shift_said(context, said)
     except Exception:

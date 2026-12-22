@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3013 files, 599,042 lines; 3013 files describe themselves; 29,732 of 29,879 classes and functions are documented.
+3014 files, 599,125 lines; 3014 files describe themselves; 29,736 of 29,883 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 335,094 lines; 13,856 of 13,934 classes and functions documented
+973 files, 335,146 lines; 13,857 of 13,935 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1616 files, 177,039 lines; 13,424 of 13,493 classes and functions documented
+1617 files, 177,070 lines; 13,427 of 13,496 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2158,6 +2158,7 @@
 - `tests/test_mixed_day_sweep_three_hundred.py`: tests/test_mixed_day_sweep_three_hundred.py — mixed day sweep 300, the shop's materials by voice.
 - `tests/test_mixed_day_sweep_three_hundred_and_eight.py`: tests/test_mixed_day_sweep_three_hundred_and_eight.py — mixed day sweep 308, the house and its upkeep.
 - `tests/test_mixed_day_sweep_three_hundred_and_eleven.py`: tests/test_mixed_day_sweep_three_hundred_and_eleven.py — mixed day sweep 311, his job's shifts and pay.
+- `tests/test_mixed_day_sweep_three_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_three_hundred_and_fifteen.py — mixed day sweep 315, the greenhouse.
 - `tests/test_mixed_day_sweep_three_hundred_and_five.py`: tests/test_mixed_day_sweep_three_hundred_and_five.py — mixed day sweep 305, people and the calendar.
 - `tests/test_mixed_day_sweep_three_hundred_and_four.py`: tests/test_mixed_day_sweep_three_hundred_and_four.py — mixed day sweep 304, the vehicles' parts.
 - `tests/test_mixed_day_sweep_three_hundred_and_fourteen.py`: tests/test_mixed_day_sweep_three_hundred_and_fourteen.py — mixed day sweep 314, a mixed morning.
