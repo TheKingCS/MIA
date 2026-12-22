@@ -767,7 +767,7 @@ def create_app(context: AppContext) -> FastAPI:
     core/part_specs.py).
     "Build me a ..." on My Bench is POST /api/bench/design (core/bench_designs.py).
     A bench design can report its reading to MIA as a sensor (`report`).
-    Chats are kept like ChatGPT's: /api/talk/conversations takes a search (`q`) and a project (`project`) and gives the projects and each chat's date group (core/web_conversations.history); POST /api/voice/reset takes a `project_id` to start the next chat in that project (`app.state.fresh_project`), and a chat opened with /api/talk/continue stays that chat however long it sat (`app.state.opened`); a file is put in a project at POST /api/talk/projects/{id}/files (core/project_files.py).
+    Chats are kept like ChatGPT's: /api/talk/conversations takes a search (`q`) and a project (`project`) and gives the projects and each chat's date group (core/web_conversations.history); POST /api/voice/reset takes a `project_id` to start the next chat in that project (`app.state.fresh_project`), and a chat opened with /api/talk/continue stays that chat however long it sat (`app.state.opened`); a file is put in a project at POST /api/talk/projects/{id}/files (core/project_files.py). An `async def` route (the uploads) reads its body on the event loop and hands everything under the store lock to a thread (`run_in_threadpool` with `_screen` or `_locked`), so one upload waiting on a turn never stops every other request (D-001; tests/test_server_event_loop.py).
     """
     app = FastAPI(title="MIA Mobile API")
     app.state.context = context
@@ -2651,8 +2651,7 @@ def create_app(context: AppContext) -> FastAPI:
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / name
             source.write_bytes(data)
-            with app.state.turn_lock:
-                stored = view.maintenance.add_document(asset.asset_id, source)
+            stored = await run_in_threadpool(_locked, lambda: view.maintenance.add_document(asset.asset_id, source))
         return {"added": stored, "message": f"{stored} is on {asset.name} now."}
 
     # Kitchen, Workout, Real Estate (DEC-0017/0018, core/web_screens.py).
@@ -2664,6 +2663,13 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_403_FORBIDDEN, ASK_A_PARENT)
         with app.state.turn_lock:
             return build(view)
+
+    def _locked(work):
+        """Run `work()` holding the store lock. An `async def` route calls it through `run_in_threadpool`, never
+        directly: waiting on the lock (a turn can hold it for seconds) or doing a store's disk work on the event loop
+        stops every other request (D-001, docs/qa/DEFECT_REGISTER.md)."""
+        with app.state.turn_lock:
+            return work()
 
     @app.get("/api/kitchen")
     def web_kitchen(profile_id: str = Depends(require_profile_id)) -> dict:
@@ -2711,8 +2717,7 @@ def create_app(context: AppContext) -> FastAPI:
             source = Path(tmp) / name
             source.write_bytes(data)
             try:
-                with app.state.turn_lock:
-                    kitchen.set_recipe_photo(recipe_id, source)
+                await run_in_threadpool(_locked, lambda: kitchen.set_recipe_photo(recipe_id, source))
             except ValueError as problem:
                 raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"{recipe.name} has a photo now."}
@@ -2746,8 +2751,7 @@ def create_app(context: AppContext) -> FastAPI:
             source = Path(tmp) / name
             source.write_bytes(data)
             try:
-                with app.state.turn_lock:
-                    maintenance.set_asset_photo(asset_id, source)
+                await run_in_threadpool(_locked, lambda: maintenance.set_asset_photo(asset_id, source))
             except ValueError as problem:
                 raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"{asset.name} has a photo now."}
@@ -2781,8 +2785,7 @@ def create_app(context: AppContext) -> FastAPI:
             source = Path(tmp) / name
             source.write_bytes(data)
             try:
-                with app.state.turn_lock:
-                    estate.set_property_photo(property_id, source)
+                await run_in_threadpool(_locked, lambda: estate.set_property_photo(property_id, source))
             except ValueError as problem:
                 raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"{prop.name} has a photo now."}
@@ -2935,7 +2938,7 @@ def create_app(context: AppContext) -> FastAPI:
             return {"item_id": item.item_id, "message": f"Added {item.name}."}
 
         try:
-            return _screen(profile_id, "business", add)
+            return await run_in_threadpool(_screen, profile_id, "business", add)
         except ValueError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from None
 
@@ -3003,7 +3006,7 @@ def create_app(context: AppContext) -> FastAPI:
             return path
 
         try:
-            path = _screen(profile_id, "music", save)
+            path = await run_in_threadpool(_screen, profile_id, "music", save)
         except ValueError as problem:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"Added {path.stem} to your library."}
@@ -3033,7 +3036,8 @@ def create_app(context: AppContext) -> FastAPI:
         name = unquote(request.headers.get("x-filename", "file"))
         tag = request.headers.get("x-tag", "")
         try:
-            saved = _screen(profile_id, "workshop", lambda view: save(view, job_id, name, data, tag))
+            saved = await run_in_threadpool(_screen, profile_id, "workshop",
+                                            lambda view: save(view, job_id, name, data, tag))
         except ValueError as problem:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"Added {saved}."}
@@ -3062,7 +3066,8 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "That file is over 200 MB.")
         name = unquote(request.headers.get("x-filename", "file"))
         try:
-            saved = _screen(profile_id, "expeditions", lambda view: save(view, expedition_id, name, data))
+            saved = await run_in_threadpool(_screen, profile_id, "expeditions",
+                                            lambda view: save(view, expedition_id, name, data))
         except ValueError as problem:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"Added {saved}."}
@@ -3192,7 +3197,8 @@ def create_app(context: AppContext) -> FastAPI:
             raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "That file is over 50 MB.")
         name = unquote(request.headers.get("x-filename", "file"))
         try:
-            saved = _screen(profile_id, "files", lambda view: MyFiles.for_context(view).save(path, name, data))
+            saved = await run_in_threadpool(_screen, profile_id, "files",
+                                            lambda view: MyFiles.for_context(view).save(path, name, data))
         except ValueError as problem:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"Saved {saved.rsplit('/', 1)[-1]}.", "path": saved}
@@ -3346,11 +3352,10 @@ def create_app(context: AppContext) -> FastAPI:
         if len(data) > 10 * 1024 * 1024:
             raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "That picture is over 10 MB.")
         name = Path(unquote(request.headers.get("x-filename", "card.jpg"))).name.strip() or "card.jpg"
-        with app.state.turn_lock:
-            try:
-                wallet_of(profile_id).set_photo(card_id, side, data, name)
-            except (ValueError, KeyError) as problem:
-                raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem).strip("'")) from None
+        try:
+            await run_in_threadpool(_locked, lambda: wallet_of(profile_id).set_photo(card_id, side, data, name))
+        except (ValueError, KeyError) as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem).strip("'")) from None
         return {"message": f"Saved the {side}."}
 
     @app.get("/api/themes")
@@ -3553,11 +3558,11 @@ def create_app(context: AppContext) -> FastAPI:
         from core.web_trails import add_upload
 
         data = await request.body()
-        with app.state.turn_lock:
-            try:
-                return add_upload(view_for(context, profile_id), unquote(park), unquote(state), data, unquote(notes))
-            except ValueError as problem:
-                raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
+        try:
+            return await run_in_threadpool(_locked, lambda: add_upload(view_for(context, profile_id), unquote(park),
+                                                                       unquote(state), data, unquote(notes)))
+        except ValueError as problem:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
 
     @app.post("/api/trail-maps/fetch")
     def web_trail_map_fetch(body: TrailLinkRequest, profile_id: str = Depends(require_profile_id)) -> dict:
@@ -4724,11 +4729,13 @@ def create_app(context: AppContext) -> FastAPI:
                     out.write(chunk)
             if h.hexdigest() != sha:
                 raise HTTPException(422, "The file arrived damaged; send it again.")
-            with app.state.turn_lock:
+            def put_in_place() -> None:
                 current = FINGERPRINTS.of(here) if here.is_file() else ""
                 if current != expect:
                     raise HTTPException(status.HTTP_409_CONFLICT, "It changed here since; sync again.")
                 os.replace(tmp, here)
+
+            await run_in_threadpool(_locked, put_in_place)
         finally:
             if tmp.exists():
                 tmp.unlink()
@@ -5095,8 +5102,7 @@ def create_app(context: AppContext) -> FastAPI:
             source = Path(tmp) / name
             source.write_bytes(data)
             try:
-                with app.state.turn_lock:
-                    closet.set_photo(piece_id, source)
+                await run_in_threadpool(_locked, lambda: closet.set_photo(piece_id, source))
             except ValueError as problem:
                 raise HTTPException(status.HTTP_400_BAD_REQUEST, str(problem)) from None
         return {"message": f"{piece.name} has a photo now."}
@@ -5129,7 +5135,7 @@ def create_app(context: AppContext) -> FastAPI:
         from core.document_text import extract
         from core.insurance import read_policy
 
-        _screen(profile_id, "insurance", lambda v: None)
+        await run_in_threadpool(_screen, profile_id, "insurance", lambda v: None)
         data = await request.body()
         if not data:
             raise HTTPException(status.HTTP_400_BAD_REQUEST, "No file received.")
@@ -5693,11 +5699,13 @@ def create_app(context: AppContext) -> FastAPI:
             chunks.append(chunk)
         try:
             pages = project_files.read_upload(name, b"".join(chunks))
-            with app.state.turn_lock:
+            def keep():
                 store = getattr(view_for(context, profile_id), "conversations", None)
                 if store is None:
                     raise ValueError("Chats aren't kept on this MIA.")
-                item = store.add_project_file(project_id[:40], project_files.file_name(name), pages, size)
+                return store.add_project_file(project_id[:40], project_files.file_name(name), pages, size)
+
+            item = await run_in_threadpool(_locked, keep)
         except ValueError as problem:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(problem)) from None
         return project_files.row(item)

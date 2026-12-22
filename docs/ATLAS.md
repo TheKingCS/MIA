@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3019 files, 599,389 lines; 3019 files describe themselves; 29,753 of 29,900 classes and functions are documented.
+3020 files, 599,474 lines; 3020 files describe themselves; 29,757 of 29,904 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -984,7 +984,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,850 lines; 73 of 73 classes and functions documented
+2 files, 5,858 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1622 files, 177,251 lines; 13,442 of 13,511 classes and functions documented
+1623 files, 177,328 lines; 13,446 of 13,515 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2605,6 +2605,7 @@
 - `tests/test_self_report.py`: MIA's weekly self-report and the standing mission (build plan step 6): what got better and what's slipping, from the loops' own history; Sundays, to the PC's owner only, through the gate; the "Keep MIA healthy" mission works the loops' tasks.
 - `tests/test_sensors.py`: tests/test_sensors.py — sensors that send their own readings (core/sensors.py): a sensor added by a person gets a key shown once and kept as a hash; its readings go through its app's own reading action (the Lab, Power, the Greenhouse) as that person; a key does nothing else, a reading must be a numb
 - `tests/test_server_app.py`: Unit tests for server.app (the Sign-ins page's chain check among them, WP-05) — exercised via FastAPI's TestClient, a real in-process HTTP client that needs no running server, no real network, and no HTTPS (see the Mobile Phase 1 plan's verification section for why this is a legitimate, complete way
+- `tests/test_server_event_loop.py`: No `async def` route in server/app.py waits on the store lock or does a store's work on the server's event loop (D-001, docs/qa/DEFECT_REGISTER.md, fixed 2026-12-22). An async route reads its upload, then hands the locked part to a thread (`await run_in_threadpool(_screen, ...)` or `await run_in_thr
 - `tests/test_server_game_layer.py`: The game layer's routes on the real server (server/app.py): the Achievements page and the cards not yet seen, a card closed (POST /api/achievements/seen, refused with no ids), YouTube search without a key saying how to get one, the key refused when it can't be one and never echoed back, and the page
 - `tests/test_server_printer.py`: The Printer page's routes on the real server (server/app.py; core/printer.py): the page with no printer set up says so, a setup with a bad address is refused, a good one is kept (its access code never sent back, by the page or the setup's answer), the camera's picture is 404 before there is one, and
 - `tests/test_service_map.py`: What MIA runs on (core/service_map.py, T-0007): each service's dependencies as derived DEPENDS_ON links, what stops when one does (through a chain: the vision model with Ollama), what each needs, the words that name each, checks that only look, and her answers in a turn.
