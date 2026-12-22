@@ -13780,6 +13780,53 @@ _ASSET_PARTS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what parts (?:does|do) (?:
 # to say it that way, and it went to the model), only when the asset is one of his
 _ASSET_USES = re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )(?P<a>[a-z][a-z0-9' -]{1,30}?) (?:uses|takes) (?:the |a |an |"
                          r"that )?(?P<p>[a-z0-9][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
+# His job's shifts and pay (the Dungeon, core/assistant_dungeon_actions; sweep 311: each went to the model):
+# "I worked 9 hours today" is log_shift, "I work tomorrow from 6 to 2" plan_shift, "how much will I make this week"
+# get_dungeon_loot. Only when his work dungeon is kept here (`_shift_said`), so project hours keep their own words.
+_SHIFT_DAYS = r"(?:today|tonight|yesterday|last night|(?:on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))"
+_SHIFT_WORKED = re.compile(r"^\s*(?:hey mia,? )?(?:i |we )?(?:just )?(?:worked|pulled|put in) (?:a |an )?(?P<h>\d{1,2}"
+                           r"(?:\.\d)?)(?:[ -]hours?|[ -]hour shift| hrs?)(?: shift)?(?: (?:at work|at the plant|at the "
+                           r"factory))?(?: (?P<day>" + _SHIFT_DAYS + r"))?\s*[.!]*\s*$", re.I)
+_SHIFT_PLANNED = re.compile(r"^\s*(?:hey mia,? )?(?:i'm working|im working|we're working|(?:i |we )?(?:work|am working|have work|have a shift|picked up a "
+                            r"shift)) (?P<day>tomorrow|tonight|(?:on |this |next )?(?:monday|tuesday|wednesday|thursday|"
+                            r"friday|saturday|sunday)) (?:from )?(?P<a>\d{1,2})(?::(?P<am>\d{2}))?\s*(?:am|pm)? ?(?:to|-|"
+                            r"until|till) (?P<b>\d{1,2})(?::(?P<bm>\d{2}))?\s*(?:am|pm)?\s*[.!]*\s*$", re.I)
+_PAY_WEEK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:will|did|have|do) (?:i|we) (?:make|made|earn|earned|"
+                           r"get paid)(?: so far)? this week|how much overtime (?:do|did|have) i (?:have|got|work|worked)"
+                           r"(?: this week)?|am i in overtime(?: this week)?|how much loot (?:this week|do i have))"
+                           r"\s*[?.!]*\s*$", re.I)
+
+
+def _shift_said(context, said: str) -> Optional[str]:
+    """His job's shifts by voice (sweep 311): hours worked logged (log_shift; a day said, else today), a shift
+    coming up with its hours worked out from its times (plan_shift: "6 to 2" is 8 hours, the end taken as the next
+    time that clock shows), and this week's pay and overtime asked (get_dungeon_loot). None when no work dungeon is
+    kept here (the probe's own data), or the words are none of these."""
+    actions = getattr(context, "assistant_actions", None)
+    if getattr(context, "dungeon", None) is None or actions is None:
+        return None
+    found = _SHIFT_WORKED.match(said)
+    if found and 0 < float(found.group("h")) <= 24:
+        day = (found.group("day") or "today").lower().replace("on ", "").replace("last night", "yesterday")
+        return actions.execute(context, "log_shift", {"hours": float(found.group("h")),
+                                                      "day": "today" if day == "tonight" else day})
+    found = _SHIFT_PLANNED.match(said)
+    if found:
+        start = int(found.group("a")) * 60 + int(found.group("am") or 0)
+        end = int(found.group("b")) * 60 + int(found.group("bm") or 0)
+        while end <= start:
+            end += 12 * 60
+        hours = round((end - start) / 60, 2)
+        if hours > 16:
+            return None
+        day = re.sub(r"^(?:on|this|next) ", "", found.group("day").lower())
+        return actions.execute(context, "plan_shift", {"day": "tomorrow" if day == "tonight" else day,
+                                                       "hours": hours})
+    if _PAY_WEEK_ASK.match(said):
+        return actions.execute(context, "get_dungeon_loot", {})
+    return None
+
+
 # "what's my homework?": this week's homework for each learning path he's on (core/paths.ensure_homework; sweep 307:
 # "teach me guitar" says it's in Missions, and the question went to the model)
 _HOMEWORK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|this week's|the) (?:homework|practice homework|"
@@ -14235,7 +14282,7 @@ def _own_tool_reply(context, prompt: str):
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
     (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what's my homework?" from his
-    learning paths (`_HOMEWORK_ASK`), sweep 307; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    learning paths (`_HOMEWORK_ASK`), sweep 307; his job's shifts and pay (`_shift_said`), sweep 311; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14993,6 +15040,13 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    try:  # his job's shifts and pay (sweep 311)
+        shift = _shift_said(context, said)
+    except Exception:
+        log.exception("Couldn't keep or read his shift")
+        shift = None
+    if shift:
+        return shift
     if _HOMEWORK_ASK.match(said):
         try:  # "what's my homework?" (sweep 307)
             homework = _homework_said(context)
