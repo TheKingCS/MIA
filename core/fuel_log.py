@@ -50,6 +50,9 @@ _TRIP = re.compile(r"\s*(?:miles\s+|mi\s+)?(?:since|on (?:this|that|the) tank|th
 _FILLED = re.compile(r"^\s*(?:hey mia,? )?(?:i |we )?(?:just )?(?:filled up|fill(?:ed)? up|fill(?:ed)? (?:the|my|our) "
                      r"[a-z0-9 -]{2,30}? up|topped (?:off|up))\b", re.I)
 _BOUGHT = re.compile(r"^\s*(?:hey mia,? )?(?:i |we )?(?:just )?(?:got|put|bought|paid|spent|pumped)\b", re.I)
+# "I put 15 gallons in the truck for 48 dollars" (sweep 327: only noted): gallons put in a road vehicle are its fuel
+_INTO_VEHICLE = re.compile(r"\b\d+(?:\.\d+)?\s*(?:gallons?|gal)\s+(?:in|into)\s+(?:the|my|our)\s+(?:[a-z]+\s+)?(?:truck|car|"
+                           r"van|suv|jeep|pickup|vehicle)\b", re.I)
 _FUEL_WORD = re.compile(r"\b(?:gas|gasoline|fuel|diesel|unleaded|premium|regular)\b", re.I)
 _NOT_FUEL = re.compile(r"\b(?:water|milk|paint|propane|diesel exhaust|def|oil|coolant|antifreeze|kerosene|rain|honey|"
                        r"syrup|sap|gas can|fuel can|jerry ?can|can of|jug|bucket|cistern|barrel|tank of water|"
@@ -68,11 +71,12 @@ def _note_value(note: str, key: str) -> Optional[float]:
 
 def parse(words: str) -> Optional[dict]:
     """Pure logic. {gallons, cost, miles} from a fill-up said aloud, or None when it isn't one: "filled up", or got,
-    put, bought or paid for gas, fuel or diesel by name; never rain, honey, water, propane or a gas can, never two
+    put, bought or paid for gas, fuel or diesel by name (or gallons put in the truck or car, sweep 327); never rain, honey, water, propane or a gas can, never two
     gallon figures or two amounts (two things said at once are the model's). A price a gallon is multiplied out; the
     odometer only beside "miles", "k" or "odometer", never a trip's miles ("300 miles since last fill")."""
     said = str(words or "")
-    if not (_FILLED.match(said) or (_BOUGHT.match(said) and _FUEL_WORD.search(said))) or _NOT_FUEL.search(said):
+    if not (_FILLED.match(said) or (_BOUGHT.match(said) and (_FUEL_WORD.search(said) or _INTO_VEHICLE.search(said)))) \
+            or _NOT_FUEL.search(said):
         return None
     gallons = list(_GALLONS.finditer(said))
     if len(gallons) != 1:

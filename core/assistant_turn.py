@@ -14420,7 +14420,8 @@ def reshaped(prompt: str, now=None) -> str:
     to take the trash out in the morning" (or "this evening") as "... tomorrow morning" ("today morning" before 8, by
     `now`, else the clock) and "... today evening" (sweep 318); "remind me to test the smoke detectors every 6 months"
     (a house job, `_HOUSE_JOB`, every so many weeks, months or years) as "add a reminder to ..." for upkeep on his
-    home (sweep 321); "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
+    home (sweep 321); "when was the last time I rotated the tires" as "when did I last rotate the tires" (sweep 327);
+    "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
     sweep 321)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
@@ -14448,6 +14449,14 @@ def reshaped(prompt: str, now=None) -> str:
         verb = next((v for v in (done[:-2], done[:-1]) if v in _LAST_DONE_VERBS), None)
         if verb:
             return f"when did I last {verb} the {passive.group('thing')}"
+    # sweep 327: "when was the last time I rotated the tires (on the truck)" (the model's) as "when did I last rotate ..."
+    last_time = re.match(r"^\s*(?:hey mia,?\s+)?when was the last time (?:i|we) (?P<done>[a-z]+ed) (?P<rest>[a-z' -]{2,50}?)"
+                         r"\s*[?.!]*\s*$", said, re.I)
+    if last_time:
+        done = last_time.group("done").lower()
+        verb = next((v for v in (done[:-2], done[:-1]) if v in _LAST_DONE_VERBS), None)
+        if verb:
+            return f"when did I last {verb} {last_time.group('rest')}"
     # sweep 321: "remind me to test the smoke detectors every 6 months" (the model's: a calendar reminder repeats daily,
     # weekly, monthly or yearly, never every 6 months): a house job is upkeep on his home, as "add a task to ..." is
     every_n = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me to (?P<what>.+?) (?P<every>every (?:\d{1,3}|two|three|"

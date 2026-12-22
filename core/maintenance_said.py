@@ -14,6 +14,8 @@ core/assistant_turn's `_NOT_DONE`):
   said as that.
 - **One thing's upkeep** (`due_for`, a sweep 2026-12-04): "what's due on the truck?": every task of the one
   thing of his named, dated, overdue first; a meter task with no reading by when it was last done.
+- **A dated note's last time** (`last_noted`, sweep 327): "when did I last rotate the tires?" from the note "Rotated
+  the tires" he'd kept on the truck, when no upkeep task is that job.
 
 - **How often** (`how_often`): his own task's interval (days, or so many miles or hours), else the usual interval
   for the job and thing his words name (`TYPICAL`: a car's oil, a furnace filter, a septic tank, a tractor's or a
@@ -445,10 +447,52 @@ def due_for(context, text: str, today: Optional[date] = None) -> Optional[str]:
     return line
 
 
+def last_noted(context, words: str, today: Optional[date] = None) -> Optional[str]:
+    """For "when did I last rotate the tires?" when he'd said "I rotated the tires on the truck" (sweep 327: it was kept
+    as a dated note on the truck, and the question said "that isn't one of your upkeep tasks"): the newest dated note
+    line on any of his items with every word of the activity (the verb in its past form), or on the item said ("on the
+    truck"), said with the item and the day; None when the words don't ask it or no note matches."""
+    from core.did_it import LAST_ASK, _PAST, _VERBS, key
+
+    found = LAST_ASK.match(str(words or "").replace("’", "'"))
+    maint = getattr(context, "maintenance", None)
+    if not found or maint is None:
+        return None
+    what = found.group("what").lower()
+    on_item = re.search(r"\s+(?:on|for|in) (?:the|my|our) (?P<item>[a-z0-9' -]{2,30})$", what)
+    if on_item:  # "... the tires on the truck": the item said apart, kept only for choosing among his items
+        what = what[:on_item.start()]
+    asked = what.split()
+    first = asked[0]
+    verb = _PAST.get(first) or next((first + end for end in ("ed", "d") if first + end in _VERBS),
+                                    first + ("d" if first.endswith("e") else "ed"))  # rotate -> rotated
+    wanted = set(key(" ".join([verb] + asked[1:])).split())
+    if len(wanted) < 2:
+        return None
+    best = None
+    item = set(key(on_item.group("item")).split()) if on_item else set()
+    for asset in maint.all_assets():
+        if item and not item <= set(key(asset.name).split()) | set(key(getattr(asset, "category", "") or "").split()):
+            continue
+        for line in str(getattr(asset, "notes", "") or "").splitlines():
+            day, _sep, note = line.partition(": ")
+            if not re.fullmatch(r"\d{4}-\d\d-\d\d", day.strip()) or not wanted <= set(key(note).split()):
+                continue
+            if best is None or day > best[0]:
+                best = (day.strip(), asset.name, note.strip())
+    if best is None:
+        return None
+    today = today or date.today()
+    done = date.fromisoformat(best[0])
+    ago = (today - done).days
+    when = "today" if ago == 0 else "yesterday" if ago == 1 else f"{done:%b} {done.day}, {done.year} ({ago} days ago)"
+    return f"{best[2][:1].upper() + best[2][1:]}, on the {best[1]}: {when}."
+
+
 def _last_done_tool(context, arguments: dict) -> str:
     """Tool maintenance_last_done: an upkeep task's last time (`last_done`), else his last run, walk or workout from his
     workout log (core/assistant_life_actions.last_activity, sweep 167), else the last time he said he did it
-    (core/did_it.last_did), else that it's no upkeep task of his and how to keep it: never a claim about what he said
+    (core/did_it.last_did), else a dated note on one of his items (`last_noted`, sweep 327), else that it's no upkeep task of his and how to keep it: never a claim about what he said
     that wasn't checked (the review)."""
     from core import did_it
 
@@ -456,6 +500,7 @@ def _last_done_tool(context, arguments: dict) -> str:
 
     question = str(arguments.get("question") or "")
     return (last_done(context, question) or last_activity(context, question) or did_it.last_did(context, question) or
+            last_noted(context, question) or
             "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") "
             "and I'll keep the day.")
 

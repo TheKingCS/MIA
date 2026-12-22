@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3026 files, 599,843 lines; 3026 files describe themselves; 29,776 of 29,923 classes and functions are documented.
+3027 files, 599,944 lines; 3027 files describe themselves; 29,781 of 29,928 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 335,404 lines; 13,861 of 13,939 classes and functions documented
+973 files, 335,462 lines; 13,862 of 13,940 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1629 files, 177,522 lines; 13,463 of 13,532 classes and functions documented
+1630 files, 177,565 lines; 13,467 of 13,536 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2178,6 +2178,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_five.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_five.py — mixed day sweep 325, birthdays and people.
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_four.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_four.py — mixed day sweep 324, firewood, heat and power.
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_one.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_one.py — mixed day sweep 321, house repairs.
+- `tests/test_mixed_day_sweep_three_hundred_and_twenty_seven.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_seven.py — mixed day sweep 327, the truck and the garage.
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_six.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_six.py — mixed day sweep 326, cooking and meals.
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_three.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_three.py — mixed day sweep 323, workouts.
 - `tests/test_mixed_day_sweep_three_hundred_and_twenty_two.py`: tests/test_mixed_day_sweep_three_hundred_and_twenty_two.py — mixed day sweep 322, money coming in.
