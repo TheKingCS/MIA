@@ -12,7 +12,11 @@ The certification work from Zac's brief of 2026-12-21: establish, measure and ve
 | PERFORMANCE_REPORT.md | Measured figures and what isn't measured yet |
 | SECURITY_AUDIT.md | What was checked; findings by id only (the repo is public) |
 | ARCHITECTURE_AUDIT.md | Repositories, dependencies, how the parts talk, the feature inventory |
+| acceptance_results.json | The raw results of the last `python -m tools.qa_acceptance` run |
 | COMPLETION_REPORT.md | The verdict, the gap analysis, the roadmap and the certification checklist |
 
 `python -m tools.qa_benchmark` prints the current score from benchmark.json. A test earns points only when it has
 passed with evidence; update its status and evidence there, then regenerate TEST_INVENTORY.md.
+
+`python -m tools.qa_acceptance` runs the hardware-free acceptance tests against the real server on a throwaway MIA
+folder (needs MIA's packages). Its results go to acceptance_results.json; a person moves them into benchmark.json.

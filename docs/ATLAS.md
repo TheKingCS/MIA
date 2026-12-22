@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2980 files, 596,508 lines; 2980 files describe themselves; 29,560 of 29,707 classes and functions are documented.
+2981 files, 596,905 lines; 2981 files describe themselves; 29,579 of 29,726 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-52 files, 5,862 lines; 182 of 182 classes and functions documented
+53 files, 6,259 lines; 201 of 201 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1265,6 +1265,7 @@
 - `tools/pc_check.py`: Is this computer ready to be MIA's home base? (DEC-0022, DEC-0033.) Everything the phone, the glasses and the cameras need from it, each with what to do if it isn't there yet:
 - `tools/pc_model_check.py`: Which model should MIA's home computer run? (DEC-0022.) Runs each model through MIA's golden set (core/model_bench.py) with Ollama on this computer, on its graphics card, exactly as Talk calls it, and writes what it found to `pc-check/models.md` (paste that file's contents to Claude, or just say "do
 - `tools/publish_glasses.py`: Copies MIA's glasses interface to the public page (DEC-0062).
+- `tools/qa_acceptance.py`: The Master Benchmark's acceptance tests that need no hardware (docs/qa/MASTER_BENCHMARK.md), run against the real MIA server: a throwaway MIA folder (MIA_HOME) is made, MIA's core context and server/app.py are built exactly as the phone and MIA Core build them, uvicorn serves them on 127.0.0.1, and 
 - `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).

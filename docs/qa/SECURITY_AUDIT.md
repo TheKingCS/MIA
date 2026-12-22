@@ -21,7 +21,7 @@ report.*
 
 ## Not yet tested (benchmark C13)
 
-Authentication bypass on every route (C13-T01), path traversal across all 19 upload routes (C13-T02), instructions
+Authentication bypass on every route (C13-T01), path traversal across the upload routes (C13-T02), instructions
 inside documents and pages triggering writes (C13-T03), backup encryption and restore (C13-T05), cross-profile
 isolation through the API (C13-T06). These run in an isolated copy, never against Zac's real data.
 

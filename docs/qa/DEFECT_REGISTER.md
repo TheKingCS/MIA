@@ -9,7 +9,7 @@ in Zac's private audit report, not in the repo.*
 
 | ID | Title | Severity | Status | Found by |
 |---|---|---|---|---|
-| D-001 | Upload routes block the whole server while they save and index | High | Open (suspected cause of the phone MP3 freeze, not yet reproduced) | Code reading |
+| D-001 | Upload routes block the whole server while they save and index | High | Open (reproduced 2026-12-22; likely cause of the phone MP3 freeze) | Code reading, then C11-T03 |
 | D-002 | Security finding S-1 (details held privately) | High | Open (fix waits on Zac) | Repository audit |
 | D-003 | `master` is 1,105 commits behind the working branch | Medium | Open | Repository audit |
 | D-004 | "MIA OS in a VM" CI fails: its pinned base image can no longer be pulled | Medium | Open | CI run 50639900585 |
@@ -18,21 +18,24 @@ in Zac's private audit report, not in the repo.*
 | D-007 | Flaky test: `test_today.py::test_assistant_phone_and_home_card` (12- vs 24-hour time) | Low | Open | CI run 50709100257 |
 | D-008 | Standalone `mia-homestead` repo is frozen at 2026-10-01 and differs from `homestead/` in 21 files | Informational | Open | Repository audit |
 | D-009 | Deprecated calls: `datetime.utcnow()`, Starlette status names, `import piper` | Informational | Open | CI warnings |
+| D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Open | Acceptance run 2026-12-22 |
+| D-011 | `/api/insurance/read` answers 500 to a body that isn't a document | Low | Open | C11-T02 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
-- **Severity:** High. Candidate root cause for the Android MP3 upload freeze in Zac's brief (screens stop loading
-  until the app restarts). The freeze itself is not recorded anywhere in the repo and has not been reproduced.
-- **Root cause (suspected, from reading the code):** 19 routes in `server/app.py` are `async def` and call
-  `_screen(...)` directly, which takes the store lock (`core/store_lock.py`) and then does disk work on the server's
-  single event-loop thread. `/api/music/upload` holds the whole file in memory (up to 200 MB), writes it, then
-  re-scans the entire music library (`core/music_manager.scan_library`). While that runs no other request is served,
-  and if a turn in a worker thread holds the store lock, the event loop waits on it too. The codebase's own pattern
-  elsewhere is `await run_in_threadpool(...)` (`/api/pocket/v1/voice`).
-- **Affected:** the 19 routes listed in TEST_RESULTS.md, among them `/api/music/upload`, `/api/files/upload`,
+- **Severity:** High. Likely cause of the Android MP3 upload freeze in Zac's brief (screens stop loading until the app
+  restarts). **Reproduced 2026-12-22** (C11-T03, tools/qa_acceptance.py): with the store lock held for 6 s, as a long
+  turn holds it, a 40 MB song upload was sent; a route that needs no lock then took **4.7 s** instead of 0.02 s, and
+  with the lock held but no upload it took 0.02 s. So while one upload waits, the whole server stops answering.
+- **Root cause:** 15 routes in `server/app.py` are `async def` and call `_screen(...)` directly, which takes the store
+  lock (`core/store_lock.py`) and then does disk work on the server's single event-loop thread. `/api/music/upload`
+  holds the whole file in memory (up to 200 MB), writes it, then re-scans the entire music library. If a turn holds
+  the store lock, the event loop waits on it, and nothing else is served. The codebase's own pattern elsewhere is
+  `await run_in_threadpool(...)` (`/api/pocket/v1/voice`, `/api/backups`).
+- **Affected:** the 15 routes listed in TEST_RESULTS.md, among them `/api/music/upload`, `/api/files/upload`,
   `/api/sync/blob` and `/api/backups`.
-- **Reproduce:** start a long Talk turn, then upload a 100 MB MP3 from the phone while opening other screens, timing
-  each. Automated: C11-T03 (10 concurrent requests including an upload during a turn).
+- **Reproduce:** `python -m tools.qa_acceptance --only stall`. On the phone: start a long Talk turn, then upload a
+  100 MB MP3 while opening other screens.
 - **Proposed correction (needs Zac's approval):** run each upload's `_screen` call through `run_in_threadpool`, and
   index only the new file instead of re-scanning the library.
 - **Verify:** C11-T03 and C05-T04 pass; a screen opened during a 100 MB upload loads in under 2 seconds.
@@ -84,3 +87,21 @@ in Zac's private audit report, not in the repo.*
 - **Severity:** Informational. `datetime.utcnow()` (core/greenhouse_adjust.py, homestead/core/command_auth.py, the
   homestead simulator), Starlette's `HTTP_422_UNPROCESSABLE_ENTITY` and `HTTP_413_REQUEST_ENTITY_TOO_LARGE`, and
   `import piper`. Each breaks on a future library or Python version.
+
+## D-010: Some folders ignore MIA_HOME
+
+- **Severity:** Medium. `core/data_root.py` says everything MIA writes goes under MIA_HOME (MIA OS, the Pi), but four
+  defaults are still the code's folder: the music library (`core/music_manager.py`, `music_library/`), the inbox
+  (`core/inbox_manager.py`, `inbox/`), textbooks (`core/textbook_manager.py`, `textbooks/`) and the pending restore
+  (`core/backup_manager.py`, `restore_pending.zip`). The acceptance run with MIA_HOME set wrote songs and inbox items
+  into the code's folder. On MIA OS's read-only image those writes fail, and the files sit apart from the rest of the
+  person's data.
+- **Proposed correction:** take each default from `core.data_root.home_dir(...)`; keep the old folder as a fallback
+  read where it already has files, so nothing on the PC moves.
+- **Verify:** the acceptance run's `home` check writes nothing into the code's folder.
+
+## D-011: `/api/insurance/read` answers 500 to a body that isn't a document
+
+- **Severity:** Low. Broken JSON or a JSON list sent as the file gives an Internal Server Error instead of "MIA couldn't
+  read any text in that". The text reader raises on bytes that aren't a document.
+- **Proposed correction:** catch the reader's error and answer 422 with the existing sentence. **Verify:** C11-T02.

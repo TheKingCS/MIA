@@ -1,12 +1,12 @@
 # Completion Report
 
-*Baseline, 2026-12-21. Tested commit `ed0917803296dd04e3f0e298045f0017e7caca8e` (`ccr-3cbebc99-nsf0wz`). Environment:
+*Baseline 2026-12-21, updated 2026-12-22 after the acceptance run. Tested commit `ed0917803296dd04e3f0e298045f0017e7caca8e` (`ccr-3cbebc99-nsf0wz`). Environment:
 Windows CI (Python 3.12, real libraries) for the suite; a Linux cloud session (Python 3.13, no MIA libraries, no
 hardware) for the audit and the homestead scenarios. No hardware was tested.*
 
 ## Verdict
 
-**Not complete. 15 / 1000 on the Master Benchmark, Incomplete, not certifiable.** MIA is very large and its unit and
+**Not complete. 120 / 1000 on the Master Benchmark, Incomplete, not certifiable.** MIA is very large and its unit and
 integration tests pass (23,596 on Windows), but almost nothing has yet been verified against the brief's acceptance
 tests with real execution, and one security finding is open. The score measures evidence, not effort.
 
@@ -17,6 +17,9 @@ tests with real execution, and one security finding is open. The score measures 
 - Every web page loads in a real browser with no script errors (C12-T01).
 - The installer and home-PC setup run cleanly on a fresh Windows machine (CI).
 - The homestead simulation passes 318 of its 321 checks; the 3 failures are a missing tool (rsync), not logic.
+- Against the real server: sign-in is enforced on every route, bad tokens are refused, one person's data never
+  reaches another's screens, upload names can't leave their folder, no password reaches the logs, and 1,000
+  requests run with no errors or memory growth.
 
 ## What is assumed, untested or blocked
 
@@ -28,8 +31,9 @@ tests with real execution, and one security finding is open. The score measures 
 
 1. **No acceptance-level tests.** The suite tests units against fakes. Nothing drives a live turn end to end, so
    reasoning, tool success, memory across restarts and offline use are unproven (C01 to C04, C06, C08).
-2. **Server responsiveness under uploads (D-001).** 19 routes block the event loop; the likely cause of the phone
-   freeze Zac reported.
+2. **Server responsiveness under uploads (D-001), reproduced.** 15 routes block the event loop; the likely cause of
+   the phone freeze Zac reported.
+   Separately, four folders ignore MIA_HOME (D-010), which matters for MIA OS and the Pi.
 3. **Security (S-1).** One High finding; no penetration testing yet.
 4. **Release process.** `master` is 1,105 commits behind (D-003); two MIA OS workflows fail on `master` (D-004, D-005).
 5. **No coverage measurement, no endurance or load tests, no accessibility audit.**
@@ -43,7 +47,7 @@ tests with real execution, and one security finding is open. The score measures 
 |---|---|---|---|
 | 1 | Fix S-1 (Zac makes a new phone key; then the fallback goes) | Zac's PC, 15 minutes | C13-T04 |
 | 2 | Fix D-001 (uploads off the event loop), with a concurrency test | Zac's approval | C11-T03, C05-T04 |
-| 3 | Install MIA's listed packages in a cloud session and run the 23 cloud benchmark tests (API, security, isolation, approvals) | Zac's approval to install | up to 290 points |
+| 3 | Run the remaining cloud tests (reasoning corpus, tool arguments, approvals, tasks, backups, accessibility); fix D-010 and D-011 | Done in part 2026-12-22 (10 of 23) | up to 170 more points |
 | 4 | Merge the working branch to `master`; fix D-004 and D-005 so Linux and MIA OS are tested again | Zac's merge decision | C10 groundwork |
 | 5 | A live-model benchmark harness on the PC: reasoning, tools, memory across restarts, offline day, council | Zac at the PC; T-0006 sign-ins | C01 to C04, C06 to C08 (about 520 points) |
 | 6 | Phone acceptance pass, starting with the MP3 upload regression | Newest build on the phone (T-0012) | C09, C05-T04 |

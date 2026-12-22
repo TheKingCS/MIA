@@ -4,13 +4,12 @@
 works out the score from it. This file explains the rules. Baseline: commit `ed09178` on `ccr-3cbebc99-nsf0wz`,
 2026-12-21.*
 
-## Baseline score
+## Current score
 
-**15 / 1000, Incomplete, not certifiable.** One test has passed with evidence (C12-T01, every web page loads in a
-real browser on Windows CI), one security test has failed (C13-T04), two are blocked and 68 haven't run yet. The low
-number says how little has been *verified against acceptance criteria*, not how much is built: the code has 23,596
-passing unit and integration tests (TEST_RESULTS.md). Those prove Level 1 (feature complete) for most areas, and
-Level 2 only where a test drives the real thing.
+**120 / 1000, Incomplete, not certifiable** (2026-12-22). 9 tests passed with evidence, 3 failed (one of them a
+security test), 2 are blocked and 58 haven't run. The first baseline (2026-12-21) was 15. The number says how much is
+*verified against acceptance criteria*, not how much is built: the code also has 23,596 passing unit and integration
+tests (TEST_RESULTS.md), which prove Level 1 for most areas and Level 2 where a test drives the real thing.
 
 ## Categories and weights
 

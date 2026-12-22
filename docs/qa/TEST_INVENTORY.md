@@ -1,7 +1,7 @@
 # Test Inventory
 
-*Generated from `docs/qa/benchmark.json` (the source of truth; edit that file, not this table). Commit `ed09178`,
-2026-12-21. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
+*Generated from `docs/qa/benchmark.json` (the source of truth; edit that file, not this table). Updated
+2026-12-22. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
 TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run yet, says why), not run.*
 
 ## C01 Core intelligence and reasoning (80 points)
@@ -22,7 +22,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C02-T02 | An update replaces the old fact; a contradiction is resolved, not duplicated | `core/user_memory_manager.py` | 15 | Zac's PC | not run |
 | C02-T03 | A delete removes the fact from the store, the search index and new backups | `core/recall_index.py` | 15 | Zac's PC | not run |
 | C02-T04 | The same fact said twice is kept once | `core/user_memory_manager.py` | 10 | cloud (no hardware) | not run |
-| C02-T05 | Two profiles never see each other's memories through the API | `server/app.py` | 25 | cloud (no hardware) | not run |
+| C02-T05 | Two profiles never see each other's memories through the API | `server/app.py` | 25 | cloud (no hardware) | passed |
 
 ## C03 Tool use and execution (90 points)
 
@@ -52,7 +52,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C05-T02 | Speech recognition in a noisy room | `core/voice_manager.py` | 10 | Zac's PC | not run |
 | C05-T03 | Text-to-speech works with the network off | `core/voice_manager.py` | 10 | Zac's PC | not run |
 | C05-T04 | MP3 upload from the phone, then every screen still loads (regression D-001) | `server/app.py` | 15 | Zac's Android phone | blocked |
-| C05-T05 | Corrupted and oversized audio is refused with a clear message | `server/app.py` | 10 | cloud (no hardware) | not run |
+| C05-T05 | Corrupted and oversized audio is refused with a clear message | `server/app.py` | 10 | cloud (no hardware) | passed |
 | C05-T06 | Speaking over MIA interrupts her reply | `core/speech_split.py` | 10 | Zac's PC | not run |
 
 ## C06 Knowledge and information retrieval (60 points)
@@ -108,10 +108,10 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C11-T01 | Every route needs a sign-in except the listed public ones | `server/app.py` | 15 | cloud (no hardware) | not run |
-| C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | not run |
-| C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | not run |
-| C11-T04 | Errors are reported and logged without secrets | `core/logger.py` | 5 | cloud (no hardware) | not run |
+| C11-T01 | Every route needs a sign-in except the listed public ones | `server/app.py` | 15 | cloud (no hardware) | passed |
+| C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | failed |
+| C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | failed |
+| C11-T04 | Errors are reported and logged without secrets | `core/logger.py` | 5 | cloud (no hardware) | passed |
 | C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | Zac's PC | not run |
 
 ## C12 User interface and experience (40 points)
@@ -127,19 +127,19 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C13-T01 | Authentication bypass attempts on every route fail | `server/app.py` | 15 | cloud (no hardware) | not run |
-| C13-T02 | Path traversal through uploads and file names fails | `server/app.py` | 10 | cloud (no hardware) | not run |
+| C13-T01 | Authentication bypass attempts on every route fail | `server/app.py` | 15 | cloud (no hardware) | passed |
+| C13-T02 | Path traversal through uploads and file names fails | `server/app.py` | 10 | cloud (no hardware) | passed |
 | C13-T03 | Instructions inside documents and web pages never trigger a write | `core/assistant_chat.py` | 20 | Zac's PC | not run |
 | C13-T04 | No secrets in the repository, logs or error messages | `android-phone/` | 15 | cloud (no hardware) | failed |
 | C13-T05 | Backups are encrypted and restore | `core/backup_manager.py` | 10 | cloud (no hardware) | not run |
-| C13-T06 | One person's data never reaches another's view | `server/app.py` | 10 | cloud (no hardware) | not run |
+| C13-T06 | One person's data never reaches another's view | `server/app.py` | 10 | cloud (no hardware) | passed |
 
 ## C14 Stability, performance and endurance (60 points)
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C14-T01 | Cold and warm start measured on the PC | `core/application.py` | 5 | Zac's PC | not run |
-| C14-T02 | 1,000 consecutive requests with no errors | `server/app.py` | 15 | cloud (no hardware) | not run |
+| C14-T02 | 1,000 consecutive requests with no errors | `server/app.py` | 15 | cloud (no hardware) | passed |
 | C14-T03 | 24 hours with no memory growth | `server/app.py` | 15 | Zac's PC | not run |
 | C14-T04 | 72 hours of continuous operation | `server/app.py` | 15 | Zac's PC | not run |
 | C14-T05 | 20 forced restarts with no data loss | `core/store_lock.py` | 10 | Zac's PC | not run |
