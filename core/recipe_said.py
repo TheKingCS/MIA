@@ -28,6 +28,9 @@ _SHOW = re.compile(r"^\s*(?:hey mia,?\s+)?(?:can you\s+|please\s+)?(?:(?:show|re
                    r"(?:\s+for\s+(?P<serves>\d{1,2})(?:\s+people)?)?\s*[?.!]*\s*$", re.I)
 _USING = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what|which) (?:of my |of our )?recipes (?:use|have|call for|need|"
                     r"include|are made with|with)\s+(?P<food>[a-z' -]{2,30}?)(?:\s+in (?:them|it))?\s*[?.!]*\s*$", re.I)
+# "what can I make with chicken and rice" (sweep 326: the model's): his recipes using every food named
+_MAKE_WITH = re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:some |the )?"
+                        r"(?P<food>[a-z' -]{2,30}? and [a-z' -]{2,30}?)\s*[?.!]*\s*$", re.I)
 
 
 def _named(context, words: str):
@@ -99,17 +102,27 @@ def show(context, words: str) -> Optional[str]:
 
 
 def using(context, words: str) -> Optional[str]:
-    """His recipes with the food named among their ingredients; None when the words aren't that question."""
-    found = _USING.match(str(words or "").replace("’", "'"))
+    """His recipes with the food named among their ingredients, or with every food named in "what can I make with
+    chicken and rice" (`_MAKE_WITH`, sweep 326); None when the words aren't that question."""
+    said = str(words or "").replace("’", "'")
+    found = _USING.match(said) or _MAKE_WITH.match(said)
     kitchen = getattr(context, "kitchen", None)
     if not found or kitchen is None:
         return None
     food = found.group("food").strip().lower()
-    stem = re.sub(r"(?:es|s)$", "", food)
-    pattern = re.compile(rf"\b{re.escape(stem)}(?:s|es)?\b", re.I)
-    hits = [r for r in kitchen.all_recipes() if not getattr(r, "locked", False)
-            and any(pattern.search(str(i.get("name") or "")) for i in (r.ingredients or []))]
+    foods = [f.strip() for f in re.split(r",? and |, ", food) if f.strip()] if found.re is _MAKE_WITH else [food]
+
+    def _has(recipe, one):
+        """Whether a recipe's ingredients name the food (its plural too)."""
+        stem = re.sub(r"(?:es|s)$", "", one)
+        pattern = re.compile(rf"\b{re.escape(stem)}(?:s|es)?\b", re.I)
+        return any(pattern.search(str(i.get("name") or "")) for i in (recipe.ingredients or []))
+
+    hits = [r for r in kitchen.all_recipes() if not getattr(r, "locked", False) and all(_has(r, f) for f in foods)]
     if not hits:
+        if len(foods) > 1:
+            return (f"None of your saved recipes use both {' and '.join(foods)}. Say \"what recipes use "
+                    f"{foods[0]}\" for the ones with {foods[0]} alone.")
         return f"None of your saved recipes use {food}."
     return f"Your recipes with {food}: " + ", ".join(r.name for r in hits[:12]) + "."
 

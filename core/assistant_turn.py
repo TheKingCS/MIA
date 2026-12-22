@@ -11105,6 +11105,9 @@ _OWN_TOOLS = (
     ("list_recipes", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what recipes (?:do|have) (?:i|we)(?: got| saved| have)?|(?:list|"
                                 r"show(?: me)?|read(?: me)?) (?:all )?(?:of )?(?:my|our) (?:saved )?recipes|what(?:'s| is| are) "
                                 r"in (?:my|our) recipe (?:box|book)|what recipes are saved)\s*[?.!]*\s*$", re.I), False),
+    # "what can I make with chicken and rice" (sweep 326: the model's): his recipes with both
+    ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) "
+                                 r"(?:some |the )?[a-z' -]{2,30}? and [a-z' -]{2,30}?\s*[?.!]*\s*$", re.I), True),
     ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what|which) (?:of my |of our )?recipes (?:use|have|call for|"
                                  r"need|include|are made with|with)\s+[a-z' -]{2,30}?(?:\s+in (?:them|it))?\s*[?.!]*\s*$",
                                  re.I), True),
