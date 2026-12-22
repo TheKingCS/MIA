@@ -83,7 +83,8 @@ def say(context, today: Optional[date] = None) -> str:
     unpaid; one past its date and not delivered yet said as that, never as money overdue), the delivered one longest
     past due named to chase (`to_chase`), orders with no price yet ("and N more" past three), money people owe him
     personally (`_ious`, DEC-0301; said first when no order is owed, sweep 195), and a rental with no rent logged
-    yet this month (`_rent_not_in`)."""
+    yet this month (`_rent_not_in`). Nothing owed at all says no orders or IOUs are open, when IOUs are kept (sweep
+    313: it had named orders alone)."""
     from core.business_actions import _paid
     from core.region import money
 
@@ -99,7 +100,9 @@ def say(context, today: Optional[date] = None) -> str:
         # people who owe him, first (sweep 195: "Nobody owes you anything" came before "Owed to you: Tom $100")
         return lent + " Nothing's owed on your orders." + _rent_not_in(context, today)
     if not got["lines"]:
-        said = "Nobody owes you anything on your orders right now."
+        # sweep 313: "who owes me money" said orders alone, as if IOUs weren't kept
+        said = ("Nobody owes you anything right now: no open orders or IOUs." if getattr(context, "ious", None)
+                is not None else "Nobody owes you anything on your orders right now.")
     else:
         n = len(got["lines"])
         said = (f"{fmt(got['total'])} is owed on {n} order{'s' if n != 1 else ''}: "
