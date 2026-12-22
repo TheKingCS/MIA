@@ -13735,6 +13735,32 @@ _ASSET_PARTS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what parts (?:does|do) (?:
 # to say it that way, and it went to the model), only when the asset is one of his
 _ASSET_USES = re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )(?P<a>[a-z][a-z0-9' -]{1,30}?) (?:uses|takes) (?:the |a |an |"
                          r"that )?(?P<p>[a-z0-9][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
+# "what's my homework?": this week's homework for each learning path he's on (core/paths.ensure_homework; sweep 307:
+# "teach me guitar" says it's in Missions, and the question went to the model)
+_HOMEWORK_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:my|this week's|the) (?:homework|practice homework|"
+                           r"homework this week|assignments?)(?: this week| for this week)?|what (?:homework|practice) do i "
+                           r"(?:have|need to do)(?: this week)?|do i have (?:any )?homework(?: this week)?)\s*[?.!]*\s*$",
+                           re.I)
+
+
+def _homework_said(context) -> Optional[str]:
+    """This week's homework missions from his learning paths (core/paths.ensure_homework), each with its objectives'
+    progress ("Practise on 5 days: 1 of 5"); that he has none when he's on no path; None with no paths here."""
+    from core import paths
+
+    if getattr(context, "paths", None) is None or getattr(context, "missions", None) is None:
+        return None
+    found = [m for m in paths.ensure_homework(context) if m is not None]
+    if not found:
+        return "No homework: you're not on a learning path. Say \"teach me guitar\" (or another skill) to start one."
+    parts = []
+    for mission in found:
+        done = " (done)" if mission.status == "completed" else ""
+        goals = "; ".join(f"{o.description}: {o.progress:g} of {o.target:g}" for o in mission.objectives)
+        parts.append(f"{mission.name}{done}" + (f": {goals}" if goals else ""))
+    return "This week's homework: " + ". ".join(parts) + "."
+
+
 # his shop materials by voice (sweep 300: each went to the model): "what materials do I have", "how much walnut do
 # I have", "I used 2 boards of walnut", "add 10 boards of walnut to my materials" (`_materials_said`)
 _MATERIALS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|shop supplies|building supplies|lumber) do (?:i|we) "
@@ -14164,7 +14190,8 @@ def _own_tool_reply(context, prompt: str):
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
     (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what can I make
-    with eggs and cheese?" from his recipes (core/recipe_said.make_with), sweep 306; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    with eggs and cheese?" from his recipes (core/recipe_said.make_with), sweep 306; "what's my homework?" from his
+    learning paths (`_HOMEWORK_ASK`), sweep 307; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14922,6 +14949,14 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    if _HOMEWORK_ASK.match(said):
+        try:  # "what's my homework?" (sweep 307)
+            homework = _homework_said(context)
+        except Exception:
+            log.exception("Couldn't read his homework")
+            homework = None
+        if homework:
+            return homework
     from core import recipe_said as _recipe_said
 
     try:  # "what can I make with eggs and cheese?" from his own recipes (sweep 306)
