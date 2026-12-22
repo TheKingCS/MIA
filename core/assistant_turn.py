@@ -2071,6 +2071,11 @@ _SLEPT = re.compile(r"^\s*(?:i |we )?(?:only |just |barely |finally )?(?:slept|g
                     r"barely |like )?(?P<n>\d{1,2}(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
                     r"twelve)(?P<half> and a half)? (?:hours?|hrs?)(?P<of> of sleep)?(?: last night| (?:on )?(?P<night>"
                     r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)(?: night)?)?\s*[.!]?\s*$", re.I)
+# "I went to bed at 11 and woke up at 6" (sweep 331: the model's): the hours between, as last night's sleep
+_BED_WAKE = re.compile(r"^\s*(?:i |we )?(?:went to (?:bed|sleep)|fell asleep|got to bed) (?:at |around |about )?(?P<b>\d{1,2})"
+                       r"(?::(?P<bm>\d\d))? ?(?P<bp>am|pm)?(?: last night)?,? (?:and |then )?(?:i )?(?:woke up|got up|was up)"
+                       r" (?:at |around |about )?(?P<w>\d{1,2})(?::(?P<wm>\d\d))? ?(?P<wp>am|pm)?(?: this morning)?"
+                       r"\s*[.!]?\s*$", re.I)
 # water drunk and steps walked (DEC-0302, Zac 2026-12-04): said and asked
 _COUNT_WORD = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "half a": 0.5}
 _DRANK = re.compile(r"^\s*(?:i |i've |i have )?(?:just )?(?:drank|drunk|had|finished|log|add|record) (?:another )?(?P<n>\d+(?:\.\d+)?|a|an|"
@@ -2130,7 +2135,8 @@ def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
     night's, sweep 269; a timed outing said "I went for a 30 minute bike ride" logged as a workout, `_WENT_FOR`, sweep
     294; a lift said with its weight, "I benched 185 for 5", `_LIFT_SAID`, its record asked, "what's my bench max",
-    `_LIFT_MAX`, and minutes on a machine, "log 45 minutes on the bike", `_MINUTES_ON`, sweep 323): the time and the
+    `_LIFT_MAX`, and minutes on a machine, "log 45 minutes on the bike", `_MINUTES_ON`, sweep 323; a bedtime and a
+    waking, "I went to bed at 11 and woke up at 6", as the hours slept, `_BED_WAKE`, sweep 331): the time and the
     date ("I'm not sure what
     time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
     planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud; "how long until
@@ -2314,6 +2320,16 @@ def _everyday_reply(context, prompt: str):
             lead = f"{roosters} rooster{'s' if roosters != 1 else ''} (and {hens} hen{'s' if hens != 1 else ''})"
         return (f"{lead}, from your Chickens records" + (f": {each}." if len(flocks) > 1 or flocks[0].breed else ".")
                 + " Meat birds in a batch are counted on their own.")
+    bed = _BED_WAKE.match(said)
+    if bed:  # sweep 331: a bedtime and a waking said, as the hours slept last night
+        b, w = int(bed.group("b")) % 12, int(bed.group("w")) % 12
+        b_pm = (bed.group("bp") or "").lower() == "pm" or (not bed.group("bp") and int(bed.group("b")) >= 6)
+        w_pm = (bed.group("wp") or "").lower() == "pm"
+        start = (b + (12 if b_pm else 0)) * 60 + int(bed.group("bm") or 0)
+        end = (w + (12 if w_pm else 0)) * 60 + int(bed.group("wm") or 0)
+        hours = round(((end - start) % (24 * 60)) / 60, 2)
+        if 0 < hours <= 16:
+            said = f"I slept {hours:g} hours last night"
     slept = _SLEPT.match(said)
     if slept and getattr(context, "health", None) is not None and (slept.group("of") or re.search(r"\bslept\b", said, re.I)) and \
             "log_sleep" in getattr(context.assistant_actions, "_actions", {"log_sleep": 1}):

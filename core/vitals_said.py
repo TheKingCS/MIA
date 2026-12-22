@@ -120,6 +120,14 @@ _LOST = re.compile(_LEAD + r"how (?:much|many pounds|many kilos|many lbs?)(?: we
 _GOAL = re.compile(_LEAD + r"(?:set|make) (?:a |my )?(?:weight |new )?goal (?:to|of) (?:lose|losing|drop|dropping|"
                    r"gain|gaining|get(?:ting)? down to|weigh|reach) [^?]{1,40}$", re.I)
 # sweep 273 (each went to the model, or to an upkeep answer): the last dose of one, today's doses of one, and one run out
+# the common over-the-counter medicines by name (sweep 331: "I took 2 ibuprofen" went to the model, and "when did I
+# last take ibuprofen" with none kept said "that isn't one of your upkeep tasks")
+_OTC = re.compile(r"^(?:ibuprofen|advil|motrin|tylenol|acetaminophen|aleve|naproxen|aspirin|excedrin|benadryl|zyrtec|"
+                  r"claritin|allegra|tums|pepto(?:-bismol)?|dayquil|nyquil|melatonin|sudafed|mucinex|imodium)s?$", re.I)
+# "I took 2 ibuprofen", "I took an advil", "took two tylenol" (sweep 331)
+_TOOK_SOME = re.compile(_LEAD + r"(?:i )?(?:just )?took (?P<n>\d|a|an|one|two|three|four) (?:pills? of |tablets? of |"
+                        r"doses? of )?(?P<what>[a-z][a-z-]{2,20}?)(?: (?:pills?|tablets?|caplets?|gel ?caps?))?"
+                        r"(?: (?:this morning|tonight|today|just now|now|for (?:my|a) [a-z ]{3,20}))?\s*[.!]*\s*$", re.I)
 _LAST_DOSE = re.compile(_LEAD + r"(?:when (?:did i (?:last )?take|was the last time i took|was my last dose of|did i have) "
                         r"(?:my |the )?(?P<what>[a-z][a-z0-9 -]{1,30}?)(?: last)?)\s*[?.!]*\s*$", re.I)
 _DOSES_TODAY = re.compile(_LEAD + r"how (?:much|many)(?: doses of| pills of)? (?:my |the )?(?P<what>[a-z][a-z0-9 -]{1,30}?) "
@@ -205,7 +213,8 @@ def _dose_time(at: str, today: date) -> str:
 
 def _doses_said(context, said: str, today: date) -> Optional[str]:
     """Sweep 273, one of his medications by name (`_meds_named`; None for a name he doesn't keep, so the words go on):
-    "when did I last take ibuprofen?" is its last dose logged, in words; "how much ibuprofen have I taken today?" is
+    "when did I last take ibuprofen?" is its last dose logged, in words (a common one he doesn't keep, `_OTC`, said
+    so: sweep 331); "how much ibuprofen have I taken today?" is
     today's doses and the last one's time; "I'm out of ibuprofen" puts it on the grocery list (add_grocery_item,
     undoable)."""
     store = _store(context)
@@ -214,6 +223,9 @@ def _doses_said(context, said: str, today: date) -> Optional[str]:
         return None
     what = found.group("what").strip()
     meds = _meds_named(context, what) if what.lower() not in _ALL_OF_THEM | _ONE_OF_THEM else []
+    if not meds and found.re is not _MED_OUT and _OTC.match(what):  # sweep 331: one he doesn't keep, said so
+        return (f"{what[:1].upper() + what[1:]} isn't one of your medications, so I have no doses of it. Say \"add "
+                f"{what.lower()} as needed\" and I'll keep each dose you tell me.")
     if len(meds) != 1:
         return None
     med = meds[0]
@@ -237,7 +249,7 @@ def _doses_said(context, said: str, today: date) -> Optional[str]:
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """His blood pressure kept or read, a medication's last dose and today's doses asked or one run out
     (`_doses_said`, sweep 273), his medications asked (`_MEDS_ASK`, sweep 209), a medication added with its times ("add my blood pressure pill, taken at 8
-    am", `_ADD`, sweep 208; or "as needed", `_ADD_AS_NEEDED`, sweep 249; or with a dose and a part of the day, "10 mg every
+    am", `_ADD`, sweep 208; "I took 2 ibuprofen", `_TOOK_SOME`, a dose of the one he keeps by that name, sweep 331; or "as needed", `_ADD_AS_NEEDED`, sweep 249; or with a dose and a part of the day, "10 mg every
     morning", `_ADD_PART`, sweep 301), when one is taken ("when do I take my pill?", `_WHEN_TAKE`, sweep 301), a dose taken or asked about ("my pill" with several kept is asked which, sweep 235;
     "my meds" with none listed says so, sweep 249), the last blood pressure readings (`_bp_last`, sweep 249), the
     weight lost, or a weight goal set (see the module), or None for anything else."""
@@ -305,6 +317,15 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     dosed = _doses_said(context, said, today)  # "when did I last take ibuprofen?", "how much ... today?" (sweep 273)
     if dosed is not None:
         return dosed
+    some = _TOOK_SOME.match(said)
+    if some and _store(context) is not None:  # "I took 2 ibuprofen" (sweep 331)
+        what = some.group("what").strip()
+        meds = _meds_named(context, what)
+        if len(meds) == 1:
+            return context.assistant_actions.execute(context, "took_medication", {"name": meds[0]["name"]})
+        if not meds and _OTC.match(what):
+            return (f"{what[:1].upper() + what[1:]} isn't one of your medications yet. Say \"add {what.lower()} as "
+                    "needed\", then \"I took my " + what.lower() + "\" each time, and I'll keep the doses and when.")
     found = _TOOK.match(said) or _DID.match(said)
     if found and _store(context) is not None and found.group("what").strip().lower() in _ONE_OF_THEM:
         active = [m["name"] for m in _store(context).meds if m.get("active", True) not in (False, "no")]
