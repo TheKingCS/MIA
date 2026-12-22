@@ -12240,13 +12240,18 @@ _TRIP_EVE = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do i need|should i (?:pac
                        r"am i packed|before i go|what(?:'s| is) left to pack(?: for (?:my |the )?(?:\w+ )?trip)?)"
                        r"\s*[?.!]*\s*$", re.I)
 # "I forgot the milk at the store": the grocery list, as "we're out of milk" (a hundred-and-twenty-first mixed sweep)
+# "we're out of milk", "I need more milk" (sweep 320): a grocery word, or a thing in his pantry or on his list
 _FORGOT_AT_STORE = re.compile(r"^\s*(?:hey mia,?\s+)?(?:i|we) forgot (?:to (?:get|buy|grab|pick up) )?(?:the |some )?"
                               r"([a-z][a-z' ,-]{1,40}?) (?:at|from) the (?:store|grocery store|market|shop)\s*[.!]*\s*$",
                               re.I)
 _OUT_OF = re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:looks like|so|well|ugh),?\s+)?(?:we'?re|i'?m|we are|i am|we|i)\s+"
                      r"(?:all |completely |totally |almost |nearly )?(?:out of|ran out of|have run out of|are out of|"
                      r"are almost out of|almost ran out of|(?:are |is )?(?:running |getting )?low on|(?:are )?running out "
-                     r"of|(?:just )?used (?:up )?the last of|finished (?:off )?the last of|used up)\s+(?:the |our |my )?"
+                     r"of|(?:just )?used (?:up )?the last of|finished (?:off )?the last of|used up|"
+                     # "I need more milk", "we need to buy some paper towels" (sweep 320: the model's); its grocery
+                     # words only, never "I need some coffee" (a cup now)
+                     r"(?:still )?need (?:more|to (?:get|buy|pick up) (?:more|some)))"
+                     r"\s+(?:the |our |my )?"
                      # "I used the last of the eggs" (sweep 237: the model's)
                      r"([a-z][a-z' ,-]{1,40}?)\s*(?:again|now|today|this morning)?\s*[.!]*\s*$", re.I)
 # "plan tacos for dinner tomorrow", "let's have the chili for supper on Friday" (sweep 237: the model's): plan_meal
