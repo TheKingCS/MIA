@@ -4467,6 +4467,11 @@ _OWN_TOOLS = (
                              r"till|before) (?:my|our|the) [a-z][a-z' ]{1,30}? (?:is |gets )?paid off|how long (?:will it "
                              r"take )?to pay off (?:my|our|the) [a-z][a-z' ]{1,30}?|when (?:do|will) "
                              r"(?:i|we) (?:have|get) (?:my|our|the) [a-z][a-z' ]{1,30}? paid off)\s*[?.!]*\s*$", re.I), True),
+    # sweep 316: "what if I paid 100 extra on the truck loan" (the model's): that debt with the extra a month
+    ("debt_free", re.compile(r"^\s*(?:hey mia,? )?(?:what if|what happens if|how much sooner if) (?:i|we) (?:paid|pay|put|"
+                             r"added|threw) (?:an )?(?:extra )?\$?\d[\d,]*(?:\.\d{1,2})?(?: dollars| bucks)? (?:extra |more )?"
+                             r"(?:a month |each month |every month )?(?:on|toward|towards|to|into) (?:my|our|the) [a-z][a-z' "
+                             r"]{1,30}?(?: (?:a|each|every) month)?\s*[?.!]*\s*$", re.I), True),
     # the sixteenth live sweep (2026-12-01): his upkeep, his week and his tomorrow, in code
     ("maintenance_last_done", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:did|have) (?:i|we) last (?:change|changed|do|did|replace|"
                                          r"replaced|service|serviced|clean|cleaned|check|checked|rotate|rotated|"
@@ -11210,6 +11215,11 @@ _OWN_TOOLS = (
                                  r"|(?:show|list|read) (?:me )?(?:my|our) (?:house ?work |house )?chores|what (?:chores|"
                                  r"housework) (?:are|is) (?:still )?(?:left|open|undone|not done)(?: this week)?)"
                                  r"\s*[?.!]*\s*$", re.I), False),
+    # sweep 316: "how much do I have saved for the tractor", "when will I have enough for the tractor" (the model's)
+    ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:do|have) (?:i|we) (?:got |have )?saved (?:up )?"
+                                     r"(?:toward|towards|for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?|when (?:will|do|can) "
+                                     r"(?:i|we) (?:have|get to) enough (?:saved )?(?:for|toward|towards) (?:the|a|an|my|our) "
+                                     r"[a-z][a-z' -]{1,30}?)\s*[?.!]*\s*$", re.I), False),
     ("get_savings_goals", re.compile(r"^\s*(?:hey mia,? )?how much (?:have|did) (?:i|we) save(?:d)? (?:up )?(?:toward|towards|"
                                      r"for) (?:the|a|an|my|our) [a-z][a-z' -]{1,30}?\s*[?.!]*\s*$", re.I), False),
     # sweep 239: "how close am I to the tractor goal", "how's my tractor fund coming" (the model's)

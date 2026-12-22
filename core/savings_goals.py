@@ -448,7 +448,8 @@ def reply(context, said: str) -> Optional[str]:
     "I want to save $5000 by summer" one named by its date (a date it reads and $100 or more; "in my emergency fund
     by June" names it);
     "I put $300 into the house fund" (or "took ... out of") counts it, only for a goal his words name as savings
-    (`_named_goal`: never "for house insurance"); "put $50 in savings" with no goal named says there's none yet, or
+    (`_named_goal`: never "for house insurance"), or "put 200 toward the tractor" with a goal's whole name after
+    "toward" (sweep 316); "put $50 in savings" with no goal named says there's none yet, or
     asks which (sweep 195), and "how much do I have saved" or "how much is in my emergency fund" are asked questions.
     "On track" and "<x> goal" questions need a savings word or a goal's
     own name ("am I on track for my guitar practice?" isn't one). An amount with a date or a pace said is worked out
@@ -508,6 +509,12 @@ def reply(context, said: str) -> Optional[str]:
     moved = _PUT.fullmatch(text) or _TOOK.fullmatch(text)
     if moved:
         goal = _named_goal(budget.all_savings_goals(), moved.group("name"))  # a goal his words name as savings
+        if goal is None and moved.re is _PUT and re.search(r" towards? ", text):
+            # "put 200 toward the tractor" (sweep 316: only noted): a goal's whole name after "toward" is that goal's,
+            # with no "fund" said; never only its last words, so "toward the truck loan" stays the debt's
+            wanted = _clean_goal_words(moved.group("name"))
+            whole = [g for g in budget.all_savings_goals() if wanted and _clean_goal_words(g.name) == wanted]
+            goal = whole[0] if len(whole) == 1 else None
         amount = _amount(moved.group("amount"))
         if goal is None and amount and _clean_goal_words(moved.group("name")) == "" \
                 and _SAVINGS_WORD.search(moved.group("name")):
