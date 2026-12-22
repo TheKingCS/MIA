@@ -2835,6 +2835,15 @@ _SOLD_EGGS_SOME = re.compile(r"^\s*(?:i |we )?(?:just )?sold (?:some |the |our |
 _GOT_PAID = re.compile(r"^\s*(?:i |we )?(?:just )?got paid (?:about |around )?\$?\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars)?"
                        r"(?: (?P<d>today|this morning|yesterday))?(?: (?:for|to) (?:the |my |some )?(?P<f>[a-z0-9][a-z0-9' -]"
                        r"{1,40}?))?(?: (?P<d2>today|yesterday))?(?:,? (?:but|and) [^?]{2,60})?\s*[.!]?\s*$", re.I)
+# sweep 322: "I made 150 mowing a lawn", "I earned $60 from the yard sale" (only noted): side money, kept as income;
+# the amount must be money ("$", "dollars", or work said with -ing or "from"), never "I made 12 muffins for the sale"
+_MADE_DOING = re.compile(r"^\s*(?:i |we )?(?:just )?(?:made|earned|pulled in|brought in) (?:"
+                         r"\$\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: (?:dollars|bucks))?|(?P<b>\d[\d,]*(?:\.\d{1,2})?) (?:dollars|bucks))"
+                         r" (?:(?:from|for|on|doing|by) (?P<w>[a-z][a-z' -]{1,40}?)|(?P<g>[a-z]+ing(?: [a-z][a-z' -]{0,40}?)?))"
+                         r"(?: (?P<d>today|yesterday|this morning))?\s*[.!]?\s*$|"
+                         r"^\s*(?:i |we )?(?:just )?(?:made|earned) (?P<c>\d[\d,]*(?:\.\d{1,2})?) (?:(?:from|doing) (?P<w2>[a-z]"
+                         r"[a-z' -]{1,40}?)|(?P<g2>[a-z]+ing(?: [a-z][a-z' -]{0,40}?)?))(?: (?P<d2>today|yesterday|this "
+                         r"morning))?\s*[.!]?\s*$", re.I)
 # sweep 288: "I got a 40 dollar refund from Amazon" (only noted): money back, kept as income
 _GOT_REFUND = re.compile(r"^\s*(?:i |we )?(?:just )?(?:got|received) (?:a |an )?\$?\s?(?P<a>\d[\d,]*(?:\.\d{1,2})?)(?: dollars?)?"
                          r" refund(?: back)?(?: (?:from|for) (?P<f>[A-Za-z0-9][\w' &-]{1,30}?))?(?: (?P<d>today|yesterday))?"
@@ -2964,7 +2973,8 @@ def _told_reply(context, prompt: str):
     """What he tells MIA about the homestead, kept through its own tools and actions (each undoable; money owed to him
     with the amount in words, "owes me 20 dollars", sweep 271; a job said as its verb on one of his items, "I watered
     the tomato bed", marks its one task of that job done, `_upkeep_on_item`, sweep 277; a refund with its amount,
-    "I got a 40 dollar refund from Amazon", is income, `_GOT_REFUND`, sweep 288; a payment on a debt said without "$",
+    "I got a 40 dollar refund from Amazon", is income, `_GOT_REFUND`, sweep 288; side money, "I made 150 mowing a lawn",
+    is income named for the work, `_MADE_DOING`, sweep 322; a payment on a debt said without "$",
     "I paid 200 on the chase card", is that debt's, sweep 295). Sweep 240: a part
     replaced with no task for it is a dated note on his machine (`_his_asset`, never a garden bed), and a part's size
     kept and asked (`_PART_SAID`, `_PART_ASK`). A bill said with
@@ -3418,6 +3428,20 @@ def _told_reply(context, prompt: str):
             if "yesterday" in ((found.group("d") or "") + (found.group("d2") or "")).lower():
                 args["date"] = "yesterday"
             return actions.execute(context, "add_income", args)
+        found = _MADE_DOING.match(said)
+        if found and has("add_income") and getattr(context, "budget", None) is not None:  # side money (sweep 322)
+            amount = float((found.group("a") or found.group("b") or found.group("c")).replace(",", ""))
+            work = (found.group("w") or found.group("g") or found.group("w2") or found.group("g2") or "").strip()
+            when = (found.group("d") or found.group("d2") or "").lower()
+            day = re.search(r"\s+(today|yesterday|this morning)$", work, re.I)  # "babysitting yesterday": the day's
+            if day:
+                when, work = day.group(1).lower(), work[:day.start()]
+            work = re.sub(r"^(?:the|a|an|my|our|some)\s+", "", work, flags=re.I)  # "from the yard sale": Yard sale
+            if amount > 0 and work and not re.search(r"\beggs?\b", work, re.I):  # eggs: the egg sale's own words
+                args = {"amount": amount, "category": "Other", "description": work[:1].upper() + work[1:]}
+                if when == "yesterday":
+                    args["date"] = "yesterday"
+                return actions.execute(context, "add_income", args)
         found = _GOT_REFUND.match(said)
         if found and has("add_income") and getattr(context, "budget", None) is not None:
             source = (found.group("f") or found.group("f2") or "").strip()
