@@ -1038,7 +1038,12 @@ _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?
 _SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?))"
                            r"\s+at\s+the\s+(?P<store>"  # a bare number too: "I spent 45 at the feed store" (sweep 289)
                            r"[a-z][a-z'-]*(?: [a-z][a-z'-]*){0,2} (?:store|shop|market|co-op|mill|stand|supply|"
-                           r"pharmacy|bakery|butcher|nursery|auction|sale barn|flea market))"
+                           r"pharmacy|bakery|butcher|nursery|auction|sale barn|flea market)|"
+                           # sweep 310: "I spent $180 at the vet" went to the model (never "the gas station":
+                           # the twenty-second review kept "$5 at the gas station on snacks" off Transportation)
+                           r"(?:vet|vet's|vets|animal hospital|doctor|doctor's|dentist|dentist's|eye doctor|mechanic|"
+                           r"mechanic's|car wash|barber|barbershop|salon|hospital|clinic|urgent care|"
+                           r"pharmacy|post office|dmv|farrier|groomer|groomer's))"
                            r"(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$", re.I)
 _NOT_A_STORE = re.compile(r"^(?:Christmas|Easter|Thanksgiving|Halloween|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|"
                           r"Sunday|January|February|March|April|May|June|July|August|September|October|November|"
@@ -1070,7 +1075,7 @@ _SPENT_ON = (
     # a hundred-and-sixty-fifth mixed sweep (2026-12-18): "I paid $300 for propane" had been Other
     ("Utilities", r"\b(?:propane|heating oil|kerosene|lp gas)\b"),
     ("Groceries", r"\bchicken (?:breasts?|thighs?|wings?|legs?|drumsticks?|nuggets?|tenders?)\b|\bwhole chicken\b"),
-    ("Animals & Feed", r"\b(?:feed|hay|straw|bedding|vet|chicks|scratch|oyster shell|dog food|cat food|kibble|goats?|"
+    ("Animals & Feed", r"\b(?:feed|hay|straw|bedding|vet|groomer|farrier|chicks|scratch|oyster shell|dog food|cat food|kibble|goats?|"
                        r"(?:chicken|hen|goat|pig|pet|horse|rabbit) food|food for (?:the )?(?:dogs?|cats?|chickens|hens|"
                        r"goats|pigs|horses|rabbits|animals|pets)|pet supplies|"
                        r"horses?|pigs?|piglets?|livestock|lambs?|calf|calves)\b"),
