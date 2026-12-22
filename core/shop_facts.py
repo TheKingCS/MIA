@@ -1282,7 +1282,10 @@ RULES = (
     (_NOT_WOOD + r"\b(?:grit|sandpaper)\b[^?]*\b(?:wood|finish\w*|stain\w*|furniture|cutting boards?|table|cabinets?|"
      r"deck|floors?|boards?|pine|oak|walnut|maple|smooth\w*|between coats|polyurethane|poly|varnish)\b|" + _NOT_WOOD +
      r"\bsand(?:ing)? (?:wood|a table|furniture|a cutting board|a deck|floors?|cabinets?)\b|" + _NOT_WOOD +
-     r"^\s*(?:hey mia,? )?what grit(?: sandpaper)?\s*[?.!]*\s*$",
+     r"^\s*(?:hey mia,? )?what grit(?: sandpaper)?\s*[?.!]*\s*$|" + _NOT_WOOD +
+     # sweep 333: "what grit should I start sanding with" (the model's)
+     r"^\s*(?:hey mia,? )?(?:what|which) grit (?:should|do) (?:i|you|we) (?:start|begin|finish|end)(?: sanding)?(?: with| "
+     r"on| at)?\s*[?.!]*\s*$",
      "Sandpaper: 60 to 80 grit to shape or take off old finish, 100 to 120 to smooth, 150 to 180 before a stain or "
      "finish, 220 to 320 lightly between finish coats. Don't skip more than one step, and sand with the grain."),
     # the shop's next rules (a making sweep, 2026-12-02: each went to the model)
@@ -1333,6 +1336,13 @@ RULES = (
      "3/4 in sticks) every 16 to 24 in, ends sealed with wax or paint against checking, off the ground, covered on top "
      "and open to the air on the sides. Outdoors it reaches about 12 to 15% moisture; for furniture, finish it "
      "indoors (or a kiln) to 6 to 8%. A moisture meter tells you."),
+    # a moisture content for furniture or woodworking (sweep 333: the model's)
+    (r"\bmoisture (?:content|level|percent\w*)\b[^?]*\b(?:furniture|woodworking|indoor\w*|lumber|wood|boards?|"
+     r"building|framing)\b|\bhow dry\b[^?]*\b(?:lumber|wood|boards?)\b[^?]*\b(?:furniture|woodworking|build\w*)\b",
+     "Wood's moisture content: 6 to 8% for indoor furniture and cabinets in most of the US (up to 9 to 11% in humid "
+     "coastal places), about 12 to 15% for outdoor work and air-dried lumber, under 19% for framing lumber (\"KD-19\"). "
+     "Let boards sit in the room they'll live in for a week or two before you mill them, and check with a moisture "
+     "meter."),
     # a board's own weight, never what it holds or a wall's (the review)
     (r"^(?![^?]*\b(?:hold|holds|support\w*|carry|carries|bear\w*|load|walls?|span)\b)[^?]*?(?:\b(?:weigh|weight)\b[^?]*"
      r"\b(?:2x4|2 ?by ?4|2x6|2 ?by ?6|4x4|2x8|2x10|2x12)s?\b|\b(?:2x4|2 ?by ?4|2x6|4x4|2x8|2x10|2x12)s?\b[^?]*\b(?:weigh|"

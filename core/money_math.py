@@ -61,6 +61,22 @@ def _plain(value: float) -> str:
     return f"{value:,.4f}".rstrip("0").rstrip(".")
 
 
+def _fraction_said(value: float) -> Optional[str]:
+    """Pure logic. A result as a tape measure says it, "1 3/8" for 1.375, when it's a whole number of 64ths (sweep 333:
+    "what's 3/4 plus 5/8" was "1.375"); None otherwise."""
+    from fractions import Fraction
+
+    sixty_fourths = value * 64
+    if abs(sixty_fourths - round(sixty_fourths)) > 1e-9:
+        return None
+    exact = Fraction(round(sixty_fourths), 64)
+    whole, part = divmod(abs(exact.numerator), exact.denominator)
+    sign = "-" if exact < 0 else ""
+    if not part:
+        return None
+    return sign + (f"{whole} " if whole else "") + f"{part}/{exact.denominator}"
+
+
 def _walk(node) -> float:
     """Pure logic. The value of a parsed expression of numbers and + - * / and powers (an exponent of at most
     `MAX_POWER`) only; ValueError for anything else."""
@@ -153,7 +169,9 @@ def _percent_of(words: str) -> Optional[str]:
 _COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 _COUNT = r"(\d+|two|three|four|five|six|seven|eight|nine|ten)"
 _SUM = r"\$?(\d[\d,]*(?:\.\d{1,2})?)(?:\s*(?:dollars|bucks))?"
-_EV_LEAD = r"^\s*(?:hey mia,?\s*)?(?:what(?:'s| is| would be)|how much (?:is|are|would|will|do|does)|calculate|work out)?\s*"
+# "what's the cost of 3 sheets at 45 each", "what do 3 sheets at $45 each cost" (sweep 333: the model's)
+_EV_LEAD = (r"^\s*(?:hey mia,?\s*)?(?:what(?:'s| is| would be)(?: the (?:cost|price|total) (?:of|for))?|what (?:do|does|would|"
+            r"will)|how much (?:is|are|would|will|do|does)|calculate|work out)?\s*")
 _SPLIT = re.compile(r"^\s*(?:hey mia,?\s*)?(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?split(?:ting)? "
                     # "split the $60 dinner three ways" (sweep 195: kept as done, "Noted")
                     r"(?:the |a |our |this |that )?" + _SUM + r"(?: (?:dinner|lunch|breakfast|bill|check|tab|meal|"
@@ -228,8 +246,8 @@ def everyday(words: str) -> Optional[str]:
 def arithmetic(context, words: str = "") -> Optional[str]:
     """For "what is 15% of 2400?" or "128 divided by 50": the answer worked out in code (`_expression`, `_walk`), or
     what percent one number is of another (`_percent_of`), or an everyday money sum ("split 120 three ways", "the
-    tip on 64 dollars", `everyday`); None when his words aren't plain arithmetic, and "too big to work out" when the
-    numbers overflow (never a crash)."""
+    tip on 64 dollars", `everyday`); a sum of inch fractions said in fractions too ("1 3/8 (1.375)", sweep 333);
+    None when his words aren't plain arithmetic, and "too big to work out" when the numbers overflow (never a crash)."""
     share = _percent_of(words) or everyday(words)
     if share:
         return share
@@ -246,6 +264,12 @@ def arithmetic(context, words: str = "") -> Optional[str]:
         return None
     if value != value or value in (float("inf"), float("-inf")):
         return "That's too big a number for me to work out."
+    if re.search(r"\b\d+/(?:2|4|8|16|32|64)\b", str(words or "")) and re.search(
+            r"\b(?:plus|minus|times|divided|and|less)\b|[-+*]", str(words or "")):  # a sum of fractions: said in them
+        # (sweep 333), never "what is 3/4" said back as "3/4"
+        fraction = _fraction_said(value)
+        if fraction:
+            return f"That's {fraction} ({_plain(value)})."
     return f"That's {_plain(value)}."
 
 

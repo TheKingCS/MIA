@@ -5498,6 +5498,11 @@ _OWN_TOOLS = (
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"(?:the |my )?band ?saw(?: blade)? (?:keeps |is )?(?:wandering|drifting)"
         r")\s*[?.!]*\s*$", re.I), True),
+    # sweep 333: the grit to start or finish sanding with, and wood's moisture content (core/shop_facts)
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|which) grit (?:should|do) (?:i|you|we) (?:start|begin|finish|"
+                             r"end)(?: sanding)?(?: with| on| at)?|what(?:'s| is| should be) the moisture (?:content|level) "
+                             r"(?:for|of|in) (?:furniture|woodworking|indoor|framing)(?: wood| lumber| boards)?)\s*[?.!]*\s*$",
+                             re.I), True),
     # a hundred-and-twelfth mixed day (preserving troubles said as they are, 2026-12-16: 10 of 30 went to the model and
     # moldy kombucha got the house's mold; kitchen_making's PRESERVING_TWO rows for it, moldy jerky, a strong kraut and
     # soured milk; a popped lid, runny jelly, siphoning, a broken jar, floating eggs, off meat and a vinegar mother had
@@ -9961,7 +9966,9 @@ _OWN_TOOLS = (
     # everyday money sums (core/money_math.everyday, sweep 180): a split, pay for hours, a tip, a unit price, some at
     # a price each; the parse gates it
     ("arithmetic", re.compile(r"^\s*(?:hey mia,? )?(?:(?:how much is (?:it|that) (?:if (?:we|i|you) )?|can you |please )?"
-                              r"split(?:ting)? (?:the |a |our |this |that )?\$?\d[^?]{0,40}?|(?:what(?:'s| is| would be)|how much (?:is|are|would|will|"
+                              r"split(?:ting)? (?:the |a |our |this |that )?\$?\d[^?]{0,40}?|(?:what(?:'s| is| would be)"
+                              # "what's the cost of 3 sheets at 45 each", "what do 3 sheets at $45 each cost" (sweep 333)
+                              r"(?: the (?:cost|price|total) (?:of|for))?|what (?:do|does|would|will)|how much (?:is|are|would|will|"
                               r"do|does)|calculate|work out)? ?(?:the |a )?(?:\$?\d[\d,.]* (?:dollars |bucks )?(?:an|per|a) "
                               r"(?:hour|hr) for|\d[\d.]* (?:hours|hrs) at|(?:\d[\d.]* ?(?:%|percent) )?tip (?:on|for)|"
                               r"(?:price|cost) (?:per|a) [a-z]+ (?:if|when)|\d+ [a-z][a-z' ]{0,30}? at \$?\d)[^?]{0,60}?)"
