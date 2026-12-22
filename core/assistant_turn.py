@@ -4005,7 +4005,11 @@ _OWN_TOOLS = (
                               r"panels|the panels|the solar|my solar|my array|the array) (?:make|made|produce|produced|"
                               r"generate|generated)(?: (?:today|this week|this month|lately))?|how much solar (?:did|have) "
                               r"(?:i|we) (?:make|made|produce|produced|generate|generated)(?: (?:today|this week|this month|"
-                              r"lately))?|how(?:'s| is) (?:my|our) solar(?: doing| looking)?)\s*[?.!]*\s*$", re.I), False),
+                              r"lately))?|how(?:'s| is) (?:my|our) solar(?: doing| looking)?|"
+                              # sweep 324: "how much did the solar make today" (it had been read as sales "says solar")
+                              r"how much (?:did|has|have) (?:the |my |our )?(?:solar|panels|solar panels|array) (?:make|made|"
+                              r"produce|produced|generate|generated)(?: (?:today|this week|this month|lately))?)\s*[?.!]*\s*$",
+                              re.I), False),
     # "what am I working on" is core/activity_watch's (the review): only projects asked by name
     ("list_projects", re.compile(r"^\s*(?:hey mia,? )?(?:what projects am i (?:currently )?working on|what are my "
                                  r"(?:current |active |open )?projects|what projects do i have(?: going)?|list my projects)"
@@ -4120,6 +4124,10 @@ _OWN_TOOLS = (
                                   r"(?:fire)?wood|ton of pellets|therm of natural gas) (?:is|costs?|runs?|goes for) "
                                   r"(?:about |around )?\$\s?\d+(?:\.\d+)?(?: (?:here|now|around here|delivered))?"
                                   r"\s*[.!]?\s*$", re.I), True),
+    # sweep 324: "is it cheaper to heat with wood or propane" (the model's): the comparison, every fuel side by side
+    ("heat_cost", re.compile(r"^\s*(?:hey mia,? )?(?:is it|would it be|which is) cheaper (?:to heat )?(?:with |using |on )?"
+                             r"(?:wood|firewood|propane|natural gas|gas|electric(?:ity)?|a heat pump|heat pump|pellets|oil|heating oil|kerosene) or (?:wood|firewood|propane|natural gas|gas|electric(?:ity)?|a heat pump|heat pump|pellets|oil|heating oil|kerosene)(?: heat)?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?(?:is |are )?"
+                             r"(?:wood|firewood|propane|natural gas|gas|electric(?:ity)?|a heat pump|heat pump|pellets|oil|heating oil|kerosene) cheaper (?:to heat with )?than (?:wood|firewood|propane|natural gas|gas|electric(?:ity)?|a heat pump|heat pump|pellets|oil|heating oil|kerosene)\s*[?.!]*\s*$", re.I), False),
     ("heat_cost", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what(?:'s| is) )?(?:the )?cheapest (?:way to heat|heat(?:ing)?(?: fuel)?)"
                              r"(?: (?:my|the|our|a) (?:house|home|place|cabin))?(?: in (?:the )?winter)?|what(?:'s| is) the "
                              r"cheapest (?:fuel|way) to heat (?:with|my (?:house|home))|compare (?:heating|heat) "
