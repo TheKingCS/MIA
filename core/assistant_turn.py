@@ -13474,12 +13474,48 @@ _TASK_TO_EVERY_BARE = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|set up|
                                  r"(?P<every>every .+)$", re.I)
 
 
+# "add a task to clean the gutters every 6 months" (sweep 308: it became a one-time mission with "every 6 months" in
+# its name): a job on the house itself, kept on his home in Maintenance
+_HOUSE_JOB = re.compile(r"\b(?:gutters?|furnace|hvac|air filters?|ac filters?|smoke (?:alarms?|detectors?)|carbon monoxide|"
+                        r"co detectors?|water heater|dryer vents?|roof|chimney|septic|deck|caulk|downspouts?|sump pump|"
+                        r"water softener|well pump|fridge coils|refrigerator coils|range hood|garbage disposal|windows?|"
+                        r"siding|driveway|fire extinguishers?)\b", re.I)
+
+
+def _house_every(context, store, bare):
+    """For "add a task to clean the gutters every 6 months" with no machine of his named (sweep 308): a job on the
+    house itself (`_HOUSE_JOB`) goes on his home in Maintenance, the first item filed as Property, or a new "House"
+    when he has none (add_maintenance_asset, undoable); the interval in days. None for anything else, or an interval
+    in miles or hours."""
+    job = f"{bare.group('verb')} {bare.group('rest')}".strip()
+    every = re.match(r"every (?:(?P<n>\d{1,3}|a|one|two|three|four|six) )?(?P<unit>days?|weeks?|months?|years?)\s*"
+                     r"[?.!]*\s*$", bare.group("every").strip(), re.I)
+    actions = getattr(context, "assistant_actions", None)
+    if not _HOUSE_JOB.search(bare.group("rest")) or not every or actions is None:
+        return None
+    raw = (every.group("n") or "1").lower()
+    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6}.get(raw) or int(raw)
+    days = n * {"day": 1, "week": 7, "month": 30, "year": 365}[every.group("unit").lower().rstrip("s")]
+    home = next((a for a in store.all_assets() if str(getattr(a, "category", "")).lower() == "property"), None)
+    added = ""
+    if home is None:
+        added = actions.execute(context, "add_maintenance_asset", {"name": "House", "category": "Property"})
+        home = next((a for a in store.all_assets() if a.name == "House"), None)
+        if home is None:
+            return added or None
+        added = "Added your House to Maintenance. "
+    title = job[:1].upper() + job[1:]
+    return added + str(actions.execute(context, "add_maintenance_task", {"asset_name": home.name, "title": title,
+                                                                          "interval_days": days}))
+
+
 def _upkeep_every_said(context, said: str):
     """For "add an air filter change every 12000 miles for the truck" (sweep 234), or "add a task to change the
     truck's air filter every 6 months" (`_TASK_TO_EVERY`, sweep 255: it became a mission), or "add a task to rotate
     the truck tires every 6 months" (a machine of his named first, `_TASK_TO_EVERY_BARE`, sweep 264): add_maintenance_task for
-    the item named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); None when no item
-    of his is named, so a reminder or the model keeps it."""
+    the item named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); a job on
+    the house itself with no item named goes on his home (`_house_every`, sweep 308); None when no item of his is
+    named, so a reminder or the model keeps it."""
     from core.assistant_tools import resolve_by_name
 
     said = said.replace("’", "'")
@@ -13500,6 +13536,10 @@ def _upkeep_every_said(context, said: str):
             else:
                 continue
             break
+        else:  # no machine of his named: a job on the house itself goes on his home (sweep 308)
+            house = _house_every(context, store, bare)
+            if house is not None:
+                return house
     found = _UPKEEP_EVERY.match(said)
     store = getattr(context, "maintenance", None)
     actions = getattr(context, "assistant_actions", None)
