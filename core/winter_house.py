@@ -19,6 +19,8 @@ The house through a freeze, in code (a winter sweep, 2026-12-02: each went to th
 - **A winter's propane** (`propane_winter`, a sweep 2026-12-03): a house's winter heat (40 to 80 million BTU) through
   a 95% furnace, in gallons and at his price or a typical one.
 - **Banking a wood stove** (`bank_stove`): an overnight burn, safely.
+- **The cold said** (`cold_now`, sweep 332): "it's 15 degrees out" is what to do at that cold (pipes and the animals'
+  water below `RISK_F`; hoses, tender plants and water at freezing).
 
 Typical figures, said as such. Read only.
 """
@@ -105,6 +107,31 @@ def drip_tonight(context, words: str = "", now=None) -> str:
                 "unheated places are at risk. Dripping isn't needed unless a pipe has frozen before at this "
                 "temperature; disconnect the hoses outside.")
     return f"No: tonight's low is about {said_low}, above freezing."
+
+
+_COLD_NOW = re.compile(r"^\s*(?:hey mia,?\s+)?(?:it'?s|it is|its|we'?re at|we are at|the thermometer (?:says|reads|is at)) "
+                       r"(?P<minus>minus |-)?(?P<n>\d{1,2})(?: degrees?| f)?(?: (?:out|outside|out there|right now|now|"
+                       r"this morning|tonight))*\s*[.!]?\s*$", re.I)
+
+
+def cold_now(words: str = "", country: str = "US") -> Optional[str]:
+    """Pure logic. "It's 15 degrees out" (sweep 332: the model's): what to do at that cold, in Fahrenheit, as said,
+    below `RISK_F` (pipes, the animals' water, the well) or at or below freezing (hoses, tender plants, water); None
+    above freezing, for words that aren't that, or where "degrees" are Celsius (any country but the US and its
+    neighbours that say Fahrenheit: 15 degrees there is mild)."""
+    found = _COLD_NOW.match(str(words or "").replace("’", "'"))
+    if not found or str(country or "US").upper() not in ("US", "LR", "PR", "BS", "BZ", "KY", "PW", "FM", "MH"):
+        return None
+    temp = -int(found.group("n")) if found.group("minus") else int(found.group("n"))
+    if temp > 32:
+        return None
+    if temp <= RISK_F:
+        return (f"At {temp} F, pipes in unheated places can freeze: let the faucets on outside walls drip (hot and "
+                "cold), open the cabinet doors under the sinks, keep the heat at 55 F or more, and make sure the well "
+                "house or crawl space heat is on. The animals' water will ice over: break it or use heated buckets, "
+                "and give them extra hay or feed, since they burn more to stay warm.")
+    return (f"At {temp} F it's freezing: disconnect the hoses, cover tender plants (a sheet, not plastic touching the "
+            "leaves), and check the animals' water for ice. Pipes are at risk below about 20 F.")
 
 
 def keep_pipes(context=None, words: str = "") -> str:

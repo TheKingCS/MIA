@@ -14607,7 +14607,8 @@ def _own_tool_reply(context, prompt: str):
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
     (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what's my homework?" from his
     learning paths (`_HOMEWORK_ASK`), sweep 307; his job's shifts and pay (`_shift_said`), sweep 311; a tank's water reading
-    (`_grow_reading_said`), sweep 315; "do I need eggs?" and the list's count (`_grocery_ask`), sweep 330; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (`_grow_reading_said`), sweep 315; "do I need eggs?" and the list's count (`_grocery_ask`), sweep 330;
+    the cold said, "it's 15 degrees out", what to do (core/winter_house.cold_now), sweep 332; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -15365,6 +15366,11 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    from core import region, winter_house
+
+    cold = winter_house.cold_now(said, region.country_of(context) or "US")  # "it's 15 degrees out" (sweep 332)
+    if cold:
+        return cold
     try:  # "do I need eggs?", "how many items are on the list?" (sweep 330)
         grocery = _grocery_ask(context, said)
     except Exception:
