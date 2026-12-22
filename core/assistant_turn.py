@@ -13537,16 +13537,16 @@ _HOUSE_JOB = re.compile(r"\b(?:gutters?|furnace|hvac|air filters?|ac filters?|sm
 def _house_every(context, store, bare):
     """For "add a task to clean the gutters every 6 months" with no machine of his named (sweep 308): a job on the
     house itself (`_HOUSE_JOB`) goes on his home in Maintenance, the first item filed as Property, or a new "House"
-    when he has none (add_maintenance_asset, undoable); the interval in days. None for anything else, or an interval
-    in miles or hours."""
+    when he has none (add_maintenance_asset, undoable); the interval in days ("eight" and "twelve" said too, sweep
+    321). None for anything else, or an interval in miles or hours."""
     job = f"{bare.group('verb')} {bare.group('rest')}".strip()
-    every = re.match(r"every (?:(?P<n>\d{1,3}|a|one|two|three|four|six) )?(?P<unit>days?|weeks?|months?|years?)\s*"
+    every = re.match(r"every (?:(?P<n>\d{1,3}|a|one|two|three|four|six|eight|twelve) )?(?P<unit>days?|weeks?|months?|years?)\s*"
                      r"[?.!]*\s*$", bare.group("every").strip(), re.I)
     actions = getattr(context, "assistant_actions", None)
     if not _HOUSE_JOB.search(bare.group("rest")) or not every or actions is None:
         return None
     raw = (every.group("n") or "1").lower()
-    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6}.get(raw) or int(raw)
+    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "eight": 8, "twelve": 12}.get(raw) or int(raw)
     days = n * {"day": 1, "week": 7, "month": 30, "year": 365}[every.group("unit").lower().rstrip("s")]
     home = next((a for a in store.all_assets() if str(getattr(a, "category", "")).lower() == "property"), None)
     added = ""
@@ -13566,8 +13566,9 @@ def _upkeep_every_said(context, said: str):
     truck's air filter every 6 months" (`_TASK_TO_EVERY`, sweep 255: it became a mission), or "add a task to rotate
     the truck tires every 6 months" (a machine of his named first, `_TASK_TO_EVERY_BARE`, sweep 264): add_maintenance_task for
     the item named, every that many miles or hours (a meter task) or days, weeks, months or years (in days); a job on
-    the house itself with no item named goes on his home (`_house_every`, sweep 308); None when no item of his is
-    named, so a reminder or the model keeps it."""
+    the house itself with no item named goes on his home (`_house_every`, sweep 308); a number said as a word
+    ("every six months", "eight", "twelve": sweep 321) read as its number; None when no item of his is named, so a
+    reminder or the model keeps it."""
     from core.assistant_tools import resolve_by_name
 
     said = said.replace("’", "'")
@@ -13608,7 +13609,7 @@ def _upkeep_every_said(context, said: str):
         return None
     what = (found.group("what") or found.group("what2")).strip()
     raw = (found.group("n") or found.group("n2")).lower().replace(",", "")
-    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6}.get(raw) or int(raw)
+    n = {"a": 1, "one": 1, "two": 2, "three": 3, "four": 4, "six": 6, "eight": 8, "twelve": 12}.get(raw) or int(raw)
     unit = (found.group("unit") or found.group("unit2")).lower().rstrip("s")
     args = {"asset_name": asset.name, "title": what[:1].upper() + what[1:]}
     if unit == "mile":
@@ -14301,6 +14302,11 @@ _DAYS_RE = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 _PART_TIMES = {"morning": "8am", "afternoon": "2pm", "evening": "6pm", "night": "8pm"}
 
 
+_LAST_DONE_VERBS = frozenset("pump change clean check service inspect replace sharpen test flush rotate mow oil "
+                             "grease treat paint seal stain prune sweep drain fill vaccinate worm deworm shear "
+                             "trim spray wash wax tune".split())  # "when was the septic last pumped" (sweep 321)
+
+
 def reshaped(prompt: str, now=None) -> str:
     """Pure logic. A sentence put in the shape her routes read, its meaning kept (the cross-route review,
     2026-11-26): a greeting before a question set aside ("good morning, what's my week look like?" is the question);
@@ -14308,7 +14314,10 @@ def reshaped(prompt: str, now=None) -> str:
     read as "remind me every Saturday to ... at 8am", a bare hour kept in its part of the day (`_with_part`); the
     thing first ("lock up reminder at 10", `_THING_REMINDER`, sweep 299) as "remind me to lock up at 10"; "remind me
     to take the trash out in the morning" (or "this evening") as "... tomorrow morning" ("today morning" before 8, by
-    `now`, else the clock) and "... today evening" (sweep 318)."""
+    `now`, else the clock) and "... today evening" (sweep 318); "remind me to test the smoke detectors every 6 months"
+    (a house job, `_HOUSE_JOB`, every so many weeks, months or years) as "add a reminder to ..." for upkeep on his
+    home (sweep 321); "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
+    sweep 321)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14326,6 +14335,21 @@ def reshaped(prompt: str, now=None) -> str:
     if thing:  # sweep 299: "lock up reminder at 10" is "remind me to lock up at 10"
         return (f"remind me to {thing.group('what').strip()} at {thing.group('t').strip()}"
                 + (f" {thing.group('day')}" if thing.group("day") else ""))
+    # sweep 321: "when was the septic last pumped" (the model's) is "when did I last pump the septic"; a thing named
+    # after it ("... on the truck") has its own route already
+    passive = re.match(r"^\s*(?:hey mia,?\s+)?when (?:was|were) (?:the |my |our )(?P<thing>[a-z][a-z' -]{1,30}?) last "
+                       r"(?P<done>[a-z]+ed)\s*[?.!]*\s*$", said, re.I)
+    if passive:
+        done = passive.group("done").lower()
+        verb = next((v for v in (done[:-2], done[:-1]) if v in _LAST_DONE_VERBS), None)
+        if verb:
+            return f"when did I last {verb} the {passive.group('thing')}"
+    # sweep 321: "remind me to test the smoke detectors every 6 months" (the model's: a calendar reminder repeats daily,
+    # weekly, monthly or yearly, never every 6 months): a house job is upkeep on his home, as "add a task to ..." is
+    every_n = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me to (?P<what>.+?) (?P<every>every (?:\d{1,3}|two|three|"
+                       r"four|six|eight|twelve) (?:weeks|months|years))\s*[.!]?\s*$", said, re.I)
+    if every_n and _HOUSE_JOB.search(every_n.group("what")):
+        return f"add a reminder to {every_n.group('what')} {every_n.group('every')}"
     # sweep 318: "remind me (in the morning) to take the trash out (in the morning)" and "... this evening" went to the
     # model: the next morning (tomorrow's once 8 has gone) and this evening said as the day words the reminder reads
     part_said = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me (?:(?P<p1>in the morning|first thing in the "
