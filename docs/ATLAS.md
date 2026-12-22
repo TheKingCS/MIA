@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3003 files, 598,384 lines; 3003 files describe themselves; 29,696 of 29,843 classes and functions are documented.
+3004 files, 598,469 lines; 3004 files describe themselves; 29,700 of 29,847 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 334,836 lines; 13,851 of 13,929 classes and functions documented
+973 files, 334,855 lines; 13,851 of 13,929 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1606 files, 176,639 lines; 13,393 of 13,462 classes and functions documented
+1607 files, 176,705 lines; 13,397 of 13,466 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2156,6 +2156,7 @@
 - `tests/test_mixed_day_sweep_thirty_two.py`: The thirty-second mixed day sweep: 30 livestock and poultry troubles said as they are, each to its answer.
 - `tests/test_mixed_day_sweep_three.py`: The third mixed day sweep: 30 more everyday questions from all over a homestead day, each to its own answer.
 - `tests/test_mixed_day_sweep_three_hundred.py`: tests/test_mixed_day_sweep_three_hundred.py — mixed day sweep 300, the shop's materials by voice.
+- `tests/test_mixed_day_sweep_three_hundred_and_five.py`: tests/test_mixed_day_sweep_three_hundred_and_five.py — mixed day sweep 305, people and the calendar.
 - `tests/test_mixed_day_sweep_three_hundred_and_four.py`: tests/test_mixed_day_sweep_three_hundred_and_four.py — mixed day sweep 304, the vehicles' parts.
 - `tests/test_mixed_day_sweep_three_hundred_and_one.py`: tests/test_mixed_day_sweep_three_hundred_and_one.py — mixed day sweep 301, health and medicine.
 - `tests/test_mixed_day_sweep_three_hundred_and_three.py`: tests/test_mixed_day_sweep_three_hundred_and_three.py — mixed day sweep 303, money.

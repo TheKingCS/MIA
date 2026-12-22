@@ -108,15 +108,22 @@ def _real(iso: str) -> bool:
         return False
 
 
-def _line(event, day: Optional[date] = None) -> str:
-    """Pure logic. One event as a line: its title, the day (the one asked about, for a repeating event), its time."""
-    when = (day.isoformat() if day else event.date)
-    return (f"- '{event.title}' on {when}" + (f" at {event.time}" if event.time else "")
+def _line(event, day: Optional[date] = None, today: Optional[date] = None) -> str:
+    """Pure logic. One event as a line: its title, the day (the one asked about, for a repeating event), its time,
+    in words ("- 'Lunch with Mike' tomorrow (Wednesday, Dec 23) at noon", sweep 305: it had been "on 2026-12-23 at
+    12:00"), counted from `today`; a date that can't be read is said as kept."""
+    try:
+        when = day_said(day or date.fromisoformat(str(event.date)[:10]), today)
+    except ValueError:
+        when = f"on {event.date}"
+    else:
+        when = when if when.startswith(("today", "tomorrow", "yesterday")) else f"on {when}"
+    return (f"- '{event.title}' {when}" + (f" at {clock_said(event.time)}" if event.time else "")
             + (f" (repeats {event.recurrence})" if event.recurrence else ""))
 
 
 # "what time is my dentist appointment?", "how many days until my vacation?": one event by its words (sweep 191);
-# "when is my haircut?" too (sweep 227)
+# "when is my haircut?" too (sweep 227); "what time is lunch with Mike" with no "my" (sweep 305)
 def _said_line(event, day: date, today: date) -> str:
     """Pure logic. One event said in words (sweep 280: "'Dentist' on 2026-12-24 at 14:00" had been said back): "'Dentist'
     is Thursday, Dec 24 at 2 PM", "'Vet' is today (Wednesday, Dec 2) at 9 AM", with its repeat."""
@@ -124,7 +131,7 @@ def _said_line(event, day: date, today: date) -> str:
             + (f" (repeats {event.recurrence})" if event.recurrence else ""))
 
 
-_ASKED_FOR = re.compile(r"\b(?:what time is|when(?:'s| is)|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:my|our|the) "
+_ASKED_FOR = re.compile(r"\b(?:what time is|when(?:'s| is)|how (?:many days|long) (?:is it )?(?:until|till|to|before)) (?:(?:my|our|the) )?"
                         r"(?P<what>[a-z][a-z' ]{2,40}?)\s*[?.!]*\s*$", re.I)
 
 
@@ -157,7 +164,8 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     ("on Dec 30", `full_months`, sweep 229); "what time is my dentist
     appointment?", "when is my haircut?" (sweep 227) or "how many days until my vacation?" the soonest whose title has
     his words, with the days to it (`_ASKED_FOR`, sweep 191). The asked-for one and the next one are said in words,
-    "'Dentist' is Thursday, Dec 24 at 2 PM, in 3 days." (`_said_line`, sweep 280)."""
+    "'Dentist' is Thursday, Dec 24 at 2 PM, in 3 days." (`_said_line`, sweep 280); "my" or "the" not needed ("what
+    time is lunch with Mike", sweep 305), and each listed event's day and time in words too (`_line`, sweep 305)."""
     from core.calendar_manager import occurs_on
     from core.weather import days_meant
 
@@ -169,7 +177,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
     if days:
         found = [(d, e) for d in days for e in events if occurs_on(e, d)]
         if found:
-            return "On your calendar:\n" + "\n".join(_line(e, d) for d, e in found)
+            return "On your calendar:\n" + "\n".join(_line(e, d, today) for d, e in found)
         span = re.search(r"\b(?:this|next) (?:week|weekend)\b", str(words or ""), re.I)
         # "this week" said back as the span asked ("Nothing on your calendar for then": sweep 225), else its dates
         named = (days[0].strftime("%A, %B ") + str(days[0].day) if len(days) == 1 else span.group(0).lower() if span
@@ -219,7 +227,7 @@ def listing(events: list, words: str = "", today: Optional[date] = None, now=Non
             return "Nothing coming up on your calendar."
         first_day, first = real[0]
         return f"Your next one: {_said_line(first, first_day, today)}."
-    return "Coming up on your calendar:\n" + "\n".join(_line(e, d) for d, e in ahead[:10])
+    return "Coming up on your calendar:\n" + "\n".join(_line(e, d, today) for d, e in ahead[:10])
 
 
 def clock_said(hhmm: str) -> str:

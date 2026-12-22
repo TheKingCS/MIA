@@ -11744,7 +11744,10 @@ _OWN_TOOLS = (
                              r"|what(?:'s| is) due today)\s*[?.!]*\s*$", re.I), False),
     # the calendar said other ways (sweep 191: each went to the model); core/calendar_move.listing reads the day or
     # the event's words, and move_calendar_event moves a named one
-    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:happening|going on|planned) "
+    ("list_calendar_events", re.compile(r"^\s*(?:hey mia,? )?(?:who (?:am i|are we) (?:meeting|seeing|meeting with|"
+                                        # sweep 305: "who am I meeting tomorrow" went to the model
+                                        r"seeing about)(?: (?:today|tonight|tomorrow|this week|this weekend))?\s*[?.!]*\s*$|"
+                                        r"what(?:'s| is) (?:happening|going on|planned) "
                                         r"(?:today|tonight|tomorrow|this weekend|this week|next week)|is (?:there )?"
                                         r"anything (?:due|happening|on|scheduled|planned) (?:today|tonight|tomorrow|this "
                                         r"weekend)|what time is (?:my|our|the) [a-z' ]{2,30}?(?:appointment|meeting|"
@@ -13929,13 +13932,14 @@ _MONEY_PULSE = re.compile(r"^\s*(?:(?:give me |what's |what is )?(?:my |the )?(?
                           r"(?:on|with) money this week)\s*[?.!]*\s*$", re.I)
 
 
-_EVENT_TIME_ASKED = re.compile(r"^\s*(?:hey mia,? )?(?:what time is|when(?:'s| is)) (?:the|my|our) (?P<what>[a-z][a-z' ]{1,30}?)"
+_EVENT_TIME_ASKED = re.compile(r"^\s*(?:hey mia,? )?(?:what time is|when(?:'s| is)) (?:(?:the|my|our) )?(?P<what>[a-z][a-z' ]{1,30}?)"
                                r"\s*[?.!]*\s*$", re.I)
 
 
 def _event_time_asked(context, said: str):
     """"What time is the dentist?" (sweep 280: without "appointment" it went to the model): only when every word he
-    named is in the title of an event on his calendar (never "the game" or "sunset"), the calendar's own answer for it
+    named is in the title of an event on his calendar (never "the game" or "sunset"; "my" or "the" not needed,
+    "what time is lunch with Mike", sweep 305), the calendar's own answer for it
     (core/calendar_move.listing, its day and time). None otherwise."""
     found = _EVENT_TIME_ASKED.match(said.replace("’", "'"))
     calendar = getattr(context, "calendar", None)

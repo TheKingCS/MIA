@@ -118,7 +118,8 @@ def cancel_event(context, words: str, kind_said: bool, day: str = "", today: Opt
     """For "cancel the dentist appointment" (the calendar conversation check, 2026-11-26), careful because it deletes:
     the calendar events whose titles hold every word (the one titled exactly that first); none, None (the model's);
     several, which one. One event is cancelled outright, by its id, only when his words are its whole title (with the
-    kind word he said, `kind`: "the dentist appointment" for "Dentist appointment", or "Dentist"), it doesn't
+    kind word he said, `kind`: "the dentist appointment" for "Dentist appointment", or "Dentist"; or with only kind
+    words left over, `_KIND_WORDS`: "the dentist" for "Dentist appointment", sweep 305), it doesn't
     repeat, and a day he said is the day it falls on (the
     Fable review: "remove the oil change" or "cancel the gym on Friday" had deleted an event or a whole series);
     otherwise she asks, saying the words that do it."""
@@ -146,12 +147,18 @@ def cancel_event(context, words: str, kind_said: bool, day: str = "", today: Opt
         if not fits:
             return f"I don't have {event.title} on {day}: it's {when}. Say which, and I'll cancel the right one."
     title_words = _words(event.title)
-    exact = title_words == want or (kind_said and title_words == want | _words(kind))
+    exact = title_words == want or (kind_said and title_words == want | _words(kind)) \
+        or (want < title_words and title_words - want <= _KIND_WORDS)  # "cancel the dentist" is the Dentist
+    # appointment (sweep 305: only kind words are left over, never "Team lunch" for "team meeting")
     if not exact:  # "cancel the team meeting" is never "Team lunch" (the Fable review): asked first
         if _says_back(event.title):
             return f"Cancel {event.title} ({when})? Say \"cancel the {event.title.lower()}\" and I'll do it."
         return f"Is it {event.title} ({when})? Remove it on the Calendar page, so the right one goes."
     return _delete(context, "event.delete", {"event_id": event.event_id}, event.title, when)
+
+
+# words that only say what kind of thing an event is: left over after his words, the one event is still his
+_KIND_WORDS = frozenset({"appointment", "appt", "meeting", "visit", "event", "reminder", "call", "checkup", "check"})
 
 
 def cancel(context, words: str, today: Optional[date] = None) -> Optional[str]:

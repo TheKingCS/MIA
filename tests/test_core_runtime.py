@@ -349,13 +349,16 @@ def test_list_calendar_events_empty(context):
 
 
 def test_list_calendar_events_returns_all(context):
-    """An event coming up is listed with its date (a past one isn't: core/calendar_move.listing)."""
+    """An event coming up is listed with its date and time in words (sweep 305; a past one isn't:
+    core/calendar_move.listing)."""
     from datetime import date, timedelta
 
     ahead = (date.today() + timedelta(days=30)).isoformat()  # what's coming up: a past event isn't listed
     context.calendar.add_event(title="Dentist", date=ahead, time="14:00")
     result = _action_list_calendar_events(context, {})
-    assert "Dentist" in result and ahead in result and "14:00" in result
+    from core.calendar_move import day_said
+
+    assert "Dentist" in result and day_said(date.fromisoformat(ahead)) in result and "2 PM" in result
 
 
 def test_delete_calendar_event_removes_matching_event(context):
