@@ -90,9 +90,35 @@ def parse_quantity_phrase(text: str) -> tuple[float, str, str]:
     return quantity, unit, name
 
 
+# Common one-word groceries (sweep 309: "add eggs bread and coffee" said with no commas became "eggs bread"): a run of
+# them before "and" is split, word by word, only when every word is one (never "peanut butter", "ice cream" or "orange
+# juice": a word that also names part of another food isn't here)
+_ONE_WORD_GROCERIES = frozenset("""
+eggs bread milk coffee tea butter cheese sugar flour rice pasta noodles oats cereal salt pepper garlic onions potatoes
+carrots celery lettuce spinach tomatoes cucumbers apples bananas grapes lemons limes avocados berries strawberries
+blueberries bacon sausage ham turkey chicken beef pork steak fish shrimp tuna yogurt honey jelly jam syrup ketchup
+mustard mayo mayonnaise vinegar soap shampoo toothpaste napkins foil batteries tortillas bagels crackers chips salsa
+beans corn peas broccoli mushrooms zucchini squash cabbage oranges peaches pears cinnamon vanilla yeast lard diapers
+""".split())
+
+
+def _unrun(items: list[str]) -> list[str]:
+    """Items as said, with a run of one-word groceries said without commas ("eggs bread") split into each
+    (`_ONE_WORD_GROCERIES`, sweep 309); anything else kept whole."""
+    out = []
+    for item in items:
+        words = item.split()
+        if 2 <= len(words) <= 6 and all(w.lower() in _ONE_WORD_GROCERIES for w in words):
+            out.extend(words)
+        else:
+            out.append(item)
+    return out
+
+
 def _as_list(value) -> list[str]:
     """Tool arguments may arrive as a list or a comma/"and"-separated string.
-    A list written as JSON ('["milk", "eggs"]') is its items.
+    A list written as JSON ('["milk", "eggs"]') is its items; one-word groceries run together without commas
+    ("eggs bread and coffee") each their own (`_unrun`, sweep 309).
     Single quotes, nulls and nested values are left out."""
     if value is None:
         return []
@@ -111,7 +137,7 @@ def _as_list(value) -> list[str]:
         items = [str(v) for v in value if v is not None and not isinstance(v, (dict, list))]
     else:
         items = re.split(r",|\band\b", str(value))
-    return [i.strip().strip("'\"").strip() for i in items if i and i.strip().strip("'\"").strip()]
+    return _unrun([i.strip().strip("'\"").strip() for i in items if i and i.strip().strip("'\"").strip()])
 
 
 def _num(value, default: Optional[float] = None) -> Optional[float]:

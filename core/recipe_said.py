@@ -7,8 +7,7 @@ chili recipe", "double the biscuit recipe", "halve the cornbread recipe", "what 
 to the model, which has no way to read his recipe book and could make one up.
 What it does: `show(context, words)` reads the saved recipe his words name (core/assistant_tools.by_name, or the one
 whose whole name is in his words) with its ingredients, scaled when he says double, triple, half or "for 8" (the
-amounts worked out here, never by the model), its times and steps; a locked recipe stays locked. `make_with` is
-"what can I make with eggs and cheese?" from his recipes (sweep 306). `using(context,
+amounts worked out here, never by the model), its times and steps; a locked recipe stays locked. `using(context,
 words)` lists the recipes whose ingredients include the food named. Both None when nothing of his fits (the model
 then has it, for general ideas). `plan_said(context, what, when)` puts a saved recipe on a day's dinner in the meal
 plan ("add tacos to Tuesday"), None when no recipe of his is named.
@@ -113,32 +112,6 @@ def using(context, words: str) -> Optional[str]:
     if not hits:
         return f"None of your saved recipes use {food}."
     return f"Your recipes with {food}: " + ", ".join(r.name for r in hits[:12]) + "."
-
-
-# "what can I make with eggs and cheese?" (sweep 306: the model's): his recipes holding every food named
-_MAKE_WITH = re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:the |some |my "
-                        r"|our )?(?P<foods>[a-z' ,-]{2,60}?)(?: (?:tonight|today|for dinner|for supper|for lunch|for "
-                        r"breakfast))?\s*[?.!]*\s*$", re.I)
-
-
-def make_with(context, words: str) -> Optional[str]:
-    """For "what can I make with eggs and cheese?": his saved recipes whose ingredients hold every food named (two at
-    most, "and" or a comma between), said by name; None when the words aren't that question or none of his recipes
-    fits, so the model can suggest ideas."""
-    found = _MAKE_WITH.match(str(words or "").replace("’", "'"))
-    kitchen = getattr(context, "kitchen", None)
-    if not found or kitchen is None:
-        return None
-    foods = [f.strip().lower() for f in re.split(r",\s*(?:and\s+)?|\s+and\s+", found.group("foods")) if f.strip()]
-    if not foods or len(foods) > 3 or any(f in ("what i have", "what's left", "leftovers", "this") for f in foods):
-        return None
-    patterns = [re.compile(rf"\b{re.escape(re.sub(r'(?:es|s)$', '', f))}(?:s|es)?\b", re.I) for f in foods]
-    hits = [r for r in kitchen.all_recipes() if not getattr(r, "locked", False)
-            and all(any(p.search(str(i.get("name") or "")) for i in (r.ingredients or [])) for p in patterns)]
-    if not hits:
-        return None
-    said = " and ".join(foods)
-    return f"From your recipes, with {said}: " + ", ".join(r.name for r in hits[:8]) + "."
 
 
 def plan_said(context, what: str, when: str) -> Optional[str]:
