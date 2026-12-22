@@ -17136,7 +17136,8 @@ def _spent_on_reply(context, prompt: str):
     the money plan's model had said "the fact sheet only mentions..."): the category his words name (`_SPENT_ON`'s
     words, or a category's own name), this month unless he named another period (core/money_periods.period: last
     week, yesterday, last month, in October...). None when the
-    words name no category, or there's no budget.
+    words name no category, or there's no budget. An animal of his with nothing logged naming it ("on the dog") is
+    said so (sweep 334).
     "Am I over budget anywhere?" is his budgets, each spent against its target (budget_left, `_OVER_BUDGET`).
     A period it can't read ("last week") or two things are the model's; "so far" is all of it. A thing no category
     names ("fishing gear") is the expenses whose description names it (`_spent_by_words`), this year unless said; one
@@ -17207,6 +17208,13 @@ def _spent_on_reply(context, prompt: str):
         if worded is None and at_store:  # a store (a sweep, 2026-12-03)
             return (f"Nothing logged {(found.group('when') or 'this year').lower()} names {what} in what it was for. "
                     f"Say the store as you buy (\"I spent $40 at {what}\") and I'll keep count of it.")
+        if worded is None and hasattr(book, "all_expenses") and re.fullmatch(
+                r"(?:the |my |our )?(?:dogs?|puppy|cats?|kitten|horses?|chickens|hens|flock|goats?|pigs?|cows?|cattle|"
+                r"sheep|rabbits|ducks|bees)", what, re.I):  # sweep 334: "on the dog" with nothing naming it went to the model
+            thing = re.sub(r"^(?:the|my|our) ", "", what, flags=re.I)
+            return (f"Nothing logged {(found.group('when') or 'this year').lower()} names {what} in what it was for. "
+                    f"Say what it was for as you spend (\"I spent $45 on {thing} food\" or \"... for {thing}\") and "
+                    "I'll count it.")
         return worded
     when = (found.group("when") or "this month").lower()
     if when == "so far":

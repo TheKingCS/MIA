@@ -10,7 +10,8 @@ name is never taken for one; "the dog" or "my cat" is his pet's name when he has
 sweep 219):
 
 - **A dose given** (`_GAVE`): kept as a dated medical note through the tool update_pet ("Gave heartworm pill").
-- **The last dose** (`_LAST_GAVE`): the newest dated medical line naming it, with the days since.
+- **The last dose** (`_LAST_GAVE`; asked of the pet, "when did Biscuit last get his heartworm pill", `_LAST_GOT`, sweep
+  334): the newest dated medical line naming it, with the days since.
 - **His weight** (`_WEIGHS`, `_WEIGH_ASK`): kept as a dated note ("Weighs 62 lb"); asked, the newest one.
 - **His age** (`_AGE_ASK`): from his birthday (or adoption day), else asks for it.
 - **A dose due** (`_DUE_DOSE`, sweep 219): flea, tick, heartworm or wormer: the last one kept and a month on.
@@ -53,6 +54,9 @@ _GOT_SHOT = re.compile(r"^\s*" + _NAME + r" (?:got|had|just got|just had|has had
                        r"\s*[.!]*\s*$", re.I)
 _LAST_GAVE = re.compile(r"^\s*when (?:did|was the last time) (?:i|we) (?:last )?(?:give|gave) " + _NAME + r" (?:(?:his|her|its|the|"
                         r"a|an|their) )?(?P<what>[a-z][a-z -]{2,40}?)(?: last)?\s*[?.!]*\s*$", re.I)
+# "when did Biscuit last get his heartworm pill" (sweep 334: the model's), asked of the pet, read the same way
+_LAST_GOT = re.compile(r"^\s*when (?:did|was the last time) " + _NAME + r" (?:last )?(?:get|got|have|had) (?:(?:his|her|its|"
+                       r"the|a|an|their) )?(?P<what>[a-z][a-z -]{2,40}?)(?: last)?\s*[?.!]*\s*$", re.I)
 # sweep 285: "Biscuit's rabies shot is due in March" kept; "when is Biscuit's rabies shot due?" asked
 _SHOT_DUE_SAID = re.compile(r"^\s*" + _NAME + r"'s (?P<what>(?:rabies|distemper|parvo|dhpp|bordetella|lepto|fvrcp|felv|"
                             r"booster)[a-z ]{0,20}?) (?:is|are) due (?P<when>(?:in|on|by|next) [A-Za-z0-9 ,]{2,30}?)"
@@ -215,7 +219,8 @@ def _key_words(what: str) -> list[str]:
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     """For his pets listed or a pet's food said or asked (`_pets_said`, sweep 285), a shot's due date said or asked,
-    a pet added, a vet appointment said or asked (`_calendar_said`, sweep 235), a pet's dose (given, last or due), weight, age, shots (given, sweep 310:
+    a pet added, a vet appointment said or asked (`_calendar_said`, sweep 235), a pet's dose (given, last or due; the
+    last asked of the pet, "when did Biscuit last get his pill", `_LAST_GOT`, sweep 334), weight, age, shots (given, sweep 310:
     `_GOT_SHOT`) or last vet visit said or asked by his name, or as "the dog" when he has one (see the module's opening): the answer, or None
     when his words aren't one of those or name no pet of his. A dose or weight the update didn't keep (two pets by
     that name) is update_pet's own words, never "Kept" (the sweep 188 Windows run)."""
@@ -277,7 +282,7 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
         if not str(kept or "").startswith("Updated"):
             return kept
         return f"Kept: {pet.name} had the {what} today."
-    found = _LAST_GAVE.match(said)
+    found = _LAST_GAVE.match(said) or _LAST_GOT.match(said)
     if found and _pet(context, found.group("name")) is not None:
         pet = _pet(context, found.group("name"))
         what = found.group("what").strip()
