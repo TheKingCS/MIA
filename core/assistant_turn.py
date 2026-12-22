@@ -1033,6 +1033,13 @@ _SPENT_AT = re.compile(r"^\s*(?:[Ii]\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?
                        r"(?=\s+at\s+[A-Z]))"  # a bare number at a store's own name: "I spent 120 at Walmart" (sweep 239)
                        r"\s+at\s+(?P<store>[A-Z][\w'&.-]*"
                        r"(?: [A-Z][\w'&.-]*){0,3})(?:\s+(?:on|for)\s+(?P<what>[^.!?]+?))?\s*[.!]*\s*$")
+# common stores said in lower case ("at walmart", as speech comes: sweep 330), spelled as their own names
+_STORE_SPELLED = {"lowes": "Lowe's", "lowe's": "Lowe's", "sam's club": "Sam's Club", "sams club": "Sam's Club",
+                  "o'reilly": "O'Reilly", "oreilly": "O'Reilly", "cvs": "CVS", "aldi": "Aldi", "ace hardware": "Ace Hardware"}
+_KNOWN_STORES = re.compile(r"(?<=\bat )(?:walmart|target|costco|kroger|aldi|lowes|lowe's|home depot|tractor supply|"
+                           r"menards|dollar general|dollar tree|sams club|sam's club|publix|amazon|cvs|walgreens|"
+                           r"autozone|o'reilly|oreilly|harbor freight|rural king|ace hardware|food lion|meijer|safeway|"
+                           r"save a lot|piggly wiggly|ingles|winco|heb|h-e-b|bass pro|cabela's|cabelas|atwoods)\b")
 # "I spent $42 at the feed store": a kind of store in plain words (sweep 200: the model's), kept like a store's name
 # (never "the gas station": snacks there aren't gas, the twenty-second review)
 _SPENT_AT_THE = re.compile(r"^\s*(?:i\s+)?(?:just\s+)?(?:spent|paid|dropped)\s+(?:" + _AMOUNT + r"|(?P<b>\d[\d,]*(?:\.\d{1,2})?))"
@@ -1159,7 +1166,8 @@ def _spent_reply(context, prompt: str):
     on the shed", `_AND_HOURS`) is never part of what it was for: the sentence is `_two_things_reply`'s.
     Gas bought by the gallon for one of his vehicles ("I bought 10 gallons of gas for $35") is a fill-up
     (core/fuel_log: the gallons and odometer kept with the money). "I spent $60 at Walmart on groceries" is kept as
-    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"; a bare number too,
+    "Groceries at Walmart" (`_SPENT_AT`: a store's own capitalised name only, never a time, an event or "the door"; a
+    common store said in lower case is spelled as its name first, `_KNOWN_STORES`, sweep 330; a bare number too,
     "I spent 120 at Walmart", sweep 239); a kind of store in plain
     words ("$42 at the feed store", `_SPENT_AT_THE`, sweep 200) is kept the same way.
     Money said to be the shop's ("add $45 for sandpaper to the shop expenses", "I spent $120 on walnut for the shop",
@@ -1196,6 +1204,8 @@ def _spent_reply(context, prompt: str):
     if paid:  # "I paid the plumber 180 dollars": spending on that trade (sweep 213: it had only been noted)
         said = (f"I spent ${paid.group('a') or paid.group('a2')} on the {paid.group('who') or paid.group('who2')}"
                 + (" yesterday" if paid.group("day") == "yesterday" else ""))
+    # sweep 330: "I spent 86 dollars at walmart" (a store said in lower case, as speech comes) went to the model
+    said = _KNOWN_STORES.sub(lambda m: _STORE_SPELLED.get(m.group(0).lower(), m.group(0).title()), said)
     at = _SPENT_AT.match(said) or _SPENT_AT_THE.match(said)
     if at and not _NOT_A_STORE.match(at.group("store")):  # the store kept beside what it was for (its category's)
         amount = at.group("d") or at.group("n") or at.groupdict().get("b")
@@ -13955,6 +13965,47 @@ _GROW_MEASURE = {"ph": "ph", "ammonia": "ammonia", "nitrite": "nitrite", "nitrit
                  "nitrates": "nitrate", "dissolved oxygen": "oxygen", "ec": "ec"}
 
 
+# "do I need eggs?", "how many things are on the list?" (sweep 330: both went to the model)
+_NEED_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:do|did) (?:i|we) need (?:to (?:get|buy|pick up) )?(?:any |more |some )?"
+                       r"(?P<what>[a-z][a-z' -]{1,30}?)\s*[?.!]*\s*$", re.I)
+_LIST_COUNT = re.compile(r"^\s*(?:hey mia,?\s+)?how many (?:items|things) (?:are |do i have |do we have )?(?:on|in) "
+                         r"(?:my |the |our )?(?:grocery |shopping )?list\s*[?.!]*\s*$", re.I)
+
+
+def _grocery_ask(context, said: str) -> Optional[str]:
+    """"Do I need eggs?" (sweep 330): whether the food is on his grocery list, else what his pantry has of it, else
+    that neither has it; and "how many items are on the list?": the open lines counted and named. Only a food he has
+    on either (or the list question), so "do I need a coat" or "do I need to call Sarah" stay the other routes'. Read
+    only."""
+    kitchen = getattr(context, "kitchen", None)
+    if kitchen is None:
+        return None
+    if _LIST_COUNT.match(said):
+        open_items = [g.name for g in kitchen.all_grocery_items() if not g.checked]
+        if not open_items:
+            return "Your grocery list is empty."
+        return (f"{len(open_items)} thing{'s' if len(open_items) != 1 else ''} on the grocery list: "
+                + ", ".join(open_items) + ".")
+    found = _NEED_ASK.match(said)
+    if not found:
+        return None
+    what = found.group("what").strip().lower()
+    if re.match(r"(?:a|an|the|to|my|it|that|this|anything|something|help|gas)\b", what):
+        return None
+    stem = re.sub(r"(?:es|s)$", "", what)
+    same = re.compile(rf"\b{re.escape(stem)}(?:s|es)?\b", re.I)
+    on_list = [g for g in kitchen.all_grocery_items() if not g.checked and same.search(g.name)]
+    if on_list:
+        return f"Yes: {on_list[0].name} is on your grocery list."
+    have = [p for p in kitchen.all_pantry_items() if same.search(p.name)]
+    if have:
+        item = have[0]
+        qty = f"{item.quantity:g} {item.unit}".strip() if item.quantity else ""
+        return (f"It isn't on your grocery list, and your pantry has {item.name}" + (f" ({qty})" if qty else "")
+                + f". Say \"add {what} to the list\" if you want more.")
+    return None
+
+
 def _grow_reading_said(context, said: str) -> Optional[str]:
     """"The pH is 7.2" (sweep 315): the reading logged for his tank or bed through `grow.reading`, said with the
     page's own line (its range, high or low, `_reading_describe`), as the Greenhouse
@@ -14540,7 +14591,7 @@ def _own_tool_reply(context, prompt: str):
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
     (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what's my homework?" from his
     learning paths (`_HOMEWORK_ASK`), sweep 307; his job's shifts and pay (`_shift_said`), sweep 311; a tank's water reading
-    (`_grow_reading_said`), sweep 315; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (`_grow_reading_said`), sweep 315; "do I need eggs?" and the list's count (`_grocery_ask`), sweep 330; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -15298,6 +15349,13 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    try:  # "do I need eggs?", "how many items are on the list?" (sweep 330)
+        grocery = _grocery_ask(context, said)
+    except Exception:
+        log.exception("Couldn't read the grocery list")
+        grocery = None
+    if grocery:
+        return grocery
     try:  # "the pH is 7.2" for his one tank (sweep 315)
         grow_reading = _grow_reading_said(context, said)
     except Exception:
