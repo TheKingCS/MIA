@@ -2020,6 +2020,33 @@ _LOG_ACTIVITY = re.compile(r"^\s*(?:please\s+)?log (?:a |an |my )?(?P<n>\d+(?:\.
                            r"hrs?) (?P<what>walk|run|jog|hike|bike ride|ride|swim|workout|yoga|stretch(?:ing)?|"
                            r"lift(?:ing)?|row(?:ing)?)(?:\s+(?P<day>yesterday|today|this morning|last night))?\s*[.!]?\s*$",
                            re.I)
+# sweep 323 (each went to the model): a lift said with its weight ("I benched 185 for 5", "squatted 225 for 3 reps",
+# "bench press 3x5 at 185", "I did bench press 185 for 5 reps"), minutes on a machine ("log 45 minutes on the bike",
+# "I rode the bike for 45 minutes"), and the best lift asked ("what's my bench max", "what's my best bench press")
+_LIFTED = {"benched": "bench press", "squatted": "squat", "deadlifted": "deadlift", "pressed": "overhead press",
+           "overhead pressed": "overhead press", "curled": "curl", "rowed": "barbell row"}
+_LIFT_NAMES = r"bench press|bench|back squat|squats?|deadlifts?|overhead press|military press|curls?|barbell rows?"
+_LIFT_SAID = re.compile(r"^\s*(?:i |just )*(?P<v>benched|squatted|deadlifted|overhead pressed|pressed|curled|rowed) "
+                        r"(?P<w>\d{2,4}(?:\.\d)?)(?: ?(?:lbs?|pounds|kg))? for (?P<r>\d{1,2})(?: reps?)?(?: (?:today|this "
+                        r"morning))?\s*[.!]?\s*$|"
+                        r"^\s*(?:i )?(?:did )?(?P<n>" + _LIFT_NAMES + r") (?:(?P<s>\d{1,2}) ?x ?(?P<r2>\d{1,2}) (?:at|@|with) "
+                        r"(?P<w2>\d{2,4}(?:\.\d)?)|(?P<w3>\d{2,4}(?:\.\d)?)(?: ?(?:lbs?|pounds|kg))? for (?P<r3>\d{1,2})"
+                        r"(?: reps?)?)(?: (?:today|this morning))?\s*[.!]?\s*$", re.I)
+_LIFT_MAX = re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is) my (?:(?P<n>" + _LIFT_NAMES + r") (?:max|pr|personal record|"
+                       r"record|best)|(?:max|best|heaviest) (?P<n2>" + _LIFT_NAMES + r"))\s*[?.!]*\s*$", re.I)
+_MINUTES_ON = re.compile(r"^\s*(?:please )?(?:log |i (?:did |rode |spent |was on )?)(?:the )?(?:(?P<n>\d{1,3}) ?(?:minutes?|mins?) "
+                         r"on the (?P<m>bike|exercise bike|stationary bike|treadmill|elliptical|rower|rowing machine)|"
+                         r"(?P<m2>bike|exercise bike|treadmill|elliptical) for (?P<n2>\d{1,3}) ?(?:minutes?|mins?))"
+                         r"(?: (?P<day>today|yesterday|this morning|last night))?\s*[.!]?\s*$", re.I)
+
+
+def _lift_name(word: str) -> str:
+    """Pure logic. A lift's name as the workout log keeps it: "bench" is "bench press", "squats" "squat"."""
+    word = word.lower()
+    return {"bench": "bench press", "squats": "squat", "back squat": "squat", "deadlifts": "deadlift",
+            "military press": "overhead press", "curls": "curl", "barbell rows": "barbell row"}.get(word, word)
+
+
 # "I went for a 30 minute bike ride" (sweep 294: the model's), said as "log a 30 minute bike ride"
 _NOT_MONEY_GOAL = (r"(?:running|run|walking|walk|workout|exercise|fitness|weight(?: loss)?|steps?|miles?|mileage|lifting|"
                    r"reading|sleep|protein|water|practice|guitar|step count|calorie|calories) goal\b")
@@ -2092,7 +2119,9 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 def _everyday_reply(context, prompt: str):
     """The small everyday answers, in code (the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
     night's, sweep 269; a timed outing said "I went for a 30 minute bike ride" logged as a workout, `_WENT_FOR`, sweep
-    294): the time and the date ("I'm not sure what
+    294; a lift said with its weight, "I benched 185 for 5", `_LIFT_SAID`, its record asked, "what's my bench max",
+    `_LIFT_MAX`, and minutes on a machine, "log 45 minutes on the bike", `_MINUTES_ON`, sweep 323): the time and the
+    date ("I'm not sure what
     time it is"; a weekday's date, a date's weekday and the days to the weekend, core/date_said), what he said he
     planted, harvested or fixed in a span (core/did_it.what_did, sweep 232), a monthly budget set or asked about (core/budget_said), a pet's dose, weight, age or shots (core/pet_said), a renewal's due date said or asked (core/renewal_said, sweep 220), a kitchen measure scaled or a kitchen fact (core/kitchen_measures), a farm job against the forecast (hay, mowing, tilling, tomatoes, frozen ground: core/farm_weather), a blood pressure kept or read, a dose taken or asked about, the weight lost and a weight goal set (core/vitals_said, sweep 188), a person's birthday, last catch-up, likes and news (core/people_said, sweep 190), switching or locking the house said plainly as not hers to do (core/home_control_said, sweep 196), days until a holiday ("how many days until Christmas?" had said the library's instruction aloud; "how long until
     Thanksgiving?" too, sweep 254),
@@ -2341,6 +2370,42 @@ def _everyday_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't log the distance")
             return None
+    lift = _LIFT_SAID.match(said) if "log_workout" in tools and getattr(context, "workout", None) is not None else None
+    if lift:  # "I benched 185 for 5" (sweep 323)
+        name = _LIFTED[lift.group("v").lower()] if lift.group("v") else _lift_name(lift.group("n"))
+        sets = lift.group("s") or "1"
+        reps = lift.group("r") or lift.group("r2") or lift.group("r3")
+        weight = lift.group("w") or lift.group("w2") or lift.group("w3")
+        try:
+            return context.assistant_actions.execute(context, "log_workout",
+                                                     {"exercises": [f"{sets}x{reps} {name} at {weight}"]})
+        except Exception:
+            log.exception("Couldn't log the lift")
+            return None
+    best = _LIFT_MAX.match(said) if "get_personal_record" in tools and getattr(context, "workout", None) else None
+    if best:  # "what's my bench max" (sweep 323)
+        try:
+            return context.assistant_actions.execute(context, "get_personal_record",
+                                                     {"exercise": _lift_name(best.group("n") or best.group("n2"))})
+        except Exception:
+            log.exception("Couldn't read the record")
+            return None
+    machine = _MINUTES_ON.match(said)
+    if machine and "log_workout" in tools and getattr(context, "workout", None) is not None:  # sweep 323
+        minutes = float(machine.group("n") or machine.group("n2"))
+        kind = (machine.group("m") or machine.group("m2")).lower()
+        what = "bike ride" if "bike" in kind else kind
+        args = {"exercises": [f"{minutes:g} minute {what}"], "duration_minutes": minutes}
+        if (machine.group("day") or "").lower() in ("yesterday", "last night"):
+            from core.budget_manager import read_date
+
+            args["date"] = read_date("yesterday")
+        if 0 < minutes <= 600:
+            try:
+                return context.assistant_actions.execute(context, "log_workout", args)
+            except Exception:
+                log.exception("Couldn't log the minutes")
+                return None
     found = _LOG_ACTIVITY.match(_WENT_FOR.sub(r"log a \g<n> \g<unit> \g<what>\g<day>", said))
     if found:
         minutes = float(found.group("n")) * (60 if found.group("unit").lower().startswith("h") else 1)
@@ -4556,6 +4621,10 @@ _OWN_TOOLS = (
                                            r"my (?:cleaning|chore|chores) (?:schedule|list|routine)|what are my chores "
                                            r"this week)\s*[?.!]*\s*$", re.I), False),
     # his weight said back (a whole-turn sweep, 2026-12-03: it went to the model)
+    # sweep 323: "what's my goal weight", "how far am I from my goal weight" (the model's): the trend says the goal
+    ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) my (?:goal|target) weight|what(?:'s| is) my weight "
+                                r"(?:goal|target)|how (?:far|close) am i (?:from|to) my (?:goal|target) weight)\s*[?.!]*\s*$",
+                                re.I), False),
     ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how much do i weigh(?: now)?|what(?:'s| is| was) my (?:last |latest "
                                 r"|current )?weight|what did i weigh(?: last)?)\s*[?.!]*\s*$", re.I), False),
     ("weight_trend", re.compile(r"^\s*(?:hey mia,? )?(?:how(?:'s| is) my weight (?:going|doing|trending|looking)|am i "
