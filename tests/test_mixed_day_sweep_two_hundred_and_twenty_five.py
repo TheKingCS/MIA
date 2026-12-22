@@ -20,10 +20,15 @@ from core import calendar_move, reminders_view
 
 @pytest.fixture()
 def context():
-    """The whole app's context."""
+    """The whole app's context; the Quill events made here taken back after, so they never reach another test's
+    calendar (sweep 328: sweep 191's "I don't see your haircut appointment" found this one's haircut)."""
     from tests import live_model_check
 
-    return live_model_check._build_context()
+    ctx = live_model_check._build_context()
+    yield ctx
+    for event in list(ctx.calendar.all_events()):
+        if str(event.title).lower().startswith("quill"):
+            ctx.calendar.delete_event(event.event_id)
 
 
 def test_span_questions_reach_the_calendar():

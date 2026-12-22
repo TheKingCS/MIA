@@ -11906,7 +11906,9 @@ _OWN_TOOLS = (
                                         r"(?:ready|ripe|done)\b)[a-z' ]{3,30}?|"
                                         # a day of the month (sweep 214: "what's on the 30th?" went to the model)
                                         r"(?:what(?:'s| is) (?:on |happening )?(?:(?:my|the) calendar )?|what do (?:i|we) "
-                                        r"have (?:going on |on |planned )?|am i (?:free|busy) |anything )(?:on|for) (?:the "
+                                        r"have (?:going on |on |planned )?|am i (?:free|busy) |anything |"
+                                        # sweep 328: "do I have anything on the 30th" went to the model
+                                        r"do (?:i|we) have (?:anything|something|plans) )(?:on|for) (?:the "
                                         r"\d{1,2}(?:st|nd|rd|th)|(?:january|february|march|april|may|june|july|august|"
                                         r"september|october|november|december) (?:the )?\d{1,2}(?:st|nd|rd|th)?)|"
                                         # his reminders on a day are its calendar (sweep 214: "what are my reminders
