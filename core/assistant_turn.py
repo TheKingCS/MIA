@@ -13723,6 +13723,15 @@ def _low_stock(context) -> str:
     return " ".join(parts)
 
 
+# "what parts does the mower take?": the parts an asset uses (list_asset_parts, core/asset_parts; sweep 304: the model's)
+_ASSET_PARTS_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:what parts (?:does|do) (?:the |my |our )?(?P<a>[a-z][a-z0-9' -]{1,30}?) "
+                              r"(?:take|use|need)|what parts do (?:i|we) need for (?:the |my |our )?(?P<b>[a-z][a-z0-9' -]"
+                              r"{1,30}?)|(?:list|show)(?: me)? (?:the )?parts (?:for|on) (?:the |my |our )?(?P<c>[a-z][a-z0-9' "
+                              r"-]{1,30}?))\s*[?.!]*\s*$", re.I)
+# "the truck uses the oil filter": a part kept for an asset of his (add_asset_part; sweep 304: list_asset_parts says
+# to say it that way, and it went to the model), only when the asset is one of his
+_ASSET_USES = re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )(?P<a>[a-z][a-z0-9' -]{1,30}?) (?:uses|takes) (?:the |a |an |"
+                         r"that )?(?P<p>[a-z0-9][a-z0-9' -]{1,40}?)\s*[.!]?\s*$", re.I)
 # his shop materials by voice (sweep 300: each went to the model): "what materials do I have", "how much walnut do
 # I have", "I used 2 boards of walnut", "add 10 boards of walnut to my materials" (`_materials_said`)
 _MATERIALS_LIST = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:materials|shop supplies|building supplies|lumber) do (?:i|we) "
@@ -14149,7 +14158,8 @@ def _own_tool_reply(context, prompt: str):
     `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297, its customer added
     first when it's his product, sweep 298; "what's low in stock" (`_low_stock`) and "when is the next craft fair"
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
-    (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
+    (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14881,6 +14891,32 @@ def _own_tool_reply(context, prompt: str):
             answer = None
         if answer:
             return answer
+    uses = _ASSET_USES.match(said)
+    if uses and getattr(context, "assistant_actions", None) is not None \
+            and "add_asset_part" in getattr(context.assistant_actions, "_actions", {"add_asset_part": 1}):
+        from core.assistant_asset_part_actions import _asset as _part_asset
+
+        try:
+            asset, _problem = _part_asset(context, uses.group("a"))
+        except Exception:  # noqa: BLE001  no Garage to read: the words go on
+            asset = None
+        if asset is not None and asset.name.lower() == " ".join(uses.group("a").lower().split()) \
+                or asset is not None and uses.group("a").lower() in asset.name.lower().split():
+            try:  # "the truck uses the oil filter" (sweep 304)
+                return context.assistant_actions.execute(context, "add_asset_part", {"asset": asset.name,
+                                                                                     "part": uses.group("p")})
+            except Exception:
+                log.exception("Couldn't keep the asset's part")
+                return None
+    parts_ask = _ASSET_PARTS_ASK.match(said)
+    if parts_ask and getattr(context, "assistant_actions", None) is not None \
+            and "list_asset_parts" in getattr(context.assistant_actions, "_actions", {"list_asset_parts": 1}):
+        named = parts_ask.group("a") or parts_ask.group("b") or parts_ask.group("c")
+        try:  # "what parts does the mower take?" (sweep 304)
+            return context.assistant_actions.execute(context, "list_asset_parts", {"asset": named})
+        except Exception:
+            log.exception("Couldn't list the asset's parts")
+            return None
     try:  # his shop materials (sweep 300)
         materials_said = _materials_said(context, said)
     except Exception:
