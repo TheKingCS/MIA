@@ -11010,6 +11010,11 @@ _OWN_TOOLS = (
     ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what am i forgetting(?: today)?|am i forgetting (?:anything|something)"
                              r"(?: today)?|did i forget (?:anything|something)(?: today)?|anything i(?:'m| am) "
                              r"forgetting)\s*[?.!]*\s*$", re.I), False),
+    # sweep 314: "what's my day look like", "what's the most important thing today" (the model's)
+    ("get_today", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| does| is) my day look(?:ing)? like(?: today)?|how(?:'s| does| "
+                             r"is) my day look(?:ing)?(?: today)?|what(?:'s| is) the (?:most important|biggest|main|first) "
+                             r"thing (?:i (?:have|need) to do )?(?:today|to do today)|what(?:'s| is) (?:my )?(?:top|first) "
+                             r"priority(?: today)?)\s*[?.!]*\s*$", re.I), False),
     ("list_grocery_list", re.compile(r"^\s*(?:hey mia,? )?(?:what do (?:i|we) (?:need to (?:buy|get|pick up)|need) (?:at|"
                                      r"from) the (?:store|grocery store|market)|what(?:'s| is) on (?:my|the|our) "
                                      r"(?:shopping|grocery) list|what do (?:i|we) need to (?:buy|get) (?:this week|today|"
@@ -12798,12 +12803,13 @@ _STREAK_ASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is| are) my (?:cur
 _PROJECT_TASK = re.compile(r"^\s*(?:hey mia,?\s+)?(?:add|put) (?:a |another )?(?:task|step|to-?do) (?:to|on|for|under) "
                            r"(?:the |my |our )?(?P<p>[a-z0-9][\w' -]{1,50}?)(?: project)?\s*[:,-]\s*(?P<t>.+?)\s*[.!]?\s*$|"
                            r"^\s*(?:hey mia,?\s+)?(?:add|put) (?P<t2>.+?) (?:to|on|under) (?:the |my |our )?"
-                           r"(?P<p2>[a-z0-9][\w' -]{1,50}?) project\s*[.!]?\s*$", re.I)
+                           r"(?P<p2>[a-z0-9][\w' -]{1,50}?)(?: project)?\s*[.!]?\s*$", re.I)  # "project" may go
+# unsaid when the name is one of his projects' (sweep 314: "add pull wire to the garage rewire" went to the model)
 
 
 def _project_task(context, said: str):
-    """A task added under one of his projects by name (`_PROJECT_TASK`, sweep 244) through add_task (undoable), the
-    project matched by its whole name, any case; None when no project of his has that name, so other lists keep
+    """A task added under one of his projects by name (`_PROJECT_TASK`, sweep 244; "project" unsaid too, sweep 314)
+    through add_task (undoable), the project matched by its whole name, any case; None when no project of his has that name, so other lists keep
     "add milk to the shopping list"."""
     found = _PROJECT_TASK.match(said)
     projects = getattr(context, "projects", None)
