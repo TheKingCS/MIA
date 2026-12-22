@@ -14163,7 +14163,8 @@ def _own_tool_reply(context, prompt: str):
     first when it's his product, sweep 298; "what's low in stock" (`_low_stock`) and "when is the next craft fair"
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
     (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; an asset's parts asked
-    (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (`_ASSET_PARTS_ASK`) and kept ("the truck uses the oil filter", `_ASSET_USES`), sweep 304; "what can I make
+    with eggs and cheese?" from his recipes (core/recipe_said.make_with), sweep 306; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14921,6 +14922,15 @@ def _own_tool_reply(context, prompt: str):
         except Exception:
             log.exception("Couldn't list the asset's parts")
             return None
+    from core import recipe_said as _recipe_said
+
+    try:  # "what can I make with eggs and cheese?" from his own recipes (sweep 306)
+        cooked_with = _recipe_said.make_with(context, said)
+    except Exception:
+        log.exception("Couldn't read his recipes")
+        cooked_with = None
+    if cooked_with:
+        return cooked_with
     try:  # his shop materials (sweep 300)
         materials_said = _materials_said(context, said)
     except Exception:
