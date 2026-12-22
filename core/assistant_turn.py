@@ -14292,12 +14292,14 @@ _DAYS_RE = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 _PART_TIMES = {"morning": "8am", "afternoon": "2pm", "evening": "6pm", "night": "8pm"}
 
 
-def reshaped(prompt: str) -> str:
+def reshaped(prompt: str, now=None) -> str:
     """Pure logic. A sentence put in the shape her routes read, its meaning kept (the cross-route review,
     2026-11-26): a greeting before a question set aside ("good morning, what's my week look like?" is the question);
     the weekday first ("every Monday remind me to ...") and a part of the day after it ("every Saturday morning")
     read as "remind me every Saturday to ... at 8am", a bare hour kept in its part of the day (`_with_part`); the
-    thing first ("lock up reminder at 10", `_THING_REMINDER`, sweep 299) as "remind me to lock up at 10"."""
+    thing first ("lock up reminder at 10", `_THING_REMINDER`, sweep 299) as "remind me to lock up at 10"; "remind me
+    to take the trash out in the morning" (or "this evening") as "... tomorrow morning" ("today morning" before 8, by
+    `now`, else the clock) and "... today evening" (sweep 318)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14315,6 +14317,19 @@ def reshaped(prompt: str) -> str:
     if thing:  # sweep 299: "lock up reminder at 10" is "remind me to lock up at 10"
         return (f"remind me to {thing.group('what').strip()} at {thing.group('t').strip()}"
                 + (f" {thing.group('day')}" if thing.group("day") else ""))
+    # sweep 318: "remind me (in the morning) to take the trash out (in the morning)" and "... this evening" went to the
+    # model: the next morning (tomorrow's once 8 has gone) and this evening said as the day words the reminder reads
+    part_said = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me (?:(?P<p1>in the morning|first thing in the "
+                         r"morning|this evening|this afternoon) to (?P<w1>.+?)|to (?P<w2>.+?) (?P<p2>in the morning|first "
+                         r"thing in the morning|this evening|this afternoon))\s*[.!]?\s*$", said, re.I)
+    if part_said and not re.search(r"\b(?:every|each|at \d|tomorrow|tonight|today)\b", said, re.I):
+        from datetime import datetime as _clock
+
+        what, when = part_said.group("w1") or part_said.group("w2"), (part_said.group("p1") or part_said.group("p2")).lower()
+        hour = _clock.now().hour if now is None else now.hour
+        day = ("tomorrow morning" if hour >= 8 else "today morning") if when.endswith("morning") else \
+            "today " + when.split()[-1]
+        return f"remind me to {what} {day}"
     return said
 
 
