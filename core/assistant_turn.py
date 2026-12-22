@@ -4702,7 +4702,10 @@ _OWN_TOOLS = (
                               r"what (?:do|does) (?:i|we) owe(?: in total| altogether)?|what are (?:my|our) debts|how much "
                               r"debt (?:do|does) (?:i|we) have|what(?:'s| is) my (?:total )?debt)\s*[?.!]*\s*$", re.I), False),
     ("get_paycheck_plan", re.compile(r"^\s*(?:hey mia,? )?(?:when(?:'s| is) (?:my |our )?next (?:payday|paycheck|pay day|check)|"
-                                     r"when do (?:i|we) get paid(?: next)?|when(?:'s| is) payday)\s*[?.!]*\s*$", re.I), False),
+                                     r"when do (?:i|we) get paid(?: next)?|when(?:'s| is) payday"
+                                     # sweep 303: "how much is my paycheck" went to the model
+                                     r"|how much (?:is|will be) (?:my|our) (?:next )?(?:paycheck|pay ?check|check)|how much do "
+                                     r"(?:i|we) get paid)\s*[?.!]*\s*$", re.I), False),
     # a status report any time, the morning briefing's words (no plan or route answered these)
     ("status_report", re.compile(r"^\s*(?:hey mia,? )?(?:(?:give me|let'?s (?:have|get)|i (?:need|want)) (?:a |my |the |"
                                  r"your )?(?:status report|status update|sitrep|rundown|briefing|daily briefing)|(?:catch|"
@@ -12978,11 +12981,12 @@ _THINKING_OF_BUILDING = re.compile(r"^\s*(?:hey mia,? )?(?:i'?m|i am|we'?re|we a
                                    r"(?P<what>[\w' -]{3,40}?)\s*[.!?]*\s*$", re.I)
 _SAID_AS = {"stairs": "set of stairs", "steps": "set of steps", "shelving": "shelving unit", "shelves": "set of shelves",
             "compost": "compost bin", "stringer": "set of stair stringers"}
-_AFFORD_ONCE = re.compile(r"^\s*(?:hey mia,? )?can (?:i|we) afford (?:to (?:spend|buy|get) )?(?:a |an )?\$\s?(?P<amount>\d[\d,]*"
-                          r"(?:\.\d{1,2})?)(?!.*\b(?:(?:a|per|each|every) (?:week|month|year)|weekly|monthly|yearly|payments?|"
+_AFFORD_ONCE = re.compile(r"^\s*(?:hey mia,? )?can (?:i|we) afford (?:to (?:spend|buy|get) )?(?:a |an )?(?:\$\s?(?P<amount>\d[\d,]*"
+                          r"(?:\.\d{1,2})?)|(?P<amount2>\d[\d,]*(?:\.\d{1,2})?)[ -](?:dollars?|bucks))(?!.*\b(?:(?:a|per|each|every) (?:week|month|year)|weekly|monthly|yearly|payments?|"
                           r"subscriptions?|rent)\b)(?:\s+(?!this month\b|right now\b|now\b|today\b|a month\b|monthly\b|"
                           r"per\b|each\b|every\b)(?:on (?:a |an )?)?[a-z][\w' -]{1,30}?)?(?:\s+(?:this month|right now|now|today))?\s*[?.!]*\s*$",
-                          re.I)  # "a $300 chainsaw" too (the money conversation check); never a monthly cost
+                          re.I)  # "a $300 chainsaw" too (the money conversation check); never a monthly cost; "a 500 dollar purchase" too
+# (sweep 303: without "$" it went to the model)
 # "pay the electric bill", "I paid the electric bill", "mark the water bill paid": one of his bills marked paid
 # (mark_bill_paid), only a bill of his by its whole name (the money conversation check: the model had once asked for
 # the bill's amount to add it)
@@ -14145,7 +14149,7 @@ def _own_tool_reply(context, prompt: str):
     `_ORDER_MARK_THING`) and "add an order for ..." kept past the maker's commands, sweep 297, its customer added
     first when it's his product, sweep 298; "what's low in stock" (`_low_stock`) and "when is the next craft fair"
     (core/maker_marketing.next_text), sweep 298; his shop materials listed, read, used and added
-    (`_materials_said`), sweep 300; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
+    (`_materials_said`), sweep 300; a one-time cost said in dollars without "$" (`_AFFORD_ONCE`), sweep 303; one upkeep job's due date, `_task_due`, sweep 254; a machine's history, `_machine_history`, sweep 256; pantry food used, `_pantry_used`, sweep 259; sweep 244: a task added to a project by name, `_project_task`; missions finished
     in a span, `_missions_done`; his streaks, `_streaks`), "what's expiring soon" reads the pantry's own dates (`_EXPIRING`), and "how
     do I make the venison chili" reads his saved recipe (core/kitchen_making.his_recipe) when it has something saved; "is this a scam?" alone says how to give it her. "Remind me in 2 hours to
     check the oven" is an alarm that far ahead, and so is the task said first ("remind me to switch the laundry in 40
@@ -14441,7 +14445,7 @@ def _own_tool_reply(context, prompt: str):
         from core import money_periods
 
         try:
-            return money_periods.afford(context, float(once.group("amount").replace(",", "")))
+            return money_periods.afford(context, float((once.group("amount") or once.group("amount2")).replace(",", "")))
         except Exception:
             log.exception("Couldn't say whether it's affordable")
             return None
