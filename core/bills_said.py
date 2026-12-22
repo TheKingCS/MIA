@@ -250,7 +250,8 @@ def was(context, words: str, today=None) -> Optional[str]:
 
 _PAID_THIS_MONTH = re.compile(r"\b(?:what|which) bills (?:have|did) (?:i|we) (?:paid|pay)\b", re.I)
 _BILLS_TOTAL = re.compile(r"\b(?:spend|pay) (?:on|for) bills\b|\bbills (?:come to|add up to|cost)\b|\bhow much are "
-                          r"(?:my|our) bills\b", re.I)
+                          r"(?:my|our) bills\b|\btotal (?:for|of|on) (?:my |our )?bills\b", re.I)  # "my total for bills"
+                          # (sweep 329)
 
 
 def paid_this_month(context, today=None) -> str:
@@ -281,7 +282,8 @@ def paid_this_month(context, today=None) -> str:
 
 def monthly_total(context) -> str:
     """For "how much do I spend on bills a month?" (sweep 295: the model's): his bills' month's equivalent added up
-    (`a_month`: a yearly one a twelfth, a weekly one about 4.3), with the biggest."""
+    (`a_month`: a yearly one a twelfth, a weekly one about 4.3), with the biggest; one bill said as itself (sweep
+    329)."""
     from core.region import money
 
     budget = getattr(context, "budget", None)
@@ -290,7 +292,9 @@ def monthly_total(context) -> str:
         return "No bills in your records yet."
     total = sum(a_month(b.amount, b.recurrence) for b in bills)
     top = max(bills, key=lambda b: a_month(b.amount, b.recurrence))
-    return (f"Your {len(bills)} bill{'s' if len(bills) != 1 else ''} come to about {money(total)} a month; the "
+    if len(bills) == 1:  # "Your 1 bill come to" (sweep 329): one bill said as itself
+        return f"Your one bill is {top.name}, about {money(total)} a month."
+    return (f"Your {len(bills)} bills come to about {money(total)} a month; the "
             f"biggest is {top.name} ({money(a_month(top.amount, top.recurrence))} a month).")
 
 

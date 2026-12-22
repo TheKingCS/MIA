@@ -11400,7 +11400,10 @@ _OWN_TOOLS = (
                               r"month)?)?|how much (?:do|did) (?:i|we) (?:spend|pay) (?:on|for) bills(?: (?:a|per|each|"
                               r"every) month| monthly)?|what do (?:my|our) bills (?:come to|add up to|cost)(?: (?:a|per|"
                               r"each) month)?|how much are (?:my|our) bills(?: (?:a|per|each) month| monthly| in total| "
-                              r"altogether)?|"
+                              r"altogether| this month)?|"
+                              # sweep 329: "what's my total for bills this month" (the model's)
+                              r"what(?:'s| is) (?:my|our|the) (?:total|monthly total) (?:for|of|on) (?:my |our )?bills"
+                              r"(?: (?:this|a|per) month)?|"
                               r"(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?[a-z ]{2,25} bill(?: yet| this "
                               r"month)?|(?:did|have) (?:i|we) (?:pay|paid) (?:the |my |our )?(?:rent|mortgage|electric|"
                               r"water|phone|internet|insurance|propane|car payment|truck payment)(?: yet| this month)?|"
@@ -13535,7 +13538,9 @@ _BILL_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:(?P<much>how much is|what(?:'s| i
 def _bill_ask(context, said: str):
     """For "how much is the electric bill?" and "when is the water bill due?" (sweep 231): the one bill whose name
     holds his words (core/reminders_view._bill_named), its amount in his money and its next due day with how far
-    off or overdue (core/budget_manager); None when no one bill of his is named, so the other bill routes keep it."""
+    off or overdue (core/budget_manager); "when is the X bill due" for a bill he doesn't have said so, with how to add
+    it (sweep 329: every bill was listed instead); None when the words don't name one bill ("my biggest bill"), so the other bill
+    routes keep it."""
     from datetime import date as _date
 
     from core import budget_manager, reminders_view
@@ -13544,9 +13549,16 @@ def _bill_ask(context, said: str):
     found = _BILL_ASK.match(said.replace("’", "'"))
     if not found or re.search(r"\bnext\b", found.group("a") or found.group("b") or ""):
         return None
-    bill = reminders_view._bill_named(context, found.group("a") or found.group("b"))
+    named = (found.group("a") or found.group("b")).strip()
+    bill = reminders_view._bill_named(context, named)
     if bill is None:
-        return None
+        if re.search(r"\b(?:biggest|largest|smallest|first|last|total|monthly|whole|all|each|every|other|another|"
+                     r"usual|average|this|that|my|our)\b", named, re.I) or getattr(context, "budget", None) is None \
+                or not found.group("b"):  # "how much is the X bill" stays the other bill routes
+            return None
+        # sweep 329: "when is the internet bill due" with no internet bill listed every bill instead
+        return (f"I don't have {'an' if named[:1].lower() in 'aeiou' else 'a'} {named} bill in your records. Add it in "
+                f"Money (\"add a bill: {named} {money(60)} a month on the 15th\") and I'll keep when it's due.")
     due = budget_manager.next_bill_due_date(bill)
     gap = budget_manager.days_until_bill_due(bill, _date.today())
     if due is None or gap is None:
