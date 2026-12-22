@@ -44,6 +44,9 @@ def _get_eggs(context, arguments: dict) -> str:
     week or this month (his words, a follow-up's own first): those eggs from the log (`eggs_between`). Asked whether
     they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237), only when eggs
     are what he asked about or he asked nothing: "how much feed do I have" gets the no-flock answer (sweep 241).
+    A dozen's cost asked with feed priced but no eggs this month says the eggs are what's missing (sweep 319).
+    Asked only about the feed lasting or running out ("when do I need more chicken feed"), only how long it lasts
+    (sweep 319: it had led with the eggs).
     """
     from core.web_flock import flock_page
 
@@ -68,6 +71,12 @@ def _get_eggs(context, arguments: dict) -> str:
     span = _egg_span(own)
     if span is not None:
         return _eggs_in_span(context, span)
+    if re.search(r"\b(?:feed last|run out of (?:\w+ )?feed|more (?:\w+ )?feed|need (?:\w+ )?feed|buy (?:more )?(?:\w+ )?feed|"
+                 r"out of (?:\w+ )?feed|feed (?:do (?:i|we) have|left))\b", own) \
+            and not re.search(r"\b(?:cost|pay|paying|price|dozen)\b", own):
+        runway = [f["feed_runway"] for f in page["flocks"] if f.get("feed_runway")]
+        if runway:  # sweep 319: "when do I need more chicken feed" led with the eggs; the feed it asked about first
+            return " ".join(runway)
     parts = []
     for f in page["flocks"]:
         x = f["figures"]
@@ -79,6 +88,9 @@ def _get_eggs(context, arguments: dict) -> str:
             line += f", {f['good']['on_hand_text']} of {f['good']['name']} in cartons"
         if x["feed_per_dozen_text"]:
             line += f"; feed costs {x['feed_per_dozen_text']} a dozen"
+        elif re.search(r"\b(?:pay|paying|cover|covering|earn|earning|cost)\b", own) and x.get("feed_cost_month"):
+            # sweep 319: a bag with its price logged but no eggs this month had said "no feed cost logged yet"
+            line += "; no eggs logged this month yet, so I can't say what a dozen costs (tell me them as you collect)"
         elif re.search(r"\b(?:pay|paying|cover|covering|earn|earning|cost)\b", own):
             line += "; no feed cost logged yet, so I can't say what a dozen costs (log a bag with its price)"
         parts.append(line + "." + (" " + f["unusual"] if f.get("unusual") else "")

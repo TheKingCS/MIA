@@ -8021,6 +8021,10 @@ _OWN_TOOLS = (
                              r"a|one|two|five|ten) (?:lbs?|pounds?|kg|kilos?)(?: of)?)\s+){0,4}(?:bacon|ham|pork belly|corned "
                              r"beef|pastrami)(?:\s+(?:and|or)\s+(?:bacon|ham|pork belly|corned beef|pastrami))?)"
                              r"\s*[?.!]*\s*$", re.I), True),
+    # sweep 319: "when will I run out of chicken feed" (the model's; "how many eggs this week" is the direct look-up's)
+    ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:will|do) (?:i|we) run out of (?:chicken |layer )?"
+                            r"feed|when (?:will|do) (?:i|we) (?:need|have) to buy (?:more )?(?:chicken |layer )?feed)"
+                            r"\s*[?.!]*\s*$", re.I), True),
     ("get_eggs", re.compile(r"^\s*(?:hey mia,? )?how many (?:eggs|dozens?(?: of eggs)?) (?:did|have) (?:we|i|they|the hens|the "
                             r"chickens|the girls|my hens|our hens|the flock) (?:get|got|gotten|collect(?:ed)?|gather(?:ed)?|"
                             r"lay|laid|bring in|brought in)(?: in)?(?: (?:this week|today|yesterday|so far(?: this week| this "
