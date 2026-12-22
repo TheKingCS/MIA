@@ -10,7 +10,8 @@ his People by name (first name or whole name, case aside):
   ("how old is Sarah turning?"); a birthday kept with no year says so rather than guess.
 - **Whose birthday is coming up**, through list_upcoming_birthdays.
 - **Caught up** ("I called Sarah today", "I talked to Sarah", "had lunch with Sarah") through caught_up_with, so the
-  last contact is today; and **when he last talked to someone**, from that day.
+  last contact is today; and **when he last talked to someone**, from that day (a name not in his People said so,
+  with how to add them, sweep 325).
 - **Who he hasn't talked to in a while**: the three longest since a contact (never contacted first).
 - **What someone likes**, kept ("Sarah likes gardening and coffee", through update_person's favorite_thing) and asked
   ("what does Sarah like?"), and **news** ("Sarah got a new job", a dated note through update_person), with "what's
@@ -20,6 +21,7 @@ his People by name (first name or whole name, case aside):
   my sister Sarah") through add_person, only with "to my people" or a relationship said, so "add Eggs" stays the
   list's; **a birthday kept** ("Sarah's birthday is March 14") and **an email** kept or asked, through update_person
   (**a phone number** too, "Tom's number is 555-0142", sweep 257);
+  **a reminder on a birthday** ("remind me to call Sarah on her birthday", `_ON_BIRTHDAY`, sweep 325);
   **gift ideas** asked ("gift ideas for Sarah", "what should I get Sarah for Christmas?"), from what she likes and
   the ideas kept; and **whose birthday is next** named however far off it is.
 
@@ -76,6 +78,10 @@ _ADD = re.compile(_LEAD + r"(?:add|save|put) (?:my (?P<rel1>" + _REL + r") )?" +
                   r"))?" + _END, re.I)
 _BIRTHDAY_SET = re.compile(_LEAD + _NAME + r"'s birthday is (?:on )?(?P<when>[a-z]+\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|"
                            r"\d{4}-\d\d-\d\d|\d{1,2}/\d{1,2}(?:/\d{2,4})?)" + _END, re.I)
+# "remind me to call Sarah on her birthday" (sweep 325: the model's): the reminder on that birthday's next day
+_ON_BIRTHDAY = re.compile(_LEAD + r"remind me to (?P<what>(?:call|text|wish|email|write|visit|send|mail|buy|get) [a-z' ,-]*?"
+                          + _NAME.replace("?P<name>", "?P<name>") + r"[a-z' ,-]*?) on (?:(?:his|her|their) |"
+                          r"(?P<name2>[A-Z][a-zA-Z'-]+)'s )birthday" + _END, re.I)
 _EMAIL_ASK = re.compile(_LEAD + r"what(?:'s| is) " + _NAME + r"'s email(?: address)?" + _END, re.I)
 # a phone number kept or asked (sweep 257: both went to the model)
 _PHONE_ASK = re.compile(_LEAD + r"what(?:'s| is) " + _NAME + r"'s (?:phone |cell |cell phone |mobile )?number" + _END, re.I)
@@ -140,6 +146,22 @@ def _away(person, today: date) -> str:
 
     days = days_until(person.birthday, today)
     return "" if days is None else "today" if days == 0 else "tomorrow" if days == 1 else f"in {days} days"
+
+
+def _remind_on_birthday(context, person, what: str, today: date) -> str:
+    """"Remind me to call Sarah on her birthday" (sweep 325): an event on her next birthday through add_calendar_event
+    (undoable), titled with what he said; with no birthday kept, how to give it."""
+    from datetime import timedelta
+
+    from core.assistant_life_actions import days_until
+
+    days = days_until(person.birthday, today) if person.birthday else None
+    if days is None:
+        return (f"I don't have {person.name}'s birthday. Say \"{person.name}'s birthday is March 3\" and I'll put the "
+                "reminder on it.")
+    title = what.strip()
+    return _run(context, "add_calendar_event", {"title": title[:1].upper() + title[1:],
+                                               "date": (today + timedelta(days=days)).isoformat()})
 
 
 def _birthday(person, today: date, age: bool = False) -> str:
@@ -228,7 +250,8 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
     talked to (everyone caught up this week said so, sweep 278), what someone likes (kept or asked) or gift
     ideas for them, their email or phone number (kept or asked) and their news (kept or asked), for someone in his People (see the
     module); how old someone is now, the year they were born, a gift idea kept and the ideas asked, who they are to
-    him, who someone is and how many people he has (sweep 258); None otherwise."""
+    him, who someone is and how many people he has (sweep 258); a reminder on someone's next birthday, and "when did I
+    last talk to X" with no X in his People said so (sweep 325); None otherwise."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
     if _OWED.match(said):  # "does anyone owe me money?": his IOUs (DEC-0301)
@@ -270,6 +293,11 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             return "You don't have anyone in People yet. Say \"add my sister Sarah\" to start."
         return (f"{len(names)} {'person' if len(names) == 1 else 'people'} in your People: " + ", ".join(names[:10])
                 + (f", and {len(names) - 10} more." if len(names) > 10 else "."))
+    found = _ON_BIRTHDAY.match(said)
+    if found:  # sweep 325: the reminder on the person's next birthday
+        person = _person(context, found.group("name2") or found.group("name"))
+        if person is not None:
+            return _remind_on_birthday(context, person, found.group("what"), today)
     for pattern in (_BIRTHDAY, _TURNING, _CAUGHT, _LAST, _LIKES, _LIKES_ASK, _NEWS, _NEWS_ASK, _BIRTHDAY_SET, _EMAIL_ASK,
                     _EMAIL_SET, _GIFT_ASK, _PHONE_ASK, _PHONE_SET, _AGE_NOW, _BORN_IN, _GIFT_SET, _GIFT_IDEAS_ASK,
                     _IS_MY, _WHO_IS):
@@ -278,6 +306,12 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             continue
         person = _person(context, found.group("name"))
         if person is None:
+            named = found.group("name").strip()
+            if pattern is _LAST and named[:1].isupper() and " " not in named:
+                # sweep 325: "when did I last talk to Mike" with no Mike had gone on to "that isn't one of your
+                # upkeep tasks"; a name said as a name (capitalized) gets how to start keeping it
+                return (f"{named} isn't in your People, so I have no catch-up logged. Say \"add {named} to my people\", "
+                        f"then \"I called {named}\" when you do, and I'll keep the day.")
             return None  # someone not in his People: the model's (it can add them)
         if pattern in (_BIRTHDAY, _TURNING):
             return _birthday(person, today, age=pattern is _TURNING)
