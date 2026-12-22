@@ -12,7 +12,7 @@ nothing and knows no date of his):
   a month and day this year or the next).
 - **Asked** (`_ASK`): "when is the truck registration due?", "when does my insurance expire?": the next calendar
   event naming that renewal (and its thing, when said), else the one upkeep task that renews it ("Renew Tags" on the
-  truck, `_upkeep_due`, sweep 272), else where to tell her it.
+  truck, `_upkeep_due`, sweep 272; asked as the registration too, `_SAME_KIND`, sweep 317), else where to tell her it.
 
 `answer` gives None for anything else. Only add_calendar_event changes anything.
 """
@@ -39,6 +39,19 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?when (?:is|are|'s|does|do) (?:the |my |ou
                   r"(?P<kind>" + _KIND + r") (?:due|up|expire|run out|renew|end)(?: for renewal)?\s*[?.!]*\s*$", re.I)
 
 
+# a vehicle's registration is its tags and plates, by any of the three words (sweep 317: "when is the truck
+# registration due?" missed the Truck's "Renew Tags" task)
+_SAME_KIND = {"registration": ("registration", "tag", "plate"), "tag": ("tag", "registration", "plate"),
+              "plate": ("plate", "tag", "registration")}
+
+
+def _names_kind(title: str, kind: str) -> bool:
+    """Pure logic. Whether a task's or event's title names the renewal, or the same one by another word
+    (`_SAME_KIND`: "Renew Tags" names the registration)."""
+    title = str(title).lower()
+    return any(k in title for k in _SAME_KIND.get(kind, (kind,)))
+
+
 def _title(thing: str, kind: str) -> str:
     """Pure logic. The event's name: "Truck registration due" (the thing first, when said)."""
     words = f"{thing.strip()} {kind.strip().lower()}".strip()
@@ -47,7 +60,8 @@ def _title(thing: str, kind: str) -> str:
 
 def _upkeep_due(context, kind: str, thing: list, today: date) -> Optional[str]:
     """A renewal kept as an upkeep task instead of on the calendar (sweep 272: "when do my tags expire?" with the Truck's
-    "Renew Tags" task said there was nothing): the one task naming the kind (and the thing, when said), with its item
+    "Renew Tags" task said there was nothing): the one task naming the kind, or the same one by another word
+    (`_names_kind`, sweep 317) (and the thing, when said), with its item
     and next due date in words; None when none or more than one."""
     maintenance = getattr(context, "maintenance", None)
     if maintenance is None:
@@ -56,7 +70,7 @@ def _upkeep_due(context, kind: str, thing: list, today: date) -> Optional[str]:
 
     try:
         assets = {a.asset_id: a.name for a in maintenance.all_assets()}
-        tasks = [t for t in maintenance.all_tasks() if kind in str(t.title).lower()
+        tasks = [t for t in maintenance.all_tasks() if _names_kind(t.title, kind)
                  and all(w in (str(t.title) + " " + assets.get(t.asset_id, "")).lower() for w in thing)]
     except Exception:  # noqa: BLE001  no upkeep to read
         return None
@@ -75,8 +89,9 @@ def _upkeep_due(context, kind: str, thing: list, today: date) -> Optional[str]:
 
 
 def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """For a renewal's due date said or asked (see the module's opening): the event added, or the day it's on (none
-    on the calendar: an upkeep task that renews it, `_upkeep_due`, sweep 272); None
+    """For a renewal's due date said or asked (see the module's opening): the event added, or the day it's on, named
+    by the same renewal's other words too (`_names_kind`; none on the calendar: an upkeep task that renews it,
+    `_upkeep_due`, sweep 272); None
     when his words aren't one of those, the day isn't one there is, or the tools aren't there."""
     said = str(words or "").replace("’", "'").strip()
     today = today or date.today()
@@ -106,7 +121,7 @@ def answer(context, words: str, today: Optional[date] = None) -> Optional[str]:
             events = list(calendar.all_events())
         except Exception:  # noqa: BLE001  no calendar then
             return None
-        named = sorted((e for e in events if kind in str(e.title).lower()
+        named = sorted((e for e in events if _names_kind(e.title, kind)
                         and all(w in str(e.title).lower() for w in thing)
                         and str(getattr(e, "date", "")) >= today.isoformat()), key=lambda e: str(e.date))
         what = f"{(found.group('thing') or '').strip()} {found.group('kind').lower()}".strip()  # in his own words

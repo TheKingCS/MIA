@@ -341,14 +341,14 @@ def _money_month(context, sheet, prompt, today):
 
 def _debts(context, sheet, prompt, today):
     """Plan gatherer (debts and paying them off): the debts and payoff order, then a simulation at the minimums (each payoff
-    date, debt-free date, interest; the date is recorded to be checked when it comes) and with extra a month (the amount
+    date, debt-free date, interest, each month said in words by debt_math.month_said, sweep 317; the date is recorded to be checked when it comes) and with extra a month (the amount
     asked, else 200) to the first debt. Missing minimums are said. A purchase asked about ("can I buy a $900 welder and still pay off the loan?", `buying`) is never taken as extra a
     month: it's worked out as the same money put on the first debt instead (`instead`). Extra on a debt he names ("an
     extra $100 a month on the truck") goes to that debt first, and its payoff date is said both ways.
     A debt counts as named only where the extra goes ("on the truck"), never a word of its name said elsewhere; an
     extra of $0 adds nothing.
     """
-    from core.debt_math import simulate
+    from core.debt_math import month_said, simulate
 
     budget = getattr(context, "budget", None)
     _look(context, sheet, "list_debts", "Money")
@@ -366,9 +366,9 @@ def _debts(context, sheet, prompt, today):
         from core.calibration import project
 
         project(context, "debt_free", now.debt_free, "debts")
-    lines = [f"{r.name} paid off {r.paid_off}" if r.paid_off else f"{r.name} never, at its minimum" for r in now.debts]
+    lines = [f"{r.name} paid off in {month_said(r.paid_off)}" if r.paid_off else f"{r.name} never, at its minimum" for r in now.debts]
     sheet.add(CALCULATION, f"At the minimums ({_money(context, now.monthly)} a month), in the payoff order: "
-                           + "; ".join(lines) + (f". Debt-free {now.debt_free}" if now.debt_free else "")
+                           + "; ".join(lines) + (f". Debt-free in {month_said(now.debt_free)}" if now.debt_free else "")
                            + f"; about {_money(context, now.interest)} in interest.", "a payoff calculation")
     if buying(prompt) and _amount_in(prompt):  # "can I buy a $900 welder and still pay off the loan?" (1.4)
         for kind, line in instead(ranked, _amount_in(prompt), _monthly(prompt), now, today, lambda a: _money(context, a)):
@@ -393,14 +393,14 @@ def _debts(context, sheet, prompt, today):
         after = next((r for r in mine.debts if r.name == target.name), None)
         if after is not None and after.paid_off:
             sheet.add(CALCULATION, f"With {_money(context, extra)} more a month to {target.name}: it's paid off "
-                                   f"{after.paid_off}" + (f" instead of {before.paid_off}" if before and before.paid_off
+                                   f"in {month_said(after.paid_off)}" + (f" instead of {month_said(before.paid_off)}" if before and before.paid_off
                                                           else "") + ".", "a payoff calculation")
             return
     more = simulate(ranked, extra, today)
     if more.months is not None and (now.months is None or more.months < now.months):
         saved = now.interest - more.interest
         sheet.add(CALCULATION, f"With {_money(context, extra)} more a month to {ranked[0].name} first: debt-free "
-                               f"{more.debt_free}" + (f", {now.months - more.months} months sooner" if now.months else "")
+                               f"in {month_said(more.debt_free)}" + (f", {now.months - more.months} months sooner" if now.months else "")
                                + f", about {_money(context, saved)} less interest.", "a payoff calculation")
 
 
@@ -656,13 +656,14 @@ def _monthly(prompt: str) -> bool:
 
 def instead(ranked: list, amount: float, monthly: bool, now, today, money) -> list[tuple[str, str]]:
     """Pure logic. What a purchase costs him in debt terms (brainstorm 1.4): the same money put on the debts in the
-    payoff order instead, worked out by the payoff simulation, against `now` (the plan as things stand). Once, it's
+    payoff order instead, worked out by the payoff simulation, against `now` (the plan as things stand), its
+    debt-free month said in words (month_said, sweep 317). Once, it's
     walked down the payoff order (a debt it clears keeps its minimum rolling on to the next, as in `now`; what's
     left over after every debt is said); a month's, it's extra each month. A purchase never changes the minimums, so
     that's said first. Returns (kind, line) pairs for the sheet."""
     from types import SimpleNamespace
 
-    from core.debt_math import simulate
+    from core.debt_math import month_said, simulate
 
     first = ranked[0]
     covers_all = False
@@ -698,7 +699,7 @@ def instead(ranked: list, amount: float, monthly: bool, now, today, money) -> li
         sooner = f", {now.months - other.months} months sooner" if now.months else ""
         saved = f", with about {money(now.interest - other.interest)} less interest" if now.months else ""
         lines.append(("calculation", f"Put toward {first.name} instead, {what} would make you debt-free "
-                                     f"{other.debt_free}{sooner}{saved}. That's what buying it costs in debt terms."))
+                                     f"in {month_said(other.debt_free)}{sooner}{saved}. That's what buying it costs in debt terms."))
     elif now.months is not None and now.interest - other.interest >= 1:
         lines.append(("calculation", f"Put toward {first.name} instead, {what} wouldn't move the debt-free date, but "
                                      f"would save about {money(now.interest - other.interest)} in interest."))

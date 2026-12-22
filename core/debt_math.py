@@ -13,6 +13,7 @@ gets its minimum; the extra, and every paid-off debt's minimum after it
 has a balance. A debt whose minimum doesn't cover its interest never
 gets paid off by the minimum alone: that's reported, not looped forever.
 
+`month_said` says a payoff month in words ("September 2030", sweep 317).
 `say_debt_free` answers "how close am I to being debt free?" and "what if I paid $200 more a month?" in code;
 `say_one_paid_off` "when will my truck be paid off?", one debt at its own minimum.
 """
@@ -20,6 +21,7 @@ gets paid off by the minimum alone: that's reported, not looped forever.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from datetime import date
 from typing import Optional
 
@@ -130,12 +132,24 @@ _KINDS = {"Credit Card": r"\bcredit cards?\b", "Auto Loan": r"\b(?:car|truck|aut
           "Student Loan": r"\bstudent loans?\b", "Medical Debt": r"\bmedical (?:debt|bills?)\b"}
 
 
+def month_said(year_month: Optional[str]) -> str:
+    """A payoff month as said aloud: "2030-09" is "September 2030" (sweep 317: answers read "paid off in 2030-09");
+    anything that isn't a year-month comes back as it was."""
+    import calendar
+
+    found = re.fullmatch(r"(\d{4})-(\d{2})", str(year_month or ""))
+    if not found or not 1 <= int(found.group(2)) <= 12:
+        return str(year_month or "")
+    return f"{calendar.month_name[int(found.group(2))]} {found.group(1)}"
+
+
 def say_one_paid_off(context, words: str, today: Optional[date] = None, extra: float = 0.0) -> Optional[str]:
     """For "when will my truck be paid off?" (a whole-turn sweep, 2026-12-03: it went to the model): the one debt his
     words name (`debt_named`), on its own minimum at its rate (`simulate` of it alone): the month it's paid off, how
     many months that is and the interest till then; that the other debts' minimums rolled onto it would bring it
     sooner; with `extra` a month said, how much sooner that brings it and the interest it saves (the review). None
-    when his words name none of his debts (the model's, or all of them: say_debt_free)."""
+    when his words name none of his debts (the model's, or all of them: say_debt_free). Months said in words
+    ("September 2030", `month_said`, sweep 317)."""
     from core.region import money
 
     budget = getattr(context, "budget", None)
@@ -149,11 +163,11 @@ def say_one_paid_off(context, words: str, today: Optional[date] = None, extra: f
     if one.months is None:
         return (f"{debt.name}'s {money(debt.minimum_payment)} minimum doesn't cover its interest, so it's never paid off "
                 "at that: anything more a month starts bringing it down.")
-    said = (f"{debt.name}: paid off in {one.debt_free}, {one.months} months from now at its "
+    said = (f"{debt.name}: paid off in {month_said(one.debt_free)}, {one.months} months from now at its "
             f"{money(debt.minimum_payment)} minimum, with about {money(one.interest)} in interest till then.")
     more = simulate([debt], extra, today or date.today()) if extra else None
     if more is not None and more.months is not None and more.months < one.months:
-        said += (f" With {money(extra)} more a month: paid off in {more.debt_free}, {one.months - more.months} months "
+        said += (f" With {money(extra)} more a month: paid off in {month_said(more.debt_free)}, {one.months - more.months} months "
                  f"sooner, saving about {money(one.interest - more.interest)} in interest.")
     return said + (" Sooner once your other debts are paid and their payments go to it." if len(debts) > 1 else "")
 
@@ -162,7 +176,7 @@ def say_debt_free(context, extra: float = 0.0, today: Optional[date] = None) -> 
     """For "how close am I to being debt free?" and "what if I paid $200 more a month?": at the minimums, when he's
     debt-free, how many months that is and the interest; with extra a month to the first debt in his payoff order,
     how much sooner and the interest saved. Worked out in code (a live sweep, 2026-12-01: the model phrased the plan's
-    sheet and called the months saved the months left)."""
+    sheet and called the months saved the months left). Its months said in words (`month_said`, sweep 317)."""
     from core.region import money
 
     budget = getattr(context, "budget", None)
@@ -180,15 +194,15 @@ def say_debt_free(context, extra: float = 0.0, today: Optional[date] = None) -> 
                 + ("some debts have no minimum recorded" if missing else "some debt's minimum doesn't cover its "
                                                                           "interest") + ".")
     else:
-        said = (f"At the minimums ({money(now.monthly)} a month): debt-free in {now.debt_free}, {now.months} months "
+        said = (f"At the minimums ({money(now.monthly)} a month): debt-free in {month_said(now.debt_free)}, {now.months} months "
                 f"from now, with about {money(now.interest)} in interest.")
     extra = extra or 200.0
     more = simulate(ranked, extra, today)
     if more.months is not None and (now.months is None or more.months < now.months):
         if now.months is None:  # never at the minimums: no interest "saved" against an endless run
-            said += f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {more.debt_free}."
+            said += f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {month_said(more.debt_free)}."
         else:
-            said += (f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {more.debt_free}, "
+            said += (f" With {money(extra)} more a month to {ranked[0].name} first: debt-free in {month_said(more.debt_free)}, "
                      f"{now.months - more.months} months sooner, about {money(max(0.0, now.interest - more.interest))} "
                      "less interest.")
     if missing:
