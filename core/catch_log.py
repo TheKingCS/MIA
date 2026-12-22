@@ -17,6 +17,8 @@ that gave most, and his biggest of each species by length
 (else weight): a personal best is said the moment he logs one. All from his own catches; nothing guessed about
 species, the moon or the weather.
 
+**The last time** (`last_said`, sweep 312): the day of his last catch, what he caught and where.
+
 **When to fish** (`best_time`): his own best hours and bait (three catches or more) beside today's weather;
 fewer, the general rule, said as that.
 
@@ -184,6 +186,31 @@ def best_time(context, today: Optional[date] = None) -> str:
             out += f", a high of {card['high']}{card.get('unit', '')}"
         out += "."
     return out
+
+
+def last_said(context, today: Optional[date] = None) -> str:
+    """"What did I catch last time?" (sweep 312): the day of his last catch and what he caught that day, each with
+    its size, and where; that none is logged yet when none is."""
+    rows = catches(context)
+    if not rows:
+        return "No catches logged yet. Tell me when you land one: \"caught an 18 inch bass on a jig at the pond\"."
+    today = today or date.today()
+
+    def day_of(row) -> date:
+        """The day a catch was logged."""
+        at = row.get("at")
+        return at.date() if isinstance(at, datetime) else date.fromisoformat(str(at)[:10])
+
+    last = day_of(rows[0])
+    same = [r for r in rows if day_of(r) == last]
+    kinds = Counter(str(r["species"]) for r in same)
+    fish = ", ".join(f"{n} {s}" for s, n in kinds.items())
+    sizes = [f"{r['species']} {_measure(r)}" for r in same if _measure(r)]
+    where = next((r["where"] for r in same if r.get("where")), "")
+    when = "today" if last == today else "yesterday" if (today - last).days == 1 else \
+        f"on {last:%A, %B} {last.day} ({(today - last).days} days ago)"
+    return (f"Your last catch was {when}: {fish}" + (f" at {where}" if where else "")
+            + (f" ({'; '.join(sizes[:3])})" if sizes else "") + ".")
 
 
 def say(context, today: Optional[date] = None) -> str:

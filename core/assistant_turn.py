@@ -1948,16 +1948,34 @@ _CONVERT = re.compile(r"^\s*(?:please\s+)?(?:convert|change|turn)\s+(?P<v>\d[\d,
 
 _FISH_WHEN = re.compile(r"\b(?:when(?:'s|s| is)?|what(?:'s| is))\s+(?:a\s+|the\s+)?(?:good|best|right)\s+time\s+(?:of\s+day\s+)?"
                         r"to\s+(?:go\s+)?fish(?:ing)?\b|\bbest time (?:of day )?to (?:go )?fish|\bwhen should i (?:go )?"
+                        # sweep 312: "is it a good day to fish" went to the model
+                        r"fish(?:ing)?\b|\bis (?:it|today|tomorrow) a good day (?:to (?:go )?fish(?:ing)?|for fishing)\b|"
+                        r"\bwhen should i (?:go )?"
                         r"fish(?:ing)?\b|\bshould i (?:go )?fish(?:ing)? (?:today|tomorrow|this weekend|this morning|"
                         r"tonight)\b", re.I)
 
 
+# "what did I catch last time?" (sweep 312: the model's): his last catch from his own log
+_LAST_CATCH = re.compile(r"^\s*(?:hey mia,? )?(?:what (?:did|have) (?:i|we) (?:catch|caught) (?:last time|last|the last time"
+                         r"(?: (?:i|we) went(?: fishing)?)?|most recently)|what was (?:my|our) last (?:catch|fish)|when did "
+                         r"(?:i|we) (?:last (?:catch|go fishing)|catch (?:a|my last) fish))\s*[?.!]*\s*$", re.I)
+
+
 def _fish_when_reply(context, prompt: str):
-    """"When's a good time to fish?", from his own catch log and today's weather (core/catch_log.best_time); None
-    otherwise.
+    """"When's a good time to fish?" (or "is it a good day to fish", sweep 312), from his own catch log and today's
+    weather (core/catch_log.best_time); "what did I catch last time?" his last catch (`_LAST_CATCH`,
+    catch_log.last_said, sweep 312); None otherwise.
     Never a note to keep, "compliments", or a place that isn't his water ("in florida").
     A place is a capitalised name or a state, never "in the pond" or "in winter"."""
     said = str(prompt or "")
+    if _LAST_CATCH.match(said):
+        from core import catch_log
+
+        try:
+            return catch_log.last_said(context)
+        except Exception:
+            log.exception("Couldn't read the last catch")
+            return None
     if not _FISH_WHEN.search(said):
         return None
     # never a note to keep, a figure of speech, or a place that isn't his water (the Fable review: "in florida" is the
@@ -2553,7 +2571,11 @@ _ADD_BILL_FIRST = re.compile(r"^\s*(?:hey mia,? )?(?:please )?(?:add|track|set u
 _KEPT_THINGS = (r"titles?|deeds?|passports?|birth certificates?|social security cards?|wills?|papers|documents|manuals?|"
                 r"warrant(?:y|ies)(?: papers)?|receipts?|keys?|spare keys?|key fob|tax returns?|tax papers|insurance "
                 r"(?:papers|cards?|policy)|policy|certificates?|registration(?: card)?|records|checkbook|"
-                r"safe deposit key|lockbox key")
+                r"safe deposit key|lockbox key|"
+                # his outdoor gear (sweep 312: "the tree stand is on the north ridge" went to the model)
+                r"tree stands?|deer stands?|ladder stands?|ground blinds?|duck blinds?|hunting blinds?|trail cams?|"
+                r"trail cameras?|game cams?|game cameras?|deer feeders?|tackle box(?:es)?|tackle bags?|fishing rods?|"
+                r"fishing poles?|coolers?|tents?|sleeping bags?|decoys|waders|hunting gear|fishing gear|camping gear")
 _KEPT_IN = re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|my|our) (?P<thing>(?:[a-z][a-z' -]{0,25}? )?(?:" + _KEPT_THINGS + r"))"
                       r" (?:is|are) (?:now |kept )?|i (?:put|keep|left|stored|filed) (?:the |my |our )"
                       r"(?P<thing2>(?:[a-z][a-z' -]{0,25}? )?(?:" + _KEPT_THINGS + r")) )"
@@ -16158,7 +16180,9 @@ _HOW_MUCH_HAVE = re.compile(r"^\s*(?:hey mia,? )?how (?:much|many) (?!days\b|wee
                             r"(?:do|have) (?:i|we) (?:have|got|got left|left)(?: in stock| on hand| left)?\s*\??\s*$", re.I)
 # the house's own shutoff, panel, meter and septic tank are never a thing he keeps (a plumbing sweep, 2026-12-13:
 # "where is my water shut off valve?" said it wasn't in his inventory)
-_WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?where(?:'s| is| are|'re) (?:my|the|our) (?!(?:main )?(?:water )?shut ?off\b|(?:main )?water valve\b|breaker box\b|(?:electrical|breaker|main) panel\b|fuse box\b|septic tank\b|water meter\b)(?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
+# sweep 312: "where did I put my tree stand" (and "leave", "keep") too
+_WHERE_IS = re.compile(r"^\s*(?:hey mia,? )?(?:where(?:'s| is| are|'re)|where did (?:i|we) (?:put|leave|stash|store)|where "
+                       r"do (?:i|we) keep) (?:my|the|our) (?!(?:main )?(?:water )?shut ?off\b|(?:main )?water valve\b|breaker box\b|(?:electrical|breaker|main) panel\b|fuse box\b|septic tank\b|water meter\b)(?P<what>[\w' -]{2,40}?)(?: at)?\s*\??\s*$",
                        re.I)
 # "do I have a table saw?", "do we have any wood glue?": what his stores hold of it, only when one does (a whole-turn
 # sweep, 2026-12-03: it went to the model); never an appointment, a reason or a minute
