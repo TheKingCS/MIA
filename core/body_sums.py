@@ -198,6 +198,35 @@ RULES = (
      "and caffeine combination, as labeled), then a dark, quiet room, a cold pack on the forehead, and water. Keep a "
      "note of triggers (sleep, skipped meals, alcohol, stress). More than a few a month: a doctor has preventives. A "
      "sudden worst-ever headache, or one with weakness, confusion or a stiff neck, is an emergency."),
+    # sweep 351: the flu, a small cut, a bump on the head and lifting without hurting the back (the model's)
+    (r"\b(?:i|we|he|she) (?:think (?:i|we|he|she) )?(?:have|has|got|caught|am coming down with|is coming down with) (?:the |a )?"
+     r"flu\b|\bflu symptoms\b",
+     "The flu: rest, lots of fluids, and acetaminophen or ibuprofen for the fever and aches, as the label says. Stay "
+     "home until a day after the fever's gone without medicine. A doctor can give an antiviral that helps most in the "
+     "first 2 days, worth a call for anyone over 65, pregnant, or with asthma, diabetes or heart trouble. Trouble "
+     "breathing, chest pain, confusion, not peeing, or getting better then worse again: that's a doctor today, or the "
+     "emergency room."),
+    (r"\bcut (?:my|his|her|their) (?:finger|thumb|hand|arm|leg|knee|toe|foot)\b[^?]*\b(?:a little|a bit|small|not bad|"
+     r"barely|slightly)\b|\b(?:small|little|minor|shallow) cut\b",
+     "A small cut: press on it with a clean cloth for a few minutes until it stops, rinse it under clean running water, "
+     "put on a thin layer of petroleum jelly and a bandage, and change it daily. Stitches are needed if it gapes open, "
+     "is deeper than about a quarter inch, won't stop after 10 minutes of pressure, or is on a joint or the face; a "
+     "dirty or deep cut needs a tetanus shot if yours is more than 5 years old. Redness spreading, warmth, pus or a "
+     "fever in the next few days is an infection: see a doctor."),
+    (r"\b(?:hit|bumped|banged|smacked|whacked) (?:my|his|her|their) head\b",
+     "A bump on the head with no knockout and no other signs: ice wrapped in a cloth for 20 minutes at a time, and "
+     "acetaminophen rather than ibuprofen for the first day. Watch closely for the next 24 hours, and have someone "
+     "check on you: a headache that gets worse, throwing up more than once, confusion or acting strange, unusual "
+     "sleepiness or being hard to wake, a seizure, slurred speech, one pupil bigger than the other, weakness or "
+     "numbness, or clear fluid from the nose or ears is an emergency. On a blood thinner, or 65 and over, get checked "
+     "today even if you feel fine."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:lift|pick up|carry)\b[^?]*\b(?:without hurting|safely|not hurt|save)\b[^?]*"
+     r"\bback\b|\blift(?:ing)? (?:safely|properly|right)\b",
+     "Lifting without hurting your back: get close to the load, feet wide, then squat down by bending your knees and "
+     "hips, back straight and chest up. Tighten your stomach, grip it firmly, and stand up with your legs, keeping it "
+     "against your body. Turn with your feet, never by twisting your back, and set it down the same way. Over about "
+     "50 lb or awkward: get help, a dolly or a cart, and split it into smaller loads. Shoveling: push the snow rather "
+     "than lift it, small scoops, and rest often."),
     (r"\bheadaches?\b",
      "A headache: water, food if you skipped a meal, rest in a dark room, a cold or warm pack on the head or neck, and "
      "acetaminophen or ibuprofen as labeled. Pain pills more than 2 or 3 days a week cause rebound headaches. A sudden "

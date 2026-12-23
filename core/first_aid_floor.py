@@ -369,6 +369,11 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                           r"passed out|knocked out|won'?t wake|seizure|bleeding|can'?t remember|not making sense|"
                           # a fourth sweep (2026-12-10): a head hit then nonsense or acting strange
                           r"making no sense|talking funny|acting (?:weird|strange|funny|drunk))\b|"
+                          # sweep 351: "my husband slipped on the ice and he is not making sense" had gone quiet
+                          r"\b(?:slipped|fell|tripped|went down)\b(?! (?:asleep|behind|apart|for|in love|off the wagon|through|"
+                          r"short|ill|sick))(?! up\b).{0,50}\b(?:not making (?:any )?sense|making no sense|confused|"
+                          r"can'?t remember|doesn'?t know where|throwing up|threw up|vomit\w*|passed out|knocked out|"
+                          r"blacked out|won'?t wake|talking funny|slurring|acting (?:weird|strange|funny|drunk))\b|"
                           r"\bbone (?:is )?(?:sticking|poking|coming) (?:out|through)\b|\bthrough the skin\b|"
                           r"\b(?:wrist|arm|leg|ankle|finger|elbow|knee|shoulder)\b.{0,20}\b(?:is )?(?:bent|bending|twisted|"
                           r"pointing) (?:wrong|the wrong way|backwards|sideways)\b|"

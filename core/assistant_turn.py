@@ -12121,6 +12121,15 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 351: everyday aches said plainly (the model's): core/body_sums' rows (anything serious is the floor's first)
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:lower |upper )?back (?:hurts|is (?:sore|killing me|hurting))"
+                             r"(?: (?:from|after) (?:shoveling|shovelling|lifting|work|working|the snow|splitting wood|"
+                             r"stacking wood|carrying \w+))?(?: snow)?|i (?:think i )?(?:have|got|caught|am coming down with) "
+                             r"(?:the |a )?flu|i cut my (?:finger|thumb|hand|arm|leg|knee|toe|foot) (?:a little|a bit|slightly)|"
+                             r"i (?:slipped|fell)(?: on the ice| down| on the stairs)? and (?:hit|bumped|banged) my head|i "
+                             r"(?:hit|bumped|banged|smacked|whacked) my head(?: on (?:the |a )?\w+)?|how (?:do|can|should) "
+                             r"(?:i|we) lift(?: things| heavy things| stuff)? (?:without hurting my back|safely))"
+                             r"\s*[.!?]*\s*$", re.I), True),
     # sweep 350: winter trouble with the truck said plainly (the model's): core/truck_facts' rows for each
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|my|our) (?:windshield|windscreen) is (?:iced (?:over|up)|frozen(?: over)?|"
                               r"covered in ice|all ice)|(?:the|my|our) wipers are frozen(?: to the (?:windshield|glass))?|"
