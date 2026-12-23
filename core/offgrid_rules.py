@@ -418,7 +418,10 @@ RULES = (
      "cord or rick is one row 4 feet high by 8 feet long, as deep as the pieces are long: with 16-inch pieces, about "
      "a third of a cord. Ask a seller which they mean before you pay."),
     (r"\b(?:burn|use)\b[^?]*\b(?:pine|softwood|fir|spruce|cedar)\b[^?]*\b(?:wood ?stove|stove|fireplace)\b|"
-     r"\b(?:pine|softwood)\b[^?]*\b(?:safe|ok|okay|alright) to burn\b",
+     r"\b(?:pine|softwood)\b[^?]*\b(?:safe|ok|okay|alright) to burn\b|"
+     # sweep 355: "is it ok to burn pine", cedar, and whether pine makes creosote (the model's)
+     r"\b(?:ok(?:ay)?|safe|alright|bad|fine|can (?:i|we))\b[^?]*\bburn(?:ing)? (?:pine|cedar|spruce|fir|softwood|hemlock)\b|"
+     r"\b(?:pine|softwood|cedar|spruce|fir)\b[^?]*\bcreosote\b",
      "Pine and other softwoods are fine in a wood stove when they're seasoned: they burn hotter and faster than oak "
      "and leave less heat a load, so they're good for starting fires and for spring and fall. Creosote comes from wet "
      "wood and smouldering, not from pine itself. Burn it dry, burn it hot, and keep the chimney inspected yearly."),

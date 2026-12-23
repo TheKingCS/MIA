@@ -12121,6 +12121,11 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 355: burning pine or other softwood (the model's): core/offgrid_rules' wood stove row
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:ok(?:ay)?|safe|alright|bad|fine) to burn|can (?:i|we) burn|should "
+                              r"(?:i|we) burn|does burning|do(?:es)?) (?:pine|cedar|spruce|fir|softwood|hemlock)(?: wood)?"
+                              r"(?: (?:in (?:the|a|my|our) (?:wood ?stove|fireplace|stove)|cause creosote|make creosote))?"
+                              r"\s*[?.!]*\s*$", re.I), True),
     # sweep 354: the flock in winter said plainly (the model's): core/animal_facts' hen rows (`hen_answer`, through say)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |our |the )?(?:chickens|hens) need (?:a )?heat(?: lamp)?|"
                                 r"(?:a|my|one of my|our) (?:hen|chicken|rooster) has frostbite(?: on (?:her|his|its|the) "
