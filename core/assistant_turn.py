@@ -12036,6 +12036,15 @@ _OWN_TOOLS = (
                                         # "what's my first thing tomorrow?" (sweep 280): that day's, in order
                                         r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my )?first (?:thing|appointment|event|"
                                         r"meeting)(?: on my calendar)? (?:today|tomorrow)\s*[?.!]*\s*$", re.I), True),
+    # sweep 344: "will it snow on christmas", "will it rain on saturday", "what's the weather on december 25" (the
+    # model's): that day's forecast (core/weather.days_meant reads a weekday, a holiday or a written date)
+    ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to )?(?:rain|snow|storm|freeze|be (?:cold|warm|nice|"
+                               r"windy|sunny))|(?:are|is) we (?:going to )?(?:get|have) (?:any )?(?:rain|snow)|what(?:'s| is| will) "
+                               r"the weather(?: going to)?(?: be)?(?: like)?|what(?:'s| is) the forecast) (?:on|for) (?:the )?"
+                               r"(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|christmas(?: eve| day)?|new year'?s(?: eve| day)?|"
+                               r"thanksgiving|easter|halloween|(?:the )?(?:4th|fourth) of july|independence day|memorial day|"
+                               r"labor day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?)"
+                               r"\s*[?.!]*\s*$", re.I), True),
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| will) the weather (?:be )?(?:like )?(?:this|for the|over "
                                r"the) weekend\s*[?.!]*\s*$", re.I), True),
     # fitness asked about (a hundred-and-seventy-eighth mixed sweep, 2026-12-18: 13 of 30 went to the model):

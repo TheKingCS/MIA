@@ -238,8 +238,23 @@ def days_meant(words: str, today: date) -> Optional[list]:
     """Pure logic. The days a question asks about ("Saturday", "the day after tomorrow", "this weekend", "this week",
     "tomorrow"), today on; only a follow-up's own words count (before its " (after: ...)"), so "and the day after?"
     after "what's the weather tomorrow?" is the day after tomorrow. None when it names no day.
-    A weekday named wins over "this week", and the weekend asked on a Sunday is that day."""
-    own = str(words or "").lower().split(" (after:")[0]
+    A weekday named wins over "this week", and the weekend asked on a Sunday is that day. A holiday ("christmas",
+    core/holidays.py) or a written date ("december 25") is its next date (sweep 344)."""
+    own = str(words or "").lower().replace("’", "'").split(" (after:")[0]
+    from core import holidays
+
+    name = holidays.named(own)
+    if name and re.search(rf"\b(?:{holidays.HOLIDAYS[name][0]})\b", own):
+        falls = holidays.day_of(name, today.year)
+        return [falls if falls >= today else holidays.day_of(name, today.year + 1)]
+    written = re.search(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b", own)
+    if written:
+        month = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(written.group(1)) + 1
+        try:
+            when = date(today.year, month, int(written.group(2)))
+            return [when if when >= today else date(today.year + 1, month, int(written.group(2)))]
+        except ValueError:
+            pass  # "february 30": no such day, so no day named
     if "weekend" in own:
         if today.weekday() == 6:
             return [today]  # asked on a Sunday: the weekend is today (review 2026-11-24: it said next Saturday too)
