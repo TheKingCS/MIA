@@ -99,9 +99,14 @@ def _age(flock, today: date) -> Optional[int]:
         return None
 
 
+# countries south of the equator, whose winter is June to August
+SOUTH = ("AU", "NZ", "ZA", "AR", "CL", "UY", "PY", "BO", "PE", "BR", "NA", "BW", "ZW", "MZ", "MG", "LS", "SZ")
+
+
 def causes(context, flock, today: date) -> list[str]:
     """The likely causes for one flock, most likely first (see the module's opening).
-    Short days are judged by the place's own year (`short_for_there`), and the flock's age only as when they came."""
+    Short days are judged by the place's own year (`short_for_there`), or with no town by the month north of the
+    equator (October to February, sweep 336), and the flock's age only as when they came."""
     from core import weather
 
     out = []
@@ -117,6 +122,18 @@ def causes(context, flock, today: date) -> list[str]:
         if molt_season(today, where["lat"]):
             out.append("Molt season: feathers dropping means a molt, 6 to 12 weeks with few or no eggs; a higher "
                        "protein feed (about 20%) helps them regrow.")
+    elif today.month in (10, 11, 12, 1, 2):  # no town yet: the north's winter still explains it (sweep 336)
+        try:
+            from core import region
+
+            country = region.country_of(context)
+        except Exception:  # noqa: BLE001 - no country read: the US, as region's default
+            country = "US"
+        if country not in SOUTH:
+            out.append(f"Short days: in {today:%B} days are under the 14 hours of light hens need to lay well almost "
+                       "everywhere this far north, so most slow down or stop until spring. A light on a timer adding "
+                       "the hours in the morning (so they still roost at dusk) brings them back; letting them rest is "
+                       "fine too.")
     weeks = _age(flock, today)  # since they came, not their age: MIA isn't told when they hatched (review 2026-11-24)
     if weeks is not None and weeks < PULLET_WEEKS[0]:
         out.append(f"Their age: they came about {weeks} weeks ago; if they came as chicks, pullets usually start at "

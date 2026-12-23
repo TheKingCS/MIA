@@ -3854,6 +3854,11 @@ _OWN_TOOLS = (
                                     r"came in(?:to| to| for) (?:my |the |our )?business(?: yesterday)?|what'?s waiting on "
                                     r"me in the business)\s*[?.!]*\s*$", re.I), False),
     # his own flock not laying (never "laying so much", a neighbour's hens or the sheep lying down: the Fable review)
+    # sweep 336: "why are my hens laying less", "the hens laid less this week, why" (the model's)
+    ("why_hens_not_laying", re.compile(r"^\s*(?:hey mia,? )?(?:(?:why|how come) (?:are|is) (?:my|our|the) (?:hens|chickens|flock|"
+                                       r"girls) (?:laying|giving) (?:less|fewer eggs)|(?:my|our|the) (?:hens|chickens|flock|girls) "
+                                       r"(?:laid|are laying|have been laying|gave) (?:less|fewer(?: eggs)?)(?: (?:this|last) week| "
+                                       r"lately)?,? (?:why|how come))\s*[?.!]*\s*$", re.I), True),
     ("why_hens_not_laying", re.compile(r"^(?!.*\b(?:neighbou?r'?s?|book|video|sheep|cows?|goats?|so much|more)\b)(?:.*\b(?:why|"
                                        r"how come)\b.{0,40}\b(?:hens?|chickens?|flock|girls)\b.{0,30}\b(?:not|aren'?t|isn'?t|"
                                        r"stopped|stop|quit|haven'?t been) laying\b|.*\b(?:my|our|the) (?:hens?|chickens?|flock)\b"
@@ -14519,7 +14524,8 @@ def reshaped(prompt: str, now=None) -> str:
     home (sweep 321); "when was the last time I rotated the tires" as "when did I last rotate the tires" (sweep 327);
     "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
     sweep 321); "remind me to call mom on christmas (morning)" with the holiday as its next date and a time said
-    before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335)."""
+    before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335); "I sold 3 dozen eggs for 5
+    each" (or "a dozen") as the total, "... for $15" (sweep 336)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14573,6 +14579,16 @@ def reshaped(prompt: str, now=None) -> str:
         day = ("tomorrow morning" if hour >= 8 else "today morning") if when.endswith("morning") else \
             "today " + when.split()[-1]
         return f"remind me to {what} {day}"
+    # sweep 336: "I sold 3 dozen eggs for 5 each" and "bought 2 bags of layer feed for 18 dollars each" went to the model
+    # (the total was kept): the price each times how many, said as the total
+    each = re.match(r"^\s*(?:hey mia,?\s+)?(?P<lead>(?:i |we )?(?:just )?(?:sold|bought|got|picked up)) (?P<n>\d{1,3}) (?P<what>"
+                    r"(?P<unit>dozen|bags?|bales?|sacks?|boards?|sheets?|jars?|cartons?|birds?|chickens|hens|loaves|"
+                    r"pies)\b[a-z' -]{0,30}?) for \$?(?P<p>\d{1,5}(?:\.\d{1,2})?)(?: dollars| bucks)? (?:each|apiece|a piece|"
+                    r"(?:a|per) (?:dozen|bag|bale|sack|board|sheet|jar|carton|bird|loaf|pie))\s*[.!]?\s*$", said, re.I)
+    if each:
+        total = int(each.group("n")) * float(each.group("p"))
+        return (f"{each.group('lead')} {each.group('n')} {each.group('what')} for $"
+                + (f"{total:.0f}" if total == int(total) else f"{total:.2f}"))
     # sweep 335: "remind me to call mom on christmas" and "... the ham in the oven at 9 on christmas morning" went to the
     # model: the holiday said as its next date, and a time said before the day put after it, as the reminder reads them
     holiday = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me to (?P<what>.+?)(?: at (?P<t>\d{1,2}(?::\d\d)? ?"

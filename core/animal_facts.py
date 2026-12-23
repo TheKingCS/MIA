@@ -1577,7 +1577,9 @@ HENS = (
      " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
      "g (it starts egg eating)."),
     # winter (a winter sweep two, 2026-12-11), first
-    (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b",
+    (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b"
+     # sweep 336: "should I give the chickens a heat lamp" (the model's)
+     r"|\bshould (?:i|we) (?:give|get|put|use) (?:the |my |our )?(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:heat lamps?|heaters?)\b",
      "Chickens don't need heat in winter: cold-hardy breeds stay warm by fluffing their feathers and roosting together, "
      "and heat lamps cause many coop fires. What they need: a dry, draft-free coop with ventilation up high (moisture, "
      "not cold, gives frostbite), roosts wide enough to cover their toes, deep litter, water kept from freezing (a heated "
