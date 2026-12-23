@@ -7998,7 +7998,7 @@ _OWN_TOOLS = (
                                   r"fuel)\b))(?![^?]*\b(?:nectar|bleach|epoxy|concrete|mortar|"
                                   r"fertili[sz]\w*|resin|paint|thinset|grout|formula|vinegar|sugar|syrup|cleaner|feed)\b)(?:how (?:much|many "
                                   r"(?:oz|ounces|ml)(?: of)?) (?:(?:2|two)[- ]?(?:stroke|cycle) |mix )?oil|what(?:'s| is) the "
-                                  r"(?:mix(?:ture)?|ratio|fuel mix|gas mix|mix ratio)|what (?:mix(?:ture)?|ratio))(?: [^?]{0,60}?)?"
+                                  r"(?:mix(?:ture)?|ratio|fuel mix|gas mix|mix ratio)|what (?:mix(?:ture)?|ratio|gas mix|fuel mix|oil mix))(?: [^?]{0,60}?)?"
                                   r"\s*[?.!]*\s*$", re.I), True),
     ("wire_for_amps", re.compile(r"^(?![^?]*\b(?:cars?|trucks?|vehicles?|automotive|boats?|rvs?|campers?|trailers?|"
                                  r"(?:12|24|48) ?v(?:olts?)?|fuses?|dc|solar panels?|batter(?:y|ies))\b)\s*(?:hey mia,? )?"
@@ -12121,6 +12121,10 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 348: "the table saw kicked back" said as it happened (the model's): why, and how to stop the next one
+    # (core/shop_facts; someone hurt goes to the floor first)
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the|my|our) table saw (?:just )?(?:kicked|kicks|keeps kicking) (?:a board |"
+                             r"the board |it )?back(?: on me)?(?: again)?\s*[.!?]*\s*$", re.I), True),
     # sweep 345: winter care asked plainly (the model's): a heat lamp for goats or sheep, the coop door at night,
     # rabbits in winter
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:do|does|should) (?:my |the |our |i give (?:my |the |our )?)?"

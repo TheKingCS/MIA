@@ -911,7 +911,8 @@ RULES = (
      "speed and voltage matched to each other and the stick-out about 3/8 in, a clean tip of the right size, the gas "
      "on (15 to 25 cfh, no draft), and flux core run electrode negative. For stick, damp rods (store them dry, 7018 "
      "especially) and too long an arc."),
-    (r"\b(?:table saw|blade)\b[^?]*\b(?:binding|binds|pinching|pinches|stalls?|grab\w*)\b",
+    # sweep 348: "the table saw kicked back" (the model's)
+    (r"\b(?:table saw|blade)\b[^?]*\b(?:binding|binds|pinching|pinches|stalls?|grab\w*|kick(?:ed|s|ing)? ?back|kickbacks?)\b",
      "A table saw binding is the warning before a kickback: stop feeding, turn the saw off and let the blade stop "
      "before you back the board out. Then: use the riving knife or splitter, every cut; check the fence is parallel "
      "to the blade or opening slightly at the back; a board with tension in it (it closes on the blade) needs a wedge "
