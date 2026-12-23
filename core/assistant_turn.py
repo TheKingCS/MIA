@@ -14682,7 +14682,7 @@ def reshaped(prompt: str, now=None) -> str:
     "freezing") as "the house is cold" (sweep 349); "how much did I save this year" as "am I ahead this year" (sweep
     352); his goals "for next year" as "what are my goals" and seeds "for spring" as "when should I start seeds"
     (sweep 358); orders left to ship as "what orders are open" and "post X on Facebook" as "draft a post about the X"
-    (sweep 361)."""
+    (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14793,6 +14793,11 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 362: "is the grocery list empty" (the model's) is what's on it
+    if re.match(r"^\s*(?:hey mia,?\s+)?(?:is (?:my |the |our )?(?:grocery|shopping) list empty|is there anything on (?:my |the |our )?"
+                r"(?:grocery|shopping) list|do (?:i|we) have anything on (?:my |the |our )?(?:grocery|shopping) list)\s*[?.!]*\s*$",
+                said, re.I):
+        return "what's on my grocery list"
     # sweep 361: orders left to ship are his open orders, and "post X on Facebook" is a post drafted about X (the model's)
     if re.match(r"^\s*(?:hey mia,?\s+)?(?:how many (?:open )?orders (?:do|have) (?:i|we) (?:got |have )?(?:left )?(?:to ship|to "
                 r"make|to fill|open|outstanding)?|what orders (?:still )?(?:need|have) to (?:ship|be shipped|go out)|how many "
