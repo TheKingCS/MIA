@@ -14571,7 +14571,8 @@ def reshaped(prompt: str, now=None) -> str:
     each" (or "a dozen") as the total, "... for $15" (sweep 336); "I ordered seeds for 42 dollars" as "I bought ..."
     (sweep 337); "how much did I spend last month compared to this month" as this month against last, and "am I on
     track with my budget" as "am I on budget" (sweep 339); "log 3 hours in the shop" as "I worked 3 hours in the shop"
-    (sweep 341)."""
+    (sweep 341); "what's on for christmas eve" as "what's on my calendar on December 24", the holiday's next date
+    (sweep 343)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14682,6 +14683,21 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 343: "what's on for christmas eve", "do I have anything on new year's day" (the model's): the calendar on
+    # the holiday's next date
+    on_day = re.match(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:on |happening |planned )?(?:my calendar |the calendar )?"
+                      r"(?:for|on)|do (?:i|we) have anything (?:on|for|planned (?:for|on))) (?P<day>[a-z .']{3,30}?)\s*[?.!]*\s*$",
+                      said.replace("’", "'"), re.I)
+    if on_day:
+        from datetime import date as _day
+        from core import holidays
+
+        name = holidays.named(on_day.group("day"))
+        if name and re.fullmatch(rf"(?:the )?(?:{holidays.HOLIDAYS[name][0]})", on_day.group("day").lower().strip()):
+            today = (now.date() if now is not None else _day.today())
+            falls = holidays.day_of(name, today.year)
+            falls = falls if falls >= today else holidays.day_of(name, today.year + 1)
+            return f"what's on my calendar on {falls:%B} {falls.day}"
     return said
 
 
