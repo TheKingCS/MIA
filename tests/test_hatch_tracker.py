@@ -62,7 +62,8 @@ def _ctx():
 
 
 def test_the_mission_has_a_step_a_milestone_and_the_hatch_is_followed(monkeypatch):
-    """Five dated steps (the brooder last), the hatch saved inside the change, and the day and what's next said."""
+    """Five dated steps (the brooder last), the hatch saved inside the change, and the day and what's next said; on a
+    fixed clock inside the hatch, so the set day never goes stale."""
     import core.person_settings as ps
 
     monkeypatch.setattr(ps, "person_id", lambda context: None)
