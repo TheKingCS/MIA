@@ -106,8 +106,17 @@ def _money(amount: float) -> str:
     return money(amount)
 
 
+def _in(label: str) -> str:
+    """Pure logic. A period's label as said after "spent": "in November" for a month or a year said alone, else as it
+    is ("this year", "last week"; sweep 339: "Nothing logged as spent November")."""
+    if re.match(r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\d{4}\b", str(label or ""), re.I):
+        return f"in {label}"
+    return label
+
+
 def spent(context, words: str, today: Optional[date] = None) -> Optional[str]:
-    """His household's spending in the period with its biggest three categories, or None with no period said."""
+    """His household's spending in the period with its biggest three categories ("in November" for a month,
+    `_in`), or None with no period said."""
     today = today or date.today()
     found = period(words, today)
     budget = getattr(context, "budget", None)
@@ -119,9 +128,9 @@ def spent(context, words: str, today: Optional[date] = None) -> Optional[str]:
     by = budget.total_expenses_by_category(start.isoformat(), end.isoformat(), entity_id="")
     total = sum(by.values())
     if not total:
-        return f"Nothing logged as spent {label}. Tell me as you spend (\"I spent $30 on groceries\") and I'll keep count."
+        return f"Nothing logged as spent {_in(label)}. Tell me as you spend (\"I spent $30 on groceries\") and I'll keep count."
     top = sorted(by.items(), key=lambda kv: -kv[1])[:3]
-    return (f"You spent {_money(total)} {label}. The most: " + ", ".join(f"{c} {_money(v)}" for c, v in top) + ".")
+    return (f"You spent {_money(total)} {_in(label)}. The most: " + ", ".join(f"{c} {_money(v)}" for c, v in top) + ".")
 
 
 def savings_rate(context, words: str = "", today: Optional[date] = None) -> str:
@@ -153,7 +162,8 @@ def savings_rate(context, words: str = "", today: Optional[date] = None) -> str:
 
 
 def biggest(context, words: str, today: Optional[date] = None) -> str:
-    """The biggest household spending category in the period (this year when none is said)."""
+    """The biggest household spending category in the period (this year when none is said; a month said alone as
+    "in November", `_in`)."""
     today = today or date.today()
     start, end, label = period(words, today) or (today.replace(month=1, day=1), today, "this year")
     budget = getattr(context, "budget", None)
@@ -161,7 +171,7 @@ def biggest(context, words: str, today: Optional[date] = None) -> str:
         return "Your budget isn't on this MIA."
     by = budget.total_expenses_by_category(start.isoformat(), end.isoformat(), entity_id="")
     if not by or not sum(by.values()):
-        return f"Nothing logged as spent {label} yet, so there's no biggest category to say."
+        return f"Nothing logged as spent {_in(label)} yet, so there's no biggest category to say."
     ranked = sorted(by.items(), key=lambda kv: -kv[1])
     total = sum(by.values())
     first, amount = ranked[0]

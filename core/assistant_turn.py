@@ -8325,6 +8325,9 @@ _OWN_TOOLS = (
                               r"(?:on hand|situation)|how much (?:do (?:i|we) have|is) in (?:the bank|my accounts?|savings))"
                               r"\s*[?.!]*\s*$", re.I), True),
     # a bare "am I behind" may be a schedule's, a bare "my net" a net worth's (the review): a period or a money word said
+    # sweep 339: "did I make a profit this year" (the model's)
+    ("money_ahead_by", re.compile(r"^\s*(?:hey mia,? )?(?:did|have) (?:i|we) (?:make|made|turn(?:ed)?) (?:a |any )?(?:profit|money)"
+                                  r"(?: (?:this|last) (?:year|month)| so far(?: this (?:year|month))?)\s*[?.!]*\s*$", re.I), True),
     ("money_ahead_by", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| was) (?:my|our) (?:profit|bottom line)(?: (?:for )?(?:this|"
                                   r"last) (?:year|month)| so far(?: this (?:year|month))?)?|what(?:'s| is| was) (?:my|our) net (?:for "
                                   r")?(?:this|last) (?:year|month)|(?:am|are) (?:i|we) (?:in the black|making money|in the red)(?: "
@@ -13937,7 +13940,9 @@ _TEACH_SOMETHING = re.compile(r"^\s*(?:hey mia,? )?(?:teach me something(?: new|
                               re.I)
 _MONTH_VS = re.compile(r"^\s*(?:hey mia,? )?(?=.*\b(?:spend|spent|spending)\b)(?!.*\b(?:income|earn\w*|made|make|saved?|"
                        r"save|time|hours?|minutes?|at|business|shop)\b)(?:did (?:i|we)|have (?:i|we) been|am i|"
-                       r"are we|was i|were we|what did (?:i|we) spend|how does|how's|how is|compare|is|what's|my)\b"
+                       r"are we|was i|were we|what did (?:i|we) spend|how much (?:did|have) (?:i|we)|how does|how's|how is|"
+                       # "how much did I spend this month compared to last month" (sweep 339: the model's)
+                       r"compare|is|what's|my)\b"
                        r".{0,60}?(?:\bon (?P<cat>[\w&' -]{2,30}?)\s+)?(?:(?:so far )?this month\s+)?(?:than|vs\.?|"
                        r"versus|compared? (?:to|with)|against|and|to)\s+(?:i did\s+|what i spent\s+)?last month\s*[?.!]*\s*$|^\s*(?:hey mia,? )?"
                        r"(?:my )?(?P<cat2>[\w&' -]{2,30}?)(?: spending)? this month (?:vs\.?|versus|compared (?:to|with)) "
@@ -14540,7 +14545,8 @@ def reshaped(prompt: str, now=None) -> str:
     sweep 321); "remind me to call mom on christmas (morning)" with the holiday as its next date and a time said
     before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335); "I sold 3 dozen eggs for 5
     each" (or "a dozen") as the total, "... for $15" (sweep 336); "I ordered seeds for 42 dollars" as "I bought ..."
-    (sweep 337)."""
+    (sweep 337); "how much did I spend last month compared to this month" as this month against last, and "am I on
+    track with my budget" as "am I on budget" (sweep 339)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14604,6 +14610,15 @@ def reshaped(prompt: str, now=None) -> str:
         total = int(each.group("n")) * float(each.group("p"))
         return (f"{each.group('lead')} {each.group('n')} {each.group('what')} for $"
                 + (f"{total:.0f}" if total == int(total) else f"{total:.2f}"))
+    # sweep 339: "am I on track with my budget" (the model's) is "am I on budget", his budgets each against its target
+    if re.match(r"^\s*(?:hey mia,?\s+)?(?:am i|are we) on (?:track|target) (?:with|for) (?:my|our|the) budget(?: this month)?"
+                r"\s*[?.!]*\s*$", said, re.I):
+        return "am I on budget"
+    # sweep 339: "how much did I spend last month compared to this month" (the model's) as this month against last
+    flipped = re.match(r"^\s*(?:hey mia,?\s+)?(?P<lead>how much (?:did|have) (?:i|we) spen[dt])(?P<on> on [\w&' -]{2,30}?)? last "
+                       r"month (?:compared (?:to|with)|vs\.?|versus) this month\s*[?.!]*\s*$", said, re.I)
+    if flipped:
+        return f"{flipped.group('lead')}{flipped.group('on') or ''} this month compared to last month"
     # sweep 337: "I ordered seeds from baker creek for 42 dollars" was kept as a thing done ("Noted"), the money lost:
     # an order paid for is a purchase, said as "bought"
     ordered = re.match(r"^\s*(?:hey mia,?\s+)?(?P<who>i|we) (?:just )?ordered (?P<rest>.{2,80}? for (?:\$\d[\d,]*(?:\.\d{1,2})?|"
