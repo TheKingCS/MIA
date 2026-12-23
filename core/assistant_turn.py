@@ -12121,6 +12121,15 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 359: the plumbing in a freeze (the model's): when to drip (core/winter_house.drip_tonight), a frozen spigot
+    # or drain and a toilet that won't fill (core/house_fixes)
+    ("drip_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:how cold (?:before|should it be (?:before|when)|does it have to be "
+                                r"(?:before|to)) (?:i|we) (?:should )?drip (?:the |my )?faucets|when should (?:i|we) drip (?:the "
+                                r"|my )?(?:faucets|pipes|taps))\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|my|our) (?:outside |outdoor )?(?:spigot|hose ?bib|outside faucet|outdoor "
+                             r"faucet|sillcock) is frozen|(?:the|my|our) (?:kitchen |bathroom |sink |tub |shower )?drain is "
+                             r"frozen|(?:the|my|our) toilet (?:won'?t|isn'?t|doesn'?t|will not) (?:fill|refill)(?: up)?)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # sweep 357: the herd in winter said plainly (the model's): core/animal_facts' rows, and the hay a winter takes
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?(?:goats|sheep) need (?:a )?(?:coats?|blankets?)"
                                 r"(?: in (?:the )?winter)?|(?:the|my|our) (?:cows|cattle|steers|heifers|herd) (?:are|is) "

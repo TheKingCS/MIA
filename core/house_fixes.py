@@ -859,6 +859,27 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
+    # a frozen outside spigot, a frozen drain, and a toilet that won't fill (sweep 359: each went to the model)
+    (r"\b(?:outside |outdoor |hose )?(?:spigot|hose ?bib|sillcock|outdoor faucet|outside faucet|garden hose faucet)s?\b[^?]*\bfro"
+     r"(?:zen|ze)\b|\bfrozen (?:outside |outdoor )?(?:spigot|hose ?bib|sillcock)\b",
+     "A frozen outside spigot: unhook the hose first (a hose left on traps water and splits the pipe inside the wall). "
+     "Open the spigot, then warm it and the pipe just inside with a hair dryer or a heat lamp held clear, never an open "
+     "flame. When water runs, look inside the wall or basement for a leak: a split often shows only once it thaws. "
+     "For the rest of the winter: shut its indoor valve, open the spigot to drain it, and put a foam cover on it, or "
+     "fit a frost-free one."),
+    (r"\b(?:drain|sink drain|tub drain|shower drain|drain line|septic line)s?\b[^?]*\bfro(?:zen|ze)\b|\bfrozen drain\b",
+     "A frozen drain: stop using that sink or tub so nothing backs up. Pour a pot of hot (not boiling) water down it "
+     "with a handful of salt, and warm the trap under the sink and any pipe on an outside wall with a hair dryer or a "
+     "space heater set well back. Never an open flame, and never chemical drain cleaner on ice: it can't work and "
+     "sits in the pipe. A drain line frozen outside or in a crawlspace needs heat tape once it's clear; if water's "
+     "coming back up out of other drains, call a plumber."),
+    (r"\btoilet\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) (?:fill|filling|refill\w*)\b|\btoilet (?:tank )?(?:is )?(?:not|never) "
+     r"fill\w*\b",
+     "A toilet that won't fill: first make sure the shutoff valve on the wall behind it is all the way open "
+     "(counterclockwise), and that the rest of the house has water; in a freeze, the supply line may be frozen, so warm "
+     "it with a hair dryer. Then lift the tank lid: a float stuck low or a fill valve clogged with grit is the usual "
+     "cause. Shut the water off, unscrew the fill valve's cap, and flush it out by turning the water on briefly into a "
+     "cup; a worn fill valve is about a $10 part that screws right in."),
     # the Christmas tree (sweep 353: the model's): keeping a cut one fresh, and the fire risk of a dry one
     (r"\bchristmas tree\b[^?]*\b(?:dry|drying|dried|fresh|needles?|water|alive|last)\b|\b(?:keep|make)\b[^?]*\bchristmas "
      r"tree\b|\b(?:tree|christmas tree)\b[^?]*\b(?:dropping|losing|shedding) (?:its |all its )?needles\b|\bwater\b[^?]*"
