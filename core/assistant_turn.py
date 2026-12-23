@@ -12121,6 +12121,16 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 357: the herd in winter said plainly (the model's): core/animal_facts' rows, and the hay a winter takes
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?(?:goats|sheep) need (?:a )?(?:coats?|blankets?)"
+                                r"(?: in (?:the )?winter)?|(?:the|my|our) (?:cows|cattle|steers|heifers|herd) (?:are|is) "
+                                r"(?:standing|knee deep|stuck) in (?:the )?mud|when should (?:i|we) (?:start|begin) (?:feeding|"
+                                r"to feed) (?:the )?hay|(?:my|our|the) (?:doe|goat|nanny) is due to kid(?: in \w+| next week| "
+                                r"soon)?|(?:the|my|our) (?:cattle|cows|goats|sheep) need more (?:feed|hay|food) in the cold|"
+                                r"should (?:the|my|our) (?:goats|sheep) be (?:inside|in the barn|out) in the (?:snow|"
+                                r"blizzard|storm))\s*[?.!]*\s*$", re.I), True),
+    ("hay_needed", re.compile(r"^\s*(?:hey mia,? )?(?:will (?:i|we) have enough hay for (?:the )?winter|how many (?:bales|bales of "
+                              r"hay) do (?:i|we) need for (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 356: the shop in the cold said plainly (the model's): core/shop_facts' rows
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it too cold to (?:glue|finish|stain|paint)(?: up)?(?: in the (?:shop|garage))?|"
                              r"how cold is too cold (?:for|to) (?:wood glue|glue|glue up|finish|stain|paint)|can (?:i|we) "

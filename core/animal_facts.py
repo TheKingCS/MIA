@@ -2031,6 +2031,38 @@ RABBITS_TWO = (
 # The herd's and the flock's troubles said as they are (a thirty-second mixed sweep, 2026-12-14: each went to the
 # model), checked first in `stock_answer` after `PREDATORS`; each names its animal, so another's keeps its answer.
 STOCK_THREE = (
+    # the herd in winter (sweep 357: each went to the model): cattle in mud, more feed in the cold, goats and the
+    # snow, and when hay starts
+    (r"\b(?:cows?|cattle|steers?|heifers?|calves|herd)\b[^?]*\b(?:standing|knee deep|stuck|living) in (?:the )?mud\b|\bmuddy\b"
+     r"[^?]*\b(?:lot|pen|barnyard)\b[^?]*\b(?:cows?|cattle)\b",
+     "Cattle in deep mud burn feed just walking and lose the insulation of their coat when it's caked wet, so they "
+     "need up to 30% more feed in a cold, muddy spell. Give them a dry place to lie: a bedded pad of straw or wood "
+     "chips, a mound of gravel, or rotate them onto a higher pasture or sacrifice area. Move feeders and waterers often "
+     "so no one spot gets churned, and set them on a gravel or concrete pad. Watch their feet for foot rot."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|herd|goats?|sheep|livestock)\b[^?]*\b(?:more|extra) (?:feed|hay|food)\b[^?]*\b"
+     r"(?:cold|winter|freez\w*)\b|\b(?:feed|hay)\b[^?]*\b(?:cold|freezing)\b[^?]*\b(?:cows?|cattle|goats?|sheep)\b",
+     "Yes: below their comfort point (about 18 F for a cow with a dry winter coat, but about 59 F when she's wet), "
+     "cattle need roughly 1% more feed for every degree colder, and goats and sheep the same. Feed that extra as more "
+     "hay, not grain: digesting hay in the rumen is what keeps them warm. Free-choice hay on the coldest nights, "
+     "unfrozen water (they eat less when they can't drink), and a windbreak cut what they burn."),
+    (r"\b(?:goats?|sheep)\b[^?]*\b(?:inside|in the barn|shelter\w*|out)\b[^?]*\b(?:snow|blizzard|storm)\b|\b(?:snow|"
+     r"blizzard)\b[^?]*\b(?:goats?|sheep)\b[^?]*\b(?:inside|shelter\w*|out)\b",
+     "Goats hate snow and rain and will stay in the shelter on their own, which is fine: give them hay and water inside. "
+     "They need a dry, draft-free shelter, not a heated one; a thick winter coat keeps them warm if it stays dry. "
+     "Sheep, with their wool, often stand out in the snow happily; let them choose. Keep the bedding dry and deep, "
+     "and clear a path to the water."),
+    (r"\bwhen\b[^?]*\b(?:start|begin)\b[^?]*\b(?:feeding|to feed|giving) (?:the )?hay\b|\bwhen\b[^?]*\bhay\b[^?]*\b(?:start|"
+     r"begin)\b",
+     "Start feeding hay when the pasture can't carry them: grass grazed down below about 3 to 4 inches, gone brown and "
+     "dormant after hard frosts, or under snow. Ease in over a week or two, mixing hay with what grazing is left, so "
+     "the rumen adjusts. Many places start in late fall and feed through until spring grass is 6 inches or more; "
+     "keep going until then, since early grass is mostly water."),
+    (r"\b(?:my |the |our )?(?:doe|nanny|goat)\b[^?]*\bdue to kid\b",
+     "A doe due to kid: start getting ready two weeks out. A clean, dry, draft-free kidding pen with fresh straw; a "
+     "kidding kit (towels, iodine for the navels, a bulb syringe, gloves and lube, a thermometer, colostrum or a "
+     "replacer and a bottle); her CD&T booster about 4 weeks before; and the vet's number by the phone. Watch for "
+     "the signs: her ligaments by the tail going soft, her udder filling tight, and pawing or talking to her belly. In "
+     "winter, a heat lamp only if clipped well and away from the straw, since a newborn kid chills fast once wet."),
     # a fifty-sixth mixed sweep, 2026-12-15: goat, sheep, pig, cattle and horse troubles said as they are
     # a ninety-sixth mixed day (2026-12-16): sheep, pigs and cattle said as they are, each went to the model
     (r"^(?!.*\b(?:dodge|truck|pickup|1500|2500|memory|driver|highway|road)\b)[^?]*\brams?\b[^?]*\b(?:aggressive|butting|butts|charg\w*|mean|pushy)\b",
