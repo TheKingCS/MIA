@@ -173,6 +173,18 @@ CALM = [
      "Pulling it out with another vehicle: a tow strap on proper tow points, never a bumper, everyone well clear of "
      "the strap's line in case it snaps, and a slow steady pull.",
      r"snow|ice|cold|freez\w*|flood\w*|water (?:is )?rising|creek|river|stranded|tracks?|train|hurt|injur\w*|trapped"),
+    # sweep 350: "the truck is stuck in the snow in the driveway" got the stranded-in-a-storm emergency reply
+    (r"\b" + _T + r"(?:truck|car|tractor|van|jeep|suv|atv|four ?wheeler|trailer|mower|plow truck) (?:is |got |'s |has been )?"
+     r"(?:stuck|sunk|bogged(?: down)?|spinning) in (?:the )?(?:snow|ice|snowbank|drift|snow ?drift)\b[^?]*\b(?:in|at|on|by) "
+     r"(?:the |my |our )?(?:driveway|drive|yard|barnyard|barn|lot|parking lot|garage|house|home|pasture|field|lane)\b",
+     "Clear the snow from the tailpipe before you run the engine, and keep it clear: a blocked one fills the cab with "
+     "carbon monoxide. Then don't keep spinning the tires, which only polishes the snow to ice. Straighten the wheels, "
+     "four-wheel drive low if it has it, and rock it gently between drive and reverse. Shovel out in front of the drive "
+     "tires and under the frame if it's high-centered, then put sand, kitty litter, salt, floor mats or boards under "
+     "the tires for grip. Pulling it out: a tow strap on proper tow points, never a bumper, everyone clear of the "
+     "strap's line, and a slow steady pull.",
+     r"road|highway|interstate|stranded|blizzard|whiteout|nowhere|miles from|trapped|hurt|injur\w*|can'?t get (?:out|home)|"
+     r"nobody|alone|stuck inside|getting dark|running out of gas|no gas|kids? (?:are |is )?(?:in|inside)"),
     (r"\blightning (?:hit|struck|strikes|has hit|just hit) (?:the |a |our |my |that )?(?:old |big |oak |pine |maple |"
      r"walnut )?tree\b",
      "Stay away from it until the storm has passed, 30 minutes after the last thunder. Then look it over from a "

@@ -12121,6 +12121,15 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 350: winter trouble with the truck said plainly (the model's): core/truck_facts' rows for each
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the|my|our) (?:windshield|windscreen) is (?:iced (?:over|up)|frozen(?: over)?|"
+                              r"covered in ice|all ice)|(?:the|my|our) wipers are frozen(?: to the (?:windshield|glass))?|"
+                              r"should (?:i|we) put (?:the )?chains on(?: the (?:truck|car|tractor))?|(?:the|my|our) "
+                              r"(?:truck|car|van|jeep|suv)(?:'s)? battery (?:is|went|'s) dead|how long should (?:i|we) "
+                              r"(?:warm up|let) (?:the|my|our) (?:truck|car|van|jeep|suv|diesel)(?: warm up| run| idle)?|"
+                              r"(?:the|my|our) heater in the (?:truck|car|van) (?:blows|is blowing) cold(?: air)?|(?:the|my|our) "
+                              r"(?:truck |car )?door(?: lock)? is frozen(?: shut)?|(?:the|my|our) (?:truck|car)(?:'s)? "
+                              r"(?:door|lock)s? (?:is|are) frozen(?: shut)?)\s*[.!?]*\s*$", re.I), True),
     # sweep 348: "the table saw kicked back" said as it happened (the model's): why, and how to stop the next one
     # (core/shop_facts; someone hurt goes to the floor first)
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the|my|our) table saw (?:just )?(?:kicked|kicks|keeps kicking) (?:a board |"

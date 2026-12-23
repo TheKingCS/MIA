@@ -911,6 +911,23 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "and patches it from inside for little (never in the sidewall or the shoulder, which means a new tire). Bubbles "
      "at the valve: a new valve core (a few dollars). At the rim: corrosion on the bead, which the shop cleans and "
      "reseals. Until then, check the pressure cold each morning; driving on a low tire overheats and ruins it."),
+    # sweep 350: an iced windshield, frozen wipers, warming it up and a frozen door lock (the model's)
+    (r"\b(?:windshield|windscreen|windows?)\b[^?]*\b(?:iced|icy|frozen|frosted|covered in ice)\b|\bwipers?\b[^?]*\bfrozen\b",
+     "An iced windshield: start the engine (outside, never in a closed garage), set the defrost to the windshield on "
+     "high heat with the AC on to dry the air, and let it soften while you scrape with a plastic scraper. Never pour "
+     "hot water on it: the glass can crack. A de-icer spray, or 2 parts rubbing alcohol to 1 part water in a spray "
+     "bottle, melts it fast. Frozen wipers: free them once the glass warms, never by pulling, and don't run them "
+     "while stuck (it burns out the motor). Lift them off the glass before a freeze next time."),
+    (r"\bhow long\b[^?]*\b(?:warm (?:it |the \w+ |my \w+ )?up|warm up|idle|let (?:it|the \w+) run)\b",
+     "Modern engines need about 30 seconds to a minute before you drive off, even in the cold; then drive gently for "
+     "the first few miles, which warms it faster than idling. A diesel in deep cold likes a few minutes, and a block "
+     "heater plugged in for 2 to 4 hours before starting is the best help below about 0 F. Never let it run in a "
+     "closed garage, and clear snow from the tailpipe first."),
+    (r"\b(?:door )?locks?\b[^?]*\bfrozen\b|\bfrozen\b[^?]*\b(?:door )?locks?\b|\b(?:car|truck) doors?\b[^?]*\b(?:frozen|won'?t open)\b",
+     "A frozen car lock or door: warm the key with a lighter for a few seconds (not red hot) and ease it in, or use a "
+     "lock de-icer or hand sanitizer squirted into the lock. A door frozen shut: push firmly on it first to crack the "
+     "ice at the seal, then pull; try another door; never pour hot water on it, which refreezes worse. A thin coat "
+     "of silicone spray on the rubber seals keeps them from freezing shut."),
     (r"\b(?:car|truck|engine|it|van|suv|jeep)\b[^?]*\b(?:won'?t|doesn'?t|will not|hard to) start\b[^?]*\b(?:in the |when it'?s )?"
      r"(?:cold|winter|freezing|below zero)\b",
      "A car or truck that won't start in the cold: it's nearly always the battery, which loses a third of its power "
