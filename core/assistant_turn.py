@@ -14681,7 +14681,8 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 343); ice along the roof's edge as "there are ice dams on my roof", and a house at 62 degrees or under (or
     "freezing") as "the house is cold" (sweep 349); "how much did I save this year" as "am I ahead this year" (sweep
     352); his goals "for next year" as "what are my goals" and seeds "for spring" as "when should I start seeds"
-    (sweep 358)."""
+    (sweep 358); orders left to ship as "what orders are open" and "post X on Facebook" as "draft a post about the X"
+    (sweep 361)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14792,6 +14793,15 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 361: orders left to ship are his open orders, and "post X on Facebook" is a post drafted about X (the model's)
+    if re.match(r"^\s*(?:hey mia,?\s+)?(?:how many (?:open )?orders (?:do|have) (?:i|we) (?:got |have )?(?:left )?(?:to ship|to "
+                r"make|to fill|open|outstanding)?|what orders (?:still )?(?:need|have) to (?:ship|be shipped|go out)|how many "
+                r"open orders do (?:i|we) have|what(?:'s| is) left to ship)\s*[?.!]*\s*$", said, re.I):
+        return "what orders are open"
+    posted = re.match(r"^\s*(?:hey mia,?\s+)?post (?:the |my |our )?(?P<what>[\w' -]+?) on (?:facebook|instagram|etsy|the page|"
+                      r"social media|tiktok|pinterest)\s*[?.!]*\s*$", said, re.I)
+    if posted:
+        return f"draft a post about the {posted.group('what')}"
     # sweep 358: his goals "for next year" are his goals, and seeds "for spring" are when to start seeds (the model's)
     if re.match(r"^\s*(?:hey mia,?\s+)?what are my goals for (?:next year|this year|the (?:new|coming) year|20\d\d)\s*[?.!]*\s*$",
                 said, re.I):
