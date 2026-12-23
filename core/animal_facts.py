@@ -1576,6 +1576,17 @@ HENS = (
      "nd potato leaves, chocolate, moldy or rotten food, very salty or greasy food, and apple seeds or fruit pits in"
      " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
      "g (it starts egg eating)."),
+    # sweep 345: "do goats need a heat lamp", "should I close the coop door at night in winter" (the model's)
+    (r"\b(?:goats?|kids?|sheep|lambs?|ewes?|does?)\b[^?]*\b(?:heat lamps?|heaters?|heat)\b(?![^?]*\bkid(?:ding|s? (?:born|being born)))"
+     r"|\bheat lamps?\b[^?]*\b(?:goats?|sheep)\b",
+     "Grown goats and sheep don't need a heat lamp: a dry, draft-free shelter with deep bedding, out of wind and rain, "
+     "and plenty of hay (digesting it is what keeps them warm) does it, with water kept from freezing. Heat lamps start "
+     "many barn fires. A newborn that's wet and chilled in a hard freeze is the exception: dry it, get it fed, and a kid "
+     "coat or a secured brooder plate beats a lamp; if you use a lamp, chain it, never just a clamp."),
+    (r"\b(?:close|shut|lock|leave open)\b[^?]*\b(?:coop|chicken house|hen house)(?: door| pop door)?\b[^?]*\b(?:night|winter|cold)\b",
+     "Close the coop's door at night, every night, winter or not: that's what keeps out raccoons, foxes and owls. Leave "
+     "the vents up high open, though, even in the cold: moisture trapped inside, not the cold itself, is what gives "
+     "frostbite. Open it again in the morning once it's light."),
     # winter (a winter sweep two, 2026-12-11), first
     (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b"
      # sweep 336: "should I give the chickens a heat lamp" (the model's)

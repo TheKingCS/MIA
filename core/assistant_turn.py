@@ -12036,6 +12036,9 @@ _OWN_TOOLS = (
                                         # "what's my first thing tomorrow?" (sweep 280): that day's, in order
                                         r"^\s*(?:hey mia,? )?what(?:'s| is) (?:my )?first (?:thing|appointment|event|"
                                         r"meeting)(?: on my calendar)? (?:today|tomorrow)\s*[?.!]*\s*$", re.I), True),
+    # sweep 345: "how cold is it supposed to get tonight" (the model's): tonight's forecast
+    ("get_weather", re.compile(r"^\s*(?:hey mia,? )?how (?:cold|low) is it (?:supposed|going|gonna) (?:to )?get (?:tonight|"
+                               r"tomorrow night|tomorrow)\s*[?.!]*\s*$", re.I), True),
     # sweep 344: "will it snow on christmas", "will it rain on saturday", "what's the weather on december 25" (the
     # model's): that day's forecast (core/weather.days_meant reads a weekday, a holiday or a written date)
     ("get_weather", re.compile(r"^\s*(?:hey mia,? )?(?:(?:will|is) it (?:going to )?(?:rain|snow|storm|freeze|be (?:cold|warm|nice|"
@@ -12118,6 +12121,14 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 345: winter care asked plainly (the model's): a heat lamp for goats or sheep, the coop door at night,
+    # rabbits in winter
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:do|does|should) (?:my |the |our |i give (?:my |the |our )?)?"
+                                r"(?:goats?|sheep|lambs?|kids?) (?:need|get|have) (?:a )?(?:heat lamps?|heaters?|heat)(?: in "
+                                r"(?:the )?winter)?|should (?:i|we) (?:close|shut|lock) (?:the |my |our )?(?:coop|chicken "
+                                r"house|hen house)(?: door)? (?:at night|in (?:the )?winter|at night in (?:the )?winter)|"
+                                r"(?:do|does) (?:my |the |our )?rabbits? need (?:extra |more )?(?:food|feed|hay|heat|bedding) "
+                                r"in (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:one of )?(?:my|the|our) (?:\w+ )?hens? (?:is|are|has gone|went|"
                                 r"keeps? going) broody\b[^?]{0,30}|how (?:do|can) (?:i|we|you) tell (?:if )?(?:an |the )?eggs? "
                                 r"(?:is |are )?fertile|how (?:do|can|should) (?:i|we|you) (?:keep|stop) (?:a |my |the |our )?"
