@@ -961,11 +961,43 @@ RULES = (
      "are the usual cause), level the bed and set the nozzle closer on the first layer (it should squish slightly), "
      "the right bed temperature (PLA about 55 to 60 C, PETG 70 to 80), slow the first layer, and add a brim. A glue "
      "stick helps on glass or worn plates."),
-    (r"\b(?:too cold|cold)\b[^?]*\b(?:to glue|for glue|glue up)\b|\bglue\b[^?]*\btoo cold\b",
+    (r"\b(?:too cold|cold)\b[^?]*\b(?:to glue|for (?:wood )?glue|glue up)\b|\bglue\b[^?]*\btoo cold\b|\b(?:wood )?glue\b[^?]*"
+     r"\b(?:temperature|temp|how cold)\b",  # sweep 356: "how cold is too cold for wood glue", "wood glue temperature"
      "Most wood glue needs about 50 F or warmer (the wood, the glue and the air), and stays weak below that: check "
      "its label's minimum. Warm the glue and the boards inside first, glue up in a warm room or under a heat lamp, and "
      "clamp longer, overnight. Epoxy cures down to about 50 F too, slowly; for cold work use one made for it or a "
      "polyurethane glue."),
+    # the shop in the cold (sweep 356: each went to the model): finishing, a finish that won't dry, wood moved indoors,
+    # and a cold shop warmed safely
+    (r"\b(?:finish|stain|varnish|polyurethane|poly|(?:tung|linseed|danish|finishing) oil|lacquer|shellac)\b[^?]*\b(?:cold|"
+     r"winter|freezing|temperature)\b|\b(?:cold|winter)\b[^?]*\b(?:apply|put on|spray)\b[^?]*\b(?:finish|stain|varnish|"
+     r"poly\w*|lacquer)\b",
+     "Most finishes want the wood, the finish and the air at 60 to 70 F, and at least 50 F through the drying: in the "
+     "cold, oil and oil-based poly stay tacky for days, water-based finishes can turn cloudy or fail to film, and "
+     "lacquer blushes white. Warm the finish and the piece inside overnight, finish in a heated room, and keep it warm "
+     "until it's dry to the touch. Never warm a finish near an open flame, and keep solvent fumes away from a heater."),
+    (r"\b(?:finish|stain|varnish|polyurethane|poly|paint|(?:tung|linseed|danish|finishing) oil|lacquer)\b[^?]*\b(?:won'?t dry|"
+     r"isn'?t drying|not drying|still "
+     r"(?:tacky|sticky|wet)|tacky|sticky|gummy)\b",
+     "A finish that won't dry: usually cold, humid air, a coat put on too thick, or an oil stain that wasn't wiped off. "
+     "Move it somewhere warm (65 to 75 F) and dry with air moving, and give it a few days. Still tacky after a week: "
+     "wipe the surface with mineral spirits on a rag (naphtha for a wax-free wipe), let it dry, and next time put on "
+     "thin coats and wipe stain off fully. Some exotic oily woods (teak, rosewood) keep oil finishes from drying: "
+     "wipe them with acetone first."),
+    (r"\b(?:wood|boards?|lumber|slab|top|piece)\b[^?]*\b(?:cracked|split|checked|moved|warped)\b[^?]*\b(?:inside|indoors|in "
+     r"the house|brought (?:it )?in)\b|\bhow long\b[^?]*\b(?:acclimat\w*|sit)\b[^?]*\b(?:wood|lumber|boards?|shop)\b|\b"
+     r"acclimat\w*\b[^?]*\b(?:wood|lumber|boards?)\b",
+     "Wood moved from a cold, damp shop into a warm, dry house loses moisture fast, and the outside shrinks before the "
+     "inside: that's what cracks and warps it. Let lumber sit where it'll be worked a week or two (a month for thick "
+     "slabs), stickered so air reaches every face, until a moisture meter reads about 6 to 8% for indoor furniture. "
+     "Seal the end grain of a slab with wax or end sealer, and finish all faces of a piece alike so it moves evenly."),
+    (r"\b(?:my |the |our )?(?:shop|workshop|garage shop|wood ?shop)\b(?! door)[^?]*\b(?:is |'s )?(?:\d{1,2} degrees|freezing|too "
+     r"cold|so cold|cold)\b|\b(?:heat|warm)(?: up)? (?:the |my |our )?(?:shop|workshop|wood ?shop|garage(?! door)(?: shop)?)\b",
+     "Heating a shop safely: sawdust and finish fumes are the danger. Best is a sealed-combustion or vented heater "
+     "(it draws its air from outside), or an electric heater on its own circuit; a ceiling-mounted electric unit keeps "
+     "dust off the elements. Never an open-flame or unvented propane or kerosene heater while you're spraying finish "
+     "or making dust, never one left on overnight, and keep a carbon monoxide alarm and a fire extinguisher by the "
+     "door. Glue and finish want 50 to 70 F, so warm the room an hour or two before you start."),
     (r"\bchisels?\b[^?]*\b(?:dull|blunt|won'?t cut)\b",
      "A dull chisel: flatten the back on a coarse stone first (just the first inch), then hone the bevel at about 25 "
      "to 30 degrees on 1000 then 6000 grit (a honing guide keeps the angle), until a burr forms along the whole edge, "

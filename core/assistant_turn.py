@@ -12121,6 +12121,17 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 356: the shop in the cold said plainly (the model's): core/shop_facts' rows
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it too cold to (?:glue|finish|stain|paint)(?: up)?(?: in the (?:shop|garage))?|"
+                             r"how cold is too cold (?:for|to) (?:wood glue|glue|glue up|finish|stain|paint)|can (?:i|we) "
+                             r"(?:apply|put on|use|spray) (?:the )?(?:finish|stain|poly(?:urethane)?|varnish|paint) when it'?s "
+                             r"cold|(?:the|my) (?:finish|stain|poly(?:urethane)?|varnish|paint|oil) (?:won'?t|will not|isn'?t) "
+                             r"dry(?:ing)?|(?:the|my) (?:finish|stain|poly(?:urethane)?|varnish) is still (?:tacky|sticky|wet)|"
+                             r"(?:the|my) (?:wood|boards?|slab|table ?top) (?:cracked|split|warped) after (?:i|we) brought it "
+                             r"(?:inside|in)|how long should (?:the )?(?:wood|lumber|boards?) (?:acclimate|sit)(?: in the "
+                             r"(?:shop|house))?|(?:my|the|our) (?:shop|garage|workshop) is (?:\d{1,2} degrees|freezing|too cold|so "
+                             r"cold)|how (?:do|can|should) (?:i|we) (?:heat|warm(?: up)?) (?:the|my|our) (?:shop|garage|workshop)"
+                             r"(?: safely)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 355: burning pine or other softwood (the model's): core/offgrid_rules' wood stove row
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:ok(?:ay)?|safe|alright|bad|fine) to burn|can (?:i|we) burn|should "
                               r"(?:i|we) burn|does burning|do(?:es)?) (?:pine|cedar|spruce|fir|softwood|hemlock)(?: wood)?"
