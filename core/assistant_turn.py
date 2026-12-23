@@ -4607,9 +4607,9 @@ _OWN_TOOLS = (
                                          r"last (?:done|changed|replaced|serviced|cleaned|checked))\s*[?.!]*\s*$",
                                          re.I), True),
     # what's left in his tank, from his own readings (a sweep, 2026-12-01: "how much propane do I have left?" went to
-    # the model); how long a tank lasts is propane_tank's
+    # the model; sweep 349: "... is left in the tank" too); how long a tank lasts is propane_tank's
     ("get_energy", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:propane|lp|heating oil|fuel oil) (?:do (?:i|we) have(?: "
-                              r"left)?|is (?:left|in the tank)|(?:have|has) (?:i|we) got(?: left)?)|what(?:'s| is) (?:the|my|"
+                              r"left)?|is (?:left(?: in the tank)?|in the tank)|(?:have|has) (?:i|we) got(?: left)?)|what(?:'s| is) (?:the|my|"
                               r"our) (?:propane|lp|heating oil) (?:level|tank (?:at|level|reading)|at|reading)|how full is "
                               r"(?:the|my|our) (?:propane|lp|heating oil|fuel oil) tank)\s*[?.!]*\s*$", re.I), True),
     ("maintenance_due", re.compile(r"^\s*(?:hey mia,? )?what (?:needs|still needs) (?:fixing|fixed|repair(?:ing)?|"
@@ -14596,7 +14596,8 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 337); "how much did I spend last month compared to this month" as this month against last, and "am I on
     track with my budget" as "am I on budget" (sweep 339); "log 3 hours in the shop" as "I worked 3 hours in the shop"
     (sweep 341); "what's on for christmas eve" as "what's on my calendar on December 24", the holiday's next date
-    (sweep 343)."""
+    (sweep 343); ice along the roof's edge as "there are ice dams on my roof", and a house at 62 degrees or under (or
+    "freezing") as "the house is cold" (sweep 349)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14707,6 +14708,17 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 349: ice along the roof's edge is an ice dam, and a cold house said by its temperature or "freezing" is a
+    # house that won't warm up (each went to the model; their answers are said as "there are ice dams on my roof",
+    # "the house is cold")
+    if re.match(r"^\s*(?:hey mia,?\s+)?(?:there(?:'s| is| are) (?:a lot of |big |thick )?(?:ice|icicles) (?:on|along|hanging "
+                r"(?:off|from)) (?:the |my |our )?(?:roof(?:'s)? (?:edge|eaves?)|edge of (?:the |my |our )?roof|eaves?|gutters?|"
+                r"roof)|(?:the |my |our )?(?:gutters?|eaves?) (?:are|is) full of ice)\s*[.!?]*\s*$", said.replace("’", "'"), re.I):
+        return "there are ice dams on my roof"
+    cold = re.match(r"^\s*(?:hey mia,?\s+)?(?:the|my|our) (?:house|home|place) is (?:(?:only )?(?P<deg>\d{2}) ?(?:degrees|°|f)?|"
+                    r"freezing(?: inside)?|ice cold|so cold)(?: inside| in here)?\s*[.!?]*\s*$", said, re.I)
+    if cold and (not cold.group("deg") or 40 <= int(cold.group("deg")) <= 62):
+        return "the house is cold"
     # sweep 343: "what's on for christmas eve", "do I have anything on new year's day" (the model's): the calendar on
     # the holiday's next date
     on_day = re.match(r"^\s*(?:hey mia,?\s+)?(?:what(?:'s| is) (?:on |happening |planned )?(?:my calendar |the calendar )?"
