@@ -66,6 +66,16 @@ def test_the_mission_has_a_step_a_milestone_and_the_hatch_is_followed(monkeypatc
     import core.person_settings as ps
 
     monkeypatch.setattr(ps, "person_id", lambda context: None)
+
+    class _Day(date):
+        """A clock inside the hatch: a fixed SET date is "over" once real time passes it (the sweep 335 Windows run)."""
+
+        @classmethod
+        def today(cls):
+            """The day after SET's first week."""
+            return date(2026, 12, 1)
+
+    monkeypatch.setattr(ht, "date", _Day)
     ctx = _ctx()
     said = ht._make(ctx, {"bird": "chicken", "eggs": 12, "set": SET.isoformat()})
     assert "Hatch: 12 chicken eggs, due Dec 15" in said and len(ctx.missions.steps) == 5
