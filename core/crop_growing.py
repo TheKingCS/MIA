@@ -273,6 +273,23 @@ RULES = (
      "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
      "across them daily or run a fan to make them sturdy, and don't start them too early. Bury leggy tomatoes deeper at "
      "transplant; other leggy ones can be potted up a little deeper."),
+    # sweep 337: "what should I plant where the tomatoes were", "what can I plant after tomatoes" (the model's)
+    (r"\b(?:plant|grow|put)\b[^?]*\b(?:after|where)\b[^?]*\b(?:tomato\w*|potato\w*|peppers?|eggplants?|cabbage|broccoli|"
+     r"kale|brassicas?|beans?|peas|corn|squash|cucumbers?|melons?|onions?|garlic|carrots?|lettuce)\b(?: (?:was|were|grew|"
+     r"used to be))?",
+     "Rotate by family, so the same family isn't in a bed more than one year in three or four: after tomatoes, peppers, "
+     "potatoes or eggplant (the nightshades), plant beans or peas (they add nitrogen), then the cabbage family, then "
+     "roots and onions. After beans or peas, heavy feeders like corn, squash or the cabbage family do well. After the "
+     "cabbage family, roots, onions or the tomato family. Squash, cucumbers and melons are one family too; keep them "
+     "moving. A cover crop of clover or rye over winter helps any bed."),
+    # sweep 337: "can I plant potatoes next to tomatoes", "can tomatoes and potatoes be planted together"
+    (r"^\s*(?:hey mia,? )?(?:can|should) (?:i|we|you) (?:plant|grow|put) (?:my |the )?(?:potato\w*|tomato\w*) (?:next to|near|"
+     r"with|beside) (?:my |the )?(?:tomato\w*|potato\w*)|^\s*(?:hey mia,? )?(?:can|should) (?:potato\w* and tomato\w*|tomato\w* "
+     r"and potato\w*) (?:be planted|be grown|go|grow) together",
+     "Better not: potatoes and tomatoes are the same family and share early and late blight, so either one can give it "
+     "to the other, and a bed of both is twice the target. Keep them at least 10 feet apart if you can, and don't put "
+     "either where the other grew in the last 3 to 4 years. Good with tomatoes instead: basil, marigolds, carrots, "
+     "onions and lettuce."),
     (r"\b(?:shouldn'?t|should not|can'?t|cannot|not|never|don'?t|bad to)\b[^?]*\b(?:plant|grow)\b[^?]*\b(?:next to|near|with|beside)\b[^?]*"
      r"\btomato(?:es)?\b|\bbad companions?\b[^?]*\btomato\w*\b",
      "Keep from tomatoes: potatoes, peppers and eggplant in the same spot year to year (they share blight and wilt: "
@@ -2514,15 +2531,15 @@ def grow_rule(context, words: str = "") -> Optional[str]:
     then `GARDEN_HOW`, then `INDOOR_TWO`, a second houseplant sweep's gaps, then `RULES`, the first that matches; a row with
     no answer stops, leaving the words to the model), or None; never for a business, money, livestock, pots or onion
     sets (`_NOT_GROWING`), and a "how do I grow" naming two crops is the model's (each its own), unless asked together
-    (the companions' rows, checked first)."""
+    (the companions' rows and potatoes beside tomatoes, sweep 337, checked first)."""
     said = str(words or "")
     for pattern, answer in SEEDLINGS_THREE + SPRING_GARDEN + SUMMER_GARDEN + FALL_GARDEN + BERRIES + WATERING + SOIL_BASICS + GARDEN_SEASON + HERB_GARDEN + COVER + SOIL + INDOOR_HOW + GARDEN_HOW + INDOOR_TWO + SEEDLINGS_TWO:  # compost and soil basics first (2026-12-13), the herb garden (2026-12-12), compost and soil, indoors, a second garden sweep's rows
         if re.search(pattern, said, re.I):
             return answer
     if _NOT_GROWING.search(said):
         return None
-    if re.search(r"\btogether\b", said, re.I):  # "potatoes and tomatoes together": the companions' answer first
-        for pattern, answer in RULES[-2:]:
+    if re.search(r"\btogether\b", said, re.I):  # "potatoes and tomatoes together": the companions' answers first (the
+        for pattern, answer in RULES[-3:]:  # potatoes-beside-tomatoes row, sweep 337, then the two companion rows)
             if re.search(pattern, said, re.I):
                 return answer
     if re.search(_GROW, said, re.I) and len({m.lower() for m in re.findall(_CROPS, said, re.I)}) > 1:

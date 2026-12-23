@@ -4909,6 +4909,12 @@ _OWN_TOOLS = (
                              r"|do apple seeds grow true(?: to type)?"
                              r"|how (?:do|can|should) (?:i|we|you) (?:stratify|cold stratify) (?:tree |fruit tree |nut )?seeds"
                              r")\s*[?.!]*\s*$", re.I), True),
+    # sweep 337: crop rotation and potatoes beside tomatoes (core/crop_growing; the model's)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|can|do) (?:i|we) (?:plant|grow|put) (?:after|where (?:the |my )?)"
+                             r"[a-z ]{3,20}?(?: (?:was|were|grew|used to be))?(?: (?:last year|this year))?|(?:can|should) (?:i|we|"
+                             r"you) (?:plant|grow|put) (?:my |the )?(?:potato\w*|tomato\w*) (?:next to|near|with|beside) "
+                             r"(?:my |the )?(?:tomato\w*|potato\w*)|(?:can|should) (?:potato\w* and tomato\w*|tomato\w* and "
+                             r"potato\w*) (?:be planted|be grown|go|grow) together)\s*[?.!]*\s*$", re.I), True),
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we|you) grow microgreens (?:on a windowsill|in a window|indoors|inside|at home)\s*[?.!]*\s*$", re.I), True),
     ("making_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                                r"how (?:do|can|should) (?:i|we|you) inoculate (?:a |my )?logs?(?: with shiitake(?: plugs| spawn)?)?"
@@ -14525,7 +14531,8 @@ def reshaped(prompt: str, now=None) -> str:
     "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
     sweep 321); "remind me to call mom on christmas (morning)" with the holiday as its next date and a time said
     before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335); "I sold 3 dozen eggs for 5
-    each" (or "a dozen") as the total, "... for $15" (sweep 336)."""
+    each" (or "a dozen") as the total, "... for $15" (sweep 336); "I ordered seeds for 42 dollars" as "I bought ..."
+    (sweep 337)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14589,6 +14596,12 @@ def reshaped(prompt: str, now=None) -> str:
         total = int(each.group("n")) * float(each.group("p"))
         return (f"{each.group('lead')} {each.group('n')} {each.group('what')} for $"
                 + (f"{total:.0f}" if total == int(total) else f"{total:.2f}"))
+    # sweep 337: "I ordered seeds from baker creek for 42 dollars" was kept as a thing done ("Noted"), the money lost:
+    # an order paid for is a purchase, said as "bought"
+    ordered = re.match(r"^\s*(?:hey mia,?\s+)?(?P<who>i|we) (?:just )?ordered (?P<rest>.{2,80}? for (?:\$\d[\d,]*(?:\.\d{1,2})?|"
+                       r"\d[\d,]*(?:\.\d{1,2})? (?:dollars|bucks)))\s*[.!]?\s*$", said, re.I)
+    if ordered:
+        return f"{ordered.group('who')} bought {ordered.group('rest')}"
     # sweep 335: "remind me to call mom on christmas" and "... the ham in the oven at 9 on christmas morning" went to the
     # model: the holiday said as its next date, and a time said before the day put after it, as the reminder reads them
     holiday = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me to (?P<what>.+?)(?: at (?P<t>\d{1,2}(?::\d\d)? ?"
