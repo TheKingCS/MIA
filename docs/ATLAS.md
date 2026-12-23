@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3057 files, 601,692 lines; 3057 files describe themselves; 29,870 of 30,017 classes and functions are documented.
+3058 files, 601,728 lines; 3058 files describe themselves; 29,873 of 30,020 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 336,231 lines; 13,867 of 13,945 classes and functions documented
+973 files, 336,239 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1660 files, 178,544 lines; 13,551 of 13,620 classes and functions documented
+1661 files, 178,572 lines; 13,554 of 13,623 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2161,6 +2161,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_eleven.py`: tests/test_mixed_day_sweep_three_hundred_and_eleven.py — mixed day sweep 311, his job's shifts and pay.
 - `tests/test_mixed_day_sweep_three_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_three_hundred_and_fifteen.py — mixed day sweep 315, the greenhouse.
 - `tests/test_mixed_day_sweep_three_hundred_and_fifty.py`: tests/test_mixed_day_sweep_three_hundred_and_fifty.py — mixed day sweep 350, the truck in winter.
+- `tests/test_mixed_day_sweep_three_hundred_and_fifty_eight.py`: tests/test_mixed_day_sweep_three_hundred_and_fifty_eight.py — mixed day sweep 358, New Year's.
 - `tests/test_mixed_day_sweep_three_hundred_and_fifty_five.py`: tests/test_mixed_day_sweep_three_hundred_and_fifty_five.py — mixed day sweep 355, the wood stove.
 - `tests/test_mixed_day_sweep_three_hundred_and_fifty_four.py`: tests/test_mixed_day_sweep_three_hundred_and_fifty_four.py — mixed day sweep 354, the flock in winter.
 - `tests/test_mixed_day_sweep_three_hundred_and_fifty_one.py`: tests/test_mixed_day_sweep_three_hundred_and_fifty_one.py — mixed day sweep 351, everyday health in the snow.

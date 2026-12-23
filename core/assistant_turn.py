@@ -14663,7 +14663,8 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 341); "what's on for christmas eve" as "what's on my calendar on December 24", the holiday's next date
     (sweep 343); ice along the roof's edge as "there are ice dams on my roof", and a house at 62 degrees or under (or
     "freezing") as "the house is cold" (sweep 349); "how much did I save this year" as "am I ahead this year" (sweep
-    352)."""
+    352); his goals "for next year" as "what are my goals" and seeds "for spring" as "when should I start seeds"
+    (sweep 358)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14774,6 +14775,13 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 358: his goals "for next year" are his goals, and seeds "for spring" are when to start seeds (the model's)
+    if re.match(r"^\s*(?:hey mia,?\s+)?what are my goals for (?:next year|this year|the (?:new|coming) year|20\d\d)\s*[?.!]*\s*$",
+                said, re.I):
+        return "what are my goals"
+    if re.match(r"^\s*(?:hey mia,?\s+)?when should (?:i|we) start (?:my )?seeds (?:for (?:spring|the spring|the garden|next "
+                r"year)|this spring|indoors)\s*[?.!]*\s*$", said, re.I):
+        return "when should I start seeds"
     # sweep 352: "how much did I save this year" (the model's) is how far ahead he is
     saved = re.match(r"^\s*(?:hey mia,?\s+)?how much (?:did|have) (?:i|we) (?:save|saved|put away)(?: so far)? (?P<when>this "
                      r"(?:year|month)|so far this (?:year|month))\s*[?.!]*\s*$", said, re.I)
