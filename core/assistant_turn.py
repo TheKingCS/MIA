@@ -11173,6 +11173,13 @@ _OWN_TOOLS = (
     ("list_recipes", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what recipes (?:do|have) (?:i|we)(?: got| saved| have)?|(?:list|"
                                 r"show(?: me)?|read(?: me)?) (?:all )?(?:of )?(?:my|our) (?:saved )?recipes|what(?:'s| is| are) "
                                 r"in (?:my|our) recipe (?:box|book)|what recipes are saved)\s*[?.!]*\s*$", re.I), False),
+    # sweep 341: "log 3 hours in the shop", "I worked 2 hours packing orders" (the model's): his business hours, the
+    # burnout guard's log (core/maker_balance, balance.log)
+    ("log_business_hours", re.compile(r"^\s*(?:hey mia,?\s+)?(?:(?:please )?log|(?:i|we) (?:just )?(?:worked|put in|spent)) "
+                                      r"\d+(?:\.\d+)? ?(?:hours?|hrs?)(?: (?:today|this morning|tonight))? (?:in the (?:shop|"
+                                      r"workshop|studio)|on the (?:business|shop|books|orders|etsy shop)|(?:packing|shipping|"
+                                      r"posting|photographing|listing|doing the books|making|sanding|finishing|building)\b"
+                                      r"[a-z' -]{0,40}?)(?: today| this morning| tonight)?\s*[.!]?\s*$", re.I), True),
     # "what can I make with ground beef" (sweep 340: the model's): his recipes with it (core/recipe_said._MAKE_WITH_ONE)
     ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:some |"
                                  r"the |this |my )?(?!(?:what|whatever|stuff|things|leftovers|the leftovers|what's|this stuff|[a-z' -]*\b(?:wood|lumber|scraps?|pallets?|metal|steel|parts|junk|boards?|logs?|fabric|yarn|clay|resin|filament|plywood|leather|wire|pipe|tools?|an? \w+ printer)\b)"
@@ -14555,7 +14562,8 @@ def reshaped(prompt: str, now=None) -> str:
     before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335); "I sold 3 dozen eggs for 5
     each" (or "a dozen") as the total, "... for $15" (sweep 336); "I ordered seeds for 42 dollars" as "I bought ..."
     (sweep 337); "how much did I spend last month compared to this month" as this month against last, and "am I on
-    track with my budget" as "am I on budget" (sweep 339)."""
+    track with my budget" as "am I on budget" (sweep 339); "log 3 hours in the shop" as "I worked 3 hours in the shop"
+    (sweep 341)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14619,6 +14627,13 @@ def reshaped(prompt: str, now=None) -> str:
         total = int(each.group("n")) * float(each.group("p"))
         return (f"{each.group('lead')} {each.group('n')} {each.group('what')} for $"
                 + (f"{total:.0f}" if total == int(total) else f"{total:.2f}"))
+    # sweep 341: "log 3 hours in the shop" (the model's) is his business hours, said as "I worked ..."; a project's
+    # ("log 2 hours on the shed build") stays project time
+    shop = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?log (?P<h>\d+(?:\.\d+)?) ?(?:hours?|hrs?) (?P<where>in the (?:shop|workshop|"
+                    r"studio)|on the (?:business|books|orders|etsy shop))(?P<when> today| this morning| tonight)?\s*[.!]?\s*$",
+                    said, re.I)
+    if shop:
+        return f"I worked {shop.group('h')} hours {shop.group('where')}{shop.group('when') or ''}"
     # sweep 339: "am I on track with my budget" (the model's) is "am I on budget", his budgets each against its target
     if re.match(r"^\s*(?:hey mia,?\s+)?(?:am i|are we) on (?:track|target) (?:with|for) (?:my|our|the) budget(?: this month)?"
                 r"\s*[?.!]*\s*$", said, re.I):

@@ -681,11 +681,14 @@ def _log_describe(context, params) -> str:
 
 
 def _log(context, params) -> str:
-    """Does `balance.log`."""
+    """Does `balance.log`; said as "today" for today's, never its ISO date (sweep 341)."""
     from core.maker_balance import log_hours
 
+    from datetime import date as _date
+
     x = _run(log_hours, context, params.get("hours"), _text(params, "date"), _text(params, "what"))
-    return f"Logged {x['hours']:g} hours on {x['date']}."
+    when = "today" if str(x["date"]) == _date.today().isoformat() else f"on {x['date']}"  # never an ISO date (sweep 341)
+    return f"Logged {x['hours']:g} business hours {when}."
 
 
 def _register() -> None:

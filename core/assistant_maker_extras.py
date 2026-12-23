@@ -49,10 +49,11 @@ def _log_request(context, arguments: dict) -> str:
 
 
 def _log_hours(context, arguments: dict) -> str:
-    """Tool log_business_hours: hours he worked on the business, from his words ("3 hours packing")."""
+    """Tool log_business_hours: hours he worked on the business, from his words ("3 hours packing"; the model's
+    `words` or a code route's `question`, sweep 341)."""
     from core.assistant_correction_actions import _run
 
-    words = _said(arguments, "words")
+    words = _said(arguments, "words") or _said(arguments)
     found = re.search(r"(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)", words, re.I)
     if not found:
         return "How many hours?"

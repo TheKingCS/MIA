@@ -138,7 +138,8 @@ _TIME_ON = re.compile(r"^\s*(?:hey mia,? )?how (?:much time|many hours|long) (?:
 def _hours_tool(context, arguments: dict) -> str:
     """Tool project_hours: one project's hours (all, and this week), or what he worked on this week, from his logs.
     A project asked in his words ("how much time have I spent on the garage rewire", `_TIME_ON`, passed as the
-    question) is that project's. A period it doesn't keep ("this month") is said so, never answered as a week."""
+    question) is that project's. A period it doesn't keep ("this month") is said so, never answered as a week. This
+    week's answer adds the business's own hours when there are some (core/maker_balance, sweep 341)."""
     today = date.today()
     monday = today - timedelta(days=today.weekday())
     named = str(arguments.get("project") or "").strip()
@@ -166,9 +167,18 @@ def _hours_tool(context, arguments: dict) -> str:
     elif period == "last week":
         start, end, said = monday - timedelta(days=7), monday - timedelta(days=1), "last week"
     rows = totals(context, start, end)
+    business = ""
+    if said == "this week":  # the business's own hours this week too (sweep 341: "I worked 2 hours packing orders"
+        try:  # then "how many hours did I put in this week" said none)
+            from core import maker_balance
+
+            if maker_balance.week_hours(context, monday)["total"]:
+                business = " " + maker_balance.say(context, today=today)
+        except Exception:  # noqa: BLE001 - no business book leaves it out
+            business = ""
     if not rows:
-        return f"No project hours logged {said}."
-    return f"Project hours {said}: " + "; ".join(f"{p.name} {h:g}" for p, h in rows) + "."
+        return f"No project hours logged {said}." + business
+    return f"Project hours {said}: " + "; ".join(f"{p.name} {h:g}" for p, h in rows) + "." + business
 
 
 def register_project_time_actions(registry) -> None:

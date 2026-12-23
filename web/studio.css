@@ -75,7 +75,8 @@
 /* Your Look (prompt 24 A5, DEC-0184): each theme a small rendered preview; colours as their three swatches. Colours come
    from each theme's own tokens, set on the tile by web/studio.js. */
 .lk { padding: 18px; margin-bottom: var(--gap); }
-.lk-head { margin: 14px 0 8px; font-size: var(--text-md); }
+.lk > .lk-head, .lk-head { margin: 22px 0 10px; font-size: var(--text-md); }  /* room between the picker's parts (2026-12-23) */
+.lk > .lk-head:first-of-type { margin-top: 4px; }
 .lk-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 .lk-tile { display: grid; gap: 6px; padding: 8px; text-align: left; border-radius: var(--radius); cursor: pointer;
   background: rgba(var(--rgb-panel), 0.5); border: 1px solid var(--line); color: var(--text); }
