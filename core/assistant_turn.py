@@ -11216,6 +11216,14 @@ _OWN_TOOLS = (
                                      re.I), False),
     # what's ready to pick: his confirmed garden plans' week (core/garden_week; a whole-turn sweep, 2026-12-03: it went
     # to the model); never the honey, a hog or a deer
+    # sweep 342: "tell me about yourself" isn't a question, so it never reached her own introduction (the model's)
+    ("get_introduction", re.compile(r"^\s*(?:hey mia,? )?(?:(?:please )?(?:tell (?:me|us|my brother|him|her) (?:a (?:bit|little) )?"
+                                    r"about yourself|introduce yourself(?: to (?:my brother|him|her|them|us))?|describe "
+                                    r"yourself))\s*[?.!]*\s*$", re.I), True),
+    # sweep 342: "what needs doing in the garden" (the model's): this week's garden ("how's the garden doing?" stays
+    # the model's, a conversation: tests/test_code_routes_corpus.py)
+    ("garden_this_week", re.compile(r"^\s*(?:hey mia,? )?what needs (?:doing|done) in the garden(?: this week| today)?"
+                                    r"\s*[?.!]*\s*$", re.I), False),
     ("garden_this_week", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is| are) (?:ready|due) (?:to (?:harvest|pick)|for "
                                     r"(?:harvest|picking))(?: in the garden)?|what (?:can|should) (?:i|we) (?:harvest|pick)"
                                     r"(?: in the garden)?)(?: (?:this week|now|today|right now))?\s*[?.!]*\s*$", re.I), False),
