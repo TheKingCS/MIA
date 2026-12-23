@@ -3752,6 +3752,16 @@ def _hen(start: str) -> str:
 _FLOCK = r"\b(?:hens?|hen's|chickens?|chicken's|chicks?|roosters?|rooster's|pullets?|birds|flock)\b"
 
 HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock said as it is, after the older rows
+    # sweep 354: a broody hen said as she sits (the older BROODY answer) and hens that won't go out in the snow (the model's)
+    (r"\b(?:hen|chicken)\b[^?]*\b(?:broody|sitting on (?:the |her |some |a clutch of )?eggs|won'?t (?:get )?(?:off|leave|move "
+     r"off) (?:the |her )?(?:nest|eggs)|sits? on the nest all day)\b|\bbroody\b",
+     BROODY),  # the older answer, now reached when said as she sits
+    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\bwon'?t (?:come|go|step) out\b[^?]*\bsnow\b|\b(?:chickens?|hens?)\b[^?]*\b"
+     r"(?:afraid|scared) of (?:the )?snow\b",
+     "Many hens won't walk on snow: it's new, bright and cold on their feet. That's fine for a few days if the coop is "
+     "roomy, with food and water inside. To coax them out: shovel a patch of the run down to the ground, or spread "
+     "straw or wood chips over the snow, and toss some scratch on it. A roof or tarp over part of the run keeps a "
+     "dry spot open all winter."),
     (_FLOCK + r"[^?]*\b(?:limp\w*|lame|favoring (?:a|one|her|his) (?:leg|foot)|won'?t (?:put weight|walk))\b",
      "A limping chicken: pick her up and look at the foot first. A swollen pad with a black scab is bumblefoot; a "
      "cut, a splinter or a sprain from jumping off a high roost heal with rest in a crate a few days. Check the leg "

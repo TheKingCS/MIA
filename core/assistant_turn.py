@@ -12121,6 +12121,15 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 354: the flock in winter said plainly (the model's): core/animal_facts' hen rows (`hen_answer`, through say)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |our |the )?(?:chickens|hens) need (?:a )?heat(?: lamp)?|"
+                                r"(?:a|my|one of my|our) (?:hen|chicken|rooster) has frostbite(?: on (?:her|his|its|the) "
+                                r"(?:comb|wattles|feet|toes))?|should (?:i|we) (?:add|put|use) (?:a )?(?:light|lights|lighting) "
+                                r"(?:in|on|to) (?:the|my|our) (?:chicken )?coop|how much (?:feed |food )?do (?:my |our |the )?(?:chickens|hens) eat"
+                                r"(?: a day| in (?:the )?winter| a week)?|(?:the|my|our) (?:chickens|hens) (?:won'?t|will not) "
+                                r"(?:come|go) out(?: of the coop)?(?: in the snow)?|(?:my|our|a|one of my) hen (?:is|'s) "
+                                r"(?:broody|sitting on (?:the |her |some )?eggs(?: and (?:won'?t|will not) (?:move|get off))?))"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 353: around Christmas (the model's): the tree (core/house_fixes) and how long leftovers keep (kitchen_making)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) keep (?:the|my|our|a) christmas tree "
                               r"(?:from drying out|fresh|alive|watered|from dropping (?:its )?needles)|(?:the|my|our) "
