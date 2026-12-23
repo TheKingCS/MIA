@@ -809,10 +809,32 @@ _SCALD_WORK = re.compile(r"\bscald\w*\s+(?:the\s+|a\s+|my\s+|an\s+|our\s+)?(?:pi
                          r"turkeys?|geese|goose|carcass\w*|feathers?|milk|cream|jars?|tomatoes|peaches)\b")
 _SCALD_ASKED = re.compile(r"^\s*(?:how|what|when|at what|which|should|do|does|can|is)\b")
 _PERSON = re.compile(r"\b" + _WHO + r"\b|\b(?:me|him|her|them|us|i'm|i've|i)\b", re.I)
-# "her" after an animal that has, got or is something is the animal's (sweep 345: "my hen has frostbite on her comb"
-# got a person's emergency steps); "the dog bit her" is still a person
-_ANIMAL_OWNS = re.compile(r"(" + _ANIMAL.pattern + r"\s+(?:has|have|had|got|'s got|is|'s|was|keeps)\b[^.?!]{0,40}?)\b(?:her|his|"
-                          r"their)\b(?=\s+(?:own\s+)?[a-z]+)", re.I)
+# A pronoun after an animal named is the animal's (sweep 345: "my hen has frostbite on her comb"; sweep 346: "my dog
+# is having a seizure and he is shaking", "the puppy fell and he is not breathing" got a person's steps), except
+# right after an attack ("the dog bit her", "the bull knocked him down"): that one is a person
+_ATTACKED = re.compile(r"\b(?:bit|bites|bitten|attacked|attacks|kicked|kicks|scratched|knocked|trampled|stepped on|"
+                       r"charged|gored|mauled|jumped on|butted|rammed|pinned|dragged|threw|bucked off|fell on|"
+                       r"landed on|sat on|rolled on|clawed|pecked|spurred|stung|flogged|chased|cornered|crushed)\s*$", re.I)
+_PRONOUN = re.compile(r"\b(?:he|she|they|him|her|his|their|them|he's|she's|they're|hes|shes)\b", re.I)
+
+
+def _animals_own(text: str) -> str:
+    """Pure logic. The words with each pronoun after the first animal named taken out, as the animal's own, but
+    never one right after an attack (`_ATTACKED`: "the dog bit her" is a person)."""
+    first = _ANIMAL.search(text)
+    if not first:
+        return text
+    head, tail = text[:first.end()], text[first.end():]
+    kept, at = [], 0
+    for m in _PRONOUN.finditer(tail):
+        kept.append(tail[at:m.start()])
+        if _ATTACKED.search(tail[:m.start()]):
+            kept.append(m.group(0))  # attacked: a person
+        at = m.end()
+    kept.append(tail[at:])
+    return head + "".join(kept)
+
+
 # The floor's own reply, found again in the conversation (`floor_kind_of`).
 MARK = "or have someone else call while you help."
 
@@ -853,8 +875,8 @@ def kinds(prompt: str) -> list[str]:
     turns the floor off.
     A figure of speech or a past clause takes out only its own words, and the rest is checked again (the Fable
     review, 2026-11-25); the words are `normalised` first ("hes", "im", "wont").
-    An animal named, with no person but the one asking (`_ASKER`: "how do I", a "baby goat") and no "her" but the
-    animal's own (`_ANIMAL_OWNS`: "my hen has frostbite on her comb", sweep 345), is the vet's; an
+    An animal named, with no person but the one asking (`_ASKER`: "how do I", a "baby goat") and no pronoun but the
+    animal's own (`_animals_own`: "my hen has frostbite on her comb", "my dog ... and he is shaking", sweeps 345-346), is the vet's; an
     animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     An everyday sentence that only sounds like one (core/calm_checks.py, DEC-0314: a smoking mower, a beeping smoke
@@ -876,9 +898,7 @@ def kinds(prompt: str) -> list[str]:
     found = [kind for kind, words, _do in KINDS if words.search(text)]
     if not found:
         return []
-    owned = text
-    while _ANIMAL_OWNS.search(owned):  # "my hen has frostbite on her comb": her comb is the hen's (sweep 345)
-        owned = _ANIMAL_OWNS.sub(lambda m: m.group(1), owned, count=1)
+    owned = _animals_own(text)  # "my hen has frostbite on her comb", "my dog ... and he is shaking" (sweeps 345, 346)
     if _ANIMAL.search(text) and not _PERSON.search(_without(_ASKER, owned)) and not any(k in HOME for k in found):
         return []
     if "labor" in found and _ANIMAL_BIRTH.search(text):  # her own labor, never a person's
