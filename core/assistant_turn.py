@@ -14693,7 +14693,8 @@ def reshaped(prompt: str, now=None) -> str:
     352); his goals "for next year" as "what are my goals" and seeds "for spring" as "when should I start seeds"
     (sweep 358); orders left to ship as "what orders are open" and "post X on Facebook" as "draft a post about the X"
     (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362); "log a workout: X" as "I did
-    X" (or "I ran ...", said as done: sweep 364)."""
+    X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
+    "today" on a weekend day: sweep 365)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14804,6 +14805,12 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 365: "remind me to clean the gutters this weekend" (the model's) is a reminder on Saturday (today, on a weekend day)
+    weekend = re.match(r"^\s*(?P<ask>(?:hey mia,?\s+)?remind me to .+?) this weekend\s*[.!]*\s*$", said, re.I)
+    if weekend:
+        import datetime as _dt
+        when = "today" if _dt.date.today().weekday() >= 5 else "on Saturday"
+        return f"{weekend.group('ask')} {when}"
     # sweep 364: "log a workout: 30 minutes on the bike" (the model's) is the workout said as done
     logged = re.match(r"^\s*(?:hey mia,?\s+)?(?:log|add|record) (?:a |my |the )?(?:workout|exercise)(?:\s*[:,-]\s*|\s+of\s+)(?P<what>.+?)"
                       r"\s*[.!]*\s*$", said, re.I)
