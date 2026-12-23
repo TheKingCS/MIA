@@ -31,6 +31,10 @@ _USING = re.compile(r"^\s*(?:hey mia,?\s+)?(?:what|which) (?:of my |of our )?rec
 # "what can I make with chicken and rice" (sweep 326: the model's): his recipes using every food named
 _MAKE_WITH = re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:some |the )?"
                         r"(?P<food>[a-z' -]{2,30}? and [a-z' -]{2,30}?)\s*[?.!]*\s*$", re.I)
+# "what can I make with ground beef" (sweep 340: the model's), one food; never "what I have" or "leftovers"
+_MAKE_WITH_ONE = re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:some |the "
+                            r"|this |my )?(?!(?:what|whatever|stuff|things|leftovers|the leftovers|what's|this stuff|[a-z' -]*\b(?:wood|lumber|scraps?|pallets?|metal|steel|parts|junk|boards?|logs?|fabric|yarn|clay|resin|filament|plywood|leather|wire|pipe|tools?|an? \w+ printer)\b)\b)"
+                            r"(?P<food>[a-z' -]{3,30}?)(?: tonight| for dinner| for supper| for lunch)?\s*[?.!]*\s*$", re.I)
 
 
 def _named(context, words: str):
@@ -103,9 +107,10 @@ def show(context, words: str) -> Optional[str]:
 
 def using(context, words: str) -> Optional[str]:
     """His recipes with the food named among their ingredients, or with every food named in "what can I make with
-    chicken and rice" (`_MAKE_WITH`, sweep 326); None when the words aren't that question."""
+    chicken and rice" (`_MAKE_WITH`, sweep 326), or one food, "what can I make with ground beef" (`_MAKE_WITH_ONE`,
+    sweep 340); None when the words aren't that question."""
     said = str(words or "").replace("’", "'")
-    found = _USING.match(said) or _MAKE_WITH.match(said)
+    found = _USING.match(said) or _MAKE_WITH.match(said) or _MAKE_WITH_ONE.match(said)
     kitchen = getattr(context, "kitchen", None)
     if not found or kitchen is None:
         return None
@@ -123,6 +128,9 @@ def using(context, words: str) -> Optional[str]:
         if len(foods) > 1:
             return (f"None of your saved recipes use both {' and '.join(foods)}. Say \"what recipes use "
                     f"{foods[0]}\" for the ones with {foods[0]} alone.")
+        if found.re is _MAKE_WITH_ONE:  # sweep 340: what he can make, said with the way to find more
+            return (f"None of your saved recipes use {food}. Save one with it, or say \"what can I make\" for what "
+                    "your pantry covers.")
         return f"None of your saved recipes use {food}."
     return f"Your recipes with {food}: " + ", ".join(r.name for r in hits[:12]) + "."
 

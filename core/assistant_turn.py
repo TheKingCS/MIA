@@ -10931,6 +10931,11 @@ _OWN_TOOLS = (
                              r"will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey take to "
                              r"(?:thaw|defrost)|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
                              r"(?:a )?turkey (?:do (?:i|we) need )?for \d+ (?:people|guests))\s*[?.!]*\s*$", re.I), True),
+    # sweep 340: boiled potatoes (core/kitchen_sums.cook_time; the model's)
+    ("cook_time", re.compile(r"^\s*(?:hey mia,? )?how long (?:do (?:i|you|we) |should (?:i|you|we) |does it take to |to )?boil "
+                             r"(?:the |some |my )?(?:small |medium |large |red |russet |cubed |diced |whole )?potato(?:es)?"
+                             r"(?: for (?:mashed potatoes|mashing|potato salad))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?how long "
+                             r"(?:do|does|should) (?:the )?potato(?:es)? (?:take to )?boil\s*[?.!]*\s*$", re.I), True),
     # sweep 335: a holiday ham's time, and how much for so many people (core/kitchen_sums.cook_time)
     ("cook_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should|does it take to|to) (?:i |you |we )?(?:cook|roast|"
                              r"bake|heat|warm|reheat)(?: up)? (?:a|an|my|the) (?:\d+(?:\.\d+)? ?-?(?:lb|lbs|pound) )?(?:spiral"
@@ -11168,6 +11173,10 @@ _OWN_TOOLS = (
     ("list_recipes", re.compile(r"^\s*(?:hey mia,?\s+)?(?:what recipes (?:do|have) (?:i|we)(?: got| saved| have)?|(?:list|"
                                 r"show(?: me)?|read(?: me)?) (?:all )?(?:of )?(?:my|our) (?:saved )?recipes|what(?:'s| is| are) "
                                 r"in (?:my|our) recipe (?:box|book)|what recipes are saved)\s*[?.!]*\s*$", re.I), False),
+    # "what can I make with ground beef" (sweep 340: the model's): his recipes with it (core/recipe_said._MAKE_WITH_ONE)
+    ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) (?:some |"
+                                 r"the |this |my )?(?!(?:what|whatever|stuff|things|leftovers|the leftovers|what's|this stuff|[a-z' -]*\b(?:wood|lumber|scraps?|pallets?|metal|steel|parts|junk|boards?|logs?|fabric|yarn|clay|resin|filament|plywood|leather|wire|pipe|tools?|an? \w+ printer)\b)"
+                                 r"\b)[a-z' -]{3,30}?(?: tonight| for dinner| for supper| for lunch)?\s*[?.!]*\s*$", re.I), True),
     # "what can I make with chicken and rice" (sweep 326: the model's): his recipes with both
     ("recipes_using", re.compile(r"^\s*(?:hey mia,?\s+)?what (?:can|could|should) (?:i|we) (?:make|cook) (?:with|using) "
                                  r"(?:some |the )?[a-z' -]{2,30}? and [a-z' -]{2,30}?\s*[?.!]*\s*$", re.I), True),

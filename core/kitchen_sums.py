@@ -374,7 +374,8 @@ def _hm(hours: float) -> str:
 def cook_time(context, words: str = "") -> Optional[str]:
     """For the everyday cooking times (a sweep, 2026-12-02: each went to the model): a boiled egg by how it's wanted,
     a turkey's roast and its thaw by the pounds said (USDA's charts: `TURKEY_HOURS`, `THAW_FRIDGE_LB`,
-    `THAW_WATER_MIN_LB`), a whole chicken's roast, turkey a person, and a ham's time and ham a person (sweep 335); each done by its safe temperature, never by
+    `THAW_WATER_MIN_LB`), a whole chicken's roast, turkey a person, a ham's time and ham a person (sweep 335), and
+    boiled potatoes (sweep 340); each done by its safe temperature, never by
     the clock alone. None when his words ask none of these. Never a cut, a burger, fried or smoked, leftovers, eggs or soup (`_NOT_ROAST`, the review); a turkey's kilograms read as pounds, one under 8 lb off USDA's chart said so, a hotter oven said as faster."""
     said = str(words or "")
     lb = _lb(said)
@@ -417,6 +418,10 @@ def cook_time(context, words: str = "") -> Optional[str]:
             return f"A {lb:g} lb turkey at 325 F: about 5 hours or more; check it early and often." + done
         return ("At 325 F, unstuffed: about 13 to 15 minutes a pound (a 12 lb bird 2 3/4 to 3 hours, a 20 lb one 4 1/4 "
                 "to 4 1/2)." + done + " Tell me its weight and I'll work it out.")
+    if re.search(r"\bboil\w*\b[^?]*\bpotato(?:es)?\b|\bpotato(?:es)?\b[^?]*\bboil\w*\b", said, re.I):  # sweep 340
+        return ("Potatoes go into cold, well-salted water, brought to a boil, then simmered: about 10 to 15 minutes cut in "
+                "1 inch chunks, 15 to 20 for small whole ones, 20 to 25 for medium whole ones. They're done when a fork "
+                "slides in with no push; drain and let them steam a minute before mashing.")
     if re.search(r"\bham\b", said, re.I) and not re.search(r"\b(?:hocks?|steaks?|slices?|deli|salad|leftover\w*|soup)\b",
                                                          said, re.I):  # sweep 335: a holiday ham (USDA's chart, 325 F)
         people = re.search(r"\b(\d+) (?:people|guests|adults)\b", said, re.I)
