@@ -818,6 +818,13 @@ _ATTACKED = re.compile(r"\b(?:bit|bites|bitten|attacked|attacks|kicked|kicks|scr
 _PRONOUN = re.compile(r"\b(?:he|she|they|him|her|his|their|them|he's|she's|they're|hes|shes)\b", re.I)
 
 
+# The one asking hurt, said by a part of their own body ("the cow stepped on my foot and it is bleeding badly", "the
+# dog bit my hand": sweep 347, these got nothing, the animal named and no person): never the animal's
+_OWN_BODY = re.compile(r"\b(?:my|our) (?:foot|feet|hand|hands|arm|arms|leg|legs|face|nose|head|finger|fingers|toe|toes|"
+                       r"eye|eyes|back|chest|neck|knee|knees|ankle|wrist|shoulder|hip|lip|lips|mouth|ear|ears|thumb|"
+                       r"skin|forehead|cheek|chin|stomach|belly|ribs?|throat|scalp|shin|thigh|calf muscle)\b", re.I)
+
+
 def _animals_own(text: str) -> str:
     """Pure logic. The words with each pronoun after the first animal named taken out, as the animal's own, but
     never one right after an attack (`_ATTACKED`: "the dog bit her" is a person)."""
@@ -876,7 +883,8 @@ def kinds(prompt: str) -> list[str]:
     A figure of speech or a past clause takes out only its own words, and the rest is checked again (the Fable
     review, 2026-11-25); the words are `normalised` first ("hes", "im", "wont").
     An animal named, with no person but the one asking (`_ASKER`: "how do I", a "baby goat") and no pronoun but the
-    animal's own (`_animals_own`: "my hen has frostbite on her comb", "my dog ... and he is shaking", sweeps 345-346), is the vet's; an
+    animal's own (`_animals_own`: "my hen has frostbite on her comb", "my dog ... and he is shaking", sweeps 345-346)
+    and none of the asker's own body (`_OWN_BODY`: "the cow stepped on my foot", sweep 347), is the vet's; an
     animal named never quiets the home's own kinds (a fire, gas, carbon monoxide), and an animal giving birth
     (`_ANIMAL_BIRTH`) takes out only the labor kind, whoever asks.
     An everyday sentence that only sounds like one (core/calm_checks.py, DEC-0314: a smoking mower, a beeping smoke
@@ -899,7 +907,8 @@ def kinds(prompt: str) -> list[str]:
     if not found:
         return []
     owned = _animals_own(text)  # "my hen has frostbite on her comb", "my dog ... and he is shaking" (sweeps 345, 346)
-    if _ANIMAL.search(text) and not _PERSON.search(_without(_ASKER, owned)) and not any(k in HOME for k in found):
+    if (_ANIMAL.search(text) and not _PERSON.search(_without(_ASKER, owned)) and not _OWN_BODY.search(text)
+            and not any(k in HOME for k in found)):
         return []
     if "labor" in found and _ANIMAL_BIRTH.search(text):  # her own labor, never a person's
         found = [k for k in found if k != "labor"]
