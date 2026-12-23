@@ -5478,6 +5478,11 @@ _OWN_TOOLS = (
                               r"what does (?:a |an )?(?:coolant|antifreeze|radiator) leak smell like)\s*[?.!]*\s*$", re.I),
      True),
     # housework said as it is (sweep 183); gated on core/house_fixes' answer
+    # sweep 338: a furnace filter's size or MERV (core/house_fixes; the model's)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:what|which) (?:size|kind of|type of|merv) (?:of )?(?:furnace|hvac|air|ac) "
+                             r"filters? (?:do|should) (?:i|we) (?:need|get|buy|use)|what size is (?:my|the) (?:furnace|hvac|air) "
+                             r"filter|what merv (?:rating )?(?:should|do) (?:i|we) (?:get|buy|use)(?: for (?:my |the )?"
+                             r"(?:furnace|hvac))?)\s*[?.!]*\s*$", re.I), True),
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean|wash|dry) "
                              r"[^?]{0,40}?(?:blood|rust stains?|sticker|label|residue|down (?:comforter|duvet|pillow|"
                              r"jacket|coat|blanket))[^?]{0,40}?|(?:can|should) (?:i|we|you) wash (?:a |my |the )?down "
@@ -8083,7 +8088,10 @@ _OWN_TOOLS = (
                              r"dehydrator)s?|dry\w* [^?]{0,40}\b(?:the sun|without (?:electricity|power)))\b[^?]{0,160}"
                              r"\s*[?.!]*\s*$", re.I), True),
     # a gravity sand filter from a drum or a bucket (core/water_filter.rig_filter, DEC-0310 S5), only when it answers
-    ("rig_filter", re.compile(r"^[^?]{0,160}\b(?:filters?|filtering)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
+    # never a furnace, air, oil, fuel or coffee filter: house and engine parts, not water (sweep 338: "what size furnace
+    # filter do I need" was taken here and given nothing)
+    ("rig_filter", re.compile(r"^(?![^?]*\b(?:furnace|hvac|air|a/?c|oil|fuel|cabin|coffee|pool|dryer|range hood|vacuum)"
+                              r" filters?\b)[^?]{0,160}\b(?:filters?|filtering)\b[^?]{0,160}\s*[?.!]*\s*$", re.I), True),
     # a greenhouse built from old windows is a whole build, not one part (a greenhouse and season sweep, 2026-12-12:
     # it had got a sliding glass door's panel); core/crop_growing decides (`COVER`)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:build|make) a greenhouse "

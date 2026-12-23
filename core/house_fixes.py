@@ -216,6 +216,13 @@ RULES = (
      "at the eaves so the soffit vents still breathe. Then blown-in cellulose or fiberglass (rent the blower) or batts "
      "across the joists to the depth your climate wants, often R-49 to R-60 (about 16 to 20 in) in the north. Wear a "
      "mask, goggles and long sleeves, and step only on joists."),
+    # sweep 338: "what size furnace filter do I need" (the model's): it's printed on the one in there
+    (r"\b(?:what|which) (?:size|kind of|type of) (?:furnace|hvac|air|ac|a/c) filters?\b|\b(?:furnace|hvac|air) filters?\b[^?]*"
+     r"\b(?:size|merv)\b",
+     "The size is printed on the edge of the filter in there now, as three numbers in inches (like 16x25x1: width, "
+     "height, thickness); buy that exact size, since a loose one lets dust past it. Its nominal size can be a little "
+     "bigger than it measures, so go by the print, not a tape. MERV 8 to 11 is right for most homes; higher can choke "
+     "an older furnace's airflow. If there's no filter or no print, measure the slot and round to the nearest inch."),
     (r"\b(?:replac\w*|chang\w*|new)\b[^?]*\b(?:furnace|hvac|air) filters?\b|\bfurnace filters?\b",
      "Replacing a furnace filter: the furnace off at the thermostat. It sits in a slot by the blower or behind a return "
      "grille; note the size printed on its edge (like 16x25x1) and the arrow. Slide the new one in with the arrow "
