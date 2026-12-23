@@ -10909,6 +10909,14 @@ _OWN_TOOLS = (
                              r"will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey take to "
                              r"(?:thaw|defrost)|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
                              r"(?:a )?turkey (?:do (?:i|we) need )?for \d+ (?:people|guests))\s*[?.!]*\s*$", re.I), True),
+    # sweep 335: a holiday ham's time, and how much for so many people (core/kitchen_sums.cook_time)
+    ("cook_time", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should|does it take to|to) (?:i |you |we )?(?:cook|roast|"
+                             r"bake|heat|warm|reheat)(?: up)? (?:a|an|my|the) (?:\d+(?:\.\d+)? ?-?(?:lb|lbs|pound) )?(?:spiral"
+                             r"(?:[- ]cut)? |bone[- ]in |boneless |fully cooked |fresh )?ham|how much ham (?:per|a|each) "
+                             r"(?:person|guest)|(?:i'?m |we'?re )?(?:hosting|feeding|having) \d+ (?:people|guests|adults)"
+                             r"[a-z ,]{0,40}?,? how (?:much|big (?:of )?a) ham (?:do (?:i|we) need|should (?:i|we) "
+                             r"(?:get|buy))|how (?:much|big (?:of )?a) ham (?:do (?:i|we) need |should (?:i|we) (?:get|buy) )?"
+                             r"for \d+ (?:people|guests|adults))\s*[?.!]*\s*$", re.I), True),
     # a 3D print's usual cost, filament and time (core/print_sums; a sweep, 2026-12-02: each went to the model)
     # pricing his prints (a sweep, 2026-12-03: these went to the model): the print shop's own
     ("print_shop", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) price|how much (?:should|can) (?:i|we) "
@@ -14510,7 +14518,8 @@ def reshaped(prompt: str, now=None) -> str:
     (a house job, `_HOUSE_JOB`, every so many weeks, months or years) as "add a reminder to ..." for upkeep on his
     home (sweep 321); "when was the last time I rotated the tires" as "when did I last rotate the tires" (sweep 327);
     "when was the septic last pumped" as "when did I last pump the septic" (`_LAST_DONE_VERBS`,
-    sweep 321)."""
+    sweep 321); "remind me to call mom on christmas (morning)" with the holiday as its next date and a time said
+    before the day put after it ("... on December 25 at 9 am", core/holidays, sweep 335)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14564,6 +14573,31 @@ def reshaped(prompt: str, now=None) -> str:
         day = ("tomorrow morning" if hour >= 8 else "today morning") if when.endswith("morning") else \
             "today " + when.split()[-1]
         return f"remind me to {what} {day}"
+    # sweep 335: "remind me to call mom on christmas" and "... the ham in the oven at 9 on christmas morning" went to the
+    # model: the holiday said as its next date, and a time said before the day put after it, as the reminder reads them
+    holiday = re.match(r"^\s*(?:hey mia,?\s+)?(?:please\s+)?remind me to (?P<what>.+?)(?: at (?P<t>\d{1,2}(?::\d\d)? ?"
+                       r"(?:am|pm|a\.m\.|p\.m\.)?))? on (?P<day>[a-z0-9 .']{3,30}?)(?: (?P<part>morning|afternoon|evening|night))?"
+                       r"(?: at (?P<t2>\d{1,2}(?::\d\d)? ?(?:am|pm|a\.m\.|p\.m\.)?))?\s*[.!]?\s*$", said, re.I)
+    if holiday:
+        from datetime import date as _day
+        from core import holidays
+
+        name = holidays.named(holiday.group("day"))
+        if name and re.fullmatch(rf"(?:{holidays.HOLIDAYS[name][0]})", holiday.group("day").lower().strip()):
+            today = (now.date() if now is not None else _day.today())
+            falls = holidays.day_of(name, today.year)
+            falls = falls if falls >= today else holidays.day_of(name, today.year + 1)
+            when = holiday.group("t") or holiday.group("t2")
+            part = (holiday.group("part") or "").lower()
+            if when and not re.search(r"[ap]\.?m", when, re.I) and part:
+                when += " pm" if part in ("afternoon", "evening", "night") else " am"
+            elif not when and part:
+                when = {"morning": "8am", "afternoon": "1pm", "evening": "6pm", "night": "8pm"}[part]
+            return f"remind me to {holiday.group('what')} on {falls:%B} {falls.day}" + (f" at {when}" if when else "")
+        if holiday.group("t") and not holiday.group("part") and not holiday.group("t2") and re.fullmatch(
+                r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
+                r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
+            return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
     return said
 
 
