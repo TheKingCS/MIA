@@ -12121,6 +12121,11 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 352: the year's taxes asked plainly (the model's): core/money_rules' quarterly and deduction answers
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we) (?:need|have) to (?:pay|file|make) (?:quarterly|estimated) "
+                              r"(?:taxes|tax payments?|payments?)|when are (?:my )?(?:quarterly|estimated) (?:taxes|tax payments?)"
+                              r" due|what can (?:i|we) (?:deduct|write off)(?: for (?:the |my |our )?(?:homestead|farm|"
+                              r"business|shop|workshop))?(?: on (?:my )?taxes)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 351: everyday aches said plainly (the model's): core/body_sums' rows (anything serious is the floor's first)
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my|our) (?:lower |upper )?back (?:hurts|is (?:sore|killing me|hurting))"
                              r"(?: (?:from|after) (?:shoveling|shovelling|lifting|work|working|the snow|splitting wood|"
@@ -14615,7 +14620,8 @@ def reshaped(prompt: str, now=None) -> str:
     track with my budget" as "am I on budget" (sweep 339); "log 3 hours in the shop" as "I worked 3 hours in the shop"
     (sweep 341); "what's on for christmas eve" as "what's on my calendar on December 24", the holiday's next date
     (sweep 343); ice along the roof's edge as "there are ice dams on my roof", and a house at 62 degrees or under (or
-    "freezing") as "the house is cold" (sweep 349)."""
+    "freezing") as "the house is cold" (sweep 349); "how much did I save this year" as "am I ahead this year" (sweep
+    352)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14726,6 +14732,11 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 352: "how much did I save this year" (the model's) is how far ahead he is
+    saved = re.match(r"^\s*(?:hey mia,?\s+)?how much (?:did|have) (?:i|we) (?:save|saved|put away)(?: so far)? (?P<when>this "
+                     r"(?:year|month)|so far this (?:year|month))\s*[?.!]*\s*$", said, re.I)
+    if saved:
+        return f"am I ahead {saved.group('when').replace('so far ', '')}"
     # sweep 349: ice along the roof's edge is an ice dam, and a cold house said by its temperature or "freezing" is a
     # house that won't warm up (each went to the model; their answers are said as "there are ice dams on my roof",
     # "the house is cold")
