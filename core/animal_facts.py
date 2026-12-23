@@ -4844,17 +4844,59 @@ PETS_SIX = (  # a hundred-and-forty-sixth mixed day (2026-12-17): a cat's troubl
 )
 
 
+PETS_WINTER = (  # sweep 357's winter, for dogs and cats (sweep 363: each went to the model), checked after the others
+    (r"\b(?:salt|ice melt|de-?icer|road salt)\b[^?]*\b(?:paws?|pads?|feet|dogs?)\b|\b(?:ice|snow) ?balls?\b[^?]*\b(?:paws?|feet|"
+     r"toes)\b|\b(?:paws?|feet)\b[^?]*\b(?:ice|snow) ?balls?\b",
+     "Road salt and ice melt burn a dog's pads and make it sick if it licks them off: wipe or rinse its paws with warm "
+     "water after every walk, and use a pet-safe ice melt at home. Ice balls between the toes: trim the fur between "
+     "the pads short, rub on a paw wax before going out, or use booties; melt balls with warm water, never pull them. "
+     "Cracked, red or bleeding pads after a walk mean it's too much: keep walks short until they heal."),
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:ate|eats|eating|eat)\b[^?]*\bsnow\b",
+     "A dog eating a little clean snow is fine. Keep it from snow by the road, the driveway or where ice melt or "
+     "antifreeze may be, and yellow or dirty snow. A lot of it can upset its stomach or chill a small dog, and a dog "
+     "that eats snow constantly may be thirsty: check its water bowl hasn't frozen."),
+    (r"\b(?:cat|kitten)\b[^?]*\b(?:outside|out|go out)\b[^?]*\b(?:snow|winter|cold)\b",
+     "Cats can go out in the snow for a while if they're used to it, but bring them in when it's below about 45 F, "
+     "wet or windy, and always overnight. Before starting the car, bang on the hood: cats crawl into a warm engine. "
+     "Wipe their paws when they come in, since they lick off salt and antifreeze."),
+    (r"\b(?:dog|puppy)\b[^?]*\b(?:need|needs|wear)\b[^?]*\b(?:a )?(?:coat|jacket|sweater)\b|\b(?:coat|sweater|jacket)\b[^?]*"
+     r"\bfor (?:my |the |a )?dog\b",
+     "A coat helps small, short-haired, thin, old or sick dogs (chihuahuas, greyhounds, boxers, pit bulls) below about "
+     "40 F. A husky, a lab, a shepherd or any dog with a thick double coat doesn't need one and can overheat. Choose "
+     "one that covers the chest and belly, and take it off indoors."),
+    (r"\bbarn cats?\b[^?]*\b(?:warm|cold|winter|freez\w*)\b|\b(?:warm|winter)\b[^?]*\bbarn cats?\b",
+     "Barn cats in winter: a small insulated shelter out of the wind, like a tote or a box lined with straw (never "
+     "blankets or towels, which hold damp and freeze), raised off the ground with a cat-sized door. Give them more "
+     "food, since they burn it staying warm, and unfrozen water in a heated bowl. Bang on the truck's hood before "
+     "starting it."),
+    (r"\b(?:dog'?s?|cat'?s?|pet'?s?)\b[^?]*\b(?:water )?(?:bowl|dish|water)\b[^?]*\bfro(?:zen|ze)\b",
+     "A frozen water bowl: a heated pet bowl (plugged into a GFCI outlet, with the cord in a chew guard) keeps it open "
+     "all winter. Without one, use a deep, dark plastic bowl in the sun, out of the wind, and refill it with warm "
+     "water twice a day. Never metal in deep cold: a tongue can stick. A dog that can't drink eats snow, which isn't "
+     "enough."),
+    (r"\b(?:dog|cat)\b[^?]*\b(?:sleep|stay|live|be)\b[^?]*\boutside\b[^?]*\b(?:winter|cold|night|snow)\b",
+     "Only a dog bred for it (a husky, a malamute, a Great Pyrenees) and used to it should sleep out in winter, with an "
+     "insulated doghouse just big enough for it to turn around, off the ground, its door away from the wind, deep "
+     "straw bedding, and unfrozen water. Any other dog, and any cat, should sleep inside when it's below freezing. "
+     "Many places have laws on leaving dogs out in the cold."),
+    (r"\b(?:cat|dog|pet)\b[^?]*\b(?:sleep\w*|lay|lying|sits?)\b[^?]*\b(?:wood ?stove|stove|fireplace|heater|space heater)\b",
+     "Pets love a stove's warmth, and it's fine at a distance: a guard or gate around a wood stove keeps a tail or "
+     "whiskers from a scorch, and keeps a dog from knocking things into it. Keep space heaters where a pet can't tip "
+     "them or lie against them, with tip-over shutoff, and blankets or beds a few feet back."),
+)
+
+
 def pet_answer(words: str) -> Optional[str]:
     """Pure logic. A dog's or cat's care or emergency his words ask (`PETS`, emergencies first, then `PETS_FIRST`, a barn
     cat that keeps disappearing, then `PETS_HOW`, then
     `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone,
     then `PETS_FIVE`: barking, head shaking, cracked pads, eating poop, drinking, hair loss, a lump, panting, goopy
-    eyes: sweep 145, then `PETS_SIX[1:]`: a cat's abscess, drooling, sneezing, weight loss, drinking, ear mites,
+    eyes: sweep 145, then `PETS_SIX[1:]` (and last `PETS_WINTER`, a dog or cat in winter: sweep 363): a cat's abscess, drooling, sneezing, weight loss, drinking, ear mites,
     yowling, dandruff, overgrooming, biting when petted, pooping outside the box, constipation, breath, getting out,
     heat, the cat door, fights, a lump: sweep 146; its limp row ahead of the dog's, so a cat isn't told about a dog),
     or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in PETS_SIX[:1] + PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR + PETS_FIVE + PETS_SIX[1:]
+    return next((answer for pattern, answer in PETS_SIX[:1] + PETS + PETS_FIRST + PETS_HOW + PETS_THREE + PETS_FOUR + PETS_FIVE + PETS_SIX[1:] + PETS_WINTER
                  if re.search(pattern, said, re.I)),
                 None)
 

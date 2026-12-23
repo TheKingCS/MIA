@@ -12121,6 +12121,16 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 363: the dog and cat in winter said plainly (the model's): core/animal_facts' pet rows (`pet_answer`)
+    ("pet_care", re.compile(r"^\s*(?:hey mia,? )?(?:is it too cold (?:to walk|for) (?:the|my|our) dog(?: outside)?|is (?:road )?salt "
+                            r"(?:bad|ok(?:ay)?|safe) for (?:my |the |a )?(?:dog'?s? )?paws|(?:the|my|our) (?:dog|puppy) "
+                            r"(?:ate|eats|is eating) (?:the )?snow|(?:my|the|our) cat wants to go (?:out|outside) in the "
+                            r"(?:snow|cold)|does (?:my|the|our) dog need a (?:coat|sweater|jacket)|how (?:do|can|should) (?:i|we) "
+                            r"keep (?:the|my|our) barn cats warm|(?:the|my|our) (?:dog'?s?|cat'?s?) water (?:bowl|dish)? ?froze"
+                            r"(?: outside)?|can (?:the|my|our) (?:dog|cat) sleep outside(?: in (?:the )?winter| in the cold)?|(?:the|"
+                            r"my|our) (?:cat|dog) (?:is|keeps) (?:sleeping|lying|laying) by the (?:wood ?stove|stove|fireplace|"
+                            r"heater)|(?:my|the|our) dog has (?:ice|snow) ?balls in (?:his|her|its|their) (?:paws|feet))"
+                            r"\s*[?.!]*\s*$", re.I), True),
     # sweep 360: a storm's dangers asked plainly (the model's): heat from the stove (core/fix_rules' OUTAGE row: carbon
     # monoxide) and what a generator runs (homestead_estimates.generator_size)
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok(?:ay)?) to (?:use|run) (?:the|my|our|a) (?:gas )?(?:stove|oven|"
