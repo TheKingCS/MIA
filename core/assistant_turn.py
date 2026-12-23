@@ -12121,6 +12121,14 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 360: a storm's dangers asked plainly (the model's): heat from the stove (core/fix_rules' OUTAGE row: carbon
+    # monoxide) and what a generator runs (homestead_estimates.generator_size)
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok(?:ay)?) to (?:use|run) (?:the|my|our|a) (?:gas )?(?:stove|oven|"
+                            r"range|burners?) (?:for heat|to (?:heat|warm) (?:the house|up the house|the kitchen))|can (?:i|we) "
+                            r"(?:heat|warm(?: up)?) (?:the|my|our) (?:house|kitchen|home) with (?:the|my|our|a) (?:gas )?(?:oven|"
+                            r"stove|range|burners?))\s*[?.!]*\s*$", re.I), True),
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?what (?:can|will) (?:my|the|our|a) generator (?:power|run|handle)\s*[?.!]*"
+                                  r"\s*$", re.I), True),
     # sweep 359: the plumbing in a freeze (the model's): when to drip (core/winter_house.drip_tonight), a frozen spigot
     # or drain and a toilet that won't fill (core/house_fixes)
     ("drip_tonight", re.compile(r"^\s*(?:hey mia,? )?(?:how cold (?:before|should it be (?:before|when)|does it have to be "
