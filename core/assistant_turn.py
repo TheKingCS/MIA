@@ -10927,9 +10927,9 @@ _OWN_TOOLS = (
                              r"\.\d+)? ?-?(?:lb|lbs|pound) )?(?:turkey|whole chicken|chicken)(?: at \d{3}(?: ?(?:f|degrees))?)?|"
                              r"how long (?:does|will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:turkey|whole "
                              r"chicken) (?:take to (?:cook|roast)|take)|how long (?:does it take )?to (?:thaw|defrost) "
-                             r"(?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey|how long (?:does|"
+                             r"(?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey(?: in the (?:fridge|refrigerator))?|how long (?:does|"
                              r"will) (?:a|an|my|the) (?:\d+(?:\.\d+)? ?(?:lb|lbs|pound) )?(?:frozen )?turkey take to "
-                             r"(?:thaw|defrost)|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
+                             r"(?:thaw|defrost)(?: in the (?:fridge|refrigerator))?|how much turkey (?:per|a|each) (?:person|guest)|how (?:big|much) (?:of )?"
                              r"(?:a )?turkey (?:do (?:i|we) need )?for \d+ (?:people|guests))\s*[?.!]*\s*$", re.I), True),
     # sweep 340: boiled potatoes (core/kitchen_sums.cook_time; the model's)
     ("cook_time", re.compile(r"^\s*(?:hey mia,? )?how long (?:do (?:i|you|we) |should (?:i|you|we) |does it take to |to )?boil "
@@ -12121,6 +12121,13 @@ _OWN_TOOLS = (
     # the flock asked about (a hundred-and-seventy-fourth mixed sweep, 2026-12-18: 6 of 30 went to the model): a broody
     # hen, a fertile egg, a rooster that attacks, the coop's bedding (core/animal_facts, gated to an answer that names
     # its animal) and a named predator's kill (core/animal_care's animal_care)
+    # sweep 353: around Christmas (the model's): the tree (core/house_fixes) and how long leftovers keep (kitchen_making)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) keep (?:the|my|our|a) christmas tree "
+                              r"(?:from drying out|fresh|alive|watered|from dropping (?:its )?needles)|(?:the|my|our) "
+                              r"christmas tree is (?:drying out|dry|dropping (?:its )?needles|losing (?:its )?needles)|"
+                              r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
+                               r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
     # sweep 352: the year's taxes asked plainly (the model's): core/money_rules' quarterly and deduction answers
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we) (?:need|have) to (?:pay|file|make) (?:quarterly|estimated) "
                               r"(?:taxes|tax payments?|payments?)|when are (?:my )?(?:quarterly|estimated) (?:taxes|tax payments?)"

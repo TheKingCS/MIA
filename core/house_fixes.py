@@ -859,6 +859,15 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
+    # the Christmas tree (sweep 353: the model's): keeping a cut one fresh, and the fire risk of a dry one
+    (r"\bchristmas tree\b[^?]*\b(?:dry|drying|dried|fresh|needles?|water|alive|last)\b|\b(?:keep|make)\b[^?]*\bchristmas "
+     r"tree\b|\b(?:tree|christmas tree)\b[^?]*\b(?:dropping|losing|shedding) (?:its |all its )?needles\b|\bwater\b[^?]*"
+     r"\bchristmas tree\b",
+     "A cut Christmas tree: saw an inch off the trunk's base before it goes in the stand (a fresh cut drinks; one "
+     "sealed with sap doesn't), and keep the stand full of plain water every day, a quart per inch of trunk width: "
+     "never let it go dry, or the cut seals again. Keep it away from the fireplace, heaters and vents. A tree that "
+     "drops handfuls of needles when you touch it is dry and a fire risk: turn its lights off, and take it out soon. "
+     "Lights off when you're asleep or away."),
     # how cold freezes pipes, and salt or sand (a hundred-and-seventy-sixth mixed sweep, 2026-12-18: each went to the
     # model)
     (r"\bhow cold\b[^?]*\bpipes?\b[^?]*\bfreez\w*\b|\bwhat temperature\b[^?]*\bpipes?\b[^?]*\bfreez\w*\b|\bpipes?\b"

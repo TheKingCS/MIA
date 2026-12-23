@@ -4083,7 +4083,8 @@ def due_date(animal: str, bred: date, today: date) -> str:
 # what the animals can eat (a livestock sweep, 2026-12-10: "can chickens eat potato peels?" went to the model): the
 # food's words, then each animal's verdict (chicken covers hens and ducks); a food or animal not here is the model's
 _EATERS = (("chicken", r"chickens?|hens?|chicks?|roosters?|pullets?|ducks?|ducklings?|poultry|flock"),
-           ("goat", r"goats?|goat kids|bucklings?|doelings?"),  # never "kids" or "does": people and a verb ("pig", r"pigs?|hogs?|piglets?|sows?"),
+           ("goat", r"goats?|goat kids|bucklings?|doelings?"),  # never "kids" or "does": people and a verb
+           ("pig", r"pigs?|hogs?|piglets?|sows?"),  # sweep 353: it had been inside the comment above, so pigs were never read
            ("rabbit", r"rabbits?|bunn(?:y|ies)"), ("dog", r"dogs?|pupp(?:y|ies)"),
            ("cow", r"cows?|cattle|calf|calves|steers?|heifers?"), ("horse", r"horses?|ponies|pony|donkeys?"),
            ("cat", r"cats?|kittens?|kitty"))  # a cat (sweep 182: "can cats eat tuna?" went to the model)
@@ -4110,6 +4111,23 @@ CAN_EAT = (
      {k: "no: theobromine in chocolate is poison to animals, dark chocolate and cocoa most" for k in
       ("chicken", "goat", "pig", "rabbit", "cow", "horse")} | {"dog": "no: chocolate poisons dogs (dark and baking "
                                                                "chocolate worst); if one ate some, call a vet now"}),
+    # sweep 353: the Christmas table and the tree's plants (each went to the model)
+    (r"hams?|ham bones?|bacon",
+     {"dog": "a small bite of lean ham at most: it's salty and fatty enough to bring on pancreatitis, and never a "
+             "cooked ham bone, which splinters", "pig": "no: never feed pigs pork or meat scraps (it spreads disease, "
+             "and in many places it's against the law)", "chicken": "a little, now and then; it's salty",
+      "goat": "no: goats don't eat meat", "rabbit": "no: rabbits don't eat meat", "cow": "no", "horse": "no",
+      "cat": "a small bite of lean ham at most: it's salty and fatty; never a cooked bone"}),
+    (r"poinsettias?",
+     {k: "it's only mildly toxic: the sap can cause drooling, vomiting or an upset stomach, rarely worse. Keep it "
+         "out of reach, and call a vet if one ate a lot or seems unwell"
+      for k in ("dog", "cat", "chicken", "goat", "pig", "rabbit", "cow", "horse")}),
+    (r"holly|mistletoe|lil(?:y|ies)|amaryllis",
+     {k: "no: holly, mistletoe and amaryllis can make an animal very sick, and lilies are deadly to cats even in "
+         "small amounts; call a vet if one ate some"
+      for k in ("dog", "chicken", "goat", "pig", "rabbit", "cow", "horse")} | {
+         "cat": "no: lilies (even the pollen or the vase water) cause kidney failure in cats, so a cat that touched one "
+                "needs a vet now; holly, mistletoe and amaryllis make them very sick too"}),
     (r"grapes?|raisins?",
      {"chicken": "yes, a few, cut up", "goat": "yes, a few as a treat", "pig": "yes, a few", "rabbit": "a grape or "
       "two now and then", "dog": "no: grapes and raisins can cause kidney failure in dogs, even a few; call a vet if "
@@ -4141,7 +4159,7 @@ CAN_EAT = (
      {k: "no: rhubarb leaves carry oxalic acid" for k in ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
 )
 _CAN_EAT_ASK = re.compile(r"\b(?:can|could|should|do|will)\b[^?]*\b(?:eat|have|be fed|feed|give)\b|\b(?:safe|ok(?:ay)?|bad|"
-                          r"toxic|poisonous|harmful|good)\b[^?]*\bfor\b|\bfeed\b[^?]*\b(?:to )?(?:my|the|our)\b", re.I)
+                          r"toxic|poisonous|harmful|good)\b[^?]*\b(?:for|to)\b|\bfeed\b[^?]*\b(?:to )?(?:my|the|our)\b", re.I)
 
 
 # "can my dog eat bananas?", "can I give corn to my pigs?", "is X safe for goats?": asked as whether it may eat it
