@@ -3974,6 +3974,31 @@ BEES_COLD = (  # sweep 390: bees in the depth of winter (each went to the model,
 )
 
 
+RABBITS_COLD = (  # sweep 391: rabbits in winter (each went to the model or got the general cold answer); checked
+    # first in `say`, before what an animal can eat, so snow isn't "I don't have that food"
+    (r"\b(?:bring|move|keep|put)\b[^?]*\brabbits?\b[^?]*\b(?:in(?:side|doors)?|garage|barn)\b[^?]*\bwinter\b|\bshould (?:my )?rabbits? "
+     r"(?:come|be|stay) (?:in(?:side|doors)?)\b",
+     "Bringing rabbits in for winter: outdoor rabbits that are used to the cold are better left out, in a hutch "
+     "sheltered from wind and wet with deep straw. Bringing them into a warm house, then back out, is harder on them "
+     "than steady cold: their coat isn't ready. A garage or barn is fine for wind and snow, if it's never exhaust-filled. "
+     "Kits under 3 weeks, a sick or old rabbit, or below about 0 F in an open hutch are the times to bring them in."),
+    (r"\brabbits?\b[^?]*\bbreed\w*\b[^?]*\bwinter\b|\bbreed\w*\b[^?]*\brabbits?\b[^?]*\bwinter\b|\bwinter\b[^?]*\bbreed\w*\b[^?]*\brabbits?\b",
+     "Breeding rabbits in winter: they can, and many do, but kits born in the cold die easily if they scatter from the "
+     "nest. Give a deep nest box packed with straw and her fur, set inside a sheltered spot or a garage below about "
+     "20 F, and check the kits are in the nest each morning. Bucks can go infertile in hot weather, not cold, so late "
+     "winter breedings often take well. Some keepers simply pause from December to February."),
+    (r"\brabbits?\b[^?]*\b(?:eat|drink)\b[^?]*\bsnow\b|\bsnow\b[^?]*\brabbits?\b[^?]*\b(?:water|drink)\b",
+     "Snow isn't enough water for a rabbit: melting it costs them body heat, and they can't eat enough of it. Give "
+     "liquid water at least twice a day when it freezes, a crock swapped for a thawed one, or a heated bottle or bowl. "
+     "A rabbit without water stops eating its hay too."),
+    (r"\b(?:keep|make|get)\b[^?]*\b(?:the |my |a )?(?:rabbit )?hutch\b[^?]*\bwarm\w*\b|\bwarm\w*\b[^?]*\b(?:rabbit )?hutch\b|\bhutch\b[^?]*\bwinter\w*\b",
+     "Keeping a hutch warm: rabbits handle cold well; it's wind and wet that harm them. Turn the hutch's back to the "
+     "wind, cover three sides and the top with plywood or a tarp (leave air at the front), raise it off the ground, "
+     "and pack in deep straw (not wet hay or shavings) that they can burrow into, changed when damp. A box inside it "
+     "with a hole for a door holds their heat. Never a heat lamp: a fire risk."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
@@ -5292,7 +5317,8 @@ _ASKS_CARRYING = re.compile(
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
-    `BEES_COLD`, are checked just before the seasons' stock: sweep 390): worming, the coop and a pig's
+    `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
+    sweep 391): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
@@ -5311,6 +5337,9 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
+    cold = next((answer for pattern, answer in RABBITS_COLD if re.search(pattern, said, re.I)), None)
+    if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
+        return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
     if eats:
         return eats

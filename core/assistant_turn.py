@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 391: rabbits in winter (the model's): core/animal_facts' new RABBITS_COLD (bringing them in, breeding, snow, a
+    # warm hutch) and its hutch cleaning; "how do I build a nest box" with no rabbit said stays the chickens' course answer
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) bring (?:my |the |our )?rabbits? in(?:side|doors)?(?: for (?:the )?"
+                                r"winter)?|can rabbits breed in (?:the )?winter|how (?:do|can|should) (?:i|we) keep (?:the |my |a )?"
+                                r"(?:rabbit )?hutch warm|can rabbits (?:eat|drink) snow|how often (?:do|should) (?:i|we) clean (?:the |"
+                                r"my |a )?rabbit (?:cage|hutch|pen))\s*[?.!]*\s*$", re.I), True),
     # sweep 390: bees in winter (the model's): core/animal_facts' new BEES_COLD (alive or not, fondant, a heavy hive,
     # wrapping, flying in January, winter mite treatment, opening the hive, mice) and its fall prep for "what do bees need"
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) if (?:my |the |our )?(?:bees|hives?|colony) "
