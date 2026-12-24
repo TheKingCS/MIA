@@ -374,7 +374,7 @@ def _hm(hours: float) -> str:
 def cook_time(context, words: str = "") -> Optional[str]:
     """For the everyday cooking times (a sweep, 2026-12-02: each went to the model): a boiled egg by how it's wanted,
     a turkey's roast and its thaw by the pounds said (USDA's charts: `TURKEY_HOURS`, `THAW_FRIDGE_LB`,
-    `THAW_WATER_MIN_LB`), a whole chicken's roast, turkey a person, a ham's time and ham a person (sweep 335), and
+    `THAW_WATER_MIN_LB`), a whole chicken's roast, turkey a person, a ham's time and ham a person (sweep 335), keeping a ham moist (sweep 366), and
     boiled potatoes (sweep 340); each done by its safe temperature, never by
     the clock alone. None when his words ask none of these. Never a cut, a burger, fried or smoked, leftovers, eggs or soup (`_NOT_ROAST`, the review); a turkey's kilograms read as pounds, one under 8 lb off USDA's chart said so, a hotter oven said as faster."""
     said = str(words or "")
@@ -430,6 +430,11 @@ def cook_time(context, words: str = "") -> Optional[str]:
             more = (f" For {n} people, about a {n * 0.75:g} lb bone-in ham or {n * 0.5:g} lb boneless." if n else "")
             return ("About 3/4 lb of bone-in ham a person, or 1/3 to 1/2 lb boneless; the top of that for leftovers." +
                     more)
+        if re.search(r"\b(?:dry|drying|dried|moist|juicy)\b", said, re.I):  # sweep 366
+            return ("To keep a ham moist: put it cut side down in the pan with about 1/2 cup of water, broth or juice, "
+                    "cover it tightly with foil, and heat it low, at 325 F, only to 140 F in the middle; a spiral-cut one "
+                    "dries fastest, so check it early. Glaze it uncovered only in the last 20 to 30 minutes, and let it "
+                    "rest 10 to 15 minutes covered before slicing.")
         if re.search(r"\b(?:cook|roast|bake|heat|warm)\w*\b", said, re.I) and re.search(r"\bhow long\b", said, re.I):
             weight = (f" A {lb:g} lb fully cooked ham: about {_hm(lb * 10 / 60)} to {_hm(lb * 18 / 60)} at 325 F "
                       "(spiral-cut at the short end, a whole one at the long)." if lb else "")

@@ -16,9 +16,10 @@ from core.assistant_domain_actions import _action_add_grocery_item
 
 
 def test_the_small_everyday_answers():
+    """The time, the date and the days to Christmas (one day on Christmas Eve: "1 day until") answer in code."""
     assert assistant_turn._everyday_reply(None, "What time is it?").startswith("It's ")
     assert assistant_turn._everyday_reply(None, "what's the date today?").startswith("It's ")
-    assert "days until Christmas" in assistant_turn._everyday_reply(None, "How many days until Christmas?") or \
+    assert "until Christmas" in assistant_turn._everyday_reply(None, "How many days until Christmas?") or \
         assistant_turn._everyday_reply(None, "How many days until Christmas?") == "Christmas is today."
     assert assistant_turn._everyday_reply(None, "What's the square footage of a 12 by 16 shed?") == \
         "12 by 16 feet is 192 square feet."

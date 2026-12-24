@@ -12190,6 +12190,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 366: Christmas Eve's kitchen (the model's): how long leftovers keep (kitchen_making), a ham kept moist
+    # (kitchen_sums' ham rows)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:will|do|does|can) (?:the |my |our )?leftovers? (?:keep|last)"
+                               r"(?: in the (?:fridge|refrigerator))?\s*[?.!]*\s*$", re.I), True),
+    ("cook_time", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) keep (?:the|my|our|a) ham (?:from drying out|"
+                             r"moist|juicy|from getting dry)\s*[?.!]*\s*$", re.I), True),
     # sweep 352: the year's taxes asked plainly (the model's): core/money_rules' quarterly and deduction answers
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we) (?:need|have) to (?:pay|file|make) (?:quarterly|estimated) "
                               r"(?:taxes|tax payments?|payments?)|when are (?:my )?(?:quarterly|estimated) (?:taxes|tax payments?)"
