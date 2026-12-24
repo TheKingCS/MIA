@@ -12196,6 +12196,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 374: the flock in deep winter (the model's): core/animal_facts' feed a hen (an answer with no route), the coop's
+    # vents, eggs freezing and snow for water (new HENS_FOUR rows)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed|food) do (?:the |my |our )?(?:chickens|hens|flock) (?:need|eat)"
+                                r"(?: a day| in (?:the )?winter)?|(?:should|do) (?:i|we) (?:close|open|shut) (?:the |my |our )?coop "
+                                r"(?:windows?|vents?)(?: in (?:the )?winter| when it'?s cold| at night)?|does (?:the |my |our )?coop "
+                                r"need (?:ventilation|vents|air) in (?:the )?winter|how (?:do|can) (?:i|we) keep (?:the |my |our )?"
+                                r"eggs from freezing|(?:can|do) (?:the |my |our )?(?:chickens|hens) eat snow(?: for water)?)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 373: the wood stove on a cold night (the model's): whether the firewood is dry enough (an answer core/offgrid_rules
     # had, with no route) and cardboard in the stove (a new offgrid row)
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my |the |our |this )?(?:fire ?wood|wood) (?:dry|seasoned) enough(?: to "

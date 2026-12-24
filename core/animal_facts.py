@@ -1583,7 +1583,8 @@ HENS = (
      "and plenty of hay (digesting it is what keeps them warm) does it, with water kept from freezing. Heat lamps start "
      "many barn fires. A newborn that's wet and chilled in a hard freeze is the exception: dry it, get it fed, and a kid "
      "coat or a secured brooder plate beats a lamp; if you use a lamp, chain it, never just a clamp."),
-    (r"\b(?:close|shut|lock|leave open)\b[^?]*\b(?:coop|chicken house|hen house)(?: door| pop door)?\b[^?]*\b(?:night|winter|cold)\b",
+    (r"^(?![^?]*\b(?:windows?|vents?)\b)[^?]*\b(?:close|shut|lock|leave open)\b[^?]*\b(?:coop|chicken house|hen house)(?: door| pop "
+     r"door)?\b[^?]*\b(?:night|winter|cold)\b",  # a window or vent is the ventilation row (sweep 374)
      "Close the coop's door at night, every night, winter or not: that's what keeps out raccoons, foxes and owls. Leave "
      "the vents up high open, though, even in the cold: moisture trapped inside, not the cold itself, is what gives "
      "frostbite. Open it again in the morning once it's light."),
@@ -3822,6 +3823,22 @@ HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock sa
      "with water. Then look: feel her crop in the morning (still full or squishy is a crop problem), feel low on her "
      "belly for an egg (egg bound), check her vent and droppings (bloody, green, watery), and under the wings for "
      "mites. Electrolytes in her water help. Not eating or drinking for a day: ask a poultry vet."),
+    # sweep 374: the flock in deep winter (each went to the model), ahead of the predator's kill, which stays last (stock_answer checks it by place)
+    (r"\b(?:coop|chicken house|hen house)\b[^?]*\b(?:windows?|vents?|ventilat\w*)\b|\b(?:windows?|vents?|ventilat\w*)\b[^?]*"
+     r"\b(?:coop|chicken house|hen house)\b",
+     "A coop in winter needs its vents open: moisture from breath and droppings, not cold, is what gives chickens "
+     "frostbite and lung trouble. Keep vents high up, above the roosts, open all winter, about 1 square foot per 10 "
+     "birds; close windows or vents at roost height so no draft blows on them, but never seal the coop tight. Frost "
+     "on the inside walls in the morning means it needs more air, not less."),
+    (r"\beggs?\b[^?]*\b(?:freez\w*|froze\w*|frozen|cracked from the cold)\b",
+     "Keeping eggs from freezing: collect them two or three times a day in a freeze, first thing in the morning and "
+     "again mid-day, and a deep nest box with plenty of bedding helps. An egg frozen but not cracked is fine to eat soon; "
+     "thaw it in the fridge. One that cracked as it froze goes to the dogs or the compost, cooked, not to the table or "
+     "back to the hens raw."),
+    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\beat\w*\b[^?]*\bsnow\b|\bsnow\b[^?]*\b(?:instead of|for) water\b",
+     "Chickens peck at snow, but it isn't enough water and it chills them: they still need unfrozen water every day, "
+     "and they drink more in winter than you'd think. A heated waterer, or a fresh warm bucket morning and evening, "
+     "keeps them laying; a hen short of water stops laying fast."),
     (r"\b(?:hawk|owl|fox|coyote|raccoon|dog|predator|something)\b[^?]*\b(?:got|killed|took|ate|grabbed) (?:a |one of (?:the |my |our )?|my |our |the )?(?:hens?|chickens?|chicks?|birds|rooster)\b",
      "A predator got a chicken: lock the flock in the coop and run for a few days, since it'll be back for more. "
      "Look at what's left: a hawk eats on the spot and leaves feathers in a circle; a missing bird with a trail is a "
@@ -3836,7 +3853,8 @@ def hen_answer(words: str) -> Optional[str]:
     hen, scaly leg, worming, coccidiosis, pecking, roosts, free ranging, what not to feed) and no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
     light, pasty butt, grit, oyster shell, clipping a wing), then `HENS_THREE` (a dust bath, the best layers, collecting
-    eggs, an egg-bound hen, rats in the feed), then `HENS_FOUR`, the flock said as it is (a limp, lost tail feathers,
+    eggs, an egg-bound hen, rats in the feed), then `HENS_FOUR`, the flock said as it is (the coop's vents in winter, eggs freezing and snow for water, just before the predator's
+    kill, which stays last: sweep 374; a limp, lost tail feathers,
     drinking a lot, soft eggs, chicks dying, a frostbitten comb, a droopy hen, a predator's kill: sweep 158), or None."""
     said = str(words or "")
     return next((answer for pattern, answer in HENS + HENS_THREE + HENS_FOUR if re.search(pattern, said, re.I)), None)
