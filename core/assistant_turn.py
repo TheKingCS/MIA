@@ -12196,6 +12196,18 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 378: Christmas Day (the model's): core/kitchen_making's new HOLIDAY_TABLE (carving, resting, keeping it warm,
+    # the leftovers), freezing leftover turkey and reheating a ham (answers that had no route), and the cat in the tree
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|you) carve (?:a |the )?(?:turkey|ham|roast|prime rib|"
+                               r"chicken)|how long (?:should|do|does) (?:i let )?(?:a |the )?(?:ham|turkey|roast|prime rib) "
+                               r"(?:rest|sit)|how (?:do|can) (?:i|we) keep (?:the |all the )?(?:food|dishes|sides|turkey|"
+                               r"everything) (?:warm|hot) (?:until|till|before) (?:dinner|we eat|everyone gets here|it'?s "
+                               r"time)|what (?:do|can|should) i (?:do|make) with (?:the |all the |this )?leftover (?:ham|"
+                               r"turkey|prime rib)|can i freeze (?:the |my )?leftover (?:turkey|ham))\s*[?.!]*\s*$", re.I), True),
+    ("cook_time", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) i reheat (?:a |the )?(?:ham|turkey)(?: without (?:it )?"
+                             r"drying (?:it )?out)?\s*[?.!]*\s*$", re.I), True),
+    ("pet_care", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) keep (?:the |my |our )?cats? (?:out of|off|away from) "
+                            r"(?:the |our )?(?:christmas )?tree\s*[?.!]*\s*$", re.I), True),
     # sweep 377: a sick day (the model's): new core/body_sums rows (a fever brought down, work with the flu, medicine for
     # a stuffy nose, food when sick, after throwing up, a cough and the doctor) and a cough keeping him awake
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|you) (?:break|bring down|lower|get (?:rid of|down)) (?:a |my |the )?"
@@ -14778,7 +14790,8 @@ def reshaped(prompt: str, now=None) -> str:
     X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
     make turkey stock" (sweep 367); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
-    the shop rusting the tools as keeping tools from rusting (sweep 375)."""
+    the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
+    with it (sweep 378)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14889,6 +14902,10 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 378: cleaning up the wrapping paper (the model's) is what to do with it (core/house_fixes' row)
+    if re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|should) (?:i|we) (?:clean up|get rid of|dispose of) (?:all )?(?:this |the |that )?"
+                r"wrapping paper\s*[?.!]*\s*$", said, re.I):
+        return "what do I do with the wrapping paper"
     # sweep 375: "how do I keep the shop from rusting my tools" (the model's) is keeping tools from rusting
     if re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|can|should) (?:i|we) keep (?:the |my |our )?(?:shop|garage|barn) from rusting "
                 r"(?:my |the |our )?tools\s*[?.!]*\s*$", said, re.I):

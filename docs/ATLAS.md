@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3077 files, 602,718 lines; 3077 files describe themselves; 29,932 of 30,079 classes and functions are documented.
+3078 files, 602,815 lines; 3078 files describe themselves; 29,936 of 30,083 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 336,657 lines; 13,867 of 13,945 classes and functions documented
+973 files, 336,713 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1680 files, 179,144 lines; 13,613 of 13,682 classes and functions documented
+1681 files, 179,185 lines; 13,617 of 13,686 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2189,6 +2189,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_seven.py`: tests/test_mixed_day_sweep_three_hundred_and_seven.py — mixed day sweep 307, learning and goals.
 - `tests/test_mixed_day_sweep_three_hundred_and_seventeen.py`: tests/test_mixed_day_sweep_three_hundred_and_seventeen.py — mixed day sweep 317, the truck (and payoff months).
 - `tests/test_mixed_day_sweep_three_hundred_and_seventy.py`: tests/test_mixed_day_sweep_three_hundred_and_seventy.py — mixed day sweep 370, the house heater and furnace.
+- `tests/test_mixed_day_sweep_three_hundred_and_seventy_eight.py`: tests/test_mixed_day_sweep_three_hundred_and_seventy_eight.py — mixed day sweep 378, Christmas Day.
 - `tests/test_mixed_day_sweep_three_hundred_and_seventy_five.py`: tests/test_mixed_day_sweep_three_hundred_and_seventy_five.py — mixed day sweep 375, the shop on a winter workday.
 - `tests/test_mixed_day_sweep_three_hundred_and_seventy_four.py`: tests/test_mixed_day_sweep_three_hundred_and_seventy_four.py — mixed day sweep 374, the flock in deep winter.
 - `tests/test_mixed_day_sweep_three_hundred_and_seventy_one.py`: tests/test_mixed_day_sweep_three_hundred_and_seventy_one.py — mixed day sweep 371, money in the new year.

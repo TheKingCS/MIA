@@ -3071,10 +3071,43 @@ def his_recipe(context, words: str = "") -> Optional[str]:
     return reply + (f" {steps}" if steps else " No steps saved with it yet: add them in the Kitchen.")
 
 
+HOLIDAY_TABLE = (  # sweep 378: the holiday meal itself, checked just after JERKY_SALTY (each went to the model; gravy
+    # without drippings got the drippings recipe)
+    (r"\bgravy\b[^?]*\b(?:without|no) (?:any )?(?:pan )?drippings\b|\b(?:no|without) drippings\b[^?]*\bgravy\b",
+     "Gravy without drippings: melt 3 tablespoons of butter, whisk in 3 of flour and cook it a couple of minutes until "
+     "it smells toasty, then slowly whisk in 2 cups of turkey or chicken broth (the neck and giblets simmered make the "
+     "best). Simmer until it thickens, 5 to 10 minutes, and season with salt, pepper, a pinch of sage or thyme, and a "
+     "splash of soy sauce or a little browning for color."),
+    (r"\bcarv\w*\b[^?]*\b(?:turkey|chicken|ham|roast|prime rib|bird)\b|\b(?:turkey|ham|bird)\b[^?]*\bcarv\w*\b",
+     "Carving a turkey: let it rest 20 to 30 minutes first, on a board with a groove. Cut the skin between leg and body, "
+     "pull the leg out and cut through the hip joint; split each into drumstick and thigh at the knee. Pull off the "
+     "wings the same way. For the breast, cut down along one side of the breastbone, take the whole half off in one "
+     "piece, and slice it across the grain. A ham: slice down to the bone, then cut along the bone to free the slices."),
+    (r"\b(?:how long|should)\b[^?]*\b(?:ham|turkey|roast|prime rib|brisket|meat)\b[^?]*\brest\w*\b|\brest\w*\b[^?]*\b(?:the )?(?:ham|"
+     r"turkey|roast)\b",
+     "Resting: a ham about 15 to 20 minutes, a whole turkey 20 to 40, a big roast or prime rib 15 to 20, loosely tented "
+     "with foil, never wrapped tight (the skin goes soft). The juices settle so they stay in when you carve, and the "
+     "inside climbs another 5 F or so, so pull it a little early."),
+    (r"\bkeep\w*\b[^?]*\b(?:food|dishes|everything|sides?|turkey|ham|dinner|it)\b[^?]*\b(?:warm|hot)\b[^?]*\b(?:until|till|before|"
+     r"while)\b",
+     "Keeping food warm until dinner: the oven at 170 to 200 F with dishes covered in foil, a slow cooker on warm for "
+     "mashed potatoes, stuffing or gravy, and a cooler lined with towels holds a rested turkey or a casserole hot for "
+     "an hour or two. Hot food should stay at 140 F or above; anything out under that more than 2 hours goes in the "
+     "fridge."),
+    (r"\b(?:what (?:do|can|should) i (?:do|make|cook)|ideas?|recipes?|use up)\b[^?]*\bleftover (?:ham|turkey|prime rib|roast)\b|\bleftover "
+     r"(?:ham|turkey)\b[^?]*\b(?:ideas?|recipes?|what to (?:do|make))\b",
+     "Leftovers from the big meal: ham in scrambled eggs, a quiche, fried rice, mac and cheese or ham salad, and the "
+     "bone in a pot of bean or split pea soup; turkey in soup with the carcass for stock, a pot pie, sandwiches, "
+     "turkey salad, enchiladas or a casserole with the stuffing on top. Eat them within 3 to 4 days, or freeze them "
+     "in meal-size bags for 2 to 3 months."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """The preserving or making step his words ask about (one of his saved recipes named, `his_recipe`, first of
     all, and when it has no steps saved, it followed by the general answer: sweep 243; salty jerky, `JERKY_SALTY`, before anything:
-    sweep 162; what's still safe to eat, `FOOD_SAFE`, first,
+    sweep 162; then the holiday meal, `HOLIDAY_TABLE` (gravy without drippings, carving, resting, keeping it warm, the
+    leftovers: sweep 378); what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;
@@ -3097,7 +3130,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     mine = his_recipe(context, said)
     if mine and "add them in the Kitchen" not in mine:  # one of his saved recipes by name, first (sweep 243)
         return mine
-    for pattern, answer in JERKY_SALTY + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in JERKY_SALTY + HOLIDAY_TABLE + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             # his recipe with nothing saved to cook from: it, then the usual way (sweep 243)
             return f"{mine} The usual way: {answer}" if mine and answer else answer or mine

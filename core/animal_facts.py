@@ -4901,6 +4901,12 @@ PETS_WINTER = (  # sweep 357's winter, for dogs and cats (sweep 363: each went t
      "Pets love a stove's warmth, and it's fine at a distance: a guard or gate around a wood stove keeps a tail or "
      "whiskers from a scorch, and keeps a dog from knocking things into it. Keep space heaters where a pet can't tip "
      "them or lie against them, with tip-over shutoff, and blankets or beds a few feet back."),
+    # sweep 378: the cat and the Christmas tree (the model's)
+    (r"\bcats?\b[^?]*\b(?:out of|off|away from|climbing|in|knocking (?:over|down))\b[^?]*\b(?:christmas )?tree\b|\b(?:christmas )?tree\b[^?]*\bcats?\b",
+     "Keeping the cat out of the tree: anchor it (fishing line to a hook in the wall or ceiling) so a climb can't pull "
+     "it over, put unbreakable ornaments and no tinsel on the bottom third (tinsel swallowed is an emergency), cover "
+     "the stand's water (preservatives and sap upset a cat's stomach), and give the cat its own climbing spot nearby. "
+     "Citrus peels or foil around the base put many cats off; a sticky mat works too."),
 )
 
 
@@ -4909,7 +4915,7 @@ def pet_answer(words: str) -> Optional[str]:
     cat that keeps disappearing, then `PETS_HOW`, then
     `PETS_THREE`, then `PETS_FOUR`: a dog not eating, throwing up, digging, shaking, skunked or that bit someone,
     then `PETS_FIVE`: barking, head shaking, cracked pads, eating poop, drinking, hair loss, a lump, panting, goopy
-    eyes: sweep 145, then `PETS_SIX[1:]` (and last `PETS_WINTER`, a dog or cat in winter: sweep 363): a cat's abscess, drooling, sneezing, weight loss, drinking, ear mites,
+    eyes: sweep 145, then `PETS_SIX[1:]` (and last `PETS_WINTER`, a dog or cat in winter: sweep 363, the cat and the Christmas tree: sweep 378): a cat's abscess, drooling, sneezing, weight loss, drinking, ear mites,
     yowling, dandruff, overgrooming, biting when petted, pooping outside the box, constipation, breath, getting out,
     heat, the cat door, fights, a lump: sweep 146; its limp row ahead of the dog's, so a cat isn't told about a dog),
     or None."""
