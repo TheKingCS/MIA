@@ -3928,6 +3928,52 @@ BEES_SIX = (  # a hundred-and-fifty-second mixed day (2026-12-17): bees said as 
 )
 
 
+BEES_COLD = (  # sweep 390: bees in the depth of winter (each went to the model, or got the fall prep or the syrup
+    # answer); checked in `say` before the seasons, so fondant isn't the syrup answer
+    (r"\bhow (?:do|can) (?:i|we) (?:tell|know) if (?:my |the |our )?(?:bees|hives?|colony) (?:is |are )?(?:still )?(?:alive|dead|ok)\b|"
+     r"\b(?:are|is) (?:my |the |our )?(?:bees|hives?|colony) (?:still )?alive\b",
+     "Telling if bees are alive in winter, without opening the hive: put your ear to the side and knock once; a "
+     "living cluster answers with a short hum or roar. On a sunny day above about 45 F, look for bees flying from "
+     "the entrance. A stethoscope or a cheap thermal camera on a cold day shows the warm cluster too. Heft the back: "
+     "light and silent in late winter is the warning to feed fondant now."),
+    (r"\b(?:make|making|recipe)\b[^?]*\b(?:bee )?fondant\b|\bfondant\b[^?]*\b(?:recipe|make)\b|\b(?:sugar|candy) "
+     r"(?:board|brick|cake)s?\b[^?]*\bbees?\b|\bbees?\b[^?]*\b(?:sugar|candy) (?:board|brick|cake)s?\b",
+     "Fondant or a sugar brick for bees: 4 lb white cane sugar (never brown or raw), 1 cup water and a tablespoon of "
+     "vinegar, boiled to 234 to 240 F (soft ball), cooled to about 180 F, stirred until it whitens and thickens, and "
+     "poured into a lined pan. The no-cook way: 5 lb sugar wetted with about 1/2 cup water, pressed into a mold and "
+     "left to dry a day or two. Lay it right over the cluster on the top bars, under the inner cover."),
+    (r"\b(?:hive|beehive|colony)\b[^?]*\bheavy\b[^?]*\b(?:good|ok|okay|normal|bad|is that|mean)\b|\bheft\w*\b[^?]*\b(?:hive|beehive)\b",
+     "A heavy hive in winter is good: it's honey stored. Heft the back of the hive a few inches by its handhold: in "
+     "the north, a two-deep hive wants about 60 to 90 lb of honey going into winter, and one that tips up easily in "
+     "late winter is running out. Light in January to March: fondant or a sugar brick on top now, since syrup can't "
+     "be taken in the cold."),
+    (r"\bwrap\w*\b[^?]*\b(?:bee ?hives?|hives?)\b|\b(?:bee ?hives?|hives?)\b[^?]*\b(?:wrap\w*|insulat\w*)\b",
+     "Wrapping a hive: worth it where winters are long and cold (roughly zone 5 and north). Tar paper, a hive wrap or "
+     "foam board on the sides, and most important a moisture quilt or insulation on top: cold doesn't kill a cluster, "
+     "condensation dripping on it does. Leave the entrance open, reduced, with a mouse guard, and an upper vent so "
+     "the damp air escapes. In mild winters, a windbreak and a top insulation are enough."),
+    (r"\bbees?\b[^?]*\bflying\b[^?]*\b(?:january|february|winter|december|the snow|cold)\b|\bcleansing flights?\b",
+     "Bees flying on a warm winter day are fine: they're taking cleansing flights, leaving the hive to relieve "
+     "themselves (the yellow-brown spots on the snow). Above about 45 to 50 F in the sun, it's normal and a sign "
+     "the colony is alive. A few dead on the snow is normal too: they chilled before getting back."),
+    (r"\b(?:treat\w*|oxalic)\b[^?]*\b(?:mites?|varroa)\b[^?]*\bwinter\b|\bwinter\b[^?]*\b(?:mite|varroa) (?:treat\w*)\b",
+     "Mites in winter: oxalic acid, when the colony is broodless (late November to January in the north), kills most "
+     "of the mites riding on the bees, since none are hidden in capped brood. Dribble (a sugar-syrup solution, on a "
+     "day above about 40 F) or vaporize it (a respirator and goggles always: the vapor harms your lungs). Follow the "
+     "label rate, and treat once; it's the cleanup after the fall treatment, not instead of it."),
+    (r"\bopen\w*\b[^?]*\b(?:the |my |a )?(?:bee ?hive|hive)\b[^?]*\b(?:winter|cold|january|february|december)\b|\b(?:winter|cold)\b[^?]*"
+     r"\bopen\w*\b[^?]*\b(?:bee ?hive|hive)\b",
+     "Opening a hive in winter: only to lift the lid for a quick look and to slide fondant on the top bars, on a calm "
+     "day above about 40 F, in under a minute. Don't pull frames below about 55 to 60 F: it breaks the cluster's "
+     "heat and can chill the brood or the queen. Most of a winter check is done from outside: heft, knock and listen, "
+     "watch the entrance."),
+    (r"\bmice\b[^?]*\b(?:bee ?hives?|hives?)\b|\b(?:bee ?hives?|hives?)\b[^?]*\bmice\b|\bmouse guards?\b",
+     "Mice in a beehive: in fall they move into the warm, honey-filled hive and chew the comb. A mouse guard (metal "
+     "strip with 3/8 in holes) or an entrance reduced to 3/8 in high, on before the nights get cold, keeps them out. "
+     "Found one in winter: on a warm day, pull out the nest and chewed comb, then fit the guard."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
@@ -5245,7 +5291,8 @@ _ASKS_CARRYING = re.compile(
 
 
 def say(context, words: str = "", today: Optional[date] = None) -> str:
-    """The fact his words ask for the animal they name (see the module's opening): worming, the coop and a pig's
+    """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
+    `BEES_COLD`, are checked just before the seasons' stock: sweep 390): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
@@ -5270,7 +5317,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     pet = pet_answer(said)  # a dog's or cat's care or emergency (a pet sweep, 2026-12-10)
     if pet:
         return pet
-    for pattern, answer in SPRING_STOCK + SUMMER_STOCK + FALL_STOCK:  # the stock and bees by season (2026-12-13 sweeps)
+    for pattern, answer in BEES_COLD + SPRING_STOCK + SUMMER_STOCK + FALL_STOCK:  # the stock and bees by season (2026-12-13 sweeps;
+        # bees in the depth of winter, `BEES_COLD`, first: sweep 390)
         if re.search(pattern, said, re.I):
             return answer
     bees = bee_answer(said)  # keeping bees (a bee and orchard sweep, 2026-12-11)

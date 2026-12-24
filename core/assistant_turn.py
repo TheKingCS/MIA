@@ -12201,6 +12201,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 390: bees in winter (the model's): core/animal_facts' new BEES_COLD (alive or not, fondant, a heavy hive,
+    # wrapping, flying in January, winter mite treatment, opening the hive, mice) and its fall prep for "what do bees need"
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) if (?:my |the |our )?(?:bees|hives?|colony) "
+                                r"(?:is |are )?(?:alive|dead|ok)(?: in (?:the )?winter)?|how (?:do|can) (?:i|we) make (?:bee )?fondant"
+                                r"(?: for (?:the |my )?bees)?|(?:the |my |our )?(?:bee)?hive (?:is|feels) (?:heavy|light)(?:,? is that "
+                                r"(?:good|bad|ok))?|should (?:i|we) wrap (?:my |the |our )?(?:bee ?hives?|hives?)|(?:my |the )?bees "
+                                r"are flying in (?:january|february|december|the winter|winter)|how (?:do|should) (?:i|we) treat "
+                                r"(?:my bees )?for (?:varroa )?mites in (?:the )?winter|what do (?:my )?bees need (?:in|for) "
+                                r"(?:the )?winter|is it (?:ok|okay|safe) to open (?:the |my |a )?(?:bee)?hive in (?:the )?winter|"
+                                r"(?:there are )?mice in (?:the |my )?(?:bee)?hive)\s*[?.!]*\s*$", re.I), True),
     # sweep 389: sharpening day in the shop (the model's): a plane iron's angle (core/equipment_rules' angle row, no route
     # reached it), honing a knife, cleaning saw blades and waxing a table saw top (new TOOLCARE rows)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what angle (?:should|do) (?:i|you) sharpen (?:a |my |the )?(?:plane iron|chisel|"
