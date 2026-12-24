@@ -12196,6 +12196,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 373: the wood stove on a cold night (the model's): whether the firewood is dry enough (an answer core/offgrid_rules
+    # had, with no route) and cardboard in the stove (a new offgrid row)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:my |the |our |this )?(?:fire ?wood|wood) (?:dry|seasoned) enough(?: to "
+                                r"burn)?|how (?:do|can) (?:i|we|you) (?:tell|know) if (?:my |the |our )?(?:fire ?wood|wood) is "
+                                r"(?:dry|seasoned)(?: enough)?|(?:can|should) (?:i|we) burn (?:cardboard|boxes|junk mail|pizza "
+                                r"boxes)(?: in (?:the |my |our )?(?:wood ?stove|stove|fireplace))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 372: the garden in winter (the model's): strawberries covered (an answer core/crop_growing had, with no route)
     # and garlic kept from freezing (a new crop_growing row)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:should|do) (?:i|we) (?:cover|mulch|protect) (?:the |my |our )?strawberr(?:y|ies)"

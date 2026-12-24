@@ -425,6 +425,11 @@ RULES = (
      "Pine and other softwoods are fine in a wood stove when they're seasoned: they burn hotter and faster than oak "
      "and leave less heat a load, so they're good for starting fires and for spring and fall. Creosote comes from wet "
      "wood and smouldering, not from pine itself. Burn it dry, burn it hot, and keep the chimney inspected yearly."),
+    (r"\bburn(?:ing)?\b[^?]*\b(?:cardboard|boxes|junk mail|magazines|pizza box\w*)\b|\b(?:cardboard|boxes)\b[^?]*\b(?:wood ?stove|"
+     r"stove|fireplace)\b",  # sweep 373
+     "Cardboard in a wood stove: a little plain brown cardboard torn up to start a fire is fine. Don't stuff it full: "
+     "cardboard flares fast and hot, can overfire the stove and start a chimney fire, and its ash floats up the flue. "
+     "No glossy, printed, waxed or taped boxes, pizza boxes with grease, or magazines; those go in the recycling."),
     (r"\bsplit(?:ting)? (?:fire ?)?wood\b[^?]*\b(?:easier|faster|better|by hand)\b|\b(?:easier|best) way to split\b",
      "Splitting wood easier: split it in cold weather or green (freshly cut), when it pops apart; read the end for "
      "cracks and split along them, working from the edge of a big round inward rather than the middle. A splitting "
