@@ -889,7 +889,8 @@ RULES = (
      "all spinners and spoons; flies where you fly fish. Approach quietly from downstream, keep your shadow off the "
      "water, and fish early or late. Many trout waters have special rules (artificials only, catch and release): che"
      "ck before you go."),
-    (r"\bhow thick (?:does|should|must) (?:the )?ice (?:be|need to be)\b|\bis (?:the )?ice (?:thick enough|safe)\b|\bhow (?:do|can|should) (?:i|we|you) (?:go )?ice fish\w*(?: safely)?\b|\bice fishing safety\b",
+    (r"\bis it safe to (?:walk|go|skate|stand|drive) on (?:the )?(?:pond|lake|creek|river)? ?ice\b|"  # sweep 381
+     r"\bhow thick (?:does|should|must) (?:the )?ice (?:be|need to be)\b|\bis (?:the )?ice (?:thick enough|safe)\b|\bhow (?:do|can|should) (?:i|we|you) (?:go )?ice fish\w*(?: safely)?\b|\bice fishing safety\b",
      "Ice: new, clear, hard ice only. Under 4 inches stay off. 4 inches holds a person on foot, 5 to 7 a snowmobile "
      "or ATV, 8 to 12 a car, 12 to 15 a pickup. White or cloudy ice is about half as strong, so double those; ice ne"
      "ar inlets, outlets, springs, docks, logs and moving water is thinner, and no ice is ever certain. Check it wit"

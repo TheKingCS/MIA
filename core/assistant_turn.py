@@ -12198,6 +12198,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 381: a snow day (the model's): shoveling, salting, a gate frozen shut and drifts (new core/offgrid_rules rows),
+    # salt and concrete and driving in snow (offgrid answers with no route) and the pond's ice (core/woods_rules)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) shovel(?: snow)?(?: without hurting (?:my|your) back| "
+                                r"safely| the right way)?|should (?:i|we) salt (?:the |my |our )?(?:driveway|walkway|sidewalk|"
+                                r"steps|porch)|is (?:rock )?salt bad for (?:the |my )?concrete|how (?:do|should) (?:i|you) drive "
+                                r"(?:in|on) (?:the )?(?:snow|ice)|how (?:do|can) (?:i|we) keep (?:the |my |our )?(?:gate|barn door|"
+                                r"door) from freezing(?: shut| closed)?|(?:the )?snow is drifting (?:against|in front of) (?:the "
+                                r"|my |our )?(?:barn|barn door|door|gate|coop|shed|garage))\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?is it safe to (?:walk|go|skate|stand) on (?:the )?(?:pond|lake|creek)? ?ice\s*[?.!]*\s*$",
+                              re.I), True),
     # sweep 380: New Year's (the model's): its foods (core/kitchen_making's HOLIDAY_TABLE; a ham and bean soup got curing
     # a ham, pork and sauerkraut a fermenting lesson), champagne on the carpet (core/house_fixes) and a hangover (body_rule)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|you) (?:cook|make) (?:dried |dry |canned )?black.?eyed peas|"

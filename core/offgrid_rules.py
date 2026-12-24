@@ -1300,6 +1300,28 @@ WINTER = (
      "Melting ice without rock salt: calcium magnesium acetate or a pet-safe melter (gentler on concrete, plants and "
      "paws), or for grip, sand, wood ash, kitty litter or fine gravel. Best of all, shovel before it packs down and "
      "freezes. Sugar beet brine works for pre-treating. Never antifreeze."),
+    # sweep 381: a snow day (each went to the model)
+    (r"\bshovel\w*\b[^?]*\b(?:back|hurt\w*|safely|heart|right way|properly)\b|\b(?:back|heart)\b[^?]*\bshovel\w*\b",
+     "Shoveling without hurting your back: warm up first, use a light, curved-handle shovel, and push the snow rather "
+     "than lift it. When you must lift, small loads, bend at the knees, keep it close, and turn your feet instead of "
+     "twisting. Shovel every few inches as it falls, wet snow especially, and rest often. Stop and call for help with "
+     "chest pain, pressure or shortness of breath: shoveling brings on heart attacks."),
+    (r"(?:should|do) (?:i|we) salt\b[^?]*\b(?:driveway|drive|walk\w*|steps|porch|sidewalk|path)\b|\bsalt(?:ing)? (?:the |my |our )?"
+     r"(?:driveway|walkway|sidewalk|steps|porch)\b",
+     "Salting the driveway: spread it before the snow or right after shoveling, a thin scatter (a coffee mug covers "
+     "about 10 square yards), never piled. Rock salt stops working below about 15 F (calcium chloride works to -20). It "
+     "pits new concrete (under a year old) and hurts plants and paws, so on those use sand, wood ash or a pet-safe "
+     "melter, and shovel first so it has less to melt."),
+    (r"\b(?:gate|door|latch|lock|barn door)\b[^?]*\bfreez\w*\b[^?]*\b(?:shut|closed|stuck)\b|\bfroze(?:n)? shut\b[^?]*\b(?:gate|barn door)\b",
+     "A gate or barn door freezing shut: keep the bottom clear of snow and ice, and set the gate so it swings an inch "
+     "or two off the ground (a block or a raised hinge). Spray the latch and hinges with silicone or graphite (never "
+     "water-based oil), and break it free with a rubber mallet or warm (not boiling) water, then dry it. A sliding "
+     "door's track: chip it clear and sprinkle sand so it slides."),
+    (r"\b(?:snow|drifts?)\b[^?]*\bdrift\w*\b[^?]*\b(?:barn|door|gate|coop|shed|driveway|house)\b|\bdrifts?\b[^?]*\b(?:against|in front of|"
+     r"blocking)\b",
+     "Snow drifting against a door: dig the door clear first, then stop the drift where it forms. A snow fence (or a "
+     "row of straw bales or pallets) set 30 to 50 ft upwind makes the snow drop there instead; a windbreak of trees or "
+     "a row of round bales works the same, longer term. Keep a shovel inside the barn so you can always dig out."),
     (r"\b(?:rock )?salt\b[^?]*\b(?:bad|hurt|damage|ruin)\w*\b[^?]*\bconcrete\b|\bconcrete\b[^?]*\b(?:rock )?salt\b",
      "Rock salt and concrete: it does damage concrete over time, mostly by making more freeze-thaw cycles, and worst on "
      "new concrete (no salt the first winter) or concrete that's not air-entrained. Use it sparingly, shovel off the "
