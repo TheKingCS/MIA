@@ -3144,12 +3144,32 @@ BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (eac
 )
 
 
+STORE_UP = (  # sweep 392: stocking up (each went to the model), checked just after BAKING_DAY
+    (r"\b(?:store|storing|keep|save)\b[^?]*\bwater\b[^?]*\bmilk jugs?\b|\bmilk jugs?\b[^?]*\bwater\b",
+     "Water in milk jugs: better not. The thin plastic breaks down and leaks within months, and milk proteins left "
+     "in it can't be fully washed out, so bacteria grow. Use 2-liter soda bottles or food-grade water containers "
+     "(blue drums or jugs marked HDPE #2), cleaned, filled with tap water, capped tight and stored cool and dark off "
+     "concrete; change it every 6 to 12 months. Plan on 1 gallon a person a day for at least two weeks."),
+    (r"\bmylar\b",
+     "Mylar bags: yes for long storage of dry foods (rice, beans, wheat, oats, pasta, sugar): they block light and "
+     "oxygen, which plastic doesn't. Fill a 5-gallon bag, drop in a 2,000 cc oxygen absorber (300 cc for a 1-gallon "
+     "bag), squeeze the air out and seal with a hot iron or hair straightener, then put the bags in buckets so mice "
+     "can't chew in. Never for anything moist or oily (brown rice, nuts, flour with germ): botulism or rancid. Sealed "
+     "this way, rice and beans keep 25 to 30 years."),
+    (r"\bfreez\w*\b[^?]*\bflour\b|\bflour\b[^?]*\bfreez\w*\b",
+     "Freezing flour: yes. A few days in the freezer kills any weevil eggs (48 hours at 0 F), and whole wheat or nut "
+     "flours keep 6 months to a year frozen instead of going rancid in a month or two. Use an airtight bag or "
+     "container so it doesn't pick up smells or moisture, and let it warm to room temperature before baking."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """The preserving or making step his words ask about (one of his saved recipes named, `his_recipe`, first of
     all, and when it has no steps saved, it followed by the general answer: sweep 243; salty jerky, `JERKY_SALTY`, before anything:
     sweep 162; then the holiday meal, `HOLIDAY_TABLE` (gravy without drippings, carving, resting, keeping it warm, the
     leftovers: sweep 378; black-eyed peas, collards, ham and bean soup, pork and sauerkraut: sweep 380), then a baking day, `BAKING_DAY`
-    (freezing dough, a flaky crust, bread flour against all-purpose: sweep 387; whole recipes stay the model's); what's still safe to eat, `FOOD_SAFE`, first,
+    (freezing dough, a flaky crust, bread flour against all-purpose: sweep 387; whole recipes stay the model's), then stocking up, `STORE_UP` (water in milk jugs,
+    Mylar bags, freezing flour: sweep 392); what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;
@@ -3172,7 +3192,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     mine = his_recipe(context, said)
     if mine and "add them in the Kitchen" not in mine:  # one of his saved recipes by name, first (sweep 243)
         return mine
-    for pattern, answer in JERKY_SALTY + HOLIDAY_TABLE + BAKING_DAY + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in JERKY_SALTY + HOLIDAY_TABLE + BAKING_DAY + STORE_UP + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             # his recipe with nothing saved to cook from: it, then the usual way (sweep 243)
             return f"{mine} The usual way: {answer}" if mine and answer else answer or mine

@@ -12201,6 +12201,10 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 392: stocking up (the model's): core/kitchen_making's new STORE_UP (water in milk jugs, Mylar bags, freezing flour)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|you|we) (?:store|keep) water in (?:old )?milk jugs|should (?:i|we) use "
+                               r"mylar bags(?: for (?:food storage|rice|beans))?|can (?:i|you|we) freeze flour)\s*[?.!]*\s*$", re.I),
+     True),
     # sweep 391: rabbits in winter (the model's): core/animal_facts' new RABBITS_COLD (bringing them in, breeding, snow, a
     # warm hutch) and its hutch cleaning; "how do I build a nest box" with no rabbit said stays the chickens' course answer
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) bring (?:my |the |our )?rabbits? in(?:side|doors)?(?: for (?:the )?"
