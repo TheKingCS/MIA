@@ -4400,11 +4400,32 @@ class AssistantTools:
 
     @staticmethod
     def _action_list_bills(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `list_bills`: every bill with amount, category and whether it's paid, overdue, due today or due in N days. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `list_bills`: every bill with amount, category and whether it's paid, overdue, due today or due in N days; asked about "next week", only the bills due Monday to Sunday of next week (and any overdue, said after: sweep 371). Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        import re
+
         bills = context.budget.all_bills()
         if not bills:
             return "You have no bills tracked."
         today = date.today()
+        if re.search(r"\bnext week\b", str(arguments.get("question") or ""), re.I):
+            from datetime import timedelta
+
+            start = today + timedelta(days=7 - today.weekday())
+            end = start + timedelta(days=6)
+            first, last = (start - today).days, (end - today).days
+            due = [(b, days_until_bill_due(b, today)) for b in bills]
+            week = [(b, n) for b, n in due if n is not None and first <= n <= last]
+            late = [b for b, n in due if n is not None and n < 0]
+            span = f"{start.strftime('%A, %b')} {start.day} to {end.strftime('%A, %b')} {end.day}"
+            if week:
+                said = "; ".join(f"{b.name} {money(b.amount, '.2f')} on "
+                                 f"{(today + timedelta(days=n)).strftime('%A')}" for b, n in week)
+                reply = f"Due next week ({span}): {said}."
+            else:
+                reply = f"No bills due next week ({span})."
+            if late:
+                reply += " Overdue: " + ", ".join(f"{b.name} ({money(b.amount, '.2f')})" for b in late) + "."
+            return reply
         lines = []
         for bill in bills:
             remaining = days_until_bill_due(bill, today)
