@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3066 files, 602,070 lines; 3066 files describe themselves; 29,894 of 30,041 classes and functions are documented.
+3067 files, 602,157 lines; 3067 files describe themselves; 29,898 of 30,045 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 336,371 lines; 13,867 of 13,945 classes and functions documented
+973 files, 336,419 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1669 files, 178,782 lines; 13,575 of 13,644 classes and functions documented
+1670 files, 178,821 lines; 13,579 of 13,648 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2194,6 +2194,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_five.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_five.py — mixed day sweep 365, chores around the house.
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_four.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_four.py — mixed day sweep 364, logging health and fitness.
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_one.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_one.py — mixed day sweep 361, the business at the year's end.
+- `tests/test_mixed_day_sweep_three_hundred_and_sixty_seven.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_seven.py — mixed day sweep 367, Christmas Day and after.
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_six.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_six.py — mixed day sweep 366, Christmas Eve's kitchen.
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_three.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_three.py — mixed day sweep 363, the dog and cat in winter.
 - `tests/test_mixed_day_sweep_three_hundred_and_sixty_two.py`: tests/test_mixed_day_sweep_three_hundred_and_sixty_two.py — mixed day sweep 362, small talk and the grocery list.

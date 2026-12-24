@@ -881,6 +881,32 @@ WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the 
      "cause. Shut the water off, unscrew the fill valve's cap, and flush it out by turning the water on briefly into a "
      "cup; a worn fill valve is about a $10 part that screws right in."),
     # the Christmas tree (sweep 353: the model's): keeping a cut one fresh, and the fire risk of a dry one
+    (r"\b(?:take|taking|get) (?:the |my |our )?(?:christmas )?tree down\b|\bwhen\b[^?]*\b(?:christmas )?tree\b[^?]*\b(?:come |"
+     r"comes |go |goes )?down\b",  # sweep 367: after Christmas
+     "Taking the tree down: there's no set day; many wait until after New Year's or Epiphany (January 6). A cut tree is "
+     "safe while it still drinks and its needles bend instead of snapping; once it's dry and dropping needles, take it "
+     "down soon, since a dry tree catches fire fast. Unplug the lights first, and lay an old sheet under it to catch "
+     "needles."),
+    (r"\bchristmas tree\b[^?]*\b(?:compost\w*|woods|chickens?|goats?|hens|pond|brush pile|mulch|chip\w*|dispose|get rid|throw "
+     r"(?:it )?out|burn\w*|recycl\w*)\b|\b(?:compost|woods|chickens?|goats?|pond|burn)\b[^?]*\bchristmas tree\b",
+     "An old Christmas tree on a homestead, with every bit of tinsel, hook and light off: lay it in the woods or a brush "
+     "pile for bird and rabbit cover, sink it in a pond for fish (tied to a cinder block), cut the branches as mulch "
+     "around acid-loving plants, or chip it. Goats and chickens may pick at an untreated pine or fir, a little at a time, "
+     "but not one sprayed with flocking, colorant or fire retardant, and never a yew. Don't burn it in the wood stove: "
+     "its sap pops and coats the flue with creosote; burn it outdoors only where it's allowed."),
+    (r"\bdo with\b[^?]*\b(?:wrapping paper|gift wrap)\b|\b(?:burn|burning)\b[^?]*\b(?:wrapping paper|gift wrap|wrapping)\b|\b(?:wrapping paper|gift wrap)\b[^?]*\b(?:stove|"
+     r"fireplace|burn\w*)\b",
+     "Don't burn wrapping paper in the wood stove or fireplace: it flares up hot and fast, can start a chimney fire, and "
+     "foil, glossy or glittered paper gives off chemicals. Plain paper and cardboard can go in the recycling or compost "
+     "(no foil, glitter, tape or ribbon), and a sheet or two of plain newspaper is fine to start a fire."),
+    (r"\b(?:store|storing|put away|pack|packing|wrap|tangle\w*)\b[^?]*\b(?:christmas |holiday )?lights\b",
+     "Storing Christmas lights: check each string and throw out any with cut or cracked wire. Wind each one loosely around "
+     "a piece of cardboard, a hanger or a reel, plug end first, and label it (indoor, outdoor, length). Keep them in a "
+     "box or tote somewhere dry and out of the heat, not a hot attic, so the wire doesn't go brittle."),
+    (r"\b(?:candle )?wax\b[^?]*\b(?:off|out of|from|on)\b[^?]*\b(?:table|wood|wooden|counter|floor|dresser|mantel)\b",
+     "Candle wax: let it harden, or harden it with an ice cube in a bag, then lift it off with a plastic card, never a "
+     "knife. Rub what's left off wood with a little furniture polish on a soft cloth, or warm it with a hair dryer on "
+     "low and wipe it as it softens; then polish the spot."),
     (r"\bchristmas tree\b[^?]*\b(?:dry|drying|dried|fresh|needles?|water|alive|last)\b|\b(?:keep|make)\b[^?]*\bchristmas "
      r"tree\b|\b(?:tree|christmas tree)\b[^?]*\b(?:dropping|losing|shedding) (?:its |all its )?needles\b|\bwater\b[^?]*"
      r"\bchristmas tree\b",
@@ -3394,7 +3420,8 @@ def house_fix(context, words: str = "") -> Optional[str]:
     own door, an animal or its gear, feed or a craft's mold (`_NOT_HOUSE`); heat, smoke or sparks at the electrics
     said first (`HOT_ELECTRIC`). The house in spring (`SPRING_HOUSE`: spring cleaning, the roof after winter,
     the outdoor water back on, sap on your hands, a hose's leaky connection, pitch on clothes, muddy boots, a clogged
-    downspout, a wobbly table, the stove's glass, stains on work clothes, leveling a shed), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: drafts under doors, ice on the steps, salt
+    downspout, a wobbly table, the stove's glass, stains on work clothes, leveling a shed), the furnace before winter (`FALL_HOUSE`), then the house in winter (`WINTER_HOUSE`: after Christmas, the tree down and out, wrapping paper not burned, lights stored, candle wax:
+    sweep 367; drafts under doors, ice on the steps, salt
     on concrete), then the house's safety (`SAFETY`), using less energy and water (`ENERGY`), critters
     in and around the house (`CRITTERS_TWO`, then `CRITTERS`), laundry said as it is (`LAUNDRY_THREE`, sweep 131: a manure
     smell and stiff line-dried laundry here, ahead of the musty and towel answers; static, a sweaty hat, mud, a pile, a
