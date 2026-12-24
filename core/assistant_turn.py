@@ -12198,6 +12198,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 386: the truck on a cold morning (the model's): a dead battery and the tire pressure light (core/truck_facts
+    # answers no route reached), a frozen gas line and a block heater (new rows); a dead battery with no vehicle named
+    # stays the model's (a phone, a smoke alarm)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:truck|car|van|suv|jeep|tractor)(?:'s)? battery is dead|(?:the |my )?"
+                              r"tire pressure light (?:came|is|went) on|(?:the |my )?(?:gas|fuel) line (?:froze|is frozen)|(?:the |my )?"
+                              r"diesel (?:gelled|is gelled)|do (?:i|we) need a block heater|should (?:i|we) plug in (?:the |my )?(?:truck|"
+                              r"car|tractor))\s*[?.!]*\s*$", re.I), True),
     # sweep 385: the house on a rainy day (the model's): a loud bathroom fan (a new core/house_fixes row), a sticking drawer
     # and a warm switch or outlet (core/house_fixes answers no route reached, the switch's widened)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:bathroom|exhaust) fan is (?:so |really )?(?:loud|noisy|rattling|"

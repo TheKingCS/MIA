@@ -930,6 +930,17 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "lock de-icer or hand sanitizer squirted into the lock. A door frozen shut: push firmly on it first to crack the "
      "ice at the seal, then pull; try another door; never pour hot water on it, which refreezes worse. A thin coat "
      "of silicone spray on the rubber seals keeps them from freezing shut."),
+    # sweep 386: the truck on a cold morning (each went to the model)
+    (r"\b(?:gas|fuel) lines?\b[^?]*\b(?:froze|frozen|freez\w*|gelled)\b|\b(?:froze|frozen|gelled)\b[^?]*\b(?:gas|fuel) lines?\b|\bdiesel\b[^?]*\bgel\w*\b",
+     "A frozen gas line: water in the tank froze in the line. Get the vehicle somewhere warmer (a heated garage, or "
+     "parked in the sun out of the wind) to thaw, add a bottle of gas-line antifreeze (isopropyl, like HEET) to the "
+     "tank, and keep it half full or more all winter so less water condenses. Diesel gels in the cold instead: an "
+     "anti-gel additive before the cold, winter-blend fuel, and a new fuel filter if it's gelled."),
+    (r"\bblock heaters?\b|\bengine heaters?\b|\bplug (?:in )?(?:the |my )?(?:truck|car|tractor)\b",
+     "A block heater: worth it where it drops below about 0 F, and close to a must for a diesel below 20 F. It warms "
+     "the coolant so the engine turns over easily and the cab heats sooner. Plug it in about 2 to 4 hours before you "
+     "leave (a cheap outdoor timer does it), not all night: that wastes power for no more warmth. Use a heavy, "
+     "outdoor-rated extension cord."),
     (r"\b(?:car|truck|engine|it|van|suv|jeep)\b[^?]*\b(?:won'?t|doesn'?t|will not|hard to) start\b[^?]*\b(?:in the |when it'?s )?"
      r"(?:cold|winter|freezing|below zero)\b",
      "A car or truck that won't start in the cold: it's nearly always the battery, which loses a third of its power "
