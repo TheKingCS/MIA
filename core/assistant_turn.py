@@ -12196,6 +12196,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 377: a sick day (the model's): new core/body_sums rows (a fever brought down, work with the flu, medicine for
+    # a stuffy nose, food when sick, after throwing up, a cough and the doctor) and a cough keeping him awake
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|you) (?:break|bring down|lower|get (?:rid of|down)) (?:a |my |the )?"
+                             r"fever|should i (?:go|stay home) (?:in )?(?:to work |from work )?(?:with|if i have) (?:the |a )?(?:flu|"
+                             r"cold|fever|stomach bug)|what (?:can|should) i take for (?:a |my )?(?:stuffy|stuffed.?up|congested) "
+                             r"nose|what (?:should|can) i eat when i'?m (?:sick|ill)|i (?:just )?(?:threw up|vomited|puked)|i can'?t "
+                             r"sleep because (?:i'?m|of (?:my|the|this)) cough\w*|when should i (?:see|go to) (?:a |the )?(?:doctor|"
+                             r"urgent care) (?:for|about) (?:a |my |this )?cough)\s*[?.!]*\s*$", re.I), True),
     # sweep 376: a power and water outage (the model's): what to do when it goes out (core/offgrid_rules' power-out answer)
     # and new rows (flushing with no water, water to store, unplugging, reporting it, a phone kept charged); "the power
     # is out" and "it's back on" stay the model's, for its outage clock (sweeps 21, 45, 129)

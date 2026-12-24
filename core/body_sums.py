@@ -655,7 +655,7 @@ SLEEP = (
      "Grinding teeth at night: a dentist can confirm it and make a night guard, which protects the teeth. Lower stress "
      "before bed, less caffeine and alcohol, and notice clenching in the day (lips together, teeth apart). Jaw pain, "
      "headaches or worn teeth: see the dentist; grinding with loud snoring can be sleep apnea."),
-    (r"\bstuffy nose\b|\bcongest\w*\b[^?]*\bsleep\b",
+    (r"^(?![^?]*\b(?:take|medicine|meds?|spray|decongestant)\b)(?:[^?]*\bstuffy nose\b|[^?]*\bcongest\w*\b[^?]*\bsleep\b)",  # medicine: BODY_SIX (sweep 377)
      "Sleeping with a stuffy nose: raise your head on an extra pillow, run a humidifier, take a hot shower or steam "
      "before bed, rinse with saline spray or a neti pot (with distilled or boiled water), and try nasal strips. A "
      "decongestant pill can keep you awake; ask a pharmacist which fits your other medicines."),
@@ -713,6 +713,11 @@ def _sleep_answer(start: str) -> str:
 # sleep said as it is (a hundred-and-twentieth mixed sweep, 2026-12-16: 23 of 30 went to the model); `SLEEP_FIRST`
 # before `RULES` (working nights and waking with a headache had RULES' general answers), `SLEEP_TWO` last
 SLEEP_FIRST = (
+    # sweep 377: "I can't sleep because I'm coughing" got sleeping better's answer; it's the cough at night
+    (r"\bcan'?t sleep\b[^?]*\bcough\w*\b|\bcough\w*\b[^?]*\b(?:keeps? me (?:up|awake)|can'?t sleep|keeping me (?:up|awake))\b",
+     "A cough at night: a spoon of honey before bed (never to a baby under 1), your head raised on an extra pillow, a "
+     "humidifier or a steamy shower, and warm drinks. A doctor for a cough past 3 weeks, coughing blood, wheezing, "
+     "fever, or shortness of breath."),
     (r"\bi work (?:nights|night shift|the night shift|overnights?|third shift)\b|\bcan'?t sleep during the day\b",
      _sleep_answer("Adjusting to night shift")),
     (r"\bwak(?:e|ing) up with (?:a )?headaches?\b|\bheadaches? (?:when|as soon as) i wake\b|\bmorning headaches?\b",
@@ -998,13 +1003,47 @@ BODY_SIX = (  # a hundred-and-eighty-eighth mixed day (2026-12-18): each went to
      "two weeks or more with good sleep, see a doctor: a blood test checks for low iron (anemia), thyroid, blood sugar "
      "and vitamin D, and snoring with daytime sleepiness can be sleep apnea. Feeling down or not enjoying things too "
      "is worth saying to them as well."),
+    # sweep 377: a sick day (each went to the model); medicines only as labeled, a doctor's signs with each
+    (r"\b(?:break|bring down|lower|get (?:rid of|down))\b[^?]*\bfever\b|\bfever\b[^?]*\b(?:go down|come down|break)\b",
+     "Bringing a fever down: acetaminophen (Tylenol) or ibuprofen (Advil) at the label dose, plenty of fluids, rest, "
+     "light clothes and a light blanket, and a lukewarm (not cold) washcloth or bath. A fever is the body fighting the "
+     "illness, so it only needs bringing down for comfort. A doctor for 103 F or higher, over 3 days, or with a stiff "
+     "neck, rash, confusion or trouble breathing."),
+    (r"\b(?:go|going) (?:in )?to (?:work|school|church)\b[^?]*\b(?:flu|cold|sick|fever|covid|stomach bug)\b|\b(?:stay|staying) home\b"
+     r"[^?]*\b(?:flu|cold|sick|fever|covid|stomach bug)\b",
+     "Stay home with the flu or any fever: until you've gone 24 hours without a fever and without fever medicine, and "
+     "feel better (most people miss 3 to 5 days). With a stomach bug, 48 hours after the last vomiting or diarrhea. A "
+     "plain cold without fever is your call: wash your hands often, cough into your elbow, and wear a mask around "
+     "others."),
+    (r"\b(?:take|medicine|meds?|decongestant|spray)\b[^?]*\b(?:stuffy|stuffed.?up|congest\w*|blocked) (?:nose|sinuses?)?\b|\b(?:stuffy|"
+     r"stuffed.?up|congested) nose\b[^?]*\b(?:take|medicine|meds?)\b",
+     "A stuffy nose: saline spray or rinses (distilled or boiled water in a neti pot), steam, and fluids help anyone. "
+     "Pseudoephedrine (Sudafed, from behind the pharmacy counter) works best; phenylephrine pills barely work. A "
+     "decongestant nose spray (oxymetazoline, Afrin) works fast but only 3 days at most, or it rebounds worse. Ask the "
+     "pharmacist first with high blood pressure, heart trouble or other medicines."),
+    (r"\bwhat (?:should|can|do) (?:i|you) eat\b[^?]*\b(?:sick|ill|flu|cold|stomach bug|nauseous|upset stomach)\b|\b(?:food|eat\w*)\b"
+     r"[^?]*\bwhen (?:i'?m|you'?re|you are|i am) (?:sick|ill)\b",
+     "Eating when you're sick: fluids matter most (water, broth, tea, an electrolyte drink). Then what sounds good: "
+     "chicken soup, broth, toast, crackers, rice, bananas, applesauce, eggs, oatmeal, yogurt. With an upset stomach, "
+     "bland and small, starting with sips and crackers. Skip greasy, spicy food and alcohol until you're better."),
+    (r"^\s*(?:hey mia,? )?i (?:just )?(?:threw up|vomited|puked|have been (?:throwing up|vomiting)|keep (?:throwing up|vomiting)|"
+     r"can'?t stop (?:throwing up|vomiting))\b",
+     "After throwing up: rest your stomach for an hour, then small sips of water or an electrolyte drink every few "
+     "minutes, and bland food (crackers, toast, rice, bananas) once that stays down. Get care for vomiting over 24 "
+     "hours (12 for a child), no keeping liquids down, signs of dehydration (no pee for 8 hours, dizziness), blood or "
+     "what looks like coffee grounds, a hard belly, or a bad headache with a stiff neck."),
+    (r"\bwhen\b[^?]*\b(?:doctor|urgent care|er|clinic)\b[^?]*\bcough\w*\b|\bcough\w*\b[^?]*\b(?:see|go to|call) (?:a |the )?(?:doctor|"
+     r"urgent care|clinic)\b",
+     "A cough and the doctor: see one for a cough past 3 weeks, a fever over 3 days or 103 F or more, green, brown or "
+     "bloody phlegm, wheezing, night sweats or weight loss, or one that came back worse after you were getting "
+     "better. Trouble breathing, chest pain or blue lips: call your emergency number."),
 )
 
 
 def body_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, working nights and waking with a headache,
+    """Pure logic. The rule of thumb his words ask about (`SLEEP_FIRST`, a cough keeping him awake (sweep 377), working nights and waking with a headache,
     then `RULES`, then `EXERCISE`, an exercise sweep's how-tos, then `SLEEP`, a sleep sweep's, then `BODY_THREE`,
-    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO`, sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166), then `BODY_FIVE`, fitness asked about (sweep 178), then `BODY_SIX`, ibuprofen's dose, a sore back's stretches and being tired all the time (sweep 188);
+    everyday aches said as they are, each with when it's a doctor's, then `SLEEP_TWO` (a stuffy nose asked with medicine is BODY_SIX's, sweep 377), sleep said as it is, then `BODY_FOUR`, a body's day said as it happened (sweep 166), then `BODY_FIVE`, fitness asked about (sweep 178), then `BODY_SIX`, ibuprofen's dose, a sore back's stretches and being tired all the time (sweep 188);
     his own BMI first, worked out from the height and weight he gives (`_bmi`);
     "{emergency}" is said as "your emergency number": body_rule has no person to read the country from), or None."""
     said = str(words or "")
