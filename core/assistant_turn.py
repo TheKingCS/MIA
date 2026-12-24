@@ -12198,6 +12198,18 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 384: kidding season (the model's): core/animal_facts' kidding kit, labor and helping, a doe that won't let her
+    # kid nurse, disbudding and drying off (answers with no route), and new STOCK_THREE rows (a pregnant doe's feed,
+    # colostrum, a swollen udder); "the kid isn't nursing" without a goat named stays the model's (it may be a child)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) (?:need|have|put) in (?:a |my |the )?kidding kit|how (?:do|"
+                                r"can) (?:i|we) tell (?:if|when) (?:my |the |a |our )?(?:goat|doe|ewe) is in labou?r|when (?:should|"
+                                r"do) (?:i|we) (?:help|step in with|pull) (?:a |my |the )?(?:goat|doe|ewe)(?: (?:kidding|lambing|"
+                                r"giving birth))?|how much colostrum does (?:a |my |the )?(?:goat |baby goat |newborn )?(?:kid|lamb|"
+                                r"calf) need|(?:my |the |our )?(?:goat|doe|ewe) won'?t let (?:the |her )?(?:kids?|lambs?) nurse|the "
+                                r"(?:doe|ewe) won'?t let (?:the |her )?(?:kids?|lambs?) nurse|when (?:do|should) (?:i|we) disbud "
+                                r"(?:the |my |our )?(?:goat )?kids|what (?:should|do) (?:i|we) feed (?:a |my |the )?pregnant (?:goat|"
+                                r"doe|ewe)s?|(?:my |the |our )?(?:goat|doe|ewe) has (?:a )?(?:swollen|hard|hot|lumpy) udder|how (?:do|"
+                                r"should) (?:i|we) dry off (?:a |my |the )?(?:milk |dairy )?(?:goat|doe|cow))\s*[?.!]*\s*$", re.I), True),
     # sweep 383: planning the garden in January (the model's): new core/crop_growing SEEDLINGS_THREE rows (lights for
     # seedlings, a seed-starting mix, what to start in January, planning the garden)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we|my seedlings) need (?:a )?grow ?lights?(?: for (?:my |the )?seedlings)?|"

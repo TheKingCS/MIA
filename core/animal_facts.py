@@ -2032,6 +2032,24 @@ RABBITS_TWO = (
 # The herd's and the flock's troubles said as they are (a thirty-second mixed sweep, 2026-12-14: each went to the
 # model), checked first in `stock_answer` after `PREDATORS`; each names its animal, so another's keeps its answer.
 STOCK_THREE = (
+    # sweep 384: kidding season (each went to the model; a pregnant doe's feed got her gestation)
+    (r"\b(?:feed\w*|eat|grain|hay|minerals?)\b[^?]*\bpregnant (?:goats?|does?|ewes?|sheep)\b|\bpregnant (?:goats?|does?|ewes?)\b[^?]*\b(?:feed\w*|"
+     r"eat|grain|diet)\b",
+     "Feeding a pregnant doe or ewe: good hay free choice and loose minerals (goat minerals for goats, sheep minerals "
+     "for sheep, which can't take copper) all along. In the last 4 to 6 weeks, when the babies grow most, add grain "
+     "slowly, up to about a pound a day by kidding, and keep her from getting fat. A doe off her feed, wobbly or "
+     "staring in the last weeks may have pregnancy toxemia: a vet, and propylene glycol, now."),
+    (r"\bhow much colostrum\b|\bcolostrum\b[^?]*\b(?:how much|enough|amount)\b",
+     "Colostrum: a newborn kid or lamb needs about 10% of its weight in the first 24 hours (a 7 lb kid about 11 oz), "
+     "the first feeding within an hour or two of birth and the rest split into 3 or 4 feedings. Its gut absorbs the "
+     "antibodies only in the first day. No colostrum from its mother: another doe's (frozen and thawed slowly), or a "
+     "colostrum replacer, never plain milk replacer."),
+    (r"\b(?:goats?|does?|ewes?|cows?)\b[^?]*\b(?:swollen|hard|hot|lumpy|red) udder\b|\budder\b[^?]*\b(?:swollen|hard|hot|lumpy|red)\b[^?]*"
+     r"\b(?:goats?|does?|ewes?)\b|\b(?:goat|doe|ewe|udder) mastitis\b",
+     "A swollen udder: a doe due soon fills up before kidding, and that's normal and even on both sides. Hot, hard, "
+     "lumpy or uneven, one side painful, or milk with clots, strings, blood or a watery look is mastitis: milk that "
+     "side out often (2 to 3 times a day), check with a CMT kit, and call the vet for antibiotics. A doe with a cold, "
+     "blue udder and a fever is gangrenous mastitis: the vet now."),
     # the herd in winter (sweep 357: each went to the model): cattle in mud, more feed in the cold, goats and the
     # snow, and when hay starts
     (r"\b(?:cows?|cattle|steers?|heifers?|calves|herd)\b[^?]*\b(?:standing|knee deep|stuck|living) in (?:the )?mud\b|\bmuddy\b"
