@@ -492,7 +492,7 @@ RULES = (
      "the air down, and never add wood. A probe reads flue gas, which runs hotter (good about 400 to 900 F); follow "
      "the scale on the thermometer you have. A stove top thermometer reads the stove itself, often good at 400 to 700 F."),
     (r"\b(?:(?:wood ?stove|stove|fireplace) )?ash(?:es)?\b[^?]*\b(?:dispose|empty|store|get rid|clean out)\b|"
-     r"\bwhat (?:do|should|can) (?:i|we|you) do with (?:the |my |our )?(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
+     r"\bwhat (?:do|should|can) (?:i|we|you) do with (?:the |my |our )?(?:wood ?stove |stove |fireplace |wood )?ash(?:es)?\b|"
      r"\b(?:empty|dispose|clean out|get rid of|store)\w*\b[^?]*\b(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
      r"\b(?:ash pan|ash drawer|ash bin|ash box)\b[^?]*\b(?:is |'s )?full\b",
      "Wood stove ashes: let the stove burn down, shovel them into a metal can with a tight metal lid (never plastic, a "

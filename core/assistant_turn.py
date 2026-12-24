@@ -7964,6 +7964,9 @@ _OWN_TOOLS = (
                                     r"burn|wood for (?:heating|a wood stove|burning)|fire ?wood (?:to burn|for (?:heating|a wood stove|burning)))|is [a-z ]{3,25}? (?:good|bad|ok|okay) "
                                     r"(?:fire ?wood|to burn|for (?:firewood|burning|heating))|which (?:wood|firewood) "
                                     r"(?:burns|gives) (?:the )?(?:hottest|longest|most heat)|"
+                                    # sweep 388: "what wood burns best" (the model's)
+                                    r"what (?:fire ?wood|wood|kind of wood|type of wood) (?:burns|is) (?:the )?best(?: to burn| for "
+                                    r"(?:heat|heating|a wood ?stove|burning))?|"
                                     # seasoning it (a sweep, 2026-12-01: it went to the model)
                                     r"how long (?:does it take |do (?:i|you) need |should (?:i|you) |will it take |to )?"
                                     r"(?:to )?(?:season|dry|cure)(?: out)? (?:my |the )?(?:fire ?wood|wood|[a-z ]{3,20}? ?(?:fire ?)?"
@@ -12198,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 388: a woodstove evening (the model's): what to do with wood ash (core/offgrid_rules' ashes row, widened for
+    # "wood ash"); "should I have a carbon monoxide detector" keeps the CO floor (never narrowed without Zac)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should|can) (?:i|we) do with (?:the |my |our )?(?:wood ?stove |stove |"
+                                r"fireplace |wood )?ash(?:es)?|how (?:do|should) (?:i|we) (?:clean out|empty|get rid of) (?:the |my )?"
+                                r"(?:wood ?stove |stove |fireplace |wood )?ash(?:es)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 387: a baking day (the model's): core/kitchen_making's new BAKING_DAY (freezing dough, a flaky crust, bread flour
     # against all-purpose); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as earlier sweeps decided
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|you) freeze (?:bread |pizza |roll |cookie )?dough|how (?:do|can) (?:i|you) "
