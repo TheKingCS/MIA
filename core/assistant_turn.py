@@ -12198,6 +12198,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 382: a maker's year-end books (the model's): core/money_rules' business records, mileage and hobby-or-business
+    # (answers with no route), and new BOOKS rows (tools deducted, taxes on Etsy sales, an invoice, when taxes are due)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what receipts (?:do|should) (?:i|we) (?:need to )?keep(?: for (?:taxes|the taxes|the "
+                              r"business))?|can (?:i|we) (?:deduct|write off) (?:my |the |our )?(?:shop |workshop )?(?:tools|"
+                              r"equipment|saws?|lathe|planer)|do (?:i|we) (?:need to|have to) (?:file|pay) taxes (?:on|for) "
+                              r"(?:my |our )?(?:etsy|ebay|online|craft|side|market) (?:sales|income|business)|how (?:do|should) "
+                              r"(?:i|we) (?:track|log|keep track of) (?:my )?mileage(?: for (?:the |my )?business)?|what(?:'s| is) "
+                              r"the difference between a hobby and a business|how (?:do|can) (?:i|we) (?:make|create|write|send) "
+                              r"(?:an |a )?invoices?|when (?:are|is) (?:my |the )?(?:income )?tax(?:es)?(?: return)? due(?: this "
+                              r"year)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 381: a snow day (the model's): shoveling, salting, a gate frozen shut and drifts (new core/offgrid_rules rows),
     # salt and concrete and driving in snow (offgrid answers with no route) and the pond's ice (core/woods_rules)
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) shovel(?: snow)?(?: without hurting (?:my|your) back| "

@@ -795,7 +795,22 @@ BOOKS = (
      "a shop on consignment, listed online), and of your materials by what you paid. Count it all at year's end for "
      "the taxes. Mark each piece sold the day it sells, including at markets. I keep your workshop's goods and "
      "what's on hand: ask \"what do I have on hand?\"."),
-    (r"\bdeduct\w*\b[^?]*\b(?:shop|workshop|home office|studio|part of my house)\b",
+    # sweep 382: a maker's year-end books (each went to the model)
+    (r"\b(?:file|pay|report|owe)\w*\b[^?]*\btax\w*\b[^?]*\b(?:etsy|ebay|online|craft|side|market|fair|shop)\b[^?]*\b(?:sales?|income|"
+     r"money|business)\b|\b(?:etsy|craft|online|side) (?:sales?|income)\b[^?]*\btax\w*\b",
+     side_tax),
+    (r"\b(?:make|create|write|send|do)\w*\b[^?]*\binvoices?\b|\binvoice\b[^?]*\b(?:template|look like|include)\b",
+     "An invoice: your business name and contact, the customer's, an invoice number (in order, never reused) and the "
+     "date, what you sold (each item, quantity, price), the total, tax if you charge it, when payment is due (\"due "
+     "in 14 days\") and how to pay. Keep a copy. A spreadsheet template, Wave (free), Square or PayPal invoices all "
+     "work. Ask for a deposit on custom work before you start."),
+    (r"\bwhen (?:are|is) (?:my |the |our )?(?:income )?tax(?:es)?(?: return)? due\b|\b(?:tax day|tax deadline)\b|\bdeadline\b[^?]*\b(?:file|filing)\b"
+     r"[^?]*\btax\w*\b",
+     _us_rule("Taxes are due April 15 (the next business day when it falls on a weekend or holiday) for last year's "
+              "income; an extension to October 15 gives more time to file, not to pay. Self-employed quarterly estimates "
+              "are due April 15, June 15, September 15 and January 15. Your state sets its own date, usually the same.",
+              _QUARTERLY_ELSE)),
+    (r"^(?![^?]*\b(?:tools?|equipment)\b)[^?]*\bdeduct\w*\b[^?]*\b(?:shop|workshop|home office|studio|part of my house)\b",  # shop tools: the tools row (sweep 382)
      _us_rule("Deducting your shop (US): a space used regularly and only for the business (a separate shop building, or "
               "a room used for nothing else) can be deducted: the simplified way is a set amount a square foot up to "
               "300 sq ft, or the actual share of rent or mortgage interest, utilities, insurance and repairs by its "
