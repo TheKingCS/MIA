@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 394: soap and candles (the model's): white powder on soap (soda ash), oils for a hard bar and a sooting candle
+    # (core/craft_rules answers no route reached), fragrance load and soy against paraffin (new rows)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|is) (?:my |the )?soap (?:have|got|covered in) (?:a )?white (?:powder|film|"
+                              r"stuff)(?: on (?:it|top))?|what oils make (?:a )?hard(?:er)? (?:bar of )?soap|why is (?:my |the )?candle "
+                              r"(?:sooting|smoking|making black smoke)|how much (?:fragrance|scent) oil (?:per|for (?:a|each)) (?:pound|"
+                              r"lb) of wax|(?:soy|paraffin) (?:or|vs\.?|versus) (?:soy|paraffin)(?: wax)?|should (?:i|we) use soy "
+                              r"or paraffin(?: wax)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 393: ice fishing and deep cold (the model's): core/woods_rules' new DEEP_COLD (gear, bait, drilling a hole,
     # hiking in snow) and core/offgrid_rules (warm hands and dressing for below zero, widened; frostbite's signs and
     # wind chill, new); "what should I carry in winter" stays the model's (a car or a hike?)

@@ -4185,6 +4185,18 @@ SOAP_TWO = (  # a hundred-and-sixty-first mixed day (2026-12-18): soap, candles 
      "A mushrooming wick (a carbon knob on the tip): the wick is too big for the candle, or it's burned too long at "
      "once. Trim it to 1/4 in before every lighting (break off the mushroom), burn it no more than 3 or 4 hours at a "
      "time, and try a size smaller wick in the next batch. Fragrance and dye overloads make it worse."),
+    # sweep 394: candle fragrance load and soy against paraffin (the model's)
+    (r"\bhow much (?:fragrance|scent|essential) oil\b[^?]*\b(?:wax|candles?)\b|\bfragrance load\b|\b(?:fragrance|scent) oil\b[^?]*\bper "
+     r"(?:pound|lb|ounce)\b",
+     "Fragrance in candles: about 6 to 10% of the wax's weight, 1 to 1.6 oz of fragrance oil per pound of wax (most "
+     "soy waxes top out at 10 to 12%; check the wax's maker). More doesn't mean stronger: it sweats out, smokes and "
+     "can be a fire risk. Add it at about 185 F, stir gently for 2 minutes so it binds, then pour. Use oils made for "
+     "candles, and let the candle cure a week or two before judging the throw."),
+    (r"\bsoy\b[^?]*\b(?:or|vs\.?|versus|against|better than)\b[^?]*\bparaffin\b|\bparaffin\b[^?]*\b(?:or|vs\.?|versus|against|better than)\b[^?]*\bsoy\b",
+     "Soy or paraffin: soy burns cooler and slower, cleans up with soap and water and is plant-based, but it frosts and "
+     "throws scent more softly. Paraffin gives a strong scent throw and smooth tops, is cheap and forgiving, and is "
+     "made from petroleum. Many candle makers use a soy blend (soy with some coconut or paraffin) for the best of each. "
+     "Beeswax burns longest and brightest with a light honey smell, but costs most."),
     (r"\bcandles?\b[^?]*\b(?:frost\w*|white (?:bloom|crystals|film|spots))\b",
      "Frosting on a candle (white crystals on the surface): soy wax does it naturally and it's only looks. Less of it: "
      "pour cooler (about 135 F for soy), warm the jars first, cool them slowly away from drafts, and don't over-stir. "
