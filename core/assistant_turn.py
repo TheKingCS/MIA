@@ -12198,6 +12198,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 383: planning the garden in January (the model's): new core/crop_growing SEEDLINGS_THREE rows (lights for
+    # seedlings, a seed-starting mix, what to start in January, planning the garden)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we|my seedlings) need (?:a )?grow ?lights?(?: for (?:my |the )?seedlings)?|"
+                             r"how (?:do|can) (?:i|we) make (?:a |my own )?seed.?starting (?:mix|soil)|what (?:vegetables|seeds|"
+                             r"crops|plants|can i|should i)? ?(?:can i |should i )?(?:start|plant) in january|how (?:do|should|"
+                             r"can) (?:i|we) plan (?:my |the |our )?garden|what (?:should|do) (?:i|we) (?:plant|grow) this year)"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # sweep 382: a maker's year-end books (the model's): core/money_rules' business records, mileage and hobby-or-business
     # (answers with no route), and new BOOKS rows (tools deducted, taxes on Etsy sales, an invoice, when taxes are due)
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what receipts (?:do|should) (?:i|we) (?:need to )?keep(?: for (?:taxes|the taxes|the "
@@ -14836,7 +14843,8 @@ def reshaped(prompt: str, now=None) -> str:
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
     make turkey stock" (sweep 367; the leftover bones too, sweep 379); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
     the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
-    with it (sweep 378); a reminder "at midnight" or "at noon" as at 12 am or 12 pm (sweep 380)."""
+    with it (sweep 378); a reminder "at midnight" or "at noon" as at 12 am or 12 pm (sweep 380); a crop in the same spot as
+    last year as where it was (sweep 383)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14947,6 +14955,11 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 383: "can I plant tomatoes in the same spot as last year" (the model's) is planting them where they were
+    same = re.match(r"^\s*(?:hey mia,?\s+)?can (?:i|we) (?P<how>plant|grow|put) (?P<crop>(?:\w+ ){0,1}\w+) in the same (?:spot|place|bed|"
+                    r"area|row) (?:as|they were in) last year\s*[?.!]*\s*$", said, re.I)
+    if same:
+        return f"can I {same.group('how')} {same.group('crop')} where they were last year"
     # sweep 380: "remind me to call mom at midnight" or "... at noon" (the model's: "at 12 am" was read) is said by the hour
     if re.match(r"^\s*(?:hey mia,?\s+)?(?:remind me|set (?:a |an )?(?:reminder|alarm))\b[^?]*\bat (?:midnight|noon)\b", said, re.I):
         said = re.sub(r"\bat midnight\b", "at 12 am", re.sub(r"\bat noon\b", "at 12 pm", said, flags=re.I), flags=re.I)

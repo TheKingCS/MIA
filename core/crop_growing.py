@@ -2471,6 +2471,32 @@ def _seedling(start: str) -> str:
 _STARTS = r"\b(?:seedlings?|seedling's|starts|transplants|seed ?trays?|flats|soil blocks|seed starting mix)\b"
 
 SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is; checked first of all, each
+    # sweep 383: planning the garden in January (each went to the model)
+    (r"^(?![^?]*\b(?:how (?:far|high|close|long|many hours)|height|distance|hours)\b)(?:[^?]*\b(?:do|does|should)\b[^?]*\b(?:need|use|get)\b[^?]*"
+     r"\b(?:grow ?lights?|shop lights?|a light)\b[^?]*\bseedlings?\b|[^?]*\bseedlings?\b[^?]*\bneed\b[^?]*\b(?:grow ?lights?|a light)\b|[^?]*"
+     r"\bwindow\b[^?]*\b(?:enough|instead)\b[^?]*\bseedlings?\b)",  # its height or hours: the older rows
+     "Seedlings and light: a sunny window is rarely enough in late winter (they stretch and flop), so a light helps "
+     "a lot. Plain LED shop lights work as well as costly grow lights: hang them 2 to 4 inches above the leaves, "
+     "raise them as they grow, and run them 14 to 16 hours a day on a timer. Leggy, pale seedlings mean too little "
+     "light or the light too high."),
+    (r"\b(?:seed.?starting|potting|starting) (?:mix|soil|medium)\b[^?]*\b(?:make|recipe|diy|homemade)\b|\b(?:make|recipe|diy|homemade)\b[^?]*"
+     r"\bseed.?starting (?:mix|soil|medium)\b",
+     "Homemade seed-starting mix: 1 part peat moss or coco coir, 1 part perlite or vermiculite, and 1 part finished "
+     "compost sifted fine (or leave the compost out for a sterile mix, then feed the seedlings once they have true "
+     "leaves). Moisten it until it's like a wrung-out sponge before filling the cells. Never plain garden soil: it "
+     "packs down and carries damping-off."),
+    (r"\b(?:what|which) (?:vegetables?|seeds?|plants?|crops?)? ?(?:can|should|do) (?:i|we) (?:start|plant|sow)\w*\b[^?]*\b(?:january|in jan)\b|"
+     r"\b(?:start|plant|sow)\w*\b[^?]*\b(?:in )?january\b",
+     "Starting in January: indoors, onions and leeks from seed (they're slow, 10 to 12 weeks before transplant), "
+     "celery, and in the South peppers and eggplant late in the month. Outdoors, in mild areas, garlic is already in "
+     "and peas can go in where the ground works; elsewhere, it's the month to order seeds, check old ones for "
+     "germination, and plan the beds. Tell me your last frost date and I'll work out each crop's start."),
+    (r"\bhow (?:do|should|can) (?:i|we) plan (?:my |the |our |a )?garden\b|\bwhat (?:should|do) (?:i|we) (?:plant|grow) this year\b|\bplan\w* "
+     r"(?:my |the |our )?garden\b",
+     "Planning the garden: list what you actually eat and how much (\"how much garden do I need\" works it out), "
+     "then check last year's beds so no family follows itself (\"plan my crop rotation\"). Put tall crops on the "
+     "north side, give tomatoes, peppers and squash the sunniest beds, and count back from your last frost for each "
+     "crop's seed starting (\"when do I start tomatoes\"). Order seeds early: the popular ones sell out."),
     # row narrow (flopping onion seedlings aren't transplant shock, a cold frame too cold isn't how to build one)
     (_STARTS + r"[^?]*\b(?:fell over|falling over|keel\w* over|collaps\w*|pinched|thin and dark) (?:at|near|by) (?:the )?"
      r"(?:soil|base|stem|soil line)\b|\bdamping[- ]off\b",
