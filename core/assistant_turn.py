@@ -3698,6 +3698,12 @@ _HERD = rf"(?:{_COUNTED} )?{_BEASTS}"
 _LAND = r"(?:half an? acre|an? acre|one acre|acre|\d+(?:\.\d+)? acres?)(?: of (?:pasture|land))?"
 
 _OWN_TOOLS = (
+    # sweep 369: a car's or truck's heater not blowing hot (the model's, or the house heater's) is core/truck_facts' row
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?(?=[^?]*\b(?:car|truck|van|suv|jeep|pickup)\b)(?:heater in "
+                              r"(?:the |my |our )?(?:car|truck|van|suv|jeep|pickup)|(?:car|truck|van|suv|jeep|pickup)(?:'s)? "
+                              r"heater|heater) (?:isn'?t|is not|won'?t|doesn'?t|does not) (?:blowing|blow|getting|get|putting "
+                              r"out|put out) (?:hot|warm|heat|any heat)(?: air)?(?: in (?:the |my |our )?(?:car|truck|van|suv|"
+                              r"jeep|pickup))?\s*[?.!]*\s*$", re.I), True),
     # first: "what should I build next for the homestead?" is a structure, never a course (homestead_next's words
     # would take it too: the second live sweep)
     ("build_next", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) build next\b.*|what should (?:i|we) build "

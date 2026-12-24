@@ -712,7 +712,9 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
     # a twenty-second mixed sweep (2026-12-14): everyday car troubles said as they are, each went to the model
     (r"\b(?:heater|heat)\b[^?]*\b(?:blow\w*|blowing|is) (?:cold|cool)\b[^?]*|\bno heat\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b|"
      r"\bheater (?:isn'?t|is not|doesn'?t|does not|stopped) work\w*\b[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b|"
-     r"\b(?:car|truck|van|suv|jeep|pickup)'?s? heater (?:isn'?t|is not|doesn'?t|stopped) work\w*\b",
+     r"\b(?:car|truck|van|suv|jeep|pickup)'?s? heater (?:isn'?t|is not|doesn'?t|stopped) work\w*\b|"
+     r"^(?=[^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle)\b)[^?]*\bheater\b[^?]*\b(?:isn'?t|is not|not|won'?t|doesn'?t|"
+     r"does not) (?:blow\w*|get\w*|put\w* out|throw\w*) (?:hot|warm|heat|any heat)\b",  # sweep 369: a vehicle named
      "A car heater blowing cold: check the coolant first, with the engine cold (low coolant is the usual cause, and "
      "then find the leak). Then the thermostat stuck open (the temperature gauge stays low and it takes forever to "
      "warm up), air in the system after a coolant change (bleed it), a heater core clogged (hoses to it both warm "
