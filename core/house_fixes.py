@@ -394,7 +394,7 @@ RULES = (
      "its window and relight it by the label's steps; a pilot that won't stay lit is usually the thermocouple. "
      "Lukewarm only: the thermostat setting (120 F), a failed lower element, or a tank full of sediment (flush it). "
      "Water on the floor around it is a tank that's leaking: shut its cold valve and the power or gas. " + _GAS),
-    (r"\b(?:light|relight\w*)\b[^?]*\bpilot(?: light)?\b|\bpilot (?:light )?(?:is )?(?:out|won'?t (?:light|stay lit)|keeps going out)\b",
+    (r"\b(?:light|relight\w*)\b[^?]*\bpilot(?: light)?\b|\bpilot (?:light )?(?:is )?(?:out|won'?t (?:light|stay lit)|keeps going out)\b|\bpilot(?: light)? (?:went|blew|goes|has gone) out\b",
      _GAS + " Relighting a pilot: follow the steps on the label on the appliance. Usually: turn the control to OFF and "
      "wait 5 minutes for gas to clear, turn it to PILOT, hold the knob down and press the igniter (or hold a long "
      "lighter to the pilot), keep holding about 30 to 60 seconds after it lights, release, and turn it to ON. If it "
@@ -408,6 +408,44 @@ RULES = (
      "it down on heat), the front panel seated (a safety switch), and on gas, the pilot or the igniter and the gas "
      "valve on. Blinking lights on the board are a code: the chart is inside the panel. " + _GAS + " Past that, an HVAC "
      "tech. Keep the house from freezing meanwhile (drip the faucets, safe heat only)."),
+    # sweep 370: the furnace's everyday troubles (each went to the model), after its won't-come-on row; a vehicle, a
+    # heat pump, the water heater, a coop or a tank are their own rows, and a bare "heater" may be a car's (sweep 71: the
+    # model's)
+    (r"^(?![^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle|heat pump|water heater|camper|rv|greenhouse|coop|brooder|tank)\b)[^?]*\b(?:furnace|heat|vents?)\b[^?]*\b(?:blow\w* (?:cold|cool)|(?:isn'?t|is not|not|won'?t|"
+     r"doesn'?t) (?:blow\w*|put\w* out|get\w*) (?:hot|warm|heat|any heat))\b|^(?![^?]*\b(?:car|truck|van|suv|jeep|pickup|vehicle|heat pump|water heater|camper|rv|greenhouse|coop|brooder|tank)\b)[^?]*\b(?:house|home|"
+     r"place)\b[^?]*\b(?:won'?t|doesn'?t|can'?t|isn'?t) (?:get|getting|warm|warming|stay)\w* (?:up|warm)\b",
+     "Heat running but not warm, in order: the thermostat on HEAT, not COOL, and its fan on AUTO (on ON it blows "
+     "unheated air between cycles). Then the filter: a clogged one overheats the furnace and it shuts its burner off. "
+     "Then every vent and return open and clear of furniture. On gas, a burner that lights and then goes out is "
+     "usually a dirty flame sensor (a small rod in the flame; cleaned with fine steel wool, power off). Blinking "
+     "lights on the board are a code, with the chart inside the panel. " + _GAS + " Past that, an HVAC tech."),
+    (r"\b(?:furnace|ducts?|heat|vents?)\b[^?]*\b(?:bang\w*|boom\w*|popp\w*|pops|clank\w*|squeal\w*|rattl\w*|loud)\b",
+     "Furnace noises: a pop or bang from the ducts as it starts or stops is metal expanding and is usually harmless. A "
+     "loud bang or boom from the furnace itself as it lights is delayed ignition, gas building up before it catches: "
+     "turn it off at the thermostat and call an HVAC tech, and don't keep running it. A squeal is usually the blower's "
+     "belt or motor; a rattle a loose panel or screw. " + _GAS),
+    (r"\bwhat\b[^?]*\b(?:set|keep)\b[^?]*\bthermostat\b|\bthermostat\b[^?]*\bwhat (?:temp\w*|setting|degrees?)\b|\bwhat "
+     r"(?:temp\w*|setting)\b[^?]*\b(?:keep|set)\b[^?]*\b(?:the house|my house|our house|heat)\b",
+     "A thermostat in winter: about 68 F while you're home and awake, and 7 to 10 degrees lower while you sleep or are "
+     "out, which saves about 10% a year. Never below 55 F in a cold snap, so pipes in outside walls don't freeze; "
+     "leave cabinet doors under sinks open. Older people, babies and anyone sick may need it warmer."),
+    (r"\b(?:smells?|smelling|odor)\b[^?]*\b(?:burn\w*|dust\w*)\b[^?]*\b(?:heat|furnace|heater|vents?)\b|\b(?:heat|furnace|"
+     r"heater|vents?)\b[^?]*\b(?:smells?|smelling)\b[^?]*\b(?:burn\w*|dust\w*)\b",
+     "A burning-dust smell the first times the heat runs each fall is dust burning off the heat exchanger or a baseboard "
+     "heater, and it fades in an hour or a day. A smell of burning plastic, rubber or electrical, or smoke, is not: "
+     "turn the furnace off at its switch and call an HVAC tech. A rotten-egg smell is gas: " + _GAS),
+    (r"\b(?:one|a|the|my|our|this) (?:room|bedroom|bathroom|office)\b[^?]*\b(?:colder|cold|won'?t (?:heat|get warm)|doesn'?t get "
+     r"warm)\b(?![^?]*\b(?:fridge|freezer|cooler|drink|beer)\b)",
+     "One room colder than the rest: its vent and the return all the way open and not under furniture or a rug, and the "
+     "other rooms' vents not wide open while it's starved (closing some a little pushes air to the far one). A room "
+     "far from the furnace, over a garage or with big windows loses heat fastest: weatherstrip and thermal curtains "
+     "help. A space heater with tip-over shutoff, never left running alone, fills the gap."),
+    (r"\bfurnace\b[^?]*\b(?:leak\w*|dripp\w*|water (?:on|under|around))\b|\bwater\b[^?]*\b(?:under|around|by) (?:the |my |our )?"
+     r"furnace\b",
+     "Water under the furnace: a high-efficiency furnace makes water and drains it through a small plastic pipe; a "
+     "clogged or cracked drain line or trap, or a failed condensate pump, puts it on the floor. Turn it off, clear the "
+     "line (a wet vac on its end), check the pump's float. A humidifier on the furnace or the air conditioner's coil "
+     "can leak too. Rusty water from the heat exchanger area is a tech's."),
     (r"\b(?:leak\w*)\b[^?]*\broofs?\b|\broofs?\b[^?]*\b(?:leak\w*|drip\w*)\b",
      "A leaking roof: if water is near a light, an outlet or wiring, shut that circuit's breaker first and don't touch "
      "the fixture. Inside, a bucket and poke a small hole in a bulging ceiling to drain it. Find it from the attic "
@@ -475,7 +513,8 @@ RULES = (
      "A water heater that pops or rumbles has sediment on the bottom: water trapped under it boils as it heats. Flush it (ask \"how do I flush a water heater?\"). A screaming or hissing one, water near the relief valve, or a rotten-egg smell from it needs a closer look: a relief valve that discharges means too much pressure or heat (call a plumber); a gas smell near a gas heater means get out and call the gas company from outside."),
     (r"\bwater heater elements?\b|\b(?:replac\w*|chang\w*|test\w*)\b[^?]*\belements?\b[^?]*\bwater heater\b",
      "Replacing a water heater element: power off at the breaker and tested dead at the element's wires with a meter (both thermostats can be live). Shut the cold supply, open a hot faucet and drain the tank below the element. Take off the cover and insulation, test the element with a multimeter (about 10 to 30 ohms is good; open or zero is bad), unscrew it with an element wrench, and put in the same wattage and voltage with a new gasket. Fill the tank fully, faucet running steady, before the power goes back on."),
-    (r"\bfurnace\b[^?]*\b(?:short[- ]?cycl\w*|turns? (?:on and off|off and on)|keeps? (?:turning|shutting) off|cycles?)\b",
+    (r"\bfurnace\b[^?]*\b(?:short[- ]?cycl\w*|turns? (?:on and off|off and on)|keeps? (?:turning|shutting) off|keeps? (?:turning|"
+     r"going|cutting) (?:on and off|off and on)|cycles?)\b",  # "keeps turning on and off": sweep 370
      "A furnace short cycling (starting and stopping every few minutes): first the filter (a clogged one makes it overheat and shut off), then the thermostat (near a heat source or a draft, or its heat anticipator set wrong), blocked vents or returns, and a dirty flame sensor (gas furnaces: it lights and goes out after a few seconds; the rod can be cleaned gently with fine steel wool, power off). Beyond that, an oversized furnace or a failing limit switch: an HVAC tech. A carbon monoxide alarm in the house, and any CO alarm going off means get out."),
     (r"\bclean\w*\b[^?]*\b(?:chimney|stove ?pipe|flue)\b|\bsweep\w*\b[^?]*\b(?:chimney|flue)\b",
      "Cleaning a chimney yourself: the stove cold, a drop cloth and the stove's door taped or the damper closed, a brush sized and shaped to the flue (round or square) on flexible rods, worked up and down in sections from the roof or from below, then the soot vacuumed with a shop vac with a fine filter (never warm ash). Look for glazed, shiny creosote (it needs a pro and a chemical treatment), cracks in the liner, or loose bricks: a certified sweep's inspection once a year. On a roof: dry, with a harness on a steep one, or leave it to a sweep."),

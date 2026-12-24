@@ -12196,6 +12196,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 370: the furnace's everyday troubles said plainly (the model's): core/house_fixes' furnace rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?!.*\b(?:car|truck|van|suv|jeep|pickup|coop|brooder|greenhouse|tank)\b)(?:(?:the|"
+                             r"my|our) (?:heat|furnace) (?:isn'?t|is not|won'?t|doesn'?t) (?:blowing|blow|putting out|"
+                             r"getting) (?:hot|warm|heat)(?: air)?|(?:the|my|our) (?:house|home|place) (?:won'?t|doesn'?t|"
+                             r"isn'?t) (?:get|getting|warm|warming|stay)(?:ing)? (?:up|warm)|what (?:should|do) (?:i|we) "
+                             r"(?:set|keep) (?:the|my|our) thermostat (?:at|to|on)(?: in (?:the )?winter| at night)?|it smells "
+                             r"(?:like|of) burning dust when the (?:heat|furnace|heater) (?:comes|kicks|turns) on|(?:one|a) room "
+                             r"is colder than the (?:rest|others|rest of the house))\s*[?.!]*\s*$", re.I), True),
     # sweep 367: after Christmas (the model's): core/house_fixes' WINTER_HOUSE rows (the tree down and out, wrapping paper
     # not burned, lights stored, candle wax)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:when should (?:i|we) take (?:the|my|our) (?:christmas )?tree down|(?:can|should) "
