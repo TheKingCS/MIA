@@ -1430,6 +1430,12 @@ GARDEN_HOW = (
      "Chicken manure is hot: fresh, it burns plants and can carry salmonella and E. coli. Compost it first, with the coop's bedding, in a hot pile for several months, or let it age 6 months or more; then spread it like compost. Raw manure on vegetables: at least 120 days before harvesting anything that touches the soil, 90 days for crops that don't (the USDA organic rule). Gloves on, and wash your hands after."),
     (r"\bpotato\w*\b[^?]*\b(?:buckets?|containers?|grow bags?|bags?|tires?|barrels?|towers?)\b",
      "Potatoes in a bucket: a 5-gallon bucket (or a grow bag) with drainage holes in the bottom grows 1 or 2 seed potato pieces. Put 4 to 6 inches of potting mix and compost in the bottom, set the pieces on it and cover them with 3 inches, then keep covering the stems as they grow, all but the top few inches of leaves, until it's full (the new potatoes form along the buried stem). Keep it evenly moist (containers dry fast) in full sun, and tip it out when the tops die back, about 90 to 120 days on: usually a few pounds."),
+    (r"\bgarlic\b[^?]*\b(?:freez\w*|froze\w*|frost\w*|cold|winter\w*|mulch\w*|cover\w*|snow)\b(?![^?]*\b(?:deep|depth|when "
+     r"(?:to|should|do) (?:i |we )?plant)\b)|\b(?:mulch\w*|cover\w*|protect\w*)\b[^?]*\bgarlic\b",  # sweep 372
+     "Garlic in winter: it's made for it. Planted in fall, it roots before the ground freezes and sits dormant; a few "
+     "green shoots in a warm spell are fine. Once the ground starts to freeze, mulch it 4 to 6 inches deep with straw "
+     "or shredded leaves, which keeps the soil from heaving the cloves out as it freezes and thaws. Pull most of the "
+     "mulch back in spring when the shoots come up strong, and leave a thin layer to hold the weeds down."),
     (r"\b(?:grow\w*|plant\w*|rais\w*)\b[^?]*\bgarlic\b(?![^?]*\b(?:deep|depth)\b)",
      "Growing garlic: plant in fall a few weeks before the ground freezes, cloves pointed end up, 2 inches deep and 6 inches apart, in rich, well-drained soil in full sun, then mulch with 4 to 6 inches of straw for winter. In spring pull the mulch back as it grows, keep it weeded and watered and feed it nitrogen; cut hardneck scapes in early summer. Harvest when the lower third to half of the leaves are brown, cure 2 to 3 weeks somewhere dry, shady and airy, then store it cool and dry. Plant the biggest heads' cloves next fall."),
     (r"\b(?:grow\w*|plant\w*|rais\w*)\b[^?]*\bsweet ?potato\w*\b|\bsweet ?potato slips?\b",

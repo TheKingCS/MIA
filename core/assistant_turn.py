@@ -12196,6 +12196,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 372: the garden in winter (the model's): strawberries covered (an answer core/crop_growing had, with no route)
+    # and garlic kept from freezing (a new crop_growing row)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:should|do) (?:i|we) (?:cover|mulch|protect) (?:the |my |our )?strawberr(?:y|ies)"
+                             r"(?: plants?| bed)? (?:for|in|over) (?:the )?winter|how (?:do|should|can) (?:i|we) (?:winterize|"
+                             r"protect|cover|mulch) (?:the |my |our )?strawberr(?:y|ies)(?: plants?| bed)?|how (?:do|can|should) "
+                             r"(?:i|we) (?:keep|protect) (?:the |my |our )?garlic (?:from freezing|from the cold|in (?:the )?"
+                             r"winter|warm)|(?:do|should) (?:i|we) (?:need to )?(?:mulch|cover) (?:the |my |our )?garlic(?: for "
+                             r"(?:the )?winter)?|will (?:the |my |our )?garlic (?:freeze|survive the winter|be ok in the cold))"
+                             r"\s*[?.!]*\s*$", re.I), True),
     # sweep 370: the furnace's everyday troubles said plainly (the model's): core/house_fixes' furnace rows
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?!.*\b(?:car|truck|van|suv|jeep|pickup|coop|brooder|greenhouse|tank)\b)(?:(?:the|"
                              r"my|our) (?:heat|furnace) (?:isn'?t|is not|won'?t|doesn'?t) (?:blowing|blow|putting out|"
