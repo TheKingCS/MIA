@@ -12201,6 +12201,17 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 393: ice fishing and deep cold (the model's): core/woods_rules' new DEEP_COLD (gear, bait, drilling a hole,
+    # hiking in snow) and core/offgrid_rules (warm hands and dressing for below zero, widened; frostbite's signs and
+    # wind chill, new); "what should I carry in winter" stays the model's (a car or a hike?)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) (?:need|bring|take) (?:for|to go) ice fishing|what "
+                              r"(?:bait|lures?|jigs?) (?:for|should i use (?:for|when)|to use for) ice fishing|how (?:do|should|can) "
+                              r"(?:i|we) (?:drill|cut|make) (?:an |a )?(?:ice )?hole(?: in the ice)?|can (?:i|we) (?:go )?(?:hiking|hike|"
+                              r"snowshoeing) in (?:the )?(?:snow|winter))\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |our )?(?:hands|fingers) warm(?: (?:while |when )?"
+                                r"ice fishing| outside| in the cold)?|how (?:do|should) (?:i|we) dress for (?:below zero|sub ?zero|zero"
+                                r"(?: degrees)?)(?: weather)?|what are the (?:signs|symptoms) of frost ?bite|what(?:'s| is) (?:the )?"
+                                r"wind ?chill)\s*[?.!]*\s*$", re.I), True),
     # sweep 392: stocking up (the model's): core/kitchen_making's new STORE_UP (water in milk jugs, Mylar bags, freezing flour)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|you|we) (?:store|keep) water in (?:old )?milk jugs|should (?:i|we) use "
                                r"mylar bags(?: for (?:food storage|rice|beans))?|can (?:i|you|we) freeze flour)\s*[?.!]*\s*$", re.I),

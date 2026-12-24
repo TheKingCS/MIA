@@ -1703,6 +1703,31 @@ HUNT_THREE = (  # a hundred-and-sixty-second mixed day (2026-12-18): the hunt an
 )
 
 
+DEEP_COLD = (  # sweep 393: ice fishing and the woods in deep cold (each went to the model), checked just after
+    # HUNT_THREE[:2]
+    (r"\bwhat (?:do|should) (?:i|we) (?:need|bring|take)\b[^?]*\bice fish\w*\b|\bice fishing (?:gear|equipment|kit|supplies)\b",
+     "Ice fishing gear: an auger (hand, gas or battery) and a skimmer to clear the slush; a short jigging rod and "
+     "a tip-up or two; small jigs and spoons, bait, and a bucket to sit on and carry it in. Safety first: ice picks "
+     "around your neck, a spud bar to test ahead, a rope, a phone in a dry bag, and someone who knows where you went. "
+     "Warmth: insulated boots, layers, a windbreak or a shelter, hand warmers and a thermos."),
+    (r"\b(?:bait|lure|jig)s?\b[^?]*\bice fish\w*\b|\bice fish\w*\b[^?]*\b(?:bait|lures?|jigs?)\b",
+     "Ice fishing bait: live minnows on a tip-up for pike, walleye and bass; waxworms, spikes (maggots) or mousies on "
+     "a small jig for panfish (bluegill, crappie, perch); a jigging spoon tipped with a minnow head for walleye and "
+     "perch. Fish are slow in cold water: small baits and gentle jigging, with pauses. Check your state's rules on live "
+     "bait and moving minnows between waters."),
+    (r"\b(?:drill\w*|cut\w*|make|auger)\b[^?]*\b(?:ice )?holes?\b[^?]*\bice\b|\b(?:drill\w*|cut\w*)\b[^?]*\bice holes?\b|\bauger\b[^?]*\bice\b",
+     "Drilling an ice hole: check the ice first (4 in of clear ice at least, tested with a spud bar as you walk). "
+     "Stand the auger straight up, lean your weight on it and turn steadily (or let a power auger do the work), and "
+     "pull it up a few times to clear the chips. Lift it out slowly as it breaks through so it doesn't drop, skim out "
+     "the slush, and keep the blade guard on between holes. Mark or fill old holes so no one steps in."),
+    (r"\b(?:hik\w*|walk\w*|snowshoe\w*)\b[^?]*\b(?:in the snow|in winter|winter|snowy)\b|\bwinter hik\w*\b",
+     "Hiking in snow: yes, with more margin. Days are short: start early and turn back by midday. Layers you can "
+     "shed before sweating, waterproof boots with gaiters, microspikes or snowshoes for the trail, and extra warm "
+     "clothes, food, water kept from freezing (bottle upside down in a pack), a headlamp and a map, since snow hides "
+     "trails. Tell someone your route and return time; avoid steep open slopes after a storm (avalanches)."),
+)
+
+
 def woods_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking,
@@ -1711,10 +1736,11 @@ def woods_rule(context, words: str = "") -> Optional[str]:
     rusty hooks, thin ice, empty traps, a bow's sight, arrows that wobble, a license), then `HUNT_THREE[2:]` (muddy
     fish, a deer stand wobbling, decoys, a slipping reel, snagging hooks, a deer hung too long, hair on the meat, bones
     in fillets, warbles, a lump on a deer, a hot blind, a cooler: sweep 162; its dry smoked fish and a rabbit's spotted
-    liver, a tularemia warning, first of all), the first that matches; a row
+    liver, a tularemia warning, first of all; `DEEP_COLD`, ice fishing gear, bait and holes and hiking in snow, just after
+    those: sweep 393), the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")
-    for pattern, answer in HUNT_THREE[:2] + FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP + HUNT_TWO + HUNT_THREE[2:]:
+    for pattern, answer in HUNT_THREE[:2] + DEEP_COLD + FALL_WOODS + SUGARBUSH + NAV + TREEWORK + FISH + KNOTS + RULES + CAMP + HUNT_TWO + HUNT_THREE[2:]:
         if re.search(pattern, said, re.I):
             return answer
     return None

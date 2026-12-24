@@ -1341,17 +1341,29 @@ WINTER = (
      "local code sets it). Fresh, light snow weighs about 1 lb per sq ft per inch of depth (so about 2 to 3 ft); "
      "packed snow about 3 to 5 lb an inch (2 to 4 ft); ice about 5 lb an inch. Wet snow on top of ice is the danger. "
      "Doors sticking, cracks or creaking: get out, and call a roofer."),
+    # sweep 393: frostbite's signs and wind chill (the model's)
+    (r"\b(?:signs?|symptoms?)\b[^?]*\bfrost ?bit\w*\b|\bwhat (?:is|does)\b[^?]*\bfrost ?bit\w*\b(?![^?]*\b(?:combs?|chickens?|hens?)\b)",
+     "Frostbite's signs: first frostnip, red, cold, stinging skin that recovers when warmed. Then numb, white or "
+     "grayish-yellow skin that feels waxy or hard, often the nose, ears, cheeks, fingers and toes; blisters come after "
+     "it's rewarmed. Get out of the cold and warm it gently in warm (not hot) water or against skin, never rubbing it "
+     "or using a fire or heater, which burns numb skin. Don't thaw it if it could freeze again. Hard, white or numb "
+     "skin needs a doctor."),
+    (r"\bwhat(?:'s| is)\b[^?]*\bwind ?chill\b|\bwind ?chill\b[^?]*\b(?:mean|means|work)\b",
+     "Wind chill is how cold it feels on bare skin, because wind strips away the thin layer of warm air the body "
+     "holds. At 0 F with a 15 mph wind it feels like -19 F, and frostbite can start on exposed skin in about 30 "
+     "minutes; at a wind chill of -35 F, in about 10. It doesn't make things colder than the air (a pipe or an "
+     "engine only cools faster), so it's about people and animals: cover skin and get out of the wind."),
     (r"\b(?:signs?|symptoms?)\b[^?]*\bhypotherm\w*\b|\bwhat (?:is|does)\b[^?]*\bhypotherm\w*\b",
      "Hypothermia's signs: shivering, numb hands, fumbling and slurred speech, then confusion, sleepiness and, worse, "
      "the shivering stopping (\"the umbles\": stumbles, mumbles, fumbles, grumbles). Call your emergency number. Get "
      "them somewhere warm and out of wet clothes, warm the middle of the body first (blankets, skin to skin, warm "
      "drinks if they're awake), and handle them gently. Don't rub the arms and legs or put them in hot water."),
-    (r"\b(?:dress\w*|layer\w*|what to wear|wear)\b[^?]*\b(?:cold|winter|freezing)\b",
+    (r"\b(?:dress\w*|layer\w*|what to wear|wear)\b[^?]*\b(?:cold|winter|freezing|below zero|sub ?zero)\b",  # zero: sweep 393
      "Dressing for the cold, in layers: a base layer of wool or synthetic against the skin (never cotton: wet, it "
      "steals heat), a warm middle layer (fleece, wool, a puffy), and a windproof, waterproof shell. Hat, neck gaiter, "
      "mittens (warmer than gloves), wool socks and boots with room for your toes. Shed a layer before you sweat, and "
      "keep a dry spare."),
-    (r"\bwarm\w*\b[^?]*\b(?:cold )?(?:hands|fingers)\b|\b(?:cold|numb)\b[^?]*\b(?:hands|fingers)\b",
+    (r"\bwarm\w*\b[^?]*\b(?:cold )?(?:hands|fingers)\b|\b(?:cold|numb)\b[^?]*\b(?:hands|fingers)\b|\bkeep\w*\b[^?]*\b(?:hands|fingers) warm\b",
      "Warming cold hands: tuck them in your armpits or against your belly, swing your arms in big circles to push "
      "blood out to them, or hold them in warm (not hot) water. Mittens over glove liners, hand warmers, and a warm core: "
      "a hat and a layer help hands too. White, hard or numb patches that don't come back: frostbite, so warm them gently "

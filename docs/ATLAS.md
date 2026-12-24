@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3092 files, 603,658 lines; 3092 files describe themselves; 29,980 of 30,127 classes and functions are documented.
+3093 files, 603,745 lines; 3093 files describe themselves; 29,984 of 30,131 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 337,116 lines; 13,867 of 13,945 classes and functions documented
+973 files, 337,165 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1695 files, 179,625 lines; 13,661 of 13,730 classes and functions documented
+1696 files, 179,663 lines; 13,665 of 13,734 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2197,6 +2197,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_nineteen.py`: tests/test_mixed_day_sweep_three_hundred_and_nineteen.py — mixed day sweep 319, the chickens.
 - `tests/test_mixed_day_sweep_three_hundred_and_ninety.py`: tests/test_mixed_day_sweep_three_hundred_and_ninety.py — mixed day sweep 390, bees in winter.
 - `tests/test_mixed_day_sweep_three_hundred_and_ninety_one.py`: tests/test_mixed_day_sweep_three_hundred_and_ninety_one.py — mixed day sweep 391, rabbits in winter.
+- `tests/test_mixed_day_sweep_three_hundred_and_ninety_three.py`: tests/test_mixed_day_sweep_three_hundred_and_ninety_three.py — mixed day sweep 393, ice fishing and deep cold.
 - `tests/test_mixed_day_sweep_three_hundred_and_ninety_two.py`: tests/test_mixed_day_sweep_three_hundred_and_ninety_two.py — mixed day sweep 392, stocking up.
 - `tests/test_mixed_day_sweep_three_hundred_and_one.py`: tests/test_mixed_day_sweep_three_hundred_and_one.py — mixed day sweep 301, health and medicine.
 - `tests/test_mixed_day_sweep_three_hundred_and_seven.py`: tests/test_mixed_day_sweep_three_hundred_and_seven.py — mixed day sweep 307, learning and goals.
