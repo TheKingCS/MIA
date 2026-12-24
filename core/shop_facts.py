@@ -1277,6 +1277,14 @@ RULES = (
      "fully cured; work above its label's minimum, about 45 to 55 F (Titebond II's is 55; colder, it chalks and "
      "never bonds), and longer in damp or cold air. Epoxy goes by its own label (5-minute sets in minutes, cures in a "
      "day); polyurethane glue foams and wants clamping an hour or more."),
+    (r"^(?![^?]*\b(?:pvc|cpvc|abs|tire|shoes?|boot|fabric|tent|glass|aquarium|plastic|metal)\b)[^?]*\b(?:glue|adhesive)\b[^?]*\b(?:outdoors?|"
+     r"outside|exterior|waterproof|water.?resistant|weather\w*|rain|patio|porch|deck|outdoor furniture|garden)\b|^(?![^?]*\b(?:pvc|"
+     r"tire|shoes?|fabric|glass|plastic|metal)\b)[^?]*\b(?:outdoors?|outside|exterior|waterproof)\b[^?]*\b(?:glue|adhesive)\b",
+     # sweep 375: "the best glue for outdoor furniture" (the model's); wood only, never a pipe's, a shoe's or glass
+     "Glue for outdoor wood: Titebond III (or another PVA rated waterproof, ANSI Type I) for most joints, at 47 F or "
+     "warmer, clamped tight; epoxy where joints are loose, gappy or under water (boats, posts), since it fills gaps; "
+     "polyurethane glue (Gorilla) foams to fill but is weak in the foam. Regular yellow glue (Titebond Original) is "
+     "for indoors only. Outdoors, the joint itself and a good finish matter more than the glue: pin or screw it too."),
     (r"\b(?:how far apart|spacing|on cent(?:er|re))\b[^?]*\bstuds?\b|\bstuds?\b[^?]*\b(?:apart|spacing|on cent(?:er|re))\b",
      "Studs go 16 in on center, the usual for walls (sheet goods and drywall break on them every 4 ft); 24 in on center "
      "is allowed for 2x6 walls and many non-bearing ones. Doubled at corners, kings and jacks at openings."),

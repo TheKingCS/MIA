@@ -12196,6 +12196,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 375: the shop on a winter workday (the model's): the grit to sand to, a food-safe finish and a smooth poly finish
+    # (answers core/craft_rules had, with no route), and glue for outdoor furniture (a new core/shop_facts row)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what grit (?:should|do) (?:i|we) sand (?:to|up to)(?: before (?:finishing|"
+                              r"staining|painting))?|what (?:finish|oil) is food.?safe(?: for (?:a |my )?(?:cutting board|"
+                              r"butcher block|bowl|spoon))?|how (?:do|can) (?:i|we) get a (?:smooth|glass.?smooth|nice) finish "
+                              r"(?:with|on) (?:poly|polyurethane|varnish))\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the best (?:wood )?glue for (?:outdoor furniture|outdoors|outside|"
+                             r"(?:a |the )?(?:deck|porch|patio) (?:furniture|chairs?|table|bench))|what glue (?:should|do) (?:i|we) "
+                             r"use (?:for|on) (?:outdoor furniture|outdoors|outside|(?:a |the )?(?:deck|porch|patio|garden) "
+                             r"(?:furniture|chairs?|table|bench)))\s*[?.!]*\s*$", re.I), True),
     # sweep 374: the flock in deep winter (the model's): core/animal_facts' feed a hen (an answer with no route), the coop's
     # vents, eggs freezing and snow for water (new HENS_FOUR rows)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed|food) do (?:the |my |our )?(?:chickens|hens|flock) (?:need|eat)"
@@ -14750,7 +14760,8 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362); "log a workout: X" as "I did
     X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
-    make turkey stock" (sweep 367); calming the dog in fireworks or thunder as the dog scared of them (sweep 368)."""
+    make turkey stock" (sweep 367); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
+    the shop rusting the tools as keeping tools from rusting (sweep 375)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14861,6 +14872,10 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 375: "how do I keep the shop from rusting my tools" (the model's) is keeping tools from rusting
+    if re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|can|should) (?:i|we) keep (?:the |my |our )?(?:shop|garage|barn) from rusting "
+                r"(?:my |the |our )?tools\s*[?.!]*\s*$", said, re.I):
+        return "how do I keep my tools from rusting"
     # sweep 368: calming the dog in fireworks or thunder (the model's) is the dog scared of them (pet_answer's row)
     calm = re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|can|should) (?:i|we) (?:keep|help|calm) (?:the|my|our) (?:dog|puppy)(?: calm)? "
                     r"(?:during|in|with|on) (?:the )?(?P<what>fireworks|thunder(?:storms?)?|storms?|new year'?s(?: eve)?|the "
