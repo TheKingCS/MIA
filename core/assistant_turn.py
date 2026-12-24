@@ -12198,6 +12198,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 385: the house on a rainy day (the model's): a loud bathroom fan (a new core/house_fixes row), a sticking drawer
+    # and a warm switch or outlet (core/house_fixes answers no route reached, the switch's widened)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:bathroom|exhaust) fan is (?:so |really )?(?:loud|noisy|rattling|"
+                             r"humming|grinding)|how (?:do|can) (?:i|we) (?:fix|quiet) (?:a |the |my )?(?:loud |noisy )?(?:bathroom|"
+                             r"exhaust) fan|how (?:do|can) (?:i|we) fix (?:a |the |my )?stick(?:y|ing) drawer|(?:a |the |my )?(?:light "
+                             r")?(?:switch|outlet|plug) (?:is|feels) (?:warm|hot)(?: to the touch)?|(?:a |the )?(?:warm|hot) (?:light )?"
+                             r"(?:switch|outlet))\s*[?.!]*\s*$", re.I), True),
     # sweep 384: kidding season (the model's): core/animal_facts' kidding kit, labor and helping, a doe that won't let her
     # kid nurse, disbudding and drying off (answers with no route), and new STOCK_THREE rows (a pregnant doe's feed,
     # colostrum, a swollen udder); "the kid isn't nursing" without a goat named stays the model's (it may be a child)

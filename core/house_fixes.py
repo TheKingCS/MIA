@@ -1652,7 +1652,14 @@ INTERIOR = (
      "door edge moves it side to side, the deeper one moves it in and out, and the slotted one (or loosening "
      "the mounting screws) moves it up and down. Turn them a little at a time. Stripped screw holes: glue in "
      "toothpicks or a dowel and redrive. A cracked hinge just snaps out and gets replaced."),
-    (r"\bdrawers?\b[^?]*\b(?:stick\w*|stuck|won'?t (?:open|close|slide)|hard to (?:open|close)|catching)\b",
+    # sweep 385: a loud bathroom fan (the model's)
+    (r"\b(?:bathroom|exhaust|vent|ceiling) fan\b[^?]*\b(?:loud|noisy|rattl\w*|hum\w*|grind\w*|buzz\w*|squeal\w*)\b|\b(?:loud|noisy) "
+     r"(?:bathroom|exhaust|vent) fan\b",
+     "A loud bathroom fan: power off at the breaker, drop the cover (two spring clips) and vacuum the dust off the "
+     "blades and housing; dust is the usual cause of the roar. A rattle is a loose cover, motor screw or the damper "
+     "flap in the duct; a grinding or squealing hum is worn motor bearings: a drop of light oil if the motor has an oil "
+     "port, else a new motor or fan (a quiet one is rated about 1 sone or less)."),
+    (r"\bdrawers?\b[^?]*\b(?:stick\w*|stuck|won'?t (?:open|close|slide)|hard to (?:open|close)|catching)\b|\bstick\w* drawers?\b",
      "A sticking drawer: wood runners get rubbed with a candle or bar of soap (paraffin) or paste wax. Humidity"
      " swells wood in summer: sand the tight spot a little. Metal slides: clean out crumbs and debris, check "
      "the screws are tight and the slide isn't bent, and a little dry lubricant helps. A drawer that drops or "
@@ -2930,7 +2937,8 @@ _NOT_HOUSE = re.compile(r"\b(?:car|cars|truck|trucks|van|vehicle|tractor|camper|
 # heat, smoke or sparks at the electrics come first, whatever the question (the review)
 _HOT_ELECTRIC = re.compile(r"\b(?:breakers?|outlets?|gfci|gfi|plugs?|switch(?:es)?|panel|wires?|wiring)\b[^?]*\b(?:burn\w*|"
                            r"smok\w*|melt\w*|spark\w*|scorch\w*|hot|warm|buzz\w*|crackl\w*)\b|\b(?:burn\w*|smok\w*|melt\w*|"
-                           r"spark\w*|scorch\w*)\b[^?]*\b(?:breakers?|outlets?|gfci|gfi|plugs?|panel|wires?|wiring)\b", re.I)
+                           r"spark\w*|scorch\w*)\b[^?]*\b(?:breakers?|outlets?|gfci|gfi|plugs?|panel|wires?|wiring)\b|\b(?:warm|hot) (?:light )?(?:outlets?|"
+                           r"switch(?:es)?|plugs?|breakers?)\b", re.I)  # "a warm light switch": sweep 385
 HOT_ELECTRIC = ("Heat, burning smells, sparks or a melted outlet are a fire starting: leave that breaker off (or switch it "
                 "off if you can reach the panel from a dry floor), unplug what's on it, and don't reset it. Smoke or "
                 "heat in a wall or the panel, or a smell that keeps coming: get out and call your emergency number. Then an electrician "
