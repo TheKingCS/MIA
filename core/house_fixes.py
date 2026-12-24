@@ -926,8 +926,16 @@ WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the 
      "safe while it still drinks and its needles bend instead of snapping; once it's dry and dropping needles, take it "
      "down soon, since a dry tree catches fire fast. Unplug the lights first, and lay an old sheet under it to catch "
      "needles."),
+    # sweep 379: a live (balled or potted) tree kept to plant (the model's)
+    (r"\b(?:live|living|potted|balled|root.?ball\w*)\b[^?]*\b(?:christmas )?tree\b[^?]*\b(?:plant\w*|store|keep|after)\b|\bplant\w*\b[^?]*"
+     r"\b(?:live|living|potted|balled) (?:christmas )?tree\b",
+     "A live Christmas tree to plant: keep it indoors only 7 to 10 days, in the coolest room, the root ball kept moist "
+     "(not soggy). Then move it to an unheated garage or porch for a week to harden off, root ball mulched or wrapped "
+     "so it doesn't freeze solid. Dig the hole in fall, before the ground freezes, and keep the soil in the garage; "
+     "plant it on a mild day, burlap loosened and twine cut, water it in and mulch deep. Spruce and fir do best."),
     (r"\bchristmas tree\b[^?]*\b(?:compost\w*|woods|chickens?|goats?|hens|pond|brush pile|mulch|chip\w*|dispose|get rid|throw "
-     r"(?:it )?out|burn\w*|recycl\w*)\b|\b(?:compost|woods|chickens?|goats?|pond|burn)\b[^?]*\bchristmas tree\b",
+     r"(?:it )?out|burn\w*|recycl\w*)\b|\b(?:compost|woods|chickens?|goats?|pond|burn|recycl\w*|dispose of|get rid of|throw out)\b[^?]*"
+     r"\b(?:old |the |our |my )?christmas tree\b",  # sweep 379: "where do I recycle the christmas tree"
      "An old Christmas tree on a homestead, with every bit of tinsel, hook and light off: lay it in the woods or a brush "
      "pile for bird and rabbit cover, sink it in a pond for fish (tied to a cinder block), cut the branches as mulch "
      "around acid-loving plants, or chip it. Goats and chickens may pick at an untreated pine or fir, a little at a time, "
@@ -3110,8 +3118,8 @@ CLEANING = (
      "hot water, and rinse. An old stain: a paste of powdered laundry detergent or TSP and water, scrubbed in and left "
      "to sit, or a poultice of cat litter and acetone (outdoors, no flame) to draw it out. A pressure washer finishes "
      "it. Keep runoff out of the storm drain, and a drip pan under the car keeps it from coming back."),
-    (r"\b(?:grease|oil|motor oil|cooking oil|butter)\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:clothes|shirt|pants|jeans|"
-     r"fabric|carpet|couch|clothing)\b|\b(?:grease|oil) stains?\b",
+    (r"\b(?:grease|oil|motor oil|cooking oil|butter|gravy)\b[^?]*\b(?:out of|off|from)\b[^?]*\b(?:clothes|shirt|pants|jeans|"
+     r"fabric|carpet|couch|clothing|tablecloth|table cloth|napkins?|linens?)\b|\b(?:grease|oil|gravy) stains?\b",  # gravy: sweep 379
      "Grease or oil out of clothes: blot off what you can, cover it with baking soda or cornstarch for 15 to 30 minutes "
      "to soak it up, and brush it off. Then work in a drop of blue dish soap (it's made for grease) with a soft brush, "
      "leave it 10 minutes, and wash in the hottest water the label allows. Motor oil: the same, or a little degreaser "

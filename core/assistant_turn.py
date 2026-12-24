@@ -12196,6 +12196,17 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 379: the days after Christmas (the model's): the old tree recycled, storing decorations, the oven after the
+    # ham, gravy out of the tablecloth (core/house_fixes' rows, widened) and a live tree kept to plant (a new row); a tree
+    # dropping needles (land_rule takes it and gives nothing) gets the cut tree's row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:where (?:do|can|should) (?:i|we) (?:recycle|take|get rid of|dispose of) (?:the |our |"
+                             r"my |an old )?christmas tree|how (?:do|should) (?:i|we) (?:store|pack (?:up|away)|put away) (?:the |"
+                             r"our |my |all the )?(?:christmas |holiday )?decorations|how (?:do|can) (?:i|we) clean (?:the |my )?"
+                             r"oven after (?:the |cooking (?:the )?)?(?:ham|turkey|roast)|how (?:do|can) (?:i|we) get (?:the )?"
+                             r"gravy (?:stains? )?(?:out of|off) (?:the |my |a )?(?:tablecloth|table cloth|napkins?|shirt)|how "
+                             r"(?:do|should) (?:i|we) (?:store|keep|care for) (?:a |the |our |my )?(?:live|living|potted|balled) "
+                             r"(?:christmas )?tree(?: (?:for|to|until) (?:planting|plant it|spring))?|(?:the |our |my )?(?:christmas )?"
+                             r"tree is (?:dropping|losing|shedding) (?:its )?needles(?: everywhere| all over)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 378: Christmas Day (the model's): core/kitchen_making's new HOLIDAY_TABLE (carving, resting, keeping it warm,
     # the leftovers), freezing leftover turkey and reheating a ham (answers that had no route), and the cat in the tree
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|you) carve (?:a |the )?(?:turkey|ham|roast|prime rib|"
@@ -14789,7 +14800,7 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362); "log a workout: X" as "I did
     X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
-    make turkey stock" (sweep 367); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
+    make turkey stock" (sweep 367; the leftover bones too, sweep 379); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
     the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
     with it (sweep 378)."""
     said = prompt or ""
@@ -14921,7 +14932,7 @@ def reshaped(prompt: str, now=None) -> str:
                 r"gravy|pie|dinner|food) (?:sit|stay|be left) out|how long can (?:i|we|you) leave (?:the |my |our )?(?:turkey|ham|"
                 r"roast|stuffing|dressing|mashed potatoes|gravy|dinner) out)\s*[?.!]*\s*$", said, re.I):
         return "how long can food sit out"
-    if re.match(r"^\s*(?:hey mia,?\s+)?what (?:do|can|should) (?:i|we) do with (?:the |my |our )?(?:turkey|chicken|ham) (?:carcass|"
+    if re.match(r"^\s*(?:hey mia,?\s+)?what (?:do|can|should) (?:i|we) do with (?:the |my |our )?(?:leftover )?(?:turkey|chicken|ham) (?:carcass|"
                 r"bones?|frame)\s*[?.!]*\s*$", said, re.I):
         return "how do I make turkey stock"
     # sweep 365: "remind me to clean the gutters this weekend" (the model's) is a reminder on Saturday (today, on a weekend day)
