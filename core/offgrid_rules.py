@@ -1306,7 +1306,7 @@ WINTER = (
      "than lift it. When you must lift, small loads, bend at the knees, keep it close, and turn your feet instead of "
      "twisting. Shovel every few inches as it falls, wet snow especially, and rest often. Stop and call for help with "
      "chest pain, pressure or shortness of breath: shoveling brings on heart attacks."),
-    (r"(?:should|do) (?:i|we) salt\b[^?]*\b(?:driveway|drive|walk\w*|steps|porch|sidewalk|path)\b|\bsalt(?:ing)? (?:the |my |our )?"
+    (r"\b(?:should|do) (?:i|we) salt\b[^?]*\b(?:driveway|drive|walk\w*|steps|porch|sidewalk|path)\b|\bsalt(?:ing)? (?:the |my |our )?"
      r"(?:driveway|walkway|sidewalk|steps|porch)\b",
      "Salting the driveway: spread it before the snow or right after shoveling, a thin scatter (a coffee mug covers "
      "about 10 square yards), never piled. Rock salt stops working below about 15 F (calcium chloride works to -20). It "
