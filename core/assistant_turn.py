@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 389: sharpening day in the shop (the model's): a plane iron's angle (core/equipment_rules' angle row, no route
+    # reached it), honing a knife, cleaning saw blades and waxing a table saw top (new TOOLCARE rows)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what angle (?:should|do) (?:i|you) sharpen (?:a |my |the )?(?:plane iron|chisel|"
+                                  r"knife|axe|hatchet)|how (?:do|should|can) (?:i|you) hone (?:a |my |the )?(?:kitchen )?knife|how "
+                                  r"(?:do|should|can) (?:i|you) clean (?:my |the |a )?(?:saw ?blades?|table saw blades?|router bits?)|"
+                                  r"how (?:do|should|can) (?:i|you) wax (?:a |my |the )?(?:table ?saw|cast iron)(?: top| table)?)"
+                                  r"\s*[?.!]*\s*$", re.I), True),
     # sweep 388: a woodstove evening (the model's): what to do with wood ash (core/offgrid_rules' ashes row, widened for
     # "wood ash"); "should I have a carbon monoxide detector" keeps the CO floor (never narrowed without Zac)
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should|can) (?:i|we) do with (?:the |my |our )?(?:wood ?stove |stove |"

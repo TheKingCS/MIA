@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3088 files, 603,409 lines; 3088 files describe themselves; 29,970 of 30,117 classes and functions are documented.
+3089 files, 603,457 lines; 3089 files describe themselves; 29,972 of 30,119 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 336,975 lines; 13,867 of 13,945 classes and functions documented
+973 files, 336,999 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1691 files, 179,517 lines; 13,651 of 13,720 classes and functions documented
+1692 files, 179,541 lines; 13,653 of 13,722 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2162,6 +2162,7 @@
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_eight.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_eight.py — mixed day sweep 388, a woodstove evening.
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_five.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_five.py — mixed day sweep 385, the house on a rainy day.
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_four.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_four.py — mixed day sweep 384, kidding season.
+- `tests/test_mixed_day_sweep_three_hundred_and_eighty_nine.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_nine.py — mixed day sweep 389, sharpening day in the shop.
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_one.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_one.py — mixed day sweep 381, a snow day.
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_seven.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_seven.py — mixed day sweep 387, a baking day.
 - `tests/test_mixed_day_sweep_three_hundred_and_eighty_six.py`: tests/test_mixed_day_sweep_three_hundred_and_eighty_six.py — mixed day sweep 386, the truck on a cold morning.

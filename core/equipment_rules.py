@@ -430,6 +430,23 @@ RIGGING = (
 # Hand tools and sharpening, checked after `RIGGING` (a hand tools sweep, 2026-12-12: 26 of 40 went to the model).
 # The axe, knife and shovel's sharpening and an axe's handle keep their older rows (core/woods_rules, `RULES` below).
 TOOLCARE = (
+    # sweep 389: sharpening day in the shop (each went to the model)
+    (r"\bhon(?:e|ing)\b[^?]*\bknife\b|\bknife\b[^?]*\bhon(?:e|ing)\b|\bhoning (?:rod|steel)\b|\bsharpening steel\b",
+     "Honing a knife: a honing rod (steel or ceramic) doesn't remove much metal; it straightens an edge that's rolled "
+     "over. Hold the rod upright, tip on a towel, and draw the blade down and across it heel to tip at the knife's "
+     "angle (about 15 to 20 degrees), alternating sides, 5 or 6 light strokes each. Hone every few uses; when honing "
+     "no longer brings it back, it needs a stone."),
+    (r"\bclean\w*\b[^?]*\b(?:saw ?blades?|blades?\b[^?]*\bsaw|router bits?)\b|\b(?:pitch|resin|gunk)\b[^?]*\b(?:saw ?blades?|blades?|bits?)\b",
+     "Cleaning saw blades: pitch and resin build up and make a blade cut hot and burn. Unplug the saw and take the "
+     "blade off, soak it 5 to 10 minutes in a blade cleaner or a simple green-type degreaser (oven cleaner works but "
+     "can harm the carbide's brazing), scrub the teeth with a brass or nylon brush, never steel, rinse, dry at once "
+     "and wipe with a light coat of dry lubricant. Router bits get the same, bearings off first."),
+    (r"\bwax\w*\b[^?]*\b(?:table ?saw|saw|jointer|planer|bandsaw|cast iron)\b[^?]*\b(?:top|table|bed)?\b|\b(?:table ?saw|cast iron) "
+     r"(?:top|table)\b[^?]*\b(?:wax|rust\w*|clean\w*)\b",
+     "Waxing a table saw top: clean the cast iron first (mineral spirits, and a gray Scotch-Brite pad for any rust), "
+     "then rub on a thin coat of paste wax with no silicone in it (silicone ruins finishes on the wood), let it haze "
+     "a few minutes and buff it off. Wood slides more easily and it keeps rust away. Redo it every month or two, more "
+     "in a damp shop."),
     # keeping tools from rusting in a shed (a mixed sweep, 2026-12-14); a knife that won't hold an edge, a tool battery
     # that won't charge (a seventh)
     (r"\bknife\b[^?]*\b(?:won'?t|doesn'?t|will not|can'?t) (?:hold|keep|stay) (?:an |its |a )?(?:edge|sharp)\b"
