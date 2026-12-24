@@ -12196,6 +12196,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 376: a power and water outage (the model's): what to do when it goes out (core/offgrid_rules' power-out answer)
+    # and new rows (flushing with no water, water to store, unplugging, reporting it, a phone kept charged); "the power
+    # is out" and "it's back on" stay the model's, for its outage clock (sweeps 21, 45, 129)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) do (?:when|if) the power (?:goes|is) out|how (?:do|can) (?:i|we) "
+                                r"flush (?:the |a )?toilets? (?:with no|without) (?:water|power)|how much water (?:do|should) (?:i|"
+                                r"we) (?:need )?(?:stored|store|keep)(?: for (?:an? )?(?:emergency|outage|storm))?|(?:should|do) (?:i|we) unplug (?:things|stuff|everything|"
+                                r"the electronics) (?:during|in) (?:the |an? )?(?:outage|power outage|storm)|how (?:do|can) (?:i|"
+                                r"we) report (?:a |the )?power outage|how (?:do|can) (?:i|we) keep (?:my |the |our )?phones? "
+                                r"charged(?: (?:with|during) (?:no power|the outage|an outage))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 375: the shop on a winter workday (the model's): the grit to sand to, a food-safe finish and a smooth poly finish
     # (answers core/craft_rules had, with no route), and glue for outdoor furniture (a new core/shop_facts row)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what grit (?:should|do) (?:i|we) sand (?:to|up to)(?: before (?:finishing|"

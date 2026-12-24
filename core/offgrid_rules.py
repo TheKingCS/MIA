@@ -1380,12 +1380,37 @@ PREPARE = (
      " Animals feel it too: limit their exercise and keep plenty of fresh water out. Check the air quality "
      "index (AQI): over 150 is unhealthy for everyone. If the fire itself is near, have bags and animals ready "
      "and leave as soon as an evacuation order comes."),
-    (r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:power|electricity) (?:is|went|has gone|just went) (?:out|off)(?: (?:from|because of|after|in) (?:the )?(?:storm|wind|ice|snow))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?we (?:lost|have no) power\s*[?.!]*\s*$",
+    (r"^\s*(?:hey mia,? )?what (?:do|should) (?:i|we) do (?:when|if) the (?:power|electricity) (?:goes|is|went) (?:out|off)\b|"  # sweep 376
+     r"^\s*(?:hey mia,? )?(?:the |our |my )?(?:power|electricity) (?:is|went|has gone|just went) (?:out|off)(?: (?:from|because of|after|in) (?:the )?(?:storm|wind|ice|snow))?\s*[?.!]*\s*$|^\s*(?:hey mia,? )?we (?:lost|have no) power\s*[?.!]*\s*$",
      "The power's out: check your breakers first; if the neighbors are dark too, report it to the power company (their"
      " outage line or app). Keep the fridge and freezer shut (a full freezer holds about 48 hours, a fridge about 4). "
      "Flashlights, not candles. Unplug electronics so the surge when it comes back doesn't hurt them, and leave one "
      "light on to know. A generator runs outside only, 20 ft from doors and windows, never in a garage, and never "
      "plugged into a house outlet. Stay well away from any downed line."),
+    # sweep 376: the outage's other questions (each went to the model, or to unplugging for standby power); the power
+    # going out or coming back stays the model's, for its outage clock (sweeps 21, 45, 129)
+    (r"\bflush\w*\b[^?]*\btoilet\b[^?]*\b(?:no water|without water|water (?:is )?(?:off|out)|power (?:is )?out|no power|well)\b",
+     "Flushing with no water: pour about a gallon of water (from a stored jug, the bathtub, rain or snow melt, or the "
+     "creek) quickly into the bowl, not the tank, and it flushes. Fill the bathtub before a storm for this. 'If it's "
+     "yellow, let it mellow' stretches what you have."),
+    (r"\bhow much water\b[^?]*\b(?:store|stored|storing|keep|on hand|emergency|for an? (?:outage|storm|emergency))\b",
+     "Emergency water: at least 1 gallon a person a day, for drinking and cooking, for 2 weeks if you can (3 days at the "
+     "least), more for heat, illness or nursing, plus about 1 gallon a day for each dog and much more for livestock. "
+     "Store it in clean food-grade jugs, dated, in the dark, and swap it every 6 months; a filled bathtub covers "
+     "flushing."),
+    (r"\b(?:unplug|turn off|switch off)\b[^?]*\b(?:outage|power (?:is )?out|power goes out|no power|blackout|storm)\b",
+     "During an outage, unplug computers, TVs and anything with electronics, and switch off big loads, so the surge "
+     "when it comes back doesn't hurt them; leave one lamp switched on so you know when it's back. A surge protector "
+     "helps, but unplugged is surer, and in a lightning storm unplugged is best."),
+    (r"\b(?:report|call (?:about|in))\b[^?]*\b(?:power outage|outage|power (?:is )?out|blackout|downed (?:power )?lines?)\b",
+     "Reporting a power outage: your power company's outage line or app (the number is on your bill and their "
+     "website; many take a text), with your address or account number. If the neighbors are lit, check your own "
+     "breakers first. A downed line: stay 35 ft away, keep animals away, and call the power company or emergency "
+     "services."),
+    (r"\bkeep\b[^?]*\b(?:phones?|cell(?: phone)?)\b[^?]*\bcharged\b",  # charging one without power is core/fix_rules'
+     "Keeping a phone charged in an outage: low-power mode and the screen dim, Wi-Fi and Bluetooth off, and only "
+     "use it when you need to. Charge it from a power bank, the car (running, outdoors, never in a closed garage), a "
+     "solar charger, your battery bank or the generator."),
     (r"\btrees?\b[^?]*\b(?:fell|fallen|came down|is down|blew down)\b[^?]*\b(?:on|across|onto)\b[^?]*\bfence\b",
      "A tree down on the fence: get the animals in or away from the gap first, and look up and around for power lines "
      "before going near it (a line in the branches: stay back 35 ft and call the power company). Put up a temporary "
