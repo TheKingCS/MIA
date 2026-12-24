@@ -12198,6 +12198,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 387: a baking day (the model's): core/kitchen_making's new BAKING_DAY (freezing dough, a flaky crust, bread flour
+    # against all-purpose); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as earlier sweeps decided
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|you) freeze (?:bread |pizza |roll |cookie )?dough|how (?:do|can) (?:i|you) "
+                               r"(?:make|get) (?:a |my |the )?pie crust (?:flaky|flakier)|how (?:do|can) (?:i|you) make (?:a )?flaky pie "
+                               r"crust|what(?:'s| is) the difference between bread flour and all.?purpose(?: flour)?)\s*[?.!]*\s*$",
+                               re.I), True),
     # sweep 386: the truck on a cold morning (the model's): a dead battery and the tire pressure light (core/truck_facts
     # answers no route reached), a frozen gas line and a block heater (new rows); a dead battery with no vehicle named
     # stays the model's (a phone, a smoke alarm)

@@ -3124,11 +3124,32 @@ HOLIDAY_TABLE = (  # sweep 378: the holiday meal itself, checked just after JERK
 )
 
 
+BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (each went to the model; freezing dough got
+    # freezing baked bread); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as sweeps decided
+    (r"\bfreez\w*\b[^?]*\b(?:bread |pizza |roll |cookie |biscuit )?dough\b|\bdough\b[^?]*\bfreez\w*\b",
+     "Freezing bread dough: let it rise once, punch it down and shape it (loaves, rolls or a pizza ball), then wrap it "
+     "tight in oiled plastic and a freezer bag: good for about a month. Thaw it overnight in the fridge, then let it "
+     "rise at room temperature until doubled (2 to 4 hours) and bake as usual. Add a little extra yeast (about 25% "
+     "more) to dough you plan to freeze."),
+    (r"\bflaky\b[^?]*\b(?:pie )?crust\b|\b(?:pie )?crust\b[^?]*\bflaky\b",
+     "A flaky pie crust: everything cold, the butter, the water and your hands. Cut the butter in only until you "
+     "still see pea-size pieces (those melt into steam pockets: the flakes), add ice water a tablespoon at a time just "
+     "until it holds when squeezed, and don't knead it. Chill the dough an hour before rolling and the lined pan again "
+     "before baking. A spoon of vinegar in the water keeps it tender."),
+    (r"^(?![^?]*\bmake\b)(?:[^?]*\bbread flour\b[^?]*\b(?:all.?purpose|ap flour|regular flour|plain flour)\b|\b(?:all.?purpose|ap|plain) flour\b[^?]*\bbread flour\b)",
+     "Bread flour has more protein (about 12 to 14%) than all-purpose (10 to 12%), so it builds more gluten: chewier "
+     "bread and a higher rise. All-purpose works for bread too, a little softer; use it for biscuits, pie crust, "
+     "cakes and cookies, where you want tender. To swap all-purpose for bread flour, add a teaspoon of vital wheat "
+     "gluten per cup, or just accept a softer loaf."),
+)
+
+
 def making_food(context, words: str = "") -> Optional[str]:
     """The preserving or making step his words ask about (one of his saved recipes named, `his_recipe`, first of
     all, and when it has no steps saved, it followed by the general answer: sweep 243; salty jerky, `JERKY_SALTY`, before anything:
     sweep 162; then the holiday meal, `HOLIDAY_TABLE` (gravy without drippings, carving, resting, keeping it warm, the
-    leftovers: sweep 378; black-eyed peas, collards, ham and bean soup, pork and sauerkraut: sweep 380); what's still safe to eat, `FOOD_SAFE`, first,
+    leftovers: sweep 378; black-eyed peas, collards, ham and bean soup, pork and sauerkraut: sweep 380), then a baking day, `BAKING_DAY`
+    (freezing dough, a flaky crust, bread flour against all-purpose: sweep 387; whole recipes stay the model's); what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;
@@ -3151,7 +3172,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     mine = his_recipe(context, said)
     if mine and "add them in the Kitchen" not in mine:  # one of his saved recipes by name, first (sweep 243)
         return mine
-    for pattern, answer in JERKY_SALTY + HOLIDAY_TABLE + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
+    for pattern, answer in JERKY_SALTY + HOLIDAY_TABLE + BAKING_DAY + FOOD_SAFE + EGGS + PRESERVING_TWO + CANNING + BAKING + GRILL + BREW + GRAIN + FIRE + MEAT + DAIRY + RULES + COOKING_THREE[:1] + COOKING + STORAGE + COOKING_TWO + PRESERVING_THREE + BAKING_THREE + COOKING_THREE[1:] + PRESERVING_FOUR:  # the grill first (2026-12-13), then  # brewing's troubles first (2026-12-12)
         if re.search(pattern, said, re.I):
             # his recipe with nothing saved to cook from: it, then the usual way (sweep 243)
             return f"{mine} The usual way: {answer}" if mine and answer else answer or mine
