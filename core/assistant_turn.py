@@ -14713,7 +14713,7 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362); "log a workout: X" as "I did
     X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
-    make turkey stock" (sweep 367)."""
+    make turkey stock" (sweep 367); calming the dog in fireworks or thunder as the dog scared of them (sweep 368)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14824,6 +14824,12 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 368: calming the dog in fireworks or thunder (the model's) is the dog scared of them (pet_answer's row)
+    calm = re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|can|should) (?:i|we) (?:keep|help|calm) (?:the|my|our) (?:dog|puppy)(?: calm)? "
+                    r"(?:during|in|with|on) (?:the )?(?P<what>fireworks|thunder(?:storms?)?|storms?|new year'?s(?: eve)?|the "
+                    r"fourth(?: of july)?)\s*[?.!]*\s*$", said, re.I)
+    if calm:
+        return "the dog is scared of " + ("thunder" if re.match(r"thunder|storm", calm.group("what"), re.I) else "fireworks")
     # sweep 367: the turkey left out (the model's, or butchering's) is cooked food left out, and its carcass is stock
     if re.match(r"^\s*(?:hey mia,?\s+)?(?:how long can (?:the |my |our )?(?:turkey|ham|roast|stuffing|dressing|mashed potatoes|"
                 r"gravy|pie|dinner|food) (?:sit|stay|be left) out|how long can (?:i|we|you) leave (?:the |my |our )?(?:turkey|ham|"
