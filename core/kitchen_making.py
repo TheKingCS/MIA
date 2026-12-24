@@ -3100,6 +3100,27 @@ HOLIDAY_TABLE = (  # sweep 378: the holiday meal itself, checked just after JERK
      "bone in a pot of bean or split pea soup; turkey in soup with the carcass for stock, a pot pie, sandwiches, "
      "turkey salad, enchiladas or a casserole with the stuffing on top. Eat them within 3 to 4 days, or freeze them "
      "in meal-size bags for 2 to 3 months."),
+    # sweep 380: New Year's foods (the model's; a ham and bean soup got curing a ham)
+    (r"\bblack.?eyed peas?\b",
+     "Black-eyed peas: dried ones need no soaking (an hour's soak cuts the time). Rinse, cover by 2 in with water or "
+     "broth, add a ham hock, salt pork or bacon, an onion, garlic and a bay leaf, and simmer 45 minutes to an hour, "
+     "until tender. Salt near the end. Canned: heat them with the onion and a little bacon for 15 minutes."),
+    (r"\b(?:collard|collards|turnip greens|mustard greens|greens)\b[^?]*\b(?:cook\w*|how long|make)\b|\b(?:cook\w*|how long|make)\b[^?]*"
+     r"\b(?:collard greens|collards|turnip greens|mustard greens)\b",
+     "Collard greens: strip out the tough stems, wash well (grit hides in them), and slice into strips. Brown a smoked "
+     "ham hock, turkey wing or bacon with an onion and garlic, add 4 cups of broth and simmer 30 minutes, then add the "
+     "greens and simmer 45 minutes to an hour, until tender. A splash of vinegar and a pinch of red pepper flakes at "
+     "the end; keep the pot liquor for dunking cornbread."),
+    (r"\b(?:ham and bean|ham.?bone|bean and ham|navy bean|white bean|ham) soup\b|\bsoup\b[^?]*\bham ?bone\b",
+     "Ham and bean soup: a pound of dried navy or great northern beans soaked overnight (or brought to a boil and left "
+     "an hour), the ham bone or a ham hock, an onion, 2 carrots and 2 celery ribs chopped, garlic and a bay leaf, "
+     "covered with 8 to 10 cups of water or broth. Simmer 1 1/2 to 2 hours, until the beans are soft, then pull the "
+     "meat off the bone, mash a cup of beans to thicken it, and salt at the end."),
+    (r"\bpork\b[^?]*\bsauerkraut\b|\bsauerkraut\b[^?]*\bpork\b",
+     "Pork and sauerkraut: brown a 3 to 4 lb pork shoulder or loin, set it on a bed of sauerkraut (drained, or rinsed "
+     "for a milder taste) with a sliced onion, an apple and a spoon of brown sugar, pour over a cup of broth or beer, "
+     "and cover. Bake at 325 F for 3 to 4 hours, or slow cook 8 hours on low, until it pulls apart. Pork is safe at "
+     "145 F, but a shoulder is tender at 195 to 205 F."),
 )
 
 
@@ -3107,7 +3128,7 @@ def making_food(context, words: str = "") -> Optional[str]:
     """The preserving or making step his words ask about (one of his saved recipes named, `his_recipe`, first of
     all, and when it has no steps saved, it followed by the general answer: sweep 243; salty jerky, `JERKY_SALTY`, before anything:
     sweep 162; then the holiday meal, `HOLIDAY_TABLE` (gravy without drippings, carving, resting, keeping it warm, the
-    leftovers: sweep 378); what's still safe to eat, `FOOD_SAFE`, first,
+    leftovers: sweep 378; black-eyed peas, collards, ham and bean soup, pork and sauerkraut: sweep 380); what's still safe to eat, `FOOD_SAFE`, first,
     a home-canned jar's botulism signs leading it;
     eggs in the kitchen, `EGGS`, next; `PRESERVING_TWO` (moldy jerky, a strong-smelling kraut, soured milk) next; canning's
     second round, `CANNING`, next;

@@ -287,6 +287,9 @@ class _NotTheCanner:
 
 _LOW_ACID_BATH = _low_acid_bath()
 NOT_ASKS = {
+    # pork and sauerkraut, a dish cooked with kraut, is core/kitchen_making's `HOLIDAY_TABLE` (sweep 380: the fermenting
+    # lesson took it)
+    ("preserving", "ferment"): re.compile(r"\b(?:pork|ribs|sausages?|kielbasa|brats?|bratwurst|hot dogs?|reuben)\b"),
     # joints without screws are core/craft_rules' `WOOD_THREE`; the lesson opens with a butt joint with screws (a
     # woodworking sweep, 2026-12-13)
     ("woodworking", "joints"): re.compile(r"\bwithout (?:screws|nails|metal|fasteners|hardware)\b"),

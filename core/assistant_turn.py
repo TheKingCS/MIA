@@ -861,7 +861,7 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     a haircut in 4 weeks", `_ADD_LATER`, sweep 225). An event said as one ("add a meeting with the bank
     on Tuesday at 2", "schedule an oil change for next Thursday morning", `_ADD_EVENT`, sweep 191) is read the same
     way, never a list's item; one on a day of the month ("add a haircut on the 30th at 2pm", sweep 214) as a dated
-    reminder. "At noon" is read as 12 pm everywhere (sweep 242).
+    reminder. "At noon" is read as 12 pm everywhere (sweep 242), "at midnight" as 12 am (sweep 380).
     "Remind me to do that Saturday" is the conversation's (`_then_reply` knows what "that" is and hands it back
     `titled`, "follow up on: <his question>", so the day and time handling here stays), never "Do that". The hour said before the
     day is read too ("feed the chickens at 6 tonight" is "Feed the chickens" at 6 pm: a sweep, 2026-12-03). An evening
@@ -872,6 +872,8 @@ def _reminder_reply(context, prompt: str, titled: bool = False):
     prompt = _full_months(prompt)  # "on Dec 28" is "on December 28" (sweep 227: it went to the model)
     # "at noon" is 12 pm for every pattern below ("add lunch with Sarah on Tuesday at noon", sweep 242: the model's)
     prompt = re.sub(r"\bat noon\b", "at 12 pm", prompt, flags=re.I)
+    # and "at midnight" is 12 am ("remind me to call mom at midnight", sweep 380: the model's)
+    prompt = re.sub(r"\bat midnight\b", "at 12 am", prompt, flags=re.I)
     added = _ADD_EVENT.match(prompt.replace("’", "'"))
     if added and re.search(r"\bbills?\b", added.group("what"), re.I) and re.search(r"\$\s?\d|\b\d+(?:\.\d\d)? (?:dollars|bucks)\b",
                                                                                 prompt, re.I):
@@ -12196,6 +12198,18 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 380: New Year's (the model's): its foods (core/kitchen_making's HOLIDAY_TABLE; a ham and bean soup got curing
+    # a ham, pork and sauerkraut a fermenting lesson), champagne on the carpet (core/house_fixes) and a hangover (body_rule)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|you) (?:cook|make) (?:dried |dry |canned )?black.?eyed peas|"
+                               r"how long (?:do|should) (?:i|you) cook (?:the )?(?:collard|turnip|mustard) greens|how (?:do|should) "
+                               r"(?:i|you) (?:cook|make) (?:collard|turnip|mustard) greens|how (?:do|should) (?:i|you) make (?:a )?"
+                               r"(?:ham and bean|ham ?bone|bean and ham|navy bean) soup|how (?:do|should) (?:i|you) (?:cook|make) "
+                               r"(?:a )?pork(?: roast| shoulder| loin)? (?:with|and) sauerkraut)\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) get (?:the )?(?:champagne|beer|soda|punch|sparkling cider|white "
+                             r"wine) (?:stains? )?(?:out of|off) (?:the |my )?(?:carpet|rug|couch)\s*[?.!]*\s*$", re.I), True),
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|you) (?:make (?:a |my |this )?hangover go away|get rid of (?:a |my "
+                             r"|this )?hangover|cure (?:a |my )?hangover)|what(?:'s| is) (?:good|best) for (?:a )?hangover)\s*[?.!]*\s*$",
+                             re.I), True),
     # sweep 379: the days after Christmas (the model's): the old tree recycled, storing decorations, the oven after the
     # ham, gravy out of the tablecloth (core/house_fixes' rows, widened) and a live tree kept to plant (a new row); a tree
     # dropping needles (land_rule takes it and gives nothing) gets the cut tree's row
@@ -14802,7 +14816,7 @@ def reshaped(prompt: str, now=None) -> str:
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
     make turkey stock" (sweep 367; the leftover bones too, sweep 379); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
     the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
-    with it (sweep 378)."""
+    with it (sweep 378); a reminder "at midnight" or "at noon" as at 12 am or 12 pm (sweep 380)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -14913,6 +14927,9 @@ def reshaped(prompt: str, now=None) -> str:
                 r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}(?:st|nd|rd|th)?|(?:mon|tues|wednes|"
                 r"thurs|fri|satur|sun)day", holiday.group("day").strip(), re.I):  # "at 9am on December 25": the time after
             return f"remind me to {holiday.group('what')} on {holiday.group('day').strip()} at {holiday.group('t')}"
+    # sweep 380: "remind me to call mom at midnight" or "... at noon" (the model's: "at 12 am" was read) is said by the hour
+    if re.match(r"^\s*(?:hey mia,?\s+)?(?:remind me|set (?:a |an )?(?:reminder|alarm))\b[^?]*\bat (?:midnight|noon)\b", said, re.I):
+        said = re.sub(r"\bat midnight\b", "at 12 am", re.sub(r"\bat noon\b", "at 12 pm", said, flags=re.I), flags=re.I)
     # sweep 378: cleaning up the wrapping paper (the model's) is what to do with it (core/house_fixes' row)
     if re.match(r"^\s*(?:hey mia,?\s+)?how (?:do|should) (?:i|we) (?:clean up|get rid of|dispose of) (?:all )?(?:this |the |that )?"
                 r"wrapping paper\s*[?.!]*\s*$", said, re.I):

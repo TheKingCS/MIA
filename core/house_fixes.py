@@ -2945,6 +2945,13 @@ CLEANING = (
      "Grass stains: don't use hot water first, it sets them. Work liquid laundry detergent (one with enzymes) into t"
      "he stain, let it sit 15 minutes, then wash in the warmest water the label allows. Stubborn: dab with rubbing a"
      "lcohol or white vinegar first, rinse, then detergent. Check it's gone before drying."),
+    # sweep 380: champagne, beer, soda or punch on the carpet (the model's): sugar and drink, not a dye
+    (r"\b(?:champagne|sparkling (?:wine|cider)|beer|soda|pop|punch|white wine|juice|cider)\b[^?]*\b(?:out of|off|from|on|spilled on)\b[^?]*"
+     r"\b(?:carpet|rug|couch)\b|\bspilled (?:champagne|beer|soda|punch|white wine)\b",
+     "Champagne, beer, soda or punch on the carpet: blot (never rub) with a white towel, then blot with a mix of a "
+     "teaspoon of dish soap and a tablespoon of white vinegar in 2 cups of warm water, and rinse by blotting with plain "
+     "water so no sugar is left to go sticky and gather dirt. Press a dry towel on it under something heavy overnight. "
+     "A red punch or juice is a dye: treat it like red wine."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:red )?wine (?:stains? )?(?:out of|from|off) (?:a |the |my )?(?:carpet|rug|couch)\b",
      "Red wine on carpet: blot (never rub) with a white cloth to soak up all you can. Pour a little cold water on it"
      " and blot again. Then a mix of 1 tablespoon dish soap, 1 tablespoon white vinegar and 2 cups warm water: dab o"
