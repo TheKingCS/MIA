@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 411: planning the new year (the model's): core/crop_growing's garden plan (widened to next year) and
+    # core/money_rules' budget (widened to "help me make a budget")
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|do) (?:i|we) (?:plant|grow) next year|(?:help me )?plan (?:my |the |our )?garden "
+                             r"for next year)\s*[?.!]*\s*$", re.I), True),
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?help me (?:make|set up|create|build|plan|do) (?:a |my |our )?budget(?: for (?:next|the new|"
+                              r"this) year)?\s*[?.!]*\s*$", re.I), True),
     # sweep 410: dogs in winter (the model's): core/animal_facts' new DOGS_COLD rows (an outside dog warm, its house's
     # bedding and the barn, frostbite, paw fur, not going out in the snow, a freezing bowl, an old dog stiff)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |our |the )?(?:outside|outdoor) dog warm|can dogs "

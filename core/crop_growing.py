@@ -2513,7 +2513,7 @@ SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed start
      "celery, and in the South peppers and eggplant late in the month. Outdoors, in mild areas, garlic is already in "
      "and peas can go in where the ground works; elsewhere, it's the month to order seeds, check old ones for "
      "germination, and plan the beds. Tell me your last frost date and I'll work out each crop's start."),
-    (r"\bhow (?:do|should|can) (?:i|we) plan (?:my |the |our |a )?garden\b|\bwhat (?:should|do) (?:i|we) (?:plant|grow) this year\b|\bplan\w* "
+    (r"\bhow (?:do|should|can) (?:i|we) plan (?:my |the |our |a )?garden\b|\bwhat (?:should|do) (?:i|we) (?:plant|grow) (?:this|next) year\b|\bplan\w* "
      r"(?:my |the |our )?garden\b",
      "Planning the garden: list what you actually eat and how much (\"how much garden do I need\" works it out), "
      "then check last year's beds so no family follows itself (\"plan my crop rotation\"). Put tall crops on the "

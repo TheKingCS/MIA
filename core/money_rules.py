@@ -1291,7 +1291,7 @@ RULES = (
      "Rent: the usual rule is about 30% of your gross income at most (some say 25% of take-home), so a yearly income of "
      "50,000 affords about 1,250 a month. Less leaves room to save toward land of your own."),
     (r"\bhow (?:do|can|should) (?:i|we) (?:make|start|set up|create|build|do) (?:a |my |our )?budget\b|\bbudget(?:ing)? "
-     r"(?:tips|basics|for beginners)\b",
+     r"(?:tips|basics|for beginners)\b|\bhelp me (?:make|set up|create|build|plan|do) (?:a |my |our )?budget\b",  # sweep 411
      "A budget: list your take-home pay for the month, then your fixed bills, then the rest by category (groceries, "
      "fuel, the animals, savings), giving all of it a job until it's assigned; track what you spend against it "
      "and adjust next month. Pay savings first, like a bill. Here: tell me what you spend (\"I spent 30 on feed\") and "
