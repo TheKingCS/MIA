@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 419: a winter outage (the model's): core/fix_rules' gas stove for heat (an answer no route reached) and new
+    # OUTAGE rows (a propane heater indoors, when the power comes back); "the power went out" stays power_outage's
+    # (the model's tool, which keeps the outage clock)
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:use|run) (?:my |the |our )?(?:gas )?(?:stove|oven) (?:for heat|to heat (?:the )?"
+                            r"house)|can (?:i|we) (?:use|run) a propane heater (?:indoors|inside|in the house)|what (?:should|do) (?:i|we) "
+                            r"do (?:when|after|once) the power (?:comes|is|'s) back(?: on)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 418: goats in winter (the model's): core/animal_facts' pregnancy signs and minerals (answers no route reached)
     # and new GOATS_COLD rows (when goats kid, blanketing, a Christmas tree)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when do (?:goats|does) kid|how (?:do|can) (?:i|you) (?:know|tell) (?:if )?(?:my |the |"

@@ -298,6 +298,18 @@ RULES = (
 # no stove or grill for heat or indoors, a 72-hour kit, evacuating, shutting off gas and water, after a flood, medicine
 # and staying cool without power, batteries and earthquakes. After `RULES`; anything urgent names his emergency number.
 OUTAGE = (
+    # sweep 419: a winter outage (each went to the model)
+    (r"^(?![^?]*\b(?:greenhouse|hoop ?house|barn|coop|garage|tent|camper|rv|smell\w*|headaches?|dizzy|sick|alarm)\b)[^?]*\b(?:propane|kerosene|buddy)\b[^?]*\bheaters?\b[^?]*\b(?:indoors?|inside|in (?:the |my |our )?(?:house|home|room|bedroom))\b",
+     "A propane heater indoors: only one labeled for indoor use, with a low-oxygen shutoff and a tip-over switch "
+     "(the small portable \"buddy\" kind), never a patio, construction or torpedo heater. Crack a window an inch for "
+     "air, keep 3 ft clear around it, turn it off when you sleep or leave the room, keep the big tank outside, and "
+     "have a working carbon monoxide alarm in the room. Headache, dizziness or nausea: turn it off and get outside."),
+    (r"\b(?:when|after|once) (?:the )?(?:power|electricity) (?:comes|came|is|'s) (?:back|on)\b",
+     "When the power comes back: wait a few minutes before turning big things back on, then one at a time (the "
+     "furnace, well pump, fridge and freezer first), so the surge doesn't trip breakers. Turn a generator off and "
+     "unplug it before switching the house back to the line. Check the fridge and freezer: food above 40 F for "
+     "more than 2 hours goes; freezer food with ice crystals can refreeze. Reset clocks, and check the sump pump, the "
+     "well's pressure and any pipes that may have frozen."),
     (r"\bkeep\w*\b[^?]*\bfood\b[^?]*\bcold\b[^?]*\b(?:power|outage|electricity)\b|\bfood cold\b[^?]*\boutage\b",
      "Keeping food cold in an outage: keep the fridge and freezer shut (a fridge holds about 4 hours, a full "
      "freezer about 48, a half-full one 24). Group frozen food together, fill empty freezer space with jugs of "
