@@ -12201,6 +12201,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 425: Christmas leftovers (the model's): how long leftover ham keeps (core/kitchen_making's leftovers),
+    # freezing mash (it got the recipe) and pie (new HOLIDAY_TABLE rows), turkey for a dog (a new core/animal_facts
+    # row), and recycling the tree (core/house_fixes, an answer no route reached)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:is|are|does|do) (?:the )?leftover \w+(?: \w+)? (?:good|last|keep)(?: for)?|can (?:i|we) "
+                               r"freeze (?:leftover )?mashed potato(?:es)?|how long (?:is|does) (?:a |the )?(?:pumpkin |pecan |apple )?pie "
+                               r"(?:good for|last|keep))\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:feed|give) (?:the )?(?:leftover )?turkey to (?:my |the |our )?dogs?|can "
+                                r"(?:my |the |our )?dogs? (?:have|eat) (?:leftover )?turkey)\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) recycle (?:my |the |our )?christmas tree\s*[?.!]*\s*$", re.I), True),
     # sweep 424: ice and snow around the place (the model's): core/house_fixes' icy steps (widened to "keep the driveway
     # from icing") and salt or sand (widened to wood ash on ice), and core/offgrid_rules' roof snow and ice dams, each
     # an answer no route reached

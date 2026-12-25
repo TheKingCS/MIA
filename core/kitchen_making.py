@@ -2216,7 +2216,7 @@ COOKING = (
      "A cooked dish in the fridge (chili, soup, stew, a casserole, cooked meat): 3 to 4 days, cooled within 2 hours in "
      "shallow containers (USDA). Reheat it to steaming, 165 F. To keep it longer, freeze it within those days: 2 to 3 "
      "months for the best taste. Throw it out if it smells sour or grows mold, never tasting to check."),
-    (r"\bhow long\b[^?]*\bleftovers?\b|\bleftovers?\b[^?]*\bhow long\b",
+    (r"^(?![^?]*\bpie\b)(?:[^?]*\bhow long\b[^?]*\bleftovers?\b|[^?]*\bleftovers?\b[^?]*\bhow long\b)",  # pie: sweep 425's
      "Leftovers in the fridge: 3 to 4 days for most cooked food (soups, meats, casseroles, pizza, cooked rice a day or "
      "two), in shallow covered containers, in the fridge within 2 hours of cooking (1 hour if it's over 90 F). Freeze "
      "what you won't eat in time. When in doubt, throw it out; smell isn't a test."),
@@ -3073,7 +3073,15 @@ def his_recipe(context, words: str = "") -> Optional[str]:
 
 
 HOLIDAY_TABLE = (
-    # sweep 405: the day after (each went to the model, or got chicken stock)
+    # sweep 425: Christmas leftovers (freezing mash got the recipe; pie went to the model)
+    (r"\bfreez\w*\b[^?]*\bmash\w* potato(?:es)?\b|\bmash\w* potato(?:es)?\b[^?]*\bfreez\w*\b",
+     "Freezing mashed potatoes: yes, if they're made with plenty of butter and milk or cream (the fat keeps them smooth; "
+     "lean ones go grainy). Cool them, then freeze in bags pressed flat or in scoops on a tray, up to about 2 months. "
+     "Reheat from frozen, covered, in a 350 F oven or slowly on the stove with a splash of milk, stirring, until 165 F."),
+    (r"\bpies?\b[^?]*\b(?:how long|last|keep|good for|fridge|counter|sit out)\b|\bhow long\b[^?]*\bpies?\b",
+     "How long pie keeps: pumpkin, pecan, sweet potato, custard and cream pies go in the fridge within 2 hours and keep "
+     "3 to 4 days. Fruit pies (apple, cherry, berry) are fine on the counter, covered, for 2 days, then 2 to 3 more in "
+     "the fridge. Most freeze for 2 to 3 months, except cream and meringue pies."),
     (r"\bham bones?\b",
      "A ham bone: the start of a pot of soup. Simmer it 2 to 3 hours covered in water with an onion, carrot, celery "
      "and a bay leaf, then add split peas, navy beans or lentils (soaked beans, or peas straight in) and cook until "

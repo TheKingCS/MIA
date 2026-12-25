@@ -4540,6 +4540,11 @@ PETS = (
      "Porcupine quills: to the vet today. Most dogs need sedation to have them all out, including ones in the mouth and "
      "throat, and a quill left in works deeper. Don't cut them (it makes them harder to pull). Keep the dog from pawing "
      "at its face. A few in the muzzle of a calm dog: pliers, pulled straight out quickly at the base, then a vet check."),
+    # sweep 425: leftover turkey meat for a dog (it got "which animal?"); bones stay the row below
+    (r"^(?![^?]*\bbones?\b)(?:[^?]*\bturkey\b[^?]*\b" + _PET + r"\b|[^?]*\b" + _PET + r"\b[^?]*\bturkey\b)",
+     "Turkey for a dog: plain cooked white meat, no skin, no bones, in small pieces, is fine as a treat. Skip the skin, "
+     "fat, gravy and stuffing: the fat can bring on pancreatitis, and onion, garlic, grapes and raisins in the trimmings "
+     "are poisonous to dogs. Cooked bones splinter: never give them, and call your vet if one was swallowed."),
     (r"\b(?:cooked |chicken |turkey |pork |rib )?bones?\b[^?]*\b" + _PET + r"\b|\b" + _PET + r"\b[^?]*\b(?:chicken|turkey|"
      r"cooked|pork|rib) bones?\b",
      "Cooked bones, chicken and turkey above all, splinter and can cut or block a dog's gut: never feed them. Already "
