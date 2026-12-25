@@ -1284,7 +1284,7 @@ INDOOR_HOW = (
      "Grow light height: LED shop lights and strips, 2 to 4 inches above seedlings; stronger LED panels, 12 to 24 in"
      "ches (by the maker's chart). Raise it as they grow. Leggy, leaning seedlings mean it's too far; pale or bleach"
      "ed tops mean too close."),
-    (r"\bhow (?:long|many hours) (?:should|do) (?:i|we|you) (?:leave|keep|run|have) (?:my |the )?grow lights? on\b|\bhow many hours of (?:light|grow light) do (?:seedlings|plants) need\b",
+    (r"\bhow (?:long|many hours) (?:should|do) (?:i|we|you) (?:leave|keep|run|have) (?:my |the )?grow lights? on\b|\bhow many hours of (?:light|grow light) do (?:seedlings|plants) need\b|^\s*how long (?:under|with) (?:the )?grow lights?\s*[?.!]*\s*$",
      "Grow light hours: 14 to 16 hours a day for seedlings and leafy greens, then 8 hours of dark (they need the dar"
      "k too). A cheap plug-in timer keeps it steady."),
     (r"\bwhen (?:should|do|can) (?:i|we|you) (?:transplant|plant out|move|pot up) (?:my |the )?seedlings\b",
@@ -2472,6 +2472,28 @@ _STARTS = r"\b(?:seedlings?|seedling's|starts|transplants|seed ?trays?|flats|soi
 
 SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is; checked first of all, each
     # sweep 383: planning the garden in January (each went to the model)
+    # sweep 403: seed starting indoors (each went to the model)
+    (r"\b(?:need|use|want)\b[^?]*\b(?:a )?(?:heat|heating|seedling) mats?\b|\bheat mats?\b[^?]*\b(?:need|worth|for seeds?)\b",
+     "A heat mat: worth it for warm-weather crops started in a cool room. Peppers, tomatoes, eggplant and melons "
+     "sprout fastest at 75 to 85 F soil, and peppers can sit for weeks in a cold room. Lettuce, onions, brassicas and "
+     "most flowers don't need one. Use it with a thermostat if you can, and take the tray off as soon as most have "
+     "sprouted, or they stretch and dry out."),
+    (r"^(?![^?]*\b(?:make|making|homemade|mold\w*|fuzz\w*|white)\b)[^?]*\b(?:what|which|best)\b[^?]*\b(?:soil|mix|potting)\b"
+     r"[^?]*\b(?:seed[- ]?start\w*|starting seeds)\b",
+     "Seed-starting soil: a fine, light, sterile seed-starting mix (peat or coir with vermiculite or perlite), "
+     "moistened before you fill the cells. Not garden soil, which packs down and carries the fungus that causes damping "
+     "off, and not regular potting mix with chunks and slow-release fertilizer. Home mix: equal parts coir or peat, "
+     "vermiculite and sifted compost. Feed seedlings at half strength once they have true leaves."),
+    (r"\b(?:thin|thinning)\b[^?]*\bseedlings?\b|\bseedlings?\b[^?]*\bthin\w*\b",
+     "Thinning seedlings: yes, to one per cell or to the spacing on the packet, once they have their first true "
+     "leaves. Snip the extras at the soil line with small scissors instead of pulling, so the roots of the one you "
+     "keep aren't torn. Keep the strongest. Crowded seedlings stay weak and leggy, and grow into stunted plants. The "
+     "thinnings of greens, beets and radishes are good to eat."),
+    (r"\b(?:start|grow|plant|sow)\w*\b[^?]*\bonions?\b[^?]*\bfrom seeds?\b|\bonion seeds?\b[^?]*\b(?:start|indoors|when)\b",
+     "Onions from seed: yes, and you get far more varieties than as sets. Sow indoors 10 to 12 weeks before your "
+     "last frost, thickly in a tray, 1/4 in deep. Give them grow lights 14 to 16 hours, and trim the tops to about "
+     "4 in whenever they flop, which thickens them. Harden off and plant out 2 to 4 weeks before the last frost, 4 "
+     "to 6 in apart. Pick a long-day variety in the north, short-day in the south."),
     (r"^(?![^?]*\b(?:how (?:far|high|close|long|many hours)|height|distance|hours)\b)(?:[^?]*\b(?:do|does|should)\b[^?]*\b(?:need|use|get)\b[^?]*"
      r"\b(?:grow ?lights?|shop lights?|a light)\b[^?]*\bseedlings?\b|[^?]*\bseedlings?\b[^?]*\bneed\b[^?]*\b(?:grow ?lights?|a light)\b|[^?]*"
      r"\bwindow\b[^?]*\b(?:enough|instead)\b[^?]*\bseedlings?\b)",  # its height or hours: the older rows
@@ -2499,7 +2521,7 @@ SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed start
      "crop's seed starting (\"when do I start tomatoes\"). Order seeds early: the popular ones sell out."),
     # row narrow (flopping onion seedlings aren't transplant shock, a cold frame too cold isn't how to build one)
     (_STARTS + r"[^?]*\b(?:fell over|falling over|keel\w* over|collaps\w*|pinched|thin and dark) (?:at|near|by) (?:the )?"
-     r"(?:soil|base|stem|soil line)\b|\bdamping[- ]off\b",
+     r"(?:soil|base|stem|soil line)\b|\bdamping[- ]off\b|\bseedlings?\b[^?]*\bfell over and died\b",
      "Seedlings falling over at the soil line, the stem pinched thin and dark: damping off, a fungus in wet, cool, "
      "still conditions. The ones down won't recover. Save the rest: let the mix dry a little between waterings and "
      "water from below, run a small fan for air, keep them warmer (70 F), and thin crowded ones. A dusting of "
@@ -2547,7 +2569,7 @@ SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed start
 
 def grow_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The growing guidance or trouble his words ask about (`SEEDLINGS_THREE`, seed starting said as it
-    is, first of all: damping off, flopping onion seedlings, gnats and mold in trays, curled cucumber seedlings, soil
+    is, first of all: a heat mat, seed-starting soil, thinning and onions from seed (sweep 403); damping off, flopping onion seedlings, gnats and mold in trays, curled cucumber seedlings, soil
     blocks drying, frosted transplants, a cold frame too cold, hardening off gone wrong, brown edges: sweep 160;
     `SEEDLINGS_TWO`, seed starting and the greenhouse
     said as they are: gnats, slow peppers, aphids and whiteflies, starts too big, grow light height, cucumbers not

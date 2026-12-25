@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 403: seed starting indoors (the model's): core/crop_growing's grow light hours and distance, damping off and
+    # watering seedlings (answers no route reached) and new SEEDLINGS_THREE rows (a heat mat, the soil, thinning, onions)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long under (?:the )?grow lights?|how (?:close|far|high) should (?:the |my )?grow "
+                             r"lights? be|(?:my |the )?seedlings (?:fell|fall) over and died|do (?:i|we) need a heat mat(?: for (?:my )?"
+                             r"seeds)?|what (?:soil|mix) (?:for|to use for|should i use for) (?:seed[- ]?starting|starting seeds)|should "
+                             r"(?:i|we) thin (?:my |the |out )?(?:my )?seedlings|how often (?:do|should) (?:i|we) water (?:my |the )?seedlings|"
+                             r"can (?:i|we|you) (?:start|grow) onions from seeds?)\s*[?.!]*\s*$", re.I), True),
     # sweep 402: the wood shop in winter (the model's): core/shop_facts' cold finishing, a cupped board, acclimating and
     # keeping the shop warm (answers no route reached) and new WINTER_SHOP rows (the shop's temperature for finishing,
     # flattening a board)
