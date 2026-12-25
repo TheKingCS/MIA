@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 398: butchering day (the model's): a pig's butcher age and weight (core/animal_facts answers no route reached)
+    # and new HOG_DAY rows (hanging pork, the head, butchering in winter)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when is (?:a |my |the )?(?:pig|hog) ready (?:to|for) butcher(?:ing)?|how much (?:does|"
+                                r"should) (?:a |my |the )?(?:pig|hog) weigh (?:at|for) butcher(?:ing)?|how long (?:should|do|does) "
+                                r"(?:i |you )?(?:hang )?(?:the )?(?:pork|hog|pig)(?: carcass)? (?:hang|be hung)?|what (?:do|should|can) (?:i|we) "
+                                r"do with (?:the )?(?:pig'?s|hog'?s) head|can (?:i|we) butcher (?:a |the |my )?(?:pig|hog) in (?:the )?"
+                                r"winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 397: lambing season (the model's): core/animal_facts' lambing prep (an answer no route reached) and new LAMBING
     # (tube-feeding); "should I shear before lambing" is reshaped to the shearing answer, which says when
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) (?:need|have) for lambing|how (?:do|can|should) (?:i|we) "

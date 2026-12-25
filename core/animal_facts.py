@@ -4040,6 +4040,25 @@ LAMBING = (  # sweep 397: lambing season (each went to the model), checked with 
 )
 
 
+HOG_DAY = (  # sweep 398: butchering day (each went to the model or "which animal?"), checked with RABBITS_COLD, first
+    (r"\bhow long\b[^?]*\b(?:pork|hogs?|pigs?|carcass)\b[^?]*\bhang\w*\b|\bhang\w*\b[^?]*\b(?:pork|hog|pig) (?:carcass|meat)\b|\bag(?:e|ing) pork\b",
+     "Hanging pork: much shorter than beef, since pork doesn't gain from aging and its fat goes off. Chill the halves "
+     "overnight, 24 hours at most, at 34 to 40 F, so the meat firms up and cuts cleanly, then cut and wrap or cure. "
+     "Below freezing it can't set right and turns tough; above 40 F it spoils. No cold room: cut it the same day, "
+     "and chill the pieces on ice."),
+    (r"\b(?:pig'?s?|hog'?s?) head\b|\bhead cheese\b",
+     "A pig's head: head cheese (souse) is the classic. Simmer the head (ears, snout and jowls too) with onion, "
+     "bay and peppercorns 3 to 4 hours until the meat falls off; pick the meat, chop it, season it and pack it in a "
+     "loaf pan with some of the strained broth, which sets to a jelly when chilled. The jowls also make guanciale or "
+     "jowl bacon (cured like bacon), and the cheeks braise beautifully. The rest goes to stock or the dogs, cooked."),
+    (r"\bbutcher\w*\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\bwinter\b|\bwinter\b[^?]*\bbutcher\w*\b[^?]*\b(?:pigs?|hogs?)\b|\bbutcher\w*\b[^?]*\b(?:pigs?|hogs?)\b[^?]*\bcold\b",
+     "Butchering a hog in winter: yes, it's the traditional time. A day of 28 to 40 F is ideal: the carcass chills "
+     "fast with no flies, and hangs overnight without a cooler. Too cold and it freezes before it sets, so cover it "
+     "or move it into a shed below about 25 F. Keep the scald water hot (145 to 150 F) longer on a cold day, and keep "
+     "the meat from freezing until it's cut and wrapped."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
@@ -5359,7 +5378,8 @@ _ASKS_CARRYING = re.compile(
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
-    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb, `LAMBING`: sweep 397):
+    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb, `LAMBING`: sweep 397, and butchering day,
+    `HOG_DAY`: sweep 398):
     worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
@@ -5379,7 +5399,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
