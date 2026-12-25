@@ -4029,6 +4029,17 @@ HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for
 )
 
 
+LAMBING = (  # sweep 397: lambing season (each went to the model), checked with RABBITS_COLD, first in `say`
+    (r"\btube[- ]?feed\w*\b[^?]*\b(?:lambs?|kids?|calf|calves)\b|\b(?:lambs?|kids?|calf|calves)\b[^?]*\btube[- ]?feed\w*\b|\btub(?:e|ing) (?:a |the )?(?:lamb|kid)\b",
+     "Tube-feeding a lamb: only one that's warm (its mouth warm inside) but too weak to suck; a chilled lamb is "
+     "warmed first, or the milk sits and kills it. Measure the tube from the mouth to the last rib and mark it. Hold "
+     "the lamb upright, slide the tube gently over the tongue and down the left side; it should go easily, and the "
+     "lamb shouldn't cough. Feel for it in the neck (two firm tubes means it's in the gullet). Then let colostrum, "
+     "warmed to body heat, run in by gravity: about 50 ml per kg, up to 4 times a day. Pinch the tube as you pull "
+     "it out. Have someone show you the first time if you can."),
+)
+
+
 def bee_answer(words: str) -> Optional[str]:
     """Pure logic. Keeping bees as his words ask (`BEES_FOUR`, a fourth round's narrow rows for brood, drones and
     selling honey, first, then `BEES_TWO`, the third round, and `BEES_HOW`, swarm signs and preventing swarms
@@ -5348,7 +5359,8 @@ _ASKS_CARRYING = re.compile(
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
-    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395): worming, the coop and a pig's
+    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb, `LAMBING`: sweep 397):
+    worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
@@ -5367,7 +5379,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)

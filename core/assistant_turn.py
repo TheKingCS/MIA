@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 397: lambing season (the model's): core/animal_facts' lambing prep (an answer no route reached) and new LAMBING
+    # (tube-feeding); "should I shear before lambing" is reshaped to the shearing answer, which says when
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) (?:need|have) for lambing|how (?:do|can|should) (?:i|we) "
+                                r"tube[- ]?feed (?:a |the |my )?(?:lamb|kid)|when should (?:i|we) shear (?:my |the |our )?(?:sheep|ewes))"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 396: Christmas Day in the kitchen (the model's): core/kitchen_making's new HOLIDAY_TABLE rows (prime rib, au
     # jus, a frozen turkey, keeping mashed potatoes warm, eggnog and raw eggnog, a gingerbread house, reheating prime rib,
     # cookie dough) and its cookies' keeping
@@ -14948,7 +14953,7 @@ def reshaped(prompt: str, now=None) -> str:
     make turkey stock" (sweep 367; the leftover bones too, sweep 379); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
     the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
     with it (sweep 378); a reminder "at midnight" or "at noon" as at 12 am or 12 pm (sweep 380); a crop in the same spot as
-    last year as where it was (sweep 383)."""
+    last year as where it was (sweep 383); shearing before lambing as when to shear (sweep 397)."""
     said = prompt or ""
     greeted = re.match(r"^\s*(?:good (?:morning|afternoon|evening)|hi|hello|hey|morning)(?:,? mia)?\s*[,!.]+\s*(?P<rest>\S.{5,})$",
                        said, re.I)
@@ -15064,6 +15069,9 @@ def reshaped(prompt: str, now=None) -> str:
                     r"area|row) (?:as|they were in) last year\s*[?.!]*\s*$", said, re.I)
     if same:
         return f"can I {same.group('how')} {same.group('crop')} where they were last year"
+    # sweep 397: "should I shear before lambing" asks when to shear, the shearing answer's
+    said = re.sub(r"^(\s*(?:hey mia,? )?)should (?:i|we) shear (?:my |the |our )?(?:sheep |ewes )?before lambing(\s*[?.!]*\s*)$",
+                  r"\1when should I shear my sheep\2", said, flags=re.I)
     # sweep 380: "remind me to call mom at midnight" or "... at noon" (the model's: "at 12 am" was read) is said by the hour
     if re.match(r"^\s*(?:hey mia,?\s+)?(?:remind me|set (?:a |an )?(?:reminder|alarm))\b[^?]*\bat (?:midnight|noon)\b", said, re.I):
         said = re.sub(r"\bat midnight\b", "at 12 am", re.sub(r"\bat noon\b", "at 12 pm", said, flags=re.I), flags=re.I)
