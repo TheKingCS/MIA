@@ -354,6 +354,26 @@ FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (
 
 SUGARBUSH = (
     # a seventy-eighth mixed day (2026-12-15): sugaring and foraging, said as they are
+    # sweep 401: maple sugaring (each went to the model or got another answer)
+    (r"\bhow many taps\b[^?]*\b(?:a |one |each |per |the |my )?(?:maple )?trees?\b|\btaps? per (?:maple )?tree\b",
+     "Taps on a maple go by its width at chest height: under 10 in across, none yet; 10 to 17 in, one tap; 18 to "
+     "24 in, two; 25 in and up, three at most. Tell me a tree's width (\"a 20 inch tree\") and I'll say. Put each "
+     "season's hole a hand's width to the side and above or below last year's, away from old scars."),
+    (r"\b(?:drill\w*|tap) holes?\b[^?]*\b(?:deep|depth|size|big|wide)\b|\bhow deep\b[^?]*\btap\w*\b|\bwhat size (?:bit|drill)\b[^?]*\btap",
+     "Drilling a tap hole: a 5/16 in bit for the small health spouts most use now (7/16 in for the old big ones), "
+     "about 1.5 in deep into the white wood (2 in at most), angled slightly upward so the sap runs out. Go 2 to 4 "
+     "ft up, on the side with a big root or limb below, and stop if the shavings come out brown: that's dead wood. "
+     "Tap the spout in gently with a hammer until it's snug; driving it hard splits the bark."),
+    (r"\b(?:drink\w*|safe to drink)\b[^?]*\b(?:maple |birch )?sap\b|\bsap\b[^?]*\b(?:drink\w*|safe to drink)\b",
+     "Drinking maple sap: yes, fresh sap is a lightly sweet water, and many sugarers drink it straight from the "
+     "bucket. Drink it the day it's collected and kept cold, from clean spouts and buckets; it sours like milk "
+     "within a few days when it's warm. If it's cloudy, smells sour or feels slimy, don't drink it. Heating it to a "
+     "simmer first makes it safe to keep in the fridge a few more days."),
+    (r"\bwhen\b[^?]*\b(?:maple )?syrup\b[^?]*\b(?:done|ready|finished)\b|\bhow (?:do|can) (?:i|you) (?:know|tell)\b[^?]*\b(?:maple )?syrup\b[^?]*\b(?:done|ready)\b",
+     "Maple syrup is done at 7 F above the temperature water boils where you are (about 219 F at sea level; boil "
+     "water that day to find it, since it moves with the weather). Other signs: it sheets off a spoon in a curtain "
+     "instead of dripping, and a hydrometer reads 66 to 67 Brix hot. Pull it right at the mark: thinner spoils, "
+     "thicker crystallizes in the jar. Filter it hot and jar it hot, at 180 to 185 F."),
     (r"\bsap\b[^?]*\b(?:stopped|quit|isn'?t|is not|not|won'?t|slowed|slowing) (?:running|flowing|dripping|coming)\b|\bsap\b[^?]*\b(?:stopped|quit|slowed down)\s*[?.!]*\s*$",
      "Sap runs on a freeze and thaw swing, days around 40 F after nights in the 20s, so it stops when nights "
      "stay above freezing or days stay below it. A cold snap only pauses it: it runs again when it thaws. A "
@@ -1729,7 +1749,8 @@ DEEP_COLD = (  # sweep 393: ice fishing and the woods in deep cold (each went to
 
 
 def woods_rule(context, words: str = "") -> Optional[str]:
-    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts, then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
+    """Pure logic. The woods' or the hunt's rule of thumb his words ask about (`FALL_WOODS`, getting the firewood in and splitting kindling, first, then `SUGARBUSH`, maple sap and nuts (sweep 401's first: taps a tree takes, the tap hole, drinking sap
+    and when syrup is done; cloudy sap keeps the keeping answer), then `NAV`, finding your way and being found, then `TREEWORK`, felling and bucking, then
     `FISH`, fishing and trapping, then `KNOTS`, knots and rope, first, then `RULES`, then `CAMP`, camping and hiking,
     then `HUNT_TWO`, hunting and fishing troubles said as they are (sweep 130: bait stolen, fish lost, finding deer,
     being seen, sighting in, a fogged scope, a miss, a deer that ran, a wobbly stand, buck fever, turkeys, rabbits,

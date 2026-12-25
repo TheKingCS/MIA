@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 401: maple sugaring (the model's, or another answer): new first rows in core/woods_rules' SUGARBUSH (taps a
+    # tree takes, the tap hole, drinking sap, when syrup is done)
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how many taps (?:can|should|does) (?:a|one|each|my|the) (?:maple )?tree (?:have|take|"
+                              r"get)|how deep (?:do|should) (?:i|we|you) drill (?:a |the )?tap ?holes?|can (?:i|we|you) drink (?:maple )?"
+                              r"sap|when is (?:the )?"
+                              r"(?:maple )?syrup (?:done|ready|finished))\s*[?.!]*\s*$", re.I), True),
     # sweep 400: the orchard in late winter (the model's): core/land_rules' collecting scion wood and rabbits off young
     # trees (answers no route reached) and a new ORCHARD row (cankers)
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should) (?:i|we) (?:take|cut|collect|gather) scions?(?: wood)?|how (?:do|can) "
