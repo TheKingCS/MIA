@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 422: sheep in winter (the model's): core/animal_facts' winter shelter and foot rot (answers no route reached)
+    # and a new GOATS_COLD row (shearing before winter, which got "which animal?")
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?sheep need a (?:barn|shed|shelter) (?:in|for) (?:the )?winter|what(?:'s| is) "
+                                r"foot ?rot|should (?:i|we) shear (?:my |the |our )?(?:sheep )?(?:before|for|in) (?:the )?(?:winter|fall))\s*[?.!]*\s*$",
+                                re.I), True),
     # sweep 421: a winter's heating bill (the model's): core/house_fixes' air leaks, a ceiling fan, weatherstripping and
     # curtains (answers no route reached) and new WINTER_HOUSE rows (plastic on the windows, a heat pump in the cold)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) put plastic on (?:my |the |our )?windows|how (?:do|can) (?:i|we) find "

@@ -3926,6 +3926,12 @@ DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked wit
 
 GOATS_COLD = (  # sweep 418: goats in winter (each went to the model; the Christmas tree got "which animal?"),
     # checked with the other winter rows, first in `say`
+    # sweep 422: shearing before winter (it got "which animal?"); sheep are the only ones shorn
+    (r"\bshear\w*\b[^?]*\b(?:before|for|in) (?:the )?(?:winter|fall|autumn|cold)\b|\b(?:winter|fall)\b[^?]*\bshear\w*\b",
+     "Shearing before winter: no, for most wool sheep: shear in spring so they have a full fleece by the cold. Breeds "
+     "shorn twice a year (some long-wools) get the fall clip early, at least 6 to 8 weeks before hard cold, with a "
+     "cover comb or blade shears that leave some wool, plus more feed and a dry, draft-free shelter afterward. Hair "
+     "sheep shed on their own and never need it."),
     (r"\bwhen (?:do|does|will) (?:my |the |our )?(?:goats?|does?|nann(?:y|ies)) (?:usually )?kid\b|\bwhat time of year\b[^?]*\bgoats?\b[^?]*\bkid\w*\b|\bgoat kidding season\b",
      "When goats kid: about 150 days after she's bred (145 to 155). Most dairy and fiber breeds come into heat in "
      "the fall (September to January), so kids come late winter to spring; Nigerian Dwarfs, Boers and Pygmies can "
