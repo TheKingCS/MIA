@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 399: ducks and geese in winter (the model's): core/animal_facts' ducks in winter, geese's feed, a hissing goose
+    # and telling a drake (answers no route reached) and new GEESE_COLD (shelter)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my )?ducks need (?:a )?(?:heat lamp|pool|pond|heater|swimming water)(?: in "
+                                r"(?:the )?winter)?|how (?:do|can) (?:i|we) keep (?:the |my )?ducks?'? water from freezing|can ducks "
+                                r"swim in (?:the )?winter|what do geese eat(?: in (?:the )?winter)?|(?:my |the |our )?(?:goose|gander) "
+                                r"(?:is|keeps) hissing(?: at me)?|how (?:do|can) (?:i|you) tell (?:a )?duck from (?:a )?drake|do "
+                                r"geese need (?:a )?shelter(?: in (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 398: butchering day (the model's): a pig's butcher age and weight (core/animal_facts answers no route reached)
     # and new HOG_DAY rows (hanging pork, the head, butchering in winter)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when is (?:a |my |the )?(?:pig|hog) ready (?:to|for) butcher(?:ing)?|how much (?:does|"
