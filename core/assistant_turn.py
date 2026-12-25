@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 415: the greenhouse in winter (the model's): core/crop_growing's watering, cold frame, condensation (mold's
+    # row) and snow (the hoop house's row), the last two widened, and its new COVER rows (venting in winter, a propane heater)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:there'?s )?condensation (?:in|on) (?:the |my |our )?greenhouse|should (?:i|we) vent "
+                             r"(?:the |my |our )?greenhouse in (?:the )?winter|can (?:i|we) use a (?:propane|kerosene) heater in (?:the |"
+                             r"my |our )?greenhouse|(?:there'?s )?snow on (?:the |my |our )?greenhouse(?: roof)?|do (?:i|we) need to "
+                             r"water (?:in )?(?:the |my |our )?greenhouse in (?:the )?winter|what(?:'s| is) a cold ?frame)\s*[?.!]*\s*$",
+                             re.I), True),
     # sweep 414: the truck in winter (the model's): core/equipment_rules' block heater and a battery in the cold (answers
     # no route reached) and its new rows (tire pressure in winter, snow tires, winter diesel)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) plug in (?:the |my |our )?(?:truck'?s? )?block heater(?: tonight)?|"

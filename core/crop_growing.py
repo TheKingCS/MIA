@@ -924,6 +924,16 @@ HERB_GARDEN = (
 
 
 COVER = (
+    # sweep 415: the greenhouse in winter (each went to the model)
+    (r"\bvent\w*\b[^?]*\b(?:greenhouse|hoop ?house|high tunnel)\b[^?]*\b(?:winter|cold)\b|\b(?:greenhouse|hoop ?house)\b[^?]*\bvent\w*\b[^?]*\b(?:winter|cold)\b",
+     "Venting a greenhouse in winter: yes, a little, on sunny days. A closed greenhouse can pass 80 F at noon even in "
+     "January, and the trapped damp brings mold. Open the vents or the door when it's above about 75 F inside, and "
+     "close them by mid-afternoon to keep the day's heat for the night. On cloudy, freezing days keep it shut."),
+    (r"\b(?:propane|kerosene|gas|paraffin)\b[^?]*\bheaters?\b[^?]*\b(?:greenhouse|hoop ?house|high tunnel)\b|\b(?:greenhouse|hoop ?house)\b[^?]*\b(?:propane|kerosene)\b",
+     "A propane or kerosene heater in a greenhouse: only one vented to the outside, made for greenhouses. An unvented "
+     "one puts carbon monoxide in the air for anyone working inside, and ethylene and other fumes that yellow, curl "
+     "and drop leaves and blossoms. Crack a vent for its air, keep it clear of plastic and anything that burns, and "
+     "put a carbon monoxide alarm inside. Electric heaters on a thermostat and a GFCI outlet have none of that."),
     (r"\bcold ?frames?\b[^?]*\b(?:winter|use|using|open|vent)\b|\b(?:use|using)\b[^?]*\bcold ?frames?\b",
      "Using a cold frame in winter: sow or plant cold-hardy greens (spinach, mâche, kale, lettuce, scallions) by early "
      "fall so they're grown before the short days. Prop the lid open a few inches on any sunny day above about 40 F "
@@ -1026,12 +1036,13 @@ COVER = (
      "or plastic adds a layer of trapped air, keeping in heat for little light lost (bubble side to the glass). "
      "Insulate the north wall and the base solid (foam board, it gets little light anyway), seal drafts, use a double "
      "inflated plastic layer on a hoop house, and drape row cover over plants on the coldest nights."),
-    (r"\b(?:mold|mildew|botrytis|damping)\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:mold|mildew|humid\w*|condensation)\b",
+    (r"\b(?:mold|mildew|botrytis|damping)\b[^?]*\bgreenhouse\b|\bgreenhouse\b[^?]*\b(?:mold|mildew|humid\w*|condensation)\b|\bcondensation\b[^?]*\bgreenhouse\b",
      "Preventing mold in a greenhouse: move the air (a small fan running all the time), vent on every mild day even in "
      "winter, water in the morning at the soil, space plants so air passes, and pick off dead leaves and fallen "
      "flowers (gray mold, botrytis, starts on them). Anti-drip film stops condensation raining onto leaves. Remove "
      "moldy plants promptly."),
-    (r"\bsnow\b[^?]*\b(?:hoop ?house|high tunnel)s?\b|\b(?:hoop ?house|high tunnel)s?\b[^?]*\bsnow\b",
+    (r"\bsnow\b[^?]*\b(?:hoop ?house|high tunnel)s?\b|\b(?:hoop ?house|high tunnel)s?\b[^?]*\bsnow\b|\bsnow (?:on|off) (?:the |my |our )?greenhouse"
+     r"\b",  # a greenhouse's snow too: sweep 415
      "Keeping snow off a hoop house: a gothic (peaked) shape and taut plastic shed snow best. Knock snow off from "
      "inside with a soft broom as it falls, before it piles; keep a little heat on so it slides; brace the hoops with "
      "props in heavy snow; and clear the sides so the sliding snow has somewhere to go. Never stand under a sagging "
