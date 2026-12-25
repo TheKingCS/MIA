@@ -2642,7 +2642,8 @@ HOMEMADE = (
      "under-mixing (lye pockets), or getting too hot. If it zaps the tongue or shows white crystals or liquid pockets, "
      "don't use it on skin: grate it, and rebatch it in a slow cooker with a little water and extra oil (a calculator "
      "shows how much), or throw it away. Too cool or seized batter can crumble too." + LYE),
-    (r"\b(?:what|which|best)\b[^?]*\boils?\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:what|which|best) oils?\b",
+    (r"\b(?:what|which|best)\b[^?]*\boils?\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:what|which|best) oils?\b|\b(?:use|put)\b[^?]*\b(?:lard|tallow)"
+     r"\b[^?]*\bsoap\b",  # lard or tallow in soap: sweep 408
      "Oils for soap, by what each brings: coconut (big, bubbly lather and cleaning, keep it under 30%), olive "
      "(gentle and conditioning, a slower, softer bar), lard or tallow (a hard, creamy, long-lasting bar: the homestead's "
      "own), palm (hardness; sustainably sourced if any), castor (5% or so for a stable lather), shea or cocoa butter "
@@ -4201,7 +4202,7 @@ SOAP_TWO = (  # a hundred-and-sixty-first mixed day (2026-12-18): soap, candles 
      "Frosting on a candle (white crystals on the surface): soy wax does it naturally and it's only looks. Less of it: "
      "pour cooler (about 135 F for soy), warm the jars first, cool them slowly away from drafts, and don't over-stir. "
      "A heat gun or hair dryer passed over the top smooths it once."),
-    (r"\bcandles?\b[^?]*\b(?:pull\w*|pulled) away from (?:the )?(?:jar|glass|sides?|container)\b|\bwet spots?\b[^?]*\bcandles?\b",
+    (r"\bcandles?\b[^?]*\b(?:pull\w*|pulled) away from (?:the )?(?:jar|glass|sides?|container)\b|\bwet spots?\b[^?]*\bcandles?\b|\bcandles?\b[^?]*\bwet spots?\b",
      "A candle pulling away from the jar (wet spots): wax shrinks as it cools. Warm the jars before pouring (an oven "
      "on its lowest setting or a heat gun), pour a little cooler, cool them slowly away from drafts, and make sure the "
      "jars are clean and dry. It doesn't change how it burns."),

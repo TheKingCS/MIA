@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 408: soap and candles to sell (the model's): core/craft_rules' oils for soap (widened for lard and tallow),
+    # the lye's sums, soapmaking, a candle's wet spots (widened) and pricing soap (answers no route reached)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:use|put) (?:lard|tallow) in (?:my )?soap|how much lye (?:for|to) "
+                              r"(?:a|one|\d+) (?:pounds?|lbs?|ounces?|oz) of (?:oils?|fat|lard|tallow)|how (?:do|can) (?:i|we) make (?:tallow|lard) "
+                              r"soap|(?:my |the )?candle (?:has|got|is getting) wet spots(?: on the (?:glass|jar))?|how (?:do|should) "
+                              r"(?:i|we) price (?:my )?soap(?: to sell)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 407: cattle in winter (the model's): core/animal_facts' cow gestation and cattle minerals (answers no route
     # reached) and a new LAMBING row (getting ready for calving)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when do (?:cows|heifers|cattle) calve|what (?:do|should) (?:i|we) (?:need|have) "
