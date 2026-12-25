@@ -1154,6 +1154,15 @@ SHRUBS = (
 # 2026-12-13) black on apple leaves, fruit splitting and young trees through winter.
 ORCHARD = (
     # a fruit tree sweep (2026-12-13): black on apple leaves, peaches splitting, young trees through winter
+    # sweep 400: cankers on a fruit tree (the model's)
+    (r"\bcankers?\b[^?]*\b(?:fruit|apple|pear|peach|plum|cherry|apricot) ?trees?\b|\b(?:fruit|apple|pear|peach|plum|cherry|apricot) "
+     r"?trees?\b[^?]*\bcankers?\b",
+     "Cankers on a fruit tree: sunken, cracked or discolored patches of bark, often oozing (gummy amber ooze on "
+     "peaches, cherries and plums). Prune them out in dry weather, late winter for apples and pears, early summer "
+     "for stone fruit: cut a branch canker 6 to 12 in below the edge of the dead bark, and wipe the pruners in "
+     "rubbing alcohol between cuts. A canker on the trunk itself can only be cleaned to live bark and watched. Burn "
+     "or bin what you cut, never compost it. Cankers get in through wounds, frost cracks and bad cuts, so prune clean "
+     "just outside the branch collar and paint young trunks white against sunscald."),
     # a twenty-sixth mixed sweep (2026-12-14): orchard and berry troubles said as they are
     # a forty-second mixed sweep, 2026-12-15: orchard and fruit troubles said as they are
     # a hundred-and-second mixed day (2026-12-16): berries, grapes, rhubarb and asparagus said as they are

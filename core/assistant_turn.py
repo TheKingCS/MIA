@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 400: the orchard in late winter (the model's): core/land_rules' collecting scion wood and rabbits off young
+    # trees (answers no route reached) and a new ORCHARD row (cankers)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|should) (?:i|we) (?:take|cut|collect|gather) scions?(?: wood)?|how (?:do|can) "
+                             r"(?:i|we) (?:protect|keep) (?:my |the |young |fruit )*trees (?:from|safe from) rabbits(?: in (?:the )?winter)?|"
+                             r"(?:my|the|our) (?:fruit|apple|pear|peach|plum|cherry) trees? (?:has|have|got) (?:a )?cankers?)\s*[?.!]*\s*$",
+                             re.I), True),
     # sweep 399: ducks and geese in winter (the model's): core/animal_facts' ducks in winter, geese's feed, a hissing goose
     # and telling a drake (answers no route reached) and new GEESE_COLD (shelter)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my )?ducks need (?:a )?(?:heat lamp|pool|pond|heater|swimming water)(?: in "

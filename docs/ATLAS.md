@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3099 files, 604,093 lines; 3099 files describe themselves; 29,999 of 30,146 classes and functions are documented.
+3100 files, 604,130 lines; 3100 files describe themselves; 30,001 of 30,148 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 337,337 lines; 13,867 of 13,945 classes and functions documented
+973 files, 337,352 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1702 files, 179,839 lines; 13,680 of 13,749 classes and functions documented
+1703 files, 179,861 lines; 13,682 of 13,751 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2006,6 +2006,7 @@
 - `tests/test_mixed_day_sweep_forty_three.py`: The forty-third mixed day sweep: car and truck troubles said as they are.
 - `tests/test_mixed_day_sweep_forty_two.py`: The forty-second mixed day sweep: orchard and fruit troubles said as they are.
 - `tests/test_mixed_day_sweep_four.py`: The fourth mixed day sweep: 30 more everyday homestead questions, the five the model had each given its own answer.
+- `tests/test_mixed_day_sweep_four_hundred.py`: tests/test_mixed_day_sweep_four_hundred.py — mixed day sweep 400, the orchard in late winter.
 - `tests/test_mixed_day_sweep_fourteen.py`: The fourteenth mixed day sweep: 30 minor injuries said as they are, each to its first aid, none kept as done.
 - `tests/test_mixed_day_sweep_nine.py`: The ninth mixed day sweep: 30 household problems said as they are, each to its own answer, and a gas smell heard.
 - `tests/test_mixed_day_sweep_nineteen.py`: The nineteenth mixed day sweep: 30 shop troubles said as they are, each to its answer.
