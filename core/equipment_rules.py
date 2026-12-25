@@ -756,6 +756,21 @@ RULES = (
      "lugging under load); blue means it's burning oil (worn rings or valve seals, or overfilled oil in a small "
      "engine); white that clears when warm is normal on a cold diesel, but white that stays, with a sweet smell, can be "
      "coolant from a head gasket. Check the air filter and the oil level first."),
+    # sweep 414: the truck in winter (each went to the model)
+    (r"^(?![^?]*\b(?:bike|bicycle|tractor|mower)\b)(?:[^?]*\btire pressure\b[^?]*\b(?:winter|cold|snow)\b|[^?]*\b(?:winter|cold)\b[^?]*\btire pressure\b)",
+     "Tire pressure in winter: the same number as always, the one on the sticker inside the driver's door (not the "
+     "maximum on the tire). Cold drops it about 1 psi for every 10 F, so check it once a month cold, before driving, "
+     "and top it up; a tire low in the cold wears and grips worse. Never let air out for snow: it doesn't add grip."),
+    (r"\b(?:need|get|worth|should i (?:get|buy|put on))\b[^?]*\b(?:snow|winter) tires\b|\b(?:snow|winter) tires\b[^?]*\b(?:worth it|need|vs|or all[- ]season)\b",
+     "Snow tires: worth it where winter means regular snow, ice or temperatures under about 45 F, even with 4WD (4WD "
+     "helps you go, not stop or turn). Their soft rubber and deep siping grip on cold roads where all-seasons harden. "
+     "Put on all four, from late fall to spring, on their own wheels if you can, and look for the mountain-snowflake "
+     "mark. Mild winters with plowed roads: good all-weather tires (with the same mark) will do."),
+    (r"\b(?:winter|#1|no\.? ?1|number (?:1|one)|blended) diesel\b(?![^?]*\bgell?\w*\b)",
+     "Winter diesel: yes, in the cold. Stations sell a winter blend (number 2 cut with number 1 or treated) from about "
+     "October; it's the easiest fix, a little less power and mileage. For farther below zero, or a tank filled in "
+     "summer, add an anti-gel additive before the fuel gets cold (it can't undo gel once it's formed), keep the tank "
+     "full and drain the water separator."),
     (r"\bblock heaters?\b",
      "A block heater is a small electric heater in the engine block (or the lower hose) that warms the coolant, so a "
      "diesel or gas engine starts easier in the cold and wears less. Plug it in 2 to 4 hours before starting when it's "

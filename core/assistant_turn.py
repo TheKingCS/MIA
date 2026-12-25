@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 414: the truck in winter (the model's): core/equipment_rules' block heater and a battery in the cold (answers
+    # no route reached) and its new rows (tire pressure in winter, snow tires, winter diesel)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) plug in (?:the |my |our )?(?:truck'?s? )?block heater(?: tonight)?|"
+                                  r"what tire pressure (?:in|for) (?:the )?(?:winter|cold)|do (?:i|we) need (?:snow|winter) tires|(?:my |"
+                                  r"the |our )?(?:truck |car )?battery died in the cold|should (?:i|we) (?:use|get|run) winter diesel)"
+                                  r"\s*[?.!]*\s*$", re.I), True),
     # sweep 413: the wood stove (the model's): core/fix_rules' stove smoking into the house (an answer no route reached)
     # and core/woods_rules' new DEEP_COLD rows (the stove's temperatures, after a chimney fire)
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?why (?:is|does) (?:my |the |our )?(?:wood ?stove|stove|fireplace) (?:keep )?smok(?:e|ing) "
