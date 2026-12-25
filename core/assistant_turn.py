@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 418: goats in winter (the model's): core/animal_facts' pregnancy signs and minerals (answers no route reached)
+    # and new GOATS_COLD rows (when goats kid, blanketing, a Christmas tree)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when do (?:goats|does) kid|how (?:do|can) (?:i|you) (?:know|tell) (?:if )?(?:my |the |"
+                                r"our )?(?:goat|doe) is pregnant|should (?:i|we) (?:blanket|put coats on) (?:my |the |our )?goats|can goats "
+                                r"eat (?:old )?christmas trees|what minerals do goats need)\s*[?.!]*\s*$", re.I), True),
     # sweep 417: bread in winter (the model's): core/kitchen_making's hard crust (widened to "so hard") and new BAKING_DAY
     # rows (the oven's heat for bread, keeping a starter in the fridge)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:what temp(?:erature)? (?:do|should) (?:i|we|you) bake bread(?: at)?|how (?:do|should) "

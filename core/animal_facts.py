@@ -3924,6 +3924,27 @@ DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked wit
 )
 
 
+GOATS_COLD = (  # sweep 418: goats in winter (each went to the model; the Christmas tree got "which animal?"),
+    # checked with the other winter rows, first in `say`
+    (r"\bwhen (?:do|does|will) (?:my |the |our )?(?:goats?|does?|nann(?:y|ies)) (?:usually )?kid\b|\bwhat time of year\b[^?]*\bgoats?\b[^?]*\bkid\w*\b|\bgoat kidding season\b",
+     "When goats kid: about 150 days after she's bred (145 to 155). Most dairy and fiber breeds come into heat in "
+     "the fall (September to January), so kids come late winter to spring; Nigerian Dwarfs, Boers and Pygmies can "
+     "breed most of the year. Breeding in October gives March kids, after the worst cold and with grass coming. "
+     "Mark the breeding date and she's due 5 months later."),
+    (r"\b(?:blanket|jacket|sweater)\w*\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\b(?:blanket|jacket|sweater)s?\b|\bcoats? on (?:my |the |our )?goats?\b",  # "need a coat" stays sweep 357's
+     "Blanketing goats: healthy grown goats don't need one; a coat flattens the fluffy undercoat that keeps them warm, "
+     "and a wet blanket chills. Give them a dry, draft-free shed with deep bedding and plenty of hay (digesting hay is "
+     "what heats them). A coat helps a newborn kid in hard cold, a thin, old or sick goat, or one just clipped: take "
+     "it off on warm days, keep it dry, and check under it for sores."),
+    (r"^(?![^?]*\b(?:ornaments?|tinsel|lights?|wires?|hooks?|ate|swallowed|got into)\b)(?:[^?]*\bgoats?\b[^?]*\bchristmas trees?\b|[^?]*"
+     r"\bchristmas trees?\b[^?]*\bgoats?\b)",
+     "A Christmas tree for goats: yes, they love it, if it's a plain cut pine, fir or spruce with no spray, flocking, "
+     "flame retardant or preservative, and every ornament, tinsel, hook and wire off. A whole tree at once can upset "
+     "the rumen; give some branches a day. Never yew, cedar treated with chemicals, or anything with fake snow on it. "
+     "Pregnant does: go easy, since a lot of pine needles may cause problems."),
+)
+
+
 def hen_answer(words: str) -> Optional[str]:
     """Pure logic. The flock's everyday care his words ask (`COOP_COLD`, the coop in deep winter: frost inside,
     scratch, a frozen egg and space per bird, sweep 404, first; `HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
@@ -5466,7 +5487,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb and getting ready for calving, `LAMBING`: sweeps 397 and 407, and butchering day,
     `HOG_DAY`: sweep 398, geese in winter, `GEESE_COLD`: sweep 399, and the coop in deep
     winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg, and dogs in winter, `DOGS_COLD`:
-    sweep 410):
+    sweep 410, and goats', `GOATS_COLD`: sweep 418):
     worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
@@ -5486,7 +5507,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD + COOP_COLD + DOGS_COLD if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD + COOP_COLD + DOGS_COLD + GOATS_COLD if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
