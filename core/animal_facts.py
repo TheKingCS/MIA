@@ -4052,6 +4052,14 @@ HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for
 
 
 LAMBING = (  # sweep 397: lambing season (each went to the model), checked with RABBITS_COLD, first in `say`
+    # sweep 407: calving (it got "which animal?")
+    (r"\b(?:need|have|ready|prepare|prep|kit|supplies)\b[^?]*\bcalving\b|\bcalving (?:kit|supplies|season)\b",
+     "Getting ready for calving: a month ahead, the cows' scours and clostridial vaccines (by your vet's plan) and good "
+     "feed and minerals, and a clean, dry, sheltered spot or pen. The kit: OB gloves and lube, calving chains or "
+     "straps with handles, iodine for navels, towels, a bottle and tube feeder with frozen or powdered colostrum, a "
+     "flashlight, and your vet's number. Normal: feet then nose within 30 minutes to an hour of the water bag; "
+     "a heifer pushing an hour (a cow 30 minutes) with no progress, a tail, a head with no feet, or feet upside down "
+     "is the time to call the vet."),
     (r"\btube[- ]?feed\w*\b[^?]*\b(?:lambs?|kids?|calf|calves)\b|\b(?:lambs?|kids?|calf|calves)\b[^?]*\btube[- ]?feed\w*\b|\btub(?:e|ing) (?:a |the )?(?:lamb|kid)\b",
      "Tube-feeding a lamb: only one that's warm (its mouth warm inside) but too weak to suck; a chilled lamb is "
      "warmed first, or the milk sits and kills it. Measure the tube from the mouth to the last rib and mark it. Hold "
@@ -5409,7 +5417,7 @@ _ASKS_CARRYING = re.compile(
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
-    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb, `LAMBING`: sweep 397, and butchering day,
+    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb and getting ready for calving, `LAMBING`: sweeps 397 and 407, and butchering day,
     `HOG_DAY`: sweep 398, geese in winter, `GEESE_COLD`: sweep 399, and the coop in deep
     winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg):
     worming, the coop and a pig's

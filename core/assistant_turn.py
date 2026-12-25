@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 407: cattle in winter (the model's): core/animal_facts' cow gestation and cattle minerals (answers no route
+    # reached) and a new LAMBING row (getting ready for calving)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when do (?:cows|heifers|cattle) calve|what (?:do|should) (?:i|we) (?:need|have) "
+                                r"(?:for|ready for) calving|do (?:cows|cattle) need minerals(?: in (?:the )?winter)?)\s*[?.!]*\s*$",
+                                re.I), True),
     # sweep 406: clearing snow (the model's): core/equipment_rules' snowblower rows (a clogged chute, throwing weak, shear
     # pins, widened), plowing with a tractor and a new storage row; ice without salt (an answer no route reached) and core/offgrid_rules' new salt-on-the-driveway and sticking-shovel rows
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:clear|unclog|unjam) (?:a |the |my )?(?:clogged |jammed )?"
