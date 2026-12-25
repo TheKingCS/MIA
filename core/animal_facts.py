@@ -2340,7 +2340,7 @@ FOWL_TWO = (
      "seed or splinter, and keep her warm and eating. Bubbles in the eye, sneezing or rattly breathing mean a "
      "respiratory disease that stays in a flock: ask your vet about a test and treatment before you add or sell "
      "birds."),
-    (r"\bcoop\b[^?]*\b(?:damp|wet|humid|moist|condensation|frosty inside)\b",
+    (r"\bcoop\b[^?]*\b(?:damp|wet|humid|moist|condensation|frosty inside)\b|\bkeep\b[^?]*\bcoop\b[^?]*\bdry\b",  # keeping it dry: sweep 423
      "A damp coop sickens chickens: it brings frostbite, breathing trouble and coccidiosis. The cure is air: about a "
      "square foot of vent per bird up high, above the roosts so no draft blows on them, open even in winter. Fix spills "
      "(raise the waterer, put it on a tray or outside), add dry litter and turn it, and keep heat lamps out; they add "
@@ -3810,7 +3810,8 @@ HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock sa
      r"off) (?:the |her )?(?:nest|eggs)|sits? on the nest all day)\b|\bbroody\b",
      BROODY),  # the older answer, now reached when said as she sits
     (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\b(?:won'?t|don'?t|will not) (?:come|go|step) out(?:side)?\b[^?]*\bsnow\b|\b(?:chickens?|hens?)\b[^?]*\b"
-     r"(?:afraid|scared) of (?:the )?snow\b",
+     r"(?:afraid|scared) of (?:the )?snow\b|\b(?:chickens?|hens?|flock)\b[^?]*\b(?:go|be|let\w*)\b[^?]*\bout\w*\b[^?]*\bin (?:the )?snow\b",
+     # can they go out in it: sweep 423
      "Many hens won't walk on snow: it's new, bright and cold on their feet. That's fine for a few days if the coop is "
      "roomy, with food and water inside. To coax them out: shovel a patch of the run down to the ground, or spread "
      "straw or wood chips over the snow, and toss some scratch on it. A roof or tarp over part of the run keeps a "

@@ -3870,7 +3870,7 @@ _OWN_TOOLS = (
     ("why_hens_not_laying", re.compile(r"^(?!.*\b(?:neighbou?r'?s?|book|video|sheep|cows?|goats?|so much|more)\b)(?:.*\b(?:why|"
                                        r"how come)\b.{0,40}\b(?:hens?|chickens?|flock|girls)\b.{0,30}\b(?:not|aren'?t|isn'?t|"
                                        r"stopped|stop|quit|haven'?t been) laying\b|.*\b(?:my|our|the) (?:hens?|chickens?|flock)\b"
-                                       r".{0,15}\b(?:stopped|quit|(?:are|is) not|aren'?t|isn'?t|haven'?t been) laying\b(?! (?:in|on|under|"
+                                       r".{0,15}\b(?:stopped|quit|(?:are|is) not|aren'?t|isn'?t|haven'?t been) laying\b(?! (?:in(?! (?:the )?(?:winter|cold|fall|autumn)\b)|on|under|"
                                        r"outside|behind|where))|"
                                        # "the hens aren't laying" (sweep 216: it went to the model)
                                        r".*\bwhy (?:am|are) (?:i|we) not getting (?:any |"
@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 423: chickens in winter (the model's): "stopped laying in winter" is why_hens_not_laying's (sweep 216's
+    # route let a season through), chickens in the snow and a dry coop are core/animal_facts' older answers (widened), and frozen
+    # eggs its egg-freezing answer, which no route reached
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:my |the |our )?(?:chickens|hens) (?:go|be) out(?:side)? in (?:the )?snow|how (?:do|can) "
+                                r"(?:i|we) keep (?:my |the |our )?(?:chicken )?coop dry(?: in (?:the )?winter)?|why (?:are|did) (?:my |the |our )?eggs "
+                                r"(?:frozen|freeze))\s*[?.!]*\s*$", re.I), True),
     # sweep 422: sheep in winter (the model's): core/animal_facts' winter shelter and foot rot (answers no route reached)
     # and a new GOATS_COLD row (shearing before winter, which got "which animal?")
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?sheep need a (?:barn|shed|shelter) (?:in|for) (?:the )?winter|what(?:'s| is) "
