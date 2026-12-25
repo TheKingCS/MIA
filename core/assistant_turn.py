@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 421: a winter's heating bill (the model's): core/house_fixes' air leaks, a ceiling fan, weatherstripping and
+    # curtains (answers no route reached) and new WINTER_HOUSE rows (plastic on the windows, a heat pump in the cold)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) put plastic on (?:my |the |our )?windows|how (?:do|can) (?:i|we) find "
+                             r"(?:the )?(?:drafts|air leaks) in (?:my |the |our )?house|(?:is|are) (?:a )?heat pumps? (?:any )?good in "
+                             r"(?:the )?cold|should (?:i|we) run (?:my |the |our )?ceiling fans? in (?:the )?winter|how (?:do|can) (?:i|we) "
+                             r"seal around (?:my |the |our )?doors|do (?:thermal|insulated) curtains (?:really )?work)\s*[?.!]*\s*$",
+                             re.I), True),
     # sweep 420: the shop in the cold (the model's): core/shop_facts' finishing heat (widened to "too cold for") and new
     # WINTER_SHOP rows (spray paint, storing paint, tool batteries), glue in the cold (sweep 356's row, widened), and
     # core/craft_rules' compressor (widened to water)

@@ -898,6 +898,20 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (
+    # sweep 421: a winter's heating bill (each went to the model)
+    (r"^(?![^?]*\b(?:car|truck|van|vehicle|greenhouse|coop|camper|rv|tint\w*)\b)(?:[^?]*\b(?:plastic|film|shrink wrap|insulation kit)\b[^?]*"
+     r"\bwindows?\b|[^?]*\bwindows?\b[^?]*\b(?:plastic|insulation film|shrink (?:wrap|film))\b)",
+     "Plastic on the windows: worth it on old single-pane or drafty windows. A shrink-film kit costs a few dollars a "
+     "window and can cut the heat lost there by a quarter or more. Clean the frame, put the double-sided tape on the "
+     "inside trim, stretch the film over it, then shrink it tight with a hair dryer. On newer double-pane windows that "
+     "don't leak, it saves little; thermal curtains closed at night do about as much. Peel it off in spring."),
+    (r"^(?![^?]*\b(?:blow\w*|nois\w*|ic(?:e|ed|ing)|frozen|leak\w*|smell\w*|won'?t|not heating|broke\w*|trip\w*)\b)(?:[^?]*\bheat pumps?\b"
+     r"[^?]*\b(?:cold|winter|below (?:zero|freezing))\b|[^?]*\b(?:cold|winter)\b[^?]*\bheat pumps?\b)",  # never one in trouble
+     "A heat pump in the cold: a cold-climate heat pump (look for the NEEP listing or \"hyper-heat\") keeps heating "
+     "well to about 5 F and keeps working to around -13 F or lower, still two to three times cheaper per unit of heat "
+     "than resistance heat. Older ones fade below about 25 to 30 F and lean on backup strips. In a hard-cold place keep "
+     "a backup (a furnace, wood stove or the strips), keep the outdoor unit clear of snow and ice, and expect it to "
+     "run long and steady, which is normal."),
     # sweep 412: the well and water lines in winter (each went to the model)
     (r"\b(?:well pump|pressure (?:tank|switch)|well (?:line|pipe)s?|pump house|well house)\b[^?]*\bfro(?:ze|zen)\b|\bfro(?:ze|zen)\b[^?]*\bwell pump\b",
      "A frozen well: turn the pump's breaker off first, so it doesn't run dry and burn out. Find the freeze: usually "
