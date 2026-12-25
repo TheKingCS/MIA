@@ -2537,7 +2537,8 @@ CANNING = (
      "After canning, leave the jars undisturbed for 12 to 24 hours on a towel, out of drafts, a little space "
      "between them. Don't press the lids or tighten the rings while they cool. Then check every seal, take off "
      "the rings, wipe the jars, label and date them, and store them cool and dark."),
-    (r"\b(?:liquid|water|juice|brine)\b[^?]*\b(?:leak\w*|lost|out of|siphon\w*)\b[^?]*\bjars?\b|\bsiphon\w*\b",
+    (r"\b(?:liquid|water|juice|brine)\b[^?]*\b(?:leak\w*|lost|out of|siphon\w*)\b[^?]*\bjars?\b|\bsiphon\w*\b|\bjars?\b[^?]*\blos[et]\w* "
+     r"(?:(?:their|the|its|some|all) )?(?:liquid|water|juice|brine)\b",  # jars losing liquid: sweep 409
      "Liquid lost from jars (siphoning): from fast temperature or pressure changes: letting a pressure canner's"
      " pressure drop too fast, opening it early, or pulling jars straight out of a water bath (turn off the "
      "heat and wait 5 minutes first). Air bubbles left in and too little headspace add to it. A jar that still "
@@ -3197,6 +3198,17 @@ BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (eac
 
 
 STORE_UP = (  # sweep 392: stocking up (each went to the model), checked just after BAKING_DAY
+    # sweep 409: the canning shelf (each went to the model)
+    (r"\b(?:store|storing|keep|keeping)\b[^?]*\b(?:home[- ]?)?canned (?:goods|food|jars)\b|\b(?:home[- ]?)?canned (?:goods|food)\b[^?]*\bstor\w*\b",
+     "Storing home-canned food: take the bands off (so a failed seal shows, and they don't rust on), wipe and label "
+     "each jar with what and when, and keep them in a cool, dark, dry place, 50 to 70 F, never above 95 F, out of "
+     "the sun and off a damp floor. Don't stack jars directly on each other; a sheet of cardboard between layers is "
+     "fine. Eat within a year for quality, oldest first. Freezing can crack jars, so keep them off outside walls."),
+    (r"\baltitude\b[^?]*\bcanning\b|\bcanning\b[^?]*\baltitude\b|\bcan(?:ning)? (?:at|above) (?:high )?(?:altitude|elevation|\d[\d,]* (?:ft|feet))\b",
+     "Canning above 1,000 ft (USDA): water bath, add 5 minutes at 1,001 to 3,000 ft, 10 at 3,001 to 6,000, 15 at "
+     "6,001 to 8,000, 20 at 8,001 to 10,000. Pressure canning, a weighted gauge goes to 15 lb above 1,000 ft; a dial "
+     "gauge to 11 lb up to 2,000 ft, 12 lb to 4,000, 13 lb to 6,000, 14 lb to 8,000, 15 lb to 10,000. The times stay "
+     "the same; only the pressure goes up."),
     (r"\b(?:store|storing|keep|save)\b[^?]*\bwater\b[^?]*\bmilk jugs?\b|\bmilk jugs?\b[^?]*\bwater\b",
      "Water in milk jugs: better not. The thin plastic breaks down and leaks within months, and milk proteins left "
      "in it can't be fully washed out, so bacteria grow. Use 2-liter soda bottles or food-grade water containers "

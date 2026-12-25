@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 409: the canning shelf (the model's): core/kitchen_making's unsealed jars and siphoning (answers no route reached,
+    # the second widened) and new STORE_UP rows (storing canned goods, canning at altitude)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay) if (?:a |the |my )?jars? (?:didn'?t|did not|won'?t) seal|how "
+                               r"(?:do|should) (?:i|we) store (?:my |our )?(?:home[- ]?)?canned (?:goods|food|jars)|why did (?:my |the )?jars "
+                               r"lose (?:their )?liquid|what (?:altitude|elevation) adjustment (?:for|do i need for) canning)\s*[?.!]*\s*$",
+                               re.I), True),
     # sweep 408: soap and candles to sell (the model's): core/craft_rules' oils for soap (widened for lard and tallow),
     # the lye's sums, soapmaking, a candle's wet spots (widened) and pricing soap (answers no route reached)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:use|put) (?:lard|tallow) in (?:my )?soap|how much lye (?:for|to) "
