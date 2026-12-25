@@ -1162,7 +1162,7 @@ BAKING = (
      "A loaf that spread flat: overproofed (it rose too long and the gluten gave out), shaped too loosely, or the dough "
      "was too wet for a free-form loaf. Shape it tighter with good surface tension, proof it in a basket or loaf pan, "
      "and bake when a floured fingertip leaves a dent that springs back slowly."),
-    (r"\bcrust\b[^?]*\btoo (?:hard|thick|tough|crunchy)\b",
+    (r"\bcrust\b[^?]*\btoo (?:hard|thick|tough|crunchy)\b|^(?![^?]*\b(?:pie|pizza|tart)\b)[^?]*\bcrust\b[^?]*\bso (?:hard|thick|tough|crunchy)\b",  # "so hard": sweep 417
      "A crust too hard: baked too long or too hot, or a lean dough with no fat. Brush the loaf with butter when it "
      "comes out, or cool it under a towel to soften the crust; for soft bread, add a little milk, butter or oil to the "
      "dough and bake at a lower temperature."),
@@ -3179,6 +3179,17 @@ HOLIDAY_TABLE = (
 
 BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (each went to the model; freezing dough got
     # freezing baked bread); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as sweeps decided
+    # sweep 417: bread in winter (each went to the model)
+    (r"\bwhat (?:temp\w*|heat)\b[^?]*\bbake\b[^?]*\bbread\b|\bwhat (?:temp\w*|heat)\b[^?]*\bbread\b[^?]*\bbake\w*\b|\bhow hot\b[^?]*\boven\b[^?]*\bbread\b",
+     "Baking bread, by the loaf: a plain sandwich loaf in a pan at 375 F for 30 to 35 minutes; a lean crusty loaf or "
+     "sourdough at 450 to 475 F, in a preheated Dutch oven, 20 minutes lid on and 20 to 25 off; enriched breads "
+     "(milk, butter, eggs, sweet rolls) at 350 F so they brown without burning. Preheat the oven 30 to 45 minutes, "
+     "and it's done at 190 to 200 F inside (enriched ones about 185 to 190 F)."),
+    (r"\b(?:sourdough )?starter\b[^?]*\b(?:fridge|refrigerator)\b|\b(?:fridge|refrigerator)\b[^?]*\bstarter\b",
+     "A sourdough starter in the fridge: feed it, let it sit an hour or two, then put it in the fridge in a jar with "
+     "a loose lid. Feed it once a week there (discard, feed, an hour out, back in). A grey liquid on top is hooch, "
+     "just hunger. To bake, take it out the day before and feed it once or twice at room temperature until it "
+     "doubles within 4 to 8 hours, then use it. It keeps weeks ignored, and usually comes back after two or three feedings."),
     (r"^(?![^?]*\bcookie)(?:[^?]*\bfreez\w*\b[^?]*\b(?:bread |pizza |roll |biscuit )?dough\b|[^?]*\bdough\b[^?]*\bfreez\w*\b)",  # never cookie dough: sweep 396
      "Freezing bread dough: let it rise once, punch it down and shape it (loaves, rolls or a pizza ball), then wrap it "
      "tight in oiled plastic and a freezer bag: good for about a month. Thaw it overnight in the fridge, then let it "

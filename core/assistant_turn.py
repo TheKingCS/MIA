@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 417: bread in winter (the model's): core/kitchen_making's hard crust (widened to "so hard") and new BAKING_DAY
+    # rows (the oven's heat for bread, keeping a starter in the fridge)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:what temp(?:erature)? (?:do|should) (?:i|we|you) bake bread(?: at)?|how (?:do|should) "
+                               r"(?:i|we) (?:store|keep) (?:my |a |the )?(?:sourdough )?starter in the (?:fridge|refrigerator)|why is (?:my |"
+                               r"the )?(?:bread(?:'s)? )?crust so (?:hard|thick|tough))\s*[?.!]*\s*$", re.I), True),
     # sweep 416: raising rabbits (the model's): core/animal_facts' cage size and a rabbit pulling her fur (answers no route
     # reached), the nest box (an older row, widened) and new RABBITS_COLD rows (how often she can have babies, bucks to does)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:often|many times a year) (?:can|does|do) (?:a |my )?rabbits? have "
