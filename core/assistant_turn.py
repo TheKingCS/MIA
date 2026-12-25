@@ -12201,6 +12201,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 395: horses in winter (the model's): core/animal_facts' new HORSES_COLD (snow for water, which got the
+    # chickens', not drinking, a trough freezing, shoes and snowballs, clipping, how cold), colic and the farrier
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the |our )?(?:horse|pony) (?:isn'?t|is not|won'?t|doesn'?t) drink(?:ing)?(?: "
+                                r"enough)?|how (?:do|can) (?:i|we) keep (?:the |my |a )?(?:horse |water |stock )?(?:trough|tank) "
+                                r"from freezing|should (?:i|we) (?:pull|take off) (?:my |the )?(?:horse'?s |pony'?s )?shoes(?: for "
+                                r"(?:the )?winter)?|(?:there are )?snowballs in (?:my |the )?(?:horse'?s |pony'?s )?hoo(?:f|ves)|how "
+                                r"(?:do|can) (?:i|we) tell if (?:my |the |a )?(?:horse|pony) (?:is|has) colic(?:king)?|can (?:horses|"
+                                r"ponies|goats|cows|cattle) (?:eat|drink) snow(?: for water)?|should (?:i|we) clip (?:my |the )?(?:horse|"
+                                r"pony)|how cold is too cold for (?:a |my )?(?:horse|pony|horses)|how often does (?:a |the )?farrier "
+                                r"(?:need to )?come)\s*[?.!]*\s*$", re.I), True),
     # sweep 394: soap and candles (the model's): white powder on soap (soda ash), oils for a hard bar and a sooting candle
     # (core/craft_rules answers no route reached), fragrance load and soy against paraffin (new rows)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|is) (?:my |the )?soap (?:have|got|covered in) (?:a )?white (?:powder|film|"

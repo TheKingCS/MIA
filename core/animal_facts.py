@@ -3519,7 +3519,7 @@ HORSES_THREE = (  # a hundred-and-forty-second mixed day (2026-12-17): horses sa
      "a winter coat and hay is fine to well below freezing) or a thick coat after work (cool him out walking, and "
      "consider a trace clip if you ride hard). Sweating with no reason, at rest, can be pain (colic) or "
      "Cushing's (a long, curly coat that won't shed): call your vet."),
-    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) drink\w*\b[^?]*\b(?:winter|cold)\b",
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) drink\w*\b[^?]*\b(?:winter|cold|enough)\b",  # enough: sweep 395
      "A horse not drinking in winter risks impaction colic. Horses drink far less when water is icy: keep it 45 to "
      "65 F with a tank heater or heated bucket, break ice twice a day, and add 1 to 2 tablespoons of salt to his "
      "feed (or soak his feed in warm water). He needs about 10 gallons a day. Check his manure: small, dry balls "
@@ -3853,7 +3853,8 @@ HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock sa
      "again mid-day, and a deep nest box with plenty of bedding helps. An egg frozen but not cracked is fine to eat soon; "
      "thaw it in the fridge. One that cracked as it froze goes to the dogs or the compost, cooked, not to the table or "
      "back to the hens raw."),
-    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\beat\w*\b[^?]*\bsnow\b|\bsnow\b[^?]*\b(?:instead of|for) water\b",
+    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\beat\w*\b[^?]*\bsnow\b|^(?![^?]*\b(?:horses?|ponies|pony|donkeys?|goats?|cows?|cattle|"
+     r"sheep|pigs?|rabbits?|dogs?)\b)[^?]*\bsnow\b[^?]*\b(?:instead of|for) water\b",  # another animal named: sweep 395
      "Chickens peck at snow, but it isn't enough water and it chills them: they still need unfrozen water every day, "
      "and they drink more in winter than you'd think. A heated waterer, or a fresh warm bucket morning and evening, "
      "keeps them laying; a hen short of water stops laying fast."),
@@ -3996,6 +3997,35 @@ RABBITS_COLD = (  # sweep 391: rabbits in winter (each went to the model or got 
      "wind, cover three sides and the top with plywood or a tarp (leave air at the front), raise it off the ground, "
      "and pack in deep straw (not wet hay or shavings) that they can burrow into, changed when damp. A box inside it "
      "with a hole for a door holds their heat. Never a heat lamp: a fire risk."),
+)
+
+
+HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for water got the chickens'), checked with
+    # RABBITS_COLD, first in `say`; a horse not drinking keeps sweep 142's own answer
+    (r"\b(?:horses?|ponies|pony|donkeys?|goats?|cows?|cattle|sheep)\b[^?]*\b(?:eat|drink|use)\b[^?]*\bsnow\b",
+     "Snow isn't enough water for horses or other stock: a horse needs 10 to 12 gallons a day, about 10 times that in "
+     "snow, and melting it burns the energy they need to stay warm. Too little water in winter is the main cause of "
+     "impaction colic. Keep liquid water out every day, ideally at 45 to 65 F (a tank heater or heated bucket): "
+     "they drink more of warmed water."),
+    (r"\b(?:troughs?|stock tanks?|water tanks?)\b[^?]*\b(?:freez\w*|froze|frozen|ice|icing)\b|\b(?:freez\w*|froze|frozen)\b[^?]*\btroughs?\b",
+     "Keeping a trough from freezing: a floating or sinking tank de-icer (the cord in a chew-proof sleeve, the "
+     "outlet GFCI-protected), or heated buckets; a black trough set in the sun with a lid over part of it, or a "
+     "floating ball the wind keeps moving, slows ice where there's no power. Break and scoop out ice twice a day "
+     "otherwise. Check the de-icer daily: a stray shock keeps horses from drinking."),
+    (r"\b(?:pull|take off|remove)\b[^?]*\b(?:horse'?s?|his|her)? ?shoes\b[^?]*\bwinter\b|\bshoes\b[^?]*\bwinter\b[^?]*\bhorses?\b|\bsnowballs?\b[^?]*\bhoo(?:f|ves)\b|\bhoo(?:f|ves)\b[^?]*\bsnowballs?\b",
+     "Shoes in winter: many horses go barefoot from fall to spring: the hooves grow slower and snow balls up less in "
+     "a bare hoof. Shod horses in snow pack ice balls in the shoe, which strains joints; snowball pads (rim or "
+     "popper pads) and borium studs for grip help, or a coat of cooking spray or petroleum jelly on the sole before "
+     "turnout. Keep up trims every 6 to 10 weeks either way, and pick the hooves daily."),
+    (r"\b(?:should|do) (?:i|we) clip (?:my |the |our )?(?:horse|pony)\b|\b(?:body |trace |bib )?clip\w*\b[^?]*\b(?:horse|pony)\b[^?]*\bwinter\b",
+     "Clipping a horse: only one that works hard enough to sweat in winter, so he dries quickly and doesn't chill. "
+     "A trace or bib clip takes hair off the neck, chest and belly and leaves the back. A clipped horse then needs a "
+     "blanket, always. A horse that mostly stands out in the field keeps his full coat: it's warmer than any blanket."),
+    (r"\bhow cold is too cold\b[^?]*\b(?:horses?|ponies|pony)\b|\b(?:horses?|ponies|pony)\b[^?]*\btoo cold\b",
+     "Horses handle cold well: with a full winter coat, hay and shelter from wind and wet, they're comfortable down "
+     "to about 0 to 20 F, and fine well below that if dry. Wind and rain are the danger, since a wet coat loses its "
+     "warmth. Give extra hay (digesting it warms them, about 2% more for each degree below 18 F), liquid water, and a "
+     "windbreak; blanket a clipped, old, thin or sick horse."),
 )
 
 
@@ -5318,7 +5348,7 @@ _ASKS_CARRYING = re.compile(
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
-    sweep 391): worming, the coop and a pig's
+    sweep 391, with horses in winter, `HORSES_COLD`: sweep 395): worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
@@ -5337,7 +5367,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
