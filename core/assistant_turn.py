@@ -12201,6 +12201,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 406: clearing snow (the model's): core/equipment_rules' snowblower rows (a clogged chute, throwing weak, shear
+    # pins, widened), plowing with a tractor and a new storage row; ice without salt (an answer no route reached) and core/offgrid_rules' new salt-on-the-driveway and sticking-shovel rows
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:clear|unclog|unjam) (?:a |the |my )?(?:clogged |jammed )?"
+                                  r"snow ?blower(?: chute)?(?: chute)?|(?:my |the )?snow ?blower (?:is )?throwing (?:snow )?(?:weak|weakly|short|"
+                                  r"poorly)|what are (?:the )?shear ?pins (?:on|for) (?:a |the |my )?snow ?blower|how (?:do|should) (?:i|we) "
+                                  r"(?:store|put away) (?:a |the |my )?snow ?blower(?: for (?:the )?summer)?|how (?:do|can) (?:i|we) plow snow with (?:a |the |"
+                                  r"my )?tractor)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:use|put) salt on (?:the |my |our )?(?:driveway|walk|sidewalk|steps)|"
+                                r"how (?:do|can) (?:i|we) keep snow from sticking to (?:my |the )?shovel|what can (?:i|we) use instead of (?:rock )?salt "
+                                r"(?:on|for) (?:the )?ice)\s*[?.!]*\s*$", re.I), True),
     # sweep 405: the day after Christmas (the model's): core/house_fixes' Christmas tree and wrapping paper (answers no route
     # reached, widened) and a new poinsettia row; core/kitchen_making's leftovers and new HOLIDAY_TABLE rows (ham bone, eggnog)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should|can) (?:i|we) do with (?:the |our |my )?(?:christmas |xmas )?tree "

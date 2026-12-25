@@ -1296,6 +1296,16 @@ WINTER = (
      "Getting a car ready for winter: antifreeze checked to about -34 F (a 50/50 mix), a battery load-tested, winter "
      "washer fluid, good tires (or winter tires), and the gas tank kept half full so the fuel line doesn't freeze. Park "
      "out of the wind or in a garage, lift the wipers or cover the windshield, and keep a winter kit in it."),
+    # sweep 406: salt on the driveway and snow sticking to the shovel (the model's)
+    (r"\b(?:use|put|spread)\b[^?]*\bsalt\b[^?]*\b(?:driveway|walk\w*|steps|sidewalk|path)\b",
+     "Salt on the driveway: rock salt works down to about 15 F and is cheapest, but it pits concrete less than a "
+     "year or two old, rusts cars, kills grass along the edges and burns dogs' paws. Shovel first and use a little, "
+     "just to break the bond, not to melt it all. Calcium chloride works colder (to about -25 F) and gentler on "
+     "concrete; sand, grit or wood ashes give traction without melting. On new concrete, use only sand."),
+    (r"\bsnow\b[^?]*\bstick\w*\b[^?]*\bshovel\b|\bshovel\b[^?]*\b(?:snow )?(?:stick\w*|clump\w*)\b",
+     "Snow sticking to the shovel: spray the blade with cooking spray or silicone spray, or rub on car or "
+     "candle wax, and it slides right off; redo it every hour or so of wet snow. A plastic blade sticks less than "
+     "metal, and keeping the shovel outside in the cold stops snow melting and freezing onto a warm blade."),
     (r"\bmelt\w*\b[^?]*\bice\b[^?]*\bwithout (?:rock )?salt\b|\b(?:alternative|instead of)\b[^?]*\b(?:rock )?salt\b[^?]*\bice\b|\bpet[- ]safe ice\b",
      "Melting ice without rock salt: calcium magnesium acetate or a pet-safe melter (gentler on concrete, plants and "
      "paws), or for grip, sand, wood ash, kitty litter or fine gravel. Best of all, shovel before it packs down and "

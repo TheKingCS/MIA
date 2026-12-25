@@ -341,6 +341,13 @@ ENGINE = (
      "sharp). Note the direction (a photo: the sharp edges lead into the soil) and the order, remove the clevis or "
      "hitch pin holding each tine assembly on the shaft, slide them off (penetrating oil if rusted on), and put the "
      "new ones on the same way, left and right sides matched, with new pins."),
+    # sweep 406: putting a snowblower away for summer (the model's)
+    (r"\b(?:store|storing|put away|summer)\b[^?]*\bsnow ?blowers?\b|\bsnow ?blowers?\b[^?]*\b(?:storage|for (?:the )?summer|off[- ]season)\b",
+     "Storing a snowblower for summer: run it dry, or fill the tank with fresh gas and stabilizer and run it 5 "
+     "minutes so treated fuel reaches the carburetor. Change the oil while it's warm, pull the plug and put a "
+     "teaspoon of oil in the cylinder, then pull the cord slowly a few times. Clean off salt and rust spots, spray the "
+     "auger and chute with a little oil, check the belts and shear pins for next fall, and keep it covered somewhere "
+     "dry."),
     (r"\b(?:maintain|maintenance|service|take care of|ready)\b[^?]*\bsnow ?blowers?\b|\bsnow ?blowers?\b[^?]*\b(?:maintenance|maintain|ready for winter)\b",
      "Snowblower upkeep before winter: fresh oil, a new spark plug, fresh gas with stabilizer, check the shear pins "
      "(and keep spares), the auger and drive belts, and the scraper bar and skid shoes for wear; grease the auger "
@@ -664,12 +671,14 @@ RULES = (
      "Log splitter size: about 20 to 22 tons for most firewood up to about 24 in across in softwoods and straight "
      "hardwoods; 25 to 27 tons for knotty or bigger oak, hickory and elm; 30 tons or more for big, gnarly rounds "
      "and daily use. A faster cycle time (under about 15 seconds) saves hours. Rent one first to see what you need."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) start (?:a |my |the )?snow ?blower\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) start (?:a |my |the )?snow ?blower\b|\bsnow ?blower\b[^?]*\b(?:won'?t|doesn'?t|will not) start\b",
      "Starting a snowblower: fuel in (fresh), the fuel valve on, the choke on (full for a cold engine), the throttle "
      "up, and the key in if it has one. Electric start: plug it into an outlet and press the button for a few "
      "seconds; recoil: pull steadily. Prime 2 or 3 times if it has a primer bulb. As it runs, ease the choke off. "
      "Won't start: old gas is the usual cause. Never run it in a closed garage: carbon monoxide."),
     (r"\bsnow ?blower\b[^?]*\b(?:won'?t|doesn'?t|not|stopped)\b[^?]*\b(?:throw\w*|blow\w*|discharg\w*|clear\w*)\b|"
+     r"\bsnow ?blower\b[^?]*\bthrow\w* (?:snow )?(?:weak\w*|short|poorly|barely)\b|\b(?:clogged|jammed|plugged) (?:snow ?blower )?chute\b|"
+     r"\bsnow ?blower (?:chute )?(?:is )?(?:clogged|jammed|plugged)\b|\bshear ?pins?\b[^?]*\bsnow ?blower\b|\bsnow ?blower\b[^?]*\bshear ?pins?\b|"
      r"\b(?:won'?t|doesn'?t|isn'?t)\b[^?]*\bsnow ?blower\b[^?]*\b(?:throw\w*|blow\w*|discharg\w*)\b",
      "A snowblower not throwing snow: shut it off and wait for everything to stop, then clear the chute and auger "
      "with a clearing tool or stick, never your hand: most snowblower injuries are hands in a jammed chute. Then "
