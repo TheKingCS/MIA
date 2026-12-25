@@ -330,7 +330,7 @@ RULES = (
      "pressure gauge (usually 12 to 15 psi cold) and top it up if it dropped. A steam radiator has no bleed valve: its "
      "air vent does that on its own."),
     (r"\bwell pump\b[^?]*\b(?:running (?:constantly|all the time|nonstop|non-stop)|won'?t (?:shut|turn) off|keeps? "
-     r"running|cycl\w*|short[- ]cycl\w*)\b",
+     r"running|cycl\w*|short[- ]cycl\w*)\b|\bpressure tank\b[^?]*\b(?:short[- ])?cycl\w*\b",  # the tank's: sweep 412
      "A well pump that won't stop or keeps cycling: first a leak, a running toilet or an outside tap (watch the meter "
      "or listen with everything off). Short-cycling (on and off every few seconds) is usually a waterlogged pressure "
      "tank: with the pump off and a tap open, check its air at the valve on top: about 2 psi below the pump's cut-in "
@@ -897,7 +897,25 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
      "house and call the gas company from outside."),
 )
 
-WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
+WINTER_HOUSE = (
+    # sweep 412: the well and water lines in winter (each went to the model)
+    (r"\b(?:well pump|pressure (?:tank|switch)|well (?:line|pipe)s?|pump house|well house)\b[^?]*\bfro(?:ze|zen)\b|\bfro(?:ze|zen)\b[^?]*\bwell pump\b",
+     "A frozen well: turn the pump's breaker off first, so it doesn't run dry and burn out. Find the freeze: usually "
+     "the pressure switch's small tube, the pressure tank or the pipe in the well house or where it comes into the "
+     "house. Warm it slowly with a hair dryer or a space heater kept well back, never a torch or open flame. Once "
+     "it's thawed, breaker on, check for leaks and split pipe, then insulate and add heat for next time (\"how do I "
+     "keep my well from freezing\")."),
+    (r"\bfrost[- ]?(?:free|proof) (?:hydrant|spigot|faucet|bib)\b[^?]*\b(?:won'?t|doesn'?t|not|isn'?t) drain\w*\b|\b(?:hydrant)\b[^?]*\b(?:fro(?:ze|zen)|won'?t drain)\b",
+     "A frost-free hydrant that won't drain: it empties through a weep hole at the bottom, below the frost line, when "
+     "the handle's shut all the way down. Take the hose off every time (a hose left on keeps it full and it freezes). "
+     "If water still stands in it, the weep hole's clogged with clay or the gravel around it's silted up: pump it "
+     "out with a hand pump or a small tube, and in spring dig to the base and pack a few buckets of gravel there. A "
+     "leaking plunger seal also keeps it wet: a rebuild kit fixes that."),
+    (r"\bheat (?:tape|cable|trace)\b[^?]*\b(?:pvc|plastic|pex|cpvc|poly)\b|\b(?:pvc|plastic|pex|poly) (?:pipes? )?\b[^?]*\bheat (?:tape|cable)\b",
+     "Heat tape on plastic pipe: yes, if it's the self-regulating kind and its label says it's for plastic pipe. "
+     "Plastic doesn't spread heat like metal, so wrap aluminum foil tape over the pipe first, then the cable, run "
+     "straight or spiraled as its instructions say. Never overlap or cross the cable on itself, plug it into a GFCI "
+     "outlet, put insulation over it, and check it each fall: a cracked or worn one starts fires."),  # a winter sweep (2026-12-13): drafts under doors, ice on the steps, salt and concrete
     # a frozen outside spigot, a frozen drain, and a toilet that won't fill (sweep 359: each went to the model)
     (r"\b(?:outside |outdoor |hose )?(?:spigot|hose ?bib|sillcock|outdoor faucet|outside faucet|garden hose faucet)s?\b[^?]*\bfro"
      r"(?:zen|ze)\b|\bfrozen (?:outside |outdoor )?(?:spigot|hose ?bib|sillcock)\b",

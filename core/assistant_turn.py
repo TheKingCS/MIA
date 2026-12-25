@@ -12201,6 +12201,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 412: the well and pipes in winter (the model's): core/house_fixes' new WINTER_HOUSE rows (a frozen well, a
+    # frost-free hydrant, heat tape on plastic), the pressure tank cycling (the well pump's row, widened), and insulating
+    # the pipes in winter goes to core/winter_house's keep_pipes (it got hot water pipes)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the |our )?(?:well pump|pressure tank|well (?:line|pipe)s?) (?:froze|is frozen)|"
+                             r"(?:my |the |our )?(?:pressure tank|well pump) (?:is|keeps) (?:short[- ])?cycling(?: on and off)?|(?:my |"
+                             r"the |our )?frost[- ]?free (?:hydrant|spigot) (?:won'?t|doesn'?t|isn'?t) drain(?:ing)?|can (?:i|we|you) use "
+                             r"heat tape on (?:pvc|plastic|pex)(?: pipes?)?)\s*[?.!]*\s*$", re.I), True),
+    ("keep_pipes", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) insulate (?:my |the |our )?(?:water )?pipes(?: (?:for|this) "
+                              r"winter)?\s*[?.!]*\s*$", re.I), True),
     # sweep 411: planning the new year (the model's): core/crop_growing's garden plan (widened to next year) and
     # core/money_rules' budget (widened to "help me make a budget")
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|do) (?:i|we) (?:plant|grow) next year|(?:help me )?plan (?:my |the |our )?garden "
