@@ -3888,6 +3888,40 @@ COOP_COLD = (  # sweep 404: the coop in deep winter (each went to the model or "
 )
 
 
+DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked with the other winter rows, first in `say`
+    (r"\b(?:keep|warm)\w*\b[^?]*\b(?:outside|outdoor) dogs?\b[^?]*\bwarm\b|\b(?:bedding|straw|blankets?)\b[^?]*\bdog ?house\b|\bdog ?house\b[^?]*\b(?:bedding|straw)\b"
+     r"|\bdogs?\b[^?]*\bsleep\w*\b[^?]*\b(?:barn|shed|garage|outside)\b[^?]*\bwinter\b",
+     "Keeping an outside dog warm: an insulated house just big enough to turn around in (small keeps the heat), raised "
+     "off the ground, the door facing away from the wind with a flap. Bed it with deep straw, not hay or blankets, "
+     "which soak up damp and freeze; change it when it's wet. A barn or shed works the same way, out of drafts. More "
+     "food in the cold, unfrozen water always, and bring it in when it's below about 20 F, or sooner for a small, "
+     "short-coated, old or sick dog."),
+    (r"\bdogs?\b[^?]*\bfrostbite\b|\bfrostbite\b[^?]*\bdogs?\b",
+     "Frostbite in dogs: yes, on the ear tips, tail, paws and scrotum, most in small, short-coated, wet or old dogs. "
+     "The skin goes pale or gray and cold, then red and swollen as it warms, and painful. Warm it slowly with lukewarm "
+     "(not hot) water or warm towels, never rub it or use a heating pad, and keep the dog warm. Call your vet: skin "
+     "that turns black or blisters needs care. Keep outings short below 20 F."),
+    (r"\b(?:trim|cut|clip)\w*\b[^?]*\b(?:paw|foot|feet|toe) (?:fur|hair)\b|\b(?:paw|foot) (?:fur|hair)\b[^?]*\b(?:trim|cut|clip|winter|snow)\w*\b|\bsnow ?balls?\b[^?]*\bdog'?s? (?:paws?|feet)\b",
+     "Trimming a dog's paw fur in winter: yes, the fur between the pads, level with them, so snow and ice don't ball "
+     "up there and the dog keeps its grip. Use blunt-tipped scissors or small clippers, never above the pads. Rinse "
+     "and dry the feet after walks on salted roads, and paw wax or booties help on long ones."),
+    (r"\bdogs?\b[^?]*\b(?:won'?t|doesn'?t|refuses? to|will not) (?:go )?(?:out\w*|pee|potty|poop)\b[^?]*\b(?:snow|cold|rain)\b",
+     "A dog that won't go out to pee in the snow: shovel a small patch near the door and keep that spot clear, go "
+     "out with it on a leash, and praise and treat the moment it goes. A coat or booties help a small or short-haired "
+     "dog. Keep trips short and often, and don't let it back in until it's gone, or it learns that holding works."),
+    (r"\bdogs?'?s? (?:water )?(?:bowl|water|dish)\b[^?]*\bfreez\w*\b|\bfreez\w*\b[^?]*\bdogs?'?s? (?:water )?(?:bowl|water|dish)\b",
+     "A dog's water bowl freezing: a heated pet bowl with a chew-proof cord, or a deep, wide bowl in the sun that "
+     "takes longer to freeze, swapped for fresh warm water two or three times a day. Rubber freezes and pops out "
+     "easier than metal, which a tongue can stick to. Never antifreeze or salt in the water; a dog needs as much "
+     "water in winter as in summer."),
+    (r"\b(?:old|older|senior|aging)\b[^?]*\bdogs?\b[^?]*\b(?:stiff|sore|limp\w*|slow|arthritis|achy)\b",
+     "An old dog stiff in the cold: usually arthritis, which cold makes worse. A thick, warm bed off the floor and out "
+     "of drafts, short, easy walks more often instead of one long one, a coat outside, rugs on slick floors, and "
+     "keeping it lean all help. Ask your vet about joint supplements and a pain reliever made for dogs; never give it "
+     "human pain pills like ibuprofen or acetaminophen, which poison dogs."),
+)
+
+
 def hen_answer(words: str) -> Optional[str]:
     """Pure logic. The flock's everyday care his words ask (`COOP_COLD`, the coop in deep winter: frost inside,
     scratch, a frozen egg and space per bird, sweep 404, first; `HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
@@ -5419,7 +5453,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
     sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb and getting ready for calving, `LAMBING`: sweeps 397 and 407, and butchering day,
     `HOG_DAY`: sweep 398, geese in winter, `GEESE_COLD`: sweep 399, and the coop in deep
-    winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg):
+    winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg, and dogs in winter, `DOGS_COLD`:
+    sweep 410):
     worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
@@ -5439,7 +5474,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD + COOP_COLD if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD + COOP_COLD + DOGS_COLD if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)

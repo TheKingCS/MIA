@@ -12201,6 +12201,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 410: dogs in winter (the model's): core/animal_facts' new DOGS_COLD rows (an outside dog warm, its house's
+    # bedding and the barn, frostbite, paw fur, not going out in the snow, a freezing bowl, an old dog stiff)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |our |the )?(?:outside|outdoor) dog warm|can dogs "
+                                r"get frostbite|should (?:i|we) trim (?:my |the )?dog'?s? paw (?:fur|hair)(?: in (?:the )?winter)?|(?:my |"
+                                r"the |our )?dog (?:won'?t|doesn'?t|will not) go outside to (?:pee|poop|potty)(?: in the snow)?|what bedding "
+                                r"(?:for|in) (?:a |the |my )?dog ?house|can (?:my |the |our )?dogs? sleep in the (?:barn|shed|garage)(?: in "
+                                r"(?:the )?winter)?|(?:my |the |our )?dog'?s? (?:water )?bowl (?:keeps|is) freezing|(?:my |the |our )?old dog "
+                                r"is (?:stiff|sore|slow) in the cold)\s*[?.!]*\s*$", re.I), True),
     # sweep 409: the canning shelf (the model's): core/kitchen_making's unsealed jars and siphoning (answers no route reached,
     # the second widened) and new STORE_UP rows (storing canned goods, canning at altitude)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay) if (?:a |the |my )?jars? (?:didn'?t|did not|won'?t) seal|how "
