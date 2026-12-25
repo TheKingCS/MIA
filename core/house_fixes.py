@@ -935,17 +935,25 @@ WINTER_HOUSE = (  # a winter sweep (2026-12-13): drafts under doors, ice on the 
      "plant it on a mild day, burlap loosened and twine cut, water it in and mulch deep. Spruce and fir do best."),
     (r"\bchristmas tree\b[^?]*\b(?:compost\w*|woods|chickens?|goats?|hens|pond|brush pile|mulch|chip\w*|dispose|get rid|throw "
      r"(?:it )?out|burn\w*|recycl\w*)\b|\b(?:compost|woods|chickens?|goats?|pond|burn|recycl\w*|dispose of|get rid of|throw out)\b[^?]*"
-     r"\b(?:old |the |our |my )?christmas tree\b",  # sweep 379: "where do I recycle the christmas tree"
+     r"\b(?:old |the |our |my )?christmas tree\b|\bdo with\b[^?]*\bchristmas tree\b",  # sweep 379: "where do I recycle the christmas tree";
+    # sweep 405: "what do I do with the christmas tree after christmas"
      "An old Christmas tree on a homestead, with every bit of tinsel, hook and light off: lay it in the woods or a brush "
      "pile for bird and rabbit cover, sink it in a pond for fish (tied to a cinder block), cut the branches as mulch "
      "around acid-loving plants, or chip it. Goats and chickens may pick at an untreated pine or fir, a little at a time, "
      "but not one sprayed with flocking, colorant or fire retardant, and never a yew. Don't burn it in the wood stove: "
      "its sap pops and coats the flue with creosote; burn it outdoors only where it's allowed."),
     (r"\bdo with\b[^?]*\b(?:wrapping paper|gift wrap)\b|\b(?:burn|burning)\b[^?]*\b(?:wrapping paper|gift wrap|wrapping)\b|\b(?:wrapping paper|gift wrap)\b[^?]*\b(?:stove|"
-     r"fireplace|burn\w*)\b",
+     r"fireplace|burn\w*|compost\w*|recycl\w*)\b|\b(?:compost|recycle)\b[^?]*\b(?:wrapping paper|gift wrap)\b",  # compost: sweep 405
      "Don't burn wrapping paper in the wood stove or fireplace: it flares up hot and fast, can start a chimney fire, and "
      "foil, glossy or glittered paper gives off chemicals. Plain paper and cardboard can go in the recycling or compost "
      "(no foil, glitter, tape or ribbon), and a sheet or two of plain newspaper is fine to start a fire."),
+    # sweep 405: a poinsettia after Christmas (the model's)
+    (r"\bpoinsettias?\b[^?]*\b(?:live|last|keep\w*|alive|care|rebloom\w*|bloom\w* again|turn red|dying|dropping|drop\w*)\b",
+     "A poinsettia after Christmas: kept in bright light away from drafts and heaters, watered only when the top inch "
+     "is dry (never left standing in water), it stays colorful into February or March and can live for years as a "
+     "houseplant. To make it turn red again next December: cut it back to about 6 in in spring, put it outside for "
+     "the summer, and from about October 1 give it 14 hours of total darkness every night (a closet or a box) for 8 "
+     "to 10 weeks. Dropping leaves means too cold, too dry or too wet."),
     (r"\b(?:store|storing|put away|pack|packing|wrap|tangle\w*)\b[^?]*\b(?:christmas |holiday )?lights\b",
      "Storing Christmas lights: check each string and throw out any with cut or cracked wire. Wind each one loosely around "
      "a piece of cardboard, a hanger or a reel, plug end first, and label it (indoor, outdoor, length). Keep them in a "

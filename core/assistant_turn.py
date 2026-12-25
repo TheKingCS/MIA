@@ -12201,6 +12201,16 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 405: the day after Christmas (the model's): core/house_fixes' Christmas tree and wrapping paper (answers no route
+    # reached, widened) and a new poinsettia row; core/kitchen_making's leftovers and new HOLIDAY_TABLE rows (ham bone, eggnog)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should|can) (?:i|we) do with (?:the |our |my )?(?:christmas |xmas )?tree "
+                             r"after christmas|can (?:i|we) (?:put|give|feed) (?:the |our |my )?(?:old )?christmas tree (?:in|to) (?:the )?(?:chicken "
+                             r"run|chickens|goats|coop|pond|woods)|can (?:i|we) (?:compost|recycle) (?:the )?wrapping paper|how long (?:do|does|will) "
+                             r"(?:a )?poinsettias? (?:live|last)|how (?:do|can) (?:i|we) keep (?:a |the |my )?poinsettia alive)"
+                             r"\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:is|are|does|do) (?:the )?leftover (?:ham|turkey|prime rib|roast)(?: "
+                               r"good| last| keep)?(?: in the fridge)?|what (?:do|should|can) (?:i|we) do with (?:the |a |my )?ham bone|"
+                               r"how long (?:is|does) (?:the )?eggnog (?:good|last|keep)(?: in the fridge)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 404: the coop in deep winter (the model's): core/animal_facts' winter light, eggs freezing and staying in from the
     # snow (answers no route reached) and new COOP_COLD rows (frost inside, scratch, a frozen egg, space per bird)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why is there (?:frost|ice|condensation) (?:inside|in) (?:the |my |our )?coop|"
@@ -15000,7 +15010,7 @@ def reshaped(prompt: str, now=None) -> str:
     (sweep 361); "is the grocery list empty" as "what's on my grocery list" (sweep 362); "log a workout: X" as "I did
     X" (or "I ran ...", said as done: sweep 364); "remind me to X this weekend" as "remind me to X on Saturday" (or
     "today" on a weekend day: sweep 365); the turkey left out as "how long can food sit out", its carcass as "how do I
-    make turkey stock" (sweep 367; the leftover bones too, sweep 379); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
+    make turkey stock" (sweep 367; the leftover bones too, sweep 379; a ham bone is its own, sweep 405); calming the dog in fireworks or thunder as the dog scared of them (sweep 368);
     the shop rusting the tools as keeping tools from rusting (sweep 375); cleaning up the wrapping paper as what to do
     with it (sweep 378); a reminder "at midnight" or "at noon" as at 12 am or 12 pm (sweep 380); a crop in the same spot as
     last year as where it was (sweep 383); shearing before lambing as when to shear (sweep 397)."""
@@ -15144,8 +15154,8 @@ def reshaped(prompt: str, now=None) -> str:
                 r"gravy|pie|dinner|food) (?:sit|stay|be left) out|how long can (?:i|we|you) leave (?:the |my |our )?(?:turkey|ham|"
                 r"roast|stuffing|dressing|mashed potatoes|gravy|dinner) out)\s*[?.!]*\s*$", said, re.I):
         return "how long can food sit out"
-    if re.match(r"^\s*(?:hey mia,?\s+)?what (?:do|can|should) (?:i|we) do with (?:the |my |our )?(?:leftover )?(?:turkey|chicken|ham) (?:carcass|"
-                r"bones?|frame)\s*[?.!]*\s*$", said, re.I):
+    if re.match(r"^\s*(?:hey mia,?\s+)?what (?:do|can|should) (?:i|we) do with (?:the |my |our )?(?:leftover )?(?:turkey|chicken) (?:carcass|"
+                r"bones?|frame)\s*[?.!]*\s*$", said, re.I):  # a ham bone is soup, not stock (sweep 405: core/kitchen_making's row)
         return "how do I make turkey stock"
     # sweep 365: "remind me to clean the gutters this weekend" (the model's) is a reminder on Saturday (today, on a weekend day)
     weekend = re.match(r"^\s*(?P<ask>(?:hey mia,?\s+)?remind me to .+?) this weekend\s*[.!]*\s*$", said, re.I)

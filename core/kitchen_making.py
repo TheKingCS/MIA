@@ -3072,6 +3072,17 @@ def his_recipe(context, words: str = "") -> Optional[str]:
 
 
 HOLIDAY_TABLE = (
+    # sweep 405: the day after (each went to the model, or got chicken stock)
+    (r"\bham bones?\b",
+     "A ham bone: the start of a pot of soup. Simmer it 2 to 3 hours covered in water with an onion, carrot, celery "
+     "and a bay leaf, then add split peas, navy beans or lentils (soaked beans, or peas straight in) and cook until "
+     "soft, pulling the meat off the bone into the pot. Taste before you salt: the ham brings plenty. It also makes "
+     "greens or beans. Frozen, a bone keeps 2 to 3 months."),
+    (r"\b(?:how long|keep\w*|last\w*|good)\b[^?]*\beggnog\b|\beggnog\b[^?]*\b(?:how long|keep\w*|last\w*|good|go bad|spoil\w*|expire\w*)\b",
+     "Eggnog in the fridge: store-bought keeps 5 to 7 days once opened (by its date unopened); cooked homemade, 2 "
+     "to 4 days. Keep it at 40 F or colder, and never leave it out over 2 hours. Spiked homemade nog keeps a little "
+     "longer, but alcohol doesn't make raw eggs safe. Sour smell, lumps or a tangy taste: pour it out. It freezes for "
+     "up to 6 months, though it separates: blend it after thawing."),
     # sweep 396: Christmas Day in the kitchen (each went to the model; cookie dough got the bread dough answer, keeping
     # mashed potatoes warm got the recipe, a frozen turkey a thawed one's time)
     (r"\bhow long\b[^?]*\b(?:cook|roast|bake)\b[^?]*\bprime rib\b|\bprime rib\b[^?]*\bhow long\b|\bhow (?:do|should) (?:i|you) (?:cook|roast) (?:a )?prime rib\b",
