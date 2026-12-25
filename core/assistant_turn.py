@@ -12201,6 +12201,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 404: the coop in deep winter (the model's): core/animal_facts' winter light, eggs freezing and staying in from the
+    # snow (answers no route reached) and new COOP_COLD rows (frost inside, scratch, a frozen egg, space per bird)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why is there (?:frost|ice|condensation) (?:inside|in) (?:the |my |our )?coop|"
+                                r"(?:my |the |our )?(?:chickens|hens) (?:won'?t|don'?t|will not) (?:go |come )?out(?:side)? in the snow|"
+                                r"should (?:i|we) (?:add|put|give) (?:a )?lights? (?:to|in) (?:the |my )?coop(?: in (?:the )?winter)?|"
+                                r"should (?:i|we) (?:feed|give) (?:my |the )?(?:chickens|hens) scratch(?: in (?:the )?winter)?|(?:my |the |our )?"
+                                r"eggs (?:are|keep) freezing|can (?:i|we|you) eat (?:a )?frozen eggs?|how many (?:chickens|hens) per "
+                                r"square f(?:ee|oo)t(?: in the coop)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 403: seed starting indoors (the model's): core/crop_growing's grow light hours and distance, damping off and
     # watering seedlings (answers no route reached) and new SEEDLINGS_THREE rows (a heat mat, the soil, thinning, onions)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long under (?:the )?grow lights?|how (?:close|far|high) should (?:the |my )?grow "

@@ -3807,7 +3807,7 @@ HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock sa
     (r"\b(?:hen|chicken)\b[^?]*\b(?:broody|sitting on (?:the |her |some |a clutch of )?eggs|won'?t (?:get )?(?:off|leave|move "
      r"off) (?:the |her )?(?:nest|eggs)|sits? on the nest all day)\b|\bbroody\b",
      BROODY),  # the older answer, now reached when said as she sits
-    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\bwon'?t (?:come|go|step) out\b[^?]*\bsnow\b|\b(?:chickens?|hens?)\b[^?]*\b"
+    (r"\b(?:chickens?|hens?|flock|birds)\b[^?]*\b(?:won'?t|don'?t|will not) (?:come|go|step) out(?:side)?\b[^?]*\bsnow\b|\b(?:chickens?|hens?)\b[^?]*\b"
      r"(?:afraid|scared) of (?:the )?snow\b",
      "Many hens won't walk on snow: it's new, bright and cold on their feet. That's fine for a few days if the coop is "
      "roomy, with food and water inside. To coax them out: shovel a patch of the run down to the ground, or spread "
@@ -3867,8 +3867,30 @@ HENS_FOUR = (  # a hundred-and-fifty-eighth mixed day (2026-12-17): the flock sa
 )
 
 
+COOP_COLD = (  # sweep 404: the coop in deep winter (each went to the model or "which animal?"), checked first
+    (r"\b(?:frost|ice|condensation|wet|damp)\b[^?]*\binside (?:the |my |our )?coop\b|\bcoop\b[^?]*\b(?:frost|condensation)\b[^?]*\binside\b",
+     "Frost inside the coop is moisture: the hens' breath and droppings put out water that freezes on the cold walls, "
+     "and damp air is what frostbites combs. Open the vents up high, above the roosts so no draft hits the birds, "
+     "about 1 sq ft of vent for every 10 sq ft of floor. Take the waterer outside or away from the roosts, clean out "
+     "wet bedding, and add dry. Closing the coop up tighter makes it worse."),
+    (r"\b(?:scratch|cracked corn)\b[^?]*\b(?:winter|cold)\b|\b(?:feed|give)\w*\b[^?]*\b(?:scratch|cracked corn)\b",
+     "Scratch in winter: as a treat, yes, a handful per few hens in the late afternoon. Digesting the corn helps keep "
+     "them warm overnight. Keep it to about 10% of what they eat, since it's low in protein and doesn't replace the "
+     "layer feed, which should stay in front of them all day. Too much and they lay less and get fat."),
+    (r"\b(?:eat\w*|use|good|safe)\b[^?]*\bfrozen eggs?\b|\bfrozen eggs?\b[^?]*\b(?:eat\w*|use|good|safe|ok|okay)\b|\begg froze\b",
+     "A frozen egg: if the shell cracked as it froze, throw it out, since bacteria get in through the crack. If it's "
+     "whole, thaw it in the fridge and use it soon, cooked through: the yolk turns thick and gummy, so it's best "
+     "scrambled or baked rather than fried. Collect two or three times a day in a freeze so they don't freeze."),
+    (r"\b(?:how many|how much)\b[^?]*\b(?:square f(?:ee|oo)t|sq\.? ?ft|space|room)\b[^?]*\b(?:chickens?|hens?|birds?)\b|\b(?:chickens?|hens?)\b[^?]*\bper square f(?:ee|oo)t\b",
+     "Space for chickens: about 4 sq ft a bird inside the coop and 10 sq ft a bird in the run for standard-size "
+     "hens (2 and 4 for bantams), more in a cold place where they spend whole days inside. Plus 8 to 10 in of roost "
+     "a bird and a nest box for every 4 or 5 hens. Crowding brings pecking, wet bedding and sickness."),
+)
+
+
 def hen_answer(words: str) -> Optional[str]:
-    """Pure logic. The flock's everyday care his words ask (`HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
+    """Pure logic. The flock's everyday care his words ask (`COOP_COLD`, the coop in deep winter: frost inside,
+    scratch, a frozen egg and space per bird, sweep 404, first; `HENS`: a second chicken sweep's rows (winter laying, thin shells, blood spots, egg eating, molting, a sick
     hen, scaly leg, worming, coccidiosis, pecking, roosts, free ranging, what not to feed) and no heat needed in winter, first; what they eat and scraps, bumblefoot, egg eating,
     heat lamps, the heat, new birds, chicks outside and sexed, candling, incubating, a rooster, washing eggs, winter
     light, pasty butt, grit, oyster shell, clipping a wing), then `HENS_THREE` (a dust bath, the best layers, collecting
@@ -3876,7 +3898,7 @@ def hen_answer(words: str) -> Optional[str]:
     kill, which stays last: sweep 374; a limp, lost tail feathers,
     drinking a lot, soft eggs, chicks dying, a frostbitten comb, a droopy hen, a predator's kill: sweep 158), or None."""
     said = str(words or "")
-    return next((answer for pattern, answer in HENS + HENS_THREE + HENS_FOUR if re.search(pattern, said, re.I)), None)
+    return next((answer for pattern, answer in COOP_COLD + HENS + HENS_THREE + HENS_FOUR if re.search(pattern, said, re.I)), None)
 
 
 BEES_FIVE = (  # a hundred-and-thirty-third mixed day (2026-12-17): bees said as they are that no row had; checked last
@@ -5388,7 +5410,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     """The fact his words ask for the animal they name (see the module's opening; bees in the depth of winter,
     `BEES_COLD`, are checked just before the seasons' stock: sweep 390; rabbits in winter, `RABBITS_COLD`, before all:
     sweep 391, with horses in winter, `HORSES_COLD`: sweep 395, and tube-feeding a lamb, `LAMBING`: sweep 397, and butchering day,
-    `HOG_DAY`: sweep 398, and geese in winter, `GEESE_COLD`: sweep 399):
+    `HOG_DAY`: sweep 398, geese in winter, `GEESE_COLD`: sweep 399, and the coop in deep
+    winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg):
     worming, the coop and a pig's
     feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
@@ -5408,7 +5431,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     (`HENS_PER_ROOSTER`) hears hens or chickens per rooster."""
     today = today or date.today()
     said = str(words or "")
-    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD if re.search(pattern, said, re.I)), None)
+    cold = next((answer for pattern, answer in RABBITS_COLD + HORSES_COLD + LAMBING + HOG_DAY + GEESE_COLD + COOP_COLD if re.search(pattern, said, re.I)), None)
     if cold:  # rabbits in winter, before all (sweep 391: snow got "I don't have that food")
         return cold
     eats = can_eat(said)  # what an animal can eat, first (a livestock sweep, 2026-12-10)
