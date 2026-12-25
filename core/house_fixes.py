@@ -1012,7 +1012,7 @@ WINTER_HOUSE = (
      "nights let the faucets on outside walls drip, open the cabinet doors under the sinks, keep the heat at 55 F or "
      "more even when away, and wrap or heat-tape the pipes that froze before."),
     (r"\b(?:salt|ice melt\w*)\b[^?]*\bor\b[^?]*\b(?:sand|kitty litter|ash(?:es)?)\b|\b(?:sand|kitty litter|ash(?:es)?)\b"
-     r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b",
+     r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b|\b(?:wood )?ash(?:es)?\b[^?]*\b(?:on|for) (?:the |my )?ice\b",  # wood ash on ice: sweep 424
      "Salt or sand: salt (or an ice melt) melts the ice, sand only gives grip on top of it. Rock salt works down to "
      "about 15 F; calcium or magnesium chloride far colder, and they're easier on concrete. Sand or chicken grit is "
      "better when it's too cold for salt to work, on concrete under a year old, near plants and lawns, and where "
@@ -1025,7 +1025,8 @@ WINTER_HOUSE = (
      "stick along the edges to find what's left."),
     (r"^(?![^?]*\b(?:roof|gutters?|dams?|windshield|car|truck)\b)[^?]*?\b(?:ice|icy|slippery)\b[^?]*\b(?:steps?|stairs?|porch|"
      r"walk\w*|driveway|sidewalk|deck|path)\b|\b(?:de-?ice|melt ice)\b[^?]*\b(?:steps?|stairs?|porch|walk\w*|driveway)\b|"
-     r"\b(?:steps?|stairs?|porch|walkway|sidewalk|deck|path)\b[^?]*\b(?:covered in ice|iced over|a sheet of ice|slick with ice)\b",
+     r"\b(?:steps?|stairs?|porch|walkway|sidewalk|deck|path)\b[^?]*\b(?:covered in ice|iced over|a sheet of ice|slick with ice)\b|"
+     r"\b(?:steps?|stairs?|porch|walk\w*|driveway|sidewalk|path)\b[^?]*\bfrom (?:icing|getting icy|icing up)\b",  # sweep 424
      "Keeping ice off the steps: shovel before it's packed down, then spread an ice melt before the storm or right "
      "after: calcium chloride or magnesium chloride work far colder (to about -20 F) than rock salt (about 15 F) and "
      "are easier on concrete and plants. Sand, kitty litter or wood ash give grip without melting. A rubber mat or "

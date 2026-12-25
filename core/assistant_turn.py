@@ -12201,6 +12201,14 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 424: ice and snow around the place (the model's): core/house_fixes' icy steps (widened to "keep the driveway
+    # from icing") and salt or sand (widened to wood ash on ice), and core/offgrid_rules' roof snow and ice dams, each
+    # an answer no route reached
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:get|keep) (?:the )?ice off (?:my |the |our )?(?:steps|stairs|porch)|how (?:do|can) "
+                             r"(?:i|we) keep (?:my |the |our )?(?:driveway|steps|walk(?:way)?|sidewalk) from (?:icing|getting icy)|is sand or salt "
+                             r"better (?:for|on) (?:the )?ice|can (?:i|we) (?:use|put) (?:wood )?ash(?:es)? on (?:the )?ice)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) rake (?:the )?snow off (?:my |the |our )?roof|what (?:are|is an?) ice dams?)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 423: chickens in winter (the model's): "stopped laying in winter" is why_hens_not_laying's (sweep 216's
     # route let a season through), chickens in the snow and a dry coop are core/animal_facts' older answers (widened), and frozen
     # eggs its egg-freezing answer, which no route reached
