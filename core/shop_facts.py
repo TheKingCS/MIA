@@ -986,13 +986,14 @@ RULES = (
      "wipe them with acetone first."),
     (r"\b(?:wood|boards?|lumber|slab|top|piece)\b[^?]*\b(?:cracked|split|checked|moved|warped)\b[^?]*\b(?:inside|indoors|in "
      r"the house|brought (?:it )?in)\b|\bhow long\b[^?]*\b(?:acclimat\w*|sit)\b[^?]*\b(?:wood|lumber|boards?|shop)\b|\b"
-     r"acclimat\w*\b[^?]*\b(?:wood|lumber|boards?)\b",
+     r"acclimat\w*\b[^?]*\b(?:wood|lumber|boards?)\b|\b(?:wood|lumber|boards?)\b[^?]*\bacclimat\w*\b",
      "Wood moved from a cold, damp shop into a warm, dry house loses moisture fast, and the outside shrinks before the "
      "inside: that's what cracks and warps it. Let lumber sit where it'll be worked a week or two (a month for thick "
      "slabs), stickered so air reaches every face, until a moisture meter reads about 6 to 8% for indoor furniture. "
      "Seal the end grain of a slab with wax or end sealer, and finish all faces of a piece alike so it moves evenly."),
     (r"\b(?:my |the |our )?(?:shop|workshop|garage shop|wood ?shop)\b(?! door)[^?]*\b(?:is |'s )?(?:\d{1,2} degrees|freezing|too "
-     r"cold|so cold|cold)\b|\b(?:heat|warm)(?: up)? (?:the |my |our )?(?:shop|workshop|wood ?shop|garage(?! door)(?: shop)?)\b",
+     r"cold|so cold|cold)\b|\b(?:heat|warm)(?: up)? (?:the |my |our )?(?:shop|workshop|wood ?shop|garage(?! door)(?: shop)?)\b|\bkeep (?:the |my |our )?(?:wood ?)?(?:shop|workshop) "
+     r"warm\b",
      "Heating a shop safely: sawdust and finish fumes are the danger. Best is a sealed-combustion or vented heater "
      "(it draws its air from outside), or an electric heater on its own circuit; a ceiling-mounted electric unit keeps "
      "dust off the elements. Never an open-flame or unvented propane or kerosene heater while you're spraying finish "
@@ -1526,12 +1527,28 @@ RULES = (
 )
 
 
+WINTER_SHOP = (  # sweep 402: the wood shop on a winter day (each went to the model), checked first
+    (r"\bhow (?:warm|hot|cold)\b[^?]*\bshop\b[^?]*\b(?:finish\w*|stain\w*|varnish\w*|poly\w*|spray\w*)\b|\bwhat temperature\b[^?]*"
+     r"\b(?:finish\w*|stain\w*|varnish\w*|poly\w*)\b",
+     "Shop temperature for finishing: 60 to 70 F for the wood, the finish and the air, and at least 50 F through "
+     "the whole drying time, overnight included, with humidity under about 70%. Bring the can and the piece into "
+     "the warmth a day ahead. Below that, oil and poly stay tacky for days and water-based finish can turn cloudy "
+     "or crack. Heat the room, then shut off any flame-type heater before you open the can."),
+    (r"\bflatten\w*\b[^?]*\b(?:board|slab|top|plank|panel)\b|\b(?:board|slab|top|plank)\b[^?]*\bflat(?:ten)?\b",
+     "Flattening a board: with a jointer, face-joint one side flat (cupped side down), then plane the other face "
+     "parallel, taking light passes off both faces so it stays balanced. Too wide for the jointer: a planer sled "
+     "(the board shimmed so it can't rock, on a flat carrier) or a router sled over a frame for slabs. By hand: winding "
+     "sticks to see the twist, a jack plane across the grain then diagonally, then a smoother with it, checking with "
+     "a straightedge. Let it sit a day after and check again; wood moves when you open it up."),
+)
+
+
 def shop_rule(words: str) -> Optional[str]:
-    """Pure logic. The rule of thumb his words ask about (`OUTDOOR`, decks, sheds and outdoor building, first, then `FENCING`, then `CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
+    """Pure logic. The rule of thumb his words ask about (`WINTER_SHOP`, the shop's temperature for finishing and flattening a board, sweep 402, then `OUTDOOR`, decks, sheds and outdoor building, first, then `FENCING`, then `CONCRETE`, concrete and masonry, then `NATURAL`, natural building, then
     `ROOF`, roofs and siding, then `RULES`), or
     None."""
     said = str(words or "")
-    for pattern, answer in OUTDOOR + FENCING + CONCRETE + NATURAL + ROOF + RULES:  # outdoor building first (2026-12-13)
+    for pattern, answer in WINTER_SHOP + OUTDOOR + FENCING + CONCRETE + NATURAL + ROOF + RULES:  # outdoor building first (2026-12-13)
         if re.search(pattern, said, re.I):
             return answer
     return None

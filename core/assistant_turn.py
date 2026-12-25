@@ -12201,6 +12201,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 402: the wood shop in winter (the model's): core/shop_facts' cold finishing, a cupped board, acclimating and
+    # keeping the shop warm (answers no route reached) and new WINTER_SHOP rows (the shop's temperature for finishing,
+    # flattening a board)
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:apply|put on|spray) (?:a )?finish in (?:a |the |my )?cold shop|how "
+                             r"(?:warm|cold) (?:should|does|can) (?:the |my )?shop (?:be|get) (?:for|to) (?:finish|finishing|stain|staining)|"
+                             r"why is (?:my |the |this )?(?:wood|board|lumber) cupping|how (?:do|can|should) (?:i|we|you) flatten (?:a |"
+                             r"the |my |this )?(?:board|slab|top|plank)|how long (?:should|does|do) (?:lumber|wood|boards?) (?:need to )?"
+                             r"acclimate|how (?:do|can) (?:i|we) (?:keep|heat) (?:my |the |our )?(?:wood ?)?(?:shop|workshop)(?: warm)?"
+                             r"(?: in (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 401: maple sugaring (the model's, or another answer): new first rows in core/woods_rules' SUGARBUSH (taps a
     # tree takes, the tap hole, drinking sap, when syrup is done)
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how many taps (?:can|should|does) (?:a|one|each|my|the) (?:maple )?tree (?:have|take|"
