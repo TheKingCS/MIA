@@ -962,7 +962,8 @@ RULES = (
      "the right bed temperature (PLA about 55 to 60 C, PETG 70 to 80), slow the first layer, and add a brim. A glue "
      "stick helps on glass or worn plates."),
     (r"\b(?:too cold|cold)\b[^?]*\b(?:to glue|for (?:wood )?glue|glue up)\b|\bglue\b[^?]*\btoo cold\b|\b(?:wood )?glue\b[^?]*"
-     r"\b(?:temperature|temp|how cold)\b",  # sweep 356: "how cold is too cold for wood glue", "wood glue temperature"
+     r"\b(?:temperature|temp|how cold)\b|\b(?:wood )?glue\b[^?]*\b(?:below \d+(?: degrees)?|won'?t (?:cure|set|dry)\b[^?]*\bcold)\b",  # sweep 356: "how cold is too
+     # cold for wood glue", "wood glue temperature"; sweep 420: "glue below 50 degrees", "glue won't cure in the cold"
      "Most wood glue needs about 50 F or warmer (the wood, the glue and the air), and stays weak below that: check "
      "its label's minimum. Warm the glue and the boards inside first, glue up in a warm room or under a heat lamp, and "
      "clamp longer, overnight. Epoxy cures down to about 50 F too, slowly; for cold work use one made for it or a "
@@ -1528,8 +1529,24 @@ RULES = (
 
 
 WINTER_SHOP = (  # sweep 402: the wood shop on a winter day (each went to the model), checked first
+    # sweep 420: the shop in the cold (each went to the model)
+    (r"\bspray ?paint\w*\b[^?]*\b(?:cold|winter|below \d+)\b|\b(?:cold|winter)\b[^?]*\bspray ?paint\w*\b",
+     "Spray paint in the cold: most cans want 50 to 90 F, the air and the piece both, and humidity under about 65%. "
+     "Below that it sputters, runs, wrinkles and takes days to dry. Warm the can in a bucket of warm tap water (never "
+     "hot, never near a flame), paint the piece in a warm room with air moving out a window, or use a can labeled for "
+     "cold weather (some go down to 35 F). Let it dry warm."),
+    (r"\b(?:store|keep|storing)\b[^?]*\b(?:paint|stain)\b[^?]*\b(?:winter|cold|freez\w*)\b|\b(?:paint|stain)\b[^?]*\bfreez\w*\b",
+     "Storing paint over winter: latex and water-based stain must not freeze, so keep them indoors above about 40 F "
+     "(a basement or closet, not the shed or garage). Wipe the rim, lay plastic wrap over the opening, tap the lid "
+     "down, and store the can upside down for a minute so it seals. A latex can that froze: thaw it slowly and stir; "
+     "smooth is fine, cottage cheese or rubbery lumps go to hazardous waste. Oil-based paints handle cold better."),
+    (r"\b(?:tool|drill|lithium|cordless|power ?tool)\b[^?]*\bbatter(?:y|ies)\b[^?]*\b(?:winter|cold|inside|freez\w*)\b|\bbring\b[^?]*\bbatter(?:y|ies)\b[^?]*\b(?:in|inside)\b",
+     "Cordless tool batteries in winter: bring them inside. Store lithium packs at 40 to 80 F, about half charged, off "
+     "the charger. Cold doesn't ruin them stored, but they give much less power cold, and charging one below 32 F "
+     "damages it: let a cold pack warm to room temperature before it goes on the charger. A car or tractor battery "
+     "is its own: keep it charged, since a flat lead-acid battery can freeze and crack."),
     (r"\bhow (?:warm|hot|cold)\b[^?]*\bshop\b[^?]*\b(?:finish\w*|stain\w*|varnish\w*|poly\w*|spray\w*)\b|\bwhat temperature\b[^?]*"
-     r"\b(?:finish\w*|stain\w*|varnish\w*|poly\w*)\b",
+     r"\b(?:finish\w*|stain\w*|varnish\w*|poly\w*)\b|\btoo cold (?:for|to) (?:apply |use |put on )?(?:poly\w*|varnish\w*|stain\w*|finish\w*)\b",
      "Shop temperature for finishing: 60 to 70 F for the wood, the finish and the air, and at least 50 F through "
      "the whole drying time, overnight included, with humidity under about 70%. Bring the can and the piece into "
      "the warmth a day ahead. Below that, oil and poly stay tacky for days and water-based finish can turn cloudy "

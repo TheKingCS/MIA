@@ -250,7 +250,7 @@ POWER_TOOLS = (
      "staplers need about 1 to 2 cfm (a 2 to 6 gallon pancake), an impact wrench 4 to 5, a die grinder or a sander 5 "
      "to 8 (and a 20 to 60 gallon tank), a paint sprayer 8 to 12, sandblasting more. Tank size only sets how long it "
      "runs before refilling: read the cfm."),
-    (r"\bdrain\w*\b[^?]*\b(?:air )?compressor\b|\bcompressor\b[^?]*\bdrain\b",
+    (r"\bdrain\w*\b[^?]*\b(?:air )?compressor\b|\bcompressor\b[^?]*\bdrain\b|\b(?:air )?compressor\b[^?]*\bwater\b",  # water in it: sweep 420
      "Draining an air compressor, after every use: let the pressure drop (or bleed it off below about 10 psi), then "
      "open the drain valve at the tank's bottom and let the water and air hiss out, tipping it to empty. Close it. "
      "Water left in rusts the tank from inside, and a rusted tank can burst."),
