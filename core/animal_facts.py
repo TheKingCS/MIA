@@ -1906,7 +1906,8 @@ DUCKS_TWO = (
 
 RABBITS_TWO = (
     # a hundred-and-first mixed day (2026-12-16): rabbits said as they are
-    (r"\bdoe\b[^?]*\bpull\w* (?:out )?(?:all |a lot of |most of )?(?:her )?(?:fur|hair)\b",
+    (r"\bdoe\b[^?]*\bpull\w* (?:out )?(?:all |a lot of |most of )?(?:her )?(?:fur|hair)\b|\brabbit\b[^?]*\bpulled (?:out )?(?:all )?"
+     r"(?:her )?fur\b",  # a rabbit that pulled hers: sweep 416 ("is pulling" stays sweep 143's)
      "A doe pulling her fur: she's lining her nest, and kits usually come within a day or two (often the night she "
      "pulls). Make sure the nest box is in with clean hay, leave her quiet, and check the nest the next morning: count "
      "the kits, take out any dead ones and the afterbirth. If she isn't due (under about 28 days from breeding, or "
@@ -1993,7 +1994,8 @@ RABBITS_TWO = (
     (r"\bhow long\b[^?]*\b(?:raise|grow)\b[^?]*\bmeat rabbits?\b",
      "Raising meat rabbits: about 31 days' pregnancy, then 8 to 12 weeks to fryer weight (about 5 lb live, 2.5 lb "
      "dressed), so roughly 3 to 3.5 months from breeding to butcher. Roasters are kept to about 6 months."),
-    (r"\b(?:make|build)\w*\b[^?]*\bnest box\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bnest box\b(?!.*\bwhen\b)",
+    (r"\b(?:make|build)\w*\b[^?]*\bnest box\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bnest box\b(?!.*\bwhen\b)|\bwhat(?:'s| is) a nest box (?:for|in) "
+     r"(?:a )?rabbits?\b",  # what one is: sweep 416
      "A nest box for a rabbit: a wooden box about 10 by 18 in and 10 in high for a medium doe, with a front lip about "
      "4 to 6 in high so the kits can't crawl out, and a partial top for shelter. Fill it with clean straw or hay; she "
      "pulls fur to line it. Put it in on about day 27 or 28 after breeding; take it out at about 3 to 4 weeks."),
@@ -4033,6 +4035,16 @@ BEES_COLD = (  # sweep 390: bees in the depth of winter (each went to the model,
 
 RABBITS_COLD = (  # sweep 391: rabbits in winter (each went to the model or got the general cold answer); checked
     # first in `say`, before what an animal can eat, so snow isn't "I don't have that food"
+    # sweep 416: raising rabbits (each went to the model or got the gestation answer); each needs "rabbit", since
+    # "does" is also a verb and a goat
+    (r"\bhow (?:often|many times)\b[^?]*\brabbits?\b[^?]*\b(?:babies|kits|litters?|kindle)\b|\bhow many litters\b[^?]*\brabbits?\b",
+     "How often a rabbit can have babies: she carries about 31 days and can be bred again right after, but most "
+     "breeders rebreed 2 to 6 weeks after kindling, for 4 to 6 litters a year of 6 to 10 kits. Rebreeding at kindling "
+     "wears a doe out fast; give her a rest after 3 or 4 litters in a row, and in the heat of summer."),
+    (r"\bhow many rabbits\b[^?]*\bbuck\b|\brabbits?\b[^?]*\bhow many does\b[^?]*\bbuck\b|\bhow many does\b[^?]*\brabbit buck\b",
+     "Bucks to does: one buck can serve up to about 10 does, bred one at a time in his cage. Most small rabbitries "
+     "keep one buck for every 3 to 5 does, plus a young backup buck, since a buck can go sterile for weeks in summer "
+     "heat. Keep bucks apart from each other: they fight."),
     (r"\b(?:bring|move|keep|put)\b[^?]*\brabbits?\b[^?]*\b(?:in(?:side|doors)?|garage|barn)\b[^?]*\bwinter\b|\bshould (?:my )?rabbits? "
      r"(?:come|be|stay) (?:in(?:side|doors)?)\b",
      "Bringing rabbits in for winter: outdoor rabbits that are used to the cold are better left out, in a hutch "

@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 416: raising rabbits (the model's): core/animal_facts' cage size and a rabbit pulling her fur (answers no route
+    # reached), the nest box (an older row, widened) and new RABBITS_COLD rows (how often she can have babies, bucks to does)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:often|many times a year) (?:can|does|do) (?:a |my )?rabbits? have "
+                                r"(?:babies|kits|litters)|(?:my |the |our )?(?:rabbit|doe) (?:pulled|is pulling|pulls) (?:out )?(?:her|its) "
+                                r"fur|how big (?:a |of a )?(?:cage|hutch) (?:for|does) (?:a |my )?rabbit(?: need)?|how many rabbits "
+                                r"(?:does|for|per) (?:a |one )?buck(?: need)?|what(?:'s| is) a nest(?:ing)? box (?:for|in) (?:a )?rabbits?)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 415: the greenhouse in winter (the model's): core/crop_growing's watering, cold frame, condensation (mold's
     # row) and snow (the hoop house's row), the last two widened, and its new COVER rows (venting in winter, a propane heater)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:there'?s )?condensation (?:in|on) (?:the |my |our )?greenhouse|should (?:i|we) vent "
