@@ -12201,6 +12201,15 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 396: Christmas Day in the kitchen (the model's): core/kitchen_making's new HOLIDAY_TABLE rows (prime rib, au
+    # jus, a frozen turkey, keeping mashed potatoes warm, eggnog and raw eggnog, a gingerbread house, reheating prime rib,
+    # cookie dough) and its cookies' keeping
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should) (?:i|you) (?:cook|roast) (?:a |the )?prime rib|how (?:do|can) "
+                               r"(?:i|you) make au jus|can (?:i|you) cook (?:a )?frozen turkey|how (?:do|can) (?:i|you) keep (?:the )?"
+                               r"mashed potatoes warm|how (?:do|can) (?:i|you) make (?:homemade )?egg ?nog|is (?:raw |homemade )?egg ?nog "
+                               r"safe|how long do (?:christmas |holiday |sugar )?cookies last|how (?:do|can) (?:i|you) make (?:a |the |"
+                               r"my )?gingerbread house stick(?: together)?|how (?:do|should) (?:i|you) reheat (?:the )?prime rib|can "
+                               r"(?:i|you) freeze cookie dough)\s*[?.!]*\s*$", re.I), True),
     # sweep 395: horses in winter (the model's): core/animal_facts' new HORSES_COLD (snow for water, which got the
     # chickens', not drinking, a trough freezing, shoes and snowballs, clipping, how cold), colic and the farrier
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the |our )?(?:horse|pony) (?:isn'?t|is not|won'?t|doesn'?t) drink(?:ing)?(?: "

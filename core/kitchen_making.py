@@ -3071,7 +3071,48 @@ def his_recipe(context, words: str = "") -> Optional[str]:
     return reply + (f" {steps}" if steps else " No steps saved with it yet: add them in the Kitchen.")
 
 
-HOLIDAY_TABLE = (  # sweep 378: the holiday meal itself, checked just after JERKY_SALTY (each went to the model; gravy
+HOLIDAY_TABLE = (
+    # sweep 396: Christmas Day in the kitchen (each went to the model; cookie dough got the bread dough answer, keeping
+    # mashed potatoes warm got the recipe, a frozen turkey a thawed one's time)
+    (r"\bhow long\b[^?]*\b(?:cook|roast|bake)\b[^?]*\bprime rib\b|\bprime rib\b[^?]*\bhow long\b|\bhow (?:do|should) (?:i|you) (?:cook|roast) (?:a )?prime rib\b",
+     "Prime rib: let it sit out 1 to 2 hours, salt it well (the day before is best), then roast at 450 F for 15 "
+     "minutes and turn down to 325 F, about 13 to 15 minutes a pound for medium-rare. Go by a thermometer in the "
+     "center: pull it at 120 to 125 F for medium-rare (it rises 5 to 10 while resting), 130 to 135 for medium. Rest it "
+     "20 to 30 minutes, tented loosely, before slicing against the grain."),
+    (r"\bau jus\b",
+     "Au jus: pour the fat off the roasting pan, leaving the browned bits, set it over medium heat, add 2 cups beef "
+     "broth (and a splash of red wine if you like), and scrape the bottom as it simmers. Add the roast's resting "
+     "juices, a sprig of thyme or a little Worcestershire, simmer 5 to 10 minutes to reduce a bit, strain, and salt "
+     "to taste. It stays thin; for gravy, thicken it."),
+    (r"\b(?:cook|roast|bake)\w*\b[^?]*\bfrozen turkey\b|\bturkey\b[^?]*\b(?:still )?frozen\b[^?]*\b(?:cook|roast)\b",
+     "Cooking a frozen turkey: yes, it's safe (USDA), in the oven only, never deep-fried. It takes about 50% longer "
+     "than a thawed bird, at 325 F. Pull the giblet bag out with tongs once it's loose, about halfway, and season "
+     "then. Done when the thickest part of the thigh and breast read 165 F."),
+    (r"\bkeep\w*\b[^?]*\bmashed potatoes\b[^?]*\bwarm\b|\bmashed potatoes\b[^?]*\bwarm\b",
+     "Keeping mashed potatoes warm: in a slow cooker on warm with a little extra butter or milk stirred in and the lid "
+     "on (up to about 4 hours), or in a covered bowl set over a pot of barely simmering water. In the oven, covered, "
+     "at 200 F for up to an hour. Stir in a splash of warm milk just before serving if they've stiffened."),
+    (r"\bhow (?:do|can|should) (?:i|you) make (?:homemade )?egg ?nog\b|\begg ?nog (?:recipe|from scratch)\b",
+     "Eggnog, cooked so it's safe: whisk 6 egg yolks with 1/2 cup sugar, then slowly whisk in 2 cups hot milk. Cook it "
+     "over low heat, stirring, until it reaches 160 F and coats a spoon. Take it off the heat, stir in 1 cup cream, a "
+     "teaspoon vanilla and fresh nutmeg, and chill it. Add rum, bourbon or brandy to taste when serving, if you like."),
+    (r"\b(?:raw|homemade)\b[^?]*\begg ?nog\b[^?]*\bsafe\b|\begg ?nog\b[^?]*\b(?:raw eggs?|safe)\b",
+     "Raw eggnog carries a salmonella risk from the raw eggs, and alcohol doesn't reliably kill it. Make it safe by "
+     "cooking the egg and milk base to 160 F, or using pasteurized eggs. Store-bought eggnog is pasteurized. Keep it "
+     "cold, and skip raw-egg eggnog for anyone pregnant, very young, old or ill."),
+    (r"\bgingerbread house\b[^?]*\b(?:stick|glue|hold|together|icing|fall\w*)\b|\broyal icing\b",
+     "Gluing a gingerbread house: royal icing, 2 egg whites (or 3 tablespoons meringue powder with 6 of water) "
+     "beaten with about 3 cups powdered sugar until stiff and glossy. Keep it covered, since it dries fast. Pipe it "
+     "thick along each edge, hold the walls with cans for 15 to 20 minutes, and let the walls set an hour before "
+     "adding the roof. Stale or extra-crisp gingerbread holds better than soft."),
+    (r"\breheat\w*\b[^?]*\bprime rib\b|\bprime rib\b[^?]*\breheat\w*\b|\bleftover prime rib\b",
+     "Reheating prime rib without cooking it more: slices in a covered pan with a splash of au jus or broth at 250 F "
+     "for 10 to 15 minutes, until just warm; or slices dropped into simmering jus for a minute. A larger piece goes in "
+     "at 250 F, covered, until the center hits about 120 F. The microwave turns it gray and tough."),
+    (r"\bfreez\w*\b[^?]*\bcookie dough\b|\bcookie dough\b[^?]*\bfreez\w*\b",
+     "Freezing cookie dough: yes. Scoop it into balls on a lined sheet, freeze them solid (an hour or two), then bag "
+     "them; good for about 3 months. Bake from frozen, adding 1 to 2 minutes. Roll-out and slice-and-bake dough "
+     "freezes as a wrapped disk or log; thaw it in the fridge before rolling."),  # sweep 378: the holiday meal itself, checked just after JERKY_SALTY (each went to the model; gravy
     # without drippings got the drippings recipe)
     (r"\bgravy\b[^?]*\b(?:without|no) (?:any )?(?:pan )?drippings\b|\b(?:no|without) drippings\b[^?]*\bgravy\b",
      "Gravy without drippings: melt 3 tablespoons of butter, whisk in 3 of flour and cook it a couple of minutes until "
@@ -3126,7 +3167,7 @@ HOLIDAY_TABLE = (  # sweep 378: the holiday meal itself, checked just after JERK
 
 BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (each went to the model; freezing dough got
     # freezing baked bread); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as sweeps decided
-    (r"\bfreez\w*\b[^?]*\b(?:bread |pizza |roll |cookie |biscuit )?dough\b|\bdough\b[^?]*\bfreez\w*\b",
+    (r"^(?![^?]*\bcookie)(?:[^?]*\bfreez\w*\b[^?]*\b(?:bread |pizza |roll |biscuit )?dough\b|[^?]*\bdough\b[^?]*\bfreez\w*\b)",  # never cookie dough: sweep 396
      "Freezing bread dough: let it rise once, punch it down and shape it (loaves, rolls or a pizza ball), then wrap it "
      "tight in oiled plastic and a freezer bag: good for about a month. Thaw it overnight in the fridge, then let it "
      "rise at room temperature until doubled (2 to 4 hours) and bake as usual. Add a little extra yeast (about 25% "
