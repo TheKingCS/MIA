@@ -1725,6 +1725,18 @@ HUNT_THREE = (  # a hundred-and-sixty-second mixed day (2026-12-18): the hunt an
 
 DEEP_COLD = (  # sweep 393: ice fishing and the woods in deep cold (each went to the model), checked just after
     # HUNT_THREE[:2]
+    # sweep 413: the wood stove (each went to the model)
+    (r"\b(?:stove ?top|stove|wood ?stove|stove ?pipe|flue)\b[^?]*\b(?:temp\w*|thermometer)\b(?![^?]*\b(?:room|house|outside)\b)|\bhow hot\b[^?]*\b(?:wood ?stove|stove ?top|stove)\b[^?]*\b(?:get|run|be|burn)\b",
+     "A wood stove's temperatures, on a magnetic stove-top thermometer: under about 250 F is too cool (smoke and "
+     "creosote), 250 to 475 F the best burn, over about 600 F too hot, so close the air down. On a single-wall stove "
+     "pipe read about half again lower than the stovetop; a probe thermometer in double-wall pipe reads the flue gas, "
+     "with its own marked range. A glowing stove or pipe is overfired: air shut, no more wood."),
+    (r"\b(?:chimney|flue)\b[^?]*\b(?:had|there was|after)\b[^?]*\bfire\b|\bafter (?:a |the )?chimney fire\b",
+     "After a chimney fire: if it's still roaring, there are flames or sparks from the top, or the pipe or a wall is "
+     "hot, get everyone out and call the fire department. Once it's out: don't light the stove again until a chimney "
+     "sweep or inspector has looked inside. A chimney fire cracks flue tiles and warps liners, and the next fire can "
+     "get into the walls. Feel the walls and the attic around the chimney for heat for the next few hours, and keep "
+     "the smoke and carbon monoxide alarms working."),
     (r"\bwhat (?:do|should) (?:i|we) (?:need|bring|take)\b[^?]*\bice fish\w*\b|\bice fishing (?:gear|equipment|kit|supplies)\b",
      "Ice fishing gear: an auger (hand, gas or battery) and a skimmer to clear the slush; a short jigging rod and "
      "a tip-up or two; small jigs and spoons, bait, and a bucket to sit on and carry it in. Safety first: ice picks "
@@ -1757,7 +1769,7 @@ def woods_rule(context, words: str = "") -> Optional[str]:
     rusty hooks, thin ice, empty traps, a bow's sight, arrows that wobble, a license), then `HUNT_THREE[2:]` (muddy
     fish, a deer stand wobbling, decoys, a slipping reel, snagging hooks, a deer hung too long, hair on the meat, bones
     in fillets, warbles, a lump on a deer, a hot blind, a cooler: sweep 162; its dry smoked fish and a rabbit's spotted
-    liver, a tularemia warning, first of all; `DEEP_COLD`, ice fishing gear, bait and holes and hiking in snow, just after
+    liver, a tularemia warning, first of all; `DEEP_COLD` (the wood stove's temperatures and after a chimney fire first: sweep 413), ice fishing gear, bait and holes and hiking in snow, just after
     those: sweep 393), the first that matches; a row
     with no answer, like identifying a mushroom, stops, leaving it to the model's caution), or None."""
     said = str(words or "")

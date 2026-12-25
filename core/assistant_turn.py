@@ -12201,6 +12201,13 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 413: the wood stove (the model's): core/fix_rules' stove smoking into the house (an answer no route reached)
+    # and core/woods_rules' new DEEP_COLD rows (the stove's temperatures, after a chimney fire)
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?why (?:is|does) (?:my |the |our )?(?:wood ?stove|stove|fireplace) (?:keep )?smok(?:e|ing) "
+                            r"(?:into|in) the (?:house|room|cabin)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:a )?(?:good|the right|the best) (?:stove ?top|wood ?stove|stove) "
+                              r"temp(?:erature)?|how hot should (?:my |the |our )?(?:wood ?stove|stove) (?:get|run|be)|(?:my |the |our )?"
+                              r"chimney had a fire|what (?:do|should) (?:i|we) do after a chimney fire)\s*[?.!]*\s*$", re.I), True),
     # sweep 412: the well and pipes in winter (the model's): core/house_fixes' new WINTER_HOUSE rows (a frozen well, a
     # frost-free hydrant, heat tape on plastic), the pressure tank cycling (the well pump's row, widened), and insulating
     # the pipes in winter goes to core/winter_house's keep_pipes (it got hot water pipes)
