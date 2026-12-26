@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 432: laundry in winter (the model's): core/house_fixes' dryer vent, musty towels and work-clothes stains
+    # (answers no route reached) and new WINTER_HOUSE rows (line-drying in winter, no dryer, drying by the stove, a
+    # washer that leaves them wet, the dryer at night); the smell of smoke in clothes is core/calm_checks'
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) hang (?:my |the |our )?(?:clothes|laundry) outside in (?:the )?winter|how (?:do|can) (?:i|we) "
+                             r"dry (?:my |the |our )?(?:clothes|laundry) without a dryer|how often should (?:i|we) clean (?:the |my |our )?dryer "
+                             r"vent|how (?:do|can) (?:i|we) get (?:the )?(?:musty|mildew|sour) smell out of (?:my |the |our )?towels|can (?:i|we) "
+                             r"use (?:the |my |our )?wood ?stove to dry (?:my |the )?(?:clothes|laundry)|(?:my |the |our )?clothes come out of "
+                             r"the washer (?:still )?(?:wet|soaking)|how (?:do|can) (?:i|we) get (?:the )?stains out of (?:my |the )?work clothes|"
+                             r"is it cheaper to run (?:the |my |our )?dryer at night)\s*[?.!]*\s*$", re.I), True),
     # sweep 431: on the ice (the model's): new core/woods_rules DEEP_COLD rows; falling through is how-to only, a live
     # "the ice is cracking under me" or "he fell through" stays the shelter and first-aid floors'
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:gray|grey|white|black|clear) ice safe|how deep (?:should (?:i|we) fish|do (?:i|we) fish|are) "

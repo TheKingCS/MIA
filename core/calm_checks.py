@@ -9,7 +9,7 @@ carrots gone limp, Excel not responding (never a person), a generator that smell
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
 smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
 too fast (never with it glowing, roaring or smoking out), lye spilled on a counter or the floor (never with skin,
-eyes, a person, an animal or swallowing said: sweep 161). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+eyes, a person, an animal or swallowing said: sweep 161), getting the smell of smoke out of clothes (sweep 432). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -146,6 +146,14 @@ CALM = [
      "any sign, get everyone out and call {emergency}.",
      # a carbon monoxide alarm is never answered calmly: CO gives no other warning (the floor's reviews)
      r"carbon monoxide|co|combination|combo"),
+    # sweep 432: the smell of old smoke in clothes or hair is laundry, never a fire now
+    (r"\b(?:get|take|wash|remove)\w* (?:the )?(?:smell of (?:wood ?|camp ?fire |cigarette |stale )?smoke|(?:wood ?|camp ?fire |cigarette |stale )?smoke "
+     r"(?:smell|odou?r)) out of " + _T + r"(?:clothes|clothing|jackets?|coats?|shirts?|hoodies?|sweaters?|hair|blankets?|"
+     r"laundry|gear|sleeping bags?)\b",
+     "Smoke smell in clothes: wash them with a cup of white vinegar in the wash, or soak them first in water with half "
+     "a cup of baking soda, then wash as usual and line-dry them outside if you can (sun and fresh air take the rest). "
+     "Coats that can't be washed: hang them outside a day or two, or seal them in a bag with an open box of baking "
+     "soda overnight."),
     (r"\b" + _T + r"(?:wine|mead|cider|beer|kombucha|must|brew|ferment|batch) (?:smells|stinks|is smelling) "
      r"(?:like |of )?(?:rotten eggs?|sulfur|sulphur)\b",
      "That's hydrogen sulfide, from yeast that's stressed: short of nutrients, too warm, or sitting on its dead yeast. "

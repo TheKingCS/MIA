@@ -898,6 +898,34 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (
+    # sweep 432: laundry in winter (each went to the model)
+    (r"\b(?:hang|line[- ]?dry|dry)\w*\b[^?]*\b(?:clothes|laundry|wash)\b[^?]*\b(?:outside|outdoors|on the line)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
+     r"\b(?:winter|freezing)\b[^?]*\b(?:clothes ?line|line[- ]?dry\w*)\b",
+     "Line-drying in winter: yes, even below freezing. The water freezes in the cloth, then goes straight off as vapor "
+     "in sun and wind (freeze-drying); it takes most of a day. Hang them early on a dry, breezy day, shake stiff ones "
+     "loose, and finish anything still damp indoors for an hour. Skip it in rain, snow or fog."),
+    (r"\b(?:dry|drying)\b[^?]*\b(?:clothes|laundry)\b[^?]*\bwithout (?:a |the )?dryer\b|\bno dryer\b",
+     "Drying clothes without a dryer: spin them as hard as the washer goes (an extra spin cycle helps a lot), then "
+     "hang them on a rack or a line with space between, in a warm room with moving air: a fan, an open door, or near "
+     "(not on) a heater. Hang shirts on hangers, lay sweaters flat. Indoors in winter it also adds welcome humidity; "
+     "if windows run with water, open one a crack."),
+    (r"\b(?:wood ?stove|stove|fireplace|heater|furnace)\b[^?]*\bdry\w*\b[^?]*\b(?:clothes|laundry|socks|gloves|boots)\b|"
+     r"\bdry\w*\b[^?]*\b(?:clothes|laundry|socks|gloves|boots)\b[^?]*\b(?:wood ?stove|stove|fireplace|heater)\b",
+     "Drying clothes by the wood stove: on a rack at least 3 feet away, never on the stove, the pipe or a hot surface, "
+     "and never left hanging overnight or while you're out: cloth that falls on it catches fire. Socks and gloves on a "
+     "rack well back from it, boots on a boot dryer or stuffed with newspaper. Keep the 3 ft clear zone around any "
+     "heater."),
+    (r"\b(?:clothes|laundry|load)\b[^?]*\b(?:still|soaking|dripping|too) wet\b[^?]*\bwash\w*\b|"
+     r"\bwash\w*\b[^?]*\b(?:still|soaking|dripping) wet\b",  # "won't spin" stays sweep 44's
+     "Clothes still soaking after the wash: the washer didn't spin out. Usually the load is unbalanced (one heavy towel "
+     "or blanket to one side: spread it and spin again) or too small to balance, or the drain is clogged (clean the "
+     "pump filter, low on the front of most front-loaders) or the drain hose kinked. If it won't spin or drain at all "
+     "with any load, it's the lid switch, belt or pump: unplug it before you look."),
+    (r"\b(?:cheaper|save|less)\b[^?]*\b(?:run|use)\w*\b[^?]*\b(?:dryer|washer|dishwasher|laundry)\b[^?]*\b(?:at night|night|off[- ]?peak|evening|morning)\b",
+     "Running the dryer at night is cheaper only if your power company charges time-of-use rates (cheaper off-peak, "
+     "often late evening and night): check your bill or account for \"time of use\" or \"peak hours\". On a flat "
+     "rate it costs the same any time. Either way: clean the lint screen each load, dry full loads back to back while "
+     "it's warm, and don't run it while you're asleep or out, since lint fires start in dryers."),
     # sweep 421: a winter's heating bill (each went to the model)
     (r"^(?![^?]*\b(?:car|truck|van|vehicle|greenhouse|coop|camper|rv|tint\w*)\b)(?:[^?]*\b(?:plastic|film|shrink wrap|insulation kit)\b[^?]*"
      r"\bwindows?\b|[^?]*\bwindows?\b[^?]*\b(?:plastic|insulation film|shrink (?:wrap|film))\b)",
