@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2981 files, 596,905 lines; 2981 files describe themselves; 29,579 of 29,726 classes and functions are documented.
+2982 files, 597,203 lines; 2982 files describe themselves; 29,590 of 29,737 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-53 files, 6,259 lines; 201 of 201 classes and functions documented
+54 files, 6,557 lines; 212 of 212 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1267,6 +1267,7 @@
 - `tools/publish_glasses.py`: Copies MIA's glasses interface to the public page (DEC-0062).
 - `tools/qa_acceptance.py`: The Master Benchmark's acceptance tests that need no hardware (docs/qa/MASTER_BENCHMARK.md), run against the real MIA server: a throwaway MIA folder (MIA_HOME) is made, MIA's core context and server/app.py are built exactly as the phone and MIA Core build them, uvicorn serves them on 127.0.0.1, and 
 - `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
+- `tools/qa_checks.py`: The benchmark's acceptance checks that need no server and no hardware (docs/qa/MASTER_BENCHMARK.md), run against MIA's real modules in a throwaway MIA folder: intent sorting on the labelled corpus (C01-T01), a fact said twice kept once (C02-T04), bad tool arguments refused before anything is saved (
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).
 - `tools/tak_export.py`: MIA's waypoints as a TAK data package (core/tak.py, DEC-0099): open it in ATAK-CIV, iTAK or WinTAK (Import, then the file) and the places show on the TAK map with their names, notes and MGRS grid references. Nothing is sent: it's a file you carry to the TAK app.

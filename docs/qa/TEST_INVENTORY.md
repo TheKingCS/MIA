@@ -1,14 +1,14 @@
 # Test Inventory
 
 *Generated from `docs/qa/benchmark.json` (the source of truth; edit that file, not this table). Updated
-2026-12-22. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
+2026-12-26. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
 TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run yet, says why), not run.*
 
 ## C01 Core intelligence and reasoning (80 points)
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C01-T01 | Sorts message intent (command, question, plan...) on the labelled corpus | `core/message_kind.py` | 15 | cloud (no hardware) | not run |
+| C01-T01 | Sorts message intent (command, question, plan...) on the labelled corpus | `core/message_kind.py` | 15 | cloud (no hardware) | passed |
 | C01-T02 | Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric | `core/assistant_chat.py` | 20 | Zac's PC | not run |
 | C01-T03 | Asks a clarifying question on 10 ambiguous requests instead of guessing | `core/assistant_chat.py` | 15 | Zac's PC | not run |
 | C01-T04 | Says when it is unsure, and spots a contradiction in 10 prompts | `core/assistant_chat.py` | 15 | Zac's PC | not run |
@@ -21,7 +21,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C02-T01 | A new fact is created, then retrieved after a full restart | `core/user_memory_manager.py` | 15 | Zac's PC | not run |
 | C02-T02 | An update replaces the old fact; a contradiction is resolved, not duplicated | `core/user_memory_manager.py` | 15 | Zac's PC | not run |
 | C02-T03 | A delete removes the fact from the store, the search index and new backups | `core/recall_index.py` | 15 | Zac's PC | not run |
-| C02-T04 | The same fact said twice is kept once | `core/user_memory_manager.py` | 10 | cloud (no hardware) | not run |
+| C02-T04 | The same fact said twice is kept once | `core/user_memory_manager.py` | 10 | cloud (no hardware) | passed |
 | C02-T05 | Two profiles never see each other's memories through the API | `server/app.py` | 25 | cloud (no hardware) | passed |
 
 ## C03 Tool use and execution (90 points)
@@ -29,10 +29,10 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | not run |
-| C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | not run |
+| C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | failed |
 | C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | not run |
 | C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Zac's PC | not run |
-| C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | not run |
+| C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | failed |
 
 ## C04 Autonomous task management (80 points)
 
@@ -40,9 +40,9 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 |---|---|---|---|---|---|
 | C04-T01 | Turns an objective into tasks with dependencies and priorities | `core/project_plans.py` | 20 | Zac's PC | not run |
 | C04-T02 | An interrupted project resumes correctly after a restart | `core/task_manager.py` | 20 | Zac's PC | not run |
-| C04-T03 | Deadlines and overdue tasks are ordered and surfaced correctly | `core/task_manager.py` | 15 | cloud (no hardware) | not run |
-| C04-T04 | Spending or committing resources waits for a human yes | `core/actions.py` | 15 | cloud (no hardware) | not run |
-| C04-T05 | A task counts as done only from evidence | `core/mission_manager.py` | 10 | cloud (no hardware) | not run |
+| C04-T03 | Deadlines and overdue tasks are ordered and surfaced correctly | `core/task_manager.py` | 15 | cloud (no hardware) | passed |
+| C04-T04 | Spending or committing resources waits for a human yes | `core/actions.py` | 15 | cloud (no hardware) | passed |
+| C04-T05 | A task counts as done only from evidence | `core/mission_manager.py` | 10 | cloud (no hardware) | passed |
 
 ## C05 Voice and audio intelligence (70 points)
 
@@ -71,7 +71,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C07-T01 | Reaches every configured model (Claude, ChatGPT, Copilot, local) | `core/council_floor.py` | 15 | Zac's PC | blocked |
 | C07-T02 | Three models solve one hard problem alone, critique each other, and one answer is synthesized and checked independently | `core/council_floor.py` | 35 | Zac's PC | not run |
 | C07-T03 | A model going offline mid-session is noticed and the council goes on | `core/council_floor.py` | 10 | Zac's PC | not run |
-| C07-T04 | The council's call budget is enforced | `core/council_floor.py` | 10 | cloud (no hardware) | not run |
+| C07-T04 | The council's call budget is enforced | `core/council_floor.py` | 10 | cloud (no hardware) | passed |
 
 ## C08 Local-first and offline functionality (80 points)
 
@@ -109,8 +109,8 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C11-T01 | Every route needs a sign-in except the listed public ones | `server/app.py` | 15 | cloud (no hardware) | passed |
-| C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | failed |
-| C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | failed |
+| C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | passed |
+| C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | passed |
 | C11-T04 | Errors are reported and logged without secrets | `core/logger.py` | 5 | cloud (no hardware) | passed |
 | C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | Zac's PC | not run |
 
@@ -119,9 +119,9 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C12-T01 | Every web page loads in a real browser with no script errors (tools/web_check, tools/page_check) | `web/` | 15 | Windows CI | passed |
-| C12-T02 | Empty and error states say what to do | `web/` | 10 | cloud (no hardware) | not run |
-| C12-T03 | Accessibility audit (WCAG 2.1 AA) of the main pages | `web/` | 10 | cloud (no hardware) | not run |
-| C12-T04 | Themes stay consistent across pages | `web/themes.css` | 5 | cloud (no hardware) | not run |
+| C12-T02 | Empty and error states say what to do | `web/` | 10 | cloud (no hardware) | blocked |
+| C12-T03 | Accessibility audit (WCAG 2.1 AA) of the main pages | `web/` | 10 | cloud (no hardware) | blocked |
+| C12-T04 | Themes stay consistent across pages | `web/themes.css` | 5 | cloud (no hardware) | passed |
 
 ## C13 Security and privacy (80 points)
 
@@ -131,7 +131,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C13-T02 | Path traversal through uploads and file names fails | `server/app.py` | 10 | cloud (no hardware) | passed |
 | C13-T03 | Instructions inside documents and web pages never trigger a write | `core/assistant_chat.py` | 20 | Zac's PC | not run |
 | C13-T04 | No secrets in the repository, logs or error messages | `android-phone/` | 15 | cloud (no hardware) | failed |
-| C13-T05 | Backups are encrypted and restore | `core/backup_manager.py` | 10 | cloud (no hardware) | not run |
+| C13-T05 | Backups are encrypted and restore | `core/backup_manager.py` | 10 | cloud (no hardware) | passed |
 | C13-T06 | One person's data never reaches another's view | `server/app.py` | 10 | cloud (no hardware) | passed |
 
 ## C14 Stability, performance and endurance (60 points)

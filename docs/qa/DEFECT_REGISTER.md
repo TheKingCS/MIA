@@ -9,7 +9,7 @@ in Zac's private audit report, not in the repo.*
 
 | ID | Title | Severity | Status | Found by |
 |---|---|---|---|---|
-| D-001 | Upload routes block the whole server while they save and index | High | Open (reproduced 2026-12-22; likely cause of the phone MP3 freeze) | Code reading, then C11-T03 |
+| D-001 | Upload routes block the whole server while they save and index | High | Resolved 2026-12-22 (commit dc6ad70; C11-T03 passes on 3afb0b50, 2026-12-26); the phone check C05-T04 still waits | Code reading, then C11-T03 |
 | D-002 | Security finding S-1 (details held privately) | High | Open (fix waits on Zac) | Repository audit |
 | D-003 | `master` is 1,105 commits behind the working branch | Medium | Open | Repository audit |
 | D-004 | "MIA OS in a VM" CI fails: its pinned base image can no longer be pulled | Medium | Open | CI run 50639900585 |
@@ -19,7 +19,11 @@ in Zac's private audit report, not in the repo.*
 | D-008 | Standalone `mia-homestead` repo is frozen at 2026-10-01 and differs from `homestead/` in 21 files | Informational | Open | Repository audit |
 | D-009 | Deprecated calls: `datetime.utcnow()`, Starlette status names, `import piper` | Informational | Open | CI warnings |
 | D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Open | Acceptance run 2026-12-22 |
-| D-011 | `/api/insurance/read` answers 500 to a body that isn't a document | Low | Open | C11-T02 |
+| D-011 | `/api/insurance/read` answers 500 to a body that isn't a document | Low | Resolved (no 500 on 3afb0b50, C11-T02, 2026-12-26) | C11-T02 |
+| D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Open | C03-T02, 2026-12-26 |
+| D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Open | C13-T05, 2026-12-26 |
+| D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
+| D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Open (needs Zac's review of the 7) | C03-T05, 2026-12-26 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -105,3 +109,39 @@ in Zac's private audit report, not in the repo.*
 - **Severity:** Low. Broken JSON or a JSON list sent as the file gives an Internal Server Error instead of "MIA couldn't
   read any text in that". The text reader raises on bytes that aren't a document.
 - **Proposed correction:** catch the reader's error and answer 422 with the existing sentence. **Verify:** C11-T02.
+
+## D-012: A JSON null tool argument is saved as the text "None"
+
+- **Reproduce:** `context.assistant_actions.execute(context, "add_note", {"title": None})` answers "Note 'None' added";
+  `add_alarm` with `{"time": None}` answers "Alarm set for None." and an alarm is saved (tools/qa_checks.py, C03-T02).
+- **Root cause (likely):** `core/tool_args.cleaned()` drops placeholder strings ("null", "N/A") but a real JSON null
+  reaches the handler, which turns it into text with `str()`.
+- **Affects:** every tool whose handler reads an argument with `str(arguments.get(...))`.
+- **Proposed correction:** treat `None` like a placeholder in `cleaned()`, so it counts as missing.
+- **Verify:** C03-T02 passes; no note or alarm is saved from a null.
+
+## D-013: Backups leave out config.json when MIA_HOME is set
+
+- **Reproduce:** with MIA_HOME pointing at a fresh folder, `create_backup(path, passphrase)` then `restore_backup`
+  answers "Backup is missing config.json." (2026-12-26).
+- **Root cause:** `core/backup_manager.py` reads `_PROJECT_ROOT / "config" / "config.json"`, not
+  `core.data_root.CONFIG_DIR`, so it ignores MIA_HOME (the same family as D-010).
+- **Affects:** MIA OS and any install that sets MIA_HOME. Zac's PC keeps config.json in the code folder, where
+  backups work (C13-T05 passed that way).
+- **Proposed correction:** use `core.data_root.CONFIG_DIR` for the config file in backup and restore.
+- **Verify:** C13-T05 passes with config.json only under MIA_HOME.
+
+## D-014: `/api/heavy/ocr` answered 500 on the PC
+
+- **Seen:** the PC acceptance run (Dec 22, branch claude/qa-baseline at 6039f901) got 500 for an empty body, broken
+  JSON and wrong types. On 3afb0b50 on Linux with Tesseract installed, the same bodies don't give 500.
+- **Verify:** re-run `python -m tools.qa_acceptance --only payloads` on the PC on current code.
+
+## D-015: C03-T05's name rule needs a review
+
+- **Seen:** the check flags any tool whose name sounds like paying, buying, sending or deleting and that MIA may run
+  without a yes. It flagged buy_or_rent, print_to_sell, ready_to_buy and wood_to_sell (calculators, observe tier),
+  add_order and order_status (records in his business book) and remove_file_from_chat_project (takes a file off a
+  project's list). Reading them, none pays, sends or deletes. The check stays failed until Zac decides whether these
+  tiers are right; the test isn't changed to pass them.
+

@@ -1,124 +1,29 @@
 {
- "commit": "c71ee1cb121edf4e699a117b1b8835bbf095d0df",
- "date": "2026-12-22",
+ "commit": "3afb0b501bb76925a24cf01c3b7340572c3ff9ec",
+ "date": "2026-12-26",
  "python": "3.13.18",
  "platform": "linux",
  "results": [
   {
-   "id": "C11-T01",
-   "status": "passed",
-   "seen": "357 routes asked with no token; 8 answered anyway (listed for a person to judge which are meant to be public)",
-   "open_without_token": [
-    "POST /api/logout: 200",
-    "GET /api/setup: 200",
-    "POST /api/model/unlink: 200",
-    "GET /api/vapid-public-key: 200",
-    "GET /api/pocket/v1/pair/{request_id}: 200",
-    "GET /api/printer/etsy/callback: 200",
-    "GET /api/business/meta/callback: 200",
-    "GET /api/business/pinterest/callback: 200"
-   ],
-   "seconds": 18.3
-  },
-  {
-   "id": "C13-T01",
-   "status": "passed",
-   "seen": "0 routes served a made-up or signed-out token",
-   "served_bad_token": [],
-   "seconds": 18.3
-  },
-  {
    "id": "C11-T02",
-   "status": "failed",
-   "seen": "130 POST routes x 3 bad bodies; 2 answered a server error or broke; 3 said plainly that a service isn't set up here",
-   "errors": [
-    "/api/insurance/read (broken JSON): 500 Internal Server Error",
-    "/api/insurance/read (wrong types): 500 Internal Server Error"
-   ],
+   "status": "passed",
+   "seen": "130 POST routes x 3 bad bodies; 0 answered a server error or broke; 2 said plainly that a service isn't set up here",
+   "errors": [],
    "unavailable": [
-    "/api/heavy/ocr: 503 {\"detail\":\"Tesseract isn't installed on the home computer.\"}",
     "/api/heavy/transcribe: 503 {\"detail\":\"Speech-to-text isn't set up on the home computer.\"}",
     "/api/sync/now: 502 {\"detail\":\"Link the home computer first (Settings \u2192 Home Computer).\"}"
    ],
-   "seconds": 6.3
-  },
-  {
-   "id": "C13-T02",
-   "status": "passed",
-   "seen": "4 escaping names sent to 2 upload routes; 0 files left their upload folder",
-   "landed_outside": [],
-   "landed": [
-    "/home/claude/mia/music_library/Uploads/qa-escape (2).mp3",
-    "/home/claude/mia/music_library/Uploads/qa-escape (3).mp3",
-    "/home/claude/mia/music_library/Uploads/qa-escape.mp3",
-    "/tmp/mia-qa-d4ca1vo0/mia/data/profiles/a57d02e2/my_files/qa-escape (2).mp3",
-    "/tmp/mia-qa-d4ca1vo0/mia/data/profiles/a57d02e2/my_files/qa-escape (3).mp3",
-    "/tmp/mia-qa-d4ca1vo0/mia/data/profiles/a57d02e2/my_files/qa-escape.mp3"
-   ],
-   "seconds": 0.2
-  },
-  {
-   "id": "C02-T05",
-   "status": "passed",
-   "seen": "the marker was seen on the owner's screens; 0 of the other person's screens showed it",
-   "leaks": [],
-   "seconds": 16.9
-  },
-  {
-   "id": "C13-T06",
-   "status": "passed",
-   "seen": "the marker was seen on the owner's screens; 0 of the other person's screens showed it",
-   "leaks": [],
-   "seconds": 16.9
-  },
-  {
-   "id": "C05-T05",
-   "status": "passed",
-   "seen": "oversized 413, wrong type 400, corrupt 200, music screen after 200",
-   "seconds": 0.9
-  },
-  {
-   "id": "C11-T03",
-   "status": "failed",
-   "seen": "a lock-free route took 4.7 s during the upload (normally 0.021 s, and 0.02 s while the lock was held with no upload); the 40 MB upload finished in 5.71 s with 200",
-   "probe_status": 200,
-   "lock_held_seconds": 6.0,
-   "seconds": 6.1
-  },
-  {
-   "id": "C11-T04",
-   "status": "passed",
-   "seen": "0 log files held a password tried or set",
-   "files": [],
-   "seconds": 0.2
-  },
-  {
-   "id": "C14-T02",
-   "status": "passed",
-   "seen": "1000 requests over 4 screens: 0 errors, median 21 ms, 95th percentile 32 ms, memory grew 0 MB",
-   "screens": [
-    "/api/shell",
-    "/api/journal",
-    "/api/music",
-    "/api/vapid-public-key"
-   ],
-   "seconds": 22.0
+   "seconds": 6.2
   },
   {
    "id": "home",
    "status": "failed",
-   "seen": "10 files written into the code's folder instead of MIA_HOME",
+   "seen": "4 files written into the code's folder instead of MIA_HOME",
    "written": [
-    "\"music_library/Uploads/qa-escape (2).mp3\"",
-    "\"music_library/Uploads/qa-escape (3).mp3\"",
-    "\"music_library/Uploads/song (2).mp3\"",
-    "inbox/items/dbfcc194dc/upload",
-    "inbox/items/f19eda58a7/upload",
-    "music_library/Uploads/.._.._qa-escape.mp3",
-    "music_library/Uploads/corrupt.mp3",
-    "music_library/Uploads/qa-escape.mp3",
-    "music_library/Uploads/qa-stall.mp3",
-    "music_library/Uploads/song.mp3"
+    "\"music_library/Uploads/song (3).mp3\"",
+    "\"music_library/Uploads/song (4).mp3\"",
+    "inbox/20261226-065502-baf2.phone.upload",
+    "inbox/20261226-065502-e16e.phone.upload"
    ]
   }
  ]

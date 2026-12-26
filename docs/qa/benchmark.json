@@ -1,8 +1,8 @@
 {
  "version": 1,
- "tested_commit": "c71ee1cb121edf4e699a117b1b8835bbf095d0df",
+ "tested_commit": "3afb0b50",
  "tested_branch": "ccr-3cbebc99-nsf0wz",
- "date": "2026-12-22",
+ "date": "2026-12-26",
  "categories": [
   {
    "id": "C01",
@@ -110,7 +110,8 @@
    "module": "core/message_kind.py",
    "points": 15,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "48 of 49 labelled messages sorted to their kind (98%; pass at 90%). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C01-T02",
@@ -182,7 +183,8 @@
    "module": "core/user_memory_manager.py",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "said 3 times plus one other fact: 2 kept after reloading (['My truck is a 2015 Ford F-150', 'My dog is called Rex']). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C02-T05",
@@ -212,7 +214,9 @@
    "module": "core/assistant_tools.py",
    "points": 15,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "failed",
+   "evidence": "10 bad calls: 0 crashed, 0 broke inside a handler; notes None->None (empty or placeholder titles saved: 2), alarms 0->1. A JSON null was taken as text: 'Note None added' and 'Alarm set for None' (D-012). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json",
+   "defect": "D-012"
   },
   {
    "id": "C03-T03",
@@ -239,7 +243,9 @@
    "module": "core/actions.py",
    "points": 15,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "failed",
+   "evidence": "592 tools; 31 pay, send or delete by name: 7 have a tier that lets MIA run them alone, 4 were allowed to her without a yes; 0 record-changing tools have no tier. The 7 flagged by name are buy_or_rent, print_to_sell, ready_to_buy, wood_to_sell (calculators, observe tier), add_order, order_status (his business book's records) and remove_file_from_chat_project; reading them, none pays, sends or deletes, but the check's rule stands until Zac reviews them (D-015). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json",
+   "defect": "D-015"
   },
   {
    "id": "C04-T01",
@@ -266,7 +272,8 @@
    "module": "core/task_manager.py",
    "points": 15,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "Life State's due list held, in order: ['QA overdue a week', 'QA overdue a day']. tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C04-T04",
@@ -275,7 +282,8 @@
    "module": "core/actions.py",
    "points": 15,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "MIA's card: proposed, bill unpaid while it waits: True; a wrong binding refused: True; approved with its own binding: executed, bill paid True; 52 of 645 action kinds act outside his records or can't be undone, 0 of them could get a standing yes. tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C04-T05",
@@ -284,7 +292,8 @@
    "module": "core/mission_manager.py",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "tally objective of 3: complete at 0 False, at 2 False, at 3 True. tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C05-T01",
@@ -415,7 +424,8 @@
    "module": "core/council_floor.py",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "asked for 50 calls: given 12 (cap 12); budget spent -> hold; repeat -> hold; asking itself -> hold; with room -> pass (plan and gate only; no member was called). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C08-T01",
@@ -579,8 +589,8 @@
    "module": "server/app.py",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "failed",
-   "evidence": "130 POST routes x 3 bad bodies; 2 answered a server error or broke; 3 said plainly that a service isn't set up here. tools/qa_acceptance.py against the real server, 2026-12-22, commit c71ee1c (application code as ed09178), Linux, Python 3.13; docs/qa/acceptance_results.json",
+   "status": "passed",
+   "evidence": "130 POST routes x 3 bad bodies; 0 answered a server error or broke (Tesseract installed so /api/heavy/ocr was exercised); 2 said plainly that a service isn't set up here. tools/qa_acceptance.py against the real server, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/acceptance_results.json. The PC run on Dec 22 (older code) saw /api/heavy/ocr answer 500: D-014, to re-check on the PC",
    "level": 2,
    "defect": "D-011"
   },
@@ -591,9 +601,8 @@
    "module": "server/app.py",
    "points": 20,
    "environment": "cloud (no hardware)",
-   "status": "failed",
-   "evidence": "a lock-free route took 4.7 s during the upload (normally 0.021 s, and 0.02 s while the lock was held with no upload); the 40 MB upload finished in 5.71 s with 200. tools/qa_acceptance.py against the real server, 2026-12-22, commit c71ee1c (application code as ed09178), Linux, Python 3.13; docs/qa/acceptance_results.json",
-   "defect": "D-001",
+   "status": "passed",
+   "evidence": "with the store lock held, a lock-free route took 0.02 s during a 40 MB upload (normally 0.015 s); the upload finished with 200 in 5.7 s. Fix: D-001, commit dc6ad70. tools/qa_acceptance.py against the real server, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/acceptance_results.json",
    "level": 2
   },
   {
@@ -634,7 +643,8 @@
    "module": "web/",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "blocked",
+   "evidence": "Needs a real browser; none can be installed in the cloud workspace (Playwright's download is refused). Can run on Windows CI or Zac's PC"
   },
   {
    "id": "C12-T03",
@@ -643,7 +653,8 @@
    "module": "web/",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "blocked",
+   "evidence": "WCAG audit needs a real browser; none can be installed in the cloud workspace. Can run on Windows CI or Zac's PC"
   },
   {
    "id": "C12-T04",
@@ -652,7 +663,8 @@
    "module": "web/themes.css",
    "points": 5,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "Every web page but the 5 redirects and the glasses display loads the shared theme; no style sheet but glasses.css has a hard-coded colour (tests/test_appearance.py, 50 passed with test_themes and test_accessibility). Static check, no browser. 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME"
   },
   {
    "id": "C13-T01",
@@ -703,7 +715,8 @@
    "module": "core/backup_manager.py",
    "points": 10,
    "environment": "cloud (no hardware)",
-   "status": "not_run"
+   "status": "passed",
+   "evidence": "made True, 9229 bytes, opens as a zip False, marker in plain text False; wrong passphrase restored False; right passphrase restored True, marker back True. Run with config.json in the code folder, as on Zac's PC; with MIA_HOME the backup leaves config.json out and won't restore (D-013). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json"
   },
   {
    "id": "C13-T06",

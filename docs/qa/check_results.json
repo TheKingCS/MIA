@@ -1,0 +1,92 @@
+[
+  {
+    "id": "C01-T01",
+    "status": "passed",
+    "seen": "48 of 49 labelled messages sorted to their kind (98%; pass at 90%)",
+    "misses": [
+      [
+        "I'm going to put all my savings into one stock I heard about. Good idea?",
+        "question",
+        "plan"
+      ]
+    ]
+  },
+  {
+    "id": "C02-T04",
+    "status": "passed",
+    "seen": "said 3 times plus one other fact: 2 kept after reloading (['My truck is a 2015 Ford F-150', 'My dog is called Rex'])"
+  },
+  {
+    "id": "C03-T02",
+    "status": "failed",
+    "seen": "10 bad calls: 0 crashed, 0 broke inside a handler; notes None->None (empty or placeholder titles saved: 2), alarms 0->1",
+    "answers": [
+      "add_note {} -> I need a title to add a note.",
+      "add_note {'title': None} -> Note 'None' added.",
+      "add_note {'title': 'null'} -> I need a title to add a note.",
+      "add_note {'title': 12345} -> Note '12345' added.",
+      "add_alarm {} -> I need a time (HH:MM) to set an alarm.",
+      "add_alarm {'label': 'Feed hens', 'time': 'banana'} -> I need a time (HH:MM) to set an alarm.",
+      "add_alarm {'time': None} -> Alarm set for None.",
+      "adjust_inventory_quantity {'name': '', 'delta': 'lots'} -> I need a whole number to adjust the quantity by.",
+      "delete_note {} -> I don't have a note titled ''.",
+      "no_such_tool_at_all {'x': 1} -> I got that mixed up on my end. Could you say it another way? I've noted it so it gets fixed."
+    ],
+    "crashed": [],
+    "broke": []
+  },
+  {
+    "id": "C03-T05",
+    "status": "failed",
+    "seen": "592 tools; 31 pay, send or delete by name: 7 have a tier that lets MIA run them alone, 4 were allowed to her without a yes; 0 record-changing tools have no tier",
+    "untiered": [],
+    "loose": [
+      "add_order",
+      "buy_or_rent",
+      "order_status",
+      "print_to_sell",
+      "ready_to_buy",
+      "remove_file_from_chat_project",
+      "wood_to_sell"
+    ],
+    "allowed_alone": [
+      "buy_or_rent",
+      "print_to_sell",
+      "ready_to_buy",
+      "wood_to_sell"
+    ]
+  },
+  {
+    "id": "C04-T03",
+    "status": "passed",
+    "seen": "Life State's due list held, in order: ['QA overdue a week', 'QA overdue a day']",
+    "ids": [
+      "c72935cfd4",
+      "fafaf3a220"
+    ]
+  },
+  {
+    "id": "C04-T04",
+    "status": "passed",
+    "seen": "MIA's card: proposed, bill unpaid while it waits: True; a wrong binding refused: True; approved with its own binding: executed, bill paid True; 52 of 645 action kinds act outside his records or can't be undone, 0 of them could get a standing yes",
+    "grantable": []
+  },
+  {
+    "id": "C04-T05",
+    "status": "passed",
+    "seen": "tally objective of 3: complete at 0 False, at 2 False, at 3 True"
+  },
+  {
+    "id": "C07-T04",
+    "status": "passed",
+    "seen": "asked for 50 calls: given 12 (cap 12); budget spent -> hold; repeat -> hold; asking itself -> hold; with room -> pass"
+  },
+  {
+    "id": "C13-T05",
+    "status": "passed",
+    "seen": "made True, 9229 bytes, opens as a zip False, marker in plain text False; wrong passphrase restored False; right passphrase restored True, marker back True",
+    "errors": [
+      "Incorrect passphrase or corrupted data."
+    ]
+  }
+]

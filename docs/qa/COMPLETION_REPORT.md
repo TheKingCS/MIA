@@ -6,7 +6,7 @@ hardware) for the audit and the homestead scenarios. No hardware was tested.*
 
 ## Verdict
 
-**Not complete. 120 / 1000 on the Master Benchmark, Incomplete, not certifiable.** MIA is very large and its unit and
+**Not complete. 240 / 1000 on the Master Benchmark (2026-12-26), Incomplete, not certifiable.** MIA is very large and its unit and
 integration tests pass (23,596 on Windows), but almost nothing has yet been verified against the brief's acceptance
 tests with real execution, and one security finding is open. The score measures evidence, not effort.
 
@@ -20,6 +20,10 @@ tests with real execution, and one security finding is open. The score measures 
 - Against the real server: sign-in is enforced on every route, bad tokens are refused, one person's data never
   reaches another's screens, upload names can't leave their folder, no password reaches the logs, and 1,000
   requests run with no errors or memory growth.
+- Uploads no longer stall the server (D-001 fixed, C11-T03 passes), and bad bodies get no server error (C11-T02).
+- Intent sorting (98% of the labelled corpus), duplicate memories kept once, overdue tasks surfaced in order, a
+  payment waiting for the person's approval, mission objectives done only at their count, the council's call cap,
+  encrypted backups that restore, and one shared theme across the web pages (2026-12-26).
 
 ## What is assumed, untested or blocked
 

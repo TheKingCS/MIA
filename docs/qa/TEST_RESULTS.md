@@ -59,6 +59,30 @@ results: `acceptance_results.json`.
 | C07-T01 | blocked | Codex and Copilot wait on Zac's sign-in (work/tasks/T-0006) |
 | the other 59 | not run | See TEST_INVENTORY.md for where each runs |
 
+## Run on 2026-12-26 (commit `3afb0b50`)
+
+Cloud workspace, Linux, Python 3.13, throwaway MIA_HOME, Tesseract installed. Server checks:
+`python -m tools.qa_acceptance` (all 10 passed, including C11-T03 after the D-001 fix and C11-T02). Module checks:
+`python -m tools.qa_checks` (new), results in `check_results.json`.
+
+| ID | Status | What was seen |
+|---|---|---|
+| C01-T01 | passed | 48 of 49 labelled messages sorted to their kind (98%; pass rule 90%) |
+| C02-T04 | passed | a fact said three ways kept once after reloading; a different fact kept |
+| C03-T02 | failed | no crash, but a JSON null saved a note titled "None" and an alarm "for None" (D-012) |
+| C03-T05 | failed | 7 tools flagged by name; on reading none pays, sends or deletes; waits on review (D-015) |
+| C04-T03 | passed | Life State's due list: overdue a week, then overdue a day; the done task left out |
+| C04-T04 | passed | MIA's bill.pay card waited, bill unpaid; a wrong binding refused; approval paid it; 0 of 52 outside or irreversible kinds can get a standing yes |
+| C04-T05 | passed | a tally objective of 3: not complete at 0 or 2, complete at 3 |
+| C07-T04 | passed | asked for 50 calls, given 12 (the cap); spent budget, repeats and self-questions held |
+| C11-T02 | passed | 130 POST routes x 3 bad bodies, no server error |
+| C11-T03 | passed | a lock-free route took 0.02 s during a 40 MB upload with the lock held |
+| C12-T04 | passed | every page but 5 redirects and the glasses display loads the shared theme; no hard-coded colours outside glasses.css |
+| C13-T05 | passed | encrypted backup isn't a zip, no plain-text marker; wrong passphrase restores nothing; right one restores (config in the code folder, as on the PC; D-013 under MIA_HOME) |
+| C12-T02, C12-T03 | blocked | need a real browser; none can be installed in the cloud workspace |
+
+Still found: the "home" check saw files written into the code's folder under MIA_HOME (D-010).
+
 ## Routes found doing blocking work on the event loop (D-001)
 
 Found by reading `server/app.py`, corrected 2026-12-22 (the first count of 19 wrongly included 5 routes that already
