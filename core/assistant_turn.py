@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 450: seed starting (the model's): core/crop_growing's heat mat and seed-starting soil (answers no route
+    # reached) and pepper germination time (the peppers-won't-germinate row, widened)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:i|we) need a heat mat(?: for (?:my )?(?:peppers|tomatoes|seeds|seedlings))?|what (?:potting |seed |soil )?"
+                             r"(?:mix|soil) (?:for|should (?:i|we) use for) (?:seed starting|starting seeds)|how long do (?:hot )?pepper seeds take to "
+                             r"(?:germinate|sprout|come up))\s*[?.!]*\s*$", re.I), True),
     # sweep 449: sheep in winter (the model's): core/animal_facts' sheep minerals (no route reached it) and keeping the
     # lambs warm (sweep 439's newborn row, widened)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:a )?good minerals? for (?:my )?sheep|how (?:do|can) (?:i|we) keep (?:the |my |our )?"

@@ -2423,7 +2423,7 @@ SEEDLINGS_TWO = (  # a hundred-and-twenty-eighth mixed day (2026-12-17): seed st
      "for the larvae water with BTI (mosquito bits soaked in the water) or a light layer of sand on top. A fan "
      "helps too."),
     (r"\bpeppers?\b[^?]*\b(?:won'?t|didn'?t|aren'?t|not) (?:germinat\w*|sprout\w*|come up|coming up)\b|"
-     r"\bpepper seeds?\b[^?]*\b(?:slow|nothing|won'?t)\b",
+     r"\bpepper seeds?\b[^?]*\b(?:slow|nothing|won'?t)\b|\bhow long\b[^?]*\bpeppers?(?: seeds?)?\b[^?]*\b(?:germinat\w*|sprout\w*|come up)\b",  # sweep 450
      "Peppers are slow and want heat: 80 to 85 F soil on a heat mat (a thermostat keeps it there), and then 7 to 14 "
      "days, hot peppers up to 3 weeks or more. Keep the mix moist, not wet, under a dome. Old seed (past 2 or 3 years) "
      "germinates poorly: test 10 in a damp paper towel in a bag on the mat. Cold soil is the usual reason nothing "
