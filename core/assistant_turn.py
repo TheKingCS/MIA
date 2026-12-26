@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 436: planning next year's garden (the model's): core/crop_growing's planning answer (no route reached it),
+    # a new COVER row for what to plant first, and core/garden_facts.plants_for for a crop's plants with no family said
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) plan (?:my |the |our )?garden(?: for next year| for (?:the )?spring)?|what "
+                             r"should (?:i|we) plant first in (?:the )?spring|what (?:do|should) (?:i|we) plant first)\s*[?.!]*\s*$", re.I), True),
+    ("crop_plants_for", re.compile(r"^\s*(?:hey mia,? )?how many (?:tomato|pepper|potato|onion|carrot|cabbage|bean|squash|cucumber|zucchini) plants "
+                                   r"(?:do|should) (?:i|we) (?:need|plant|grow)\s*[?.!]*\s*$", re.I), True),
     # sweep 435: the chainsaw and firewood (the model's): core/equipment_rules' bar oil and storing a saw, core/woods_rules'
     # bucking (answers no route reached) and new DEEP_COLD rows (chaps, firewood length, cutting below zero)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what bar (?:and chain )?oil should (?:i|we) use(?: in (?:the )?(?:winter|cold))?|how (?:do|should) (?:i|we) "
@@ -11647,7 +11653,7 @@ _OWN_TOOLS = (
                                  # the month asked (a sweep, 2026-12-03: it went to the model)
                                  r"what seeds (?:do|should|can) (?:i|we) (?:be )?start(?:ing)?(?: (?:indoors|inside))? "
                                  r"(?:this|next) (?:month|week))\s*[?.!]*\s*$", re.I), False),
-    ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:(?:how (?:should|do)|should) (?:i|we) rotate (?:my |the |our )?(?:beds|crops|"
+    ("crop_rotation", re.compile(r"^(?!.*\bif\b)\s*(?:hey mia,? )?(?:(?:how (?:should|do)|should) (?:i|we) rotate (?:my |the |our )?(?:(?:garden )?beds|crops|"
                                  r"garden)(?: next year)?|(?:plan |what about )?(?:my )?crop rotation|what should (?:go|i "
                                  r"(?:plant|grow)) in (?:each|my) beds? next year|can i (?:plant|grow|put) (?:\w+ ){1,2}where "
                                  r"(?:they|it|(?:the |my )?\w+(?: \w+)?) (?:were|was|grew)(?: last year)?|next year'?s beds)\s*[?.!]*\s*$", re.I), True),

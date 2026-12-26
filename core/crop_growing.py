@@ -924,6 +924,12 @@ HERB_GARDEN = (
 
 
 COVER = (
+    # sweep 436: the first planting of spring (it went to the model)
+    (r"\bwhat (?:should|do|can) (?:i|we) (?:plant|sow) first\b|\bfirst (?:things?|crops?|vegetables?) to (?:plant|sow)\b",
+     "First in spring, as soon as the soil can be worked (about 4 to 6 weeks before your last frost): peas, spinach, "
+     "onion sets, lettuce, radishes, and potatoes a couple of weeks later. Broccoli, cabbage and kale transplants go "
+     "out 2 to 4 weeks before the last frost. Wait for warm soil, after the last frost, for tomatoes, peppers, beans, "
+     "squash, cucumbers and corn. Ask \"when do I plant peas?\" with your last frost date for the day."),
     # sweep 429: starting seeds indoors (each went to the model)
     (r"\b(?:best|good|which|what)\b[^?]*\bseed[- ]?start\w* (?:mix|soil|medium)\b|\bseed[- ]?start\w* (?:mix|soil)\b[^?]*\b(?:best|use|buy)\b",
      "Seed-starting mix: a fine, light, sterile mix made for seeds: peat moss or coir with vermiculite or perlite, "
