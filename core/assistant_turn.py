@@ -12201,6 +12201,12 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 427: cattle in winter (the model's): new core/animal_facts GOATS_COLD rows (open water, frostbite, salt,
+    # water a day); a shivering calf now gets the older cold-calf answer, not the goat one
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |the |our )?(?:cattle|cows?) (?:water|trough|tank) from freezing|"
+                                r"(?:my |the |our )?(?:cow|steer|heifer|bull) has frostbite(?: on (?:her|his|its) (?:ears|tail|teats))?|do (?:my |the "
+                                r"|our )?(?:cows|cattle) need (?:a )?(?:salt|mineral) (?:block|lick)|how much (?:water )?(?:does|do) (?:a |the )?"
+                                r"(?:cows?|cattle) (?:drink|need)(?: a day)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 426: the pantry in winter (the model's): green potatoes (sweep 51's row), squash getting soft spots (sweep
     # 153's stored-squash row, widened) and bugs in flour (the weevils row), all core/kitchen_making
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:eat|still eat|use) (?:the )?green potato(?:es)?|(?:my |the |our )?(?:winter )?squash "

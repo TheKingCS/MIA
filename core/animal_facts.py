@@ -3055,7 +3055,7 @@ PIGS_TWO = (
      "Horns hold blood and nerves well up from the tip; a vet cuts them with obstetrical wire and stops the bleeding. "
      "Scurs (loose regrowth after disbudding) you can trim a little at a time with hoof trimmers, checking for blood, "
      "or have them banded."),
-    (r"\b(?:goats?|sheep|does?|ewes?|lambs?|kids?|calf|calves|cows?)\b[^?]*\b(?:shivering|shaking|trembling)\b",
+    (r"\b(?:goats?|sheep|does?|ewes?|lambs?|kids?|cows?)\b[^?]*\b(?:shivering|shaking|trembling)\b",  # a calf: the cold calf's (sweep 427)
      "A shivering goat or sheep: take its temperature first (goats 101.5 to 103.5 F, sheep 102 to 104). Low and wet "
      "or thin, it's cold: dry it, get it out of wind and rain, give hay (digesting it makes heat) and warm water, and "
      "a coat for a thin or old one. A fever, or shivering with a stagger or a tilted head, is sickness: call your vet."),
@@ -3733,7 +3733,7 @@ CATTLE_THREE = (  # a hundred-and-fifty-sixth mixed day (2026-12-17): cattle sai
      "summer, which can kill cattle."),
     (_CATTLE + r"[^?]*\bfoot ?rot\b",
      _cattle("A lame cow")),
-    (r"\b(?:calf|calves|newborn calf)\b[^?]*\b(?:weak|cold|chilled|can'?t stand)\b",
+    (r"\b(?:calf|calves|newborn calf)\b[^?]*\b(?:weak|cold|chilled|can'?t stand|shiver\w*|shaking|trembl\w*)\b",  # shivering: sweep 427
      "A weak, cold calf: warm it first. Bring it in out of the wind, dry it, and warm it (a warming box, a warm "
      "bath for a badly chilled one with its head held up, then dry it, or a heat lamp hung safely high). Its mouth "
      "should feel warm before it eats: a cold calf can't suck or digest. Then colostrum, 2 quarts by bottle or "
@@ -3927,6 +3927,28 @@ DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked wit
 
 GOATS_COLD = (  # sweep 418: goats in winter (each went to the model; the Christmas tree got "which animal?"),
     # checked with the other winter rows, first in `say`
+    # sweep 427: cattle in winter (each went to the model)
+    (r"\b(?:cows?|cattle|steers?|heifers?|herd)\b[^?]*\bwater\w*\b[^?]*\bfreez\w*\b|\b(?:cattle|cow) (?:water|trough|tank)\b[^?]*\b(?:freez\w*|ice|frozen)\b",
+     "Keeping cattle water open: a tank heater (a floating or submersible one, guarded so they can't chew the cord, on a "
+     "GFCI outlet), an insulated or heated waterer, or a frost-free automatic waterer. Without power, break the ice twice "
+     "a day and float a ball or a tire in the tank. Water matters most in the cold: a cow that drinks less eats less "
+     "hay and loses condition, and she won't get enough from snow."),
+    (r"\b(?:cows?|cattle|steers?|heifers?|bull)\b[^?]*\bfrost ?bit\w*\b|\bfrost ?bit\w*\b[^?]*\b(?:cows?|cattle|teats?|udder)\b",
+     "Frostbite on cattle: ears, tails, teats, a bull's scrotum and newborn calves' feet. Frozen skin turns hard and "
+     "pale, then swollen and red, and may slough off weeks later. Don't rub it; get the animal dry, out of the wind and "
+     "on deep dry bedding, and let it thaw slowly. A frostbitten teat or scrotum (it can make a bull infertile), or a "
+     "calf that can't stand: call your vet. Windbreaks, dry bedding and more hay prevent most of it."),
+    (r"\b(?:do|does|should|need)\b[^?]*\b(?:cows?|cattle|steers?|heifers?|herd)\b[^?]*\b(?:need|have|get|give)\b[^?]*\b(?:salt|mineral) (?:block|lick)s?\b",
+     # need one at all; licking it a lot stays sweep 156's
+     "Salt for cattle: yes, all year, free choice: a plain white salt block, or better a loose cattle mineral with salt "
+     "(cattle get more from loose mineral than they can lick off a block). Choose one made for your area's soils, often "
+     "with selenium and copper. Keep it covered from rain, and keep sheep away from cattle mineral: its copper is "
+     "toxic to them."),
+    (r"\bhow much (?:water )?(?:does|do) (?:a |the )?(?:cows?|cattle|steers?|heifers?) (?:drink|need)\b|\b(?:cows?|cattle)\b[^?]*\bgallons? (?:of water )?a day\b|"
+     r"\bhow much water\b[^?]*\b(?:cows?|cattle|steers?)\b",
+     "How much a cow drinks: about 10 to 20 gallons a day for a beef cow, double that or more for a milking cow, about "
+     "a gallon per 100 lb of body weight in cool weather and twice that in heat. In winter they still need the full "
+     "amount, open and not ice cold: a cow short on water eats less and loses weight."),
     # sweep 422: shearing before winter (it got "which animal?"); sheep are the only ones shorn
     (r"\bshear\w*\b[^?]*\b(?:before|for|in) (?:the )?(?:winter|fall|autumn|cold)\b|\b(?:winter|fall)\b[^?]*\bshear\w*\b",
      "Shearing before winter: no, for most wool sheep: shear in spring so they have a full fleece by the cold. Breeds "
