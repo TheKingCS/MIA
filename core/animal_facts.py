@@ -1352,7 +1352,8 @@ STOCK = (
      "low roof (they flush straight up), game bird feed at 20 to 24% protein. They lay from about 6 to 8 weeks, nearly "
      "an egg a day, and eggs hatch in about 17 to 18 days. Check your state's rules: some want a permit for quail."),
     (r"\b(?:goats?|does?|cows?|cattle|ewes?|sheep|heifers?)\b[^?]*\b(?:in labou?r|kidding|calving|lambing|giving birth)\b|"
-     r"\b(?:kidding|calving|lambing)\b[^?]*\b(?:what|how|help|signs?|normal|long)\b",
+     r"\b(?:kidding|calving|lambing)\b[^?]*\b(?:what|how|help|signs?|normal|long)\b|"
+     r"\b(?:goats?|does?|ewes?|cows?|heifers?)\b[^?]*\babout to (?:kid|lamb|calve|give birth)\b",  # about to kid: sweep 439
      "A goat, ewe or cow giving birth: the signs are a full, tight udder, a sunken, soft area either side of the "
      "tail, restlessness and pawing, and a string of mucus; once she pushes hard, a kid or lamb usually comes within "
      "about 30 minutes (a calf within about an hour). Normal is two front feet with the nose on them, or two back feet. "
@@ -4177,6 +4178,24 @@ HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for
 
 
 LAMBING = (  # sweep 397: lambing season (each went to the model), checked with RABBITS_COLD, first in `say`
+    # sweep 439: kidding (each went to the model, or the birth signs for a CDT shot)
+    (r"\b(?:cdt|tetanus|overeating|enterotoxemia)\b[^?]*\b(?:before|pregnan\w*|kidding|lambing|bred|due)\b|"
+     r"\b(?:before|pregnan\w*|kidding|lambing)\b[^?]*\b(?:cdt|tetanus) (?:shot|booster|vaccine)\b",
+     "A CDT booster before kidding or lambing: yes, about 4 weeks before she's due (3 to 6), so her colostrum carries "
+     "the antibodies and protects the newborns from tetanus and overeating disease for their first weeks. The kids or "
+     "lambs then get their own first CDT at about 4 to 6 weeks and a booster 3 to 4 weeks after. Ask your vet about "
+     "selenium and vitamin E if your area is low in selenium."),
+    (r"\b(?:dip|iodine|treat|clean)\w*\b[^?]*\bnavels?\b|\bnavels?\b[^?]*\b(?:dip|iodine)\b",
+     "Dipping a newborn's navel: as soon as it's born and again in 12 to 24 hours, dip the whole cord in 7 percent "
+     "iodine (or chlorhexidine) in a small cup or film canister, pressing it against the belly so it covers the stump. "
+     "It dries the cord and keeps out navel ill. Trim a very long cord to 1 to 2 inches first. A swollen, hot or wet "
+     "navel days later needs your vet."),
+    (r"\b(?:keep|get)\w*\b[^?]*\b(?:newborn|baby|new) (?:goat |)?(?:kids?|lambs?)\b[^?]*\bwarm\b(?=[^?]*\b(?:goat|doe|lamb|kidding|lambing)s?\b|[^?]*\blambs?\b)|"
+     r"\b(?:keep|get)\w*\b[^?]*\bnewborn (?:goat kids?|lambs?)\b[^?]*\bwarm\b",
+     "Keeping newborn kids or lambs warm: dry them well right away (towels, or let the dam lick them), get colostrum "
+     "into them in the first hour (a fed kid makes its own heat), and give a draft-free pen deep in dry straw. Below "
+     "freezing, a kid or lamb coat or a sweater sleeve helps. A heat lamp only if it's tied down with a guard, high "
+     "out of reach and away from straw: they start many barn fires. A chilled, weak one gets warmed first, then fed."),
     # sweep 407: calving (it got "which animal?")
     (r"\b(?:need|have|ready|prepare|prep|kit|supplies)\b[^?]*\bcalving\b|\bcalving (?:kit|supplies|season)\b",
      "Getting ready for calving: a month ahead, the cows' scours and clostridial vaccines (by your vet's plan) and good "

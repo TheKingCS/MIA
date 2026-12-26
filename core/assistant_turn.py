@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 439: kidding (the model's): core/animal_facts' birth signs for a goat about to kid (widened), and new LAMBING
+    # rows (a CDT shot before kidding, dipping the navel, keeping newborn kids warm); a bare "the kid isn't nursing"
+    # stays the model's (a kid may be a child)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) tell (?:when|if) (?:my |the |our )?(?:goat|doe|ewe) is about to (?:kid|lamb|give birth)|"
+                                r"should (?:i|we) give (?:my |the |our )?(?:goats?|does?|ewes?|sheep) (?:a |her |their )?cdt (?:shot|booster) before "
+                                r"(?:kidding|lambing)|how (?:do|should) (?:i|we) dip (?:the |a |their )?(?:kid'?s |lamb'?s |kids'? |lambs'? )?navels?|"
+                                r"how (?:do|can) (?:i|we) keep (?:the )?newborn (?:goat kids|lambs) warm)\s*[?.!]*\s*$", re.I), True),
     # sweep 438: a vehicle in winter (the model's, and a car battery dying in the cold got the phone's battery answer):
     # core/truck_facts' frozen locks, getting unstuck, de-icing and a dying battery (answers no route reached) and new
     # CAR_CARE rows (warming it up, frozen washer fluid, a full tank)
