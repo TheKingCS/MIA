@@ -360,7 +360,8 @@ NOT_ASKS = {
                                        # the kitchen and the house (the Fable review, 2026-11-25)
                                        r"\b(?:pasta|noodles|rice|eggs?|coffee|tea|basement|flood\w*|leak\w*|carpet|"
                                        r"floor|trough|bucket|hard water|dishes)\b"),
-    ("bushcraft", "shelter"): re.compile(r"\bfor (?:the |my |our )?(?:goats?|chickens?|hens|animals?|dogs?|horses?|"
+    # "a shelter for a barn cat" is core/animal_facts' (sweep 452: the course's shelter for a person took it)
+    ("bushcraft", "shelter"): re.compile(r"\bfor (?:the |my |our |a |an )?(?:barn |outdoor |feral |stray |outside )?(?:goats?|chickens?|hens|animals?|dogs?|horses?|"
                                          r"pigs?|livestock|cows?|sheep|ducks?|rabbits?|cats?)\b"),
     # a seed library or swap is core/making_facts's (a seed saving sweep, 2026-12-12)
     ("gardening", "seed_starting"): re.compile(r"\b(?:company|business|website|money|fund|funding|round|investor)s?\b"

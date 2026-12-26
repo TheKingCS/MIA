@@ -3910,6 +3910,24 @@ COOP_COLD = (  # sweep 404: the coop in deep winter (each went to the model or "
 
 
 DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked with the other winter rows, first in `say`
+    # sweep 452: pets in winter (each went to the model, the food table's "which animal?", or for a barn cat's shelter
+    # the survival course's shelter for a person); a cat's water bowl freezing widens sweep 410's dog row
+    (r"\b(?:shelter|a (?:house|box) for)\b[^?]*\b(?:barn |outdoor |feral |stray |outside )?cats?\b|\b(?:barn|outdoor|feral|stray) cats?\b[^?]*\bshelter\b",
+     "A winter shelter for a barn or outdoor cat: a plastic storage tote or cooler, about 2 ft by 3 ft, lined on the "
+     "sides with rigid foam, with a doorway about 6 in across cut a few inches up from the floor (too small for a dog, "
+     "with a flap or offset so wind can't blow in). Fill it with loose straw, not blankets or hay (they hold damp and "
+     "freeze). Raise it off the ground on pallets or bricks, door away from the wind. Food and water close by, out "
+     "of the snow."),
+    (r"\bantifreeze\b[^?]*\b(?:poison\w*|toxic|dangerous|bad|safe|kill)\b[^?]*\b(?:dogs?|cats?|pets?|animals?)\b|"
+     r"\b(?:dogs?|cats?|pets?)\b[^?]*\bantifreeze\b[^?]*\b(?:poison\w*|toxic|dangerous|bad)\b",
+     "Antifreeze is deadly to dogs and cats: ethylene glycol tastes sweet, and a teaspoon can kill a cat, a few "
+     "tablespoons a dog, by wrecking the kidneys. Wipe up drips at once, keep jugs closed and high, and use a "
+     "propylene glycol (pet-safer) kind. If a pet may have licked any, it's an emergency: call your vet or an "
+     "emergency vet now, before signs show; the treatment works only in the first hours."),
+    (r"\b(?:feed|food)\b[^?]*\b(?:dogs?|cats?|pets?)\b[^?]*\b(?:more|extra)\b[^?]*\b(?:winter|cold)\b|\b(?:dogs?|cats?)\b[^?]*\b(?:more|extra) (?:food|feed)\b[^?]*\b(?:winter|cold)\b",
+     "Feeding a dog or cat in winter: an indoor pet needs no more, and often less, since it moves less. A dog or cat "
+     "that lives or works outside burns more keeping warm: about 10 to 25% more food in hard cold, more for working "
+     "dogs. Go by its body: you should feel the ribs easily under a thin layer, without seeing them."),
     (r"\b(?:keep|warm)\w*\b[^?]*\b(?:outside|outdoor) dogs?\b[^?]*\bwarm\b|\b(?:bedding|straw|blankets?)\b[^?]*\bdog ?house\b|\bdog ?house\b[^?]*\b(?:bedding|straw)\b"
      r"|\bdogs?\b[^?]*\bsleep\w*\b[^?]*\b(?:barn|shed|garage|outside)\b[^?]*\bwinter\b",
      "Keeping an outside dog warm: an insulated house just big enough to turn around in (small keeps the heat), raised "
@@ -3930,7 +3948,7 @@ DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked wit
      "A dog that won't go out to pee in the snow: shovel a small patch near the door and keep that spot clear, go "
      "out with it on a leash, and praise and treat the moment it goes. A coat or booties help a small or short-haired "
      "dog. Keep trips short and often, and don't let it back in until it's gone, or it learns that holding works."),
-    (r"\bdogs?'?s? (?:water )?(?:bowl|water|dish)\b[^?]*\bfreez\w*\b|\bfreez\w*\b[^?]*\bdogs?'?s? (?:water )?(?:bowl|water|dish)\b",
+    (r"\b(?:dogs?|cats?)'?s? (?:water )?(?:bowl|water|dish)\b[^?]*\bfreez\w*\b|\bfreez\w*\b[^?]*\b(?:dogs?|cats?)'?s? (?:water )?(?:bowl|water|dish)\b",  # cats: sweep 452
      "A dog's water bowl freezing: a heated pet bowl with a chew-proof cord, or a deep, wide bowl in the sun that "
      "takes longer to freeze, swapped for fresh warm water two or three times a day. Rubber freezes and pops out "
      "easier than metal, which a tongue can stick to. Never antifreeze or salt in the water; a dog needs as much "

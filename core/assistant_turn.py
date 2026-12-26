@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 452: dogs and cats in winter (the model's, and a barn cat's shelter got the survival course's shelter for a
+    # person): new DOGS_COLD rows (a barn cat's shelter, antifreeze, feeding more in winter), a cat's water bowl (sweep
+    # 410's dog row, widened), and core/animal_facts' outdoor cat in winter and a dog outside in the cold (no route)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:my |our |the )?(?:outdoor |barn )?cats? stay out(?:side)? in (?:the )?winter|how (?:do|can) (?:i|we) "
+                                r"(?:make|build) a (?:winter )?shelter for (?:a |my |the |our )?(?:barn |outdoor |feral |stray )?cats?|(?:my |the |our )?"
+                                r"cat'?s water (?:bowl |dish )?(?:freezes|keeps freezing)|is antifreeze (?:poisonous|toxic|dangerous|bad) "
+                                r"(?:to|for) (?:dogs|cats|pets)|should (?:i|we) feed (?:my |the |our )?(?:dog|cat|dogs|cats) more in (?:the )?winter|how "
+                                r"long can (?:a |my )?dog stay out(?:side)? in (?:the )?cold)\s*[?.!]*\s*$", re.I), True),
     # sweep 451: maple sugaring (everything else answers in code): "what's sugar sand" reaches core/woods_rules' filtering
     # row, which names it (no route reached it)
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?what(?:'s| is| are) (?:the )?(?:sugar sand|niter)(?: in (?:maple )?syrup)?\s*[?.!]*\s*$", re.I), True),
