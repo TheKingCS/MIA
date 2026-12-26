@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 447: cattle in winter (the model's, and a shivering cow got the goat or sheep answer): core/animal_facts' cattle
+    # in winter widened (a windbreak), new rows (a shivering cow, calves born in the snow), cattle minerals (no route)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|do|will) calves (?:be born|survive|make it|do (?:ok|okay|fine)) in (?:the )?(?:snow|cold)|do (?:my |the )?"
+                                r"(?:cattle|cows) need a windbreak|do (?:my |the )?(?:cattle|cows) need minerals? in (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 446: rabbits (the model's): core/animal_facts' rabbits outside in winter (an answer no route reached) and new
     # rows (a rabbit's water freezing, carrots for rabbits)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |the |our )?rabbits?'?s?'? water(?: bottles?)? from freezing|can (?:my )?"

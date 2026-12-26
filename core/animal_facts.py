@@ -2949,7 +2949,13 @@ CATTLE_TWO = (
      "Minerals for cattle: a loose cattle mineral free choice, year round, plus salt; magnesium in spring on "
      "lush grass (grass tetany) and selenium where soils are low (ask your vet or extension office about your "
      "area). Don't feed goat or sheep minerals in place of cattle ones."),
-    (r"\b(?:do|does)\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\bneed\b[^?]*\b(?:shelter|barn)\b|\b(?:cows?|cattle)\b[^?]*\bin (?:the )?winter\b",
+    # sweep 447: calves born in the snow (it got "which animal?")
+    (r"\b(?:calf|calves|calving)\b[^?]*\b(?:born|be born|calve|calving)?\b[^?]*\b(?:in (?:the )?snow|in (?:the )?cold|in winter|below (?:zero|freezing))\b",
+     "Calves born in the snow: a healthy calf born on dry bedding out of the wind usually does fine; wet and wind are "
+     "what kill. Check within an hour of birth: it should be up and nursing within about 2 hours (colostrum in the "
+     "first 6 hours matters most). Dry it with a towel if the cow hasn't licked it dry, and watch the ears and feet "
+     "for frostbite. A cold, weak calf that can't stand needs warming now: bring it in."),
+    (r"\b(?:do|does)\b[^?]*\b(?:cows?|cattle|steers?)\b[^?]*\bneed\b[^?]*\b(?:shelter|barn|windbreaks?)\b|\b(?:cows?|cattle)\b[^?]*\bin (?:the )?winter\b",
      "Cattle in winter: they handle cold well with a dry coat, wind protection and more feed: a windbreak "
      "(trees, a three-sided shed) matters more than a barn. About 10% more hay for every 10 F below about 20 F,"
      " unfrozen water (they need it to eat), and dry bedding for calves. Wet and wind together are what hurt "
@@ -3061,7 +3067,12 @@ PIGS_TWO = (
      "Horns hold blood and nerves well up from the tip; a vet cuts them with obstetrical wire and stops the bleeding. "
      "Scurs (loose regrowth after disbudding) you can trim a little at a time with hoof trimmers, checking for blood, "
      "or have them banded."),
-    (r"\b(?:goats?|sheep|does?|ewes?|lambs?|kids?|cows?)\b[^?]*\b(?:shivering|shaking|trembling)\b",  # a calf: the cold calf's (sweep 427)
+    # sweep 447: a shivering cow (it got the goat or sheep answer, temperatures and all)
+    (r"\b(?:cows?|cattle|steers?|heifers?|bulls?)\b[^?]*\b(?:shivering|shaking|trembling)\b",
+     "A shivering cow: take her temperature (normal about 101.5 F, 100.5 to 102.5). Low, wet or thin, she's cold: get "
+     "her out of the wind, give more hay (digesting it makes heat), unfrozen water and dry bedding. A fever, shaking "
+     "with a stagger or going down, or a fresh cow trembling (milk fever, low calcium) is sickness: call your vet."),
+    (r"\b(?:goats?|sheep|does?|ewes?|lambs?|kids?)\b[^?]*\b(?:shivering|shaking|trembling)\b",  # a calf: the cold calf's (sweep 427); a cow: 447
      "A shivering goat or sheep: take its temperature first (goats 101.5 to 103.5 F, sheep 102 to 104). Low and wet "
      "or thin, it's cold: dry it, get it out of wind and rain, give hay (digesting it makes heat) and warm water, and "
      "a coat for a thin or old one. A fever, or shivering with a stagger or a tilted head, is sickness: call your vet."),
