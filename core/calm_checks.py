@@ -9,7 +9,7 @@ carrots gone limp, Excel not responding (never a person), a generator that smell
 house or garage, never with anyone ill), a truck smelling of burning oil, coolant, brakes or the clutch (never with
 smoke, fire or a person said, and never burning rubber or plastic, which can be wiring), a stove burning through wood
 too fast (never with it glowing, roaring or smoking out), lye spilled on a counter or the floor (never with skin,
-eyes, a person, an animal or swallowing said: sweep 161), getting the smell of smoke out of clothes (sweep 432). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
+eyes, a person, an animal or swallowing said: sweep 161), getting the smell of smoke out of clothes (sweep 432), lighting a cold or new wood stove (sweep 437). Each one had got an emergency reply (get out now, call your vet now, a person's first aid); each
 now gets a calm "stop it, step back, here's what to check" answer.
 
 Two parts, both pure logic:
@@ -146,6 +146,14 @@ CALM = [
      "any sign, get everyone out and call {emergency}.",
      # a carbon monoxide alarm is never answered calmly: CO gives no other warning (the floor's reviews)
      r"carbon monoxide|co|combination|combo"),
+    # sweep 437: lighting a cold or new stove on purpose is heating (the floor's own lighting words miss "a cold stove")
+    (r"\b(?:how (?:do|can|should|would) (?:i|we|you)|how to|best way to) (?:start|light|build|make|get)(?:ing)? (?:a |the )?fire "
+     r"(?:going )?in (?:a |the |my |our )?(?:cold|new|empty|cast iron) (?:wood ?stove|stove|fireplace|firebox)\b",
+     "Lighting a cold wood stove: open the air control and the damper all the way, warm the flue first with a twist "
+     "of burning newspaper held up toward it, then crumpled paper, a crisscross of dry kindling and two or three small "
+     "splits on top. Light it, leave the door cracked a minute or two until it catches, then close it and add bigger "
+     "splits once there's a bed of coals. A new stove: three or four small fires first to cure its paint (it smells; "
+     "open a window)."),
     # sweep 432: the smell of old smoke in clothes or hair is laundry, never a fire now
     (r"\b(?:get|take|wash|remove)\w* (?:the )?(?:smell of (?:wood ?|camp ?fire |cigarette |stale )?smoke|(?:wood ?|camp ?fire |cigarette |stale )?smoke "
      r"(?:smell|odou?r)) out of " + _T + r"(?:clothes|clothing|jackets?|coats?|shirts?|hoodies?|sweaters?|hair|blankets?|"

@@ -448,6 +448,25 @@ RULES = (
      "from wet wood, smouldering low fires and an oversized or cold flue. Less of it: dry wood under 20 percent, a hot "
      "fire for 15 to 20 minutes after each load, and no all-night smoulder with the air shut down. Have the chimney "
      "inspected yearly and swept at about 1/8 inch of buildup."),
+    # sweep 437: the wood stove (each went to the model)
+    (r"\bfire in (?:the |my |our |a )?(?:wood ?stove|stove|firebox)\b[^?]*\b(?:keeps|kept|always) (?:going|dying) (?:out|down)\b"
+     r"(?![^?]*\b(?:overnight|at night|spread|smoke|flames?|floor|wall|room|house))",  # "overnight" stays sweep 34's
+     "A stove fire that keeps going out: wet wood first (hissing, steam or sap bubbling at the ends: it needs a year "
+     "split and stacked, under 20 percent on a meter). Then too little air (open the air control until it's going "
+     "well, then turn it down a bit at a time), too few coals before the big splits go in, or a cold or blocked flue. "
+     "Load splits close enough to keep each other burning, with a little gap for air."),
+    (r"\b(?:what|which) (?:fire)?wood\b[^?]*\b(?:burns? (?:the )?hott(?:est|er)|most heat|best heat|best (?:for|to burn))\b|"
+     r"\bhottest (?:burning )?(?:fire)?wood\b",
+     "Hottest firewood, by heat a cord: osage orange, hickory, black locust, white oak, sugar maple, ironwood and beech "
+     "lead; red oak, ash, cherry and birch are close behind and easier to split. Poplar, willow, basswood and pine burn "
+     "fast and light: fine for starting a fire or a mild day. Dry matters more than kind: wet oak gives less heat "
+     "than dry pine."),
+    (r"\b(?:kettle|pot|pan|steamer|water)\b[^?]*\b(?:on|atop) (?:the |my |our )?(?:wood ?stove|stove)\b[^?]*\bhumid\w*|"
+     r"\bhumid\w*\b[^?]*\b(?:kettle|pot|steamer)\b[^?]*\b(?:wood ?stove|stove)\b",
+     "A kettle on the wood stove for humidity: yes, a cast iron kettle or steamer adds moisture to dry winter air. "
+     "Keep it topped up (an empty one can crack or warp), use a trivet if the top runs very hot, and keep it back from "
+     "the edge where it can be knocked. Aim for 30 to 50 percent humidity; windows running with water mean it's "
+     "too much."),
     (r"\b(?:start|light|build|get)\w*\s+(?:a |the )?fire\b[^?]*\bin (?:the |my |our |a )?(?:wood ?stove|stove|"
      r"firebox)\b|\btop[- ]down (?:fire|burn|start)\b",
      "Lighting a wood stove: open the air control and the damper all the way. Crumpled newspaper or fire starters on "

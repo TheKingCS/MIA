@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 437: the wood stove (the model's): new core/offgrid_rules rows (a fire that keeps going out, the hottest wood, a
+    # kettle for humidity); lighting a cold stove is core/calm_checks'
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?fire in (?:the |my |our )?wood ?stove keeps going out|what (?:fire)?wood burns "
+                                r"(?:the )?hottest|can (?:i|we) put a (?:kettle|pot) (?:of water )?on (?:the |my |our )?wood ?stove for "
+                                r"humidity)\s*[?.!]*\s*$", re.I), True),
     # sweep 436: planning next year's garden (the model's): core/crop_growing's planning answer (no route reached it),
     # a new COVER row for what to plant first, and core/garden_facts.plants_for for a crop's plants with no family said
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) plan (?:my |the |our )?garden(?: for next year| for (?:the )?spring)?|what "

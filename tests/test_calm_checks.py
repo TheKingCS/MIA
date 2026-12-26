@@ -15,6 +15,7 @@ from core import animal_floor, calm_checks, first_aid_floor, safety_floor, shelt
 CALM = {
     "the mower is smoking": "Shut it off",
     "how do I get the smell of smoke out of clothes": "Smoke smell in clothes",
+    "how do I start a fire in a cold wood stove": "Lighting a cold wood stove",
     "the tractor is smoking": "Shut it off",
     "the carburetor is leaking gas": "Turn the engine off",
     "the router is burning the edge": "Stop the cut",
@@ -64,6 +65,7 @@ def test_an_everyday_sentence_gets_a_calm_answer_and_no_emergency_reply(said, st
     "the propane tank smells like rotten eggs",
     "I smell gas",
     "how do I get the smoke smell out of my jacket, the kitchen is on fire",
+    "how do I start a fire in a cold wood stove, the rug caught fire",
     "the house is on fire",
     "lightning hit the tree and it's on fire",
     "lightning hit the tree and he was under it",
