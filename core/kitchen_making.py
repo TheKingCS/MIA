@@ -2780,7 +2780,8 @@ FOOD_SAFE = (  # a food safety sweep (2026-12-14): what's still safe to eat, che
      "of ice water and stir it, then into the fridge uncovered until cold. The rule is from 140 F to 70 F within 2 "
      "hours and on to 40 F within 4 more; a big hot pot straight in the fridge stays warm in the middle for hours, "
      "and leaving it out overnight to cool is how soup grows bacteria."),
-    (r"\bpotato\w*\b[^?]*\b(?:green|sprout\w*)\b",
+    (r"\bpotato\w*\b[^?]*\b(?:green|sprout\w*)\b|^(?![^?]*\b(?:chickens?|hens?|pigs?|goats?|dogs?|feed)\b)[^?]*\bgreen potato(?:es)?\b",
+     # "can I eat green potatoes": sweep 426
      "Green potatoes: the green comes with solanine, which is bitter and can upset your stomach. Peel and cut away "
      "all the green and any sprouts or eyes generously, and the rest is fine. A potato green all through or that "
      "tastes bitter goes out. Store them dark to keep them from greening."),
@@ -2936,7 +2937,8 @@ PRESERVING_THREE = (  # a hundred-and-thirty-seventh mixed day (2026-12-17): pre
      "is still tight (press the center: it shouldn't flex). Rust that's eaten through, a lid that's bulging or "
      "leaking, or rust inside touching the food: throw the jar out without tasting. Take the bands off once jars "
      "are sealed, wipe and dry the jars, and store them somewhere dry so lids don't rust."),
-    (r"\b(?:squash|pumpkins?|butternut|acorn squash)\b[^?]*\b(?:going soft|got soft|soft spots?|rotting|rot\w*|mushy)\b[^?]*"
+    (r"\b(?:winter )?squash\b[^?]*\b(?:getting|got|has) (?:a )?soft spots?\s*[?.!]*$|"  # with no place said: sweep 426
+     r"\b(?:squash|pumpkins?|butternut|acorn squash)\b[^?]*\b(?:going soft|got soft|soft spots?|rotting|rot\w*|mushy)\b[^?]*"
      r"\b(?:in storage|stored|in the (?:basement|cellar|root cellar|pantry|garage|closet)|on the shelf)\b|\bstored (?:winter )?"
      r"(?:squash|pumpkins?)\b[^?]*\b(?:soft|rot\w*|mushy)\b",  # only in storage; in the garden it's the garden's
      "Winter squash going soft in storage: use any with a soft spot now (cut the spot away), and pull it from the "

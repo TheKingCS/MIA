@@ -12201,6 +12201,11 @@ _OWN_TOOLS = (
                               r"how much water does (?:a|the|my) christmas tree need)\s*[?.!]*\s*$", re.I), True),
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:are|is) (?:the )?leftovers? (?:good|ok(?:ay)?|safe)(?: for)?"
                                r"(?: to eat)?(?: in the (?:fridge|refrigerator))?(?: for)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 426: the pantry in winter (the model's): green potatoes (sweep 51's row), squash getting soft spots (sweep
+    # 153's stored-squash row, widened) and bugs in flour (the weevils row), all core/kitchen_making
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:eat|still eat|use) (?:the )?green potato(?:es)?|(?:my |the |our )?(?:winter )?squash "
+                               r"(?:is|are) (?:getting|got) soft spots|how (?:do|can) (?:i|we) keep (?:the )?(?:bugs|weevils|moths) out of "
+                               r"(?:my |the |our )?(?:flour|rice|pantry))\s*[?.!]*\s*$", re.I), True),
     # sweep 425: Christmas leftovers (the model's): how long leftover ham keeps (core/kitchen_making's leftovers),
     # freezing mash (it got the recipe) and pie (new HOLIDAY_TABLE rows), turkey for a dog (a new core/animal_facts
     # row), and recycling the tree (core/house_fixes, an answer no route reached)
