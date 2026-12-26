@@ -3521,7 +3521,8 @@ HORSES_THREE = (  # a hundred-and-forty-second mixed day (2026-12-17): horses sa
      "a winter coat and hay is fine to well below freezing) or a thick coat after work (cool him out walking, and "
      "consider a trace clip if you ride hard). Sweating with no reason, at rest, can be pain (colic) or "
      "Cushing's (a long, curly coat that won't shed): call your vet."),
-    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) drink\w*\b[^?]*\b(?:winter|cold|enough)\b",  # enough: sweep 395
+    (r"\b(?:horses?|mares?|geldings?|ponies|pony|donkeys?|mules?)\b[^?]*\b(?:won'?t|isn'?t|doesn'?t|not) drink\w*\b[^?]*\b(?:winter|cold|enough)\b|"
+     r"\b(?:warm|heated|hot) water\b[^?]*\b(?:horses?|ponies|pony)\b|\b(?:horses?|ponies|pony)\b[^?]*\b(?:warm|heated) water\b",  # enough: sweep 395; warm water: 433
      "A horse not drinking in winter risks impaction colic. Horses drink far less when water is icy: keep it 45 to "
      "65 F with a tank heater or heated bucket, break ice twice a day, and add 1 to 2 tablespoons of salt to his "
      "feed (or soak his feed in warm water). He needs about 10 gallons a day. Check his manure: small, dry balls "
@@ -4126,6 +4127,27 @@ RABBITS_COLD = (  # sweep 391: rabbits in winter (each went to the model or got 
 
 HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for water got the chickens'), checked with
     # RABBITS_COLD, first in `say`; a horse not drinking keeps sweep 142's own answer
+    # sweep 433: horses in winter again (each went to the model)
+    (r"\b(?:horses?|ponies|pony|mares?|geldings?)\b[^?]*\b(?:stay|be|live|left) out(?:side)?\b[^?]*\b(?:snow|winter|cold)\b",
+     "Horses out in the snow: yes, a healthy horse with a full winter coat does well outside, often better than shut "
+     "in a stuffy barn. What they need: a windbreak or a run-in shed to get out of wind and freezing rain, free-choice "
+     "hay (digesting it warms them), and open water. Snow on a horse's back that isn't melting means the coat is "
+     "insulating well. Old, thin, clipped or sick horses need a blanket and more care."),
+    (r"\bhow (?:do|can) (?:i|you) (?:tell|know) if (?:my |the |a )?(?:horse|pony)\b[^?]*\bcold\b|\bis (?:my |the )?(?:horse|pony) (?:too )?cold\b",
+     "Telling if a horse is cold: feel behind the elbow or under the blanket at the shoulder and flank; warm and dry "
+     "is fine, cold skin is cold. A cold horse stands hunched with its tail clamped, may shiver, and loses weight. Ears "
+     "feel cold on most horses in winter and mean nothing. A wet horse in wind chills fast. Give more hay first, then "
+     "shelter, then a blanket."),
+    (r"\brid(?:e|ing)\b[^?]*\b(?:horses?|pony|ponies|mare|gelding)\b[^?]*\b(?:in|through) (?:the )?(?:snow|cold|winter)\b|"
+     r"\b(?:horses?|pony)\b[^?]*\b(?:snow|winter) rid(?:e|ing)\b",
+     "Riding in snow: fine at a walk and an easy trot on footing you know, which makes good conditioning. Avoid ice "
+     "and crusted snow (it cuts legs), and hidden holes and wire under snow. Snowball pads or barefoot hooves keep ice "
+     "from packing. Warm up longer, walk the last 10 minutes so he comes back dry, and cool out a sweaty horse "
+     "under a cooler before turnout; a wet coat in cold wind chills him."),
+    (r"\b(?:horse|pony|mare|gelding)\b[^?]*\b(?:shivering|shaking|trembling)\b",
+     "A shivering horse: take his temperature (normal 99 to 101 F). Normal and wet or thin, he's cold: get him out of "
+     "wind and rain, dry him, give hay, and a blanket for a thin, old or clipped horse. Shivering with a fever, "
+     "sweating, rolling, pawing, looking at his side or not eating is sickness or colic: call your vet."),
     (r"\b(?:horses?|ponies|pony|donkeys?|goats?|cows?|cattle|sheep)\b[^?]*\b(?:eat|drink|use)\b[^?]*\bsnow\b",
      "Snow isn't enough water for horses or other stock: a horse needs 10 to 12 gallons a day, about 10 times that in "
      "snow, and melting it burns the energy they need to stay warm. Too little water in winter is the main cause of "
@@ -4136,7 +4158,8 @@ HORSES_COLD = (  # sweep 395: horses in winter (each went to the model; snow for
      "outlet GFCI-protected), or heated buckets; a black trough set in the sun with a lid over part of it, or a "
      "floating ball the wind keeps moving, slows ice where there's no power. Break and scoop out ice twice a day "
      "otherwise. Check the de-icer daily: a stray shock keeps horses from drinking."),
-    (r"\b(?:pull|take off|remove)\b[^?]*\b(?:horse'?s?|his|her)? ?shoes\b[^?]*\bwinter\b|\bshoes\b[^?]*\bwinter\b[^?]*\bhorses?\b|\bsnowballs?\b[^?]*\bhoo(?:f|ves)\b|\bhoo(?:f|ves)\b[^?]*\bsnowballs?\b",
+    (r"\b(?:pull|take off|remove)\b[^?]*\b(?:horse'?s?|his|her)? ?shoes\b[^?]*\bwinter\b|\bshoes\b[^?]*\bwinter\b[^?]*\bhorses?\b|\bsnowballs?\b[^?]*\bhoo(?:f|ves)\b|\bhoo(?:f|ves)\b[^?]*\bsnowballs?\b|"
+     r"\bsnow\b[^?]*\bball\w*\b[^?]*\bhoo(?:f|ves)\b",  # "snow balling in the hooves": sweep 433
      "Shoes in winter: many horses go barefoot from fall to spring: the hooves grow slower and snow balls up less in "
      "a bare hoof. Shod horses in snow pack ice balls in the shoe, which strains joints; snowball pads (rim or "
      "popper pads) and borium studs for grip help, or a coat of cooking spray or petroleum jelly on the sole before "

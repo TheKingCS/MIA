@@ -71,7 +71,7 @@ NEARBY = [
     'the ram is butting me',
     'my teeth are growing in crooked',
     "the cow's udder is lopsided",
-    'the horse is shivering',
+    # 'the horse is shivering' has its own horse answer since sweep 433 (never the goat one)
     'the bull is head butting the fence',
     'the bark is peeling off the tree',
 ]

@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 433: horses in winter (the model's): core/animal_facts' shoes, the farrier and clipping (answers no route
+    # reached), snow balling in the hooves and warm water (older rows, widened) and new HORSES_COLD rows (out in the
+    # snow, telling if he's cold, riding in snow, shivering)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:the )?snow from balling (?:up )?in (?:my |the |our )?horse'?s? hoo(?:f|ve)s|can "
+                                r"(?:my |the |our )?horses (?:stay|be|live) out(?:side)? in (?:the )?snow|how (?:do|can) (?:i|we) tell if (?:my |the "
+                                r"|our )?horse is cold|should (?:i|we) give (?:my |the |our )?horses? warm water|does (?:my |the |our )?horse need "
+                                r"shoes in (?:the )?winter|how often should (?:the )?farrier come in (?:the )?winter|can (?:i|we) ride (?:my |the |our )?"
+                                r"horse in (?:the )?snow|(?:my |the |our )?horse is shivering|how (?:do|should) (?:i|we) clip (?:a |my |the )?horse "
+                                r"for (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 432: laundry in winter (the model's): core/house_fixes' dryer vent, musty towels and work-clothes stains
     # (answers no route reached) and new WINTER_HOUSE rows (line-drying in winter, no dryer, drying by the stove, a
     # washer that leaves them wet, the dryer at night); the smell of smoke in clothes is core/calm_checks'
