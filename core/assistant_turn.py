@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 444: ducks in winter (the model's): core/animal_facts' duck feed and bedding (answers no route reached) and new
+    # GEESE_COLD rows (ducks that stopped laying, ducks out in the snow)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:did|have) (?:my |the |our )?ducks (?:stopped|quit|stop) laying|why (?:are|aren'?t) (?:my |the |our )?"
+                                r"ducks (?:not )?laying|what (?:do|should) (?:i|we) feed (?:my |the |our )?ducks in (?:the )?winter|do (?:my |the )?"
+                                r"ducks need bedding|should (?:i|we) let (?:my |the |our )?ducks out in (?:the )?snow)\s*[?.!]*\s*$", re.I), True),
     # sweep 443: bread in a cold kitchen (the model's, and "can I proof bread in the oven" got canning's never): new
     # core/kitchen_making BAKING_DAY rows (a warm place to rise, a starter in winter), storing bread (an older row,
     # widened); canning's never

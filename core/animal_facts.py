@@ -4248,6 +4248,17 @@ HOG_DAY = (  # sweep 398: butchering day (each went to the model or "which anima
 
 
 GEESE_COLD = (  # sweep 399: geese in winter (it got "which animal?"), checked with RABBITS_COLD, first in `say`
+    # sweep 444: ducks in winter (each went to the model, the laying breeds for stopping, or "which animal?" for snow)
+    (r"\b(?:ducks?|drakes?|hens?)\b(?=[^?]*\bducks?\b)[^?]*\b(?:stopp?e?d?|quit|not|aren'?t|isn'?t|won'?t) (?:laying|lay)\b|"
+     r"\bducks?\b[^?]*\b(?:stopp?e?d?|quit|not|aren'?t|isn'?t|won'?t) (?:laying|lay)\b",
+     "Ducks that stopped laying: short winter days are the usual reason (they need about 14 hours of light; many duck "
+     "breeds lay through winter better than hens, but not all), then the molt in late summer or fall, stress, a move, "
+     "or age (laying drops after 2 to 3 years). Check their feed is a layer or waterfowl feed with oyster shell on the "
+     "side, and look for hidden nests: ducks lay at dawn, often in the bedding or outside."),
+    (r"\bducks?\b[^?]*\b(?:out|outside|go out)\b[^?]*\bsnow\b|\bducks?\b[^?]*\bsnow\b[^?]*\b(?:okay|ok|fine|safe)\b",
+     "Ducks out in the snow: yes, most ducks enjoy it, and their down and oily feathers keep them warm. Shovel a patch "
+     "or lay straw over the snow so their feet aren't on it all day (it helps prevent frostbite), give them a windbreak, "
+     "and keep the water open. Put them in at night, dry, on deep bedding."),
     (r"\bgeese\b[^?]*\b(?:shelter|coop|goose house|barn|inside)\b|\bgoose\b[^?]*\bshelter\b",
      "Geese in winter: very hardy. Most choose to stay out even in snow, so a simple three-sided shed or a windbreak "
      "with deep straw is enough, dry and out of the wind; shut them in at night where foxes or coyotes roam. They "
