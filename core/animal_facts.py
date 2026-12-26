@@ -4213,7 +4213,7 @@ LAMBING = (  # sweep 397: lambing season (each went to the model), checked with 
      "It dries the cord and keeps out navel ill. Trim a very long cord to 1 to 2 inches first. A swollen, hot or wet "
      "navel days later needs your vet."),
     (r"\b(?:keep|get)\w*\b[^?]*\b(?:newborn|baby|new) (?:goat |)?(?:kids?|lambs?)\b[^?]*\bwarm\b(?=[^?]*\b(?:goat|doe|lamb|kidding|lambing)s?\b|[^?]*\blambs?\b)|"
-     r"\b(?:keep|get)\w*\b[^?]*\bnewborn (?:goat kids?|lambs?)\b[^?]*\bwarm\b",
+     r"\b(?:keep|get)\w*\b[^?]*\bnewborn (?:goat kids?|lambs?)\b[^?]*\bwarm\b|\b(?:keep|get)\w* (?:the |my |our )?lambs? warm\b",  # sweep 449
      "Keeping newborn kids or lambs warm: dry them well right away (towels, or let the dam lick them), get colostrum "
      "into them in the first hour (a fed kid makes its own heat), and give a draft-free pen deep in dry straw. Below "
      "freezing, a kid or lamb coat or a sweater sleeve helps. A heat lamp only if it's tied down with a guard, high "

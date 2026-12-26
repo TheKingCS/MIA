@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 449: sheep in winter (the model's): core/animal_facts' sheep minerals (no route reached it) and keeping the
+    # lambs warm (sweep 439's newborn row, widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:a )?good minerals? for (?:my )?sheep|how (?:do|can) (?:i|we) keep (?:the |my |our )?"
+                                r"lambs warm)\s*[?.!]*\s*$", re.I), True),
     # sweep 448: the wood shop in winter (the model's): core/shop_facts' finishing in the cold, moisture content, cold
     # glue and tools rusting, craft_rules' warping and oiling a cutting board (answers no route reached), and a new
     # WINTER_SHOP row (rust on a table saw)
