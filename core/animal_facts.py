@@ -3413,7 +3413,7 @@ BEES_TWO = (
      "first, then airtight, or in the open air and light, which they avoid; paradichlorobenzene (moth crystals, never "
      "naphthalene) is the only chemical labeled for stored comb, aired out well before use. Bt (B401, Certan) "
      "sprayed on comb also works."),
-    (r"\bfondant\b|\bsugar (?:bricks?|cakes?|boards?)\b|\bmountain camp\b|\bfeed\w*\b[^?]*\bbees?\b[^?]*\b(?:in|over|during|through) "
+    (r"\bfondant\b|\bsugar (?:bricks?|cakes?|boards?)\b|\bcandy boards?\b|\bmountain camp\b|\bfeed\w*\b[^?]*\bbees?\b[^?]*\b(?:in|over|during|through) "
      r"(?:the )?winter\b",
      "Syrup is for spring and fall: below about 50 F bees can't take it or dry it. In winter, fondant or a sugar brick "
      "is the emergency food for bees, laid on the top bars over the cluster when stores "
@@ -4039,6 +4039,12 @@ BEES_SIX = (  # a hundred-and-fifty-second mixed day (2026-12-17): bees said as 
 
 BEES_COLD = (  # sweep 390: bees in the depth of winter (each went to the model, or got the fall prep or the syrup
     # answer); checked in `say` before the seasons, so fondant isn't the syrup answer
+    # sweep 430: hefting a hive (it got "which animal?")
+    (r"\b(?:hive|colony)\b[^?]*\bheavy\b[^?]*\b(?:back|front|one side)\b|\bheft\w*\b[^?]*\b(?:hive|bees?)\b",  # a light hive stays sweeps 28 and 66's
+     "Hefting a hive: tip the back up an inch from behind and feel its weight; do it every few weeks through winter. "
+     "Heavy in back means honey is still there and the cluster is working its way to it, which is good. Light all over "
+     "in mid or late winter means they're running out: put fondant or a sugar board right on top of the frames over "
+     "the cluster without delay. A single deep with its honey wants to weigh about 100 lb or more going into winter."),
     (r"\bhow (?:do|can) (?:i|we) (?:tell|know) if (?:my |the |our )?(?:bees|hives?|colony) (?:is |are )?(?:still )?(?:alive|dead|ok)\b|"
      r"\b(?:are|is) (?:my |the |our )?(?:bees|hives?|colony) (?:still )?alive\b",
      "Telling if bees are alive in winter, without opening the hive: put your ear to the side and knock once; a "

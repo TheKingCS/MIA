@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 430: bees in winter (the model's): core/animal_facts' wrapping, opening in the cold, dead bees out front,
+    # a mouse guard, ventilation and the spring check (answers no route reached), a candy board (the fondant row,
+    # widened) and hefting a hive (a new BEES_COLD row)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) wrap (?:my |the |our )?(?:bee ?)?hives? (?:for|in) (?:the )?winter|can (?:i|we) open "
+                                r"(?:my |the |our )?(?:bee ?)?hives? in (?:the )?winter|(?:there are )?dead bees in front of (?:my |the |our )?hive|"
+                                r"what(?:'s| is) a candy board|should (?:i|we) put (?:a |the )?mouse guards? on|(?:my |the |our )?hive (?:is|feels) "
+                                r"(?:heavy|light) in (?:the )?(?:back|front)|do (?:my |the )?bees need ventilation in (?:the )?winter|when should (?:i|we) "
+                                r"check (?:my |the |our )?bees in (?:the )?spring|how cold is too cold to open (?:a |the |my )?(?:bee ?)?hive)"
+                                r"\s*[?.!]*\s*$", re.I), True),
     # sweep 429: starting seeds indoors (the model's): core/crop_growing's heat mat and potting up (answers no route
     # reached) and new COVER rows (the best seed-starting mix, light to germinate)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the )?seeds need (?:any )?light to (?:germinate|sprout)|should (?:i|we) use a (?:seedling )?heat mat|"
