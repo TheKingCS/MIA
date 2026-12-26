@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 434: sharpening grits (the model's; craft_rules' sandpaper grits had taken them): a new core/equipment_rules row
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what|which) grits? (?:(?:do (?:i|you) use |should (?:i|you) use )?(?:for|to) (?:sharpen(?:ing)?|hon(?:e|ing)) "
+                                  r"(?:a |my |the )?(?:knife|knives|chisels?|tools?|axe|plane (?:iron|blade))|(?:whet ?stones?|water ?stones?|"
+                                  r"sharpening stones?)(?: do i need)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 433: horses in winter (the model's): core/animal_facts' shoes, the farrier and clipping (answers no route
     # reached), snow balling in the hooves and warm water (older rows, widened) and new HORSES_COLD rows (out in the
     # snow, telling if he's cold, riding in snow, shivering)

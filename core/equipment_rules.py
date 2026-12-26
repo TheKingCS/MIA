@@ -502,6 +502,13 @@ TOOLCARE = (
      "and pocket knives, 20 to 25 for hunting and outdoor knives, 25 to 30 for chisels and plane irons, and 30 to "
      "35 for an axe or a machete that chops. Two stacked coins under a kitchen knife's spine is about 15 to 20. "
      "Keeping one steady angle matters more than the exact number."),
+    # sweep 434: sharpening grits (they got the sandpaper grits)
+    (r"\b(?:what|which) grits?\b[^?]*\b(?:sharpen\w*|whet ?stones?|water ?stones?|stones?|hon(?:e|ing)|knife|knives|chisels?)\b|"
+     r"\b(?:sharpen\w*|whet ?stones?|stones?)\b[^?]*\b(?:what|which) grits?\b",
+     "Sharpening grits: about 220 to 400 to repair a chipped or very dull edge or set a new bevel, 800 to 1,000 for "
+     "everyday sharpening (most knives need only this), and 3,000 to 6,000 to polish and refine; 8,000 and up is for "
+     "razor-fine edges. A 1,000/6,000 combination water stone covers most kitchen knives and chisels. Diamond plates "
+     "are labeled by microns or mesh: coarse, fine, extra fine. Finish with a few passes on a strop."),
     (r"\bflatten\w*\b[^?]*\b(?:whet ?stone|stone|water ?stone)s?\b|\b(?:whet ?stone|stone)\b[^?]*\b(?:dish\w*|flatten\w*)\b",
      "Flattening a whetstone: draw a pencil grid on its face, then rub it on a flattening plate, a coarse diamond "
      "plate, or wet-dry sandpaper (120 to 220) on glass, in figure eights, until the pencil is gone everywhere. "

@@ -3876,7 +3876,8 @@ WOOD_HOW = (
      "more than one step: 120, 150, 180, 220. Sand with the grain at the last grits, and vacuum or wipe the dust off "
      "between grits so it doesn't scratch. Pencil squiggles on the surface show when each grit has done its work. Wear "
      "a dust mask or N95: fine wood dust harms the lungs, and some woods (walnut, cedar, exotics) cause allergies."),
-    (r"\bwhat grit\b|\bwhich grit\b|\bgrit (?:sandpaper|should i|to use)\b",
+    (r"^(?![^?]*\b(?:sharpen\w*|whet ?stones?|water ?stones?|stones?|hon(?:e|ing)|knife|knives|chisels?|edge)\b)"
+     r"(?:[^?]*\bwhat grit\b|[^?]*\bwhich grit\b|[^?]*\bgrit (?:sandpaper|should i|to use)\b)",  # sharpening grits: sweep 434
      "Which grit: 60 to 80 to shape or remove deep marks; 100 to 120 for general smoothing; 150 to 180 before stain "
      "(finer and stain can't soak in evenly); 220 before a clear finish; 320 to 400 lightly between finish coats. Never "
      "skip more than one step."),
