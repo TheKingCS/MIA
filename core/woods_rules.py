@@ -353,6 +353,13 @@ FALL_WOODS = (  # a fall sweep (2026-12-13): getting the firewood in; kindling (
 )
 
 SUGARBUSH = (
+    # sweep 428: when the run ends (the model's)
+    (r"\bwhen\b[^?]*\b(?:pull|take out|remove)\b[^?]*\b(?:taps|spouts?|spiles?)\b|\b(?:pull|remove)\w*\b[^?]*\b(?:maple )?(?:spouts?|spiles?)\b|"
+     r"\b(?:sugaring|sap|tapping) season\b[^?]*\b(?:over|done|end\w*)\b",  # never a stripped thread tap
+     "Pulling the taps: when the trees bud out. Sap turns cloudy, yellowish and \"buddy\" (it makes off-flavored, dark "
+     "syrup), and the run slows as nights stop freezing, usually 4 to 6 weeks after it started. Pull each spout "
+     "straight out (a spout puller or a claw hammer), don't plug the hole, and the tree seals it over within a season "
+     "or two. Clean tubing, buckets and spouts in hot water and dry them before storing."),
     # a seventy-eighth mixed day (2026-12-15): sugaring and foraging, said as they are
     # sweep 401: maple sugaring (each went to the model or got another answer)
     (r"\bhow many taps\b[^?]*\b(?:a |one |each |per |the |my )?(?:maple )?trees?\b|\btaps? per (?:maple )?tree\b",

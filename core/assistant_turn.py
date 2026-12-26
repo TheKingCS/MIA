@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 428: maple sugaring (the model's; "what temperature is syrup done" got the sap ratio from the route below):
+    # core/woods_rules' finishing temperature, other trees, crystals (answers no route reached) and pulling the taps
+    # (a new SUGARBUSH row); ahead of maple_syrup so the finishing question gets its own answer
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what temperature is (?:maple )?syrup (?:done|ready|finished)(?: at)?|(?:what )?temp(?:erature)? (?:for|to "
+                              r"finish) (?:maple )?syrup|can (?:i|we|you) tap (?:a |an |the )?(?:box ?elders?|birch(?:es)?|walnuts?|sycamores?|"
+                              r"red maples?|silver maples?)(?: trees?)?|(?:my |the |our )?(?:maple )?syrup (?:has|got|is (?:full of|getting)) "
+                              r"crystals(?: in it)?|when (?:do|should) (?:i|we) (?:pull|take out) (?:the |my |our )?(?:taps|spouts|spiles)|"
+                              r"when is (?:the )?(?:sugaring|tapping|sap) season over)\s*[?.!]*\s*$", re.I), True),
     # making maple syrup (the nineteenth sweep: the model had given an empty answer)
     ("maple_syrup", re.compile(r"^(?!.*\b(?:apple|cider|juice|fruit|nut|walnut|pecan)\b)\s*(?:hey mia,? )?(?:(?:i|we)(?: (?:want|would like|plan|am going|are going)|'d like|'d love|'m going|"
                                r"'re going) to (?:make|start making|try making) (?:some |our own |my own )?maple syrup(?: this "
