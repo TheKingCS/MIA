@@ -924,6 +924,17 @@ HERB_GARDEN = (
 
 
 COVER = (
+    # sweep 429: starting seeds indoors (each went to the model)
+    (r"\b(?:best|good|which|what)\b[^?]*\bseed[- ]?start\w* (?:mix|soil|medium)\b|\bseed[- ]?start\w* (?:mix|soil)\b[^?]*\b(?:best|use|buy)\b",
+     "Seed-starting mix: a fine, light, sterile mix made for seeds: peat moss or coir with vermiculite or perlite, "
+     "little or no fertilizer, no garden soil (it packs down and carries damping-off). Any bagged \"seed starting\" "
+     "mix works; wet it before filling the cells so it takes water evenly. Once seedlings have true leaves, feed them "
+     "a half-strength liquid fertilizer, or pot them up into a potting mix with compost."),
+    (r"\bseeds?\b[^?]*\bneed (?:any )?light\b[^?]*\b(?:germinat\w*|sprout\w*|come up)\b|\blight to (?:germinate|sprout)\b|\bgerminat\w*\b[^?]*\b(?:in the )?(?:light|dark)\b",
+     "Light for germinating: most seeds don't need it, only warmth and moisture, so cover them about twice as deep as "
+     "they are wide. A few need light to sprout and are pressed onto the surface, not covered: lettuce, petunias, "
+     "snapdragons, dill, celery, many herbs and wildflowers (the packet says). The moment the first ones break the "
+     "surface, every seedling needs strong light, 14 to 16 hours a day, or it stretches."),
     # sweep 415: the greenhouse in winter (each went to the model)
     (r"\bvent\w*\b[^?]*\b(?:greenhouse|hoop ?house|high tunnel)\b[^?]*\b(?:winter|cold)\b|\b(?:greenhouse|hoop ?house)\b[^?]*\bvent\w*\b[^?]*\b(?:winter|cold)\b",
      "Venting a greenhouse in winter: yes, a little, on sunny days. A closed greenhouse can pass 80 F at noon even in "

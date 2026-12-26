@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 429: starting seeds indoors (the model's): core/crop_growing's heat mat and potting up (answers no route
+    # reached) and new COVER rows (the best seed-starting mix, light to germinate)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the )?seeds need (?:any )?light to (?:germinate|sprout)|should (?:i|we) use a (?:seedling )?heat mat|"
+                             r"what(?:'s| is) the best seed[- ]?starting (?:mix|soil)|when (?:do|should) (?:i|we) (?:transplant|move|pot up) "
+                             r"(?:my |the |our )?seedlings(?: (?:in)?to bigger pots)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 428: maple sugaring (the model's; "what temperature is syrup done" got the sap ratio from the route below):
     # core/woods_rules' finishing temperature, other trees, crystals (answers no route reached) and pulling the taps
     # (a new SUGARBUSH row); ahead of maple_syrup so the finishing question gets its own answer
