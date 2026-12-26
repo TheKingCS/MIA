@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3150 files, 606,654 lines; 3150 files describe themselves; 30,148 of 30,295 classes and functions are documented.
+3151 files, 606,677 lines; 3151 files describe themselves; 30,150 of 30,297 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 338,389 lines; 13,867 of 13,945 classes and functions documented
+973 files, 338,392 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1753 files, 181,348 lines; 13,829 of 13,898 classes and functions documented
+1754 files, 181,368 lines; 13,831 of 13,900 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2012,6 +2012,7 @@
 - `tests/test_mixed_day_sweep_four_hundred_and_eleven.py`: tests/test_mixed_day_sweep_four_hundred_and_eleven.py — mixed day sweep 411, planning the new year.
 - `tests/test_mixed_day_sweep_four_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_four_hundred_and_fifteen.py — mixed day sweep 415, the greenhouse in winter.
 - `tests/test_mixed_day_sweep_four_hundred_and_fifty.py`: tests/test_mixed_day_sweep_four_hundred_and_fifty.py — mixed day sweep 450, seed starting indoors.
+- `tests/test_mixed_day_sweep_four_hundred_and_fifty_one.py`: tests/test_mixed_day_sweep_four_hundred_and_fifty_one.py — mixed day sweep 451, maple sugaring.
 - `tests/test_mixed_day_sweep_four_hundred_and_five.py`: tests/test_mixed_day_sweep_four_hundred_and_five.py — mixed day sweep 405, the day after Christmas.
 - `tests/test_mixed_day_sweep_four_hundred_and_forty.py`: tests/test_mixed_day_sweep_four_hundred_and_forty.py — mixed day sweep 440, soap and candles.
 - `tests/test_mixed_day_sweep_four_hundred_and_forty_eight.py`: tests/test_mixed_day_sweep_four_hundred_and_forty_eight.py — mixed day sweep 448, the wood shop in winter.
