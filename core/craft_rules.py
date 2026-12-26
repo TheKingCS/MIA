@@ -3177,7 +3177,9 @@ RULES = (
      "code sent to their phone."),
     # woodworking-type work only: food, soap and a quilt have their own (the review)
     (r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey)\b).*\bprice\b[^?]*\b(?:woodwork\w*|wood ?work|crafts?|"
-     r"furniture|carvings?|pottery|turnings?|wooden \w+)\b",
+     r"furniture|carvings?|pottery|turnings?|wooden \w+|cutting boards?|boards?|bowls?|spoons?|cups?|mugs?|knives?)\b|"
+     r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey|tax|fees?|shipping)\b).*\b(?:charge|ask) for (?:a |my |our )?"
+     r"(?:hand ?carved |handmade |wooden |turned )?(?:spoons?|bowls?|cutting boards?|boards?|cups?|mugs?|knives?|carvings?)\b",  # sweep 441
      "Pricing handmade work: materials, plus your hours at a wage you'd take for the work, plus about 10 to 20% for "
      "the shop (tools, blades, finish, sandpaper, power, fees); that's the least you sell it for, and it's the "
      "wholesale price if a shop will carry it, which sells at about twice that. Then check what the same thing "

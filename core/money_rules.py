@@ -939,6 +939,29 @@ BOOKS = (
 # the model), checked first. Each says the general way; his own numbers stay her market-day tools' (a day's report,
 # a debrief, the list for tomorrow).
 MARKET = (
+    # sweep 441: selling handmade work at a fair (each went to the model); pricing it is core/craft_rules' (the 100th sweep)
+    (r"\b(?:display|show|arrange)\w*\b[^?]*\b(?:wooden |wood )?(?:bowls?|boards?|spoons?|cutting boards?|woodwork)\b",
+     "Displaying wooden bowls and boards: put them at different heights (risers, crates, a stepped shelf), stand "
+     "boards up on easels or a rail so the grain shows, nest a few bowls and stand the best one alone, and let people "
+     "pick them up. A bowl of oiled spoons by the register sells extra. Warm lighting and a plain cloth (linen, burlap, "
+     "dark) make wood glow; label each with the wood and the finish, and price everything."),
+    (r"\bwhat (?:sells|sold|items sell|products sell) (?:the )?best\b[^?]*\b(?:craft|fairs?|markets?|shows?|booth)\b|"
+     r"\bbest[- ]sell(?:ing|ers?)\b[^?]*\b(?:craft|fairs?|markets?|shows?)\b",
+     "What sells at craft fairs: small, giftable things under about $30 move fastest (spoons, ornaments, coasters, "
+     "candles, soap, small boards); a few bigger pieces draw people in and make the small ones look like a deal. Have "
+     "price points from low to high, things people can use daily, and seasonal items before holidays. Your own sales "
+     "log is the best guide: say \"what sold best\" after a few markets."),
+    (r"\bhaggl\w*\b|\b(?:customer|people|someone)\b[^?]*\b(?:lowball\w*|asks? for a (?:discount|deal|better price)|wants? a discount)\b",
+     "A customer haggling: smile and hold your price politely (\"that's my price, it's a fair one for the time in "
+     "it\"); tell them what goes into the piece. If you want to give a little, offer a bundle instead of a cut (two "
+     "spoons for a set price) so the discount buys you a bigger sale. Decide your rule before the show so you aren't "
+     "deciding at the table."),
+    (r"\b(?:make|design|need)\w*\b[^?]*\b(?:booth |market |shop |business )?(?:sign|banner)\b(?=[^?]*\b(?:booth|market|fair|show|stand|craft)\b)|"
+     r"\bbooth (?:sign|banner)\b",
+     "A booth sign: your business name big enough to read from 30 feet, and one line about what you make (\"handmade "
+     "wooden kitchenware\"), up high where the crowd can see it over people's heads. A wood sign you made yourself "
+     "shows your work; a vinyl banner is cheap and travels well. Add a small sign by the register for payments taken "
+     "and your website or shop link, and price tags on everything."),
     (r"\bhonou?r (?:system|box|stand)\b|\b(?:steal\w*|theft|thie\w*)\b[^?]*\b(?:farm )?stand\b|\bstand\b[^?]*\b(?:steal\w*|theft)\b",
      "An honor-system farm stand: a locking cash box bolted down (or a slot into a locked box), emptied often so little "
      "sits in it; a payment code (a QR code for a card or payment app) so fewer people need cash; prices posted big; "

@@ -4753,6 +4753,19 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 441: selling handmade work at a fair (the model's): core/money_rules' first market, booth, how much to bring, a
+    # juried show, discounts and insurance (answers no route reached) and new MARKET rows (displaying wood, what sells
+    # best, haggling, a booth sign); pricing boards, spoons and bowls is core/craft_rules' (the 100th sweep, widened)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) price (?:my |our )?(?:cutting boards?|spoons?|bowls?)|how much should "
+                              r"(?:i|we) charge for (?:a |my |our )?(?:hand ?carved |handmade |wooden )?(?:spoons?|bowls?|cutting boards?))\s*[?.!]*\s*$",
+                              re.I), True),
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what should (?:i|we) bring to (?:a |the )?"
+                              r"craft (?:fair|show)|how (?:do|should) (?:i|we) set up (?:a |my |our )?craft (?:fair|show) booth|how many items "
+                              r"should (?:i|we) bring to (?:a |the )?craft (?:fair|show)|how (?:do|should) (?:i|we) display (?:my |our )?wooden "
+                              r"(?:bowls|boards|spoons)|what sells (?:the )?best at craft (?:fairs|shows)|how (?:do|can) (?:i|we) get into (?:a )?"
+                              r"juried (?:craft )?show|should (?:i|we) offer discounts at the end of the day|how (?:do|should) (?:i|we) handle "
+                              r"(?:a )?customers? haggling|do (?:i|we) need insurance for (?:a )?craft (?:fair|show)|how (?:do|should) (?:i|we) "
+                              r"make (?:a )?booth sign)\s*[?.!]*\s*$", re.I), True),
     # sweep 440: soap and candles (the model's): core/craft_rules' tunneling and fragrance (answers no route reached) and
     # new SOAP rows (a beginner's soap recipe, which candle wax); cracked soap is sweep 104's answer
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what'?s a good (?:cold process )?soap recipe for (?:a )?beginners?|why did (?:my |the |our )?soap crack|what "
