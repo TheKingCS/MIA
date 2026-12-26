@@ -1732,6 +1732,44 @@ HUNT_THREE = (  # a hundred-and-sixty-second mixed day (2026-12-18): the hunt an
 
 DEEP_COLD = (  # sweep 393: ice fishing and the woods in deep cold (each went to the model), checked just after
     # HUNT_THREE[:2]
+    # sweep 431: on the ice (each went to the model); a live "the ice is cracking under me" stays the shelter floor's
+    (r"^(?![^?]*\b(?:i'?m|we'?re|i am|we are|just|he|she|they|someone|my \w+) (?:fell|fall(?:ing)?|went|is going|are going|broke) through\b)"
+     r"[^?]*\b(?:what (?:to|do|should)|how (?:do|to|can)|if)\b[^?]*\b(?:fall|go|break) through (?:the )?ice\b",
+     "If you go through the ice: the cold shock makes you gasp for about a minute, so keep your head up and get your "
+     "breathing under control. Turn back toward the way you came, where the ice held you. Get your arms up on the ice, "
+     "drive the ice picks in (wear them round your neck), kick your legs flat behind you and pull yourself up onto it, "
+     "then roll away, don't stand, until you're well back on thick ice. Then get to warmth and dry clothes fast. Never "
+     "go out alone; if someone else goes in, reach or throw a rope from shore, don't run out to them."),
+    (r"\b(?:gray|grey|white|black|dark|clear|slushy|honeycomb\w*|candled) ice\b[^?]*\b(?:safe|strong|ok|good|bad|mean)\b|\bwhat (?:color|colour) ice\b",
+     "Ice by its look: clear blue or black ice is the strongest. White, snowy ice is about half as strong, so double the "
+     "thickness rules. Gray ice means water in it, from a thaw or rain, and isn't safe at any thickness. Slushy, "
+     "honeycombed or \"candled\" spring ice, ice near moving water, inlets, docks, reeds or pressure cracks are weak. "
+     "Check every few steps with a spud bar."),
+    (r"\bwhat(?:'s| is) a tip[- ]?ups?\b|\btip[- ]?ups?\b[^?]*\b(?:how|work|set|use)\b",
+     "A tip-up: a frame that sits over an ice hole with a reel of line under the water and a flag on a spring above. "
+     "Set a live minnow a foot or two off the bottom, bend the flag down under its trigger, and when a fish takes the "
+     "bait and runs, the flag pops up. Walk over, let it run a moment, then set the hook by hand. Good for pike, "
+     "walleye and bass; check your state's limit on how many lines you can fish."),
+    (r"\b(?:keep|stop)\w*\b[^?]*\b(?:ice )?holes?\b[^?]*\bfreez\w*\b|\b(?:ice )?holes?\b[^?]*\bkeeps? freezing\b",
+     "Keeping an ice hole open: skim it often with a slotted skimmer, before the skin thickens. Pack slush or snow "
+     "around the rim (it insulates), cover tip-up holes with an insulated hole cover, and fish out of the wind or in a "
+     "shelter, where a small heater keeps holes open. A spoon of vegetable oil on the water slows the freeze but "
+     "fouls the line."),
+    (r"\b(?:best|what) time(?: of day)?\b[^?]*\bice fish\w*\b|\bice fish\w*\b[^?]*\b(?:best time|time of day)\b",
+     "Best time to ice fish: the first and last hour or two of daylight, when fish move to feed, especially for walleye "
+     "(dusk into dark) and perch and panfish (morning). Midday can be good on cloudy days. The bite is often best "
+     "early in the ice season and again just before ice-out, and slows in the dead of winter; a falling barometer "
+     "before a storm tends to turn fish on."),
+    (r"\bhow deep\b[^?]*\b(?:perch|crappie|bluegill|panfish|walleye|pike)\b[^?]*\b(?:winter|ice)\b|\b(?:perch|crappie|bluegill|panfish|walleye)\b[^?]*\b(?:winter|ice)\b[^?]*\bhow deep\b",
+     "How deep in winter: perch stay near the bottom, often 15 to 30 ft over soft mud flats; fish your bait just off "
+     "the bottom. Bluegill and crappie suspend: start a few feet under the ice over deeper water near weed edges and "
+     "work down. Walleye hug the bottom along drop-offs at dawn and dusk. A flasher or fish finder shows where they "
+     "are; otherwise drill several holes at different depths and move until you find them."),
+    (r"\bhow long\b[^?]*\b(?:keep|last|good)\b[^?]*\bfish\b[^?]*\bon ice\b|\b(?:fish|catch)\b[^?]*\bon ice\b[^?]*\bhow long\b",
+     "Keeping a catch: whole fish kept just above freezing, gutted and on ice, stay good about 1 to 2 days; cleaned "
+     "fillets, 1 to 2 days in the fridge. Out on the ice in winter they keep themselves cold, but don't let them "
+     "freeze and thaw over and over. To freeze, wrap fillets tightly or freeze them in water in a bag: lean fish like "
+     "perch and walleye keep 6 to 8 months, oily fish 2 to 3."),
     # sweep 413: the wood stove (each went to the model)
     (r"\b(?:stove ?top|stove|wood ?stove|stove ?pipe|flue)\b[^?]*\b(?:temp\w*|thermometer)\b(?![^?]*\b(?:room|house|outside)\b)|\bhow hot\b[^?]*\b(?:wood ?stove|stove ?top|stove)\b[^?]*\b(?:get|run|be|burn)\b",
      "A wood stove's temperatures, on a magnetic stove-top thermometer: under about 250 F is too cool (smoke and "

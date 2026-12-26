@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 431: on the ice (the model's): new core/woods_rules DEEP_COLD rows; falling through is how-to only, a live
+    # "the ice is cracking under me" or "he fell through" stays the shelter and first-aid floors'
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is (?:gray|grey|white|black|clear) ice safe|how deep (?:should (?:i|we) fish|do (?:i|we) fish|are) "
+                              r"(?:for )?(?:perch|crappie|bluegill|panfish|walleye)(?: in (?:the )?winter)?|what(?:'s| is) a tip[- ]?up|how (?:do|can) "
+                              r"(?:i|we) keep (?:my |the |our )?(?:ice )?hole from freezing|what time of day is best for ice fishing|what (?:to|do "
+                              r"(?:i|you)|should (?:i|you)) do if (?:i|you) fall through (?:the )?ice|how long can (?:i|we) keep fish on ice)"
+                              r"\s*[?.!]*\s*$", re.I), True),
     # sweep 430: bees in winter (the model's): core/animal_facts' wrapping, opening in the cold, dead bees out front,
     # a mouse guard, ventilation and the spring check (answers no route reached), a candy board (the fondant row,
     # widened) and hefting a hive (a new BEES_COLD row)
