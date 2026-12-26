@@ -4215,6 +4215,20 @@ LAMBING = (  # sweep 397: lambing season (each went to the model), checked with 
 
 
 HOG_DAY = (  # sweep 398: butchering day (each went to the model or "which animal?"), checked with RABBITS_COLD, first
+    # sweep 442: pigs in winter (each went to the model, or "which animal?" for frozen food)
+    (r"\b(?:how much|more)\b[^?]*\b(?:feed|food)\b[^?]*\b(?:pigs?|hogs?|feeders?|sows?)\b[^?]*\b(?:winter|cold)\b|"
+     r"\b(?:pigs?|hogs?)\b[^?]*\b(?:eat|feed)\b[^?]*\bmore\b[^?]*\b(?:winter|cold)\b",
+     "Feeding pigs in winter: about 10 percent more feed for every 10 degrees below about 50 F, since they burn it to "
+     "stay warm (a grower eating 6 lb a day may need 7 to 8 in deep cold). Keep the feed dry and the water open: a "
+     "pig without water stops eating. Deep straw bedding lets them waste less feed on heat."),
+    (r"\b(?:pigs?|hogs?|sows?|piglets?)\b[^?]*\b(?:stay|be|live|go|left) out(?:side|doors)?\b[^?]*\b(?:snow|winter|cold)\b",
+     "Pigs out in the snow: yes, grown pigs do fine outdoors in winter with a dry, draft-free shelter full of deep straw "
+     "to burrow into and pile up together, out of the wind; they like to root in snow. What they can't take is wind "
+     "and wet together, or a wet bed. Piglets and a lone pig need more care: they can't share heat."),
+    (r"\b(?:pigs?|hogs?)\b[^?]*\b(?:eat|have|feed)\b[^?]*\bfrozen\b|\bfrozen (?:food|scraps|veg\w*|pumpkins?)\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Frozen food for pigs: thawed is best. Frozen scraps, squash or pumpkins are fine once they've thawed; a pig will "
+     "chew a frozen pumpkin, but cold, icy food takes body heat to warm in winter. Never feed meat or scraps that "
+     "touched meat (it spreads swine diseases, and it's illegal in many places), and nothing moldy."),
     (r"\bhow long\b[^?]*\b(?:pork|hogs?|pigs?|carcass)\b[^?]*\bhang\w*\b|\bhang\w*\b[^?]*\b(?:pork|hog|pig) (?:carcass|meat)\b|\bag(?:e|ing) pork\b",
      "Hanging pork: much shorter than beef, since pork doesn't gain from aging and its fat goes off. Chill the halves "
      "overnight, 24 hours at most, at 34 to 40 F, so the meat firms up and cuts cleanly, then cut and wrap or cure. "

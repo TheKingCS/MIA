@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 442: pigs in winter (the model's): core/animal_facts' butcher weight and pig feed (answers no route reached)
+    # and new HOG_DAY rows (feeding in winter, out in the snow, frozen food)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:i|we) feed (?:my |the |our )?(?:pigs|hogs) in (?:the )?winter|can (?:my |the |our )?"
+                                r"(?:pigs|hogs) stay out(?:side)? in (?:the )?snow|how much (?:does|should) a (?:pig|hog) (?:need to )?weigh to "
+                                r"butcher|can (?:my |the |our )?(?:pigs|hogs) eat frozen (?:food|scraps)|what (?:do|can|else can) (?:i|we) feed "
+                                r"(?:my |the |our )?(?:pigs|hogs) besides (?:feed|grain))\s*[?.!]*\s*$", re.I), True),
     # sweep 441: selling handmade work at a fair (the model's): core/money_rules' first market, booth, how much to bring, a
     # juried show, discounts and insurance (answers no route reached) and new MARKET rows (displaying wood, what sells
     # best, haggling, a booth sign); pricing boards, spoons and bowls is core/craft_rules' (the 100th sweep, widened)
