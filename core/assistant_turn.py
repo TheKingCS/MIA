@@ -4753,6 +4753,17 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 448: the wood shop in winter (the model's): core/shop_facts' finishing in the cold, moisture content, cold
+    # glue and tools rusting, craft_rules' warping and oiling a cutting board (answers no route reached), and a new
+    # WINTER_SHOP row (rust on a table saw)
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:use|apply|put on) (?:poly(?:urethane)?|varnish|finish|stain) in (?:a |the |my )?cold "
+                             r"(?:garage|shop|workshop|basement)|what moisture (?:content|level) should (?:my )?(?:lumber|wood|boards) be|can (?:i|we) "
+                             r"glue(?: up)? in (?:a |the |my )?cold (?:shop|garage|workshop)|how (?:do|can) (?:i|we) (?:stop|prevent|remove|get rid of|clean) "
+                             r"(?:the )?rust (?:on|off|from) (?:my |the )?(?:table ?saw|jointer|planer)(?: top)?|how (?:do|can|should) (?:i|we) keep (?:my |the |our )?(?:hand )?tools "
+                             r"from rusting in (?:the )?(?:winter|cold))\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:is|did) (?:my |the |this )?(?:board|wood|lumber|plank|tabletop|panel) "
+                              r"(?:warping|warp|warped)|how often (?:do|should) (?:i|we|you) (?:oil|re-?oil) (?:a |my |the )?(?:cutting board|butcher "
+                              r"block))\s*[?.!]*\s*$", re.I), True),
     # sweep 447: cattle in winter (the model's, and a shivering cow got the goat or sheep answer): core/animal_facts' cattle
     # in winter widened (a windbreak), new rows (a shivering cow, calves born in the snow), cattle minerals (no route)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|do|will) calves (?:be born|survive|make it|do (?:ok|okay|fine)) in (?:the )?(?:snow|cold)|do (?:my |the )?"

@@ -962,7 +962,8 @@ RULES = (
      "the right bed temperature (PLA about 55 to 60 C, PETG 70 to 80), slow the first layer, and add a brim. A glue "
      "stick helps on glass or worn plates."),
     (r"\b(?:too cold|cold)\b[^?]*\b(?:to glue|for (?:wood )?glue|glue up)\b|\bglue\b[^?]*\btoo cold\b|\b(?:wood )?glue\b[^?]*"
-     r"\b(?:temperature|temp|how cold)\b|\b(?:wood )?glue\b[^?]*\b(?:below \d+(?: degrees)?|won'?t (?:cure|set|dry)\b[^?]*\bcold)\b",  # sweep 356: "how cold is too
+     r"\b(?:temperature|temp|how cold)\b|\b(?:wood )?glue\b[^?]*\b(?:below \d+(?: degrees)?|won'?t (?:cure|set|dry)\b[^?]*\bcold)\b|"
+     r"\bglue(?: up)? in (?:a |the |my )?cold (?:shop|garage|workshop|basement)\b",  # sweep 448: "glue up in a cold shop"; sweep 356: "how cold is too
      # cold for wood glue", "wood glue temperature"; sweep 420: "glue below 50 degrees", "glue won't cure in the cold"
      "Most wood glue needs about 50 F or warmer (the wood, the glue and the air), and stays weak below that: check "
      "its label's minimum. Warm the glue and the boards inside first, glue up in a warm room or under a heat lamp, and "
@@ -1529,6 +1530,13 @@ RULES = (
 
 
 WINTER_SHOP = (  # sweep 402: the wood shop on a winter day (each went to the model), checked first
+    # sweep 448: rust on a table saw (it went to the model)
+    (r"\b(?:rust\w*)\b[^?]*\b(?:table ?saw|jointer|planer|cast ?iron|saw top|bandsaw table)\b|\b(?:table ?saw|cast ?iron)\b[^?]*\brust\w*\b",
+     "Rust on a table saw's cast iron: light surface rust comes off with WD-40 or a little mineral spirits and a "
+     "fine (maroon or gray) abrasive pad or 400-grit paper on a sanding block, moving with the grain of the top; wipe "
+     "it clean. Then protect it: paste wax (with no silicone) buffed out, or a dry lube like Boeshield T-9, every few "
+     "weeks in a damp shop. Winter rust comes from warm, moist air hitting cold iron, so cover the saw, keep the shop "
+     "at an even temperature and run a dehumidifier."),
     # sweep 420: the shop in the cold (each went to the model)
     (r"\bspray ?paint\w*\b[^?]*\b(?:cold|winter|below \d+)\b|\b(?:cold|winter)\b[^?]*\bspray ?paint\w*\b",
      "Spray paint in the cold: most cans want 50 to 90 F, the air and the piece both, and humidity under about 65%. "
