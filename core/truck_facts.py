@@ -292,6 +292,21 @@ RULES = (
 # burning smell and keys locked inside. Checked last, so the older tables' answers stay theirs (shaking brakes, a
 # chip, foggy headlights and worn tires were already there, only narrower: those rows were widened instead).
 CAR_CARE = (
+    # sweep 438: a vehicle in winter (each went to the model, or the iced windshield's for frozen washer fluid)
+    (r"\b(?:let|should)\b[^?]*\b(?:car|truck|van|suv|jeep|engine|it)\b[^?]*\bwarm (?:up|it up)\b|\bwarm (?:up )?(?:the |my |our )?(?:car|truck|engine)\b[^?]*\b(?:how long|should)\b",
+     "Warming up a car or truck: modern engines need only about 30 seconds to a minute, then drive gently for the "
+     "first few miles; that warms it faster than idling and wastes less gas. Idle longer only to clear the windows "
+     "or below about 0 F (a diesel likes a few minutes and a plugged-in block heater). Never warm it up in a closed "
+     "garage."),
+    (r"\b(?:washer|wiper|windshield) fluid\b[^?]*\bfro(?:zen|ze|zing)\b|\bfrozen\b[^?]*\b(?:washer|wiper) fluid\b",
+     "Frozen washer fluid: park it somewhere warm, or run the engine with the heat on to thaw the reservoir and lines, "
+     "and don't run the pump while it's frozen (it can burn out). Then use a winter fluid rated to -20 F or lower, "
+     "never plain water. Summer fluid (blue, often 32 F) freezes; drain some and top up with winter fluid to dilute "
+     "it."),
+    (r"\b(?:keep|should)\b[^?]*\b(?:gas|fuel) tank\b[^?]*\b(?:full|half)\b[^?]*\b(?:winter|cold)?|\b(?:full|half) (?:a )?tank\b[^?]*\bwinter\b",
+     "A full tank in winter: keep it at least half full. Less air in the tank means less water condenses in it (water "
+     "in fuel can freeze in the line), and if you're stuck or stranded the engine can run for heat. A diesel also "
+     "wants winter-blend fuel or an anti-gel additive below about 15 F."),
     (r"\b(?:add|fill|refill|put)\w*\b[^?]*\b(?:windshield )?washer fluid\b",
      "Adding washer fluid: engine off, hood up, find the reservoir with the windshield-and-spray symbol (usually a "
      "blue or white cap). Fill to just below the neck with washer fluid (a winter mix where it freezes), never "
@@ -914,7 +929,8 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "at the valve: a new valve core (a few dollars). At the rim: corrosion on the bead, which the shop cleans and "
      "reseals. Until then, check the pressure cold each morning; driving on a low tire overheats and ruins it."),
     # sweep 350: an iced windshield, frozen wipers, warming it up and a frozen door lock (the model's)
-    (r"\b(?:windshield|windscreen|windows?)\b[^?]*\b(?:iced|icy|frozen|frosted|covered in ice)\b|\bwipers?\b[^?]*\bfrozen\b",
+    (r"^(?![^?]*\b(?:washer|wiper|windshield) fluid\b)(?:[^?]*\b(?:windshield|windscreen|windows?)\b[^?]*\b(?:iced|icy|frozen|frosted|"
+     r"covered in ice)\b|[^?]*\bwipers?\b[^?]*\bfrozen\b)",  # frozen washer fluid has its own row: sweep 438
      "An iced windshield: start the engine (outside, never in a closed garage), set the defrost to the windshield on "
      "high heat with the AC on to dry the air, and let it soften while you scrape with a plastic scraper. Never pour "
      "hot water on it: the glass can crack. A de-icer spray, or 2 parts rubbing alcohol to 1 part water in a spray "

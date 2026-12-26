@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 438: a vehicle in winter (the model's, and a car battery dying in the cold got the phone's battery answer):
+    # core/truck_facts' frozen locks, getting unstuck, de-icing and a dying battery (answers no route reached) and new
+    # CAR_CARE rows (warming it up, frozen washer fluid, a full tank)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) let (?:my |the |our )?(?:car|truck|van|suv|jeep) warm up|(?:my |the |our )?(?:car |truck )?door "
+                              r"locks? (?:is |are )?frozen|(?:my |the |our )?(?:wiper|washer|windshield) fluid is frozen|how (?:do|can) (?:i|we) get "
+                              r"(?:my |the |our )?(?:car|truck|van|suv|jeep) unstuck (?:from|on) (?:the )?ice|should (?:i|we) keep (?:the |my |our )?"
+                              r"(?:gas|fuel) tank full in (?:the )?winter|how (?:do|can) (?:i|we) de-?ice (?:the |my |our )?windshield(?: fast| "
+                              r"quickly)?|(?:my |the |our )?(?:car |truck )?battery keeps dying in the cold)\s*[?.!]*\s*$", re.I), True),
     # sweep 437: the wood stove (the model's): new core/offgrid_rules rows (a fire that keeps going out, the hottest wood, a
     # kettle for humidity); lighting a cold stove is core/calm_checks'
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?fire in (?:the |my |our )?wood ?stove keeps going out|what (?:fire)?wood burns "
