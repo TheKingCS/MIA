@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 440: soap and candles (the model's): core/craft_rules' tunneling and fragrance (answers no route reached) and
+    # new SOAP rows (a beginner's soap recipe, which candle wax); cracked soap is sweep 104's answer
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what'?s a good (?:cold process )?soap recipe for (?:a )?beginners?|why did (?:my |the |our )?soap crack|what "
+                              r"wax is (?:the )?best for candles|why (?:are|is) (?:my |the |our )?candles? tunnel(?:l)?ing|how much fragrance oil "
+                              r"(?:do (?:i|you) (?:use |put )?)?in (?:a )?candles?)\s*[?.!]*\s*$", re.I), True),
     # sweep 439: kidding (the model's): core/animal_facts' birth signs for a goat about to kid (widened), and new LAMBING
     # rows (a CDT shot before kidding, dipping the navel, keeping newborn kids warm); a bare "the kid isn't nursing"
     # stays the model's (a kid may be a child)

@@ -2470,6 +2470,18 @@ WOODTURN = (
 SOAP = (
     # a fifteenth mixed sweep (2026-12-14): troubles said like things done ("I put ...", "I bought ...")
     # a hundred-and-fourth mixed day (2026-12-16): soap, candles, tallow, leather, hides and balms said as they are
+    # sweep 440: soap and candles for the craft table (each went to the model)
+    (r"\b(?:soap )?recipe\b[^?]*\bbeginners?\b[^?]*\bsoap\b|\bbeginners?\b[^?]*\bsoap\b[^?]*\brecipe\b|\b(?:good|easy|simple|first) (?:cold process )?soap recipe\b",
+     "A first cold-process soap (a 2 lb batch, 5% superfat): 16 oz olive oil, 9 oz coconut oil, 7 oz lard or tallow (or "
+     "shea), about 4.5 oz lye (sodium hydroxide) in 10 oz distilled water. Weigh everything on a scale in grams or ounces, "
+     "never by volume; run any change through a lye calculator first. Mix lye into water, cool both to about 100 F, "
+     "stick-blend to light trace, pour, insulate a day, unmold in 1 to 2 days, then cure 4 to 6 weeks." + LYE),
+    (r"\b(?:what|which|best)\b[^?]*\bwax\b[^?]*\bcandles?\b|\bcandle wax\b[^?]*\b(?:best|which|what)\b",
+     "Candle wax: soy for container candles (it burns slow and clean, holds scent well, and sells well as natural; it "
+     "can frost and needs a 1 to 2 week cure). Beeswax for pillars and tapers (it burns long and bright with its own "
+     "honey smell, costs more, and needs a bigger wick). Coconut-soy blends for the best scent throw and a creamy top. "
+     "Paraffin throws scent strongest and is cheapest but is petroleum-based. Use wax made for the type: container, "
+     "pillar or votive."),
     (r"^(?!.*\b(?:dish|hand|liquid) soap\b)(?!.*\bsoap (?:dispenser|dish|opera)\b).*\bsoap\b[^?]*\b(?:seized|seizing|seize\w*|set up (?:too fast|in the pot)|turned (?:solid|to cement))\b",
      "Soap seizing (the batter goes thick as oatmeal in seconds): usually a fragrance oil that speeds trace (florals "
      "and spices do), or oils and lye too hot. Stop blending, glop it into the mold fast and bang out the air; it'll "
@@ -2637,7 +2649,8 @@ HOMEMADE = (
      "weighed short or old lye that took up moisture, or not cured long enough. Leave it 1 to 2 more weeks in open "
      "air; a 100% olive (castile) bar can take months. Next batch: run it through the lye calculator again, weigh by "
      "the gram, and add hard fats (coconut, palm, lard, tallow, cocoa butter) to about half the oils."),
-    (r"\bsoap\b[^?]*\b(?:crumbl\w*|brittle|cracked|cracking|chalky|zaps?|lye pockets?)\b|\bcrumbly soap\b",
+    (r"\bsoap\b[^?]*\b(?:crumbl\w*|brittle|cracked|cracking|chalky|zaps?|lye pockets?)\b|\bcrumbly soap\b|"
+     r"\bsoap (?:crack|split)\b",  # "why did my soap crack": sweep 440
      "Crumbly or cracked soap usually means too much lye (weighed wrong, or a recipe not run through a calculator), "
      "under-mixing (lye pockets), or getting too hot. If it zaps the tongue or shows white crystals or liquid pockets, "
      "don't use it on skin: grate it, and rebatch it in a slow cooker with a little water and extra oil (a calculator "
