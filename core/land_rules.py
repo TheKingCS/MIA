@@ -2109,16 +2109,34 @@ RULES = (
      "of that. Let them spawn a year or two before fishing it, and take bass out by the rules your state's fish and "
      "game agency gives."),
     # keeping the harvest (a sweep, 2026-12-02: "the best way to store potatoes" got a lesson on drying herbs)
-    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:sweet potato(?:es)?|yams?)\b",
+    # sweep 453: the root cellar (each went to the model)
+    (r"\b(?:stor|keep)\w*\b[^?]*\bcabbages?\b|\bcabbages?\b[^?]*\b(?:root )?cellar\b",
+     "Cabbage: late, firm heads keep best. Pull the whole plant, roots on, and hang it upside down in the cellar, or "
+     "trim to the wrapper leaves and set heads apart on shelves, or wrap each in newspaper. Just above freezing (32 "
+     "to 40 F) and humid (90 to 95%); it keeps 3 to 4 months. It smells, so keep it apart from apples (which it "
+     "picks up the taste of) or in an outbuilding; peel off any outer leaves that rot."),
+    (r"\b(?:root )?cellar\b[^?]*\b(?:too (?:humid|damp|wet)|moldy|mold\w*|condensation|sweating|wet)\b",
+     "A root cellar too damp: most roots want 85 to 95% humidity, so damp is mostly fine; water dripping from the "
+     "ceiling or mold on the walls isn't. Open the high vent more at night when the air outside is cold and dry (warm "
+     "damp air rises out), keep produce off the floor and walls on slatted shelves, take out anything rotting at once, "
+     "and lay sawdust or straw on a wet floor. Onions, garlic, squash and sweet potatoes want it drier: keep those "
+     "upstairs."),
+    (r"\bpotato(?:es)?\b[^?]*\b(?:froze|frozen|got frozen|freez\w*)\b(?![^?]*\bhow\b)|\bfrozen potato(?:es)?\b(?![^?]*\b(?:fries|cook|bake|recipe|hash|last|bag|tots)\b)",
+     "Potatoes that froze in storage: they thaw watery, dark and soft and soon rot, so sort them now. Ones that are "
+     "still firm after thawing can be cooked and eaten right away (they'll taste sweet), but won't keep; mushy or "
+     "black ones go to the compost or the pigs. Keep the rest at 40 to 45 F: cover the bin with blankets or straw on a "
+     "cold night, or move it in from a wall that gets frost."),
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:sweet potato(?:es)?|yams?)\b|\bcur\w*\b[^?]*\bsweet potato(?:es)?\b",  # curing: sweep 453
      "Sweet potatoes: cure them first, about 10 days at 80 to 85 F and humid (near a woodstove or furnace, in a box "
      "with a damp towel), then keep them at 55 to 60 F, never in the fridge or below 50 (they go hard and bitter). "
      "They keep 6 to 10 months that way."),
-    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:potato(?:es)?|spuds)\b",
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:potato(?:es)?|spuds)\b|\bwash\w*\b[^?]*\bpotato(?:es)?\b[^?]*\bstor\w*\b",  # washing: sweep 453
      "Potatoes: cure them about two weeks at 50 to 60 F in the dark with good air, so the skins toughen and nicks heal, "
      "then keep them at 40 to 45 F, humid (85 to 95%) and dark, in crates or burlap, never washed. Away from apples "
      "and onions (they sprout them), never in light (it greens them: green is poison, cut it off), and not much "
      "below 40 F (they turn sweet). They keep 4 to 8 months; pick out any soft one as you go."),
-    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:winter squash|butternut|acorn squash|pumpkins?|squash)\b",
+    (r"\b(?:stor|keep)\w*\b[^?]*\b(?:winter squash|butternut|acorn squash|pumpkins?|squash)\b|"
+     r"\b(?:stored |my |the )?(?:winter squash|butternut|squash|pumpkins?)\b(?! (?:vines?|plants?|leaves|patch|bugs?|stems?))[^?]*\b(?:rott\w*|soft spots?|going soft|mold\w*)\b(?![^?]*\b(?:vine|plant|garden|field)\b)",  # rotting: sweep 453
      "Winter squash and pumpkins: cure them in the sun or a warm room (80 to 85 F) for about 10 days, stems on, then "
      "keep them at 50 to 55 F and dry, not touching, off concrete (acorn squash skips the cure: heat spoils it). "
      "Butternut keeps 6 months or more, acorn 1 to 2. Summer squash just goes in the fridge, about a week."),

@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 453: the root cellar (the model's): core/land_rules' new rows (cabbage, a cellar too damp, potatoes that
+    # froze), the sweet potato, potato and squash rows widened (curing, washing, rotting), and storing garlic
+    # (core/kitchen_making's answer, no route reached it)
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the )?(?:stored )?(?:squash|butternut|pumpkins?) (?:is|are) (?:rotting|going soft|getting soft spots)|how "
+                             r"(?:do|should) (?:i|we) (?:store|keep) (?:a |the |my )?cabbages?(?: for (?:the )?winter)?|(?:my |the |our )?root cellar is "
+                             r"(?:too (?:humid|damp|wet)|moldy)|(?:my |the |our )?potatoes (?:froze|got frozen)|how (?:do|should) (?:i|we) cure "
+                             r"(?:my |the )?sweet potatoes|should (?:i|we) wash (?:my |the )?potatoes before (?:storing|storage|i store them))\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?can (?:i|we) (?:store|keep) garlic in (?:the |a |my )?(?:root )?cellar\s*[?.!]*\s*$", re.I), True),
     # sweep 452: dogs and cats in winter (the model's, and a barn cat's shelter got the survival course's shelter for a
     # person): new DOGS_COLD rows (a barn cat's shelter, antifreeze, feeding more in winter), a cat's water bowl (sweep
     # 410's dog row, widened), and core/animal_facts' outdoor cat in winter and a dog outside in the cold (no route)
