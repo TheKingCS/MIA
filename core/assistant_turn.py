@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 446: rabbits (the model's): core/animal_facts' rabbits outside in winter (an answer no route reached) and new
+    # rows (a rabbit's water freezing, carrots for rabbits)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |the |our )?rabbits?'?s?'? water(?: bottles?)? from freezing|can (?:my )?"
+                                r"rabbits stay out(?:side|doors)? in (?:the )?winter|can (?:my )?(?:rabbits?|bunn(?:y|ies)) (?:eat|have) carrots?)\s*[?.!]*\s*$", re.I), True),
     # sweep 445: the well and plumbing in winter (the model's): core/house_fixes' water heater temperature (an answer no
     # route reached) and a new WINTER_HOUSE row (insulating the pump house)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) insulate (?:the |my |our )?(?:pump|well) ?house|what temperature should (?:my |the "

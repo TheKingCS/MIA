@@ -49,7 +49,7 @@ ROUTED = {
     'the rabbit has poop stuck to its bottom': ('animal_facts', "A rabbit's wet or dirty bottom"),
     'the rabbit is grinding its teeth': ('animal_facts', 'A rabbit grinding its teeth: a'),
     'the kits are dying after weaning': ('animal_facts', 'Kits dying after weaning: usua'),
-    'the rabbit water bottle froze': ('animal_facts', 'Rabbits handle cold far better'),
+    'the rabbit water bottle froze': ('animal_facts', "A rabbit's water freezing"),  # its own row since sweep 446
     "the rabbit's eye is weepy": ('animal_facts', 'A rabbit with runny eyes: wipe'),
     "the rabbit's nails are too long": ('animal_facts', "Trimming a rabbit's nails: hol"),
     'the rabbit chewed through the cage': ('animal_facts', 'A rabbit chewing through its c'),

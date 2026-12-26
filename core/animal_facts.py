@@ -1971,6 +1971,11 @@ RABBITS_TWO = (
      "galvanized wire (1/2 by 1 in on the floor), cover any wood edges inside with metal flashing, and give it "
      "something better to chew: lots of grass hay, apple or willow sticks, untreated pine blocks or cardboard. A "
      "rabbit chewing nonstop may be bored or short on hay."),
+    # sweep 446: carrots for rabbits (it got the food table's "which animal?")
+    (r"\b(?:can|do|should)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\b(?:eat|have)\b[^?]*\bcarrots?\b|\bcarrots?\b[^?]*\b(?:good|safe|okay|ok)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b",
+     "Carrots for rabbits: yes, but as a treat, not a meal: they're high in sugar. About a tablespoon or two of carrot "
+     "a day for an adult, less for a small one, and none for kits under 12 weeks. The leafy carrot tops are better and "
+     "can be part of the daily greens. Most of a rabbit's diet should be grass hay, all it wants."),
     (r"\bwhat\b[^?]*\b(?:vegetables|veggies|greens)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\beat\b[^?]*\b(?:vegetables|veggies|greens)\b",
      "Greens for rabbits: about a packed cup a day per 2 lb of rabbit, several kinds: romaine and other dark lettuces "
      "(not iceberg), cilantro, parsley, basil, dill, carrot tops, dandelion, kale and bok choy in moderation. Carrots and "
@@ -4095,6 +4100,12 @@ RABBITS_COLD = (  # sweep 391: rabbits in winter (each went to the model or got 
     # first in `say`, before what an animal can eat, so snow isn't "I don't have that food"
     # sweep 416: raising rabbits (each went to the model or got the gestation answer); each needs "rabbit", since
     # "does" is also a verb and a goat
+    # sweep 446: a rabbit's water freezing (it went to the model)
+    (r"\brabbits?'?s?'?\b[^?]*\bwater\b[^?]*\b(?:froze|frozen|freez\w*|iced?)\b|\b(?:water ?bottles?|crocks?)\b[^?]*\b(?:froze|frozen|freez\w*)\b[^?]*\brabbits?\b",
+     "A rabbit's water freezing: keep two or three bottles or crocks and swap a frozen one for a fresh one morning and "
+     "evening (thaw the frozen one indoors), or use a heated water bottle or heated crock made for rabbits, its cord "
+     "out of chewing reach. Rabbits drink more in winter, eating dry hay, so check it often; a bottle's metal tip "
+     "freezes first, so a crock is easier in hard cold."),
     (r"\bhow (?:often|many times)\b[^?]*\brabbits?\b[^?]*\b(?:babies|kits|litters?|kindle)\b|\bhow many litters\b[^?]*\brabbits?\b",
      "How often a rabbit can have babies: she carries about 31 days and can be bred again right after, but most "
      "breeders rebreed 2 to 6 weeks after kindling, for 4 to 6 litters a year of 6 to 10 kits. Rebreeding at kindling "
