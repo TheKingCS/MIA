@@ -1733,6 +1733,22 @@ HUNT_THREE = (  # a hundred-and-sixty-second mixed day (2026-12-18): the hunt an
 DEEP_COLD = (  # sweep 393: ice fishing and the woods in deep cold (each went to the model), checked just after
     # HUNT_THREE[:2]
     # sweep 431: on the ice (each went to the model); a live "the ice is cracking under me" stays the shelter floor's
+    # sweep 435: the chainsaw and firewood (each went to the model)
+    (r"\b(?:chaps|chainsaw pants|saw pants|protective pants)\b[^?]*\b(?:chain ?saw|saw|wear|buy|need)\b|\bwhat (?:should i wear|gear)\b[^?]*\bchain ?saw\b",
+     "Chainsaw chaps: UL-rated or ASTM F1897 chaps (or saw pants) whose layers of long fibers jam the sprocket when "
+     "the chain cuts in. Get them long enough to cover from the belt to 2 in above the ankle, and replace them once "
+     "cut through, since the fibers are spent. With them: a helmet with face screen and ear muffs, steel-toed or "
+     "cut-resistant boots, and gloves."),
+    (r"\bhow long\b[^?]*\b(?:firewood|wood|logs?|splits?|rounds?)\b[^?]*\bcut\b|\bwhat length\b[^?]*\b(?:firewood|logs?|wood)\b",
+     "Firewood length: 16 inches is the standard, and fits most stoves and fireplaces. Measure your firebox and cut "
+     "about 3 inches shorter than its depth, so a split goes in at an angle and clears the door. A notched stick or a "
+     "mark on the saw bar keeps each round the same; a face cord is a stack 4 ft high and 8 ft long of one row."),
+    (r"^(?![^?]*\b(?:glue|stain|paint|finish|poly\w*|epoxy|caulk)\b)(?:[^?]*\b(?:cut|cutting|split\w*)\b[^?]*\b(?:fire)?wood\b|"
+     r"[^?]*\b(?:run|use|start)\w*\b[^?]*\b(?:chain ?saw|log splitter|splitter)\b)[^?]*\b(?:below zero|subzero|sub-zero|in the cold|freezing|minus)\b",
+     "Cutting below zero: frozen wood splits easily (often better than in summer), but the cold is hard on you and "
+     "the saw. Warm the saw up a minute before cutting, use winter bar oil, and expect a dull chain sooner on frozen "
+     "wood. Steel gets brittle, so don't strike a frozen axe or wedge hard on steel. Watch for ice under the snow, "
+     "keep dry gloves handy, and stop before you're tired: most accidents come at the end of the day."),
     (r"^(?![^?]*\b(?:i'?m|we'?re|i am|we are|just|he|she|they|someone|my \w+) (?:fell|fall(?:ing)?|went|is going|are going|broke) through\b)"
      r"[^?]*\b(?:what (?:to|do|should)|how (?:do|to|can)|if)\b[^?]*\b(?:fall|go|break) through (?:the )?ice\b",
      "If you go through the ice: the cold shock makes you gasp for about a minute, so keep your head up and get your "

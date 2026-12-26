@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 435: the chainsaw and firewood (the model's): core/equipment_rules' bar oil and storing a saw, core/woods_rules'
+    # bucking (answers no route reached) and new DEEP_COLD rows (chaps, firewood length, cutting below zero)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what bar (?:and chain )?oil should (?:i|we) use(?: in (?:the )?(?:winter|cold))?|how (?:do|should) (?:i|we) "
+                                  r"store (?:my |the |our )?chain ?saw(?: for (?:the )?(?:summer|winter|season))?)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what chaps should (?:i|we) (?:wear|buy|get)(?: for (?:the |my )?chain ?saw)?|how (?:do|can) (?:i|we) buck "
+                              r"(?:a |the )?logs? without pinching (?:the )?bar|how long should (?:the |my )?firewood be cut|can (?:i|we) cut "
+                              r"(?:fire)?wood when it'?s below zero)\s*[?.!]*\s*$", re.I), True),
     # sweep 434: sharpening grits (the model's; craft_rules' sandpaper grits had taken them): a new core/equipment_rules row
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what|which) grits? (?:(?:do (?:i|you) use |should (?:i|you) use )?(?:for|to) (?:sharpen(?:ing)?|hon(?:e|ing)) "
                                   r"(?:a |my |the )?(?:knife|knives|chisels?|tools?|axe|plane (?:iron|blade))|(?:whet ?stones?|water ?stones?|"
