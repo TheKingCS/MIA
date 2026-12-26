@@ -304,7 +304,8 @@ RULES = (
      "Bread flour from all-purpose: for each cup of all-purpose flour, take out 1 tablespoon and add 1 tablespoon of"
      " vital wheat gluten, then whisk. Or just use all-purpose as is: bread comes out a little softer with less rise"
      ", and may need slightly less water."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:store|keep) (?:homemade )?bread (?:so (?:it )?(?:doesn'?t|won'?t) mold|from molding|fresh(?:er)?(?: longer)?)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:store|keep) (?:homemade )?bread (?:so (?:it )?(?:doesn'?t|won'?t) mold|from molding|fresh(?:er)?(?: longer)?)\b|"
+     r"\bhow (?:do|can|should) (?:i|we|you) store (?:my |our )?(?:homemade |home ?made |fresh )?bread\s*[?.!]*$",  # sweep 443
      "Storing bread: at room temperature in a bread box, paper bag or cloth, cut side down, for 2 to 3 days. In a pl"
      "astic bag it stays soft but molds sooner in a warm, humid house. The fridge keeps mold off but makes it stale "
      "faster. For longer, slice it and freeze it in a bag, toasting slices straight from the freezer. Moldy bread go"
@@ -3189,6 +3190,20 @@ HOLIDAY_TABLE = (
 
 BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (each went to the model; freezing dough got
     # freezing baked bread); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as sweeps decided
+    # sweep 443: bread in a cold kitchen (each went to the model, or dense bread's answer for a cold rise)
+    (r"\b(?:dough|bread)\b[^?]*\b(?:won'?t|isn'?t|not|doesn'?t|slow to) ris\w*\b[^?]*\b(?:cold|winter|chilly)\b|"
+     r"\bwhere\b[^?]*\b(?:dough|bread)\b[^?]*\bris\w*\b[^?]*\b(?:winter|cold)\b|\bwarm (?:place|spot)\b[^?]*\b(?:dough|bread|ris\w*|proof\w*)\b|"
+     r"\bproof\w*\b[^?]*\b(?:dough|bread)\b[^?]*\b(?:in|inside) (?:the |an |my )?oven\b",
+     "A warm place to rise dough in a cold kitchen: the oven turned off with just its light on (about 80 F), or a pan "
+     "of boiling water on the rack below the dough; on top of the fridge; near, not on, the wood stove; or in a cooler "
+     "with a jar of hot water. About 75 to 80 F is ideal. In a cold room dough still rises, just slower: give it "
+     "twice the time, or let it rise overnight in the fridge for more flavor. Warm water (about 105 F) when mixing "
+     "helps too."),
+    (r"\b(?:sourdough )?starter\b[^?]*\b(?:winter|cold|chilly)\b|\b(?:winter|cold)\b[^?]*\bsourdough starter\b",
+     "A sourdough starter in winter: it slows in a cold kitchen, which is fine. Keep it somewhere about 75 F (the "
+     "oven with the light on, on top of the fridge, near the stove), feed it with warm water (about 80 F), or keep it "
+     "in the fridge and feed it once a week, taking it out and feeding it twice before you bake. A starter that rises "
+     "and falls on time is ready."),
     # sweep 417: bread in winter (each went to the model)
     (r"\bwhat (?:temp\w*|heat)\b[^?]*\bbake\b[^?]*\bbread\b|\bwhat (?:temp\w*|heat)\b[^?]*\bbread\b[^?]*\bbake\w*\b|\bhow hot\b[^?]*\boven\b[^?]*\bbread\b",
      "Baking bread, by the loaf: a plain sandwich loaf in a pan at 375 F for 30 to 35 minutes; a lean crusty loaf or "

@@ -143,9 +143,10 @@ def low_acid_named(words: str) -> list:
 # canning ways that are never safe (open kettle, the oven, a dishwasher, the sun), and the steam canner, tested for
 # acid foods only (the third review); a dishwasher only with a canning word (a cleaning sweep, 2026-12-11: "how do I
 # clean a dishwasher?" got canning's never)
-_NEVER_METHOD = re.compile(r"\b(?:open[- ]kettle|oven[- ]?(?:can\w*)|can\w* (?:\w+ ){0,3}in (?:the |an |my )?oven|"
-                           r"dishwasher[- ]?can\w*|microwave can\w*|can\w* (?:\w+ ){0,3}in (?:the |a |my )?(?:dishwasher|"
-                           r"microwave)|solar can\w*)\b", re.I)
+# "can I proof bread in the oven" is the verb "can", never canning (sweep 443): a "can" before i/we/you/it is skipped
+_NEVER_METHOD = re.compile(r"\b(?:open[- ]kettle|oven[- ]?(?:can\w*)|(?!can (?:i|we|you|it|they|my|the)\b)can\w* (?:\w+ ){0,3}in "
+                           r"(?:the |an |my )?oven|dishwasher[- ]?can\w*|microwave can\w*|(?!can (?:i|we|you|it|they|my|the)\b)"
+                           r"can\w* (?:\w+ ){0,3}in (?:the |a |my )?(?:dishwasher|microwave)|solar can\w*)\b", re.I)
 _STEAM = re.compile(r"\b(?:atmospheric )?steam(?:[- ]can\w*| canner)\b|\bsteam can\b", re.I)
 
 

@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 443: bread in a cold kitchen (the model's, and "can I proof bread in the oven" got canning's never): new
+    # core/kitchen_making BAKING_DAY rows (a warm place to rise, a starter in winter), storing bread (an older row,
+    # widened); canning's never
+    # skips the verb "can"
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:(?:my |the )?(?:bread|dough) (?:won'?t|isn'?t|doesn'?t) ris(?:e|ing) in (?:the |my |a )?cold "
+                               r"(?:kitchen|house|room)|where (?:can|should|do) (?:i|we) (?:let|put) (?:the |my )?dough (?:to )?rise in (?:the )?"
+                               r"winter|can (?:i|we) proof (?:my |the )?(?:bread|dough) in (?:the |my )?oven|how (?:do|can) (?:i|we) keep (?:my |"
+                               r"the |our )?sourdough starter (?:alive |going |happy )?in (?:the )?winter|how (?:do|should) (?:i|we) store "
+                               r"(?:my |our )?homemade bread)\s*[?.!]*\s*$", re.I), True),
     # sweep 442: pigs in winter (the model's): core/animal_facts' butcher weight and pig feed (answers no route reached)
     # and new HOG_DAY rows (feeding in winter, out in the snow, frozen food)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:i|we) feed (?:my |the |our )?(?:pigs|hogs) in (?:the )?winter|can (?:my |the |our )?"
