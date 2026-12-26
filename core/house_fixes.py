@@ -898,6 +898,13 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (
+    # sweep 445: the pump house (it went to the model)
+    (r"\b(?:insulat\w*|heat\w*|keep\w*|warm\w*)\b[^?]*\b(?:pump ?house|well ?house|pump shed|well pit|pressure tank)\b",
+     "Insulating a pump house: rigid foam board (1 to 2 in) on the walls, ceiling and inside of the door, every gap "
+     "sealed with spray foam, and a tight door. On the coldest nights a small heat source: a well-house heater or "
+     "thermostatic heat-tape on the exposed pipes (made for pipes, UL-listed, with a built-in thermostat), or a "
+     "plain incandescent bulb kept clear of anything that burns. A cheap thermometer inside shows if it nears "
+     "freezing."),
     # sweep 432: laundry in winter (each went to the model)
     (r"\b(?:hang|line[- ]?dry|dry)\w*\b[^?]*\b(?:clothes|laundry|wash)\b[^?]*\b(?:outside|outdoors|on the line)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
      r"\b(?:winter|freezing)\b[^?]*\b(?:clothes ?line|line[- ]?dry\w*)\b",
