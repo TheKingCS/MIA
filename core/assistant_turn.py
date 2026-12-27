@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 473: fire making (the model's): core/firewood's hottest woods for "what wood burns longest" (no route
+    # reached it), and new core/woods_rules rows (putting a campfire out, fatwood, a fire outside all night)
+    ("firewood_species", re.compile(r"^\s*(?:hey mia,? )?(?:what|which) (?:fire)?wood burns (?:the )?(?:longest|hottest|longer|best)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) put out (?:a|the|my) camp ?fire|how (?:do|can) (?:i|we) (?:make|find) fat ?wood|"
+                              r"what(?:'s| is) fat ?wood|how (?:do|can) (?:i|we) keep a fire going all night (?:outside|outdoors|camping))\s*[?.!]*\s*$", re.I), True),
     # sweep 472: the dairy kitchen (the model's): core/kitchen_making's raw milk (no route reached it), and new rows
     # (how long homemade butter keeps, what to do with buttermilk)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|do|will|is|can) (?:homemade|fresh|churned) butter (?:last|keep|good for|be good)|"

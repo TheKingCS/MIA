@@ -1023,6 +1023,23 @@ RULES = (
      "cracked (carbon monoxide kills), and tie something bright to the antenna. Outdoors: get out of the wind, put "
      "something between you and the ground (it steals heat fastest), stay dry, add layers before you're cold, cover "
      "your head, and eat and drink to keep making heat. Shivering that stops, or confusion, is hypothermia: get help."),
+    # sweep 473: a campfire put out, fatwood, and a fire kept outside all night (the model's; outside got the stove's)
+    (r"\b(?:put\w* out|extinguish\w*|douse|kill)\b[^?]*\b(?:camp ?fire|fire pit|bonfire|outdoor fire)\b|\b(?:camp ?fire|bonfire)\b[^?]*\b(?:put out|out completely|dead out)\b",
+     "Putting out a campfire: let it burn down to ash if you can, then drown it with water (not just a sprinkle), stir "
+     "the ashes and embers with a stick or shovel, scrape burnt sticks, and drown it again. Feel with the back of your "
+     "hand near it: if it's still warm, it isn't out. No water: stir in dirt or sand, not to bury it (buried coals "
+     "smolder for hours). Never leave it until it's cold."),
+    (r"\bfat ?wood\b|\b(?:lighter|light'?r) (?:wood|knot|pine)\b|\bfat lighter\b",
+     "Fatwood is pine heartwood soaked with resin, and you find it rather than make it: in old pine stumps (dig into the "
+     "stump where the roots meet it), knots and the base of dead limbs. It's amber, heavy, sticky and smells strongly of "
+     "turpentine. Split it into sticks and shave curls off for tinder; it lights from a spark or a match even wet. "
+     "Fresh-cut pine won't do: it takes years in a stump for the resin to concentrate."),
+    (r"\b(?:camp ?fire|fire|bonfire)\b[^?]*\b(?:all night|overnight|through the night)\b[^?]*\b(?:outside|outdoors|camp\w*|in the woods)\b|"
+     r"\bcamp ?fire\b[^?]*\b(?:all night|overnight|through the night)\b",
+     "Keeping a fire going all night outdoors: a long-log fire (two or three thick logs laid side by side, or a "
+     "\"star fire\" of logs pushed in from the ends as they burn) or a lean-to of big rounds against a reflector "
+     "of rocks or a log wall burns for hours. Feed it before sleep, clear a 10 ft ring of anything that can catch, and "
+     "keep water by it. In a dry spell or a burn ban, don't sleep with it lit: drown it."),
     (r"\bbank\w*\b[^?]*\b(?:fire|stove|wood ?stove|coals)\b|\b(?:fire|stove)\b[^?]*\b(?:overnight|all night)\b",
      "Banking a wood stove for the night: rake the coals forward toward the door, load big hardwood splits tight to the "
      "back, and leave the air open 15 to 20 minutes until they char, then turn it down. Not all the way: a choked, "
