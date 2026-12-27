@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 457: goats in winter (the model's): new GOATS_COLD rows (a pregnant doe lying down, a dry goat barn,
+    # warm water), a coat with no season (core/animal_facts' blanketing row, widened), and blanketing, snow and
+    # winter hoof trims (answers no route reached)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?goats need (?:a )?coats?|my (?:pregnant|bred) (?:doe|goat) is (?:lying|laying) "
+                                r"down (?:a lot|all (?:the time|day))|how (?:do|can) (?:i|we) keep (?:my |the |our )?(?:goat|sheep) (?:barn|shed|pen|stalls?) "
+                                r"dry|should (?:i|we) give (?:my |the |our )?(?:goats|sheep|cows|cattle) warm water|should (?:i|we) blanket (?:my |the |our )?goats?|"
+                                r"can (?:my |the |our )?goats (?:stay|be|go) out in the snow|how (?:do|should) (?:i|we) trim (?:my |the |our )?goat(?:'s|s'?)? "
+                                r"hooves in (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 456: winterizing the house (the model's): core/house_fixes' R-values, finding air leaks and closing vents
     # (answers no route reached), the thermostat and basement-wall rows widened (a temperature at night, the whole
     # basement), a cold floor (core/offgrid_rules' cold floors), and a new WINTER_HOUSE row (pipes in a crawlspace)

@@ -3963,6 +3963,25 @@ DOGS_COLD = (  # sweep 410: dogs in winter (each went to the model), checked wit
 
 GOATS_COLD = (  # sweep 418: goats in winter (each went to the model; the Christmas tree got "which animal?"),
     # checked with the other winter rows, first in `say`
+    # sweep 457: goats in winter (each went to the model; warm water got "which animal?"; a horse's is sweep 433's)
+    (r"\b(?:pregnant|bred) (?:doe|goat|nanny)\b[^?]*\b(?:lying|laying) (?:down )?(?:a lot|all (?:the time|day)|more)\b",
+     "A pregnant doe lying down a lot: in the last few weeks, heavy with kids, some of that is normal. Watch for "
+     "kidding (her tail ligaments going soft, udder filling tight, pawing, talking to her belly). But off her feed, "
+     "dull, slow to get up, grinding her teeth, wobbly or with sweet-smelling breath in late pregnancy is pregnancy "
+     "toxemia, which kills does and kids: call your vet today, and drench propylene glycol meanwhile if you have it."),
+    (r"\b(?:keep|stay)\w*\b[^?]*\b(?:goat|sheep|barn|stall|pen)\b[^?]*\bdry\b|\bdry\b[^?]*\b(?:goat|sheep) (?:barn|shed|pen|stalls?)\b|"
+     r"\b(?:goat|sheep) (?:barn|shed|pen|stalls?)\b[^?]*\b(?:wet|damp|muddy)\b",
+     "Keeping a goat barn dry: deep bedding of straw or shavings, with fresh straw added on top as it dirties (the "
+     "deep-litter way: it composts and gives off warmth below), cleaned out in spring. Airflow up high (vents or "
+     "an open ridge, no drafts at goat level) so the damp and ammonia can leave; ammonia you can smell is too much. "
+     "Water outside or by the door so spills don't soak the bedding, the floor higher than the ground around it, and "
+     "gutters or a ditch to send runoff away."),
+    (r"^(?![^?]*\b(?:wash\w*|bath\w*|clean\w*|rins\w*|udders?|teats?|soak\w*|scrub\w*|bottles?|milk replacer)\b)[^?]*(?:"
+     r"\b(?:warm|warmed|heated|hot) water\b[^?]*\b(?:goats?|sheep|cows?|cattle)\b|\b(?:goats?|sheep|cows?|cattle)\b[^?]*\b(?:warm|warmed|"
+     r"heated|hot) water\b)",
+     "Warm water in winter: yes, it helps. Goats, sheep and cattle drink more water that isn't ice-cold, and "
+     "drinking less in winter leads to urinary stones in bucks and wethers, and less milk and slower growth. Lukewarm is enough, not hot: carry it out twice a day, or use a heated bucket or a tank "
+     "heater. Plenty of water matters more than warm water."),
     # sweep 427: cattle in winter (each went to the model)
     (r"\b(?:cows?|cattle|steers?|heifers?|herd)\b[^?]*\bwater\w*\b[^?]*\bfreez\w*\b|\b(?:cattle|cow) (?:water|trough|tank)\b[^?]*\b(?:freez\w*|ice|frozen)\b",
      "Keeping cattle water open: a tank heater (a floating or submersible one, guarded so they can't chew the cord, on a "
@@ -3996,7 +4015,8 @@ GOATS_COLD = (  # sweep 418: goats in winter (each went to the model; the Christ
      "the fall (September to January), so kids come late winter to spring; Nigerian Dwarfs, Boers and Pygmies can "
      "breed most of the year. Breeding in October gives March kids, after the worst cold and with grass coming. "
      "Mark the breeding date and she's due 5 months later."),
-    (r"\b(?:blanket|jacket|sweater)\w*\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\b(?:blanket|jacket|sweater)s?\b|\bcoats? on (?:my |the |our )?goats?\b",  # "need a coat" stays sweep 357's
+    (r"\b(?:blanket|jacket|sweater)\w*\b[^?]*\bgoats?\b|\bgoats?\b[^?]*\b(?:blanket|jacket|sweater)s?\b|\bcoats? on (?:my |the |our )?goats?\b|"
+     r"\bgoats? need (?:a )?coats?\s*[?.!]*$",  # "need a coat" with no season: sweep 457  # "need a coat" stays sweep 357's
      "Blanketing goats: healthy grown goats don't need one; a coat flattens the fluffy undercoat that keeps them warm, "
      "and a wet blanket chills. Give them a dry, draft-free shed with deep bedding and plenty of hay (digesting hay is "
      "what heats them). A coat helps a newborn kid in hard cold, a thin, old or sick goat, or one just clipped: take "
