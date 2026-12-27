@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 465: plumbing (the model's): core/house_fixes' noisy water heater and weak pressure at one shower (no route
+    # reached them)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?water heater is making (?:a )?(?:noise|noises|a noise|popping|rumbling)|(?:low|weak) water "
+                             r"pressure in (?:the |my |our )?shower)\s*[?.!]*\s*$", re.I), True),
     # sweep 464: winter garden planning (the model's): core/land_rules' blueberries, cover crops and lime, core/crop_
     # growing's garden plan (no route reached them), and core/offgrid_rules' garden put to bed (widened: "what do I do
     # with the garden in winter")
