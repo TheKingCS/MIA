@@ -2655,8 +2655,14 @@ HOMEMADE = (
      "under-mixing (lye pockets), or getting too hot. If it zaps the tongue or shows white crystals or liquid pockets, "
      "don't use it on skin: grate it, and rebatch it in a slow cooker with a little water and extra oil (a calculator "
      "shows how much), or throw it away. Too cool or seized batter can crumble too." + LYE),
-    (r"\b(?:what|which|best)\b[^?]*\boils?\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:what|which|best) oils?\b|\b(?:use|put)\b[^?]*\b(?:lard|tallow)"
-     r"\b[^?]*\bsoap\b",  # lard or tallow in soap: sweep 408
+    # sweep 468: bacon grease in soap
+    (r"\b(?:bacon (?:grease|fat|drippings)|cooking grease|fryer oil|used (?:cooking )?oil)\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:bacon (?:grease|fat)|used cooking oil)\b",
+     "Bacon grease in soap: yes, it's mostly lard, but clean it first: melt it with an equal amount of water and a "
+     "spoon of salt, simmer, strain through cloth, chill, and lift off the fat (repeat until the water's clear; it "
+     "takes out the salt, bits and much of the smoke smell). Run the recipe through a lye calculator as lard. Even "
+     "cleaned, it can smell faintly smoky, so it suits laundry or shop soap best."),
+    (r"^(?![^?]*\bessential oils?\b)[^?]*(?:\b(?:what|which|best)\b[^?]*\boils?\b[^?]*\bsoap\b|\bsoap\b[^?]*\b(?:what|which|best) oils?\b|\b(?:use|put)\b[^?]*\b(?:lard|tallow)"
+     r"\b[^?]*\bsoap\b)",  # lard or tallow in soap: sweep 408; essential oils are the scenting row's (sweep 468)
      "Oils for soap, by what each brings: coconut (big, bubbly lather and cleaning, keep it under 30%), olive "
      "(gentle and conditioning, a slower, softer bar), lard or tallow (a hard, creamy, long-lasting bar: the homestead's "
      "own), palm (hardness; sustainably sourced if any), castor (5% or so for a stable lather), shea or cocoa butter "
@@ -2755,7 +2761,8 @@ HOMEMADE = (
      "black walnut hulls for brown, which need no mordant, marigold or goldenrod for yellow, madder for red, indigo "
      "its own way) in water for an hour, strain, add the wet fiber and hold it at a simmer 1 hour, cool in the pot, "
      "rinse and dry it in the shade. Dye pots stay dye pots, never for food; good air, gloves."),
-    (r"\b(?:make|making)\b[^?]*\b(?:beeswax|tallow|dipped|taper|hand[- ]dipped)\b[^?]*\bcandles?\b|\b(?:dip|dipping)\b[^?]*\bcandles?\b",
+    (r"\b(?:make|making)\b[^?]*\b(?:beeswax|tallow|dipped|taper|hand[- ]dipped)\b[^?]*\bcandles?\b|\b(?:dip|dipping)\b[^?]*\bcandles?\b|"
+     r"\bcandles? (?:from|out of|with) (?:beef |deer |rendered )?(?:tallow|beeswax|lard|fat)\b",  # "candles from tallow": sweep 468
      "Candles at home: beeswax (best: long-burning, clean) or rendered tallow (cheaper, smokier, softer, best mixed "
      "with a little beeswax). Melt it in a double boiler or a tall can in water, never straight on a burner (wax over "
      "about 300 F can catch fire; never put water on burning wax: lid it). Dipped tapers: a cotton wick dipped, "

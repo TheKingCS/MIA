@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 468: soap and candles (the model's): core/craft_rules' candles (widened: "from tallow") and harsh soap (no
+    # route reached it), essential oils (they got the base oils' answer; the scenting row now gets them), and a new
+    # row (bacon grease in soap)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) make candles (?:from|out of|with) (?:beef |deer )?(?:tallow|beeswax|lard)|is (?:my |the |this )?"
+                              r"soap lye[- ]heavy|can (?:i|we) use bacon (?:grease|fat) (?:for|in) (?:soap|making soap)|what essential oils (?:are|is) safe (?:for|in) "
+                              r"soap)\s*[?.!]*\s*$", re.I), True),
     # sweep 467: dressing for the cold (the model's): core/offgrid_rules' layers (widened: a base layer), warm hands,
     # warm feet (widened: wool socks) and a phone in the cold (no route reached them), new COLD_WEAR rows (wet gloves,
     # frostnip, a cold face), and core/house_fixes' wet boots (widened: drying them); numb fingers stay the model's
