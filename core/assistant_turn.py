@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 471: garden tools (the model's): core/equipment_rules' wheelbarrow tire, oiling handles and sharpening a
+    # shovel (no route reached them), pruners that won't cut (widened), and new rows (sticky pruners, tools put away
+    # for winter, a rake missing teeth, a leaking hose nozzle); a hose in winter is core/offgrid_rules'
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) (?:store|put away|winterize) (?:my |the |our )?(?:garden |yard |hand )?tools (?:for|in|over) (?:the )?winter|"
+                                  r"(?:my |the )?(?:pruners|loppers|pruning shears) (?:are sticky|won'?t cut|are dull)|(?:the |my )?rake is missing (?:teeth|tines)|"
+                                  r"how (?:do|can) (?:i|we) fix a wheelbarrow tire that keeps going flat|how (?:do|should) (?:i|we) oil a wood(?:en)? handle|"
+                                  r"should (?:i|we) sharpen (?:my |the |a )?(?:shovel|spade|hoe)|(?:the |my )?hose nozzle (?:leaks|is leaking|drips))\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should) (?:i|we) store (?:a|my|the) (?:garden )?hoses? (?:in|for|over) (?:the )?winter\s*[?.!]*\s*$", re.I), True),
     # sweep 470: seed starting (the model's): "what's damping off" (the garden trouble route took only "what is"), and
     # core/crop_growing's seed-starting mix (widened: "soil for seeds", which the potting mix row now leaves to it)
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?what's damping[- ]off\s*[?.!]*\s*$", re.I), True),

@@ -487,11 +487,31 @@ TOOLCARE = (
      "bevel at 25 degrees (a honing guide keeps it steady) through the grits, 1000 to 6000 or so, until a burr forms; "
      "add a small 30 degree micro-bevel, then lap the back on the finest stone to take the burr off. A smoother's "
      "iron gets its corners eased slightly so they don't leave tracks."),
-    (r"\bsharpen\w*\b[^?]*\b(?:pruning shears|pruners|secateurs|loppers|hedge shears)\b",
+    (r"\bsharpen\w*\b[^?]*\b(?:pruning shears|pruners|secateurs|loppers|hedge shears)\b|"
+     r"\b(?:pruners|pruning shears|secateurs|loppers)\b[^?]*\b(?:won'?t cut|don'?t cut|aren'?t cutting|dull|crush\w*|tear\w*)\b",  # won't cut: sweep 471
      "Sharpening pruners: open them (or take the pivot bolt out), clean off sap with alcohol, then sharpen only the "
      "bevelled cutting blade, following its angle with a diamond file or a small stone, pushing toward the edge, "
      "until a burr forms; take the burr off with one flat stroke on the back. The flat anvil or hook blade just "
      "gets cleaned. Oil the pivot and reassemble."),
+    # sweep 471: sticky pruners, putting tools away for winter, a rake missing teeth, a leaking hose nozzle (the model's)
+    (r"\b(?:pruners|pruning shears|secateurs|loppers|shears)\b[^?]*\b(?:sticky|stick\w*|gummed|sap|stiff|hard to (?:open|close))\b",
+     "Sticky pruners: sap, mostly. Wipe the blades with rubbing alcohol (or a little mineral spirits for old, hard sap; "
+     "steel wool for the worst), open and close them while wet, then dry and oil the pivot and spring with a light oil. "
+     "Stiff at the pivot: loosen the pivot nut a quarter turn. Wiping them after each day of pruning keeps it off."),
+    (r"\b(?:store|storing|put\w*(?: away)?|winteriz\w*|clean\w*)\b[^?]*\b(?:garden |hand |yard )?tools\b[^?]*\b(?:winter|fall|end of (?:the )?season)\b",
+     "Putting garden tools away for winter: knock the soil off and wash them, dry them well, wire-brush any rust, "
+     "sharpen the edges now so they're ready in spring, and wipe the metal with an oily rag (a bucket of sand with a "
+     "little oil works for plunging shovels in). Oil wooden handles with boiled linseed oil, and hang them in a dry "
+     "shed or garage off the floor. Drain sprayers and hoses, and empty fuel from small engines or add stabilizer."),
+    (r"\brake\b[^?]*\b(?:missing|broke\w*|bent|lost)\b[^?]*\b(?:teeth|tines)\b|\b(?:teeth|tines)\b[^?]*\b(?:missing|broke\w*|bent)\b[^?]*\brake\b",
+     "A rake missing teeth: a steel bow rake's bent tines bend back with pliers or in a vise; a snapped one can't be "
+     "welded well, so a few gaps are fine for leveling. A leaf rake's broken tines: some have replaceable heads that "
+     "bolt onto the same handle, which is cheaper than a new rake. Bent spring tines straighten by hand."),
+    (r"\b(?:hose )?nozzle\b[^?]*\b(?:leak\w*|drip\w*|spray\w* (?:back|everywhere))\b|\b(?:leak\w*|drip\w*)\b[^?]*\bhose nozzle\b",
+     "A leaking hose nozzle: at the hose end, it's the rubber washer inside the coupling, worn or missing; a new one "
+     "costs pennies, and wrap nothing on a hose thread, just snug it by hand. Leaking from the nozzle body itself, "
+     "or dripping when shut: its inner O-rings are worn, and on a cheap one a new nozzle is the fix. Bring it in "
+     "before a freeze, since water left inside cracks it."),
     (r"\bwhetstones?\b[^?]*\b(?:grit|use|using)\b|\b(?:use|using)\b[^?]*\bwhetstones?\b|\bgrit\b[^?]*\bwhetstones?\b|\bsharpen\w*\b[^?]*\bknife\b[^?]*\bwhetstone\b",
      "Using a whetstone: soak a water stone 10 minutes (or use oil on an oil stone, and never swap them), set it "
      "on a damp towel, and hold the knife at its angle (15 to 20 degrees). Push edge-first across the stone in "
