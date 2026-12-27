@@ -425,7 +425,8 @@ RULES = (
      "turn it off at the thermostat and call an HVAC tech, and don't keep running it. A squeal is usually the blower's "
      "belt or motor; a rattle a loose panel or screw. " + _GAS),
     (r"\bwhat\b[^?]*\b(?:set|keep)\b[^?]*\bthermostat\b|\bthermostat\b[^?]*\bwhat (?:temp\w*|setting|degrees?)\b|\bwhat "
-     r"(?:temp\w*|setting)\b[^?]*\b(?:keep|set)\b[^?]*\b(?:the house|my house|our house|heat)\b",
+     r"(?:temp\w*|setting)\b[^?]*\b(?:keep|set)\b[^?]*\b(?:the house|my house|our house|heat)\b|\b(?:good|best|ideal|right) (?:indoor |house |inside )?"
+     r"temp\w*\b[^?]*\b(?:at night|for sleeping|overnight)\b",  # at night: sweep 456
      "A thermostat in winter: about 68 F while you're home and awake, and 7 to 10 degrees lower while you sleep or are "
      "out, which saves about 10% a year. Never below 55 F in a cold snap, so pipes in outside walls don't freeze; "
      "leave cabinet doors under sinks open. Older people, babies and anyone sick may need it warmer."),
@@ -898,6 +899,12 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (
+    # sweep 456: pipes in a crawlspace (it went to the model)
+    (r"\b(?:insulat\w*|protect\w*|keep\w*)\b[^?]*\bpipes?\b[^?]*\bcrawl ?space\b|\bcrawl ?space\b[^?]*\bpipes?\b[^?]*\b(?:freez\w*|froze|insulat\w*)\b",
+     "Pipes in a crawlspace: wrap them in foam pipe sleeves (the split kind, seams taped), and on the coldest runs put "
+     "thermostatic heat cable under the foam (made for pipes, UL-listed, plugged into a GFCI). Close the crawlspace "
+     "vents for winter and cover them with foam, skirt a mobile home, and seal gaps in the walls. On a hard freeze, "
+     "drip the faucets those pipes feed and open the cabinet doors under the sinks."),
     # sweep 445: the pump house (it went to the model)
     (r"\b(?:insulat\w*|heat\w*|keep\w*|warm\w*)\b[^?]*\b(?:pump ?house|well ?house|pump shed|well pit|pressure tank)\b",
      "Insulating a pump house: rigid foam board (1 to 2 in) on the walls, ceiling and inside of the door, every gap "
@@ -1839,7 +1846,7 @@ INTERIOR = (
      "Hanging shelves: find the studs, and screw the brackets or standards into them with 2.5 in screws, level. "
      "Floating shelves need a bracket screwed to at least two studs. Between studs, snap toggles for light loads "
      "only. Books weigh a lot: span no more than about 32 in for 3/4 in plywood or pine before it sags."),
-    (r"\binsulat\w*\b[^?]*\bbasement (?:walls?|foundation)\b",
+    (r"\binsulat\w*\b[^?]*\bbasement (?:walls?|foundation)\b|\binsulat\w* (?:my |the |our |a )basement\s*[?.!]*$",  # the whole basement: sweep 456
      "Insulating a basement wall: fix water first (gutters, grading); a wet wall rots anything you put on it. Then "
      "rigid foam board (XPS or foil-faced polyiso, 1 to 2 in) glued tight to the concrete with the seams taped (it's "
      "the vapor barrier too), then a stud wall in front, with no plastic sheeting. Never fiberglass straight against "

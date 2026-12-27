@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 456: winterizing the house (the model's): core/house_fixes' R-values, finding air leaks and closing vents
+    # (answers no route reached), the thermostat and basement-wall rows widened (a temperature at night, the whole
+    # basement), a cold floor (core/offgrid_rules' cold floors), and a new WINTER_HOUSE row (pipes in a crawlspace)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how much insulation (?:should|does|do) (?:my |the |our )?attic (?:have|need)|how (?:do|should|can) (?:i|we) "
+                             r"insulate (?:my |the |our )?(?:basement|crawl ?space pipes|pipes in (?:the |my )?crawl ?space)|where (?:do|can) (?:i|we) find (?:the )?air leaks(?: in (?:my |the |our )?house)?|should (?:i|we) "
+                             r"close (?:the )?vents in (?:the )?unused rooms|what(?:'s| is) a good (?:indoor |house )?temperature (?:at night|for "
+                             r"sleeping))\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?floor is (?:so )?cold\s*[?.!]*\s*$", re.I), True),
     # sweep 455: bees in winter (the model's, and mice in the hive got mice in the house): core/animal_facts' bee rows
     # (alive in winter, mites in winter, the spring check, mice in a hive, no route reached them), winter feeding (the
     # fondant row, widened) and a new BEES_COLD row (a moisture quilt)
