@@ -49,7 +49,9 @@ _NOT = re.compile(r"\b(?:bill|bills|rate|rates|company'?s? number|solar panels?|
                   r"washer|power supply|power bank|powerpoint|game|show|movie|drill|right now|comes back|came back|still "
                   r"out|legs?|arms?|scream|sump pump|truck|cabin|inverter|again tonight|"
                   # the fish's oxygen, not the house's checklist (an aquaponics sweep, 2026-12-12: it got the fridge)
-                  r"aquaponics?|fish ?tanks?|aquariums?)\b", re.I)
+                  r"aquaponics?|fish ?tanks?|aquariums?|"
+                  # staying warm is core/fix_rules' (sweep 454: it got the fridge's steps)
+                  r"(?:keep|stay|staying|keeping) (?:us |the house |the family |ourselves )?warm|heat (?:the|my|our) (?:house|home))\b", re.I)
 
 
 # "how long will food last in the freezer without power?" (a sweep, 2026-12-01: it went to the model)
@@ -58,6 +60,9 @@ _FOOD_ASK = re.compile(r"^\s*(?:hey mia,? )?(?:"
                        # to the model); the answer's AFTER says what goes
                        r"(?:should|do|must) (?:i|we) (?:throw out|throw away|toss|keep) (?:the |my |our )?(?:food|fridge food|groceries|meat)(?: in (?:the |my |our )?(?:fridge|freezer))? after (?:a |the )?(?:power outage|power cut|blackout|outage)"
                        r"|is (?:my |the |our )?(?:food|fridge food|meat) (?:still )?(?:safe|good|ok|okay)(?: to eat)? after (?:a |the )?(?:power outage|power cut|blackout|outage)|"
+                       # "how do I keep the freezer cold in a power outage?" (sweep 454: it went to the model)
+                       r"how (?:do|can|should) (?:i|we) keep (?:the |my |our )?(?:freezer|fridge|refrigerator|food) (?:cold|frozen|safe)"
+                       r"(?: (?:in|during) (?:a |the )?(?:power outage|power cut|blackout|outage)| (?:without|with no) power| if the power goes out)|"
                        # "the power is out, how long will the food in my fridge stay good?" (a survival sweep,
                        # 2026-12-10: the outage said first went to the model)
                        r"(?:the |our |my )?(?:power|electricity)(?:'s| is| went| has gone) out,? (?:so |and )?how long "

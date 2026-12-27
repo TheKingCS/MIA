@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 454: the generator and the outage (the model's, and staying warm got the outage plan's fridge steps):
+    # core/offgrid_rules' storing gasoline (no route reached it), staying warm with the power out (core/fix_rules'
+    # older row, widened; core/outage_plan stands aside for it), keeping the freezer cold (outage_plan's freezer
+    # answer) and an outage kit (the 72-hour kit's trigger)
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) store (?:gas|gasoline|fuel) for (?:the |my |a )?generator|how (?:do|can) (?:i|we) keep "
+                                r"(?:gas|gasoline|fuel) from going (?:bad|stale))\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:keep|stay) warm (?:if|when) (?:the )?power (?:goes|is|went) out\s*[?.!]*\s*$",
+                            re.I), True),
     # sweep 453: the root cellar (the model's): core/land_rules' new rows (cabbage, a cellar too damp, potatoes that
     # froze), the sweet potato, potato and squash rows widened (curing, washing, rotting), and storing garlic
     # (core/kitchen_making's answer, no route reached it)
