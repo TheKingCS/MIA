@@ -1392,7 +1392,8 @@ WINTER = (
      "the shivering stopping (\"the umbles\": stumbles, mumbles, fumbles, grumbles). Call your emergency number. Get "
      "them somewhere warm and out of wet clothes, warm the middle of the body first (blankets, skin to skin, warm "
      "drinks if they're awake), and handle them gently. Don't rub the arms and legs or put them in hot water."),
-    (r"\b(?:dress\w*|layer\w*|what to wear|wear)\b[^?]*\b(?:cold|winter|freezing|below zero|sub ?zero)\b",  # zero: sweep 393
+    (r"\b(?:dress\w*|layer\w*|what to wear|wear)\b[^?]*\b(?:cold|winter|freezing|below zero|sub ?zero)\b|"  # zero: sweep 393
+     r"\bbase ?layers?\b(?![^?]*\b(?:paint|primer|gravel|soil|bed|compost)\b)",  # a base layer: sweep 467
      "Dressing for the cold, in layers: a base layer of wool or synthetic against the skin (never cotton: wet, it "
      "steals heat), a warm middle layer (fleece, wool, a puffy), and a windproof, waterproof shell. Hat, neck gaiter, "
      "mittens (warmer than gloves), wool socks and boots with room for your toes. Shed a layer before you sweat, and "
@@ -1402,7 +1403,8 @@ WINTER = (
      "blood out to them, or hold them in warm (not hot) water. Mittens over glove liners, hand warmers, and a warm core: "
      "a hat and a layer help hands too. White, hard or numb patches that don't come back: frostbite, so warm them gently "
      "and get them seen."),
-    (r"\b(?:keep|warm)\w*\b[^?]*\b(?:feet|toes)\b[^?]*\b(?:warm|cold|winter)\b|\b(?:cold|freezing) (?:feet|toes)\b",
+    (r"\b(?:keep|warm)\w*\b[^?]*\b(?:feet|toes)\b[^?]*\b(?:warm|cold|winter)\b|\b(?:cold|freezing) (?:feet|toes)\b|"
+     r"\bwool socks?\b[^?]*\b(?:worth|good|better|warm\w*)\b",  # wool socks: sweep 467
      "Keeping feet warm: wool or synthetic socks (never cotton), one good pair rather than two tight ones, boots big "
      "enough that toes can wiggle, and a dry spare pair of socks. Keep the boots dry inside (a liner, dried each night), "
      "a thick insole against cold ground, toe warmers, and a hat: a warm core sends warmth to the feet."),
@@ -2226,6 +2228,24 @@ WOODHEAT_THREE = (  # a hundred-and-fifty-fourth mixed day (2026-12-17): wood he
 )
 
 
+COLD_WEAR = (  # sweep 467: dressing for the cold (each went to the model; layers, hands, feet, the phone and wet boots
+    # were older rows, widened instead); last of all, so older winter rows win
+    (r"\bdry\w*\b[^?]*\b(?:gloves?|mittens?)\b|\b(?:gloves?|mittens?) (?:are|is|got) (?:all )?(?:wet|soaked|damp)\b",
+     "Wet gloves or mittens: pull the liners out and dry them fingers-down on a rack or a boot dryer's glove arms, "
+     "at room temperature, never right against a stove or heater (leather cracks and shrinks, and synthetics melt). "
+     "Keep a dry spare pair in a pocket and switch as soon as a pair is damp: wet hands lose heat fast."),
+    (r"\bfrostnip\b",
+     "Frostnip is the first stage of cold injury: skin that goes red then pale, numb or tingling, often the cheeks, "
+     "nose, ears or fingertips. Get out of the wind and warm it gently with body heat (fingers in your armpits, a warm "
+     "hand over your face); don't rub it. It comes back fully, with pins and needles. Skin that stays white, gray, "
+     "hard or waxy, or blisters, is frostbite: get medical care."),
+    (r"\b(?:keep\w*|stay\w*)\b[^?]*\bface\b[^?]*\bwarm\b|\b(?:face|cheeks|nose|ears)\b[^?]*\b(?:cold|freezing) (?:outside|in the wind)\b",
+     "Keeping your face warm: a neck gaiter or balaclava (fleece or wool) pulled up over the nose and cheeks, a hat "
+     "over the ears, and ski goggles in blowing snow. Turn your back to the wind when you can. Watch a partner's face "
+     "for pale patches, the first sign of frostnip."),
+)
+
+
 def offgrid_rule(context, words: str = "") -> Optional[str]:
     """Pure logic. The roof's first-flush or barrel sums (`_roof_sums`) or an inverter's bank (`_inverter_bank`) when
     his words ask one, else keeping food cold and stored without power (`COLD`), else solar, batteries and
@@ -2241,7 +2261,8 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     hail: sweep 134), else wood heat said as it is (`WOODHEAT_TWO`: a chimney due for cleaning, creosote, a fire hard to
     start, a stove too hot or burning fast, firewood running low, a splitter that won't start, smoldering, a backward
     draft, a smell when lit, moldy wood, no kindling: sweep 135; then `WOODHEAT_THREE`: a stove that won't
-    draw, mice in the woodpile, green wood, a short cord, a stove door that won't close: sweep 154), or None."""
+    draw, mice in the woodpile, green wood, a short cord, a stove door that won't close: sweep 154; then `COLD_WEAR`,
+    wet gloves, frostnip and a cold face: sweep 467), or None."""
     said = str(words or "")
     sums = _roof_sums(said) or _inverter_bank(said)
     if sums:
@@ -2265,7 +2286,7 @@ def offgrid_rule(context, words: str = "") -> Optional[str]:
     for pattern, answer in WEATHER_TWO:
         if re.search(pattern, said, re.I):
             return _weather_two(answer)
-    for pattern, answer in POWER_TWO + STORM_TWO + WOODHEAT_TWO + WOODHEAT_THREE:  # solar, batteries and generators said as they are
+    for pattern, answer in POWER_TWO + STORM_TWO + WOODHEAT_TWO + WOODHEAT_THREE + COLD_WEAR:  # solar, batteries and generators said as they are
         # (sweep 129), then a storm's damage (sweep 134), then wood heat (sweep 135), last
         if re.search(pattern, said, re.I):
             return answer

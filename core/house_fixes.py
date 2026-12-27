@@ -3485,7 +3485,8 @@ LAUNDRY_THREE = (  # a hundred-and-thirty-first mixed day (2026-12-17): laundry 
      "cleaner made for tents (bleach and harsh scrubbing ruin the coatings), rinse, and dry it fully in the shade, "
      "seams and corners too. The stain may stay, but it's dead once dry. Never pack it away damp, and store it loose "
      "and dry."),
-    (r"\b(?:boots?|shoes?|sneakers)\b[^?]*\b(?:wet|soaked|damp|soggy)\b[^?]*\b(?:inside|in them|through)?",
+    (r"\b(?:boots?|shoes?|sneakers)\b[^?]*\b(?:wet|soaked|damp|soggy)\b[^?]*\b(?:inside|in them|through)?|"
+     r"\bdry (?:out )?(?:my |the |our |wet )?(?:boots?|shoes?|sneakers)\b",  # drying them: sweep 467
      "Wet boots inside: pull the insoles and loosen the laces wide, stuff them with newspaper and change it every "
      "few hours, and set them somewhere warm with moving air, not right on a stove or heater (it cracks leather and "
      "melts glue). A boot dryer works overnight. Once dry, condition leather boots. Wet every time: the seams or "

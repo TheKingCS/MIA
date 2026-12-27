@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 467: dressing for the cold (the model's): core/offgrid_rules' layers (widened: a base layer), warm hands,
+    # warm feet (widened: wool socks) and a phone in the cold (no route reached them), new COLD_WEAR rows (wet gloves,
+    # frostnip, a cold face), and core/house_fixes' wet boots (widened: drying them); numb fingers stay the model's
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |our )?(?:hands|feet|face|toes) warm(?: (?:working |when i(?:'m| am) )?"
+                                r"(?:outside|outdoors|in (?:my |the )?boots|in the cold))?|what (?:should|do) (?:i|we) wear (?:in|for) (?:the )?(?:cold|winter)|"
+                                r"what(?:'s| is) a good base ?layer|should (?:i|we) wear cotton in (?:the )?(?:winter|cold)|(?:my |the )?(?:gloves|mittens) "
+                                r"(?:are|got) (?:wet|soaked)|how (?:do|should) (?:i|we) layer (?:for|in) (?:the )?(?:winter|cold)|what(?:'s| is) frostnip|"
+                                r"are wool socks worth it|how (?:do|can) (?:i|we) keep (?:my |the )?phone from dying in the cold)\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) dry (?:out )?(?:my |the |our |wet )?boots\s*[?.!]*\s*$", re.I), True),
     # sweep 466: the vehicles (the model's): core/truck_facts' tire pressure and block heater (no route reached them)
     # and a new row before its foggy headlights (dim headlights)
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:tire )?pressure (?:for|should) (?:my |the |our )?(?:truck|car|van|suv|jeep)(?:'s)? tires(?: be)? in (?:the )?winter|"
