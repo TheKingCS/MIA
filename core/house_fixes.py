@@ -1852,6 +1852,14 @@ INTERIOR = (
      "wall), with the spring angle held by a stop block, or use compound settings; cope the inside corners. Find the "
      "studs and ceiling joists; nail into both (a nailer, 2 in brads), glue the outside corners, then fill, caulk and "
      "paint. Practice on scraps first."),
+    # sweep 474: which drywall anchor (the model's)
+    (r"\b(?:what|which|best)\b[^?]*\b(?:size |kind of |type of )?(?:drywall |wall |plastic )?anchors?\b[^?]*\b(?:drywall|sheetrock|plaster|wall)\b|"
+     r"\b(?:what|which)\b[^?]*\bdrywall anchors?\b",
+     "Drywall anchors by weight, in 1/2 in drywall: a plastic expansion anchor holds about 5 to 10 lb (a small picture; "
+     "match it to the screw size on its package, usually #6 or #8, and drill the hole it names); a threaded "
+     "self-drilling anchor about 25 to 50 lb; a molly bolt about 25 to 50 lb; a toggle or snap toggle 50 lb or more. "
+     "Anything heavy or pulled outward (a TV mount, a grab bar, a shelf of books) goes into a stud. In plaster, drill "
+     "first and use toggles or plastic anchors made for plaster."),
     (r"\bhang\w*\b[^?]*\bheavy (?:mirror|picture|art|frame|tv|shelf)\b",
      "Hanging something heavy: into a stud with wood screws when you can. Between studs in drywall: toggle bolts "
      "(snap toggles hold 50 lb or more each in 1/2 in drywall); never plastic anchors for weight. A French cleat (two "

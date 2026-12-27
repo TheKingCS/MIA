@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3173 files, 607,727 lines; 3173 files describe themselves; 30,219 of 30,366 classes and functions are documented.
+3174 files, 607,790 lines; 3174 files describe themselves; 30,222 of 30,369 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 338,739 lines; 13,867 of 13,945 classes and functions documented
+973 files, 338,764 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1776 files, 182,071 lines; 13,900 of 13,969 classes and functions documented
+1777 files, 182,109 lines; 13,903 of 13,972 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2040,6 +2040,7 @@
 - `tests/test_mixed_day_sweep_four_hundred_and_seven.py`: tests/test_mixed_day_sweep_four_hundred_and_seven.py — mixed day sweep 407, cattle in winter.
 - `tests/test_mixed_day_sweep_four_hundred_and_seventeen.py`: tests/test_mixed_day_sweep_four_hundred_and_seventeen.py — mixed day sweep 417, bread in winter.
 - `tests/test_mixed_day_sweep_four_hundred_and_seventy.py`: tests/test_mixed_day_sweep_four_hundred_and_seventy.py — mixed day sweep 470, seed starting.
+- `tests/test_mixed_day_sweep_four_hundred_and_seventy_four.py`: tests/test_mixed_day_sweep_four_hundred_and_seventy_four.py — mixed day sweep 474, power tools.
 - `tests/test_mixed_day_sweep_four_hundred_and_seventy_one.py`: tests/test_mixed_day_sweep_four_hundred_and_seventy_one.py — mixed day sweep 471, garden tools.
 - `tests/test_mixed_day_sweep_four_hundred_and_seventy_three.py`: tests/test_mixed_day_sweep_four_hundred_and_seventy_three.py — mixed day sweep 473, fire making.
 - `tests/test_mixed_day_sweep_four_hundred_and_seventy_two.py`: tests/test_mixed_day_sweep_four_hundred_and_seventy_two.py — mixed day sweep 472, the dairy kitchen.

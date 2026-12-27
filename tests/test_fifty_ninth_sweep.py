@@ -30,7 +30,8 @@ def test_pilot_holes_and_a_joist_s_span():
 
 
 def test_the_shop_questions_route():
-    """Each to its own tool; a masonry bit stays the model's."""
+    """Each to its own tool; a masonry bit goes to core/craft_rules' concrete drilling answer (sweep 474; it was the
+    model's when this sweep ran, before that answer existed)."""
     for words, name in (("what size drill bit for a 1/4 inch lag screw?", "pilot_hole"),
                         ("what size pilot hole for a #8 screw?", "pilot_hole"),
                         ("how far can a 2x8 span?", "span_for"),
@@ -42,4 +43,4 @@ def test_the_shop_questions_route():
                         ("how much does a sheet of plywood weigh?", "shop_rule"),
                         ("what grit sandpaper for finishing?", "shop_rule")):
         assert _route(words) == (name, True), words
-    assert _route("what drill bit for concrete?") is None
+    assert _route("what drill bit for concrete?") == ("craft_rule", True)

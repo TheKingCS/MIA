@@ -2136,7 +2136,8 @@ JOINERY = (
      "side of the blade (out of kickback's line), never freehand a cut (rip against the fence, crosscut with the miter "
      "gauge or a sled, never both together), no gloves or loose sleeves, eye and ear protection, and unplug it to "
      "change the blade."),
-    (r"\b45\b[^?]*\bmiters?\b|\bmiters?\b[^?]*\b(?:perfect|tight|gap\w*)\b",
+    (r"\b45\b[^?]*\bmiters?\b|\bmiters?\b[^?]*\b(?:perfect|tight|gap\w*)\b|"
+     r"\bmiter\w*\b[^?]*\b(?:(?:are|is)n'?t|not|won'?t|don'?t) (?:clos\w*|meet\w*|lin\w* up|tight)\b|\bmiter\w*\b[^?]*\b(?:open\w*|gapp\w*) (?:up|at)\b",  # not closing: sweep 474
      "A tight 45-degree miter: check the saw's angle with a good square or a test: cut four pieces into a frame, and "
      "any gap shows double the error. A miter sled or a shooting board with a 45 guide gives the cleanest cuts. Cut "
      "opposite sides exactly the same length (a stop block), and tune with paper shims. Glue with a band clamp; "
@@ -4270,7 +4271,8 @@ WOOD_SIX = (  # a hundred-and-seventy-seventh mixed day (2026-12-18): the wood s
      "then turn it to final. A small crack in this one can be filled: thin CA glue or epoxy with fine sanding dust or "
      "a colored powder wicked in, or butterfly keys across it. A crack that goes through the bottom is firewood or "
      "decoration, never for food."),
-    (r"\b(?:square|flatten|joint|straighten)\w*\b[^?]*\bwithout a jointer\b|\bno jointer\b",
+    (r"\b(?:square|flatten|joint|straighten)\w*\b[^?]*\bwithout a jointer\b|\bno jointer\b|"
+     r"\bhow (?:do|can|should) (?:i|we) square (?:up )?(?:a |the |my |rough )?(?:board|lumber|stock|plank)s?\b",  # squaring a board: sweep 474
      "Squaring a board with no jointer: flatten one face with a planer sled (a flat board under it, with shims or hot "
      "glue under the high spots so it doesn't rock), plane it, then flip and plane the other face. For an edge, screw "
      "a straight board to it as a guide and run that against the table saw fence, or use a router with a straight "

@@ -493,6 +493,13 @@ TOOLCARE = (
      "bevelled cutting blade, following its angle with a diamond file or a small stone, pushing toward the edge, "
      "until a burr forms; take the burr off with one flat stroke on the back. The flat anvil or hook blade just "
      "gets cleaned. Oil the pivot and reassemble."),
+    # sweep 474: changing a jigsaw blade (the model's)
+    (r"\b(?:chang|replac|put|swap|install|load)\w*\b[^?]*\bjig ?saw blades?\b|\bjig ?saw blades?\b[^?]*\b(?:won'?t (?:come out|go in|stay|lock)|falls? out|keeps? falling out)\b",
+     "Changing a jigsaw blade: unplug it or pull the battery first. Most saws are tool-free: push or twist the lever by "
+     "the blade clamp, the old blade drops out (it's hot after cutting), slide the new T-shank blade in teeth forward "
+     "until it clicks, and tug to check it's locked. Seat its back in the guide roller's groove. Older saws with a "
+     "setscrew take a hex key, and some take U-shank blades only. A blade that falls out isn't pushed in fully, or "
+     "is the wrong shank."),
     # sweep 471: sticky pruners, putting tools away for winter, a rake missing teeth, a leaking hose nozzle (the model's)
     (r"\b(?:pruners|pruning shears|secateurs|loppers|shears)\b[^?]*\b(?:sticky|stick\w*|gummed|sap|stiff|hard to (?:open|close))\b",
      "Sticky pruners: sap, mostly. Wipe the blades with rubbing alcohol (or a little mineral spirits for old, hard sap; "

@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 474: power tools (the model's): core/craft_rules' concrete and tile drilling and plywood blades (no route
+    # reached them), squaring a board and miters that won't close (widened), and new rows (core/house_fixes' drywall
+    # anchors, core/equipment_rules' changing a jigsaw blade)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:drill )?bit (?:for|do i use for|should i use for) (?:concrete|brick|masonry|tile)|how (?:do|can) (?:i|we) drill "
+                              r"(?:through|into) (?:tile|concrete|brick)|what (?:saw )?blade (?:for|to use for|should i use for) (?:cutting )?plywood|how (?:do|can) (?:i|we) "
+                              r"square (?:up )?(?:a|the) board|(?:my |the )?miters? (?:cuts? )?(?:aren'?t|are not|won'?t|don'?t) (?:closing|close|meeting|meet|lining up))\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?what (?:size|kind of|type of) (?:drywall )?anchors? (?:for|do i use for|should i use for|in) (?:drywall|sheetrock|the wall)\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:change|replace|put in) (?:a|the) jig ?saw blade\s*[?.!]*\s*$", re.I), True),
     # sweep 473: fire making (the model's): core/firewood's hottest woods for "what wood burns longest" (no route
     # reached it), and new core/woods_rules rows (putting a campfire out, fatwood, a fire outside all night)
     ("firewood_species", re.compile(r"^\s*(?:hey mia,? )?(?:what|which) (?:fire)?wood burns (?:the )?(?:longest|hottest|longer|best)\s*[?.!]*\s*$", re.I), True),
