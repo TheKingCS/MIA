@@ -681,6 +681,19 @@ RULES = (
      "water runs clear (leftover buttermilk sours it), salt it if you like, and press it into a dish. A quart of cream "
      "makes about a pound. Cream skimmed from your own raw milk: pasteurize it first (165 F for 15 seconds, or 145 F "
      "for 30 minutes) and cool it before churning."),
+    # sweep 472: how long homemade butter keeps, and what to do with buttermilk (the model's)
+    (r"\bhow long\b[^?]*\b(?:homemade|home[- ]made|fresh|churned|my own)\b[^?]*\bbutter\b(?!milk)|\b(?:homemade|home[- ]made|churned) butter\b[^?]*\b(?:last|keep|good for)\b",
+     "Homemade butter keeps about as well as it was washed: worked in ice water until the water runs clear, it keeps "
+     "1 to 2 weeks in the fridge unsalted, 2 to 3 weeks salted (about 1 1/2 teaspoons salt a pound), and 6 to 9 months "
+     "frozen, wrapped tight. Buttermilk left in it sours it in days. From raw cream not pasteurized, keep it cold and "
+     "use it sooner."),
+    (r"\bwhat (?:do|can|should) (?:i|we) (?:do|make) with (?:the |my |leftover |real |fresh )?buttermilk\b|\buses? for (?:the |leftover )?buttermilk\b|"
+     r"\b(?:leftover|extra) buttermilk\b(?![^?]*\b(?:substitut|instead|replace)\w*)",
+     "Buttermilk, from churning or cultured: pancakes, biscuits, cornbread and soda bread (it reacts with baking soda "
+     "to rise them), a marinade that tenders chicken overnight before frying, ranch dressing, and a starter for "
+     "cultured buttermilk or sour cream (2 tablespoons in 2 cups of cream, 24 hours warm). Churned buttermilk is thin "
+     "and only lightly sour; it keeps about a week in the fridge, or freeze it in measured cups for baking. The pigs "
+     "and chickens like it too."),
     (r"\b(?:make|making)\b (?:my own |homemade |fresh |some |a |my first )?cheese\b(?! (?:board|sauce|plate|ball|dip|"
      r"cake|tray|platter|last|keep|stay|melt|cave|press|grater|toast|sandwich|crisps?|straws?|biscuits?))",
      "A first cheese: farmer's cheese or queso blanco. Heat a gallon of milk to 185 F (that pasteurizes raw milk too), "

@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 472: the dairy kitchen (the model's): core/kitchen_making's raw milk (no route reached it), and new rows
+    # (how long homemade butter keeps, what to do with buttermilk)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|do|will|is|can) (?:homemade|fresh|churned) butter (?:last|keep|good for|be good)|"
+                               r"what (?:do|can|should) (?:i|we) (?:do|make) with (?:the |my |leftover )?buttermilk|how long (?:is|does|will) (?:fresh )?raw milk "
+                               r"(?:good for|last|keep))\s*[?.!]*\s*$", re.I), True),
     # sweep 471: garden tools (the model's): core/equipment_rules' wheelbarrow tire, oiling handles and sharpening a
     # shovel (no route reached them), pruners that won't cut (widened), and new rows (sticky pruners, tools put away
     # for winter, a rake missing teeth, a leaking hose nozzle); a hose in winter is core/offgrid_rules'
