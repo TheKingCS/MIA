@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3160 files, 607,148 lines; 3160 files describe themselves; 30,180 of 30,327 classes and functions are documented.
+3161 files, 607,175 lines; 3161 files describe themselves; 30,183 of 30,330 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 338,560 lines; 13,867 of 13,945 classes and functions documented
+973 files, 338,563 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1763 files, 181,671 lines; 13,861 of 13,930 classes and functions documented
+1764 files, 181,695 lines; 13,864 of 13,933 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2042,6 +2042,7 @@
 - `tests/test_mixed_day_sweep_four_hundred_and_six.py`: tests/test_mixed_day_sweep_four_hundred_and_six.py — mixed day sweep 406, clearing snow.
 - `tests/test_mixed_day_sweep_four_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_four_hundred_and_sixteen.py — mixed day sweep 416, raising rabbits.
 - `tests/test_mixed_day_sweep_four_hundred_and_sixty.py`: tests/test_mixed_day_sweep_four_hundred_and_sixty.py — mixed day sweep 460, the wood stove.
+- `tests/test_mixed_day_sweep_four_hundred_and_sixty_one.py`: tests/test_mixed_day_sweep_four_hundred_and_sixty_one.py — mixed day sweep 461, the dairy.
 - `tests/test_mixed_day_sweep_four_hundred_and_ten.py`: tests/test_mixed_day_sweep_four_hundred_and_ten.py — mixed day sweep 410, dogs in winter.
 - `tests/test_mixed_day_sweep_four_hundred_and_thirteen.py`: tests/test_mixed_day_sweep_four_hundred_and_thirteen.py — mixed day sweep 413, the wood stove.
 - `tests/test_mixed_day_sweep_four_hundred_and_thirty.py`: tests/test_mixed_day_sweep_four_hundred_and_thirty.py — mixed day sweep 430, bees in winter.
