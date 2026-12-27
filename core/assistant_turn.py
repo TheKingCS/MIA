@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 460: the wood stove (the model's): the glass on the stove's door (core/offgrid_rules' stove glass row,
+    # widened); a bare "smoke is coming into the room" stays the model's, since it may be a fire
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?the glass on (?:the |my |our )?(?:wood ?stove|stove)(?:'s)? door is (?:black|dirty|sooty)\s*[?.!]*\s*$",
+                                re.I), True),
     # sweep 459: broth and soup (the model's): core/kitchen_making's bone broth row (widened: its fridge time,
     # simmering, skimming, stock from a carcass), the salty row (widened: "less salty"), the canning soup row (it took
     # freezing, now stands aside) and new BAKING_DAY rows (freezing soup in jars, broth that didn't gel, vegetable

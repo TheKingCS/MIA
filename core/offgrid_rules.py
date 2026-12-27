@@ -483,7 +483,9 @@ RULES = (
     (r"\bclean\w*\b (?:a |my |the )?(?:wood ?stove|stove|fireplace)(?: door)?(?:'s)? glass\b|\bclean\w*\b the glass (?:on|of) "
      r"(?:a |my |the )?(?:wood ?stove|stove|fireplace)\b|"
      r"\b(?:wood ?stove|stove|fireplace)\b[^?]*\bglass\b[^?]*\b(?:black|dirty|sooty|soot)\b|\bglass\b[^?]*\b(?:black|"
-     r"soot)\b[^?]*\b(?:wood ?stove|stove)\b",
+     r"soot)\b[^?]*\b(?:wood ?stove|stove)\b|"
+     # the glass on the stove's door: sweep 460 (a glass stovetop is the kitchen's)
+     r"\bglass on (?:the |my |our )?(?:wood ?stove|stove)(?:'s)? door\b[^?]*\b(?:black|dirty|sooty|soot\w*)\b",
      "Wood stove glass going black: the fire is burning too cool, usually wet wood or the air turned down too far, or "
      "the wood is too close to the glass. Burn drier wood and hotter, and keep the air wash open. To clean it, cold "
      "only: a damp paper towel dipped in the fine white ash and rubbed in circles, then wiped clean, or a stove glass "
