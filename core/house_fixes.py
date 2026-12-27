@@ -899,6 +899,17 @@ FALL_HOUSE = (  # a fall sweep (2026-12-13): the furnace before winter
 )
 
 WINTER_HOUSE = (
+    # sweep 462: ice and snow around the place (each went to the model; sand on ice is sweep 424's row)
+    (r"\bshovel\w*\b[^?]*\b(?:the |my |our )?(?:deck|porch)\b|\b(?:deck|porch)\b[^?]*\bshovel\w*\b|\bsnow off (?:the |my |our )?(?:deck|porch)\b",
+     "Shoveling a deck: yes, once snow gets deep or heavy (a deck is built for about 40 lb per sq ft, and wet snow can "
+     "reach that at a foot or two). Use a plastic shovel and push along the boards, not across, leaving a thin layer "
+     "rather than scraping. No rock salt on wood or composite (calcium magnesium acetate if you must), and no metal "
+     "blade or ice chopper on the boards."),
+    (r"\bicicles?\b(?![^?]*\b(?:lights?|decorations?|ornaments?)\b)",
+     "Icicles: knock big ones down from the ground with a roof rake or a long pole, standing to the side, never under "
+     "them, and keep people and animals out from under the eaves meanwhile (a big one can kill). Lots of icicles "
+     "along the roof's edge usually mean an ice dam: heat leaking into the attic melts snow that refreezes at the "
+     "cold eaves. The lasting fix is air sealing and insulation in the attic, and attic ventilation."),
     # sweep 456: pipes in a crawlspace (it went to the model)
     (r"\b(?:insulat\w*|protect\w*|keep\w*)\b[^?]*\bpipes?\b[^?]*\bcrawl ?space\b|\bcrawl ?space\b[^?]*\bpipes?\b[^?]*\b(?:freez\w*|froze|insulat\w*)\b",
      "Pipes in a crawlspace: wrap them in foam pipe sleeves (the split kind, seams taped), and on the coldest runs put "
@@ -1054,7 +1065,8 @@ WINTER_HOUSE = (
      "nights let the faucets on outside walls drip, open the cabinet doors under the sinks, keep the heat at 55 F or "
      "more even when away, and wrap or heat-tape the pipes that froze before."),
     (r"\b(?:salt|ice melt\w*)\b[^?]*\bor\b[^?]*\b(?:sand|kitty litter|ash(?:es)?)\b|\b(?:sand|kitty litter|ash(?:es)?)\b"
-     r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b|\b(?:wood )?ash(?:es)?\b[^?]*\b(?:on|for) (?:the |my )?ice\b",  # wood ash on ice: sweep 424
+     r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b|\b(?:wood )?ash(?:es)?\b[^?]*\b(?:on|for) (?:the |my )?ice\b|"  # wood ash on ice: sweep 424
+     r"\b(?:use|put|spread|throw)\b[^?]*\bsand\b[^?]*\b(?:on|for) (?:the )?(?:ice|icy)\b",  # sand alone: sweep 462
      "Salt or sand: salt (or an ice melt) melts the ice, sand only gives grip on top of it. Rock salt works down to "
      "about 15 F; calcium or magnesium chloride far colder, and they're easier on concrete. Sand or chicken grit is "
      "better when it's too cold for salt to work, on concrete under a year old, near plants and lawns, and where "

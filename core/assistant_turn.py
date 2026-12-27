@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 462: ice and snow (the model's): core/house_fixes' ice on the steps, core/offgrid_rules' winter hoses (no
+    # route reached them), its ice melt and frozen gate rows (widened: the dog, "is frozen shut"), core/truck_facts'
+    # frozen lock, sweep 424's salt-or-sand row (widened: sand alone), and new WINTER_HOUSE rows (shoveling the deck, icicles)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) get rid of (?:the )?ice on (?:the |my |our )?(?:steps|stairs|porch|walk(?:way)?)|"
+                             r"can (?:i|we) (?:use|put (?:down)?) sand on (?:the )?ice|should (?:i|we) shovel (?:the |my |our )?(?:deck|porch)|what (?:do|should) "
+                             r"(?:i|we) do about (?:the )?icicles)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what melts ice without hurting (?:the |my |our )?(?:dogs?|pets?|cats?)|(?:the |my |our )?(?:gate|barn door) "
+                                r"is frozen shut|how (?:do|can) (?:i|we) keep (?:the |my |our )?(?:garden )?hoses? from freezing)\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) thaw (?:a |the |my )?frozen (?:car |truck |door )?lock\s*[?.!]*\s*$", re.I), True),
     # sweep 461: the dairy (the model's): pasteurizing at home (core/animal_facts' answer, no route reached it)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:should|do) (?:i|we) (?:need to )?pasteuri[sz]e (?:my |the |our )?(?:raw |goat |cow )?milk\s*[?.!]*\s*$",
                                 re.I), True),

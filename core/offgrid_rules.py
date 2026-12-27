@@ -1327,7 +1327,8 @@ WINTER = (
      "Snow sticking to the shovel: spray the blade with cooking spray or silicone spray, or rub on car or "
      "candle wax, and it slides right off; redo it every hour or so of wet snow. A plastic blade sticks less than "
      "metal, and keeping the shovel outside in the cold stops snow melting and freezing onto a warm blade."),
-    (r"\bmelt\w*\b[^?]*\bice\b[^?]*\bwithout (?:rock )?salt\b|\b(?:alternative|instead of)\b[^?]*\b(?:rock )?salt\b[^?]*\bice\b|\bpet[- ]safe ice\b",
+    (r"\bmelt\w*\b[^?]*\bice\b[^?]*\bwithout (?:rock )?salt\b|\b(?:alternative|instead of)\b[^?]*\b(?:rock )?salt\b[^?]*\bice\b|\bpet[- ]safe ice\b|"
+     r"\bmelt\w*\b[^?]*\bice\b[^?]*\b(?:hurt\w*|harm\w*|safe for|bad for)\b[^?]*\b(?:the |my |our )?(?:dogs?|pets?|cats?|paws)\b",  # the dog: sweep 462
      "Melting ice without rock salt: calcium magnesium acetate or a pet-safe melter (gentler on concrete, plants and "
      "paws), or for grip, sand, wood ash, kitty litter or fine gravel. Best of all, shovel before it packs down and "
      "freezes. Sugar beet brine works for pre-treating. Never antifreeze."),
@@ -1343,7 +1344,8 @@ WINTER = (
      "about 10 square yards), never piled. Rock salt stops working below about 15 F (calcium chloride works to -20). It "
      "pits new concrete (under a year old) and hurts plants and paws, so on those use sand, wood ash or a pet-safe "
      "melter, and shovel first so it has less to melt."),
-    (r"\b(?:gate|door|latch|lock|barn door)\b[^?]*\bfreez\w*\b[^?]*\b(?:shut|closed|stuck)\b|\bfroze(?:n)? shut\b[^?]*\b(?:gate|barn door)\b",
+    (r"\b(?:gate|door|latch|lock|barn door)\b[^?]*\bfreez\w*\b[^?]*\b(?:shut|closed|stuck)\b|\bfroze(?:n)? shut\b[^?]*\b(?:gate|barn door)\b|"
+     r"\b(?:the |my |our )?(?:gate|barn door)\b[^?]*\bfrozen (?:shut|closed|stuck)\b",  # "is frozen shut": sweep 462
      "A gate or barn door freezing shut: keep the bottom clear of snow and ice, and set the gate so it swings an inch "
      "or two off the ground (a block or a raised hinge). Spray the latch and hinges with silicone or graphite (never "
      "water-based oil), and break it free with a rubber mallet or warm (not boiling) water, then dry it. A sliding "
