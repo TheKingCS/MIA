@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 477: firewood (the model's): core/offgrid_rules' maul or axe, splitting (widened: knotty wood), a stuck wedge,
+    # dry enough to burn (widened: burning wet wood) and a new row, a face cord; kindling is core/woods_rules'
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the difference between (?:an? )?(?:axe|maul) and (?:an? )?(?:axe|maul)|how (?:do|can) (?:i|we) split "
+                                r"knott?y (?:wood|rounds|logs)|(?:the |my )?(?:splitting )?(?:wedge|maul) is stuck|what(?:'s| is) a (?:face|rick) cord|is it (?:ok|okay|safe|bad) "
+                                r"to burn (?:wet|green|unseasoned) (?:fire ?)?wood)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should) (?:i|we) (?:make|split|cut) kindling\s*[?.!]*\s*$", re.I), True),
     # sweep 476: mice and rats (the model's): core/house_fixes' mice (widened: mouse-proofing, sealing holes, a camper),
     # droppings found (widened), the best mouse trap's bait, new rows (mothballs, peppermint oil), and core/animal_care's
     # rodents in the coop said as "rats are in"; the cat's mouse and a camper (never the house's) stay the model's

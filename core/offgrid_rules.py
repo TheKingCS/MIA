@@ -407,9 +407,15 @@ RULES = (
      "during a storm so snow slides off, tighten the plastic (loose film holds snow), and add temporary posts under "
      "the hoops' middles before a big storm. Clear the sides too, or drifts push them in."),
     # firewood and wood heat (a sweep, 2026-12-10: each went to the model)
-    (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:dry enough|seasoned enough|ready to burn)\b|\bhow (?:do|can) (?:i|you) tell "
+    # sweep 477: what a face cord is (the model's)
+    (r"\bwhat(?:'s| is| are)\b[^?]*\b(?:face|rick|stove|fireplace) cords?\b|\b(?:face|rick) cords?\b[^?]*\b(?:mean|vs\.?|versus|or a (?:full )?cord|compared)\b",
+     "A face cord (also a rick or stove cord) is one row of firewood 4 ft high by 8 ft long, as deep as the pieces "
+     "are cut: with 16 in pieces that's a third of a full cord (a full cord is 4 by 4 by 8 ft, 128 cubic feet). Its "
+     "size depends on the length, so ask the piece length and price it against a full cord: 3 face cords of 16 in "
+     "wood make one cord."),
+    (r"\b(?:fire ?wood|wood)\b[^?]*\b(?:dry enough|seasoned enough|ready to burn)\b|\b(?:ok|okay|safe|bad|alright)\b[^?]*\bburn\w* (?:wet|green|unseasoned|fresh[- ]cut) (?:fire ?)?wood\b|\bhow (?:do|can) (?:i|you) tell "
      r"(?:if|when) (?:my |the )?(?:fire ?wood|wood) is (?:dry|seasoned)\b|\bhow (?:do|can) (?:i|you) know (?:if|when) (?:my |the )?"
-     r"(?:fire ?wood|wood) is (?:dry|seasoned)\b",
+     r"(?:fire ?wood|wood) is (?:dry|seasoned)\b",  # burning wet wood: sweep 477
      "Firewood dry enough to burn: a moisture meter on a freshly split face reads under 20 percent. Without one: the "
      "ends are grey and cracked, two pieces knocked together ring sharply instead of thudding, it feels light for its "
      "size, and the bark comes off easily. In the stove, wet wood hisses, steams and smokes, and builds creosote. "
@@ -431,7 +437,8 @@ RULES = (
      "Cardboard in a wood stove: a little plain brown cardboard torn up to start a fire is fine. Don't stuff it full: "
      "cardboard flares fast and hot, can overfire the stove and start a chimney fire, and its ash floats up the flue. "
      "No glossy, printed, waxed or taped boxes, pizza boxes with grease, or magazines; those go in the recycling."),
-    (r"\bsplit(?:ting)? (?:fire ?)?wood\b[^?]*\b(?:easier|faster|better|by hand)\b|\b(?:easier|best) way to split\b",
+    (r"\bsplit(?:ting)? (?:fire ?)?wood\b[^?]*\b(?:easier|faster|better|by hand)\b|\b(?:easier|best) way to split\b|"
+     r"\bsplit\w*\b[^?]*\bknott?y\b|\bknott?y (?:wood|rounds?|logs?|pieces?)\b",  # knotty wood: sweep 477
      "Splitting wood easier: split it in cold weather or green (freshly cut), when it pops apart; read the end for "
      "cracks and split along them, working from the edge of a big round inward rather than the middle. A splitting "
      "maul (6 to 8 lb) for rounds, an axe for kindling, a chopping block at knee height, and a tire on the block holds "
@@ -493,7 +500,7 @@ RULES = (
      "cleaner. Never an abrasive pad, and never water on hot glass."),
     # wood heat, a second round (a firewood sweep, 2026-12-11: each went to the model)
     (r"\b(?:best|good|which|what)\b[^?]*\b(?:splitting )?mauls?\b|\bmaul\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\baxe\b|"
-     r"\baxe\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\bmaul\b",
+     r"\baxe\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\bmaul\b|\bdifference between (?:an? )?(?:axe|maul) and (?:an? )?(?:axe|maul)\b",  # sweep 477
      "A splitting maul: 6 to 8 lb with a wide wedge head for splitting rounds; a lighter splitting axe (3 to 5 lb, "
      "thinner and faster) for smaller, straight-grained wood; a felling axe is for cutting across the grain, not "
      "splitting. A fiberglass or composite handle survives over-strikes better than wood; about 32 to 36 in long for "
