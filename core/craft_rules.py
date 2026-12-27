@@ -492,7 +492,7 @@ CHAINSAW = (
     (r"\b(?:chain ?saws?|saw)\b[^?]*\bsprocket\b|\bsprocket\b[^?]*\b(?:chain ?saws?|saw)\b",
      "A worn chainsaw sprocket (grooves in the teeth) wears new chains out fast and makes them jump. Replace the "
      "sprocket, or the rim sprocket, every second chain; it comes off behind the clutch drum."),
-    (r"\b(?:what|which)\b[^?]*\bchainsaw\b[^?]*\b(?:buy|get)\b",
+    (r"\b(?:what|which)\b[^?]*\bchainsaw\b[^?]*\b(?:buy|get)\b|\bwhat size (?:of )?chainsaw\b|\b(?:how big|how much) (?:of )?(?:a )?chainsaw\b",  # size: sweep 458
      _firewood_saw),
     (r"\bfile\b[^?]*\bchain(?:saw)?\b|\bchain(?:saw)?\b[^?]*\bfile size\b",
      "The file size for a chainsaw chain is stamped on its drive links or the box, and set by its pitch: most 3/8 in "

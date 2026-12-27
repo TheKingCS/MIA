@@ -4753,6 +4753,15 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 458: the chainsaw (the model's): core/craft_rules' bogging in the cut and chaps and core/fix_rules' small
+    # engine that won't start (no route reached it; "all winter" went to the root cellar's route), and the firewood saw (its row widened with "what size"); a bare "the chain" or "the saw" stays the model's (a bike's
+    # chain, a table saw)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:my (?:chain ?saw|saw) (?:keeps |is )?bog(?:s|ging)? down|should (?:i|we) wear (?:chain ?saw )?chaps|what size "
+                              r"(?:of )?chain ?saw (?:do|should) (?:i|we) (?:need|get|buy)(?: for (?:firewood|cutting firewood|my firewood))?)\s*[?.!]*\s*$",
+                              re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:my|the|our) (?:chain ?saw|weed ?eater|string trimmer|leaf blower|blower|trimmer|(?:lawn ?|push )?mower|tiller|snow ?blower|"
+                            r"generator|pressure washer) (?:won't|will not|doesn't|wont) "
+                            r"start after (?:sitting|it sat|being stored)(?: (?:all|over the) (?:winter|summer))?\s*[?.!]*\s*$", re.I), True),
     # sweep 457: goats in winter (the model's): new GOATS_COLD rows (a pregnant doe lying down, a dry goat barn,
     # warm water), a coat with no season (core/animal_facts' blanketing row, widened), and blanketing, snow and
     # winter hoof trims (answers no route reached)
