@@ -364,7 +364,8 @@ RULES = (
      "(moist soil holds heat). Take covers off in the morning once it's above freezing. Tender crops (tomatoes, "
      "peppers, squash, beans, basil) need it; kale, cabbage, carrots and spinach shrug off a light frost. Ask MIA "
      "\"will it freeze tonight?\" for your town's forecast."),
-    (r"\b(?:prepare|prep|ready|put)\w*\b[^?]*\bgarden\b[^?]*\b(?:winter|to bed|for the fall)\b|\bgarden\b[^?]*\bwinteriz\w*",
+    (r"\b(?:prepare|prep|ready|put)\w*\b[^?]*\bgarden\b[^?]*\b(?:winter|to bed|for the fall)\b|\bgarden\b[^?]*\bwinteriz\w*|"
+     r"\bwhat (?:do|should) (?:i|we) do (?:with|to) (?:the |my |our )?garden (?:in|for|over) (?:the )?winter\b",  # sweep 464
      "Putting the garden to bed for winter: pull spent and diseased plants (diseased ones in the trash, not the "
      "compost), spread compost or manure, then mulch the beds with leaves or straw, or sow a cover crop (winter rye, "
      "oats, crimson clover) by about a month before hard frost. Plant garlic now. Drain and coil hoses, shut off and "

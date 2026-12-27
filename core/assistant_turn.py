@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 464: winter garden planning (the model's): core/land_rules' blueberries, cover crops and lime, core/crop_
+    # growing's garden plan (no route reached them), and core/offgrid_rules' garden put to bed (widened: "what do I do
+    # with the garden in winter")
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:should|when (?:do|should)|how (?:do|should)) (?:i|we) prune (?:my |the |our )?blueberr(?:y|ies)(?: bushes)?|what "
+                             r"cover crops? should (?:i|we) (?:plant|grow|sow)|should (?:i|we) lime (?:my |the |our )?garden)\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should|can) (?:i|we) plan (?:my |the |our )?garden(?: layout)?\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?what (?:do|should) (?:i|we) do (?:with|to) (?:the |my |our )?garden (?:in|for|over) (?:the )?winter\s*[?.!]*\s*$",
+                                re.I), True),
     # sweep 463: sharpening (the model's): core/equipment_rules' honing and flattening a whetstone (no route reached
     # them) and knife care (widened: the dishwasher); a bare "what angle do I sharpen at" (a knife, a chisel?) stays
     # the model's
