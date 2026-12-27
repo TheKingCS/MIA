@@ -571,7 +571,10 @@ RULES = (
      "more; fluff with a fork. Brown rice: 2 1/4 to 2 1/2 cups of water and about 45 minutes. A cup of dry rice makes "
      "about 3 cooked."),
     (r"^(?![^?]*\b(?:vegetable|veggie|mushroom|vegan|miso)\b)[^?]*?(?:\b(?:bone )?broth\b[^?]*\b(?:make|making|how)\b|"
-     r"\b(?:make|making)\b[^?]*\b(?:bone )?broth\b|\bstock from (?:bones|a carcass)\b)",
+     r"\b(?:make|making)\b[^?]*\b(?:bone )?broth\b|\bstock from (?:bones|a carcass)\b|"
+     # sweep 459: its fridge time, simmering, skimming and stock from a chicken's carcass
+     r"\bhow long\b[^?]*\b(?:bone )?broth\b[^?]*\b(?:last|keep|good)\b|\bsimmer\w*\b[^?]*\b(?:bone |beef |chicken )?broth\b|"
+     r"\bskim\w*\b[^?]*\bbroth\b|\bstock from (?:a |the )?(?:chicken |turkey )?carcass\b)",
      "Bone broth: roast the bones (a chicken carcass or 3 to 4 lb of beef or pork bones) at 400 F for 30 to 45 minutes, "
      "put them in a big pot with an onion, carrots, celery and a splash of vinegar, cover with cold water, and keep it "
      "at a bare simmer, never boiling: chicken 12 to 24 hours, beef 24 to 48 (a slow cooker on low works). Skim the "
@@ -2172,7 +2175,7 @@ COOKING = (
      "Bacon in the oven: lay it in one layer on a foil- or parchment-lined rimmed sheet pan (on a rack for crisper), "
      "into a cold oven set to 400 F, and bake 15 to 25 minutes until it's as crisp as you like, no flipping. Drain on "
      "paper towels; let the grease cool before pouring it off (never down the drain)."),
-    (r"\b(?:too salty|oversalted|over-salted)\b|\bfix\w*\b[^?]*\bsalty\b|\btoo much salt in (?:the|my|a) (?:soup|stew|"
+    (r"\b(?:too salty|oversalted|over-salted)\b|\bfix\w*\b[^?]*\bsalty\b|\b(?:soup|stew|chili|sauce|broth|gravy) less salty\b|\btoo much salt in (?:the|my|a) (?:soup|stew|"
      r"chili|sauce|broth|beans|gravy)\b",  # said like a thing done (a fifteenth mixed sweep, 2026-12-14)
      "Too much salt: add more of everything else: more unsalted liquid (water or low-sodium broth), more vegetables, "
      "beans or a cooked grain, or make a second unsalted batch and combine them. A squeeze of lemon, a little vinegar "
@@ -2544,7 +2547,8 @@ CANNING = (
      " pressure drop too fast, opening it early, or pulling jars straight out of a water bath (turn off the "
      "heat and wait 5 minutes first). Air bubbles left in and too little headspace add to it. A jar that still "
      "sealed is safe; food above the liquid may darken, so use those first."),
-    (r"\bcan (?:i|we|you) can\b[^?]*\bsoups?\b|\bcan\w*\b[^?]*\b(?:homemade |vegetable |chicken )?soups?\b|\bsoups?\b[^?]*\bcan\w*\b",
+    (r"^(?![^?]*\bfreez\w*\b)[^?]*(?:\bcan (?:i|we|you) can\b[^?]*\bsoups?\b|\bcan\w*\b[^?]*\b(?:homemade |vegetable |chicken )?soups?\b|"
+     r"\bsoups?\b[^?]*\bcan\w*\b)",  # freezing is its own row: sweep 459
      "Canning soup: yes, in a pressure canner only. Vegetables, dried beans or peas, meat and broth can go in; "
      "no flour, cream, milk, rice, pasta, noodles or other thickeners (add them when you heat it to eat). Fill "
      "jars halfway with the solids, top with broth to 1 in headspace. Pints 60 minutes, quarts 75 (100 with "
@@ -3191,6 +3195,21 @@ HOLIDAY_TABLE = (
 BAKING_DAY = (  # sweep 387: a baking day, checked just after HOLIDAY_TABLE (each went to the model; freezing dough got
     # freezing baked bread); a whole recipe (biscuits, a pie crust, cinnamon rolls) stays the model's, as sweeps decided
     # sweep 443: bread in a cold kitchen (each went to the model, or dense bread's answer for a cold rise)
+    # sweep 459: broth and soup (each went to the model; freezing soup in jars got the canning answer)
+    (r"\bfreez\w*\b[^?]*\b(?:soup|broth|stock|stew|chili)\b[^?]*\b(?:mason |glass |canning )?jars?\b|\b(?:mason|glass|canning) jars?\b[^?]*\bfreez\w*\b",
+     "Freezing soup in mason jars: yes, in wide-mouth jars or straight-sided ones (the narrow shoulders of regular "
+     "jars crack as it expands). Cool it in the fridge first, leave 1 in of headspace in pints and 1 1/2 in quarts, "
+     "lids on loosely until frozen, then tighten. Thaw in the fridge, never from frozen into hot water. It keeps 2 to "
+     "3 months at its best."),
+    (r"\b(?:broth|stock)\b[^?]*\b(?:didn't|did not|won't|doesn't|not) (?:gel|set|jell)\w*\b|\b(?:broth|stock)\b[^?]*\bgel\w*\b",
+     "Broth that didn't gel: it's still good to eat, just less rich. Gel comes from collagen: next time use more "
+     "joints, feet, wings, necks or knuckle bones, less water (just covering them), and a bare simmer rather than a "
+     "boil, long enough (chicken 12+ hours, beef 24+). A broth too thin now can be simmered down by a third."),
+    (r"\b(?:vegetable|veggie) (?:stock|broth)\b",
+     "Vegetable stock: onions (skins add color), carrots, celery, garlic, mushrooms or their stems, leek tops, "
+     "parsley stems, a bay leaf and peppercorns, covered with cold water and simmered 45 minutes to an hour (longer "
+     "turns it bitter), then strained. Save scraps in a bag in the freezer until you have enough. Leave out cabbage, "
+     "broccoli and cauliflower (they turn it sulfury), and beets unless you want it red. Salt it when you use it."),
     (r"\b(?:dough|bread)\b[^?]*\b(?:won'?t|isn'?t|not|doesn'?t|slow to) ris\w*\b[^?]*\b(?:cold|winter|chilly)\b|"
      r"\bwhere\b[^?]*\b(?:dough|bread)\b[^?]*\bris\w*\b[^?]*\b(?:winter|cold)\b|\bwarm (?:place|spot)\b[^?]*\b(?:dough|bread|ris\w*|proof\w*)\b|"
      r"\bproof\w*\b[^?]*\b(?:dough|bread)\b[^?]*\b(?:in|inside) (?:the |an |my )?oven\b",

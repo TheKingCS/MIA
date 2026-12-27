@@ -63,14 +63,16 @@ def test_selling_online(monkeypatch):
 
 
 def test_what_the_review_found():
-    """Dried or air-fried chicken (cooked chicken kept in the fridge has the food storage sweep's answer), a pressure cooker's rice, pickles, pudding, crumbs and vegetable broth
-    are never the new rows (a yeastless bread is its own row, never the yeast loaf); rice sat out is the cooked rice's; a quilt keeps its prices on Etsy; his
+    """Dried or air-fried chicken (cooked chicken kept in the fridge has the food storage sweep's answer), a pressure cooker's rice, pickles, pudding and crumbs
+    are never the new rows (vegetable broth has its own row since sweep 459, never the bone broth) (a yeastless bread is its own row, never the yeast loaf); rice sat out is the cooked rice's; a quilt keeps its prices on Etsy; his
     own sales never the general rules; mold on caulk is the mold row's; a sagging ceiling never a patch."""
     for words in ("how long do I dehydrate cooked chicken?",
                   "cook chicken for my dog", "chicken wings in the air fryer", "how long to cook rice in a pressure "
                   "cooker?", "how do I make bread and butter pickles?", "how do I make bread pudding?",
-                  "how do I make bread crumbs?", "how do I make vegetable broth?"):
+                  "how do I make bread crumbs?"):
         assert kitchen_making.making_food(E(), words) is None, words
+    # vegetable broth is never the bone broth: since sweep 459 it has its own row
+    assert kitchen_making.making_food(E(), "how do I make vegetable broth?").startswith("Vegetable stock")
     # cooked chicken in the fridge has its own answer since the food storage sweep (2026-12-13), never a dehydrator's
     assert kitchen_making.making_food(E(), "how long does cooked chicken last in the fridge?").startswith(
         "Cooked chicken or meat in the fridge")

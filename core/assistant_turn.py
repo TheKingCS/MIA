@@ -4753,6 +4753,16 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 459: broth and soup (the model's): core/kitchen_making's bone broth row (widened: its fridge time,
+    # simmering, skimming, stock from a carcass), the salty row (widened: "less salty"), the canning soup row (it took
+    # freezing, now stands aside) and new BAKING_DAY rows (freezing soup in jars, broth that didn't gel, vegetable
+    # stock); homemade soup's keeping time is the cooked dish row's
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|will|is) (?:homemade |bone )?(?:broth|soup|stock) (?:last|keep|good)(?: for)?(?: in the "
+                               r"fridge)?|how (?:do|can) (?:i|we) make (?:stock|broth) from (?:a |the )?(?:chicken |turkey )?carcass|my (?:broth|stock) "
+                               r"(?:didn't|did not|won't|doesn't) (?:gel|set)|how long (?:do|should) (?:i|we) simmer (?:beef |chicken |bone )?broth|can "
+                               r"(?:i|we) freeze (?:soup|broth|stock) in (?:mason |glass )?jars|how (?:do|can) (?:i|we) make (?:the |my )?soup less "
+                               r"salty|what goes in (?:a )?vegetable (?:stock|broth)|should (?:i|we) skim (?:the )?fat (?:off|from) (?:the |my )?broth)"
+                               r"\s*[?.!]*\s*$", re.I), True),
     # sweep 458: the chainsaw (the model's): core/craft_rules' bogging in the cut and chaps and core/fix_rules' small
     # engine that won't start (no route reached it; "all winter" went to the root cellar's route), and the firewood saw (its row widened with "what size"); a bare "the chain" or "the saw" stays the model's (a bike's
     # chain, a table saw)
