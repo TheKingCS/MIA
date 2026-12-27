@@ -382,6 +382,13 @@ DRIVING = (
      "without oil wrecks it in minutes. Wait a few minutes, check the dipstick, and add the right oil if it's low. If "
      "it's full or the light stays on, don't drive it: tow it. (A yellow oil light on some cars only means oil "
      "change due.)"),
+    # sweep 466: dim headlights (it went to the model)
+    (r"\bheadlights? (?:are|is|seem|look|getting|got) (?:so |really |too )?dim\w*\b|\bdim headlights?\b(?![^?]*\b(?:start|crank)\w*\b)",
+     "Dim headlights: look at the lenses first; yellowed or cloudy ones cut the light by half, and a restoration kit "
+     "fixes them. Clear lenses: bulbs dim with age (halogens after 2 to 3 years), so replace them in pairs, and check "
+     "the aim. Lights that dim at idle, flicker or brighten when you rev point to the charging: a running engine "
+     "should read 13.7 to 14.7 volts at the battery; less is a weak alternator or a loose belt, and a corroded "
+     "ground wire dims them too."),
     (r"\bclean (?:my |the |our )?headlights\b|\b(?:foggy|cloudy|yellow\w*|hazy|oxidi[sz]ed)\b[^?]*\bheadlights?\b|\bheadlights?\b[^?]*\b(?:foggy|cloudy|yellow\w*|hazy|restor\w*)\b",
      "Foggy headlights: a restoration kit is best. Tape around them, wet-sand with 800, then 1500 or 2000, then 3000 "
      "grit (keeping it wet), polish with compound until clear, then seal with the kit's UV clear coat, or they yellow "

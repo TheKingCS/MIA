@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 466: the vehicles (the model's): core/truck_facts' tire pressure and block heater (no route reached them)
+    # and a new row before its foggy headlights (dim headlights)
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:tire )?pressure (?:for|should) (?:my |the |our )?(?:truck|car|van|suv|jeep)(?:'s)? tires(?: be)? in (?:the )?winter|"
+                              r"should (?:i|we) use (?:a |the |my )?block heater|(?:my |the |our )?(?:truck |car )?headlights (?:are|seem) (?:so |really )?dim)\s*[?.!]*\s*$",
+                              re.I), True),
     # sweep 465: plumbing (the model's): core/house_fixes' noisy water heater and weak pressure at one shower (no route
     # reached them)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?water heater is making (?:a )?(?:noise|noises|a noise|popping|rumbling)|(?:low|weak) water "
