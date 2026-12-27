@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 476: mice and rats (the model's): core/house_fixes' mice (widened: mouse-proofing, sealing holes, a camper),
+    # droppings found (widened), the best mouse trap's bait, new rows (mothballs, peppermint oil), and core/animal_care's
+    # rodents in the coop said as "rats are in"; the cat's mouse and a camper (never the house's) stay the model's
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:mouse[- ]?proof (?:the |my |our )?(?:garage|house|shed|pantry)|seal (?:up )?(?:the )?mouse holes|"
+                             r"keep mice out of (?:the |my |our )?(?:shed|garage))|what bait works best for (?:mouse|mice|rat) traps|are moth ?balls safe|"
+                             r"is peppermint oil good for (?:mice|rats)|there are (?:mouse )?droppings in (?:the |a |my )?(?:drawer|cabinet|cupboard|pantry))\s*[?.!]*\s*$", re.I), True),
+    ("animal_care", re.compile(r"^\s*(?:hey mia,? )?(?:the )?(?:rats|mice) (?:are|got) in (?:the |my |our )?(?:chicken )?(?:coop|barn|feed)\s*[?.!]*\s*$", re.I), True),
     # sweep 475: poultry in winter (the model's): core/animal_facts' winter scratch and ducks in winter (no route reached
     # them; a duck's open water got raising ducks, a heated pond the pond answer), and a new row, feeding chickens in winter
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) feed (?:my |the )?(?:chickens|hens|flock) in (?:the )?winter|"

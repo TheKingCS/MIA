@@ -471,7 +471,8 @@ RULES = (
      "square feet, mold in the HVAC, or anyone with asthma or a weak immune system in the house: a mold pro (EPA "
      "guidance). An N95 and gloves while cleaning."),
     (r"\b(?:get rid of|keep out|kill|trap\w*)\b[^?]*\b(?:mice|rats|rodents?)\b|\bkeep\b[^?]*\b(?:mice|rats|rodents)\b[^?]*\bout\b|\b(?:get rid of|trap\w*) (?:a |the )?(?:mouse|rat)\b|\b(?:mice|mouse|rats?)\b[^?]*\bin "
-     r"(?:the|my|our) (?:house|home|kitchen|walls?|attic|basement|garage|pantry)\b",
+     r"(?:the|my|our) (?:house|home|kitchen|walls?|attic|basement|garage|pantry)\b|"
+     r"\bmouse[- ]?proof\w*\b|\bseal\w*\b[^?]*\b(?:mouse|mice|rat) ?holes?\b|\b(?:mice|mouse|rats?)\b[^?]*\bout of (?:the |my |our )?(?:shed|garage)\b",  # sweep 476 (a camper's never the house's)
      "Mice: seal the way in first (a mouse fits through a dime-sized gap): steel wool and caulk or foam around pipes, "
      "vents and the foundation, door sweeps. Snap traps baited with peanut butter, set along walls where you see "
      "droppings, a few every few feet, checked daily; skip poison inside (they die in the walls, and pets and owls eat "
@@ -2583,6 +2584,16 @@ CRITTERS_TWO = (
      "House flies: they breed in garbage, compost and manure outside, so keep trash cans closed and emptied, "
      "manure and compost away from the house, and pet waste picked up. Keep screens whole and doors shut, wipe "
      "up food, and use fly strips, a swatter or a fly trap baited outside, away from the door."),
+    # sweep 476: mothballs, and peppermint oil for mice (the model's)
+    (r"\bmoth ?balls?\b",
+     "Mothballs: not safe as a mouse or snake repellent, and using them that way is against the label (it's a "
+     "pesticide). They give off naphthalene or paradichlorobenzene fumes that cause headaches and nausea, are "
+     "poisonous to children and pets who eat them, and don't drive mice off anyway. For clothes, use them only in a "
+     "sealed container; cedar and freezing a wool item for a few days are safer ways to stop moths."),
+    (r"\bpeppermint (?:oil|spray)\b[^?]*\b(?:mice|mouse|rats?|rodents?)\b|\b(?:mice|mouse|rats?)\b[^?]*\bpeppermint\b",
+     "Peppermint oil for mice: it smells strong to them for a day or two, but they get used to it, and studies find it "
+     "doesn't keep them out. It's fine as a nice smell in a cupboard; it isn't a fix. What works: seal the gaps "
+     "(steel wool and caulk), store food and feed in metal or thick plastic, and snap traps along the walls."),
     (r"\bbest\b[^?]*\bmouse ?traps?\b|\bmouse ?traps?\b[^?]*\b(?:best|work|which)\b|\bwhat\b[^?]*\bmouse ?traps?\b",
      "The best mouse trap: the plain wooden snap trap: cheap, quick and sure. Set several along walls where you"
      " see droppings, trigger end toward the wall, baited with a dab of peanut butter. Enclosed snap traps or "
@@ -3217,6 +3228,7 @@ CLEANING = (
      "charcoal for what's left of the smell. Water coming through the walls: a waterproofing contractor."),
     # a second cleaning sweep (2026-12-11: 22 of 40 went to the model), each by its subject
     (r"\b(?:mouse|mice|rat|rodent)\b[^?]*\b(?:smell|odor|odour|stink|droppings|poop|urine|pee|nest)\b|"
+     r"\bdroppings (?:in|on|under) (?:the |a |my |our )?(?:drawers?|cabinets?|cupboards?|closets?|pantry|counters?|stove)\b|"  # sweep 476
      r"\b(?:smell|odor|droppings|poop|urine)\b[^?]*\b(?:mouse|mice|rats?|rodents?)\b",
      "Cleaning up after mice safely (the CDC's way, for hantavirus): air the room out 30 minutes first. Never sweep or "
      "vacuum droppings or nests dry: it puts the virus in the air. Wear rubber gloves (and an N95 for a big mess), spray "
