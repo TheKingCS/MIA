@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 463: sharpening (the model's): core/equipment_rules' honing and flattening a whetstone (no route reached
+    # them) and knife care (widened: the dishwasher); a bare "what angle do I sharpen at" (a knife, a chisel?) stays
+    # the model's
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how often (?:should|do) (?:i|we) hone (?:my |the |our |a )?(?:kitchen )?(?:knife|knives)|can (?:i|we|you) "
+                                  r"put (?:my |the |our )?(?:kitchen )?(?:knife|knives) in the dishwasher|(?:my |the |our )?(?:whet ?stone|sharpening stone|water "
+                                  r"stone) is (?:dished|not flat|worn)|how (?:do|can) (?:i|we) flatten (?:my |the |a )?(?:whet ?stone|sharpening stone|water "
+                                  r"stone))\s*[?.!]*\s*$", re.I), True),
     # sweep 462: ice and snow (the model's): core/house_fixes' ice on the steps, core/offgrid_rules' winter hoses (no
     # route reached them), its ice melt and frozen gate rows (widened: the dog, "is frozen shut"), core/truck_facts'
     # frozen lock, sweep 424's salt-or-sand row (widened: sand alone), and new WINTER_HOUSE rows (shoveling the deck, icicles)

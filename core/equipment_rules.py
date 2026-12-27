@@ -476,7 +476,8 @@ TOOLCARE = (
      "Hang them off the floor and away from the walls in a damp shed, and keep the shed's air moving. A few bags of "
      "silica gel or a moisture absorber in a toolbox help, and a rust-inhibiting spray before winter storage."),
     # keeping kitchen knives sharp (a mixed sweep, 2026-12-14)
-    (r"\bkeep\w*\b[^?]*\bknives?\b[^?]*\bsharp\b|\bknives?\b[^?]*\b(?:stay|staying) sharp\b",
+    (r"\bkeep\w*\b[^?]*\bknives?\b[^?]*\bsharp\b|\bknives?\b[^?]*\b(?:stay|staying) sharp\b|\b(?:knife|knives)\b[^?]*\bdishwasher\b|"
+     r"\bdishwasher\b[^?]*\b(?:knife|knives)\b",  # the dishwasher: sweep 463
      "Keeping knives sharp: hone them on a steel every few uses (it straightens the edge, and sharpening is only "
      "needed a few times a year, on a whetstone or a guided sharpener). Cut on wood or plastic, never glass, stone or "
      "a plate. Hand wash and dry them right away (the dishwasher dulls and chips them), and keep them in a block, on a "
