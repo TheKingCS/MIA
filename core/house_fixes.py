@@ -94,7 +94,7 @@ _GAS = "If you smell gas (rotten eggs) at any point, don't light anything or fli
 # (what his words ask, the answer), checked in order; each needs its own subject
 RULES = (
     # a home-repair sweep two (2026-12-11: each went to the model, and a house door's latch got a car's), first
-    (r"\bdoors?\b[^?]*\b(?:won'?t|doesn'?t|will not|not) (?:latch|catch|stay (?:shut|closed))\b|\b(?:latch|strike plate)\b[^?]*\b(?:miss\w*|line up|doesn'?t (?:catch|line))\b",
+    (r"^(?![^?]*\b(?:cabinet|cupboard)\b)(?:[^?]*\bdoors?\b[^?]*\b(?:won'?t|doesn'?t|will not|not) (?:latch|catch|stay (?:shut|closed))\b|[^?]*\b(?:latch|strike plate)\b[^?]*\b(?:miss\w*|line up|doesn'?t (?:catch|line))\b)",  # a cabinet's is its hinges' (sweep 469)
      "A door that won't latch: watch where the latch bolt hits the strike plate as you close it slowly. A few "
      "millimeters off: file the strike plate's opening wider with a metal file, or move the plate. Further: tighten "
      "the hinge screws (a 3 in screw through the top hinge into the stud pulls a sagging door back up). A door that "
@@ -1742,11 +1742,14 @@ INTERIOR = (
      "then the bottom pin goes in its bracket; tighten the bracket if it slid. A bypass (sliding) door: tilt "
      "the bottom out, hook its top rollers onto the track, then lower it into the floor guide (add one if it's "
      "missing). It keeps jumping: a worn roller, a bent track or a loose floor guide; the parts are cheap."),
-    (r"\bcabinet doors?\b[^?]*\b(?:sagg\w*|droop\w*|crooked|uneven|won'?t (?:close|shut)|rubbing)\b",
+    (r"\b(?:cabinet|cupboard) doors?\b[^?]*\b(?:sagg\w*|droop\w*|crooked|uneven|won'?t (?:close|shut|stay (?:closed|shut))|"
+     r"(?:keeps?|swings?) (?:coming |falling |swinging )?open|rubbing)\b",  # won't stay closed, a cupboard: sweep 469
      "A sagging cabinet door: most cabinets have European hinges with adjusting screws. The one nearest the "
      "door edge moves it side to side, the deeper one moves it in and out, and the slotted one (or loosening "
      "the mounting screws) moves it up and down. Turn them a little at a time. Stripped screw holes: glue in "
-     "toothpicks or a dowel and redrive. A cracked hinge just snaps out and gets replaced."),
+     "toothpicks or a dowel and redrive. A cracked hinge just snaps out and gets replaced. One that won't stay "
+     "closed: the hinge's spring is worn or the cabinet leans; turn the in-and-out screw so the door pulls shut, "
+     "or add a magnetic catch inside."),
     # sweep 385: a loud bathroom fan (the model's)
     (r"\b(?:bathroom|exhaust|vent|ceiling) fan\b[^?]*\b(?:loud|noisy|rattl\w*|hum\w*|grind\w*|buzz\w*|squeal\w*)\b|\b(?:loud|noisy) "
      r"(?:bathroom|exhaust|vent) fan\b",
