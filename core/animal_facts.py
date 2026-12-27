@@ -931,7 +931,7 @@ STOCK = (
      "(about 1 tablespoon a cup) since ducks need more than chickens; unmedicated starter for ducklings. Always with "
      "water deep enough to dip the bill: they choke on dry feed without it. Grit, oyster shell for layers, and greens, "
      "slugs and bugs they forage. No bread: it fills them with nothing."),
-    (r"\bducks?\b[^?]*\b(?:warm|winter|cold|freez\w*)\b|\b(?:winter|cold)\b[^?]*\bducks?\b",
+    (r"\bducks?\b[^?]*\b(?:warm|winter|cold|freez\w*|heated)\b|\b(?:winter|cold)\b[^?]*\bducks?\b|\bducks?'? water\b[^?]*\bopen\b",  # heated, open water: sweep 475
      "Ducks in winter: they're hardy (their down keeps them warm well below freezing), so they need a dry, "
      "draft-free, ventilated house with deep straw bedding, not heat. Keep their water open with a heated base and "
      "let them dunk their heads, but not bathe in very cold snaps, since wet feathers can freeze. Straw on snow "
@@ -1452,13 +1452,13 @@ STOCK = (
      "Keeping a duck house clean: put their water outside it (or over a wire or gravel spot that drains), use deep "
      "straw or shavings and add fresh on top every few days, scooping out wet spots, and clean it out fully every few "
      "weeks. Airflow up high keeps it dry. The old bedding makes great compost."),
-    (r"\b(?:raise|raising|keep|keeping|start\w*)\b[^?]*\bducks?(?:lings)?\b",
+    (r"\b(?:raise|raising|keep|keeping|start\w*)\b[^?]*\bducks?(?:lings)?\b(?![^?]*\b(?:water|winter|cold|freez\w*|warm|open|ice)\b)",  # winter's own: sweep 475
      "Raising ducks: ducklings need a brooder at about 90 F the first week, 5 F less each week after, with water deep "
      "enough to dip the whole bill (to clear their nostrils) but no swimming unwatched until they're feathered; an "
      "unmedicated starter, with brewer's yeast for niacin. Grown, they need a dry, predator-proof house at night "
      "(about 4 square feet each), a run, a tub of water to dunk their heads, and greens and bugs. Hardy, quieter than "
      "you'd think, and good layers."),
-    (r"\bducks?\b[^?]*\b(?:need|have to have)\b[^?]*\b(?:pond|pool|water to swim)\b",
+    (r"\bducks?\b[^?]*\b(?:need|have to have)\b(?![^?]*\bheated\b)[^?]*\b(?:pond|pool|water to swim)\b",  # a heated one is winter's: sweep 475
      "Ducks don't need a pond: a kiddie pool or tub they can dunk their heads in (to keep eyes and nostrils clean) is "
      "enough, changed often since they foul it fast. A pond turns muddy, can spread disease, and draws wild ducks and "
      "predators. They do love a swim, so a pool is a treat."),
@@ -1571,7 +1571,8 @@ HENS = (
      "wks by day, foxes and dogs), eggs laid in hidden spots, and a scratched-up garden. Let them out after they've "
      "laid in the morning, have them home in the coop by dusk (they go in on their own once they know it), and give "
      "them cover to hide under. Fence the garden, or use a movable run if losses get high."),
-    (r"\bwhat (?:should|shouldn'?t|can'?t|not to) (?:(?:i|we) )?(?:not )?(?:feed|give) (?:my |the )?(?:chickens|hens|flock)\b|\bwhat (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens)\b|"
+    (r"\bwhat (?:(?:shouldn'?t|can'?t) (?:(?:i|we) )?|not to |should (?:i|we) not |should not (?:i|we) )(?:feed|give) (?:my |the )?(?:chickens|hens|flock)\b|"  # "should I feed" is the feed's: sweep 475
+     r"\bwhat (?:is|are) (?:toxic|poisonous|bad) (?:to|for) (?:chickens|hens)\b|"
      r"\bwhat can(?:'t| ?not)? (?:chickens|hens) (?:not )?eat\b",
      "What not to feed chickens: raw or dried beans (toxic until cooked), avocado skin and pit, green potato skins a"
      "nd potato leaves, chocolate, moldy or rotten food, very salty or greasy food, and apple seeds or fruit pits in"
@@ -3894,6 +3895,15 @@ COOP_COLD = (  # sweep 404: the coop in deep winter (each went to the model or "
      "and damp air is what frostbites combs. Open the vents up high, above the roosts so no draft hits the birds, "
      "about 1 sq ft of vent for every 10 sq ft of floor. Take the waterer outside or away from the roosts, clean out "
      "wet bedding, and add dry. Closing the coop up tighter makes it worse."),
+    # sweep 475: what to feed chickens in winter (it got the general feed answer)
+    (r"^(?![^?]*\b(?:how much|scratch|cracked corn|amount)\b)[^?]*\bwhat (?:do|should|can) (?:i|we) feed (?:my |the |our )?(?:chickens?|hens?|flock|layers)\b"
+     r"[^?]*\b(?:winter|cold|freez\w*)\b",  # how much, and scratch, are older rows'
+
+     "Feeding chickens in winter: the same complete layer feed (16%), free-choice all day, since they eat more to keep "
+     "warm, about a quarter more. Oyster shell and grit on the side. Water matters as much as feed: they won't eat "
+     "if it's frozen. A handful of scratch or cracked corn in the late afternoon helps them through a cold night, kept "
+     "to about a tenth of what they eat. With no forage, kitchen greens, sprouted grain or a cabbage hung up give them "
+     "something green and something to do."),
     (r"\b(?:scratch|cracked corn)\b[^?]*\b(?:winter|cold)\b|\b(?:feed|give)\w*\b[^?]*\b(?:scratch|cracked corn)\b",
      "Scratch in winter: as a treat, yes, a handful per few hens in the late afternoon. Digesting the corn helps keep "
      "them warm overnight. Keep it to about 10% of what they eat, since it's low in protein and doesn't replace the "

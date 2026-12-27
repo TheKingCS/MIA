@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 475: poultry in winter (the model's): core/animal_facts' winter scratch and ducks in winter (no route reached
+    # them; a duck's open water got raising ducks, a heated pond the pond answer), and a new row, feeding chickens in winter
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) feed (?:my |the )?(?:chickens|hens|flock) in (?:the )?winter|"
+                                r"do ducks need a heated (?:pond|pool|water)|how (?:do|can) (?:i|we) keep (?:the |my )?ducks?'? water (?:open|from freezing)|"
+                                r"should (?:my |the )?(?:chickens|hens) get scratch in (?:the )?winter)\s*[?.!]*\s*$", re.I), True),
     # sweep 474: power tools (the model's): core/craft_rules' concrete and tile drilling and plywood blades (no route
     # reached them), squaring a board and miters that won't close (widened), and new rows (core/house_fixes' drywall
     # anchors, core/equipment_rules' changing a jigsaw blade)
