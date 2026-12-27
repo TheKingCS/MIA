@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 470: seed starting (the model's): "what's damping off" (the garden trouble route took only "what is"), and
+    # core/crop_growing's seed-starting mix (widened: "soil for seeds", which the potting mix row now leaves to it)
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?what's damping[- ]off\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?what (?:soil|mix) (?:should|do) (?:i|we) use for (?:starting )?(?:my |the )?seeds\s*[?.!]*\s*$", re.I), True),
     # sweep 468: soap and candles (the model's): core/craft_rules' candles (widened: "from tallow") and harsh soap (no
     # route reached it), essential oils (they got the base oils' answer; the scenting row now gets them), and a new
     # row (bacon grease in soap)

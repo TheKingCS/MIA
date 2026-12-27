@@ -931,7 +931,8 @@ COVER = (
      "out 2 to 4 weeks before the last frost. Wait for warm soil, after the last frost, for tomatoes, peppers, beans, "
      "squash, cucumbers and corn. Ask \"when do I plant peas?\" with your last frost date for the day."),
     # sweep 429: starting seeds indoors (each went to the model)
-    (r"\b(?:best|good|which|what)\b[^?]*\bseed[- ]?start\w* (?:mix|soil|medium)\b|\bseed[- ]?start\w* (?:mix|soil)\b[^?]*\b(?:best|use|buy)\b",
+    (r"\b(?:best|good|which|what)\b[^?]*\bseed[- ]?start\w* (?:mix|soil|medium)\b|\bseed[- ]?start\w* (?:mix|soil)\b[^?]*\b(?:best|use|buy)\b|"
+     r"\b(?:what|which|best)\b[^?]*\b(?:soil|mix|medium)\b[^?]*\bfor (?:starting )?(?:my |the )?seeds\b",  # "soil for seeds": sweep 470
      "Seed-starting mix: a fine, light, sterile mix made for seeds: peat moss or coir with vermiculite or perlite, "
      "little or no fertilizer, no garden soil (it packs down and carries damping-off). Any bagged \"seed starting\" "
      "mix works; wet it before filling the cells so it takes water evenly. Once seedlings have true leaves, feed them "
@@ -1383,7 +1384,7 @@ INDOOR_HOW = (
      "d smell. Cut off every rotten root with clean scissors, rinse what's left, and repot in fresh, dry mix in a cl"
      "ean pot with drainage (smaller if most roots are gone). Water lightly only when it dries, and keep it out of h"
      "ot sun while it recovers. If no healthy roots are left, take cuttings from healthy stems."),
-    (r"\bwhat (?:potting )?(?:mix|soil) (?:should|do) (?:i|we) use (?:for )?(?:my |the )?(?:house ?plants?|plants|pots|containers|succulents|seedlings)?\b|\bwhat potting mix\b",
+    (r"^(?![^?]*\bfor (?:starting )?(?:my |the )?seeds\b)(?:[^?]*\bwhat (?:potting )?(?:mix|soil) (?:should|do) (?:i|we) use (?:for )?(?:my |the )?(?:house ?plants?|plants|pots|containers|succulents|seedlings)?\b|[^?]*\bwhat potting mix\b)",  # seeds' is the seed-starting row (sweep 470)
      "Potting mix: for most houseplants and containers, a bagged peat or coir potting mix, never garden soil (it pac"
      "ks down and drowns roots). Add a third perlite for plants that like to dry out; cactus and succulents get grit"
      "ty cactus mix; orchids get bark; seeds start in fine seed-starting mix. Containers outside dry fast, so a mix "
