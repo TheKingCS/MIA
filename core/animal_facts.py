@@ -3431,7 +3431,7 @@ BEES_TWO = (
      "naphthalene) is the only chemical labeled for stored comb, aired out well before use. Bt (B401, Certan) "
      "sprayed on comb also works."),
     (r"\bfondant\b|\bsugar (?:bricks?|cakes?|boards?)\b|\bcandy boards?\b|\bmountain camp\b|\bfeed\w*\b[^?]*\bbees?\b[^?]*\b(?:in|over|during|through) "
-     r"(?:the )?winter\b",
+     r"(?:the )?winter\b|\bbees?\b[^?]*\b(?:be )?fed\b[^?]*\b(?:in|over|during|through) (?:the )?winter\b",  # "need to be fed": sweep 455
      "Syrup is for spring and fall: below about 50 F bees can't take it or dry it. In winter, fondant or a sugar brick "
      "is the emergency food for bees, laid on the top bars over the cluster when stores "
      "run low: not a replacement for leaving honey. A sugar brick: 4 lb sugar, about 1/2 cup water and a spoon of "
@@ -4076,6 +4076,13 @@ BEES_SIX = (  # a hundred-and-fifty-second mixed day (2026-12-17): bees said as 
 BEES_COLD = (  # sweep 390: bees in the depth of winter (each went to the model, or got the fall prep or the syrup
     # answer); checked in `say` before the seasons, so fondant isn't the syrup answer
     # sweep 430: hefting a hive (it got "which animal?")
+    # sweep 455: a moisture quilt (it got "which animal?")
+    (r"\bmoisture (?:quilts?|boards?|box(?:es)?)\b|\bquilt box\b|\bcondensation\b[^?]*\b(?:hive|bees?)\b|\b(?:hive|bees?)\b[^?]*\bcondensation\b",
+     "A moisture quilt: a shallow box on top of the hive, under the lid, with a screen or cloth floor holding 2 to 4 in "
+     "of wood shavings, and vent holes in its sides. The cluster's warm, wet breath rises and soaks into the shavings "
+     "instead of condensing on the cold lid and dripping back onto the bees (wet kills bees in winter more than cold "
+     "does). Put it on in late fall; change damp shavings on a mild day. An upper entrance or a notched inner cover "
+     "does some of the same."),
     (r"\b(?:hive|colony)\b[^?]*\bheavy\b[^?]*\b(?:back|front|one side)\b|\bheft\w*\b[^?]*\b(?:hive|bees?)\b",  # a light hive stays sweeps 28 and 66's
      "Hefting a hive: tip the back up an inch from behind and feel its weight; do it every few weeks through winter. "
      "Heavy in back means honey is still there and the cluster is working its way to it, which is good. Light all over "

@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 455: bees in winter (the model's, and mice in the hive got mice in the house): core/animal_facts' bee rows
+    # (alive in winter, mites in winter, the spring check, mice in a hive, no route reached them), winter feeding (the
+    # fondant row, widened) and a new BEES_COLD row (a moisture quilt)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:do (?:my |the |our )?bees need (?:to be fed|feeding|food) in (?:the )?winter|how (?:do|can) (?:i|we) "
+                                r"(?:know|tell) if (?:my |the |our )?(?:hive|bees|colony) (?:is|are) (?:still )?alive|should (?:i|we) treat (?:my |the |our )?"
+                                r"(?:bees |hives? )?for mites in (?:the )?winter|what(?:'s| is) a moisture (?:quilt|board|box)|when (?:do|should) (?:i|we) "
+                                r"start feeding (?:my |the |our )?bees in (?:the )?spring|how (?:do|can) (?:i|we) keep mice out of (?:my |the |our )?"
+                                r"(?:bee ?)?hives?)\s*[?.!]*\s*$", re.I), True),
     # sweep 454: the generator and the outage (the model's, and staying warm got the outage plan's fridge steps):
     # core/offgrid_rules' storing gasoline (no route reached it), staying warm with the power out (core/fix_rules'
     # older row, widened; core/outage_plan stands aside for it), keeping the freezer cold (outage_plan's freezer
