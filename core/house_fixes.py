@@ -3166,6 +3166,55 @@ CLEANING = (
      "vinegar (or a citric acid bath), scrub, rinse, dry right away and oil it, or it flash-rusts. Electrolysis "
      "(a battery charger, washing soda and a scrap of steel) for badly rusted pieces, outdoors. Keep them oiled and "
      "dry after."),
+    # sweep 480: what can go where in the kitchen (each went to the model once sweep 479 stopped canning's "never"
+    # taking "can X go in the oven")
+    (r"\b(?:glass|pyrex|corning ?ware|anchor hocking)\b[^?]*\b(?:oven|microwave|broil\w*|stove ?top|freezer)\b",
+     "Glass bakeware (Pyrex and the like) is fine in the oven, the microwave and the dishwasher, and freezer to fridge. "
+     "What breaks it is a fast temperature change: never from the freezer straight into a hot oven, onto a wet or "
+     "cold counter hot, or under the broiler or on a stove burner. Let the oven preheat fully, and add a little "
+     "liquid to an empty dish. Drinking glasses with metal trim never go in the microwave."),
+    (r"\b(?:plastic|tupperware|takeout container|deli container|cool whip)\b[^?]*\bmicrowav\w*\b|\bmicrowav\w*\b[^?]*\bplastic\b",
+     "Plastic in the microwave: only containers marked microwave-safe (the symbol with wavy lines), and even then "
+     "lid off or vented. Takeout tubs, margarine and yogurt tubs and cling film touching food can warp or leach into "
+     "hot fatty food; move food to glass or a ceramic plate to heat it. Old, scratched or cloudy plastic is ready to "
+     "retire."),
+    (r"\b(?:styrofoam|styro|foam (?:cup|plate|container|box))\b",
+     "Styrofoam in the microwave: only if it's marked microwave-safe. Plain foam takeout boxes and cups can melt or "
+     "warp and leach into hot, greasy food. Put the food on a plate first. Foam never goes in the oven."),
+    (r"\b(?:foil|aluminum foil|tin ?foil|parchment(?: paper)?)\b[^?]*\bair ?fryer\b|\bair ?fryer\b[^?]*\b(?:foil|parchment)\b",
+     "Foil or parchment in an air fryer: yes, in the basket under the food, weighed down by it, and never loose "
+     "(the fan lifts it into the heating element, where it can burn). Leave space around the edges so air can move, "
+     "or the food won't crisp. Perforated air fryer liners work best. Don't preheat with an empty liner in it."),
+    (r"\bparchment(?: paper)?\b[^?]*\b(?:oven|bake|broil\w*)\b|\b(?:wax(?:ed)? paper)\b[^?]*\b(?:oven|bake)\b",
+     "Parchment in the oven: yes, it's made for it, safe to about 420 to 450 F (the box says); above that it browns and "
+     "can char, and it never goes under the broiler or touching the element. Wax paper is not parchment: its wax "
+     "melts and smokes in the oven, so keep it for wrapping and the counter."),
+    (r"\b(?:mason|canning|glass) jars?\b[^?]*\bfreez\w*\b|\bfreez\w*\b[^?]*\b(?:in )?(?:mason|canning|glass) jars?\b",
+     "Mason jars in the freezer: use wide-mouth or straight-sided jars (the shoulders of a regular-mouth jar crack "
+     "as the food expands), leave an inch of headspace (1 1/2 for liquids), cool the food in the fridge first, and "
+     "leave the lid loose until it's frozen. Thaw in the fridge, never in hot water."),
+    (r"\bhot (?:pan|pot|skillet|dish|glass|casserole|baking dish|cookie sheet)\b[^?]*\b(?:cold|ice) water\b|\bcold water\b[^?]*\bhot (?:pan|pot|skillet)\b",
+     "A hot pan in cold water: don't. The sudden change warps thin pans so they rock on the burner, can crack cast "
+     "iron and enamel, and shatters glass. Let it cool on the stove or a trivet first, or add hot water to soak it."),
+    (r"\b(?:stainless(?: steel)?|wood(?:en)?|cutting boards?|cast ?iron|instant pot|pressure cooker|knives|copper|nonstick|aluminum|insulated|"
+     r"thermos|yeti|tumbler)\b[^?]*\b(?:lid|seal|ring|pans?|pots?|boards?)?[^?]*\bdishwasher\b",
+     "What goes in the dishwasher: stainless steel pots, pans and flatware, glass, most ceramic, and an Instant Pot's "
+     "lid, inner pot and sealing ring (top rack for the ring; take the small anti-block shield and float valve off "
+     "first). What doesn't: wooden boards and spoons (they crack and warp), cast iron (it rusts), good knives (they "
+     "dull and the handles loosen), copper, aluminum (it darkens), nonstick (the coating wears faster), and insulated "
+     "tumblers unless they say dishwasher-safe."),
+    (r"\b(?:ceramic|stoneware|porcelain|china)\b[^?]*\b(?:mug|cup|plate|bowl|dish)?\b[^?]*\bmicrowav\w*\b|\bmicrowav\w*\b[^?]*\b(?:ceramic|mug)\b",
+     "Ceramic in the microwave: most plain glazed mugs, plates and bowls are fine. Not ones with metal trim, gold or "
+     "silver paint or a metallic glaze (they spark), and old handmade pottery whose glaze may contain lead. Test an "
+     "unknown one: microwave it empty beside a cup of water for 30 seconds; if the dish is hot, keep it out."),
+    (r"\bpaper (?:plates?|towels?|bowls?|cups?|bags?)\b[^?]*\bmicrowav\w*\b|\bmicrowav\w*\b[^?]*\bpaper (?:plates?|towels?|bags?)\b",
+     "Paper in the microwave: plain white paper plates, bowls and paper towels are fine for reheating. Not foil-lined "
+     "or plastic-coated ones, recycled paper (it can hold metal bits) or brown paper bags, which can catch fire. Don't "
+     "run it long empty."),
+    (r"\bsilicone\b[^?]*\b(?:oven|bake|baking|microwave|freezer|air ?fryer)\b",
+     "Silicone bakeware in the oven: yes, good silicone handles about 425 to 500 F (check its rating), and the "
+     "microwave, freezer and dishwasher too. Set it on a metal sheet, since it's floppy when full and hot. Never under "
+     "the broiler or on a burner. Pinch it and twist: white showing means filler, which doesn't hold up to heat."),
     # sweep 479: cast iron in the oven, a stained stainless pan, an enameled Dutch oven, a cracked wooden spoon
     (r"\bcast ?iron\b[^?]*\b(?:go|goes|be|put|use\w*)\b[^?]*\b(?:oven|broiler|grill|campfire|fire)\b|\bcast ?iron\b[^?]*\boven[- ]safe\b",
      "Cast iron in the oven: yes, bare cast iron is oven-safe at any home oven heat, under the broiler, on a grill or "

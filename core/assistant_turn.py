@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 480: what can go where (the model's): new core/house_fixes rows for glass, plastic, styrofoam, ceramic,
+    # paper and silicone in the oven or microwave, foil in an air fryer, parchment, mason jars in the freezer, a hot
+    # pan in cold water, and what goes in the dishwasher
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay) to |can (?:i|we|you) )?(?:can (?:i|we) (?:put|use) |can (?:i|we) microwave )?"
+                             r"(?:(?:can|is) )?(?:an? |my |the )?(?:glass|pyrex|plastic|styrofoam|foam|ceramic|paper|silicone|foil|aluminum foil|parchment(?: paper)?|"
+                             r"mason jars?|stainless(?: steel)?|wood(?:en)?|cast iron|instant pot|hot pan)\b[^?]*\b(?:microwave|oven|air ?fryer|freezer|dishwasher|"
+                             r"cold water)\b[^?]*$|^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay) to |can (?:i|we) )microwave (?:a |an |my )?(?:styrofoam|ceramic|plastic|paper)\b[^?]*$", re.I), True),
     # sweep 479: cookware (the model's, and cast iron in the oven got canning's "never": core/canning_times now skips
     # "can X go in"): new core/house_fixes rows (cast iron in the oven, a stained stainless pan, an enameled Dutch
     # oven, a cracked wooden spoon)
