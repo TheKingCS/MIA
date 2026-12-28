@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 488: the roof and outside (the model's): core/house_fixes' shingle and foundation crack (no route reached
+    # them) and a new row (pressure-washing siding); a leaky skylight and rotting deck boards are core/shop_facts'
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:an? shingles? (?:blew|came) off|(?:some )?shingles (?:blew|came) off|there(?:'s| is) a crack in "
+                             r"(?:the |my |our )?foundation|how (?:do|should) (?:i|we) (?:pressure|power) wash (?:the |my )?(?:siding|house))\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) fix (?:a |the |my )?leaky skylight|(?:the |my |our )?deck boards (?:are|is) (?:rotting|rotten|soft))\s*[?.!]*\s*$", re.I), True),
     # sweep 487: heating (the model's): core/house_fixes' short-cycling furnace (widened to "cycling") and a cold room
     # (no route reached it), and a new row for ice on a heat pump
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?furnace keeps (?:cycling|turning) on and off|(?:one|a|the) (?:room|bedroom) is (?:always )?"

@@ -640,6 +640,12 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "don't try to lift it or touch the springs or cables, they hold enormous force and can kill. Leave it closed and "
      "call a garage door technician. If the opener hums but the door doesn't move, the manual release may be pulled, "
      "or the spring's broken."),
+    # sweep 488: pressure-washing siding (the model's; a rotting deck and a leaking skylight are core/shop_facts')
+    (r"\b(?:pressure|power)[- ]?wash\w*\b[^?]*\b(?:siding|the house|house|vinyl|brick)\b",
+     "Pressure washing siding: vinyl takes a low setting (a 25 or 40 degree tip, 1,300 to 1,600 psi) with a siding "
+     "cleaner, aimed down and straight on, never up under the laps (water gets behind it), from 3 feet away. Cover "
+     "outlets, lights and plants, and keep off windows. Wood and old brick: a garden hose and a soft brush instead, "
+     "since pressure gouges wood and blows out mortar. A ladder and a pressure washer don't mix: use an extension wand."),
     (r"\bdeck boards?\b[^?]*\b(?:cupp\w*|cupp?ed|curl\w*|warp\w*)\b",
      "Cupping deck boards: the underside is wetter than the top, usually from poor airflow under a low deck or a board "
      "laid bark-side up. Let them dry through a warm spell, then screw them down firmly (two screws at each joist); a "
