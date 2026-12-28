@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 479: cookware (the model's, and cast iron in the oven got canning's "never": core/canning_times now skips
+    # "can X go in"): new core/house_fixes rows (cast iron in the oven, a stained stainless pan, an enameled Dutch
+    # oven, a cracked wooden spoon)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:a |my |the )?cast ?iron (?:pan |skillet )?(?:go|be put|be used) in (?:the |an )?oven|how (?:do|can) (?:i|we) "
+                             r"get (?:the )?stains? (?:out of|off) (?:my |the |a )?stainless(?: steel)? (?:pan|pot|skillet)|how (?:do|should) (?:i|we) clean (?:an? |my |the )?"
+                             r"enamel(?:ed|led)? (?:dutch oven|pot|pan)|(?:my |the |a )?wooden spoon (?:cracked|is cracked|split))\s*[?.!]*\s*$", re.I), True),
     # sweep 478: bread (the model's): core/kitchen_making's hooch, dense bread and a loaf spread flat (no route reached
     # them), feeding a starter and a loaf's done temperature (widened), and new rows (dough proofed, a crisp crust,
     # all-purpose flour for bread)

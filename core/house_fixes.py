@@ -3166,6 +3166,28 @@ CLEANING = (
      "vinegar (or a citric acid bath), scrub, rinse, dry right away and oil it, or it flash-rusts. Electrolysis "
      "(a battery charger, washing soda and a scrap of steel) for badly rusted pieces, outdoors. Keep them oiled and "
      "dry after."),
+    # sweep 479: cast iron in the oven, a stained stainless pan, an enameled Dutch oven, a cracked wooden spoon
+    (r"\bcast ?iron\b[^?]*\b(?:go|goes|be|put|use\w*)\b[^?]*\b(?:oven|broiler|grill|campfire|fire)\b|\bcast ?iron\b[^?]*\boven[- ]safe\b",
+     "Cast iron in the oven: yes, bare cast iron is oven-safe at any home oven heat, under the broiler, on a grill or "
+     "over a campfire. Watch only a wooden or plastic handle, and the handle itself gets as hot as the pan: use a mitt "
+     "every time. Don't plunge a hot pan into cold water (it can crack); let it cool first."),
+    (r"\bstainless(?: steel)?\b[^?]*\b(?:pan|pot|skillet)s?\b[^?]*\b(?:stain\w*|discolou?r\w*|rainbow|white spots?|burnt|brown)\b|"
+     r"\b(?:stain\w*|discolou?r\w*|rainbow|white spots?)\b[^?]*\bstainless\b",
+     "A stained stainless pan: Bar Keepers Friend (or a paste of baking soda and water) rubbed on with a damp sponge, "
+     "with the grain, then rinsed, takes off brown stains and burnt-on grease. A rainbow tint is heat, and white spots "
+     "are minerals: a splash of white vinegar wiped on clears both. Stuck-on food: simmer water with a spoon of "
+     "baking soda in it for 10 minutes and scrape with a wooden spatula. Skip steel wool, which scratches."),
+    (r"\b(?:enamel(?:ed|led)?|le creuset|staub)\b[^?]*\b(?:dutch oven|pot|pan|cast iron)?\b[^?]*\b(?:clean\w*|stain\w*|burnt|scorch\w*)\b|"
+     r"\bclean\w*\b[^?]*\benamel(?:ed|led)?\b",
+     "Cleaning an enameled Dutch oven: soak it in warm soapy water, then a nylon scrubber. Burnt on or stained: "
+     "simmer water with 2 tablespoons of baking soda for 10 minutes, cool, and scrub; a paste of baking soda or Bar "
+     "Keepers Friend on the stain left overnight for the rest. No steel wool or metal scrapers (they chip the "
+     "enamel), and let it cool before it meets cold water. Light staining inside is normal and harmless."),
+    (r"\bwood(?:en)? (?:spoon|spatula|utensil|ladle)s?\b[^?]*\b(?:crack\w*|split\w*|fuzzy|rough|dry)\b",
+     "A cracked wooden spoon: a hairline crack on the surface can be sanded smooth and oiled with food-grade mineral "
+     "oil; a crack you can see into, or one that's split along the bowl, holds food and bacteria, so replace it. Keep "
+     "them out of the dishwasher and don't leave them soaking, and oil them now and then so they don't dry and crack. "
+     "A fuzzy, rough spoon just wants a light sanding and oil."),
     (r"\bcast ?iron\b[^?]*\b(?:clean|cleaning|wash|season|seasoning|rust\w*|sticky)\b|\b(?:clean|season|wash)\w*\b[^?]*"
      r"\bcast ?iron\b",
      "Cast iron: wash it warm, with a little soap if you like (modern soap won't strip seasoning), scrub stuck food "
