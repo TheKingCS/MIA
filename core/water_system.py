@@ -294,7 +294,8 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
      "part epoxy or tank liner on a clean, dry spot. Set any tank on a flat, firm, level base so it isn't "
      "stressed."),
     (r"\b(?:sand|grit|sediment)\b[^?]*\b(?:in|from) (?:the |my |our )?(?:water|faucets?|taps?|toilet|well)\b"
-     r"|\bwell water\b[^?]*\b(?:has|is full of|is getting) (?:sand|grit|sediment)\b",
+     r"|\bwell water\b[^?]*\b(?:has|is full of|is getting) (?:sand|grit|sediment)\b"
+     r"|\b(?:the |my |our )?(?:well |tap )?water (?:has|is full of|is getting) (?:sand|grit|sediment)(?: in it)?\b",  # sweep 501
      "Sand in the water: a well pulling sand, from a worn or set-too-low pump, a screen that's failed, or the pump "
      "pulling too hard. A spin-down sediment filter right after the pressure tank catches it and saves fixtures; flush "
      "it often. Lots of sand, or more and more: call a well driller, since it wears out the pump fast."),
@@ -345,6 +346,20 @@ WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, b
      "(overflow at the foundation means a wet basement), or link a second barrel to it, side by side with a short "
      "hose between their overflow ports. A downspout diverter sends water to the barrel only until it's full, then "
      "back down the spout. Keep a fine screen on the top for mosquitoes."),
+    # sweep 501: checking the pressure tank, a softener using too much salt (the model's)
+    (r"\b(?:check|test|set|adjust)\w*\b[^?]*\bpressure tank(?:'s)?\b(?![^?]*\b(?:install|replace)\w*\b)|\bpressure tank(?:'s)? (?:air|pressure|precharge)\b",
+     "Checking a well's pressure tank: shut the pump's breaker off and run a faucet until the water stops, so the tank "
+     "is empty. Then put a tire gauge on the air valve on top (like a tire's): it should read 2 psi under the pump's "
+     "cut-in pressure (28 psi for a 30/50 switch, 38 for 40/60). Low, add air with a bike pump or compressor; water "
+     "comes out the valve, the bladder is torn and the tank needs replacing. Knock on it full: hollow on top, water "
+     "below is normal."),
+    (r"\b(?:water )?softener\b[^?]*\b(?:too much salt|lots of salt|salt (?:fast|quick\w*)|going through (?:the )?salt|eats? salt)\b|"
+     r"\b(?:using|uses|going through)\b[^?]*\bsalt\b[^?]*\bsoftener\b",
+     "A water softener using too much salt: check the hardness setting matches your water (a test strip, or the "
+     "number from your well test, in grains per gallon) and that it regenerates by how much water you use (metered) "
+     "rather than every few days by the clock. Then look for a running toilet or a dripping faucet, which it softens "
+     "too. A softener that regenerates constantly with a stuck valve or a timer reset after an outage wants its "
+     "clock set and a service call."),
     (r"\bwater ?logged\b|\bpressure tank\b[^?]*\b(?:full of water|lost (?:its )?air|no air|bladder)\b",
      "A waterlogged pressure tank (the pump clicks on and off every few seconds, the tank sounds full when you knock "
      "on it): turn the pump's breaker off, open a faucet to drain the system to zero, and check the tank's air at "

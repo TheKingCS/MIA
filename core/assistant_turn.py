@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 501: the well and the water (the model's): core/water_system's sand (widened to "the water has sediment"),
+    # cloudy well or tap water and filter rows (no route reached them), and new rows (checking the pressure tank, a
+    # softener using too much salt). A bare "the water is cloudy" stays the model's (a fish tank, a pond: sweeps 84, 136)
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:well |tap )?water (?:has|is full of) (?:sand|grit|sediment)(?: in it)?|(?:the |my |our )?(?:well|tap) water is cloudy|"
+                              r"how (?:do|should|often) (?:i|we|should i) (?:change|replace) (?:the |my )?(?:whole[- ]house |water )?filter|(?:the |my )?(?:water )?softener is (?:using|going through) too much salt|"
+                              r"how (?:do|should|can) (?:i|we) (?:check|test) (?:the |my )?pressure tank)\s*[?.!]*\s*$", re.I), True),
     # sweep 500: mending and the sewing machine (the model's): core/craft_rules' breaking thread, needle and ripped seam rows
     # (no route reached them)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?sewing machine(?:'s)? thread keeps (?:breaking|snapping)|what (?:sewing machine )?needle (?:do|should) (?:i|we) use for (?:denim|jeans|knits?|leather|canvas)|"
