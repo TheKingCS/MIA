@@ -2527,7 +2527,8 @@ CRITTERS = (
      "Cockroaches: take away food and water: dishes done at night, food in sealed containers, crumbs swept, leaks "
      "fixed. Gel baits in small dots under sinks, behind appliances and in cracks, and boric acid dust in wall voids; "
      "no sprays near the baits. Seal gaps around pipes. A big infestation: a pest control service."),
-    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home|everywhere)\b(?![^?]*\b(?:bites?|bitten)\b)",
+    (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home|everywhere)\b(?![^?]*\b(?:bites?|bitten)\b)|"
+     r"\b(?:keep|get rid of|repel)\b[^?]*\bmosquito\w*\b(?:[^?]*\baway)?(?![^?]*\b(?:bites?|bitten|chickens?|horses?|goats?|pond|tank)\b)",  # sweep 482
      "Fewer mosquitoes in a yard: tip out standing water weekly (buckets, tires, gutters, plant saucers, birdbaths: "
      "change it twice a week); mosquito dunks (BTi) in rain barrels and ponds, safe for animals; keep grass short; and "
      "a fan on the porch (they're weak fliers). Repellent with DEET, picaridin or oil of lemon eucalyptus on people."),
@@ -3393,6 +3394,12 @@ CLEANING = (
      "and water, or a few drops of dish soap in a bucket of warm water; wet the glass with a sponge or sprayer, then "
      "pull it dry top to bottom with a squeegee, wiping the blade after each pass, and finish the edges with a "
      "microfiber cloth or newspaper. Ladders: on firm ground, someone holding it, never the top two rungs."),
+    # sweep 482: boxelder bugs (the model's)
+    (r"\bbox ?elder bugs?\b",
+     "Boxelder bugs: harmless (they don't bite, breed indoors or eat anything in the house), just a nuisance in fall "
+     "when they gather on sunny walls looking to winter inside. Vacuum the ones indoors (crushing them stains), spray "
+     "clusters outside with soapy water (a tablespoon of dish soap in a quart), and caulk gaps around windows, siding "
+     "and vents before fall. They feed on female boxelder and maple trees, so expect them near those."),
     (r"\bstink ?bugs?\b",
      "Stink bugs: seal them out in late summer, before they come in to winter (caulk around windows, doors, pipes and "
      "siding gaps, screens fixed). Inside, don't squash them (they stink): vacuum them with a bag you throw out, or "

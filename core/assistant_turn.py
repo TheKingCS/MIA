@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 482: bugs in the house (the model's): core/house_fixes' pantry moths and carpenter ants (no route reached
+    # them), its mosquito row widened, a new boxelder bug row; gnats in houseplants are crop_growing's
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) (?:some )?(?:moths|pantry moths|bugs) in (?:my |the |our )?pantry|there(?: are|'re) "
+                             r"(?:boxelder|box elder) bugs(?: everywhere| all over| on the house| in the house)?|how (?:do|can) (?:i|we) (?:keep|get rid of) mosquito(?:e)?s"
+                             r"(?: away)?|there(?: are|'re) carpenter ants (?:in|on) (?:the |my |our )?(?:porch|deck|house|wall|garage|shed|siding))\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) get rid of (?:fungus )?gnats in (?:my |the )?(?:house ?plants|potted plants|plants|pots)\s*[?.!]*\s*$", re.I), True),
     # sweep 481: keeping food (the model's): core/kitchen_making's rows for mold on cheese, moldy bread and the
     # fridge's temperature (no route reached them), and its deli meat row widened to an opened ham
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) eat (?:moldy|mouldy) cheese(?: if (?:i|we) cut (?:it|the mold) off)?|is it (?:ok|okay|safe) to eat "
