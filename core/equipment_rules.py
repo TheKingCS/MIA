@@ -906,6 +906,18 @@ RULES = (
      "label), ideally as you fill the can so it mixes. Run the engine 5 to 10 minutes so treated fuel reaches the "
      "carburetor, and store the tank nearly full. It keeps gas good about a year or two, but can't rescue gas already "
      "stale (a varnish smell, a dark color): drain that and take it to a hazardous waste drop-off."),
+    # sweep 495: a chainsaw that bogs down, a chain that won't move (the model's)
+    (r"\bchain ?saws?\b[^?]*\b(?:bog\w*(?: down)?|loses power|losing power|dies (?:in|when) (?:the )?cut\w*|stalls? (?:in|when) (?:the )?cut\w*)\b",
+     "A chainsaw bogging down: in the cut, it's nearly always a dull chain (it should throw chips, not dust) or "
+     "forcing it; let the saw's weight do the work. Bogging when you open the throttle: a clogged air filter (tap "
+     "and wash it), a plugged spark arrestor screen in the muffler (brush it clean), old or wrong-mix fuel, or a "
+     "dirty fuel filter in the tank. Still bogging after those, the carburetor needs cleaning or adjusting."),
+    (r"\bchain ?saw(?:'s)? chain\b[^?]*\b(?:won'?t (?:move|turn|spin)|doesn'?t (?:move|turn|spin)|not (?:moving|turning|spinning)|stuck)\b|"
+     r"\bchain ?saw\b[^?]*\b(?:runs|revs)\b[^?]*\bchain (?:won'?t|doesn'?t) (?:move|turn|spin)\b",
+     "A chainsaw chain that won't move: engine off first. Check the chain brake: push the front hand guard back "
+     "toward you to release it (it's the usual cause). Then the tension (too tight binds it) and sawdust packed "
+     "under the side cover. If the engine revs but the chain still sits, the clutch springs or the sprocket bearing "
+     "are worn or broken, a shop job or a cheap clutch kit."),
     (r"\b(?:tight|tension\w*|loose|snug)\b[^?]*\bchain ?saw chain\b|\bchain ?saw chain\b[^?]*\b(?:tight|tension\w*|loose)\b|"
      r"\bchain tension\b",
      "A chainsaw chain's tension: engine off, gloves on. Loosen the bar nuts, hold the bar's nose up, and turn the "

@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 495: the chainsaw (the model's): core/equipment_rules' air filter row (no route reached it) and new rows (a
+    # saw that bogs down, a chain that won't move); core/woods_rules' chaps row. A bare "how tight should the chain
+    # be" stays the model's (a bike's or a saw's)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) clean (?:the |my )?chain ?saw(?:'s)? air filter|(?:the |my )?chain ?saw (?:bogs|keeps bogging) down|"
+                                  r"(?:the |my )?chain ?saw(?:'s)? chain (?:won'?t|doesn'?t) (?:move|turn|spin))\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?what (?:chain ?saw )?chaps (?:do|should) (?:i|we) (?:need|get|buy)\s*[?.!]*\s*$", re.I), True),
     # sweep 494: the wood stove (the model's): core/fix_rules' smoking-stove row (offgrid_rule's route took it and had
     # nothing), and core/offgrid_rules' ash row widened to "clean the ash out"
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:wood ?)?stove is smoking (?:into|in) the (?:house|room|cabin)\s*[?.!]*\s*$", re.I), True),
