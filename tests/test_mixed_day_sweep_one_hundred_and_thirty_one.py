@@ -44,7 +44,7 @@ LAUNDERED = {
     "the washer won't drain": "A washer that won't drain: unp",
     'the clothes smell musty': 'Musty, sour towels and clothes',
     "there's a grease stain on my shirt": 'Grease or oil out of clothes: ',
-    'the whites turned gray': 'Whites that picked up color fr',
+    'the whites turned gray': 'Keeping whites white: wash the',  # gray is buildup, not a dye run: sweep 486
     'the dryer takes forever': 'A dryer slow to dry is nearly ',
     "there's blood on my shirt": 'Blood out of fabric: cold wate',
     'the clothes have static': 'Static in the laundry: it come',

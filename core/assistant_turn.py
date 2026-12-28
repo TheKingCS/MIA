@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 486: laundry (the model's, and gray whites got the dye-run answer): red wine on clothes a new core/house_fixes
+    # row, gum its older row (no route reached it), and gray or dingy whites the keeping-white row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) get (?:red )?wine (?:stains? )?(?:out of|off) (?:a |my |the )?(?:shirt|clothes|"
+                             r"tablecloth|jeans|pants|dress)|how (?:do|can) (?:i|we) get (?:chewing )?gum (?:off|out of) (?:my |the )?(?:clothes|shirt|pants|jeans))\s*[?.!]*\s*$", re.I), True),
     # sweep 485: painting (the model's): core/house_fixes' peeling paint and primer (no route reached them) and new
     # rows (paint off your hands, over wallpaper, drying, brushes, trim)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the )?paint is peeling(?: in the \w+| off the \w+)?|how (?:do|can) (?:i|we) get paint off (?:my |your )?"

@@ -2852,7 +2852,7 @@ LAUNDRY_TWO = (
      "big squirt of hair conditioner or baby shampoo, press the water out without wringing, then gently stretch it to "
      "size and let it dry flat (pinned or weighted). Next time cold water and low heat or hang to dry; a shrunk "
      "synthetic won't come back."),
-    (r"\bwhites?\b[^?]*\b(?:turned|went|came out|are) (?:pink|blue|grey|gray|dingy)\b",
+    (r"\bwhites?\b[^?]*\b(?:turned|went|came out|are) (?:pink|blue)\b",  # gray and dingy are the keeping-white row's: sweep 486
      "Whites that picked up color from a red or a new dark: don't dry them, the heat sets it. Rewash right away in "
      "cold with a color run remover (or an oxygen bleach soak for a few hours, chlorine bleach for all-cotton whites "
      "only). Keep new darks and reds apart for their first few washes."),
@@ -2902,7 +2902,7 @@ LAUNDRY_TWO = (
      "Static in clothes: take things out of the dryer while very slightly damp (overdrying causes it), dry synthetics "
      "on low or hang them, use wool dryer balls or a ball of foil in the dryer, or a dryer sheet. A quick fix: a metal "
      "hanger run over the clothes, or a little lotion on your hands."),
-    (r"\bkeep\w*\b[^?]*\bwhites? white\b|\bdingy whites\b",
+    (r"\bkeep\w*\b[^?]*\bwhites? white\b|\bdingy whites\b|\bwhites?\b[^?]*\b(?:turned|went|came out|are|look|getting) (?:grey|gray|dingy|yellow\w*)\b",
      "Keeping whites white: wash them only with whites, in the warmest water the label allows, with an oxygen "
      "bleach (like OxiClean) added; dry in the sun when you can (it bleaches). Don't overload the machine or "
      "overdose detergent (both leave them gray). Dingy ones: soak overnight in hot water with oxygen bleach."),
@@ -3132,6 +3132,12 @@ CLEANING = (
      "teaspoon of dish soap and a tablespoon of white vinegar in 2 cups of warm water, and rinse by blotting with plain "
      "water so no sugar is left to go sticky and gather dirt. Press a dry towel on it under something heavy overnight. "
      "A red punch or juice is a dye: treat it like red wine."),
+    # sweep 486: red wine on clothes (the model's)
+    (r"\b(?:red )?wine\b[^?]*\b(?:out of|off|from|on)\b[^?]*\b(?:shirt|clothes|blouse|dress|pants|jeans|tablecloth|napkin|fabric|sweater|sheets?)\b",
+     "Red wine on clothes: blot it, then rinse cold water through the back of the stain right away. Cover it with salt "
+     "or baking soda to pull it out, or soak it in a mix of a little dish soap and 3% hydrogen peroxide (whites and "
+     "colorfast fabric only; test a seam), then wash cold with an oxygen bleach. Check it before the dryer: heat sets "
+     "what's left, so repeat until it's gone. Dried in already: soak overnight in oxygen bleach."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:red )?wine (?:stains? )?(?:out of|from|off) (?:a |the |my )?(?:carpet|rug|couch)\b",
      "Red wine on carpet: blot (never rub) with a white cloth to soak up all you can. Pour a little cold water on it"
      " and blot again. Then a mix of 1 tablespoon dish soap, 1 tablespoon white vinegar and 2 cups warm water: dab o"
