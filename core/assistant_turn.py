@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 478: bread (the model's): core/kitchen_making's hooch, dense bread and a loaf spread flat (no route reached
+    # them), feeding a starter and a loaf's done temperature (widened), and new rows (dough proofed, a crisp crust,
+    # all-purpose flour for bread)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is) liquid on top of (?:my |the )?(?:sourdough )?starter|how often (?:do|should) (?:i|we) feed (?:my |the )?"
+                               r"(?:sourdough )?starter|(?:my |the )?sourdough (?:is|was|came out) (?:too )?dense|how (?:do|can) (?:i|we) (?:know|tell) (?:when|if) (?:the |my )?"
+                               r"(?:dough|bread|loaf) is (?:proofed|ready to bake)|how (?:do|can) (?:i|we) get a (?:crispy|crisp|crunchy) crust|can (?:i|we) use all[- ]purpose "
+                               r"flour for bread|why did (?:my |the )?(?:loaf|bread) spread (?:flat|out)|what temp(?:erature)? should (?:the )?bread be done at)\s*[?.!]*\s*$", re.I), True),
     # sweep 477: firewood (the model's): core/offgrid_rules' maul or axe, splitting (widened: knotty wood), a stuck wedge,
     # dry enough to burn (widened: burning wet wood) and a new row, a face cord; kindling is core/woods_rules'
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the difference between (?:an? )?(?:axe|maul) and (?:an? )?(?:axe|maul)|how (?:do|can) (?:i|we) split "

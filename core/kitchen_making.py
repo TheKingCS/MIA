@@ -257,7 +257,26 @@ RULES = (
      "just warm on your wrist), the kitchen was cold, or it needed more time. Test yeast by stirring it into warm wa"
      "ter with a pinch of sugar: it should foam within 10 minutes. Salt straight on the yeast, too much flour, or to"
      "o little kneading also weigh it down. Let it rise until doubled, not by the clock."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?(?:bread|loaf) is (?:done|baked|ready)\b",
+    # sweep 478: dough proofed, a crisp crust, all-purpose flour for bread (the model's)
+    (r"\b(?:know|tell)\b[^?]*\b(?:dough|bread|loaf|sourdough)\b[^?]*\b(?:proofed|done (?:proofing|rising)|ready to bake)\b|\b(?:over|under)[- ]?proof\w*\b(?![^?]*\bspread)|"
+     r"\bpoke test\b",
+     "Dough proofed and ready to bake: the poke test. Flour a finger and press it about half an inch in: if the dent "
+     "springs back slowly and leaves a small dimple, bake it. Springs back at once: underproofed, give it more time. "
+     "Stays put or the dough sighs and sinks: overproofed; reshape it and give it a short second rise, or bake it in a "
+     "pan. It should look about 1 1/2 to 2 times its size, puffy and light, by the dough, not the clock."),
+    (r"^(?![^?]*\b(?:pie|pizza|tart|graham|cheesecake|quiche|pot pie|cobbler|crumb)\b)(?:[^?]*\b(?:crisp\w*|crunchy|hard|better) crust\b|[^?]*\bcrust\b[^?]*\b(?:crisp\w*|crunchy|soft|too soft)\b)",  # bread's only
+     "A crisp bread crust: steam in the first 15 to 20 minutes (bake in a preheated Dutch oven with the lid on, or put "
+     "a pan of boiling water or a handful of ice cubes on the oven floor), then dry heat to finish, at 450 to 475 F. "
+     "Bake it dark, to 205 to 210 F inside, and cool it on a rack, not in a bag. Leave it in the turned-off oven "
+     "with the door cracked 10 minutes for an extra-crisp crust. A soft crust instead: brush with butter after baking."),
+    (r"\b(?:use|make|bake)\b[^?]*\ball[- ]purpose flour\b[^?]*\bbread\b|\ball[- ]purpose\b[^?]*\b(?:instead of|vs\.?|or) bread flour\b|"
+     r"\bbread flour\b[^?]*\b(?:vs\.?|or|instead of)\b[^?]*\ball[- ]purpose\b",
+     "All-purpose flour for bread: yes, it works. It has a little less protein (about 10 to 12% against bread "
+     "flour's 12 to 14%), so the loaf is a bit softer and less chewy and the dough slightly slacker: use a tablespoon "
+     "or two less water per loaf. For more chew, take out a tablespoon of flour a cup and add a tablespoon of vital "
+     "wheat gluten. Sourdough and sandwich loaves both turn out fine."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:know|tell) (?:when|if) (?:my |the )?(?:bread|loaf) is (?:done|baked|ready)\b|"
+     r"\bwhat (?:internal )?temp\w*\b[^?]*\b(?:bread|loaf)\b[^?]*\bdone\b|\b(?:bread|loaf)\b[^?]*\bdone at\b",  # a temperature: sweep 478
      "Bread is done when the inside reaches about 190 to 200 F on an instant-read thermometer (enriched breads with "
      "butter and eggs, 180 to 190 F), the crust is deep golden, and the loaf sounds hollow when you tap the bottom. "
      "Let it cool at least an hour before cutting, since it finishes setting as it cools."),
@@ -378,7 +397,7 @@ RULES = (
      "Buttermilk substitute: 1 tablespoon of lemon juice or white vinegar in a cup, filled to 1 cup with milk; let it "
      "stand 5 to 10 minutes until it curdles slightly. Or thin plain yogurt or sour cream with milk to buttermilk's "
      "thickness. Works in biscuits, pancakes and cornbread."),
-    (r"\bfeed\w*\b[^?]*\bsourdough\b|\bsourdough starter\b[^?]*\b(?:feed\w*|care|keep\w*|maintain\w*)\b",
+    (r"\bfeed\w*\b[^?]*\bsourdough\b|\bsourdough starter\b[^?]*\b(?:feed\w*|care|keep\w*|maintain\w*)\b|\bhow often\b[^?]*\bfeed\b[^?]*\bstarter\b",  # sweep 478
      "Feeding a sourdough starter: discard all but about 1/4 cup, then add equal weights of flour and water (about 1/2 "
      "cup flour and 1/4 cup water). On the counter, feed once or twice a day; it's ready to bake with when it doubles in "
      "4 to 8 hours and smells pleasantly sour. In the fridge, feed it once a week. Liquid on top (hooch) is hunger: pour "
