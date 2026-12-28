@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 500: mending and the sewing machine (the model's): core/craft_rules' breaking thread, needle and ripped seam rows
+    # (no route reached them)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?sewing machine(?:'s)? thread keeps (?:breaking|snapping)|what (?:sewing machine )?needle (?:do|should) (?:i|we) use for (?:denim|jeans|knits?|leather|canvas)|"
+                              r"how (?:do|can) (?:i|we) fix a seam that (?:came|come|has come) (?:apart|undone|open))\s*[?.!]*\s*$", re.I), True),
     # sweep 499: the hose and outdoor water (the model's): core/house_fixes' hose connection row (widened to "leaks at the
     # connection") and a new stuck hose reel row; core/crop_growing's kinking hose row (widened to "a kinked hose")
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:garden )?hose leaks at the (?:connection|faucet|spigot|end)|(?:the |my )?hose reel is (?:stuck|jammed))\s*[?.!]*\s*$", re.I), True),
