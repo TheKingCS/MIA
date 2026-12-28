@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 494: the wood stove (the model's): core/fix_rules' smoking-stove row (offgrid_rule's route took it and had
+    # nothing), and core/offgrid_rules' ash row widened to "clean the ash out"
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?(?:wood ?)?stove is smoking (?:into|in) the (?:house|room|cabin)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should|can) (?:i|we) clean (?:the |my )?ash(?:es)? out(?: of (?:the |my )?(?:wood ?)?stove)?\s*[?.!]*\s*$", re.I), True),
     # sweep 493: cleaning the house (the model's): core/house_fixes' carpet stain (pet), musty house (widened to "a musty smell
     # in the closet") and grout rows, new gum-in-hair and crayon rows; the water ring goes to core/craft_rules' own row
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:carpet|rug) has (?:a )?(?:pet|dog|cat) (?:stain|pee|urine)|how (?:do|can) (?:i|we) get gum out of (?:my |her |his |the )?hair|"

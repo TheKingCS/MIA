@@ -523,6 +523,7 @@ RULES = (
     (r"\b(?:(?:wood ?stove|stove|fireplace) )?ash(?:es)?\b[^?]*\b(?:dispose|empty|store|get rid|clean out)\b|"
      r"\bwhat (?:do|should|can) (?:i|we|you) do with (?:the |my |our )?(?:wood ?stove |stove |fireplace |wood )?ash(?:es)?\b|"
      r"\b(?:empty|dispose|clean out|get rid of|store)\w*\b[^?]*\b(?:wood ?stove |stove |fireplace )?ash(?:es)?\b|"
+     r"\bclean\w* (?:the |my )?ash(?:es)? out\b|"  # sweep 494
      r"\b(?:ash pan|ash drawer|ash bin|ash box)\b[^?]*\b(?:is |'s )?full\b",
      "Wood stove ashes: let the stove burn down, shovel them into a metal can with a tight metal lid (never plastic, a "
      "box or a bag), set on bare ground or concrete outside, at least 10 ft from the house, the deck and the woodpile. "
