@@ -520,6 +520,12 @@ RULES = (
      "one), pull it out, take the duct off the back, and run a dryer-vent brush kit (on a drill) through the duct "
      "and from outside through the wall hood; vacuum the lint trap's slot. Replace foil or vinyl duct with rigid or "
      "semi-rigid metal, as short and straight as it can go. Clothes taking two cycles is the sign it's due."),
+    # sweep 490: a smelly disposal got the jammed one's answer
+    (r"\b(?:garbage )?disposal\b(?! (?:of|options|site|area|fee))[^?]*\b(?:smell\w*|stink\w*|odou?r\w*|reeks?)\b|\b(?:smell\w*|stink\w*)\b[^?]*\bgarbage disposal\b",
+     "A smelly garbage disposal: power off, then scrub inside the rubber splash guard with an old toothbrush and dish "
+     "soap (that's where most of it lives). Grind a handful of ice cubes with a cup of salt or a few lemon peels, then "
+     "pour in 1/2 cup baking soda and a cup of vinegar, let it foam 10 minutes, and flush with hot water. Run cold "
+     "water 15 seconds after each use so nothing sits in it."),
     (r"\b(?:garbage disposal|disposer)\b|\bdisposal\b(?! (?:of|options|site|area|fee))[^?]*\b(?:jam\w*|hum\w*|stuck|"
      r"leak\w*|reset|won'?t|isn'?t|not working|broken)\b|\b(?:fix|unjam|reset)\w*\b[^?]*\b(?:the |my )?disposal\b(?! of)",
      "A garbage disposal that hums but won't turn is jammed: power off (unplug it under the sink or flip its "
@@ -2268,7 +2274,13 @@ APPLIANCES = (
      "the gas company from outside. Otherwise: let it cool, take the cap and grate off, make sure the cap sits "
      "flat, clean the burner ports and the igniter with a dry toothbrush and a pin (no water on the igniter), and dry "
      "it if it got wet (clicking without lighting is often damp). You can light it with a long match meanwhile."),
-    (r"\bmicrowave\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\b(?:heat\w*|work\w*|warm\w*)\b",
+    # sweep 490: a dishwasher that won't start (the model's; here, past the appliance exclusion)
+    (r"\bdishwasher\b[^?]*\b(?:won'?t (?:start|turn on|run|come on)|doesn'?t (?:start|turn on)|not (?:starting|turning on)|dead|no power)\b",
+     "A dishwasher that won't start: latch the door firmly (a loose latch stops it), check for a child lock or "
+     "control lock (often held 3 seconds), and that it isn't on delay start. Then power: the breaker, a GFCI under "
+     "the sink, the switch by the sink if it has one. Some reset by cutting power for a minute at the breaker. Lights "
+     "but no wash: the door switch or the control board, a repair call."),
+    (r"\bmicrowave\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\b(?:heat\w*|work\w*|warm\w*)\b|\bmicrowave\b[^?]*\bstopped (?:heat\w*|warm\w*|working)\b",  # stopped: sweep 490
      "A microwave that runs but won't heat: never open its case: the capacitor inside holds a lethal charge even "
      "unplugged. Check it isn't on a defrost or low power setting and the door shuts firmly (a door switch fault). "
      "Otherwise it's the magnetron or diode: for most over-the-counter microwaves, replacing it costs less than the "
@@ -3572,7 +3584,8 @@ HOUSE_THREE = (  # a hundred-and-fifteenth mixed day (2026-12-16): the house sai
 )
 # a warm fridge (the same day), checked with the appliances, before the exclusion that keeps an appliance's own door out
 FRIDGE_WARM = (
-    (r"\b(?:fridge|refrigerator)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:cold|cooling|getting cold|staying cold|keeping (?:things|food) cold)\b|\b(?:fridge|refrigerator)\b[^?]*\b(?:is )?(?:warm|too warm)\b",
+    (r"\bfreezer\b[^?]*\b(?:is )?(?:too )?warm\b(?![^?]*\b(?:meat|food|everything|overnight|full)\b)|\bfreezer\b[^?]*\b(?:isn'?t|not) (?:cold|freezing)\b|"  # sweep 490
+     r"\b(?:fridge|refrigerator)\b[^?]*\b(?:isn'?t|is not|not|won'?t|stopped) (?:cold|cooling|getting cold|staying cold|keeping (?:things|food) cold)\b|\b(?:fridge|refrigerator)\b[^?]*\b(?:is )?(?:warm|too warm)\b",
      "A fridge that isn't cold: check it's plugged in and the light comes on, and the dial wasn't bumped (about 37 F "
      "in the fridge, 0 F in the freezer). Then pull it out and vacuum the condenser coils (underneath or behind), "
      "check the fan beside them runs, and that the door seal holds a dollar bill. Freezer cold but the fridge warm: "

@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 490: appliances (the model's, and a smelly disposal got the jammed one's answer): core/house_fixes' microwave
+    # (widened to "stopped heating"), ice maker (no route reached it), warm fridge (widened to the freezer), and new
+    # rows (a dishwasher that won't start, a smelly disposal)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?microwave stopped (?:heating|working)|(?:the |my )?ice maker (?:isn'?t|is not|stopped|won'?t) (?:making|working)(?: ice)?|"
+                             r"(?:the |my )?dishwasher won'?t (?:start|turn on)|(?:the |my )?freezer is (?:too )?warm|(?:the |my )?freezer (?:isn'?t|is not) (?:cold|freezing))\s*[?.!]*\s*$", re.I), True),
     # sweep 489: doors and windows (the model's): core/house_fixes' drafty window (no route reached it), its storm door
     # row widened, and new rows (a sliding glass door, a window that won't open, a beeping opener, a stiff lock)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |a )?window won'?t open|there(?:'s| is) a draft (?:from|coming from|around) (?:the |my |a )?window|"
