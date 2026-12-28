@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 491: the bathroom (the model's): core/house_fixes' mold, soap scum, regrouting and shower pressure (widened
+    # to "no pressure") rows (no route reached them), and new rows (a fogged mirror, a loud fill, a loose towel bar, a
+    # musty bathroom)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is) mold on (?:the )?(?:shower )?grout|(?:the |my )?shower has (?:no|low|weak) (?:water )?pressure|"
+                             r"how (?:do|can) (?:i|we) (?:clean|get rid of) soap scum|(?:the |my )?(?:bathroom )?mirror fogs up|(?:the |my )?toilet is (?:loud|noisy) when it (?:fills|refills)|"
+                             r"how (?:do|can) (?:i|we) fix a loose towel (?:bar|rack)|(?:the |my )?bathroom smells (?:musty|damp|like mildew)|how (?:do|should) (?:i|we) regrout (?:a |the |my )?(?:shower|tub))\s*[?.!]*\s*$", re.I), True),
     # sweep 490: appliances (the model's, and a smelly disposal got the jammed one's answer): core/house_fixes' microwave
     # (widened to "stopped heating"), ice maker (no route reached it), warm fridge (widened to the freezer), and new
     # rows (a dishwasher that won't start, a smelly disposal)

@@ -305,7 +305,7 @@ RULES = (
      "O-rings: take the old part to the hardware store and match it, or the brand's replacement. Grease the O-rings "
      "with plumber's grease going back together. A drip at the base, not the spout, is the O-ring."),
     # a home-repair sweep, 2026-12-10: each went to the model
-    (r"\b(?:sinks?|drains?|bathroom|showers?|tubs?)\b[^?]*\b(?:smells?|stinks?|odou?r|sewer gas|rotten)\b",
+    (r"^(?![^?]*\b(?:musty|mildew\w*|damp|moldy|mouldy)\b)[^?]*\b(?:sinks?|drains?|bathroom|showers?|tubs?)\b[^?]*\b(?:smells?|stinks?|odou?r|sewer gas|rotten)\b",  # musty: its own row (sweep 491)
      "A sink or drain that smells: most often gunk in the drain or the overflow hole: pull the stopper and clean it, "
      "pour a kettle of hot (not boiling, for plastic pipe) water, then a half cup of baking soda and a cup of vinegar, "
      "wait 15 minutes and flush. A sewer smell from a drain that's rarely used is a dry trap: run water in it for a "
@@ -532,7 +532,29 @@ RULES = (
      "breaker), put the hex wrench in the hole on the bottom center and work it back and forth until it turns freely, "
      "pull out anything stuck with tongs (never a hand), then press the red reset button on the bottom and try it. "
      "Silent: the reset button and the breaker. Leaking from the bottom: the unit's cracked, replace it."),
-    (r"^(?![^?]*\bblood pressure\b)[^?]*?(?:\bshowers?\b[^?]*\b(?:low|weak|bad|poor)\b[^?]*\bpressure\b|\b(?:low|weak|"
+    # sweep 491: a fogged mirror, a loud fill, a loose towel bar, a musty bathroom (the model's)
+    (r"\bmirrors?\b[^?]*\b(?:fog\w*|steam\w*)\b|\b(?:fog\w*|steam\w*)\b[^?]*\bmirrors?\b",
+     "A bathroom mirror that fogs: the real fix is the fan, running during the shower and 20 minutes after (a fan "
+     "that won't hold a square of toilet paper up needs cleaning or a duct check). Quick fixes: a thin film of shaving "
+     "cream or dish soap wiped on and buffed off keeps it clear for a few weeks; a cracked door or window helps too."),
+    (r"\btoilet\b[^?]*\b(?:loud|noisy|whistl\w*|screech\w*|hiss\w*|squeal\w*|vibrat\w*)\b[^?]*\b(?:fill\w*|refill\w*|flush\w*)\b|"
+     r"\b(?:fill\w*|refill\w*)\b[^?]*\btoilet\b[^?]*\b(?:loud|noisy|whistl\w*|hiss\w*)\b",
+     "A toilet loud while it fills: an old ballcock or a worn fill valve whistles or shrieks. Shut the water, flush, "
+     "and lift off the fill valve's cap to rinse grit out; if it still sings, replace the fill valve (about $10, it "
+     "screws in, no tools for most). A partly closed supply valve can whistle too: open it all the way. Hissing that "
+     "never stops is water leaking through: the flapper."),
+    (r"\b(?:towel (?:bar|rack|ring|hook)|toilet paper holder|grab bar)s?\b[^?]*\b(?:loose|wobbl\w*|fell|falling|pulled out|came off)\b|"
+     r"\b(?:loose|wobbly)\b[^?]*\b(?:towel (?:bar|rack|ring|hook)|toilet paper holder|grab bar)s?\b",
+     "A loose towel bar: most hang on a mounting bracket held by a small set screw underneath each end. Loosen it, "
+     "lift the bar off, and tighten the bracket's screws. If they spin in the drywall, take out the anchors and use "
+     "toggle bolts or self-drilling anchors (or move it to a stud). A grab bar is different: it must go into studs or "
+     "blocking, never drywall anchors, since someone's weight will be on it."),
+    (r"\bbathroom\b[^?]*\b(?:smells? (?:musty|damp|moldy|mouldy|like mildew)|musty|mildew\w*|damp)\b",
+     "A musty bathroom: it's damp air. Run the fan during showers and 20 minutes after (check it pulls: hold toilet "
+     "paper to it), wipe the shower down or squeegee it, hang towels open and wash the bath mat and shower curtain. "
+     "Look for mildew in the grout and caulk (bleach or oxygen cleaner) and a slow leak under the sink or around the "
+     "toilet base. Under 50% humidity is the aim; a small dehumidifier helps a bathroom with no fan."),
+    (r"^(?![^?]*\bblood pressure\b)[^?]*?(?:\bshowers?\b[^?]*\b(?:low|weak|bad|poor|no)\b[^?]*\bpressure\b|\b(?:low|weak|"
      r"bad|poor)\b[^?]*\bpressure\b[^?]*\bshowers?\b)",
      "Weak pressure at one shower: soak the showerhead in a bag of white vinegar overnight (mineral scale clogs it) "
      "and clean its screen; many have a flow restrictor behind the screen, which you can check. Both hot and cold weak "
