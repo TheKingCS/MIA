@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 493: cleaning the house (the model's): core/house_fixes' carpet stain (pet), musty house (widened to "a musty smell
+    # in the closet") and grout rows, new gum-in-hair and crayon rows; the water ring goes to core/craft_rules' own row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:carpet|rug) has (?:a )?(?:pet|dog|cat) (?:stain|pee|urine)|how (?:do|can) (?:i|we) get gum out of (?:my |her |his |the )?hair|"
+                             r"how (?:do|can|should) (?:i|we) clean (?:the )?grout on (?:the |my )?floor|how (?:do|can) (?:i|we) get rid of (?:a |the )?musty smell in (?:the |my )?(?:closet|room|house|bedroom)|"
+                             r"how (?:do|can) (?:i|we) get crayon off (?:the |my )?walls?|how (?:do|can|should) (?:i|we) clean (?:a |the |my )?microfiber (?:couch|sofa))\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?there(?:'s| is) a (?:white )?water ring on (?:the |my )?(?:wood |wooden )?(?:table|dresser|desk|coffee table)\s*[?.!]*\s*$", re.I), True),
     # sweep 492: dogs and cats (the model's): core/animal_facts' barking row widened to "get the dog to stop barking"
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:get|make|teach|train) (?:the |my |our )?(?:dog|puppy|pup) to (?:stop|quit) barking\s*[?.!]*\s*$", re.I), True),
     # sweep 491: the bathroom (the model's): core/house_fixes' mold, soap scum, regrouting and shower pressure (widened

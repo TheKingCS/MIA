@@ -803,8 +803,9 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "the pan halfway through, bake on the middle rack, leave a couple of inches around pans for air, and don't line "
      "the racks or floor with foil. One side always burns, or it suddenly changed: a failing bake or broil element "
      "(a bubble or break in it), a bad igniter on gas, or a door seal that's torn."),
-    (r"^(?![^?]*\b(?:basement|crawl ?space|washer|washing machine|towels?|car|truck|fridge|dishwasher)\b)[^?]*?\b(?:house|home|room|"
-     r"closet|cabin|place)\b[^?]*\b(?:smells? musty|musty|smells? (?:like )?mildew|smells? damp)\b",
+    (r"^(?![^?]*\b(?:basement|crawl ?space|washer|washing machine|towels?|car|truck|fridge|dishwasher)\b)[^?]*?(?:\b(?:house|home|room|"
+     r"closet|cabin|place)\b[^?]*\b(?:smells? musty|musty|smells? (?:like )?mildew|smells? damp)\b|\b(?:musty|mildew) (?:smell|odou?r)\b[^?]*\b(?:"
+     r"house|home|room|closet|cabin|place)\b)",  # "a musty smell in the closet": sweep 493
      "A musty-smelling house is damp somewhere: mold or mildew growing on something wet. Find it by nose: under "
      "sinks, behind the toilet, closets on outside walls, the basement or crawl space, carpet, and the window sills. "
      "Fix the water (a leak, a dryer vented indoors, firewood stored inside, no bath fan), then keep the humidity "
@@ -3098,6 +3099,16 @@ CLEANING_TWO = (
      "Vomit on carpet: gloves on, scrape up the solids with a spatula, then cover it thickly with baking soda for 15 "
      "minutes and vacuum it. Then blot with a cloth and a tablespoon of dish soap and a tablespoon of white vinegar in "
      "2 cups of warm water, rinse with plain water, and blot dry. An enzyme cleaner takes the last smell."),
+    # sweep 493: gum in hair got the carpet's answer; crayon on a wall (the model's)
+    (r"\bgum\b[^?]*\b(?:out of|in|from) (?:my |her |his |the |their |your |a )?(?:kid'?s |child'?s |dog'?s )?hair\b",
+     "Gum out of hair: work a spoonful of peanut butter, vegetable oil, coconut oil or mayonnaise into the gum with "
+     "your fingers until it loosens and slides down the strands, comb it out with a fine comb, then shampoo. Ice "
+     "rubbed on it to harden it also helps lift it off. No scissors needed, most of the time."),
+    (r"\bcrayons?\b[^?]*\b(?:wall|walls|paint|drywall)\b|\b(?:wall|walls)\b[^?]*\bcrayons?\b",
+     "Crayon off a wall: a dab of baking soda on a damp sponge, rubbed gently, lifts most of it; a melamine eraser "
+     "(Magic Eraser) does it faster, but go light on flat paint, which it can polish shiny. A hair dryer on warm "
+     "softens heavy marks so they wipe off with a cloth. Test on a hidden spot first; WD-40 works too, then wash the "
+     "spot with dish soap."),
     (r"\bgum\b[^?]*\b(?:carpet|rug|clothes|hair|couch|fabric)\b",
      "Gum out of carpet or fabric: freeze it with ice in a bag until it's brittle, then chip it off with a spoon or "
      "butter knife. The rest: a little rubbing alcohol or a dab of peanut butter or oil worked in, then dish soap and "
