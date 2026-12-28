@@ -62,6 +62,21 @@ BIKE = (
      "bubbles. Rough the rubber around it with sandpaper, spread a thin layer of patch glue a bit wider than the "
      "patch, wait until it goes dull (a few minutes), press the patch on hard and hold it for a minute. Feel inside "
      "the tire for the thorn or glass that made the hole before you put it back."),
+    # sweep 496: a bike chain's tension, a rusty chain, a loose kickstand (the model's)
+    (r"\b(?:tight|tension\w*|loose|slack)\b[^?]*\b(?:bike|bicycle)(?:'s)? chain\b|\b(?:bike|bicycle)(?:'s)? chain\b[^?]*\b(?:tight|tension\w*|slack|loose)\b",
+     "A bike chain's tension: a bike with gears (a derailleur) sets it itself, so there's nothing to tighten; a "
+     "saggy chain there means the derailleur spring or a worn chain. A single-speed or a coaster-brake bike: about "
+     "1/2 inch of up-and-down play at the middle of the chain. Loosen the rear axle nuts, slide the wheel back until "
+     "it's right and the wheel sits straight, and tighten the nuts firmly."),
+    (r"\b(?:bike|bicycle)(?:'s)? chain\b[^?]*\brust\w*\b|\brust\w*\b[^?]*\b(?:bike|bicycle)(?:'s)? chain\b",
+     "A rusty bike chain: surface rust cleans up. Scrub it with a rag and degreaser (or a stiff brush and dish soap), "
+     "work the stiff links loose by bending them, dry it, and oil each roller, then wipe off the extra. Pitted, "
+     "orange all through, links that stay stiff or a chain that skips: replace it, about $15 to $30, and it's worth "
+     "checking the cogs too. Keep the bike out of the rain after."),
+    (r"\bkickstand\b[^?]*\b(?:loose|wobbl\w*|won'?t (?:stay|hold)|falls?|keeps falling)\b",
+     "A loose kickstand: most bolt on near the back wheel with one bolt through a plate, or two at the rear axle. "
+     "Tighten that bolt firmly with a hex key or wrench (thread locker if it keeps working loose). A bike that falls "
+     "over with it tight: the leg is too long or bent for that bike; most cut down or adjust to length."),
     (r"\b(?:fix|repair)\w*\b[^?]*\bflat\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\bflat\b",
      "A flat bike tire: open the brake if it's a rim brake, take the wheel off (quick release or the axle nuts; "
      "shift to the smallest gear first on a back wheel), and lever one side of the tire off the rim with two tire "
@@ -142,7 +157,7 @@ BIKE = (
      "A bent rim: a small wobble trues out with the spokes (ask \"how do I true a bike wheel?\"). A rim that's "
      "dented on the braking edge, cracked, or folded (tacoed) is done: it can fail under you, so replace the rim or "
      "the wheel. A badly tacoed wheel can sometimes be pushed back by hand, but only to get home slowly."),
-    (r"\b(?:raise|lower|adjust)\w*\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b",
+    (r"\b(?:raise|lower|adjust)\w*\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b|\b(?:bike|bicycle) (?:seat|saddle) is too (?:low|high)\b",  # too low: sweep 496
      "Seat height: loosen the seat post clamp, set it so that with your heel on the pedal at the bottom of the "
      "stroke your leg is straight; riding on the ball of your foot, that leaves a slight bend. Keep the post's "
      "minimum insert line hidden in the frame, line the seat up straight, and tighten the clamp."),

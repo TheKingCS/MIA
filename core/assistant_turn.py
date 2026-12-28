@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 496: the bike (the model's): core/equipment_rules' squeaky brakes, tire pressure, derailleur, chain oil and
+    # truing and seat (widened) rows (no route reached them), and new rows (the chain's tension, a rusty chain, the kickstand)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:tight|loose) should (?:a |my |the )?(?:bike|bicycle) chain be|(?:the |my )?(?:bike|bicycle) brakes (?:squeal|squeak)|"
+                                  r"how much air (?:goes |should (?:go|be) )?in (?:my |the )?(?:bike|bicycle) tires?|(?:the |my )?(?:bike|bicycle) gears are (?:skipping|slipping)|"
+                                  r"how (?:do|should|often) (?:i|we|should i) oil (?:a |my |the )?(?:bike|bicycle) chain|(?:the |my )?(?:bike|bicycle) seat is too (?:low|high)|"
+                                  r"(?:the |my )?(?:bike|bicycle) wheel (?:wobbles|is wobbly|is bent)|(?:my |the )?(?:bike|bicycle) chain is rusty|(?:the |my )?(?:bike'?s? )?kickstand is loose)\s*[?.!]*\s*$", re.I), True),
     # sweep 495: the chainsaw (the model's): core/equipment_rules' air filter row (no route reached it) and new rows (a
     # saw that bogs down, a chain that won't move); core/woods_rules' chaps row. A bare "how tight should the chain
     # be" stays the model's (a bike's or a saw's)

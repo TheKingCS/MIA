@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3195 files, 608,877 lines; 3195 files describe themselves; 30,285 of 30,432 classes and functions are documented.
+3196 files, 608,933 lines; 3196 files describe themselves; 30,288 of 30,435 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,167 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,188 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1798 files, 182,793 lines; 13,966 of 14,035 classes and functions documented
+1799 files, 182,828 lines; 13,969 of 14,038 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2050,6 +2050,7 @@
 - `tests/test_mixed_day_sweep_four_hundred_and_ninety_five.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_five.py — mixed day sweep 495, the chainsaw.
 - `tests/test_mixed_day_sweep_four_hundred_and_ninety_four.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_four.py — mixed day sweep 494, the wood stove.
 - `tests/test_mixed_day_sweep_four_hundred_and_ninety_one.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_one.py — mixed day sweep 491, the bathroom.
+- `tests/test_mixed_day_sweep_four_hundred_and_ninety_six.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_six.py — mixed day sweep 496, the bike.
 - `tests/test_mixed_day_sweep_four_hundred_and_ninety_three.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_three.py — mixed day sweep 493, the car and cleaning the house.
 - `tests/test_mixed_day_sweep_four_hundred_and_ninety_two.py`: tests/test_mixed_day_sweep_four_hundred_and_ninety_two.py — mixed day sweep 492, dogs and cats.
 - `tests/test_mixed_day_sweep_four_hundred_and_one.py`: tests/test_mixed_day_sweep_four_hundred_and_one.py — mixed day sweep 401, maple sugaring.
