@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 497: sharpening (13 of 14 answered in code): core/kitchen_making's knife sharpening row, widened to a dull knife
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:my |the |our )?(?:kitchen )?(?:knife is|knives are) (?:dull|blunt|not sharp)\s*[?.!]*\s*$", re.I), True),
     # sweep 496: the bike (the model's): core/equipment_rules' squeaky brakes, tire pressure, derailleur, chain oil and
     # truing and seat (widened) rows (no route reached them), and new rows (the chain's tension, a rusty chain, the kickstand)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:tight|loose) should (?:a |my |the )?(?:bike|bicycle) chain be|(?:the |my )?(?:bike|bicycle) brakes (?:squeal|squeak)|"

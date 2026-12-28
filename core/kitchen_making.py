@@ -807,7 +807,8 @@ RULES = (
      "wrap it in butcher paper or foil to push through. It's safe well before then, but it's tender at 195 to 205 F, "
      "when a probe slides in like butter. Rest it wrapped 1 to 2 hours (a dry cooler), then slice across the grain. "
      "Keep the smoker at 225 F or more so the meat clears the danger zone (40 to 140 F)."),
-    (r"\bsharpen\w*\b[^?]*\b(?:knife|knives)\b(?![^?]*\b(?:pocket|hunting|axe|mower|chisel|scissors)\b)",
+    (r"\bsharpen\w*\b[^?]*\b(?:knife|knives)\b(?![^?]*\b(?:pocket|hunting|axe|mower|chisel|scissors)\b)|"
+     r"^(?![^?]*\b(?:pocket|hunting|skinning|fillet|axe|mower|chisel|scissors|saw)\b)[^?]*\b(?:knife is|knives are) (?:dull|blunt|not sharp)\b",  # dull: sweep 497
      "Sharpening a kitchen knife on a whetstone: soak it if it's a water stone, start on the coarse side (about 1000 "
      "grit), and hold the blade at 15 to 20 degrees (about two stacked coins under the spine). Sweep the edge across "
      "the stone, heel to tip, until you can feel a small burr along the whole length on the other side; do the other "
