@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 484: electrical (the model's, and a space heater on an extension cord got the tool's cord answer: core/
+    # offgrid_rules now leaves it to house_fixes' never): a dead outlet (an older row no route reached), new rows (how
+    # much on one outlet, half the house out, a buzzing dimmer), and core/shop_sums' breaker for a wire gauge
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:an|the|my|one) outlet (?:stopped working|quit working|is dead|doesn'?t work|has no power)|"
+                             r"how many (?:things|devices|appliances) can (?:i|we) plug into (?:one|an?|the|a single) (?:outlet|circuit|power strip)|"
+                             r"(?:the )?(?:power|electricity) is (?:out|off) in (?:half|part) (?:of )?the (?:house|home)|(?:half|part) (?:of )?the (?:house|home) (?:has no power|lost power|is out)|"
+                             r"(?:the|my) dimmer(?: switch)? (?:buzzes|is buzzing|hums|is humming)|can (?:i|we) (?:use|plug) (?:a |an )?(?:space heater (?:into|on) (?:an |a )?"
+                             r"(?:extension cord|power strip)|(?:extension cord|power strip) for (?:a |the |my )?space heater))\s*[?.!]*\s*$", re.I), True),
     # sweep 482: bugs in the house (the model's): core/house_fixes' pantry moths and carpenter ants (no route reached
     # them), its mosquito row widened, a new boxelder bug row; gnats in houseplants are crop_growing's
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is| are) (?:some )?(?:moths|pantry moths|bugs) in (?:my |the |our )?pantry|there(?: are|'re) "

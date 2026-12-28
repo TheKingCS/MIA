@@ -2302,6 +2302,27 @@ SAFETY = (
      "A space heater: 3 ft from anything that burns (curtains, bedding, furniture, paper), on a hard level floor, "
      "never left on asleep or out of the room, with tip-over and overheat shutoff, a testing lab's mark, and away from "
      "where people walk."),
+    # sweep 484: how much on one outlet, half the house out, a buzzing dimmer (the model's)
+    (r"\bhow many (?:things|devices|appliances|plugs)\b[^?]*\b(?:outlet|receptacle|circuit|power strip)\b|\bhow much (?:can (?:i|we) )?(?:plug|put)\b[^?]*\b(?:outlet|circuit)\b|"
+     r"\boverload\w*\b[^?]*\b(?:outlet|circuit)\b",
+     "How much on one outlet: it's the circuit that counts, not the outlet. A 15 A circuit carries about 1,440 watts "
+     "steady and a 20 A one about 1,920 (80% of the breaker). Add up the watts on the label of everything on that "
+     "circuit: a space heater, hair dryer, microwave or toaster is 1,000 to 1,500 alone, so give each its own circuit. "
+     "Lamps, chargers and a TV together are fine. Never plug a power strip into a power strip, and a warm plug or "
+     "outlet means too much: unplug things."),
+    (r"\b(?:half|part|some) (?:of )?the (?:house|home|lights|outlets)\b[^?]*\b(?:out|off|no power|dead|dim)\b|"
+     r"\b(?:power|lights?|electricity)\b[^?]*\b(?:out|off|dead)\b[^?]*\b(?:half|part) (?:of )?the (?:house|home)\b|"
+     r"\blights? (?:are |go )?(?:dim|bright)\b[^?]*\b(?:other|half|some)\b",
+     "Half the house without power: check the panel for a tripped breaker first, the main too, and reset it firmly "
+     "(off, then on). If nothing's tripped, or some lights are dim while others glow too bright, it's likely a lost "
+     "leg or a loose neutral at the meter or the service: that can damage electronics and is dangerous. Turn off "
+     "sensitive things, don't open the panel, and call the power company (it's often their side, and they come "
+     "for free), then an electrician if it's yours."),
+    (r"\bdimmer\b[^?]*\b(?:buzz\w*|hum\w*|hot|warm|flicker\w*)\b|\b(?:buzz\w*|hum\w*)\b[^?]*\bdimmer\b",
+     "A buzzing dimmer: most often LED or CFL bulbs on an old dimmer made for incandescents. Use a dimmer marked "
+     "LED-compatible (C-L or ELV), bulbs marked dimmable, and set its low-end trim if it has one. Some hum at mid "
+     "settings is normal; a loud buzz, a hot faceplate (warm is normal), a burning smell or flicker that came on "
+     "suddenly: breaker off, and replace it, since a loose wire may be arcing."),
     (r"\bspace heaters?\b[^?]*\b(?:extension cords?|power strips?)\b|\b(?:extension cords?|power strips?)\b[^?]*\bspace heaters?\b",
      "A space heater never goes on an extension cord or power strip: it draws up to 12.5 amps and can melt one and "
      "start a fire. Plug it straight into a wall outlet, with nothing else big on that circuit, and feel the plug: "

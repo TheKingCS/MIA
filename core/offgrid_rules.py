@@ -565,7 +565,7 @@ RULES = (
      "off the ground, and bring in only a day or two's worth at a time, in a rack or a tote. Knock each piece before "
      "bringing it in, and burn it in that time rather than storing it indoors, where the warmth wakes the insects up. "
      "Never spray firewood with insecticide; it burns into fumes. Moving firewood far spreads pests: buy or cut it locally."),
-    (r"\bextension cords?\b[^?]*\b(?:table saw|miter saw|saw|compressor|power tools?|tools?|heater|welder)\b|"
+    (r"^(?![^?]*\bspace heaters?\b)[^?]*\bextension cords?\b[^?]*\b(?:table saw|miter saw|saw|compressor|power tools?|tools?|heater|welder)\b|"  # a space heater: house_fixes' never (sweep 484)
      r"\b(?:gauge|size)\b[^?]*\bextension cords?\b",
      "An extension cord for a tool: check the tool's amps on its plate. Up to 50 feet: 14 gauge for up to 13 amps, 12 "
      "gauge for 13 to 15 amps (most table saws, compressors and miter saws). 50 to 100 feet: 12 gauge, or 10 gauge "

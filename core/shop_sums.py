@@ -216,9 +216,18 @@ def wire_for_amps(context, words: str = "") -> str:
     """The copper wire gauge for a circuit's amps (`COPPER_AWG`, or `ALUMINUM_AWG` when he says aluminum), the
     long-run note (a run said with a comma read whole), and that
     the breaker protects the wire; said as the usual sizes, with the local code and an inspection or electrician
-    for the work."""
+    for the work. Asked the other way, a gauge with no amps ("what breaker for 12 gauge wire"), the breaker that wire
+    takes (sweep 484)."""
     said = re.sub(r"(?<=\d),(?=\d{3}\b)", "", str(words or ""))
     found = _AMPS.search(said)
+    gauge = re.search(r"\b(14|12|10|8|6|4)[- ]?(?:gauge|ga|awg)\b", said, re.I)
+    if not found and gauge:
+        aluminum = bool(re.search(r"\balumin(?:um|ium)\b", said, re.I))
+        amps = next((limit for limit, awg in (ALUMINUM_AWG if aluminum else COPPER_AWG) if awg == gauge.group(1)), None)
+        if amps:
+            return (f"{gauge.group(1)} gauge {'aluminum' if aluminum else 'copper'} wire takes a {amps} A breaker at most "
+                    "in a house: the breaker protects the wire, so never a bigger one, though a smaller one "
+                    "is always safe. Your local code and an inspection or electrician for the work.")
     if not found:
         return ("Which circuit, in amps? The usual copper sizes: 15 A on 14 gauge, 20 A on 12, 30 A on 10, 40 A on 8, "
                 "50 A on 6, 60 A on 4.")
