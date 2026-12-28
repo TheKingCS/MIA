@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 489: doors and windows (the model's): core/house_fixes' drafty window (no route reached it), its storm door
+    # row widened, and new rows (a sliding glass door, a window that won't open, a beeping opener, a stiff lock)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |a )?window won'?t open|there(?:'s| is) a draft (?:from|coming from|around) (?:the |my |a )?window|"
+                             r"(?:the |my )?garage door opener (?:beeps|keeps beeping|is beeping|chirps)|(?:my |the )?key won'?t turn in (?:the |my )?(?:lock|door)|"
+                             r"(?:the |my )?storm door (?:closes|slams) (?:too )?(?:fast|hard)|(?:the |my )?(?:sliding glass|patio|sliding) door (?:is hard to (?:open|slide)|sticks))\s*[?.!]*\s*$", re.I), True),
     # sweep 488: the roof and outside (the model's): core/house_fixes' shingle and foundation crack (no route reached
     # them) and a new row (pressure-washing siding); a leaky skylight and rotting deck boards are core/shop_facts'
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:an? shingles? (?:blew|came) off|(?:some )?shingles (?:blew|came) off|there(?:'s| is) a crack in "

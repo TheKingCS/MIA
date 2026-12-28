@@ -389,6 +389,28 @@ RULES = (
      "A squeaky door: tap each hinge pin up and out with a nail and a hammer (one at a time, door closed), wipe it, "
      "coat it with white lithium grease or petroleum jelly, and tap it back. A spray of silicone lubricant works in a "
      "pinch; skip WD-40 alone, which wears off and collects dust."),
+    # sweep 489: a sliding glass door, a window that won't open, a garage opener beeping, a stiff lock (the model's,
+    # and a patio slider got the barn door's answer)
+    (r"\b(?:sliding glass|patio|glass slider|slider|sliding) doors?\b(?![^?]*\b(?:barn|shed)\b)[^?]*\b(?:stuck|sticks|sticking|hard to (?:open|slide|move|close)|won'?t "
+     r"(?:slide|open|close|move)|drags?|grind\w*|heavy|jumps? (?:the|off))\b|\b(?:patio|sliding glass) doors?\b[^?]*\b(?:slide|track|rollers?)\b",
+     "A sliding glass door that's hard to move: vacuum the track and scrub it with a stiff brush and soapy water (grit "
+     "is most of it), then a dry silicone spray, not oil. Still heavy: the rollers. Turn the adjusting screws at the "
+     "bottom of each end of the door (behind small caps) to lift it off the track evenly. Rollers that are worn, flat "
+     "or cracked lift out with the door (two people, it's heavy) and are cheap to replace."),
+    (r"\bwindows?\b[^?]*\b(?:won'?t (?:open|go up|slide|budge|move)|stuck (?:shut|closed)|painted shut|hard to (?:open|lift|raise))\b",
+     "A window that won't open: painted shut is most common. Run a utility knife or a paint zipper along every seam "
+     "between the sash and the frame, inside and out, then tap the sash upward with the heel of your hand or a block. "
+     "Once free, clean the tracks, rub on candle wax or dry silicone, and check the locks are open and no screw or nail "
+     "is holding it. Vinyl windows: clean the tracks and check the tilt latches are seated."),
+    (r"\bgarage door opener\b[^?]*\b(?:beep\w*|chirp\w*)\b|\b(?:beep\w*|chirp\w*)\b[^?]*\bgarage door\b",
+     "A garage door opener beeping: on many newer ones it's the backup battery running low or dead (in the opener "
+     "itself, behind the light cover): replace it, usually a 12 V battery, and it stops. It can also beep when the "
+     "door is closed from an app or a timer (a warning, normal), or after a power outage while it runs on battery."),
+    (r"\b(?:key|lock)\b[^?]*\b(?:won'?t (?:turn|go in|unlock|work)|hard to turn|stiff|sticks?|sticking|frozen)\b(?![^?]*\b(?:car|truck|ignition)\b)",
+     "A key that won't turn: blow out the lock, then puff in dry graphite or a dry PTFE lock spray, and work the key "
+     "in and out a few times. Not oil or WD-40 (it gathers dust and gums it up). Frozen in winter: a lock de-icer or "
+     "the key warmed with a lighter. Still stiff: try a spare (a worn copy fails first), and a door that's sagged can "
+     "bind the bolt: lift the door and see. A lock that won't turn at all with the right key: a locksmith."),
     (r"\bdoors?\b(?! sticker| seal)[^?]*\b(?:stick(?:s|ing|y)?|stuck|rubs|rubbing|won'?t (?:close|latch|shut))\b|\b(?:sticking|stuck|swollen) doors?\b",
      "A sticking door: tighten every hinge screw first (a loose top hinge makes it sag and rub); a stripped hole takes "
      "a 3 in screw into the stud. Rubbing at the top latch side: a longer screw in the top hinge pulls it back. Swelled "
@@ -608,7 +630,7 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "keeps out drafts), and plastic over it if it's broken through. Wear gloves and eye protection near broken glass."
      " A single pane in an old wood sash can be reglazed yourself; a double-pane unit is ordered by size from a glass "
      "shop or the window maker (often under warranty)."),
-    (r"\bstorm doors?\b[^?]*\b(?:broke\w*|won'?t (?:close|latch|stay)|slams?|sagging|closer)\b",
+    (r"\bstorm doors?\b[^?]*\b(?:broke\w*|won'?t (?:close|latch|stay)|slams?|sagging|closer|closes? (?:too )?(?:fast|hard|quick\w*))\b",  # too fast: sweep 489
      "A storm door that's broken: most trouble is the closer, the tube at the top. If it slams or won't close, adjust "
      "the screw on the end of the closer, or replace the closer (cheap, two pins). If it won't latch, adjust or move "
      "the strike plate; if it sags, tighten the hinge screws into the frame. A wind chain stops it from blowing open "
