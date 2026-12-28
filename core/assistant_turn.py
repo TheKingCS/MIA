@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 499: the hose and outdoor water (the model's): core/house_fixes' hose connection row (widened to "leaks at the
+    # connection") and a new stuck hose reel row; core/crop_growing's kinking hose row (widened to "a kinked hose")
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:garden )?hose leaks at the (?:connection|faucet|spigot|end)|(?:the |my )?hose reel is (?:stuck|jammed))\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:fix|stop) a kinked (?:garden )?hose\s*[?.!]*\s*$", re.I), True),
     # sweep 498: starting the garden (13 of 14 answered in code): core/crop_growing's clay soil row (no route reached it)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?what (?:should|can|do) (?:i|we) (?:add|put|mix) (?:to|in|into) (?:my |the )?clay(?: soil)?\s*[?.!]*\s*$", re.I), True),
     # sweep 497: sharpening (13 of 14 answered in code): core/kitchen_making's knife sharpening row, widened to a dull knife

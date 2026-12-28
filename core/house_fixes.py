@@ -924,8 +924,15 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "minute until the sap softens, then wash with dish soap and warm water. Rubbing alcohol or hand sanitizer works "
      "too. A pumice or gritty hand cleaner takes the last of it. Gloves, or a rub of oil on your hands before "
      "the job, make the next time easier."),
+    # sweep 499: a stuck hose reel (the model's)
+    (r"\bhose reel\b[^?]*\b(?:stuck|won'?t (?:turn|wind|reel|spin|crank)|jammed|hard to (?:turn|crank)|leak\w*)\b",
+     "A stuck hose reel: shut the water and drain the hose (the weight of water makes it hard to turn), then check "
+     "the hose isn't jammed or crossed under itself on the drum. A crank that's stiff wants silicone spray on the "
+     "axle and the swivel; rust or grit there means taking the crank off and cleaning it. A reel leaking at the "
+     "hub: the O-rings in the swivel, sold as a kit for most."),
     (r"\b(?:leak\w*|drip\w*)\b[^?]*\bhose\b[^?]*\b(?:connection|connector|fitting|coupling|spigot|faucet|end)\b"
-     r"|\bhose\b[^?]*\b(?:connection|connector|fitting|coupling)\b[^?]*\bleak\w*\b",
+     r"|\bhose\b[^?]*\b(?:connection|connector|fitting|coupling)\b[^?]*\bleak\w*\b"
+     r"|^(?![^?]*\b(?:drain|washer|washing machine|dishwasher|radiator|dryer|heater|coolant|car|truck|fuel|air|vacuum|hydraulic|tractor)\b)[^?]*?\bhose\b[^?]*\bleak\w*\b[^?]*\b(?:at|from|by) the (?:connection|connector|fitting|coupling|spigot|faucet|end)\b",  # sweep 499
      "A leaky hose connection: the usual fix is a new rubber washer inside the female end (they're cheap in a pack, "
      "and the old one goes hard and flat). Thread it on straight and hand-tight. Still dripping: wrap the faucet's "
      "threads with plumber's tape, or check the end for a crushed or split coupling, which a clamp-on hose mender "

@@ -2168,7 +2168,7 @@ SPRING_GARDEN = (  # a spring sweep (2026-12-13): beds in spring, row covers off
      "25 psi) at the spigot, or open the faucet only a quarter turn. A single jet is a split: cut it out and "
      "join with a hose mender. Bury it under mulch so any spray stays down, and keep runs under about 100 ft so"
      " the far end gets water."),
-    (r"\b(?:garden )?hoses?\b[^?]*\b(?:keeps? kinking|kinks|kinked|kinking|tangl\w*)\b",
+    (r"\b(?:garden )?hoses?\b[^?]*\b(?:keeps? kinking|kinks|kinked|kinking|tangl\w*)\b|\b(?:fix|stop|unkink)\w* (?:a |the |my )?kinked (?:garden )?hose\b",  # a kinked hose: sweep 499
      "A hose that keeps kinking: uncoil it fully in the sun so it relaxes, and store it on a reel or loosely "
      "looped, never wrapped tight around a hook. Cheap vinyl hoses kink most; a rubber or rubber blend hose, "
      "5/8 in, barely kinks at all. A spring or kink guard at the spigot end stops the commonest kink."),
