@@ -32,7 +32,7 @@ ROUTED = {
     "there's a mouse in the house": 'Mice: seal the way in first (a',
     "there's a crack in the ceiling": 'A crack in the ceiling: a hair',
     'the water pressure is low': 'Low water pressure: one fixtur',
-    'the pipes are banging': 'Clicking or ticking in the wal',
+    'the pipes are banging': 'Banging pipes when a tap or th',  # water hammer's own row: sweep 483
     "there's frost on the inside of the windows": 'Condensation on windows means ',
     'the porch steps are rotten': 'Rotten porch steps: block them',
 }

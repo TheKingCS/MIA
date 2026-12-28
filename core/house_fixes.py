@@ -311,6 +311,14 @@ RULES = (
      "wait 15 minutes and flush. A sewer smell from a drain that's rarely used is a dry trap: run water in it for a "
      "minute. A sewer smell everywhere can be a blocked vent on the roof or a failed wax ring under a toilet. Rotten-egg "
      "smell from the hot water only is the water heater's anode."),
+    # sweep 483: pipes banging got the clicking-in-the-walls answer first
+    (r"^(?![^?]*\b(?:radiators?|steam|boiler|heat(?:ing)?)\b)(?:[^?]*\b(?:water )?pipes?\b[^?]*\b(?:bang\w*|hammer\w*|knock\w* when|shak\w*|thump\w*)\b|"
+     r"[^?]*\bwater hammer\b)",
+     "Banging pipes when a tap or the washer shuts off is water hammer: the water stops fast and slams. Fix it with a "
+     "water hammer arrester (a small screw-on or sweat-in cylinder) at the fixture that bangs, or on the washer's "
+     "hoses. Also: lower very high pressure (over 80 psi; a gauge on a hose bib tells you) with a pressure-reducing "
+     "valve, and strap loose pipes to the joists with padded clamps. An old house with air chambers: shut the main, "
+     "open the top and bottom taps to drain the lines, then refill to put air back in them."),
     (r"\b(?:click\w*|tick\w*|knock\w*|bang\w*|creak\w*|popp\w*)\b[^?]*\b(?:walls?|pipes?|ceiling|ducts?)\b|"
      r"\bpipes?\b[^?]*\b(?:bang\w*|knock\w*|hammer\w*)\b|\bwater hammer\b",
      "Clicking or ticking in the walls is most often pipes or ducts expanding and shrinking as hot water or warm air "
@@ -1439,7 +1447,7 @@ FIXTURES = (
      "ring in the sink with plumber's putty under the flange, hang the disposal and turn its ring till it locks. If it "
      "drains a dishwasher, knock the plug out of its inlet first. Connect the drain to the P-trap, wire it (or plug it "
      "into a switched outlet), run water and check every joint for leaks."),
-    (r"\bwax ring\b|\btoilet\b[^?]*\b(?:rock\w*|leak\w* at the (?:base|floor))\b",
+    (r"\bwax ring\b|\btoilet\b[^?]*\bleak\w* at the (?:base|floor)\b",  # a rocking toilet is its own row's: sweep 483
      "Replacing a toilet's wax ring: shut the water, flush and sponge the tank and bowl dry, disconnect the supply line, "
      "take off the nuts at the base, and lift the toilet straight up. Scrape off the old wax, check the flange isn't "
      "broken (a repair ring fixes it), set the new ring on the flange (wax or a wax-free foam one), lower the toilet "

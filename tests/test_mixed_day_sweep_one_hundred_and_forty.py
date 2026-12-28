@@ -23,7 +23,7 @@ from core.house_fixes import house_fix  # noqa: E402
 
 # sentence -> the start of its answer, from the probe after the fix
 ROUTED = {
-    'the pipes are banging when I shut the water off': 'Clicking or ticking in the wal',
+    'the pipes are banging when I shut the water off': 'Banging pipes when a tap or th',  # water hammer's own row: sweep 483
     "there's water under the sink": 'Water under the sink: empty th',
     'the washing machine drain overflows': "A washer's standpipe overflowi",
     'the pipes are sweating in the basement': 'Sweating pipes: cold water pip',
