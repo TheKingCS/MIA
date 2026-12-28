@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 481: keeping food (the model's): core/kitchen_making's rows for mold on cheese, moldy bread and the
+    # fridge's temperature (no route reached them), and its deli meat row widened to an opened ham
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) eat (?:moldy|mouldy) cheese(?: if (?:i|we) cut (?:it|the mold) off)?|is it (?:ok|okay|safe) to eat "
+                               r"(?:bread|cheese) with (?:a little |some )?mold(?: on it)?|what temp(?:erature)? should (?:my |the )?(?:fridge|refrigerator) be(?: set (?:at|to))?|"
+                               r"how long is (?:a |the )?(?:sliced |spiral |cooked )?ham good (?:after (?:opening|it'?s opened)|once opened))\s*[?.!]*\s*$", re.I), True),
     # sweep 480: what can go where (the model's): new core/house_fixes rows for glass, plastic, styrofoam, ceramic,
     # paper and silicone in the oven or microwave, foil in an air fryer, parchment, mason jars in the freezer, a hot
     # pan in cold water, and what goes in the dishwasher

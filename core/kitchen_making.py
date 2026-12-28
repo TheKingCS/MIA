@@ -2420,9 +2420,11 @@ STORAGE = (
      "Organizing a fridge, by temperature: ready-to-eat food and leftovers on the top shelves; dairy and eggs in the "
      "middle (not the door, the warmest spot, which is for condiments and juice); raw meat on the bottom shelf in a "
      "tray so it can't drip on anything; vegetables in the humid crisper, fruit in the low-humidity one. Oldest in front."),
-    (r"\bdeli meats?\b|\blunch ?meats?\b|\bcold cuts\b",
+    (r"\bdeli meats?\b|\blunch ?meats?\b|\bcold cuts\b|\b(?:sliced |deli |spiral |cooked )?ham\b[^?]*\b(?:after (?:opening|it'?s opened)|opened|once opened)\b|"
+     r"\bhow long\b[^?]*\b(?:opened|sliced) ham\b",  # an opened ham: sweep 481
      "Deli meat: sliced at the counter, 3 to 5 days in the fridge; a sealed package, up to 2 weeks unopened (by its "
-     "date), then 3 to 5 days once opened. Slimy, sour or off-color: out. Pregnant people and older adults heat it "
+     "date), then 3 to 5 days once opened; an opened or sliced cooked ham (spiral or whole) the same 3 to 5 days, or "
+     "freeze it for 1 to 2 months. Slimy, sour or off-color: out. Pregnant people and older adults heat it "
      "until steaming (listeria)."),
     (r"\bspices?\b[^?]*\b(?:last|go bad|expire|old)\b|\bhow long\b[^?]*\bspices?\b",
      "Spices: they don't spoil but lose flavor. Ground spices are best within 1 to 2 years, whole spices 3 to 4, dried "
