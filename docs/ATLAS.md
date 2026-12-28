@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3186 files, 608,455 lines; 3186 files describe themselves; 30,258 of 30,405 classes and functions are documented.
+3187 files, 608,494 lines; 3187 files describe themselves; 30,261 of 30,408 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,030 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,041 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1789 files, 182,508 lines; 13,939 of 14,008 classes and functions documented
+1790 files, 182,536 lines; 13,942 of 14,011 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2013,6 +2013,7 @@
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_five.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_five.py — mixed day sweep 485, painting.
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_four.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_four.py — mixed day sweep 484, electrical.
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_one.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_one.py — mixed day sweep 481, keeping food.
+- `tests/test_mixed_day_sweep_four_hundred_and_eighty_seven.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_seven.py — mixed day sweep 487, heating and cooling.
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_six.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_six.py — mixed day sweep 486, laundry.
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_three.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_three.py — mixed day sweep 483, plumbing.
 - `tests/test_mixed_day_sweep_four_hundred_and_eighty_two.py`: tests/test_mixed_day_sweep_four_hundred_and_eighty_two.py — mixed day sweep 482, bugs in the house.

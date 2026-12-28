@@ -524,7 +524,7 @@ RULES = (
     (r"\bwater heater elements?\b|\b(?:replac\w*|chang\w*|test\w*)\b[^?]*\belements?\b[^?]*\bwater heater\b",
      "Replacing a water heater element: power off at the breaker and tested dead at the element's wires with a meter (both thermostats can be live). Shut the cold supply, open a hot faucet and drain the tank below the element. Take off the cover and insulation, test the element with a multimeter (about 10 to 30 ohms is good; open or zero is bad), unscrew it with an element wrench, and put in the same wattage and voltage with a new gasket. Fill the tank fully, faucet running steady, before the power goes back on."),
     (r"\bfurnace\b[^?]*\b(?:short[- ]?cycl\w*|turns? (?:on and off|off and on)|keeps? (?:turning|shutting) off|keeps? (?:turning|"
-     r"going|cutting) (?:on and off|off and on)|cycles?)\b",  # "keeps turning on and off": sweep 370
+     r"going|cutting) (?:on and off|off and on)|cycles?|cycling)\b",  # "keeps turning on and off": sweep 370; "cycling": 487
      "A furnace short cycling (starting and stopping every few minutes): first the filter (a clogged one makes it overheat and shut off), then the thermostat (near a heat source or a draft, or its heat anticipator set wrong), blocked vents or returns, and a dirty flame sensor (gas furnaces: it lights and goes out after a few seconds; the rod can be cleaned gently with fine steel wool, power off). Beyond that, an oversized furnace or a failing limit switch: an HVAC tech. A carbon monoxide alarm in the house, and any CO alarm going off means get out."),
     (r"\bclean\w*\b[^?]*\b(?:chimney|stove ?pipe|flue)\b|\bsweep\w*\b[^?]*\b(?:chimney|flue)\b",
      "Cleaning a chimney yourself: the stove cold, a drop cloth and the stove's door taped or the damper closed, a brush sized and shaped to the flue (round or square) on flexible rods, worked up and down in sections from the roof or from below, then the soot vacuumed with a shop vac with a fine filter (never warm ash). Look for glazed, shiny creosote (it needs a pro and a chemical treatment), cracks in the liner, or loose bricks: a certified sweep's inspection once a year. On a roof: dry, with a harness on a steep one, or leave it to a sweep."),
@@ -1182,6 +1182,13 @@ HEATING = (
      "compartment pushed fully shut, since a safety switch there cuts power. A wired one with no batteries can go "
      "blank when the furnace's low-voltage fuse blows (a small fuse on its control board) or the AC's drain pan "
      "float switch trips on a backed-up drain. Still blank: the thermostat or its wiring, an HVAC call."),
+    # sweep 487: ice on a heat pump (the model's)
+    (r"\b(?:ice|frost|frozen|icing|iced)\b[^?]*\bheat ?pump\b|\bheat ?pump\b[^?]*\b(?:ice|iced|icing|icy|frost\w*|frozen|froze)\b",
+     "Ice on a heat pump: a light coat of frost in cold, damp weather is normal; it should melt off in a defrost cycle "
+     "(the fan stops and the unit steams) every 30 to 90 minutes. A thick block of ice that stays, or ice on the top: "
+     "clear snow and leaves from around it, check gutters aren't dripping on it, and pour warm (not boiling) water "
+     "over it to thaw, power off, never chipping at the fins. Ice that comes back means a failed defrost control, a "
+     "fan or low refrigerant: an HVAC call; run the emergency heat until then."),
     (r"\bheat pump\b[^?]*\b(?:blow\w*|blasting|putting out|giv\w* off) (?:cold|cool) air\b|"
      r"\b(?:cold|cool) air\b[^?]*\bheat pump\b",
      "A heat pump blowing cool air: on a cold day its air is warm, not hot (about 90 F), so it can feel cool on your "
