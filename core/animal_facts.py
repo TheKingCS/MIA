@@ -5092,7 +5092,7 @@ PETS_THREE = (
      "Leash pulling: stop the moment the leash goes tight and stand still (or turn and walk the other way); go on "
      "only when it's slack, and reward with a treat at your side when it walks there. Short, frequent sessions, a "
      "tired dog first. A front-clip harness helps while it learns; never a choke chain."),
-    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bbark\w*\b|"
+    (r"\b(?:stop|keep)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bbark\w*\b|\b(?:get|make|teach|train)\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\b(?:to )?(?:stop|quit) barking\b|"  # sweep 492
      r"\b(?:dog|puppy|pup) (?:barks|keeps barking|won'?t stop barking|is barking) at (?:everything|everyone|night|nothing|people|cars)\b",
      "Barking: find why first: boredom, alerting at the window, fear, or wanting something. More exercise and chew "
      "toys; block the view it barks at; never reward barking with attention (wait for a few seconds of quiet, then "

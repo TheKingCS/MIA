@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 492: dogs and cats (the model's): core/animal_facts' barking row widened to "get the dog to stop barking"
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:get|make|teach|train) (?:the |my |our )?(?:dog|puppy|pup) to (?:stop|quit) barking\s*[?.!]*\s*$", re.I), True),
     # sweep 491: the bathroom (the model's): core/house_fixes' mold, soap scum, regrouting and shower pressure (widened
     # to "no pressure") rows (no route reached them), and new rows (a fogged mirror, a loud fill, a loose towel bar, a
     # musty bathroom)
