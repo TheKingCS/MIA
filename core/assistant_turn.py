@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 485: painting (the model's): core/house_fixes' peeling paint and primer (no route reached them) and new
+    # rows (paint off your hands, over wallpaper, drying, brushes, trim)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the )?paint is peeling(?: in the \w+| off the \w+)?|how (?:do|can) (?:i|we) get paint off (?:my |your )?"
+                             r"(?:hands|skin)|can (?:i|we) paint over (?:the |old )?wallpaper|how long (?:does|do|will) (?:the )?paint (?:take to dry|need to dry|take)|"
+                             r"how (?:do|should) (?:i|we) clean (?:my |the )?paint ?brushes|how (?:do|should) (?:i|we) paint (?:the )?(?:trim|baseboards)|"
+                             r"do (?:i|we) need (?:a )?primer)\s*[?.!]*\s*$", re.I), True),
     # sweep 484: electrical (the model's, and a space heater on an extension cord got the tool's cord answer: core/
     # offgrid_rules now leaves it to house_fixes' never): a dead outlet (an older row no route reached), new rows (how
     # much on one outlet, half the house out, a buzzing dimmer), and core/shop_sums' breaker for a wire gauge

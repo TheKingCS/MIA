@@ -1796,6 +1796,31 @@ INTERIOR = (
      "tape, re-tape with mesh and setting compound, feather it, prime and paint. A crack that is wide, growing, "
      "sagging, or with a water stain needs its cause found first: a leak above, or a truss or joist problem (call a "
      "builder or structural engineer)."),
+    # sweep 485: paint on your hands, over wallpaper, drying, brushes, trim (the model's)
+    (r"\bpaint\b[^?]*\boff (?:of )?(?:my |your |the )?(?:hands?|skin|arms?|fingers?|face)\b|\b(?:hands?|skin)\b[^?]*\bpaint\b[^?]*\boff\b",
+     "Paint off your hands: latex (water-based) comes off with warm soapy water while it's wet, and dried with a "
+     "rub of cooking oil or baby oil, then soap. Oil-based: rub in vegetable oil or a dab of dish soap and sugar, then "
+     "wash; avoid paint thinner on skin, or wash it off quickly after. Rub lotion on first next time, or wear gloves."),
+    (r"\bpaint\w*\b[^?]*\bover (?:the |old )?wallpaper\b|\bwallpaper\b[^?]*\bpaint (?:over|on)\b",
+     "Painting over wallpaper: better to strip it, since the water in latex paint can loosen the paste and bubble the "
+     "seams. If it's tight to the wall and stripping would ruin the drywall: glue down any loose seams, prime with an "
+     "oil-based or shellac primer (not water-based), skim the seams with joint compound and sand, then paint."),
+    (r"\bhow long\b[^?]*\bpaint\b[^?]*\b(?:dry|cure|between coats|recoat)\b|\bpaint\b[^?]*\b(?:dry time|drying time|to dry)\b|"
+     r"\bwhen (?:can|should) (?:i|we) (?:do the |put on the )?(?:second|next) coat\b",
+     "Paint drying: latex is dry to the touch in about an hour and ready for a second coat in 2 to 4 hours; oil-based "
+     "takes 6 to 8 hours to touch and 24 to recoat. Cold, damp or humid air slows it down. It takes weeks to fully cure "
+     "(latex 2 to 4, oil about a week), so go gently on scrubbing and don't push furniture against it for a few days."),
+    (r"^(?![^?]*\b(?:dog|cat|horse|hair|teeth|tooth|toilet|wire|grill|bottle|makeup|brake|carbon)\b)(?:[^?]*\bclean\w*\b[^?]*\b(?:paint ?)?(?:brushes|brush|rollers?)\b|"
+     r"[^?]*\b(?:paint ?brushes?|paint rollers?)\b[^?]*\bclean\w*\b)",
+     "Cleaning paint brushes: latex, rinse in warm water with a little dish soap, working the bristles with your "
+     "fingers or a brush comb until it runs clear, then spin or shake it out and hang it or put it back in its keeper. "
+     "Oil-based, mineral spirits in a jar, then soap and water. Never down a septic: rinse into a bucket and let the "
+     "solids settle. Between coats the same day, wrap the brush or roller tight in plastic instead of washing."),
+    (r"^(?![^?]*\b(?:tape|taping)\b)[^?]*\bpaint\w*\b[^?]*\b(?:trim|baseboards?|door frames?|window frames?|casing|molding|moulding)\b",  # tape: the cutting-in row's
+     "Painting trim: clean it (a degreaser on kitchen trim), fill nail holes and caulk the gaps where it meets the "
+     "wall, sand lightly, then two thin coats of semi-gloss with a good 2 in angled brush, in long strokes with the "
+     "grain. Trim first, then walls, cutting in to the trim (or tape it if you'd rather). Glossy old oil-based trim "
+     "needs a bonding primer before latex."),
     (r"\b(?:do|should) (?:i|we|you) (?:need|use) (?:a )?primer\b|\bwhen (?:do|should) (?:i|we|you) (?:use )?prime\w*\b|\bprimer before paint\w*\b",
      "Primer: yes for new drywall or bare wood, patched spots, stains (water, smoke, marker: a stain-blocking primer), "
      "glossy surfaces, going from oil to latex, and big color changes. Not needed repainting a clean, sound wall in a "
