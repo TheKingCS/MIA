@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 502: after the holidays (the model's): new core/house_fixes rows (taking the tree down, the needles, the
+    # ornaments), core/house_fixes' old tree row (no route reached it), and a hoppin' John row in core/kitchen_making
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) take (?:down )?(?:the |my |our )?(?:christmas |xmas )?tree(?: down)?|"
+                             r"what (?:do|should|can) (?:i|we) do with (?:the |my |our )?old (?:christmas |xmas )?tree|how (?:do|can) (?:i|we) (?:clean|pick) up (?:the )?pine needles|"
+                             r"how (?:do|should) (?:i|we) (?:store|pack|put away) (?:the |my |our )?(?:christmas )?ornaments)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) (?:make|cook) hoppin'?g? john\s*[?.!]*\s*$", re.I), True),
     # sweep 501: the well and the water (the model's): core/water_system's sand (widened to "the water has sediment"),
     # cloudy well or tap water and filter rows (no route reached them), and new rows (checking the pressure tank, a
     # softener using too much salt). A bare "the water is cloudy" stays the model's (a fish tank, a pond: sweeps 84, 136)

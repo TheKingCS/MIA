@@ -1112,6 +1112,23 @@ WINTER_HOUSE = (
      "houseplant. To make it turn red again next December: cut it back to about 6 in in spring, put it outside for "
      "the summer, and from about October 1 give it 14 hours of total darkness every night (a closet or a box) for 8 "
      "to 10 weeks. Dropping leaves means too cold, too dry or too wet."),
+    # sweep 502: after the holidays (the model's): taking the tree down, the needles, the ornaments
+    (r"\b(?:take|taking|get|getting) (?:down|out|apart) (?:the |my |our )?(?:christmas |xmas |holiday )?tree\b|"
+     r"\b(?:take|taking) (?:the |my |our )?(?:christmas |xmas |holiday )?tree (?:down|out|apart)\b",
+     "Taking the tree down: ornaments and lights off first, top to bottom, straight into their boxes. A real tree: "
+     "siphon or sponge the water out of the stand, then slide a tree bag or an old sheet under it before lifting it "
+     "out, so the needles go with it. An artificial one: fluff the dust off outside, take it apart by section, and "
+     "keep the sections in the same order in the box (marked tape helps next year)."),
+    (r"\b(?:clean\w*|pick\w*|get\w*|vacuum\w*|sweep\w*)\b[^?]*\b(?:pine|tree|christmas tree|fir|spruce) needles\b",
+     "Pine needles off the floor: sweep or use the vacuum's hose without the brush roll (needles jam and dull it), "
+     "and empty it often. In carpet, a lint roller or a rubber broom or rubber glove pulls them up; sap on the floor "
+     "comes off with a little rubbing alcohol or vegetable oil on a rag. Bag the tree before you carry it out and "
+     "there are far fewer."),
+    (r"\b(?:store|storing|put away|pack|packing|wrap\w*|box\w*)\b[^?]*\b(?:christmas |xmas |holiday |glass )?ornaments?\b",
+     "Storing ornaments: wrap glass and heirloom ones each in tissue paper (never newspaper; the ink rubs off), and "
+     "set them in egg cartons, plastic cups glued into a box, or a divided ornament box, heaviest at the bottom. Keep "
+     "them somewhere that stays cool and dry, like a closet, not a hot attic or a damp basement, which melts glue and "
+     "fades paint. Label the box."),
     (r"\b(?:store|storing|put away|pack|packing|wrap|tangle\w*)\b[^?]*\b(?:christmas |holiday )?lights\b",
      "Storing Christmas lights: check each string and throw out any with cut or cracked wire. Wind each one loosely around "
      "a piece of cardboard, a hanger or a reel, plug end first, and label it (indoor, outdoor, length). Keep them in a "

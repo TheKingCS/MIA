@@ -3203,6 +3203,12 @@ HOLIDAY_TABLE = (
      "bone in a pot of bean or split pea soup; turkey in soup with the carcass for stock, a pot pie, sandwiches, "
      "turkey salad, enchiladas or a casserole with the stuffing on top. Eat them within 3 to 4 days, or freeze them "
      "in meal-size bags for 2 to 3 months."),
+    # sweep 502: hoppin' John (the model's)
+    (r"\bhoppin'?g?\b[^?]*\bjohn\b",
+     "Hoppin' John: cook 1 lb of black-eyed peas (from dried, about an hour; canned, just warm them) with a diced "
+     "onion, a little celery and garlic, and a ham hock or diced bacon or ham. Season with salt, pepper and a pinch "
+     "of red pepper, and spoon it over rice. Collards or other greens beside it, and cornbread, make the New Year's "
+     "plate."),
     # sweep 380: New Year's foods (the model's; a ham and bean soup got curing a ham)
     (r"\bblack.?eyed peas?\b",
      "Black-eyed peas: dried ones need no soaking (an hour's soak cuts the time). Rinse, cover by 2 in with water or "
