@@ -2525,6 +2525,19 @@ ENERGY = (
      "trim meets the siding (leave the bottom weep holes open). Inside, take the trim off and fill the gap between the "
      "window and the framing with low-expansion window foam, or caulk the trim to the wall. Weatherstrip the sashes; "
      "shrink film for winter on old single panes."),
+    # sweep 509: dry winter air and a smelly humidifier (the model's)
+    (r"^(?![^?]*\b(?:skin|lips?|eyes?|hair|cough|nose|throat|wood|lumber|firewood|soil|cake|bread|meat|turkey|chicken|dough|"
+     r"paint|glue|clothes|laundry)\b)[^?]*?(?:\b(?:house|home|air|room|bedroom|inside)\b[^?]*\b(?:too dry|so dry|very dry|dry air)\b|"
+     r"\b(?:add|raise|increase|get more|put)\b[^?]*\bhumidity\b(?:[^?]*\b(?:house|home|rooms?|winter|air|inside)\b|\s*[?.!]*\s*$)|\bstatic (?:shocks?|electricity)\b[^?]*\b(?:house|winter|everything)\b)",
+     "Dry winter air: aim for 30 to 40% (a cheap hygrometer tells you). A humidifier is the easy way: a cool-mist "
+     "one cleaned weekly, or one on the furnace. Without one: a pan of water on the wood stove, houseplants, air-dry "
+     "laundry inside, leave the bath water until it cools, and simmer a pot on the stove. Stop if the windows start "
+     "sweating: that's too much for the glass, and it rots sills."),
+    (r"\bhumidifier\b[^?]*\b(?:smells?|stinks?|musty|moldy|mouldy|slimy|pink|white dust|clean\w*)\b",
+     "Cleaning a humidifier: empty it daily and let it dry, and once a week soak the tank and base in white vinegar "
+     "(30 minutes, scrub the slime off), rinse, then a cap of bleach in a gallon of water for 20 minutes and rinse "
+     "well. Use distilled water if white dust settles on everything (that's the minerals in tap water), and change "
+     "the wick or filter each season. A musty one that won't come clean gets replaced: it's growing mold."),
     (r"\bclos\w*\b[^?]*\bvents?\b[^?]*\b(?:unused|empty|spare|rooms?)\b",
      "Closing vents in unused rooms: usually not: a central furnace or AC moves the same air either way, so closed "
      "vents raise duct pressure, push more air out of leaky ducts, and can freeze an AC coil or overheat a furnace. "

@@ -87,7 +87,8 @@ RULES = (
      "alarm near the stove. A roar like a train, flames or sparks from the chimney's top, or the pipe glowing is a "
      "chimney fire: shut the stove's air, get everyone out and call the fire department."),
     (r"\b(?:keep|stay|staying|keeping)\b[^?]*\bwarm\b[^?]*\b(?:without (?:power|electricity|heat)|no (?:power|"
-     r"electricity|heat)|power (?:is )?out|power outage|in an outage|(?:when|if) the power goes out|blackout)\b|\b(?:heat|warm) "
+     r"electricity|heat)|without (?:the |a )?(?:furnace|heater|heat pump)|power (?:is )?out|power outage|in an outage|(?:when|if) "
+     r"the power goes out|blackout)\b|\b(?:heat|warm) "
      r"(?:the|my|a|our) (?:house|home|room|cabin)\b[^?]*\b(?:without (?:power|electricity)|no power|power (?:is )?out|"
      r"outage)\b",
      "Keeping warm without power: pick one room (the one with a wood stove, or the smallest on the sunny side), close "

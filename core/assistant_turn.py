@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 509: the house in winter (the model's): core/house_fixes' new dry-air and humidifier rows, its older cold
+    # house and closing-vents rows, and core/fix_rules' keeping-warm row widened to without the furnace
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:house|home|air) is (?:too|so|really) dry|how (?:do|can|should) (?:i|we|you) (?:add|raise|increase) (?:the )?humidity(?: in (?:the )?(?:house|winter))?(?: in winter)?|"
+                             r"(?:the |my |our )?humidifier (?:smells|stinks|is moldy|is slimy)|how (?:do|can|should) (?:i|we|you) clean (?:the |my |a )?humidifier|"
+                             r"(?:the |my |our )?(?:house|home) is (?:always )?cold upstairs|it'?s (?:always )?cold upstairs|should (?:i|we) close (?:the )?vents in (?:the )?(?:empty|unused|spare) rooms?)\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:keep|stay) (?:the house )?warm without (?:the |a )?(?:furnace|heater|heat pump|heat))\s*[?.!]*\s*$", re.I), True),
     # sweep 508: tools and fasteners (the model's): core/house_fixes' new anchor-won't-hold and bending-nail rows, and
     # craft_rules' straight-cut row widened to a 2x4 or a board
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |a |this )?(?:wall |drywall |plastic )?anchor (?:won'?t|doesn'?t|will not) hold|(?:the |my |a )?(?:wall |drywall )?anchor (?:keeps (?:pulling|coming|spinning)(?: out| loose)?|is spinning|pulled out)|"
