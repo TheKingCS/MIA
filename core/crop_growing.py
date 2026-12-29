@@ -1131,6 +1131,18 @@ SOIL_BASICS = (
 
 
 SOIL = (
+    # sweep 516: what goes in, and worms in it (the model's)
+    (r"^\s*(?:hey mia,? )?what (?:can|should|do) (?:i|we|you) (?:put in(?:to)? (?:the |my |a )?compost|compost)(?: pile| bin)?\s*[?.!]*\s*$|"
+     r"\bwhat (?:goes|can go) (?:in|into) (?:the |my |a )?compost\b|\bwhat (?:can|can'?t|cannot) (?:i|we|you) compost\b",
+     "What goes in compost: greens (kitchen scraps, coffee grounds and filters, tea bags without plastic, eggshells, "
+     "grass clippings, garden trimmings, plant-eaters' manure with its bedding) and browns (dry leaves, straw, wood "
+     "chips and sawdust from untreated wood, shredded cardboard and plain paper), about 3 parts brown to 1 green. "
+     "Keep out: meat, bones, fish, dairy and grease (rats and smell), dog and cat waste, diseased plants, weeds gone "
+     "to seed, treated or painted wood, glossy paper and coal ash."),
+    (r"\b(?:worms?|earthworms?|red wigglers?)\b[^?]*\b(?:in|inside) (?:the |my |our )?compost(?: pile| bin| heap)?\b(?![^?]*\b(?:bin|farm)\b[^?]*\bstart)",
+     "Worms in the compost are a good sign: red wigglers and earthworms move in on their own once a pile is cool, "
+     "damp and full of food, and they finish it into rich, crumbly compost. Leave them; they'll move down out of a "
+     "hot pile and come back. Grubs or wriggling brown larvae are usually black soldier flies, also harmless."),
     (r"\bratio\b[^?]*\b(?:greens?|browns?)\b|\b(?:greens?|browns?)\b[^?]*\b(?:ratio|to (?:greens?|browns?))\b|\bc:?n ratio\b|"
      r"\bcarbon to nitrogen\b",
      "Greens to browns: about 3 parts brown (dry leaves, straw, cardboard, wood chips: carbon) to 1 part green "

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3215 files, 609,704 lines; 3215 files describe themselves; 30,345 of 30,492 classes and functions are documented.
+3216 files, 609,749 lines; 3216 files describe themselves; 30,348 of 30,495 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,419 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,436 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1818 files, 183,368 lines; 14,026 of 14,095 classes and functions documented
+1819 files, 183,396 lines; 14,029 of 14,098 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2006,6 +2006,7 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_one.py`: tests/test_mixed_day_sweep_five_hundred_and_one.py — mixed day sweep 501, the well and the water.
 - `tests/test_mixed_day_sweep_five_hundred_and_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_seven.py — mixed day sweep 507, dairy and fencing.
 - `tests/test_mixed_day_sweep_five_hundred_and_six.py`: tests/test_mixed_day_sweep_five_hundred_and_six.py — mixed day sweep 506, the generator.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_five_hundred_and_sixteen.py — mixed day sweep 516, compost.
 - `tests/test_mixed_day_sweep_five_hundred_and_ten.py`: tests/test_mixed_day_sweep_five_hundred_and_ten.py — mixed day sweep 510, seed starting.
 - `tests/test_mixed_day_sweep_five_hundred_and_thirteen.py`: tests/test_mixed_day_sweep_five_hundred_and_thirteen.py — mixed day sweep 513, plumbing and food storage.
 - `tests/test_mixed_day_sweep_five_hundred_and_three.py`: tests/test_mixed_day_sweep_five_hundred_and_three.py — mixed day sweep 503, animals in winter.

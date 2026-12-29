@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 516: compost (the model's): core/crop_growing's new what-goes-in and worms rows, and its older chicken
+    # manure row said another way
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|should) (?:i|we) (?:put in(?:to)? (?:the |my )?compost|compost)|what (?:goes|can go) (?:in|into) (?:the |my |a )?compost(?: pile| bin)?|"
+                             r"(?:are there|there are|why are there|i have|i found) (?:\w+ )?worms in (?:my |the |our )?compost(?: pile| bin)?|"
+                             r"can (?:i|we) (?:put|use|spread) chicken manure on (?:the |my )?garden)\s*[?.!]*\s*$", re.I), True),
     # sweep 515: lawn equipment (the model's): core/equipment_rules' strips row (widened: cutting uneven) and a new
     # mower-belt row
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:riding )?mower is (?:cutting|mowing) (?:uneven|unevenly|crooked|choppy)|"
