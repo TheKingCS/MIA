@@ -49,13 +49,22 @@ RULES = (
      "now: say \"the well pump quit\" and I'll walk you through it."),
     (_NOT_GAS + r"(?:[^?]*?)(?:\bgenerators?\b[^?]*\b(?:won'?t|will not|doesn'?t|does not|didn'?t|not) (?:start|run|turn over|fire|crank|stay "
      r"running|keep running)|\bgenerators?\b[^?]*\b(?:starts? (?:and|then) (?:dies|stops|quits)|dies|stalls|keeps "
-     r"stalling)\b|\b(?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z]+ )?generators? (?:start|run|starting|running)\b)",
+     r"stalling|keeps (?:shutting|cutting) (?:off|out)|keeps dying)\b|\b(?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:[a-z]+ )?generators? (?:start|run|starting|running)\b)",
      "A generator that won't start, in order: the oil (most shut off on low oil, and a slight tilt can trip the sensor: "
      "check it level); the fuel valve and the engine switch both on, and the choke on when it's cold; fresh gas (gas "
      "over a month or two old without stabilizer gums the carburetor: drain it and refill); the spark plug (pull it, "
      "clean or replace it, and check for spark against the engine block); the air filter. Unplug every load before "
      "starting. If it starts and dies, the carburetor's small jet is usually gummed: a carburetor cleaner or a rebuild "
      "kit. " + _CO),
+    # sweep 506: running but no power out of the outlets (the model's)
+    (_NOT_GAS + r"[^?]*?\bgenerators?\b[^?]*\b(?:no (?:power|electricity|output|voltage)|(?:isn'?t|not|won'?t) "
+     r"(?:putting out|making|giving|producing) (?:any )?(?:power|electricity|voltage)|outlets? (?:are|is) dead)\b",
+     "A generator that runs but puts out no power: unplug everything, then check its own breakers by the outlets "
+     "(reset any that tripped) and the GFCI outlet's reset button. Plug in a lamp you know works. Still nothing on a "
+     "running engine usually means it lost its residual magnetism, common after sitting unused: with the engine "
+     "running, plug a corded drill into an outlet, hold the trigger and spin the chuck backward by hand for a second "
+     "(called flashing the field). If that doesn't do it, the brushes or the voltage regulator (AVR) need a "
+     "small-engine shop. Never backfeed the house to test it."),
     (_NOT_GAS + r"(?:[^?]*?)(?:\b(?:chain ?saw|mower|lawn ?mower|weed ?eater|weed ?whacker|string trimmer|tiller|leaf blower|blower|small "
      r"engine|log splitter|pressure washer|four[- ]wheeler|atv|snow ?blower)\b[^?]*\b(?:won'?t|will not|doesn'?t|does "
      r"not|didn'?t) (?:start|run|turn over|fire|stay running|idle)|\b(?:chain ?saw|mower|lawn ?mower|tiller|small engine|"

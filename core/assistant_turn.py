@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 506: the generator (the model's): core/fix_rules' no-start row (widened: keeps shutting off) and a new
+    # no-power row, core/equipment_rules' new fuel stabilizer row, and running a load said the other way round
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?generator (?:keeps (?:shutting|cutting) (?:off|out)|keeps dying|has no (?:power|output|power output)|"
+                            r"(?:isn'?t|is not|won'?t) (?:putting out|making|giving) (?:any )?power|runs but (?:has|gives) no power))\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:add|put|use) (?:fuel |gas )?stabilizer (?:in|to) (?:the |my )?(?:generator(?:'s)? |mower(?:'s)? )?(?:gas|fuel|generator|mower)(?: gas)?|"
+                                  r"do (?:i|we) need (?:fuel |gas )?stabilizer(?: in (?:the |my )?(?:gas|generator|mower))?)\s*[?.!]*\s*$", re.I), True),
+    ("generator_size", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) run (?:the |my |our )?(?:fridge|refrigerator|freezer|well pump|furnace|sump pump|water heater) (?:on|off|with) (?:the |my |our |a )?generator)\s*[?.!]*\s*$", re.I), True),
     # sweep 505: snow and ice (the model's): core/house_fixes' salt-or-sand row, widened to salt on concrete and a safe melt
     # near plants; a bare "the door is frozen shut" stays the model's (sweep 71)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:use|put) (?:rock )?salt on (?:the |my |new )?concrete|will (?:rock )?salt (?:hurt|damage|ruin) (?:the |my )?concrete|"

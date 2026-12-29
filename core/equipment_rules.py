@@ -1011,6 +1011,14 @@ RULES = (
      "premix and run it a few minutes), empty and wipe the bar oil tank, clean the bar groove and oil holes, the air "
      "filter and the cooling fins, file the chain sharp, and put the scabbard on. There's no crankcase oil to change. "
      "Keep it dry, hanging or on its side as the manual shows, away from a flame."),
+    # sweep 506: fuel stabilizer, asked (the model's)
+    (r"\bstabiliz\w*\b[^?]*\b(?:gas|gasoline|fuel|generators?|mowers?|small engines?|chain ?saws?|snowblowers?)\b"
+     r"|\b(?:add|put|use|need)\b[^?]*\b(?:fuel |gas )stabiliz\w*\b",
+     "Fuel stabilizer: yes, for any gas that will sit more than a month (a generator kept for outages, the mower over "
+     "winter). Fresh gas goes stale in 1 to 3 months and gums the carburetor, ethanol gas fastest. Add it to fresh "
+     "gas when you fill the can, at the bottle's rate (about an ounce for 2 1/2 gallons), then run the engine 5 "
+     "minutes so treated gas reaches the carburetor. Treated gas keeps about a year; ethanol-free gas keeps longer. "
+     "Rotate stored cans into the truck every few months and refill."),
     (r"\b(?:stor\w*|winteriz\w*|put away)\b[^?]*\b(?:lawn ?mowers?|mowers?|tillers?|small engines?|generators?)\b"
      r"(?![^?]*\bbattery\b)",
      "Storing a mower or small engine for winter: either run it dry (or add fuel stabilizer to a full tank and run it "
