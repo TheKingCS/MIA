@@ -1156,7 +1156,9 @@ WINTER_HOUSE = (
      "more even when away, and wrap or heat-tape the pipes that froze before."),
     (r"\b(?:salt|ice melt\w*)\b[^?]*\bor\b[^?]*\b(?:sand|kitty litter|ash(?:es)?)\b|\b(?:sand|kitty litter|ash(?:es)?)\b"
      r"[^?]*\bor\b[^?]*\b(?:salt|ice melt\w*)\b|\b(?:wood )?ash(?:es)?\b[^?]*\b(?:on|for) (?:the |my )?ice\b|"  # wood ash on ice: sweep 424
-     r"\b(?:use|put|spread|throw)\b[^?]*\bsand\b[^?]*\b(?:on|for) (?:the )?(?:ice|icy)\b",  # sand alone: sweep 462
+     r"\b(?:use|put|spread|throw)\b[^?]*\bsand\b[^?]*\b(?:on|for) (?:the )?(?:ice|icy)\b|"  # sand alone: sweep 462
+     r"\b(?:salt|ice melt\w*|rock salt)\b[^?]*\b(?:on|hurt|damage|ruin)\w* (?:the |my |new )?concrete\b|"
+     r"\b(?:safe|best)\b[^?]*\b(?:melt\w* ice|ice melt\w*|de-?icer)\b[^?]*\b(?:near|around|by) (?:the |my )?(?:plants?|lawn|grass|garden|shrubs?)\b",  # sweep 505
      "Salt or sand: salt (or an ice melt) melts the ice, sand only gives grip on top of it. Rock salt works down to "
      "about 15 F; calcium or magnesium chloride far colder, and they're easier on concrete. Sand or chicken grit is "
      "better when it's too cold for salt to work, on concrete under a year old, near plants and lawns, and where "

@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 505: snow and ice (the model's): core/house_fixes' salt-or-sand row, widened to salt on concrete and a safe melt
+    # near plants; a bare "the door is frozen shut" stays the model's (sweep 71)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:use|put) (?:rock )?salt on (?:the |my |new )?concrete|will (?:rock )?salt (?:hurt|damage|ruin) (?:the |my )?concrete|"
+                             r"what(?:'s| is) (?:safe|best) (?:to use )?(?:to melt ice|for melting ice|ice melt) (?:near|around) (?:the |my )?(?:plants|lawn|grass|garden))\s*[?.!]*\s*$", re.I), True),
     # sweep 504: soups and stews (the model's): core/kitchen_making's bone broth row (widened to how long stock keeps) and
     # a new skimming-fat row; plain recipes (chili, stew, potato soup...) stay the model's (kitchen sweep three)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|will|do) (?:chicken |beef |turkey |bone )stock (?:last|keep)|"
