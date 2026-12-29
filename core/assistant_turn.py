@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 508: tools and fasteners (the model's): core/house_fixes' new anchor-won't-hold and bending-nail rows, and
+    # craft_rules' straight-cut row widened to a 2x4 or a board
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |a |this )?(?:wall |drywall |plastic )?anchor (?:won'?t|doesn'?t|will not) hold|(?:the |my |a )?(?:wall |drywall )?anchor (?:keeps (?:pulling|coming|spinning)(?: out| loose)?|is spinning|pulled out)|"
+                             r"(?:the |my )?nails? (?:keeps?|is|are) (?:bending|folding over)|why do (?:my |the )?nails (?:keep )?bend(?:ing)?)\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) cut (?:a |the |my )?(?:2 ?x ?\d+|two by \w+|board|stud|plank|sheet of plywood) straight)\s*[?.!]*\s*$", re.I), True),
     # sweep 507: fencing (the model's): core/shop_facts' sagging woven wire row, widened to tightening a sagging fence
     # and a sagging wire fence; a bare "the fence is sagging" (wood or wire?) stays the model's
     ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) tighten (?:a |the |my |our )?(?:sagging|saggy|loose|slack) (?:wire )?fence|"

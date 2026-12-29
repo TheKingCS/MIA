@@ -1984,6 +1984,18 @@ INTERIOR = (
      "self-drilling anchor about 25 to 50 lb; a molly bolt about 25 to 50 lb; a toggle or snap toggle 50 lb or more. "
      "Anything heavy or pulled outward (a TV mount, a grab bar, a shelf of books) goes into a stud. In plaster, drill "
      "first and use toggles or plastic anchors made for plaster."),
+    # sweep 508: an anchor that won't hold, and nails that bend (the model's)
+    (r"^(?![^?]*\b(?:anchor bolts?|concrete|boat|ship|kayak|canoe|tent|hoop ?house|greenhouse)\b)[^?]*?\b(?:wall |drywall |plastic )?anchors?\b[^?]*\b(?:won'?t hold|doesn'?t hold|keeps? (?:pulling|coming|spinning) "
+     r"(?:out|loose)|pulled out|spins?|spinning)\b",
+     "A wall anchor that won't hold: the hole is too big, or the anchor's too small for the load. Pull it out and "
+     "step up: a threaded self-drilling anchor, or a toggle bolt, which grips the back of the drywall and holds 50 lb "
+     "or more. For a hole now too big for anything, patch it and move over an inch. A plastic anchor that spins needs "
+     "a snug hole drilled at the size on its package. Anything heavy or pulled on goes into a stud."),
+    (r"\bnails?\b[^?]*\b(?:keeps? bending|bend\w*|bent over|folding over)\b(?![^?]*\b(?:roof|shingle|nail gun|toe ?nail|fingernail)\b)",
+     "Nails that keep bending: hit squarely, with the hammer's face flat to the nail head, and let the hammer's "
+     "weight do it from the elbow rather than the wrist. Hold the hammer near the end of the handle. A bigger or "
+     "thicker nail for hardwood, or drill a small pilot hole (a little thinner than the nail) in oak, near an end, or "
+     "in old dry lumber; rubbing the tip on wax or soap helps. Pull a bent one with the claw over a scrap block."),
     (r"\bhang\w*\b[^?]*\bheavy (?:mirror|picture|art|frame|tv|shelf)\b",
      "Hanging something heavy: into a stud with wood screws when you can. Between studs in drywall: toggle bolts "
      "(snap toggles hold 50 lb or more each in 1/2 in drywall); never plastic anchors for weight. A French cleat (two "

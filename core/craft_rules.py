@@ -148,7 +148,8 @@ def _leather_price(context) -> str:
 # sanders, a planer, a nail gun, an air compressor's size and draining, cordless batteries, a beginner's first tools,
 # hole saws, spade bits and countersinking. Checked first.
 POWER_TOOLS = (
-    (r"\bstraight\b[^?]*\bcircular saw\b|\bcircular saw\b[^?]*\bstraight\b",
+    (r"\bstraight\b[^?]*\bcircular saw\b|\bcircular saw\b[^?]*\bstraight\b|"
+     r"\bcut\w* (?:a |the |my )?(?:2 ?x ?\d+|two by \w+|board|stud|plank|plywood|sheet of plywood) straight\b",  # a 2x4: sweep 508
      "A straight cut with a circular saw: clamp a straightedge (a factory edge of plywood, a level, or a track) as a "
      "fence, offset by the distance from the blade to the edge of the saw's base. Set the blade 1/4 in below the "
      "wood, support both sides so the cut doesn't pinch, keep the cord clear, and let the saw reach full speed before "
