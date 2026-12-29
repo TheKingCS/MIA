@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 523: money basics (the model's): core/money_rules' new rent-or-buy, first credit card, IRA, impulse buying
+    # and paying a loan off early rows
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:better|smarter|cheaper) to (?:rent or buy|buy or rent)(?: a (?:house|home))?|should (?:i|we) (?:rent or buy|buy or rent|keep renting or buy)(?: a (?:house|home))?|"
+                              r"should (?:i|we) (?:get|open|apply for) (?:a |my first |another )?credit card|what(?:'s| is) (?:an |a )?(?:ira|traditional ira)|how does (?:an |a )?(?:traditional )?ira work|"
+                              r"how (?:do|can) (?:i|we) (?:stop|quit|curb|cut (?:down|back) on) impulse (?:buying|spending|purchases|shopping)|"
+                              r"should (?:i|we) pay (?:off )?(?:the |my |our )?(?:truck|car|auto|vehicle|student|personal)(?: loan| payment| note)? (?:off )?(?:early|faster|ahead))\s*[?.!]*\s*$", re.I), True),
     # sweep 522: the wood stove (the model's): core/offgrid_rules' older cardboard-in-the-stove row, asked "is it safe"
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay|alright|all right) to|(?:can|should) (?:i|we)) burn (?:some )?(?:cardboard|boxes|junk mail|pizza box(?:es)?|cereal box(?:es)?) in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|firebox)\s*[?.!]*\s*$", re.I), True),
     # sweep 521: the well and the water (the model's): core/water_system's older sand-in-the-water row; a bare "the

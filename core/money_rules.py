@@ -1470,6 +1470,35 @@ RULES = (
      "single step against identity theft.",
      "Most countries let you place a freeze, lock or fraud alert on your credit file with the credit bureaus: your "
      "consumer protection agency says how where you live.")),
+    # sweep 523: renting or buying, a first card, an IRA, impulse buying, paying a loan off early (the model's)
+    (r"\b(?:better|smarter|cheaper)\b[^?]*\bto (?:rent or buy|buy or rent)\b|\b(?:should (?:i|we)|is it better to) (?:rent or buy|buy or rent|keep renting or buy)\b|"
+     r"^\s*(?:hey mia,? )?(?:rent|renting) (?:or|vs\.?|versus) (?:buy|buying)(?: a (?:house|home))?\s*[?.!]*\s*$",
+     "Renting or buying (general guidance, not advice for your situation): buying tends to win if you'll stay 5 years "
+     "or more, have the down payment and 3 to 6 months of savings left over, and the whole monthly cost (mortgage, "
+     "taxes, insurance, upkeep of about 1 to 2% of the price a year) fits. Renting wins if you might move, would empty "
+     "your savings to buy, or the same home rents for much less than it costs to own. Buying builds equity; renting "
+     "keeps the money free and the repairs someone else's."),
+    (r"\bshould (?:i|we) (?:get|open|apply for) (?:a |my first |another )?credit card\b|\bis (?:it|a credit card) (?:a )?good (?:idea )?(?:to (?:get|have) (?:a )?credit card)?\b[^?]*\bcredit card\b",
+     "A credit card helps only if you pay the whole balance every month: then it costs nothing, builds your credit and "
+     "protects purchases better than a debit card. If a balance would carry, its interest (often 20 to 30%) costs more "
+     "than any reward. A no-fee card, used for a bill or two and paid in full on autopay, is the safe way to start; "
+     "if spending on it is a worry, a secured card or a debit card is better."),
+    (r"^\s*(?:hey mia,? )?what(?:'s| is) (?:an |a )?(?:ira|traditional ira|individual retirement account)\s*[?.!]*\s*$|\bhow does (?:an |a )?(?:traditional )?ira work\b", _us_rule(
+     "An IRA (US) is an individual retirement account: you open it yourself at a brokerage, separate from any job's "
+     "401(k), and invest inside it (often in a low-cost index fund). A traditional IRA can lower your tax now and is "
+     "taxed when you take it out in retirement; a Roth IRA is paid in after tax and comes out tax-free. Taking money "
+     "out before 59 1/2 usually costs a 10% penalty plus tax. The year's limit is on IRS.gov.",
+     _NOT_HIS_COUNTRY)),
+    (r"\b(?:stop|quit|curb|cut (?:down|back) on)\b[^?]*\bimpulse (?:buy\w*|spending|purchases?|shopping)\b|\bimpulse (?:buy\w*|spending)\b[^?]*\b(?:help|stop|problem)\b",
+     "Cutting impulse buying: wait before you buy anything not planned (24 hours, or 30 days for a big one), and most "
+     "of the want fades. Take saved cards and one-click buying off shopping sites and apps, unsubscribe from store "
+     "emails, and shop from a list. Give yourself a set fun-money amount each month so a treat is planned, not a slip. "
+     "Ask how many hours of work it costs."),
+    (r"\bshould (?:i|we) pay (?:off )?(?:the |my |our )?(?:truck|car|auto|vehicle|student|personal|mortgage|house)(?: loan| payment| note)? (?:off )?(?:early|faster|ahead)\b",  # a question only: "I want to pay off my truck early" is sweep 119's
+     "Paying a loan off early (general guidance): it's a sure return equal to its rate. Over about 7 to 8%, paying it "
+     "down usually wins; under about 4%, saving or investing the extra usually comes out ahead. First have an "
+     "emergency fund and any employer retirement match, and check the loan has no prepayment penalty. Extra payments "
+     "should go to the principal: ask the lender, or mark it on the payment."),
     (r"\bwhat(?:'s| is)\b[^?]*\bcompound(?:ing)? interest\b|\bhow does compound(?:ing)? interest work\b",
      "Compound interest is interest earning interest: each year's growth is added to what you have, and next year "
      "grows on the bigger amount. 1,000 at 7% a year is 1,070 after a year, about 1,967 after 10, 3,870 after 20 and "
