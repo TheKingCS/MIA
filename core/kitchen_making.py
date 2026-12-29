@@ -593,7 +593,8 @@ RULES = (
      r"\b(?:make|making)\b[^?]*\b(?:bone )?broth\b|\bstock from (?:bones|a carcass)\b|"
      # sweep 459: its fridge time, simmering, skimming and stock from a chicken's carcass
      r"\bhow long\b[^?]*\b(?:bone )?broth\b[^?]*\b(?:last|keep|good)\b|\bsimmer\w*\b[^?]*\b(?:bone |beef |chicken )?broth\b|"
-     r"\bskim\w*\b[^?]*\bbroth\b|\bstock from (?:a |the )?(?:chicken |turkey )?carcass\b)",
+     r"\bskim\w*\b[^?]*\bbroth\b|\bstock from (?:a |the )?(?:chicken |turkey )?carcass\b|"
+     r"\bhow long\b[^?]*\b(?:chicken |beef |turkey |bone )stock\b[^?]*\b(?:last|keep|good)\b)",  # stock: sweep 504
      "Bone broth: roast the bones (a chicken carcass or 3 to 4 lb of beef or pork bones) at 400 F for 30 to 45 minutes, "
      "put them in a big pot with an onion, carrots, celery and a splash of vinegar, cover with cold water, and keep it "
      "at a bare simmer, never boiling: chicken 12 to 24 hours, beef 24 to 48 (a slow cooker on low works). Skim the "
@@ -3124,6 +3125,11 @@ HOLIDAY_TABLE = (
      "How long pie keeps: pumpkin, pecan, sweet potato, custard and cream pies go in the fridge within 2 hours and keep "
      "3 to 4 days. Fruit pies (apple, cherry, berry) are fine on the counter, covered, for 2 days, then 2 to 3 more in "
      "the fridge. Most freeze for 2 to 3 months, except cream and meringue pies."),
+    # sweep 504: skimming the fat (the model's; plain soup and stew recipes stay the model's: kitchen sweep three)
+    (r"\bskim\w*\b[^?]*\bfat\b[^?]*\b(?:soup|stew|chili|gravy|sauce)\b|\b(?:soup|stew|chili) (?:is )?(?:too )?(?:greasy|fatty|oily)\b",
+     "Skimming fat off soup: the easiest way is to chill it; the fat sets on top and lifts off in a sheet. Hot, tilt "
+     "the pot and spoon it off the low side, or lay a paper towel on the surface for a second and lift it away; a few "
+     "ice cubes in a ladle, skimmed across the top, gather the fat on them. A fat separator cup does gravy."),
     (r"\bham bones?\b",
      "A ham bone: the start of a pot of soup. Simmer it 2 to 3 hours covered in water with an onion, carrot, celery "
      "and a bay leaf, then add split peas, navy beans or lentils (soaked beans, or peas straight in) and cook until "

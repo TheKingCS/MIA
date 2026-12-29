@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 504: soups and stews (the model's): core/kitchen_making's bone broth row (widened to how long stock keeps) and
+    # a new skimming-fat row; plain recipes (chili, stew, potato soup...) stay the model's (kitchen sweep three)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:does|will|do) (?:chicken |beef |turkey |bone )stock (?:last|keep)|"
+                               r"how (?:do|can) (?:i|we|you) (?:skim|get) (?:the )?fat off (?:the |my )?(?:soup|stew|chili))\s*[?.!]*\s*$", re.I), True),
     # sweep 503: animals in winter (the model's; "how much should I feed chickens" got "Which animal?"): core/animal_facts'
     # hen feed (and pig feed) branch widened to "how much should I feed", and the goats in winter row to froze and a heated shed
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:should|do) (?:i|we) feed (?:the |my |our )?(?:chickens|hens|layers|pigs?|hogs?)(?: in (?:the )?winter)?|"
