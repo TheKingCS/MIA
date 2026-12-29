@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 517: kitchen care (the model's): core/house_fixes' oven row (widened: burnt on the bottom) and microwave row
+    # (widened: smells), core/kitchen_making's new food-sticking-to-cast-iron row; kitchen scissors in the craft route
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?oven has (?:burnt|burned|baked[- ]on) (?:stuff|food|spills?|gunk) on the bottom|"
+                             r"(?:the |my |our )?microwave (?:smells|stinks|reeks)(?: bad| awful)?|how (?:do|can) (?:i|we|you) get (?:the |a )?smell out of (?:the |my )?microwave)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:(?:food|everything|eggs?) (?:sticks?|keeps sticking) (?:to|in) (?:my |the )?cast iron(?: pan| skillet)?|why does (?:food|everything) stick to (?:my |the )?cast iron(?: pan| skillet)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 516: compost (the model's): core/crop_growing's new what-goes-in and worms rows, and its older chicken
     # manure row said another way
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can|should) (?:i|we) (?:put in(?:to)? (?:the |my )?compost|compost)|what (?:goes|can go) (?:in|into) (?:the |my |a )?compost(?: pile| bin)?|"
@@ -10714,7 +10719,7 @@ _OWN_TOOLS = (
                               r"|how (?:do|can|should) (?:i|we|you) waterproof (?:my )?(?:boots|shoes|a jacket|my jacket|a coat)"
                               r"|how (?:do|can|should) (?:i|we|you) (?:repair|fix|resole) (?:a |my )?(?:leather )?(?:boots?|shoes)"
                               r"|how (?:do|can|should) (?:i|we|you) (?:clean|condition) (?:my )?leather(?: boots| jacket| saddle)?"
-                              r"|how (?:do|can|should) (?:i|we|you) sharpen scissors"
+                              r"|how (?:do|can|should) (?:i|we|you) sharpen (?:kitchen |sewing |fabric )?scissors"
                               r"|how (?:do|can|should) (?:i|we|you) crochet(?: a granny square)?"
                               r"|how (?:do|can|should) (?:i|we|you) make a rag rug"
                               r"|how (?:do|can|should) (?:i|we|you) fix a snag in (?:a |my )?sweater"

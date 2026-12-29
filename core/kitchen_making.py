@@ -1075,6 +1075,13 @@ FIRE = (
      "an hour, foil on the rack below, and let it cool in the oven. Three or four coats builds a good start. To keep "
      "it: cook with fat, clean it while warm (hot water and a brush or a little soap), dry it on the heat and wipe in "
      "a drop of oil. Long simmering of tomatoes or vinegar wears it; re-season if it goes dull or grey."),
+    # sweep 517: food sticking to cast iron (the model's)
+    (r"\b(?:food |eggs? |everything |it )?(?:sticks?|sticking|stuck)\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\b(?:sticks?|sticking|sticky)\b",
+     "Food sticking to cast iron: heat the pan longer before anything goes in (a few minutes on medium, until a drop "
+     "of water skitters), then add the fat and let it shimmer; put the food in and don't move it until it releases "
+     "on its own. Eggs want more fat and lower heat. Sticky or gummy patches mean too much oil baked on: scrub them "
+     "and bake a very thin coat at 450 to 500 F for an hour. Patchy or worn seasoning comes back with use: cook fatty "
+     "things (bacon, cornbread, frying) in it for a few weeks."),
     (r"\brust\w*\b[^?]*\bcast iron\b|\bcast iron\b[^?]*\brust\w*\b",
      "Rusty cast iron: scrub the rust off with steel wool or a wire brush (soak it in half vinegar, half water for "
      "an hour or two first if it's heavy, no longer), rinse, dry it on the stove until it's bone dry, then wipe a thin "

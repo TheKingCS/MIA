@@ -3540,7 +3540,9 @@ CLEANING = (
      "together in one wash, and never vinegar with bleach). Skip fabric softener on towels, use less detergent, move "
      "laundry to the dryer right away, and dry it fully. Clean the washer too (ask \"how do I clean my washing "
      "machine?\") and leave its door open between loads."),
-    (r"\bclean\w*\b (?:my |the |an |a )?oven\b(?! mitts?)|\b(?:my|the|our) oven is (?:really |so |very )?(?:dirty|filthy|greasy|caked)\b",
+    (r"\bclean\w*\b (?:my |the |an |a )?oven\b(?! mitts?)|\b(?:my|the|our) oven is (?:really |so |very )?(?:dirty|filthy|greasy|caked)\b|"
+     r"\boven\b[^?]*\b(?:has |is )?(?:burnt|burned|baked[- ]on|caked)(?: stuff| food| spills?| on)?\b[^?]*\b(?:bottom|floor|inside)\b|"
+     r"\b(?:burnt|burned|baked[- ]on)\b[^?]*\b(?:bottom|floor) of (?:the |my )?oven\b",  # burnt on the bottom: sweep 517
      "Cleaning an oven, without the harsh spray: take the racks out, spread a paste of 1/2 cup baking soda and a few "
      "tablespoons of water over the inside (not the heating element or the gas holes), leave it overnight, wipe it out "
      "with a damp cloth and a plastic scraper, then spray white vinegar where white residue is left and wipe again. "
@@ -3567,7 +3569,8 @@ CLEANING = (
      "Then work a little dish soap in warm water into what's left with a cloth, blotting from the outside in, rinse by "
      "blotting with plain water, and blot dry. A red clay stain: an enzyme or oxygen cleaner, blotted. Don't scrub hard "
      "or soak it, which pushes it into the backing."),
-    (r"\bclean\w*\b (?:a |my |the )?microwave\b",
+    (r"\bclean\w*\b (?:a |my |the )?microwave\b|\bmicrowave\b[^?]*\b(?:smells?|stinks?|reeks?|odou?r)\b|"
+     r"\b(?:smell|odou?r)\b[^?]*\b(?:out of|in) (?:the |my )?microwave\b",  # smells: sweep 517
      "Cleaning a microwave: a bowl with a cup of water and a couple of tablespoons of white vinegar or a cut lemon, "
      "microwaved 3 to 5 minutes until it steams the inside, then left shut 5 more minutes. Take the bowl out with a mitt "
      "(it's very hot, and water heated alone can boil over suddenly), and wipe it all out; the turntable goes in the "
