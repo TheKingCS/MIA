@@ -943,7 +943,18 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "hot water on it: the glass can crack. A de-icer spray, or 2 parts rubbing alcohol to 1 part water in a spray "
      "bottle, melts it fast. Frozen wipers: free them once the glass warms, never by pulling, and don't run them "
      "while stuck (it burns out the motor). Lift them off the glass before a freeze next time."),
-    (r"\bhow long\b[^?]*\b(?:warm (?:it |the \w+ |my \w+ )?up|warm up|idle|let (?:it|the \w+) run)\b",
+    # sweep 519: a defroster that isn't working (the model's)
+    (r"^(?![^?]*\b(?:freezer|fridge|refrigerator|microwave)\b)[^?]*?\b(?:rear |front |back window |windshield )?defrost(?:er)?\b[^?]*\b(?:isn'?t|is not|not|doesn'?t|does not|won'?t|stopped|quit)\b[^?]*\b(?:work\w*|clear\w*|do\w* anything)\b|"
+     r"^(?![^?]*\b(?:freezer|fridge|refrigerator|microwave)\b)[^?]*?\bdefrost(?:er)?\b[^?]*\b(?:broken|stopped working|not working|quit working)\b",
+     "A defroster not working: the front one is the heater and fan aimed at the glass: if no air comes out, a blown "
+     "fuse or a dead blower resistor (the fan works only on high) is the usual cause; if the air comes out cold, it's "
+     "the heater (low coolant or a stuck thermostat); the A/C runs with it to dry the air, so a fogged glass that "
+     "won't clear can be a weak A/C. The rear one is the grid of lines on the glass: check its fuse, then the tabs at "
+     "each side where the wires clip on (they break off; a repair kit glues them back), and a broken line shows as a "
+     "stripe that stays frosted (a grid repair paint bridges it)."),
+    (r"\bhow long\b[^?]*\b(?:warm (?:it |the \w+ |my \w+ )?up|warm up|idle|let (?:it|the \w+) run)\b|"
+     r"\bshould (?:i|we|you) (?:warm up|let (?:it|the \w+) warm up|idle) (?:the |my )?(?:car|truck|van|suv|engine)\b|"
+     r"\bshould (?:i|we|you) warm (?:the |my )?(?:car|truck|van|suv|engine) up\b",  # should I: sweep 519
      "Modern engines need about 30 seconds to a minute before you drive off, even in the cold; then drive gently for "
      "the first few miles, which warms it faster than idling. A diesel in deep cold likes a few minutes, and a block "
      "heater plugged in for 2 to 4 hours before starting is the best help below about 0 F. Never let it run in a "

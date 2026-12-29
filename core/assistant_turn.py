@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 519: the car in winter (the model's): core/truck_facts' warm-up row (widened: should I) and a new defroster
+    # row; core/equipment_rules' older snow tires row
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:warm up|warm) (?:the |my )?(?:car|truck|van|suv|engine)(?: up)?(?: (?:first|in the cold|in the morning|in winter))?|"
+                              r"(?:the |my |our )?(?:rear |front |back |windshield )?defrost(?:er)? (?:isn'?t|is not|doesn'?t|does not|won'?t|stopped|quit) (?:work\w*|clearing|clear))\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:get|buy|put on) (?:snow|winter) tires|do (?:i|we) need (?:snow|winter) tires)\s*[?.!]*\s*$", re.I), True),
     # sweep 518: laundry (the model's): core/house_fixes' older sap-on-clothes, sweat-stain and washing-pillows rows
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:the |a |some )?(?:tree |pine )?(?:sap|pitch) (?:out of|off|from) (?:my |the )?(?:clothes|shirt|pants|jeans|jacket|coat|gloves)|"
                              r"how (?:do|can|should) (?:i|we|you) (?:get rid of|remove|get out|clean) (?:a |the |my )?(?:sweat|armpit|pit|deodorant) stains?(?: out)?|"
