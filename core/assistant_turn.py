@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 515: lawn equipment (the model's): core/equipment_rules' strips row (widened: cutting uneven) and a new
+    # mower-belt row
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:riding )?mower is (?:cutting|mowing) (?:uneven|unevenly|crooked|choppy)|"
+                                  r"(?:the |my |our )?(?:riding )?(?:mower|deck|mower deck|mower drive) belt (?:came off|keeps coming off|fell off|keeps slipping|broke)|"
+                                  r"how (?:do|can|should) (?:i|we|you) put (?:the |a )?belt back on (?:the |my )?(?:riding )?mower)\s*[?.!]*\s*$", re.I), True),
     # sweep 514: baking (the model's): core/kitchen_making's starter row (widened: keeping it alive), biscuit row
     # (widened: fluffy) and a new yeast row (how long it keeps, proofing it)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) keep (?:a |my |the )?(?:sourdough )?starter (?:alive|going|healthy)|"

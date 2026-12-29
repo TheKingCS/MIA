@@ -1464,11 +1464,21 @@ SPRING_GEAR = (  # a spring sweep (2026-12-13): machines out of winter storage, 
      "Trimmer line that keeps breaking: old line goes brittle, so soak the spool in water overnight or buy fresh; use "
      "the diameter your trimmer's head says (too thin snaps); wind it tight and even, without crossing; and cut with "
      "the tip of the line, not against fences, rocks or the edge of a walk. A twisted or square line lasts longer."),
-    (r"\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|stripes|rows|tufts|patches) of (?:uncut|long) grass\b|\buncut strips\b|\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|tufts)\b",
+    (r"\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|stripes|rows|tufts|patches) of (?:uncut|long) grass\b|\buncut strips\b|\bmower\b[^?]*\b(?:leav\w*|leaves) (?:strips|tufts)\b|"
+     r"\bmower\b[^?]*\b(?:cut\w*|mow\w*) (?:uneven\w*|crooked|choppy|ragged)\b|\buneven (?:cut|mowing)\b",  # uneven: sweep 515
      "A mower leaving strips of uncut grass: overlap each pass by a third, slow down in thick grass, and mow it dry. "
      "Strips on one side: a dull or bent blade (sharpen or replace it), a deck that isn't level (check the tire "
      "pressures and the height settings on every wheel), or grass packed under the deck. Pull the plug wire before "
      "reaching under."),
+    # sweep 515: a mower's belt off (the model's)
+    (r"^(?![^?]*\b(?:serpentine|timing|truck|car|engine fan|dryer|washer|treadmill|sander)\b)[^?]*?\b(?:mower|deck|drive)\b[^?]*\bbelts?\b[^?]*\b(?:came off|comes off|coming off|keeps (?:coming|slipping|falling) off|fell off|off the pulley|slipping|broke)\b|"
+     r"\bbelts?\b[^?]*\b(?:came|keeps coming|fell) off\b[^?]*\bmower\b|\bbelt back on\b[^?]*\b(?:mower|deck)\b",
+     "A mower belt off: key out, spark plug wire off, PTO off, parking brake set. Lower the deck to its lowest, take "
+     "off the belt covers, and route the belt by the diagram on the deck (or under the seat), around the idler last, "
+     "pulled by the tensioner arm, never by hand near a pulley. If it keeps coming off: a stretched or glazed belt, a "
+     "worn idler or pulley bearing (spin each: it should be quiet and not wobble), a weak tensioner spring, a bent "
+     "belt guide, or grass packed around the pulleys. Clean the deck top and replace the belt with the exact part "
+     "number."),
     (r"\bpressure washer\b[^?]*\b(?:no|low|lost|losing|weak) pressure\b|\bpressure washer\b[^?]*\b(?:pulsing|surging)\b",
      "A pressure washer with no pressure: the water supply first, a hose with full flow and the inlet screen clean; "
      "then the nozzle (a clogged tip or the wide soap tip on), air in the pump (run it with the trigger held and no "
