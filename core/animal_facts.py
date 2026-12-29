@@ -1262,7 +1262,7 @@ STOCK = (
      "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick."),
     # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
     (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\bkeep\w* (?:the |my |our )?(?:goats?|"
-     r"sheep) warm\b|\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*)\b|"
+     r"sheep) warm\b|\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*|froze|frozen|heated (?:shed|barn|pen))\b|"  # froze, heated: sweep 503
      r"\b(?:winter|cold)\b[^?]*\b(?:goats?|sheep)\b)",  # how cold is too cold stays COLD's
      "Goats and sheep in winter: a dry, draft-free shelter open away from the wind (they handle cold well, but not wet "
      "and wind), deep dry bedding, and plenty of good hay: digesting it keeps them warm, so feed more in cold snaps. "
@@ -5673,7 +5673,7 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     winter, `COOP_COLD`: sweep 404, before "what can it eat" takes scratch or a frozen egg, and dogs in winter, `DOGS_COLD`:
     sweep 410, and goats', `GOATS_COLD`: sweep 418):
     worming, the coop and a pig's
-    feed by their words, a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
+    feed by their words ("how much do they eat", "how much feed" or "how much should I feed": sweep 503), a flock's feed for the hens said, else his own ("my flock": core/flock.py), weaning, space and weight (space first: "how big a cage" or "how big should a rabbit hutch be" is a cage) by the animal or its
     young, then the rest; "should I get goats or pigs?" side by side (`compare`, only when asked as a choice: "should
     I get", or "or" with "better" or "which") and "what animals should I start with?" (`START_WITH`) first; before
     all, a deer's fawns (`DEER`: fawns or carrying asked, no farm animal named), the fryers a doe or so many raise a year (`rabbits_a_year`, her litters or young a year asked any way, never
@@ -5764,7 +5764,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\bclean\w*\b[^?]*\bcoop\b|\bcoop\b[^?]*\bclean\w*\b|\bdeep litter\b", said, re.I):
         return COOP_CLEANING
     if re.search(r"\b(?:pigs?|hogs?|feeder pigs?)\b", said, re.I) and re.search(
-            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
+            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b|"
+            r"\bhow much (?:should|do|can) (?:i|we) feed\b", said, re.I):  # sweep 503
         return PIG_FEED
     if re.search(r"\b(?:chickens?|hens?|flock|coop)\b", said, re.I) and re.search(r"\bwater\w*\b[^?]*\bfreez\w*|"
                                                                                 r"\bfreez\w*\b[^?]*\bwater", said, re.I):
@@ -5785,7 +5786,8 @@ def say(context, words: str = "", today: Optional[date] = None) -> str:
     if re.search(r"\b(?:bees?|hives?|beehives?)\b", said, re.I) and re.search(r"\bwinter\w*\b|\bto bed\b", said, re.I):
         return BEES_WINTER
     if re.search(r"\b(?:chickens?|hens?|layers?|flock)\b", said, re.I) and re.search(
-            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b", said, re.I):
+            r"\bhow much (?:feed )?(?:do|does|will|should)\b[^?]*\beat\b|\bhow much feed\b|"
+            r"\bhow much (?:should|do|can) (?:i|we) feed\b", said, re.I):  # "how much should I feed chickens": sweep 503
         fed = feed_for(said)  # the number he said first ("25 hens in my flock"), else his own flock's
         mine = 0 if fed else (_my_hens(context) if re.search(r"\b(?:my|our) (?:flock|hens|chickens|layers)\b", said,
                                                              re.I) else 0)

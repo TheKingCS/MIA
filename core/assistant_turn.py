@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 503: animals in winter (the model's; "how much should I feed chickens" got "Which animal?"): core/animal_facts'
+    # hen feed (and pig feed) branch widened to "how much should I feed", and the goats in winter row to froze and a heated shed
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:should|do) (?:i|we) feed (?:the |my |our )?(?:chickens|hens|layers|pigs?|hogs?)(?: in (?:the )?winter)?|"
+                                r"(?:the |my |our )?(?:goats?|sheep)'?s? water(?: bucket| trough)? (?:froze|is frozen|keeps freezing)|do (?:my |the )?(?:goats|sheep) need a heated (?:shed|barn))\s*[?.!]*\s*$", re.I), True),
     # sweep 502: after the holidays (the model's): new core/house_fixes rows (taking the tree down, the needles, the
     # ornaments), core/house_fixes' old tree row (no route reached it), and a hoppin' John row in core/kitchen_making
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) take (?:down )?(?:the |my |our )?(?:christmas |xmas )?tree(?: down)?|"
