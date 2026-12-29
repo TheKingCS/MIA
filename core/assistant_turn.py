@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 510: seed starting (the model's): core/crop_growing's heat-mat row, widened to how warm the mix should be;
+    # testing old seeds (germination now optional) in the planting route above
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:warm|hot) should (?:the |my )?(?:seed[- ]starting (?:mix|soil)|seed trays?|soil for (?:seeds|germination)) be|"
+                             r"what temperature do (?:seeds|tomato seeds|pepper seeds) need to germinate)\s*[?.!]*\s*$", re.I), True),
     # sweep 509: the house in winter (the model's): core/house_fixes' new dry-air and humidifier rows, its older cold
     # house and closing-vents rows, and core/fix_rules' keeping-warm row widened to without the furnace
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:house|home|air) is (?:too|so|really) dry|how (?:do|can|should) (?:i|we|you) (?:add|raise|increase) (?:the )?humidity(?: in (?:the )?(?:house|winter))?(?: in winter)?|"
@@ -9200,7 +9204,7 @@ _OWN_TOOLS = (
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
                              r"how deep (?:do|should) (?:i|you) (?:plant|sow) (?:the |my )?seeds"
                              r"|how (?:do|can|should) (?:i|we|you) save (?:my own )?(?:garden |vegetable |tomato |bean )?seeds"
-                             r"|how (?:do|can|should) (?:i|we|you) (?:test|check) (?:old )?seeds? (?:for )?germination|are my old seeds (?:still )?good"
+                             r"|how (?:do|can|should) (?:i|we|you) (?:test|check) (?:old )?seeds?(?: (?:for )?germination)?|are my old seeds (?:still )?good"
                              r"|how (?:do|can|should) (?:i|we|you) prune (?:my )?tomato(?:es| plants)?|should (?:i|you) (?:pinch|take) off (?:the )?tomato suckers|what are tomato suckers"
                              r"|how (?:do|can|should) (?:i|we|you) trellis (?:my )?(?:cucumbers|melons|pole beans|peas)"
                              r"|how often should (?:i|we) fertilize (?:my |the )?(?:garden|vegetables)"

@@ -1408,7 +1408,9 @@ GARDEN_HOW = (
      "tomato seeds with their gel into a jar of water for 3 days to ferment, then rinse and dry. Squash, corn and "
      "cucumbers cross with others nearby. Dry the seed fully, label it, and store it cool, dark and dry, a sealed jar "
      "in the fridge best."),
-    (r"\b(?:test|check)\w*\b (?:old )?seeds? (?:for )?germinat\w*\b|\bgermination test\b|\b(?:are|is) my (?:old )?seeds? "
+    (r"\b(?:test|check)\w*\b (?:old )?seeds? (?:for )?germinat\w*\b|\bgermination test\b|"
+     r"\b(?:test|check)\w* (?:the |my )?old seeds?\s*[?.!]*\s*$|"  # "how do I test old seeds": sweep 510
+     r"\b(?:are|is) my (?:old )?seeds? "
      r"(?:still )?(?:good|viable)\b",
      "Testing seed: roll 10 seeds in a damp paper towel, put it in a plastic bag in a warm spot (70 to 80 F), and check "
      "after the days to sprout on the packet (often 5 to 10). 8 sprouted is 80%: sow as usual. 5 is 50%: sow twice as "
@@ -2502,7 +2504,9 @@ _STARTS = r"\b(?:seedlings?|seedling's|starts|transplants|seed ?trays?|flats|soi
 SEEDLINGS_THREE = (  # a hundred-and-sixtieth mixed day (2026-12-17): seed starting said as it is; checked first of all, each
     # sweep 383: planning the garden in January (each went to the model)
     # sweep 403: seed starting indoors (each went to the model)
-    (r"\b(?:need|use|want)\b[^?]*\b(?:a )?(?:heat|heating|seedling) mats?\b|\bheat mats?\b[^?]*\b(?:need|worth|for seeds?)\b",
+    (r"\b(?:need|use|want)\b[^?]*\b(?:a )?(?:heat|heating|seedling) mats?\b|\bheat mats?\b[^?]*\b(?:need|worth|for seeds?)\b|"
+     r"\bhow (?:warm|hot)\b[^?]*\b(?:seed[- ]starting (?:mix|soil)|seed trays?|germinat\w*)\b|"
+     r"\b(?:temperature|temp)\b[^?]*\b(?:to germinate|for germinat\w*|seed[- ]starting mix)\b",  # how warm: sweep 510
      "A heat mat: worth it for warm-weather crops started in a cool room. Peppers, tomatoes, eggplant and melons "
      "sprout fastest at 75 to 85 F soil, and peppers can sit for weeks in a cold room. Lettuce, onions, brassicas and "
      "most flowers don't need one. Use it with a thermostat if you can, and take the tray off as soon as most have "
