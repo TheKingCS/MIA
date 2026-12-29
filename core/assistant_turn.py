@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 518: laundry (the model's): core/house_fixes' older sap-on-clothes, sweat-stain and washing-pillows rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:the |a |some )?(?:tree |pine )?(?:sap|pitch) (?:out of|off|from) (?:my |the )?(?:clothes|shirt|pants|jeans|jacket|coat|gloves)|"
+                             r"how (?:do|can|should) (?:i|we|you) (?:get rid of|remove|get out|clean) (?:a |the |my )?(?:sweat|armpit|pit|deodorant) stains?(?: out)?|"
+                             r"(?:can|should|how (?:do|can|should)) (?:i|we|you) wash (?:a |my |the )?pillows?)\s*[?.!]*\s*$", re.I), True),
     # sweep 517: kitchen care (the model's): core/house_fixes' oven row (widened: burnt on the bottom) and microwave row
     # (widened: smells), core/kitchen_making's new food-sticking-to-cast-iron row; kitchen scissors in the craft route
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?oven has (?:burnt|burned|baked[- ]on) (?:stuff|food|spills?|gunk) on the bottom|"
