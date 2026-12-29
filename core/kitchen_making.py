@@ -289,7 +289,8 @@ RULES = (
      "gets easier), then knead on a lightly floured counter: push away with the heel of your hand, fold back, turn a"
      " quarter, for about 10 minutes. Add as little extra flour as you can; slightly sticky dough makes better bread"
      ". Or skip kneading: a wetter dough left 12 to 18 hours does the work itself."),
-    (r"\bwhy (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense)\b|\bbiscuits (?:are|were|came out) (?:so |too )?(?:flat|dense|hard)\b",
+    (r"\bwhy (?:are|were|did) (?:my |the )?biscuits (?:so )?(?:flat|spread|not rise|hard|dense)\b|\bbiscuits (?:are|were|came out) (?:so |too )?(?:flat|dense|hard)\b|"
+     r"\b(?:make|get)\b[^?]*\bbiscuits\b[^?]*\b(?:fluffy|fluffier|rise|rise higher|tall|taller|flaky|flakier)\b",  # fluffy: sweep 514
      "Flat biscuits: the butter got warm (keep it and the buttermilk cold, and work fast), the dough was handled too"
      " much, the baking powder was old (it should fizz in hot water), or you twisted the cutter (press straight down"
      "). Bake them touching each other in a hot oven, 425 to 450 F, so they push each other up."),
@@ -397,7 +398,8 @@ RULES = (
      "Buttermilk substitute: 1 tablespoon of lemon juice or white vinegar in a cup, filled to 1 cup with milk; let it "
      "stand 5 to 10 minutes until it curdles slightly. Or thin plain yogurt or sour cream with milk to buttermilk's "
      "thickness. Works in biscuits, pancakes and cornbread."),
-    (r"\bfeed\w*\b[^?]*\bsourdough\b|\bsourdough starter\b[^?]*\b(?:feed\w*|care|keep\w*|maintain\w*)\b|\bhow often\b[^?]*\bfeed\b[^?]*\bstarter\b",  # sweep 478
+    (r"\bfeed\w*\b[^?]*\bsourdough\b|\bsourdough starter\b[^?]*\b(?:feed\w*|care|keep\w*|maintain\w*)\b|\bhow often\b[^?]*\bfeed\b[^?]*\bstarter\b|"  # sweep 478
+     r"^(?![^?]*\b(?:car|truck|engine|motor|mower|tractor|battery|fire|charcoal|lawn|solenoid)\b)[^?]*?\b(?:keep|maintain|care for)\b[^?]*\b(?:sourdough )?starter\b[^?]*\b(?:alive|going|healthy)\b",  # alive: sweep 514
      "Feeding a sourdough starter: discard all but about 1/4 cup, then add equal weights of flour and water (about 1/2 "
      "cup flour and 1/4 cup water). On the counter, feed once or twice a day; it's ready to bake with when it doubles in "
      "4 to 8 hours and smells pleasantly sour. In the fridge, feed it once a week. Liquid on top (hooch) is hunger: pour "
@@ -1212,6 +1214,14 @@ BAKING = (
      "A big hole under the crust (a flying crust): the top dried out while it proofed, or it was underproofed and the "
      "dough tore under the crust in the oven. Cover the dough while it rises, shape without trapping air under the top, "
      "and let it proof a little longer."),
+    # sweep 514: yeast's life and proofing it (the model's)
+    (r"^(?![^?]*\b(?:infections?|nutritional|vaginal|thrush|skin|ears?|dogs?|cats?)\b)[^?]*?(?:\bhow long\b[^?]*\byeast\b[^?]*\b(?:last|keep|good)\b|\bproof\w*\b[^?]*\byeast\b|\byeast\b[^?]*\b(?:still good|dead|expired|alive)\b|"
+     r"\b(?:test|check)\w*\b[^?]*\byeast\b)",
+     "Yeast keeps until the date on the packet unopened (about 2 years); opened, 4 months in the fridge or 6 in the "
+     "freezer, sealed. To proof (test) it: 1/4 cup of warm water, 105 to 110 F (warm on your wrist, not hot), a "
+     "pinch of sugar, the yeast stirred in; in 5 to 10 minutes it should be foamy and smell of bread. Flat and still "
+     "means dead: start again with fresh. Instant yeast can go straight into the flour, but proofing still tells you "
+     "an old jar is alive."),
     (r"\bdough\b[^?]*\b(?:won'?t|didn'?t|isn'?t|not|never) (?:rise|rising|rose|double)\w*\b",
      "Dough that won't rise: the yeast is dead (old, or killed by water over about 120 F), the kitchen's cold, or the "
      "dough's too stiff or salty. Proof yeast in warm water with a pinch of sugar first: no foam in 10 minutes, it's "

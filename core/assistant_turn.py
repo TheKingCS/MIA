@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 514: baking (the model's): core/kitchen_making's starter row (widened: keeping it alive), biscuit row
+    # (widened: fluffy) and a new yeast row (how long it keeps, proofing it)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) keep (?:a |my |the )?(?:sourdough )?starter (?:alive|going|healthy)|"
+                               r"how long (?:does|will|do) (?:dry |instant |active dry )?yeast (?:last|keep)|how (?:do|can|should) (?:i|we|you) (?:proof|test|check) (?:the )?yeast|is (?:my |the )?yeast (?:still good|dead)|"
+                               r"how (?:do|can) (?:i|we|you) (?:make|get) (?:my )?biscuits (?:fluffy|fluffier|to rise|taller|flaky|flakier))\s*[?.!]*\s*$", re.I), True),
     # sweep 513: plumbing and food storage (all but one in code): onions going soft, core/offgrid_rules' stored-onions row
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?onions are (?:going soft|getting soft))\s*[?.!]*\s*$", re.I), True),
     # sweep 512: firewood (the model's): core/offgrid_rules' older stuck-maul and firewood-bugs rows, said another way
