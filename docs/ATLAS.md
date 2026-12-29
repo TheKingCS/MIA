@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3220 files, 609,919 lines; 3220 files describe themselves; 30,360 of 30,507 classes and functions are documented.
+3221 files, 609,949 lines; 3221 files describe themselves; 30,363 of 30,510 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,490 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,494 lines; 13,867 of 13,945 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1823 files, 183,512 lines; 14,041 of 14,110 classes and functions documented
+1824 files, 183,538 lines; 14,044 of 14,113 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2015,6 +2015,7 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_three.py`: tests/test_mixed_day_sweep_five_hundred_and_three.py — mixed day sweep 503, animals in winter.
 - `tests/test_mixed_day_sweep_five_hundred_and_twelve.py`: tests/test_mixed_day_sweep_five_hundred_and_twelve.py — mixed day sweep 512, firewood.
 - `tests/test_mixed_day_sweep_five_hundred_and_twenty.py`: tests/test_mixed_day_sweep_five_hundred_and_twenty.py — mixed day sweep 520, woodworking.
+- `tests/test_mixed_day_sweep_five_hundred_and_twenty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_twenty_one.py — mixed day sweep 521, the well and the water.
 - `tests/test_mixed_day_sweep_five_hundred_and_two.py`: tests/test_mixed_day_sweep_five_hundred_and_two.py — mixed day sweep 502, after the holidays.
 - `tests/test_mixed_day_sweep_forty.py`: The fortieth mixed day sweep: 30 small engine and yard machine troubles said as they are.
 - `tests/test_mixed_day_sweep_forty_eight.py`: The forty-eighth mixed day sweep: pests and cleaning troubles said as they are.

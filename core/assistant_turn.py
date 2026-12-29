@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 521: the well and the water (the model's): core/water_system's older sand-in-the-water row; a bare "the
+    # pump keeps cycling" stays the model's (a sump, pool or heat pump as likely as the well's)
+    ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is) (?:some )?(?:sand|grit) in (?:the |my |our )?(?:well )?(?:water|faucets?|taps?|toilet tank)|"
+                              r"(?:i'?m |we'?re )?getting (?:sand|grit) in (?:the |my |our )?(?:well )?water|why is there (?:sand|grit) in (?:the |my |our )?(?:well )?water)\s*[?.!]*\s*$", re.I), True),
     # sweep 520: woodworking (the model's): core/craft_rules' knot row (widened: fill a knot hole), new stain-too-dark
     # and dent rows, and its older glass-smooth finish row
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?stain (?:is|came out|went on) (?:way |too |much )*(?:too )?dark|how (?:do|can) (?:i|we|you) lighten (?:the |a )?(?:wood )?stain|"
