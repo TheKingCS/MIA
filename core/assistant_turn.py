@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 522: the wood stove (the model's): core/offgrid_rules' older cardboard-in-the-stove row, asked "is it safe"
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay|alright|all right) to|(?:can|should) (?:i|we)) burn (?:some )?(?:cardboard|boxes|junk mail|pizza box(?:es)?|cereal box(?:es)?) in (?:the |my |our |a )?(?:wood ?stove|stove|fireplace|firebox)\s*[?.!]*\s*$", re.I), True),
     # sweep 521: the well and the water (the model's): core/water_system's older sand-in-the-water row; a bare "the
     # pump keeps cycling" stays the model's (a sump, pool or heat pump as likely as the well's)
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:there(?:'s| is) (?:some )?(?:sand|grit) in (?:the |my |our )?(?:well )?(?:water|faucets?|taps?|toilet tank)|"
