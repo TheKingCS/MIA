@@ -2156,7 +2156,8 @@ RULES = (
     # the orchard's care (a bee and orchard sweep, 2026-12-11: each went to the model)
     (r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\b(?:not|no|never|won'?t|doesn'?t|isn'?t)\b[^?]*"
      r"\b(?:fruit\w*|produc\w*|bear\w*|bloom\w*|flower\w*|apples|pears|peaches)\b|"
-     r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\bdidn'?t (?:fruit|bear|bloom|produce)\b",
+     r"\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees?\b[^?]*\bdidn'?t (?:fruit|bear|bloom|produce)\b|"
+     r"\b(?:didn'?t|won'?t|doesn'?t|isn'?t)\b[^?]*\b(?:apple|pear|peach|plum|cherry|apricot|fruit)\s+trees? (?:fruit|bear|produce|producing|flower|bloom)\b",  # why didn't my: sweep 524
      "A fruit tree that won't fruit, the usual reasons in order: too young (apples on standard roots take 6 to 10 "
      "years, dwarfs 2 to 4: ask \"how long until apple trees bear?\"), no pollinator (most apples need another "
      "variety blooming at the same time within about 100 ft; a crabapple counts), too much nitrogen (lush green "

@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 524: the orchard (the model's): core/land_rules' older won't-fruit row (widened: why didn't my) and thinning row
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:didn'?t|won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:apple|pear|peach|plum|cherry|fruit) trees? (?:fruit|bear|produce|producing|flower|bloom)(?: this year| anymore)?|"
+                             r"(?:my |the |our )?(?:apple|pear|peach|plum|cherry|fruit) trees? (?:won'?t|isn'?t|didn'?t|doesn'?t) (?:fruit|bear|producing|produce)(?: this year)?|"
+                             r"(?:should|how (?:do|can|should)) (?:i|we) thin (?:the |my |out (?:the )?)?(?:apples|pears|peaches|plums|fruit))\s*[?.!]*\s*$", re.I), True),
     # sweep 523: money basics (the model's): core/money_rules' new rent-or-buy, first credit card, IRA, impulse buying
     # and paying a loan off early rows
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:better|smarter|cheaper) to (?:rent or buy|buy or rent)(?: a (?:house|home))?|should (?:i|we) (?:rent or buy|buy or rent|keep renting or buy)(?: a (?:house|home))?|"
