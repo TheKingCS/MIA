@@ -199,7 +199,8 @@ COLD = (
      "upside down in a root cellar at 32 to 40 F and 90%+ humidity, or wrap each head in newspaper on a shelf: 3 to "
      "4 months. Its smell travels, so keep it away from apples and out of the house's cellar if you can. Peel off "
      "outer leaves that go bad; the inside is fine. In mild places, mulch heavily and leave it in the garden."),
-    (r"\bonions?\b[^?]*\b(?:stor\w*|keep\w*|winter)\b|\b(?:stor\w*|keep\w*)\b[^?]*\bonions?\b",
+    (r"\bonions?\b[^?]*\b(?:stor\w*|keep\w*|winter)\b|\b(?:stor\w*|keep\w*)\b[^?]*\bonions?\b|"
+     r"^\s*(?:the |my |our )?onions are (?:going soft|getting soft)\s*[?.!]*\s*$",  # sweep 513
      "Storing onions over winter: cure them first: pull them when the tops fall over, dry them in an airy, shaded "
      "spot 2 to 3 weeks until the necks are tight and the skins papery. Then keep them cool and dry: 32 to 40 F and "
      "60 to 70% humidity, in mesh bags, braids or slatted crates, away from potatoes (each spoils the other). "

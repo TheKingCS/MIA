@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 513: plumbing and food storage (all but one in code): onions going soft, core/offgrid_rules' stored-onions row
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?onions are (?:going soft|getting soft))\s*[?.!]*\s*$", re.I), True),
     # sweep 512: firewood (the model's): core/offgrid_rules' older stuck-maul and firewood-bugs rows, said another way
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:splitting )?(?:maul|axe|wedge) keeps (?:getting )?stuck|"
                                 r"there are (?:bugs|beetles|insects|ants) in (?:the |my )?(?:fire ?wood|wood ?pile))\s*[?.!]*\s*$", re.I), True),
