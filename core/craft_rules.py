@@ -921,7 +921,7 @@ EPOXY = (
      "A live-edge epoxy table: the slab dried and flattened, bark and loose wood off, cracks and voids sealed with a "
      "thin epoxy coat, a mold with sheathing tape around it, deep pour epoxy in the voids or along an edge, then "
      "flattened, sanded and finished like a river table. Clamp the slab down; it floats."),
-    (r"\bknots?\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bknots?\b",
+    (r"\bknots?\b[^?]*\bepoxy\b|\bepoxy\b[^?]*\bknots?\b|\bfill\w*\b[^?]*\b(?:a |the )?(?:knot ?holes?|knots)\b(?![^?]*\b(?:rope|tie|hair|muscle)\b)",  # fill: sweep 520
      "Filling knots with epoxy: clean out loose bits, tape the back if the knot goes through, warm the epoxy so it "
      "flows in, overfill a little, pop bubbles with heat, and let it cure. Black pigment or coffee grounds make it look "
      "like the knot. Sand flush once cured."),
@@ -2444,6 +2444,19 @@ WOODTURN = (
      "Time between coats, by finish (always check the can): water-based poly 2 to 4 hours; oil-based poly 12 to 24; "
      "shellac about an hour; lacquer 30 minutes to an hour; boiled linseed a day; pure tung oil 2 to 3 days. Cold or "
      "humid air slows all of them. It's ready when a light sanding makes powder, not gummy balls."),
+    # sweep 520: stain too dark, and clamp marks and dents (the model's)
+    (r"^(?![^?]*\b(?:walnut|brownies?|cookies?|cake|bread|toast|teeth|tooth|carpet|shirt|clothes|deck|coffee|tea|wine|blood|grease|rust|water|sweat|urine|pee|ink)\b)[^?]*?\bstain\b[^?]*\b(?:too dark|darker than|came out dark|way too dark)\b|"
+     r"\b(?:lighten|lightening)\b[^?]*\b(?:the |a |my )?(?:wood )?stain\b",
+     "Stain too dark: while it's still wet, wipe hard with a rag damp with mineral spirits (oil stain) or water "
+     "(water-based) and much of it lifts. Dry: scrub with mineral spirits and fine steel wool, or sand back lightly "
+     "(it's in the surface, so don't cut through a veneer). Next time, test on a scrap of the same board, wipe it off "
+     "sooner, use a pre-stain conditioner, or thin it with clear base. A finish won't lighten it."),
+    (r"\bclamp (?:marks?|dents?|stains?)\b|\b(?:dents?|dings?)\b[^?]*\b(?:in|on|out of) (?:the |my |a )?(?:wood|board|table|tabletop|top|floor|desk|project)\b|"
+     r"\bsteam\w*\b[^?]*\bdents?\b",
+     "A dent or clamp mark in bare wood: wet it, lay a damp cloth over it and press a hot iron on the cloth for a few "
+     "seconds; the steam swells the crushed fibers back up. Repeat, let it dry, then sand. A cut or torn spot won't "
+     "come back that way: it needs filler. Dark clamp stains are steel reacting with the glue and the wood's tannin "
+     "(oak, walnut): oxalic acid wood bleach takes them out. Next time pad the jaws and wipe squeeze-out."),
     (r"\bblotch\w*\b|\bsplotch\w*\b",
      "Blotchy stain: pine, cherry, maple and birch soak stain unevenly. Prevent it with a pre-stain conditioner or a "
      "thin washcoat of shellac (1 lb cut) before the stain, or use a gel stain, which sits on top; test on scrap first. "

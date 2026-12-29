@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 520: woodworking (the model's): core/craft_rules' knot row (widened: fill a knot hole), new stain-too-dark
+    # and dent rows, and its older glass-smooth finish row
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?stain (?:is|came out|went on) (?:way |too |much )*(?:too )?dark|how (?:do|can) (?:i|we|you) lighten (?:the |a )?(?:wood )?stain|"
+                              r"how (?:do|can|should) (?:i|we|you) fill (?:a |the )?(?:knot ?holes?|knots)(?: in (?:the |a )?(?:wood|board))?|"
+                              r"how (?:do|can) (?:i|we|you) get (?:a )?(?:really |glass[- ])?smooth finish(?: on (?:the |a )?wood)?|"
+                              r"(?:the )?clamp marks? (?:won'?t|will not) come out|how (?:do|can) (?:i|we|you) (?:get rid of|remove|fix) (?:the )?(?:clamp marks?|a dent in (?:the )?wood))\s*[?.!]*\s*$", re.I), True),
     # sweep 519: the car in winter (the model's): core/truck_facts' warm-up row (widened: should I) and a new defroster
     # row; core/equipment_rules' older snow tires row
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:warm up|warm) (?:the |my )?(?:car|truck|van|suv|engine)(?: up)?(?: (?:first|in the cold|in the morning|in winter))?|"
