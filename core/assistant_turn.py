@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 512: firewood (the model's): core/offgrid_rules' older stuck-maul and firewood-bugs rows, said another way
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:splitting )?(?:maul|axe|wedge) keeps (?:getting )?stuck|"
+                                r"there are (?:bugs|beetles|insects|ants) in (?:the |my )?(?:fire ?wood|wood ?pile))\s*[?.!]*\s*$", re.I), True),
     # sweep 511: tires (the model's): core/equipment_rules' older tube and wheelbarrow rows and new ones (a bead,
     # sealant, a sidewall, cracked tires); a wheelbarrow tire's pressure stays the model's
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:patch|fix|repair) (?:an |a |the |my )?(?:inner )?tube|"
