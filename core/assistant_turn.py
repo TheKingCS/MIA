@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 507: fencing (the model's): core/shop_facts' sagging woven wire row, widened to tightening a sagging fence
+    # and a sagging wire fence; a bare "the fence is sagging" (wood or wire?) stays the model's
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) tighten (?:a |the |my |our )?(?:sagging|saggy|loose|slack) (?:wire )?fence|"
+                             r"(?:the |my |our )?wire fence is (?:sagging|slack|loose))\s*[?.!]*\s*$", re.I), True),
     # sweep 506: the generator (the model's): core/fix_rules' no-start row (widened: keeps shutting off) and a new
     # no-power row, core/equipment_rules' new fuel stabilizer row, and running a load said the other way round
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?generator (?:keeps (?:shutting|cutting) (?:off|out)|keeps dying|has no (?:power|output|power output)|"

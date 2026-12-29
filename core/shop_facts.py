@@ -460,7 +460,9 @@ OUTDOOR = (
      "then find why it came off: a missing end stop, a bent track, worn rollers, or the floor guide at the bottom "
      "gone or loose, which lets it swing out. Fit an anti-jump block or the floor guide, tighten the track's bolts "
      "into solid wood, and clean and grease the rollers."),
-    (r"\bwoven wire\b[^?]*\b(?:sag\w*|loose|slack|bowing)\b|\b(?:field|sheep|goat|horse) fence\b[^?]*\b(?:sag\w*|slack)\b",
+    (r"\bwoven wire\b[^?]*\b(?:sag\w*|loose|slack|bowing)\b|\b(?:field|sheep|goat|horse|wire) fence\b[^?]*\b(?:sag\w*|slack)\b|"
+     r"^(?![^?]*\b(?:privacy|picket|wood(?:en)?|vinyl|split rail|board|chain ?link)\b)[^?]*?\btighten\w*\b[^?]*\b(?:sagging|saggy|loose|slack) "
+     r"(?:wire )?fence\b",  # wire fence, and tightening a sagging one: sweep 507
      "Sagging woven wire: tighten from a solid, braced corner. Unstaple a section, pull it with a stretcher bar and "
      "come-along, and staple it back, angled with the wire not across it. Kinks between posts tighten with crimps "
      "(a tightener tool on the line wires). Sagging at one corner means the brace moved: re-set it first. Tie the "
