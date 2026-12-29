@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 511: tires (the model's): core/equipment_rules' older tube and wheelbarrow rows and new ones (a bead,
+    # sealant, a sidewall, cracked tires); a wheelbarrow tire's pressure stays the model's
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) (?:patch|fix|repair) (?:an |a |the |my )?(?:inner )?tube|"
+                                  r"(?:the |my |our )?wheelbarrow tire keeps going flat|"
+                                  r"how (?:do|can|should) (?:i|we|you) (?:seat|reseat) (?:a |the )?(?:tire )?bead|what(?:'s| is) (?:tire )?slime|does (?:tire )?slime work|"
+                                  r"can (?:i|we|you) (?:patch|plug) (?:a |the )?sidewall|(?:the |my |our )?tires are (?:cracking|cracked|dry rotted|dry rotting))\s*[?.!]*\s*$", re.I), True),
     # sweep 510: seed starting (the model's): core/crop_growing's heat-mat row, widened to how warm the mix should be;
     # testing old seeds (germination now optional) in the planting route above
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:warm|hot) should (?:the |my )?(?:seed[- ]starting (?:mix|soil)|seed trays?|soil for (?:seeds|germination)) be|"

@@ -77,6 +77,27 @@ BIKE = (
      "A loose kickstand: most bolt on near the back wheel with one bolt through a plate, or two at the rear axle. "
      "Tighten that bolt firmly with a hex key or wrench (thread locker if it keeps working loose). A bike that falls "
      "over with it tight: the leg is too long or bent for that bike; most cut down or adjust to length."),
+    # sweep 511: tires (the model's; an inner tube and a wheelbarrow's are older rows'): a bead, sealant, a sidewall, cracking
+    (r"\b(?:seat|reseat|set)\w*\b[^?]*\btire beads?\b|\b(?:seat|reseat)\w*\b[^?]*\bbeads?\b[^?]*\b(?:tire|rim)\b|"
+     r"\b(?:tire )?beads?\b[^?]*\b(?:won'?t|didn'?t|not) (?:seat|seal)\b[^?]*\b(?:tire|rim)?\b(?![^?]*\bweld)",
+     "Seating a tire bead: soap the bead and the rim (dish soap and water), take the valve core out so air rushes in "
+     "fast, and center the tire on the rim. A ratchet strap around the tread squeezes the beads out toward the rim; "
+     "air it up, and loosen the strap as they pop on. Never over the tire's rated pressure (on its sidewall), and "
+     "stand to the side; never use a flammable spray and a flame to seat one."),
+    (r"\btire slime\b|\bslime\b[^?]*\btires?\b|\btire sealant\b|^\s*(?:what(?:'s| is)|does) slime(?: work)?\s*[?.!]*\s*$",
+     "Tire sealant (Slime and the like): a liquid squirted in through the valve that seals small punctures from the "
+     "inside as the tire turns. Good for wheelbarrows, mowers, ATVs and bikes, and for slow leaks at the bead; it won't "
+     "fix a sidewall cut or a big hole. On car and truck tires it's a roadside stopgap only: tell the shop, since it "
+     "makes a proper plug messy."),
+    (r"\b(?:patch|plug|fix|repair)\w*\b[^?]*\bsidewalls?\b|\bsidewalls?\b[^?]*\b(?:patch|plug|cut|bulge|bubble|hole|damage)\w*\b",
+     "A sidewall can't be safely patched or plugged on a car or truck tire: it flexes too much, and a damaged one can "
+     "blow out at speed. A cut, a bulge or a bubble in the sidewall means a new tire; put the spare on now. On a "
+     "wheelbarrow or lawn tire, a tube inside is fine."),
+    (r"\btires?\b[^?]*\b(?:cracking|cracked|cracks|dry ?rot\w*|weather cracked)\b",
+     "Cracked tires (dry rot) come from age and sun more than miles: tires age out at about 6 years whatever the "
+     "tread (the date is the last four digits of the DOT code, week then year). Fine surface crazing is cosmetic; "
+     "cracks you can fit a fingernail into, or any in the grooves or at the sidewall, mean replacing the tire, "
+     "especially on a trailer or a truck that sits. Covers and parking out of the sun slow it."),
     (r"\b(?:fix|repair)\w*\b[^?]*\bflat\b[^?]*\b(?:bike|bicycle)\b|\b(?:bike|bicycle)\b[^?]*\bflat\b",
      "A flat bike tire: open the brake if it's a rim brake, take the wheel off (quick release or the axle nuts; "
      "shift to the smallest gear first on a back wheel), and lever one side of the tire off the rim with two tire "
