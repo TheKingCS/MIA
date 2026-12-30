@@ -55,7 +55,7 @@
         el("div", { class: "quest-title" }, el("h3", {}, r.name),
           el("p", { class: "quest-kind" }, "Household Raid · " + r.done + "/" + r.total + " jobs")),
         el("span", { class: "chip " + (active ? "chip-soon" : "chip-ok") }, active ? r.percent + "%" : "Won")),
-      el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(r.percent), "aria-valuemin": "0", "aria-valuemax": "100" },
+      el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(r.percent), "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": r.name + " progress" },
         el("div", { class: "bar-fill", style: "width:" + r.percent + "%" })),
       el("div", { class: "chip-row" }, r.crew.map((c) => el("span", { class: "chip" + (c.me ? " chip-ok" : "") }, c.name + " " + c.done + "/" + c.total))),
       el("ul", { class: "objective-list" }, r.objectives.map((o) => el("li", { class: o.done ? "done" : "" },

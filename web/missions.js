@@ -35,7 +35,8 @@
       ...m.skill_rewards.map((s) => "+" + s.xp + " " + s.name)].filter(Boolean);
     return bits.length ? bits.join(" · ") : null;
   }
-  const bar = (pct) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100" },
+  const bar = (pct, label) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100",
+    "aria-label": label || "Progress" },
     el("div", { class: "bar-fill", style: "width:" + pct + "%" }));
 
   // ------------------------------------------------------------ changes
@@ -162,19 +163,20 @@
 
   const source = (m) => m.from_mia ? "MIA Assigned" : m.pathway ? "From a Pathway" : m.daily || m.weekly ? "From Your Plan" : "Yours";
 
+  // The card opens the mission's sheet on a click anywhere on it; for the keyboard and screen readers its title is the
+  // one button that does (its click reaches the card's), so the card's own +1 and Complete buttons aren't nested in another.
   function card(m) {
     const meta = [m.area, m.total ? m.done + "/" + m.total + " objectives" : "no objectives yet", m.streak ? "🔥 " + m.streak : null]
       .filter(Boolean).join(" · ");
     const next = m.status === "active" ? m.objectives.find((o) => !o.done) : null;
     return el("article", { class: "glass mission-card" + (m.ready ? " ready" : "") + (m.status !== "active" ? " finished" : ""),
-      tabindex: "0", role: "button", "aria-label": "Open " + m.name,
-      onclick: () => sheet(m), onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sheet(m); } } },
+      onclick: () => sheet(m) },
     el("div", { class: "mission-top" },
       el("span", { class: "mission-icon", "aria-hidden": "true" }, m.icon),
-      el("div", { class: "mission-title" }, el("h3", {}, m.name), el("p", { class: "dim" }, meta)),
+      el("div", { class: "mission-title" }, el("h3", {}, el("button", { type: "button", class: "mission-open" }, m.name)), el("p", { class: "dim" }, meta)),
       m.reward_xp ? el("span", { class: "ms-xp" }, "+" + m.reward_xp + " XP") : null),
     next ? el("p", { class: "ms-next" }, "Next: " + next.description) : null,
-    m.status === "active" ? el("div", { class: "ms-progress" }, bar(m.percent), el("span", { class: "ms-count" }, m.done + " / " + m.total)) : null,
+    m.status === "active" ? el("div", { class: "ms-progress" }, bar(m.percent, m.name + " progress"), el("span", { class: "ms-count" }, m.done + " / " + m.total)) : null,
     el("div", { class: "mission-chips ms-tags" },
       el("span", { class: "kind" + (m.from_mia ? " accent" : "") }, source(m)),
       m.project ? el("span", { class: "kind" }, m.project.name) : null,
