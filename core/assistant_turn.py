@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 547: starting seeds (the model's): core/crop_growing's new seedling light row and its older seed
+    # saving row; the last frost date is garden_facts' garden_numbers
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much light (?:do|does) (?:my |the )?seedlings? need|can (?:i|we) save (?:the )?seeds? (?:from|of) (?:my |the |our )?[a-z]+)\s*[?.!]*\s*$", re.I), True),
+    ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the |my |our )?last (?:spring )?frost(?: date)?|when(?:'s| is) the last (?:spring )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 546: hay (the model's): core/land_rules' new bale weight, hay test, best hay and alfalfa rows and its
     # older hay fire row; round bales a cow needs is homestead_sums' hay_needed below
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do) (?:a |one )?(?:round|square|small square|big round|big square) bales? (?:of hay )?weigh|how many (?:small )?(?:square |round )?bales (?:are )?(?:in|to|per|make) (?:a|one) ton|can hay (?:catch fire|combust|burn)|"

@@ -268,6 +268,12 @@ RULES = (
      "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
      "rain or heat. Hand-pollinate in the morning: pick a male flower, peel its petals and dab its pollen onto the "
      "female's center. Plant flowers nearby for bees and skip insecticides while they bloom."),
+    # sweep 547: light for seedlings (the model's)
+    (r"\bhow (?:much|many hours of) light\b[^?]*\b(?:seedlings?|starts|seeds?)\b|\b(?:seedlings?|starts)\b[^?]*\bhow many hours\b[^?]*\blights?\b|\blight for (?:my |the )?seedlings\b",
+     "Light for seedlings: 14 to 16 hours a day under lights (a plug-in timer helps), with 8 hours of dark; more "
+     "than 18 doesn't help. Keep a shop light or LED grow light 2 to 4 inches above fluorescents or 6 to 12 above "
+     "most LEDs, raising it as they grow. A sunny south window alone is usually too little in late winter, which "
+     "is what makes them leggy."),
     (r"\b(?:seedlings?|starts|transplants)\b[^?]*\b(?:leggy|stretch\w*|tall and thin|spindly|floppy)\b|^(?![^?]*\b(?:houseplants?|plant|pothos|succulents?|indoor)\b)[^?]*\bleggy\b",
      "Leggy seedlings want more light: a shop light or LED grow light 2 to 4 in above them, on 14 to 16 hours a day, "
      "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
