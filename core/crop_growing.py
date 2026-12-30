@@ -1491,6 +1491,18 @@ GARDEN_HOW = (
      "What grows in winter with protection (a cold frame, low tunnel or row cover) in most places: spinach, kale, lettuce and mache, arugula, chard, Asian greens, scallions, and carrots and leeks left in the ground under mulch; garlic overwinters for summer. Plant them in late summer to early fall so they're nearly grown before days get short (under about 10 hours of light they barely grow); then they hold and are picked all winter."),
     (r"\bmulch\w*\b[^?]*\b(?:garden|beds?|vegetables?|plants)\b|\bhow (?:do|should) (?:i|we) mulch\b",
      "Mulching the garden: once the soil warms in spring (early mulch keeps it cold), weed and water, then spread 2 to 4 inches of straw (not hay, which carries seed), shredded leaves, or thin layers of grass clippings from untreated lawns, kept an inch or two off the stems; wood chips for paths and perennials. It holds water, smothers weeds, keeps the soil cool and feeds it as it rots. Cardboard underneath smothers stubborn weeds."),
+    # sweep 528: starting a first garden, and the pH vegetables like (the model's)
+    (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:start|begin|plant|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring)?\s*[?.!]*\s*$",
+     "Starting a garden: pick the sunniest spot (8 hours of sun), close to water and the house. Start small: one or two "
+     "4 by 8 ft beds is plenty the first year. Test the soil through the county extension office, then dig or build "
+     "the beds and mix in a few inches of compost. Grow what you eat that's easy: lettuce, peas, bush beans, zucchini, "
+     "tomatoes, peppers, herbs. Plant by your last frost date, mulch, and water about an inch a week. Say \"teach me "
+     "gardening\" and I'll set it up as a course, a stage at a time."),
+    (r"\bph\b[^?]*\b(?:for|do|does|of)\b[^?]*\b(?:tomatoes|vegetables|veggies|the garden|peppers|garden soil)\b|"
+     r"\b(?:tomatoes|vegetables|peppers)\b[^?]*\b(?:like|want|need|prefer)\b[^?]*\bph\b",  # potatoes and blueberries keep their own
+     "Soil pH for the garden: most vegetables, tomatoes included, like 6.0 to 7.0 (6.2 to 6.8 is the sweet spot). "
+     "Potatoes like it a little lower and blueberries acid (ask about either). A soil test says where yours is: lime raises it and sulfur lowers it, by the test's numbers, and either takes "
+     "months, so add it in the fall."),
     (r"\bdrip (?:irrigation|lines?|system|tape|hose)\b",
      "Setting up drip irrigation: at the spigot a backflow preventer, a filter and a pressure regulator (drip runs at about 25 psi), then a timer if you like, to a 1/2 inch mainline along the beds, with drip tape or emitter line down each row (emitters every 12 inches is typical) or an emitter at each plant. End caps on each line, flushed before closing. Run it long and seldom so it soaks deep, a couple of times a week in summer, checked with a finger in the soil."),
     (r"\b(?:keep|stop|control|prevent|get rid of|kill)\w*\b[^?]*\bweeds?\b|\bweeds?\b[^?]*\b(?:down|under control|out)\b",

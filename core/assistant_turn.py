@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 528: garden planning (the model's): core/crop_growing's new first-garden and soil pH rows and its older
+    # weeds and companion rows; core/land_rules' older lime row
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:start|begin|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring)?|"
+                             r"what(?:'s| is) (?:the |a good )?ph (?:for|of) (?:tomatoes|vegetables|veggies|the garden|peppers)|what ph do (?:tomatoes|vegetables|peppers) (?:like|want|need)|"
+                             r"how (?:do|can) (?:i|we) (?:keep|stop) (?:the )?weeds (?:out of|in) (?:the |my |our )?garden|what (?:are|is) companion (?:plants|planting))\s*[?.!]*\s*$", re.I), True),
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|should|can) (?:i|we) (?:add|put|spread) lime (?:to|on|in) (?:the |my |our )?(?:garden|beds?|soil)\s*[?.!]*\s*$", re.I), True),
     # sweep 527: hand tools (the model's): core/equipment_rules' winter tools row (widened: oiling them) and older rusty
     # wheelbarrow row, core/shop_facts' older leaking hose row, core/house_fixes' rust-off-tools row (widened)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) (?:oil|wax|protect) (?:my |the |our )?(?:garden|yard|hand) tools|(?:the |my |our )?wheelbarrow is (?:rusty|rusting|rusted(?: out| through)?))\s*[?.!]*\s*$", re.I), True),
