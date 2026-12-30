@@ -1047,7 +1047,7 @@ RULES = (
      "5 minutes so it reaches the carburetor), change the oil while it's warm, clean the deck and the cooling fins, "
      "pull the spark plug and put a teaspoon of oil in the cylinder, and sharpen the blade so it's ready. Charge and "
      "store the battery inside on a riding mower. Keep it dry, away from a furnace or water heater's flame."),
-    (r"\bbar (?:and chain )?oil\b|\bchain ?saw\b[^?]*\boil\b[^?]*\b(?:bar|chain)\b",
+    (r"\bbar (?:and chain )?oil\b|\bchain ?saw\b[^?]*\boil\b[^?]*\b(?:bar|chain)\b|\b(?:what|which) oil\b[^?]*\b(?:in|for) (?:the |my |a )?chain ?saw\b(?![^?]*\b(?:gas|fuel|mix)\b)",  # sweep 530
      "Bar and chain oil is its own tacky oil that clings to the chain at speed: winter weight (thinner) below about "
      "40 F, summer weight above. Never motor oil or used oil in its place (motor oil flings off, used oil wears the "
      "bar and pump). The two-stroke mix for the engine is separate: ask \"what's the mix for a chainsaw?\"."),
