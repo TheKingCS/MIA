@@ -541,7 +541,8 @@ TOOLCARE = (
      "Sticky pruners: sap, mostly. Wipe the blades with rubbing alcohol (or a little mineral spirits for old, hard sap; "
      "steel wool for the worst), open and close them while wet, then dry and oil the pivot and spring with a light oil. "
      "Stiff at the pivot: loosen the pivot nut a quarter turn. Wiping them after each day of pruning keeps it off."),
-    (r"\b(?:store|storing|put\w*(?: away)?|winteriz\w*|clean\w*)\b[^?]*\b(?:garden |hand |yard )?tools\b[^?]*\b(?:winter|fall|end of (?:the )?season)\b",
+    (r"\b(?:store|storing|put\w*(?: away)?|winteriz\w*|clean\w*)\b[^?]*\b(?:garden |hand |yard )?tools\b[^?]*\b(?:winter|fall|end of (?:the )?season)\b|"
+     r"\b(?:oil|oiling|wax|protect)\b (?:my |the |our )?(?:garden|yard|hand) tools\b",  # oil them: sweep 527
      "Putting garden tools away for winter: knock the soil off and wash them, dry them well, wire-brush any rust, "
      "sharpen the edges now so they're ready in spring, and wipe the metal with an oily rag (a bucket of sand with a "
      "little oil works for plunging shovels in). Oil wooden handles with boiled linseed oil, and hang them in a dry "

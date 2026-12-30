@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 527: hand tools (the model's): core/equipment_rules' winter tools row (widened: oiling them) and older rusty
+    # wheelbarrow row, core/shop_facts' older leaking hose row, core/house_fixes' rust-off-tools row (widened)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) (?:oil|wax|protect) (?:my |the |our )?(?:garden|yard|hand) tools|(?:the |my |our )?wheelbarrow is (?:rusty|rusting|rusted(?: out| through)?))\s*[?.!]*\s*$", re.I), True),
+    ("shop_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|repair|patch) (?:a |the |my )?(?:garden )?hose(?: leak|that leaks| that'?s leaking)?\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) clean (?:my |the |our |some |old )?rusty (?:garden |hand )?(?:tools|wrenches|pliers|shovels?)\s*[?.!]*\s*$", re.I), True),
     # sweep 526: house wiring (the model's): core/house_fixes' new bulb-over-the-rating row and its older three-way
     # switch row asked what one is
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|should) (?:i|we) (?:put|use) (?:a )?\d{2,3}[- ]?(?:watt|w) (?:led )?(?:bulb|light) in (?:a |the |my )?\d{2,3}[- ]?(?:watt|w) (?:fixture|lamp|socket|light)|"

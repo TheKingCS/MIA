@@ -3360,7 +3360,7 @@ CLEANING = (
      "coughs, wheezes or is short of breath, call poison control or your emergency number."),
     (r"\brust\b[^?]*\b(?:off|remove|removing|clean)\b[^?]*\b(?:tools?|wrench\w*|pliers|saw|axe|blade|shovel|metal)\b|"
      r"\b(?:remove|get|clean)\b[^?]*\brust\b(?![^?]*\bstains?\b)[^?]*\b(?:tools?|wrench\w*|pliers|axe|blade|"
-     r"shovel|chisel|file|vise|metal)\b",
+     r"shovel|chisel|file|vise|metal)\b|\bclean\w* (?:my |the |our |some |old )?rusty (?:garden |hand )?(?:tools|wrenches|pliers|shovels?)\b",  # rusty tools: sweep 527
      "Rust off tools: light rust, a wire brush or steel wool with a little oil. Heavier, soak overnight in white "
      "vinegar (or a citric acid bath), scrub, rinse, dry right away and oil it, or it flash-rusts. Electrolysis "
      "(a battery charger, washing soda and a scrap of steel) for badly rusted pieces, outdoors. Keep them oiled and "
