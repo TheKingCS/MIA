@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 525: the new year (the model's): core/money_rules' budget row (widened: a new year's), core/house_fixes'
+    # declutter row (widened: the house) and older old-Christmas-tree row, core/time_help's routine row (widened:
+    # resolutions) and a new goal-setting row; a good resolution, a vision board and reviewing the year stay the model's
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:make|start|set up|do) (?:a |my |our )?(?:new year'?s?'? |new |yearly |annual )budget\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how do (?:i|we) declutter (?:the|my|our) (?:house|home|place|stuff)|what (?:do|should) (?:i|we) do with (?:the |our |my |a )?(?:old )?christmas tree(?: after(?: christmas| the holidays)?)?)\s*[?.!]*\s*$", re.I), True),
+    ("time_help", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:set|make|pick|choose|plan) (?:my |our |good |some )?(?:goals|resolutions)(?: for (?:the |this |next )?(?:new )?year| this year)?|"
+                             r"how (?:do|can) (?:i|we) (?:stick to|keep) (?:my |our |a )?(?:new year'?s?'? )?(?:resolutions?|goals?))\s*[?.!]*\s*$", re.I), True),
     # sweep 524: the orchard (the model's): core/land_rules' older won't-fruit row (widened: why didn't my) and thinning row
     ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:didn'?t|won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:apple|pear|peach|plum|cherry|fruit) trees? (?:fruit|bear|produce|producing|flower|bloom)(?: this year| anymore)?|"
                              r"(?:my |the |our )?(?:apple|pear|peach|plum|cherry|fruit) trees? (?:won'?t|isn'?t|didn'?t|doesn'?t) (?:fruit|bear|producing|produce)(?: this year)?|"

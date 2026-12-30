@@ -109,7 +109,14 @@ RULES = (
     (r"\bwasted (?:the|my) (?:whole |entire )?(?:afternoon|morning|day|evening)\b",
      "It happens; the day isn't gone yet. Pick one small thing you can finish in the next half hour and do it. "
      "Tomorrow, decide the night before what the first thing is, and start it before checking the phone."),
-    (r"\b(?:can'?t|cannot|never) (?:stick to|keep) (?:a |my )?routine\b",
+    # sweep 525: setting goals for the new year (the model's)
+    (r"\bhow (?:do|can|should) (?:i|we) (?:set|make|pick|choose|plan) (?:my |our |good |some )?(?:goals|resolutions)(?: for (?:the |this |next )?(?:new )?year| this year| for \d{4})?\b",
+     "Setting goals for the year: pick two or three, not ten. Make each one something you can see happen (\"walk 3 "
+     "times a week\", \"save 200 a month\", \"finish the chicken coop by May\") instead of a wish (\"get fit\"). For each, "
+     "write the first step you can do this week and when, and check in on them each month. One that matters gets a "
+     "daily or weekly habit; the rest get a date."),
+    (r"\b(?:can'?t|cannot|never) (?:stick to|keep) (?:a |my )?routine\b|\bhow (?:do|can) (?:i|we) (?:stick to|keep) (?:my |our |a )?(?:new year'?s?'? )?(?:resolutions?|goals?)\b|"
+     r"\b(?:can'?t|cannot|never) (?:stick to|keep) (?:my |a )?(?:new year'?s?'? )?resolutions?\b",  # resolutions: sweep 525
      "Start smaller than seems worth it: one habit, tied to something you already do (after coffee, after feeding the "
      "animals), for two weeks before adding another. Missing a day is fine; missing two starts a new habit, so get "
      "back on the next day. Say \"remind me every day at 7 to ...\" and I'll make it a daily reminder."),

@@ -2823,7 +2823,7 @@ def _tax_records(context) -> str:
 # and KonMari. Your week, recipes, inbox and photos stay with her own tools and the model. Checked before the
 # exclusion, with the cleaning rows.
 ORGANIZE = (
-    (r"\b(?:start|begin)\w*\b[^?]*\bdeclutter\w*\b|\bdeclutter\w*\b[^?]*\b(?:start|where to begin)\b|^\s*(?:hey mia,? )?how do (?:i|we) declutter\s*[?.!]*\s*$",
+    (r"\b(?:start|begin)\w*\b[^?]*\bdeclutter\w*\b|\bdeclutter\w*\b[^?]*\b(?:start|where to begin)\b|^\s*(?:hey mia,? )?how do (?:i|we) declutter(?: (?:the|my|our) (?:house|home|place|stuff))?\s*[?.!]*\s*$",  # the house: sweep 525
      "Starting to declutter: one small spot at a time (a drawer, a shelf), 15 to 30 minutes, so it's done today. Take "
      "everything out, then sort into keep, donate or sell, trash, and belongs elsewhere. Keep only what you use or love "
      "and have room for; bag donations and put them in the car right away. Easy rooms first, photos and keepsakes last."),
