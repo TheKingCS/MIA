@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2982 files, 597,203 lines; 2982 files describe themselves; 29,590 of 29,737 classes and functions are documented.
+2997 files, 599,317 lines; 2997 files describe themselves; 29,658 of 29,805 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-54 files, 6,557 lines; 212 of 212 classes and functions documented
+69 files, 8,671 lines; 280 of 280 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1268,6 +1268,21 @@
 - `tools/qa_acceptance.py`: The Master Benchmark's acceptance tests that need no hardware (docs/qa/MASTER_BENCHMARK.md), run against the real MIA server: a throwaway MIA folder (MIA_HOME) is made, MIA's core context and server/app.py are built exactly as the phone and MIA Core build them, uvicorn serves them on 127.0.0.1, and 
 - `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
 - `tools/qa_checks.py`: The benchmark's acceptance checks that need no server and no hardware (docs/qa/MASTER_BENCHMARK.md), run against MIA's real modules in a throwaway MIA folder: intent sorting on the labelled corpus (C01-T01), a fact said twice kept once (C02-T04), bad tool arguments refused before anything is saved (
+- `tools/qa_engine/__init__.py`: The engine acceptance checks of MIA's certification benchmark (docs/qa/MASTER_BENCHMARK.md), kept as code so they can be run again the same way: memory (C02-T01..T03), an interrupted project (C04-T02), offline library search (C06-T01), out-of-date information (C06-T04), the server killed mid-request
+- `tools/qa_engine/__main__.py`: The runner for the engine acceptance checks: ``python -m tools.qa_engine [ids...]`` runs each named check (by benchmark id such as C02-T01, or module name such as c02_t01; none named means all of them, in order) and prints each one's RESULT line.
+- `tools/qa_engine/c02_t01.py`: Benchmark check C02-T01 (memory): a fact kept through the Assistant is still kept, chosen for the answer and found by recall after a full restart.
+- `tools/qa_engine/c02_t02.py`: Benchmark check C02-T02 (memory): an update replaces the old fact, and a contradicting fact does not leave both kept as current.
+- `tools/qa_engine/c02_t03.py`: Benchmark check C02-T03 (memory): forgetting a fact removes it from the store, the recall index and any new backup.
+- `tools/qa_engine/c04_t02.py`: Benchmark check C04-T02 (projects): a project interrupted by a SIGKILL mid-write resumes correctly after a restart.
+- `tools/qa_engine/c06_t01.py`: Benchmark check C06-T01 (offline library): MIA's own index of a hand-copied Kiwix pack lets look_up_offline find 20 known documents by words from their bodies.
+- `tools/qa_engine/c06_t04.py`: Benchmark check C06-T04 (World Intelligence): an item past its date is flagged as out of date, and a current one is not.
+- `tools/qa_engine/c11_t05.py`: Benchmark check C11-T05 (server): the server recovers after being SIGKILLed mid-request, with nothing saved lost and nothing half-written.
+- `tools/qa_engine/c14_t05.py`: Benchmark check C14-T05 (resilience): 20 forced restarts with no data loss, no corrupt file, no temp leftover and no stuck lock.
+- `tools/qa_engine/c15_t01.py`: Benchmark check C15-T01 (health): MIA's health reports state the model, database and sync status correctly.
+- `tools/qa_engine/c15_t02.py`: Benchmark check C15-T02 (health): a stopped model server is detected and reported by /api/runtime/health.
+- `tools/qa_engine/common.py`: Shared helpers for the phase-2 acceptance checks (QA only; nothing here edits MIA's code).
+- `tools/qa_engine/qa_lib.py`: Shared helpers for the phase-2 memory acceptance checks (C02-T01..T03).
+- `tools/qa_engine/stub_ollama.py`: A tiny stand-in for Ollama's HTTP API on 127.0.0.1 (QA only): /api/tags, /api/version, /api/ps, /api/show. Usage: python stub_ollama.py <port> <model>
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).
 - `tools/tak_export.py`: MIA's waypoints as a TAK data package (core/tak.py, DEC-0099): open it in ATAK-CIV, iTAK or WinTAK (Import, then the file) and the places show on the TAK map with their names, notes and MGRS grid references. Nothing is sent: it's a file you carry to the TAK app.
