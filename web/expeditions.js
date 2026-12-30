@@ -187,7 +187,7 @@
     const cover = coverPhoto ? el("img", { class: "exp-cover", alt: "" }) : null;
     if (cover) MIA.image(mediaUrl(x, coverPhoto)).then((src) => { if (src) cover.src = src; });
     return el("article", { class: "glass mission-card" + (x.when === "now" ? " ready" : "") + (x.when === "past" ? " finished" : ""),
-      tabindex: "0", role: "button", "aria-label": "Open " + x.name, onclick: go,
+      tabindex: "0", role: "button", onclick: go,
       onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } } },
     cover,
     el("div", { class: "mission-top" },

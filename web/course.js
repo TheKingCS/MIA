@@ -107,7 +107,7 @@
       : (b.missing || "Plug in your ESP32.");
     const flash = el("button", { type: "button", class: "btn btn-amber", disabled: page.started ? null : true,
       onclick: () => MIAShell.act({ kind: "esplab.flash", params: { lesson: lab.id, port: b.port || "", course, board: boardId } }) }, "Flash This Lab");
-    const out = el("pre", { class: "crs-monitor", "aria-live": "polite" }, monitor || "The board's output shows here.");
+    const out = el("pre", { class: "crs-monitor", tabindex: "0", "aria-live": "polite" }, monitor || "The board's output shows here.");
     const said = el("p", { class: "dim" });
     const read = el("button", { type: "button", class: "btn btn-ghost", disabled: page.started ? null : true }, "Read The Board");
     read.onclick = async () => {
@@ -153,7 +153,7 @@
           MIAShell.copyButton(lab.code, "Copy The Sketch", "btn btn-ghost btn-small"),
           MIAShell.copyButton(lab.ini, "Copy The Project Settings", "btn btn-ghost btn-small")),
         lab.libs && lab.libs.length ? el("p", { class: "dim" }, "Libraries: " + lab.libs.join(", ")) : null,
-        el("pre", { class: "crs-code" }, lab.code)));
+        el("pre", { class: "crs-code", tabindex: "0", role: "region", "aria-label": "The sketch's code" }, lab.code)));
       parts.push(bench(page));
     }
     if (page.drills && page.drills.length) parts.push(drills(page.drills));

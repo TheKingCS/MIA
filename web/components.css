@@ -340,7 +340,7 @@ body {
   text-transform: uppercase;
   cursor: pointer;
 }
-.ptabs button[aria-selected="true"] {
+.ptabs button[aria-selected="true"], .ans-options button[aria-checked="true"] {
   background: rgba(var(--rgb-accent), 0.12);
   border-color: rgba(var(--rgb-accent), 0.4);
   color: var(--text);
@@ -680,7 +680,7 @@ dialog.ach-card.r-legendary { --card-glow: var(--rarity-legendary); }
 }
 
 /* ---------- pill tabs: active tab wears the module neon ---------- */
-.ptabs button[aria-selected="true"] {
+.ptabs button[aria-selected="true"], .ans-options button[aria-checked="true"] {
   background: var(--mod-dim);
   border-color: var(--mod-line);
   color: var(--text);

@@ -145,7 +145,8 @@
     const pct = Math.min(100, Math.round((100 * have) / want));
     return el("div", { class: "protein" + (have >= want ? " hit" : "") },
       el("div", { class: "protein-head" }, el("strong", {}, Math.round(have) + " g protein"), el("span", { class: "dim" }, "goal " + want + " g" + (have >= want ? " ✓" : ""))),
-      el("div", { class: "protein-track", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(want), "aria-valuenow": String(Math.round(have)) },
+      el("div", { class: "protein-track", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(want), "aria-valuenow": String(Math.round(have)),
+        "aria-label": "Protein today, in grams" },
         el("div", { class: "protein-fill", style: "width:" + pct + "%" }), el("span", { class: "protein-tick", "aria-hidden": "true" })));
   }
 

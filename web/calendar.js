@@ -48,7 +48,7 @@
 
   function monthView() {
     const m = page.month;
-    const grid = el("div", { class: "cal-grid", role: "grid", "aria-label": m.label },
+    const grid = el("div", { class: "cal-grid", role: "group", "aria-label": m.label },
       m.weekdays.map((w) => el("div", { class: "cal-wd" }, w)),
       m.days.map((d) => el("button", {
         type: "button", class: "cal-day" + (d.in_month ? "" : " out") + (d.today ? " today" : "") +

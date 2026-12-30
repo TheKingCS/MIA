@@ -157,8 +157,9 @@
             (c.started ? "stage " + c.stage + " of " + c.stages + ", " + c.passed + " of " + c.checks + " checks passed" : "not started"))),
           a.record ? el("div", { class: "row-sub" }, "📈 " + a.record.value.toLocaleString() + " " + a.record.unit + " " + a.record.what +
             (a.record.next != null ? " · next mark " + a.record.next.toLocaleString() : " · every mark crossed")) : null,
-          a.tier < 5 ? el("button", { type: "button", class: "btn btn-ghost btn-small", "aria-label": (a.trial ? "Take the " + a.trial + " trial in " : "Make a mission for ") + a.name,
-            onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, a.trial ? "Take The " + a.trial + " Trial" : "Make It A Mission") : null)))));
+          a.tier < 5 ? (() => { const said = a.trial ? "Take The " + a.trial + " Trial" : "Make It A Mission";
+            return el("button", { type: "button", class: "btn btn-ghost btn-small", "aria-label": said + (a.trial ? " in " : " for ") + a.name,
+              onclick: () => MIAShell.act({ kind: "homestead.mission", params: { area: a.id } }) }, said); })() : null)))));
   }
 
   function monthSection(page) {
