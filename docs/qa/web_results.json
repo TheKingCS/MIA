@@ -9,207 +9,25 @@
  {
   "id": "C12-T03",
   "status": "failed",
-  "seen": "118 pages audited (axe-core, WCAG 2.1 A and AA): 26 with violations, 2 rules broken; page-rule pairs by impact {'serious': 27}",
+  "seen": "118 pages audited (axe-core, WCAG 2.1 A and AA): 7 with violations, 1 rules broken; page-rule pairs by impact {'serious': 7}",
   "pages": 118,
   "rules": {
    "color-contrast": {
     "impact": "serious",
-    "pages": 25,
-    "elements": 31,
+    "pages": 7,
+    "elements": 9,
     "help": "Elements must meet minimum color contrast ratio thresholds"
-   },
-   "label-content-name-mismatch": {
-    "impact": "serious",
-    "pages": 2,
-    "elements": 2,
-    "help": "Elements must have their visible text as part of their accessible name"
    }
   },
   "by_page": {
-   "assistant.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 2,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      ".mia.chat-bubble[title=\"Nov 7, 7:36 PM\"] > .chat-tools > .talk-thumb.talk-copy[title=\"Copy to the clipboard\"]"
-     ]
-    }
-   ],
-   "bench.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "biz.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "business.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "businesses.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "classroom.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "course.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "flock.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "greenhouse.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "guitar.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "homestead-board.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "index.html": [
-    {
-     "rule": "label-content-name-mismatch",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must have their visible text as part of their accessible name",
-     "example": [
-      "#hear-it"
-     ]
-    }
-   ],
    "kitchen.html": [
     {
      "rule": "color-contrast",
      "impact": "serious",
-     "count": 2,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "knowledge.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
      "count": 1,
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "maker-board.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "maker.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "planner.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
+      ".btn-green"
      ]
     }
    ],
@@ -217,32 +35,10 @@
     {
      "rule": "color-contrast",
      "impact": "serious",
-     "count": 2,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "real-estate.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
      "count": 1,
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
-      "kbd"
-     ]
-    }
-   ],
-   "recipe.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
+      ".btn-green"
      ]
     }
    ],
@@ -277,26 +73,6 @@
      "example": [
       ".on.st-theme.chip-button > small"
      ]
-    },
-    {
-     "rule": "label-content-name-mismatch",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must have their visible text as part of their accessible name",
-     "example": [
-      ".st-art"
-     ]
-    }
-   ],
-   "trades.html": [
-    {
-     "rule": "color-contrast",
-     "impact": "serious",
-     "count": 1,
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "example": [
-      "kbd"
-     ]
     }
    ],
    "wallet.html": [
@@ -314,10 +90,10 @@
     {
      "rule": "color-contrast",
      "impact": "serious",
-     "count": 3,
+     "count": 2,
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
-      "kbd"
+      ".surface-focus > .row-buttons > .btn-green.btn[type=\"button\"]"
      ]
     }
    ]
