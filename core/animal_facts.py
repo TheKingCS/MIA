@@ -1261,7 +1261,9 @@ STOCK = (
     (r"\bdo (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) need (?:a )?(?:shelter|housing|a barn|bedding|heat)(?: in (?:the )?winter)?\b|\bhow (?:do|can|should) (?:i|we|you) keep (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) warm(?: in (?:the )?winter)?\b",
      "Pigs in winter: yes, a dry, draft-free shelter out of the wind with deep straw bedding to burrow into; they ha"
      "ndle cold well that way, and huddle together (keep at least two). Feed more in the cold, and keep water from f"
-     "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick."),
+     "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick. Grown pigs don't "
+     "need a heat lamp (lamps in straw start barn fires); newborn piglets do need a warm spot, about 90 F, in a "
+     "corner the sow can't lie in, secured so it can't fall."),
     # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
     (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\bkeep\w* (?:the |my |our )?(?:goats?|"
      r"sheep) warm\b|\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*|froze|frozen|heated (?:shed|barn|pen))\b|"  # froze, heated: sweep 503
@@ -1407,7 +1409,14 @@ STOCK = (
      "A feeder pig grown from about 40 lb to a butcher weight of about 250 to 280 lb eats roughly 600 to 800 lb of "
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
-    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|"
+    # sweep 540: minerals for pigs (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Minerals for pigs: a complete hog feed (grower or finisher) already has them, so pigs on it need nothing more "
+     "but water. Pigs on pasture, scraps or a home-mixed grain need a hog vitamin-mineral premix mixed in by its "
+     "label (not a cattle or goat mineral). Salt only with plenty of water always there: pigs short of water get salt "
+     "poisoning. Piglets born indoors on concrete need an iron shot in their first few days; on dirt they root "
+     "theirs."),
+    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|\bhow big\b[^?]*\b(?:butcher|market|finished) (?:hogs?|pigs?)\b|"  # how big: sweep 540
      r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b|\bwhen\b[^?]*\b(?:butcher|slaughter|process)\w*\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bready (?:to|for) (?:butcher|slaughter|the butcher|processing)\b",
      "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
      "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "

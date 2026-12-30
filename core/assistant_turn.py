@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 540: pigs (the model's): core/animal_facts' new pig minerals row, its winter row (now with heat lamps),
+    # its butcher-weight row (widened) and its older rooting and electric-fence rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:pigs?|hogs?) need|do (?:pigs|hogs|my pigs) need a heat lamp|why (?:is|are) (?:my |the )?(?:pigs?|hogs?) rooting(?: so much| everything| up the (?:pasture|yard))?|"
+                               r"how (?:do|can) (?:i|we) keep (?:the |my )?(?:pigs|hogs) in (?:an |with an |with )?electric fenc(?:e|ing)|how big is a (?:butcher|market|finished) (?:hog|pig))\s*[?.!]*\s*$", re.I), True),
     # sweep 539: horses (the model's): core/animal_facts' new horse minerals row and its older farrier, salt and
     # teeth rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the |a )?(?:horses?|pon(?:y|ies)) need|how often should (?:a |the )?farrier (?:trim|do) (?:the |my )?(?:horse'?s? )?(?:hooves|feet)|"
