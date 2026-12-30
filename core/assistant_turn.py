@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 546: hay (the model's): core/land_rules' new bale weight, hay test, best hay and alfalfa rows and its
+    # older hay fire row; round bales a cow needs is homestead_sums' hay_needed below
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do) (?:a |one )?(?:round|square|small square|big round|big square) bales? (?:of hay )?weigh|how many (?:small )?(?:square |round )?bales (?:are )?(?:in|to|per|make) (?:a|one) ton|can hay (?:catch fire|combust|burn)|"
+                               r"how (?:do|can) (?:i|we) test (?:my |the |our )?hay|what(?:'s| is) the best hay for (?:my )?(?:goats?|sheep)|(?:is|are) alfalfa (?:hay )?(?:good|ok|okay|safe|bad) (?:for|to feed) (?:my |a )?(?:horses?|pon(?:y|ies)))\s*[?.!]*\s*$", re.I), True),
+    ("hay_needed", re.compile(r"^\s*(?:hey mia,? )?how many round bales (?:per|for (?:a|one|each)) (?:cow|steer|horse|head)(?: for (?:the )?winter)?\s*[?.!]*\s*$", re.I), True),
     # sweep 545: a cat (the model's): core/animal_facts' new cat-years row and its older feeding, barn cat, nails,
     # scratching and spaying rows (widened)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?cat eat(?: a day| per day| each day)?|how (?:do|can) (?:i|we) keep (?:my |the |our )?barn cats? healthy|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?cat'?s? (?:nails|claws)|"
