@@ -2,8 +2,8 @@
 tests/test_mixed_day_sweep_five_hundred_and_thirty_eight.py — mixed day sweep 538, cattle in winter.
 
 What it is: the fix from putting a winter day of cattle questions through whole turns. What it does: checks that
-"what minerals do cows need" (and goats and sheep) reaches core/animal_facts' older minerals rows, and that ducks,
-which have no minerals row, aren't routed to an empty answer (horses, pigs and rabbits got theirs in sweeps 539 to 541). How: the route list and animal_facts.say.
+"what minerals do cows need" (and goats and sheep) reaches core/animal_facts' older minerals rows, and that chickens,
+which have no minerals row, aren't routed to an empty answer (horses, pigs, rabbits and waterfowl got theirs in sweeps 539 to 542). How: the route list and animal_facts.say.
 """
 
 from core import animal_facts, assistant_turn
@@ -22,5 +22,5 @@ def test_minerals_questions_reach_their_rows():
         assert animal_facts.say(None, said).startswith(start), said
 
 
-def test_ducks_have_no_minerals_route():
-    assert "animal_facts" not in _routes("what minerals do ducks need")
+def test_chickens_have_no_minerals_route():
+    assert "animal_facts" not in _routes("what minerals do chickens need")

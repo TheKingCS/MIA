@@ -926,6 +926,15 @@ STOCK = (
      "about 5 lb live at 10 to 12 weeks. Champagne d'Argent, American Chinchilla and Silver Fox are good heritage "
      "choices. Crossing a New Zealand and a Californian gives vigorous fryers. Start from a breeder with records of "
      "litter size and growth, not a pet store."),
+    # sweep 542: a duck's or goose's minerals, geese per acre (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:ducks?|ducklings?|geese|goose|goslings?)\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:ducks?|geese)\b",
+     "Minerals for ducks and geese: a waterfowl or layer feed already has them, with brewer's yeast for niacin in a "
+     "chicken feed. Add insoluble grit (they need it to grind food, more so on grain) and oyster shell in its own dish "
+     "for layers. No livestock mineral block: it isn't made for birds."),
+    (r"\bhow many (?:geese|goose)\b[^?]*\b(?:per |an |one |the |each )?acres?\b|\bhow much (?:pasture|grass|land|room|space) (?:do|does) (?:geese|a goose)\b",
+     "Geese on pasture: about 10 to 20 per acre of good grass (fewer in a dry summer or on thin grass), moved before "
+     "it's grazed short; they eat tender grass most and leave tough stems. Add feed in winter and for laying and "
+     "goslings, and give them shade and water deep enough to dip their heads."),
     (r"\bwhat (?:do|should|can) (?:i )?(?:ducks?|ducklings?) eat\b|\bfeed\w*\b[^?]*\bducks?\b(?![^?]*\bto\b)",
      "Feeding ducks: a waterfowl feed, or a chicken layer feed for laying ducks with brewer's yeast added for niacin "
      "(about 1 tablespoon a cup) since ducks need more than chickens; unmedicated starter for ducklings. Always with "

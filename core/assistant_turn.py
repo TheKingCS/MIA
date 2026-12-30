@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 542: ducks and geese (the model's): core/animal_facts' new waterfowl minerals and geese per acre rows,
+    # and its older goose laying row (how much a duck should eat widens lay_rate's route below)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:ducks?|geese|goose) need|"
+                               r"how many geese (?:per|an|to an|on an|can i keep (?:per|on an)) acre|when do (?:geese|my geese) (?:lay|start laying)(?: eggs)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 541: rabbits (the model's): core/animal_facts' new rabbit minerals row and lettuce in its what-can-eat
     # table, its feeding row (widened) and its older breeding and weaning rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?rabbits? need|how much (?:should|does|do) (?:a |my |the )?rabbits? eat(?: a day| per day| each day)?|"
@@ -8490,7 +8494,7 @@ _OWN_TOOLS = (
     # what a bird lays, how long eggs take to hatch, how long a crop keeps (a sweep, 2026-12-01: "how many eggs does a
     # duck lay?" had been his flock's count, the others the model's)
     # ducks', quail's, turkeys' and geese's feed, quail for eggs, when they lay (a sweep, 2026-12-02)
-    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed |food )?(?:do|does|will|would) (?:a |my |the |our |"
+    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed |food )?(?:do|does|will|would|should) (?:a |my |the |our |"  # should: sweep 542
                             r"\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) eat(?: a (?:day|week|month))?|how much feed "
                             r"(?:do|does) (?:a |my |\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) (?:need|eat)(?: a "
                             r"(?:day|week|month))?|how many quail (?:do|should|would) (?:i|we) (?:need|get|keep)(?: for "
