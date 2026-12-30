@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 531: the house in winter (the model's): core/house_fixes' condensation, thermostat and burning-dust rows
+    # (widened) and its older cold-room and drafty-window rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:house )?windows are fogging up (?:inside|on the inside|in the house)|how warm should (?:i|we) keep the house when (?:i'?m|i am|we'?re|we are) (?:gone|away)|what should (?:i|we) set the heat to when (?:i|we) leave|"
+                            r"(?:the |my |our )?baseboard heaters? smells?(?: funny| weird| bad)?|why is (?:one|this|the) room colder than the (?:others|rest)|how (?:do|can|should) (?:i|we) insulate (?:a |the |my |our )?windows?(?: for (?:the )?winter)?|"
+                            r"what temperature should the thermostat be (?:at night|overnight))\s*[?.!]*\s*$", re.I), True),
     # sweep 530: the chainsaw (the model's): core/equipment_rules' bar oil row (widened); a pinched saw core/craft_rules'
     # older pinched log row (sweep 57's)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?what oil (?:goes in|do i use (?:in|for)|for) (?:the |my )?chain ?saw\s*[?.!]*\s*$", re.I), True),
