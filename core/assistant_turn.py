@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 536: goats and sheep in winter (the model's): core/animal_facts' older doe-in-heat row (widened), its warm-water
+    # row and its off-feed row (widened for cud); the heat-lamp row no longer takes "go into heat"
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:goats|my goats|a goat|does) (?:go|come) into heat|"
+                               r"do (?:goats|sheep|my goats) need (?:a )?heated water(?: buckets?| bowls?)?|(?:the |my |our )?(?:goat|doe|sheep|ewe) (?:isn'?t|is not|stopped|quit) chewing (?:her |his |its )?cud)\s*[?.!]*\s*$", re.I), True),
     # sweep 535: appliances (the model's): core/house_fixes' freezer frost row (widened); a fridge not cold enough
     # keeps core/home_trouble's food-first answer, on purpose
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:chest |upright )?freezer (?:has|is getting|keeps getting) (?:a lot of |too much )?(?:frost|ice)(?: build ?up)?|there(?:'s| is) (?:a lot of |too much )?(?:frost|ice) (?:build ?up )?in (?:the |my |our )?freezer)\s*[?.!]*\s*$", re.I), True),
