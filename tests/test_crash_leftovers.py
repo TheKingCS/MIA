@@ -4,7 +4,8 @@ tests.test_crash_leftovers
 What a forced stop part way through a save leaves, and how MIA deals with it (the certification checks C11-T05,
 C14-T05 and C15-T01, docs/qa/DEFECT_REGISTER.md D-019, D-020, D-021): an atomic write's leftover temporary file is
 swept at the next start once it's old enough, an upload is written whole before it gets its name, and with no model
-answering the readiness check says so instead of naming the model from the settings.
+answering the readiness check says so instead of naming the model from the settings, and the health report says
+whether every store file reads.
 """
 
 import os
@@ -85,3 +86,16 @@ def test_with_the_model_answering_the_readiness_check_names_it(monkeypatch):
         "runtime": "Ollama", "model": "qwen2.5:14b", "loaded": True, "source": "Ollama"})
     evidence, gaps = inspection._ai_runtime(object())
     assert any(getattr(e, "fact", None) == "ai.model" for e in evidence) and gaps == []
+
+
+def test_the_health_reports_store_line_says_ok_counts_sealed_and_names_a_broken_file(tmp_path):
+    from core.runtime import stores_health
+
+    (tmp_path / "tasks.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "profiles" / "p1").mkdir(parents=True)
+    (tmp_path / "profiles" / "p1" / "notes.json").write_text("MIA-SEALED-1:abc", encoding="utf-8")
+    (tmp_path / ".hidden.json").write_text("{", encoding="utf-8")
+    assert stores_health(tmp_path) == {"state": "ok", "files": 2, "sealed": 1, "unreadable": []}
+    (tmp_path / "budget.json").write_text('{"bills": [', encoding="utf-8")
+    found = stores_health(tmp_path)
+    assert found["state"] == "unreadable" and found["unreadable"] == ["budget.json"] and found["files"] == 3

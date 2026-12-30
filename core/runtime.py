@@ -16,7 +16,8 @@ What it is:
   (`core.assistant_tools.AssistantTools`), runs the background schedule
   (`core.background_jobs.BackgroundJobs` on `core.scheduler.Scheduler`) on
   a thread, and starts the phone server when it's switched on
-  (`core.phone_server.PhoneServer`). `health()` says how it's doing.
+  (`core.phone_server.PhoneServer`). `health()` says how it's doing, with
+  `stores_health()` (whether every store file reads) and the phone link.
 - `python -m core.runtime` runs one until it's told to stop (Ctrl+C, or a
   service manager's stop): what a systemd user service on MIA OS or the Pi
   starts.
@@ -346,6 +347,46 @@ def build_services(context: AppContext) -> AppContext:
 STUCK_SECONDS = 1800  # a schedule that hasn't come round for this long is stuck: the watchdog's ping stops
 
 
+def stores_health(data_dir=None) -> dict:
+    """Whether MIA's stores read, for the health report (D-021): how many store files (every .json under the data
+    folder but hidden ones), how many of them are sealed (DEC-0126: checked only as sealed, never opened here, so a
+    look has no side effect), and the plain ones that aren't valid JSON, by their path in the data folder. `state` is
+    "ok" or "unreadable"."""
+    import json as _json
+    from pathlib import Path
+
+    from core.at_rest import is_sealed
+    from core.data_root import DATA_DIR
+
+    root = Path(data_dir) if data_dir is not None else DATA_DIR
+    files, sealed, unreadable = 0, 0, []
+    for path in sorted(root.rglob("*.json")) if root.is_dir() else []:
+        if any(part.startswith(".") for part in path.relative_to(root).parts):
+            continue
+        files += 1
+        try:
+            text = path.read_text(encoding="utf-8")
+            if is_sealed(text):
+                sealed += 1
+                continue
+            _json.loads(text)
+        except (OSError, ValueError):
+            unreadable.append(path.relative_to(root).as_posix())
+    return {"state": "unreadable" if unreadable else "ok", "files": files, "sealed": sealed, "unreadable": unreadable}
+
+
+def _sync_health(context) -> dict:
+    """The phone link for the health report: linked or not, the last sync and any problem (core/sync.status); a
+    status that can't be read says so."""
+    try:
+        from core.sync import status
+
+        found = status(context)
+        return {"linked": bool(found.get("linked")), "last": found.get("last", ""), "problem": found.get("problem", "")}
+    except Exception as exc:  # noqa: BLE001 - the report says it couldn't tell, never breaks
+        return {"linked": None, "last": "", "problem": f"couldn't read the sync status: {type(exc).__name__}"}
+
+
 class Runtime(BackgroundJobs, AssistantTools):
     """A whole MIA with no window: every service, the full tool registry, the background schedule and the phone
     server (see the module's opening)."""
@@ -459,7 +500,8 @@ class Runtime(BackgroundJobs, AssistantTools):
         """How this MIA is doing: whether the schedule is running, since when and for how long, each job's record
         (core.scheduler.Scheduler.status), how many jobs have failed or never run, whether the model answers, and
         whether the phone server is up, where her files are (core/data_root.describe), and what she's easing off and why
-        (core/homeostasis.py), and how far up she is (`readiness`). For /api/runtime/health and Diagnostics."""
+        (core/homeostasis.py), how far up she is (`readiness`), whether every store file reads (`stores_health`) and
+        whether the phone is linked and when it last synced (`sync`). For /api/runtime/health and Diagnostics."""
         jobs = self.scheduler.status()
         running = self._thread is not None and self._thread.is_alive()
         llm = getattr(self.context, "llm", None)
@@ -469,6 +511,7 @@ class Runtime(BackgroundJobs, AssistantTools):
             model = False
         server = getattr(self.context, "phone_server", None)
         return {
+            "stores": stores_health(), "sync": _sync_health(self.context),  # the database and sync lines (C15-T01)
             "running": running, "started_at": self.started_at,
             "uptime_seconds": round(time.monotonic() - self._started) if running else 0,
             "jobs": jobs, "jobs_failing": [j["name"] for j in jobs if j["last_error"]],
