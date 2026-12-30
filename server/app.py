@@ -552,6 +552,11 @@ class DayReadRequest(BaseModel):
     flip: list[int] = Field(default_factory=list, max_length=12)
 
 
+class GoalReadRequest(BaseModel):
+    """Missions' goal line as it's typed (core/goals.read_goal)."""
+    text: str = Field("", max_length=200)
+
+
 class ThemeMixRequest(BaseModel):
     """Two of the person's themes to mix (core/themes.combine): the first, the second, and which parts come from it."""
     first: str = Field(..., max_length=40)
@@ -706,7 +711,7 @@ def create_app(context: AppContext) -> FastAPI:
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/day/read says what Home's one line reads as while he types (core/day_line.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/day/read says what Home's one line reads as while he types (core/day_line.py), /api/goals/read the same for a goal (core/goals.py); /api/calendar/week is the Calendar's week (core/calendar_week.py) and /api/focus the focus timer (core/focus_timer.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -5296,6 +5301,28 @@ def create_app(context: AppContext) -> FastAPI:
 
         now = datetime.now()
         return {"things": read(body.text, now, body.flip), "said_at": now.isoformat(timespec="minutes")}
+
+    @app.post("/api/goals/read")
+    def web_goal_read(body: GoalReadRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """What the goal line says so far (core/goals.read_goal, pure: nothing kept, no store read, no turn lock)."""
+        from core.goals import read_goal
+
+        return {"goal": read_goal(body.text)}
+
+    @app.get("/api/calendar/week")
+    def web_calendar_week(start: str = "", profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Calendar's week (core/calendar_week.week_page), the one holding `start`, this one without it."""
+        from core.calendar_week import week_page
+
+        return _screen(profile_id, "calendar", lambda view: week_page(view, start))
+
+    @app.get("/api/focus")
+    def web_focus(profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Focus screen (core/focus_timer.focus_page): the person's own timer and kept time."""
+        from core.focus_timer import focus_page
+
+        with app.state.turn_lock:
+            return focus_page(view_for(context, profile_id))
 
     @app.get("/api/ambient")
     def web_ambient(profile_id: str = Depends(require_profile_id)) -> dict:

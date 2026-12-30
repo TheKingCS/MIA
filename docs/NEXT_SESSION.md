@@ -12,8 +12,14 @@ version: the Valley theme, now the default, with a living mountain scene drawn o
 first screen (web/day.js, core/day_line.py): his day typed in one line, today's ticks with the now line, water as a
 glass that fills, habits with their run of days, the next 14 days. What it is, the rules for the next screens and their
 order: docs/design/VALLEY_LOOK.md. **For Zac:** if he had picked a theme himself, he picks Valley in Settings, Look
-(a new default never overrides a choice); then say what to change. Next: the Calendar's week, Goals, Focus. Not checked: his real
-phone and the desktop window (QtWebEngine), only Edge at PC and phone sizes. The water target is a fixed 64 oz.
+(a new default never overrides a choice); then say what to change. Later the same day, on his "let's continue": the Calendar's week by
+hour (web/week.js; dragging moves an event, with a mouse only, a phone uses the card's Move), missions as goals with
+their steps on the card and a line to add one (core/goals.py), and the Focus timer (web/focus.html, core/focus_timer.py;
+part of the Calendar app, and a card on Home). Next: Home below the first screen (Today's Focus repeats the Today card),
+then each app's page. Not checked: his real phone and the desktop window (QtWebEngine), only Edge at PC and phone sizes.
+Fixed for now: the water target (64 oz); no alert when a focus ends with its page closed (its time is still kept); a
+goal's day going by shows on its card only. Three tests fail on this date and aren't from this work: hatch tracker and
+real estate depreciation (fixed dates aged out), and test_data_root's backup check before 2 a.m.
 
 **2026-12-12, for Zac first: his backups.** His nightly backup had failed since at least 2026-12-09 ("Permission denied": Edge, his everyday browser, holds its profile files under data/profiles/<id>/browser/profile locked while it runs, and one locked file failed the whole backup). And ~/MIA Backups held only test-made backups: until today the test suite wrote mia_auto_<date>.zip there (the shipped seed files and test photos, none of his data), which took a real nightly's name on the same day, and rotation went by those. Fixed: backups leave the browser profiles out (locked while Edge runs, and their saved sign-ins only open on this Windows account) and skip-and-name any other locked file; a restore keeps the live browser profiles (core/backup_manager.py). Tests never reach ~/MIA Backups, the real data/ through backup_manager, or the folders beside data/ (tests/conftest.py; 816 test photos were removed from trip_photos/). Today's test runs also wrote mia_auto_2026-12-12.zip there (the last, from a subprocess test running a whole MIA with MIA_HOME set, which still backs up to the user's home: that test now gets its own); it was removed. **So Zac has no backup of his data right now.** The seven left (2026-11-15 to 2026-12-09) are test-made, holding none of his data: restoring one would replace his data/ with test files. Zac: delete those seven (Claude didn't, they're in his own folder), make a backup by hand today (Settings, Backups), and check tomorrow that last night's worked.
 

@@ -89,6 +89,7 @@ WORLDS = Page("worlds", "Living Worlds", "character", "Your worlds, campaigns an
 TRAILS = Page("trails", "Trail Maps", "maps", "Official park and trail map PDFs, offline.", "trails.html")
 TRACKS = Page("tracks", "Tracks", "expeditions", "Your walks, rides and drives from GPX files.", "tracks.html")
 WORLD = Page("worldmap", "World Map", "memories", "Everywhere you've been.", "worldmap.html")
+FOCUS = Page("focus", "Focus", "focus", "One thing at a time, and the time you gave it.", "focus.html")  # DEC-0306
 CHECKIN = Page("checkin", "Sunday Check-In", "calendar", "The week, looked back on.", "checkin.html")
 PARTY = Page("party", "Party", "missions", "Raids and quests.", "party.html")
 ACHIEVEMENTS = Page("achievements", "Achievements", "skills", "Everything you've built, grown and earned.",
@@ -168,7 +169,7 @@ AREAS: tuple[Area, ...] = (
          ("music", "play", "expeditions", "maps", "navigation", TRAILS, TRACKS, WORLD, PLACES, WORLDS, PORTALS),
          hue="#9b6bff", parent="home"),
     Area("personal_tools", "Personal Tools", "notes", "Your days, your words, your people and what you keep.",
-         ("calendar", "notes", "life_notes", "operating_journal", "memories", "vault", "closet", "files", "relationships",
+         ("calendar", FOCUS, "notes", "life_notes", "operating_journal", "memories", "vault", "closet", "files", "relationships",
           CHECKIN, "observations", CONNECTIONS), hue="#ff8ad8", parent="home"),
     Area("learning", "Learning", "classroom", "Study, the library and what you're learning.",
          ("classroom", "knowledge", "world_intel", GUITAR, LABS, BENCH, TRADES, FRAMING, PLANNER), hue="#6a5cff", parent="home",

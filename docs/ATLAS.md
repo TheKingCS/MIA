@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2360 files, 494,793 lines; 2360 files describe themselves; 26,210 of 26,356 classes and functions are documented.
+2367 files, 496,087 lines; 2367 files describe themselves; 26,274 of 26,420 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-896 files, 275,232 lines; 13,068 of 13,146 classes and functions documented
+899 files, 275,921 lines; 13,114 of 13,192 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -162,6 +162,7 @@
 - `core/calendar_manager.py`: Backs the Calendar tool (modules/toolbox/tools/calendar_tool.py) — a CRUD event store, persisted to data/calendar_events.json so events survive a restart, same durability guarantee core.notification_manager.NotificationManager gives notifications.
 - `core/calendar_move.py`: "Actually, make it Sunday" (Jarvis brainstorm, round 12; smooth conversation): move a calendar event to another day or time. Before, the calendar could add and delete but not move, so "make it Sunday" after "remind me to change the truck oil next Saturday" added a second task (live check through the
 - `core/calendar_view.py`: The Calendar (Zac, 2026-10-16): "I want the Calendar to be filled and I want to be able to access it both in the app and on the glasses."
+- `core/calendar_week.py`: The Calendar's week (DEC-0306, from Zac's video): seven days as columns, each thing a block at its hour, the now line across, and things with no hour in a row at the top. Everything is read from the same place as the rest of the Calendar (core/calendar_view.calendar_items), so nothing here is a seco
 - `core/calibration.py`: Whether MIA's "how sure" means anything (build plan step 8, DEC-0094): every question-plan answer is marked sure, likely or unsure in code, from what its fact sheet holds (core/question_plans.sureness). Each one is noted here, in the person's own folder, by its plan, its level and a fingerprint of t
 - `core/canning_fix.py`: Fixing a batch of jars that was put up with the wrong count (the achievements review, 2026-11-24): "I put up 7 jars of tomatoes, not 70". The jars he has ever canned are counted from `canned` life events (core/canning_shelf.py, core/life_milestones.jars_canned), because an eaten jar leaves the pantr
 - `core/canning_shelf.py`: The canning shelf (Jarvis brainstorm, round 2): the jars he puts up, kept as batches in his pantry, said by date against the USDA's best-quality window. "I put up 7 quarts of tomatoes today" adds a batch (`put_up`); "what's on my canning shelf?" reads them back (`shelf`, `say`), oldest first, with t
@@ -318,6 +319,7 @@
 - `core/flock.py`: Chickens (DEC-0037): a flock log that turns eggs into money you can see.
 - `core/flock_actions.py`: Chickens' actions (DEC-0037, core/flock.py) on the action contract: proposed in plain words, approved, run, undoable.
 - `core/focus_presets.py`: What each person sees first (2026-10-01, accounts stage 2): MIA has dozens of apps, and a student, a homesteader and a small-business owner each need a different handful up front. A **focus** puts the most useful apps first and tucks the unlikely ones away. It never blocks anything: a tucked-away ap
+- `core/focus_timer.py`: Focus (DEC-0306, from Zac's video): a stretch of time on one thing, counted down in a ring, and the time kept. The timer lives here, not on the page, so it carries on when he changes screen, closes the page or picks up his phone.
 - `core/follow_on.py`: What comes after one of her code answers, from that answer (an eleventh live sweep, 2026-12-01, in one conversation: after the hay a goat herd takes, "how much would that cost?" got the product-pricing template; after the rabbits for a family, "what would that cost to set up?" the running costs; aft
 - `core/follow_through.py`: A short follow-up to one of her code answers, made whole (the live sweep, 2026-11-26: "What about this month?" after "How much did I spend last month?" got "check your bank statements", and "And the card?" after the truck loan's balance got a made-up balance). His last question and the new words are
 - `core/food_plan.py`: Grow a year's food (Zac's goal, 2026-12-01: self-sufficiency; the self-reliance layer's Grow food area): for the people he feeds, how many plants of each staple to grow for eating fresh and for putting by, the square feet and 4 by 8 beds that takes at each crop's own spacing (core/garden_plans.CROPS
@@ -343,6 +345,7 @@
 - `core/glasses_cards.py`: Glasses cards for the apps that only had an ask (Zac, 2026-11-08: "build out the glasses screens as much as possible"; DEC-0125 full use on every device). Each app's quick action menu gains a readout panel or two, built here from the same page assembler its web screen uses (never a second copy of th
 - `core/glasses_feed.py`: The glasses' Heads-Up screen (Zac, 2026-10-18): blank until something happens, then a card ("+50 XP · Mission Complete", "Debt payment: Car loan"), then clear again. This is what's new for the person since the glasses last asked, wherever it happened (the phone, the PC, the glasses).
 - `core/glasses_voice.py`: Talking to MIA through the glasses (H-0041 Phase 3; Zac, 2026-10-19). The Display glasses pair to the phone as a Bluetooth headset, so MIA's phone app listens through the glasses' microphone (Android's own speech recognizer, on the phone), sends the words here, and speaks the answer back through the
+- `core/goals.py`: A goal in one line (DEC-0306, from Zac's video): "read 12 books by October" typed on Missions becomes a mission with a count of 12 and the day it's for. A goal isn't a second kind of record: it's a mission (DEC-0300), its steps are the mission's objectives, and `Mission.target_date` is the day he wa
 - `core/good_news.py`: Good News Radio (DEC-0096, build plan step 13; Zac, 2026-11-06: AI that reads credible outlets daily and gathers good news, healing, technology, medicine, renewable energy, societies improving, "heard through AI radio personalities matched to mood"; sources by Claude's recommendation, approved, and 
 - `core/goods.py`: Homestead goods on hand (DEC-0036): what's made and not yet sold, batch by batch. No store of its own: a batch is a finished build (core/job_manager.py, with its recipe and `finished_at`), what it made is its products_produced, what sold is the Ledger's sales tagged with the batch (`job_id`), and wh
 - `core/goods_actions.py`: Homestead goods' actions (DEC-0036), on the action contract in core/actions.py: proposed in plain words, approved, run, undoable.
@@ -907,7 +910,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,641 lines; 72 of 72 classes and functions documented
+2 files, 5,668 lines; 73 of 73 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1197,7 +1200,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1044 files, 134,436 lines; 10,752 of 10,820 classes and functions documented
+1045 files, 134,629 lines; 10,769 of 10,837 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2209,6 +2212,7 @@
 - `tests/test_web_worlds.py`: Living Worlds on the web (DEC-0134 Phases 1 and 2): the screen, its world.* actions (playing a turn too) and the voice tools, all fiction.
 - `tests/test_week_ahead.py`: The weekly look-ahead (core/week_ahead.py, 2026-11-25): "what does my week look like?" (get_week) ends with what the rest of MIA knows about the coming week: a holiday, the weather against his plans, feed running out, the garden's steps and low supplies; a part that can't be read never stops the res
 - `tests/test_week_fit.py`: "I only have 10 hours free this week" (the twenty-first live sweep, 2026-12-01: the model had looked for a recipe called breakfast) is his week fitted to his hours in code (core/week_fit.py): overdue first, then the soonest due, then his missions, at typical times said as typical; what doesn't fit l
+- `tests/test_week_goals_focus.py`: The Calendar's week, goals in one line and the focus timer (DEC-0306, core/calendar_week.py, core/goals.py, core/focus_timer.py): blocks that never cover each other, an event moved with one undo, a goal read as he says it and kept as a mission, and focus time that counts pauses out and survives the 
 - `tests/test_week_without_alarms.py`: The week said by voice (get_week, and the weekend plan through it) never lists an alarm as something due (the live sweep, 2026-11-25: the weekend plan said "you've got to pay your electric bill and wake up on time"); the evening wrap and the morning briefing leave alarms out the same way.
 - `tests/test_weight_said.py`: The seventeenth live sweep (2026-12-01): "I want to lose 20 pounds", "how many calories should I eat?", "set my calories to 2,400" and "how's my weight going?" are answered from his own plan and weigh-ins in code (core/weight_said.py), "why?" after them is the rule behind the numbers, and a goal wei
 - `tests/test_welcome.py`: What comes after User Sync (core/welcome.py, core/app_intro.py).
@@ -2246,7 +2250,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-130 files, 25,358 lines
+133 files, 25,743 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -2286,6 +2290,7 @@
 - `web/field-kit.js`: field-kit.js — the Field Kit (claude, 2026-11-07, DEC-0125; the design canvas's Field Kit, DEC-0113). Renders MIA.fieldKit() (core/web_field_kit.py) in three tabs: Devices (what's plugged into the computer), Network (a hash's kind and a subnet, worked out in core by MIA.fieldKitCheck as you type) an
 - `web/files.js`: files.js — the Files screen (claude, 2026-10-16; Zac: the app only opened a chat). Renders MIA.files(path) (core/web_more.py, core/my_files.py): your own MIA files folder, with folders, Upload (from this phone or computer), Open (a picture, PDF, song or text shows here; anything else downloads), Ren
 - `web/flock.js`: flock.js — the Chickens screen (claude, 2026-10-21, DEC-0037). Renders MIA.flock() (core/web_flock.py): per flock, eggs today and this week, the lay rate, loose eggs, feed cost per dozen, two weeks of eggs, cartons on hand and the log. Log Eggs is one tap per count (the tap is the approval; Undo in 
+- `web/focus.js`: focus.js: the Focus timer (DEC-0306, core/focus_timer.py). The timer is kept by MIA, not this page: this draws where it is, counts the seconds between readings, and chimes when it ends if the sound is on. Closing the page changes nothing. Each button is a focus.* action.
 - `web/framing.js`: framing.js — the framing sim (claude, 2026-11-28; core/frame_sim.py, the house plan's step 3). The page keeps his answers; MIA.framingSim(width, length, answers) (POST /api/framing/sim) judges them in core exactly as by voice and returns each verdict, the next question and the frame's parts in inche
 - `web/freedom.js`: freedom.js — the Freedom screen (claude, 2026-10-21, DEC-0038). Renders MIA.freedom() (core/freedom.py): the estimated day and how far along the fund is, progress today / this week / this month, what a shift buys, how the fund adds up (each number with where it came from and what it is: Fact, Calcul
 - `web/glasses.js`: MIA on Display glasses (DEC-0016; Muse's composition H-0041/H-0043; Zac's layout, 2026-10-16; pins DEC-0024).
@@ -2344,6 +2349,7 @@
 - `web/projects.js`: projects.js — Projects (claude, 2026-11-07; DEC-0125: projects and their tasks were voice-only). Renders MIA.projects() (core/web_projects.py): underway first, each with its status, due date, budget, spent and left (a meter, amber when over), what the money went on, tools bought, the reason it serve
 - `web/real-estate.js`: real-estate.js — the Real Estate screen (claude, 2026-10-06, DEC-0017/0018). Renders MIA.realEstate() (core/web_screens.py): each property with its status, where it is, rent, what's owed, equity and cash flow, its upkeep (its own Maintenance asset, opened on asset.html) and related missions. Since Z
 - `web/recipe.js`: recipe.js — one recipe, opened from a meal or recipe card (claude, 2026-10-14, Zac's idea; 2026-11-07, DEC-0113: Start Cooking opens cook mode, web/cook.js). Renders MIA.recipe(id) (core/web_screens. recipe_page): nutrition per serving, each ingredient with whether the house has it, the steps (tick 
+- `web/ring.js`: ring.js: the round tick and the timer's ring (DEC-0306), shared by Home, the Calendar's week, Missions and Focus so a tick looks and moves the same everywhere (the styles are in ui.css).
 - `web/scene.js`: scene.js: the living scene behind every page in a theme that has one (Valley; Zac's video, 2026-12-30: "complete, fluid, smart"). A mountain valley at dusk drawn by the graphics card from noise alone (WebGL, no library, no picture, nothing downloaded): snow-dusted walls either side, far peaks, layer
 - `web/security.js`: security.js — Security (claude, 2026-10-18, DEC-0033). Renders MIA.security() (core/security_cams.py) in tabs: Cameras (a live grid: each tile asks MIA for the camera's picture every few seconds while it's on screen; tap one for a full view, refreshed every second, with Save Picture), Pictures (what
 - `web/selection.js`: selection.js — Do With This (claude, 2026-11-15, the Universal Action Layer's U2, DEC-0165).
@@ -2369,6 +2375,7 @@
 - `web/trails.js`: trails.js — Trail Maps (claude, 2026-11-08; the Qt Maps module's Trail Maps tab on the web). Renders MIA.trailMaps() (core/web_trails.py): the park and trail map PDFs on this MIA by state. Open fetches the PDF with this tab's sign-in and shows it in the browser's own viewer. Add a PDF sends one from
 - `web/vault.js`: vault.js — Memory Vault (claude, 2026-10-18, DEC-0030 phase E). Renders MIA.vault() (core/memory_vault.py) in tabs: Photos (one month at a time, by day, with what happened that day and the trip it was on; each tile says whether it's safe on the home computer), Free Up Space (photos the PC holds, exa
 - `web/wallet.js`: wallet.js — the ID wallet (claude, 2026-11-08). Lists MIA.wallet() (core/id_wallet.listing: numbers masked, soonest to expire first), adds and edits cards through MIA.walletSave (their own endpoint: a number never goes through an action), keeps photos of each side (sealed on the PC), removes a card 
+- `web/week.js`: week.js: the Calendar's week (DEC-0306, from Zac's video): seven days as columns, each thing a block at its hour, the now line across, what has no hour in a row at the top. Drawn from MIA.calendarWeek() (core/calendar_week.py, which works out every block's place). Pressing an empty hour adds there; 
 - `web/welcome.js`: welcome.js — Home (DEC-0018, claude; the canvas's Home, DEC-0113). Renders MIA.dashboard() and the frame's shell data: the date and greeting, the status strip, MIA's one finding, the focus rows (each with its kind; ticking runs the item's action: confirm, undo), what's upcoming, the level. The first
 - `web/why.js`: why.js — My Why (claude, 2026-11-07; DEC-0125: the why chain was voice-only). Renders MIA.why() (core/web_why.py): each chain of reasons as links from what you do up to what it's all for, the reason in your own words, the facts behind each from your records, done links marked; then what changed and 
 - `web/workout.js`: workout.js — the Workout screen (claude, 2026-10-06, DEC-0017/0018). Renders MIA.workout() (core/web_screens.py): log a session right on the page (an exercise, reps, sets, weight, how long, notes), the latest entry, today's daily mission and streak, exercises, history, progress and Personal Bests (l

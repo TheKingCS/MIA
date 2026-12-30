@@ -5,12 +5,17 @@
  * short lines, and the month with its dots beside them. Each item says what
  * it is and offers its own action (Done, Mark Paid...); your own
  * events can be removed; Add Event proposes event.add. Formatting only.
+ * Since 2026-12-30 (DEC-0306) the week by hour comes first (web/week.js, MIA.calendarWeek); this page is Month.
  */
 (function () {
   "use strict";
   const { el, act, form } = MIAShell;
   const $ = (id) => document.getElementById(id);
-  let page = null, month = "", picked = null;
+  let page = null, month = "", picked = null, week = null, start = "";
+  // Week first (DEC-0306); the month and the lists are one press away, and he comes back to the one he used last.
+  let view = "week";
+  try { view = localStorage.getItem("mia.calendar.view") === "month" ? "month" : "week"; } catch (e) { /* the week */ }
+  if (location.hash === "#month") view = "month";
 
   const btn = (label, cls, onclick) => el("button", { type: "button", class: "btn " + cls, onclick }, label);
   const section = (title, actions, ...body) =>
@@ -34,8 +39,8 @@
   const list = (items, showDate, empty) => items.length
     ? el("div", { class: "rows" }, items.map((i) => row(i, showDate))) : el("p", { class: "empty" }, empty);
 
-  async function addEvent(day) {
-    const v = await form("Add Event", page.forms.event.fields, day ? { date: day } : {});
+  async function addEvent(day, time) {
+    const v = await form("Add Event", page.forms.event.fields, Object.assign({}, day ? { date: day } : {}, time ? { time } : {}));
     if (v) act({ kind: "event.add", params: v });
   }
 
@@ -70,7 +75,32 @@
       el("span", { class: "cal-what" }, item.title),
       el("span", { class: "cal-app k-" + item.kind }, item.kind_label));
   }
+  // The week's bar: its dates as the page's title, the weeks either side, and Week or Month.
+  async function goWeek(to) { start = to; week = await MIA.calendarWeek(start); draw(); }
+  function show(which) {
+    view = which;
+    try { localStorage.setItem("mia.calendar.view", view); } catch (e) { /* this visit only */ }
+    draw();
+  }
+  function bar() {
+    const seg = el("div", { class: "seg", role: "tablist", "aria-label": "Week or month" }, [["week", "Week"], ["month", "Month"]].map(([id, label]) =>
+      el("button", { type: "button", role: "tab", "aria-selected": String(view === id), onclick: () => show(id) }, label)));
+    const arrow = (label, sign, to) => el("button", { type: "button", class: "cal-arrow", "aria-label": label, onclick: () => goWeek(to) }, sign);
+    $("hero-name").textContent = view === "week" && week ? week.title : "Calendar";
+    $("cal-bar").replaceChildren(...[
+      view === "week" ? arrow("Previous week", "‹", week.prev) : null, view === "week" ? arrow("Next week", "›", week.next) : null,
+      view === "week" && !week.this_week ? btn("This Week", "btn-ghost btn-small", () => goWeek("")) : null,
+      view === "week" && page.past_due.length ? el("button", { type: "button", class: "chip chip-soon", onclick: () => show("month") }, page.past_due.length + " past due") : null,
+      el("span", { class: "spacer" }), seg, btn("Add Event", "btn-ghost btn-small", () => addEvent(null))].filter(Boolean));
+  }
   function draw() {
+    bar();
+    $("strip").hidden = view === "week";
+    if (view === "week") {
+      $("tabs").hidden = true;
+      MIAWeek.draw($("panel"), week, { add: (at) => addEvent(at.date, at.time), form });
+      return;
+    }
     const soonItems = page.soon.flatMap((d) => d.items);
     $("strip").replaceChildren(
       el("div", { class: "cell " + (page.past_due.length ? "bad" : "ok") }, el("span", { class: "n" }, page.past_due.length), el("span", { class: "t" }, "Past Due")),
@@ -93,7 +123,7 @@
   }
 
   MIAShell.start(async () => {
-    page = await MIA.calendar(month);
+    [page, week] = await Promise.all([MIA.calendar(month), MIA.calendarWeek(start)]);
     draw();
   });
 })();

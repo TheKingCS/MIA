@@ -237,7 +237,7 @@ def _add(context, params) -> str:
     for t in things:
         if t["kind"] == "event":
             context.calendar.add_event(t["title"], t["date"], time=t["time"] or None, recurrence=t["repeats"] or None,
-                                       notes=f"For {t['minutes']} minutes" if t["minutes"] else "")
+                                       minutes=t["minutes"])
         else:
             context.missions.add_mission(t["title"], profile_id=who)
     return f"Added {t['title']}." if len(things) == 1 else f"Added {len(things)} things."
@@ -369,6 +369,13 @@ def _ribbon(context, today: date) -> list[dict]:
              "month": f"{d:%b}" if d.day == 1 else "", "count": counts.get(d.isoformat(), 0)} for d in days]
 
 
+def _focus(context, today: date) -> dict:
+    """The focus timer for Home's card (core/focus_timer.focus_page)."""
+    from core.focus_timer import focus_page
+
+    return focus_page(context)
+
+
 def _due_rows(due: list) -> list[dict]:
     """Pure logic. What else needs him today (Home's focus: bills, upkeep, tasks) as board rows; the calendar's own are
     left out (they're on the card already), and so is anything with nothing to tick."""
@@ -378,12 +385,12 @@ def _due_rows(due: list) -> list[dict]:
 
 
 def board(context, now: Optional[datetime] = None, due: Iterable[dict] = ()) -> dict:
-    """Home's board: {today, habits, water, days, now}, with what's `due` (Home's focus) on Today after his own; a part that fails is logged and left empty, never the page."""
+    """Home's board: {today, habits, water, days, focus, now}, with what's `due` (Home's focus) on Today after his own; a part that fails is logged and left empty, never the page."""
     now = now or datetime.now()
     today = now.date()
     out: dict = {"now": {"time": f"{now:%H:%M}", "clock": clock_text(f"{now:%H:%M}")}}
     for name, empty, gather in (("today", [], _todays), ("habits", [], _habits), ("water", None, _water),
-                                ("days", [], _ribbon)):
+                                ("days", [], _ribbon), ("focus", None, _focus)):
         try:
             out[name] = gather(context, today)
         except Exception:  # one store failing never empties Home

@@ -804,6 +804,76 @@
         "month": "",
         "count": 1
       }
-    ]
+    ],
+    "focus": {
+      "available": true,
+      "ended": null,
+      "lengths": [
+        15,
+        25,
+        45,
+        60
+      ],
+      "usual": 25,
+      "picks": [
+        "Lunch walk",
+        "Call the feed store"
+      ],
+      "running": {
+        "what": "Write the quote",
+        "minutes": 25,
+        "elapsed": 575,
+        "paused": false
+      },
+      "today": 70,
+      "today_on": [
+        {
+          "what": "Read",
+          "minutes": 45
+        },
+        {
+          "what": "Write the quote",
+          "minutes": 25
+        }
+      ],
+      "week": [
+        {
+          "label": "Sat",
+          "date": "2026-10-10",
+          "minutes": 0
+        },
+        {
+          "label": "Sun",
+          "date": "2026-10-11",
+          "minutes": 25
+        },
+        {
+          "label": "Mon",
+          "date": "2026-10-12",
+          "minutes": 60
+        },
+        {
+          "label": "Tue",
+          "date": "2026-10-13",
+          "minutes": 0
+        },
+        {
+          "label": "Wed",
+          "date": "2026-10-14",
+          "minutes": 25
+        },
+        {
+          "label": "Thu",
+          "date": "2026-10-15",
+          "minutes": 50
+        },
+        {
+          "label": "Today",
+          "date": "2026-10-16",
+          "minutes": 70
+        }
+      ],
+      "week_minutes": 230
+    }
   }
 }

@@ -73,7 +73,7 @@ REGISTRY: dict[str, Retention] = {
         workout_sessions.json workout_templates.json world_map.json game.json good_news_following.json
         data_logger_readings.json mission_proposals.json capture_proposals.json decided.json
         requirements.json homestead_snapshots.json part_specs.json bench_builds.json condition_watches.json standing_reports.json
-        print_queue.json quote_followups.json customer_care.json posts.json inventions.json ious.json
+        print_queue.json quote_followups.json customer_care.json posts.json inventions.json ious.json focus_sessions.json
         listing_links.json square_sales.json publish_queue.json content_library.json brand_kit.json
         channel_profit.json consignment.json cure_dry.json event_debriefs.json maker.json maker_balance.json
         maker_classes.json maker_experiments.json maker_marketing.json maker_requests.json wood_lineage.json""",

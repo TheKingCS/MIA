@@ -171,6 +171,8 @@ from core.canning_times import register_canning_time_actions
 from core.rent_collected import register_rent_collected_actions
 from core.calendar_move import register_calendar_move_actions
 from core.day_line import register_day_line_actions
+from core.focus_timer import register_focus_timer_actions
+from core.goals import register_goal_actions
 from core.drills import register_drill_tools
 from core.part_specs import register_part_spec_tools
 from core.esp32_lab import register_esp32_lab_actions
@@ -489,6 +491,8 @@ class AssistantTools:
         register_rent_collected_actions(self.context.assistant_actions)  # rent collected by property
         register_calendar_move_actions(self.context.assistant_actions)  # moving a calendar event
         register_day_line_actions(self.context.assistant_actions)  # his day in one line, and checking it off
+        register_goal_actions(self.context.assistant_actions)  # a goal in one line
+        register_focus_timer_actions(self.context.assistant_actions)  # the focus timer
         register_esp32_lab_actions(self.context.assistant_actions)  # the ESP32 lab bench
         register_drill_tools(self.context.assistant_actions)  # scenario drills
         register_part_spec_tools(self.context.assistant_actions)  # part specs for the free build

@@ -5,7 +5,7 @@
  * guessed time wears a "?" and changes when tapped, and Enter keeps it all as one action (`day.add`, one Undo). Each
  * thing then flies from the line to its place on the Today card, so what happened is seen, not announced. The board is
  * the dashboard's `board` (core/day_line.board): Today with the now line, water as a glass that fills, habits with
- * their run of days, and the days ahead. Every tick is the item's own action. Motion is off under reduced motion.
+ * their run of days, the focus timer, and the days ahead. Every tick is the item's own action. Motion is off under reduced motion.
  *
  *   MIADay.render(home)   draws it from MIA.dashboard()
  */
@@ -14,12 +14,7 @@
   const { el, act } = MIAShell;
   const $ = (id) => document.getElementById(id);
   const calm = () => !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const svg = (tag, attrs, ...kids) => {
-    const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
-    n.append(...kids.filter(Boolean));
-    return n;
-  };
+  const svg = MIARing.svg;
 
   // ---------------------------------------------------------------- the line
   const line = $("day-line"), input = $("day-input"), chips = $("day-chips");
@@ -84,24 +79,7 @@
   }
 
   // ---------------------------------------------------------------- ticks
-  /** A round tick whose ring closes as it's pressed, then the item's own action runs. */
-  function tick(item) {
-    const b = el("button", { type: "button", class: "ring" + (item.done ? " on" : ""), disabled: !item.action,
-      role: "checkbox", "aria-checked": String(!!item.done), "aria-label": item.title });
-    b.append(svg("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" },
-      svg("circle", { class: "ring-track", cx: 12, cy: 12, r: 10 }), svg("circle", { class: "ring-fill", cx: 12, cy: 12, r: 10, pathLength: 1 }),
-      svg("path", { class: "ring-check", d: "M7.5 12.4l3 3 6-6.6", pathLength: 1 })));
-    b.onclick = async () => {
-      if (b.classList.contains("busy")) return;
-      b.classList.add("busy");
-      if (!item.done) b.classList.add("closing");
-      // a mission with rewards, a bill, upkeep: those still ask first; a plain tick doesn't
-      const quick = /^(event\.done|mission\.reopen)$/.test(item.action.kind) || (item.action.kind === "mission.complete" && item.plain);
-      const done = await act(item.action, { quick, plain: quick });
-      if (!done || done.status !== "executed") b.classList.remove("busy", "closing");
-    };
-    return b;
-  }
+  const tick = MIARing.tick;  // the shared tick (web/ring.js)
   const row = (item, end) => el("li", { class: (item.done ? "done " : "") + (item.late ? "late" : ""), "data-title": item.title },
     tick(item), el("span", { class: "board-what" }, item.page ? el("a", { href: item.page }, item.title) : item.title,
       item.detail ? el("small", {}, item.detail) : null), end ? el("span", { class: "board-end" }, end) : null);
@@ -167,6 +145,25 @@
       onclick: () => act({ kind: a.kind, params: a.params }, { quick: true }) }, a.label)));
   }
 
+  // Focus (web/focus.html): the running timer's ring, else the usual length ready to start.
+  let dial = null, focusTimer = 0;
+  function focus(f) {
+    const box = $("board-focus");
+    clearInterval(focusTimer);
+    box.hidden = !f || !f.available;
+    if (box.hidden) return;
+    if (!dial) { dial = MIARing.dial(); box.append(dial.node); }
+    const r = f.running, at = performance.now();
+    if (!r) { dial.set(0, f.usual + ":00", f.today ? f.today + " min today" : "Start"); return; }
+    const show = () => {
+      const gone = Math.min(r.minutes * 60, r.elapsed + (r.paused ? 0 : (performance.now() - at) / 1000)), left = Math.ceil(r.minutes * 60 - gone);
+      dial.set(gone / (r.minutes * 60), Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"), r.paused ? "Paused" : r.what || "Focus");
+      if (left <= 0) clearInterval(focusTimer);
+    };
+    show();
+    if (!r.paused) focusTimer = setInterval(show, 1000);
+  }
+
   function days(list) {
     $("board-days").replaceChildren(...(list || []).map((d, i) => el("a", { class: "day-of" + (i ? "" : " is-today"), href: "calendar.html",
       "aria-label": d.label + " " + d.day + ", " + (d.count === 1 ? "1 thing" : d.count + " things") },
@@ -183,7 +180,7 @@
     const b = home.board;
     $("board").hidden = !b;
     if (!b) return;
-    today(b); habits(b); water(b.water); days(b.days);
+    today(b); habits(b); water(b.water); focus(b.focus); days(b.days);
     if (flying) fly();
   }
   window.MIADay = { render };

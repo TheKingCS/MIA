@@ -7,7 +7,8 @@ claude.*
 
 **2026-12-30: the Valley look (DEC-0306)**, from the video Zac shared as the look and function to work towards: a living
 mountain scene behind every page, and Home's first screen as one composition (his day typed in one line, today, water,
-habits, the days ahead). docs/design/VALLEY_LOOK.md has the rules and what's next.
+habits, focus, the days ahead). The Calendar opens on its week by hour, active missions show their steps in place with a
+line to add a goal, and Focus is a timer MIA keeps. docs/design/VALLEY_LOOK.md has the rules and what's next.
 
 **2026-12-12: the whole suite passes** (10,426; Homestead 318 with its 3 known Windows rsync scenarios). Tests that
 build the whole of MIA now share one move of every folder she writes (tests/conftest.move_home), so none opens his

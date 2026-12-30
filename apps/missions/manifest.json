@@ -50,7 +50,8 @@
       "suggest_mission",
       "add_mission_reward",
       "count_toward_mission",
-      "make_adventure"
+      "make_adventure",
+      "add_goal"
     ],
     "actions": [
       "mission.abandon",
@@ -69,7 +70,8 @@
       "pathway.start",
       "mission.trophy",
       "objective.count",
-      "mission.adventure"
+      "mission.adventure",
+      "goal.add"
     ],
     "tiers": {
       "add_mission": "act_within_grant",
@@ -106,7 +108,9 @@
       "mission.trophy": "act_within_grant",
       "objective.count": "act_within_grant",
       "make_adventure": "act_within_grant",
-      "mission.adventure": "act_within_grant"
+      "mission.adventure": "act_within_grant",
+      "add_goal": "act_within_grant",
+      "goal.add": "act_within_grant"
     },
     "outside": []
   },

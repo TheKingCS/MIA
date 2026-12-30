@@ -59,7 +59,8 @@ CALENDAR_RECURRENCE_TYPES = RECURRENCE_TYPES + ["daily"]
 @dataclass
 class CalendarEvent:
     """A calendar event: its title, the day it falls on (the first, for a repeating one), a time (None: all day),
-    notes, how it repeats (RECURRENCE_TYPES, or not), and the days it was checked off (`done_on`, ISO days).
+    notes, how it repeats (RECURRENCE_TYPES, or not), the days it was checked off (`done_on`, ISO days),
+    and how long it is in minutes (0: not said).
     """
     event_id: str
     title: str
@@ -68,6 +69,7 @@ class CalendarEvent:
     notes: str = ""
     recurrence: Optional[str] = None  # None, or one of CALENDAR_RECURRENCE_TYPES
     done_on: list[str] = field(default_factory=list)  # checked off on these days (core/day_line.py, 2026-12-30)
+    minutes: int = 0  # how long, when he said ("for 45 min"); the week draws it that tall
 
     def to_dict(self) -> dict:
         """The record as the plain dict saved in its JSON file."""
@@ -79,6 +81,7 @@ class CalendarEvent:
             "notes": self.notes,
             "recurrence": self.recurrence,
             "done_on": list(self.done_on),
+            "minutes": self.minutes,
         }
 
     @staticmethod
@@ -92,6 +95,7 @@ class CalendarEvent:
             notes=data.get("notes", ""),
             recurrence=data.get("recurrence"),
             done_on=[str(d) for d in data.get("done_on") or []],
+            minutes=int(data.get("minutes") or 0),
         )
 
 
@@ -195,8 +199,9 @@ class CalendarManager:
         time: Optional[str] = None,
         notes: str = "",
         recurrence: Optional[str] = None,
+        minutes: int = 0,
     ) -> CalendarEvent:
-        """Adds an event."""
+        """Adds an event (its length in minutes when it's known)."""
         event = CalendarEvent(
             event_id=uuid.uuid4().hex[:10],
             title=title,
@@ -204,6 +209,7 @@ class CalendarManager:
             time=time,
             notes=notes,
             recurrence=recurrence,
+            minutes=max(0, int(minutes or 0)),
         )
         self._events.append(event)
         self._save()

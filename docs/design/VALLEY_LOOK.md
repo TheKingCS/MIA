@@ -26,6 +26,11 @@ else's work, so it isn't in this repo; this describes what MIA takes from it. Fo
 | What a scene changes on the frame and headers | end of `web/themes.css` |
 | The line, the ticks, the glass, the days ahead | `web/day.js`, `web/day.css`, data and reading in `core/day_line.py` |
 
+| The tick and the timer's ring, for any page | `web/ring.js` |
+| The Calendar's week: blocks at their hours, the now line, drag to move | `web/week.js`, `core/calendar_week.py` |
+| Goals: missions with their steps on the card, and a line to add one | `web/missions.js` (`goalCard`), `core/goals.py` |
+| Focus: the timer MIA keeps | `web/focus.js`, `core/focus_timer.py` |
+
 ## Rules for the next screens
 
 - The scene stays visible: glass at `--surface-primary-alpha`, few panes, space between groups.
@@ -38,9 +43,7 @@ else's work, so it isn't in this repo; this describes what MIA takes from it. Fo
 
 ## What's next, in order
 
-1. **The Calendar's week**: days as columns, things as blocks at their hours, the now line across, tick in place.
-2. **Goals**: each goal with its steps under it, ticked where they are, its bar moving.
-3. **Focus**: a timer with a ring, its time kept.
-4. **Home below the first screen**: Today's Focus repeats the Today card now; fold it in, keep what's different.
-5. **Then each app's page**, by the rules above, most used first.
-6. The line from every page and by voice, the same reading (`add_to_day` is the voice side today).
+1. **Home below the first screen**: Today's Focus repeats the Today card now; fold it in, keep what's different.
+2. **Then each app's page**, by the rules above, most used first. `body.open-page` (`web/flow.css`) drops a page's header
+   pane so its title stands in the open.
+3. The line from every page and by voice, the same reading (`add_to_day` is the voice side today).

@@ -80,7 +80,7 @@ def missions_page(context, today: Optional[date] = None) -> dict:
     mission idea waiting for a yes or no (core/web_proposals.py).
     Each mission carries its trophies (said in words) and whether an objective counts from records, and for one that
     does, the achievement its chain leads to (core/mission_trophies.chain_toward); the forms
-    include a reward and a counted objective.
+    include a reward and a counted objective. A goal's card says the day it's wanted by.
     """
     from core.mission_actions import ABANDON_LABELS, RECORDS, form_spec, is_mine
 
@@ -109,6 +109,7 @@ def missions_page(context, today: Optional[date] = None) -> dict:
     recurring = getattr(context, "recurring_missions", None)
     maintenance, tasks, kitchen = (getattr(context, a, None) for a in ("maintenance", "tasks", "kitchen"))
 
+    from core.goals import by_text
     from core.mission_trophies import chain_toward, said as trophy_said
 
     def card(m) -> dict:
@@ -154,6 +155,8 @@ def missions_page(context, today: Optional[date] = None) -> dict:
             "project": {"id": project.project_id, "name": project.name} if project is not None else None,
             "guide": guide_for(context, m) if m.status == "active" else None,
             "updated": (m.updated_at or m.created_at or "")[:10],
+            "by": by_text(m.target_date or "", today),  # a goal's day (core/goals.py)
+            "by_passed": bool(m.target_date) and m.target_date < today.isoformat() and m.status == "active",
             "values": {f.name: getattr(m, f.name) for f in RECORDS["mission"].fields},
         }
 

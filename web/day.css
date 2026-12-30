@@ -38,7 +38,7 @@ button.day-chip:active { transform: scale(0.95); }
 
 /* ---------------------------------------------------------------- the board */
 .board { margin-top: 64px; }
-.board-cards { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.board-cards { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(150px, 0.6fr); gap: 16px; align-items: stretch; }
 .board-cards > .glass { margin: 0; padding: 18px 20px; min-height: 168px; }
 .board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .board-head h2, .water-text h2 { margin: 0; font-size: 1.05rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
@@ -56,18 +56,6 @@ button.day-chip:active { transform: scale(0.95); }
 .board-list li.now i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent), rgba(var(--rgb-accent), 0.25)); }
 .board-tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .board-empty p { margin: 0; color: var(--text-dim); }
-
-/* a tick whose ring closes */
-.ring { flex: none; width: 34px; height: 34px; margin-left: -6px; padding: 6px; border: 0; background: none; color: var(--text); cursor: pointer; border-radius: 50%; }
-.ring:disabled { opacity: 0.4; cursor: default; }
-.ring svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.ring-track { opacity: 0.75; transform-origin: 12px 12px; }
-.ring-fill { stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 12px 12px; opacity: 0; }
-.ring-check { stroke: var(--bg); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-.ring:hover:not(:disabled) .ring-track { opacity: 1; stroke-width: 2.2; }
-.ring.closing .ring-fill { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 420ms var(--ease); }
-.ring.on .ring-track { fill: currentColor; opacity: 1; }
-.ring.on .ring-check { opacity: 1; stroke-dashoffset: 0; }
 
 /* the glass of water */
 .board-water { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
@@ -99,7 +87,8 @@ button.day-chip:active { transform: scale(0.95); }
 .water-amount strong { font-size: 2rem; font-weight: 300; font-variant-numeric: tabular-nums; }
 .water-text p { margin: 0; color: var(--text-dim); }
 .water-text .water-amount { color: var(--text); }
-.water-adds { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.water-adds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.water-adds .day-chip { padding: 2px 9px; }
 
 /* the days ahead */
 .board-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(70px, 1fr); gap: 2px; margin-top: 14px; padding: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -125,9 +114,9 @@ button.day-chip:active { transform: scale(0.95); }
   .home-day .board { margin-top: auto; padding-top: 72px; }
 }
 @media (min-width: 1600px) { main.home-main > .day { grid-column: 1 / -1; } }
-@media (max-width: 1100px) {
+@media (max-width: 1360px) {
   .board-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .board-cards > :first-child { grid-row: span 2; }
+  .board-cards > .board-water { margin-top: 0; }
 }
 @media (max-width: 720px) {
   .board { margin-top: 40px; }
@@ -139,7 +128,13 @@ button.day-chip:active { transform: scale(0.95); }
   .board-list li { min-height: var(--touch); }
   button.day-chip { min-height: 40px; }
 }
-@media (prefers-reduced-motion: reduce) { .day-line, .glass-level, .ring.closing .ring-fill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .day-line, .glass-level { transition: none; } }
 :root[data-contrast="high"] :is(.day-line, .day-chip) { background: var(--bg); border-color: var(--text); }
 .home-top .home-badge .mia-orb { --orb-d: 40px; }
-.home-day #gear, .home-day #gear * { border-radius: 50%; }
+.home-day .account-menu, .home-day #gear { border-radius: 50%; }
+
+/* Focus on Home: the ring, and a press to start (web/focus.js is the whole screen) */
+.board-focus { display: grid; justify-items: center; align-content: center; gap: 8px; color: var(--text); text-decoration: none; }
+.board-focus .dial { --dial: 112px; --dial-line: 6; }
+.board-focus .dial-words span { font-size: var(--text-xs); }
+.board-focus h2 { justify-self: start; }

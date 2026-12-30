@@ -280,6 +280,9 @@
     communications: () => read("/api/communications", "communications"),
     hub: (area) => demo ? read("", "hub").then((d) => ({ ...d, ...(d.by_area[area] || d.by_area.home) })) : call("GET", "/api/hub/" + encodeURIComponent(area)),
     dayRead: (text, flip) => demo ? Promise.resolve({ things: [] }) : call("POST", "/api/day/read", { text, flip: flip || [] }),  // Home's one line
+    goalRead: (text) => demo ? Promise.resolve({ goal: null }) : call("POST", "/api/goals/read", { text }),  // Missions' goal line
+    calendarWeek: (start) => read("/api/calendar/week" + (start ? "?start=" + encodeURIComponent(start) : ""), "calendar_week"),
+    focus: () => read("/api/focus", "focus"),
     dashboard: () => read("/api/dashboard", "dashboard"),
     ambient: () => read("/api/ambient", "ambient"),  // the second monitor's view (core/ambient.py, DEC-0231)
     apps: () => read("/api/apps", "apps"),

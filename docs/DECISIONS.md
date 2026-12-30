@@ -4331,5 +4331,8 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   day into calendar events and missions, and small physical motion that shows each change land. Built: the Valley theme
   and its scene on every page, and Home's first screen (`core/day_line.py`, `web/day.js`, `web/scene.js`). A calendar
   event can now be checked off for a day (`event.done`), and one that repeats daily is a habit with its run of days.
+  Then, after Zac saw it (2026-12-30: "I like how the screenshot look, let's continue"): the Calendar opens on a week by
+  hour with drag to move, active missions show their steps on the card with a line to add a goal (a goal is a mission
+  with the day he wants it by, never a second record), and a Focus timer MIA keeps, with its time.
   The rules for the next screens and their order: `docs/design/VALLEY_LOOK.md`. Every other theme stays pickable.
 - Related: DEC-0023, DEC-0125, DEC-0183, DEC-0184, DEC-0186, DEC-0300, DEC-0302

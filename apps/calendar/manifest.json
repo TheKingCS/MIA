@@ -18,14 +18,16 @@
   "components": {
     "interface": {
       "web": [
-        "calendar.html"
+        "calendar.html",
+        "focus.html"
       ],
       "qt": [],
       "glasses": []
     },
     "services": [],
     "data": [
-      "calendar"
+      "calendar",
+      "focus"
     ],
     "agents": [],
     "workflows": [],
@@ -38,13 +40,20 @@
       "delete_calendar_event",
       "list_calendar_events",
       "mark_event_done",
-      "move_calendar_event"
+      "move_calendar_event",
+      "focus_timer"
     ],
     "actions": [
       "day.add",
       "event.add",
       "event.delete",
-      "event.done"
+      "event.done",
+      "event.move",
+      "focus.start",
+      "focus.pause",
+      "focus.resume",
+      "focus.finish",
+      "focus.drop"
     ],
     "tiers": {
       "add_to_day": "act_within_grant",
@@ -56,13 +65,21 @@
       "list_calendar_events": "observe",
       "event.add": "act_within_grant",
       "event.delete": "act_with_approval",
-      "move_calendar_event": "act_within_grant"
+      "move_calendar_event": "act_within_grant",
+      "focus_timer": "act_within_grant",
+      "event.move": "act_within_grant",
+      "focus.start": "act_within_grant",
+      "focus.pause": "act_within_grant",
+      "focus.resume": "act_within_grant",
+      "focus.finish": "act_within_grant",
+      "focus.drop": "act_with_approval"
     },
     "outside": []
   },
   "uses": [],
   "permissions": [
-    "stores.write:calendar"
+    "stores.write:calendar",
+    "stores.write:focus"
   ],
   "dependencies": [],
   "runtime": {
