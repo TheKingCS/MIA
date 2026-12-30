@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 530: the chainsaw (the model's): core/equipment_rules' bar oil row (widened); a pinched saw core/craft_rules'
+    # older pinched log row (sweep 57's)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?what oil (?:goes in|do i use (?:in|for)|for) (?:the |my )?chain ?saw\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my )?(?:chain ?)?saw (?:is |got )?pinched(?: in the (?:cut|log))?\s*[?.!]*\s*$", re.I), True),
     # sweep 529: a road trip (the model's): core/equipment_rules' older check engine row, core/truck_facts' older flat on
     # the road row, core/offgrid_rules' cooler row (widened: food cold on a trip), core/animal_facts' new dog in the
     # car row, core/truck_facts' new long-drive row; packing, gas and planning stay the model's
