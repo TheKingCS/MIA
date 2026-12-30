@@ -285,7 +285,8 @@ def typical(words: str) -> Optional[str]:
 
 def due(context, today: Optional[date] = None) -> str:
     """For "what maintenance is due?": tasks due by their meter or reading, calendar tasks (or a calendar fallback)
-    overdue or due within two weeks, most overdue first, open one-time jobs, and the ones never logged."""
+    overdue or due within two weeks, most overdue first, open one-time jobs (never one on a meter), and the ones never
+    logged."""
     from core.maintenance_manager import next_due_date
 
     today = today or date.today()
@@ -317,7 +318,7 @@ def due(context, today: Optional[date] = None) -> str:
             if when is None:
                 if task.interval_days and not task.last_completed:
                     never.append(name)
-                elif not task.interval_days and not task.last_completed:
+                elif not task.interval_days and not task.last_completed and not getattr(task, "is_meter_task", False):
                     open_once.append(name)
                 continue
             days = (when - today).days

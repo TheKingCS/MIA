@@ -38,6 +38,7 @@ from core.assistant_accessibility_actions import register_accessibility_actions
 from core.assistant_actions import AssistantAction
 from core.assistant_answer_style_actions import register_answer_style_actions
 from core.assistant_asset_part_actions import register_asset_part_actions
+from core.asset_upkeep import register_upkeep_lookup_actions
 from core.assistant_backup_actions import register_backup_actions
 from core.assistant_desktop_actions import register_desktop_actions
 from core.assistant_library_actions import register_library_actions
@@ -224,6 +225,7 @@ from core.maintenance_manager import (
     MaintenanceTask,
     days_until_due as maintenance_days_until_due,
     is_sensor_task_due,
+    meter_baseline,
     meter_used_since_last,
 )
 from core.online_watch import remind_when_online_action
@@ -401,6 +403,7 @@ class AssistantTools:
         register_subscription_actions(self.context.assistant_actions)  # "still using it?" on subscriptions (DEC-0054)
         register_proposal_actions(self.context.assistant_actions)  # mission ideas and field recordings (DEC-0125)
         register_asset_part_actions(self.context.assistant_actions)  # the parts an asset uses
+        register_upkeep_lookup_actions(self.context.assistant_actions)  # its schedule looked up online (DEC-0307)
         register_health_actions(self.context.assistant_actions)  # sleep, visits, medications, records (DEC-0129)
         register_notification_actions(self.context.assistant_actions)  # read out and mark notifications read (DEC-0125)
         register_achievement_actions(self.context.assistant_actions)  # the achievements log by voice (2026-11-24)
@@ -4039,7 +4042,7 @@ class AssistantTools:
             elif task.is_meter_task:
                 unit = task.meter_unit or "units"
                 readings = context.maintenance.readings_for_task(task.task_id)
-                if task.last_completed_meter_value is None:
+                if meter_baseline(task) is None:
                     status = "never done"
                 elif not readings:
                     status = "no readings logged"

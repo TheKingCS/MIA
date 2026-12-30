@@ -19,8 +19,8 @@ def _maint():
     """A truck with an oil change done in September every 180 days, and a mower task never logged."""
     truck = E(asset_id="t", name="Truck")
     mower = E(asset_id="m", name="Riding Mower")
-    tasks = {"t": [E(title="Oil change", last_completed="2026-09-01", interval_days=90)],
-             "m": [E(title="Sharpen blades", last_completed=None, interval_days=60)]}
+    tasks = {"t": [E(title="Oil change", last_completed="2026-09-01", interval_days=90, starts_on="")],
+             "m": [E(title="Sharpen blades", last_completed=None, interval_days=60, starts_on="")]}
     return E(all_assets=lambda: [truck, mower], tasks_for_asset=lambda aid: tasks[aid])
 
 
@@ -55,7 +55,7 @@ def test_a_verb_never_names_a_task_and_saying_its_done_lets_it_run():
     the oil" and "the electric bill is due friday" aren't."""
     house = E(asset_id="h", name="House")
     maint = E(all_assets=lambda: [house], tasks_for_asset=lambda a: [E(title="Check smoke detectors",
-                                                                       last_completed="2026-11-21", interval_days=180)])
+                                                                       last_completed="2026-11-21", interval_days=180, starts_on="")])
     assert maintenance_said.task_named(E(maintenance=maint), "when did I last check my email")[0] is None
     for words in ("I want to mark the oil change done", "oil change done, I'm going to do the filter next week",
                   "I've paid the electric bill, remind me next month"):

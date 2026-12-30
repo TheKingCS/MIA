@@ -5,6 +5,10 @@
 session. Last updated: 2026-12-30 (the Valley look), by
 claude.*
 
+**2026-12-30: a new asset gets its maintenance schedule by itself (DEC-0307)**, from the carmaker's published intervals for
+its year, with the source on its page and one Undo. Machines other than cars wait on SearXNG, which isn't set up on this
+PC, and get typical intervals until then.
+
 **2026-12-30: the Valley look (DEC-0306)**, from the video Zac shared as the look and function to work towards: a living
 mountain scene behind every page, and Home's first screen as one composition (his day typed in one line, today, water,
 habits, focus, the days ahead). The Calendar opens on its week by hour, active missions show their steps in place with a

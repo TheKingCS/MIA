@@ -72,7 +72,7 @@ from PySide6.QtWidgets import (
 
 from core.budget_manager import ExpenseEntry, IncomeEntry
 from gui.widgets.asset_missions_panel import build_asset_missions_panel
-from core.maintenance_manager import MaintenanceTask, days_until_due, is_meter_task_due, is_sensor_task_due, meter_used_since_last
+from core.maintenance_manager import MaintenanceTask, days_until_due, is_meter_task_due, is_sensor_task_due, meter_baseline, meter_used_since_last
 from core.real_estate_manager import (
     Property,
     accumulated_depreciation,
@@ -117,7 +117,7 @@ def format_linked_task_line(task: MaintenanceTask, today: date, readings: Option
 
     if task.is_meter_task:
         unit = task.meter_unit or "units"
-        if task.last_completed_meter_value is None:
+        if meter_baseline(task) is None:
             status = "never done"
         elif not readings:
             status = "no readings logged"

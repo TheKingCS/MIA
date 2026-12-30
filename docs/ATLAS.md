@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2367 files, 496,090 lines; 2367 files describe themselves; 26,274 of 26,420 classes and functions are documented.
+2370 files, 497,762 lines; 2370 files describe themselves; 26,370 of 26,516 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-899 files, 275,921 lines; 13,114 of 13,192 classes and functions documented
+901 files, 277,238 lines; 13,182 of 13,260 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -37,6 +37,7 @@
 - `core/arduino_path.py`: Build With Arduino, the second interactive lab course (Zac, 2026-11-25: "I also have an arduino ELEGOO MEGA R3 kit and a bunch of arduino nanos that she should be able to teach me with"), on the standard Build With ESP32 set (docs/future/INTERACTIVE_LABS_PLAN.md): real labs, each with its parts, wir
 - `core/art_studio.py`: MIA paints (DEC-0140, Zac 2026-11-08: "She should also be able to be prompted to generate art assets and use them in her program, like if you wanted the background to show a fantasy castle/village scene"). A description becomes a picture on the PC's own graphics card, through a local image engine (C
 - `core/asset_parts.py`: Parts per asset (2026-11-07; the asset page's "parts aren't tracked per asset yet", PLANNED since 2026-10-06): the oil filters, blades, belts and fluids a vehicle, tool or appliance uses, from the household's own inventory, workshop materials and parts bins.
+- `core/asset_upkeep.py`: A new vehicle, tool or appliance gets its maintenance schedule by itself (DEC-0307; Zac, 2026-12-30: "MIA should be able to look up newly added assets and build maintenance schedules based on public information about the assets and automatically do so when a new asset is added"). core/upkeep_lookup.
 - `core/assistant_accessibility_actions.py`: "Make the text bigger", "turn on high contrast", "read this screen to me" (core/accessibility.py, 2026-10-01), and "switch to the cards look" (core/display_style.py, DEC-0135), "make it cyberpunk" (core/themes.py, DEC-0136). Each changes only the speaker's own look.
 - `core/assistant_achievement_actions.py`: Achievements by voice and from the screen (the game layer, 2026-11-24; DEC-0125, both ways). The tool `my_achievements` says what the Achievements page shows (core/achievement_cards.say): how many he's unlocked, the latest, and the next he's closest to. `my_homestead` and `homestead_next` say what M
 - `core/assistant_actions.py`: The Assistant's tool-use/action-execution registry — docs/ROADMAP.md milestone 5.5. Lets the LLM actually DO things in MIA (open a module, add an alarm, a note, an inventory item), not just answer questions, via Ollama's structured tool-calling API (core/llm_manager.py's `chat_with_tools()`).
@@ -804,6 +805,7 @@
 - `core/unusual.py`: Noticing what's unusual (Jarvis brainstorm 2.3; Zac, 2026-11-23: "aware"): a change from his own normal is worth a word, with what it may mean and what to check first. Each check here is pure logic over his own records, its normal learned from his history, never a fixed number from somewhere else; t
 - `core/update_manager.py`: Apply an offline update package (a zip of new/changed project files) onto the running MIA installation, per docs/ROADMAP.md milestone 2.8. "No internet required" — the package is just a local file (from a USB drive, or anywhere else); this module never makes a network call.
 - `core/update_notice.py`: An update waiting for his restart, said (Q-114, Zac 2026-11-23: "Never by itself": MIA OS never restarts the computer by itself to finish an update, and MIA tells him when one is waiting).
+- `core/upkeep_lookup.py`: Finding the maintenance schedule for a vehicle or machine from public information (DEC-0307; Zac, 2026-12-30: "MIA should be able to look up newly added assets and build maintenance schedules based on public information"). This file only finds and checks; core/asset_upkeep.py decides when, and puts 
 - `core/upkeep_missions.py`: Upkeep as scheduled missions (DEC-0153, Zac 2026-11-11): "home upkeep just like maintenance for cars and tools should be scheduled missions and relevant ones will be attached to each property/asset as well as able to be seen in the calendar and under a Your Week tab in Dashboard".
 - `core/usage_tracker.py`: Per-module usage tracking — "has the user ever actually opened X through the app" — the real gap docs/VISION.md's modular tutorial system names as still unbuilt: "proactively suggest a walkthrough for never-used features... needs a real per-feature usage-tracking subsystem that doesn't exist yet."
 - `core/user_memory_manager.py`: Persistent facts MIA has learned about the user over the course of conversations — 2026-07-14 aesthetic pass part 5 (docs/ROADMAP.md), at the user's explicit request: "an ability to review and delete... see the AI's stored memories about the user and keep or delete them." Same persisted-JSON pattern
@@ -1047,7 +1049,7 @@
 
 ## modules/: the desktop's apps, one folder each
 
-93 files, 22,682 lines; 1,028 of 1,028 classes and functions documented
+93 files, 22,686 lines; 1,028 of 1,028 classes and functions documented
 
 - `modules/__init__.py`: Every feature of MIA (Assistant, Files, Notes, Maps, etc.) lives here as an independent package. Each module package must:
 - `modules/assistant/__init__.py`: The assistant app's package: its screen and behaviour are in module.py (Assistant Chat UI — docs/ROADMAP.md milestones 5.2 (text chat), 5.3 (voice), 5.4 (device-help grounding), and 5.5 (tool use / action execution). A chat screen (). core/module_manager.py finds it by that file.
@@ -1200,7 +1202,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1045 files, 134,629 lines; 10,769 of 10,837 classes and functions documented
+1046 files, 134,962 lines; 10,797 of 10,865 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1240,6 +1242,7 @@
 - `tests/test_art_studio.py`: MIA paints (DEC-0140, core/art_studio.py): a description becomes a picture on the PC's own image engine (ComfyUI), kept in the person's folder, and can go up as their theme's backdrop or, as a crest, on the Character card. Tested against a stand-in ComfyUI on a local port: the same HTTP calls, a tin
 - `tests/test_asset_parts.py`: Parts per asset (core/asset_parts.py and its voice tools): the parts an asset uses are stated links to the household's inventory and materials, listed with what's on hand, out and low first; adding and removing go through the same actions the asset page uses.
 - `tests/test_asset_photo.py`: An asset's photo (Q-0014, 2026-11-07): kept in the household's own folder under a name of its own, shown on its page and Garage card through a link that changes with the file, and never served from outside that folder.
+- `tests/test_asset_upkeep.py`: A new asset's maintenance schedule looked up by itself (DEC-0307): what core/upkeep_lookup.py reads from a carmaker's published tables and from a page about a machine, and how core/asset_upkeep.py puts it on the asset: once, undoably, counting from the day it was got, corrected when the year is give
 - `tests/test_assistant_action_gating.py`: Regression tests tying modules.assistant.module.looks_like_action_request() to the REAL trigger_phrases registered in core.application's _register_assistant_actions() (milestone 5.7-5.9) — not a hand-copied keyword list. Two real gaps were found only by live-model testing and are pinned here so they
 - `tests/test_assistant_action_handlers.py`: Unit tests for core.application.MIAApplication's assistant action handlers (_action_*) — milestone 5.7's read/list actions, plus regression coverage for the pre-existing write actions that had no direct unit test before (only exercised via test_llm_manager.py's chat_with_tools mocks and manual/live-
 - `tests/test_assistant_actions.py`: Unit tests for core.assistant_actions.AssistantActionRegistry. No LLM or Ollama involved — these test the registry's own execute() to_ollama_tools() logic directly with fake handlers. And the most specific phrase deciding among several matches only when it covers their words.
@@ -2250,7 +2253,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-133 files, 25,746 lines
+133 files, 25,764 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

@@ -53,6 +53,7 @@ from core.maintenance_manager import (
     days_until_due,
     is_overdue,
     is_sensor_task_due,
+    meter_baseline,
     meter_used_since_last,
     next_occurrence_date,
     predicted_due_date,
@@ -150,7 +151,7 @@ def format_task_row(
 
     if task.is_meter_task:
         unit = task.meter_unit or "units"
-        if task.last_completed_meter_value is None:
+        if meter_baseline(task) is None:
             status = "[NEVER DONE]"
         elif not readings:
             status = "[NO READINGS LOGGED]"

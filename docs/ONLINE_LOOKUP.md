@@ -29,6 +29,15 @@ To start it (once, at the PC):
 Until it's running, a lookup says SearXNG isn't answering and points here.
 Turning lookups off: `online.lookup` false in the config.
 
+## The one lookup that doesn't ask first (DEC-0307)
+
+A vehicle, tool or appliance you add gets its maintenance schedule looked
+up by itself (`core/asset_upkeep.py`), because you asked for that. Only its
+make, model and year can leave the computer. Cars don't need SearXNG: their
+schedules are read from VehicleSymptoms.com, which copies the carmakers'
+manuals. Everything else does, and gets typical intervals until it's
+running. Off: the asset's page, or "stop looking up maintenance schedules".
+
 ## Not built yet
 
 - The voice tool and a screen control (the parity and design sessions').

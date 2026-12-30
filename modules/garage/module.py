@@ -95,6 +95,7 @@ from core.maintenance_manager import (
     days_until_due,
     is_meter_task_due,
     is_sensor_task_due,
+    meter_baseline,
     meter_used_since_last,
 )
 from gui.widgets.asset_missions_panel import build_asset_missions_panel
@@ -149,7 +150,7 @@ def format_task_status_line(task: MaintenanceTask, today: date, readings: Option
 
     if task.is_meter_task:
         unit = task.meter_unit or "units"
-        if task.last_completed_meter_value is None:
+        if meter_baseline(task) is None:
             status = "never done"
         elif not readings:
             status = "no readings logged"

@@ -33,6 +33,7 @@ RECORDS: dict[str, Record] = {r.key: r for r in (
            delete_note="Its maintenance tasks go with it; its documents are kept.", fields=(
                Field("name", "Name", "text", True),
                Field("category", "Kind", "choice", options=_CATEGORIES, default="Other", say="kind", quiet_default=True),
+               Field("year", "Model year", "int", say="year"),
                Field("manufacturer", "Make", "text", say="make"),
                Field("model", "Model", "text"),
                Field("serial_number", "Serial number", "text", say="serial"),

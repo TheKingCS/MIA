@@ -4336,3 +4336,24 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   with the day he wants it by, never a second record), and a Focus timer MIA keeps, with its time.
   The rules for the next screens and their order: `docs/design/VALLEY_LOOK.md`. Every other theme stays pickable.
 - Related: DEC-0023, DEC-0125, DEC-0183, DEC-0184, DEC-0186, DEC-0300, DEC-0302
+
+### DEC-0307: A new asset's maintenance schedule is looked up by itself
+- Status: APPROVED (Zac, 2026-12-30: "MIA should be able to look up newly added assets and build maintenance schedules
+  based on public information about the assets and automatically do so when a new asset is added"). The details below
+  are Claude's.
+- Proposed by: zac, 2026-12-30, after adding a car and finding no upkeep on it
+- Amends: DEC-0053 (a lookup is asked for or agreed to): this one runs without asking each time, because this request is
+  the asking. Only an asset's make, model and year can leave the computer, never its name, notes or serial number.
+- Decision: a vehicle, tool or appliance added from 2026-12-30 on with no upkeep of its own gets its schedule within a
+  couple of minutes, however it was added (`core/asset_upkeep.py`, the job `asset_upkeep`). Where from, best first
+  (`core/upkeep_lookup.py`): the carmaker's own published intervals for that year, as VehicleSymptoms.com copies them
+  from the manuals (it invites programs to read it), read in code; a page about the machine found with his SearXNG,
+  read by her local model and kept only where the page's own words say it; what's typical for its kind, said as typical.
+  It is one undoable change, said to him with its source, and one he undoes isn't looked up again. His request is the
+  standing yes the grant check asks for; `maintenance.auto_upkeep` turns it off (the asset's page, or by voice).
+  Jobs count from the day he got it, never written as last done, and one mileage or hours reading reaches them all.
+  When he gives the year, her tasks are corrected in place, never one he changed; a leftover is named, not deleted.
+- Why not a search in her browser: DuckDuckGo asked a windowless browser to prove it's a person (2026-12-30), and she
+  doesn't get around a site's check. So machines other than cars need SearXNG running (docs/ONLINE_LOOKUP.md); until
+  then they get what's typical, and she looks again each day.
+- Related: DEC-0053, DEC-0125, DEC-0131, DEC-0153, DEC-0156

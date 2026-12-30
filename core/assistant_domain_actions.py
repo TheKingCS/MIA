@@ -150,7 +150,7 @@ def _find_asset(context: AppContext, name: str):
 
 
 def _action_update_maintenance_asset(context: AppContext, arguments: dict) -> str:
-    """Assistant tool `update_maintenance_asset`: saves details stated about a tracked item (make, model, serial, purchase date, a known category,
+    """Assistant tool `update_maintenance_asset`: saves details stated about a tracked item (make, model, model year, serial, purchase date, a known category,
     a new name), or asks what to update when none are given. Returns the sentence to say back; an unclear or ambiguous name is asked about, nothing changes.
     """
     asset, error = _find_asset(context, str(arguments.get("asset_name", "")))
@@ -163,6 +163,9 @@ def _action_update_maintenance_asset(context: AppContext, arguments: dict) -> st
         value = str(arguments.get(key, "") or "").strip()
         if value:
             fields[key] = value
+    year = str(arguments.get("year", "") or "").strip()
+    if re.fullmatch(r"(?:19|20)\d\d(?:\.0)?", year):
+        fields["year"] = int(float(year))
     category = str(arguments.get("category", "") or "").strip()
     if category:
         match = next((c for c in ASSET_CATEGORIES if c.lower() == category.lower()), None)
@@ -172,7 +175,7 @@ def _action_update_maintenance_asset(context: AppContext, arguments: dict) -> st
     if new_name:
         fields["name"] = new_name
     if not fields:
-        return f"What should I update about {asset.name}? I can store its make, model, serial number, purchase date, category or name."
+        return f"What should I update about {asset.name}? I can store its make, model, year, serial number, purchase date, category or name."
     context.maintenance.update_asset(asset.asset_id, **fields)
     described = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in fields.items())
     return f"Updated {asset.name}: {described}."
@@ -993,16 +996,17 @@ def register_domain_actions(registry: AssistantActionRegistry) -> None:
     """
     registry.register(AssistantAction(
         name="update_maintenance_asset", domain="maintenance",
-        description="Save details the user states about one of their tracked vehicles, tools, appliances or plants: make, model, serial number, purchase date, category, or a new name.",
+        description="Save details the user states about one of their tracked vehicles, tools, appliances or plants: make, model, model year, serial number, purchase date, category, or a new name.",
         parameters=_obj({
             "asset_name": _s("The item as the user referred to it, e.g. 'mower' or 'truck'."),
             "manufacturer": _s("Make/brand, e.g. 'John Deere'."), "model": _s("Model, e.g. 'Z315E'."),
+            "year": _s("Model year, e.g. '2015'."),
             "serial_number": _s("Serial number or VIN."), "purchase_date": _s("ISO date YYYY-MM-DD."),
             "category": _s("Vehicle, Power Equipment, Appliance, Property, Garden/Plant, Tool or Other."),
             "new_name": _s("A new name, if the user is renaming it."),
         }, ["asset_name"]),
         handler=_action_update_maintenance_asset,
-        trigger_phrases=("serial number", "is a john deere", "model number", "vin is", "bought it in", "rename my"),
+        trigger_phrases=("serial number", "is a john deere", "model number", "vin is", "bought it in", "rename my", "model year"),
     ))
     registry.register(AssistantAction(
         name="get_maintenance_asset", domain="maintenance",

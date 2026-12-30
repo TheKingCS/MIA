@@ -7,6 +7,17 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-30 (the Valley look, from Zac's video)*
 
+**2026-12-30: new assets get their maintenance schedule by themselves (DEC-0307).** Zac added a car and it
+had no upkeep. Now a new vehicle, tool or appliance is looked up within a couple of minutes (core/asset_upkeep.py,
+core/upkeep_lookup.py): the carmaker's own intervals by model year, else a page found with SearXNG, else what's typical,
+said as that. The asset's page says where it came from, asks for the year and mileage, and has Look Again and the
+switch. **For Zac:** give the new car its model year and mileage (it has neither, so it starts from the middle of its maker's
+published intervals). **SearXNG has never been set up on this PC** (it needs Docker, docs/ONLINE_LOOKUP.md), so
+mowers, generators and appliances get typical intervals only, and every other online lookup of hers has nothing to
+search with either; her browser's own search meets DuckDuckGo's "are you human" page when it has no window. Older assets
+aren't touched by themselves (Look Up Its Upkeep on their pages). Not done: a year field in the classic window's asset
+form (a year in the name works there).
+
 **2026-12-30: the Valley look (DEC-0306).** Zac shared a video as MIA's look, feel and function. Built as a first
 version: the Valley theme, now the default, with a living mountain scene drawn on every page (web/scene.js); Home's
 first screen (web/day.js, core/day_line.py): his day typed in one line, today's ticks with the now line, water as a

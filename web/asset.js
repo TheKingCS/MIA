@@ -82,8 +82,8 @@
     return el("div", { class: "row money-row " + (row.needs_attention ? "overdue" : "") },
       el("div", {}, el("div", { class: "row-title" }, row.title),
         el("div", { class: "row-sub" }, [row.trigger === "calendar" ? (row.interval_days ? "every " + row.interval_days + " days" : "one time")
-          : row.trigger + (row.meter_interval ? " · every " + row.meter_interval + " " + (row.unit || "") : ""),
-        row.last_completed ? "last done " + row.last_completed : null, row.predicted].filter(Boolean).join(" · "),
+          : row.trigger + (row.meter_interval ? " · every " + Number(row.meter_interval).toLocaleString() + " " + (row.unit || "") : ""),
+        row.last_completed ? "last done " + row.last_completed : row.starts_on && (row.trigger === "calendar" || row.values.calendar_fallback_days) ? "counting from " + day(row.starts_on) : null, row.predicted].filter(Boolean).join(" · "),
         row.series ? el("a", { class: "pw-hist", href: "lab.html#" + encodeURIComponent(row.series) }, " · Chart ›") : null)),
       el("div", { class: "row-meta" }, chip(row),
         el("div", { class: "row-buttons" },
@@ -130,20 +130,38 @@
     if (v && v.part) act({ kind: "asset.part_add", params: { asset_id: page.id, part: v.part } });
   }
 
+  // Where its schedule comes from (core/asset_upkeep.py, DEC-0307): what MIA found and where, what she still needs
+  // (its year, its mileage or hours), Look Up Its Upkeep, and the switch for doing it by herself with new things.
+  function upkeepCard() {
+    const u = page.upkeep;
+    if (!u) return null;
+    const meter = u.needs.find((n) => n !== "year");
+    return card("Where this schedule comes from",
+      el("p", {}, u.said, u.url ? [" ", el("a", { href: u.url, target: "_blank", rel: "noopener noreferrer" }, "See the source ›")] : null),
+      u.reminder ? el("p", { class: "dim" }, u.reminder) : null,
+      u.checked && u.found ? el("p", { class: "dim" }, "Looked up " + day(u.checked) + ".") : null,
+      el("div", { class: "row-buttons" },
+        u.needs.includes("year") ? btn("Add its year", "btn-amber", editAsset) : null,
+        meter ? btn(meter === "hours" ? "Log its hours" : "Log its mileage", "btn-amber", () => logMeter(meter === "hours" ? "Engine Hours" : "Odometer")) : null,
+        u.looking ? null : btn(u.found ? "Look again" : "Look up its upkeep", "btn-ghost", () => act(u.look)),
+        btn(u.auto ? "Don't look up new things" : "Look up new things automatically", "btn-ghost", () => act(u.switch))));
+  }
+
   // ------------------------------------------------------------ tabs
   const VIEWS = {
     // A greenhouse tank or bed (Zac, 2026-10-17): what grows here, its water, its harvests (grow.js).
     growing: () => window.MIAGrow.place(page.id),
     overview: () => [el("div", { class: "asset-overview" },
       el("div", { class: "span-all" }, card("Current tasks", page.tasks.length
-        ? el("div", { class: "rows" }, page.tasks.slice(0, 4).map((r) => taskRow(r, true))) : el("p", { class: "dim" }, "No tasks yet."))),
+        ? el("div", { class: "rows" }, page.tasks.slice(0, 4).map((r) => taskRow(r, true)))
+        : el("p", { class: "dim" }, page.upkeep ? page.upkeep.said : "No tasks yet."))),
       card("Related missions", page.missions.length ? el("div", { class: "rows" }, page.missions.slice(0, 3).map(missionRow))
         : el("p", { class: "dim" }, "No missions about it yet.")),
       card("Details", page.details.length || page.notes ? details() : el("p", { class: "dim" }, "Add its make, model and serial number with Edit.")),
       card("Documents", page.documents.length ? el("div", { class: "rows" }, page.documents.slice(0, 4).map(documentRow))
         : el("p", { class: "dim" }, "No documents yet.")), spentLately())],
     maintenance: () => [card("Maintenance", btn("Add task", "btn-amber", addTask),
-      page.tasks.length ? el("div", { class: "rows" }, page.tasks.map((r) => taskRow(r))) : el("p", { class: "dim" }, "No tasks yet. Add one, like an oil change every 50 hours."))],
+      page.tasks.length ? el("div", { class: "rows" }, page.tasks.map((r) => taskRow(r))) : el("p", { class: "dim" }, "No tasks yet. Add one, like an oil change every 50 hours.")), upkeepCard()],
     missions: () => [card("Missions", page.missions.length ? el("div", { class: "rows" }, page.missions.map(missionRow))
       : el("div", {}, el("p", { class: "dim" }, "No missions about " + page.name + " yet."),
         btn("Ask MIA for one", "btn-amber", () => talk(true, "Add a mission for the " + page.name + ": ")))) ],
@@ -281,7 +299,7 @@
     $("hero-buttons").replaceChildren(btn("Edit", "btn-ghost", editAsset), btn(page.photo ? "Change Photo" : "Add Photo", "btn-ghost", pickPhoto),
       btn("Delete", "btn-ghost danger", deleteAsset));
     showPhoto();
-    $("stats").replaceChildren(...page.quick_stats.map((s) => el("div", { class: "glass stat-tile" },
+    $("stats").replaceChildren(...[...page.quick_stats.map((s) => el("div", { class: "glass stat-tile" },
       el("span", { class: "stat-t" }, s.title), el("span", { class: "stat-n" }, s.text),
       spark(s),
       btn("Log", "btn-ghost", () => s.task_id ? logTask(s.task_id, s.title) : logMeter(s.meter)))),
@@ -292,11 +310,11 @@
         el("span", { class: "stat-n tone-" + page.condition.tone }, page.condition.percent + "%"),
         el("span", { class: "stat-sub" }, page.condition.label)) : null,
       ...(page.scope === "greenhouse" ? []  // its water readings live in Growing (grow.js)
-        : [el("button", { type: "button", class: "glass stat-tile stat-add", onclick: () => logMeter("") }, "+ Log a reading")]));
+        : [el("button", { type: "button", class: "glass stat-tile stat-add", onclick: () => logMeter("") }, "+ Log a reading")])].filter(Boolean));
     $("attention").replaceChildren(...needsYou());
     $("tabs").replaceChildren(...TABS.map(([t, label]) => el("button", { type: "button", role: "tab", "aria-selected": String(t === tab),
       onclick: () => { tab = t; history.replaceState(null, "", location.search + "#" + t); draw(); } }, label)));
-    $("panel").replaceChildren(...VIEWS[tab]());
+    $("panel").replaceChildren(...VIEWS[tab]().filter(Boolean));
   }
 
   MIAShell.start(async () => {

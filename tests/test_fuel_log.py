@@ -41,7 +41,7 @@ class _Upkeep:
         """An asset meter's readings."""
         return [r for r in self.readings if r.meter == meter]
 
-    def log_reading(self, task_id, value, unit="", note=""):
+    def log_reading(self, task_id, value, unit="", note="", share=True):
         """Keeps a task's meter reading."""
         self.task_readings.append((task_id, value))
 

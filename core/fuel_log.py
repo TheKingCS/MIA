@@ -198,7 +198,8 @@ def log_fill(context, words: str, today: Optional[date] = None) -> Optional[str]
     if odometer is not None:
         tasks = _mileage_tasks(context, car)
         for task in tasks:  # its oil change and the rest read the odometer from their own series
-            maintenance.log_reading(task.task_id, odometer, unit=task.meter_unit or "miles", note="From a fill-up")
+            maintenance.log_reading(task.task_id, odometer, unit=task.meter_unit or "miles", note="From a fill-up",
+                                    share=False)  # each task is logged here itself
         if not tasks:
             maintenance.log_asset_reading(car.asset_id, "Odometer", odometer, unit="miles", note="From a fill-up")
         parts.append(f"at {odometer:,.0f} miles")
