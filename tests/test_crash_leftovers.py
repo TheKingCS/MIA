@@ -3,7 +3,7 @@ tests.test_crash_leftovers
 ============================
 What a forced stop part way through a save leaves, and how MIA deals with it (the certification checks C11-T05,
 C14-T05 and C15-T01, docs/qa/DEFECT_REGISTER.md D-019, D-020, D-021): an atomic write's leftover temporary file is
-swept at the next start once it's old enough, an upload is written whole before it gets its name, and with no model
+swept once it's old enough, and at MIA's start however fresh it is, an upload is written whole before it gets its name, and with no model
 answering the readiness check says so instead of naming the model from the settings, and the health report says
 whether every store file reads.
 """
@@ -99,3 +99,9 @@ def test_the_health_reports_store_line_says_ok_counts_sealed_and_names_a_broken_
     (tmp_path / "budget.json").write_text('{"bills": [', encoding="utf-8")
     found = stores_health(tmp_path)
     assert found["state"] == "unreadable" and found["unreadable"] == ["budget.json"] and found["files"] == 3
+
+
+def test_at_start_every_leftover_goes_however_fresh(tmp_path):
+    fresh = tmp_path / ".tasks.json.qq11ww22.tmp"
+    fresh.write_text("half", encoding="utf-8")
+    assert atomic_write.sweep_leftovers(tmp_path, older_than=0) == 1 and not fresh.exists()

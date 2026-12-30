@@ -42,9 +42,10 @@ Windows the replace fails with PermissionError while another reader
 holds the file open, so it is retried a few times before giving up.
 
 A write killed between making its temporary file and the replace (a power cut, a forced stop) leaves that
-`.<name>.<8 letters>.tmp` behind; the store itself is untouched. `sweep_leftovers()`, called once at start while
-MIA holds its instance lock (core/application.py, core/runtime.py), removes the ones older than LEFTOVER_AGE, so
-they don't pile up (D-020 in docs/qa/DEFECT_REGISTER.md).
+`.<name>.<8 letters>.tmp` behind; the store itself is untouched. `sweep_leftovers()` removes them, so they don't
+pile up (D-020 in docs/qa/DEFECT_REGISTER.md): only those older than LEFTOVER_AGE by default, so a write in progress
+is never touched, and all of them when MIA starts (core/application.py, core/runtime.py), because she sweeps once
+she holds the one-MIA lock for the folder and before any of her own stores is built, when nothing can be writing.
 """
 
 from __future__ import annotations
