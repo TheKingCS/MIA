@@ -821,7 +821,7 @@ FOWL = (
 # babies?" got a goat's pregnancy: the older row in `STOCK` now takes "doe" too). The older rabbit rows in `STOCK` keep
 # breeds, breeding, cages, heat, weaning and a doe eating her kits.
 RABBITS = (
-    (r"\bhow much\b[^?]*\b(?:feed|pellets)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bhow much\b[^?]*\b(?:feed|eat|pellets)\b",
+    (r"\bhow much\b[^?]*\b(?:feed|pellets)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bhow much\b[^?]*\b(?:feed|eat|pellets)\b|\bhow much (?:should|does|do|will) (?:a |my |the |our )?rabbits? eat\b",  # should eat: sweep 541
      "Feeding a rabbit: about 1 oz of pellets per pound of body weight a day for a resting adult (a 10 lb rabbit, about "
      "6 to 8 oz), all they'll eat for a doe with a litter and for growing fryers, plus free grass hay and clean water. "
      "A doe and litter of 8 to weaning eats about 50 lb of pellets."),
@@ -1409,6 +1409,12 @@ STOCK = (
      "A feeder pig grown from about 40 lb to a butcher weight of about 250 to 280 lb eats roughly 600 to 800 lb of "
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
+    # sweep 541: minerals for rabbits (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\brabbits?\b",
+     "Minerals for rabbits: a good rabbit pellet (16 to 18% protein for meat does and growers) already has them, so "
+     "with grass hay and water they need nothing more. A plain salt spool or mineral wheel is fine to offer but not "
+     "needed; skip mineral blocks made for other stock. Too much calcium (all-alfalfa diets, extra supplements) "
+     "makes bladder sludge, so keep alfalfa for growers and nursing does."),
     # sweep 540: minerals for pigs (the model's)
     (r"\b(?:do|does|what)\b[^?]*\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:pigs?|hogs?)\b",
      "Minerals for pigs: a complete hog feed (grower or finisher) already has them, so pigs on it need nothing more "
@@ -4675,6 +4681,12 @@ CAN_EAT = (
       ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
     (r"rhubarb(?: leaves)?",
      {k: "no: rhubarb leaves carry oxalic acid" for k in ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+    # lettuce (sweep 541, 2026-12-30: "can rabbits eat lettuce" got "I don't have that food")
+    (r"(?:iceberg |romaine |leaf )?lettuce",
+     {"rabbit": "romaine and other dark leaf lettuce, yes, a handful a day once they're used to greens; not iceberg "
+                "(little food, and it loosens their gut), and no greens for kits under about 12 weeks",
+      "chicken": "yes, a treat", "goat": "a little, yes", "pig": "yes", "dog": "a little plain, yes",
+      "cow": "a little, yes", "horse": "a little, yes"}),
 )
 _CAN_EAT_ASK = re.compile(r"\b(?:can|could|should|do|will)\b[^?]*\b(?:eat|have|be fed|feed|give)\b|\b(?:safe|ok(?:ay)?|bad|"
                           r"toxic|poisonous|harmful|good)\b[^?]*\b(?:for|to)\b|\bfeed\b[^?]*\b(?:to )?(?:my|the|our)\b", re.I)

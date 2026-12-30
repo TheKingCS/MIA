@@ -44,7 +44,7 @@ def test_every_animal_named_gets_its_own_verdict():
 
 
 @pytest.mark.parametrize("said", ("can I give bananas to my dog", "can goats eat pumpkin", "can I feed my pigs corn",
-                                  "can my kids eat grapes", "can chickens eat lettuce"))
+                                  "can my kids eat grapes", "can chickens eat cucumbers"))  # lettuce joined the table: sweep 541
 def test_a_food_or_eater_the_table_doesnt_have_goes_to_the_model(said):
     found = assistant_turn._own_tool_for(SimpleNamespace(), said)
     assert found is None or found[0] != "animal_facts", (said, found)

@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 541: rabbits (the model's): core/animal_facts' new rabbit minerals row and lettuce in its what-can-eat
+    # table, its feeding row (widened) and its older breeding and weaning rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?rabbits? need|how much (?:should|does|do) (?:a |my |the )?rabbits? eat(?: a day| per day| each day)?|"
+                               r"when (?:can|should) (?:i|we) breed (?:my |the |a )?(?:doe|buck|rabbit|doe rabbit)s?|when do (?:baby rabbits|kits|bunnies|rabbit kits) wean|can (?:my )?rabbits (?:eat|have) (?:romaine |iceberg )?lettuce)\s*[?.!]*\s*$", re.I), True),
     # sweep 540: pigs (the model's): core/animal_facts' new pig minerals row, its winter row (now with heat lamps),
     # its butcher-weight row (widened) and its older rooting and electric-fence rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:pigs?|hogs?) need|do (?:pigs|hogs|my pigs) need a heat lamp|why (?:is|are) (?:my |the )?(?:pigs?|hogs?) rooting(?: so much| everything| up the (?:pasture|yard))?|"
