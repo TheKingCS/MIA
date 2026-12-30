@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 539: horses (the model's): core/animal_facts' new horse minerals row and its older farrier, salt and
+    # teeth rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the |a )?(?:horses?|pon(?:y|ies)) need|how often should (?:a |the )?farrier (?:trim|do) (?:the |my )?(?:horse'?s? )?(?:hooves|feet)|"
+                               r"do (?:horses|my horses|ponies) need a salt (?:block|lick)|how old is (?:my |the |a )?horse (?:by|from) (?:his |her |its |the )?teeth)\s*[?.!]*\s*$", re.I), True),
     # sweep 538: cattle in winter (the model's): core/animal_facts' older minerals rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?what (?:minerals?|mineral supplements?) (?:do|does|should) (?:my |the |our )?(?:cows?|cattle|steers?|goats?|sheep) (?:need|get|have)\s*[?.!]*\s*$", re.I), True),
     # sweep 537: sheep breeding and lambing (the model's): core/animal_facts' new ewe heat row, and its older ewes-to-a-ram

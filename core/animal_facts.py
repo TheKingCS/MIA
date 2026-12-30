@@ -640,7 +640,7 @@ HORSES = (
      "Floating teeth (filing off sharp points and hooks): once a year for most adult horses, every 6 months for "
      "young horses (2 to 5) and older ones. Signs it's due: dropping feed (quidding), whole grain in the manure, "
      "head tossing, weight loss. An equine vet or dentist does it, usually under sedation."),
-    (r"\bage\b[^?]*\bhorse\w*\b[^?]*\bteeth\b|\bhorse\w*\b[^?]*\bage\b[^?]*\bteeth\b|\btell\b[^?]*\bhorse'?s? age\b",
+    (r"\bage\b[^?]*\bhorse\w*\b[^?]*\bteeth\b|\bhorse\w*\b[^?]*\bage\b[^?]*\bteeth\b|\btell\b[^?]*\bhorse'?s? age\b|\bhow old\b[^?]*\bhorse\b[^?]*\b(?:by|from) (?:his |her |its |the )?teeth\b",  # how old: sweep 539
      "Aging a horse by its teeth (rough past 10): a horse has all its permanent incisors at 5; the cups (dark "
      "hollows) wear off the lower incisors by about 6, 7 and 8 (centrals, middles, corners); Galvayne's groove shows "
      "at the top of the upper corner incisor at about 10, halfway down at 15, the whole length at 20; and the teeth "
@@ -2637,6 +2637,13 @@ HORSES_TWO = (
      "Salt for horses: yes, always: a plain white salt block or loose salt free choice (about 1 to 2 oz a day, "
      "more when they sweat), with clean water beside it. A mineral block or a ration balancer covers the rest "
      "if their hay is short of something."),
+    # sweep 539: minerals for a horse (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:horses?|pon(?:y|ies))\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:horses?|pon(?:y|ies))\b",
+     "Minerals for horses: plain salt always (a white block or loose), then a mineral or vitamin-mineral supplement "
+     "made for horses, or a ration balancer if they're on hay and little grain, fed by the label. Never feed a horse "
+     "cattle mineral or cattle feed: some has monensin (Rumensin) or other ionophores, which kill horses in small "
+     "amounts. A hay test shows what your hay is short of; selenium is low in many regions, but too much is toxic, "
+     "so go by the test or your vet, not by adding more."),
     (r"\b(?:horses?|pon(?:y|ies))\b[^?]*\b(?:live|kept|keep|be) alone\b|\b(?:one|a single|just one) horse\b[^?]*\balone\b|\blone horse\b",
      "A horse alone: it can, but it's hard on it: horses are herd animals, and a lone one is often stressed, "
      "calls and paces, and may try to get out. Another horse is best; a pony or a donkey is a good companion, "

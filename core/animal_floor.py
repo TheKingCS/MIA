@@ -63,6 +63,16 @@ KINDS: list[tuple] = [  # choking's and bloat's advice is by the animal (`_BY_AN
                           # 2026-12-18: "the lye spilled on the counter and the dog licked it" got nothing)
      "Keep the package, or a piece of the plant, to show the vet, and say what it ate, how much and when. Don't make "
      "it throw up unless the vet tells you to. Livestock: take it off that feed or pasture now, and check the rest."),
+    # a horse into cattle feed or mineral (sweep 539, 2026-12-30): monensin and the other ionophores kill horses in
+    # small amounts, and "the horse ate cattle feed" got nothing; a cow eating its own feed never fits (horses only)
+    ("ionophore", re.compile(r"\b(?:horses?|pon(?:y|ies)|donkeys?|mules?|foals?|mares?|geldings?|stallions?)\b.{0,40}\b(?:ate|eaten|got into|"
+                             r"got hold of|chewed|licked|eating)\b.{0,30}\b(?:cattle|cow|calf|steer|feedlot) (?:feed|minerals?|"
+                             r"supplements?|licks?|tubs?|pellets?|blocks?|rations?)\b|\b(?:horses?|pon(?:y|ies)|donkeys?)\b.{0,60}"
+                             r"\b(?:monensin|rumensin|lasalocid|bovatec|ionophores?)\b"),
+     "Cattle feed and mineral can hold monensin (Rumensin) or another ionophore, which poisons horses in small "
+     "amounts: call now even if the horse looks fine, and keep the bag or tag to read the vet what's in it. Take the "
+     "rest away, and keep the horse quiet and still while you wait: no riding or exercise, since the poison harms "
+     "the heart."),
     ("grain", re.compile(r"\b(?:got into|broke into)\b.{0,20}\b(?:the )?(?:grain|feed|corn)(?: bin| barrel| room| "
                          r"bag| sack|s)?\b|\bate too much (?:grain|feed|corn)\b"),
      "Grain overload: take away the rest of the grain and let it have hay but only a little water until the vet "
