@@ -6,9 +6,9 @@ works out the score from it. This file explains the rules. Baseline: commit `ed0
 
 ## Current score
 
-**310 / 1000, Incomplete, not certifiable** (2026-12-30, commit `99ce543f`). 24 tests passed with evidence, 12 failed
-(two of them security tests), 2 are blocked and 34 haven't run. Four draft pull requests (#3, #4, #5, #6) fix seven of the
-failures; once they're merged and re-run, the score would be 385. It was 15 at the first baseline (2026-12-21), 120 on
+**325 / 1000, Incomplete, not certifiable** (2026-12-30, commit `99ce543f`; C03-T05 re-run on `d1524b8`). 25 tests passed
+with evidence, 11 failed (two of them security tests), 2 are blocked and 34 haven't run. Four draft pull requests (#3, #4,
+#5, #6) fix seven of the failures; once they're merged and re-run, the score would be 400. It was 15 at the first baseline (2026-12-21), 120 on
 2026-12-22 and 240 on 2026-12-26. The number says how much is *verified against acceptance criteria*, not how much is
 built: the code also has over 23,000 passing unit and integration tests (TEST_RESULTS.md), which prove Level 1 for most
 areas and Level 2 where a test drives the real thing.

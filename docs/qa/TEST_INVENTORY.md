@@ -32,7 +32,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | failed |
 | C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | not run |
 | C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Cloud (scripted model) | failed (D-024); passes with #6 |
-| C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | failed |
+| C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | passed |
 
 ## C04 Autonomous task management (80 points)
 

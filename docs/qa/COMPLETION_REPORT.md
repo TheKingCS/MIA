@@ -6,7 +6,7 @@ hardware) for the audit and the homestead scenarios. No hardware was tested.*
 
 ## Verdict
 
-**Not complete. 310 / 1000 on the Master Benchmark (2026-12-30), Incomplete, not certifiable.** Four draft pull requests (#3 to #6) would bring it to 385 once merged. MIA is very large and its unit and
+**Not complete. 325 / 1000 on the Master Benchmark (2026-12-30), Incomplete, not certifiable.** Four draft pull requests (#3 to #6) would bring it to 400 once merged. MIA is very large and its unit and
 integration tests pass (23,596 on Windows), but almost nothing has yet been verified against the brief's acceptance
 tests with real execution, and one security finding is open. The score measures evidence, not effort.
 

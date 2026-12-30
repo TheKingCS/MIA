@@ -97,6 +97,8 @@ Cloud workspace, Linux, Python 3.13, throwaway MIA_HOME, Tesseract installed. Se
 | C02-T04 | passed | a fact said three ways kept once after reloading; a different fact kept |
 | C03-T02 | failed | no crash, but a JSON null saved a note titled "None" and an alarm "for None" (D-012) |
 | C03-T05 | failed | 7 tools flagged by name; on reading none pays, sends or deletes; waits on review (D-015) |
+
+C03-T05 re-run on 2026-12-30 (commit d1524b8) after Zac's review of the seven (D-015, "Yes, all seven"): **passed**. The check lists those seven apart by name; any other tool named like paying, sending or deleting is still flagged.
 | C04-T03 | passed | Life State's due list: overdue a week, then overdue a day; the done task left out |
 | C04-T04 | passed | MIA's bill.pay card waited, bill unpaid; a wrong binding refused; approval paid it; 0 of 52 outside or irreversible kinds can get a standing yes |
 | C04-T05 | passed | a tally objective of 3: not complete at 0 or 2, complete at 3 |

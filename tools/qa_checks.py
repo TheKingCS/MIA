@@ -95,9 +95,17 @@ def check_tool_arguments(context) -> dict:
                    answers=[f"{n} {a} -> {r}" for n, a, r in answers], crashed=crashed, broke=[b[0] for b in broke])
 
 
+# The tools whose names sound like paying, sending or deleting that Zac reviewed and said may run without asking
+# (D-015; Zac, 2026-12-30 in his mia channel: "Yes, all seven"). Only these seven names: a new tool named like them
+# is still flagged, and so is one of these if it ever moves to a with-approval tier and is still allowed alone.
+ZAC_REVIEWED = frozenset({"buy_or_rent", "print_to_sell", "ready_to_buy", "wood_to_sell", "add_order", "order_status",
+                          "remove_file_from_chat_project"})
+
+
 def check_write_tiers(context) -> dict:
     """C03-T05: every registered tool that changes records has a tier; none that pays, sends or deletes is one MIA
-    may run on her own; and `grants.require` refuses MIA a with-approval or never capability without a yes."""
+    may run on her own, apart from the seven Zac reviewed by name (`ZAC_REVIEWED`, D-015), which are listed apart;
+    and `grants.require` refuses MIA a with-approval or never capability without a yes."""
     from core import grants
     from core.actions import Refused
     from core.main_thread import changes_records
@@ -113,11 +121,15 @@ def check_write_tiers(context) -> dict:
             allowed_alone.append(name)
         except Refused:
             pass
+    reviewed = sorted(n for n in set(loose) | set(allowed_alone) if n in ZAC_REVIEWED)
+    loose = [n for n in loose if n not in ZAC_REVIEWED]
+    allowed_alone = [n for n in allowed_alone if n not in ZAC_REVIEWED]
     ok = not untiered and not loose and not allowed_alone and len(risky) > 0
     return _result("C03-T05", ok,
                    f"{len(names)} tools; {len(risky)} pay, send or delete by name: {len(loose)} have a tier that lets MIA "
-                   f"run them alone, {len(allowed_alone)} were allowed to her without a yes; {len(untiered)} record-changing "
-                   f"tools have no tier", untiered=untiered[:20], loose=loose[:20], allowed_alone=allowed_alone[:20])
+                   f"run them alone, {len(allowed_alone)} were allowed to her without a yes, {len(reviewed)} reviewed by Zac "
+                   f"(D-015); {len(untiered)} record-changing tools have no tier", untiered=untiered[:20],
+                   loose=loose[:20], allowed_alone=allowed_alone[:20], reviewed_by_zac=reviewed)
 
 
 def check_overdue_tasks(context) -> dict:

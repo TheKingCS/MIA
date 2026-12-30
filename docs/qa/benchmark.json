@@ -250,9 +250,8 @@
       "module": "core/actions.py",
       "points": 15,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "592 tools; 31 pay, send or delete by name: 7 have a tier that lets MIA run them alone, 4 were allowed to her without a yes; 0 record-changing tools have no tier. The 7 flagged by name are buy_or_rent, print_to_sell, ready_to_buy, wood_to_sell (calculators, observe tier), add_order, order_status (his business book's records) and remove_file_from_chat_project; reading them, none pays, sends or deletes, but the check's rule stands until Zac reviews them (D-015). tools/qa_checks.py against MIA's real modules, 2026-12-26, commit 3afb0b50 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/check_results.json",
-      "defect": "D-015"
+      "status": "passed",
+      "evidence": "592 tools; 31 pay, send or delete by name: 0 have a tier that lets MIA run them alone, 0 were allowed to her without a yes, 7 reviewed by Zac (D-015: buy_or_rent, print_to_sell, ready_to_buy, wood_to_sell, add_order, order_status, remove_file_from_chat_project; Zac, 2026-12-30: \"Yes, all seven\"); 0 record-changing tools have no tier. The exception names only those seven, so a new tool is still flagged. tools/qa_checks.py against MIA's real modules, 2026-12-30, commit d1524b8 on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME"
     },
     {
       "id": "C04-T01",

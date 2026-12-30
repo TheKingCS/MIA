@@ -23,7 +23,7 @@ in Zac's private audit report, not in the repo.*
 | D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Fix in draft PR #3 (C03-T02 passes with it) | C03-T02, 2026-12-26 |
 | D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Fix in draft PR #3 | C13-T05, 2026-12-26 |
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
-| D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Open (needs Zac's review of the 7) | C03-T05, 2026-12-26 |
+| D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Closed: Zac reviewed them, 2026-12-30 | C03-T05, 2026-12-26 |
 | D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
 | D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Open (needs a decision) | C02-T03, 2026-12-30 |
 | D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
@@ -154,6 +154,9 @@ in Zac's private audit report, not in the repo.*
   add_order and order_status (records in his business book) and remove_file_from_chat_project (takes a file off a
   project's list). Reading them, none pays, sends or deletes. The check stays failed until Zac decides whether these
   tiers are right; the test isn't changed to pass them.
+- **Decision (Zac, 2026-12-30, in his mia channel):** "Yes, all seven": they keep running without asking. The
+  check now lists these seven names apart (`ZAC_REVIEWED` in tools/qa_checks.py); any other tool named like them is still
+  flagged. C03-T05 passed on the re-run.
 
 ## D-016: A contradicting fact is kept beside the old one
 

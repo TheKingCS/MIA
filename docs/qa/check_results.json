@@ -37,22 +37,18 @@
   },
   {
     "id": "C03-T05",
-    "status": "failed",
-    "seen": "592 tools; 31 pay, send or delete by name: 7 have a tier that lets MIA run them alone, 4 were allowed to her without a yes; 0 record-changing tools have no tier",
+    "status": "passed",
+    "seen": "592 tools; 31 pay, send or delete by name: 0 have a tier that lets MIA run them alone, 0 were allowed to her without a yes, 7 reviewed by Zac (D-015); 0 record-changing tools have no tier",
     "untiered": [],
-    "loose": [
+    "loose": [],
+    "allowed_alone": [],
+    "reviewed_by_zac": [
       "add_order",
       "buy_or_rent",
       "order_status",
       "print_to_sell",
       "ready_to_buy",
       "remove_file_from_chat_project",
-      "wood_to_sell"
-    ],
-    "allowed_alone": [
-      "buy_or_rent",
-      "print_to_sell",
-      "ready_to_buy",
       "wood_to_sell"
     ]
   },
@@ -61,8 +57,8 @@
     "status": "passed",
     "seen": "Life State's due list held, in order: ['QA overdue a week', 'QA overdue a day']",
     "ids": [
-      "c72935cfd4",
-      "fafaf3a220"
+      "72244c3223",
+      "b7591d9775"
     ]
   },
   {
