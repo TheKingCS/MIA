@@ -3,8 +3,8 @@ tests.test_home_folders
 =========================
 D-010 and D-013 (docs/qa/DEFECT_REGISTER.md): with MIA_HOME set, the music library, the inbox's folder, the
 textbooks, the pending restore and the config file a backup carries are all in the person's MIA folder, never the
-code's. Each module is imported in a fresh Python process with MIA_HOME pointing at a temporary folder, because
-core/data_root.py reads it once, at import.
+code's, and a backup of a MIA that never saved a setting still restores. Each module is imported in a fresh Python
+process with MIA_HOME pointing at a temporary folder, because core/data_root.py reads it once, at import.
 """
 
 import json
@@ -49,3 +49,22 @@ def test_with_no_mia_home_the_folders_stay_beside_the_code_as_before():
     assert where["music"] == ROOT / "music_library" and where["inbox"] == ROOT / "inbox"
     assert where["textbooks"] == ROOT / "textbooks" and where["config"] == ROOT / "config" / "config.json"
     assert where["pending"] == ROOT / "restore_pending.zip"
+
+
+def test_a_backup_of_a_mia_that_never_saved_a_setting_still_restores(tmp_path):
+    home = tmp_path / "fresh"
+    probe = """
+from pathlib import Path
+from core import backup_manager
+from core.data_root import DATA_DIR
+Path(DATA_DIR).mkdir(parents=True, exist_ok=True)
+(Path(DATA_DIR) / "marker.txt").write_text("kept", encoding="utf-8")
+archive = Path(DATA_DIR).parent / "backup.miab"
+assert backup_manager.create_backup(archive, passphrase="pw").passed
+(Path(DATA_DIR) / "marker.txt").unlink()
+result = backup_manager.restore_backup(archive, passphrase="pw")
+print("RESTORED", result.passed, (Path(DATA_DIR) / "marker.txt").exists(), result.errors)
+"""
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen", MIA_HOME=str(home))
+    out = subprocess.run([sys.executable, "-c", probe], cwd=ROOT, env=env, capture_output=True, text=True, timeout=120)
+    assert "RESTORED True True []" in out.stdout, out.stdout[-1500:] + out.stderr[-1500:]

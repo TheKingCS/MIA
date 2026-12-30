@@ -210,7 +210,9 @@ def create_backup(destination_path: Path, passphrase: Optional[str] = None, conf
 
 
 def _build_zip_bytes(config=None) -> bytes:
-    """The whole backup as zip bytes, in memory: a manifest (app, manifest version, when), config.json, everything under data/ (as data/...), and each external content folder the config names (as content/<name>/...)."""
+    """The whole backup as zip bytes, in memory: a manifest (app, manifest version, when), config.json (an empty one,
+    meaning the defaults, when no setting was ever saved, so the backup still restores), everything under data/ (as
+    data/...), and each external content folder the config names (as content/<name>/...)."""
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         manifest = {
@@ -222,6 +224,8 @@ def _build_zip_bytes(config=None) -> bytes:
 
         if _CONFIG_FILE.exists():
             zf.write(_CONFIG_FILE, arcname="config.json")
+        else:  # a MIA that has never saved a setting runs on the defaults: an empty config restores exactly that
+            zf.writestr("config.json", "{}")
 
         if _DATA_DIR.exists():
             for file_path in _DATA_DIR.rglob("*"):
