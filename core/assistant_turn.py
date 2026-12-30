@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 534: fishing (the model's): core/fishing_times' best_time_to_fish (dawn, dusk and the solunar periods,
+    # worked out in code) and core/woods_rules' new hook-setting and reel-spooling rows
+    ("best_time_to_fish", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the best time (?:of day )?(?:to|for) (?:go )?fish(?:ing)?(?: today| tomorrow)?|what time of day is (?:the )?best (?:for|to go) fishing|when(?:'s| is) the best time (?:to|for) (?:go )?fish(?:ing)?(?: today| tomorrow)?)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) (?:set the hook|spool (?:a |the |my )?(?:spinning )?reel|put (?:new )?line on (?:a |the |my )?reel))\s*[?.!]*\s*$", re.I), True),
     # sweep 533: bees in winter (the model's): core/animal_facts' older wrapping, winter opening and ordering rows; "when
     # should I check for mites" stays the model's (chickens get mites too)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) wrap (?:a |the |my |our )?(?:bee ?)?hives?(?: for (?:the )?winter)?|should (?:i|we) wrap (?:the |my |our )?(?:bee ?)?hives?(?: for (?:the )?winter)?|"
