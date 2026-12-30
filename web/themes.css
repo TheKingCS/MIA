@@ -190,7 +190,8 @@
    in once it's drawn. The frame clears so the scene carries across it, and a page's header is a pane, not a plate. */
 .theme-scene { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 900ms ease; }
 .theme-scene[data-ready] { opacity: 1; }
-:root[data-scene] .side { background: rgba(var(--rgb-bg), 0.34); border-right: 1px solid rgba(var(--rgb-line), 0.08); }
+:root[data-scene] .ptabs { background: rgba(var(--rgb-panel), 0.6); border-radius: var(--radius-sm); }
+:root[data-scene] .side { background: rgba(var(--rgb-bg), 0.52); border-right: 1px solid rgba(var(--rgb-line), 0.08); }
 :root[data-scene] body[data-app] .hero {
   background: linear-gradient(180deg, rgba(var(--rgb-panel), 0.12), rgba(var(--rgb-panel), 0.46));
   border-color: rgba(var(--rgb-line), 0.12); box-shadow: none;
@@ -199,3 +200,4 @@
 :root[data-scene] :is(.hero h1, .home-greet h1) { font-weight: 300; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) { .theme-scene { transition: none; } }
 :root[data-contrast="high"] .theme-scene { display: none; }
+:root[data-scene] .say-label { color: var(--accent-soft); }  /* over the open sky: readable at noon (H-0106) */

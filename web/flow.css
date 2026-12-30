@@ -72,7 +72,7 @@ body.open-page .hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 
 .week-block.narrow { padding: 4px 6px; }
 .week-block.narrow .ring { display: none; }
 .week-block.narrow strong { font-size: var(--text-xs); }
-.week-words small { font-size: var(--text-xs); color: var(--text-dim); }
+.week-words small { font-size: var(--text-xs); color: var(--text); }
 .week-block.short { padding-top: 2px; padding-bottom: 2px; align-items: center; }
 .week-block.short .week-words { display: flex; gap: 6px; align-items: baseline; white-space: nowrap; }
 :is(.week-block, .week-chip) .ring { width: 24px; height: 24px; margin: -2px 2px 0 -5px; padding: 4px; }
@@ -140,3 +140,4 @@ body.week-dragging { cursor: grabbing; user-select: none; }
 @media (prefers-reduced-motion: reduce) {
   .dial-fill, .goal-bar i, .week-block.dragging, .ring.closing .ring-fill { transition: none; }
 }
+:is(.goal-add input, .focus-what)::placeholder { color: var(--text-dim); opacity: 1; }

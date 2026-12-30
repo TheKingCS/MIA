@@ -17,6 +17,8 @@ hour (web/week.js; dragging moves an event, with a mouse only, a phone uses the 
 their steps on the card and a line to add one (core/goals.py), and the Focus timer (web/focus.html, core/focus_timer.py;
 part of the Calendar app, and a card on Home). Next: Home below the first screen (Today's Focus repeats the Today card),
 then each app's page. Not checked: his real phone and the desktop window (QtWebEngine), only Edge at PC and phone sizes.
+Muse replied (H-0106): read it before changing the look's values; its legibility check was run the same day and the
+midday scene, quiet text and sidebar were adjusted to pass.
 Fixed for now: the water target (64 oz); no alert when a focus ends with its page closed (its time is still kept); a
 goal's day going by shows on its card only. Three tests fail on this date and aren't from this work: hatch tracker and
 real estate depreciation (fixed dates aged out), and test_data_root's backup check before 2 a.m.

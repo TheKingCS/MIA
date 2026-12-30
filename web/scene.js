@@ -68,6 +68,9 @@ void main(){
     col += 0.35*smoothstep(0.0022, 0.0, length(vec2(uv.x*asp - asp*0.5, uv.y) - m))*(0.6 + 0.4*sin(t + n)); }
   col *= mix(0.62, 1.0, smoothstep(0.0, 0.5, uv.y));   // the foot is where the panels sit
   col *= 1.0 - 0.20*pow(abs(uv.x-0.5)*2.0, 3.0);
+  // words sit on this: its light eases off toward a ceiling, so white reads at noon as it does at dusk (H-0106)
+  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722)), knee = 0.24, top = 0.40;
+  if (lum > knee) col *= (knee + (top - knee)*(1.0 - exp(-(lum - knee)/(top - knee))))/lum;
   col += (hash(gl_FragCoord.xy + fract(t)) - 0.5)/255.0*1.5;  // no banding in the dark sky
   gl_FragColor = vec4(col, 1.0);
 }`;

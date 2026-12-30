@@ -34,6 +34,8 @@ else's work, so it isn't in this repo; this describes what MIA takes from it. Fo
 ## Rules for the next screens
 
 - The scene stays visible: glass at `--surface-primary-alpha`, few panes, space between groups.
+- Words read in every light, not just at dusk (Muse, H-0106): 4.5:1 or better at the brightest hour, checked with
+  `?hour=12`. The scene's own light has a ceiling for this (`scene.js`), so lift the text or the glass, not the ceiling.
 - One main action per screen, in the open; the rest a step in.
 - A plain, undoable change happens at once with Undo offered. Anything that pays, sends, deletes or gives a reward
   still asks or celebrates as before.
