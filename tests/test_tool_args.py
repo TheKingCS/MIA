@@ -119,3 +119,10 @@ def test_the_audits_last_three_ask_instead(monkeypatch):
 
     with pytest.raises(ActionError, match="didn't read"):
         _call(broken)
+
+
+def test_a_json_null_counts_as_a_detail_left_out_never_the_text_none():
+    assert is_placeholder(None)
+    assert cleaned("add_note", {"title": None, "content": "milk"}) == {"content": "milk"}
+    assert cleaned("add_alarm", {"label": "Feed hens", "time": None}) == {"label": "Feed hens"}
+    assert cleaned("add_task", {"tags": [None, "barn"]}) == {"tags": ["barn"]}

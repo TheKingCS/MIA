@@ -72,7 +72,7 @@ now pass `self.context.config` for full coverage.
 
 from __future__ import annotations
 
-from core.data_root import DATA_DIR, home_dir
+from core.data_root import CONFIG_DIR, DATA_DIR, HOME, home_dir
 
 import io
 import json
@@ -90,8 +90,7 @@ from core.secrets_manager import SecretsError, decrypt_bytes, encrypt_bytes
 
 log = get_logger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_CONFIG_FILE = _PROJECT_ROOT / "config" / "config.json"
+_CONFIG_FILE = CONFIG_DIR / "config.json"  # where ConfigManager keeps it: MIA_HOME, else the code's folder (D-013)
 _DATA_DIR = DATA_DIR
 
 _MAGIC = b"MIAB1"
@@ -340,7 +339,7 @@ def restore_backup(source_path: Path, passphrase: Optional[str] = None, config=N
 
 # A restore chosen while MIA runs waits here, opened and checked, until the next start (2026-11-10): restoring under
 # the running app let any store's next save write its old contents over the restored files.
-PENDING_RESTORE = _PROJECT_ROOT / "restore_pending.zip"
+PENDING_RESTORE = HOME / "restore_pending.zip"  # the person's MIA folder, never the code's when they differ (D-010)
 
 
 def schedule_restore(source_path: Path, passphrase: Optional[str] = None) -> RestoreResult:
