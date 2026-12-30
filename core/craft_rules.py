@@ -3696,6 +3696,13 @@ MEND_HOW = (
      "Work gloves worn through: leather ones patch well, a scrap of leather glued (contact cement) and stitched over "
      "the hole with waxed thread or a glover's needle; a worn fingertip can be cut off and a new tip sewn on. Rub in "
      "a leather conditioner to keep them soft. Cheap cloth or coated gloves aren't worth it: replace them."),
+    # sweep 532: putting on a patch or badge, not mending a hole (the model's)
+    (r"^(?![^?]*\b(?:hole|tear|torn|rip\w*|tire|tube|drywall|roof|pool)\b)[^?]*\b(?:sew|iron|stitch|put|attach)\w*\b(?: on)? (?:a |an |the |my )?(?:iron-on |embroidered )?(?:patch|patches|badge)\b",
+     "Putting on a patch: an iron-on one goes face up on the spot, a thin cloth over it, the iron at cotton heat with "
+     "no steam, pressed hard (not slid) for 30 to 45 seconds, then turned over and pressed from inside; let it cool "
+     "before you touch the edge. Iron-ons peel in the wash, so a few stitches round the edge keep it. To sew one on: "
+     "pin it, then whip stitch or a small running stitch just inside the border with thread to match the edge, through "
+     "the patch and one layer of the garment only (keep a hand inside a sleeve or leg)."),
     (r"\b(?:fix|patch|repair|mend)\w*\b[^?]*\b(?:hole|tear|rip)\w*\b[^?]*\b(?:jeans|pants|trousers|overalls|jacket|coat|"
      r"shirt|work ?gloves?|gloves?|coveralls)\b|\b(?:patch\w*)\b[^?]*\b(?:jeans|jacket|coat|work ?gloves?|gloves?)\b"
      r"|\b(?:jeans|pants|overalls|coveralls)\b[^?]*\b(?:ripped|tore|torn|has a hole|have a hole|wore through)\b",  # an eighth mixed sweep
@@ -3716,9 +3723,9 @@ MEND_HOW = (
      "cut leaving 1 1/2 in, fold up 1/2 in and press, then fold up 1 in more and press. Stitch near the inner fold by "
      "machine, or by hand with a blind hem stitch so it doesn't show. For jeans, keep the original hem by folding it up, "
      "stitching right below it, and folding the extra inside."),
-    (r"\bzippers?\b[^?]*\b(?:fix\w*|broken|stuck|split\w*|off (?:the )?track|replace\w*|separat\w*)\b|\b(?:fix\w*|replace\w*)\b[^?]*\bzippers?\b",
+    (r"\bzippers?\b[^?]*\b(?:fix\w*|broken|stuck|split\w*|off (?:the )?track|replace\w*|separat\w*|came off|come off|comes off|off one side)\b|\b(?:fix\w*|replace\w*)\b[^?]*\bzippers?\b",
      "A zipper: stuck, rub graphite pencil, soap or wax on the teeth and work it gently. Splitting open behind the "
-     "slider: the slider is worn, so squeeze its back end slightly with pliers, or fit a new slider (kits are cheap). "
+     "slider: the slider is worn, so squeeze its back end slightly with pliers, or fit a new slider (kits are cheap). Off one side: pry the bottom stop off with pliers, feed both rows of teeth back into the slider from the bottom, zip it up and down, and crimp a new stop on (or a few tight stitches across the bottom). "
      "Missing teeth or a torn tape: replace it. Unpick the old one with a seam ripper, pin the new one where it was, "
      "and stitch it in with a zipper foot, close to the teeth. Jackets and boots: a tailor or shoe shop does it cheap."),
     (r"\bthread\w*\b[^?]*\bsewing machine\b|\bsewing machine\b[^?]*\bthread\w*\b",
