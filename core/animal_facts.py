@@ -4861,7 +4861,7 @@ PETS_HOW = (
      "Feeding a puppy: a puppy food (large-breed puppy food for big breeds), 3 to 4 meals a day until about 4 months"
      ", then 3 a day to 6 months, then 2 a day. Start with the amount on the bag for its expected adult weight and a"
      "djust so you can feel its ribs but not see them. Pick up what's left after 15 minutes, and fresh water always."),
-    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:cat|kitten)\b",
+    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:cat|kitten)\b|\bhow much (?:should|does|do) (?:my |the |a |our )?cats? eat\b",  # should eat: sweep 545
      "Feeding a cat: adults do well on 2 measured meals a day (the bag's amount for its ideal weight, adjusted so yo"
      "u can feel the ribs); kittens 3 to 4 small meals until 6 months, on kitten food. Some wet food helps them drin"
      "k enough. Fresh water always, away from the food bowl; many cats drink more from a fountain."),
@@ -4943,7 +4943,8 @@ PETS_HOW = (
      " calm dogs that are vaccinated, livestock, cars, noises, floors, handling of paws and ears, always with treats"
      " and never forced. Until its shots are done, avoid places strange dogs go (parks, pet store floors) but carry "
      "it out to see the world. A puppy class after its first shots helps."),
-    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:spay|neuter|fix) (?:my |the |a |our )?(?:dog|puppy|cat|kitten)\b|\bwhat age (?:should|do) (?:i|we) (?:spay|neuter)\b",
+    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:spay|neuter|fix) (?:my |the |a |our )?(?:dog|puppy|cat|kitten)\b|\bwhat age (?:should|do) (?:i|we) (?:spay|neuter)\b|"
+     r"\bshould (?:i|we) (?:get|have) (?:my |the |our )?(?:dog|puppy|cat|kitten) (?:spayed|neutered|fixed)\b",  # should I: sweep 545
      "When to spay or neuter: ask your vet for your animal. Cats usually at about 4 to 6 months. Small dogs often ar"
      "ound 6 months; for large and giant breeds many vets now advise waiting until growth is done, about 12 to 18 mo"
      "nths, for their joints. A female spayed before her first or second heat has much less chance of mammary cancer"
@@ -4961,6 +4962,7 @@ PETS_HOW = (
      " per cat plus one. Scoop daily. Accidents: clean with an enzyme cleaner (so the smell doesn't call it back), n"
      "ever scold."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:cat|kitten) (?:from )?scratch\w* (?:the |my )?(?:furniture|couch|sofa|chair|carpet)\b|"
+     r"\bhow (?:do|can) (?:i|we) (?:get|make) (?:my |the |our )?(?:cat|kitten) (?:to )?stop scratch\w* (?:the |my |our )?(?:furniture|couch|sofa|chair|carpet|rug)\b|"  # get: sweep 545
      r"\b(?:cat|kitten) (?:scratches|keeps scratching|is scratching|shreds|is shredding) (?:the |my |our )?(?:couch|sofa|furniture|chair|carpet|rug)\b",
      "Stopping a cat scratching furniture: give it something better. A tall, sturdy scratching post (sisal, tall eno"
      "ugh to stretch full length) right next to the furniture it uses, with catnip, plus a flat cardboard scratcher."
@@ -4992,6 +4994,12 @@ PETS_HOW = (
      "to), tilt its head back until the jaw opens, drop the pill far back on the tongue, close the mouth and stroke "
      "the throat, then a few drops of water or a lick of wet food so it doesn't stick in the throat. A pill popper h"
      "elps. Ask the vet about liquid or a treat-flavored version if it fights."),
+    # sweep 545: a cat's age in human years (the model's)
+    (r"\bhow old is (?:my |the |a |our )?(?:cat|kitten) in (?:human|people) years\b|\bcat years (?:to|in|into) (?:human|people)\b|\bin cat years\b|\bcat'?s? age in (?:human|people) years\b",
+     "A cat's age in human years: the first year is about 15, the second about 9 more (24 at two), then about 4 "
+     "a year after that, so a 10-year-old cat is about 56 and a 15-year-old about 76. Indoor cats often live 15 to 20 "
+     "years; barn and outdoor cats less. From about 10, a yearly vet check with blood work catches kidney and thyroid "
+     "trouble early."),
     (r"\bhow old is (?:my |the |a |our )?(?:dog|puppy|pup) in (?:human|people) years\b|\bdog years to human years\b",
      "A dog's age in human years: the first year is about 15, the second about 9 more (24 at two), then about 4 to 5"
      " a year for small and medium dogs and 6 to 7 for large and giant breeds, which age faster. So a 10-year-old sm"
@@ -5007,7 +5015,7 @@ PETS_HOW = (
      "s name, come, leave it, and being handled for the vet. Correct any chasing, rough play or chewing on stock rig"
      "ht away, and supervise until it's 1 to 2 years old; young ones play too rough, especially with poultry. A good"
      " fence keeps it home."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) trim (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) trim (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b|\bhow often (?:should|do) (?:i|we|you) (?:trim|clip|cut) (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b",  # how often: sweep 545
      "Trimming a cat's nails: when it's relaxed or sleepy. Hold a paw, press the pad gently so the claw comes out, a"
      "nd clip only the clear, sharp tip, well before the pink quick. One or two paws at a time is fine, with a treat"
      " after. Every 2 to 3 weeks. If you cut the quick, press styptic powder or cornstarch on it."),

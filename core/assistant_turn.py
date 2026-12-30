@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 545: a cat (the model's): core/animal_facts' new cat-years row and its older feeding, barn cat, nails,
+    # scratching and spaying rows (widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?cat eat(?: a day| per day| each day)?|how (?:do|can) (?:i|we) keep (?:my |the |our )?barn cats? healthy|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?cat'?s? (?:nails|claws)|"
+                               r"how (?:do|can) (?:i|we) (?:get|make) (?:my |the )?cat (?:to )?stop scratching (?:the |my )?(?:couch|sofa|furniture|chair|carpet|rug)|how old is (?:my |the )?cat in (?:human|people) years|should (?:i|we) (?:get|have) (?:my |the )?(?:cat|dog|kitten|puppy) (?:spayed|neutered|fixed))\s*[?.!]*\s*$", re.I), True),
     # sweep 544: a dog (the model's): core/animal_facts' new pet water row and its older feeding, nails, shots
     # (widened for rabies) and too-cold rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?dog eat(?: a day| per day| each day)?|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?dog'?s? nails|how often (?:do|does|should) (?:my |a )?(?:dogs?|cats?) (?:need|get|have) (?:a )?rabies (?:shot|vaccine|booster)s?|"
