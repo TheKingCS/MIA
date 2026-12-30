@@ -131,5 +131,5 @@ PROGRAM = register(Program(
     "gardening", "Gardening and homesteading", SKILL, "🌱", "From soil and seeds, through the season, to putting food "
     "by safely: a garden that feeds you.",
     ("gardening", "grow vegetables", "vegetable garden", "homesteading", "grow my own food", "seed starting",
-     "learn to garden", "how to garden", "start a garden", "garden better"), STAGES,
+     "learn to garden", "how to garden", "start a garden", "garden better", "to garden"), STAGES,  # to garden: sweep 529
     plan=(20, 4)))

@@ -943,6 +943,13 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "hot water on it: the glass can crack. A de-icer spray, or 2 parts rubbing alcohol to 1 part water in a spray "
      "bottle, melts it fast. Frozen wipers: free them once the glass warms, never by pulling, and don't run them "
      "while stuck (it burns out the motor). Lift them off the glass before a freeze next time."),
+    # sweep 529: drowsy on a long drive, and how often to stop (the model's)
+    (r"\b(?:stay|keep) (?:awake|alert)\b[^?]*\b(?:driving|drive|behind the wheel|on the road)\b|\b(?:sleepy|drowsy|tired|falling asleep|nodding off)\b[^?]*\b(?:driving|at the wheel|behind the wheel)\b|"
+     r"\bhow often\b[^?]*\b(?:stop|take a break|rest)\b[^?]*\b(?:long drive|road trip|driving|drive)\b",
+     "On a long drive: stop every 2 hours or so (about 100 miles) to walk around for 10 or 15 minutes, and plan no "
+     "more than 8 to 10 hours of driving a day. Drowsy (yawning, drifting, missing an exit, heavy eyes): pull off "
+     "somewhere safe and sleep 20 minutes; a coffee just before the nap kicks in as you wake. Open windows, music "
+     "and cold air don't fix it, and nothing replaces sleep: if you keep nodding off, stop for the night."),
     # sweep 519: a defroster that isn't working (the model's)
     (r"^(?![^?]*\b(?:freezer|fridge|refrigerator|microwave)\b)[^?]*?\b(?:rear |front |back window |windshield )?defrost(?:er)?\b[^?]*\b(?:isn'?t|is not|not|doesn'?t|does not|won'?t|stopped|quit)\b[^?]*\b(?:work\w*|clear\w*|do\w* anything)\b|"
      r"^(?![^?]*\b(?:freezer|fridge|refrigerator|microwave)\b)[^?]*?\bdefrost(?:er)?\b[^?]*\b(?:broken|stopped working|not working|quit working)\b",

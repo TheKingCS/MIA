@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 529: a road trip (the model's): core/equipment_rules' older check engine row, core/truck_facts' older flat on
+    # the road row, core/offgrid_rules' cooler row (widened: food cold on a trip), core/animal_facts' new dog in the
+    # car row, core/truck_facts' new long-drive row; packing, gas and planning stay the model's
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my |our )?check engine light (?:came on|is on|just came on|keeps coming on)(?: (?:during|on) (?:a |the |my |our )?(?:trip|drive|road trip|highway))?\s*[?.!]*\s*$", re.I), True),
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we) do (?:if|when) (?:i|we) (?:get|have) a flat(?: tire)? on the (?:highway|interstate|road|freeway)|"
+                              r"how (?:do|can) (?:i|we) (?:stay|keep) (?:awake|alert) (?:while )?(?:driving|on a long drive|on the road)|how often should (?:i|we) (?:stop|take a break) on a (?:long drive|road trip))\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) keep (?:the )?food cold (?:on|for|during) (?:a |the |our )?(?:road trip|trip|long drive|camping trip)\s*[?.!]*\s*$", re.I), True),
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:the |my |our )?(?:dog|puppy) calm in the (?:car|truck)|(?:the |my |our )?(?:dog|puppy) gets (?:car ?sick|carsick|anxious in the car))\s*[?.!]*\s*$", re.I), True),
     # sweep 528: garden planning (the model's): core/crop_growing's new first-garden and soil pH rows and its older
     # weeds and companion rows; core/land_rules' older lime row
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:start|begin|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring)?|"

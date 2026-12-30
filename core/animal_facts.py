@@ -5028,6 +5028,15 @@ PETS_THREE = (
      " first, rewarding it for calm and for looking away. Short, calm meetings, building up over weeks. Never "
      "let the dog chase the cat, even in play. A dog with strong prey drive that fixates and lunges may never "
      "be safe with a cat unsupervised: a trainer can help."),
+    # sweep 529: a dog in the car (the model's)
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:car ?sick|carsick|motion sick|throws? up in the (?:car|truck))\b|"
+     r"\b(?:dog|puppy|pup)\b[^?]*\b(?:calm|anxious|scared|nervous|panting|whining|shaking)\b[^?]*\b(?:in|on rides in) the (?:car|truck)\b|"
+     r"\b(?:keep|get) (?:the |my |a )?(?:dog|puppy|pup) calm\b[^?]*\b(?:car|truck|drive|ride)\b",
+     "A dog in the car: no food for a few hours before a drive (a carsick dog does better on an empty stomach), a "
+     "crate or a harness clipped to a seatbelt so it's held still, windows cracked and the air cool. Start with short "
+     "trips that end somewhere good (a walk, a park), not only the vet. Stop every 2 to 3 hours for water and a walk. "
+     "Never leave it in a parked car in warm weather: it heats past 100 F in minutes. A dog that still vomits or "
+     "panics: ask the vet about anti-nausea or calming medicine made for dogs."),
     (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? scratching|scratch\w* (?:all the time|constantly|a lot|nonstop)|is (?:so |really )?itchy)\b",
      "A dog that keeps scratching: fleas first, even if you don't see them (comb the base of the tail over a white "
      "towel for black specks that turn red when wet), then dry skin (winter, too many baths), allergies to food or "

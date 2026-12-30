@@ -159,7 +159,7 @@ COLD = (
      "sand, a wet cloth over the top, in shade where air moves. Keep the sand wet: as the water evaporates it cools "
      "the inner pot, by 15 to 25 F in hot dry air, much less in humid weather. It keeps vegetables and fruit for "
      "days instead of hours. It isn't a fridge: milk, meat and cooked food still need 40 F or below." + _COLD_RULE),
-    (r"(?<!swamp )(?<!evaporative )\bcooler\b[^?]*\b(?:cold|longer|ice|last\w*)\b",
+    (r"(?<!swamp )(?<!evaporative )\bcooler\b[^?]*\b(?:cold|longer|ice|last\w*)\b|\bkeep\w* (?:the )?food cold\b[^?]*\b(?:road trip|trip|drive|camping|in the car|in the truck)\b",  # a trip: sweep 529
      "Keeping a cooler cold longer: pre-chill it overnight with a bag of ice or in a cold room; use block ice or "
      "frozen jugs of water (they last far longer than cubes and don't flood the food); put cold food in cold, "
      "fill the gaps; keep it in shade off hot ground, covered with a blanket; open it seldom, and keep drinks in a "
