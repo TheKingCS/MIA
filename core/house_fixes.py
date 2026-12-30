@@ -2308,7 +2308,7 @@ APPLIANCES = (
      "release the idler pulley, and lift the drum out or support it. Put the new belt round the drum ribbed side in, "
      "then loop it under the idler and around the motor pulley so it's tight. Turn the drum by hand to check before "
      "closing it up."),
-    (r"\bfreezer\b[^?]*\b(?:frost\w*|ice build ?up|icing up|ice up)\b|\bdefrost\w*\b[^?]*\bfreezer\b",
+    (r"\bfreezer\b[^?]*\b(?:frost\w*|ice build ?up|icing up|ice up)\b|\bdefrost\w*\b[^?]*\bfreezer\b|^(?![^?]*\b(?:meat|food|chicken|beef|pork|fish|bread|burn\w*|ice ?cream|packages?)\b)[^?]*\b(?:frost|ice)\b[^?]*\bin (?:the |my |our )?freezer\b",  # frost in the freezer: sweep 535
      "A freezer frosting up: the door seal (close it on a dollar bill; if it slides out easily, clean or replace the "
      "gasket), a door left ajar, or warm food going in. A frost-free one frosting at the back has a failed defrost "
      "heater or timer. To defrost: move the food to coolers, unplug it, prop the door open with towels and a pan "
