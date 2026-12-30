@@ -73,7 +73,9 @@ _LEFTOVER = re.compile(r"^\..+\.[a-z0-9_]{8}\.tmp$")
 def sweep_leftovers(root: Optional[Path] = None, older_than: float = LEFTOVER_AGE) -> int:
     """Removes the temporary files that atomic writes killed part way left under `root` (the data folder by
     default), only those older than `older_than` seconds, so a write in progress is never touched; how many went.
-    Never raises: a file it can't remove stays for the next start."""
+    `older_than` 0 or less takes every one whatever its age (at start, under the instance lock, no write is in
+    progress; Windows can stamp a file a moment after the clock reads now). Never raises: a file it can't remove
+    stays for the next start."""
     from core.data_root import DATA_DIR
 
     root = Path(root) if root is not None else DATA_DIR
@@ -82,7 +84,7 @@ def sweep_leftovers(root: Optional[Path] = None, older_than: float = LEFTOVER_AG
     cutoff, gone = time.time() - older_than, 0
     for path in root.rglob(".*.tmp"):
         try:
-            if _LEFTOVER.match(path.name) and path.is_file() and path.stat().st_mtime < cutoff:
+            if _LEFTOVER.match(path.name) and path.is_file() and (older_than <= 0 or path.stat().st_mtime < cutoff):
                 path.unlink()
                 gone += 1
         except OSError:
