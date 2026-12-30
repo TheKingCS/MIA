@@ -43,7 +43,7 @@
   // The canvas's entry (DEC-0113): the date and its first tag on a top line, then the title and the start of it.
   const shortDay = (iso) => iso ? new Date(iso + "T00:00:00").toLocaleDateString(undefined, { weekday: "short", day: "2-digit", month: "short" }) : "";
   function card(e) {
-    return el("article", { class: "glass journal-card", tabindex: "0", role: "button", "aria-label": "Open " + e.title,
+    return el("article", { class: "glass journal-card", tabindex: "0", role: "button",
       onclick: () => open(e), onkeydown: (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(e); } } },
     el("div", { class: "journal-top" }, el("span", { class: "journal-date" }, shortDay(e.date)),
       e.tags.length ? el("span", { class: "journal-tag" }, e.tags.join(" · ")) : null),

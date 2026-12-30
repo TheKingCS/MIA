@@ -122,7 +122,7 @@ body[data-app] .hero {
   font-weight: 600;
   white-space: nowrap;
 }
-.ptabs button[aria-selected="true"] {
+.ptabs button[aria-selected="true"], .ans-options button[aria-checked="true"] {
   background: rgba(var(--mod-rgb), 0.18);
   border-color: rgba(var(--mod-rgb), 0.70);
   color: rgb(var(--rgb-light));
@@ -425,7 +425,7 @@ body[data-app] .hero {
 .mission-add { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
 .mission-add .btn { width: 100%; justify-content: center; }
 .mission-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; cursor: pointer; }
-.mission-card:hover, .mission-card:focus-visible { border-color: rgba(var(--mod-rgb), 0.7); box-shadow: 0 0 18px rgba(var(--mod-rgb), 0.2); outline: none; }
+.mission-card:hover, .mission-card:focus-visible, .mission-card:has(.mission-open:focus-visible) { border-color: rgba(var(--mod-rgb), 0.7); box-shadow: 0 0 18px rgba(var(--mod-rgb), 0.2); outline: none; }
 .mission-card.ready { border-color: rgba(var(--rgb-ok), 0.7); box-shadow: 0 0 18px rgba(var(--rgb-ok), 0.18); }
 .mission-card.finished { opacity: 0.8; }
 .mission-top { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; }
@@ -435,6 +435,9 @@ body[data-app] .hero {
   border: 1.5px solid rgba(var(--mod-rgb), 0.7); box-shadow: 0 0 14px rgba(var(--mod-rgb), 0.35);
 }
 .mission-title h3 { margin: 0; font-size: var(--text-md); }
+/* The card's title is the button that opens it (missions.js card()): it looks like the title, and the card glows when it has focus. */
+.mission-open { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.mission-open:focus-visible { outline: none; }
 .mission-title p { margin: 2px 0 0; }
 .mission-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
 .mission-chips .chip { white-space: nowrap; }
@@ -921,7 +924,7 @@ a.btn, a.btn:hover { text-decoration: none; }
   letter-spacing: 0.02em;
   transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
-.ptabs button[aria-selected="true"] {
+.ptabs button[aria-selected="true"], .ans-options button[aria-checked="true"] {
   background: rgba(var(--rgb-accent), 0.12);
   color: var(--accent-soft);
   border-color: transparent;

@@ -214,7 +214,7 @@
             el("li", { class: "gn-check " + (c.ok === true ? "ok" : c.ok === false ? "attn" : "info") },
               el("span", { class: "gn-check-mark", "aria-hidden": "true" }, c.ok === true ? "✓" : c.ok === false ? "!" : "·"),
               el("span", {}, (c.ok === false ? "Needs you: " : "") + c.line)))) : null,
-          !longPath && pick.unlocks && pick.unlocks.length ? el("div", { class: "gn-chain", "aria-label": "What it opens" },
+          !longPath && pick.unlocks && pick.unlocks.length ? el("div", { class: "gn-chain", role: "group", "aria-label": "What it opens" },
             el("span", { class: "gn-node on" }, n.next.name), ...pick.unlocks.flatMap((u) => [el("span", { class: "gn-arrow", "aria-hidden": "true" }, "→"), el("span", { class: "gn-node" }, u)])) : null,
           el("div", { class: "gn-figs" },
             pick.cost ? el("div", { class: "gn-fig" }, el("span", { class: "gn-n" }, pick.cost), el("span", { class: "dim" }, "to start")) : null,

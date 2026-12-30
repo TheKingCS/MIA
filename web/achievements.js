@@ -39,7 +39,7 @@
     if (!page.earned.length) return section("Log", el("p", { class: "empty" }, "Nothing unlocked yet. Log a harvest, the eggs or a batch of jars, or finish a mission, and the first one comes quickly."));
     return section("Log",
       el("div", { class: "rows" }, page.earned.map((c) => el("div", { class: "row rarity " + RARITY[c.rarity], role: "button",
-        tabindex: "0", "aria-label": c.name + ": show its card", onclick: () => MIAShell.achievementCard(c),
+        tabindex: "0", onclick: () => MIAShell.achievementCard(c),
         onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); MIAShell.achievementCard(c); } } },
         el("div", {},
           el("div", { class: "row-title" }, c.icon + " " + c.name),

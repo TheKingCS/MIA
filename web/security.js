@@ -73,10 +73,10 @@
   }
 
   function camTile(cam) {
-    const img = el("img", { alt: cam.name, class: "cam-img" });
+    const img = el("img", { alt: "", class: "cam-img" });  // the tile's name is its visible words, which already say which camera
     const status = el("span", { class: "cam-status" }, page.demo ? "Demo" : "Connecting…");
     // The canvas (DEC-0113): the picture fills the tile; its state top left, its name bottom left.
-    const tile = el("button", { type: "button", class: "cam-tile cam-tile-full", "aria-label": cam.name + ", open full view", onclick: () => openFull(cam) },
+    const tile = el("button", { type: "button", class: "cam-tile cam-tile-full", onclick: () => openFull(cam) },
       el("div", { class: "cam-frame" }, img, status,
         el("span", { class: "cam-name" }, cam.name + (cam.on_pc ? " · via PC" : ""))));
     if (!page.demo) live(cam, img, status, GRID_MS);
