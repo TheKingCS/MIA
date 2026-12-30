@@ -34,15 +34,23 @@
   "capabilities": {
     "tools": [
       "add_calendar_event",
+      "add_to_day",
       "delete_calendar_event",
       "list_calendar_events",
+      "mark_event_done",
       "move_calendar_event"
     ],
     "actions": [
+      "day.add",
       "event.add",
-      "event.delete"
+      "event.delete",
+      "event.done"
     ],
     "tiers": {
+      "add_to_day": "act_within_grant",
+      "day.add": "act_within_grant",
+      "event.done": "act_within_grant",
+      "mark_event_done": "act_within_grant",
       "add_calendar_event": "act_within_grant",
       "delete_calendar_event": "act_with_approval",
       "list_calendar_events": "observe",

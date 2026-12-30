@@ -11,23 +11,25 @@
   <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="concept.css">
   <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="day.css">
 </head>
 <body data-app="web_home">
   <!--
     Home (DEC-0018, the mobile concept's Home; claude; the canvas's Home, DEC-0113):
     the date and greeting, the status strip, the one thing MIA noticed, the
     day's focus as a checklist (ticking proposes the item's action, each row
-    says what kind it is), what's upcoming, level and XP; on a wide screen
-    MIA's own column (her orb, the last exchange, things to ask, a talk box). Zac, 2026-10-16: no quick buttons (Apps reaches
+    says what kind it is), what's upcoming, level and XP. Since
+    2026-12-30 (Zac's video) the first screen is his day: one line to type it in, and the board (web/day.js); MIA's
+    wide-screen column went, her orb opens Talk as on every page. Zac, 2026-10-16: no quick buttons (Apps reaches
     everything), Upcoming moved here and the Dashboard went; MIA's badge
     opens the chat with her. Data: MIA.dashboard() + the frame's MIA.shell().
   -->
-  <div class="layout" id="app" hidden>
+  <div class="layout home-day" id="app" hidden>
     <nav class="side" aria-label="Apps"></nav>
     <main class="layout-main home-main">
       <div class="home-top">
         <a class="home-brand" href="assistant.html" aria-label="Talk to MIA">
-          <span class="home-badge" aria-hidden="true"><span class="brand-reactor"></span></span>
+          <span class="home-badge"><span class="mia-orb" data-state="idle" data-presence-orb role="img" aria-label="MIA is here"></span></span>
           <span><strong>MIA</strong><small>Your Life. In Sync.</small></span>
         </a>
         <div class="account-menu">
@@ -43,12 +45,58 @@
         </div>
       </div>
 
+      <!-- The first screen (Zac's video, 2026-12-30; web/day.js): the greeting, his day in one line, the board. -->
+      <section class="day" aria-label="My day">
+        <div class="day-top">
+          <header class="home-greet">
+            <span class="home-date" id="date"></span>
+            <h1 id="greeting">Good morning</h1>
+          </header>
+          <form class="day-line" id="day-line" autocomplete="off">
+            <label class="visually-hidden" for="day-input">Type your day in one sentence</label>
+            <input id="day-input" maxlength="600" placeholder="Type your day in one sentence" enterkeyhint="done">
+            <button type="submit" class="day-add">Add</button>
+          </form>
+          <ul class="day-chips" id="day-chips" aria-live="polite" hidden></ul>
+        </div>
+        <div class="board" id="board" hidden>
+          <div class="board-cards">
+            <section class="glass" aria-labelledby="board-today-h">
+              <div class="board-head"><h2 id="board-today-h">Today</h2><span id="board-today-count"></span></div>
+              <ul class="board-list" id="board-today"></ul>
+              <div class="board-empty" id="board-today-empty" hidden>
+                <p>Nothing planned yet.</p>
+                <div class="board-tries">
+                  <button type="button" class="day-chip" data-day-try="gym at 8, call Sam tomorrow">gym at 8, call Sam tomorrow</button>
+                </div>
+              </div>
+            </section>
+            <section class="glass board-water" id="board-water" aria-labelledby="water-h" hidden>
+              <div id="water-glass"></div>
+              <div class="water-text">
+                <h2 id="water-h">Water</h2>
+                <p class="water-amount"><strong id="water-oz">0</strong><span id="water-of"></span></p>
+                <p id="water-left"></p>
+                <div class="water-adds" id="water-adds"></div>
+              </div>
+            </section>
+            <section class="glass" aria-labelledby="board-habits-h">
+              <div class="board-head"><h2 id="board-habits-h">Habits</h2><span id="board-habits-count"></span></div>
+              <ul class="board-list" id="board-habits"></ul>
+              <div class="board-empty" id="board-habits-empty" hidden>
+                <p>Anything you do every day.</p>
+                <div class="board-tries">
+                  <button type="button" class="day-chip" data-day-try="read 20 pages every day">read 20 pages every day</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <nav class="glass board-days" id="board-days" aria-label="The days ahead"></nav>
+        </div>
+      </section>
+
       <div class="home-left">
-      <header class="home-greet">
-        <span class="home-date" id="date"></span>
-        <h1 id="greeting">Good morning</h1>
-        <p class="dim" id="subtitle"></p>
-      </header>
+      <p class="dim" id="subtitle"></p>
 
       <div class="stat-strip" id="strip" aria-label="Today at a glance"></div>
       <section class="finding" id="finding" aria-labelledby="finding-h" hidden></section>
@@ -100,25 +148,13 @@
       <a class="glass home-level" id="level" href="skills.html"></a>
       </div>
     </main>
-    <aside class="home-mia" id="home-mia" aria-label="MIA">
-      <div class="home-mia-top">
-        <span class="mia-orb" data-state="idle" data-presence-orb role="img" aria-label="MIA is here"></span>
-        <span class="mia-orb-label">Say "MIA", or type</span>
-      </div>
-      <div class="home-mia-log" id="home-mia-log" aria-live="polite"></div>
-      <div class="home-mia-ask" id="home-mia-ask"></div>
-      <form class="home-mia-form" id="home-mia-form" action="assistant.html">
-        <label class="visually-hidden" for="home-mia-input">Talk to MIA</label>
-        <input id="home-mia-input" name="ask" placeholder="Talk to MIA" autocomplete="off">
-        <a class="btn btn-green home-mia-mic" href="assistant.html?voice=1" aria-label="Talk by voice"></a>
-      </form>
-    </aside>
   </div>
   <script src="mia.js"></script>
   <script src="icons.js"></script>
   <script src="sound.js"></script>
   <script src="places-watch.js"></script>
   <script src="shell.js"></script>
+  <script src="day.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

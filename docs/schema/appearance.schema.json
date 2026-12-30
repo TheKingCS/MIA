@@ -10,6 +10,7 @@
     "name": {"type": "string"},
     "tokens": {"type": "object", "additionalProperties": {"type": "string"}},
     "material": {"type": "string", "enum": ["solid", "glass", "chrome", "wire"]},
+    "scene": {"type": "string", "enum": ["valley"], "description": "The living scene behind every page (web/scene.js), when the theme has one."},
     "scheme": {"type": "string", "enum": ["theme", "cyan", "turquoise", "violet", "gold", "champagne", "ice", "rose"]},
     "layout": {
       "type": "object",

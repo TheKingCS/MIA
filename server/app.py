@@ -546,6 +546,12 @@ class ContinueRequest(BaseModel):
     conversation_id: str = Field(..., max_length=40)
 
 
+class DayReadRequest(BaseModel):
+    """Home's one line as it's typed (core/day_line.read), and the guessed times he tapped to change."""
+    text: str = Field("", max_length=600)
+    flip: list[int] = Field(default_factory=list, max_length=12)
+
+
 class ThemeMixRequest(BaseModel):
     """Two of the person's themes to mix (core/themes.combine): the first, the second, and which parts come from it."""
     first: str = Field(..., max_length=40)
@@ -700,7 +706,7 @@ def create_app(context: AppContext) -> FastAPI:
     pieces and refused at 15 MB as it comes in, and the phone's autofill asks /api/passwords/autofill
     which logins fit a sign-in (core/password_autofill.py). A linked device's key is kept to its scope, and one reported
     lost is answered "erase", proved with its own key against the nonce it sent (core/linked_devices.py,
-    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
+    core/home_link.erase_proof, WP-10). /api/live also takes a linked device's key as its token (a household device's one route), and a device reported lost ends the account's other sign-ins too. /api/knowledge/library is her offline library's shelves (core/offline_library.py); /api/day/read says what Home's one line reads as while he types (core/day_line.py); /api/planner the plans made together (core/project_plans.py, on the person's own view), and /api/planner/touches one plan's "What It Touches" (core/project_ripple.py); /api/inventions his homestead tech ideas, with /api/inventions/sketch to send a sketch (read by the PC's vision model and kept) and to fetch one back, and /api/inventions/connect to make its readings Lab sensors, their keys shown once (core/inventions.py). /api/desktop lists MIA OS's Linux apps and System
     Settings pages and opens them from the computer only (core/linux_apps.py, FW-11), with any MIA OS update waiting for his
     restart (core/update_notice.py, Q-114), and /api/models/store her models
     (core/model_store.py, REQ-HW-014). The Sign-ins page says whether the security log is intact
@@ -5281,6 +5287,15 @@ def create_app(context: AppContext) -> FastAPI:
 
         with app.state.turn_lock:
             return dashboard(view_for(context, profile_id))
+
+    @app.post("/api/day/read")
+    def web_day_read(body: DayReadRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """What the line on Home says so far, for its chips (core/day_line.read, pure: nothing is kept, no store is
+        read, so it needs no turn lock); `said_at` goes back with day.add so what's kept is what was shown."""
+        from core.day_line import read
+
+        now = datetime.now()
+        return {"things": read(body.text, now, body.flip), "said_at": now.isoformat(timespec="minutes")}
 
     @app.get("/api/ambient")
     def web_ambient(profile_id: str = Depends(require_profile_id)) -> dict:

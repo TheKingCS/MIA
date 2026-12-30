@@ -181,7 +181,6 @@ html { background: var(--bg); }
 /* Icons only: a narrow rail of the apps' icons (each link's name stays its tooltip and its accessible name). */
 @media (min-width: 861px) {
   :root[data-sidebar="icons"] .layout { grid-template-columns: 76px 1fr; }
-  :root[data-sidebar="icons"] .layout:has(.home-mia) { grid-template-columns: 76px minmax(0, 1fr) 320px; }  /* Home keeps Talk */
   :root[data-sidebar="icons"] .side :is(.label, .pw-label, .side-head, .side-heading, .side-foot, .brand > span:not(.brand-mark), .side-search kbd,
     .side-search span) { display: none; }
   :root[data-sidebar="icons"] .side :is(a.nav, .brand) { justify-content: center; }
@@ -452,4 +451,3 @@ body.mia-dropping::after { content: "Drop to keep it on your shelf"; position: f
 .stop-actions { flex-wrap: wrap; }
 .stopped-banner { min-height: 45px; box-sizing: border-box; }
 body.mia-is-stopped .side { top: var(--stopped-h, 51px); height: calc(100vh - var(--stopped-h, 51px)); }
-body.mia-is-stopped .home-mia { top: var(--stopped-h, 51px); height: calc(100vh - var(--stopped-h, 51px)); }

@@ -1,5 +1,5 @@
 {
-  "current": "aquatic",
+  "current": "valley",
   "themes": [
     {
       "id": "stark",
@@ -953,6 +953,224 @@
           "mist": 0.3,
           "grain": 0.2
         }
+      }
+    },
+    {
+      "id": "valley",
+      "name": "Valley",
+      "line": "A misty mountain valley that moves with the hour, behind clear, quiet glass.",
+      "tokens": {
+        "--rgb-bg": "16, 22, 36",
+        "--bg": "#101624",
+        "--bg-soft": "#101624",
+        "--rgb-panel": "28, 36, 56",
+        "--rgb-panel-2": "36, 46, 70",
+        "--rgb-panel-3": "50, 62, 90",
+        "--surface-solid": "#1c2438",
+        "--rgb-line": "206, 220, 246",
+        "--text": "#f5f8ff",
+        "--text-dim": "#cbd5e9",
+        "--text-faint": "#aab8d2",
+        "--rgb-accent": "168, 200, 255",
+        "--accent": "#a8c8ff",
+        "--accent-soft": "#dde9ff",
+        "--accent-deep": "#4a6ca8",
+        "--rgb-accent-2": "122, 162, 226",
+        "--accent-2": "#7aa2e2",
+        "--rgb-accent-3": "150, 146, 220",
+        "--accent-3": "#9692dc",
+        "--chart-1": "#a8c8ff",
+        "--chart-2": "#7aa2e2",
+        "--chart-3": "#9692dc",
+        "--radius": "20px",
+        "--radius-sm": "12px",
+        "--label-track": "0.02em",
+        "--font": "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", sans-serif",
+        "--font-mono": "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+        "--dur": "320ms",
+        "--dur-fast": "180ms",
+        "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "--theme-backdrop": "linear-gradient(180deg, #1c2a49 0%, #46587d 46%, #2b3753 66%, #101624 100%)",
+        "--frame-glow": "0.25",
+        "--surface-primary-alpha": "0.5",
+        "--surface-primary-tint": "0.06",
+        "--surface-primary-blur": "18px",
+        "--surface-primary-border": "0.14",
+        "--surface-primary-light": "0.12",
+        "--surface-primary-shadow": "0.35",
+        "--surface-secondary-alpha": "0.5",
+        "--surface-secondary-tint": "0.05",
+        "--surface-secondary-blur": "0px",
+        "--surface-secondary-border": "0.11",
+        "--surface-secondary-light": "0.08",
+        "--surface-secondary-shadow": "0.25",
+        "--surface-floating-alpha": "0.92",
+        "--surface-floating-tint": "0.06",
+        "--surface-floating-blur": "22px",
+        "--surface-floating-border": "0.18",
+        "--surface-floating-light": "0.14",
+        "--surface-floating-shadow": "0.45",
+        "--surface-deep-alpha": "0.7",
+        "--surface-deep-tint": "0.07",
+        "--surface-deep-blur": "22px",
+        "--surface-deep-border": "0.16",
+        "--surface-deep-light": "0.14",
+        "--surface-deep-shadow": "0.4",
+        "--surface-interactive-alpha": "0.3",
+        "--surface-interactive-tint": "0.06",
+        "--surface-interactive-blur": "0px",
+        "--surface-interactive-border": "0.18",
+        "--surface-interactive-light": "0.1",
+        "--surface-interactive-shadow": "0"
+      },
+      "material": "glass",
+      "room": {
+        "accent": "#a8c8ff",
+        "back_top": "#1c2a49",
+        "back_bottom": "#101624",
+        "palette": [
+          "#a8c8ff",
+          "#7aa2e2",
+          "#9692dc"
+        ],
+        "fire": 0.3,
+        "bloom": 0.7,
+        "mist": 1.4
+      },
+      "light": false,
+      "sound": "classic",
+      "scene": "valley",
+      "own": false,
+      "choices": {
+        "accent": "#a8c8ff",
+        "background": "#101624",
+        "panel": "#1c2438",
+        "text": "#f5f8ff",
+        "line": "#cedcf6",
+        "radius": 20,
+        "font": "display",
+        "material": "glass",
+        "fire": 0.3,
+        "bloom": 0.7,
+        "mist": 1.4,
+        "scan": 0.0,
+        "grain": 0.0,
+        "palette": [
+          "#a8c8ff",
+          "#7aa2e2",
+          "#9692dc"
+        ],
+        "backdrop": "",
+        "backdrop_strength": 0.6,
+        "sound": "classic"
+      },
+      "file": {
+        "format": "mia-theme/1",
+        "name": "Valley",
+        "line": "A misty mountain valley that moves with the hour, behind clear, quiet glass.",
+        "id": "valley",
+        "choices": {
+          "accent": "#a8c8ff",
+          "background": "#101624",
+          "panel": "#1c2438",
+          "text": "#f5f8ff",
+          "line": "#cedcf6",
+          "radius": 20,
+          "font": "display",
+          "material": "glass",
+          "fire": 0.3,
+          "bloom": 0.7,
+          "mist": 1.4,
+          "scan": 0.0,
+          "grain": 0.0,
+          "palette": [
+            "#a8c8ff",
+            "#7aa2e2",
+            "#9692dc"
+          ],
+          "backdrop": "",
+          "backdrop_strength": 0.6,
+          "sound": "classic"
+        },
+        "tokens": {
+          "--rgb-bg": "16, 22, 36",
+          "--bg": "#101624",
+          "--bg-soft": "#101624",
+          "--rgb-panel": "28, 36, 56",
+          "--rgb-panel-2": "36, 46, 70",
+          "--rgb-panel-3": "50, 62, 90",
+          "--surface-solid": "#1c2438",
+          "--rgb-line": "206, 220, 246",
+          "--text": "#f5f8ff",
+          "--text-dim": "#cbd5e9",
+          "--text-faint": "#aab8d2",
+          "--rgb-accent": "168, 200, 255",
+          "--accent": "#a8c8ff",
+          "--accent-soft": "#dde9ff",
+          "--accent-deep": "#4a6ca8",
+          "--rgb-accent-2": "122, 162, 226",
+          "--accent-2": "#7aa2e2",
+          "--rgb-accent-3": "150, 146, 220",
+          "--accent-3": "#9692dc",
+          "--chart-1": "#a8c8ff",
+          "--chart-2": "#7aa2e2",
+          "--chart-3": "#9692dc",
+          "--radius": "20px",
+          "--radius-sm": "12px",
+          "--label-track": "0.02em",
+          "--font": "\"Segoe UI Variable Display\", \"Segoe UI\", system-ui, -apple-system, \"Helvetica Neue\", sans-serif",
+          "--font-mono": "\"Segoe UI Variable Text\", \"Segoe UI\", system-ui, -apple-system, sans-serif",
+          "--dur": "320ms",
+          "--dur-fast": "180ms",
+          "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "--theme-backdrop": "linear-gradient(180deg, #1c2a49 0%, #46587d 46%, #2b3753 66%, #101624 100%)",
+          "--frame-glow": "0.25",
+          "--surface-primary-alpha": "0.5",
+          "--surface-primary-tint": "0.06",
+          "--surface-primary-blur": "18px",
+          "--surface-primary-border": "0.14",
+          "--surface-primary-light": "0.12",
+          "--surface-primary-shadow": "0.35",
+          "--surface-secondary-alpha": "0.5",
+          "--surface-secondary-tint": "0.05",
+          "--surface-secondary-blur": "0px",
+          "--surface-secondary-border": "0.11",
+          "--surface-secondary-light": "0.08",
+          "--surface-secondary-shadow": "0.25",
+          "--surface-floating-alpha": "0.92",
+          "--surface-floating-tint": "0.06",
+          "--surface-floating-blur": "22px",
+          "--surface-floating-border": "0.18",
+          "--surface-floating-light": "0.14",
+          "--surface-floating-shadow": "0.45",
+          "--surface-deep-alpha": "0.7",
+          "--surface-deep-tint": "0.07",
+          "--surface-deep-blur": "22px",
+          "--surface-deep-border": "0.16",
+          "--surface-deep-light": "0.14",
+          "--surface-deep-shadow": "0.4",
+          "--surface-interactive-alpha": "0.3",
+          "--surface-interactive-tint": "0.06",
+          "--surface-interactive-blur": "0px",
+          "--surface-interactive-border": "0.18",
+          "--surface-interactive-light": "0.1",
+          "--surface-interactive-shadow": "0"
+        },
+        "material": "glass",
+        "room": {
+          "accent": "#a8c8ff",
+          "back_top": "#1c2a49",
+          "back_bottom": "#101624",
+          "palette": [
+            "#a8c8ff",
+            "#7aa2e2",
+            "#9692dc"
+          ],
+          "fire": 0.3,
+          "bloom": 0.7,
+          "mist": 1.4
+        },
+        "scene": "valley"
       }
     },
     {
@@ -2384,7 +2602,7 @@
   ],
   "min_contrast": 4.5,
   "look": {
-    "theme": "aquatic",
+    "theme": "valley",
     "scheme": "theme",
     "layout": {
       "density": "comfortable",
@@ -2392,6 +2610,17 @@
     },
     "effects": "auto",
     "reduce_transparency": false,
+    "ambient": "off",
+    "ambient_choices": [
+      {
+        "id": "off",
+        "name": "Still"
+      },
+      {
+        "id": "drift",
+        "name": "Slow drift"
+      }
+    ],
     "schemes": [
       {
         "id": "theme",
@@ -2506,17 +2735,6 @@
       {
         "id": "none",
         "name": "None (solid panels)"
-      }
-    ],
-    "ambient": "off",
-    "ambient_choices": [
-      {
-        "id": "off",
-        "name": "Still"
-      },
-      {
-        "id": "drift",
-        "name": "Slow drift"
       }
     ]
   }

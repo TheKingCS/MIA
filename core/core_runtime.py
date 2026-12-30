@@ -187,6 +187,7 @@ from core.solar_size import register_solar_size_actions
 from core.canning_times import register_canning_time_actions
 from core.rent_collected import register_rent_collected_actions
 from core.calendar_move import register_calendar_move_actions
+from core.day_line import register_day_line_actions
 from core.drills import register_drill_tools
 from core.part_specs import register_part_spec_tools
 from core.esp32_lab import register_esp32_lab_actions
@@ -560,6 +561,7 @@ def _register_core_assistant_actions(context: AppContext) -> None:
     register_canning_time_actions(registry)  # canning times for his altitude
     register_rent_collected_actions(registry)  # rent collected by property
     register_calendar_move_actions(registry)  # moving a calendar event
+    register_day_line_actions(registry)  # his day in one line, and checking it off
     register_esp32_lab_actions(registry)  # the ESP32 lab bench
     register_drill_tools(registry)  # scenario drills (core/drills.py)
     register_part_spec_tools(registry)  # part specs for the free build (core/part_specs.py)

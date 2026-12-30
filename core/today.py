@@ -109,7 +109,7 @@ def _safe(source: str, gather) -> list[TodayItem]:
 
 
 def _calendar(context, today: date):
-    """Today's calendar: today's events, with their time and the first line of
+    """Today's calendar: today's events not checked off yet, with their time and the first line of
     their notes.
     """
     from core.daily_occasions import calendar_events_today
@@ -118,8 +118,11 @@ def _calendar(context, today: date):
     if calendar is None:
         return
     for event in calendar_events_today(calendar.all_events(), today.isoformat()):
+        if today.isoformat() in getattr(event, "done_on", ()):
+            continue  # checked off on Home (core/day_line.py)
         yield TodayItem(TODAY, event.title, event.notes.splitlines()[0] if event.notes else "", event.time or "",
-                        "calendar", event.event_id, "\U0001F4C5")
+                        "calendar", event.event_id, "\U0001F4C5",
+                        _act("event.done", event_id=event.event_id, date=today.isoformat()))
 
 
 def _alarms(context, today: date):

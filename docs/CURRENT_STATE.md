@@ -2,8 +2,12 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-12 (a full test pass, tests kept off his real data), by
+session. Last updated: 2026-12-30 (the Valley look), by
 claude.*
+
+**2026-12-30: the Valley look (DEC-0306)**, from the video Zac shared as the look and function to work towards: a living
+mountain scene behind every page, and Home's first screen as one composition (his day typed in one line, today, water,
+habits, the days ahead). docs/design/VALLEY_LOOK.md has the rules and what's next.
 
 **2026-12-12: the whole suite passes** (10,426; Homestead 318 with its 3 known Windows rsync scenarios). Tests that
 build the whole of MIA now share one move of every folder she writes (tests/conftest.move_home), so none opens his

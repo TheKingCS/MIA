@@ -519,6 +519,7 @@ import core.inventions  # noqa: E402,F401  (invention.add / update / delete / be
 import core.print_photos  # noqa: E402,F401  (printphoto.edit: a finished print's picture made a listing photo)
 import core.production  # noqa: E402,F401  (production.price: his store prices, for what the homestead made)
 import core.web_comms  # noqa: E402,F401  (Communications: the message limit and breaks, DEC-0129)
+import core.day_line  # noqa: E402,F401  (day.add, event.done: Home's one line and its ticks)
 import core.health_actions  # noqa: E402,F401  (Health: sleep, visits, medications, records, DEC-0129)
 import core.id_wallet  # noqa: E402,F401  (the ID wallet: taking a card out; numbers never go through an action)
 import core.theme_actions  # noqa: E402,F401  (the Theme Studio: save or delete a theme of your own, DEC-0136)

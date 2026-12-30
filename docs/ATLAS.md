@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2356 files, 493,745 lines; 2356 files describe themselves; 26,168 of 26,314 classes and functions are documented.
+2360 files, 494,793 lines; 2360 files describe themselves; 26,210 of 26,356 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-895 files, 274,714 lines; 13,043 of 13,121 classes and functions documented
+896 files, 275,232 lines; 13,068 of 13,146 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -234,6 +234,7 @@
 - `core/data_logger_manager.py`: The Data Logger + Charts shared service — docs/ROADMAP.md milestone 8.1, the "Data Logger + Charts" row of the shared core services table (used by Multimeter logging, soil moisture, power usage, Lab experiments/calibration, sensor testing, vehicle diagnostics).
 - `core/data_recovery.py`: One shared helper for the visible half of data-corruption recovery. Every core/*_manager.py's own `_load()` already falls back to an empty state on a malformed JSON file (correct — the app must never fail to boot or fail to open a screen over one bad file) and logs the failure. But a log line nobody
 - `core/data_root.py`: Where MIA keeps a person's files, as one setting (the MIA Runtime's next step, DEC-0155; needed for MIA OS and the Pi, DEC-0168).
+- `core/day_line.py`: Your day in one sentence (Zac, 2026-12-30, from the video he shared as MIA's look and feel): "call Mike at 6:30, gym at 8, send proposal" typed on Home becomes three things, each shown as it's typed and kept with one yes and one undo.
 - `core/deadline.py`: A deadline and the stop, for device and outside work only (DEC-0283, LS-04, docs/mia_os/MIA_UNIVERSAL_RUNTIME_CONTRACTS.md section 2). A long loop that waits on something outside MIA (a browser task, a download) asks `why_not()` between its steps, never in the middle of a write: it says why the loop
 - `core/debt_math.py`: Pure logic (DEC-0052, the "debts" question plan): when each debt is paid off at the current payments, the interest it costs, and what an extra amount a month changes. MIA never asks the model to do this arithmetic.
 - `core/debt_missions.py`: His debt payoff plan as a mission (Jarvis brainstorm 6.2; Zac, 2026-11-23: "finance skills"): the order to pay them off and the month each is gone, worked out in code (core/budget_manager.rank_debts for the order, his strategy; core/debt_math.simulate for the months, with any extra he names), made i
@@ -906,7 +907,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,626 lines; 71 of 71 classes and functions documented
+2 files, 5,641 lines; 72 of 72 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1196,7 +1197,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1043 files, 134,290 lines; 10,736 of 10,804 classes and functions documented
+1044 files, 134,436 lines; 10,752 of 10,820 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1360,6 +1361,7 @@
 - `tests/test_data_recovery.py`: Unit tests for core.data_recovery.notify_data_corruption.
 - `tests/test_data_recovery_named.py`: REQ-FUN-221: an answer built from several stores names the parts it couldn't read, rather than leaving them out silently: a store reset to empty at start is remembered for the run and named in her context, with the rule to say so.
 - `tests/test_data_root.py`: Where MIA keeps a person's files (core/data_root.py, MIA_HOME): the code's folder unless it's set; with it set, nothing at all is written into the code's folder; and tools/move_home copies a MIA to a new home, checked.
+- `tests/test_day_line.py`: Home's one line (core/day_line.py, Zac's video of 2026-12-30): what a typed day is read as, that keeping it is one change with one undo, that checking an event off is for that day only, and the board Home draws from the real stores.
 - `tests/test_debt_first.py`: "Should I pay off the card or the truck first?" (the live sweep, 2026-11-26: "put extra toward #1"): his own debts by name, the two he named compared, in code. *(1 undocumented)*
 - `tests/test_debt_math.py`: The payoff arithmetic behind "when will my debts be paid off?" and "what if I put an extra $200 toward it?" (core/debt_math.py).
 - `tests/test_debt_missions.py`: His debt payoff plan as a mission (core/debt_missions.py, brainstorm 6.2): the order and months worked out in code, one mission with an objective for each debt on his press, each ticked when that debt (by its id) reaches zero, the mission completed when all are, one running at a time. *(6 undocumented)*
@@ -2244,7 +2246,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-128 files, 24,989 lines
+130 files, 25,358 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
@@ -2274,6 +2276,7 @@
 - `web/cook.js`: cook.js — cook mode (claude, 2026-11-07, DEC-0113: the design canvas's Kitchen · Cook Mode). The recipe being cooked takes the whole screen, on the Kitchen page and on a recipe's page alike: one step in large type, what this step uses, the step's own timer to start, every timer running (they keep go
 - `web/council.js`: council.js — the council from the phone (claude, 2026-11-06, build plan step 16). Renders MIA.council() (core/council.py through server/app.py): the latest messages, who's here and ready, and a box to write to them. Only the PC's owner gets an answer; anyone else sees why. Formatting only.
 - `web/course.js`: course.js — a course's labs (claude, 2026-11-25; docs/future/INTERACTIVE_LABS_PLAN.md, step 3). Renders MIA.course(course, lesson) (core/lab_page.py): the course map, the lab chosen in its parts (why, steps, watch for, parts, wiring, the sketch), the board, and a serial monitor. Changes go through t
+- `web/day.js`: day.js: the top of Home (Zac's video, 2026-12-30): his day typed in one line, and the board under it.
 - `web/dev.js`: dev.js: the development board (claude, 2026-11-03, DEC-0068/0070). Zac: "a window that makes it all easy to view and understand the workflow and what is going on, what is building, who is building it." Renders MIA.dev() (core/work_dashboard.py) as the flow, Up Next to Done, each card opening to its 
 - `web/diagnostics.js`: diagnostics.js — the PC's check-ups (claude, 2026-11-06, T-0040). Renders MIA.diagnostics() (core/diagnostics.py): each built-in check-up over one passive inspection (nothing is probed or changed), what passed, what to look at, and what couldn't be read (never counted as a pass). The PC's owner's pa
 - `web/directions.js`: directions.js — My Directions (claude, 2026-11-08, DEC-0141/0143). Renders MIA.directions() (core/web_directions.py): today's seed and one thing within reach (both from real state, never invented), then each standing direction in the person's own words, with how MIA encourages it and the little nudg
@@ -2341,6 +2344,7 @@
 - `web/projects.js`: projects.js — Projects (claude, 2026-11-07; DEC-0125: projects and their tasks were voice-only). Renders MIA.projects() (core/web_projects.py): underway first, each with its status, due date, budget, spent and left (a meter, amber when over), what the money went on, tools bought, the reason it serve
 - `web/real-estate.js`: real-estate.js — the Real Estate screen (claude, 2026-10-06, DEC-0017/0018). Renders MIA.realEstate() (core/web_screens.py): each property with its status, where it is, rent, what's owed, equity and cash flow, its upkeep (its own Maintenance asset, opened on asset.html) and related missions. Since Z
 - `web/recipe.js`: recipe.js — one recipe, opened from a meal or recipe card (claude, 2026-10-14, Zac's idea; 2026-11-07, DEC-0113: Start Cooking opens cook mode, web/cook.js). Renders MIA.recipe(id) (core/web_screens. recipe_page): nutrition per serving, each ingredient with whether the house has it, the steps (tick 
+- `web/scene.js`: scene.js: the living scene behind every page in a theme that has one (Valley; Zac's video, 2026-12-30: "complete, fluid, smart"). A mountain valley at dusk drawn by the graphics card from noise alone (WebGL, no library, no picture, nothing downloaded): snow-dusted walls either side, far peaks, layer
 - `web/security.js`: security.js — Security (claude, 2026-10-18, DEC-0033). Renders MIA.security() (core/security_cams.py) in tabs: Cameras (a live grid: each tile asks MIA for the camera's picture every few seconds while it's on screen; tap one for a full view, refreshed every second, with Save Picture), Pictures (what
 - `web/selection.js`: selection.js — Do With This (claude, 2026-11-15, the Universal Action Layer's U2, DEC-0165).
 - `web/sensors.js`: sensors.js — Sensors (claude, 2026-11-09). Renders MIA.sensors() (core/sensors.py): each sensor that sends its own readings, where they go (the Lab, Power or the Greenhouse), its last reading and when, and Remove (sensor.remove). Add a Sensor asks which app, then its name and target there; MIA.senso
@@ -2365,7 +2369,7 @@
 - `web/trails.js`: trails.js — Trail Maps (claude, 2026-11-08; the Qt Maps module's Trail Maps tab on the web). Renders MIA.trailMaps() (core/web_trails.py): the park and trail map PDFs on this MIA by state. Open fetches the PDF with this tab's sign-in and shows it in the browser's own viewer. Add a PDF sends one from
 - `web/vault.js`: vault.js — Memory Vault (claude, 2026-10-18, DEC-0030 phase E). Renders MIA.vault() (core/memory_vault.py) in tabs: Photos (one month at a time, by day, with what happened that day and the trip it was on; each tile says whether it's safe on the home computer), Free Up Space (photos the PC holds, exa
 - `web/wallet.js`: wallet.js — the ID wallet (claude, 2026-11-08). Lists MIA.wallet() (core/id_wallet.listing: numbers masked, soonest to expire first), adds and edits cards through MIA.walletSave (their own endpoint: a number never goes through an action), keeps photos of each side (sealed on the PC), removes a card 
-- `web/welcome.js`: welcome.js — Home (DEC-0018, claude; the canvas's Home, DEC-0113). Renders MIA.dashboard() and the frame's shell data: the date and greeting, the status strip, MIA's one finding, the focus rows (each with its kind; ticking runs the item's action: confirm, undo), what's upcoming, the level; and on a 
+- `web/welcome.js`: welcome.js — Home (DEC-0018, claude; the canvas's Home, DEC-0113). Renders MIA.dashboard() and the frame's shell data: the date and greeting, the status strip, MIA's one finding, the focus rows (each with its kind; ticking runs the item's action: confirm, undo), what's upcoming, the level. The first
 - `web/why.js`: why.js — My Why (claude, 2026-11-07; DEC-0125: the why chain was voice-only). Renders MIA.why() (core/web_why.py): each chain of reasons as links from what you do up to what it's all for, the reason in your own words, the facts behind each from your records, done links marked; then what changed and 
 - `web/workout.js`: workout.js — the Workout screen (claude, 2026-10-06, DEC-0017/0018). Renders MIA.workout() (core/web_screens.py): log a session right on the page (an exercise, reps, sets, weight, how long, notes), the latest entry, today's daily mission and streak, exercises, history, progress and Personal Bests (l
 - `web/workshop.js`: workshop.js — the Workshop screen (claude, 2026-10-16; Zac: the app only opened a chat). Renders MIA.workshop() (core/web_more.py) in tabs: Recipes and Builds (crafting recipes, DEC-0030: what a recipe needs and what's short, the shopping list, Bought It, Start Build, steps, Finish, photos, Sold It 

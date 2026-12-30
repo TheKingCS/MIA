@@ -4319,3 +4319,17 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   another computer anyway, and they'd be the most sensitive thing in a backup. What he loses: his browser's sign-ins,
   history and bookmarks aren't in MIA's backups (Edge's own sync keeps bookmarks if he turns it on).
 - Related: DEC-0117, DEC-0196, DEC-0259
+
+### DEC-0306: The Valley look: a living scene, one line for the day, and things you see happen
+- Status: APPROVED as direction (Zac, 2026-12-30, with a video: "This is the feel I am going for with MIA. This should
+  be the aesthetic/look and function we are working towards. It looks complete, fluid, smart"). The details below are
+  Claude's reading of it, built as a first version for his look.
+- Proposed by: zac, 2026-12-30
+- Amends: DEC-0183 (glass stays the identity; Valley takes Aquatic's place as the default theme), DEC-0113 (Home's
+  wide-screen MIA column goes; her orb opens Talk there as on every page).
+- Decision: MIA's look is a full-screen living scene behind clear glass, a light greeting, one line that turns a typed
+  day into calendar events and missions, and small physical motion that shows each change land. Built: the Valley theme
+  and its scene on every page, and Home's first screen (`core/day_line.py`, `web/day.js`, `web/scene.js`). A calendar
+  event can now be checked off for a day (`event.done`), and one that repeats daily is a habit with its run of days.
+  The rules for the next screens and their order: `docs/design/VALLEY_LOOK.md`. Every other theme stays pickable.
+- Related: DEC-0023, DEC-0125, DEC-0183, DEC-0184, DEC-0186, DEC-0300, DEC-0302

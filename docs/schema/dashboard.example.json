@@ -584,5 +584,226 @@
       }
     ],
     "any": true
+  },
+  "board": {
+    "now": {
+      "time": "13:20",
+      "clock": "1:20 PM"
+    },
+    "today": [
+      {
+        "id": "e1",
+        "title": "Coffee with Sam",
+        "time": "09:00",
+        "clock": "9:00 AM",
+        "done": true,
+        "page": "calendar.html",
+        "action": {
+          "kind": "event.done",
+          "label": "Done",
+          "params": {
+            "event_id": "e1",
+            "date": "2026-10-16",
+            "done": "true"
+          }
+        }
+      },
+      {
+        "id": "e2",
+        "title": "Call the feed store",
+        "time": "15:30",
+        "clock": "3:30 PM",
+        "done": false,
+        "page": "calendar.html",
+        "action": {
+          "kind": "event.done",
+          "label": "Done",
+          "params": {
+            "event_id": "e2",
+            "date": "2026-10-16",
+            "done": "true"
+          }
+        }
+      },
+      {
+        "id": "e3",
+        "title": "Fix the gate",
+        "time": "",
+        "clock": "",
+        "done": false,
+        "page": "missions.html",
+        "plain": true,
+        "action": {
+          "kind": "mission.complete",
+          "label": "Done",
+          "params": {
+            "mission_id": "e3"
+          }
+        }
+      }
+    ],
+    "habits": [
+      {
+        "id": "h1",
+        "title": "Read 20 pages",
+        "done": true,
+        "days": 9,
+        "action": {
+          "kind": "event.done",
+          "label": "Done",
+          "params": {
+            "event_id": "h1",
+            "date": "2026-10-16",
+            "done": "true"
+          }
+        }
+      },
+      {
+        "id": "h2",
+        "title": "Walk outside",
+        "done": false,
+        "days": 3,
+        "action": {
+          "kind": "event.done",
+          "label": "Done",
+          "params": {
+            "event_id": "h2",
+            "date": "2026-10-16",
+            "done": "true"
+          }
+        }
+      }
+    ],
+    "water": {
+      "oz": 40,
+      "goal": 64,
+      "left": 24,
+      "adds": [
+        {
+          "label": "+8",
+          "kind": "water.log",
+          "params": {
+            "amount": 8,
+            "unit": "oz"
+          }
+        },
+        {
+          "label": "+16",
+          "kind": "water.log",
+          "params": {
+            "amount": 16,
+            "unit": "oz"
+          }
+        },
+        {
+          "label": "+24",
+          "kind": "water.log",
+          "params": {
+            "amount": 24,
+            "unit": "oz"
+          }
+        }
+      ]
+    },
+    "days": [
+      {
+        "date": "2026-10-16",
+        "label": "Today",
+        "day": 16,
+        "month": "",
+        "count": 3
+      },
+      {
+        "date": "2026-10-17",
+        "label": "Sat",
+        "day": 17,
+        "month": "",
+        "count": 2
+      },
+      {
+        "date": "2026-10-18",
+        "label": "Sun",
+        "day": 18,
+        "month": "",
+        "count": 0
+      },
+      {
+        "date": "2026-10-19",
+        "label": "Mon",
+        "day": 19,
+        "month": "",
+        "count": 5
+      },
+      {
+        "date": "2026-10-20",
+        "label": "Tue",
+        "day": 20,
+        "month": "",
+        "count": 1
+      },
+      {
+        "date": "2026-10-21",
+        "label": "Wed",
+        "day": 21,
+        "month": "",
+        "count": 0
+      },
+      {
+        "date": "2026-10-22",
+        "label": "Thu",
+        "day": 22,
+        "month": "",
+        "count": 2
+      },
+      {
+        "date": "2026-10-23",
+        "label": "Fri",
+        "day": 23,
+        "month": "",
+        "count": 1
+      },
+      {
+        "date": "2026-10-24",
+        "label": "Sat",
+        "day": 24,
+        "month": "",
+        "count": 0
+      },
+      {
+        "date": "2026-10-25",
+        "label": "Sun",
+        "day": 25,
+        "month": "",
+        "count": 1
+      },
+      {
+        "date": "2026-10-26",
+        "label": "Mon",
+        "day": 26,
+        "month": "",
+        "count": 0
+      },
+      {
+        "date": "2026-10-27",
+        "label": "Tue",
+        "day": 27,
+        "month": "",
+        "count": 2
+      },
+      {
+        "date": "2026-10-28",
+        "label": "Wed",
+        "day": 28,
+        "month": "",
+        "count": 0
+      },
+      {
+        "date": "2026-10-29",
+        "label": "Thu",
+        "day": 29,
+        "month": "",
+        "count": 1
+      }
+    ]
   }
 }

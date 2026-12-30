@@ -35,7 +35,7 @@ from core import life_events
 import json
 import uuid
 from calendar import monthrange
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -59,7 +59,7 @@ CALENDAR_RECURRENCE_TYPES = RECURRENCE_TYPES + ["daily"]
 @dataclass
 class CalendarEvent:
     """A calendar event: its title, the day it falls on (the first, for a repeating one), a time (None: all day),
-    notes, and how it repeats (RECURRENCE_TYPES, or not).
+    notes, how it repeats (RECURRENCE_TYPES, or not), and the days it was checked off (`done_on`, ISO days).
     """
     event_id: str
     title: str
@@ -67,6 +67,7 @@ class CalendarEvent:
     time: Optional[str] = None  # "HH:MM", or None for an all-day event
     notes: str = ""
     recurrence: Optional[str] = None  # None, or one of CALENDAR_RECURRENCE_TYPES
+    done_on: list[str] = field(default_factory=list)  # checked off on these days (core/day_line.py, 2026-12-30)
 
     def to_dict(self) -> dict:
         """The record as the plain dict saved in its JSON file."""
@@ -77,6 +78,7 @@ class CalendarEvent:
             "time": self.time,
             "notes": self.notes,
             "recurrence": self.recurrence,
+            "done_on": list(self.done_on),
         }
 
     @staticmethod
@@ -89,6 +91,7 @@ class CalendarEvent:
             time=data.get("time"),
             notes=data.get("notes", ""),
             recurrence=data.get("recurrence"),
+            done_on=[str(d) for d in data.get("done_on") or []],
         )
 
 
@@ -217,6 +220,16 @@ class CalendarManager:
             if not hasattr(event, key):
                 raise ValueError(f"CalendarEvent has no field '{key}'.")
             setattr(event, key, value)
+        self._save()
+        return event
+
+    @life_events.on_change("event_updated", "an event", "calendar_event")
+    def mark_done(self, event_id: str, day: str, done: bool = True) -> CalendarEvent:
+        """Checks an event off for one day (ISO), or puts it back; each day of a repeating one is its own."""
+        event = self.get_event(event_id)
+        if event is None:
+            raise ValueError(f"No calendar event with id '{event_id}'.")
+        event.done_on = sorted(set(event.done_on) | {day} if done else set(event.done_on) - {day})
         self._save()
         return event
 

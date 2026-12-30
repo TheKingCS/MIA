@@ -301,8 +301,13 @@ other people in the house.
   (use a token or `rgba(var(--rgb-accent), a)`; `tests/test_appearance.py`
   fails when a style sheet gains one, `tools/css_colours.py`); the frame's
   icons come from `web/icons.js`. The concept's layouts stay.
+  DEC-0306 (2026-12-30, Zac's video): the Valley look is the direction
+  and the default theme: a living scene (`web/scene.js`) behind clear
+  glass, Home's one line for the day (`core/day_line.py`, `web/day.js`),
+  motion that shows a change land. Read `docs/design/VALLEY_LOOK.md`
+  before building or styling a screen.
   DEC-0183 (2026-11-15): glass is the identity, Aquatic (from Zac's
-  reference picture) the default theme (`core/themes.DEFAULT_THEME`);
+  reference picture) the default theme until DEC-0306 (`core/themes.DEFAULT_THEME`);
   a look is theme + colour scheme + layout (`core/appearance.py`);
   DEC-0186: soft gold accents allowed, rewards are legendary orange; the glass material is drawn from
   five surface tiers in `web/tokens.css` (primary, secondary, floating,

@@ -134,14 +134,14 @@ MAX_FILE = 20_000  # characters: a theme file is a few kilobytes
 
 def export(theme: dict) -> dict:
     """Pure logic. A theme as the file the Studio downloads: its format mark, name, line, the theme it's built on,
-    its Studio choices (without its backdrop, a picture in this person's own folder), and the tokens, material and
-    room it makes (for a MIA without the Studio's arithmetic)."""
+    its Studio choices (without its backdrop, a picture in this person's own folder), and the tokens, material,
+    room and living scene it makes (for a MIA without the Studio's arithmetic)."""
     from core.themes import choices_of
 
     picks = {**choices_of(theme), "backdrop": ""}  # a backdrop is a picture in this person's own folder: not in the file
     return {"format": FORMAT, "name": theme.get("name", ""), "line": theme.get("line", ""), "id": theme.get("id", ""),
             "choices": picks, "tokens": dict(theme.get("tokens") or {}),
-            "material": theme.get("material", "solid"), "room": dict(theme.get("room") or {})}
+            "material": theme.get("material", "solid"), "room": dict(theme.get("room") or {}), "scene": theme.get("scene", "")}
 
 
 def _imported(context, params) -> dict:

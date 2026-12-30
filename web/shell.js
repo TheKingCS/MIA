@@ -90,6 +90,7 @@
     themeNow = theme;
     ambient();
     backdrop(theme.backdrop);
+    scene(theme.scene);
     if (window.MIASound && MIASound.useSet) MIASound.useSet(theme.sound || "classic");  // the theme's chimes (opt-in)
     if (previewOnly) return;  // the Theme Studio trying a look on: not kept for the next page
     try { localStorage.setItem(THEME_CACHE, JSON.stringify(theme)); } catch (e) { /* fine: it applies when the shell comes */ }
@@ -133,6 +134,20 @@
     }).catch(() => { /* no battery to read: never held for it */ });
   }
   try { applyTheme(JSON.parse(localStorage.getItem(THEME_CACHE) || "null")); } catch (e) { /* no cached theme */ }
+  // A living scene behind the page (Valley, 2026-12-30): web/scene.js, fetched only when a theme has one. Gone with no
+  // glass effects or high contrast; a picture he chose for the backdrop stands in its place.
+  function scene(name) {
+    const root = document.documentElement;
+    const want = name && root.dataset.effects !== "none" && root.dataset.contrast !== "high" && !(themeNow && themeNow.backdrop);
+    if (want) root.dataset.scene = name; else delete root.dataset.scene;
+    if (!want) { if (window.MIAScene) MIAScene.hide(); return; }
+    if (window.MIAScene) { MIAScene.show(name); return; }
+    if (document.querySelector("script[data-scene]")) return;
+    const s = document.createElement("script");
+    s.src = "scene.js"; s.dataset.scene = "1";
+    s.onload = () => { if (root.dataset.scene) MIAScene.show(name); };
+    document.head.append(s);
+  }
   // A picture MIA painted behind every page (DEC-0140): its own fixed layer, faded where you read (themes.css).
   let backdropArt = "";
   function backdrop(b) {
@@ -244,7 +259,7 @@
       }
       const done = await MIA.approve(proposal.proposal_id, answer === "always");
       if (window.MIASound && done.status === "executed") MIASound.celebrate(done.reward);  // DEC-0028 #11
-      if (done.status === "executed") cards.reward(done.reward);
+      if (done.status === "executed" && !(opts && opts.plain)) cards.reward(done.reward);  // plain: a tick with no reward, no card
       say((opts && opts.quick ? proposal.summary + "." : done.result) || "Done.", done.undoable ? async () => {
         try { await MIA.undo(done.proposal_id); say("Undone."); refresh(); } catch (e) { say(e.message); }
       } : null);

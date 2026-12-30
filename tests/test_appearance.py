@@ -164,17 +164,16 @@ def test_the_page_sets_layout_and_effects_and_the_sheets_read_them():
     css = (WEB / "themes.css").read_text(encoding="utf-8") + (WEB / "shell.css").read_text(encoding="utf-8")
     for attr in ('[data-density="compact"]', '[data-sidebar="icons"]', '[data-effects="light"]', '[data-transparency="reduced"]'):
         assert attr in css, attr
-    assert ".layout:has(.home-mia)" in css.split('[data-sidebar="icons"]', 1)[1]  # Home keeps its Talk column
 
 
 # ---------------------------------------------------------------- phase A4: the presets; Q-41's gold
 
 
-PRESETS = ("aquatic", "nebula", "evergreen", "aurelia", "glacial", "eclipse")
+PRESETS = ("valley", "aquatic", "nebula", "evergreen", "aurelia", "glacial", "eclipse")
 
 
-def test_the_six_glass_presets_are_readable_with_every_scheme_and_aquatic_is_the_default():
-    assert themes.DEFAULT_THEME == "aquatic"  # DEC-0183, Q-37: from Zac's picture
+def test_the_six_glass_presets_are_readable_with_every_scheme_and_valley_is_the_default():
+    assert themes.DEFAULT_THEME == "valley"  # DEC-0306: from Zac's video
     for pid in PRESETS:
         data = themes.clean_theme(themes.as_data(themes.THEMES[pid]))
         assert data["material"] == "glass" and appearance.readability_problems(data) == [], pid
@@ -229,7 +228,7 @@ def test_the_appearance_picker_offers_every_choice_and_its_demo_data_matches(set
     import json
 
     look = appearance.picker(None)
-    assert look["theme"] == "aquatic" and look["scheme"] == "theme" and look["effects"] == "auto"
+    assert look["theme"] == "valley" and look["scheme"] == "theme" and look["effects"] == "auto"
     assert [s["id"] for s in look["schemes"]] == ["theme", *appearance.SCHEMES]
     assert all(len(s["colours"]) == 3 for s in look["schemes"][1:])
     assert {d["id"] for d in look["density"]} == set(appearance.DENSITY)

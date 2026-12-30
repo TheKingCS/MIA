@@ -69,6 +69,10 @@
    "status": "none",
    "why": "deleting a past conversation, or saving one to Files, is the person's own choice; answers are watched by the ratings and turn-trace loops"
   },
+  "action:day": {
+   "status": "none",
+   "why": "his own words read by fixed rules, shown before he keeps them and undone in one press (DEC-0306); a misread is a rule and its test, nothing to learn"
+  },
   "action:direction": {
    "status": "none",
    "why": "a direction is the person's own value in their own words (DEC-0141); the nudges it feeds are watched by checks.dismissed"

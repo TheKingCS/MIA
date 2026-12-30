@@ -24,7 +24,7 @@ Plan: docs/design/EXPERIENCES_AND_THEMES.md.
 - `clean_theme(data)` (pure): a theme's data checked against those lists,
   values that could break out of CSS refused, numbers clamped. Every theme
   goes through it, built-in or (later) made in the Theme Studio or imported.
-- `theme_of(context)`: the person's theme id (`DEFAULT_THEME`, Aquatic, when unset).
+- `theme_of(context)`: the person's theme id (`DEFAULT_THEME`, Valley, when unset).
 - `for_shell(context)`: the person's theme, cleaned, for /api/shell.
 - `wants_theme(words)` (pure): a theme id from how someone says it
   ("the Y2K one", "make it cyberpunk", "back to Stark"), else None.
@@ -55,7 +55,8 @@ from typing import Optional
 KEY = "display.theme"
 CUSTOM_KEY = "display.custom_themes"
 MAX_CUSTOM = 12
-DEFAULT_THEME = "aquatic"  # DEC-0183, Q-37 (Zac, 2026-11-15); Stark before
+DEFAULT_THEME = "valley"  # Zac's video, 2026-12-30 (DEC-0306); Aquatic before (DEC-0183), Stark before that
+SCENES = ("valley",)  # the living scenes web/scene.js can draw behind a theme
 BUSINESS_THEME = "homestead"  # the phone's business app always wears it (Zac, 2026-12-10), whatever MIA's theme
 
 # The tokens a theme may set (web/tokens.css). Meaning colours aren't here on purpose.
@@ -141,14 +142,15 @@ _BAD = re.compile(r"url\(|expression|@import|javascript:|[;{}<>\\]", re.I)
 
 @dataclass(frozen=True)
 class Theme:
-    """One theme: its id, name, a line about it, the tokens it sets, its panels' material, the room's light, and
-    whether it's light (dark ink on light panels: only then may it set the meaning colours' darker shades, Q-115)."""
+    """One theme: its id, name, a line about it, the tokens it sets, its panels' material, the room's light, its
+    living scene if any, and whether it's light (dark ink on light panels: only then may it set the meaning colours' darker shades, Q-115)."""
     id: str
     name: str
     line: str
     tokens: dict = field(default_factory=dict)
     material: str = "solid"
     room: dict = field(default_factory=dict)
+    scene: str = ""  # a living scene behind the page (SCENES; web/scene.js), "" for none
     light: bool = False  # dark text on light panels: only such a theme may set MEANING_TOKENS (Q-115)
 
 
@@ -285,6 +287,55 @@ THEMES: dict[str, Theme] = {t.id: t for t in (
           material="glass", light=True,
           room={"accent": "#3f6628", "palette": ["#3f6628", "#7a4e2a", "#a4803a"], "back_top": "#efe4cb",
                 "back_bottom": "#e0cda4", "fire": 0.5, "bloom": 0.25, "mist": 0.3, "grain": 0.2}),
+    Theme("valley", "Valley", "A misty mountain valley that moves with the hour, behind clear, quiet glass.",
+          tokens={
+              "--rgb-bg": "16, 22, 36", "--bg": "#101624", "--bg-soft": "#101624",
+              "--rgb-panel": "28, 36, 56", "--rgb-panel-2": "36, 46, 70", "--rgb-panel-3": "50, 62, 90",
+              "--surface-solid": "#1c2438", "--rgb-line": "206, 220, 246",
+              "--text": "#f5f8ff", "--text-dim": "#cbd5e9", "--text-faint": "#aab8d2",
+              "--rgb-accent": "168, 200, 255", "--accent": "#a8c8ff", "--accent-soft": "#dde9ff", "--accent-deep": "#4a6ca8",
+              "--rgb-accent-2": "122, 162, 226", "--accent-2": "#7aa2e2", "--rgb-accent-3": "150, 146, 220", "--accent-3": "#9692dc",
+              "--chart-1": "#a8c8ff", "--chart-2": "#7aa2e2", "--chart-3": "#9692dc",
+              "--radius": "20px", "--radius-sm": "12px", "--label-track": "0.02em",
+              "--font": '"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif',
+              "--font-mono": '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif',
+              "--dur": "320ms", "--dur-fast": "180ms", "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+              "--theme-backdrop": "linear-gradient(180deg, #1c2a49 0%, #46587d 46%, #2b3753 66%, #101624 100%)",
+              "--frame-glow": "0.25",
+              "--surface-primary-alpha": "0.5",
+              "--surface-primary-tint": "0.06",
+              "--surface-primary-blur": "18px",
+              "--surface-primary-border": "0.14",
+              "--surface-primary-light": "0.12",
+              "--surface-primary-shadow": "0.35",
+              "--surface-secondary-alpha": "0.5",
+              "--surface-secondary-tint": "0.05",
+              "--surface-secondary-blur": "0px",
+              "--surface-secondary-border": "0.11",
+              "--surface-secondary-light": "0.08",
+              "--surface-secondary-shadow": "0.25",
+              "--surface-floating-alpha": "0.92",
+              "--surface-floating-tint": "0.06",
+              "--surface-floating-blur": "22px",
+              "--surface-floating-border": "0.18",
+              "--surface-floating-light": "0.14",
+              "--surface-floating-shadow": "0.45",
+              "--surface-deep-alpha": "0.7",
+              "--surface-deep-tint": "0.07",
+              "--surface-deep-blur": "22px",
+              "--surface-deep-border": "0.16",
+              "--surface-deep-light": "0.14",
+              "--surface-deep-shadow": "0.4",
+              "--surface-interactive-alpha": "0.3",
+              "--surface-interactive-tint": "0.06",
+              "--surface-interactive-blur": "0px",
+              "--surface-interactive-border": "0.18",
+              "--surface-interactive-light": "0.1",
+              "--surface-interactive-shadow": "0",
+          },
+          material="glass", scene="valley",
+          room={"accent": "#a8c8ff", "palette": ["#a8c8ff", "#7aa2e2", "#9692dc"], "back_top": "#1c2a49",
+                "back_bottom": "#101624", "fire": 0.3, "bloom": 0.7, "mist": 1.4}),
     Theme("aquatic", "Aquatic", "Glass over a calm, dim room: blue-graphite panels, a bright cyan frame, charts from cyan to violet.",
           tokens={
               "--rgb-bg": "11, 17, 22",
@@ -797,7 +848,7 @@ def choices_of(theme: dict) -> dict:
 
 def build_theme(choices: dict, base: Optional[dict] = None, theme_id: str = "", name: str = "") -> dict:
     """Pure logic. A whole theme (cleaned) from the Studio's choices, on top of a base theme's other tokens (its
-    backdrop gradient, label spacing, motion), with the backdrop picture the choices name (DEC-0140). Raises ValueError
+    backdrop gradient, label spacing, motion, living scene), with the backdrop picture the choices name (DEC-0140). Raises ValueError
     when a colour isn't #rrggbb, the accent would read as a meaning colour, the text and background are under
     4.5:1, or (a glass theme) the text on any glass tier as it really shows is (core/appearance.readability_problems)."""
     c = {**STARK_CHOICES, **{k: v for k, v in (choices or {}).items() if v is not None}}
@@ -833,7 +884,7 @@ def build_theme(choices: dict, base: Optional[dict] = None, theme_id: str = "", 
         room.pop("palette", None)
     data = clean_theme({"id": theme_id or base.get("id") or "my_theme", "name": name or base.get("name") or "My theme",
                         "line": base.get("line", ""), "tokens": tokens, "material": c["material"], "room": room,
-                        "sound": c.get("sound")})
+                        "sound": c.get("sound"), "scene": base.get("scene")})  # a copy of Valley keeps its valley
     art = str(c.get("backdrop") or "")
     if _ART_ID.match(art):
         try:
@@ -917,7 +968,7 @@ def clean_theme(data: dict) -> dict:
     semicolons, angle brackets, backslashes) or runs long, clamping the glass tiers' values (`clamp_tier`) and the
     room's levels, and keeping only #rrggbb
     colours in the room; a backdrop picture is kept only as a picture id with its strength (DEC-0140), and the sound
-    set only as one of SOUND_SETS (else classic). Raises ValueError without an id or name."""
+    set only as one of SOUND_SETS (else classic), and a scene only as one of SCENES. Raises ValueError without an id or name."""
     theme_id = str(data.get("id") or "").strip()
     name = str(data.get("name") or "").strip()
     if not re.fullmatch(r"[a-z0-9_]{1,32}", theme_id) or not name:
@@ -954,6 +1005,8 @@ def clean_theme(data: dict) -> dict:
     out = {"id": theme_id, "name": name[:40], "line": str(data.get("line") or "")[:160], "tokens": tokens,
            "material": material, "room": room, "light": light,
            "sound": data.get("sound") if data.get("sound") in SOUND_SETS else "classic"}
+    if data.get("scene") in SCENES:
+        out["scene"] = data["scene"]
     backdrop = data.get("backdrop") if isinstance(data.get("backdrop"), dict) else {}
     if _ART_ID.match(str(backdrop.get("art", ""))):  # one of the person's pictures, by id (core/art_studio.py)
         try:
@@ -965,9 +1018,10 @@ def clean_theme(data: dict) -> dict:
 
 
 def as_data(theme: Theme) -> dict:
-    """Pure logic. A built-in theme as plain data (what clean_theme takes), with whether it's light."""
+    """Pure logic. A built-in theme as plain data (what clean_theme takes), with whether it's light and
+    its living scene."""
     return {"id": theme.id, "name": theme.name, "line": theme.line, "tokens": dict(theme.tokens),
-            "material": theme.material, "room": dict(theme.room), "sound": "classic", "light": theme.light}
+            "material": theme.material, "room": dict(theme.room), "sound": "classic", "light": theme.light, "scene": theme.scene}
 
 
 def custom_themes(context) -> list[dict]:
@@ -1122,7 +1176,8 @@ _WORDS = (
     ("cyberpunk", re.compile(r"\b(cyber ?punk|neon city|blade runner)\b", re.I)),
     ("glass", re.compile(r"\b(glass|frosted|minimal|minimalist|calm|clean)\b", re.I)),
     ("stark", re.compile(r"\b(stark|jarvis|holographic|iron ?man|original|cyan)\b", re.I)),
-    ("aquatic", re.compile(r"\b(aquatic|ocean|underwater|default)\b", re.I)),
+    ("valley", re.compile(r"\b(valley|mountains?|misty|default)\b", re.I)),
+    ("aquatic", re.compile(r"\b(aquatic|ocean|underwater)\b", re.I)),
     ("nebula", re.compile(r"\b(nebula|cosmic|galaxy)\b", re.I)),
     ("evergreen", re.compile(r"\b(evergreen|forest)\b", re.I)),
     ("aurelia", re.compile(r"\b(aurelia|champagne|luxur\w*)\b", re.I)),
