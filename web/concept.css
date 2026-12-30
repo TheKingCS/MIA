@@ -1539,7 +1539,7 @@ h1, h2, h3, .sect h2, .hero h1, dialog h2, dialog h3 {
 .dg-gm p { margin: 6px 0; }
 .dg-ot { margin: 8px 2px; color: var(--text-dim); }
 /* The Fix-It Log (DEC-0049) */
-.talk-thumb { margin-left: 8px; border: 0; background: transparent; cursor: pointer; opacity: 0.55; font-size: 0.9em; min-height: 32px; }
+.talk-thumb { margin-left: 8px; border: 0; background: transparent; cursor: pointer; opacity: 0.85; font-size: 0.9em; min-height: 32px; }  /* 0.85, not dimmer: WCAG 2.1 AA contrast (C12-T03) */
 .talk-thumb:hover, .talk-thumb:focus-visible { opacity: 1; }
 .talk-thumb.done { opacity: 0.8; color: var(--text-dim); }
 /* Copy (web/shell.js copy): the button beside the thumbs, and the box the text is selected in, kept off the screen */
