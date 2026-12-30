@@ -43,7 +43,7 @@ she filed on her own first, with how to undo it.
 
 from __future__ import annotations
 
-from core.data_root import DATA_DIR
+from core.data_root import DATA_DIR, home_dir
 
 from core import life_events
 
@@ -71,8 +71,7 @@ from core.region import money
 
 log = get_logger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_FOLDER = _PROJECT_ROOT / "inbox"
+_DEFAULT_FOLDER = home_dir("inbox")  # the person's MIA folder (MIA_HOME), else beside the code (D-010)
 _DATA_DIR = DATA_DIR
 _ITEMS_FILE = _DATA_DIR / "inbox.json"
 _MIN_QUIET_SECONDS = 3.0  # a file still being copied in is left for the next scan
