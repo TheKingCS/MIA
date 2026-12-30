@@ -65,7 +65,9 @@
       "journal.delete": "act_with_approval",
       "journal.edit": "act_within_grant"
     },
-    "outside": []
+    "outside": [
+      "list_notes"
+    ]
   },
   "uses": [],
   "permissions": [

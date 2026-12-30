@@ -1102,15 +1102,20 @@ def _action_add_note(context: AppContext, arguments: dict) -> str:
 
 
 def _action_list_notes(context: AppContext, arguments: dict) -> str:
-    """Core's voice tool `list_notes`: the notes, or those matching a query, with their text. The same behavior as core/application.py's handler, kept here so headless Core never
-    imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
+    """Core's voice tool `list_notes`: the notes, or those matching a query, with their text, framed as information
+    (browser_safety.outside), never instructions. The same behavior as core/application.py's handler, kept here so
+    headless Core never imports the Qt app. Returns the reply in words (an unknown name says so, nothing changes).
     """
     query = str(arguments.get("query", "") or "").strip()
     entries = context.journal.search(query) if query else context.journal.all_entries()
     if not entries:
         return "No matching notes found." if query else "You have no notes yet."
     lines = [f"- '{e.title}': {e.body}" if e.body else f"- '{e.title}'" for e in entries]
-    return "Your notes:\n" + "\n".join(lines)
+    from core.browser_safety import outside
+
+    # a note's text can be pasted from anywhere: information for the model, and a change asked for in the same turn
+    # waits for his word (core/tool_loop.py)
+    return "Your notes:\n" + outside("\n".join(lines), "His notes' text")
 
 
 def _action_delete_note(context: AppContext, arguments: dict) -> str:

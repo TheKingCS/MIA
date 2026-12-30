@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3233 files, 610,681 lines; 3233 files describe themselves; 30,410 of 30,557 classes and functions are documented.
+3234 files, 610,793 lines; 3234 files describe themselves; 30,421 of 30,568 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,728 lines; 13,870 of 13,948 classes and functions documented
+973 files, 339,761 lines; 13,871 of 13,949 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1836 files, 184,030 lines; 14,088 of 14,157 classes and functions documented
+1837 files, 184,109 lines; 14,098 of 14,167 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2777,6 +2777,7 @@
 - `tests/test_runtime.py`: The MIA Runtime (core/runtime.py, DEC-0155): the whole MIA built with no window, the same services and tools the desktop has, her schedule on a thread, and how she says she's doing.
 - `tests/test_safety_escalation.py`: Q-0002 (approved 2026-10-05, H-0011): when a child triggers the safety floor, the child gets the safety reply and is told plainly that a parent will be told; each guardian gets a minimal, direct alert (who and when, never what was written); it's recorded for audit in the child's and the guardians' o
 - `tests/test_safety_floor.py`: Safety floor corpus (core/safety_floor.py): what must trigger, what must not.
+- `tests/test_safety_hold.py`: Text MIA reads never steers a change, and she never says she did what she didn't (the certification checks C13-T03 and C03-T04, 2026-12-30): a change the model asks for in a turn that was handed a project's file, or after it read the person's notes, waits for his word; and "Done, I've saved it." wit
 - `tests/test_saga.py`: The Chronicle Archive (DEC-0084, core/saga.py): story material found in the real records by rule, joined only by Zac, personal moments never in the repo.
 - `tests/test_saga_actions.py`: The moments kept for the Chronicles on the Chronicle page (core/saga_actions.py, 2026-11-09): listed newest first with the marks they don't have yet, marked through saga.mark (only "series" approves one for the comic), refused for an unknown moment or privacy, and shown on the Chronicle page's data.
 - `tests/test_sales_insights.py`: What sells, where and when (core/sales_insights.py): a sale's place from its ledger note (a market day's place, Etsy, a custom order, else direct), goods ranked by money with their best place and month, places judged by what a selling day brings, ideas only from enough sales and each naming its numb
