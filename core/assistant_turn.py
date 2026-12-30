@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 532: mending (the model's): core/craft_rules' older bunching thread row, its zipper row (widened) and a new
+    # putting-on-a-patch row
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:sewing machine )?thread keeps (?:bunching|nesting|tangling) (?:under|underneath|on the bottom of) the (?:fabric|cloth)|(?:the |my )?zipper (?:came|come|comes) off (?:one|on one) side|"
+                             r"how (?:do|can|should) (?:i|we) (?:sew|iron|stitch|put) (?:on )?(?:a |an |the )?(?:iron-on )?(?:patch|badge)(?: on)?(?: (?:a |the |my )?(?:jacket|vest|hat|backpack|bag|jeans|shirt))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 531: the house in winter (the model's): core/house_fixes' condensation, thermostat and burning-dust rows
     # (widened) and its older cold-room and drafty-window rows
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:house )?windows are fogging up (?:inside|on the inside|in the house)|how warm should (?:i|we) keep the house when (?:i'?m|i am|we'?re|we are) (?:gone|away)|what should (?:i|we) set the heat to when (?:i|we) leave|"
