@@ -209,7 +209,7 @@
       const pic = imgPath ? el("img", { alt: "", loading: "lazy" }) : el("span", { class: "st-none" }, "None");
       if (imgPath) MIA.image(imgPath).then((u) => { if (u) pic.src = u; });
       return el("button", { type: "button", class: "st-art" + ((picks.backdrop || "") === id ? " on" : ""), title: label,
-        "aria-label": label, "aria-pressed": String((picks.backdrop || "") === id), onclick: () => { picks.backdrop = id; redrawBackdrop(); preview(); } }, pic);
+        "aria-label": imgPath ? label : "None, " + label.toLowerCase(), "aria-pressed": String((picks.backdrop || "") === id), onclick: () => { picks.backdrop = id; redrawBackdrop(); preview(); } }, pic);
     };
     const engine = art && art.engine;
     const jobs = ((art && art.jobs) || []).filter((j) => j.status === "painting" || j.status === "failed");
@@ -329,7 +329,6 @@
   function pagesTile() {
     const inUse = !!data.look.pages;
     return el("button", { type: "button", class: "lk-tile" + (inUse ? " on" : ""), "aria-pressed": String(inUse),
-      "aria-label": "Each page's own look" + (inUse ? ", in use" : ""),
       title: "Every area of MIA wears its own look; pick a theme to put it on every page instead.",
       onclick: () => (inUse ? null : choose("display.theme", "pages")) },
       el("span", { class: "lk-mini lk-mini-pages" },
@@ -342,7 +341,7 @@
     const panel = "rgba(" + (tk["--rgb-panel"] || triplet(c.panel)) + ", 0.78)";
     const inUse = !data.look.pages && t.id === data.look.theme;  // DEC-0312: none is while each page wears its own
     return el("button", { type: "button", class: "lk-tile" + (inUse ? " on" : ""), "aria-pressed": String(inUse),
-      "aria-label": t.name + (inUse ? ", in use" : ""), title: t.line || t.name,
+      title: t.line || t.name,
       onpointerenter: () => previewLook(t, null), onpointerleave: restoreLook, onfocus: () => previewLook(t, null), onblur: restoreLook,
       onclick: () => (inUse ? null : choose("display.theme", t.id)) },
       el("span", { class: "lk-mini", style: "background:" + field + ";box-shadow: inset 0 0 0 1px rgba(" + (tk["--rgb-accent"] || triplet(c.accent)) + ", " + (tk["--frame-glow"] || 0) + ")" },

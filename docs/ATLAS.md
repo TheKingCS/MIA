@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3230 files, 610,523 lines; 3230 files describe themselves; 30,399 of 30,546 classes and functions are documented.
+3233 files, 610,679 lines; 3233 files describe themselves; 30,410 of 30,557 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,712 lines; 13,870 of 13,948 classes and functions documented
+973 files, 339,726 lines; 13,870 of 13,948 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1833 files, 183,894 lines; 14,077 of 14,146 classes and functions documented
+1836 files, 184,030 lines; 14,088 of 14,157 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1719,6 +1719,7 @@
 - `tests/test_hobby_programs.py`: His hobbies' learning programs (DEC-0289): woodworking, gardening and homesteading, fitness, survival and bushcraft, on core/paths.py's method like guitar and carpentry; a recorded check counts from the day its stage opened. Each one's skill is a real skill, every recorded check reads a record MIA k *(1 undocumented)*
 - `tests/test_hobby_progress.py`: His hobbies' progress (core/hobby_progress.py, 2026-11-25): this month's practice on each course, the fish caught and the best, the workouts and the project hours, in one answer; "how are my hobbies going?" reaches it.
 - `tests/test_home_dashboard.py`: Unit tests for gui.home_dashboard's pure formatting helpers. The reactive widget/QTimer behavior itself is verified with a headless offscreen-QPA smoke test (this project's convention for Qt widget behavior), not pytest — see gui/character_panel.py's own test file for the same split.
+- `tests/test_home_folders.py`: D-010 and D-013 (docs/qa/DEFECT_REGISTER.md): with MIA_HOME set, the music library, the inbox's folder, the textbooks, the pending restore and the config file a backup carries are all in the person's MIA folder, never the code's, and a backup of a MIA that never saved a setting still restores. Each 
 - `tests/test_home_link.py`: Supercharged online (DEC-0022 level 2, core/home_link.py): a phone links to MIA on the home computer with the person's own sign-in, Talk uses the computer's model, and the phone's own model answers whenever the computer can't (and MIA says which one did).
 - `tests/test_home_making_sweep.py`: A home-making sweep (2026-12-12): forty soap, candle, salve and home apothecary questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_home_repair_sweep_two.py`: A home-repair sweep two (2026-12-11): forty everyday house repairs through whole turns; ten had gone to the model, and a house door that won't latch went to a car's latch.
@@ -2013,6 +2014,8 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_five_hundred_and_sixteen.py — mixed day sweep 516, compost.
 - `tests/test_mixed_day_sweep_five_hundred_and_ten.py`: tests/test_mixed_day_sweep_five_hundred_and_ten.py — mixed day sweep 510, seed starting.
 - `tests/test_mixed_day_sweep_five_hundred_and_thirteen.py`: tests/test_mixed_day_sweep_five_hundred_and_thirteen.py — mixed day sweep 513, plumbing and food storage.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty.py — mixed day sweep 530, the chainsaw and firewood.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_one.py — mixed day sweep 531, the house in winter.
 - `tests/test_mixed_day_sweep_five_hundred_and_three.py`: tests/test_mixed_day_sweep_five_hundred_and_three.py — mixed day sweep 503, animals in winter.
 - `tests/test_mixed_day_sweep_five_hundred_and_twelve.py`: tests/test_mixed_day_sweep_five_hundred_and_twelve.py — mixed day sweep 512, firewood.
 - `tests/test_mixed_day_sweep_five_hundred_and_twenty.py`: tests/test_mixed_day_sweep_five_hundred_and_twenty.py — mixed day sweep 520, woodworking.
@@ -3117,7 +3120,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-129 files, 25,582 lines
+129 files, 25,588 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 

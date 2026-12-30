@@ -16,7 +16,8 @@
     el("section", { class: "glass money-section" }, el("div", { class: "sect" }, el("h2", {}, title), aside), ...body);
   const tiles = (...list) => el("div", { class: "craft-tiles" }, list.filter(Boolean).map(([label, value, cls]) =>
     el("div", { class: "craft-tile " + (cls || "") }, el("span", { class: "dim" }, label), el("strong", {}, value))));
-  const bar = (pct) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100" },
+  const bar = (pct, label) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100",
+    "aria-label": label || "Progress" },
     el("div", { class: "bar-fill", style: "width:" + Math.max(0, Math.min(100, pct || 0)) + "%" }));
 
   function last(c) {
@@ -27,7 +28,7 @@
       ...L.story.map((line) => el("p", {}, line)),
       loop.length ? el("div", { class: "ci-scores" }, loop.map((r) => el("div", { class: "ci-score" },
         el("div", { class: "row-title" }, r.icon + " " + r.name + ": " + r.cleared + " of " + r.scheduled + " cleared"),
-        bar(r.pct), r.missed && r.kind === "work" ? el("p", { class: "dim" }, r.missed + " missed: nothing earned " + (r.missed === 1 ? "that day." : "those days.")) : null))) : null,
+        bar(r.pct, r.name), r.missed && r.kind === "work" ? el("p", { class: "dim" }, r.missed + " missed: nothing earned " + (r.missed === 1 ? "that day." : "those days.")) : null))) : null,
       L.loot ? tiles(L.loot.loot_text ? ["Loot", L.loot.loot_text, "ok"] : null, ["Runs", String(L.loot.runs)],
         ["Hours", L.loot.hours + " h"], L.loot.bosses ? ["Bosses", String(L.loot.bosses), "soon"] : null,
         L.loot.banked_text ? ["Banked", L.loot.banked_text] : null) : null,
@@ -50,9 +51,9 @@
           x.loot_text ? el("span", { class: "dim" }, x.loot_text) : null)))
           : el("p", { class: "dim" }, "Nothing in the loop: a free day."))))),
     A.quests.length ? section("Quests In Progress", el("a", { class: "btn btn-ghost btn-small", href: "missions.html" }, "Missions"),
-      ...A.quests.map((q) => el("div", { class: "ci-score" }, el("div", { class: "row-title" }, q.icon + " " + q.name + " · " + q.pct + "%"), bar(q.pct)))) : null,
+      ...A.quests.map((q) => el("div", { class: "ci-score" }, el("div", { class: "row-title" }, q.icon + " " + q.name + " · " + q.pct + "%"), bar(q.pct, q.name)))) : null,
     A.next_dungeon && A.next_dungeon.ready ? section("The Next Dungeon", el("a", { class: "btn btn-ghost btn-small", href: "freedom.html" }, "Freedom"),
-      el("p", {}, A.next_dungeon.progress_pct + "% unlocked · " + A.next_dungeon.left_text + " to go"), bar(A.next_dungeon.progress_pct)) : null];
+      el("p", {}, A.next_dungeon.progress_pct + "% unlocked · " + A.next_dungeon.left_text + " to go"), bar(A.next_dungeon.progress_pct, "Next dungeon unlocked")) : null];
   }
 
   // The design canvas (DEC-0113): the week in a sentence first, three figures, what MIA noticed, the week ahead one

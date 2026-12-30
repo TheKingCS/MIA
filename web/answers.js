@@ -19,7 +19,6 @@
         el("span", { class: "ans-word" + (d.word === "Settled" ? " on" : "") }, d.word + (d.picks ? " · " + d.picks + (d.picks === 1 ? " pick" : " picks") : ""))),
       el("div", { class: "ptabs ans-options", role: "radiogroup", "aria-label": d.name },
         ...d.options.map((o) => el("button", { type: "button", role: "radio", "aria-checked": String(o.value === d.preferred),
-          "aria-selected": String(o.value === d.preferred),
           onclick: o.value === d.preferred ? null : () => MIAShell.act({ kind: "style.set", params: { dimension: d.id, value: o.value } }, { quick: true }) },
           o.label))),
       d.picks ? el("div", { class: "ans-bars" }, ...d.options.map((o) => el("div", { class: "ans-bar" },

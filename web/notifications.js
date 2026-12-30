@@ -42,7 +42,7 @@
       el("p", { class: "dim" }, state),
       o.items.length ? el("ul", { class: "nt-online-list" }, ...o.items.map((r) => el("li", {},
         el("span", {}, r.what), el("span", { class: "dim nt-when" }, r.when),
-        el("button", { type: "button", class: "btn btn-quiet btn-small", "aria-label": "Don't remind me: " + r.what,
+        el("button", { type: "button", class: "btn btn-quiet btn-small", "aria-label": "Remove " + r.what,
           onclick: () => act({ kind: "online.forget", params: { index: r.index } }, { quick: true }) }, "Remove"))))
         : el("p", { class: "dim" }, "Nothing waiting."),
       el("div", { class: "row-buttons" }, el("button", { type: "button", class: "btn btn-ghost btn-small", onclick: addOnline }, "Add a Reminder")));

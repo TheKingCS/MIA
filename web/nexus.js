@@ -26,6 +26,7 @@
     const h = page.hud;
     const pct = h.xp_for_level ? Math.round(100 * h.xp_into_level / h.xp_for_level) : 0;
     $("me").replaceChildren(
+      el("span", { class: "sr-only" }, "Your character: "),
       el("span", { class: "me-face", "aria-hidden": "true" }, (h.name || "?").trim().charAt(0).toUpperCase()),
       el("span", { class: "me-line" }, "LV " + h.level + (h.missions ? " · " + h.missions + " mission" + (h.missions === 1 ? "" : "s") : "")),
       el("span", { class: "me-xp", role: "img", "aria-label": pct + "% of the way to level " + (h.level + 1) }, el("span", { style: "width:" + pct + "%" })));

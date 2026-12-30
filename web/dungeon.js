@@ -28,7 +28,8 @@
   const chip = (text, cls) => el("span", { class: "chip " + (cls || "") }, text);
   const day = (iso) => iso ? new Date(iso + "T00:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "";
   const field = (name, label, type, def, required, options) => ({ name, label, type, required: !!required, options: options || [], default: def ?? null });
-  const bar = (pct) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100" },
+  const bar = (pct, label) => el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100",
+    "aria-label": label || "Progress" },
     el("div", { class: "bar-fill", style: "width:" + Math.max(0, Math.min(100, pct)) + "%" }));
   const go = (id) => { tab = id; history.replaceState(null, "", "#" + id); draw(); };
 
@@ -132,7 +133,8 @@
     return el("section", { class: "glass dg-week", "aria-label": "This week" },
       el("div", { class: "dg-run-top" }, el("span", { class: "label" }, "This Week"),
         el("span", { class: "dg-week-n" }, w.runs_cleared + " / " + w.runs + " runs")),
-      el("div", { class: "meter", role: "progressbar", "aria-valuenow": String(w.runs_cleared), "aria-valuemin": "0", "aria-valuemax": String(w.runs) },
+      el("div", { class: "meter", role: "progressbar", "aria-valuenow": String(w.runs_cleared), "aria-valuemin": "0", "aria-valuemax": String(w.runs),
+        "aria-label": "Runs cleared this week" },
         el("div", { class: "meter-fill", style: "width:" + Math.round(100 * w.runs_cleared / w.runs) + "%" })),
       el("div", { class: "dg-week-money" }, el("span", {}, "Earned " + w.earned_text), el("span", { class: "dim" }, "Projected " + w.projected_text)));
   }
@@ -191,7 +193,7 @@
     if (n) {
       out.push(section("The Next Dungeon", el("a", { class: "btn btn-ghost btn-small", href: "freedom.html" }, "Freedom"),
         n.ready ? [el("p", {}, n.unlocked ? "Unlocked: the Freedom plan is reached." : n.progress_pct + "% unlocked · " + n.left_text + " to go of " + n.goal_text),
-          bar(n.progress_pct),
+          bar(n.progress_pct, "Next dungeon unlocked"),
           n.run_text ? el("p", { class: "dim" }, "One usual run moves it " + n.run_text + " (" + n.run_basis + ")" +
             (n.runs_left ? ": about " + n.runs_left + " more runs of loot." : ".")) : null,
           n.earliest ? el("p", { class: "dim" }, "At your saving pace: " + day(n.earliest) + (n.latest ? " to " + day(n.latest) : "") + ".") : null]
