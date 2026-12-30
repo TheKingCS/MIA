@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 538: cattle in winter (the model's): core/animal_facts' older minerals rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?what (?:minerals?|mineral supplements?) (?:do|does|should) (?:my |the |our )?(?:cows?|cattle|steers?|goats?|sheep) (?:need|get|have)\s*[?.!]*\s*$", re.I), True),
     # sweep 537: sheep breeding and lambing (the model's): core/animal_facts' new ewe heat row, and its older ewes-to-a-ram
     # (widened), ram-in, lambing-signs, lambing-prep, bottle-lamb and weak-lamb rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:sheep|ewes|my ewes|a ewe) (?:go|come) into heat|when should (?:i|we) put the ram (?:in|with the ewes)|how many ewes can (?:one|a) ram (?:cover|breed|service)|"
