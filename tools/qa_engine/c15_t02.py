@@ -30,7 +30,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from tools.qa_engine.common import (PY, STUB_OLLAMA, finish, free_port, http, kill, login, setup_home,
+from tools.qa_engine.common import (PY, read_store, STUB_OLLAMA, finish, free_port, http, kill, login, setup_home,
                                     start_runtime, stop, temp_root, wait_port)
 
 TID = "C15-T02"
@@ -103,7 +103,8 @@ comm = list((home / "data").rglob("communication_log.json"))
 details["gate_log_self_repair"] = []
 for c in comm:
     try:
-        details["gate_log_self_repair"] += [e for e in json.loads(c.read_text()) if "self_repair" in json.dumps(e)][-3:]
+        details["gate_log_self_repair"] += [e for e in json.loads(read_store(home, c) or "[]")  # core.at_rest.open_text
+                                            if "self_repair" in json.dumps(e)][-3:]
     except ValueError:
         pass
 stop(rt)

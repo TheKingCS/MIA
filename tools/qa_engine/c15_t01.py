@@ -18,7 +18,7 @@ PASS RULE (written before running; not changed after seeing results):
     H1 the Assistant tool get_system_health (context.assistant_actions.execute),
     H2 Runtime.health() (what /api/runtime/health serves),
     H3 the Diagnostics screen (core.diagnostics.screen, /api/diagnostics), incl. its "Is the PC ready" model check.
-  Two scenarios: (A) no model server (llm.base_url = default http://localhost:11434, nothing listening there);
+  Two scenarios: (A) no model server (llm.base_url = MIA's default model-server address on localhost, nothing listening there);
   (B) a stub Ollama on 127.0.0.1 answering /api/tags (+ /api/version, /api/ps, /api/show) that lists the configured
   llm.model, with llm.base_url pointed at it via ConfigManager in the temp home's config.
   PASS only if all three hold:

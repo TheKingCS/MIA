@@ -39,7 +39,7 @@ import threading
 import time
 from pathlib import Path
 
-from tools.qa_engine.common import (finish, free_port, http, json_files_ok, kill, leftovers, login, setup_home,
+from tools.qa_engine.common import (finish, read_store, free_port, http, json_files_ok, kill, leftovers, login, setup_home,
                                     start_runtime, stop, temp_root, wait_port)
 
 TID = "C11-T05"
@@ -82,9 +82,10 @@ def tokens():
 
 
 def load(rel):
-    """The JSON file at MIA_HOME/data/<rel>, or None when it isn't there."""
-    f = home / "data" / rel
-    return json.loads(f.read_text()) if f.exists() else None
+    """The JSON file at MIA_HOME/data/<rel>, read as MIA opens it (sealed or plain, `common.read_store`), or None when
+    it isn't there or can't be opened."""
+    text = read_store(home, home / "data" / rel)  # as MIA opens it, sealed or plain (core.at_rest.open_text)
+    return json.loads(text) if text is not None else None
 
 
 def inv_names():

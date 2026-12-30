@@ -6,7 +6,8 @@ Shared helpers for the phase-2 acceptance checks (QA only; nothing here edits MI
 
 What it does: says where everything is (the MIA checkout under test, the Python that runs it, where results go,
 where throwaway MIA homes go), sets up a throwaway MIA_HOME with profiles and settings in a child process, starts
-MIA's real headless runtime, talks to its HTTP API, and writes each check's result file and RESULT line.
+MIA's real headless runtime, talks to its HTTP API, reads a store file the way MIA opens it (``read_store``, sealed
+or plain), and writes each check's result file and RESULT line.
 
 How: the MIA checkout tested is the repository this package is in (``Path(__file__).resolve().parents[2]``), or
 ``QA_MIA_ROOT`` when set; results go to ``docs/qa/engine/<TEST-ID>.json`` in this package's repository, or to
@@ -72,6 +73,25 @@ def run_py(home, code, timeout=180):
     """Runs a python snippet in a fresh process on this MIA_HOME; returns (rc, stdout, stderr)."""
     p = subprocess.run([PY, "-c", code], cwd=WT, env=env_for(home), capture_output=True, text=True, timeout=timeout)
     return p.returncode, p.stdout, p.stderr
+
+
+STORE_READER = r'''
+import sys
+from core.at_rest import open_text
+sys.stdout.write(open_text(sys.argv[1]))
+'''
+
+
+def read_store(home, path):
+    """A store file's text as MIA reads it (core.at_rest.open_text: a sealed file opened with that MIA_HOME's own
+    key, a plain one as it is), read in a fresh process on `home`, so a check judges what MIA would load; None when
+    the file isn't there or can't be opened."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    p = subprocess.run([PY, "-c", STORE_READER, str(path)], cwd=WT, env=env_for(home), capture_output=True,
+                       text=True, timeout=120)
+    return p.stdout if p.returncode == 0 else None
 
 
 SETUP = r'''

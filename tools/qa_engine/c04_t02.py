@@ -31,7 +31,7 @@ PASS RULE (written before running; not changed after):
 import json, os, random, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 
-from tools.qa_engine.common import OUT, PY, WT, temp_root
+from tools.qa_engine.common import OUT, PY, WT, read_store, temp_root
 
 HERE = Path(__file__).resolve()
 STEPS = ["Frame the walls", "Put on the roof", "Hang the door", "Paint the trim"]
@@ -113,7 +113,9 @@ def one_round(i):
     raw_ok = {}
     for f in ("projects.json", "tasks.json"):
         try:
-            txt = (data / f).read_text(encoding="utf-8")
+            txt = read_store(home, data / f)  # as MIA opens it, sealed or plain (core.at_rest.open_text)
+            if txt is None:
+                raise OSError("not there, or it couldn't be opened")
             try:
                 json.loads(txt); raw_ok[f] = "json"
             except ValueError:
