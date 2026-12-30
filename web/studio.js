@@ -209,7 +209,7 @@
       const pic = imgPath ? el("img", { alt: "", loading: "lazy" }) : el("span", { class: "st-none" }, "None");
       if (imgPath) MIA.image(imgPath).then((u) => { if (u) pic.src = u; });
       return el("button", { type: "button", class: "st-art" + ((picks.backdrop || "") === id ? " on" : ""), title: label,
-        "aria-label": label, "aria-pressed": String((picks.backdrop || "") === id), onclick: () => { picks.backdrop = id; redrawBackdrop(); preview(); } }, pic);
+        "aria-label": imgPath ? label : "None, " + label.toLowerCase(), "aria-pressed": String((picks.backdrop || "") === id), onclick: () => { picks.backdrop = id; redrawBackdrop(); preview(); } }, pic);
     };
     const engine = art && art.engine;
     const jobs = ((art && art.jobs) || []).filter((j) => j.status === "painting" || j.status === "failed");
