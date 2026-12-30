@@ -2034,6 +2034,13 @@ WIRING = (
      "silver, bare to green). Wires going on to other outlets go on LOAD, and those outlets get GFCI protection too; "
      "with nothing on LOAD, leave its tape on. Power on, press TEST then RESET. Needed in kitchens, baths, garages, "
      "outdoors, basements and barns."),
+    # sweep 526: a bigger bulb than the fixture's rating (the model's)
+    (r"\b\d{2,3}[- ]?(?:watt|w)\b[^?]*\b(?:bulb|light)\b[^?]*\b(?:in|into)\b[^?]*\b\d{2,3}[- ]?(?:watt|w)\b[^?]*\b(?:fixture|lamp|socket|light)\b|"
+     r"\b(?:bigger|higher|stronger) (?:watt(?:age)?|bulb)\b[^?]*\b(?:than|in)\b[^?]*\b(?:fixture|lamp|socket)\b|\bover (?:the )?(?:fixture'?s?|lamp'?s?) (?:wattage|rating)\b",
+     "A fixture's watt rating is about heat: an old incandescent bulb over it can scorch the socket and the wires, a "
+     "fire risk, so not a 100 watt incandescent in a 60 watt fixture. An LED is fine: a \"100 watt equivalent\" LED "
+     "draws about 13 to 16 watts, well under 60, so it's the bulb's real watts on its base or box that count. In a "
+     "closed globe use an LED rated for enclosed fixtures."),
     (r"\bthree[- ]way switch\w*\b|\b3[- ]way switch\w*\b",
      "Wiring a three-way switch (two switches for one light): breaker off and tested dead. Each three-way switch has a "
      "dark COMMON screw and two lighter TRAVELER screws. At the first switch, the incoming hot goes on COMMON; at the "

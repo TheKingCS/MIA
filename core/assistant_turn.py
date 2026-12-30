@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 526: house wiring (the model's): core/house_fixes' new bulb-over-the-rating row and its older three-way
+    # switch row asked what one is
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:can|should) (?:i|we) (?:put|use) (?:a )?\d{2,3}[- ]?(?:watt|w) (?:led )?(?:bulb|light) in (?:a |the |my )?\d{2,3}[- ]?(?:watt|w) (?:fixture|lamp|socket|light)|"
+                             r"what(?:'s| is) (?:a )?(?:three|3)[- ]way switch|how does (?:a )?(?:three|3)[- ]way switch work)\s*[?.!]*\s*$", re.I), True),
     # sweep 525: the new year (the model's): core/money_rules' budget row (widened: a new year's), core/house_fixes'
     # declutter row (widened: the house) and older old-Christmas-tree row, core/time_help's routine row (widened:
     # resolutions) and a new goal-setting row; a good resolution, a vision board and reviewing the year stay the model's
