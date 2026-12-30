@@ -1065,7 +1065,9 @@ STOCK = (
      "hem (permethrin; ivermectin pour-on for sucking lice), then again in 2 weeks to catch the ones that hatched. F"
      "ollow the label's milk and meat withdrawal times. Good feed and minerals help; lousy animals are often run dow"
      "n."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b"
+     r"|\b(?:goats?|does?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:goats?|does?)\b[^?]*\bheat (?:cycles?|season)\b"
+     r"|\bis (?:my |the |our )?(?:goat|doe) in heat\b",  # when, and is she: sweep 536
      "A doe in heat (every 18 to 21 days, usually in fall and winter; lasting 12 to 36 hours): tail flagging (waggin"
      "g), a slightly swollen, pink vulva with clear discharge, loud bleating, restless, off feed, and very intereste"
      "d in a buck (a buck rag, a cloth rubbed on a buck and kept in a jar, makes her react). Breed her within the da"
@@ -1579,7 +1581,7 @@ HENS = (
      " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
      "g (it starts egg eating)."),
     # sweep 345: "do goats need a heat lamp", "should I close the coop door at night in winter" (the model's)
-    (r"\b(?:goats?|kids?|sheep|lambs?|ewes?|does?)\b[^?]*\b(?:heat lamps?|heaters?|heat)\b(?![^?]*\bkid(?:ding|s? (?:born|being born)))"
+    (r"^(?![^?]*\b(?:(?:go|come|comes|goes|coming|going|be|is|in) (?:into |in )?heat|heat (?:cycles?|season))\b)[^?]*\b(?:goats?|kids?|sheep|lambs?|ewes?|does?)\b[^?]*\b(?:heat lamps?|heaters?|heat)\b(?![^?]*\bkid(?:ding|s? (?:born|being born)))"
      r"|\bheat lamps?\b[^?]*\b(?:goats?|sheep)\b",
      "Grown goats and sheep don't need a heat lamp: a dry, draft-free shelter with deep bedding, out of wind and rain, "
      "and plenty of hay (digesting it is what keeps them warm) does it, with water kept from freezing. Heat lamps start "
@@ -5583,7 +5585,8 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "the bedding, spray or dust the roosts, nest boxes and cracks, and give them a dust bath with dry dirt and a "
      "little wood ash. Check monthly after."),
     (r"\b(?:goats?|sheep|ewes?|does?|bucks?|wethers?|lambs?|kids?)\b[^?]*\b(?:isn'?t|aren'?t|not|won'?t|stopped|quit) eating\b"
-     r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b",
+     r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b"
+     r"|\b(?:goats?|sheep|ewes?|does?|cows?|steers?)\b[^?]*\b(?:isn'?t|aren'?t|not|stopped|quit|won'?t) (?:chewing|chew) (?:her |his |its |their |the )?cud\b",  # cud: sweep 536
      "A goat or sheep off its feed is the first sign of most illness, so look today. Take her temperature (rectal: "
      "normal is about 101.5 to 103.5 F); check she's chewing cud, her left side isn't swollen tight like a drum (bloat: "
      "call the vet now), her gums and inner eyelids are pink not pale (pale means worms, barber pole: a FAMACHA check "
