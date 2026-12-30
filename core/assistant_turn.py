@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 544: a dog (the model's): core/animal_facts' new pet water row and its older feeding, nails, shots
+    # (widened for rabies) and too-cold rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?dog eat(?: a day| per day| each day)?|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?dog'?s? nails|how often (?:do|does|should) (?:my |a )?(?:dogs?|cats?) (?:need|get|have) (?:a )?rabies (?:shot|vaccine|booster)s?|"
+                               r"is it too cold (?:to (?:leave|keep|put) (?:the |my )?dogs? (?:outside|out)|for (?:the |my )?dogs? (?:outside|out))(?: tonight)?|how much water (?:should|does|do) (?:a |my |the )?(?:dog|cat)s? (?:drink|need)(?: a day| per day)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 543: turkeys and quail (the model's): core/animal_facts' new turkeys-in-the-cold row and its butcher,
     # quail-in-winter and quail-space rows (widened)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what weight (?:do|should) (?:you|i|we) butcher (?:a )?turkeys?|how cold is too cold for (?:my |the )?(?:turkeys?|quail)|how many quail (?:per|in an?|to an?) (?:cage|hutch|pen|coop))\s*[?.!]*\s*$", re.I), True),

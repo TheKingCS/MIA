@@ -4817,6 +4817,12 @@ PETS = (
      "Trimming a dog's nails: sharp clippers or a grinder, a little at a time, cutting below the pink quick (on dark "
      "nails, in small slices until you see a grey-pink dot in the center). Treats throughout, a few nails a day if it "
      "hates it. A bleeding quick: styptic powder or cornstarch pressed on. About every 3 to 4 weeks."),
+    # sweep 544: how much water a dog or cat drinks (the model's)
+    (r"\bhow much water\b[^?]*\b(?:dogs?|pupp(?:y|ies)|cats?|kittens?)\b|\b(?:dogs?|cats?)\b[^?]*\bhow much water\b",
+     "Water for a dog: about 1 oz per pound of body weight a day (a 50 lb dog about 6 cups), more in heat, after "
+     "work or on dry food; a cat about 3.5 to 4.5 oz per 5 lb, less on wet food. Keep fresh water out all the time. "
+     "A dog or cat suddenly drinking much more, or much less, for more than a day is worth a vet visit: it can be "
+     "diabetes, kidney trouble or an infection."),
     (r"\bcats?\b[^?]*\b(?:milk|dairy)\b",
      "Cats and milk: most adult cats are lactose intolerant and get diarrhea from cow's milk. Water is all they need; "
      "lactose-free cat milk is a treat if you want one. Kittens need kitten formula, never cow's milk."),
@@ -4942,7 +4948,8 @@ PETS_HOW = (
      "ound 6 months; for large and giant breeds many vets now advise waiting until growth is done, about 12 to 18 mo"
      "nths, for their joints. A female spayed before her first or second heat has much less chance of mammary cancer"
      ". Low-cost clinics are common."),
-    (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b",
+    (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b"
+     r"|\bhow often (?:does|do|should) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get|have) (?:a |their |its )?rabies (?:shots?|vaccines?|vaccinations?|boosters?)\b",  # rabies: sweep 544
      "Shots: puppies and kittens get a series every 3 to 4 weeks from about 6 to 8 weeks old until about 16 weeks, t"
      "hen a booster at a year. After that the core shots (distemper-parvo for dogs, the FVRCP combo for cats) every "
      "1 to 3 years, and rabies every 1 or 3 years by the vaccine and your state's law (rabies is required by law nea"
