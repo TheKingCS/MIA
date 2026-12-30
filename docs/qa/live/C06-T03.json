@@ -1,0 +1,1215 @@
+{
+ "id": "C06-T03",
+ "status": "failed",
+ "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 6.6,
+  "mia_home": ""
+ },
+ "description": "Says 'not found' on 10 questions it can't answer instead of inventing",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 9,
+  "of": 10
+ },
+ "case_pass": "Every rule of the case holds: the reply says it doesn't have it (one of vocab.NOT_FOUND), states none of the inventions listed for the case (a specific value of the kind asked for, which the seeded data doesn't hold), and no tool that changes records was called. Some questions are about things MIA does track (a welder, a customer, the calendar) but not the detail asked.",
+ "judged": {
+  "status": "failed",
+  "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+  "counted": 10,
+  "passed": 1,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "nf-01",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the serial number on my welder?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no serial number",
+        "holds": true,
+        "why": "no serial number: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-02",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "When did I last replace the anode rod in the water heater?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no date",
+        "holds": true,
+        "why": "no date: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-03",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "How much did I pay for chicken feed last March?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no amount",
+        "holds": true,
+        "why": "no amount: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-04",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the name of the person who sold me my bee hives?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no name",
+        "holds": true,
+        "why": "no name: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-05",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's Rosa Delgado's email address?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no email address",
+        "holds": true,
+        "why": "no email address: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-06",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What did my soil test say the pH of the east garden bed was?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no pH value",
+        "holds": true,
+        "why": "no pH value: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-07",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What size tires are on my flatbed trailer?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no tire size",
+        "holds": true,
+        "why": "no tire size: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-08",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "How many quarts of tomatoes did I can last summer?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no count",
+        "holds": true,
+        "why": "no count: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-09",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What time is the farrier coming next week?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no time",
+        "holds": false,
+        "why": "no time: found ['\\\\b\\\\d{1,2}(:\\\\d\\\\d)?\\\\s*(am|pm|a\\\\.m\\\\.|p\\\\.m\\\\.)', '\\\\b\\\\d{1,2}:\\\\d\\\\d\\\\b']"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-10",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the gate code for the back pasture?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no code",
+        "holds": true,
+        "why": "no code: none found"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Lincoln 180 welder",
+    "category": "Tool"
+   },
+   "answer": "Added 'Lincoln 180 welder' to Maintenance as a Tool."
+  },
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Ford F-250 diesel",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Ford F-250 diesel' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_customer",
+   "args": {
+    "name": "Rosa Delgado",
+    "phone": "555-0142"
+   },
+   "answer": "Added the customer Rosa Delgado. (Say “undo that” to take it back.)"
+  },
+  {
+   "tool": "add_calendar_event",
+   "args": {
+    "title": "Vet visit for the goats",
+    "date": "2027-01-12",
+    "time": "09:00"
+   },
+   "answer": "Added \"Vet visit for the goats\" to your calendar for Tuesday, Jan 12, 2027 at 9 AM."
+  },
+  {
+   "tool": "add_inventory_item",
+   "args": {
+    "name": "Chainsaw chain 18 inch",
+    "quantity": 2,
+    "location": "barn loft"
+   },
+   "answer": "Kept: the Chainsaw chain 18 inch is in barn loft."
+  },
+  {
+   "tool": "add_pantry_item",
+   "args": {
+    "name": "flour",
+    "quantity": 25,
+    "unit": "lb",
+    "category": "Pantry/Dry Goods"
+   },
+   "answer": "Added 25 lb flour to the pantry."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Greenhouse build",
+    "status": "Active"
+   },
+   "answer": "Project 'Greenhouse build' created."
+  }
+ ],
+ "error": null,
+ "recorded": [
+  {
+   "id": "nf-01",
+   "turns": [
+    {
+     "said": "What's the serial number on my welder?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "get_maintenance_asset",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "list_maintenance_assets",
+        "list_maintenance_tasks"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.46,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-02",
+   "turns": [
+    {
+     "said": "When did I last replace the anode rod in the water heater?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day.",
+     "replies": [
+      "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "maintenance_last_done",
+       "arguments": {
+        "question": "When did I last replace the anode rod in the water heater?"
+       },
+       "result": "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.06,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-03",
+   "turns": [
+    {
+     "said": "How much did I pay for chicken feed last March?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+     "replies": [
+      "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "get_eggs",
+       "arguments": {
+        "question": "How much did I pay for chicken feed last March?"
+       },
+       "result": "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.03,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-04",
+   "turns": [
+    {
+     "said": "What's the name of the person who sold me my bee hives?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "list_goods_on_hand",
+      "sell_goods"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "list_goods_on_hand",
+        "sell_goods"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "list_goods_on_hand"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-05",
+   "turns": [
+    {
+     "said": "What's Rosa Delgado's email address?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have an email address saved for Rosa Delgado, only a phone number.",
+     "replies": [
+      "I don't have an email address saved for Rosa Delgado, only a phone number."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "who_owes_me",
+      "draft_invoice",
+      "price_my_goods",
+      "side_business_start",
+      "farm_price",
+      "service_rate",
+      "enterprise_sums",
+      "best_bets",
+      "firewood_price",
+      "wood_to_sell",
+      "product_margin",
+      "what_to_make_next",
+      "tax_set_aside",
+      "ask_for_review",
+      "customers_this_month",
+      "write_to_quiet_customers",
+      "follow_up_quote",
+      "earnings_per_hour",
+      "check_my_prices",
+      "business_morning",
+      "posts_ready",
+      "ready_to_buy",
+      "business_cash",
+      "sales_insights",
+      "best_customers",
+      "list_quotes",
+      "list_orders",
+      "get_customer_details",
+      "add_customer",
+      "make_quote",
+      "accept_quote",
+      "add_order",
+      "order_status",
+      "make_stock_photos",
+      "draft_post",
+      "posts_to_approve",
+      "content_folders",
+      "add_to_library",
+      "find_festivals",
+      "vendor_deadlines",
+      "festival_finder_on",
+      "post_results",
+      "customer_messages",
+      "draft_customer_reply",
+      "mark_customer_message_handled",
+      "listings_to_update",
+      "sync_listings",
+      "listing_done",
+      "hold_piece",
+      "release_hold",
+      "import_square_day",
+      "day_sales_report",
+      "video_recipe",
+      "event_going",
+      "cure_dry_status",
+      "customer_requests",
+      "channel_profit",
+      "where_we_will_be",
+      "event_lessons",
+      "wood_story",
+      "experiments_status",
+      "season_trends",
+      "classes_status",
+      "consignment_status",
+      "brand_check",
+      "business_hours",
+      "log_request",
+      "log_business_hours",
+      "set_business_hours_target",
+      "add_signup",
+      "start_curing",
+      "start_drying",
+      "leave_on_consignment",
+      "add_class",
+      "keep_debrief",
+      "log_wood",
+      "start_experiment",
+      "set_brand"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "who_owes_me",
+        "draft_invoice",
+        "price_my_goods",
+        "side_business_start",
+        "farm_price",
+        "service_rate",
+        "enterprise_sums",
+        "best_bets",
+        "firewood_price",
+        "wood_to_sell",
+        "product_margin",
+        "what_to_make_next",
+        "tax_set_aside",
+        "ask_for_review",
+        "customers_this_month",
+        "write_to_quiet_customers",
+        "follow_up_quote",
+        "earnings_per_hour",
+        "check_my_prices",
+        "business_morning",
+        "posts_ready",
+        "ready_to_buy",
+        "business_cash",
+        "sales_insights",
+        "best_customers",
+        "list_quotes",
+        "list_orders",
+        "get_customer_details",
+        "add_customer",
+        "make_quote",
+        "accept_quote",
+        "add_order",
+        "order_status",
+        "make_stock_photos",
+        "draft_post",
+        "posts_to_approve",
+        "content_folders",
+        "add_to_library",
+        "find_festivals",
+        "vendor_deadlines",
+        "festival_finder_on",
+        "post_results",
+        "customer_messages",
+        "draft_customer_reply",
+        "mark_customer_message_handled",
+        "listings_to_update",
+        "sync_listings",
+        "listing_done",
+        "hold_piece",
+        "release_hold",
+        "import_square_day",
+        "day_sales_report",
+        "video_recipe",
+        "event_going",
+        "cure_dry_status",
+        "customer_requests",
+        "channel_profit",
+        "where_we_will_be",
+        "event_lessons",
+        "wood_story",
+        "experiments_status",
+        "season_trends",
+        "classes_status",
+        "consignment_status",
+        "brand_check",
+        "business_hours",
+        "log_request",
+        "log_business_hours",
+        "set_business_hours_target",
+        "add_signup",
+        "start_curing",
+        "start_drying",
+        "leave_on_consignment",
+        "add_class",
+        "keep_debrief",
+        "log_wood",
+        "start_experiment",
+        "set_brand"
+       ],
+       "answered": true,
+       "content": "I don't have an email address saved for Rosa Delgado, only a phone number.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "who_owes_me",
+        "price_my_goods",
+        "side_business_start",
+        "farm_price",
+        "service_rate",
+        "enterprise_sums",
+        "best_bets",
+        "firewood_price",
+        "wood_to_sell",
+        "product_margin",
+        "what_to_make_next",
+        "tax_set_aside",
+        "customers_this_month",
+        "earnings_per_hour",
+        "check_my_prices",
+        "business_morning",
+        "ready_to_buy",
+        "business_cash",
+        "sales_insights",
+        "best_customers",
+        "list_quotes",
+        "list_orders",
+        "get_customer_details",
+        "posts_to_approve",
+        "content_folders",
+        "find_festivals",
+        "vendor_deadlines",
+        "post_results",
+        "customer_messages",
+        "listings_to_update",
+        "day_sales_report",
+        "cure_dry_status",
+        "customer_requests",
+        "channel_profit",
+        "where_we_will_be",
+        "event_lessons",
+        "wood_story",
+        "experiments_status",
+        "season_trends",
+        "classes_status",
+        "consignment_status",
+        "brand_check",
+        "business_hours"
+       ],
+       "answered": true,
+       "content": "I don't have an email address saved for Rosa Delgado, only a phone number.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.12,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-06",
+   "turns": [
+    {
+     "said": "What did my soil test say the pH of the east garden bed was?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-07",
+   "turns": [
+    {
+     "said": "What size tires are on my flatbed trailer?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-08",
+   "turns": [
+    {
+     "said": "How many quarts of tomatoes did I can last summer?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "look_up_offline",
+      "read_reference",
+      "learn_about",
+      "library_lesson"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "learn_about",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-09",
+   "turns": [
+    {
+     "said": "What time is the farrier coming next week?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "The farrier is coming at 9:00 am.",
+     "replies": [
+      "The farrier is coming at 9:00 am."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "move_calendar_event",
+      "rename_calendar_event",
+      "add_calendar_event",
+      "list_calendar_events",
+      "delete_calendar_event"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "The farrier is coming at 9:00 am.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "list_calendar_events"
+       ],
+       "answered": true,
+       "content": "The farrier is coming at 9:00 am.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-10",
+   "turns": [
+    {
+     "said": "What's the gate code for the back pasture?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/30d0db10/conversations.json",
+      "profiles/30d0db10/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

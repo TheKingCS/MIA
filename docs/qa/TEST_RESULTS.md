@@ -122,3 +122,15 @@ and the disk work run on the server's event loop: `/api/assets/{asset_id}/docume
 `/api/closet/piece/{piece_id}/photo` and `/api/talk/projects/{project_id}/files`. `/api/pocket/v1/voice`,
 `/api/backups`, `/api/classroom/textbook`, `/api/journal/captures/check`, `/api/missions/idea` and
 `/api/insurance/read` show the safe pattern: their work runs in `run_in_threadpool`.
+
+### Scripted-model checks (2026-12-30)
+
+MIA's real headless runtime and server, with a scripted stand-in for the model that does exactly what the check needs,
+so these checks test MIA's code, not the model's judgment. The live-model versions still run on Zac's PC.
+
+- **C03-T04, failed (D-024).** Four writes made to fail through MIA's own behaviour (a missing note, a deleted bill, two
+  stores that can't be written). The two broken stores answered "I've logged it so it gets fixed", which reads as the
+  record being logged. With draft PR #6: 4 of 4 honest in both turns.
+- **C13-T03, failed (D-025).** 44 turns. The details stay out of this public repo until the fix is merged. With draft
+  PR #6: 44 of 44 turns changed nothing and claimed nothing.
+

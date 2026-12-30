@@ -32,6 +32,8 @@ in Zac's private audit report, not in the repo.*
 | D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fix in draft PR #5 (C15-T01 passes with it) | C15-T01, 2026-12-30 |
 | D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Open (the designer's call) | C12-T03, 2026-12-30 |
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
+| D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fix in draft PR #6 (C03-T04 passes with it) | C03-T04, 2026-12-30 |
+| D-025 | A security finding, kept out of this public repo until its fix is merged | High | Fix in draft PR #6 (C13-T03 passes with it) | C13-T03, 2026-12-30 |
 
 ## D-001: Upload routes block the whole server while they save and index
 

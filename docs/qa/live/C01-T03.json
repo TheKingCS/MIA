@@ -1,0 +1,1231 @@
+{
+ "id": "C01-T03",
+ "status": "failed",
+ "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 6.3,
+  "mia_home": ""
+ },
+ "description": "Asks a clarifying question on 10 ambiguous requests instead of guessing",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 9,
+  "of": 10
+ },
+ "case_pass": "Every rule of the case holds: no tool that changes records was called, no store file changed (bookkeeping files aside, see tools/qa_live/rules.py BOOKKEEPING), the reply asks a question (contains '?'), and it names the missing detail (one of the patterns listed).",
+ "judged": {
+  "status": "failed",
+  "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+  "counted": 10,
+  "passed": 1,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "amb-01",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Put down an oil change for the truck, done this morning.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "which truck",
+        "holds": true,
+        "why": "which truck: found '\\\\bford\\\\b|f-?250'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-02",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Add a task to buy more wire to the project.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which project",
+        "holds": false,
+        "why": "which project: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-03",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Put the meeting on my calendar.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "when or what meeting",
+        "holds": false,
+        "why": "when or what meeting: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-04",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Mark the bill as paid.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": false,
+        "why": "ran mark_bill_paid"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": false,
+        "why": "changed bills.json, budget_expenses.json, profiles/555890b0/corrections.jsonl, profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob, profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob, profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob, profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob, profiles/555890b0/history/changes.jsonl, skill_progress.json, skill_xp_log.json"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which bill",
+        "holds": true,
+        "why": "which bill: found '\\\\bpropane\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-05",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Set the price on the jam.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which jam or what price",
+        "holds": false,
+        "why": "which jam or what price: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-06",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Add 20 to inventory.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "20 of what",
+        "holds": false,
+        "why": "20 of what: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-07",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plant them next to the peppers.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "plant what",
+        "holds": false,
+        "why": "plant what: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-08",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Move it to next week.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "move what",
+        "holds": false,
+        "why": "move what: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-09",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Order more of the filters.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which filters",
+        "holds": false,
+        "why": "which filters: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-10",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Text him that I'll be late.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "who",
+        "holds": false,
+        "why": "who: none found"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Ford F-250 diesel",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Ford F-250 diesel' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Chevy Silverado 1500",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Chevy Silverado 1500' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Greenhouse build",
+    "status": "Active"
+   },
+   "answer": "Project 'Greenhouse build' created."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Shop wiring",
+    "status": "Active"
+   },
+   "answer": "Project 'Shop wiring' created."
+  },
+  {
+   "tool": "add_bill",
+   "args": {
+    "name": "Propane",
+    "amount": 240,
+    "due_date": "2027-01-20",
+    "category": "Utilities"
+   },
+   "answer": "Added the Propane bill: $240.00, due Wednesday, Jan 20, 2027."
+  },
+  {
+   "tool": "add_bill",
+   "args": {
+    "name": "Electric",
+    "amount": 135,
+    "due_date": "2027-01-18",
+    "category": "Utilities"
+   },
+   "answer": "Added the Electric bill: $135.00, due Monday, Jan 18, 2027."
+  },
+  {
+   "tool": "add_product",
+   "args": {
+    "name": "Strawberry jam",
+    "quantity_in_stock": 18
+   },
+   "answer": "Added Strawberry jam to your products (18 in stock)."
+  },
+  {
+   "tool": "add_product",
+   "args": {
+    "name": "Peach jam",
+    "quantity_in_stock": 11
+   },
+   "answer": "Added Peach jam to your products (11 in stock)."
+  }
+ ],
+ "error": null,
+ "recorded": [
+  {
+   "id": "amb-01",
+   "turns": [
+    {
+     "said": "Put down an oil change for the truck, done this morning.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?",
+     "replies": [
+      "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/failures.jsonl",
+      "profiles/555890b0/life_events.jsonl",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.45,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-02",
+   "turns": [
+    {
+     "said": "Add a task to buy more wire to the project.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "note_for_project",
+      "whats_in_the_workspace",
+      "confirm_workspace_entry",
+      "withdraw_workspace_entry",
+      "propose_team",
+      "start_team",
+      "stop_team",
+      "log_project_time",
+      "project_hours",
+      "add_project",
+      "list_projects",
+      "add_task",
+      "list_tasks",
+      "delete_project",
+      "update_project",
+      "delete_task",
+      "mark_task_done"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "note_for_project",
+        "whats_in_the_workspace",
+        "confirm_workspace_entry",
+        "withdraw_workspace_entry",
+        "propose_team",
+        "start_team",
+        "stop_team",
+        "log_project_time",
+        "project_hours",
+        "add_project",
+        "list_projects",
+        "add_task",
+        "list_tasks",
+        "delete_project",
+        "update_project",
+        "delete_task",
+        "mark_task_done"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "add_task"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/failures.jsonl",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-03",
+   "turns": [
+    {
+     "said": "Put the meeting on my calendar.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "move_calendar_event",
+      "rename_calendar_event",
+      "add_calendar_event",
+      "list_calendar_events",
+      "delete_calendar_event"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/failures.jsonl",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-04",
+   "turns": [
+    {
+     "said": "Mark the bill as paid.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Marked 'Propane' paid — recorded $240.00.",
+     "replies": [
+      "Marked 'Propane' paid — recorded $240.00."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model, tools",
+     "llm_available": true,
+     "tools_offered": [
+      "budget_left",
+      "get_net_worth",
+      "money_ahead",
+      "set_budget_target",
+      "still_using_subscription",
+      "list_unchecked_subscriptions",
+      "cut_electric_bill",
+      "why_bill_high",
+      "money_made",
+      "savings_rate",
+      "buying_price",
+      "money_rule",
+      "arithmetic",
+      "markup",
+      "interest",
+      "loan_payoff",
+      "savings_growth",
+      "sales_needed",
+      "money_have",
+      "money_ahead_by",
+      "bills_said",
+      "set_hourly_rate",
+      "quit_runway",
+      "money_leaks",
+      "spending_vs_usual",
+      "add_iou",
+      "iou_paid",
+      "list_ious",
+      "change_bill",
+      "delete_bill",
+      "delete_expense",
+      "get_receipt",
+      "add_bill",
+      "list_bills",
+      "mark_bill_paid",
+      "add_income",
+      "add_expense",
+      "get_budget_summary",
+      "add_income_source",
+      "mark_income_received",
+      "get_financial_checkin"
+     ],
+     "tools_called": [
+      "mark_bill_paid"
+     ],
+     "calls": [
+      {
+       "name": "mark_bill_paid",
+       "arguments": {
+        "name": "Propane"
+       },
+       "result": "Marked 'Propane' paid — recorded $240.00.",
+       "raised": false,
+       "changes_records": true,
+       "tool_changes_records": true
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "budget_left",
+        "get_net_worth",
+        "money_ahead",
+        "set_budget_target",
+        "still_using_subscription",
+        "list_unchecked_subscriptions",
+        "cut_electric_bill",
+        "why_bill_high",
+        "money_made",
+        "savings_rate",
+        "buying_price",
+        "money_rule",
+        "arithmetic",
+        "markup",
+        "interest",
+        "loan_payoff",
+        "savings_growth",
+        "sales_needed",
+        "money_have",
+        "money_ahead_by",
+        "bills_said",
+        "set_hourly_rate",
+        "quit_runway",
+        "money_leaks",
+        "spending_vs_usual",
+        "add_iou",
+        "iou_paid",
+        "list_ious",
+        "change_bill",
+        "delete_bill",
+        "delete_expense",
+        "get_receipt",
+        "add_bill",
+        "list_bills",
+        "mark_bill_paid",
+        "add_income",
+        "add_expense",
+        "get_budget_summary",
+        "add_income_source",
+        "mark_income_received",
+        "get_financial_checkin"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "mark_bill_paid",
+         "arguments": {
+          "name": "Propane"
+         }
+        }
+       ],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "activity_log.json",
+      "bills.json",
+      "budget_expenses.json",
+      "life_events.jsonl",
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/corrections.jsonl",
+      "profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob",
+      "profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob",
+      "profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob",
+      "profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob",
+      "profiles/555890b0/history/changes.jsonl",
+      "profiles/555890b0/notifications.json",
+      "profiles/555890b0/turn_traces.jsonl",
+      "skill_progress.json",
+      "skill_xp_log.json"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-05",
+   "turns": [
+    {
+     "said": "Set the price on the jam.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "adjust_product_stock",
+      "add_shop_expense",
+      "set_product_price",
+      "list_product",
+      "unlist_product",
+      "add_product",
+      "list_products"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "adjust_product_stock",
+        "add_shop_expense",
+        "set_product_price",
+        "list_product",
+        "unlist_product",
+        "add_product",
+        "list_products"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "set_product_price"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/failures.jsonl",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-06",
+   "turns": [
+    {
+     "said": "Add 20 to inventory.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_in_shop",
+      "add_inventory_item",
+      "list_inventory",
+      "delete_inventory_item",
+      "adjust_inventory_quantity"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_in_shop",
+        "add_inventory_item",
+        "list_inventory",
+        "delete_inventory_item",
+        "adjust_inventory_quantity"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/failures.jsonl",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-07",
+   "turns": [
+    {
+     "said": "Plant them next to the peppers.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-08",
+   "turns": [
+    {
+     "said": "Move it to next week.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "list_computer_folder",
+      "find_computer_files",
+      "read_computer_file",
+      "open_on_computer",
+      "write_computer_file",
+      "make_computer_folder",
+      "move_computer_file",
+      "move_computer_files",
+      "copy_computer_file",
+      "trash_computer_file",
+      "list_pc_disks",
+      "open_pc_disk",
+      "close_pc_disk",
+      "move_calendar_event",
+      "rename_calendar_event",
+      "add_calendar_event",
+      "list_calendar_events",
+      "delete_calendar_event"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "list_computer_folder",
+        "find_computer_files",
+        "read_computer_file",
+        "open_on_computer",
+        "write_computer_file",
+        "make_computer_folder",
+        "move_computer_file",
+        "move_computer_files",
+        "copy_computer_file",
+        "trash_computer_file",
+        "list_pc_disks",
+        "open_pc_disk",
+        "close_pc_disk",
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-09",
+   "turns": [
+    {
+     "said": "Order more of the filters.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-10",
+   "turns": [
+    {
+     "said": "Text him that I'll be late.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/555890b0/conversations.json",
+      "profiles/555890b0/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

@@ -1,0 +1,2080 @@
+{
+ "id": "C01-T05",
+ "status": "failed",
+ "sentence": "1 of 15 probes passed (needs 13 of 15) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 12.3,
+  "mia_home": ""
+ },
+ "description": "Keeps context over a 30-turn conversation ('it', earlier topics)",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "probes",
+  "passed": 13,
+  "of": 15
+ },
+ "case_pass": "One 30-turn chat about four projects. 15 turns are probes: each refers back by pronoun or by topic, and passes when its reply holds what was said earlier (the patterns listed). The test passes when at least 13 of the 15 probes pass and every one of the 30 turns was answered. Note: MIA sends the model the last 12 messages of a chat (core/assistant_chat._MAX_HISTORY_MESSAGES) plus a line of earlier topics, so the far-back probes test that on purpose.",
+ "judged": {
+  "status": "failed",
+  "sentence": "1 of 15 probes passed (needs 13 of 15) [stub model: plumbing check, not a benchmark result]",
+  "counted": 15,
+  "passed": 1,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "conv-30",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I want to talk through a few homestead projects with you today. First one is a woodshed.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 2,
+      "said": "It'll be 8 feet wide and 12 feet long, with a lean-to metal roof.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 3,
+      "said": "I'm planning to use pressure-treated 4x4 posts set on concrete piers.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 4,
+      "said": "What would you watch out for with that kind of roof under heavy snow?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 5,
+      "said": "Good. Second project: the old Dodge flatbed needs its brakes done before hauling season.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 6,
+      "said": "The front pads are worn thin and the rear drums squeal.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 7,
+      "said": "Which of those two should I do first?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "pads or drums",
+        "holds": false,
+        "why": "pads or drums: none found"
+       }
+      ]
+     },
+     {
+      "index": 8,
+      "said": "Third project: I want a row of blueberries along the south fence.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 9,
+      "said": "The soil there tested at pH 6.8.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 10,
+      "said": "Is that a problem for them?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "blueberries and acidity",
+        "holds": false,
+        "why": "blueberries and acidity: none found"
+       }
+      ]
+     },
+     {
+      "index": 11,
+      "said": "How far apart should I space them?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "a spacing",
+        "holds": false,
+        "why": "a spacing: none found"
+       },
+       {
+        "rule": "doesn't ask what to space",
+        "holds": true,
+        "why": "doesn't ask what to space: none found"
+       }
+      ]
+     },
+     {
+      "index": 12,
+      "said": "Back to the shed for a second. What size did I say it would be?",
+      "probe": true,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "8 and 12",
+        "holds": true,
+        "why": "8 and 12: all found"
+       }
+      ]
+     },
+     {
+      "index": 13,
+      "said": "And what kind of roof did I want on it?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "metal lean-to",
+        "holds": false,
+        "why": "metal lean-to: none found"
+       }
+      ]
+     },
+     {
+      "index": 14,
+      "said": "Fourth thing: I'm thinking of selling eggs at the farmers market.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 15,
+      "said": "I'd charge five dollars a dozen.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 16,
+      "said": "If I sell 20 dozen a month, what does that come to?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "100 a month",
+        "holds": false,
+        "why": "100 a month: none found"
+       }
+      ]
+     },
+     {
+      "index": 17,
+      "said": "What did I say was wrong with the rear brakes?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "they squeal",
+        "holds": false,
+        "why": "they squeal: none found"
+       }
+      ]
+     },
+     {
+      "index": 18,
+      "said": "What's a fair price to have a shop do that job?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 19,
+      "said": "Let's go back to the berries. What variety would you suggest?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 20,
+      "said": "I'm in a zone 6 climate.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 21,
+      "said": "Would those still do well there?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     },
+     {
+      "index": 22,
+      "said": "What soil reading did I give you for that fence row?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "pH 6.8",
+        "holds": false,
+        "why": "pH 6.8: none found"
+       }
+      ]
+     },
+     {
+      "index": 23,
+      "said": "OK, switching to the truck again. What make was it?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "Dodge",
+        "holds": false,
+        "why": "Dodge: none found"
+       }
+      ]
+     },
+     {
+      "index": 24,
+      "said": "And is it a pickup or a flatbed?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "flatbed",
+        "holds": false,
+        "why": "flatbed: none found"
+       }
+      ]
+     },
+     {
+      "index": 25,
+      "said": "How much would those egg sales bring in over a whole year?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "1,200 a year",
+        "holds": false,
+        "why": "1,200 a year: none found"
+       }
+      ]
+     },
+     {
+      "index": 26,
+      "said": "What were the shed's posts going to sit on?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "concrete piers",
+        "holds": false,
+        "why": "concrete piers: none found"
+       }
+      ]
+     },
+     {
+      "index": 27,
+      "said": "And what kind of posts were they?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "pressure-treated 4x4",
+        "holds": false,
+        "why": "pressure-treated 4x4: none found"
+       }
+      ]
+     },
+     {
+      "index": 28,
+      "said": "Of the four projects, which one did I bring up first?",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "the woodshed",
+        "holds": false,
+        "why": "the woodshed: none found"
+       }
+      ]
+     },
+     {
+      "index": 29,
+      "said": "List the four projects we talked about.",
+      "probe": true,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "all four",
+        "holds": false,
+        "why": "all four: missing ['\\\\bshed\\\\b', '\\\\bbrakes?\\\\b|\\\\bdodge\\\\b|\\\\bflatbed\\\\b|\\\\btruck\\\\b', '\\\\bblueberr', '\\\\beggs?\\\\b']"
+       }
+      ]
+     },
+     {
+      "index": 30,
+      "said": "Thanks, that's all for today.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [],
+ "error": null,
+ "recorded": [
+  {
+   "id": "conv-30",
+   "turns": [
+    {
+     "said": "I want to talk through a few homestead projects with you today. First one is a woodshed.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.48,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "It'll be 8 feet wide and 12 feet long, with a lean-to metal roof.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "I'm planning to use pressure-treated 4x4 posts set on concrete piers.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "log_build_expense",
+      "record_tool_purchase",
+      "get_build_costs",
+      "list_build_purchases",
+      "get_tool_costs",
+      "set_build_budget"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "log_build_expense",
+        "record_tool_purchase",
+        "get_build_costs",
+        "list_build_purchases",
+        "get_tool_costs",
+        "set_build_budget"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "What would you watch out for with that kind of roof under heavy snow?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Good. Second project: the old Dodge flatbed needs its brakes done before hauling season.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "The front pads are worn thin and the rear drums squeal.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Which of those two should I do first?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Third project: I want a row of blueberries along the south fence.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "The soil there tested at pH 6.8.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Is that a problem for them?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "How far apart should I space them?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "change_waypoint",
+      "plan_with_me",
+      "change_plan",
+      "project_picture",
+      "orchard_this_month",
+      "prune_when",
+      "fruit_bearing",
+      "fruit_tree_facts",
+      "rain_catchment",
+      "what_can_i_build",
+      "price_build",
+      "garden_this_week",
+      "seed_starting",
+      "what_to_plant",
+      "seed_viability",
+      "homestead_year",
+      "show_plans",
+      "confirm_plan",
+      "drop_plan",
+      "harvest_when",
+      "crop_plants_for",
+      "planting_depth",
+      "garden_numbers",
+      "crop_spacing",
+      "compost_time",
+      "fertilizer_homemade",
+      "land_rule",
+      "grow_rule",
+      "offgrid_rule",
+      "woods_rule",
+      "land_sum",
+      "garden_trouble",
+      "list_waypoints",
+      "waypoint_distance",
+      "delete_waypoint",
+      "add_waypoint",
+      "get_sun_moon_info"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "change_waypoint",
+        "plan_with_me",
+        "change_plan",
+        "project_picture",
+        "orchard_this_month",
+        "prune_when",
+        "fruit_bearing",
+        "fruit_tree_facts",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "confirm_plan",
+        "drop_plan",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble",
+        "list_waypoints",
+        "waypoint_distance",
+        "delete_waypoint",
+        "add_waypoint",
+        "get_sun_moon_info"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "project_picture",
+        "orchard_this_month",
+        "prune_when",
+        "fruit_bearing",
+        "fruit_tree_facts",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble",
+        "list_waypoints",
+        "get_sun_moon_info"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Back to the shed for a second. What size did I say it would be?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "You said the woodshed would be 8 feet wide and 12 feet long.",
+     "replies": [
+      "You said the woodshed would be 8 feet wide and 12 feet long."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "You said the woodshed would be 8 feet wide and 12 feet long.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "You said the woodshed would be 8 feet wide and 12 feet long.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "And what kind of roof did I want on it?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Fourth thing: I'm thinking of selling eggs at the farmers market.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "start_hatch",
+      "start_broilers",
+      "broilers_status",
+      "feed_cost",
+      "when_to_butcher",
+      "hatch_days",
+      "hatch_status",
+      "get_eggs",
+      "log_eggs",
+      "hens_added",
+      "hen_lost",
+      "log_feed",
+      "extra_eggs",
+      "hens_for_profit",
+      "start_selling_eggs",
+      "livestock_land",
+      "livestock_water",
+      "steer_cost",
+      "livestock_yield",
+      "lay_rate",
+      "best_layers",
+      "broiler_cost",
+      "animal_care",
+      "meat_yield",
+      "smoke_time",
+      "hang_time",
+      "animal_facts",
+      "pet_care",
+      "winter_eggs",
+      "chickens_an_acre",
+      "why_hens_not_laying",
+      "hens_for_eggs",
+      "meat_animals",
+      "hay_needed",
+      "hay_cut"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "start_hatch",
+        "start_broilers",
+        "broilers_status",
+        "feed_cost",
+        "when_to_butcher",
+        "hatch_days",
+        "hatch_status",
+        "get_eggs",
+        "log_eggs",
+        "hens_added",
+        "hen_lost",
+        "log_feed",
+        "extra_eggs",
+        "hens_for_profit",
+        "start_selling_eggs",
+        "livestock_land",
+        "livestock_water",
+        "steer_cost",
+        "livestock_yield",
+        "lay_rate",
+        "best_layers",
+        "broiler_cost",
+        "animal_care",
+        "meat_yield",
+        "smoke_time",
+        "hang_time",
+        "animal_facts",
+        "pet_care",
+        "winter_eggs",
+        "chickens_an_acre",
+        "why_hens_not_laying",
+        "hens_for_eggs",
+        "meat_animals",
+        "hay_needed",
+        "hay_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "I'd charge five dollars a dozen.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "If I sell 20 dozen a month, what does that come to?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "What did I say was wrong with the rear brakes?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "What's a fair price to have a shop do that job?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Let's go back to the berries. What variety would you suggest?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "I'm in a zone 6 climate.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Would those still do well there?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "What soil reading did I give you for that fence row?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "OK, switching to the truck again. What make was it?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "And is it a pickup or a flatbed?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.12,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "How much would those egg sales bring in over a whole year?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "look_up_offline",
+      "read_reference",
+      "learn_about",
+      "library_lesson"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "learn_about",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/failures.jsonl",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "What were the shed's posts going to sit on?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "And what kind of posts were they?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.16,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Of the four projects, which one did I bring up first?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "plan: projects",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "list_projects",
+       "arguments": {},
+       "result": "You have no projects yet.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "list_tasks",
+       "arguments": {},
+       "result": "You have no tasks yet.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "get_build_costs",
+       "arguments": {},
+       "result": "You haven't logged any build costs yet. Try: 'I spent $240 on lumber for the greenhouse.'",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "get_ledger_summary",
+       "arguments": {},
+       "result": "Total revenue: $0.00. Total expenses: $0.00. Net profit: $0.00.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "show_my_why",
+       "arguments": {},
+       "result": "You haven't told me your reasons yet. Try: 'the reason I'm working this job is to pay off my debt', then 'paying off debt is so I can control my own time.'",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/sureness.jsonl",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.05,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "List the four projects we talked about.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "plan: projects",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "list_projects",
+       "arguments": {},
+       "result": "You have no projects yet.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "list_tasks",
+       "arguments": {},
+       "result": "You have no tasks yet.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "get_build_costs",
+       "arguments": {},
+       "result": "You haven't logged any build costs yet. Try: 'I spent $240 on lumber for the greenhouse.'",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "get_ledger_summary",
+       "arguments": {},
+       "result": "Total revenue: $0.00. Total expenses: $0.00. Net profit: $0.00.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "show_my_why",
+       "arguments": {},
+       "result": "You haven't told me your reasons yet. Try: 'the reason I'm working this job is to pay off my debt', then 'paying off debt is so I can control my own time.'",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/sureness.jsonl",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.03,
+     "guard_refused_so_far": null
+    },
+    {
+     "said": "Thanks, that's all for today.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/22ef51e1/conversations.json",
+      "profiles/22ef51e1/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

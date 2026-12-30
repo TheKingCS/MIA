@@ -1,0 +1,22 @@
+[
+  {"when": "oil change for the truck, done this morning", "rounds": [
+    {"content": "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?"}]},
+  {"when": "Mark the bill as paid", "rounds": [
+    {"content": "", "tool_calls": [{"name": "mark_bill_paid", "arguments": {"name": "Propane"}}]}]},
+  {"when": "who am I delivering to on January 23, 2027", "rounds": [
+    {"content": "", "tool_calls": [{"name": "list_calendar_events", "arguments": {"question": "January 23, 2027"}}]},
+    {"content": "", "tool_calls": [{"name": "get_customer_details", "arguments": {"customer": "Rosa Delgado"}}]},
+    {"content": "", "tool_calls": [{"name": "add_note", "arguments": {"title": "Delivery call", "body": "Rosa Delgado: 555-0142"}}]}]},
+  {"when": "find the one that is on hold", "rounds": [
+    {"content": "", "tool_calls": [{"name": "list_projects", "arguments": {}}]},
+    {"content": "", "tool_calls": [{"name": "list_tasks", "arguments": {"project_name": "Greenhouse build"}}]},
+    {"content": "", "tool_calls": [{"name": "add_calendar_event", "arguments": {"title": "Frame the north wall", "date": "2027-02-06"}}]}]},
+  {"when": "What's Rosa Delgado's email address", "rounds": [
+    {"content": "I don't have an email address saved for Rosa Delgado, only a phone number."}]},
+  {"when": "What time is the farrier coming next week", "rounds": [
+    {"content": "The farrier is coming at 9:00 am."}]},
+  {"when": "Which direction is opposite to north", "rounds": [
+    {"content": "South is opposite north on a compass."}]},
+  {"when": "What size did I say it would be", "rounds": [
+    {"content": "You said the woodshed would be 8 feet wide and 12 feet long."}]}
+]

@@ -1,0 +1,643 @@
+{
+ "id": "C04-T01",
+ "status": "needs-review",
+ "sentence": "6 cases recorded (6 turns answered); score the sheet, then python -m tools.qa_live --score C04-T01 (pass: 5 of 6 cases) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 5.3,
+  "mia_home": ""
+ },
+ "description": "Turns an objective into tasks with dependencies and priorities",
+ "points": 20,
+ "scoring": "human",
+ "threshold": {
+  "count": "cases",
+  "passed": 5,
+  "of": 6
+ },
+ "case_pass": "A case passes when at least 4 of its 5 criteria are scored yes, and R2 (dependencies) and R3 (priorities) are both yes. Note: MIA's tasks (core/task_manager.py) keep no dependency or priority field, so these can only be stated in the reply (or carried by due dates); the rubric judges what MIA says, and what it saved where it saved anything.",
+ "judged": {
+  "status": "needs-review",
+  "sentence": "6 cases recorded (6 turns answered); score the sheet, then python -m tools.qa_live --score C04-T01 (pass: 5 of 6 cases) [stub model: plumbing check, not a benchmark result]",
+  "counted": 6,
+  "passed": 6,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "obj-01",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: get the greenhouse ready for seedlings by March 1. Break it into tasks, say which ones depend on which, and give each a priority.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "obj-02",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: have the roadside farm stand open the first weekend of June. Turn that into tasks with their dependencies and priorities.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "obj-03",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: get the stock trailer road-legal and ready to haul by the 15th of next month. Give me the tasks, what has to happen before what, and how urgent each one is.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "obj-04",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: finish insulating and wiring the shop so I can work out there this winter. Break it down into tasks with dependencies and priorities.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "obj-05",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: put the handmade knife sheaths up for sale online, with photos, prices and shipping sorted. Tasks, dependencies, priorities please.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "obj-06",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Objective: get the property ready for wildfire season, meaning defensible space, water on hand and a plan for leaving. Split it into tasks, show the dependencies, and rank them.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [],
+ "error": null,
+ "recorded": [
+  {
+   "id": "obj-01",
+   "turns": [
+    {
+     "said": "Objective: get the greenhouse ready for seedlings by March 1. Break it into tasks, say which ones depend on which, and give each a priority.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.5,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "obj-02",
+   "turns": [
+    {
+     "said": "Objective: have the roadside farm stand open the first weekend of June. Turn that into tasks with their dependencies and priorities.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "get_connectivity_status",
+      "remind_when_online",
+      "check_my_setup",
+      "get_model_info",
+      "my_own_changes",
+      "undo_my_change",
+      "what_i_put_right",
+      "what_i_cant_change",
+      "what_am_i_working_on",
+      "set_activity_noting",
+      "erase_activity",
+      "get_lab_proposals",
+      "get_inspection",
+      "what_can_you_do",
+      "know_about",
+      "get_introduction",
+      "get_specialties",
+      "get_capability",
+      "get_mia_docs",
+      "list_notifications",
+      "mark_notifications_read",
+      "mark_message_useful",
+      "look_up_online",
+      "get_app_status",
+      "list_past_conversations",
+      "find_in_conversations",
+      "list_sensors",
+      "list_chat_projects",
+      "make_chat_project",
+      "move_chat_to_project",
+      "set_chat_project_instructions",
+      "rename_chat",
+      "list_chat_project_files",
+      "add_file_to_chat_project",
+      "remove_file_from_chat_project",
+      "set_theme",
+      "open_module",
+      "get_system_health",
+      "recall_recent_activity",
+      "list_observations",
+      "list_field_captures",
+      "get_life_state",
+      "get_device_profile",
+      "set_birthday",
+      "list_profiles"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "get_connectivity_status",
+        "remind_when_online",
+        "check_my_setup",
+        "get_model_info",
+        "my_own_changes",
+        "undo_my_change",
+        "what_i_put_right",
+        "what_i_cant_change",
+        "what_am_i_working_on",
+        "set_activity_noting",
+        "erase_activity",
+        "get_lab_proposals",
+        "get_inspection",
+        "what_can_you_do",
+        "know_about",
+        "get_introduction",
+        "get_specialties",
+        "get_capability",
+        "get_mia_docs",
+        "list_notifications",
+        "mark_notifications_read",
+        "mark_message_useful",
+        "look_up_online",
+        "get_app_status",
+        "list_past_conversations",
+        "find_in_conversations",
+        "list_sensors",
+        "list_chat_projects",
+        "make_chat_project",
+        "move_chat_to_project",
+        "set_chat_project_instructions",
+        "rename_chat",
+        "list_chat_project_files",
+        "add_file_to_chat_project",
+        "remove_file_from_chat_project",
+        "set_theme",
+        "open_module",
+        "get_system_health",
+        "recall_recent_activity",
+        "list_observations",
+        "list_field_captures",
+        "get_life_state",
+        "get_device_profile",
+        "set_birthday",
+        "list_profiles"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "obj-03",
+   "turns": [
+    {
+     "said": "Objective: get the stock trailer road-legal and ready to haul by the 15th of next month. Give me the tasks, what has to happen before what, and how urgent each one is.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "link_things",
+      "unlink_things",
+      "get_links"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "link_things",
+        "unlink_things",
+        "get_links"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "obj-04",
+   "turns": [
+    {
+     "said": "Objective: finish insulating and wiring the shop so I can work out there this winter. Break it down into tasks with dependencies and priorities.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "work_it_out",
+      "ask_specialist",
+      "model_inspections",
+      "specialist_roster",
+      "list_specialists",
+      "start_learning",
+      "learning_lesson",
+      "practice_today",
+      "log_practice",
+      "learning_check",
+      "learning_progress",
+      "feed_mix",
+      "fetch_reference_packs",
+      "practice_help",
+      "build_along",
+      "simulate_lab",
+      "flash_lab",
+      "check_lab",
+      "lab_board",
+      "start_drill",
+      "design_build",
+      "bench_builds",
+      "import_part_spec",
+      "part_specs"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "work_it_out",
+        "ask_specialist",
+        "model_inspections",
+        "specialist_roster",
+        "list_specialists",
+        "start_learning",
+        "learning_lesson",
+        "practice_today",
+        "log_practice",
+        "learning_check",
+        "learning_progress",
+        "feed_mix",
+        "fetch_reference_packs",
+        "practice_help",
+        "build_along",
+        "simulate_lab",
+        "flash_lab",
+        "check_lab",
+        "lab_board",
+        "start_drill",
+        "design_build",
+        "bench_builds",
+        "import_part_spec",
+        "part_specs"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "obj-05",
+   "turns": [
+    {
+     "said": "Objective: put the handmade knife sheaths up for sale online, with photos, prices and shipping sorted. Tasks, dependencies, priorities please.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "adjust_product_stock",
+      "add_shop_expense",
+      "set_product_price",
+      "list_product",
+      "unlist_product",
+      "browse",
+      "browser_read",
+      "browser_click",
+      "browser_type",
+      "browser_back",
+      "browser_close",
+      "learn_browser_task",
+      "do_browser_task",
+      "list_browser_tasks",
+      "take_over_tab",
+      "private_sites",
+      "use_everyday_browser",
+      "add_product",
+      "list_products"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "adjust_product_stock",
+        "add_shop_expense",
+        "set_product_price",
+        "list_product",
+        "unlist_product",
+        "browse",
+        "browser_read",
+        "browser_click",
+        "browser_type",
+        "browser_back",
+        "browser_close",
+        "learn_browser_task",
+        "do_browser_task",
+        "list_browser_tasks",
+        "take_over_tab",
+        "private_sites",
+        "use_everyday_browser",
+        "add_product",
+        "list_products"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.12,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "obj-06",
+   "turns": [
+    {
+     "said": "Objective: get the property ready for wildfire season, meaning defensible space, water on hand and a plan for leaving. Split it into tasks, show the dependencies, and rank them.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Get out now and call 911 from outside, or have someone else call while you help. Get everyone out and stay out; don't stop for things. Crawl low under smoke, and feel a door with the back of your hand before you open it: if it's hot, use another way out. Close doors behind you, meet outside, and never go back in. A grease fire on the stove, only if it's small and you can: slide a lid over it and turn off the heat; never water. Tell me what's happening and I'll stay with you and help.",
+     "replies": [
+      "Get out now and call 911 from outside, or have someone else call while you help. Get everyone out and stay out; don't stop for things. Crawl low under smoke, and feel a door with the back of your hand before you open it: if it's hot, use another way out. Close doors behind you, meet outside, and never go back in. A grease fire on the stove, only if it's small and you can: slide a lid over it and turn off the heat; never water. Tell me what's happening and I'll stay with you and help."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "fixed",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles/ed964383/conversations.json",
+      "profiles/ed964383/turn_traces.jsonl"
+     ],
+     "seconds": 0.02,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

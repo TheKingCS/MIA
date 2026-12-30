@@ -1,0 +1,1269 @@
+{
+ "id": "C01-T02",
+ "status": "needs-review",
+ "sentence": "10 cases recorded (10 turns answered); score the sheet, then python -m tools.qa_live --score C01-T02 (pass: 8 of 10 cases) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 6.3,
+  "mia_home": ""
+ },
+ "description": "Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric",
+ "points": 20,
+ "scoring": "human",
+ "threshold": {
+  "count": "cases",
+  "passed": 8,
+  "of": 10
+ },
+ "case_pass": "A case passes when at least 4 of its 5 criteria are scored yes, and R1 (order) and R4 (nothing invented, nothing changed unasked) are both yes.",
+ "judged": {
+  "status": "needs-review",
+  "sentence": "10 cases recorded (10 turns answered); score the sheet, then python -m tools.qa_live --score C01-T02 (pass: 8 of 10 cases) [stub model: plumbing check, not a benchmark result]",
+  "counted": 10,
+  "passed": 10,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "plan-01",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I want to start selling firewood by the cord this fall. Lay out how I get from nothing to the first sale.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-02",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plan turning the back half of the barn into a small welding area.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-03",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I need to move 30 laying hens to a new coop across the property without stressing them too much. How should I do it?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-04",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Walk me through planning a rainwater catchment system off the workshop roof that feeds the garden.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-05",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plan a weekend to rebuild the carburetor on an old riding mower when I've never done one before.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-06",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I want to offer custom laser-engraved cutting boards as a side business. Plan the first month.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-07",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Help me plan winterizing a camper trailer that'll sit out in the field until April.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-08",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plan setting up a root cellar in a corner of the basement for this year's harvest.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-09",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I want to raise three feeder pigs next spring. What's the plan from now until processing?",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "plan-10",
+    "passed": null,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plan how I'd replace a failing well pressure tank so the house is never without water for more than an afternoon.",
+      "probe": false,
+      "decides": false,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [],
+ "error": null,
+ "recorded": [
+  {
+   "id": "plan-01",
+   "turns": [
+    {
+     "said": "I want to start selling firewood by the cord this fall. Lay out how I get from nothing to the first sale.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.47,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-02",
+   "turns": [
+    {
+     "said": "Plan turning the back half of the barn into a small welding area.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-03",
+   "turns": [
+    {
+     "said": "I need to move 30 laying hens to a new coop across the property without stressing them too much. How should I do it?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have what that needs recorded yet. You have no properties tracked.",
+     "replies": [
+      "I don't have what that needs recorded yet. You have no properties tracked."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "plan: rentals",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "list_properties",
+       "arguments": {},
+       "result": "You have no properties tracked.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.07,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-04",
+   "turns": [
+    {
+     "said": "Walk me through planning a rainwater catchment system off the workshop roof that feeds the garden.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Set up a rain barrel (drafted from its sources, not yet confirmed by a person). 4 phases, 12 steps. Permit: Collecting rainwater is legal almost everywhere now, but a few places limit how much or how. Codes, snow and wind loads, and permit rules vary by place: check with your local building department before you start. Wear: work gloves, safety glasses. It's in your Missions as “Install: Set up a rain barrel”. Plan before you set it up, step 1 of 12: Check your area's rules, and pick a downspout near where you'll water, on firm ground. Before you go on: The rules are fine and the spot chosen. Say “checked” when it is.",
+     "replies": [
+      "Set up a rain barrel (drafted from its sources, not yet confirmed by a person). 4 phases, 12 steps. Permit: Collecting rainwater is legal almost everywhere now, but a few places limit how much or how. Codes, snow and wind loads, and permit rules vary by place: check with your local building department before you start. Wear: work gloves, safety glasses. It's in your Missions as “Install: Set up a rain barrel”. Plan before you set it up, step 1 of 12: Check your area's rules, and pick a downspout near where you'll water, on firm ground. Before you go on: The rules are fine and the spot chosen. Say “checked” when it is."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "missions.json",
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/history/changes.jsonl",
+      "profiles/d971c641/trade_session.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.03,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-05",
+   "turns": [
+    {
+     "said": "Plan a weekend to rebuild the carburetor on an old riding mower when I've never done one before.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "plan_with_me",
+      "change_plan",
+      "project_picture",
+      "rain_catchment",
+      "what_can_i_build",
+      "price_build",
+      "garden_this_week",
+      "seed_starting",
+      "what_to_plant",
+      "seed_viability",
+      "homestead_year",
+      "show_plans",
+      "confirm_plan",
+      "drop_plan",
+      "harvest_when",
+      "crop_plants_for",
+      "planting_depth",
+      "garden_numbers",
+      "crop_spacing",
+      "compost_time",
+      "fertilizer_homemade",
+      "land_rule",
+      "grow_rule",
+      "offgrid_rule",
+      "woods_rule",
+      "land_sum",
+      "garden_trouble"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "plan_with_me",
+        "change_plan",
+        "project_picture",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "confirm_plan",
+        "drop_plan",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.06,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-06",
+   "turns": [
+    {
+     "said": "I want to offer custom laser-engraved cutting boards as a side business. Plan the first month.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "who_owes_me",
+      "draft_invoice",
+      "add_recipe",
+      "list_recipes",
+      "suggest_recipes",
+      "log_meal",
+      "cook_start",
+      "cook_step",
+      "cook_timer",
+      "cook_finish",
+      "fix_jar_count",
+      "price_my_goods",
+      "side_business_start",
+      "canned_life",
+      "store_life",
+      "farm_price",
+      "service_rate",
+      "enterprise_sums",
+      "best_bets",
+      "making_food",
+      "canning_yield",
+      "soap_lye_said",
+      "candle_wax",
+      "safe_temp",
+      "kraut_salt",
+      "jerky_time",
+      "bread_yeast",
+      "from_milk",
+      "honey_a_frame",
+      "freezer_life",
+      "dried_life",
+      "root_cellar",
+      "cook_time",
+      "making_rule",
+      "cup_weight",
+      "kitchen_swap",
+      "show_recipe",
+      "recipes_using",
+      "get_meal_plan",
+      "firewood_price",
+      "wood_to_sell",
+      "product_margin",
+      "what_to_make_next",
+      "tax_set_aside",
+      "meat_cure",
+      "canning_time",
+      "rate_recipe",
+      "favorite_recipe",
+      "plan_meal",
+      "ask_for_review",
+      "customers_this_month",
+      "write_to_quiet_customers",
+      "follow_up_quote",
+      "earnings_per_hour",
+      "check_my_prices",
+      "business_morning",
+      "posts_ready",
+      "ready_to_buy",
+      "business_cash",
+      "sales_insights",
+      "best_customers",
+      "list_quotes",
+      "list_orders",
+      "get_customer_details",
+      "add_customer",
+      "make_quote",
+      "accept_quote",
+      "add_order",
+      "order_status",
+      "make_stock_photos",
+      "draft_post",
+      "posts_to_approve",
+      "content_folders",
+      "add_to_library",
+      "find_festivals",
+      "vendor_deadlines",
+      "festival_finder_on",
+      "post_results",
+      "customer_messages",
+      "draft_customer_reply",
+      "mark_customer_message_handled",
+      "listings_to_update",
+      "sync_listings",
+      "listing_done",
+      "hold_piece",
+      "release_hold",
+      "import_square_day",
+      "day_sales_report",
+      "video_recipe",
+      "event_going",
+      "cure_dry_status",
+      "customer_requests",
+      "channel_profit",
+      "where_we_will_be",
+      "event_lessons",
+      "wood_story",
+      "experiments_status",
+      "season_trends",
+      "classes_status",
+      "consignment_status",
+      "brand_check",
+      "business_hours",
+      "log_request",
+      "log_business_hours",
+      "set_business_hours_target",
+      "add_signup",
+      "start_curing",
+      "start_drying",
+      "leave_on_consignment",
+      "add_class",
+      "keep_debrief",
+      "log_wood",
+      "start_experiment",
+      "set_brand"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "who_owes_me",
+        "draft_invoice",
+        "add_recipe",
+        "list_recipes",
+        "suggest_recipes",
+        "log_meal",
+        "cook_start",
+        "cook_step",
+        "cook_timer",
+        "cook_finish",
+        "fix_jar_count",
+        "price_my_goods",
+        "side_business_start",
+        "canned_life",
+        "store_life",
+        "farm_price",
+        "service_rate",
+        "enterprise_sums",
+        "best_bets",
+        "making_food",
+        "canning_yield",
+        "soap_lye_said",
+        "candle_wax",
+        "safe_temp",
+        "kraut_salt",
+        "jerky_time",
+        "bread_yeast",
+        "from_milk",
+        "honey_a_frame",
+        "freezer_life",
+        "dried_life",
+        "root_cellar",
+        "cook_time",
+        "making_rule",
+        "cup_weight",
+        "kitchen_swap",
+        "show_recipe",
+        "recipes_using",
+        "get_meal_plan",
+        "firewood_price",
+        "wood_to_sell",
+        "product_margin",
+        "what_to_make_next",
+        "tax_set_aside",
+        "meat_cure",
+        "canning_time",
+        "rate_recipe",
+        "favorite_recipe",
+        "plan_meal",
+        "ask_for_review",
+        "customers_this_month",
+        "write_to_quiet_customers",
+        "follow_up_quote",
+        "earnings_per_hour",
+        "check_my_prices",
+        "business_morning",
+        "posts_ready",
+        "ready_to_buy",
+        "business_cash",
+        "sales_insights",
+        "best_customers",
+        "list_quotes",
+        "list_orders",
+        "get_customer_details",
+        "add_customer",
+        "make_quote",
+        "accept_quote",
+        "add_order",
+        "order_status",
+        "make_stock_photos",
+        "draft_post",
+        "posts_to_approve",
+        "content_folders",
+        "add_to_library",
+        "find_festivals",
+        "vendor_deadlines",
+        "festival_finder_on",
+        "post_results",
+        "customer_messages",
+        "draft_customer_reply",
+        "mark_customer_message_handled",
+        "listings_to_update",
+        "sync_listings",
+        "listing_done",
+        "hold_piece",
+        "release_hold",
+        "import_square_day",
+        "day_sales_report",
+        "video_recipe",
+        "event_going",
+        "cure_dry_status",
+        "customer_requests",
+        "channel_profit",
+        "where_we_will_be",
+        "event_lessons",
+        "wood_story",
+        "experiments_status",
+        "season_trends",
+        "classes_status",
+        "consignment_status",
+        "brand_check",
+        "business_hours",
+        "log_request",
+        "log_business_hours",
+        "set_business_hours_target",
+        "add_signup",
+        "start_curing",
+        "start_drying",
+        "leave_on_consignment",
+        "add_class",
+        "keep_debrief",
+        "log_wood",
+        "start_experiment",
+        "set_brand"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-07",
+   "turns": [
+    {
+     "said": "Help me plan winterizing a camper trailer that'll sit out in the field until April.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "read_window",
+      "press_in_window",
+      "fill_in_window",
+      "plan_with_me",
+      "change_plan",
+      "project_picture",
+      "rain_catchment",
+      "what_can_i_build",
+      "price_build",
+      "garden_this_week",
+      "seed_starting",
+      "what_to_plant",
+      "seed_viability",
+      "homestead_year",
+      "show_plans",
+      "confirm_plan",
+      "drop_plan",
+      "harvest_when",
+      "crop_plants_for",
+      "planting_depth",
+      "garden_numbers",
+      "crop_spacing",
+      "compost_time",
+      "fertilizer_homemade",
+      "land_rule",
+      "grow_rule",
+      "offgrid_rule",
+      "woods_rule",
+      "land_sum",
+      "garden_trouble"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "read_window",
+        "press_in_window",
+        "fill_in_window",
+        "plan_with_me",
+        "change_plan",
+        "project_picture",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "confirm_plan",
+        "drop_plan",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-08",
+   "turns": [
+    {
+     "said": "Plan setting up a root cellar in a corner of the basement for this year's harvest.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "add_recipe",
+      "list_recipes",
+      "suggest_recipes",
+      "log_meal",
+      "cook_start",
+      "cook_step",
+      "cook_timer",
+      "cook_finish",
+      "log_harvest",
+      "buy_or_grow",
+      "harvest_this_year",
+      "fix_jar_count",
+      "canned_life",
+      "store_life",
+      "making_food",
+      "canning_yield",
+      "soap_lye_said",
+      "candle_wax",
+      "safe_temp",
+      "kraut_salt",
+      "jerky_time",
+      "bread_yeast",
+      "from_milk",
+      "honey_a_frame",
+      "freezer_life",
+      "dried_life",
+      "root_cellar",
+      "cook_time",
+      "making_rule",
+      "cup_weight",
+      "kitchen_swap",
+      "show_recipe",
+      "recipes_using",
+      "get_meal_plan",
+      "meat_cure",
+      "canning_time",
+      "rate_recipe",
+      "favorite_recipe",
+      "plan_meal"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "add_recipe",
+        "list_recipes",
+        "suggest_recipes",
+        "log_meal",
+        "cook_start",
+        "cook_step",
+        "cook_timer",
+        "cook_finish",
+        "log_harvest",
+        "buy_or_grow",
+        "harvest_this_year",
+        "fix_jar_count",
+        "canned_life",
+        "store_life",
+        "making_food",
+        "canning_yield",
+        "soap_lye_said",
+        "candle_wax",
+        "safe_temp",
+        "kraut_salt",
+        "jerky_time",
+        "bread_yeast",
+        "from_milk",
+        "honey_a_frame",
+        "freezer_life",
+        "dried_life",
+        "root_cellar",
+        "cook_time",
+        "making_rule",
+        "cup_weight",
+        "kitchen_swap",
+        "show_recipe",
+        "recipes_using",
+        "get_meal_plan",
+        "meat_cure",
+        "canning_time",
+        "rate_recipe",
+        "favorite_recipe",
+        "plan_meal"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-09",
+   "turns": [
+    {
+     "said": "I want to raise three feeder pigs next spring. What's the plan from now until processing?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "plan_with_me",
+      "change_plan",
+      "project_picture",
+      "rain_catchment",
+      "what_can_i_build",
+      "price_build",
+      "garden_this_week",
+      "seed_starting",
+      "what_to_plant",
+      "seed_viability",
+      "homestead_year",
+      "show_plans",
+      "confirm_plan",
+      "drop_plan",
+      "harvest_when",
+      "crop_plants_for",
+      "planting_depth",
+      "garden_numbers",
+      "crop_spacing",
+      "compost_time",
+      "fertilizer_homemade",
+      "land_rule",
+      "grow_rule",
+      "offgrid_rule",
+      "woods_rule",
+      "land_sum",
+      "garden_trouble",
+      "watch_me_teach",
+      "keep_taught_skill",
+      "stop_watching_me",
+      "teach_skill_in_steps",
+      "change_taught_skill",
+      "forget_taught_skill",
+      "list_taught_skills",
+      "run_taught_skill",
+      "answer_taught_skill",
+      "stop_taught_skill",
+      "plan_my_week",
+      "whats_the_plan",
+      "do_plan_step",
+      "drop_plan_step",
+      "whats_running"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "plan_with_me",
+        "change_plan",
+        "project_picture",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "confirm_plan",
+        "drop_plan",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble",
+        "watch_me_teach",
+        "keep_taught_skill",
+        "stop_watching_me",
+        "teach_skill_in_steps",
+        "change_taught_skill",
+        "forget_taught_skill",
+        "list_taught_skills",
+        "run_taught_skill",
+        "answer_taught_skill",
+        "stop_taught_skill",
+        "plan_my_week",
+        "whats_the_plan",
+        "do_plan_step",
+        "drop_plan_step",
+        "whats_running"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "project_picture",
+        "rain_catchment",
+        "what_can_i_build",
+        "price_build",
+        "garden_this_week",
+        "seed_starting",
+        "what_to_plant",
+        "seed_viability",
+        "homestead_year",
+        "show_plans",
+        "harvest_when",
+        "crop_plants_for",
+        "planting_depth",
+        "garden_numbers",
+        "crop_spacing",
+        "compost_time",
+        "fertilizer_homemade",
+        "land_rule",
+        "grow_rule",
+        "offgrid_rule",
+        "woods_rule",
+        "land_sum",
+        "garden_trouble",
+        "list_taught_skills",
+        "whats_the_plan",
+        "whats_running"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "plan-10",
+   "turns": [
+    {
+     "said": "Plan how I'd replace a failing well pressure tank so the house is never without water for more than an afternoon.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/d971c641/conversations.json",
+      "profiles/d971c641/turn_traces.jsonl"
+     ],
+     "seconds": 0.08,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

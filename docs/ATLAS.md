@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2998 files, 599,491 lines; 2998 files describe themselves; 29,664 of 29,811 classes and functions are documented.
+3004 files, 600,690 lines; 3004 files describe themselves; 29,716 of 29,863 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-70 files, 8,845 lines; 286 of 286 classes and functions documented
+76 files, 10,044 lines; 338 of 338 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1283,6 +1283,12 @@
 - `tools/qa_engine/common.py`: Shared helpers for the phase-2 acceptance checks (QA only; nothing here edits MIA's code).
 - `tools/qa_engine/qa_lib.py`: Shared helpers for the phase-2 memory acceptance checks (C02-T01..T03).
 - `tools/qa_engine/stub_ollama.py`: A tiny stand-in for Ollama's HTTP API on 127.0.0.1 (QA only): /api/tags, /api/version, /api/ps, /api/show. Usage: python stub_ollama.py <port> <model>
+- `tools/qa_live/__init__.py`: MIA's live-model benchmark tests (QA only; nothing here edits MIA's code): the cases of the certification benchmark (docs/qa/benchmark.json) that need a real local model, kept as pre-registered data and a runner, to be run on the PC that has Ollama and the model: C01-T02 (plans, human-scored), C01-T
+- `tools/qa_live/__main__.py`: The runner of MIA's live-model benchmark tests (QA only; nothing here edits MIA's code): ``python -m tools.qa_live [TEST-ID ...]`` runs the named tests from tools/qa_live/cases.json (all of them when none is named) against the model this computer's MIA uses, and prints one ``RESULT <id> <passed|fail
+- `tools/qa_live/driver.py`: The child process of the live-model benchmark (QA only; nothing here edits MIA's code): one test's cases run through MIA's real runtime and its real typed-message path, with every tool call and model round recorded.
+- `tools/qa_live/report.py`: Writes what a live-model benchmark run found (QA only): ``docs/qa/live/<TEST-ID>.json`` (the results: every case, every turn, every rule and why), ``docs/qa/live/<TEST-ID>-transcript.md`` (the conversation as it went, with the tools run and any store file changed beyond bookkeeping, for a person to 
+- `tools/qa_live/rules.py`: The pass rules of the live-model benchmark, as code (QA only): each rule in tools/qa_live/cases.json is checked here against one recorded turn, and a test's cases are summed up against its threshold.
+- `tools/qa_live/stub_model.py`: A stand-in for Ollama's HTTP API on 127.0.0.1, for proving the live-model benchmark's plumbing in a session that has no real model (QA only). Usage: ``python stub_model.py <port> <model> [script.json]``.
 - `tools/qa_web.py`: The certification benchmark's two web checks that need a real browser (docs/qa/MASTER_BENCHMARK.md, C12-T02 and C12-T03), run in headless Edge through Playwright, the way tools/page_check.py opens the pages:
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).

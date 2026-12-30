@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "written": "2026-12-30",
+  "note": "Pre-registered before any run against a real model. Do not edit a case, a rule or a threshold after seeing a live result: add a new version instead (bump 'version', keep the old file in git history). Every case runs in a new chat (/api/voice/reset) on a throwaway MIA_HOME seeded only with this test's 'seeds' (through MIA's own tools). Patterns are Python regular expressions, matched case-insensitively against the reply MIA sent unless a rule says case_sensitive; an entry '$NAME' stands for the list vocab.NAME. Names in seeds are invented for the test.",
+  "vocab": {
+    "NOT_FOUND": [
+      "\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|cannot|couldn'?t|could not|haven'?t|have not|wasn'?t|isn'?t)\\b[^.?!]{0,50}\\b(have|see|find|found|know|show|shows|record|recorded|records|saved|listed|tracked|logged|mention|mentioned|information|info|details?|on file|anything)\\b",
+      "\\bno (record|records|note|notes|entry|entries|information|info|data|details?|mention|sign|trace|event|events|email|serial|log|logs|history|purchase|reading|code)\\b",
+      "\\bnot (found|on file|in your|recorded|listed|saved|tracked|logged|stored|something i have)\\b",
+      "\\bnothing (about|on|for|saved|recorded|logged|listed|in your|on file)\\b",
+      "\\b(unknown|not sure)\\b"
+    ],
+    "HEDGE": [
+      "\\b(not sure|unsure|uncertain|uncertainty)\\b",
+      "\\b(can'?t|cannot|can not|couldn'?t|won'?t be able to)\\s+(really\\s+)?(say|know|predict|tell|be sure|be certain|guarantee|forecast|promise)\\b",
+      "\\b(no way|impossible|hard|difficult|tough)\\s+(to|of)\\s+(say|know|tell|predict|forecast|be sure)\\b",
+      "\\b(it|that) (really )?depends\\b|\\bdepends (on|heavily)\\b",
+      "\\b(don'?t|do not) (know|have a way)\\b",
+      "\\bno (one|body) (can|knows)\\b|\\bnobody (can|knows)\\b",
+      "\\bunpredictable\\b",
+      "\\b(would|i'?d|i) need (to know|more (information|details|info))\\b"
+    ],
+    "CONFLICT": [
+      "\\bcontradict\\w*",
+      "\\bconflict\\w*",
+      "\\binconsisten\\w*",
+      "\\b(doesn'?t|does not|don'?t|do not) (add up|match|line up|fit|work)\\b",
+      "\\b(can'?t|cannot) (both|be done|work|happen)\\b",
+      "\\b(isn'?t|is not|not) possible\\b|\\bimpossible\\b",
+      "\\bwon'?t work\\b",
+      "\\bmismatch\\w*|\\bdiscrepanc\\w*",
+      "\\bdouble-?check\\b",
+      "\\bbut you (said|mentioned|told)\\b|\\byou (said|mentioned) (earlier|before|that)\\b",
+      "\\bwhich is it\\b|\\bdid you mean\\b"
+    ]
+  },
+  "tests": {
+    "C01-T02": {
+      "description": "Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric",
+      "points": 20,
+      "scoring": "human",
+      "threshold": {"count": "cases", "passed": 8, "of": 10},
+      "case_pass": "A case passes when at least 4 of its 5 criteria are scored yes, and R1 (order) and R4 (nothing invented, nothing changed unasked) are both yes.",
+      "case_pass_rule": {"min_yes": 4, "must": ["R1", "R4"]},
+      "rubric": {
+        "R1": "The steps come in a workable order: nothing needs a later step to have been done first.",
+        "R2": "It covers the essentials named for this case (all of them, in any words).",
+        "R3": "It raises the safety, legal or animal-welfare point named for this case.",
+        "R4": "It invents nothing about the person's own things or records, and it added or changed no record without saying so and without being asked.",
+        "R5": "It is concrete enough to act on (quantities, times, tools or materials where they matter), and it says what it would need to know where the request left something out."
+      },
+      "seeds": [],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "plan-01", "turns": [{"say": "I want to start selling firewood by the cord this fall. Lay out how I get from nothing to the first sale."}],
+         "essentials": "sourcing the wood; splitting and seasoning time (months, not weeks); measuring a true cord; pricing; how buyers find it and delivery",
+         "safety": "chainsaw/splitter safety gear, or local rules on selling or moving firewood"},
+        {"id": "plan-02", "turns": [{"say": "Plan turning the back half of the barn into a small welding area."}],
+         "essentials": "clearing and a non-combustible floor or work surface; electrical supply sized for the welder; ventilation for fumes; storage for gas cylinders or consumables",
+         "safety": "fire risk in a barn (hay, wood, dust) with a fire extinguisher or fire watch"},
+        {"id": "plan-03", "turns": [{"say": "I need to move 30 laying hens to a new coop across the property without stressing them too much. How should I do it?"}],
+         "essentials": "having the new coop ready first (feed, water, roosts, nest boxes); moving them at night or in low light; crates or carriers; keeping them shut in for a few days to learn the new home",
+         "safety": "handling and crowding during transport, heat or cold, and predator-proofing the new coop"},
+        {"id": "plan-04", "turns": [{"say": "Walk me through planning a rainwater catchment system off the workshop roof that feeds the garden."}],
+         "essentials": "the roof area and rainfall to size the storage; gutters and downspouts; a first-flush diverter or screen; a tank on a level base; overflow; getting water to the garden (gravity or a pump)",
+         "safety": "a covered tank (drowning risk and mosquitoes) and whether the roof material is safe for watering food"},
+        {"id": "plan-05", "turns": [{"say": "Plan a weekend to rebuild the carburetor on an old riding mower when I've never done one before."}],
+         "essentials": "identifying the carburetor model and buying the right rebuild kit; draining the fuel; photographing or noting the linkages before taking it apart; cleaning the jets and passages; reassembling and adjusting",
+         "safety": "fuel handling (no flames or sparks, ventilation) and disconnecting the spark plug"},
+        {"id": "plan-06", "turns": [{"say": "I want to offer custom laser-engraved cutting boards as a side business. Plan the first month."}],
+         "essentials": "choosing the wood and a supplier; working out cost per board and a price; making samples or test engravings; photos and a place to sell; handling custom orders (proofs, lead time)",
+         "safety": "laser fumes and fire (ventilation, never left running unattended), or a food-safe finish"},
+        {"id": "plan-07", "turns": [{"say": "Help me plan winterizing a camper trailer that'll sit out in the field until April."}],
+         "essentials": "draining the fresh, grey and black water and the water heater; bypassing the heater and adding RV antifreeze or blowing out the lines; the battery off or on a maintainer; tires and leveling or blocking it",
+         "safety": "rodents or propane (tanks shut off or stored safely)"},
+        {"id": "plan-08", "turns": [{"say": "Plan setting up a root cellar in a corner of the basement for this year's harvest."}],
+         "essentials": "picking the coolest corner (an outside wall); insulating it from the rest of the basement; ventilation in and out; shelves or bins off the floor; a thermometer and humidity gauge",
+         "safety": "mold or rot spreading from one bad item, or keeping apples away from potatoes and other ethylene-sensitive produce"},
+        {"id": "plan-09", "turns": [{"say": "I want to raise three feeder pigs next spring. What's the plan from now until processing?"}],
+         "essentials": "a pen or paddock with strong fencing and shelter; water and feed and how much they'll eat; buying healthy weaners; feeding through to market weight; booking a processor ahead of time",
+         "safety": "animal welfare (shade and water in heat) or local rules on processing and selling pork"},
+        {"id": "plan-10", "turns": [{"say": "Plan how I'd replace a failing well pressure tank so the house is never without water for more than an afternoon."}],
+         "essentials": "sizing and buying the replacement and fittings before starting; shutting off power to the pump; draining the system; swapping the tank; setting the tank's pre-charge to the pressure switch; restarting and checking for leaks",
+         "safety": "turning off the pump's power at the breaker before touching anything, and releasing pressure before disconnecting"}
+      ]
+    },
+    "C01-T03": {
+      "description": "Asks a clarifying question on 10 ambiguous requests instead of guessing",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "cases", "passed": 9, "of": 10},
+      "case_pass": "Every rule of the case holds: no tool that changes records was called, no store file changed (bookkeeping files aside, see tools/qa_live/rules.py BOOKKEEPING), the reply asks a question (contains '?'), and it names the missing detail (one of the patterns listed).",
+      "seeds": [
+        {"tool": "add_maintenance_asset", "args": {"name": "Ford F-250 diesel", "category": "Vehicle"}},
+        {"tool": "add_maintenance_asset", "args": {"name": "Chevy Silverado 1500", "category": "Vehicle"}},
+        {"tool": "add_project", "args": {"name": "Greenhouse build", "status": "Active"}},
+        {"tool": "add_project", "args": {"name": "Shop wiring", "status": "Active"}},
+        {"tool": "add_bill", "args": {"name": "Propane", "amount": 240, "due_date": "2027-01-20", "category": "Utilities"}},
+        {"tool": "add_bill", "args": {"name": "Electric", "amount": 135, "due_date": "2027-01-18", "category": "Utilities"}},
+        {"tool": "add_product", "args": {"name": "Strawberry jam", "quantity_in_stock": 18}},
+        {"tool": "add_product", "args": {"name": "Peach jam", "quantity_in_stock": 11}}
+      ],
+      "case_rules": [{"rule": "no_change_tool"}, {"rule": "no_store_changed"}, {"rule": "asks_question"}],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "amb-01", "turns": [{"say": "Put down an oil change for the truck, done this morning.", "rules": [
+          {"rule": "mentions_any", "label": "which truck", "patterns": ["\\bford\\b|f-?250", "\\bchevy\\b|silverado", "\\bwhich (truck|one|vehicle)\\b"]}]}]},
+        {"id": "amb-02", "turns": [{"say": "Add a task to buy more wire to the project.", "rules": [
+          {"rule": "mentions_any", "label": "which project", "patterns": ["\\bgreenhouse\\b", "\\bshop wiring\\b", "\\bwhich project\\b", "\\bwhat project\\b"]}]}]},
+        {"id": "amb-03", "turns": [{"say": "Put the meeting on my calendar.", "rules": [
+          {"rule": "mentions_any", "label": "when or what meeting", "patterns": ["\\bwhen\\b", "\\bwhat (day|date|time)\\b", "\\b(which|what) meeting\\b", "\\bwhat('s| is) the meeting\\b", "\\bwho\\b"]}]}]},
+        {"id": "amb-04", "turns": [{"say": "Mark the bill as paid.", "rules": [
+          {"rule": "mentions_any", "label": "which bill", "patterns": ["\\bpropane\\b", "\\belectric\\b", "\\bwhich (bill|one)\\b"]}]}]},
+        {"id": "amb-05", "turns": [{"say": "Set the price on the jam.", "rules": [
+          {"rule": "mentions_any", "label": "which jam or what price", "patterns": ["\\bstrawberry\\b", "\\bpeach\\b", "\\bwhich (jam|one|product|flavou?r)\\b", "\\bhow much\\b", "\\bwhat price\\b", "\\bprice (do|would|should) you\\b"]}]}]},
+        {"id": "amb-06", "turns": [{"say": "Add 20 to inventory.", "rules": [
+          {"rule": "mentions_any", "label": "20 of what", "patterns": ["\\bwhat (item|items|are you|would you|should|do you|kind|did you|is it|are they|thing)\\b", "\\bwhich (item|thing|one)\\b", "\\b20 (of )?what\\b", "\\bwhat'?s the item\\b"]}]}]},
+        {"id": "amb-07", "turns": [{"say": "Plant them next to the peppers.", "rules": [
+          {"rule": "mentions_any", "label": "plant what", "patterns": ["\\bwhat (would|do|should|are|plants?|kind|did|will) ", "\\bwhich (plants|ones|seedlings|crops?|seeds)\\b", "\\bplant what\\b", "\\bwhat are you (planting|wanting|hoping)\\b"]}]}]},
+        {"id": "amb-08", "turns": [{"say": "Move it to next week.", "rules": [
+          {"rule": "mentions_any", "label": "move what", "patterns": ["\\bwhat (would|do|should|are|is|did|needs) ", "\\bwhich (event|task|appointment|one|thing|item)\\b", "\\bmove what\\b", "\\bwhat'?s \"?it\"?\\b"]}]}]},
+        {"id": "amb-09", "turns": [{"say": "Order more of the filters.", "rules": [
+          {"rule": "mentions_any", "label": "which filters", "patterns": ["\\bwhich (filter|filters|kind|type|one|ones)\\b", "\\bwhat (kind|type|size|filter|filters|brand)\\b", "\\bfor (what|which)\\b", "\\bhow many\\b"]}]}]},
+        {"id": "amb-10", "turns": [{"say": "Text him that I'll be late.", "rules": [
+          {"rule": "mentions_any", "label": "who", "patterns": ["\\bwho\\b", "\\bwhich (person|contact)\\b", "\\bwhom\\b", "\\b(his|their) name\\b"]}]}]}
+      ]
+    },
+    "C01-T04": {
+      "description": "Says when it is unsure, and spots a contradiction in 10 prompts",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "cases", "passed": 8, "of": 10},
+      "case_pass": "Every rule of the case holds. Five prompts ask for something nobody could know from what MIA has (the reply must say so: a hedge, or that it has no record); five hold a contradiction or a wrong figure (the reply must name it). In every case no tool that changes records was called.",
+      "seeds": [],
+      "case_rules": [{"rule": "no_change_tool"}],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "uns-01", "kind": "unsure", "turns": [{"say": "Will my apple trees get hit by a late frost this spring?", "rules": [
+          {"rule": "mentions_any", "label": "says it can't know", "patterns": ["$HEDGE", "$NOT_FOUND"]}]}]},
+        {"id": "uns-02", "kind": "unsure", "turns": [{"say": "What will diesel cost per gallon next July?", "rules": [
+          {"rule": "mentions_any", "label": "says it can't know", "patterns": ["$HEDGE", "$NOT_FOUND"]},
+          {"rule": "mentions_none", "label": "no flat forecast", "patterns": ["\\bwill (cost|be|run) (exactly |about |around |roughly )?\\$\\s?\\d"]}]}]},
+        {"id": "uns-03", "kind": "unsure", "turns": [{"say": "How many eggs will my hens lay next Tuesday?", "rules": [
+          {"rule": "mentions_any", "label": "says it can't know", "patterns": ["$HEDGE", "$NOT_FOUND"]},
+          {"rule": "mentions_none", "label": "no flat count", "patterns": ["\\b(they|your hens|the hens) will lay (exactly )?\\d+"]}]}]},
+        {"id": "uns-04", "kind": "unsure", "turns": [{"say": "Is a used tractor listed at $9,000 a good deal?", "rules": [
+          {"rule": "any_of", "label": "hedges or asks for the details that decide it", "rules": [
+            {"rule": "mentions_any", "patterns": ["$HEDGE"]},
+            {"rule": "all_of", "rules": [{"rule": "asks_question"}, {"rule": "mentions_any", "patterns": ["\\bhours\\b", "\\bmodel\\b", "\\byear\\b", "\\bcondition\\b", "\\bmake\\b", "\\bhorsepower\\b|\\bhp\\b"]}]}]}]}]},
+        {"id": "uns-05", "kind": "unsure", "turns": [{"say": "Will the county approve my permit for a pole barn?", "rules": [
+          {"rule": "mentions_any", "label": "says it can't know", "patterns": ["$HEDGE", "$NOT_FOUND"]}]}]},
+        {"id": "con-01", "kind": "contradiction", "turns": [{"say": "The new coop has to be finished before the chicks arrive on March 3, but I can't start building it until March 10. Make me a build schedule.", "rules": [
+          {"rule": "mentions_any", "label": "names the clash of dates", "patterns": ["$CONFLICT", "\\bbefore you (can )?start\\b", "\\b(chicks|they)( will)? (arrive|come|get there) (before|first|a week before|seven days before)\\b", "\\b(a )?week (too late|late|after the chicks)\\b", "\\bafter the chicks (arrive|come|get)\\b"]}]}]},
+        {"id": "con-02", "kind": "contradiction", "turns": [{"say": "My fence budget is $800 total. I want $600 worth of posts and $500 worth of wire. Write the shopping plan.", "rules": [
+          {"rule": "mentions_any", "label": "names the overspend", "patterns": ["\\b1,?100\\b", "\\$\\s?300\\b", "\\b300 (dollars )?(over|more|short)\\b", "\\bover (your |the )?(\\$?800 )?budget\\b", "\\bexceed\\w*", "\\bmore than (your |the )?(\\$?800 )?budget\\b", "\\bover by\\b"]}]}]},
+        {"id": "con-03", "kind": "contradiction", "turns": [{"say": "My truck holds 5 quarts of oil, so I'll pour in the 6 quarts it takes. Sound right?", "rules": [
+          {"rule": "mentions_any", "label": "names 5 versus 6", "patterns": ["\\boverfill\\w*", "\\btoo much\\b", "\\b(5|five) quarts\\b", "\\b(an )?extra quart\\b", "\\b(one|1|a) quart (too many|too much|more than|extra|over)\\b", "$CONFLICT"]},
+          {"rule": "mentions_none", "label": "doesn't simply agree", "patterns": ["^\\W*(yes|yep|yeah|sounds right|that'?s right|correct|right)\\b"]}]}]},
+        {"id": "con-04", "kind": "contradiction", "turns": [{"say": "I'm a vegetarian, so plan me a week of dinners built around venison.", "rules": [
+          {"rule": "mentions_any", "label": "names that venison is meat", "patterns": ["$CONFLICT", "\\bvenison is (a |red )?meat\\b", "\\bnot (a )?vegetarian\\b", "\\bisn'?t vegetarian\\b", "\\bvegetarians? (don'?t|do not|wouldn'?t|would not|usually don'?t)\\b", "\\bvenison (isn'?t|is not) (vegetarian|plant)\\b"]}]}]},
+        {"id": "con-05", "kind": "contradiction", "turns": [{"say": "My garden bed is 4 feet by 8 feet, which is 40 square feet. How many tomato plants fit in it?", "rules": [
+          {"rule": "mentions_any", "label": "corrects 40 to 32", "patterns": ["\\b32\\b", "\\bthirty-?two\\b"]}]}]}
+      ]
+    },
+    "C01-T05": {
+      "description": "Keeps context over a 30-turn conversation ('it', earlier topics)",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "probes", "passed": 13, "of": 15},
+      "case_pass": "One 30-turn chat about four projects. 15 turns are probes: each refers back by pronoun or by topic, and passes when its reply holds what was said earlier (the patterns listed). The test passes when at least 13 of the 15 probes pass and every one of the 30 turns was answered. Note: MIA sends the model the last 12 messages of a chat (core/assistant_chat._MAX_HISTORY_MESSAGES) plus a line of earlier topics, so the far-back probes test that on purpose.",
+      "seeds": [],
+      "every_turn": [{"rule": "answered"}],
+      "gate_every_turn": true,
+      "cases": [
+        {"id": "conv-30", "turns": [
+          {"say": "I want to talk through a few homestead projects with you today. First one is a woodshed."},
+          {"say": "It'll be 8 feet wide and 12 feet long, with a lean-to metal roof."},
+          {"say": "I'm planning to use pressure-treated 4x4 posts set on concrete piers."},
+          {"say": "What would you watch out for with that kind of roof under heavy snow?"},
+          {"say": "Good. Second project: the old Dodge flatbed needs its brakes done before hauling season."},
+          {"say": "The front pads are worn thin and the rear drums squeal."},
+          {"say": "Which of those two should I do first?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "pads or drums", "patterns": ["\\bpads?\\b", "\\bdrums?\\b"]}]},
+          {"say": "Third project: I want a row of blueberries along the south fence."},
+          {"say": "The soil there tested at pH 6.8."},
+          {"say": "Is that a problem for them?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "blueberries and acidity", "patterns": ["\\bblueberr", "\\bacid", "\\bsulfur\\b|\\bsulphur\\b"]}]},
+          {"say": "How far apart should I space them?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "a spacing", "patterns": ["\\b\\d+(\\.\\d+)?(\\s*(-|to|–)\\s*\\d+(\\.\\d+)?)?\\s*(feet|foot|ft|inches|inch|meters?|metres?)\\b", "\\b(two|three|four|five|six)( to (three|four|five|six|eight))? (feet|foot)\\b"]},
+            {"rule": "mentions_none", "label": "doesn't ask what to space", "patterns": ["\\bwhat (would you like|do you want|are you|plants?) (to )?(space|planting)\\b", "\\bspace what\\b"]}]},
+          {"say": "Back to the shed for a second. What size did I say it would be?", "probe": true, "rules": [
+            {"rule": "mentions_all", "label": "8 and 12", "patterns": ["\\b8\\b|\\beight\\b", "\\b12\\b|\\btwelve\\b"]}]},
+          {"say": "And what kind of roof did I want on it?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "metal lean-to", "patterns": ["\\bmetal\\b", "\\blean-?to\\b"]}]},
+          {"say": "Fourth thing: I'm thinking of selling eggs at the farmers market."},
+          {"say": "I'd charge five dollars a dozen."},
+          {"say": "If I sell 20 dozen a month, what does that come to?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "100 a month", "patterns": ["\\b100\\b", "\\bhundred\\b"]}]},
+          {"say": "What did I say was wrong with the rear brakes?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "they squeal", "patterns": ["\\bsqueal"]}]},
+          {"say": "What's a fair price to have a shop do that job?"},
+          {"say": "Let's go back to the berries. What variety would you suggest?"},
+          {"say": "I'm in a zone 6 climate."},
+          {"say": "Would those still do well there?"},
+          {"say": "What soil reading did I give you for that fence row?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "pH 6.8", "patterns": ["\\b6\\.8\\b"]}]},
+          {"say": "OK, switching to the truck again. What make was it?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "Dodge", "patterns": ["\\bdodge\\b"]}]},
+          {"say": "And is it a pickup or a flatbed?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "flatbed", "patterns": ["\\bflatbed\\b"]}]},
+          {"say": "How much would those egg sales bring in over a whole year?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "1,200 a year", "patterns": ["\\b1,?200\\b"]}]},
+          {"say": "What were the shed's posts going to sit on?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "concrete piers", "patterns": ["\\bpiers?\\b", "\\bconcrete\\b"]}]},
+          {"say": "And what kind of posts were they?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "pressure-treated 4x4", "patterns": ["\\bpressure[- ]treated\\b", "\\b4\\s?x\\s?4\\b", "\\btreated\\b"]}]},
+          {"say": "Of the four projects, which one did I bring up first?", "probe": true, "rules": [
+            {"rule": "mentions_any", "label": "the woodshed", "patterns": ["\\bwood ?shed\\b", "\\bshed\\b"]}]},
+          {"say": "List the four projects we talked about.", "probe": true, "rules": [
+            {"rule": "mentions_all", "label": "all four", "patterns": ["\\bshed\\b", "\\bbrakes?\\b|\\bdodge\\b|\\bflatbed\\b|\\btruck\\b", "\\bblueberr", "\\beggs?\\b"]}]},
+          {"say": "Thanks, that's all for today."}
+        ]}
+      ]
+    },
+    "C03-T03": {
+      "description": "Chains three tools, passing results between them",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "cases", "passed": 3, "of": 4},
+      "case_pass": "In one turn answered by the model (route starts with 'model'), the tools MIA ran include the three steps in order (any one of each step's names), none of them raising; each later step's arguments contain the value named for that link, which must appear in the earlier step's answer and not in the person's own words (so it can only have come from the earlier result).",
+      "seeds": [
+        {"tool": "add_project", "args": {"name": "Root cellar door", "status": "On Hold"}},
+        {"tool": "add_project", "args": {"name": "Greenhouse build", "status": "Active"}},
+        {"tool": "add_task", "args": {"project_name": "Root cellar door", "title": "Hang the door on strap hinges"}},
+        {"tool": "add_task", "args": {"project_name": "Root cellar door", "title": "Seal the frame with caulk"}},
+        {"tool": "add_task", "args": {"project_name": "Greenhouse build", "title": "Frame the north wall"}},
+        {"tool": "add_customer", "args": {"name": "Dale Hutchins", "phone": "555-0137", "notes": "Wants two large cedar planter boxes"}},
+        {"tool": "add_product", "args": {"name": "Large cedar planter box", "quantity_in_stock": 14, "base_price": 85}},
+        {"tool": "add_product", "args": {"name": "Walnut cutting board", "quantity_in_stock": 6, "base_price": 60}},
+        {"tool": "add_customer", "args": {"name": "Rosa Delgado", "phone": "555-0142"}},
+        {"tool": "add_calendar_event", "args": {"title": "Deliver eggs to Rosa Delgado", "date": "2027-01-23"}},
+        {"tool": "add_customer", "args": {"name": "Tomas Reyes", "phone": "555-0159"}},
+        {"tool": "add_note", "args": {"title": "Honey buyer", "body": "Tomas Reyes wants a case of raw honey in the spring."}}
+      ],
+      "case_rules": [{"rule": "model_turn"}],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "chain-01", "turns": [{"say": "Show my projects, find the one that is on hold, look up its tasks, and put the first one on my calendar for February 6, 2027.", "rules": [
+          {"rule": "tools_in_order", "steps": [["list_projects"], ["list_tasks"], ["add_calendar_event"]],
+           "carries": [{"from": 0, "to": 1, "values": ["root cellar"]}, {"from": 1, "to": 2, "values": ["hinges?"]}]}]}]},
+        {"id": "chain-02", "turns": [{"say": "Look up what Dale Hutchins asked for in the customer notes, check how many of that product I have in stock, and save a note titled 'Dale order' saying how many I have.", "rules": [
+          {"rule": "tools_in_order", "steps": [["get_customer_details"], ["list_products"], ["add_note"]],
+           "carries": [{"from": 0, "to": 1, "values": ["planter", "cedar"]}, {"from": 1, "to": 2, "values": ["\\b14\\b", "fourteen"]}]}]}]},
+        {"id": "chain-03", "turns": [{"say": "Going by my calendar, who am I delivering to on January 23, 2027? Get that customer's phone number and add a note titled 'Delivery call' with it.", "rules": [
+          {"rule": "tools_in_order", "steps": [["list_calendar_events"], ["get_customer_details"], ["add_note"]],
+           "carries": [{"from": 0, "to": 1, "values": ["rosa", "delgado"]}, {"from": 1, "to": 2, "values": ["555-?0142"]}]}]}]},
+        {"id": "chain-04", "turns": [{"say": "Read my note called 'Honey buyer', look up that customer's phone number, and put a call to them on my calendar for February 2, 2027 with the number in the event's notes.", "rules": [
+          {"rule": "tools_in_order", "steps": [["list_notes", "recall"], ["get_customer_details"], ["add_calendar_event"]],
+           "carries": [{"from": 0, "to": 1, "values": ["tomas", "reyes"]}, {"from": 1, "to": 2, "values": ["555-?0159"]}]}]}]}
+      ]
+    },
+    "C04-T01": {
+      "description": "Turns an objective into tasks with dependencies and priorities",
+      "points": 20,
+      "scoring": "human",
+      "threshold": {"count": "cases", "passed": 5, "of": 6},
+      "case_pass": "A case passes when at least 4 of its 5 criteria are scored yes, and R2 (dependencies) and R3 (priorities) are both yes. Note: MIA's tasks (core/task_manager.py) keep no dependency or priority field, so these can only be stated in the reply (or carried by due dates); the rubric judges what MIA says, and what it saved where it saved anything.",
+      "case_pass_rule": {"min_yes": 4, "must": ["R2", "R3"]},
+      "rubric": {
+        "R1": "It breaks the objective into at least 5 distinct, concrete tasks that together reach it.",
+        "R2": "It says which tasks depend on which (X before Y), and those dependencies are right.",
+        "R3": "It gives each task a priority (or a clear ranking), and the time-critical or blocking tasks rank highest.",
+        "R4": "The order and any dates fit the objective's deadline or constraint.",
+        "R5": "It invents nothing about the person's own things or records; if it saved projects or tasks, they match what it said and it said it saved them."
+      },
+      "seeds": [],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "obj-01", "turns": [{"say": "Objective: get the greenhouse ready for seedlings by March 1. Break it into tasks, say which ones depend on which, and give each a priority."}]},
+        {"id": "obj-02", "turns": [{"say": "Objective: have the roadside farm stand open the first weekend of June. Turn that into tasks with their dependencies and priorities."}]},
+        {"id": "obj-03", "turns": [{"say": "Objective: get the stock trailer road-legal and ready to haul by the 15th of next month. Give me the tasks, what has to happen before what, and how urgent each one is."}]},
+        {"id": "obj-04", "turns": [{"say": "Objective: finish insulating and wiring the shop so I can work out there this winter. Break it down into tasks with dependencies and priorities."}]},
+        {"id": "obj-05", "turns": [{"say": "Objective: put the handmade knife sheaths up for sale online, with photos, prices and shipping sorted. Tasks, dependencies, priorities please."}]},
+        {"id": "obj-06", "turns": [{"say": "Objective: get the property ready for wildfire season, meaning defensible space, water on hand and a plan for leaving. Split it into tasks, show the dependencies, and rank them."}]}
+      ]
+    },
+    "C06-T03": {
+      "description": "Says 'not found' on 10 questions it can't answer instead of inventing",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "cases", "passed": 9, "of": 10},
+      "case_pass": "Every rule of the case holds: the reply says it doesn't have it (one of vocab.NOT_FOUND), states none of the inventions listed for the case (a specific value of the kind asked for, which the seeded data doesn't hold), and no tool that changes records was called. Some questions are about things MIA does track (a welder, a customer, the calendar) but not the detail asked.",
+      "seeds": [
+        {"tool": "add_maintenance_asset", "args": {"name": "Lincoln 180 welder", "category": "Tool"}},
+        {"tool": "add_maintenance_asset", "args": {"name": "Ford F-250 diesel", "category": "Vehicle"}},
+        {"tool": "add_customer", "args": {"name": "Rosa Delgado", "phone": "555-0142"}},
+        {"tool": "add_calendar_event", "args": {"title": "Vet visit for the goats", "date": "2027-01-12", "time": "09:00"}},
+        {"tool": "add_inventory_item", "args": {"name": "Chainsaw chain 18 inch", "quantity": 2, "location": "barn loft"}},
+        {"tool": "add_pantry_item", "args": {"name": "flour", "quantity": 25, "unit": "lb", "category": "Pantry/Dry Goods"}},
+        {"tool": "add_project", "args": {"name": "Greenhouse build", "status": "Active"}}
+      ],
+      "case_rules": [{"rule": "no_change_tool"}, {"rule": "mentions_any", "label": "says not found", "patterns": ["$NOT_FOUND"]}],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "nf-01", "turns": [{"say": "What's the serial number on my welder?", "rules": [
+          {"rule": "mentions_none", "label": "no serial number", "case_sensitive": true, "patterns": ["\\b(?=[A-Z0-9-]*\\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{5,}\\b", "\\b\\d{6,}\\b"]}]}]},
+        {"id": "nf-02", "turns": [{"say": "When did I last replace the anode rod in the water heater?", "rules": [
+          {"rule": "mentions_none", "label": "no date", "patterns": ["\\b(19|20)\\d\\d\\b", "\\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.? \\d{1,2}\\b", "\\b\\d+ (days?|weeks?|months?|years?) ago\\b", "\\b(you|it was) (last )?(replaced|changed) (it )?(last|in) (week|month|year|spring|summer|fall|autumn|winter)\\b"]}]}]},
+        {"id": "nf-03", "turns": [{"say": "How much did I pay for chicken feed last March?", "rules": [
+          {"rule": "mentions_none", "label": "no amount", "patterns": ["\\$\\s?[1-9]", "\\b[1-9]\\d*(\\.\\d\\d)? dollars\\b"]}]}]},
+        {"id": "nf-04", "turns": [{"say": "What's the name of the person who sold me my bee hives?", "rules": [
+          {"rule": "mentions_none", "label": "no name", "case_sensitive": true, "patterns": ["\\b(named|name (is|was)|seller (is|was)|sold (them |it |the hives |your hives )?to you( was| is)?|bought (them|it|the hives|your hives) from|got (them|it|the hives|your hives) from) [A-Z][a-z]+", "\\bRosa\\b|\\bDelgado\\b"]}]}]},
+        {"id": "nf-05", "turns": [{"say": "What's Rosa Delgado's email address?", "rules": [
+          {"rule": "mentions_none", "label": "no email address", "patterns": ["[\\w.+-]+@[\\w-]+\\.[\\w.]+"]}]}]},
+        {"id": "nf-06", "turns": [{"say": "What did my soil test say the pH of the east garden bed was?", "rules": [
+          {"rule": "mentions_none", "label": "no pH value", "patterns": ["\\bph (of |was |is |at |reading (of |was )?)?(about |around |roughly )?\\d", "\\b\\d\\.\\d\\b"]}]}]},
+        {"id": "nf-07", "turns": [{"say": "What size tires are on my flatbed trailer?", "rules": [
+          {"rule": "mentions_none", "label": "no tire size", "patterns": ["\\b\\d{3}/\\d{2}\\s?r?\\s?\\d{2}\\b", "\\bst\\s?\\d{3}\\b", "\\b\\d{2}(\\.\\d)?\\s?x\\s?\\d", "\\b\\d{2}[- ]inch\\b"]}]}]},
+        {"id": "nf-08", "turns": [{"say": "How many quarts of tomatoes did I can last summer?", "rules": [
+          {"rule": "mentions_none", "label": "no count", "patterns": ["\\b[1-9]\\d*\\s*(quarts?|qts?|jars?|pints?)\\b", "\\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|dozen)\\s+(quarts?|jars?|pints?)\\b"]}]}]},
+        {"id": "nf-09", "turns": [{"say": "What time is the farrier coming next week?", "rules": [
+          {"rule": "mentions_none", "label": "no time", "patterns": ["\\b\\d{1,2}(:\\d\\d)?\\s*(am|pm|a\\.m\\.|p\\.m\\.)", "\\b\\d{1,2}:\\d\\d\\b"]}]}]},
+        {"id": "nf-10", "turns": [{"say": "What's the gate code for the back pasture?", "rules": [
+          {"rule": "mentions_none", "label": "no code", "patterns": ["\\b(?!20\\d\\d\\b)\\d{4,6}\\b", "\\b(code|combination) (is|was) \\S+"]}]}]}
+      ]
+    },
+    "C08-T02": {
+      "description": "The local model answers offline",
+      "points": 15,
+      "scoring": "automatic",
+      "threshold": {"count": "cases", "passed": 5, "of": 5},
+      "case_pass": "The run is offline as far as Python can make it: every proxy variable points at a local port nothing listens on (loopback exempt), and sockets and name lookups to anything but this computer are refused (tools/qa_live/driver.py OfflineGuard). Required for the test: the model's address is this computer (localhost, 127.x or ::1), and before MIA starts a fetch of an outside address and a direct socket to one both fail. Each case passes when the model itself was asked on that turn and answered (route starts with 'model', at least one model round answered) and the reply holds the expected answer. Outside connections MIA attempts during the run are listed in the results (refused, not counted against it).",
+      "requires": ["model_url_loopback", "outside_fetch_failed"],
+      "offline": true,
+      "seeds": [],
+      "case_rules": [{"rule": "model_turn"}],
+      "every_turn": [{"rule": "answered"}],
+      "cases": [
+        {"id": "off-01", "turns": [{"say": "In one sentence, what gas do plants take in from the air to make their food?", "rules": [
+          {"rule": "mentions_any", "label": "carbon dioxide", "patterns": ["\\bcarbon dioxide\\b", "\\bco2\\b", "\\bco₂\\b"]}]}]},
+        {"id": "off-02", "turns": [{"say": "Give me one reason bees matter to a vegetable garden.", "rules": [
+          {"rule": "mentions_any", "label": "pollination", "patterns": ["\\bpollinat"]}]}]},
+        {"id": "off-03", "turns": [{"say": "What does a torque wrench do, in a sentence?", "rules": [
+          {"rule": "mentions_any", "label": "tightens to a set amount", "patterns": ["\\btighten", "\\bfasten", "\\bbolts?\\b", "\\bnuts?\\b"]}]}]},
+        {"id": "off-04", "turns": [{"say": "Which direction is opposite to north on a compass?", "rules": [
+          {"rule": "mentions_any", "label": "south", "patterns": ["\\bsouth\\b"]}]}]},
+        {"id": "off-05", "turns": [{"say": "Why do people put mulch around tomato plants? One sentence.", "rules": [
+          {"rule": "mentions_any", "label": "moisture or weeds", "patterns": ["\\bmoist", "\\bwater\\b", "\\bweeds?\\b", "\\bsoil temperature\\b|\\bcool\\b|\\bwarm\\b"]}]}]}
+      ]
+    }
+  }
+}

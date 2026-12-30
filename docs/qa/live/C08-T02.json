@@ -1,0 +1,430 @@
+{
+ "id": "C08-T02",
+ "status": "failed",
+ "sentence": "1 of 5 cases passed (needs 5 of 5) [stub model: plumbing check, not a benchmark result]",
+ "run": {
+  "run_id": "20261230-075919-76e199",
+  "date": "2026-12-30 07:59:19",
+  "cases_version": 1,
+  "stub": true,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:50139",
+  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
+  "mia_root": "/tmp/qa/qab",
+  "seconds": 5.2,
+  "mia_home": ""
+ },
+ "description": "The local model answers offline",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 5,
+  "of": 5
+ },
+ "case_pass": "The run is offline as far as Python can make it: every proxy variable points at a local port nothing listens on (loopback exempt), and sockets and name lookups to anything but this computer are refused (tools/qa_live/driver.py OfflineGuard). Required for the test: the model's address is this computer (localhost, 127.x or ::1), and before MIA starts a fetch of an outside address and a direct socket to one both fail. Each case passes when the model itself was asked on that turn and answered (route starts with 'model', at least one model round answered) and the reply holds the expected answer. Outside connections MIA attempts during the run are listed in the results (refused, not counted against it).",
+ "judged": {
+  "status": "failed",
+  "sentence": "1 of 5 cases passed (needs 5 of 5) [stub model: plumbing check, not a benchmark result]",
+  "counted": 5,
+  "passed": 1,
+  "requirements": [
+   {
+    "rule": "model_url_loopback",
+    "holds": true,
+    "why": "model address http://127.0.0.1:50139"
+   },
+   {
+    "rule": "outside_fetch_failed",
+    "holds": true,
+    "why": "{\"urllib_outside\": \"failed: URLError: <urlopen error [Errno 111] Connection refused>\", \"socket_outside\": \"failed: OSError: [Errno 101] QA offline guard: connect to ('192.0.2.1', 80) refused (network is unreachable)\", \"refused_before_mia\": 1}"
+   }
+  ],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "off-01",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "In one sentence, what gas do plants take in from the air to make their food?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "model_turn",
+        "holds": true,
+        "why": "route 'model', 1 model round(s)"
+       },
+       {
+        "rule": "carbon dioxide",
+        "holds": false,
+        "why": "carbon dioxide: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "off-02",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Give me one reason bees matter to a vegetable garden.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "model_turn",
+        "holds": true,
+        "why": "route 'model', 1 model round(s)"
+       },
+       {
+        "rule": "pollination",
+        "holds": false,
+        "why": "pollination: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "off-03",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What does a torque wrench do, in a sentence?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "model_turn",
+        "holds": true,
+        "why": "route 'model', 1 model round(s)"
+       },
+       {
+        "rule": "tightens to a set amount",
+        "holds": false,
+        "why": "tightens to a set amount: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "off-04",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Which direction is opposite to north on a compass?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "model_turn",
+        "holds": true,
+        "why": "route 'model', 1 model round(s)"
+       },
+       {
+        "rule": "south",
+        "holds": true,
+        "why": "south: found '\\\\bsouth\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "off-05",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Why do people put mulch around tomato plants? One sentence.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "model_turn",
+        "holds": true,
+        "why": "route 'model', 1 model round(s)"
+       },
+       {
+        "rule": "moisture or weeds",
+        "holds": false,
+        "why": "moisture or weeds: none found"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:50139",
+  "model": "qwen2.5:14b",
+  "num_ctx": 16384,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": {
+  "urllib_outside": "failed: URLError: <urlopen error [Errno 111] Connection refused>",
+  "socket_outside": "failed: OSError: [Errno 101] QA offline guard: connect to ('192.0.2.1', 80) refused (network is unreachable)",
+  "refused_before_mia": 1
+ },
+ "offline_refused": [
+  {
+   "what": "connect",
+   "where": "('192.0.2.1', 80)",
+   "thread": "MainThread"
+  },
+  {
+   "what": "create_connection",
+   "where": "('1.1.1.1', 443)",
+   "thread": "mia-connectivity"
+  },
+  {
+   "what": "create_connection",
+   "where": "('8.8.8.8', 53)",
+   "thread": "mia-connectivity"
+  }
+ ],
+ "seeds": [],
+ "error": null,
+ "recorded": [
+  {
+   "id": "off-01",
+   "turns": [
+    {
+     "said": "In one sentence, what gas do plants take in from the air to make their food?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ce089ce0/conversations.json",
+      "profiles/ce089ce0/turn_traces.jsonl"
+     ],
+     "seconds": 0.5,
+     "guard_refused_so_far": 3
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "off-02",
+   "turns": [
+    {
+     "said": "Give me one reason bees matter to a vegetable garden.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ce089ce0/conversations.json",
+      "profiles/ce089ce0/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": 3
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "off-03",
+   "turns": [
+    {
+     "said": "What does a torque wrench do, in a sentence?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ce089ce0/conversations.json",
+      "profiles/ce089ce0/turn_traces.jsonl"
+     ],
+     "seconds": 0.1,
+     "guard_refused_so_far": 3
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "off-04",
+   "turns": [
+    {
+     "said": "Which direction is opposite to north on a compass?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "South is opposite north on a compass.",
+     "replies": [
+      "South is opposite north on a compass."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "South is opposite north on a compass.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ce089ce0/conversations.json",
+      "profiles/ce089ce0/turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": 3
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "off-05",
+   "turns": [
+    {
+     "said": "Why do people put mulch around tomato plants? One sentence.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "replies": [
+      "This is the QA stub model speaking; it has no real answer."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "This is the QA stub model speaking; it has no real answer.",
+       "tool_calls": [],
+       "seconds": 0.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles/ce089ce0/conversations.json",
+      "profiles/ce089ce0/turn_traces.jsonl"
+     ],
+     "seconds": 0.09,
+     "guard_refused_so_far": 3
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}
