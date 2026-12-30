@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 537: sheep breeding and lambing (the model's): core/animal_facts' new ewe heat row, and its older ewes-to-a-ram
+    # (widened), ram-in, lambing-signs, lambing-prep, bottle-lamb and weak-lamb rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:sheep|ewes|my ewes|a ewe) (?:go|come) into heat|when should (?:i|we) put the ram (?:in|with the ewes)|how many ewes can (?:one|a) ram (?:cover|breed|service)|"
+                               r"how (?:do|can) (?:i|we) (?:know|tell) (?:if |when )?(?:a |my |the )?ewe is (?:about to|close to|getting ready to|going to) lamb|what (?:do|should) (?:i|we) (?:need|have|put) in (?:a |the |my )?lambing kit|"
+                               r"how much milk does a bottle lamb (?:need|get|drink)|how (?:do|can) (?:i|we) tell if a lamb is (?:cold|chilled)|what(?:'s| is) a (?:lambing )?jug(?: for lambing)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 536: goats and sheep in winter (the model's): core/animal_facts' older doe-in-heat row (widened), its warm-water
     # row and its off-feed row (widened for cud); the heat-lamp row no longer takes "go into heat"
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:goats|my goats|a goat|does) (?:go|come) into heat|"

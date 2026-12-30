@@ -2771,11 +2771,17 @@ SHEEP_TWO = (
      "Flushing ewes: better feed for 2 to 3 weeks before and into breeding: fresh pasture or about 1/2 to 1 lb "
      "of grain a day. It raises the number of eggs released, so more twins. It works best on thin to moderate "
      "ewes, not fat ones."),
+    # sweep 537: a ewe's heat (the model's)
+    (r"\b(?:sheep|ewes?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:sheep|ewes?)\b[^?]*\bheat (?:cycles?|season)\b|\bis (?:my |the |our )?ewe in heat\b",
+     "Ewes in heat: most breeds cycle as the days shorten, late summer through early winter, about every 17 days "
+     "(14 to 19), each heat a day or so; some breeds (Dorset, hair sheep) breed nearly all year. The signs are quiet "
+     "next to a goat's: she stands for the ram and stays near him. A marking harness (a crayon on the ram's chest) "
+     "shows who's been bred, and a new crayon color after 17 days shows who came back into heat."),
     (r"\bwhen\b[^?]*\b(?:put|turn) (?:the |a )?rams? (?:in|out|with)\b|\bwhen\b[^?]*\b(?:breed|bred)\b[^?]*\b(?:sheep|ewes?)\b",
      "When to put the ram in: count back 147 days (about 5 months) from when you want lambs: in October for "
      "March lambs. Most breeds only cycle in fall, as the days shorten. Leave him in about 34 days (two 17-day "
      "cycles); a marking harness shows which ewes he bred, and when."),
-    (r"\bhow many ewes\b[^?]*\b(?:per|for|to|with) (?:a |one )?rams?\b|\bewes? per ram\b",
+    (r"\bhow many ewes\b[^?]*\b(?:per|for|to|with) (?:a |one )?rams?\b|\bewes? per ram\b|\bhow many ewes can (?:a |one |my |the )?ram\b",  # can a ram: sweep 537
      "Ewes to a ram: a mature ram covers about 35 to 50 ewes in a season on pasture, a ram lamb about 15 to 25."
      " Check he's sound and fit before breeding."),
     (r"^(?![^?]*\bhay\b)(?:\b(?:do|does)\b[^?]*\bsheep\b[^?]*\bneed\b[^?]*\bshelter\b|\bsheep\b[^?]*\bin (?:the )?winter\b|\bshelter\b[^?]*\bsheep\b)",
@@ -5471,7 +5477,7 @@ SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pas
      "grass tetany (the staggers cows get from low magnesium on lush spring grass; a high-magnesium mineral before and "
      "during turnout helps). Horses on lush grass risk laminitis, so limit them the same way. Move them on before any "
      "paddock is grazed below 3 to 4 inches."),
-    (r"\bprepar\w*\b[^?]*\blambing\b|\bget\w* ready\b[^?]*\blambing\b|\blambing (?:kit|supplies|jugs?)\b"
+    (r"\bprepar\w*\b[^?]*\blambing\b|\bget\w* ready\b[^?]*\blambing\b|\blambing (?:kit|supplies|jugs?)\b|\bjugs? for lambing\b"  # for lambing: sweep 537
      r"|\bwhat do (?:i|we) need for lambing\b(?![^?]*\b(?:stuck|help|now|labou?r|pushing)\b)",
      "Getting ready for lambing: a month before, give the ewes their CD&T booster so the lambs get immunity in the "
      "colostrum, trim the wool around the udder and tail, and raise their feed over the last 4 to 6 weeks (thin or "
