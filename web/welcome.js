@@ -231,7 +231,7 @@
     let b = $("hear-it");
     if (!text) { if (b) b.remove(); return; }
     if (!b) {
-      b = el("button", { type: "button", class: "btn btn-ghost btn-small home-hear", id: "hear-it", "aria-label": "Hear today's briefing" }, "▶ Hear It");
+      b = el("button", { type: "button", class: "btn btn-ghost btn-small home-hear", id: "hear-it", "aria-label": "Hear It: today's briefing" }, "▶ Hear It");
       $("subtitle").after(b);
     }
     b.onclick = async () => {

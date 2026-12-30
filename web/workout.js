@@ -100,7 +100,7 @@
       const pct = Math.min(100, Math.round((m.progress / m.target) * 100));
       return el("div", { class: "daily-mission" },
         el("div", { class: "row-title" }, (m.done ? "✓ " : "") + m.name),
-        el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100" },
+        el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(pct), "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": m.name },
           el("div", { class: "bar-fill", style: "width:" + pct + "%" })),
         el("div", { class: "row-sub" }, m.progress + " / " + m.target + (m.streak ? " · 🔥 " + m.streak + "-day streak" : "")));
     }));

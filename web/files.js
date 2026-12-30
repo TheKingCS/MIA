@@ -101,7 +101,7 @@
     const meta = isFolder ? "Folder · " + item.count + (item.count === 1 ? " item" : " items")
       : [KIND[item.kind] || "File", item.size_text, day(item.modified)].filter(Boolean).join(" · ");
     return el("div", { class: "fl-row" },
-      el("button", { type: "button", class: "fl-open", onclick: () => (isFolder ? go(item.path) : open(item)), "aria-label": (isFolder ? "Open folder " : "Open ") + item.name },
+      el("button", { type: "button", class: "fl-open", onclick: () => (isFolder ? go(item.path) : open(item)) },
         glyph(isFolder ? "folder" : "doc"),
         el("span", { class: "fl-text" }, el("span", { class: "fl-name" }, item.name), el("span", { class: "fl-meta" }, meta))),
       menu === key ? buttons(btn("Rename", "btn-ghost btn-small", () => rename(item)), btn("Delete", "btn-ghost btn-small", () => remove(item)))

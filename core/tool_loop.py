@@ -165,6 +165,15 @@ def _brought_outside_text(results: list[tuple[str, str]]) -> bool:
     return any(name in OUTSIDE_TOOLS or carries_outside_text(text) for name, text in results)
 
 
+def _told_outside_text(messages: list[dict]) -> bool:
+    """Whether the model was handed outside text before the person's message this turn: a project's file in the
+    system message (core/project_files.py frames it with OUTSIDE_MARK). Only system messages count, so his own
+    words, and an earlier answer that quoted a page, never hold a change."""
+    from core.browser_safety import carries_outside_text
+
+    return any(m.get("role") == "system" and carries_outside_text(m.get("content")) for m in messages or [])
+
+
 def held_after_outside_text(context, reply: ChatReply) -> ChatReply:
     """The reply to give instead of a change asked for right after outside text: what MIA would do, to be said again.
     Browser steps (their own gate, DEC-0117) are never held here."""
@@ -383,8 +392,8 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     until the model's follow-up is back (`round_doing`). A lookup that brings outside text
     (OUTSIDE_WHAT) is framed as information before the model reads it
     (WP-03). Only lookups offered in `tools` run,
-    and a change asked for after a lookup that brought in outside text
-    is held and said back (held_after_outside_text). A library answer trimmed of its own figures keeps the trim only
+    and a change asked for after a lookup that brought in outside text, or in a turn whose system message carries
+    outside text (a project's file, `_told_outside_text`), is held and said back (held_after_outside_text). A library answer trimmed of its own figures keeps the trim only
     when its first sentence is still there (`kept_its_opening`); else the library's text is said. When the library
     had nothing and said to answer from what she knows (GENERAL_GUIDANCE), no figure is held to it. A question, or a problem he describes reached to mark a job
     done (`tells_trouble`), is answered instead of changed (`_answer_instead`). A question only her
@@ -417,6 +426,9 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     if reply is not None and tools and loop_ok(context) and _wants_change(context, reply) and \
             (asks_not_tells(prompt) or tells_trouble(prompt, reply)):
         reply = _answer_instead(context, llm, messages, tools, reply)
+    if reply is not None and reply.tool_calls and not _lookups_only(context, reply.tool_calls) and \
+            _told_outside_text(messages):
+        return held_after_outside_text(context, reply)  # a project's file in the turn never steers a change
     if reply is None or not tools or not loop_ok(context) or not _lookups_only(context, reply.tool_calls):
         return reply
 
@@ -471,7 +483,7 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
             round_words.__exit__(None, None, None)
     log.info("Tool loop: %d round(s), %s, %.1fs", step, ", ".join(n for n, _ in results), time.monotonic() - started)
     if reply is not None and reply.tool_calls and not _lookups_only(context, reply.tool_calls):
-        if _brought_outside_text(results):
+        if _brought_outside_text(results) or _told_outside_text(messages):
             return held_after_outside_text(context, reply)  # words from a page or a mail never steer a change
         if not asks_not_tells(prompt):
             return reply  # a change they asked for: the caller's usual path (approval), after looking things up

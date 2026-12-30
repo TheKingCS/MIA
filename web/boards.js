@@ -45,7 +45,7 @@
       el("div", { class: "board-row-main" }, el("span", { class: "board-row-title" }, r.title),
         r.sub ? el("small", { class: "dim" }, r.sub) : null,
         r.pct !== null && r.pct !== undefined ? el("span", { class: "board-bar", role: "progressbar", "aria-valuenow": String(r.pct),
-          "aria-valuemin": "0", "aria-valuemax": "100" }, el("span", { style: "width:" + Math.max(0, Math.min(100, r.pct)) + "%" })) : null),
+          "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": r.title }, el("span", { style: "width:" + Math.max(0, Math.min(100, r.pct)) + "%" })) : null),
       r.right ? el("span", { class: "board-row-right" }, r.right) : null);
   }
 

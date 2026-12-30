@@ -144,7 +144,7 @@
       el("p", { class: "pw-label" }, "Growing"),
       growing.length ? el("div", { class: "gh-beds" }, ...growing.map((b) => el("article", { class: "glass gh-bed" },
         el("div", { class: "gh-bed-top" }, el("span", { class: "gh-what" }, b.crop + (b.variety ? " · " + b.variety : "")), el("span", { class: "dim" }, b.system)),
-        el("div", { class: "gh-stages", "aria-label": b.stage.label }, ...[0, 1, 2, 3].map((i) => el("span", { class: i <= b.stage.n ? "on" : "" }))),
+        el("div", { class: "gh-stages", role: "img", "aria-label": "Stage " + (b.stage.n + 1) + " of 4: " + b.stage.label }, ...[0, 1, 2, 3].map((i) => el("span", { class: i <= b.stage.n ? "on" : "" }))),
         el("div", { class: "gh-bed-foot" }, el("span", { class: "gh-stage" }, b.stage.label), el("span", { class: "dim" }, b.stage.line)))))
         : el("p", { class: "empty" }, "Nothing growing yet. Add a planting under Growing, or tell MIA: \"I planted 12 lettuce in bed 1\"."),
     ].filter(Boolean);

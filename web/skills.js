@@ -52,7 +52,7 @@
 
   function skillCard(s) {
     return el("article", { class: "glass skill-card" + (s.unlocked ? "" : " locked") + (s.focus ? " focus" : ""), tabindex: "0", role: "button",
-      "aria-label": s.name + ", level " + s.level, onclick: () => openSkill(s),
+      onclick: () => openSkill(s),
       onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSkill(s); } } },
     el("div", { class: "skill-head" }, el("span", { class: "skill-icon", "aria-hidden": "true" }, s.icon),
       el("div", {}, el("h3", {}, s.name), el("p", { class: "dim" }, s.unlocked ? "Lv " + s.level + " · " + STATUS[s.status] : STATUS.locked))),

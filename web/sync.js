@@ -76,7 +76,7 @@
       s.heard ? el("p", { class: "dim" }, "You said: “" + s.heard + "”") : null,
       ...body(s),
       el("div", { class: "row-buttons" }, button("Finish Later", () => step({ choice: "later" }))),
-      el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(s.percent), "aria-valuemin": "0", "aria-valuemax": "100" },
+      el("div", { class: "bar", role: "progressbar", "aria-valuenow": String(s.percent), "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": "Setup progress" },
         el("div", { class: "bar-fill", style: "width:" + s.percent + "%" }))));
     if (s.step === "phone" && !sentStatus) { sentStatus = true; report(); }
   }

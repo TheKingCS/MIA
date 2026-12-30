@@ -8,8 +8,9 @@ due "null", a debt's balance set to 0, an alarm at "25:99", a sale of -1 for -1.
 `cleaned` before its handler (core/assistant_actions.AssistantActionRegistry.execute), so a handler sees a detail
 he never gave as missing, and asks for it or leaves it, the way it already does for one the model left out.
 
-**What goes** (`cleaned`): a placeholder string ("null", "unknown", "N/A", "untitled", ""), anywhere, list items
-too; "none" only where it can't be a real value (a date, a time, an amount). For a tool that adds a record, a name
+**What goes** (`cleaned`): a placeholder string ("null", "unknown", "N/A", "untitled", "") or a JSON null (the
+model's own way of leaving a detail out, which a handler's `str()` turned into "None": a note titled None, an alarm
+"for None", D-012 in docs/qa/DEFECT_REGISTER.md), anywhere, list items too; "none" only where it can't be a real value (a date, a time, an amount). For a tool that adds a record, a name
 that is only the tool's own subject ("note" for add_note, "a task" for add_task). For a change: a time that isn't
 one ("25:99"), a negative amount or count (never a reading or a temperature: -5 °F is real), and an update's zeros
 when the model zero-filled two or more at once (one zero alone is real: "I paid it off", "I'm out of plywood").
@@ -48,8 +49,10 @@ _GENERIC = frozenset({"item", "thing", "entry", "record", "new item", "new entry
 
 
 def is_placeholder(value, key: str = "") -> bool:
-    """Pure logic. Whether a value is a placeholder, not something he said ("null", "N/A", "untitled", ""); "none"
-    too where a date, a time or a number goes (`key`)."""
+    """Pure logic. Whether a value is a placeholder, not something he said: a JSON null, "null", "N/A", "untitled",
+    ""; "none" too where a date, a time or a number goes (`key`)."""
+    if value is None:
+        return True
     if not isinstance(value, str):
         return False
     said = " ".join(value.lower().split()).strip(" .")

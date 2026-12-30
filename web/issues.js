@@ -70,7 +70,7 @@
           (navigator.clipboard ? navigator.clipboard.writeText(p.report) : Promise.reject()).then(() => say("Copied."), () => say("Select the text to copy it."));
         }),
         el("p", { class: "dim" }, "Claude reads this on your PC and turns each issue into a test before fixing it. It stays on your devices."),
-        el("pre", { class: "fx-report" }, p.report)) : null,
+        el("pre", { class: "fx-report", tabindex: "0", role: "region", "aria-label": "Fix report" }, p.report)) : null,
       done.length ? section("Fixed And Ignored", null, el("div", { class: "fx-list" }, done.map(issue))) : null].filter(Boolean));
   });
 })();

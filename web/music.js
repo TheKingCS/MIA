@@ -159,7 +159,7 @@
       const playing = now.track === id;
       // The canvas's song row: tap it to play; title and artist, its length on the right; the one playing in cyan.
       return el("div", { class: "music-row" + (playing ? " playing" : ""), "data-id": id },
-        el("button", { type: "button", class: "mu-song", "aria-label": "Play " + t.title, onclick: () => play(ids, i) },
+        el("button", { type: "button", class: "mu-song", onclick: () => play(ids, i) },
           el("span", { class: "mu-titles" }, el("span", { class: "mu-title" }, t.title), el("span", { class: "mu-artist" }, [t.artist, t.album].filter(Boolean).join(" · "))),
           el("span", { class: "mu-len" }, t.duration || "")),
         extra ? extra(t) : null);
