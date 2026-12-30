@@ -353,7 +353,8 @@ class Runtime(BackgroundJobs, AssistantTools):
     def __init__(self, config: Optional[ConfigManager] = None, events: Optional[EventBus] = None,
                  take_lock: bool = True) -> None:
         """Builds MIA without starting anything: the one-MIA lock for this data folder (RuntimeError when another MIA
-        holds it), a restore chosen before the restart, the config, the event bus, the store lock, every service,
+        holds it), a restore chosen before the restart, the sweep of temporary files a forced stop left part way
+        through a save (core/atomic_write.sweep_leftovers), the config, the event bus, the store lock, every service,
         the tools and the schedule. `take_lock=False` is for tests on a temporary folder."""
         from core import instance_lock
         from core.backup_manager import apply_pending_restore
@@ -363,6 +364,9 @@ class Runtime(BackgroundJobs, AssistantTools):
             if not instance_lock.acquire():
                 raise RuntimeError("MIA is already running on this data folder.")
             apply_pending_restore()  # before anything has read its files
+            from core.atomic_write import sweep_leftovers
+
+            sweep_leftovers()  # temporary files a forced stop left part way through a save (D-020)
         context = AppContext(config=config or ConfigManager(), events=events or EventBus())
         context.store_lock = StoreLock()  # shared with the phone server (server/app.py)
         build_services(context)

@@ -40,15 +40,22 @@ per file, replaced by the next such write, and removed after
 PREV_KEEP_DAYS so a deliberate clear-out doesn't linger). (b) On
 Windows the replace fails with PermissionError while another reader
 holds the file open, so it is retried a few times before giving up.
+
+A write killed between making its temporary file and the replace (a power cut, a forced stop) leaves that
+`.<name>.<8 letters>.tmp` behind; the store itself is untouched. `sweep_leftovers()`, called once at start while
+MIA holds its instance lock (core/application.py, core/runtime.py), removes the ones older than LEFTOVER_AGE, so
+they don't pile up (D-020 in docs/qa/DEFECT_REGISTER.md).
 """
 
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import tempfile
 import time
 from pathlib import Path
+from typing import Optional
 
 # A file this size or larger that a write would shrink to under half keeps its old contents (guard a).
 PREV_MIN_BYTES = 512
@@ -56,6 +63,30 @@ PREV_MIN_BYTES = 512
 PREV_KEEP_DAYS = 3
 # Attempts at the replace while another reader holds the file (guard b), with a growing pause between.
 REPLACE_ATTEMPTS = 5
+
+
+LEFTOVER_AGE = 600  # seconds: an atomic write's temporary file older than this was left by a write that never finished
+_LEFTOVER = re.compile(r"^\..+\.[a-z0-9_]{8}\.tmp$")
+
+
+def sweep_leftovers(root: Optional[Path] = None, older_than: float = LEFTOVER_AGE) -> int:
+    """Removes the temporary files that atomic writes killed part way left under `root` (the data folder by
+    default), only those older than `older_than` seconds, so a write in progress is never touched; how many went.
+    Never raises: a file it can't remove stays for the next start."""
+    from core.data_root import DATA_DIR
+
+    root = Path(root) if root is not None else DATA_DIR
+    if not root.is_dir():
+        return 0
+    cutoff, gone = time.time() - older_than, 0
+    for path in root.rglob(".*.tmp"):
+        try:
+            if _LEFTOVER.match(path.name) and path.is_file() and path.stat().st_mtime < cutoff:
+                path.unlink()
+                gone += 1
+        except OSError:
+            continue
+    return gone
 
 
 def prev_path(path: Path) -> Path:
