@@ -308,7 +308,9 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         """Builds the whole app before anything is shown: the Qt application and fonts, the one-MIA-per-data-folder
         check (core/instance_lock.py: a second copy hands its launch to the Windows app's running copy, else says so,
         and quits), a restore chosen before the restart
-        (core/backup_manager.apply_pending_restore, before anything reads its files), config, the event bus, the store
+        (core/backup_manager.apply_pending_restore, before anything reads its files), the sweep of every temporary
+        file a forced stop left part way through a save (core/atomic_write.sweep_leftovers; nothing else can be
+        writing then), config, the event bus, the store
         lock shared with the phone server (each scheduled job runs under it or waits) and AppContext, the
         theme, then every core service onto the context through core/runtime.build_services (the same function the
         headless runtime uses: profiles and households, each store, the model, voice, the communication gate, the
@@ -344,6 +346,9 @@ class MIAApplication(BackgroundJobs, AssistantTools):
         from core.backup_manager import apply_pending_restore
 
         apply_pending_restore()  # a restore chosen before the restart, before anything has read its files
+        from core.atomic_write import sweep_leftovers
+
+        sweep_leftovers(older_than=0)  # a forced stop's half-saved temp files: under the lock nothing else writes (D-020)
         self.config = ConfigManager()
         self.events = EventBus()
         self.context = AppContext(config=self.config, events=self.events)

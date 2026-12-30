@@ -17,6 +17,7 @@ stay inside it (no "..", no absolute paths, no links out).
 
 from __future__ import annotations
 
+import os
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -106,15 +107,16 @@ class MyFiles:
 
     def listing(self, folder: str = "") -> dict:
         """One folder's contents for the screen: its subfolders (with how many things each holds) and files (kind, size,
-        when changed), links left out, the breadcrumb trail, and how much the whole folder uses.
+        when changed), links and an upload a forced stop left part way (a hidden `.part`) left out, the breadcrumb
+        trail, and how much the whole folder uses.
         """
         here = self.resolve(folder)
         if not here.is_dir():
             raise ValueError("That folder isn't there anymore.")
         folders, files = [], []
         for entry in sorted(here.iterdir(), key=lambda p: p.name.lower()):
-            if entry.is_symlink():
-                continue
+            if entry.is_symlink() or (entry.name.startswith(".") and entry.name.endswith(".part")):
+                continue  # a link out, or an upload a forced stop left part way (`save`)
             stat = entry.stat()
             when = datetime.fromtimestamp(stat.st_mtime).date().isoformat()
             if entry.is_dir():
@@ -143,7 +145,9 @@ class MyFiles:
         return target.name
 
     def save(self, folder: str, name: str, data: bytes) -> str:
-        """Saves an upload; a name already used gets " (2)" added."""
+        """Saves an upload; a name already used gets " (2)" added. It's written whole to a hidden `.<name>.part` beside it
+        and then put in place, so a forced stop part way leaves no half file under the name (D-019); a `.part` left
+        that way is never listed."""
         if len(data) > MAX_UPLOAD:
             raise ValueError("That file is over 50 MB.")
         here = self.resolve(folder)
@@ -154,7 +158,16 @@ class MyFiles:
         while target.exists():
             target = here / f"{Path(name).stem} ({n}){Path(name).suffix}"
             n += 1
-        target.write_bytes(data)
+        part = target.with_name(f".{target.name}.part")  # written whole first, then put in place (D-019)
+        try:
+            with part.open("wb") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(part, target)
+        except BaseException:
+            part.unlink(missing_ok=True)
+            raise
         _changed()
         return self.relative(target)
 

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3237 files, 610,648 lines; 3237 files describe themselves; 30,414 of 30,561 classes and functions are documented.
+3238 files, 610,860 lines; 3238 files describe themselves; 30,425 of 30,572 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,663 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,768 lines; 13,870 of 13,948 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1840 files, 184,062 lines; 14,095 of 14,164 classes and functions documented
+1841 files, 184,169 lines; 14,103 of 14,172 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1469,6 +1469,7 @@
 - `tests/test_council_session.py`: Council Mode through the glasses (T-0035, core/council_session.py): opened and closed by voice, members addressed by name the way speech recognition hears them, answers arriving as cards with who's speaking and in what voice.
 - `tests/test_crafting.py`: Crafting recipes (DEC-0030 phase B): the smallest real end-to-end workflow. A recipe → what's short → a shopping list → receive what you bought → build it → photos → sell it → the build's real profit. Inventory has to add up, nothing doubles on retry, and every step can be undone.
 - `tests/test_crafts_clay_sweep.py`: A crafts sweep (2026-12-12): forty clay, pottery, candle, basket, ink, paint, broom and folk-craft questions through whole turns; twenty-nine had gone to the model.
+- `tests/test_crash_leftovers.py`: What a forced stop part way through a save leaves, and how MIA deals with it (the certification checks C11-T05, C14-T05 and C15-T01, docs/qa/DEFECT_REGISTER.md D-019, D-020, D-021): an atomic write's leftover temporary file is swept once it's old enough, and at MIA's start however fresh it is, an up
 - `tests/test_creations.py`: ACAF's first working demonstration (DEC-0088 to DEC-0091): from one sentence about information MIA has no screen for, she makes a record set and a screen, checked, previewed, published on approval, used, undone and rolled back, all through her own design system and the action contract; and the same 
 - `tests/test_crop_rotation.py`: Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round; a bed whose newest plan repeats last plan's family is named; beds go
 - `tests/test_cross_domain.py`: Cross-domain reasoning (build plan step 8): questions that span apps gather several plans onto one sheet; "can I afford it and still hit my freedom date" is worked out by the freedom plan twice; every plan answer says how sure it can be, from the sheet, and answers.calibration checks that "sure" is 
