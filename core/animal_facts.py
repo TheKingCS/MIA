@@ -988,7 +988,7 @@ STOCK = (
      "from chickens that carry it without getting sick. Signs: droopy, sleepy birds with sulfur-yellow droppings, "
      "dying within days. There's no approved treatment for meat birds in the US now, so prevention is it: turkeys kept "
      "off chicken ground, clean dry litter, and the chickens wormed. Call a vet or the state poultry lab on a loss."),
-    (r"\bquail\b[^?]*\b(?:space|room|how big|square f(?:ee|oo)t|cage size)\b|\b(?:space|room)\b[^?]*\bquail\b",
+    (r"\bquail\b[^?]*\b(?:space|room|how big|square f(?:ee|oo)t|cage size)\b|\b(?:space|room)\b[^?]*\bquail\b|\bhow many quail\b[^?]*\b(?:per|in an?|to an?|for an?)\b[^?]*\b(?:cages?|hutch(?:es)?|pens?|coops?)\b",  # per cage: sweep 543
      "Quail (Coturnix) need about 1 square foot each in a cage or hutch, more if they're kept on the "
      "ground, with a low roof (about 12 in, or a soft netting top) since they flush straight up and hurt their heads. "
      "Wire floors with a smaller mesh, a dust bath, and some cover to hide in keep them calm."),
@@ -2503,10 +2503,19 @@ FOWL_TWO = (
      "A broad-breasted turkey: toms reach about 35 to 45 lb live at 18 to 20 weeks, hens about 16 to 25 lb at "
      "14 to 16 weeks; dressed about 80% of that. Left longer they get too heavy for their legs, so butcher on "
      "time."),
-    (r"\b(?:age|old|when)\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bbutcher\w*\b[^?]*\bturkeys?\b[^?]*\b(?:age|old|when)\b",
+    (r"\b(?:age|old|when)\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bbutcher\w*\b[^?]*\bturkeys?\b[^?]*\b(?:age|old|when)\b|"
+     r"\bweight\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bturkeys?\b[^?]*\bbutcher\w* weight\b",  # weight: sweep 543
      "Butchering a turkey: broad-breasted at about 14 to 20 weeks (hens earlier, toms later), heritage at about"
-     " 24 to 28 weeks, when they've filled out. Take feed away 12 hours before, but not water."),
-    (r"\bquail\b[^?]*\b(?:outside|outdoors)\b[^?]*\bwinter\b|\bquail\b[^?]*\bin (?:the )?(?:winter|cold)\b",
+     " 24 to 28 weeks, when they've filled out. Broad-breasted hens dress out about 14 to 18 lb and toms 25 to "
+     "35 lb by then (heritage birds 10 to 20 lb). Take feed away 12 hours before, but not water."),
+    # sweep 543: turkeys in the cold (the model's)
+    (r"^(?![^?]*\b(?:thaw\w*|cook\w*|roast\w*|brin\w*|frozen|fridge|refrigerat\w*|oven|smok\w*|carv\w*|meat|leftovers?|deep fr\w*|fryer|cooler|garage|thanksgiving|dinner)\b)"
+     r"(?:[^?]*\bhow cold\b[^?]*\bturkeys?\b|[^?]*\bturkeys?\b[^?]*\b(?:too cold|in (?:the )?(?:winter|cold)|warm in winter)\b)",
+     "Turkeys handle cold well once feathered, down to about 0 F and below, if they're dry and out of the wind: a "
+     "roofed, draft-free shelter with roosts (they like to perch high, and many will roost outside on a fence if "
+     "you let them), dry bedding and water that doesn't freeze. Watch the snoods and wattles of toms for frostbite "
+     "in hard cold. Poults need heat (about 95 F the first week) until they're feathered, around 6 to 8 weeks."),
+    (r"\bquail\b[^?]*\b(?:outside|outdoors)\b[^?]*\bwinter\b|\bquail\b[^?]*\bin (?:the )?(?:winter|cold)\b|\bhow cold\b[^?]*\bquail\b|\bquail\b[^?]*\btoo cold\b",  # how cold: sweep 543
      "Quail in winter: Coturnix handle cold down to about freezing if they're dry and out of the wind: a "
      "covered, draft-free hutch with three closed sides, deep dry bedding and water that doesn't freeze. In "
      "hard cold (below about 20 F) give them more shelter or bring them in. They need 14 hours of light to keep"

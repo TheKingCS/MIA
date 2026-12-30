@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 543: turkeys and quail (the model's): core/animal_facts' new turkeys-in-the-cold row and its butcher,
+    # quail-in-winter and quail-space rows (widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what weight (?:do|should) (?:you|i|we) butcher (?:a )?turkeys?|how cold is too cold for (?:my |the )?(?:turkeys?|quail)|how many quail (?:per|in an?|to an?) (?:cage|hutch|pen|coop))\s*[?.!]*\s*$", re.I), True),
     # sweep 542: ducks and geese (the model's): core/animal_facts' new waterfowl minerals and geese per acre rows,
     # and its older goose laying row (how much a duck should eat widens lay_rate's route below)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:ducks?|geese|goose) need|"
