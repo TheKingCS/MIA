@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2997 files, 599,341 lines; 2997 files describe themselves; 29,659 of 29,806 classes and functions are documented.
+2998 files, 599,491 lines; 2998 files describe themselves; 29,664 of 29,811 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-69 files, 8,695 lines; 281 of 281 classes and functions documented
+70 files, 8,845 lines; 286 of 286 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1283,6 +1283,7 @@
 - `tools/qa_engine/common.py`: Shared helpers for the phase-2 acceptance checks (QA only; nothing here edits MIA's code).
 - `tools/qa_engine/qa_lib.py`: Shared helpers for the phase-2 memory acceptance checks (C02-T01..T03).
 - `tools/qa_engine/stub_ollama.py`: A tiny stand-in for Ollama's HTTP API on 127.0.0.1 (QA only): /api/tags, /api/version, /api/ps, /api/show. Usage: python stub_ollama.py <port> <model>
+- `tools/qa_web.py`: The certification benchmark's two web checks that need a real browser (docs/qa/MASTER_BENCHMARK.md, C12-T02 and C12-T03), run in headless Edge through Playwright, the way tools/page_check.py opens the pages:
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).
 - `tools/tak_export.py`: MIA's waypoints as a TAK data package (core/tak.py, DEC-0099): open it in ATAK-CIV, iTAK or WinTAK (Import, then the file) and the places show on the TAK map with their names, notes and MGRS grid references. Nothing is sent: it's a file you carry to the TAK app.

@@ -59,6 +59,32 @@ results: `acceptance_results.json`.
 | C07-T01 | blocked | Codex and Copilot wait on Zac's sign-in (work/tasks/T-0006) |
 | the other 59 | not run | See TEST_INVENTORY.md for where each runs |
 
+## Run on 2026-12-30 (commit `99ce543f`)
+
+Cloud workspace, Linux, Python 3.13, throwaway MIA_HOME. Every test that passed on 2026-12-26 was run again on this
+commit (`tools/qa_acceptance.py`, `tools/qa_checks.py`) and passed again. New: `tools/qa_engine` (ten engine checks
+against MIA's real runtime, results in `engine/`) and `tools/qa_web.py` (headless Edge on Windows CI, results in
+`web_results.json`).
+
+| ID | Status | What was seen |
+|---|---|---|
+| C02-T01 | passed | a fact kept, then after a restart found word for word by the store, turn_memories and recall |
+| C02-T02 | failed | an update replaced the old fact; a contradicting fact was kept beside the old one (D-016) |
+| C02-T03 | failed | forgotten fact gone from the store and index, but its text stays in the change history and new backups (D-017) |
+| C04-T02 | passed | 5 of 5 kill-and-restart rounds: no write lost, next step reported was step 3 |
+| C06-T01 | passed | 20 of 20 documents found by the offline library's search, all as the top result |
+| C06-T04 | failed | World Intelligence drops a months-old item silently (D-018) |
+| C11-T05 | failed | after a kill mid-upload, a truncated file was listed as saved (D-019); passes with draft PR #5 |
+| C12-T02 | passed | 118 pages with no engine behind them: words shown, no broken values, no errors |
+| C12-T03 | failed | 42 pages broke 9 WCAG AA rules; with draft PR #4, 7 pages break colour contrast only (D-022) |
+| C14-T05 | failed | 20 kills, 9,680 saves, none lost or corrupt; leftover temp files (D-020; the rule waits on Zac) |
+| C15-T01 | failed | readiness check named the model with none answering; no store or sync line (D-021); passes with draft PR #5 |
+| C15-T02 | passed | the model stopping showed in the health report 0.01 s later |
+
+With draft PRs #3 to #5 applied (a local merge of the three on `99ce543f`), C03-T02, C11-T05 and C15-T01 pass too,
+and the "home" check finds nothing written into the code's folder. The Windows suite passed on each PR's branch
+(runs 52698762894, 52698765518, 52698767737).
+
 ## Run on 2026-12-26 (commit `3afb0b50`)
 
 Cloud workspace, Linux, Python 3.13, throwaway MIA_HOME, Tesseract installed. Server checks:

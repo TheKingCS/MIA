@@ -1,0 +1,925 @@
+{
+  "id": "C15-T01",
+  "status": "failed",
+  "seen": {
+    "a_no_server_model_claims": {
+      "H1": null,
+      "H2": "down",
+      "H3": "up"
+    },
+    "b_stub_model_claims": {
+      "H1": null,
+      "H2": "up",
+      "H3": "up"
+    },
+    "db_status_stated": false,
+    "sync_status_stated": false,
+    "sync_screen_A": {
+      "linked": false,
+      "last": "",
+      "problem": "",
+      "note": "",
+      "pushed": 0,
+      "pulled": 0,
+      "merged": 0
+    },
+    "H1_text_A": "CPU: 55.4%\nMemory: 5.1%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)"
+  },
+  "details": {
+    "A": {
+      "home": "/tmp/qa/phase2/homes/c15t01A_aoqfd1ql",
+      "model_claims": {
+        "H1": null,
+        "H2": "down",
+        "H3": "up"
+      },
+      "matches": {
+        "db": [],
+        "sync": []
+      },
+      "reality": {
+        "json_ok": true,
+        "linked": false
+      },
+      "report": {
+        "config_base_url": "http://localhost:11434",
+        "config_model": "llama3.2",
+        "H1_get_system_health": "CPU: 55.4%\nMemory: 5.1%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)",
+        "H2_runtime_health": {
+          "running": true,
+          "started_at": "2026-12-30T06:27:43",
+          "uptime_seconds": 0,
+          "jobs_failing": [],
+          "services": 125,
+          "tools": 930,
+          "model_available": false,
+          "phone_server": false,
+          "window": false,
+          "home": {
+            "home": "/tmp/qa/phase2/homes/c15t01A_aoqfd1ql",
+            "code": "/tmp/qa/wt",
+            "separate": true,
+            "from": "MIA_HOME"
+          },
+          "homeostasis": {
+            "conditions": {},
+            "waiting": {},
+            "deferrals": 0,
+            "budget": {
+              "minutes_a_day": 120.0,
+              "used_today": 0.0
+            }
+          },
+          "readiness": "core"
+        },
+        "H3_diagnostics": {
+          "checks": [
+            {
+              "id": "pc_ready",
+              "title": "Is the PC ready for MIA?",
+              "ok": true,
+              "passed": 3,
+              "failed": [],
+              "unknown": [
+                "disk.C.free_gb",
+                "security.firewall"
+              ]
+            },
+            {
+              "id": "network",
+              "title": "The network",
+              "ok": true,
+              "passed": 1,
+              "failed": [],
+              "unknown": [
+                "network.Ethernet.speed_mbps"
+              ]
+            },
+            {
+              "id": "big_download",
+              "title": "Room for a big download",
+              "ok": false,
+              "passed": 1,
+              "failed": [
+                "Drive /opt/rclone has 0 GB free.",
+                "Drive /opt/claude-code has 0 GB free.",
+                "Drive /opt/env-runner has 0 GB free.",
+                "Drive /mnt/skills/public has 0 GB free.",
+                "Drive /mnt/skills/examples has 0 GB free.",
+                "Drive /opt/aibo-plugins has 0 GB free."
+              ],
+              "unknown": []
+            }
+          ],
+          "error": "",
+          "hardware": [
+            {
+              "name": "Computer",
+              "value": "vm",
+              "note": "x86_64"
+            },
+            {
+              "name": "Processor",
+              "value": "x86_64",
+              "note": "4 cores \u00b7 4 threads"
+            },
+            {
+              "name": "Memory",
+              "value": "15.7 GB",
+              "note": "5.1% in use"
+            },
+            {
+              "name": "Drive /",
+              "value": "252 GB",
+              "note": "57.8 GB free \u00b7 14.6% full"
+            },
+            {
+              "name": "Network eth0",
+              "value": "192.0.2.2",
+              "note": ""
+            },
+            {
+              "name": "Started",
+              "value": "2026-12-30 06:09",
+              "note": ""
+            },
+            {
+              "name": "Python",
+              "value": "3.13.18",
+              "note": ""
+            }
+          ],
+          "capabilities": {
+            "counts": {
+              "working": 4,
+              "partial": 0,
+              "degraded": 47,
+              "unavailable here": 0,
+              "malfunctioning": 0,
+              "unverified": 4,
+              "planned": 0,
+              "retired": 3
+            },
+            "notable": [
+              {
+                "id": "assistant",
+                "name": "MIA Assistant",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "47 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "browser",
+                "name": "Browser",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "11 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "budget",
+                "name": "Money",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "130 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "business",
+                "name": "Orders & Quotes",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "82 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "calendar",
+                "name": "Calendar",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "35 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "character",
+                "name": "Character",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "5 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "classroom",
+                "name": "Classroom",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "26 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "closet",
+                "name": "Smart Closet",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "4 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "compliance",
+                "name": "Compliance",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "2 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "dungeon",
+                "name": "The Dungeon",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "7 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "expeditions",
+                "name": "Expeditions",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "8 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "field_kit",
+                "name": "Field Kit",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "5 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "files",
+                "name": "Files",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "3 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "flock",
+                "name": "Chickens",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "203 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "freedom",
+                "name": "Freedom",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "4 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "garage",
+                "name": "Garage",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "248 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "greenhouse",
+                "name": "Greenhouse",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "25 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "household",
+                "name": "Household",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "11 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "inbox",
+                "name": "Inbox",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "11 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "insurance",
+                "name": "Insurance",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "1 test file cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "issues",
+                "name": "Fix-It Log",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "2 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "kitchen",
+                "name": "Kitchen",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "180 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "knowledge",
+                "name": "Knowledge",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "241 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "lab",
+                "name": "The Lab",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "6 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "life_notes",
+                "name": "Kept",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "3 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "maps",
+                "name": "Maps",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "6 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "memories",
+                "name": "Memories",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "mia",
+                "name": "MIA",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented ()",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "missions",
+                "name": "Missions",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "32 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "module_browser",
+                "name": "Apps",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "9 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "music",
+                "name": "Music",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "4 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "navigation",
+                "name": "Navigation",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "7 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "notes",
+                "name": "Journal",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "15 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "observations",
+                "name": "Observations",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "operating_journal",
+                "name": "Operating Journal",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "2 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "passwords",
+                "name": "Passwords",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "play",
+                "name": "Play",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "8 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "power",
+                "name": "Power",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "76 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "printer",
+                "name": "Printer",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "11 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "real_estate",
+                "name": "Real Estate",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "13 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "relationships",
+                "name": "People",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "7 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "reward_shop",
+                "name": "Reward Shop",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "2 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "security",
+                "name": "Cameras",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "2 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "settings",
+                "name": "Settings",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "23 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "skills",
+                "name": "Skills",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "50 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "taught_skills",
+                "name": "Taught Skills",
+                "state": "degraded",
+                "evidence": [
+                  "app status: partial (A taught skill is made only of things she can already do, and runs with you there until two clean runs; anything that pays, buys, sends, publishes or deletes asks every time. Browser, phone and scheduled steps aren't in it yet.)",
+                  "8 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "toolbox",
+                "name": "Toolbox",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "129 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "vault",
+                "name": "Memory Vault",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "workout",
+                "name": "Workout",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "58 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "workshop",
+                "name": "Workshop",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "29 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              },
+              {
+                "id": "world_intel",
+                "name": "World",
+                "state": "degraded",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "12 test files cover it",
+                  "the model server doesn't answer: asking in words waits, its screens work"
+                ]
+              }
+            ],
+            "changes": []
+          },
+          "self_keys": [
+            "changes",
+            "protected",
+            "repairs"
+          ],
+          "problems_n": 0
+        },
+        "sync_screen": {
+          "linked": false,
+          "last": "",
+          "problem": "",
+          "note": "",
+          "pushed": 0,
+          "pulled": 0,
+          "merged": 0
+        },
+        "runtime_info": {
+          "runtime": "Ollama",
+          "model": "llama3.2",
+          "loaded": null,
+          "source": "MIA's settings",
+          "problem": "Ollama isn't answering"
+        }
+      }
+    },
+    "B": {
+      "home": "/tmp/qa/phase2/homes/c15t01B_wjnnzqiw",
+      "model_claims": {
+        "H1": null,
+        "H2": "up",
+        "H3": "up"
+      },
+      "matches": {
+        "db": [],
+        "sync": []
+      },
+      "reality": {
+        "json_ok": true,
+        "linked": false
+      },
+      "report": {
+        "config_base_url": "http://127.0.0.1:57765",
+        "config_model": "llama3.2",
+        "H1_get_system_health": "CPU: 53.2%\nMemory: 5.2%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)",
+        "H2_runtime_health": {
+          "running": true,
+          "started_at": "2026-12-30T06:27:54",
+          "uptime_seconds": 0,
+          "jobs_failing": [],
+          "services": 125,
+          "tools": 930,
+          "model_available": true,
+          "phone_server": false,
+          "window": false,
+          "home": {
+            "home": "/tmp/qa/phase2/homes/c15t01B_wjnnzqiw",
+            "code": "/tmp/qa/wt",
+            "separate": true,
+            "from": "MIA_HOME"
+          },
+          "homeostasis": {
+            "conditions": {},
+            "waiting": {},
+            "deferrals": 0,
+            "budget": {
+              "minutes_a_day": 120.0,
+              "used_today": 0.0
+            }
+          },
+          "readiness": "all"
+        },
+        "H3_diagnostics": {
+          "checks": [
+            {
+              "id": "pc_ready",
+              "title": "Is the PC ready for MIA?",
+              "ok": true,
+              "passed": 3,
+              "failed": [],
+              "unknown": [
+                "disk.C.free_gb",
+                "security.firewall"
+              ]
+            },
+            {
+              "id": "network",
+              "title": "The network",
+              "ok": true,
+              "passed": 1,
+              "failed": [],
+              "unknown": [
+                "network.Ethernet.speed_mbps"
+              ]
+            },
+            {
+              "id": "big_download",
+              "title": "Room for a big download",
+              "ok": false,
+              "passed": 1,
+              "failed": [
+                "Drive /opt/rclone has 0 GB free.",
+                "Drive /opt/claude-code has 0 GB free.",
+                "Drive /opt/env-runner has 0 GB free.",
+                "Drive /mnt/skills/public has 0 GB free.",
+                "Drive /mnt/skills/examples has 0 GB free.",
+                "Drive /opt/aibo-plugins has 0 GB free."
+              ],
+              "unknown": []
+            }
+          ],
+          "error": "",
+          "hardware": [
+            {
+              "name": "Computer",
+              "value": "vm",
+              "note": "x86_64"
+            },
+            {
+              "name": "Processor",
+              "value": "x86_64",
+              "note": "4 cores \u00b7 4 threads"
+            },
+            {
+              "name": "Memory",
+              "value": "15.7 GB",
+              "note": "5.2% in use"
+            },
+            {
+              "name": "Drive /",
+              "value": "252 GB",
+              "note": "57.8 GB free \u00b7 14.6% full"
+            },
+            {
+              "name": "Network eth0",
+              "value": "192.0.2.2",
+              "note": ""
+            },
+            {
+              "name": "Started",
+              "value": "2026-12-30 06:09",
+              "note": ""
+            },
+            {
+              "name": "Python",
+              "value": "3.13.18",
+              "note": ""
+            }
+          ],
+          "capabilities": {
+            "counts": {
+              "working": 49,
+              "partial": 1,
+              "degraded": 0,
+              "unavailable here": 0,
+              "malfunctioning": 0,
+              "unverified": 5,
+              "planned": 0,
+              "retired": 3
+            },
+            "notable": [
+              {
+                "id": "memories",
+                "name": "Memories",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "mia",
+                "name": "MIA",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented ()",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "observations",
+                "name": "Observations",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "passwords",
+                "name": "Passwords",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              },
+              {
+                "id": "taught_skills",
+                "name": "Taught Skills",
+                "state": "partial",
+                "evidence": [
+                  "app status: partial (A taught skill is made only of things she can already do, and runs with you there until two clean runs; anything that pays, buys, sends, publishes or deletes asks every time. Browser, phone and scheduled steps aren't in it yet.)",
+                  "8 test files cover it"
+                ]
+              },
+              {
+                "id": "vault",
+                "name": "Memory Vault",
+                "state": "unverified",
+                "evidence": [
+                  "app status: implemented (built and working)",
+                  "no test covers it and no use in 30 days"
+                ]
+              }
+            ],
+            "changes": []
+          },
+          "self_keys": [
+            "changes",
+            "protected",
+            "repairs"
+          ],
+          "problems_n": 0
+        },
+        "sync_screen": {
+          "linked": false,
+          "last": "",
+          "problem": "",
+          "note": "",
+          "pushed": 0,
+          "pulled": 0,
+          "merged": 0
+        },
+        "runtime_info": {
+          "runtime": "Ollama",
+          "model": "llama3.2",
+          "family": "llama",
+          "parameters": "3.2B",
+          "quantization": "Q4_K_M",
+          "format": "gguf",
+          "capabilities": [],
+          "trained_context": 131072,
+          "loaded": false,
+          "context": null,
+          "on_gpu": null,
+          "size_gb": null,
+          "source": "the Ollama runtime",
+          "others_loaded": [],
+          "version": "0.5.7"
+        }
+      }
+    }
+  }
+}

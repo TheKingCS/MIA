@@ -6,11 +6,12 @@ works out the score from it. This file explains the rules. Baseline: commit `ed0
 
 ## Current score
 
-**240 / 1000, Incomplete, not certifiable** (2026-12-26, commit `3afb0b50`). 19 tests passed with evidence, 3 failed
-(one of them a security test), 5 are blocked and 45 haven't run. It was 15 at the first baseline (2026-12-21) and
-120 on 2026-12-22. The number says how much is *verified against acceptance criteria*, not how much is built: the
-code also has over 23,000 passing unit and integration tests (TEST_RESULTS.md), which prove Level 1 for most areas
-and Level 2 where a test drives the real thing.
+**310 / 1000, Incomplete, not certifiable** (2026-12-30, commit `99ce543f`). 24 tests passed with evidence, 10 failed
+(one of them a security test), 2 are blocked and 36 haven't run. Three draft pull requests (#3, #4, #5) fix five of the
+failures; once they're merged and re-run, the score would be 345. It was 15 at the first baseline (2026-12-21), 120 on
+2026-12-22 and 240 on 2026-12-26. The number says how much is *verified against acceptance criteria*, not how much is
+built: the code also has over 23,000 passing unit and integration tests (TEST_RESULTS.md), which prove Level 1 for most
+areas and Level 2 where a test drives the real thing.
 
 ## Categories and weights
 

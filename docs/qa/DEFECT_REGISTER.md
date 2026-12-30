@@ -18,12 +18,20 @@ in Zac's private audit report, not in the repo.*
 | D-007 | Flaky test: `test_today.py::test_assistant_phone_and_home_card` (12- vs 24-hour time) | Low | Open | CI run 50709100257 |
 | D-008 | Standalone `mia-homestead` repo is frozen at 2026-10-01 and differs from `homestead/` in 21 files | Informational | Open | Repository audit |
 | D-009 | Deprecated calls: `datetime.utcnow()`, Starlette status names, `import piper` | Informational | Open | CI warnings |
-| D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Open | Acceptance run 2026-12-22 |
+| D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Fix in draft PR #3 (Windows suite passed, 2026-12-30) | Acceptance run 2026-12-22 |
 | D-011 | `/api/insurance/read` answers 500 to a body that isn't a document | Low | Resolved (no 500 on 3afb0b50, C11-T02, 2026-12-26) | C11-T02 |
-| D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Open | C03-T02, 2026-12-26 |
-| D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Open | C13-T05, 2026-12-26 |
+| D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Fix in draft PR #3 (C03-T02 passes with it) | C03-T02, 2026-12-26 |
+| D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Fix in draft PR #3 | C13-T05, 2026-12-26 |
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
 | D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Open (needs Zac's review of the 7) | C03-T05, 2026-12-26 |
+| D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
+| D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Open (needs a decision) | C02-T03, 2026-12-30 |
+| D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
+| D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fix in draft PR #5 (C11-T05 passes with it) | C11-T05, 2026-12-30 |
+| D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fix in draft PR #5 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
+| D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fix in draft PR #5 (C15-T01 passes with it) | C15-T01, 2026-12-30 |
+| D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Open (the designer's call) | C12-T03, 2026-12-30 |
+| D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -144,4 +152,39 @@ in Zac's private audit report, not in the repo.*
   add_order and order_status (records in his business book) and remove_file_from_chat_project (takes a file off a
   project's list). Reading them, none pays, sends or deletes. The check stays failed until Zac decides whether these
   tiers are right; the test isn't changed to pass them.
+
+## D-016: A contradicting fact is kept beside the old one
+
+- **Reproduce:** `remember_this` "My truck is red.", then "My truck is blue."; both stay current and `turn_memories`
+  for "What color is my truck?" returns both (tools/qa_engine/c02_t02.py).
+- **Root cause:** `core/user_memory_manager.add_memory` only refuses an exact repeat (`is_duplicate_memory`); nothing
+  notices a contradiction, and nothing sets `holds_until`.
+- **Proposed correction (needs a decision):** when a new fact shares its subject with a kept one and says something
+  else, ask "Should this replace what you told me before?" rather than guess, because two facts about one thing can
+  both be true ("a Ford" and "red").
+
+## D-017: A forgotten memory's text stays in the change history
+
+- **Reproduce:** forget a memory through `memory.forget`; after a restart it's gone from the store and the recall
+  index, but `history/changes.jsonl` holds "Forget: <the fact>" and a blob of the store before the forget, for
+  `KEEP_DAYS` (30), and a new backup carries both (tools/qa_engine/c02_t03.py).
+- **Root cause:** `core/actions.py` writes the card's sentence into the lasting history, and
+  `core/change_history.py` keeps the before-copy, so that "undo that" works.
+- **Proposed correction (needs a decision):** a forget is a privacy act, so its history line could say "Forgot a
+  memory" without the text and keep no before-copy, at the cost of the forget being undoable only for a short while.
+
+## D-018: World Intelligence drops old items silently
+
+- **Reproduce:** a feed item published months ago and one from today; only today's is kept, and nothing tells the
+  person about the old one (tools/qa_engine/c06_t04.py).
+- **Root cause:** `core/world_intel.run_watch` skips any item older than 14 days.
+- **Proposed correction (needs a decision):** either keep dropping old news (and change the test to what MIA should
+  flag), or show an old item once, marked with its date as possibly out of date.
+
+## D-019, D-020, D-021
+
+See draft PR #5: an upload is written to a hidden `.part` and put in place; atomic-write leftovers older than ten
+minutes are swept at start; with no model answering the readiness check says so, and `Runtime.health()` gains
+`stores` and `sync`. C14-T05's own rule counts any leftover temp file right after a kill, which no write can avoid,
+so whether a leftover swept at the next start counts is Zac's call.
 

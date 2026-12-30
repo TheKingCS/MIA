@@ -6,7 +6,7 @@ hardware) for the audit and the homestead scenarios. No hardware was tested.*
 
 ## Verdict
 
-**Not complete. 240 / 1000 on the Master Benchmark (2026-12-26), Incomplete, not certifiable.** MIA is very large and its unit and
+**Not complete. 310 / 1000 on the Master Benchmark (2026-12-30), Incomplete, not certifiable.** Three draft pull requests would bring it to 345 once merged. MIA is very large and its unit and
 integration tests pass (23,596 on Windows), but almost nothing has yet been verified against the brief's acceptance
 tests with real execution, and one security finding is open. The score measures evidence, not effort.
 
@@ -24,6 +24,9 @@ tests with real execution, and one security finding is open. The score measures 
 - Intent sorting (98% of the labelled corpus), duplicate memories kept once, overdue tasks surfaced in order, a
   payment waiting for the person's approval, mission objectives done only at their count, the council's call cap,
   encrypted backups that restore, and one shared theme across the web pages (2026-12-26).
+- Memories survive a restart, an interrupted project resumes at the right step after a forced stop, the offline
+  library finds all 20 test documents, a stopped model shows in the health report at once, and every page shows
+  something readable with no engine behind it (2026-12-30).
 
 ## What is assumed, untested or blocked
 

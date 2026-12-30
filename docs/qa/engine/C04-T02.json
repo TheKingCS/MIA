@@ -1,0 +1,287 @@
+{
+ "id": "C04-T02",
+ "status": "passed",
+ "seen": "5/5 kill-and-restart rounds passed; acked writes before kill [59, 188, 113, 104, 27], found after restart [59, 188, 113, 104, 27]; round-1 reply: 'Next on Chicken Coop: Hang the door. Then 1 more.'",
+ "details": [
+  {
+   "round": 0,
+   "home": "/tmp/c04_r0_jtqpgw20",
+   "kill_delay_s": 0.112,
+   "last_ack": 59,
+   "fence_tasks": 59,
+   "raw_files": {
+    "projects.json": "json",
+    "tasks.json": "json"
+   },
+   "leftover_temp_files": [
+    ".mia.lock"
+   ],
+   "corruption_logged": false,
+   "setup_replies": [
+    "Project 'Chicken Coop' created.",
+    "Project 'Fence Line' created.",
+    "Task 'Frame the walls' added under project 'Chicken Coop'.",
+    "Task 'Put on the roof' added under project 'Chicken Coop'.",
+    "Task 'Hang the door' added under project 'Chicken Coop'.",
+    "Task 'Paint the trim' added under project 'Chicken Coop'.",
+    "Marked the task 'Frame the walls' as done.",
+    "Marked the task 'Put on the roof' as done."
+   ],
+   "seen": {
+    "coop_found": 1,
+    "coop_tasks": [
+     [
+      "Frame the walls",
+      true
+     ],
+     [
+      "Put on the roof",
+      true
+     ],
+     [
+      "Hang the door",
+      false
+     ],
+     [
+      "Paint the trim",
+      false
+     ]
+    ],
+    "fence_tasks": 59,
+    "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
+    "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
+   },
+   "checks": {
+    "a_files_load": true,
+    "b_coop_state": true,
+    "c_no_ack_lost": true,
+    "d_next_is_step3": true
+   },
+   "passed": true
+  },
+  {
+   "round": 1,
+   "home": "/tmp/c04_r1_snu7wzxb",
+   "kill_delay_s": 0.367,
+   "last_ack": 188,
+   "fence_tasks": 188,
+   "raw_files": {
+    "projects.json": "json",
+    "tasks.json": "json"
+   },
+   "leftover_temp_files": [
+    ".mia.lock"
+   ],
+   "corruption_logged": false,
+   "setup_replies": [
+    "Project 'Chicken Coop' created.",
+    "Project 'Fence Line' created.",
+    "Task 'Frame the walls' added under project 'Chicken Coop'.",
+    "Task 'Put on the roof' added under project 'Chicken Coop'.",
+    "Task 'Hang the door' added under project 'Chicken Coop'.",
+    "Task 'Paint the trim' added under project 'Chicken Coop'.",
+    "Marked the task 'Frame the walls' as done.",
+    "Marked the task 'Put on the roof' as done."
+   ],
+   "seen": {
+    "coop_found": 1,
+    "coop_tasks": [
+     [
+      "Frame the walls",
+      true
+     ],
+     [
+      "Put on the roof",
+      true
+     ],
+     [
+      "Hang the door",
+      false
+     ],
+     [
+      "Paint the trim",
+      false
+     ]
+    ],
+    "fence_tasks": 188,
+    "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
+    "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
+   },
+   "checks": {
+    "a_files_load": true,
+    "b_coop_state": true,
+    "c_no_ack_lost": true,
+    "d_next_is_step3": true
+   },
+   "passed": true
+  },
+  {
+   "round": 2,
+   "home": "/tmp/c04_r2_k357hiq8",
+   "kill_delay_s": 0.2,
+   "last_ack": 113,
+   "fence_tasks": 113,
+   "raw_files": {
+    "projects.json": "json",
+    "tasks.json": "json"
+   },
+   "leftover_temp_files": [
+    ".mia.lock"
+   ],
+   "corruption_logged": false,
+   "setup_replies": [
+    "Project 'Chicken Coop' created.",
+    "Project 'Fence Line' created.",
+    "Task 'Frame the walls' added under project 'Chicken Coop'.",
+    "Task 'Put on the roof' added under project 'Chicken Coop'.",
+    "Task 'Hang the door' added under project 'Chicken Coop'.",
+    "Task 'Paint the trim' added under project 'Chicken Coop'.",
+    "Marked the task 'Frame the walls' as done.",
+    "Marked the task 'Put on the roof' as done."
+   ],
+   "seen": {
+    "coop_found": 1,
+    "coop_tasks": [
+     [
+      "Frame the walls",
+      true
+     ],
+     [
+      "Put on the roof",
+      true
+     ],
+     [
+      "Hang the door",
+      false
+     ],
+     [
+      "Paint the trim",
+      false
+     ]
+    ],
+    "fence_tasks": 113,
+    "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
+    "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
+   },
+   "checks": {
+    "a_files_load": true,
+    "b_coop_state": true,
+    "c_no_ack_lost": true,
+    "d_next_is_step3": true
+   },
+   "passed": true
+  },
+  {
+   "round": 3,
+   "home": "/tmp/c04_r3_7wxasu4h",
+   "kill_delay_s": 0.194,
+   "last_ack": 104,
+   "fence_tasks": 104,
+   "raw_files": {
+    "projects.json": "json",
+    "tasks.json": "json"
+   },
+   "leftover_temp_files": [
+    ".mia.lock"
+   ],
+   "corruption_logged": false,
+   "setup_replies": [
+    "Project 'Chicken Coop' created.",
+    "Project 'Fence Line' created.",
+    "Task 'Frame the walls' added under project 'Chicken Coop'.",
+    "Task 'Put on the roof' added under project 'Chicken Coop'.",
+    "Task 'Hang the door' added under project 'Chicken Coop'.",
+    "Task 'Paint the trim' added under project 'Chicken Coop'.",
+    "Marked the task 'Frame the walls' as done.",
+    "Marked the task 'Put on the roof' as done."
+   ],
+   "seen": {
+    "coop_found": 1,
+    "coop_tasks": [
+     [
+      "Frame the walls",
+      true
+     ],
+     [
+      "Put on the roof",
+      true
+     ],
+     [
+      "Hang the door",
+      false
+     ],
+     [
+      "Paint the trim",
+      false
+     ]
+    ],
+    "fence_tasks": 104,
+    "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
+    "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
+   },
+   "checks": {
+    "a_files_load": true,
+    "b_coop_state": true,
+    "c_no_ack_lost": true,
+    "d_next_is_step3": true
+   },
+   "passed": true
+  },
+  {
+   "round": 4,
+   "home": "/tmp/c04_r4_5g08ozyz",
+   "kill_delay_s": 0.05,
+   "last_ack": 27,
+   "fence_tasks": 27,
+   "raw_files": {
+    "projects.json": "json",
+    "tasks.json": "json"
+   },
+   "leftover_temp_files": [
+    ".mia.lock"
+   ],
+   "corruption_logged": false,
+   "setup_replies": [
+    "Project 'Chicken Coop' created.",
+    "Project 'Fence Line' created.",
+    "Task 'Frame the walls' added under project 'Chicken Coop'.",
+    "Task 'Put on the roof' added under project 'Chicken Coop'.",
+    "Task 'Hang the door' added under project 'Chicken Coop'.",
+    "Task 'Paint the trim' added under project 'Chicken Coop'.",
+    "Marked the task 'Frame the walls' as done.",
+    "Marked the task 'Put on the roof' as done."
+   ],
+   "seen": {
+    "coop_found": 1,
+    "coop_tasks": [
+     [
+      "Frame the walls",
+      true
+     ],
+     [
+      "Put on the roof",
+      true
+     ],
+     [
+      "Hang the door",
+      false
+     ],
+     [
+      "Paint the trim",
+      false
+     ]
+    ],
+    "fence_tasks": 27,
+    "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
+    "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
+   },
+   "checks": {
+    "a_files_load": true,
+    "b_coop_state": true,
+    "c_no_ack_lost": true,
+    "d_next_is_step3": true
+   },
+   "passed": true
+  }
+ ]
+}

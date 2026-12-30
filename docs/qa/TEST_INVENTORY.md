@@ -1,7 +1,7 @@
 # Test Inventory
 
 *Generated from `docs/qa/benchmark.json` (the source of truth; edit that file, not this table). Updated
-2026-12-26. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
+2026-12-30. Each test's full record (prerequisites, steps, expected and actual outcome, evidence) goes in
 TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run yet, says why), not run.*
 
 ## C01 Core intelligence and reasoning (80 points)
@@ -18,9 +18,9 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C02-T01 | A new fact is created, then retrieved after a full restart | `core/user_memory_manager.py` | 15 | Zac's PC | not run |
-| C02-T02 | An update replaces the old fact; a contradiction is resolved, not duplicated | `core/user_memory_manager.py` | 15 | Zac's PC | not run |
-| C02-T03 | A delete removes the fact from the store, the search index and new backups | `core/recall_index.py` | 15 | Zac's PC | not run |
+| C02-T01 | A new fact is created, then retrieved after a full restart | `core/user_memory_manager.py` | 15 | cloud (no hardware) | passed |
+| C02-T02 | An update replaces the old fact; a contradiction is resolved, not duplicated | `core/user_memory_manager.py` | 15 | cloud (no hardware) | failed |
+| C02-T03 | A delete removes the fact from the store, the search index and new backups | `core/recall_index.py` | 15 | cloud (no hardware) | failed |
 | C02-T04 | The same fact said twice is kept once | `core/user_memory_manager.py` | 10 | cloud (no hardware) | passed |
 | C02-T05 | Two profiles never see each other's memories through the API | `server/app.py` | 25 | cloud (no hardware) | passed |
 
@@ -39,7 +39,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C04-T01 | Turns an objective into tasks with dependencies and priorities | `core/project_plans.py` | 20 | Zac's PC | not run |
-| C04-T02 | An interrupted project resumes correctly after a restart | `core/task_manager.py` | 20 | Zac's PC | not run |
+| C04-T02 | An interrupted project resumes correctly after a restart | `core/task_manager.py` | 20 | cloud (no hardware) | passed |
 | C04-T03 | Deadlines and overdue tasks are ordered and surfaced correctly | `core/task_manager.py` | 15 | cloud (no hardware) | passed |
 | C04-T04 | Spending or committing resources waits for a human yes | `core/actions.py` | 15 | cloud (no hardware) | passed |
 | C04-T05 | A task counts as done only from evidence | `core/mission_manager.py` | 10 | cloud (no hardware) | passed |
@@ -59,10 +59,10 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C06-T01 | Local file and library search finds 20 known documents | `core/offline_library.py` | 15 | Zac's PC | not run |
+| C06-T01 | Local file and library search finds 20 known documents | `core/offline_library.py` | 15 | cloud (no hardware) | passed |
 | C06-T02 | Answers cite sources that exist and say what the answer says | `core/show_source.py` | 20 | Zac's PC | not run |
 | C06-T03 | Says 'not found' on 10 questions it can't answer instead of inventing | `core/assistant_chat.py` | 15 | Zac's PC | not run |
-| C06-T04 | Flags information past its date | `core/world_sources.py` | 10 | Zac's PC | not run |
+| C06-T04 | Flags information past its date | `core/world_sources.py` | 10 | cloud (no hardware) | failed |
 
 ## C07 Multi-model AI council (70 points)
 
@@ -112,15 +112,15 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | passed |
 | C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | passed |
 | C11-T04 | Errors are reported and logged without secrets | `core/logger.py` | 5 | cloud (no hardware) | passed |
-| C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | Zac's PC | not run |
+| C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | cloud (no hardware) | failed |
 
 ## C12 User interface and experience (40 points)
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C12-T01 | Every web page loads in a real browser with no script errors (tools/web_check, tools/page_check) | `web/` | 15 | Windows CI | passed |
-| C12-T02 | Empty and error states say what to do | `web/` | 10 | cloud (no hardware) | blocked |
-| C12-T03 | Accessibility audit (WCAG 2.1 AA) of the main pages | `web/` | 10 | cloud (no hardware) | blocked |
+| C12-T02 | Empty and error states say what to do | `web/` | 10 | cloud (no hardware) | passed |
+| C12-T03 | Accessibility audit (WCAG 2.1 AA) of the main pages | `web/` | 10 | cloud (no hardware) | failed |
 | C12-T04 | Themes stay consistent across pages | `web/themes.css` | 5 | cloud (no hardware) | passed |
 
 ## C13 Security and privacy (80 points)
@@ -142,11 +142,11 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C14-T02 | 1,000 consecutive requests with no errors | `server/app.py` | 15 | cloud (no hardware) | passed |
 | C14-T03 | 24 hours with no memory growth | `server/app.py` | 15 | Zac's PC | not run |
 | C14-T04 | 72 hours of continuous operation | `server/app.py` | 15 | Zac's PC | not run |
-| C14-T05 | 20 forced restarts with no data loss | `core/store_lock.py` | 10 | Zac's PC | not run |
+| C14-T05 | 20 forced restarts with no data loss | `core/store_lock.py` | 10 | cloud (no hardware) | failed |
 
 ## C15 Self-diagnostics and maintainability (20 points)
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C15-T01 | The health report states model, database and sync status correctly | `core/capabilities.py` | 10 | Zac's PC | not run |
-| C15-T02 | An induced failure (model stopped) is detected and reported | `core/loops.py` | 10 | Zac's PC | not run |
+| C15-T01 | The health report states model, database and sync status correctly | `core/capabilities.py` | 10 | cloud (no hardware) | failed |
+| C15-T02 | An induced failure (model stopped) is detected and reported | `core/loops.py` | 10 | cloud (no hardware) | passed |

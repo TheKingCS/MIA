@@ -1,0 +1,114 @@
+{
+  "id": "C02-T03",
+  "status": "failed",
+  "seen": "forget executed; after restart store copies with marker: 0, index ref present: False, recall finds it: False; new backup: 2 of 9 entries hold the marker (data/profiles/b7e05ecc/history/changes.jsonl (plain), data/profiles/b7e05ecc/history/blobs/d4a23149f1ea3b1da455d8e9b17ea7a23e0f8734c5cd53f916b22d6788918c87.blob (plain)); control backup before delete: 2 entries",
+  "details": {
+    "mia_home": "/tmp/qa/phase2/home_C02-T03_bflmf7ou",
+    "fact": "My canoe is named QAMARK7Z3Q9 and it is green.",
+    "stage1": {
+      "pid": "b7e05ecc",
+      "recall_registered_in_core_runtime": false,
+      "recall_store_type": "RecallIndex",
+      "add": "I'll remember that. (Say \u201cundo that\u201d to take it back.)",
+      "memory_id": "3ce12721ac",
+      "refresh": {
+        "added": 1,
+        "dropped": 0,
+        "waiting": 0
+      },
+      "index": {
+        "refs": [
+          "memory:3ce12721ac"
+        ],
+        "meaning_hits": {
+          "hits": [
+            {
+              "ref": "memory:3ce12721ac",
+              "kind": "memory",
+              "title": "My canoe is named QAMARK7Z3Q9 and it is green.",
+              "page": "memories.html",
+              "score": 1.0,
+              "how": "related"
+            }
+          ],
+          "how": "meaning"
+        },
+        "meaning_finds_marker": true,
+        "recall_tool_reply": "About QAMARK7Z3Q9, matching your words (the meaning model isn't on): something I remember: My canoe is named QAMARK7Z3Q9 and it is green..",
+        "recall_tool_finds_marker": true
+      },
+      "index_file": "/tmp/qa/phase2/home_C02-T03_bflmf7ou/data/profiles/b7e05ecc/recall_index.json",
+      "control_backup": {
+        "path": "/tmp/qa/phase2/home_C02-T03_bflmf7ou_control.zip",
+        "passed": true,
+        "errors": [],
+        "hits": [
+          {
+            "entry": "data/profiles/b7e05ecc/user_memories.json",
+            "how": "plain"
+          },
+          {
+            "entry": "data/profiles/b7e05ecc/history/changes.jsonl",
+            "how": "plain"
+          }
+        ],
+        "entries": 7,
+        "sealed_envelopes": 0
+      }
+    },
+    "preconditions": {
+      "in_store": true,
+      "ref_in_index": true,
+      "meaning_search_finds": true,
+      "recall_tool_finds": true,
+      "control_backup_has_marker": true
+    },
+    "stage2": {
+      "pid": "b7e05ecc",
+      "present_after_restart": true,
+      "ref_in_index_after_restart": true,
+      "forget": {
+        "status": "executed",
+        "result": "Forgotten."
+      },
+      "refs_in_process_after_forget": []
+    },
+    "stage3": {
+      "pid": "b7e05ecc",
+      "store_texts_with_marker": [],
+      "index": {
+        "refs": [],
+        "meaning_hits": {
+          "hits": [],
+          "how": "words"
+        },
+        "meaning_finds_marker": false,
+        "recall_tool_reply": "I didn't find anything of yours about QAMARK7Z3Q9.",
+        "recall_tool_finds_marker": false
+      },
+      "new_backup": {
+        "path": "/tmp/qa/phase2/home_C02-T03_bflmf7ou_after_delete.zip",
+        "passed": true,
+        "errors": [],
+        "hits": [
+          {
+            "entry": "data/profiles/b7e05ecc/history/changes.jsonl",
+            "how": "plain"
+          },
+          {
+            "entry": "data/profiles/b7e05ecc/history/blobs/d4a23149f1ea3b1da455d8e9b17ea7a23e0f8734c5cd53f916b22d6788918c87.blob",
+            "how": "plain"
+          }
+        ],
+        "entries": 9,
+        "sealed_envelopes": 0
+      }
+    },
+    "checks": {
+      "forget_executed": true,
+      "store_clean": true,
+      "index_clean": true,
+      "new_backup_clean": false
+    }
+  }
+}

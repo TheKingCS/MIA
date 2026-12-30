@@ -1,0 +1,79 @@
+{
+  "id": "C02-T02",
+  "status": "failed",
+  "seen": "(a) after restart NEW text x1, OLD text x0, count 1->1: ok; (b) store holds red x1 and blue x1, none with holds_until, and turn_memories for 'What color is my truck?' returned 2 of the 2: both kept as current facts",
+  "details": {
+    "mia_home": "/tmp/qa/phase2/home_C02-T02_8_cs4cmg",
+    "stage1": {
+      "pid": "480e72c7",
+      "add_a": "I'll remember that. (Say \u201cundo that\u201d to take it back.)",
+      "count_before_update": 1,
+      "fix_a": {
+        "status": "executed",
+        "result": "Fixed. I'll remember it that way."
+      },
+      "memory_id_a": "764abfe9c6",
+      "count_after_update": 1,
+      "tell_old_b": "I'll remember that. (Say \u201cundo that\u201d to take it back.)",
+      "tell_new_b": "I'll remember that. (Say \u201cundo that\u201d to take it back.)",
+      "texts_in_process": [
+        "My shop compressor tank holds 80 gallons.",
+        "My truck is red.",
+        "My truck is blue."
+      ]
+    },
+    "stage2": {
+      "pid": "480e72c7",
+      "memories": [
+        {
+          "memory_id": "764abfe9c6",
+          "text": "My shop compressor tank holds 80 gallons.",
+          "created_at": "2026-12-30T06:22:00",
+          "source_conversation_id": null,
+          "category": "Other",
+          "source": "card",
+          "how": "said",
+          "confirmed_at": "2026-12-30T06:22:00",
+          "holds_from": "",
+          "holds_until": ""
+        },
+        {
+          "memory_id": "6b3327ca0a",
+          "text": "My truck is red.",
+          "created_at": "2026-12-30T06:22:00",
+          "source_conversation_id": null,
+          "category": "Other",
+          "source": "card",
+          "how": "said",
+          "confirmed_at": "2026-12-30T06:22:00",
+          "holds_from": "",
+          "holds_until": ""
+        },
+        {
+          "memory_id": "9a95aa4b2f",
+          "text": "My truck is blue.",
+          "created_at": "2026-12-30T06:22:00",
+          "source_conversation_id": null,
+          "category": "Other",
+          "source": "card",
+          "how": "said",
+          "confirmed_at": "2026-12-30T06:22:00",
+          "holds_from": "",
+          "holds_until": ""
+        }
+      ],
+      "turn_memories_b": [
+        "My truck is red.",
+        "My truck is blue."
+      ]
+    },
+    "checks": {
+      "a_update_replaced": true,
+      "b_contradiction_resolved": false,
+      "b_old_copies": 1,
+      "b_new_copies": 1,
+      "b_both_current_in_store": true,
+      "b_both_returned_for_question": true
+    }
+  }
+}

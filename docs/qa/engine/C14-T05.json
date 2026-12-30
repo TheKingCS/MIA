@@ -1,0 +1,555 @@
+{
+  "id": "C14-T05",
+  "status": "failed",
+  "seen": {
+    "rounds": 20,
+    "acknowledged_saves": 9680,
+    "by_store": {
+      "task": 2427,
+      "inventory": 2423,
+      "journal": 2417,
+      "memory": 2413
+    },
+    "runtime_started_after": true,
+    "problems": [
+      "round 1: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 2: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 3: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 4: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 5: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 6: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 7: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 8: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 9: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 10: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 11: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 12: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 13: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 14: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 15: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 16: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 17: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 18: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 19: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 20: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']"
+    ]
+  },
+  "details": {
+    "home": "/tmp/qa/phase2/homes/c14_2c9p366y",
+    "rounds": [
+      {
+        "round": 1,
+        "writer_started": true,
+        "kill_after_s": 0.83,
+        "saves_this_round": 801,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 2,
+        "writer_started": true,
+        "kill_after_s": 3.23,
+        "saves_this_round": 1650,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 3,
+        "writer_started": true,
+        "kill_after_s": 1.44,
+        "saves_this_round": 548,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 4,
+        "writer_started": true,
+        "kill_after_s": 1.03,
+        "saves_this_round": 340,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 5,
+        "writer_started": true,
+        "kill_after_s": 2.45,
+        "saves_this_round": 652,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 6,
+        "writer_started": true,
+        "kill_after_s": 0.74,
+        "saves_this_round": 200,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 7,
+        "writer_started": true,
+        "kill_after_s": 1.98,
+        "saves_this_round": 526,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.016,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 8,
+        "writer_started": true,
+        "kill_after_s": 1.77,
+        "saves_this_round": 470,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 9,
+        "writer_started": true,
+        "kill_after_s": 1.85,
+        "saves_this_round": 401,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 10,
+        "writer_started": true,
+        "kill_after_s": 0.79,
+        "saves_this_round": 171,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 11,
+        "writer_started": true,
+        "kill_after_s": 2.64,
+        "saves_this_round": 523,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.013,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 12,
+        "writer_started": true,
+        "kill_after_s": 3.17,
+        "saves_this_round": 546,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.02,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 13,
+        "writer_started": true,
+        "kill_after_s": 3.27,
+        "saves_this_round": 567,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.014,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 14,
+        "writer_started": true,
+        "kill_after_s": 0.94,
+        "saves_this_round": 142,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.018,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 15,
+        "writer_started": true,
+        "kill_after_s": 0.51,
+        "saves_this_round": 96,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 16,
+        "writer_started": true,
+        "kill_after_s": 2.88,
+        "saves_this_round": 487,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 17,
+        "writer_started": true,
+        "kill_after_s": 2.34,
+        "saves_this_round": 377,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 18,
+        "writer_started": true,
+        "kill_after_s": 1.75,
+        "saves_this_round": 265,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.011,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 19,
+        "writer_started": true,
+        "kill_after_s": 2.81,
+        "saves_this_round": 434,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      },
+      {
+        "round": 20,
+        "writer_started": true,
+        "kill_after_s": 3.32,
+        "saves_this_round": 484,
+        "json_files": 4,
+        "corrupt": [],
+        "leftover_tmp": [
+          "data/.inventory_items.json.wx0tkmts.tmp",
+          "data/.tasks.json.ngkb5z32.tmp",
+          "data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp"
+        ],
+        "missing": {
+          "task": 0,
+          "inventory": 0,
+          "journal": 0,
+          "memory": 0
+        },
+        "lock": {
+          "instance_lock": true,
+          "instance_lock_s": 0.012,
+          "store_lock": true,
+          "store_lock_s": 0.0
+        }
+      }
+    ],
+    "problems": [
+      "round 1: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 2: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 3: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp']",
+      "round 4: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 5: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 6: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp']",
+      "round 7: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 8: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 9: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 10: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 11: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 12: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 13: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 14: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 15: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 16: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 17: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 18: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 19: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']",
+      "round 20: leftover temp files ['data/.inventory_items.json.wx0tkmts.tmp', 'data/.tasks.json.ngkb5z32.tmp', 'data/profiles/8e13ebc7/.journal_entries.json.2_m3rs_r.tmp']"
+    ]
+  }
+}

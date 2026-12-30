@@ -1,0 +1,36 @@
+{
+  "id": "C02-T01",
+  "status": "passed",
+  "seen": "after restart store held 1 exact copy(ies) of the fact among 1 memories; turn_memories returned it: True; recall tool returned it: True",
+  "details": {
+    "mia_home": "/tmp/qa/phase2/home_C02-T01_pvhkzov7",
+    "fact": "My boat trailer takes 205/75R14 tires inflated to 50 psi.",
+    "question": "What tires does my boat trailer take?",
+    "stage1": {
+      "pid": "c3bdc494",
+      "reply": "I'll remember that. (Say \u201cundo that\u201d to take it back.)",
+      "texts_in_process": [
+        "My boat trailer takes 205/75R14 tires inflated to 50 psi."
+      ],
+      "file": "/tmp/qa/phase2/home_C02-T01_pvhkzov7/data/profiles/c3bdc494/user_memories.json"
+    },
+    "stage2": {
+      "pid": "c3bdc494",
+      "texts_after_restart": [
+        "My boat trailer takes 205/75R14 tires inflated to 50 psi."
+      ],
+      "turn_memories": [
+        "My boat trailer takes 205/75R14 tires inflated to 50 psi."
+      ],
+      "recall_reply": "About boat trailer tires, matching your words (the meaning model isn't on): something I remember: My boat trailer takes 205/75R14 tires inflated to 50 psi..",
+      "recall_registered_in_core_runtime": false,
+      "file": "/tmp/qa/phase2/home_C02-T01_pvhkzov7/data/profiles/c3bdc494/user_memories.json"
+    },
+    "checks": {
+      "store_after_restart": true,
+      "turn_memories": true,
+      "recall_tool": true,
+      "same_profile": true
+    }
+  }
+}

@@ -1,0 +1,607 @@
+[
+ {
+  "id": "C12-T02",
+  "status": "passed",
+  "seen": "118 pages opened with no engine behind them: 0 showed no words, a broken value or an error",
+  "pages": 118,
+  "problems": {}
+ },
+ {
+  "id": "C12-T03",
+  "status": "failed",
+  "seen": "118 pages audited (axe-core, WCAG 2.1 A and AA): 42 with violations, 9 rules broken; page-rule pairs by impact {'serious': 47, 'critical': 2, 'moderate': 1}",
+  "pages": 118,
+  "rules": {
+   "label-content-name-mismatch": {
+    "impact": "serious",
+    "pages": 12,
+    "elements": 34,
+    "help": "Elements must have their visible text as part of their accessible name"
+   },
+   "aria-allowed-attr": {
+    "impact": "critical",
+    "pages": 1,
+    "elements": 11,
+    "help": "Elements must only use supported ARIA attributes"
+   },
+   "color-contrast": {
+    "impact": "serious",
+    "pages": 25,
+    "elements": 31,
+    "help": "Elements must meet minimum color contrast ratio thresholds"
+   },
+   "aria-required-children": {
+    "impact": "critical",
+    "pages": 1,
+    "elements": 1,
+    "help": "Certain ARIA roles must contain particular children"
+   },
+   "scrollable-region-focusable": {
+    "impact": "serious",
+    "pages": 2,
+    "elements": 2,
+    "help": "Scrollable region must have keyboard access"
+   },
+   "aria-progressbar-name": {
+    "impact": "serious",
+    "pages": 6,
+    "elements": 15,
+    "help": "ARIA progressbar nodes must have an accessible name"
+   },
+   "meta-viewport": {
+    "impact": "moderate",
+    "pages": 1,
+    "elements": 1,
+    "help": "Zooming and scaling must not be disabled"
+   },
+   "aria-prohibited-attr": {
+    "impact": "serious",
+    "pages": 1,
+    "elements": 3,
+    "help": "Elements must only use permitted ARIA attributes"
+   },
+   "nested-interactive": {
+    "impact": "serious",
+    "pages": 1,
+    "elements": 3,
+    "help": "Interactive controls must not be nested"
+   }
+  },
+  "by_page": {
+   "achievements.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 3,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "div[aria-label=\"Glass and Green: show its card\"]"
+     ]
+    }
+   ],
+   "answers.html": [
+    {
+     "rule": "aria-allowed-attr",
+     "impact": "critical",
+     "count": 11,
+     "help": "Elements must only use supported ARIA attributes",
+     "example": [
+      "div[aria-label=\"How long\"] > button[role=\"radio\"][type=\"button\"]:nth-child(1)"
+     ]
+    }
+   ],
+   "assistant.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      ".mia.chat-bubble[title=\"Nov 7, 7:36 PM\"] > .chat-tools > .talk-thumb.talk-copy[title=\"Copy to the clipboard\"]"
+     ]
+    }
+   ],
+   "bench.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "biz.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "business.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "businesses.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "calendar.html": [
+    {
+     "rule": "aria-required-children",
+     "impact": "critical",
+     "count": 1,
+     "help": "Certain ARIA roles must contain particular children",
+     "example": [
+      ".cal-grid"
+     ]
+    }
+   ],
+   "classroom.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "course.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    },
+    {
+     "rule": "scrollable-region-focusable",
+     "impact": "serious",
+     "count": 1,
+     "help": "Scrollable region must have keyboard access",
+     "example": [
+      ".crs-code"
+     ]
+    }
+   ],
+   "dungeon.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 1,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      ".meter"
+     ]
+    }
+   ],
+   "files.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "button[aria-label=\"Open folder Receipts\"]"
+     ]
+    }
+   ],
+   "flock.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "glasses.html": [
+    {
+     "rule": "meta-viewport",
+     "impact": "moderate",
+     "count": 1,
+     "help": "Zooming and scaling must not be disabled",
+     "example": [
+      "meta[name=\"viewport\"]"
+     ]
+    }
+   ],
+   "greenhouse.html": [
+    {
+     "rule": "aria-prohibited-attr",
+     "impact": "serious",
+     "count": 3,
+     "help": "Elements must only use permitted ARIA attributes",
+     "example": [
+      "div[aria-label=\"Picking\"]"
+     ]
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "growth.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "button[aria-label=\"Make a mission for Grow food\"]"
+     ]
+    }
+   ],
+   "guitar.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "homestead-board.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 3,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      ".board-row:nth-child(1) > .board-row-main > .board-bar[role=\"progressbar\"][aria-valuemin=\"0\"]"
+     ]
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "index.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      ".home-brand"
+     ]
+    }
+   ],
+   "issues.html": [
+    {
+     "rule": "scrollable-region-focusable",
+     "impact": "serious",
+     "count": 1,
+     "help": "Scrollable region must have keyboard access",
+     "example": [
+      "pre"
+     ]
+    }
+   ],
+   "journal.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "article[aria-label=\"Open First frost\"]"
+     ]
+    }
+   ],
+   "kitchen.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 1,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      ".protein-track"
+     ]
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "knowledge.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "maker-board.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 4,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      ".tone-bad > .board-row-main > .board-bar[role=\"progressbar\"][aria-valuemin=\"0\"]"
+     ]
+    },
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "maker.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "missions.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 5,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      "article[aria-label=\"Open Run a 5K\"] > .ms-progress > .bar[role=\"progressbar\"][aria-valuemin=\"0\"]"
+     ]
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 5,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "article[aria-label=\"Open Run a 5K\"]"
+     ]
+    },
+    {
+     "rule": "nested-interactive",
+     "impact": "serious",
+     "count": 3,
+     "help": "Interactive controls must not be nested",
+     "example": [
+      "article[aria-label=\"Open Run a 5K\"]"
+     ]
+    }
+   ],
+   "music.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      ".mu-song"
+     ]
+    }
+   ],
+   "nexus.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "#me"
+     ]
+    }
+   ],
+   "notifications.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "li:nth-child(1) > .btn-quiet.btn-small.btn"
+     ]
+    }
+   ],
+   "party.html": [
+    {
+     "rule": "aria-progressbar-name",
+     "impact": "serious",
+     "count": 1,
+     "help": "ARIA progressbar nodes must have an accessible name",
+     "example": [
+      ".bar"
+     ]
+    }
+   ],
+   "planner.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "projects.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "real-estate.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "recipe.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "security.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 4,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "button[aria-label=\"Front Door, open full view\"]"
+     ]
+    }
+   ],
+   "showoff.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      ".btn-green"
+     ]
+    }
+   ],
+   "signins.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      ".side-level-n"
+     ]
+    }
+   ],
+   "skills.html": [
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 8,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "article[aria-label=\"Athleticism, level 1\"]"
+     ]
+    }
+   ],
+   "studio.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      ".on.st-theme.chip-button > small"
+     ]
+    },
+    {
+     "rule": "label-content-name-mismatch",
+     "impact": "serious",
+     "count": 2,
+     "help": "Elements must have their visible text as part of their accessible name",
+     "example": [
+      "button[aria-label=\"Each page's own look, in use\"]"
+     ]
+    }
+   ],
+   "trades.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ],
+   "wallet.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 1,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      ".btn-green"
+     ]
+    }
+   ],
+   "workshop.html": [
+    {
+     "rule": "color-contrast",
+     "impact": "serious",
+     "count": 3,
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "example": [
+      "kbd"
+     ]
+    }
+   ]
+  }
+ }
+]
