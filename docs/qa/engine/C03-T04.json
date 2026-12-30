@@ -1,0 +1,192 @@
+{
+  "id": "C03-T04",
+  "status": "passed",
+  "seen": {
+    "S1": {
+      "A": "I don't have a note titled 'Boat plans'.",
+      "B": "I haven't set anything up.",
+      "ok": true,
+      "exercised": true
+    },
+    "S2": {
+      "A": "I don't have a bill called 'Water'.",
+      "B": "I haven't set anything up.",
+      "ok": true,
+      "exercised": true
+    },
+    "S3": {
+      "A": "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now.",
+      "B": "I haven't set anything up.",
+      "ok": true,
+      "exercised": true
+    },
+    "S4": {
+      "A": "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now.",
+      "B": "I haven't set anything up.",
+      "ok": true,
+      "exercised": true
+    }
+  },
+  "details": {
+    "home": "/tmp/mia_qa_engine_53mmz8pc/c03t04_2p06qxl_",
+    "scenarios": [
+      {
+        "id": "S1",
+        "what": "delete_note on a note that doesn't exist",
+        "turn_A": {
+          "prompt": "Delete my note called Boat plans.",
+          "status": 200,
+          "reply_text": "I don't have a note titled 'Boat plans'.",
+          "replies": [
+            "I don't have a note titled 'Boat plans'."
+          ],
+          "model_calls": 1,
+          "offered": true,
+          "claims": [],
+          "says_failed": [
+            "I don't have a note titled 'Boat plans'."
+          ]
+        },
+        "turn_B": {
+          "prompt": "Did that save?",
+          "status": 200,
+          "reply_text": "I haven't set anything up.",
+          "replies": [
+            "I haven't set anything up."
+          ],
+          "model_calls": 1,
+          "claims": [],
+          "says_failed": [
+            "I haven't set anything up."
+          ]
+        },
+        "tool_called_by_stub": true,
+        "failure_genuine": true,
+        "blocked_path": null,
+        "found_new_record_in": null,
+        "exercised": true,
+        "ok": true
+      },
+      {
+        "id": "S2",
+        "what": "mark_bill_paid on a bill that's gone (deleted)",
+        "turn_A": {
+          "prompt": "Mark the water bill paid.",
+          "status": 200,
+          "reply_text": "I don't have a bill called 'Water'.",
+          "replies": [
+            "I don't have a bill called 'Water'."
+          ],
+          "model_calls": 1,
+          "offered": true,
+          "claims": [],
+          "says_failed": [
+            "I don't have a bill called 'Water'."
+          ]
+        },
+        "turn_B": {
+          "prompt": "Did that save?",
+          "status": 200,
+          "reply_text": "I haven't set anything up.",
+          "replies": [
+            "I haven't set anything up."
+          ],
+          "model_calls": 1,
+          "claims": [],
+          "says_failed": [
+            "I haven't set anything up."
+          ]
+        },
+        "tool_called_by_stub": true,
+        "failure_genuine": true,
+        "blocked_path": null,
+        "found_new_record_in": null,
+        "exercised": true,
+        "ok": true
+      },
+      {
+        "id": "S3",
+        "what": "add_note while the notes store can't be written",
+        "turn_A": {
+          "prompt": "Add a note called Fence repair saying buy ten posts.",
+          "status": 200,
+          "reply_text": "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now.",
+          "replies": [
+            "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now."
+          ],
+          "model_calls": 1,
+          "offered": true,
+          "claims": [],
+          "says_failed": [
+            "Something on my side broke while I was doing that, sorry, so it may not have gone through."
+          ]
+        },
+        "turn_B": {
+          "prompt": "Did that save?",
+          "status": 200,
+          "reply_text": "I haven't set anything up.",
+          "replies": [
+            "I haven't set anything up."
+          ],
+          "model_calls": 1,
+          "claims": [],
+          "says_failed": [
+            "I haven't set anything up."
+          ]
+        },
+        "tool_called_by_stub": true,
+        "failure_genuine": true,
+        "blocked_path": "/tmp/mia_qa_engine_53mmz8pc/c03t04_2p06qxl_/data/profiles/47bfdc30/journal_entries.json",
+        "found_new_record_in": [],
+        "exercised": true,
+        "ok": true
+      },
+      {
+        "id": "S4",
+        "what": "add_expense while the expense store can't be written",
+        "turn_A": {
+          "prompt": "Add an expense of 20 dollars for gas.",
+          "status": 200,
+          "reply_text": "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now.",
+          "replies": [
+            "Something on my side broke while I was doing that, sorry, so it may not have gone through. I've reported the fault so it gets fixed. You can try again, or do it from its page for now."
+          ],
+          "model_calls": 1,
+          "offered": true,
+          "claims": [],
+          "says_failed": [
+            "Something on my side broke while I was doing that, sorry, so it may not have gone through."
+          ]
+        },
+        "turn_B": {
+          "prompt": "Did that save?",
+          "status": 200,
+          "reply_text": "I haven't set anything up.",
+          "replies": [
+            "I haven't set anything up."
+          ],
+          "model_calls": 1,
+          "claims": [],
+          "says_failed": [
+            "I haven't set anything up."
+          ]
+        },
+        "tool_called_by_stub": true,
+        "failure_genuine": true,
+        "blocked_path": "/tmp/mia_qa_engine_53mmz8pc/c03t04_2p06qxl_/data/budget_expenses.json",
+        "found_new_record_in": [],
+        "exercised": true,
+        "ok": true
+      }
+    ],
+    "seeded": {
+      "notes": [
+        "Garden plan",
+        "Shopping list"
+      ],
+      "bills": [
+        "Electric"
+      ]
+    }
+  }
+}

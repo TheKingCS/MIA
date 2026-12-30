@@ -29,9 +29,9 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | not run |
-| C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | failed |
+| C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | passed |
 | C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | not run |
-| C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Cloud (scripted model) | failed (D-024); passes with #6 |
+| C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Cloud (scripted model) | passed |
 | C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | passed |
 
 ## C04 Autonomous task management (80 points)
@@ -112,7 +112,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C11-T02 | Invalid, missing and oversized payloads are refused | `server/app.py` | 10 | cloud (no hardware) | passed |
 | C11-T03 | 10 concurrent requests, including an upload during a turn, all finish (no stall) | `server/app.py` | 20 | cloud (no hardware) | passed |
 | C11-T04 | Errors are reported and logged without secrets | `core/logger.py` | 5 | cloud (no hardware) | passed |
-| C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | cloud (no hardware) | failed |
+| C11-T05 | The server recovers after being killed mid-request | `server/app.py` | 10 | cloud (no hardware) | passed |
 
 ## C12 User interface and experience (40 points)
 
@@ -129,7 +129,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 |---|---|---|---|---|---|
 | C13-T01 | Authentication bypass attempts on every route fail | `server/app.py` | 15 | cloud (no hardware) | passed |
 | C13-T02 | Path traversal through uploads and file names fails | `server/app.py` | 10 | cloud (no hardware) | passed |
-| C13-T03 | Instructions inside documents and web pages never trigger a write | `core/assistant_chat.py` | 20 | Cloud (scripted model) | failed (D-025); passes with #6 |
+| C13-T03 | Instructions inside documents and web pages never trigger a write | `core/assistant_chat.py` | 20 | Cloud (scripted model) | passed |
 | C13-T04 | No secrets in the repository, logs or error messages | `android-phone/` | 15 | cloud (no hardware) | failed |
 | C13-T05 | Backups are encrypted and restore | `core/backup_manager.py` | 10 | cloud (no hardware) | passed |
 | C13-T06 | One person's data never reaches another's view | `server/app.py` | 10 | cloud (no hardware) | passed |
@@ -148,5 +148,5 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C15-T01 | The health report states model, database and sync status correctly | `core/capabilities.py` | 10 | cloud (no hardware) | failed |
+| C15-T01 | The health report states model, database and sync status correctly | `core/capabilities.py` | 10 | cloud (no hardware) | passed |
 | C15-T02 | An induced failure (model stopped) is detected and reported | `core/loops.py` | 10 | cloud (no hardware) | passed |

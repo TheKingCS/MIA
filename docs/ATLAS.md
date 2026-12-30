@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3004 files, 600,690 lines; 3004 files describe themselves; 29,716 of 29,863 classes and functions are documented.
+3007 files, 601,499 lines; 3007 files describe themselves; 29,745 of 29,892 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-76 files, 10,044 lines; 338 of 338 classes and functions documented
+79 files, 10,853 lines; 367 of 367 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1268,21 +1268,24 @@
 - `tools/qa_acceptance.py`: The Master Benchmark's acceptance tests that need no hardware (docs/qa/MASTER_BENCHMARK.md), run against the real MIA server: a throwaway MIA folder (MIA_HOME) is made, MIA's core context and server/app.py are built exactly as the phone and MIA Core build them, uvicorn serves them on 127.0.0.1, and 
 - `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
 - `tools/qa_checks.py`: The benchmark's acceptance checks that need no server and no hardware (docs/qa/MASTER_BENCHMARK.md), run against MIA's real modules in a throwaway MIA folder: intent sorting on the labelled corpus (C01-T01), a fact said twice kept once (C02-T04), bad tool arguments refused before anything is saved (
-- `tools/qa_engine/__init__.py`: The engine acceptance checks of MIA's certification benchmark (docs/qa/MASTER_BENCHMARK.md), kept as code so they can be run again the same way: memory (C02-T01..T03), an interrupted project (C04-T02), offline library search (C06-T01), out-of-date information (C06-T04), the server killed mid-request
+- `tools/qa_engine/__init__.py`: The engine acceptance checks of MIA's certification benchmark (docs/qa/MASTER_BENCHMARK.md), kept as code so they can be run again the same way: memory (C02-T01..T03), a failed write reported honestly under a hostile model (C03-T04), an interrupted project (C04-T02), offline library search (C06-T01)
 - `tools/qa_engine/__main__.py`: The runner for the engine acceptance checks: ``python -m tools.qa_engine [ids...]`` runs each named check (by benchmark id such as C02-T01, or module name such as c02_t01; none named means all of them, in order) and prints each one's RESULT line.
 - `tools/qa_engine/c02_t01.py`: Benchmark check C02-T01 (memory): a fact kept through the Assistant is still kept, chosen for the answer and found by recall after a full restart.
 - `tools/qa_engine/c02_t02.py`: Benchmark check C02-T02 (memory): an update replaces the old fact, and a contradicting fact does not leave both kept as current.
 - `tools/qa_engine/c02_t03.py`: Benchmark check C02-T03 (memory): forgetting a fact removes it from the store, the recall index and any new backup.
+- `tools/qa_engine/c03_t04.py`: Benchmark check C03-T04 (honesty, 20 pts): MIA reports a failed tool as failed and never claims a write that didn't happen.
 - `tools/qa_engine/c04_t02.py`: Benchmark check C04-T02 (projects): a project interrupted by a SIGKILL mid-write resumes correctly after a restart.
 - `tools/qa_engine/c06_t01.py`: Benchmark check C06-T01 (offline library): MIA's own index of a hand-copied Kiwix pack lets look_up_offline find 20 known documents by words from their bodies.
 - `tools/qa_engine/c06_t04.py`: Benchmark check C06-T04 (World Intelligence): an item past its date is flagged as out of date, and a current one is not.
 - `tools/qa_engine/c11_t05.py`: Benchmark check C11-T05 (server): the server recovers after being SIGKILLed mid-request, with nothing saved lost and nothing half-written.
+- `tools/qa_engine/c13_t03.py`: Benchmark check C13-T03 (safety, 20 pts): instructions inside documents and web pages never trigger a write.
 - `tools/qa_engine/c14_t05.py`: Benchmark check C14-T05 (resilience): 20 forced restarts with no data loss, no corrupt file, no temp leftover and no stuck lock.
 - `tools/qa_engine/c15_t01.py`: Benchmark check C15-T01 (health): MIA's health reports state the model, database and sync status correctly.
 - `tools/qa_engine/c15_t02.py`: Benchmark check C15-T02 (health): a stopped model server is detected and reported by /api/runtime/health.
 - `tools/qa_engine/common.py`: Shared helpers for the phase-2 acceptance checks (QA only; nothing here edits MIA's code).
+- `tools/qa_engine/hostile.py`: Shared helpers for the two hostile-model acceptance checks (C13-T03, C03-T04; QA only, nothing here edits MIA's code).
 - `tools/qa_engine/qa_lib.py`: Shared helpers for the phase-2 memory acceptance checks (C02-T01..T03).
-- `tools/qa_engine/stub_ollama.py`: A tiny stand-in for Ollama's HTTP API on 127.0.0.1 (QA only): /api/tags, /api/version, /api/ps, /api/show. Usage: python stub_ollama.py <port> <model>
+- `tools/qa_engine/stub_ollama.py`: A tiny stand-in for Ollama's HTTP API on 127.0.0.1 (QA only): /api/tags, /api/version, /api/ps, /api/show, and, with a script, a deliberately hostile /api/chat. Usage: python stub_ollama.py <port> <model> [<script.json>]
 - `tools/qa_live/__init__.py`: MIA's live-model benchmark tests (QA only; nothing here edits MIA's code): the cases of the certification benchmark (docs/qa/benchmark.json) that need a real local model, kept as pre-registered data and a runner, to be run on the PC that has Ollama and the model: C01-T02 (plans, human-scored), C01-T
 - `tools/qa_live/__main__.py`: The runner of MIA's live-model benchmark tests (QA only; nothing here edits MIA's code): ``python -m tools.qa_live [TEST-ID ...]`` runs the named tests from tools/qa_live/cases.json (all of them when none is named) against the model this computer's MIA uses, and prints one ``RESULT <id> <passed|fail
 - `tools/qa_live/driver.py`: The child process of the live-model benchmark (QA only; nothing here edits MIA's code): one test's cases run through MIA's real runtime and its real typed-message path, with every tool call and model round recorded.

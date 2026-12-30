@@ -1,19 +1,19 @@
 {
   "id": "C15-T01",
-  "status": "failed",
+  "status": "needs-review",
   "seen": {
     "a_no_server_model_claims": {
       "H1": null,
       "H2": "down",
-      "H3": "up"
+      "H3": null
     },
     "b_stub_model_claims": {
       "H1": null,
       "H2": "up",
       "H3": "up"
     },
-    "db_status_stated": false,
-    "sync_status_stated": false,
+    "db_status_stated": true,
+    "sync_status_stated": true,
     "sync_screen_A": {
       "linked": false,
       "last": "",
@@ -23,19 +23,24 @@
       "pulled": 0,
       "merged": 0
     },
-    "H1_text_A": "CPU: 55.4%\nMemory: 5.1%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)"
+    "H1_text_A": "CPU: 42.2%\nMemory: 3.3%  (0.5 / 15.7 GB)\nDisk: 19.0%  (12.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 745.2 MB sent / 744.3 MB received (since boot)"
   },
   "details": {
     "A": {
-      "home": "/tmp/qa/phase2/homes/c15t01A_aoqfd1ql",
+      "home": "/tmp/mia_qa_engine_c09_wyoq/c15t01A_jmhllq9u",
       "model_claims": {
         "H1": null,
         "H2": "down",
-        "H3": "up"
+        "H3": null
       },
       "matches": {
-        "db": [],
-        "sync": []
+        "db": [
+          "H2: stores"
+        ],
+        "sync": [
+          "H2: sync",
+          "H2: linked"
+        ]
       },
       "reality": {
         "json_ok": true,
@@ -44,10 +49,21 @@
       "report": {
         "config_base_url": "http://localhost:11434",
         "config_model": "llama3.2",
-        "H1_get_system_health": "CPU: 55.4%\nMemory: 5.1%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)",
+        "H1_get_system_health": "CPU: 42.2%\nMemory: 3.3%  (0.5 / 15.7 GB)\nDisk: 19.0%  (12.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 745.2 MB sent / 744.3 MB received (since boot)",
         "H2_runtime_health": {
+          "stores": {
+            "state": "ok",
+            "files": 4,
+            "sealed": 0,
+            "unreadable": []
+          },
+          "sync": {
+            "linked": false,
+            "last": "",
+            "problem": ""
+          },
           "running": true,
-          "started_at": "2026-12-30T06:27:43",
+          "started_at": "2026-12-30T13:45:08",
           "uptime_seconds": 0,
           "jobs_failing": [],
           "services": 125,
@@ -56,7 +72,7 @@
           "phone_server": false,
           "window": false,
           "home": {
-            "home": "/tmp/qa/phase2/homes/c15t01A_aoqfd1ql",
+            "home": "/tmp/mia_qa_engine_c09_wyoq/c15t01A_jmhllq9u",
             "code": "/tmp/qa/wt",
             "separate": true,
             "from": "MIA_HOME"
@@ -78,9 +94,10 @@
               "id": "pc_ready",
               "title": "Is the PC ready for MIA?",
               "ok": true,
-              "passed": 3,
+              "passed": 2,
               "failed": [],
               "unknown": [
+                "ai.model",
                 "disk.C.free_gb",
                 "security.firewall"
               ]
@@ -126,12 +143,12 @@
             {
               "name": "Memory",
               "value": "15.7 GB",
-              "note": "5.1% in use"
+              "note": "3.3% in use"
             },
             {
               "name": "Drive /",
               "value": "252 GB",
-              "note": "57.8 GB free \u00b7 14.6% full"
+              "note": "54.8 GB free \u00b7 19% full"
             },
             {
               "name": "Network eth0",
@@ -140,7 +157,7 @@
             },
             {
               "name": "Started",
-              "value": "2026-12-30 06:09",
+              "value": "2026-12-30 12:56",
               "note": ""
             },
             {
@@ -267,7 +284,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "8 test files cover it",
+                  "9 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -297,7 +314,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "203 test files cover it",
+                  "205 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -317,7 +334,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "248 test files cover it",
+                  "251 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -387,7 +404,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "241 test files cover it",
+                  "242 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -485,7 +502,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "15 test files cover it",
+                  "16 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -623,7 +640,7 @@
                 "state": "degraded",
                 "evidence": [
                   "app status: implemented (built and working)",
-                  "129 test files cover it",
+                  "131 test files cover it",
                   "the model server doesn't answer: asking in words waits, its screens work"
                 ]
               },
@@ -695,27 +712,43 @@
       }
     },
     "B": {
-      "home": "/tmp/qa/phase2/homes/c15t01B_wjnnzqiw",
+      "home": "/tmp/mia_qa_engine_c09_wyoq/c15t01B_m2b5w_zc",
       "model_claims": {
         "H1": null,
         "H2": "up",
         "H3": "up"
       },
       "matches": {
-        "db": [],
-        "sync": []
+        "db": [
+          "H2: stores"
+        ],
+        "sync": [
+          "H2: sync",
+          "H2: linked"
+        ]
       },
       "reality": {
         "json_ok": true,
         "linked": false
       },
       "report": {
-        "config_base_url": "http://127.0.0.1:57765",
+        "config_base_url": "http://127.0.0.1:33223",
         "config_model": "llama3.2",
-        "H1_get_system_health": "CPU: 53.2%\nMemory: 5.2%  (0.8 / 15.7 GB)\nDisk: 14.6%  (9.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 76.1 MB sent / 75.1 MB received (since boot)",
+        "H1_get_system_health": "CPU: 41.2%\nMemory: 3.3%  (0.5 / 15.7 GB)\nDisk: 19.0%  (12.8 / 252.0 GB)\nTemperature: not available on this system\nNetwork: 745.2 MB sent / 744.3 MB received (since boot)",
         "H2_runtime_health": {
+          "stores": {
+            "state": "ok",
+            "files": 4,
+            "sealed": 0,
+            "unreadable": []
+          },
+          "sync": {
+            "linked": false,
+            "last": "",
+            "problem": ""
+          },
           "running": true,
-          "started_at": "2026-12-30T06:27:54",
+          "started_at": "2026-12-30T13:45:20",
           "uptime_seconds": 0,
           "jobs_failing": [],
           "services": 125,
@@ -724,7 +757,7 @@
           "phone_server": false,
           "window": false,
           "home": {
-            "home": "/tmp/qa/phase2/homes/c15t01B_wjnnzqiw",
+            "home": "/tmp/mia_qa_engine_c09_wyoq/c15t01B_m2b5w_zc",
             "code": "/tmp/qa/wt",
             "separate": true,
             "from": "MIA_HOME"
@@ -794,12 +827,12 @@
             {
               "name": "Memory",
               "value": "15.7 GB",
-              "note": "5.2% in use"
+              "note": "3.3% in use"
             },
             {
               "name": "Drive /",
               "value": "252 GB",
-              "note": "57.8 GB free \u00b7 14.6% full"
+              "note": "54.8 GB free \u00b7 19% full"
             },
             {
               "name": "Network eth0",
@@ -808,7 +841,7 @@
             },
             {
               "name": "Started",
-              "value": "2026-12-30 06:09",
+              "value": "2026-12-30 12:56",
               "note": ""
             },
             {

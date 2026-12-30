@@ -1,14 +1,14 @@
 {
  "id": "C04-T02",
  "status": "passed",
- "seen": "5/5 kill-and-restart rounds passed; acked writes before kill [59, 188, 113, 104, 27], found after restart [59, 188, 113, 104, 27]; round-1 reply: 'Next on Chicken Coop: Hang the door. Then 1 more.'",
+ "seen": "5/5 kill-and-restart rounds passed; acked writes before kill [183, 139, 171, 159, 80], found after restart [183, 139, 171, 159, 80]; round-1 reply: 'Next on Chicken Coop: Hang the door. Then 1 more.'",
  "details": [
   {
    "round": 0,
-   "home": "/tmp/c04_r0_jtqpgw20",
-   "kill_delay_s": 0.112,
-   "last_ack": 59,
-   "fence_tasks": 59,
+   "home": "/tmp/mia_qa_engine_vxu28yrn/c04_r0_8mxjbw3y",
+   "kill_delay_s": 0.538,
+   "last_ack": 183,
+   "fence_tasks": 183,
    "raw_files": {
     "projects.json": "json",
     "tasks.json": "json"
@@ -47,7 +47,7 @@
       false
      ]
     ],
-    "fence_tasks": 59,
+    "fence_tasks": 183,
     "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
     "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
    },
@@ -61,10 +61,10 @@
   },
   {
    "round": 1,
-   "home": "/tmp/c04_r1_snu7wzxb",
-   "kill_delay_s": 0.367,
-   "last_ack": 188,
-   "fence_tasks": 188,
+   "home": "/tmp/mia_qa_engine_vxu28yrn/c04_r1_i0fkbsmx",
+   "kill_delay_s": 0.248,
+   "last_ack": 139,
+   "fence_tasks": 139,
    "raw_files": {
     "projects.json": "json",
     "tasks.json": "json"
@@ -103,7 +103,7 @@
       false
      ]
     ],
-    "fence_tasks": 188,
+    "fence_tasks": 139,
     "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
     "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
    },
@@ -117,10 +117,10 @@
   },
   {
    "round": 2,
-   "home": "/tmp/c04_r2_k357hiq8",
-   "kill_delay_s": 0.2,
-   "last_ack": 113,
-   "fence_tasks": 113,
+   "home": "/tmp/mia_qa_engine_vxu28yrn/c04_r2_k6z5z64d",
+   "kill_delay_s": 0.382,
+   "last_ack": 171,
+   "fence_tasks": 171,
    "raw_files": {
     "projects.json": "json",
     "tasks.json": "json"
@@ -159,7 +159,7 @@
       false
      ]
     ],
-    "fence_tasks": 113,
+    "fence_tasks": 171,
     "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
     "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
    },
@@ -173,10 +173,10 @@
   },
   {
    "round": 3,
-   "home": "/tmp/c04_r3_7wxasu4h",
-   "kill_delay_s": 0.194,
-   "last_ack": 104,
-   "fence_tasks": 104,
+   "home": "/tmp/mia_qa_engine_vxu28yrn/c04_r3_bqjeap6s",
+   "kill_delay_s": 0.336,
+   "last_ack": 159,
+   "fence_tasks": 159,
    "raw_files": {
     "projects.json": "json",
     "tasks.json": "json"
@@ -215,7 +215,7 @@
       false
      ]
     ],
-    "fence_tasks": 104,
+    "fence_tasks": 159,
     "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
     "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
    },
@@ -229,10 +229,10 @@
   },
   {
    "round": 4,
-   "home": "/tmp/c04_r4_5g08ozyz",
-   "kill_delay_s": 0.05,
-   "last_ack": 27,
-   "fence_tasks": 27,
+   "home": "/tmp/mia_qa_engine_vxu28yrn/c04_r4_72o2pp4y",
+   "kill_delay_s": 0.145,
+   "last_ack": 80,
+   "fence_tasks": 80,
    "raw_files": {
     "projects.json": "json",
     "tasks.json": "json"
@@ -271,7 +271,7 @@
       false
      ]
     ],
-    "fence_tasks": 27,
+    "fence_tasks": 80,
     "turn_reply": "Next on Chicken Coop: Hang the door. Then 1 more.",
     "list_tasks": "Your tasks:\n- [x] 'Frame the walls'\n- [x] 'Put on the roof'\n- [ ] 'Hang the door'\n- [ ] 'Paint the trim'"
    },

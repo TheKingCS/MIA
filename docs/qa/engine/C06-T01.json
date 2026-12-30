@@ -3,9 +3,9 @@
  "status": "passed",
  "seen": "20/20 documents found by look_up_offline (20/20 as the top result); index built: True, packs listed: 1",
  "details": {
-  "home": "/tmp/c06t01_y7xqh94s",
+  "home": "/tmp/mia_qa_engine_mm34h0pi/c06t01_2pnz4xsl",
   "pack_bytes": 37754,
-  "library_root": "/tmp/c06t01_y7xqh94s/reference_library",
+  "library_root": "/tmp/mia_qa_engine_mm34h0pi/c06t01_2pnz4xsl/reference_library",
   "packs_listed": [
    "QA Field Notes"
   ],

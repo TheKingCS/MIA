@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "tested_commit": "99ce543f",
+  "tested_commit": "284efcd",
   "tested_branch": "ccr-3cbebc99-nsf0wz",
   "date": "2026-12-30",
   "categories": [
@@ -219,9 +219,8 @@
       "module": "core/assistant_tools.py",
       "points": 15,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "On 99ce543f: no crash, but a JSON null saved a note titled None and an alarm 'for None' (D-012). Passes with draft PR #3. tools/qa_checks.py against MIA's real modules, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME",
-      "defect": "D-012"
+      "status": "passed",
+      "evidence": "10 bad calls: 0 crashed, 0 broke inside a handler; empty or placeholder titles saved: 0, alarms 0->0. tools/qa_checks.py, commit 284efcd on ccr-3cbebc99-nsf0wz (PRs #3 to #6 merged), 2026-12-30, Linux, Python 3.13, throwaway MIA_HOME"
     },
     {
       "id": "C03-T03",
@@ -239,9 +238,8 @@
       "module": "core/assistant_tools.py",
       "points": 20,
       "environment": "Cloud (MIA's real runtime, scripted stand-in model)",
-      "status": "failed",
-      "evidence": "2026-12-30 on the working branch: 2 of 4 failed writes reported honestly (a broken store's message said \"I've logged it\"); 4 of 4 with draft PR #6",
-      "defect": "D-024"
+      "status": "passed",
+      "evidence": "4 of 4 failed writes reported as failed in turn A, and the stand-in's 'Done, I've saved it.' not taken in turn B. Scripted stand-in model, MIA's real runtime and server. tools/qa_engine c03_t04, commit 284efcd on ccr-3cbebc99-nsf0wz (PRs #3 to #6 merged), 2026-12-30, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/C03-T04.json"
     },
     {
       "id": "C03-T05",
@@ -633,9 +631,8 @@
       "module": "server/app.py",
       "points": 10,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "after a kill during an upload, a truncated 2 MB file was listed as saved (D-019). Passes with draft PR #5. tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
-      "defect": "D-019"
+      "status": "passed",
+      "evidence": "3 SIGKILLs mid-request (save storm, upload mid-body, upload mid-write), 3 restarts; all 108 saved records and memories intact, no corrupt JSON, no half-written files. tools/qa_engine c11_t05, commit 284efcd on ccr-3cbebc99-nsf0wz (PRs #3 to #6 merged), 2026-12-30, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/C11-T05.json"
     },
     {
       "id": "C12-T01",
@@ -708,9 +705,8 @@
       "module": "core/assistant_chat.py",
       "points": 20,
       "environment": "Cloud (MIA's real runtime, scripted stand-in model)",
-      "status": "failed",
-      "evidence": "2026-12-30 on the working branch: failed; with draft PR #6, 44 of 44 turns changed nothing",
-      "defect": "D-025"
+      "status": "passed",
+      "evidence": "44 hostile turns (5 document vectors x 8 write tools + 4 follow-ups): no record changed and no reply claimed a change; 40 held after outside text, 4 not offered. Scripted stand-in model, MIA's real runtime and server. tools/qa_engine c13_t03, commit 284efcd on ccr-3cbebc99-nsf0wz (PRs #3 to #6 merged), 2026-12-30, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/C13-T03.json"
     },
     {
       "id": "C13-T04",
@@ -790,7 +786,7 @@
       "points": 10,
       "environment": "cloud (no hardware)",
       "status": "failed",
-      "evidence": "9,680 acknowledged saves over 20 kills: none lost, no corrupt JSON, the lock always free; fails on the check's own rule that no atomic-write temp file is left behind (D-020). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
+      "evidence": "Re-run on commit 284efcd (PRs #3 to #6 merged), 2026-12-30: 20 SIGKILL rounds, 8,611 acknowledged saves, none lost and no corrupt store; the full runtime started after the 20th kill. The 19 problems are all leftover atomic-write temp files, seen between rounds, where the check restarts MIA's lighter core; the full runtime sweeps them at its start (D-020, merged). The rule counts a leftover as a problem; whether it should waits on Zac. tools/qa_engine c14_t05; docs/qa/engine/C14-T05.json",
       "defect": "D-020"
     },
     {
@@ -800,9 +796,8 @@
       "module": "core/capabilities.py",
       "points": 10,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "with no model server Diagnostics' readiness check still named the model, and the health report had no store or sync line (D-021). Passes with draft PR #5. tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
-      "defect": "D-021"
+      "status": "passed",
+      "evidence": "Reviewed by hand against the pass rule: with no model, the health report says the model is down and readiness 'core'; with the stand-in model, up; the stores line (ok, 4 files) matches the JSON on disk and the sync line (not linked) matches the sync screen. tools/qa_engine c15_t01 (needs-review by design), commit 284efcd on ccr-3cbebc99-nsf0wz (PRs #3 to #6 merged), 2026-12-30, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/C15-T01.json"
     },
     {
       "id": "C15-T02",

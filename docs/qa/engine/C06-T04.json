@@ -3,7 +3,7 @@
  "status": "failed",
  "seen": "World Intelligence: current item shown=True marked=False; old item (published 2026-07-15) shown=False marked=False; 1 of 2 items kept",
  "details": {
-  "home": "/tmp/c06t04_jsih60dp",
+  "home": "/tmp/mia_qa_engine_r_iemw8s/c06t04_f3_bm94n",
   "world_book": "constructed WorldBook(context) (runtime had none without a profile)",
   "switch": "World Intelligence is on.",
   "watch": "Watching for \u201cgreenhouse heater\u201d.",
@@ -30,13 +30,13 @@
   ],
   "page_finds": [
    {
-    "id": "7f25669948",
+    "id": "514baf75ae",
     "title": "Greenhouse heater sale this week",
     "link": "https://example.invalid/current",
     "summary": "A greenhouse heater on sale at the farm store.",
     "source": "Hackaday",
     "status": "new",
-    "found": "6:27 AM",
+    "found": "1:42 PM",
     "published": "2026-12-30",
     "watches": [
      "greenhouse heater"

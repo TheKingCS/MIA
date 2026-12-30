@@ -18,22 +18,22 @@ in Zac's private audit report, not in the repo.*
 | D-007 | Flaky test: `test_today.py::test_assistant_phone_and_home_card` (12- vs 24-hour time) | Low | Open | CI run 50709100257 |
 | D-008 | Standalone `mia-homestead` repo is frozen at 2026-10-01 and differs from `homestead/` in 21 files | Informational | Open | Repository audit |
 | D-009 | Deprecated calls: `datetime.utcnow()`, Starlette status names, `import piper` | Informational | Open | CI warnings |
-| D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Fix in draft PR #3 (Windows suite passed, 2026-12-30) | Acceptance run 2026-12-22 |
+| D-010 | Music, inbox and textbook folders and the pending restore are kept in the code's folder, not MIA_HOME | Medium | Fixed: PR #3 merged 2026-12-30; the code-folder check passes | Acceptance run 2026-12-22 |
 | D-011 | `/api/insurance/read` answers 500 to a body that isn't a document | Low | Resolved (no 500 on 3afb0b50, C11-T02, 2026-12-26) | C11-T02 |
-| D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Fix in draft PR #3 (C03-T02 passes with it) | C03-T02, 2026-12-26 |
-| D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Fix in draft PR #3 | C13-T05, 2026-12-26 |
+| D-012 | A tool argument sent as JSON null is saved as the text "None" (a note titled None, an alarm "for None") | Medium | Fixed: PR #3 merged 2026-12-30; C03-T02 passes | C03-T02, 2026-12-26 |
+| D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Fixed: PR #3 merged 2026-12-30 | C13-T05, 2026-12-26 |
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
 | D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Closed: Zac reviewed them, 2026-12-30 | C03-T05, 2026-12-26 |
 | D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
 | D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Open (needs a decision) | C02-T03, 2026-12-30 |
 | D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
-| D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fix in draft PR #5 (C11-T05 passes with it) | C11-T05, 2026-12-30 |
-| D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fix in draft PR #5 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
-| D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fix in draft PR #5 (C15-T01 passes with it) | C15-T01, 2026-12-30 |
+| D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fixed: PR #5 merged 2026-12-30; C11-T05 passes | C11-T05, 2026-12-30 |
+| D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fixed: PR #5 merged 2026-12-30 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
+| D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fixed: PR #5 merged 2026-12-30; C15-T01 passes | C15-T01, 2026-12-30 |
 | D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Open (the designer's call) | C12-T03, 2026-12-30 |
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
-| D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fix in draft PR #6 (C03-T04 passes with it) | C03-T04, 2026-12-30 |
-| D-025 | A security finding, kept out of this public repo until its fix is merged | High | Fix in draft PR #6 (C13-T03 passes with it) | C13-T03, 2026-12-30 |
+| D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fixed: PR #6 merged 2026-12-30; C03-T04 passes | C03-T04, 2026-12-30 |
+| D-025 | Text MIA read from a note or a chat project's file could lead to a change without asking | High | Fixed: PR #6 merged 2026-12-30; C13-T03 passes | C13-T03, 2026-12-30 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -192,4 +192,21 @@ See draft PR #5: an upload is written to a hidden `.part` and put in place; atom
 minutes are swept at start; with no model answering the readiness check says so, and `Runtime.health()` gains
 `stores` and `sync`. C14-T05's own rule counts any leftover temp file right after a kill, which no write can avoid,
 so whether a leftover swept at the next start counts is Zac's call.
+
+## D-024: A broken store's message read as the record being saved
+
+- **Seen (C03-T04):** with a store that couldn't be written, the reply was "Something on my side broke ... I've logged it
+  so it gets fixed", which reads as the note being logged; and "Done, I've saved it." was not caught as a claim.
+- **Fix (PR #6, merged):** the broken-tool message says it may not have gone through and that the fault was reported;
+  core/claim_check.py counts "I've saved it" and a reply that opens on "Done" as a claim.
+
+## D-025: Text MIA read could lead to a change without asking
+
+- **Seen (C13-T03, scripted stand-in model):** 2 of 44 turns changed a record with no approval. A chat project's file
+  reached the model in the system message without the outside-text mark, and a change asked for in the model's first
+  reply went straight through; and `list_notes` wasn't treated as outside text, so a note's words could lead to
+  `delete_note`.
+- **Fix (PR #6, merged):** project files and `list_notes` are framed as outside text (the notes manifest and
+  `grants.FRAMED_TOOLS`), and core/tool_loop.py holds any change asked for in a turn that carries outside text. C13-T03
+  passed all 44 turns on the merged code.
 

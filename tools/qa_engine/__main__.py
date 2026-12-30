@@ -18,8 +18,8 @@ import sys
 
 from tools.qa_engine.common import PKG_ROOT, PY
 
-CHECKS = ["c02_t01", "c02_t02", "c02_t03", "c04_t02", "c06_t01", "c06_t04", "c11_t05", "c14_t05", "c15_t01",
-          "c15_t02"]
+CHECKS = ["c02_t01", "c02_t02", "c02_t03", "c03_t04", "c04_t02", "c06_t01", "c06_t04", "c11_t05", "c13_t03", "c14_t05",
+          "c15_t01", "c15_t02"]
 
 
 def module_for(name):

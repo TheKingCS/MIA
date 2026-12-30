@@ -1,22 +1,20 @@
 {
   "id": "C11-T05",
-  "status": "failed",
+  "status": "passed",
   "seen": {
     "restarts": 3,
     "records_saved_before_first_kill": 15,
     "storm": {
-      "sent": 211,
-      "returned_200": 207,
+      "sent": 101,
+      "returned_200": 97,
       "in_flight_landed": []
     },
-    "problems": [
-      "K3: half-written upload data/profiles/60157787/my_files/k3_big_0.bin (2097152 of 52427776 bytes)"
-    ]
+    "problems": []
   },
   "details": {
-    "home": "/tmp/qa/phase2/homes/c11_yuygxuz4",
-    "port": 47429,
-    "boot0_s": 3.31,
+    "home": "/tmp/mia_qa_engine_3csmxb5t/c11_cljru6_u",
+    "port": 37475,
+    "boot0_s": 3.0,
     "small_upload": [
       200,
       {
@@ -26,8 +24,8 @@
     ],
     "saved_before_kills": 15,
     "K1": {
-      "sent": 211,
-      "returned_200": 207,
+      "sent": 101,
+      "returned_200": 97,
       "in_flight_landed": []
     },
     "boot1_s": 3.0,
@@ -44,15 +42,10 @@
       },
       "K3": {
         "sent_size": 52427776,
-        "on_disk": [
-          {
-            "file": "k3_big_0.bin",
-            "size": 2097152
-          }
-        ]
+        "on_disk": []
       }
     },
-    "boot3_s": 3.01,
+    "boot3_s": 3.0,
     "files_listing_after_K3": {
       "available": true,
       "path": "",
@@ -68,8 +61,64 @@
           "name": "k3_big_0.bin",
           "path": "k3_big_0.bin",
           "kind": "file",
-          "size": 2097152,
-          "size_text": "2.0 MB",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_1.bin",
+          "path": "k3_big_1.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_2.bin",
+          "path": "k3_big_2.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_3.bin",
+          "path": "k3_big_3.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_4.bin",
+          "path": "k3_big_4.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_5.bin",
+          "path": "k3_big_5.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_6.bin",
+          "path": "k3_big_6.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
+          "modified": "2026-12-30"
+        },
+        {
+          "name": "k3_big_7.bin",
+          "path": "k3_big_7.bin",
+          "kind": "file",
+          "size": 52427776,
+          "size_text": "50.0 MB",
           "modified": "2026-12-30"
         },
         {
@@ -81,21 +130,58 @@
           "modified": "2026-12-30"
         }
       ],
-      "used": 2397152,
-      "used_text": "2.3 MB"
+      "used": 419722208,
+      "used_text": "400.3 MB"
     },
     "K3": {
       "attempts": [
         {
           "name": "k3_big_0.bin",
-          "first_seen_size": 0,
-          "killed_mid_write": true
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_1.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_2.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_3.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_4.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_5.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_6.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_7.bin",
+          "first_seen_size": 52427776,
+          "killed_mid_write": false
+        },
+        {
+          "name": "k3_big_last.bin",
+          "killed_right_after_send": true
         }
       ],
-      "name": "k3_big_0.bin"
+      "name": "k3_big_last.bin"
     },
-    "problems": [
-      "K3: half-written upload data/profiles/60157787/my_files/k3_big_0.bin (2097152 of 52427776 bytes)"
-    ]
+    "problems": []
   }
 }

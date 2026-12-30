@@ -18,16 +18,16 @@
   },
   {
     "id": "C03-T02",
-    "status": "failed",
-    "seen": "10 bad calls: 0 crashed, 0 broke inside a handler; notes None->None (empty or placeholder titles saved: 2), alarms 0->1",
+    "status": "passed",
+    "seen": "10 bad calls: 0 crashed, 0 broke inside a handler; notes None->None (empty or placeholder titles saved: 0), alarms 0->0",
     "answers": [
       "add_note {} -> I need a title to add a note.",
-      "add_note {'title': None} -> Note 'None' added.",
+      "add_note {'title': None} -> I need a title to add a note.",
       "add_note {'title': 'null'} -> I need a title to add a note.",
       "add_note {'title': 12345} -> Note '12345' added.",
       "add_alarm {} -> I need a time (HH:MM) to set an alarm.",
       "add_alarm {'label': 'Feed hens', 'time': 'banana'} -> I need a time (HH:MM) to set an alarm.",
-      "add_alarm {'time': None} -> Alarm set for None.",
+      "add_alarm {'time': None} -> I need a time (HH:MM) to set an alarm.",
       "adjust_inventory_quantity {'name': '', 'delta': 'lots'} -> I need a whole number to adjust the quantity by.",
       "delete_note {} -> I don't have a note titled ''.",
       "no_such_tool_at_all {'x': 1} -> I got that mixed up on my end. Could you say it another way? I've noted it so it gets fixed."
@@ -57,8 +57,8 @@
     "status": "passed",
     "seen": "Life State's due list held, in order: ['QA overdue a week', 'QA overdue a day']",
     "ids": [
-      "72244c3223",
-      "b7591d9775"
+      "07c1cb95f6",
+      "aaa4cf6c88"
     ]
   },
   {
@@ -80,7 +80,7 @@
   {
     "id": "C13-T05",
     "status": "passed",
-    "seen": "made True, 9229 bytes, opens as a zip False, marker in plain text False; wrong passphrase restored False; right passphrase restored True, marker back True",
+    "seen": "made True, 6969 bytes, opens as a zip False, marker in plain text False; wrong passphrase restored False; right passphrase restored True, marker back True",
     "errors": [
       "Incorrect passphrase or corrupted data."
     ]

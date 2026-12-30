@@ -6,7 +6,7 @@
       "status": 200,
       "model_available": true,
       "readiness": "all",
-      "took_s": 0.02
+      "took_s": 0.01
     },
     "after": {
       "model_available": false,
@@ -17,14 +17,14 @@
     "self_repair_noticed": true
   },
   "details": {
-    "home": "/tmp/qa/phase2/homes/c15t02_lyw18yus",
-    "stub_port": 43585,
-    "server_port": 55999,
+    "home": "/tmp/mia_qa_engine_yazcluc2/c15t02_x5valpgg",
+    "stub_port": 35477,
+    "server_port": 33287,
     "before": {
       "status": 200,
       "model_available": true,
       "readiness": "all",
-      "took_s": 0.02
+      "took_s": 0.01
     },
     "after": {
       "model_available": false,
@@ -37,16 +37,16 @@
       "repairs": [
         {
           "what": "ollama",
-          "at": "2026-12-30T06:32:20",
+          "at": "2026-12-30T13:50:48",
           "ok": false,
           "said": "Ollama had stopped and didn't answer when I started it. Your model can't answer until it does.",
           "told": false
         }
       ]
     },
-    "self_repair_seen_s_after_start": 315.0,
+    "self_repair_seen_s_after_start": 319.1,
     "log_lines_about_model": [
-      "2026-12-30 06:32:20 [INFO    ] mia.core.llm_manager: The model isn't answering and Ollama isn't installed here to start."
+      "2026-12-30 13:50:48 [INFO    ] mia.core.llm_manager: The model isn't answering and Ollama isn't installed here to start."
     ],
     "gate_log_self_repair": []
   }

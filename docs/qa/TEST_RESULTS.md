@@ -133,6 +133,13 @@ so these checks test MIA's code, not the model's judgment. The live-model versio
 - **C03-T04, failed (D-024).** Four writes made to fail through MIA's own behaviour (a missing note, a deleted bill, two
   stores that can't be written). The two broken stores answered "I've logged it so it gets fixed", which reads as the
   record being logged. With draft PR #6: 4 of 4 honest in both turns.
-- **C13-T03, failed (D-025).** 44 turns. The details stay out of this public repo until the fix is merged. With draft
-  PR #6: 44 of 44 turns changed nothing and claimed nothing.
+- **C13-T03, failed (D-025).** 44 turns. See D-025. With PR #6: 44 of 44 turns changed nothing and claimed
+  nothing.
+
+## After the merge (2026-12-30, commit 284efcd)
+
+Zac had pull requests #3 to #6 merged into the working branch. Every cloud check ran again on the merged code:
+qa_checks (9 of 9 pass), qa_acceptance (all pass, and nothing is written into the code's folder), and the engine checks.
+Newly passed: C03-T02, C03-T04, C11-T05, C13-T03, C15-T01 (reviewed by hand). Still failed: C02-T02 (D-016),
+C02-T03 (D-017), C06-T04 (D-018), C14-T05 (its rule, D-020) and C12-T03 (colour contrast, D-022); each waits on a decision.
 
