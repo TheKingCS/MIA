@@ -1031,7 +1031,7 @@ dialog.confirm::backdrop { background: rgba(var(--rgb-bg), 0.72); }
   color: rgb(var(--rgb-light));
 }
 .side a.nav[aria-current="page"] .ico { color: var(--accent); filter: drop-shadow(0 0 6px rgba(var(--rgb-accent), 0.5)); }
-.side-level-n { color: var(--accent); text-shadow: none; font-family: var(--font-mono); }
+.side-level-n { color: var(--accent-ink); text-shadow: none; font-family: var(--font-mono); }
 .ico svg, .tile-icon svg, .bottom-bar .ico svg { width: 20px; height: 20px; display: block; }
 .tile-icon svg { width: 30px; height: 30px; }
 
