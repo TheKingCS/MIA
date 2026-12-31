@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 568: homemade food (the model's): core/kitchen_making's older bone-broth row (widened for keeping it)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:can|should|do|will) (?:i|we) (?:keep|store) (?:my |the |homemade )?(?:bone broth|broth|(?:chicken |beef |turkey |bone )stock)(?: in the (?:fridge|refrigerator))?\s*[?.!]*\s*$", re.I), True),
     # sweep 567: house repairs (the model's): core/house_fixes' new stair-tread row and its older taping-drywall
     # and hanging-something-heavy rows
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|repair|tighten|stop) (?:a |my |the |our )?(?:loose|squeaky|creaky|wobbly) (?:stair ?tread|stair|step|tread)s?\s*[?.!]*\s*$", re.I), True),

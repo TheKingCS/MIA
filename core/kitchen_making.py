@@ -515,7 +515,7 @@ RULES = (
      "Corn on the cob: into a big pot of boiling water (no salt: it toughens the kernels), 4 to 7 minutes for fresh "
      "sweet corn, until bright and tender. Grilled: husks on, soaked 15 minutes, 15 to 20 minutes turning. The sooner "
      "after picking, the sweeter: its sugar turns to starch within a day."),
-    (r"^(?![^?]*\b(?:cooked|leftovers?|smoked|cured)\b)(?:[^?]*\bground (?:beef|pork|turkey|meat|venison)\b[^?]*\b(?:fridge|"
+    (r"^(?![^?]*\b(?:cooked|leftovers?|smoked|cured|stock|broth|soup)\b)(?:[^?]*\bground (?:beef|pork|turkey|meat|venison)\b[^?]*\b(?:fridge|"  # stock, broth: sweep 568
      r"good|last|keep)\b|[^?]*\bhow long\b[^?]*\b(?:raw )?"
      r"(?:chicken|steak|pork chops?|fish|hamburger)\b[^?]*\bfridge\b)",
      "Raw meat in the fridge, at 40 F or below: ground meat and poultry 1 to 2 days, fish 1 to 2 days, steaks, chops "
@@ -603,7 +603,8 @@ RULES = (
      # sweep 459: its fridge time, simmering, skimming and stock from a chicken's carcass
      r"\bhow long\b[^?]*\b(?:bone )?broth\b[^?]*\b(?:last|keep|good)\b|\bsimmer\w*\b[^?]*\b(?:bone |beef |chicken )?broth\b|"
      r"\bskim\w*\b[^?]*\bbroth\b|\bstock from (?:a |the )?(?:chicken |turkey )?carcass\b|"
-     r"\bhow long\b[^?]*\b(?:chicken |beef |turkey |bone )stock\b[^?]*\b(?:last|keep|good)\b)",  # stock: sweep 504
+     r"\bhow long\b[^?]*\b(?:chicken |beef |turkey |bone )stock\b[^?]*\b(?:last|keep|good)\b|"  # stock: sweep 504
+     r"\bhow long (?:can|should|do|will) (?:i|we|you) (?:keep|store)\b[^?]*\b(?:(?:bone )?broth|(?:chicken |beef |turkey |bone )stock)\b)",  # "keep broth": sweep 568
      "Bone broth: roast the bones (a chicken carcass or 3 to 4 lb of beef or pork bones) at 400 F for 30 to 45 minutes, "
      "put them in a big pot with an onion, carrots, celery and a splash of vinegar, cover with cold water, and keep it "
      "at a bare simmer, never boiling: chicken 12 to 24 hours, beef 24 to 48 (a slow cooker on low works). Skim the "
