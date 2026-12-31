@@ -6,14 +6,14 @@ works out the score from it. This file explains the rules. Baseline: commit `ed0
 
 ## Current score
 
-**475 / 1000, Incomplete, not certifiable** (2026-12-31). C14-T05 passed on `dbf079a` under a rule Zac changed on 2026-12-31 **after seeing the results** (a temp file a kill leaves is allowed only if the next start removes it). Most tests ran on commit `284efcd`, after Zac had pull
+**500 / 1000, Incomplete, not certifiable** (2026-12-31). C02-T02 and C06-T04 pass on `5805a5e` (pull requests #11 and #12 merged) under test changes Zac approved on 2026-12-31 **after seeing the results**. C14-T05 passed on `dbf079a` under a rule Zac changed on 2026-12-31 **after seeing the results** (a temp file a kill leaves is allowed only if the next start removes it). Most tests ran on commit `284efcd`, after Zac had pull
 requests #3 to #6 merged into the working branch; C02-T03 and C12-T03 passed on `54f5152`, after he had #7 and #8
 merged. The live-model tests ran on Zac's PC on the evening of 2026-12-30, on `6e008d4d` (docs/qa/live/RESULTS.md).
 35 tests passed with evidence and 10 failed. One failure is the security test C13-T04, which waits on the new phone
 signing key. 2 are blocked and 25 haven't been scored. C01-T02 and C04-T01 were recorded as failed on Zac's word
 (2026-12-31), since neither could reach its mark. C03-T01 passed at 306 of 316 against a pass mark of 95% that Zac set on 2026-12-31 **after the
 score had been seen**, because none was written before the run. It was 15 at the first baseline
-(2026-12-21), 120 on 2026-12-22, 240 on 2026-12-26, 400 and 415 on 2026-12-30, 440, 465 and 475 on 2026-12-31. The number says how much is *verified against acceptance criteria*, not how much is
+(2026-12-21), 120 on 2026-12-22, 240 on 2026-12-26, 400 and 415 on 2026-12-30, 440, 465, 475 and 500 on 2026-12-31. The number says how much is *verified against acceptance criteria*, not how much is
 built: the code also has over 23,000 passing unit and integration tests (TEST_RESULTS.md), which prove Level 1 for most
 areas and Level 2 where a test drives the real thing.
 
