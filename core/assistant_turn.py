@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 548: compost (the model's): core/crop_growing's new seeded-weeds and wood-ash rows and its older
+    # manure (widened), meat and ratio rows
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) compost (?:chicken|horse|cow|goat|rabbit|sheep) (?:manure|poop)|can (?:i|we) put (?:meat|bones|fish|dairy|cheese) in (?:the |my )?compost|(?:is|are) (?:horse|cow|chicken|goat|rabbit) manure good for (?:the |my )?garden|"
+                               r"can (?:i|we) compost weeds (?:with|that have|that went to) seeds?|what(?:'s| is) the (?:brown to green|green to brown|browns? to greens?|greens? to browns?) ratio|can (?:i|we) (?:compost|put) (?:(?:wood|fireplace|stove) ash(?:es)?|ashes)(?: in (?:the |my )?compost)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 547: starting seeds (the model's): core/crop_growing's new seedling light row and its older seed
     # saving row; the last frost date is garden_facts' garden_numbers
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much light (?:do|does) (?:my |the )?seedlings? need|can (?:i|we) save (?:the )?seeds? (?:from|of) (?:my |the |our )?[a-z]+)\s*[?.!]*\s*$", re.I), True),
