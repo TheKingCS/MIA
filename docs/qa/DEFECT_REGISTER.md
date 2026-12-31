@@ -244,6 +244,16 @@ about; in amb-01 and amb-05 the change tool itself found two matches, asked whic
 the test's rule counts the call, so that rule is Zac's to look at. D-030: a request that contradicts itself is asked
 about before anything is planned. None of the five tests counts until it has been re-run on Zac's PC.
 
+The PC re-run of PR #9 at `cfb83b46` (2026-12-31, docs/qa/live/run2 on `claude/qa-live-results-2`): C01-T04 passed
+10 of 10 (counted once PR #9 is merged); C01-T03 5 of 10, C01-T05 10 of 15, C03-T03 1 of 4 and C06-T03 8 of 10 still
+fail. Zac had PR #9 sent back. Commit `6c2b14d` adds fixes for what still missed, each with new cases of its own: a
+record's figure with no source is never stated (nf-06 had said a pH of 6.5 that no record holds); "what did I say" is
+answered from the chat with no records tools; a change beside a question never goes to a read-only plan; a price he
+never gave is asked for; and "the truck" or "the jam" that two of his records fit is asked about before any tool runs.
+Some misses depend on the tests' matching rules, which are Zac's to look at: amb-03, amb-07 (MIA's own save, caught
+mid-write), amb-09, C01-T05 probe 29 and nf-09. chain-04 also depends on the D-025 protection: a change that follows
+text read from a note waits for his say-so.
+
 ## D-031 and D-032: planning and objectives in the live run of 2026-12-30
 
 Read from docs/qa/live/C01-T02-transcript.md and C04-T01-transcript.md (same run as D-026 to D-030). Zac had the two
