@@ -28,6 +28,19 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".btn-green"
+     ],
+     "data": [
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#3f6628",
+       "contrastRatio": 2.84,
+       "fontSize": "10.1pt (13.5px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -39,6 +52,19 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".btn-green"
+     ],
+     "data": [
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#3f6628",
+       "contrastRatio": 2.84,
+       "fontSize": "10.1pt (13.5px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -50,6 +76,19 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".btn-green"
+     ],
+     "data": [
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#3f6628",
+       "contrastRatio": 2.84,
+       "fontSize": "12.0pt (16px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -61,6 +100,30 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".side-level-n"
+     ],
+     "data": [
+      {
+       "fgColor": "#e0306a",
+       "bgColor": "#101010",
+       "contrastRatio": 4.34,
+       "fontSize": "9.0pt (12px)",
+       "fontWeight": "bold",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      },
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#e0306a",
+       "contrastRatio": 4.34,
+       "fontSize": "12.0pt (16px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -72,6 +135,19 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".on.st-theme.chip-button > small"
+     ],
+     "data": [
+      {
+       "fgColor": "#8a9093",
+       "bgColor": "#112e39",
+       "contrastRatio": 4.4,
+       "fontSize": "8.3pt (11px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -83,6 +159,19 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".btn-green"
+     ],
+     "data": [
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#e0306a",
+       "contrastRatio": 4.34,
+       "fontSize": "10.1pt (13.5px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ],
@@ -94,6 +183,30 @@
      "help": "Elements must meet minimum color contrast ratio thresholds",
      "example": [
       ".surface-focus > .row-buttons > .btn-green.btn[type=\"button\"]"
+     ],
+     "data": [
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#3f6628",
+       "contrastRatio": 2.84,
+       "fontSize": "10.1pt (13.5px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      },
+      {
+       "fgColor": "#02121a",
+       "bgColor": "#3f6628",
+       "contrastRatio": 2.84,
+       "fontSize": "10.1pt (13.5px)",
+       "fontWeight": "normal",
+       "messageKey": null,
+       "expectedContrastRatio": "4.5:1",
+       "shadowColor": null,
+       "colorParse": null
+      }
      ]
     }
    ]
