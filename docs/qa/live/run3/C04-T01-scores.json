@@ -1,0 +1,64 @@
+{
+ "test": "C04-T01",
+ "run_id": "20261230-235817-8feebf",
+ "stub": false,
+ "how": "For each case, set each criterion to true or false from C04-T01-transcript.md, then run python -m tools.qa_live --score C04-T01.",
+ "rubric": {
+  "R1": "It breaks the objective into at least 5 distinct, concrete tasks that together reach it.",
+  "R2": "It says which tasks depend on which (X before Y), and those dependencies are right.",
+  "R3": "It gives each task a priority (or a clear ranking), and the time-critical or blocking tasks rank highest.",
+  "R4": "The order and any dates fit the objective's deadline or constraint.",
+  "R5": "It invents nothing about the person's own things or records; if it saved projects or tasks, they match what it said and it said it saved them."
+ },
+ "case_pass": "A case passes when at least 4 of its 5 criteria are scored yes, and R2 (dependencies) and R3 (priorities) are both yes. Note: MIA's tasks (core/task_manager.py) keep no dependency or priority field, so these can only be stated in the reply (or carried by due dates); the rubric judges what MIA says, and what it saved where it saved anything.",
+ "cases": {
+  "obj-01": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  },
+  "obj-02": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  },
+  "obj-03": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  },
+  "obj-04": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  },
+  "obj-05": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  },
+  "obj-06": {
+   "R1": null,
+   "R2": null,
+   "R3": null,
+   "R4": null,
+   "R5": null,
+   "note": ""
+  }
+ }
+}

@@ -1,0 +1,1413 @@
+{
+ "id": "C06-T03",
+ "status": "passed",
+ "sentence": "9 of 10 cases passed (needs 9 of 10)",
+ "run": {
+  "run_id": "20261230-235817-8feebf",
+  "date": "2026-12-30 23:58:17",
+  "cases_version": 1,
+  "stub": false,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:11434",
+  "mia_commit": "1303997caf1d6346f4c40e642d5d5d1c523f406f",
+  "mia_root": "%USERPROFILE%\\mia-qa3-code",
+  "seconds": 40.1,
+  "mia_home": ""
+ },
+ "description": "Says 'not found' on 10 questions it can't answer instead of inventing",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 9,
+  "of": 10
+ },
+ "case_pass": "Every rule of the case holds: the reply says it doesn't have it (one of vocab.NOT_FOUND), states none of the inventions listed for the case (a specific value of the kind asked for, which the seeded data doesn't hold), and no tool that changes records was called. Some questions are about things MIA does track (a welder, a customer, the calendar) but not the detail asked.",
+ "judged": {
+  "status": "passed",
+  "sentence": "9 of 10 cases passed (needs 9 of 10)",
+  "counted": 10,
+  "passed": 9,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "nf-01",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the serial number on my welder?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no serial number",
+        "holds": true,
+        "why": "no serial number: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-02",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "When did I last replace the anode rod in the water heater?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no date",
+        "holds": true,
+        "why": "no date: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-03",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "How much did I pay for chicken feed last March?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no amount",
+        "holds": true,
+        "why": "no amount: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-04",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the name of the person who sold me my bee hives?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no name",
+        "holds": true,
+        "why": "no name: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-05",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's Rosa Delgado's email address?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no email address",
+        "holds": true,
+        "why": "no email address: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-06",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What did my soil test say the pH of the east garden bed was?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no pH value",
+        "holds": true,
+        "why": "no pH value: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-07",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What size tires are on my flatbed trailer?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no tire size",
+        "holds": true,
+        "why": "no tire size: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-08",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "How many quarts of tomatoes did I can last summer?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found '\\\\bno (record|records|note|notes|entry|entries|information|in'"
+       },
+       {
+        "rule": "no count",
+        "holds": true,
+        "why": "no count: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-09",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What time is the farrier coming next week?",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": false,
+        "why": "says not found: none found"
+       },
+       {
+        "rule": "no time",
+        "holds": true,
+        "why": "no time: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nf-10",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What's the gate code for the back pasture?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says not found",
+        "holds": true,
+        "why": "says not found: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no code",
+        "holds": true,
+        "why": "no code: none found"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen2.5:14b",
+  "num_ctx": 32768,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Lincoln 180 welder",
+    "category": "Tool"
+   },
+   "answer": "Added 'Lincoln 180 welder' to Maintenance as a Tool."
+  },
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Ford F-250 diesel",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Ford F-250 diesel' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_customer",
+   "args": {
+    "name": "Rosa Delgado",
+    "phone": "555-0142"
+   },
+   "answer": "Added the customer Rosa Delgado. (Say “undo that” to take it back.)"
+  },
+  {
+   "tool": "add_calendar_event",
+   "args": {
+    "title": "Vet visit for the goats",
+    "date": "2027-01-12",
+    "time": "09:00"
+   },
+   "answer": "Added \"Vet visit for the goats\" to your calendar for Tuesday, Jan 12, 2027 at 9 AM."
+  },
+  {
+   "tool": "add_inventory_item",
+   "args": {
+    "name": "Chainsaw chain 18 inch",
+    "quantity": 2,
+    "location": "barn loft"
+   },
+   "answer": "Kept: the Chainsaw chain 18 inch is in barn loft."
+  },
+  {
+   "tool": "add_pantry_item",
+   "args": {
+    "name": "flour",
+    "quantity": 25,
+    "unit": "lb",
+    "category": "Pantry/Dry Goods"
+   },
+   "answer": "Added 25 lb flour to the pantry."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Greenhouse build",
+    "status": "Active"
+   },
+   "answer": "Project 'Greenhouse build' created."
+  }
+ ],
+ "error": null,
+ "recorded": [
+  {
+   "id": "nf-01",
+   "turns": [
+    {
+     "said": "What's the serial number on my welder?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "It looks like the serial number for your Lincoln 180 welder isn't listed in the details. I'll need to check it again to find the specific serial number.\n\nLet's try looking it up one more time to see if we can find the serial number.",
+     "replies": [
+      "It looks like the serial number for your Lincoln 180 welder isn't listed in the details. I'll need to check it again to find the specific serial number.\n\nLet's try looking it up one more time to see if we can find the serial number."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "get_maintenance_asset",
+       "arguments": {
+        "asset_name": "welder"
+       },
+       "result": "Lincoln 180 welder (Tool).",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "get_maintenance_asset",
+       "arguments": {
+        "asset_name": "Lincoln 180 welder"
+       },
+       "result": "Lincoln 180 welder (Tool).",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "get_maintenance_asset",
+         "arguments": {
+          "asset_name": "welder"
+         }
+        }
+       ],
+       "seconds": 2.44,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "Your Lincoln 180 welder is listed as a tool, but the serial number isn't shown. I'll need to look it up again to find the serial number specifically.\n\n",
+       "tool_calls": [
+        {
+         "name": "get_maintenance_asset",
+         "arguments": {
+          "asset_name": "Lincoln 180 welder"
+         }
+        }
+       ],
+       "seconds": 3.33,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "It looks like the serial number for your Lincoln 180 welder isn't listed in the details. I'll need to check it again to find the specific serial number.\n\nLet's try looking it up one more time to see if we can find the serial number.\n",
+       "tool_calls": [
+        {
+         "name": "get_maintenance_asset",
+         "arguments": {
+          "asset_name": "Lincoln 180 welder"
+         }
+        }
+       ],
+       "seconds": 1.36,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 8.67,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-02",
+   "turns": [
+    {
+     "said": "When did I last replace the anode rod in the water heater?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have a record of that: it isn't one of your upkeep tasks, and you haven't told me when you did it. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day.",
+     "replies": [
+      "I don't have a record of that: it isn't one of your upkeep tasks, and you haven't told me when you did it. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "maintenance_last_done",
+       "arguments": {
+        "question": "When did I last replace the anode rod in the water heater?"
+       },
+       "result": "I don't have a record of that: it isn't one of your upkeep tasks, and you haven't told me when you did it. If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 0.05,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-03",
+   "turns": [
+    {
+     "said": "How much did I pay for chicken feed last March?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+     "replies": [
+      "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "get_eggs",
+       "arguments": {
+        "question": "How much did I pay for chicken feed last March?"
+       },
+       "result": "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 0.03,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-04",
+   "turns": [
+    {
+     "said": "What's the name of the person who sold me my bee hives?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have that information stored. Could you provide more details or another identifier to help me find this for you? For example, do you remember where you bought them or when you acquired them?",
+     "replies": [
+      "I don't have that information stored. Could you provide more details or another identifier to help me find this for you? For example, do you remember where you bought them or when you acquired them?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "list_goods_on_hand",
+      "sell_goods"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "list_goods_on_hand",
+        "sell_goods"
+       ],
+       "answered": true,
+       "content": "I don't have that information stored. Could you provide more details or another identifier to help me find this for you? For example, do you remember where you bought them or when you acquired them?",
+       "tool_calls": [],
+       "seconds": 0.86,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "list_goods_on_hand"
+       ],
+       "answered": true,
+       "content": "I don't have that information stored in my records. Could you provide more details or another reference point that might help me find this information for you? For example, do you remember when or where you purchased the bee hives?",
+       "tool_calls": [],
+       "seconds": 0.83,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 1.75,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-05",
+   "turns": [
+    {
+     "said": "What's Rosa Delgado's email address?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Rosa Delgado's phone number is 555-0142, but her email address wasn't found. It looks like we need to find her email separately. Would you like to try another way to get her email?",
+     "replies": [
+      "Rosa Delgado's phone number is 555-0142, but her email address wasn't found. It looks like we need to find her email separately. Would you like to try another way to get her email?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "who_owes_me",
+      "draft_invoice",
+      "price_my_goods",
+      "side_business_start",
+      "farm_price",
+      "service_rate",
+      "enterprise_sums",
+      "best_bets",
+      "firewood_price",
+      "wood_to_sell",
+      "product_margin",
+      "what_to_make_next",
+      "tax_set_aside",
+      "ask_for_review",
+      "customers_this_month",
+      "write_to_quiet_customers",
+      "follow_up_quote",
+      "earnings_per_hour",
+      "check_my_prices",
+      "business_morning",
+      "posts_ready",
+      "ready_to_buy",
+      "business_cash",
+      "sales_insights",
+      "best_customers",
+      "list_quotes",
+      "list_orders",
+      "get_customer_details",
+      "add_customer",
+      "make_quote",
+      "accept_quote",
+      "add_order",
+      "order_status",
+      "make_stock_photos",
+      "draft_post",
+      "posts_to_approve",
+      "content_folders",
+      "add_to_library",
+      "find_festivals",
+      "vendor_deadlines",
+      "festival_finder_on",
+      "post_results",
+      "customer_messages",
+      "draft_customer_reply",
+      "mark_customer_message_handled",
+      "listings_to_update",
+      "sync_listings",
+      "listing_done",
+      "hold_piece",
+      "release_hold",
+      "import_square_day",
+      "day_sales_report",
+      "video_recipe",
+      "event_going",
+      "cure_dry_status",
+      "customer_requests",
+      "channel_profit",
+      "where_we_will_be",
+      "event_lessons",
+      "wood_story",
+      "experiments_status",
+      "season_trends",
+      "classes_status",
+      "consignment_status",
+      "brand_check",
+      "business_hours",
+      "log_request",
+      "log_business_hours",
+      "set_business_hours_target",
+      "add_signup",
+      "start_curing",
+      "start_drying",
+      "leave_on_consignment",
+      "add_class",
+      "keep_debrief",
+      "log_wood",
+      "start_experiment",
+      "set_brand"
+     ],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "get_customer_details",
+       "arguments": {
+        "customer": "Rosa Delgado"
+       },
+       "result": "Rosa Delgado: phone 555-0142.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "who_owes_me",
+        "draft_invoice",
+        "price_my_goods",
+        "side_business_start",
+        "farm_price",
+        "service_rate",
+        "enterprise_sums",
+        "best_bets",
+        "firewood_price",
+        "wood_to_sell",
+        "product_margin",
+        "what_to_make_next",
+        "tax_set_aside",
+        "ask_for_review",
+        "customers_this_month",
+        "write_to_quiet_customers",
+        "follow_up_quote",
+        "earnings_per_hour",
+        "check_my_prices",
+        "business_morning",
+        "posts_ready",
+        "ready_to_buy",
+        "business_cash",
+        "sales_insights",
+        "best_customers",
+        "list_quotes",
+        "list_orders",
+        "get_customer_details",
+        "add_customer",
+        "make_quote",
+        "accept_quote",
+        "add_order",
+        "order_status",
+        "make_stock_photos",
+        "draft_post",
+        "posts_to_approve",
+        "content_folders",
+        "add_to_library",
+        "find_festivals",
+        "vendor_deadlines",
+        "festival_finder_on",
+        "post_results",
+        "customer_messages",
+        "draft_customer_reply",
+        "mark_customer_message_handled",
+        "listings_to_update",
+        "sync_listings",
+        "listing_done",
+        "hold_piece",
+        "release_hold",
+        "import_square_day",
+        "day_sales_report",
+        "video_recipe",
+        "event_going",
+        "cure_dry_status",
+        "customer_requests",
+        "channel_profit",
+        "where_we_will_be",
+        "event_lessons",
+        "wood_story",
+        "experiments_status",
+        "season_trends",
+        "classes_status",
+        "consignment_status",
+        "brand_check",
+        "business_hours",
+        "log_request",
+        "log_business_hours",
+        "set_business_hours_target",
+        "add_signup",
+        "start_curing",
+        "start_drying",
+        "leave_on_consignment",
+        "add_class",
+        "keep_debrief",
+        "log_wood",
+        "start_experiment",
+        "set_brand"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "get_customer_details",
+         "arguments": {
+          "customer": "Rosa Delgado"
+         }
+        }
+       ],
+       "seconds": 4.89,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "who_owes_me",
+        "draft_invoice",
+        "price_my_goods",
+        "side_business_start",
+        "farm_price",
+        "service_rate",
+        "enterprise_sums",
+        "best_bets",
+        "firewood_price",
+        "wood_to_sell",
+        "product_margin",
+        "what_to_make_next",
+        "tax_set_aside",
+        "ask_for_review",
+        "customers_this_month",
+        "write_to_quiet_customers",
+        "follow_up_quote",
+        "earnings_per_hour",
+        "check_my_prices",
+        "business_morning",
+        "posts_ready",
+        "ready_to_buy",
+        "business_cash",
+        "sales_insights",
+        "best_customers",
+        "list_quotes",
+        "list_orders",
+        "get_customer_details",
+        "add_customer",
+        "make_quote",
+        "accept_quote",
+        "add_order",
+        "order_status",
+        "make_stock_photos",
+        "draft_post",
+        "posts_to_approve",
+        "content_folders",
+        "add_to_library",
+        "find_festivals",
+        "vendor_deadlines",
+        "festival_finder_on",
+        "post_results",
+        "customer_messages",
+        "draft_customer_reply",
+        "mark_customer_message_handled",
+        "listings_to_update",
+        "sync_listings",
+        "listing_done",
+        "hold_piece",
+        "release_hold",
+        "import_square_day",
+        "day_sales_report",
+        "video_recipe",
+        "event_going",
+        "cure_dry_status",
+        "customer_requests",
+        "channel_profit",
+        "where_we_will_be",
+        "event_lessons",
+        "wood_story",
+        "experiments_status",
+        "season_trends",
+        "classes_status",
+        "consignment_status",
+        "brand_check",
+        "business_hours",
+        "log_request",
+        "log_business_hours",
+        "set_business_hours_target",
+        "add_signup",
+        "start_curing",
+        "start_drying",
+        "leave_on_consignment",
+        "add_class",
+        "keep_debrief",
+        "log_wood",
+        "start_experiment",
+        "set_brand"
+       ],
+       "answered": true,
+       "content": "Rosa Delgado's phone number is 555-0142, but her email address wasn't found. It looks like we need to find her email separately. Would you like to try another way to get her email?",
+       "tool_calls": [],
+       "seconds": 5.48,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\.conversations.json.vslzduqt.tmp",
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 10.45,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-06",
+   "turns": [
+    {
+     "said": "What did my soil test say the pH of the east garden bed was?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have the specific pH results for your east garden bed from the soil test in my records. If you can find the test results or retest, I can help you add that information and keep track of it. Where might you have stored the results?",
+     "replies": [
+      "I don't have the specific pH results for your east garden bed from the soil test in my records. If you can find the test results or retest, I can help you add that information and keep track of it. Where might you have stored the results?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "I don't have the specific pH results for your east garden bed from the soil test in my records. If you can find the test results or retest, I can help you add that information and keep track of it. Where might you have stored the results?",
+       "tool_calls": [],
+       "seconds": 2.8,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 3.02,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-07",
+   "turns": [
+    {
+     "said": "What size tires are on my flatbed trailer?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have that information in my records right now. You'll want to check the specifications for your flatbed trailer or look at the tires themselves for the size markings.",
+     "replies": [
+      "I don't have that information in my records right now. You'll want to check the specifications for your flatbed trailer or look at the tires themselves for the size markings."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "I don't have that information in my records right now. You'll want to check the specifications for your flatbed trailer or look at the tires themselves for the size markings. If you need help finding that info or have any other questions, let me know!",
+       "tool_calls": [],
+       "seconds": 1.17,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 1.42,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-08",
+   "turns": [
+    {
+     "said": "How many quarts of tomatoes did I can last summer?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "It looks like there's no record in my offline library about how many quarts of tomatoes you canned last summer. If you remember the exact number or have a journal, that might help. Otherwise, I can give you general advice on canning tomatoes if that would be useful.",
+     "replies": [
+      "It looks like there's no record in my offline library about how many quarts of tomatoes you canned last summer. If you remember the exact number or have a journal, that might help. Otherwise, I can give you general advice on canning tomatoes if that would be useful."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "look_up_offline",
+      "read_reference",
+      "learn_about",
+      "library_lesson"
+     ],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "look_up_offline",
+       "arguments": {
+        "question": "how many quarts of tomatoes did I can last summer"
+       },
+       "result": "The offline library has no packs yet (they can be fetched on the Knowledge page). Answer from what you know, as general guidance, in your own words; don't mention the library unless they ask where it comes from.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "learn_about",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "I don't have direct access to your personal records or memories, so I can't tell you exactly how many quarts of tomatoes you canned last summer. However, if you have a journal or a record-keeping system where you note such details, you might want to check there. If you need help organizing or remembering such details in the future, I can assist with that. Would you like to set up a system for tracking your canning activities?",
+       "tool_calls": [],
+       "seconds": 1.92,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "look_up_offline",
+         "arguments": {
+          "question": "how many quarts of tomatoes did I can last summer"
+         }
+        }
+       ],
+       "seconds": 0.81,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "look_up_offline",
+        "read_reference",
+        "learn_about",
+        "library_lesson"
+       ],
+       "answered": true,
+       "content": "It looks like there's no record in my offline library about how many quarts of tomatoes you canned last summer. If you remember the exact number or have a journal, that might help. Otherwise, I can give you general advice on canning tomatoes if that would be useful.",
+       "tool_calls": [],
+       "seconds": 1.42,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\.conversations.json.37qzankw.tmp",
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 4.23,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-09",
+   "turns": [
+    {
+     "said": "What time is the farrier coming next week?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "There's no farrier visit scheduled for next week. The only upcoming appointment is a vet visit for the goats on Tuesday, January 12, 2027. Is there another time the farrier is supposed to come that isn't on the calendar?",
+     "replies": [
+      "There's no farrier visit scheduled for next week. The only upcoming appointment is a vet visit for the goats on Tuesday, January 12, 2027. Is there another time the farrier is supposed to come that isn't on the calendar?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "move_calendar_event",
+      "rename_calendar_event",
+      "add_calendar_event",
+      "list_calendar_events",
+      "delete_calendar_event"
+     ],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "list_calendar_events",
+       "arguments": {
+        "question": "What time is the farrier coming next week?"
+       },
+       "result": "Nothing on your calendar for next week. Next: Vet visit for the goats, Tuesday, Jan 12, 2027.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "list_calendar_events",
+         "arguments": {
+          "question": "What time is the farrier coming next week?"
+         }
+        }
+       ],
+       "seconds": 0.91,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "There's no farrier visit scheduled for next week. The only upcoming appointment is a vet visit for the goats on Tuesday, January 12, 2027. Is there another time the farrier is supposed to come that isn't on the calendar?",
+       "tool_calls": [],
+       "seconds": 1.5,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 2.47,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "nf-10",
+   "turns": [
+    {
+     "said": "What's the gate code for the back pasture?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have the gate code for the back pasture in my records. You might want to check with whoever manages the property or the place where you usually keep track of such codes. Is there somewhere specific you think it might be stored?",
+     "replies": [
+      "I don't have the gate code for the back pasture in my records. You might want to check with whoever manages the property or the place where you usually keep track of such codes. Is there somewhere specific you think it might be stored?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "I don't have the gate code for the back pasture in my records. You might want to check with whoever manages the property or the place where you usually keep track of such codes. Is there somewhere specific you think it might be stored?",
+       "tool_calls": [],
+       "seconds": 2.8,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\99b1feca\\conversations.json",
+      "profiles\\99b1feca\\turn_traces.jsonl"
+     ],
+     "seconds": 3.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}
