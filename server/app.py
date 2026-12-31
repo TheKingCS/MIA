@@ -570,7 +570,8 @@ FLIP_MAX = 12  # guessed times one read can turn over (DayReadRequest.flip)
 
 
 class DayReadRequest(BaseModel):
-    """Home's one line as it's typed (core/day_line.read), and the guessed times he tapped to change."""
+    """Home's one line as it's typed (core/day_line.read), and the guessed times he tapped to change (at most
+    FLIP_MAX, checked in /api/day/read)."""
     text: str = Field("", max_length=600)
     flip: list[int] = Field(default_factory=list)  # at most FLIP_MAX, checked in the route: pydantic 1 (the phone's)
     # can't put max_length on a list of numbers, and refused the whole server at start (2026-12-31)
