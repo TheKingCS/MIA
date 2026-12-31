@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 566: plumbing (the model's): core/house_fixes' older dripping-shower row (widened)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|stop|repair) (?:a |my |the |our )?(?:dripping|leaking|leaky|drippy) shower\s*[?.!]*\s*$", re.I), True),
     # sweep 565: goats (the model's): core/animal_facts' new CD&T row and its older doe-in-heat (widened), lone-goat
     # and worms rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) (?:if |when )?(?:my |the |a )?(?:goat|doe) is in heat|do goats need (?:a )?(?:buddy|friend|companion)|what(?:'s| is) (?:the )?(?:cd ?& ?t|cdt)(?: vaccine)?(?: for (?:goats|sheep))?|how (?:do|can) (?:i|we) check (?:my |a |the )?goats?'? ?(?:s )?eyelids? for worms)\s*[?.!]*\s*$", re.I), True),

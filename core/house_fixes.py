@@ -1513,7 +1513,8 @@ FIXTURES = (
      "under it, or on many kitchen faucets a small hex set screw on the side (an Allen key). A handle that spins "
      "without turning the water off has stripped splines on it or the stem: take the handle to a hardware store "
      "to match it, and shut the valves under the sink if it won't turn off."),
-    (r"\b(?:shower|shower ?head|tub spout|tub faucet|bath faucet)\b[^?]*\b(?:drip\w*|leak\w*|won'?t (?:stop|shut off))\b",
+    (r"\b(?:shower|shower ?head|tub spout|tub faucet|bath faucet)\b[^?]*\b(?:drip\w*|leak\w*|won'?t (?:stop|shut off))\b"
+     r"|\b(?:dripping|leaking|leaky|drippy) shower\b(?! ?(?:head|valve|cartridge|arm|door|pan|drain))",  # "fix a dripping shower": sweep 566
      "A dripping shower: a little after you turn it off is water draining from the head, which is normal for a "
      "minute. A steady drip is a worn cartridge or washer in the valve: shut the water (a valve behind an access "
      "panel, or the main), pull the handle and trim, and replace the cartridge, matched by its brand and model "
