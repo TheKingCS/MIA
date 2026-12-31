@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3260 files, 612,086 lines; 3260 files describe themselves; 30,510 of 30,657 classes and functions are documented.
+3262 files, 612,193 lines; 3262 files describe themselves; 30,516 of 30,663 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 340,210 lines; 13,878 of 13,956 classes and functions documented
+973 files, 340,254 lines; 13,878 of 13,956 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1863 files, 184,942 lines; 14,180 of 14,249 classes and functions documented
+1865 files, 185,005 lines; 14,186 of 14,255 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2007,6 +2007,8 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_five.py — mixed day sweep 555, winter in the house.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_four.py — mixed day sweep 554, the truck.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py — mixed day sweep 551, the well.
+- `tests/test_mixed_day_sweep_five_hundred_and_fifty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_seven.py — mixed day sweep 557, chicks and meat birds.
+- `tests/test_mixed_day_sweep_five_hundred_and_fifty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_six.py — mixed day sweep 556, rainwater.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_three.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_three.py — mixed day sweep 553, bread.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_two.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_two.py — mixed day sweep 552, chainsaws.
 - `tests/test_mixed_day_sweep_five_hundred_and_five.py`: tests/test_mixed_day_sweep_five_hundred_and_five.py — mixed day sweep 505, snow and ice.
