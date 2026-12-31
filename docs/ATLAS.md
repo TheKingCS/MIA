@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3256 files, 611,691 lines; 3256 files describe themselves; 30,489 of 30,636 classes and functions are documented.
+3257 files, 611,901 lines; 3257 files describe themselves; 30,499 of 30,646 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 340,012 lines; 13,871 of 13,949 classes and functions documented
+973 files, 340,129 lines; 13,875 of 13,953 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -991,7 +991,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-129 files, 23,570 lines; 1,170 of 1,170 classes and functions documented
+129 files, 23,579 lines; 1,170 of 1,170 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1859 files, 184,756 lines; 14,166 of 14,235 classes and functions documented
+1860 files, 184,840 lines; 14,172 of 14,241 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1645,6 +1645,7 @@
 - `tests/test_food_storage_sweep.py`: The food storage sweep: everyday questions about keeping food answered in code.
 - `tests/test_food_table.py`: MIA's built-in food table (core/food_table.py, DEC-0020): matching an ingredient to a food, turning amounts into grams, and a recipe's nutrition per serving. Uses a small table in the real file's format (real USDA names and values for these foods).
 - `tests/test_foraging_sweep.py`: A foraging sweep (2026-12-11): forty wild food, wild mushroom and mushroom-growing questions through whole turns; thirty-two had gone to the model.
+- `tests/test_forget_for_good.py`: Forgetting a memory is for good (Zac, 2026-12-30: "Erase it everywhere"; benchmark C02-T03): the forget leaves no undo, and the copies of the memories file that held it go from "undo that" and from the lasting history, so a new backup can't hold its words. Only that memory's copies go.
 - `tests/test_fortieth_sweep.py`: A sweep of making things (2026-12-01): paint for a room and stain for a fence or deck, candle wax, a cutting board's food-safe finish (core/shop_sums.py), a board's board feet from "a 2x6x8" (core/assistant_toolbox_actions), a soap bar's cure (core/soap_said.CURE), firewood bundles to the firewood p
 - `tests/test_forty_eighth_sweep.py`: A house and yard sweep (2026-12-02): a room's drywall (never a stud wall), a driveway's gravel, a block wall's blocks and mortar, a roof's shingles, and the rules of thumb (a fence post's depth, tire pressure, outlets on a circuit, attic insulation), each in code (core/house_sums) where the model ha
 - `tests/test_forty_fifth_sweep.py`: A life sweep (2026-12-01): the calories and protein in an amount of a food from MIA's own USDA food table, with the food it matched said (core/nutrition_said.py), never his own meals' (those stay core/meals_said's); and "when's my next appointment?" as the soonest event alone (core/calendar_move.lis
@@ -3099,7 +3100,7 @@
 - `tests/test_welcome.py`: What comes after User Sync (core/welcome.py, core/app_intro.py).
 - `tests/test_welding_sweep.py`: The welding sweep (2026-12-12): everyday welding questions, each answered in code.
 - `tests/test_well_septic_sweep.py`: A well and septic sweep (2026-12-11): forty questions about wells, septic and plumbing through whole turns; thirty had gone to the model.
-- `tests/test_what_i_used.py`: What I Used (DEC-0029, ALICE pick 1): a turn gets the memories that match what was asked, returns them with the reply, and each can be fixed or forgotten (and the forgetting undone).
+- `tests/test_what_i_used.py`: What I Used (DEC-0029, ALICE pick 1): a turn gets the memories that match what was asked, returns them with the reply, and each can be fixed or forgotten (for good: Zac, 2026-12-30, "Erase it everywhere").
 - `tests/test_whimsy.py`: The grounded little inspiration MIA offers toward the slow, made life (core/whimsy.py, 2026-11-08). A seed is composed from real things — the season, the workshop shelf, the person's own standing directions — never improvised; it only grows from a direction the person actually set; a material seed n
 - `tests/test_why_after_code.py`: "Why?" after one of her code answers (core/assistant_turn._why_reply; brainstorm round 19's "the numbers behind it"): the answer's own module says its reasons (the food plan's figures and the USDA's pounds a quart, the rotation's rule, what the homestead made counted from its records, the brainstorm
 - `tests/test_why_graph.py`: Slice B, "Remember Why": the reason chain on Intents, the evidence builder (core/why_graph.py), the tools (core/assistant_why_actions.py), and the Perspective path. Checks facts and structure, never wording.
@@ -3271,7 +3272,7 @@
 - `web/workshop.js`: workshop.js — the Workshop screen (claude, 2026-10-16; Zac: the app only opened a chat). Renders MIA.workshop() (core/web_more.py) in tabs: Recipes and Builds (crafting recipes, DEC-0030: what a recipe needs and what's short, the shopping list, Bought It, Start Build, steps, Finish, photos, Sold It 
 - `web/worldmap.js`: worldmap.js — the World Map with fog of war (claude, 2026-10-17, DEC-0028). Renders MIA.worldmap() (core/world_map.py): the cleared tiles over the fog on a canvas, pins (photos where they were taken, places you reached, "?" for waypoints nobody has reached yet), how much ground that is, and the achi
 - `web/worlds.js`: worlds.js — Living Worlds (claude, 2026-11-08, DEC-0134 Phases 1 and 2). Renders MIA.worlds(campaign) (core/web_worlds.py): your character and who they are in each world; the worlds, each with its campaigns; one campaign opened with the character's version in it (stats, skills, what they carry) and 
-- `web/you.js`: you.js — The Picture of You (DEC-0290, claude, 2026-11-23). Renders MIA.picture() (core/picture_of_you.py): what MIA remembers about you, grouped, each with how she knows it and where it came from, with Fix and Forget (memory.fix, memory.forget: undoable); your skills by level; what you're learning 
+- `web/you.js`: you.js — The Picture of You (DEC-0290, claude, 2026-11-23). Renders MIA.picture() (core/picture_of_you.py): what MIA remembers about you, grouped, each with how she knows it and where it came from, with Fix (memory.fix, undoable) and Forget (memory.forget, for good); your skills by level; what you'r
 - `web/yourdata.js`: yourdata.js — Your Data (claude, 2026-11-08; docs/SECURITY.md step 8). Renders MIA.yourData() (core/your_data.py): the person's own files and their household's shared ones, each with what it is, how many records, its size and whether it's sealed on disk (DEC-0126); her latest answers with the tools 
 - `web/youtube-player.js`: youtube-player.js — YouTube popped out of Music into its own window (claude, 2026-11-24; see youtube-player.html). Its address carries the songs: ?v=id,id,...&t=title. Only well-formed 11-character ids are used, and the player is YouTube's privacy-enhanced embed, the one outside frame MIA's pages al
 

@@ -21,6 +21,9 @@ its files since (each file's hash now is its hash just after that change, or the
 same pass); otherwise it's left as it is and said ("the greenhouse log changed again at 4:10, so I left it"). The
 undo itself is one more thing that happened (a life event), and the changes are marked undone in the history.
 
+**A memory forgotten for good** (`erase`; Zac, 2026-12-30: "Erase it everywhere"): its copies of the memories file
+are deleted and a description naming its words is reworded, so no undo and no new backup brings it back.
+
 Each person's own, under their profile folder; a device without a profile keeps it in data/. Nothing here decides
 what to undo: the person names it, sees the list and says yes (the undo_by_time tool, the Recent Changes page).
 """
@@ -344,6 +347,54 @@ def say(found: list[Entry], limit: int = 8) -> str:
     lines = [f"{when(e.at)}: {e.what}" for e in found[:limit]]
     more = len(found) - limit
     return "; ".join(lines) + (f"; and {more} more" if more > 0 else "")
+
+
+def erase(folder: Path, path: Path, record_id: str, words: str = "") -> int:
+    """A memory forgotten for good (core/user_memory_manager.delete_memory): every kept copy of `path` (the memories
+    file) that holds `record_id` is deleted, and the description of a change to that file that names its `words` is
+    said as "A memory, since forgotten", so neither an undo by time nor a new backup brings it back. Copies are found
+    by the id, never by the words, which another memory may share. The changes stay listed; undoing one whose copy
+    went is refused as "what it looked like before isn't kept anymore". Never raises. Returns how many copies went."""
+    from core.at_rest import is_sealed, seal, unseal
+    from core.undo_log import _holds
+
+    log_path = Path(folder) / LOG_NAME
+    kept = _rel(Path(path))
+    words = str(words or "").strip()
+    clues = [w for w in (words, words[:40] if len(words) > 40 else "") if w]
+    gone = 0
+    try:
+        with _lock:
+            lines = log_path.read_text(encoding="utf-8").splitlines()
+            out, changed = [], False
+            for line in lines:
+                raw = line.strip()
+                try:
+                    record = json.loads(unseal(raw) if is_sealed(raw) else raw)
+                except (ValueError, TypeError):
+                    out.append(line)
+                    continue
+                ours = [f for f in record.get("files") or [] if f.get("path") == kept]
+                for f in ours:
+                    if f.get("before"):
+                        blob = _blob_path(Path(folder), f["before"])
+                        if blob.exists() and _holds(_get_blob(Path(folder), f["before"]), [record_id]):
+                            blob.unlink(missing_ok=True)
+                            gone += 1
+                summary = str(record.get("summary") or "")
+                if ours and summary and any(c in summary for c in clues):
+                    record["summary"] = "A memory, since forgotten"
+                    line, changed = seal(json.dumps(record, ensure_ascii=False)), True
+                out.append(line)
+            if changed:
+                tmp = log_path.with_name(log_path.name + ".tmp")
+                tmp.write_text("\n".join(out) + "\n", encoding="utf-8")
+                tmp.replace(log_path)
+    except OSError:
+        pass
+    except Exception:  # noqa: BLE001 - forgetting the memory itself has already happened
+        log.exception("Couldn't erase a forgotten memory's copies from the history.")
+    return gone
 
 
 def prune(folder: Path, now: Optional[datetime] = None) -> int:
