@@ -70,7 +70,8 @@
     const root = document.documentElement;
     themeApplied.forEach((k) => root.style.removeProperty(k));
     themeApplied = [];
-    Object.entries(theme.tokens || {}).forEach(([k, v]) => {
+    // The inks that keep the accent readable (core/themes.readable_inks) go on with the theme's own tokens.
+    Object.entries(Object.assign({}, theme.tokens || {}, theme.inks || {})).forEach(([k, v]) => {
       if (k.startsWith("--")) { root.style.setProperty(k, v); themeApplied.push(k); }
     });
     root.dataset.theme = theme.id;

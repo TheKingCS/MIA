@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3252 files, 611,543 lines; 3252 files describe themselves; 30,477 of 30,624 classes and functions are documented.
+3253 files, 611,611 lines; 3253 files describe themselves; 30,480 of 30,627 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,974 lines; 13,871 of 13,949 classes and functions documented
+973 files, 340,010 lines; 13,872 of 13,950 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1855 files, 184,646 lines; 14,154 of 14,223 classes and functions documented
+1856 files, 184,677 lines; 14,156 of 14,225 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2714,6 +2714,7 @@
 - `tests/test_rain_gauge.py`: His rain gauge (core/weather_watch.py `rain_inches`, `rain_this_week`, tool log_rain): rainfall read as he says it (inches, fractions, "a quarter of an inch", millimeters, a bare number), kept in the data logger in inches, the last seven days added up, and the watering answer led by the week's real 
 - `tests/test_rarity.py`: Unit tests for core.rarity's pure functions.
 - `tests/test_read_back.py`: Tests for the generic read-back after a change (DEC-0218, LS-05, core/read_back.py): the files a change wrote still hold what it left, and the records its history names still resolve, unless it removed them.
+- `tests/test_readable_inks.py`: Every built-in theme's accent stays readable at WCAG AA (benchmark C12-T03, colour contrast): text on a button filled with the accent, and text drawn in the accent on the theme's panels, read at 4.5:1 or more once the inks (core/themes.readable_inks) are on, whatever colour scheme is over the theme.
 - `tests/test_readiness.py`: Tests for FW-04's readiness and watchdog (core/sd_notify.py, core/runtime.py), the self-test's refusal of a folder with anything in it (core/self_test.py), and the image's health checks and night updates (os/files/): staged at night, applied when he restarts, never by a restart of her own.
 - `tests/test_ready_kit.py`: The 72-hour kit (core/ready_kit.py): Ready.gov's basic kit checked against his inventory and pantry by whole words (a headlamp is a light; a car battery, Atlas mason jars, MAP-Pro gas and lighter fluid are nothing), its 14 basic things counted and the additional supplies said apart, water and food a
 - `tests/test_ready_to_buy.py`: Ready to buy more (core/ready_to_buy.py; BUSINESS_DESK plan step 6): a repeat customer's score climbs through their usual gap between orders, peaks as it passes and fades to nothing at twice it; an open order means they're buying now; two orders are held below certainty; an Etsy order counts from th
@@ -3139,7 +3140,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-129 files, 25,588 lines
+129 files, 25,589 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
