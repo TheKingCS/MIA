@@ -707,6 +707,27 @@ FIELD = (
      "thermometer pushed into the stack: 150 F, move it apart and watch; 175 F or a burning, caramel smell, call the "
      "fire department. Don't open or pull apart a hot stack yourself: air reaching it can make it burst into flame, "
      "and never walk on top of one (hollow burned spots collapse)."),
+    # sweep 546: a bale's weight, bales to a ton, testing hay, the best hay for goats or horses (the model's)
+    (r"\bhow much (?:does|do) (?:a |one |the )?(?:round|big round|square|small square|large square|big square) bales? (?:of hay )?weigh\b|\bhow heavy (?:is|are) (?:a )?(?:round|square) bales?\b|\bhow many (?:small )?(?:square |round )?bales\b[^?]*\b(?:in|to|per|make) (?:a|one) ton\b",
+     "Bale weights: a small square bale is about 40 to 70 lb (50 is a common figure), so about 40 make a ton; a 4 by 5 "
+     "ft round bale about 800 to 1,000 lb and a 5 by 6 about 1,200 to 1,500 lb, so two or three to a ton; a big "
+     "square 3 by 4 by 8 ft about 1,000 to 1,400 lb. Alfalfa and wetter hay are heavier for their size. Ask the "
+     "seller for a weight or weigh a few: price per ton compares fairly, price per bale doesn't."),
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:test|get (?:a |my )?(?:hay|forage) test(?:ed)?)\b[^?]*\b(?:hay|forage)\b|\b(?:hay|forage) (?:test|analysis|testing)\b",
+     "Testing hay: take a core sample with a hay probe (a bale corer on a drill) from 15 to 20 bales of one cutting "
+     "and field, mixed in one bag, and send it to a forage lab (your county extension office has the kit, the "
+     "address and the fee). It reports protein, energy (TDN or RFV) and fiber, and minerals on request. Test "
+     "each cutting separately, and feed by the results: pretty hay can be poor."),
+    (r"\b(?:what(?:'s| is) the )?best hay for (?:my )?(?:goats?|dairy goats?|sheep)\b|\bwhat (?:kind of |type of )?hay (?:do|does|should) (?:i give |i feed )?(?:my )?(?:goats?|sheep)\b",
+     "Hay for goats and sheep: a good mixed grass or grass and legume hay, soft and leafy, cut early. Dairy does in "
+     "milk and pregnant does late on do best with some alfalfa for the protein and calcium; wethers and bucks do "
+     "better on grass hay, since too much alfalfa's calcium feeds urinary stones in males. Never moldy or dusty hay. "
+     "A forage test tells you what you really have."),
+    (r"\b(?:is|are) alfalfa\b[^?]*\b(?:good|ok|okay|safe|bad)\b[^?]*\b(?:horses?|pon(?:y|ies))\b|\b(?:horses?|pon(?:y|ies))\b[^?]*\b(?:eat|have|feed\w*)\b[^?]*\balfalfa\b",
+     "Alfalfa for horses: yes, in its place. It's rich in protein, energy and calcium, which suits hard workers, "
+     "pregnant and nursing mares, young growing horses and older ones keeping weight on, and it's often fed as part "
+     "of the hay. Easy keepers and horses prone to laminitis do better on grass hay. Switch slowly over a week or "
+     "two, and check it's free of blister beetles (they're deadly, mostly in late cuttings from the South)."),
     (r"\bstor\w*\b[^?]*\bhay\b|\bhay\b[^?]*\bstor\w*\b",
      "Storing hay: dry and off the ground, on pallets, gravel or old tires, under a roof or a tarp, never on bare "
      "dirt or concrete (it wicks moisture). Stack small squares on edge with gaps for air, round bales end to end in a "

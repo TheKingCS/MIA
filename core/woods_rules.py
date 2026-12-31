@@ -63,6 +63,17 @@ FISH = (
      " deep near cover), fish early morning and evening, slow down your retrieve in cold water, and downsize the line,"
      " hook and bait. Try a different color or live bait. A front coming through, high sun and calm clear water all "
      "slow them; a bit of chop and cloud cover help. Move spots after 20 minutes without a bite."),
+    # sweep 534: setting the hook and spooling a reel (the model's)
+    (r"^(?![^?]*\b(?:wall|door|coat|towel|picture|ceiling|hammock|crochet|rug)\b)[^?]*\b(?:set\w* (?:the |a )?hook|hook set)\b",
+     "Setting the hook: when you feel the weight or the bobber goes under (not at the first nibble), reel up the slack "
+     "and sweep the rod up or to the side, firm and fast, not a wild jerk. Circle hooks are the exception: don't jerk "
+     "at all, just reel steadily and the hook slides to the corner of the mouth. A sharp hook sets easier than a hard "
+     "swing: check the point on your thumbnail, and keep the line tight once it's set."),
+    (r"\b(?:spool|put (?:new )?line on|load|fill|restring|re-?line)\w*\b[^?]*\b(?:reel|spinning reel|baitcaster)\b|\b(?:new )?line on (?:a |the |my )?reel\b",
+     "Spooling a reel: tie the line to the spool with an arbor knot, then fill it with tension (run the line through a "
+     "book or your fingers). On a spinning reel, lay the filler spool flat on the floor with the label up, so the line "
+     "comes off the way the bail lays it on and doesn't twist; crank a few turns and flip it if it starts to twist. "
+     "Fill to about an eighth of an inch below the lip: less casts short, more springs off in loops."),
     (r"\b(?:fishing )?line\b[^?]*\b(?:keeps? )?(?:tangling|tangles|twisting|twists|birds? ?nest\w*|knotting)\b|\b(?:reel|spool)\b[^?]*\b(?:bird'?s? ?nest|backlash\w*)\b",
      "Fishing line that keeps tangling: on a spinning reel, it's line twist. Don't overfill the spool (stop about 1/8 "
      "inch from the lip), close the bail by hand rather than by cranking, add a small swivel above lures that spin, "

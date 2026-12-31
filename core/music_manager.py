@@ -69,7 +69,7 @@ page's embedded YouTube player, never through the file player.
 
 from __future__ import annotations
 
-from core.data_root import DATA_DIR
+from core.data_root import DATA_DIR, home_dir
 
 import functools
 import threading
@@ -93,8 +93,7 @@ if TYPE_CHECKING:
 
 log = get_logger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_ROOT = _PROJECT_ROOT / "music_library"
+_DEFAULT_ROOT = home_dir("music_library")  # the person's MIA folder (MIA_HOME), else beside the code (D-010)
 _DATA_DIR = DATA_DIR
 _TRACKS_FILE = _DATA_DIR / "music_tracks.json"
 _PLAYLISTS_FILE = _DATA_DIR / "music_playlists.json"

@@ -34,7 +34,7 @@ with a plain message rather than added empty.
 
 from __future__ import annotations
 
-from core.data_root import DATA_DIR
+from core.data_root import DATA_DIR, home_dir
 
 from core import life_events
 
@@ -58,8 +58,7 @@ from core.ocr import read_result, unavailable_note
 
 log = get_logger(__name__)
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_DEFAULT_ROOT = _PROJECT_ROOT / "textbooks"
+_DEFAULT_ROOT = home_dir("textbooks")  # the person's MIA folder (MIA_HOME), else beside the code (D-010)
 _DATA_DIR = DATA_DIR
 _LIBRARY_FILE = _DATA_DIR / "textbooks.json"
 _INDEX_DIR = _DATA_DIR / "textbook_index"

@@ -4753,6 +4753,83 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 549: woodworking (the model's): core/craft_rules' new joint-gap row and its older cutting board glue row
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what glue (?:should|do|can) (?:i|we) use (?:for|on) (?:a |the |my )?cutting boards?|how (?:do|can) (?:i|we) (?:fix|fill|hide|close) (?:a |the |that )?gaps? in (?:a |the |my )?(?:joint|miter|mitre|dovetail|glue ?line)s?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 548: compost (the model's): core/crop_growing's new seeded-weeds and wood-ash rows and its older
+    # manure (widened), meat and ratio rows
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) compost (?:chicken|horse|cow|goat|rabbit|sheep) (?:manure|poop)|can (?:i|we) put (?:meat|bones|fish|dairy|cheese) in (?:the |my )?compost|(?:is|are) (?:horse|cow|chicken|goat|rabbit) manure good for (?:the |my )?garden|"
+                               r"can (?:i|we) compost weeds (?:with|that have|that went to) seeds?|what(?:'s| is) the (?:brown to green|green to brown|browns? to greens?|greens? to browns?) ratio|can (?:i|we) (?:compost|put) (?:(?:wood|fireplace|stove) ash(?:es)?|ashes)(?: in (?:the |my )?compost)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 547: starting seeds (the model's): core/crop_growing's new seedling light row and its older seed
+    # saving row; the last frost date is garden_facts' garden_numbers
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much light (?:do|does) (?:my |the )?seedlings? need|can (?:i|we) save (?:the )?seeds? (?:from|of) (?:my |the |our )?[a-z]+)\s*[?.!]*\s*$", re.I), True),
+    ("garden_numbers", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the |my |our )?last (?:spring )?frost(?: date)?|when(?:'s| is) the last (?:spring )?frost(?: date)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 546: hay (the model's): core/land_rules' new bale weight, hay test, best hay and alfalfa rows and its
+    # older hay fire row; round bales a cow needs is homestead_sums' hay_needed below
+    ("land_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:does|do) (?:a |one )?(?:round|square|small square|big round|big square) bales? (?:of hay )?weigh|how many (?:small )?(?:square |round )?bales (?:are )?(?:in|to|per|make) (?:a|one) ton|can hay (?:catch fire|combust|burn)|"
+                               r"how (?:do|can) (?:i|we) test (?:my |the |our )?hay|what(?:'s| is) the best hay for (?:my )?(?:goats?|sheep)|(?:is|are) alfalfa (?:hay )?(?:good|ok|okay|safe|bad) (?:for|to feed) (?:my |a )?(?:horses?|pon(?:y|ies)))\s*[?.!]*\s*$", re.I), True),
+    ("hay_needed", re.compile(r"^\s*(?:hey mia,? )?how many round bales (?:per|for (?:a|one|each)) (?:cow|steer|horse|head)(?: for (?:the )?winter)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 545: a cat (the model's): core/animal_facts' new cat-years row and its older feeding, barn cat, nails,
+    # scratching and spaying rows (widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?cat eat(?: a day| per day| each day)?|how (?:do|can) (?:i|we) keep (?:my |the |our )?barn cats? healthy|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?cat'?s? (?:nails|claws)|"
+                               r"how (?:do|can) (?:i|we) (?:get|make) (?:my |the )?cat (?:to )?stop scratching (?:the |my )?(?:couch|sofa|furniture|chair|carpet|rug)|how old is (?:my |the )?cat in (?:human|people) years|should (?:i|we) (?:get|have) (?:my |the )?(?:cat|dog|kitten|puppy) (?:spayed|neutered|fixed))\s*[?.!]*\s*$", re.I), True),
+    # sweep 544: a dog (the model's): core/animal_facts' new pet water row and its older feeding, nails, shots
+    # (widened for rabies) and too-cold rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how much should (?:my |a |the )?dog eat(?: a day| per day| each day)?|how often should (?:i|we) (?:trim|clip|cut) (?:my |the )?dog'?s? nails|how often (?:do|does|should) (?:my |a )?(?:dogs?|cats?) (?:need|get|have) (?:a )?rabies (?:shot|vaccine|booster)s?|"
+                               r"is it too cold (?:to (?:leave|keep|put) (?:the |my )?dogs? (?:outside|out)|for (?:the |my )?dogs? (?:outside|out))(?: tonight)?|how much water (?:should|does|do) (?:a |my |the )?(?:dog|cat)s? (?:drink|need)(?: a day| per day)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 543: turkeys and quail (the model's): core/animal_facts' new turkeys-in-the-cold row and its butcher,
+    # quail-in-winter and quail-space rows (widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what weight (?:do|should) (?:you|i|we) butcher (?:a )?turkeys?|how cold is too cold for (?:my |the )?(?:turkeys?|quail)|how many quail (?:per|in an?|to an?) (?:cage|hutch|pen|coop))\s*[?.!]*\s*$", re.I), True),
+    # sweep 542: ducks and geese (the model's): core/animal_facts' new waterfowl minerals and geese per acre rows,
+    # and its older goose laying row (how much a duck should eat widens lay_rate's route below)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:ducks?|geese|goose) need|"
+                               r"how many geese (?:per|an|to an|on an|can i keep (?:per|on an)) acre|when do (?:geese|my geese) (?:lay|start laying)(?: eggs)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 541: rabbits (the model's): core/animal_facts' new rabbit minerals row and lettuce in its what-can-eat
+    # table, its feeding row (widened) and its older breeding and weaning rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?rabbits? need|how much (?:should|does|do) (?:a |my |the )?rabbits? eat(?: a day| per day| each day)?|"
+                               r"when (?:can|should) (?:i|we) breed (?:my |the |a )?(?:doe|buck|rabbit|doe rabbit)s?|when do (?:baby rabbits|kits|bunnies|rabbit kits) wean|can (?:my )?rabbits (?:eat|have) (?:romaine |iceberg )?lettuce)\s*[?.!]*\s*$", re.I), True),
+    # sweep 540: pigs (the model's): core/animal_facts' new pig minerals row, its winter row (now with heat lamps),
+    # its butcher-weight row (widened) and its older rooting and electric-fence rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the )?(?:pigs?|hogs?) need|do (?:pigs|hogs|my pigs) need a heat lamp|why (?:is|are) (?:my |the )?(?:pigs?|hogs?) rooting(?: so much| everything| up the (?:pasture|yard))?|"
+                               r"how (?:do|can) (?:i|we) keep (?:the |my )?(?:pigs|hogs) in (?:an |with an |with )?electric fenc(?:e|ing)|how big is a (?:butcher|market|finished) (?:hog|pig))\s*[?.!]*\s*$", re.I), True),
+    # sweep 539: horses (the model's): core/animal_facts' new horse minerals row and its older farrier, salt and
+    # teeth rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what minerals? (?:do|does) (?:my |the |a )?(?:horses?|pon(?:y|ies)) need|how often should (?:a |the )?farrier (?:trim|do) (?:the |my )?(?:horse'?s? )?(?:hooves|feet)|"
+                               r"do (?:horses|my horses|ponies) need a salt (?:block|lick)|how old is (?:my |the |a )?horse (?:by|from) (?:his |her |its |the )?teeth)\s*[?.!]*\s*$", re.I), True),
+    # sweep 538: cattle in winter (the model's): core/animal_facts' older minerals rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?what (?:minerals?|mineral supplements?) (?:do|does|should) (?:my |the |our )?(?:cows?|cattle|steers?|goats?|sheep) (?:need|get|have)\s*[?.!]*\s*$", re.I), True),
+    # sweep 537: sheep breeding and lambing (the model's): core/animal_facts' new ewe heat row, and its older ewes-to-a-ram
+    # (widened), ram-in, lambing-signs, lambing-prep, bottle-lamb and weak-lamb rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:sheep|ewes|my ewes|a ewe) (?:go|come) into heat|when should (?:i|we) put the ram (?:in|with the ewes)|how many ewes can (?:one|a) ram (?:cover|breed|service)|"
+                               r"how (?:do|can) (?:i|we) (?:know|tell) (?:if |when )?(?:a |my |the )?ewe is (?:about to|close to|getting ready to|going to) lamb|what (?:do|should) (?:i|we) (?:need|have|put) in (?:a |the |my )?lambing kit|"
+                               r"how much milk does a bottle lamb (?:need|get|drink)|how (?:do|can) (?:i|we) tell if a lamb is (?:cold|chilled)|what(?:'s| is) a (?:lambing )?jug(?: for lambing)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 536: goats and sheep in winter (the model's): core/animal_facts' older doe-in-heat row (widened), its warm-water
+    # row and its off-feed row (widened for cud); the heat-lamp row no longer takes "go into heat"
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:do|does) (?:goats|my goats|a goat|does) (?:go|come) into heat|"
+                               r"do (?:goats|sheep|my goats) need (?:a )?heated water(?: buckets?| bowls?)?|(?:the |my |our )?(?:goat|doe|sheep|ewe) (?:isn'?t|is not|stopped|quit) chewing (?:her |his |its )?cud)\s*[?.!]*\s*$", re.I), True),
+    # sweep 535: appliances (the model's): core/house_fixes' freezer frost row (widened); a fridge not cold enough
+    # keeps core/home_trouble's food-first answer, on purpose
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:chest |upright )?freezer (?:has|is getting|keeps getting) (?:a lot of |too much )?(?:frost|ice)(?: build ?up)?|there(?:'s| is) (?:a lot of |too much )?(?:frost|ice) (?:build ?up )?in (?:the |my |our )?freezer)\s*[?.!]*\s*$", re.I), True),
+    # sweep 534: fishing (the model's): core/fishing_times' best_time_to_fish (dawn, dusk and the solunar periods,
+    # worked out in code) and core/woods_rules' new hook-setting and reel-spooling rows
+    ("best_time_to_fish", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the best time (?:of day )?(?:to|for) (?:go )?fish(?:ing)?(?: today| tomorrow)?|what time of day is (?:the )?best (?:for|to go) fishing|when(?:'s| is) the best time (?:to|for) (?:go )?fish(?:ing)?(?: today| tomorrow)?)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we) (?:set the hook|spool (?:a |the |my )?(?:spinning )?reel|put (?:new )?line on (?:a |the |my )?reel))\s*[?.!]*\s*$", re.I), True),
+    # sweep 533: bees in winter (the model's): core/animal_facts' older wrapping, winter opening and ordering rows; "when
+    # should I check for mites" stays the model's (chickens get mites too)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) wrap (?:a |the |my |our )?(?:bee ?)?hives?(?: for (?:the )?winter)?|should (?:i|we) wrap (?:the |my |our )?(?:bee ?)?hives?(?: for (?:the )?winter)?|"
+                               r"should (?:i|we) open (?:the |my |our )?(?:bee ?)?hives? in (?:the )?winter|when (?:do|should) (?:i|we) order (?:bees|a package of bees|nucs?|package bees))\s*[?.!]*\s*$", re.I), True),
+    # sweep 532: mending (the model's): core/craft_rules' older bunching thread row, its zipper row (widened) and a new
+    # putting-on-a-patch row
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my )?(?:sewing machine )?thread keeps (?:bunching|nesting|tangling) (?:under|underneath|on the bottom of) the (?:fabric|cloth)|(?:the |my )?zipper (?:came|come|comes) off (?:one|on one) side|"
+                             r"how (?:do|can|should) (?:i|we) (?:sew|iron|stitch|put) (?:on )?(?:a |an |the )?(?:iron-on )?(?:patch|badge)(?: on)?(?: (?:a |the |my )?(?:jacket|vest|hat|backpack|bag|jeans|shirt))?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 531: the house in winter (the model's): core/house_fixes' condensation, thermostat and burning-dust rows
+    # (widened) and its older cold-room and drafty-window rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:(?:the |my |our )?(?:house )?windows are fogging up (?:inside|on the inside|in the house)|how warm should (?:i|we) keep the house when (?:i'?m|i am|we'?re|we are) (?:gone|away)|what should (?:i|we) set the heat to when (?:i|we) leave|"
+                            r"(?:the |my |our )?baseboard heaters? smells?(?: funny| weird| bad)?|why is (?:one|this|the) room colder than the (?:others|rest)|how (?:do|can|should) (?:i|we) insulate (?:a |the |my |our )?windows?(?: for (?:the )?winter)?|"
+                            r"what temperature should the thermostat be (?:at night|overnight))\s*[?.!]*\s*$", re.I), True),
+    # sweep 530: the chainsaw (the model's): core/equipment_rules' bar oil row (widened); a pinched saw core/craft_rules'
+    # older pinched log row (sweep 57's)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?what oil (?:goes in|do i use (?:in|for)|for) (?:the |my )?chain ?saw\s*[?.!]*\s*$", re.I), True),
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:the |my )?(?:chain ?)?saw (?:is |got )?pinched(?: in the (?:cut|log))?\s*[?.!]*\s*$", re.I), True),
     # sweep 529: a road trip (the model's): core/equipment_rules' older check engine row, core/truck_facts' older flat on
     # the road row, core/offgrid_rules' cooler row (widened: food cold on a trip), core/animal_facts' new dog in the
     # car row, core/truck_facts' new long-drive row; packing, gas and planning stay the model's
@@ -8443,7 +8520,7 @@ _OWN_TOOLS = (
     # what a bird lays, how long eggs take to hatch, how long a crop keeps (a sweep, 2026-12-01: "how many eggs does a
     # duck lay?" had been his flock's count, the others the model's)
     # ducks', quail's, turkeys' and geese's feed, quail for eggs, when they lay (a sweep, 2026-12-02)
-    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed |food )?(?:do|does|will|would) (?:a |my |the |our |"
+    ("lay_rate", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:feed |food )?(?:do|does|will|would|should) (?:a |my |the |our |"  # should: sweep 542
                             r"\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) eat(?: a (?:day|week|month))?|how much feed "
                             r"(?:do|does) (?:a |my |\d{1,4} )?(?:ducks?|quail|turkeys?|geese|goose) (?:need|eat)(?: a "
                             r"(?:day|week|month))?|how many quail (?:do|should|would) (?:i|we) (?:need|get|keep)(?: for "

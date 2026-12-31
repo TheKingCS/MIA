@@ -313,7 +313,10 @@ def _security(context):
 
 def _ai_runtime(context):
     """Method `ai_runtime` (passive): the local model and its parameters, quantization, runtime, version,
-    context and GPU use, from the model registry; a gap when the runtime doesn't answer. Returns (evidence, gaps).
+    context and GPU use, from the model registry; a gap when the runtime doesn't answer. When the registry has only
+    the name in MIA's settings because nothing answers it (Ollama stopped), that name is kept as
+    `ai.configured_model`, never `ai.model`, so the readiness check says no model is answering (D-021). Returns
+    (evidence, gaps).
     """
     try:
         from core.model_registry import runtime_info
@@ -323,6 +326,9 @@ def _ai_runtime(context):
         info = {}
     if not info.get("model"):
         return [], [Gap("The AI model", "the AI runtime didn't answer", "ai_runtime")]
+    if info.get("problem"):  # only the name in MIA's settings, nothing answering it: no model is answering (D-021)
+        return ([_ev("ai.configured_model", info.get("model"), "ai_runtime", info.get("source") or "MIA's settings")],
+                [Gap("The AI model", str(info["problem"]), "ai_runtime")])
     ev = [_ev("ai.model", info.get("model"), "ai_runtime", info.get("source") or "the AI runtime")]
     for key in ("parameters", "quantization", "runtime", "version", "context", "on_gpu", "vram"):
         if info.get(key) not in (None, ""):

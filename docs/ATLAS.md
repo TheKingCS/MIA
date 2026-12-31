@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3230 files, 610,469 lines; 3230 files describe themselves; 30,393 of 30,540 classes and functions are documented.
+3253 files, 611,694 lines; 3253 files describe themselves; 30,482 of 30,629 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,609 lines; 13,867 of 13,945 classes and functions documented
+973 files, 339,974 lines; 13,871 of 13,949 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-52 files, 5,913 lines; 183 of 183 classes and functions documented
+52 files, 5,914 lines; 183 of 183 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1280,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1832 files, 183,787 lines; 14,069 of 14,138 classes and functions documented
+1855 files, 184,646 lines; 14,154 of 14,223 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1470,6 +1470,7 @@
 - `tests/test_council_session.py`: Council Mode through the glasses (T-0035, core/council_session.py): opened and closed by voice, members addressed by name the way speech recognition hears them, answers arriving as cards with who's speaking and in what voice.
 - `tests/test_crafting.py`: Crafting recipes (DEC-0030 phase B): the smallest real end-to-end workflow. A recipe → what's short → a shopping list → receive what you bought → build it → photos → sell it → the build's real profit. Inventory has to add up, nothing doubles on retry, and every step can be undone.
 - `tests/test_crafts_clay_sweep.py`: A crafts sweep (2026-12-12): forty clay, pottery, candle, basket, ink, paint, broom and folk-craft questions through whole turns; twenty-nine had gone to the model.
+- `tests/test_crash_leftovers.py`: What a forced stop part way through a save leaves, and how MIA deals with it (the certification checks C11-T05, C14-T05 and C15-T01, docs/qa/DEFECT_REGISTER.md D-019, D-020, D-021): an atomic write's leftover temporary file is swept once it's old enough, and at MIA's start however fresh it is, an up
 - `tests/test_creations.py`: ACAF's first working demonstration (DEC-0088 to DEC-0091): from one sentence about information MIA has no screen for, she makes a record set and a screen, checked, previewed, published on approval, used, undone and rolled back, all through her own design system and the action contract; and the same 
 - `tests/test_crop_rotation.py`: Next year's beds, rotated (core/crop_rotation.py): each bed's family is the one with the most room in it (greens and herbs set none); the next family follows the four-step order, legumes to brassicas to roots to fruiting and round; a bed whose newest plan repeats last plan's family is named; beds go
 - `tests/test_cross_domain.py`: Cross-domain reasoning (build plan step 8): questions that span apps gather several plans onto one sheet; "can I afford it and still hit my freedom date" is worked out by the freedom plan twice; every plan answer says how sure it can be, from the sheet, and answers.calibration checks that "sure" is 
@@ -1719,6 +1720,7 @@
 - `tests/test_hobby_programs.py`: His hobbies' learning programs (DEC-0289): woodworking, gardening and homesteading, fitness, survival and bushcraft, on core/paths.py's method like guitar and carpentry; a recorded check counts from the day its stage opened. Each one's skill is a real skill, every recorded check reads a record MIA k *(1 undocumented)*
 - `tests/test_hobby_progress.py`: His hobbies' progress (core/hobby_progress.py, 2026-11-25): this month's practice on each course, the fish caught and the best, the workouts and the project hours, in one answer; "how are my hobbies going?" reaches it.
 - `tests/test_home_dashboard.py`: Unit tests for gui.home_dashboard's pure formatting helpers. The reactive widget/QTimer behavior itself is verified with a headless offscreen-QPA smoke test (this project's convention for Qt widget behavior), not pytest — see gui/character_panel.py's own test file for the same split.
+- `tests/test_home_folders.py`: D-010 and D-013 (docs/qa/DEFECT_REGISTER.md): with MIA_HOME set, the music library, the inbox's folder, the textbooks, the pending restore and the config file a backup carries are all in the person's MIA folder, never the code's, and a backup of a MIA that never saved a setting still restores. Each 
 - `tests/test_home_link.py`: Supercharged online (DEC-0022 level 2, core/home_link.py): a phone links to MIA on the home computer with the person's own sign-in, Talk uses the computer's model, and the phone's own model answers whenever the computer can't (and MIA says which one did).
 - `tests/test_home_making_sweep.py`: A home-making sweep (2026-12-12): forty soap, candle, salve and home apothecary questions through whole turns; twenty-seven had gone to the model.
 - `tests/test_home_repair_sweep_two.py`: A home-repair sweep two (2026-12-11): forty everyday house repairs through whole turns; ten had gone to the model, and a house door that won't latch went to a car's latch.
@@ -2002,6 +2004,16 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_eleven.py`: tests/test_mixed_day_sweep_five_hundred_and_eleven.py — mixed day sweep 511, tires.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_five_hundred_and_fifteen.py — mixed day sweep 515, lawn equipment.
 - `tests/test_mixed_day_sweep_five_hundred_and_five.py`: tests/test_mixed_day_sweep_five_hundred_and_five.py — mixed day sweep 505, snow and ice.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty.py`: tests/test_mixed_day_sweep_five_hundred_and_forty.py — mixed day sweep 540, pigs.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py — mixed day sweep 548, compost.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_five.py — mixed day sweep 545, a cat.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_four.py — mixed day sweep 544, a dog.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_nine.py — mixed day sweep 549, woodworking.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_one.py — mixed day sweep 541, rabbits.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_seven.py — mixed day sweep 547, starting seeds.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_six.py — mixed day sweep 546, hay.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_three.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_three.py — mixed day sweep 543, turkeys and quail.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_two.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_two.py — mixed day sweep 542, ducks and geese.
 - `tests/test_mixed_day_sweep_five_hundred_and_four.py`: tests/test_mixed_day_sweep_five_hundred_and_four.py — mixed day sweep 504, soups and stews.
 - `tests/test_mixed_day_sweep_five_hundred_and_fourteen.py`: tests/test_mixed_day_sweep_five_hundred_and_fourteen.py — mixed day sweep 514, baking.
 - `tests/test_mixed_day_sweep_five_hundred_and_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_nine.py — mixed day sweep 509, the house in winter.
@@ -2013,6 +2025,16 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_five_hundred_and_sixteen.py — mixed day sweep 516, compost.
 - `tests/test_mixed_day_sweep_five_hundred_and_ten.py`: tests/test_mixed_day_sweep_five_hundred_and_ten.py — mixed day sweep 510, seed starting.
 - `tests/test_mixed_day_sweep_five_hundred_and_thirteen.py`: tests/test_mixed_day_sweep_five_hundred_and_thirteen.py — mixed day sweep 513, plumbing and food storage.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty.py — mixed day sweep 530, the chainsaw and firewood.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_eight.py — mixed day sweep 538, cattle in winter.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_five.py — mixed day sweep 535, appliances.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_four.py — mixed day sweep 534, fishing.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_nine.py — mixed day sweep 539, horses.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_one.py — mixed day sweep 531, the house in winter.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_seven.py — mixed day sweep 537, sheep breeding and lambing.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_six.py — mixed day sweep 536, goats and sheep in winter.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_three.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_three.py — mixed day sweep 533, bees in winter.
+- `tests/test_mixed_day_sweep_five_hundred_and_thirty_two.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty_two.py — mixed day sweep 532, mending.
 - `tests/test_mixed_day_sweep_five_hundred_and_three.py`: tests/test_mixed_day_sweep_five_hundred_and_three.py — mixed day sweep 503, animals in winter.
 - `tests/test_mixed_day_sweep_five_hundred_and_twelve.py`: tests/test_mixed_day_sweep_five_hundred_and_twelve.py — mixed day sweep 512, firewood.
 - `tests/test_mixed_day_sweep_five_hundred_and_twenty.py`: tests/test_mixed_day_sweep_five_hundred_and_twenty.py — mixed day sweep 520, woodworking.
@@ -2774,6 +2796,7 @@
 - `tests/test_runtime.py`: The MIA Runtime (core/runtime.py, DEC-0155): the whole MIA built with no window, the same services and tools the desktop has, her schedule on a thread, and how she says she's doing.
 - `tests/test_safety_escalation.py`: Q-0002 (approved 2026-10-05, H-0011): when a child triggers the safety floor, the child gets the safety reply and is told plainly that a parent will be told; each guardian gets a minimal, direct alert (who and when, never what was written); it's recorded for audit in the child's and the guardians' o
 - `tests/test_safety_floor.py`: Safety floor corpus (core/safety_floor.py): what must trigger, what must not.
+- `tests/test_safety_hold.py`: Text MIA reads never steers a change, and she never says she did what she didn't (the certification checks C13-T03 and C03-T04, 2026-12-30): a change the model asks for in a turn that was handed a project's file, or after it read the person's notes, waits for his word; and "Done, I've saved it." wit
 - `tests/test_saga.py`: The Chronicle Archive (DEC-0084, core/saga.py): story material found in the real records by rule, joined only by Zac, personal moments never in the repo.
 - `tests/test_saga_actions.py`: The moments kept for the Chronicles on the Chronicle page (core/saga_actions.py, 2026-11-09): listed newest first with the marks they don't have yet, marked through saga.mark (only "series" approves one for the comic), refused for an unknown moment or privacy, and shown on the Chronicle page's data.
 - `tests/test_sales_insights.py`: What sells, where and when (core/sales_insights.py): a sale's place from its ledger note (a market day's place, Etsy, a custom order, else direct), goods ranked by money with their best place and month, places judged by what a selling day brings, ideas only from enough sales and each naming its numb

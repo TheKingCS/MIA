@@ -456,12 +456,13 @@ RULES = (
      "belt or motor; a rattle a loose panel or screw. " + _GAS),
     (r"\bwhat\b[^?]*\b(?:set|keep)\b[^?]*\bthermostat\b|\bthermostat\b[^?]*\bwhat (?:temp\w*|setting|degrees?)\b|\bwhat "
      r"(?:temp\w*|setting)\b[^?]*\b(?:keep|set)\b[^?]*\b(?:the house|my house|our house|heat)\b|\b(?:good|best|ideal|right) (?:indoor |house |inside )?"
-     r"temp\w*\b[^?]*\b(?:at night|for sleeping|overnight)\b",  # at night: sweep 456
+     r"temp\w*\b[^?]*\b(?:at night|for sleeping|overnight)\b"  # at night: sweep 456
+     r"|\b(?:how warm|what temp\w*|what)\b[^?]*\b(?:keep|set|leave)\b[^?]*\b(?:the house|the heat|heat)\b[^?]*\b(?:gone|away|leave|out of town|on vacation|traveling)\b",  # away: sweep 531
      "A thermostat in winter: about 68 F while you're home and awake, and 7 to 10 degrees lower while you sleep or are "
      "out, which saves about 10% a year. Never below 55 F in a cold snap, so pipes in outside walls don't freeze; "
      "leave cabinet doors under sinks open. Older people, babies and anyone sick may need it warmer."),
     (r"\b(?:smells?|smelling|odor)\b[^?]*\b(?:burn\w*|dust\w*)\b[^?]*\b(?:heat|furnace|heater|vents?)\b|\b(?:heat|furnace|"
-     r"heater|vents?)\b[^?]*\b(?:smells?|smelling)\b[^?]*\b(?:burn\w*|dust\w*)\b",
+     r"heater|vents?)\b[^?]*\b(?:smells?|smelling)\b[^?]*\b(?:burn\w*|dust\w*)\b|\bbaseboard (?:heaters?|heat)\b[^?]*\bsmell",  # baseboard: sweep 531
      "A burning-dust smell the first times the heat runs each fall is dust burning off the heat exchanger or a baseboard "
      "heater, and it fades in an hour or a day. A smell of burning plastic, rubber or electrical, or smoke, is not: "
      "turn the furnace off at its switch and call an HVAC tech. A rotten-egg smell is gas: " + _GAS),
@@ -1442,7 +1443,8 @@ HEATING = (
      "dehumidifier helps a basement over about 60%, sized by pints a day (35 to 50 for a damp basement) with its hose "
      "to a drain."),
     (r"^(?![^?]*\bbetween (?:the )?(?:panes|glass)\b)[^?]*?(?:\bcondensation\b[^?]*\bwindows?\b|\bwindows?\b[^?]*\b(?:condensation|"
-     r"sweat\w*|foggy|wet inside)\b|\b(?:frost|ice)\b[^?]*\b(?:inside|on the inside) (?:of )?(?:the |my |our )?windows?\b)",  # between the panes is a failed seal (a seventh mixed sweep, 2026-12-14)
+     r"sweat\w*|foggy|wet inside)\b|\b(?:frost|ice)\b[^?]*\b(?:inside|on the inside) (?:of )?(?:the |my |our )?windows?\b)"
+     r"|^(?![^?]*\b(?:truck|car|van|windshield|between)\b)[^?]*\bwindows?\b[^?]*\bfog\w*",  # fogging up: sweep 531  # between the panes is a failed seal (a seventh mixed sweep, 2026-12-14)
      "Condensation on windows means the air inside is too humid for the cold glass. Lower the humidity (bath and "
      "kitchen fans, fewer houseplants and open pots, no drying laundry inside, a dehumidifier), keep air moving over "
      "the glass (blinds open a little, a ceiling fan), and add a storm window or film so the inner pane is warmer. "
@@ -2306,7 +2308,7 @@ APPLIANCES = (
      "release the idler pulley, and lift the drum out or support it. Put the new belt round the drum ribbed side in, "
      "then loop it under the idler and around the motor pulley so it's tight. Turn the drum by hand to check before "
      "closing it up."),
-    (r"\bfreezer\b[^?]*\b(?:frost\w*|ice build ?up|icing up|ice up)\b|\bdefrost\w*\b[^?]*\bfreezer\b",
+    (r"\bfreezer\b[^?]*\b(?:frost\w*|ice build ?up|icing up|ice up)\b|\bdefrost\w*\b[^?]*\bfreezer\b|^(?![^?]*\b(?:meat|food|chicken|beef|pork|fish|bread|burn\w*|ice ?cream|packages?)\b)[^?]*\b(?:frost|ice)\b[^?]*\bin (?:the |my |our )?freezer\b",  # frost in the freezer: sweep 535
      "A freezer frosting up: the door seal (close it on a dollar bill; if it slides out easily, clean or replace the "
      "gasket), a door left ajar, or warm food going in. A frost-free one frosting at the back has a failed defrost "
      "heater or timer. To defrost: move the food to coolers, unplug it, prop the door open with towels and a pan "

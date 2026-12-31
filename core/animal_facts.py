@@ -640,7 +640,7 @@ HORSES = (
      "Floating teeth (filing off sharp points and hooks): once a year for most adult horses, every 6 months for "
      "young horses (2 to 5) and older ones. Signs it's due: dropping feed (quidding), whole grain in the manure, "
      "head tossing, weight loss. An equine vet or dentist does it, usually under sedation."),
-    (r"\bage\b[^?]*\bhorse\w*\b[^?]*\bteeth\b|\bhorse\w*\b[^?]*\bage\b[^?]*\bteeth\b|\btell\b[^?]*\bhorse'?s? age\b",
+    (r"\bage\b[^?]*\bhorse\w*\b[^?]*\bteeth\b|\bhorse\w*\b[^?]*\bage\b[^?]*\bteeth\b|\btell\b[^?]*\bhorse'?s? age\b|\bhow old\b[^?]*\bhorse\b[^?]*\b(?:by|from) (?:his |her |its |the )?teeth\b",  # how old: sweep 539
      "Aging a horse by its teeth (rough past 10): a horse has all its permanent incisors at 5; the cups (dark "
      "hollows) wear off the lower incisors by about 6, 7 and 8 (centrals, middles, corners); Galvayne's groove shows "
      "at the top of the upper corner incisor at about 10, halfway down at 15, the whole length at 20; and the teeth "
@@ -821,7 +821,7 @@ FOWL = (
 # babies?" got a goat's pregnancy: the older row in `STOCK` now takes "doe" too). The older rabbit rows in `STOCK` keep
 # breeds, breeding, cages, heat, weaning and a doe eating her kits.
 RABBITS = (
-    (r"\bhow much\b[^?]*\b(?:feed|pellets)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bhow much\b[^?]*\b(?:feed|eat|pellets)\b",
+    (r"\bhow much\b[^?]*\b(?:feed|pellets)\b[^?]*\brabbits?\b|\brabbits?\b[^?]*\bhow much\b[^?]*\b(?:feed|eat|pellets)\b|\bhow much (?:should|does|do|will) (?:a |my |the |our )?rabbits? eat\b",  # should eat: sweep 541
      "Feeding a rabbit: about 1 oz of pellets per pound of body weight a day for a resting adult (a 10 lb rabbit, about "
      "6 to 8 oz), all they'll eat for a doe with a litter and for growing fryers, plus free grass hay and clean water. "
      "A doe and litter of 8 to weaning eats about 50 lb of pellets."),
@@ -926,6 +926,15 @@ STOCK = (
      "about 5 lb live at 10 to 12 weeks. Champagne d'Argent, American Chinchilla and Silver Fox are good heritage "
      "choices. Crossing a New Zealand and a Californian gives vigorous fryers. Start from a breeder with records of "
      "litter size and growth, not a pet store."),
+    # sweep 542: a duck's or goose's minerals, geese per acre (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:ducks?|ducklings?|geese|goose|goslings?)\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:ducks?|geese)\b",
+     "Minerals for ducks and geese: a waterfowl or layer feed already has them, with brewer's yeast for niacin in a "
+     "chicken feed. Add insoluble grit (they need it to grind food, more so on grain) and oyster shell in its own dish "
+     "for layers. No livestock mineral block: it isn't made for birds."),
+    (r"\bhow many (?:geese|goose)\b[^?]*\b(?:per |an |one |the |each )?acres?\b|\bhow much (?:pasture|grass|land|room|space) (?:do|does) (?:geese|a goose)\b",
+     "Geese on pasture: about 10 to 20 per acre of good grass (fewer in a dry summer or on thin grass), moved before "
+     "it's grazed short; they eat tender grass most and leave tough stems. Add feed in winter and for laying and "
+     "goslings, and give them shade and water deep enough to dip their heads."),
     (r"\bwhat (?:do|should|can) (?:i )?(?:ducks?|ducklings?) eat\b|\bfeed\w*\b[^?]*\bducks?\b(?![^?]*\bto\b)",
      "Feeding ducks: a waterfowl feed, or a chicken layer feed for laying ducks with brewer's yeast added for niacin "
      "(about 1 tablespoon a cup) since ducks need more than chickens; unmedicated starter for ducklings. Always with "
@@ -979,7 +988,7 @@ STOCK = (
      "from chickens that carry it without getting sick. Signs: droopy, sleepy birds with sulfur-yellow droppings, "
      "dying within days. There's no approved treatment for meat birds in the US now, so prevention is it: turkeys kept "
      "off chicken ground, clean dry litter, and the chickens wormed. Call a vet or the state poultry lab on a loss."),
-    (r"\bquail\b[^?]*\b(?:space|room|how big|square f(?:ee|oo)t|cage size)\b|\b(?:space|room)\b[^?]*\bquail\b",
+    (r"\bquail\b[^?]*\b(?:space|room|how big|square f(?:ee|oo)t|cage size)\b|\b(?:space|room)\b[^?]*\bquail\b|\bhow many quail\b[^?]*\b(?:per|in an?|to an?|for an?)\b[^?]*\b(?:cages?|hutch(?:es)?|pens?|coops?)\b",  # per cage: sweep 543
      "Quail (Coturnix) need about 1 square foot each in a cage or hutch, more if they're kept on the "
      "ground, with a low roof (about 12 in, or a soft netting top) since they flush straight up and hurt their heads. "
      "Wire floors with a smaller mesh, a dust bath, and some cover to hide in keep them calm."),
@@ -1065,7 +1074,9 @@ STOCK = (
      "hem (permethrin; ivermectin pour-on for sucking lice), then again in 2 weeks to catch the ones that hatched. F"
      "ollow the label's milk and meat withdrawal times. Good feed and minerals help; lousy animals are often run dow"
      "n."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b"
+     r"|\b(?:goats?|does?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:goats?|does?)\b[^?]*\bheat (?:cycles?|season)\b"
+     r"|\bis (?:my |the |our )?(?:goat|doe) in heat\b",  # when, and is she: sweep 536
      "A doe in heat (every 18 to 21 days, usually in fall and winter; lasting 12 to 36 hours): tail flagging (waggin"
      "g), a slightly swollen, pink vulva with clear discharge, loud bleating, restless, off feed, and very intereste"
      "d in a buck (a buck rag, a cloth rubbed on a buck and kept in a jar, makes her react). Breed her within the da"
@@ -1259,7 +1270,9 @@ STOCK = (
     (r"\bdo (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) need (?:a )?(?:shelter|housing|a barn|bedding|heat)(?: in (?:the )?winter)?\b|\bhow (?:do|can|should) (?:i|we|you) keep (?:pigs?|hogs?|sows?|gilts?|feeders?|feeder pigs) warm(?: in (?:the )?winter)?\b",
      "Pigs in winter: yes, a dry, draft-free shelter out of the wind with deep straw bedding to burrow into; they ha"
      "ndle cold well that way, and huddle together (keep at least two). Feed more in the cold, and keep water from f"
-     "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick."),
+     "reezing (a heated waterer or breaking ice twice a day). Wet and drafty is what makes them sick. Grown pigs don't "
+     "need a heat lamp (lamps in straw start barn fires); newborn piglets do need a warm spot, about 90 F, in a "
+     "corner the sow can't lie in, secured so it can't fall."),
     # winter care (a winter sweep two, 2026-12-11: each went to the model, and goats would have got a gestation)
     (r"^(?![^?]*\b(?:too cold|how cold|too hot|how hot|temperature)\b)[^?]*?(?:\bkeep\w* (?:the |my |our )?(?:goats?|"
      r"sheep) warm\b|\b(?:goats?|sheep)\b[^?]*\b(?:winter|cold|freez\w*|froze|frozen|heated (?:shed|barn|pen))\b|"  # froze, heated: sweep 503
@@ -1405,7 +1418,20 @@ STOCK = (
      "A feeder pig grown from about 40 lb to a butcher weight of about 250 to 280 lb eats roughly 600 to 800 lb of "
      "feed (about 3 to 3.5 lb of feed for each pound it gains), over about 4 to 5 months; more if much of its diet is "
      "pasture or scraps."),
-    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|"
+    # sweep 541: minerals for rabbits (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:rabbits?|bunn(?:y|ies))\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\brabbits?\b",
+     "Minerals for rabbits: a good rabbit pellet (16 to 18% protein for meat does and growers) already has them, so "
+     "with grass hay and water they need nothing more. A plain salt spool or mineral wheel is fine to offer but not "
+     "needed; skip mineral blocks made for other stock. Too much calcium (all-alfalfa diets, extra supplements) "
+     "makes bladder sludge, so keep alfalfa for growers and nursing does."),
+    # sweep 540: minerals for pigs (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:pigs?|hogs?|piglets?|sows?)\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:pigs?|hogs?)\b",
+     "Minerals for pigs: a complete hog feed (grower or finisher) already has them, so pigs on it need nothing more "
+     "but water. Pigs on pasture, scraps or a home-mixed grain need a hog vitamin-mineral premix mixed in by its "
+     "label (not a cattle or goat mineral). Salt only with plenty of water always there: pigs short of water get salt "
+     "poisoning. Piglets born indoors on concrete need an iron shot in their first few days; on dirt they root "
+     "theirs."),
+    (r"\bhow long\b[^?]*\b(?:raise|grow|get)\b[^?]*\bpigs?\b|\bpigs?\b[^?]*\b(?:butcher|market|slaughter) weight\b|\bhow big\b[^?]*\b(?:butcher|market|finished) (?:hogs?|pigs?)\b|"  # how big: sweep 540
      r"\bweight\b[^?]*\b(?:butcher|slaughter)\b[^?]*\b(?:pigs?|hogs?)\b|\bwhen\b[^?]*\b(?:butcher|slaughter|process)\w*\b[^?]*\b(?:pigs?|hogs?)\b|\b(?:pigs?|hogs?)\b[^?]*\bready (?:to|for) (?:butcher|slaughter|the butcher|processing)\b",
      "A pig takes about 6 months from birth to a butcher weight of about 250 to 280 lb (about 4 to 5 months from a "
      "weaned 40 lb feeder pig), gaining about 1.5 to 2 lb a day on a good grower feed; slower on pasture, and "
@@ -1579,7 +1605,7 @@ HENS = (
      " quantity. Keep treats and scraps to about 10 percent so they get their layer feed, and never feed them raw eg"
      "g (it starts egg eating)."),
     # sweep 345: "do goats need a heat lamp", "should I close the coop door at night in winter" (the model's)
-    (r"\b(?:goats?|kids?|sheep|lambs?|ewes?|does?)\b[^?]*\b(?:heat lamps?|heaters?|heat)\b(?![^?]*\bkid(?:ding|s? (?:born|being born)))"
+    (r"^(?![^?]*\b(?:(?:go|come|comes|goes|coming|going|be|is|in) (?:into |in )?heat|heat (?:cycles?|season))\b)[^?]*\b(?:goats?|kids?|sheep|lambs?|ewes?|does?)\b[^?]*\b(?:heat lamps?|heaters?|heat)\b(?![^?]*\bkid(?:ding|s? (?:born|being born)))"
      r"|\bheat lamps?\b[^?]*\b(?:goats?|sheep)\b",
      "Grown goats and sheep don't need a heat lamp: a dry, draft-free shelter with deep bedding, out of wind and rain, "
      "and plenty of hay (digesting it is what keeps them warm) does it, with water kept from freezing. Heat lamps start "
@@ -2477,10 +2503,19 @@ FOWL_TWO = (
      "A broad-breasted turkey: toms reach about 35 to 45 lb live at 18 to 20 weeks, hens about 16 to 25 lb at "
      "14 to 16 weeks; dressed about 80% of that. Left longer they get too heavy for their legs, so butcher on "
      "time."),
-    (r"\b(?:age|old|when)\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bbutcher\w*\b[^?]*\bturkeys?\b[^?]*\b(?:age|old|when)\b",
+    (r"\b(?:age|old|when)\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bbutcher\w*\b[^?]*\bturkeys?\b[^?]*\b(?:age|old|when)\b|"
+     r"\bweight\b[^?]*\bbutcher\w*\b[^?]*\bturkeys?\b|\bturkeys?\b[^?]*\bbutcher\w* weight\b",  # weight: sweep 543
      "Butchering a turkey: broad-breasted at about 14 to 20 weeks (hens earlier, toms later), heritage at about"
-     " 24 to 28 weeks, when they've filled out. Take feed away 12 hours before, but not water."),
-    (r"\bquail\b[^?]*\b(?:outside|outdoors)\b[^?]*\bwinter\b|\bquail\b[^?]*\bin (?:the )?(?:winter|cold)\b",
+     " 24 to 28 weeks, when they've filled out. Broad-breasted hens dress out about 14 to 18 lb and toms 25 to "
+     "35 lb by then (heritage birds 10 to 20 lb). Take feed away 12 hours before, but not water."),
+    # sweep 543: turkeys in the cold (the model's)
+    (r"^(?![^?]*\b(?:thaw\w*|cook\w*|roast\w*|brin\w*|frozen|fridge|refrigerat\w*|oven|smok\w*|carv\w*|meat|leftovers?|deep fr\w*|fryer|cooler|garage|thanksgiving|dinner)\b)"
+     r"(?:[^?]*\bhow cold\b[^?]*\bturkeys?\b|[^?]*\bturkeys?\b[^?]*\b(?:too cold|in (?:the )?(?:winter|cold)|warm in winter)\b)",
+     "Turkeys handle cold well once feathered, down to about 0 F and below, if they're dry and out of the wind: a "
+     "roofed, draft-free shelter with roosts (they like to perch high, and many will roost outside on a fence if "
+     "you let them), dry bedding and water that doesn't freeze. Watch the snoods and wattles of toms for frostbite "
+     "in hard cold. Poults need heat (about 95 F the first week) until they're feathered, around 6 to 8 weeks."),
+    (r"\bquail\b[^?]*\b(?:outside|outdoors)\b[^?]*\bwinter\b|\bquail\b[^?]*\bin (?:the )?(?:winter|cold)\b|\bhow cold\b[^?]*\bquail\b|\bquail\b[^?]*\btoo cold\b",  # how cold: sweep 543
      "Quail in winter: Coturnix handle cold down to about freezing if they're dry and out of the wind: a "
      "covered, draft-free hutch with three closed sides, deep dry bedding and water that doesn't freeze. In "
      "hard cold (below about 20 F) give them more shelter or bring them in. They need 14 hours of light to keep"
@@ -2635,6 +2670,13 @@ HORSES_TWO = (
      "Salt for horses: yes, always: a plain white salt block or loose salt free choice (about 1 to 2 oz a day, "
      "more when they sweat), with clean water beside it. A mineral block or a ration balancer covers the rest "
      "if their hay is short of something."),
+    # sweep 539: minerals for a horse (the model's)
+    (r"\b(?:do|does|what)\b[^?]*\b(?:horses?|pon(?:y|ies))\b[^?]*\bminerals?\b|\bminerals?\b[^?]*\b(?:horses?|pon(?:y|ies))\b",
+     "Minerals for horses: plain salt always (a white block or loose), then a mineral or vitamin-mineral supplement "
+     "made for horses, or a ration balancer if they're on hay and little grain, fed by the label. Never feed a horse "
+     "cattle mineral or cattle feed: some has monensin (Rumensin) or other ionophores, which kill horses in small "
+     "amounts. A hay test shows what your hay is short of; selenium is low in many regions, but too much is toxic, "
+     "so go by the test or your vet, not by adding more."),
     (r"\b(?:horses?|pon(?:y|ies))\b[^?]*\b(?:live|kept|keep|be) alone\b|\b(?:one|a single|just one) horse\b[^?]*\balone\b|\blone horse\b",
      "A horse alone: it can, but it's hard on it: horses are herd animals, and a lone one is often stressed, "
      "calls and paces, and may try to get out. Another horse is best; a pony or a donkey is a good companion, "
@@ -2769,11 +2811,17 @@ SHEEP_TWO = (
      "Flushing ewes: better feed for 2 to 3 weeks before and into breeding: fresh pasture or about 1/2 to 1 lb "
      "of grain a day. It raises the number of eggs released, so more twins. It works best on thin to moderate "
      "ewes, not fat ones."),
+    # sweep 537: a ewe's heat (the model's)
+    (r"\b(?:sheep|ewes?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:sheep|ewes?)\b[^?]*\bheat (?:cycles?|season)\b|\bis (?:my |the |our )?ewe in heat\b",
+     "Ewes in heat: most breeds cycle as the days shorten, late summer through early winter, about every 17 days "
+     "(14 to 19), each heat a day or so; some breeds (Dorset, hair sheep) breed nearly all year. The signs are quiet "
+     "next to a goat's: she stands for the ram and stays near him. A marking harness (a crayon on the ram's chest) "
+     "shows who's been bred, and a new crayon color after 17 days shows who came back into heat."),
     (r"\bwhen\b[^?]*\b(?:put|turn) (?:the |a )?rams? (?:in|out|with)\b|\bwhen\b[^?]*\b(?:breed|bred)\b[^?]*\b(?:sheep|ewes?)\b",
      "When to put the ram in: count back 147 days (about 5 months) from when you want lambs: in October for "
      "March lambs. Most breeds only cycle in fall, as the days shorten. Leave him in about 34 days (two 17-day "
      "cycles); a marking harness shows which ewes he bred, and when."),
-    (r"\bhow many ewes\b[^?]*\b(?:per|for|to|with) (?:a |one )?rams?\b|\bewes? per ram\b",
+    (r"\bhow many ewes\b[^?]*\b(?:per|for|to|with) (?:a |one )?rams?\b|\bewes? per ram\b|\bhow many ewes can (?:a |one |my |the )?ram\b",  # can a ram: sweep 537
      "Ewes to a ram: a mature ram covers about 35 to 50 ewes in a season on pasture, a ram lamb about 15 to 25."
      " Check he's sound and fit before breeding."),
     (r"^(?![^?]*\bhay\b)(?:\b(?:do|does)\b[^?]*\bsheep\b[^?]*\bneed\b[^?]*\bshelter\b|\bsheep\b[^?]*\bin (?:the )?winter\b|\bshelter\b[^?]*\bsheep\b)",
@@ -4651,6 +4699,12 @@ CAN_EAT = (
       ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
     (r"rhubarb(?: leaves)?",
      {k: "no: rhubarb leaves carry oxalic acid" for k in ("chicken", "goat", "pig", "rabbit", "dog", "cow", "horse")}),
+    # lettuce (sweep 541, 2026-12-30: "can rabbits eat lettuce" got "I don't have that food")
+    (r"(?:iceberg |romaine |leaf )?lettuce",
+     {"rabbit": "romaine and other dark leaf lettuce, yes, a handful a day once they're used to greens; not iceberg "
+                "(little food, and it loosens their gut), and no greens for kits under about 12 weeks",
+      "chicken": "yes, a treat", "goat": "a little, yes", "pig": "yes", "dog": "a little plain, yes",
+      "cow": "a little, yes", "horse": "a little, yes"}),
 )
 _CAN_EAT_ASK = re.compile(r"\b(?:can|could|should|do|will)\b[^?]*\b(?:eat|have|be fed|feed|give)\b|\b(?:safe|ok(?:ay)?|bad|"
                           r"toxic|poisonous|harmful|good)\b[^?]*\b(?:for|to)\b|\bfeed\b[^?]*\b(?:to )?(?:my|the|our)\b", re.I)
@@ -4763,6 +4817,12 @@ PETS = (
      "Trimming a dog's nails: sharp clippers or a grinder, a little at a time, cutting below the pink quick (on dark "
      "nails, in small slices until you see a grey-pink dot in the center). Treats throughout, a few nails a day if it "
      "hates it. A bleeding quick: styptic powder or cornstarch pressed on. About every 3 to 4 weeks."),
+    # sweep 544: how much water a dog or cat drinks (the model's)
+    (r"\bhow much water\b[^?]*\b(?:dogs?|pupp(?:y|ies)|cats?|kittens?)\b|\b(?:dogs?|cats?)\b[^?]*\bhow much water\b",
+     "Water for a dog: about 1 oz per pound of body weight a day (a 50 lb dog about 6 cups), more in heat, after "
+     "work or on dry food; a cat about 3.5 to 4.5 oz per 5 lb, less on wet food. Keep fresh water out all the time. "
+     "A dog or cat suddenly drinking much more, or much less, for more than a day is worth a vet visit: it can be "
+     "diabetes, kidney trouble or an infection."),
     (r"\bcats?\b[^?]*\b(?:milk|dairy)\b",
      "Cats and milk: most adult cats are lactose intolerant and get diarrhea from cow's milk. Water is all they need; "
      "lactose-free cat milk is a treat if you want one. Kittens need kitten formula, never cow's milk."),
@@ -4801,7 +4861,7 @@ PETS_HOW = (
      "Feeding a puppy: a puppy food (large-breed puppy food for big breeds), 3 to 4 meals a day until about 4 months"
      ", then 3 a day to 6 months, then 2 a day. Start with the amount on the bag for its expected adult weight and a"
      "djust so you can feel its ribs but not see them. Pick up what's left after 15 minutes, and fresh water always."),
-    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:cat|kitten)\b",
+    (r"\bhow (?:often|much) (?:should|do) (?:i|we|you) feed (?:my |the |a |our )?(?:cat|kitten)\b|\bhow much (?:should|does|do) (?:my |the |a |our )?cats? eat\b",  # should eat: sweep 545
      "Feeding a cat: adults do well on 2 measured meals a day (the bag's amount for its ideal weight, adjusted so yo"
      "u can feel the ribs); kittens 3 to 4 small meals until 6 months, on kitten food. Some wet food helps them drin"
      "k enough. Fresh water always, away from the food bowl; many cats drink more from a fountain."),
@@ -4883,12 +4943,14 @@ PETS_HOW = (
      " calm dogs that are vaccinated, livestock, cars, noises, floors, handling of paws and ears, always with treats"
      " and never forced. Until its shots are done, avoid places strange dogs go (parks, pet store floors) but carry "
      "it out to see the world. A puppy class after its first shots helps."),
-    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:spay|neuter|fix) (?:my |the |a |our )?(?:dog|puppy|cat|kitten)\b|\bwhat age (?:should|do) (?:i|we) (?:spay|neuter)\b",
+    (r"\bwhen (?:should|do|can) (?:i|we|you) (?:spay|neuter|fix) (?:my |the |a |our )?(?:dog|puppy|cat|kitten)\b|\bwhat age (?:should|do) (?:i|we) (?:spay|neuter)\b|"
+     r"\bshould (?:i|we) (?:get|have) (?:my |the |our )?(?:dog|puppy|cat|kitten) (?:spayed|neutered|fixed)\b",  # should I: sweep 545
      "When to spay or neuter: ask your vet for your animal. Cats usually at about 4 to 6 months. Small dogs often ar"
      "ound 6 months; for large and giant breeds many vets now advise waiting until growth is done, about 12 to 18 mo"
      "nths, for their joints. A female spayed before her first or second heat has much less chance of mammary cancer"
      ". Low-cost clinics are common."),
-    (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b",
+    (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b"
+     r"|\bhow often (?:does|do|should) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get|have) (?:a |their |its )?rabies (?:shots?|vaccines?|vaccinations?|boosters?)\b",  # rabies: sweep 544
      "Shots: puppies and kittens get a series every 3 to 4 weeks from about 6 to 8 weeks old until about 16 weeks, t"
      "hen a booster at a year. After that the core shots (distemper-parvo for dogs, the FVRCP combo for cats) every "
      "1 to 3 years, and rabies every 1 or 3 years by the vaccine and your state's law (rabies is required by law nea"
@@ -4900,6 +4962,7 @@ PETS_HOW = (
      " per cat plus one. Scoop daily. Accidents: clean with an enzyme cleaner (so the smell doesn't call it back), n"
      "ever scold."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:stop|keep) (?:my |the |a |our )?(?:cat|kitten) (?:from )?scratch\w* (?:the |my )?(?:furniture|couch|sofa|chair|carpet)\b|"
+     r"\bhow (?:do|can) (?:i|we) (?:get|make) (?:my |the |our )?(?:cat|kitten) (?:to )?stop scratch\w* (?:the |my |our )?(?:furniture|couch|sofa|chair|carpet|rug)\b|"  # get: sweep 545
      r"\b(?:cat|kitten) (?:scratches|keeps scratching|is scratching|shreds|is shredding) (?:the |my |our )?(?:couch|sofa|furniture|chair|carpet|rug)\b",
      "Stopping a cat scratching furniture: give it something better. A tall, sturdy scratching post (sisal, tall eno"
      "ugh to stretch full length) right next to the furniture it uses, with catnip, plus a flat cardboard scratcher."
@@ -4931,6 +4994,12 @@ PETS_HOW = (
      "to), tilt its head back until the jaw opens, drop the pill far back on the tongue, close the mouth and stroke "
      "the throat, then a few drops of water or a lick of wet food so it doesn't stick in the throat. A pill popper h"
      "elps. Ask the vet about liquid or a treat-flavored version if it fights."),
+    # sweep 545: a cat's age in human years (the model's)
+    (r"\bhow old is (?:my |the |a |our )?(?:cat|kitten) in (?:human|people) years\b|\bcat years (?:to|in|into) (?:human|people)\b|\bin cat years\b|\bcat'?s? age in (?:human|people) years\b",
+     "A cat's age in human years: the first year is about 15, the second about 9 more (24 at two), then about 4 "
+     "a year after that, so a 10-year-old cat is about 56 and a 15-year-old about 76. Indoor cats often live 15 to 20 "
+     "years; barn and outdoor cats less. From about 10, a yearly vet check with blood work catches kidney and thyroid "
+     "trouble early."),
     (r"\bhow old is (?:my |the |a |our )?(?:dog|puppy|pup) in (?:human|people) years\b|\bdog years to human years\b",
      "A dog's age in human years: the first year is about 15, the second about 9 more (24 at two), then about 4 to 5"
      " a year for small and medium dogs and 6 to 7 for large and giant breeds, which age faster. So a 10-year-old sm"
@@ -4946,7 +5015,7 @@ PETS_HOW = (
      "s name, come, leave it, and being handled for the vet. Correct any chasing, rough play or chewing on stock rig"
      "ht away, and supervise until it's 1 to 2 years old; young ones play too rough, especially with poultry. A good"
      " fence keeps it home."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) trim (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) trim (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b|\bhow often (?:should|do) (?:i|we|you) (?:trim|clip|cut) (?:my |the |a |our )?(?:cat|kitten)(?:'?s)? (?:nails|claws)\b",  # how often: sweep 545
      "Trimming a cat's nails: when it's relaxed or sleepy. Hold a paw, press the pad gently so the claw comes out, a"
      "nd clip only the clear, sharp tip, well before the pink quick. One or two paws at a time is fine, with a treat"
      " after. Every 2 to 3 weeks. If you cut the quick, press styptic powder or cornstarch on it."),
@@ -5469,7 +5538,7 @@ SPRING_STOCK = (  # a spring sweep (2026-12-13): a hive after winter, spring pas
      "grass tetany (the staggers cows get from low magnesium on lush spring grass; a high-magnesium mineral before and "
      "during turnout helps). Horses on lush grass risk laminitis, so limit them the same way. Move them on before any "
      "paddock is grazed below 3 to 4 inches."),
-    (r"\bprepar\w*\b[^?]*\blambing\b|\bget\w* ready\b[^?]*\blambing\b|\blambing (?:kit|supplies|jugs?)\b"
+    (r"\bprepar\w*\b[^?]*\blambing\b|\bget\w* ready\b[^?]*\blambing\b|\blambing (?:kit|supplies|jugs?)\b|\bjugs? for lambing\b"  # for lambing: sweep 537
      r"|\bwhat do (?:i|we) need for lambing\b(?![^?]*\b(?:stuck|help|now|labou?r|pushing)\b)",
      "Getting ready for lambing: a month before, give the ewes their CD&T booster so the lambs get immunity in the "
      "colostrum, trim the wool around the udder and tail, and raise their feed over the last 4 to 6 weeks (thin or "
@@ -5583,7 +5652,8 @@ FALL_STOCK = (  # a fall sweep (2026-12-13): hens into winter, culling a hen, th
      "the bedding, spray or dust the roosts, nest boxes and cracks, and give them a dust bath with dry dirt and a "
      "little wood ash. Check monthly after."),
     (r"\b(?:goats?|sheep|ewes?|does?|bucks?|wethers?|lambs?|kids?)\b[^?]*\b(?:isn'?t|aren'?t|not|won'?t|stopped|quit) eating\b"
-     r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b",
+     r"|\b(?:goats?|sheep|ewes?)\b[^?]*\boff (?:her |his |its |their )?feed\b"
+     r"|\b(?:goats?|sheep|ewes?|does?|cows?|steers?)\b[^?]*\b(?:isn'?t|aren'?t|not|stopped|quit|won'?t) (?:chewing|chew) (?:her |his |its |their |the )?cud\b",  # cud: sweep 536
      "A goat or sheep off its feed is the first sign of most illness, so look today. Take her temperature (rectal: "
      "normal is about 101.5 to 103.5 F); check she's chewing cud, her left side isn't swollen tight like a drum (bloat: "
      "call the vet now), her gums and inner eyelids are pink not pale (pale means worms, barber pole: a FAMACHA check "

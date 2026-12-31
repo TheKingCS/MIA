@@ -268,6 +268,12 @@ RULES = (
      "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
      "rain or heat. Hand-pollinate in the morning: pick a male flower, peel its petals and dab its pollen onto the "
      "female's center. Plant flowers nearby for bees and skip insecticides while they bloom."),
+    # sweep 547: light for seedlings (the model's)
+    (r"\bhow (?:much|many hours of) light\b[^?]*\b(?:seedlings?|starts|seeds?)\b|\b(?:seedlings?|starts)\b[^?]*\bhow many hours\b[^?]*\blights?\b|\blight for (?:my |the )?seedlings\b",
+     "Light for seedlings: 14 to 16 hours a day under lights (a plug-in timer helps), with 8 hours of dark; more "
+     "than 18 doesn't help. Keep a shop light or LED grow light 2 to 4 inches above fluorescents or 6 to 12 above "
+     "most LEDs, raising it as they grow. A sunny south window alone is usually too little in late winter, which "
+     "is what makes them leggy."),
     (r"\b(?:seedlings?|starts|transplants)\b[^?]*\b(?:leggy|stretch\w*|tall and thin|spindly|floppy)\b|^(?![^?]*\b(?:houseplants?|plant|pothos|succulents?|indoor)\b)[^?]*\bleggy\b",
      "Leggy seedlings want more light: a shop light or LED grow light 2 to 4 in above them, on 14 to 16 hours a day, "
      "raised as they grow (a sunny window isn't enough). Keep it cooler (60 to 70 F once they're up), brush your hand "
@@ -1169,11 +1175,23 @@ SOIL = (
      "Meat, bones, fish, dairy and grease don't go in a home compost pile: they smell, draw rats, raccoons and dogs, "
      "and a backyard pile rarely gets hot enough to make them safe. Bokashi (a fermenting bucket) takes them, as "
      "does a sealed digester or a hot, well-managed pile in a rodent-proof bin. Otherwise the trash."),
-    (r"\bcan (?:i|we|you) compost\b[^?]*\b(?:manure|poop|dung)\b|\b(?:manure)\b[^?]*\bin (?:the )?compost\b",
+    (r"\bcan (?:i|we|you) compost\b[^?]*\b(?:manure|poop|dung)\b|\b(?:manure)\b[^?]*\bin (?:the )?compost\b|"
+     r"\b(?:is|are) (?:horse|cow|chicken|goat|rabbit|sheep|llama|alpaca|steer) (?:manure|poop|dung)\b[^?]*\b(?:good|ok|okay|safe)\b[^?]*\b(?:garden|soil|beds?|plants?|vegetables)\b",  # is it good: sweep 548
      "Composting manure: yes, from plant-eaters (cows, horses, goats, sheep, rabbits, chickens), with its bedding: "
      "it's the best green there is. A hot pile, over 131 F for several days and turned, kills most pathogens and weed "
      "seeds. Rabbit and goat pellets can go on the garden fresh; others age 6 months. Not dog, cat, pig or human waste "
      "for food crops. Horse manure can carry broadleaf herbicide (aminopyralid) from treated hay: ask the owner."),
+    # sweep 548: weeds gone to seed and wood ash in compost (the model's)
+    (r"\bcompost\b[^?]*\bweeds?\b[^?]*\b(?:seeds?|seeded|gone to seed)\b|\bweeds?\b[^?]*\b(?:seeds?|seeded|gone to seed)\b[^?]*\bcompost\b",
+     "Weeds with seed heads go in compost only if the pile gets hot, over 140 F in the middle for several days and "
+     "turned so every part spends time there; a cool backyard pile spreads them. Otherwise drown them first: a "
+     "lidded bucket of water for 3 to 4 weeks makes a weed tea, and the sludge goes on the pile. Never compost "
+     "bindweed, quackgrass or other weeds that grow back from roots, or anything diseased."),
+    (r"\bcompost\b[^?]*\b(?:(?:wood|fireplace|stove|fire|campfire) ash(?:es)?|ashes)\b|\b(?:wood|fireplace|stove|fire|campfire) ash(?:es)?\b[^?]*\bcompost\b",
+     "Wood ash in compost: a little, yes: a thin dusting between layers, no more than about a shovelful to a "
+     "3-foot pile, since it's strongly alkaline and drives off the pile's nitrogen. Only ash from plain, untreated "
+     "wood, cold for a few days, never from charcoal briquettes, painted or treated lumber, or coal. Not near "
+     "blueberries or potatoes, which want acid soil."),
     (r"\b(?:dog|cat|pet) (?:poop|waste|feces|manure|droppings)\b",
      "Dog and cat waste doesn't go in a food garden's compost: it can carry roundworms, hookworms and (cat) "
      "toxoplasmosis, which a home pile won't reliably kill. A separate pet waste digester buried away from the "

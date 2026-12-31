@@ -469,7 +469,8 @@ class AssistantActionRegistry:
         """
         Run the named action's handler, or a clear message if the name
         is unknown or the handler raises — a malformed/hallucinated
-        tool call from the LLM must never crash the app.
+        tool call from the LLM must never crash the app. A handler that raises is said as a fault that may not have
+        gone through, never "I've logged it", which reads as his record being logged.
         While the person is showing her a skill ("watch me",
         core/taught_skills.py), a tool that ran is noted as one of its steps.
         What a tool changes is kept for "undo that", described by its name and
@@ -532,8 +533,10 @@ class AssistantActionRegistry:
                 observe_tool_error(context, name, f"{type(exc).__name__}: {exc}", arguments)
             except Exception:
                 log.exception("The failure log couldn't record '%s'", name)
-            return ("Something on my side broke while I was doing that, sorry. I've logged it so it gets fixed. "
-                    "You can try again, or do it from its page for now.")
+            # "I've logged it" read as the record he asked for being logged (the certification check C03-T04,
+            # 2026-12-30), so the fault is named as the fault, and what may not have happened is said
+            return ("Something on my side broke while I was doing that, sorry, so it may not have gone through. "
+                    "I've reported the fault so it gets fixed. You can try again, or do it from its page for now.")
         # Open screens re-read their data (core/main_thread.py), also when
         # the change came from the phone, on the server's thread.
         records_changed(context, name)

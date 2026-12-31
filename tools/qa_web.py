@@ -8,7 +8,7 @@ C12-T03), run in headless Edge through Playwright, the way tools/page_check.py o
   the home computer is away). Passes when every page shows readable words, never a broken value ("undefined",
   "NaN", "[object Object]", a bare "null") and never throws.
 - **C12-T03, accessibility (WCAG 2.1 AA):** each page opened in demo mode (`?demo`, filled with the placeholder
-  example) and audited with axe-core's WCAG 2.0 and 2.1 A and AA rules. Passes when no page has any violation.
+  example, and for the first three elements what axe measured, such as a contrast ratio) and audited with axe-core's WCAG 2.0 and 2.1 A and AA rules. Passes when no page has any violation.
 
 **How:** web/ is served on a local port (the page_check server, /schema/ from docs/schema); a page that only
 redirects (a meta refresh, or a script that only redirects) is skipped. axe-core comes from the
@@ -103,7 +103,8 @@ def run(names: list[str]) -> list[dict]:
                     found = page.evaluate(
                         "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}, resultTypes: ['violations']})"
                         ".then(r => r.violations.map(v => ({rule: v.id, impact: v.impact, count: v.nodes.length,"
-                        " help: v.help, example: (v.nodes[0] || {}).target})))", AXE_TAGS)
+                        " help: v.help, example: (v.nodes[0] || {}).target,"
+                        " data: v.nodes.slice(0, 3).map(n => ((n.any || [])[0] || {}).data || null)})))", AXE_TAGS)
                     audits[name] = found
                 except Exception as exc:  # noqa: BLE001
                     audits[name] = [{"rule": "audit-could-not-run", "impact": "critical", "count": 1,
