@@ -566,10 +566,14 @@ class ContinueRequest(BaseModel):
     conversation_id: str = Field(..., max_length=40)
 
 
+FLIP_MAX = 12  # guessed times one read can turn over (DayReadRequest.flip)
+
+
 class DayReadRequest(BaseModel):
     """Home's one line as it's typed (core/day_line.read), and the guessed times he tapped to change."""
     text: str = Field("", max_length=600)
-    flip: list[int] = Field(default_factory=list, max_length=12)
+    flip: list[int] = Field(default_factory=list)  # at most FLIP_MAX, checked in the route: pydantic 1 (the phone's)
+    # can't put max_length on a list of numbers, and refused the whole server at start (2026-12-31)
 
 
 class GoalReadRequest(BaseModel):
@@ -5478,9 +5482,12 @@ def create_app(context: AppContext) -> FastAPI:
     @app.post("/api/day/read")
     def web_day_read(body: DayReadRequest, profile_id: str = Depends(require_profile_id)) -> dict:
         """What the line on Home says so far, for its chips (core/day_line.read, pure: nothing is kept, no store is
-        read, so it needs no turn lock); `said_at` goes back with day.add so what's kept is what was shown."""
+        read, so it needs no turn lock); `said_at` goes back with day.add so what's kept is what was shown. More than
+        FLIP_MAX times to turn over is refused (422)."""
         from core.day_line import read
 
+        if len(body.flip) > FLIP_MAX:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, f"At most {FLIP_MAX} times can be turned over.")
         now = datetime.now()
         return {"things": read(body.text, now, body.flip), "said_at": now.isoformat(timespec="minutes")}
 
