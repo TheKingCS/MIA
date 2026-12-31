@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 562: sharpening (the model's): core/equipment_rules' older whetstone row (widened for soaking one)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should|do|does) (?:i|we|you|it) (?:need to |have to )?soak (?:my |the |a |our )?(?:whet ?stone|water ?stone|sharpening stone)(?: first| before (?:using it|i use it|sharpening))?\s*[?.!]*\s*$", re.I), True),
     # sweep 561: the coop (the model's): core/animal_facts' older bedding, deep litter, hardware cloth and no-heat rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)? (?:the )?(?:best )?bedding (?:is )?(?:best |good )?(?:for|in) (?:a |the |my )?(?:chicken )?coop|how (?:do|should) (?:i|we) do (?:the )?deep litter(?: method)?|what size hardware cloth (?:for|on|should (?:i|we) use (?:for|on)) (?:a |the |my )?(?:chicken )?(?:run|coop)|should (?:i|we) heat (?:my |the |our )?(?:chicken )?coop(?: in (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 560: homemade goods (the model's): core/kitchen_making's new vanilla extract row

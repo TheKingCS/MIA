@@ -556,7 +556,8 @@ TOOLCARE = (
      "costs pennies, and wrap nothing on a hose thread, just snug it by hand. Leaking from the nozzle body itself, "
      "or dripping when shut: its inner O-rings are worn, and on a cheap one a new nozzle is the fix. Bring it in "
      "before a freeze, since water left inside cracks it."),
-    (r"\bwhetstones?\b[^?]*\b(?:grit|use|using)\b|\b(?:use|using)\b[^?]*\bwhetstones?\b|\bgrit\b[^?]*\bwhetstones?\b|\bsharpen\w*\b[^?]*\bknife\b[^?]*\bwhetstone\b",
+    (r"\b(?:should|do|does|must|have to)\b[^?]*\bsoak\w*\b[^?]*\b(?:whet ?stones?|water ?stones?|sharpening stones?)\b|"  # soaking: sweep 562
+     r"\bwhetstones?\b[^?]*\b(?:grit|use|using)\b|\b(?:use|using)\b[^?]*\bwhetstones?\b|\bgrit\b[^?]*\bwhetstones?\b|\bsharpen\w*\b[^?]*\bknife\b[^?]*\bwhetstone\b",
      "Using a whetstone: soak a water stone 10 minutes (or use oil on an oil stone, and never swap them), set it "
      "on a damp towel, and hold the knife at its angle (15 to 20 degrees). Push edge-first across the stone in "
      "sweeping strokes, heel to tip, until you feel a burr along the whole other side, then do that side. Grits: "
