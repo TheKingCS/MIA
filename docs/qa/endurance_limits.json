@@ -1,0 +1,33 @@
+{
+ "_what": "Pass limits for C14-T03 and C14-T04, set and committed before the run started (docs/qa/ENDURANCE_LIMITS.md says why). tools/qa_endurance.py reads this file and records its sha256 in every summary; the limits are not changed after a run has begun.",
+ "sample_minutes": 5,
+ "warmup_minutes": 60,
+ "baseline_window_minutes": [60, 120],
+ "max_sample_gap_minutes": 15,
+ "request_timeout_seconds": 30,
+ "hang_stop_minutes": 30,
+ "C14-T03": {
+  "hours": 24,
+  "end_window_hours": [23, 24],
+  "memory_growth_mib_floor": 25,
+  "memory_growth_fraction": 0.05,
+  "memory_slope_mib_per_hour": 1.0,
+  "handle_growth": 100,
+  "thread_growth": 5
+ },
+ "C14-T04": {
+  "hours": 72,
+  "end_window_hours": [71, 72],
+  "max_failed_request_fraction": 0.001,
+  "max_all_failing_minutes": 5,
+  "save_mismatches_allowed": 0,
+  "p95_baseline_hours": [1, 7],
+  "p95_end_hours": [66, 72],
+  "p95_ratio": 2.0,
+  "p95_floor_ms": 100,
+  "memory_growth_mib_floor": 50,
+  "memory_growth_fraction": 0.10,
+  "handle_growth": 100,
+  "thread_growth": 5
+ }
+}
