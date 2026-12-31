@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 556: rainwater (the model's): core/crop_growing's new garden row, core/offgrid_rules' new legal and gutter rows and its older
+    # first-flush, winter-barrel and linked-barrel rows; a roof's gallons is rain_catchment (it asks the roof's size)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:water|use) (?:my |the |our )?(?:garden|plants|vegetables) with rain ?water|can (?:i|we) use rain ?water (?:on|for) (?:my |the |our )?(?:garden|plants|vegetables))\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:legal|illegal) to (?:collect|catch|harvest|save) rain ?water|what size gutters? (?:do|should) (?:i|we) (?:need|get|use)|how (?:do|can) (?:i|we) (?:make|build) (?:a )?first[- ]flush diverter|can (?:a )?rain barrels? freeze|how (?:do|can) (?:i|we) (?:connect|link|join) (?:two |2 |my |the )?rain barrels?)\s*[?.!]*\s*$", re.I), True),
+    ("rain_catchment", re.compile(r"^\s*(?:hey mia,? )?how (?:many gallons|much water) (?:of water )?(?:can|could|will|would) (?:i|we) (?:collect|catch|get) (?:off|from) (?:my|our|the) (?:roof|house|barn)\s*[?.!]*\s*$", re.I), True),
     # sweep 555: winter in the house (the model's): the thermostat while away is core/house_fixes' winter thermostat
     # row, an AC's lines freezing its AC row; water lines freezing is keep_pipes (widened)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:my |the |our )?(?:ac|a/c|air conditioner|central air)(?: (?:lines?|coils?|unit))? (?:is|are|keeps?|keep) (?:freezing|frozen|icing)(?: up)?\s*[?.!]*\s*$", re.I), True),

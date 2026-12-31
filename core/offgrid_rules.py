@@ -242,6 +242,18 @@ WATER = (
      "Turn the power off, swap the lamp (handle it by the ends, never bare fingers on the glass) and clean the quartz "
      "sleeve while it's out. Then disinfect the plumbing after the UV unit with a chlorine shock, since germs may "
      "have got past while it was off. Lamps last about a year and dim before they quit, so change it yearly."),
+    # sweep 556: whether collecting rainwater is legal, gutter size (the model's; rainwater on the garden is
+    # core/crop_growing's, never these: tests/test_eightieth_sweep.py)
+    (r"\b(?:legal|illegal|allowed|against the law|permit\w*|law)\b[^?]*\b(?:collect\w*|catch\w*|harvest\w*|sav\w*|stor\w*)\b[^?]*\brain ?(?:water|fall)?\b|"
+     r"\brain ?water (?:collection|harvesting|catchment)\b[^?]*\b(?:legal|illegal|allowed|law)\b",
+     "Collecting rainwater: in the US it's legal in every state. A few limit or regulate it (Colorado allows two barrels, "
+     "110 gallons in all, for a house; some western states want a permit for a big system), and many states, counties "
+     "and cities give rebates for barrels. Your state's water resources or environmental office says what's allowed "
+     "where you live, and an HOA may have its own rules."),
+    (r"\bwhat size\b[^?]*\bgutters?\b|\bgutters?\b[^?]*\b(?:size|how (?:big|wide)|5[- ]inch|6[- ]inch)\b|\bhow (?:big|wide)\b[^?]*\bgutters?\b",
+     "Gutter size: 5-inch K-style gutters with 2 by 3 inch downspouts suit most houses. Go to 6-inch with 3 by 4 inch "
+     "downspouts for a large or steep roof, a long run, a metal roof or heavy downpours. One downspout for every 30 to "
+     "40 ft of gutter, and a slope of about 1/4 inch every 10 ft toward it."),
     (r"\b(?:set\w* up|install\w*|put\w* in|start)\b[^?]*\brain ?barrels?\b|\brain ?barrels?\b[^?]*\bset ?up\b",
      "Setting up a rain barrel: a food-grade barrel (55 gallons is common) with a screened lid, set level on blocks or "
      "a stand 1 to 2 ft high (for pressure, and room for a watering can) under a downspout. Cut the downspout to feed "

@@ -268,6 +268,13 @@ RULES = (
      "drop after a day. If female flowers (with a tiny squash behind them) wither too, they weren't pollinated: few bees, "
      "rain or heat. Hand-pollinate in the morning: pick a male flower, peel its petals and dab its pollen onto the "
      "female's center. Plant flowers nearby for bees and skip insecticides while they bloom."),
+    # sweep 556: rainwater on the garden (the model's)
+    (r"\b(?:water|watering|use|using|irrigat\w*)\b[^?]*\b(?:garden|vegetables|plants|beds?|crops?)\b[^?]*\brain ?water\b|"
+     r"\brain ?water\b[^?]*\b(?:garden|vegetables|plants|beds?)\b|\brain ?barrel water\b[^?]*\b(?:garden|vegetables|plants)\b",
+     "Rainwater on the garden: yes, plants like it better than chlorinated or hard water. On vegetables, water the "
+     "soil, not the leaves, and rinse what you pick, since a roof's runoff carries bird droppings and dust; a "
+     "first-flush diverter helps. Skip runoff from a roof treated with moss killer or with treated wood shakes. Use a "
+     "barrel within a week or two in warm weather, before it goes stale."),
     # sweep 547: light for seedlings (the model's)
     (r"\bhow (?:much|many hours of) light\b[^?]*\b(?:seedlings?|starts|seeds?)\b|\b(?:seedlings?|starts)\b[^?]*\bhow many hours\b[^?]*\blights?\b|\blight for (?:my |the )?seedlings\b",
      "Light for seedlings: 14 to 16 hours a day under lights (a plug-in timer helps), with 8 hours of dark; more "
