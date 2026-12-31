@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3262 files, 612,193 lines; 3262 files describe themselves; 30,516 of 30,663 classes and functions are documented.
+3264 files, 612,362 lines; 3264 files describe themselves; 30,526 of 30,673 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 340,254 lines; 13,878 of 13,956 classes and functions documented
+974 files, 340,358 lines; 13,882 of 13,960 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -314,6 +314,7 @@
 - `core/expedition_manager.py`: Top-level container for an Expedition Mode outing — docs/ROADMAP.md milestone 12.1. A single Expedition (e.g. a long weekend spent in one area) can hold multiple core.trip_manager.Trip records — one per activity/leg (e.g. Saturday's hike-in, Sunday's fishing trip, both under one Expedition). Same pe
 - `core/expedition_media.py`: Photos, videos and files on an expedition (Zac, 2026-10-16: "after planning a trip you should be able to attach pictures and videos and files to it"). Uploads from the phone or the web go to the expedition's own folder, `<trip photo root>/expeditions/<expedition_id>/`; photos a trip already has (add
 - `core/expedition_sync.py`: Export/import Expedition Mode data as a single bundle file — docs ROADMAP.md milestone 15, built for the "Pi 5 docked to a Home desktop" workflow: `docs/HARDWARE.md`'s storage-split section already anticipated this exact need ("the same drive can be pulled and mounted on a desktop directly"). Reuses
+- `core/fact_clash.py`: A fact he asks MIA to remember that says something else about the same thing than one she keeps ("My truck is red", then "My truck is blue"): she asks "Should this replace what you told me before?" instead of keeping both as true (Zac's pick, 2026-12-31, "Yes, all three", for D-016: both had been ke
 - `core/fact_owners.py`: One owner per fact (DEC-0052, docs/REASONING_PLAN.md section 2). A fact MIA knows about a person lives in exactly one store; every other screen, answer and finding reads it from that owner and never keeps a copy, so two places can't disagree. `tests/test_fact_owners.py` fails when a retired copy com
 - `core/failure_actions.py`: The Fix-It Log's actions (DEC-0049, core/failure_log.py) on the action contract, and its screen (served as /api/failures).
 - `core/failure_log.py`: Where MIA stumbles, so it gets fixed (DEC-0049; Zac, 2026-10-27): "a log that you can be sent to audit the users interactions with MIA, see when she fails, why she fails, when the user runs into an issue and then use that information to fix her ... nearly self developing in a way that doesnt break h
@@ -1279,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1865 files, 185,005 lines; 14,186 of 14,255 classes and functions documented
+1866 files, 185,070 lines; 14,192 of 14,261 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1590,6 +1591,7 @@
 - `tests/test_fable_review_claims.py`: The Fable review of the claim check (2026-11-25): a true reply is never replaced with "I didn't set that up": a negation, a question back, how it works, words drafted for him and a story stay; a real claim of a change no tool made is still caught. *(1 undocumented)*
 - `tests/test_fable_review_floor.py`: The Fable review of the emergency floor and teaching (2026-11-25): a figure of speech or a past clause takes out only its own words (its real emergencies are in tests/test_first_aid_floor_never_misses.py); a follow-up naming an emergency the floor's last reply didn't cover is answered; freezer burn,
 - `tests/test_fable_review_routes.py`: The Fable review of the code routes that write (2026-11-25): each acts only on a sentence it reads whole, and anything else (another day, a debt, a retraction, a price with a quote, a non-job after "needs", a project named in part) goes to the model, which can ask. Every sentence the review found mi
+- `tests/test_fact_clash.py`: A fact that contradicts a kept one is asked about before it replaces it (core/fact_clash.py, Zac's pick of 2026-12-31 for D-016): which facts clash and which can both be true; remember_this asks and keeps nothing, then on his yes replaces the old one; and a memory no longer current is never handed t
 - `tests/test_fact_owners.py`: One owner per fact (DEC-0052): a retired copy of a fact never comes back, and every owner named in core/fact_owners.py exists.
 - `tests/test_failure_log.py`: The Fix-It Log (DEC-0049): where MIA stumbles is recorded (privately, redacted), grouped into issues, turned into a fix report with a test to write first, and what the person confirms she learns herself.
 - `tests/test_feed_mix.py`: Two feeds mixed to a target protein, the Pearson square (core/feed_mix.py): the parts and shares of each, a batch's pounds of each, the three percentages and the batch read from what he said ("percent", "a 50-lb bag", the target after want or get, a calcium figure never a feed), and a target outside
