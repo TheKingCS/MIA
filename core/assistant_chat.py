@@ -875,14 +875,19 @@ def asks_for_plan(prompt: str) -> bool:
 _WHAT_HE_SAID = re.compile(r"\bwhat (?:[\w'-]+ ){0,3}did i (?:say|tell you|mention|give you|pick|choose|decide on|want|"
                            r"settle on)\b|\bwhat (?:[\w'-]+ ){0,3}(?:did|have) i (?:told|given) you\b|"
                            r"\bremind me what i (?:said|told you)\b", re.I)
+# What he said somewhere else (his journal, a mail, to someone) is a record, never this chat's.
+_SAID_ELSEWHERE = re.compile(r"\b(?:in|on|into) (?:my|the|our|his|her) (?:journal|diary|notes?|e-?mails?|mail|messages?|"
+                             r"texts?|log|calendar|reviews?|posts?|letters?|card)\b|\bdid i (?:say|mention|write) to\b",
+                             re.I)
 SAID_HERE_NOTE = ("They're asking what they told you earlier in this conversation: answer from the conversation above, "
                   "in their own figures and words. If it isn't there, say you don't see it in this chat.")
 
 
 def asks_what_he_said(conversation, prompt: str) -> bool:
-    """Pure logic. Whether the words ask what he told her earlier in this chat, with something earlier to read."""
-    if not _WHAT_HE_SAID.search(prompt or ""):
-        return False
+    """Pure logic. Whether the words ask what he told her earlier in this chat, with something earlier to read; never
+    what he said somewhere else ("in my journal", "to Sam": `_SAID_ELSEWHERE`), which is a record."""
+    if not _WHAT_HE_SAID.search(prompt or "") or _SAID_ELSEWHERE.search(prompt or ""):
+        return False  # "what did I say in my journal" is the journal's
     said = str(prompt or "").strip()
     return any(getattr(m, "role", "") == "user" and str(getattr(m, "content", "") or "").strip() != said
                for m in getattr(conversation, "messages", None) or [])

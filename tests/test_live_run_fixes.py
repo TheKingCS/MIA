@@ -149,7 +149,7 @@ def test_a_record_question_answered_with_a_made_up_figure_says_there_is_no_recor
     assert reply.content == tool_loop.NO_RECORD
 
 
-def test_what_he_said_in_this_chat_is_answered_from_the_chat_with_no_tools():
+def test_what_he_said_in_this_chat_is_answered_from_the_chat_and_what_he_said_elsewhere_is_a_record():
     from core.assistant_chat import asks_what_he_said
 
     talk = _chat("The run will be 10 by 20 with a tin roof.")
@@ -158,6 +158,8 @@ def test_what_he_said_in_this_chat_is_answered_from_the_chat_with_no_tools():
     assert asks_what_he_said(talk, "What reading have I given you?")
     assert not asks_what_he_said(_chat(), "What kind of roof did I want?")  # nothing earlier to read
     assert not asks_what_he_said(talk, "What kind of roof should I get?")
+    assert not asks_what_he_said(talk, "What did I say in my journal about the roof?")  # the journal's, not the chat's
+    assert not asks_what_he_said(talk, "What did I say to the roofer?")
 
 
 def test_a_change_asked_beside_a_question_is_never_a_question_plans():
