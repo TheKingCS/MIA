@@ -1665,6 +1665,23 @@ HENS = (
      "before they spread. Then see-but-no-touch for a week (a wire pen beside the run), and move them in together at "
      "night on the roost. Expect pecking order fights for a few days: extra feeders and waterers and places to hide. "
      "Blood drawn, a bird bullied into a corner, or one ganged up on: separate it. Add at least 2 or 3, never one alone."),
+    # sweep 557: a brooder's chicks, what chicks eat, raising meat chickens (the model's)
+    (r"\bhow many chicks\b[^?]*\bbrooder\b|\bbrooder\b[^?]*\b(?:space|room|big|size)\b|\b(?:space|room)\b[^?]*\bchicks\b[^?]*\bbrooder\b",
+     "A brooder's room: about 1/2 square foot a chick for the first 2 weeks, 1 square foot by 4 weeks and 2 to 2 1/2 "
+     "by 6 weeks (meat birds grow faster and need it sooner). A 100-gallon stock tank holds about 15 to 20 chicks to "
+     "3 weeks. Room to get away from the heat matters as much as the floor: they should spread out, not pile up or "
+     "huddle."),
+    (r"^(?![^?]*\b(?:won'?t|not|isn'?t|aren'?t|stopped|sick|weak|lethargic)\b)(?:[^?]*\bwhat\b[^?]*\b(?:feed|give)\b[^?]*\b(?:baby )?chicks\b|[^?]*\bwhat (?:do|should|can) (?:baby )?chicks eat\b|[^?]*\bchick (?:feed|food|starter)\b)",
+     "Feeding chicks: chick starter, 18 to 20% protein (crumbles), free choice, from day one to about 8 weeks, then a "
+     "grower until laying, then layer feed. Medicated starter (amprolium) guards against coccidiosis; skip it if they "
+     "were vaccinated for it. Meat birds want a 20 to 22% broiler starter. Clean water always, and if you give them "
+     "treats or anything besides crumbles, chick grit too."),
+    (r"\b(?:raise|raising|keep|start)\b[^?]*\bmeat (?:chickens?|birds?)\b|\b(?:raise|raising)\b[^?]*\bbroilers?\b",
+     "Raising meat chickens (Cornish Cross): chicks in a brooder at 95 F, down 5 F a week, on 20 to 22% broiler "
+     "starter. From week 2, take the feed away 12 hours a night so they don't grow faster than their legs and hearts "
+     "can bear. Outside at 3 to 4 weeks once feathered, in a moved pen on grass or a clean dry floor, with plenty of "
+     "water and shade, since they overheat. Butcher at 8 to 9 weeks, about 6 lb live; each eats about 15 lb of feed. "
+     "Freedom Rangers and other slower breeds take 10 to 12 weeks and forage more."),
     (r"\bwhen\b[^?]*\bchicks\b[^?]*\b(?:go|move|put)\b[^?]*\b(?:outside|out|coop)\b",
      "Chicks can go outside full time at about 6 to 8 weeks, when they're fully feathered and the nights stay above "
      "about 50 F (heavier breeds handle a bit cooler). Before then, short visits on warm days, supervised. Move them to "

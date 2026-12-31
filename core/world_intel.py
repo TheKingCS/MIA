@@ -13,9 +13,11 @@ source's name (every find names its source, always), when it was published, firs
 it, its status (new, saved, not for me, gone), when it was offered, and the reasons it scored.
 
 **Running** (`run_watch`, pure apart from the fetchers it's given): each source the watch reads is fetched through
-its kind's adapter; items whose title and summary hold every word of one of the watch's phrases are kept, unless
-they were published more than two weeks ago (a first run would otherwise bring up a feed's whole backlog: twenty old
-releases at once, found on the first real run, 2026-11-15). A source
+its kind's adapter; items whose title and summary hold every word of one of the watch's phrases are kept. One published
+more than two weeks ago is old news: at most `OLD_PER_RUN` of those are kept in a run, after the current ones (a first
+run would otherwise bring up a feed's whole backlog: twenty old releases at once, found on the first real run,
+2026-11-15), and each is shown once, marked out of date with its date (`out_of_date`, `dated`; Zac, 2026-12-31:
+"Yes, all three", for D-018: an old item had been dropped without a word). A source
 that refuses (`SourceRefused`) is recorded on the watch and not read again until the person looks. Fetching happens
 on one worker thread (`Runner`), scoped to this module (CLAUDE.md: a network task is the case that earns a thread):
 the thread only reads the web and returns raw items; the store is changed only on the job's own thread when it
@@ -74,7 +76,8 @@ TOPIC = "world_find"  # the gate's kind for World Intelligence's finds (core/com
 STATUSES = ("new", "saved", "not_for_me", "gone")
 KEEP_DAYS = 90  # a find nobody saved is let go after this long
 PER_RUN = 20  # at most this many new finds a watch keeps from one run
-MAX_AGE_DAYS = 14  # an item published longer ago than this is old news: a first run doesn't bring up a backlog
+MAX_AGE_DAYS = 14  # an item published longer ago than this is old news: shown marked out of date, never as current
+OLD_PER_RUN = 1  # old news kept in one watch's run, so a first run doesn't bring up a feed's whole backlog
 MIN_HOURS = 1  # no watch is read more often than this
 OWN_MAX = 12  # at most this many watches MIA made herself at a time
 OWN_HOURS = 12  # how often hers look
@@ -214,14 +217,35 @@ def mute_suggestions(stats: dict, muted=()) -> list[str]:
                   if s not in muted and r["finds"] >= 8 and r["saved"] == 0 and r["not_for_me"] >= 4)
 
 
+def out_of_date(published: str, now: datetime) -> bool:
+    """Pure logic. Whether an item was published more than MAX_AGE_DAYS before `now` (False when its date can't be
+    read: an undated item is never called old)."""
+    when = _parse(published or "")
+    return when is not None and now - when.replace(tzinfo=None) > timedelta(days=MAX_AGE_DAYS)
+
+
+def dated(published: str, found_at: str) -> str:
+    """Pure logic. The mark an old find carries wherever it's shown ("Out of date: published July 15, 2026"), judged
+    against when it was found; "" for a current one or one without a readable date."""
+    try:
+        found = datetime.fromisoformat(str(found_at or "")[:19]) if found_at else datetime.now()
+    except ValueError:
+        found = datetime.now()
+    if not out_of_date(published, found):
+        return ""
+    when = _parse(published).replace(tzinfo=None)
+    return f"Out of date: published {when.strftime('%B')} {when.day}, {when.year}"
+
+
 def run_watch(watch: Watch, now: datetime, fetchers: dict, sources: Optional[list] = None, skip=()) -> dict:
     """One watch's run: each of its sources read through its kind's fetcher, the items it matches kept (at most
-    PER_RUN; none published more than MAX_AGE_DAYS ago); sources in `skip` (muted) aren't read. Returns {watch_id, at, items: [(item, hits)], refused: [source ids], failed: [source ids]}. A fetcher
+    PER_RUN; at most OLD_PER_RUN published more than MAX_AGE_DAYS ago, after the current ones, which the page and the
+    voice mark out of date); sources in `skip` (muted) aren't read. Returns {watch_id, at, items: [(item, hits)], refused: [source ids], failed: [source ids]}. A fetcher
     takes (source, watch) and returns raw items; `fetchers` maps kind -> fetcher."""
     from core import world_sources
 
     chosen = sources if sources is not None else _sources_of(watch)
-    items, refused, failed = [], [], []
+    items, old, refused, failed = [], [], [], []
     for src in chosen:
         fetch = fetchers.get(src.kind)
         if fetch is None or src.source_id in watch.refused or src.source_id in skip:
@@ -236,13 +260,15 @@ def run_watch(watch: Watch, now: datetime, fetchers: dict, sources: Optional[lis
             failed.append(src.source_id)
             continue
         for item in raw:
-            published = _parse(item.get("published", ""))
-            if published is not None and now - published > timedelta(days=MAX_AGE_DAYS):
-                continue
             hits = matches(watch, item)
-            if hits:
+            if not hits:
+                continue
+            if out_of_date(item.get("published", ""), now):
+                old.append((item, hits))  # old news: kept after the current ones, at most OLD_PER_RUN (D-018)
+            else:
                 items.append((item, hits))
-    return {"watch_id": watch.watch_id, "at": now.isoformat(timespec="seconds"), "items": items[:PER_RUN],
+    items = items[:PER_RUN] + old[:OLD_PER_RUN]
+    return {"watch_id": watch.watch_id, "at": now.isoformat(timespec="seconds"), "items": items,
             "refused": refused, "failed": failed}
 
 

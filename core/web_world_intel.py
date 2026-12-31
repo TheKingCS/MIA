@@ -7,7 +7,8 @@ so the web only draws (DEC-0017) and the voice tools say the same thing (DEC-012
 
 `world_page(context)`: whether it's on; each unfinished project's needs (`needs`, Procurement P1); each source with its last 30 days (finds, saved, set aside), whether it's
 muted and whether muting it is suggested; the finds, best first (new ones, then saved), each with its source named,
-its link, when it was found and published, which watches found it, why, and which of the person's records it fits
+its link, when it was found and published (an old one marked out of date, `dated`), which watches found it, why, and
+which of the person's records it fits
 (`fits`, `refs`: core/relevance.py); the watches with their words, areas,
 how often, last run, what they found and any source waiting for the person; and the areas a watch can read. Changes
 are actions in core/world_intel_actions.py.
@@ -26,14 +27,16 @@ SHOWN = 60  # at most this many finds on the page
 
 
 def _find(d, names: dict, now: datetime) -> dict:
-    """One find as the page shows it, always with its source, and which of the person's records it fits."""
+    """One find as the page shows it, always with its source, and which of the person's records it fits; an old one
+    marked out of date with its date (`dated`, D-018)."""
     from core.web_changes import when_words  # here: core.web_changes imports the action contract, which loads pages
+    from core.world_intel import dated
 
     return {"id": d.discovery_id, "title": d.title, "link": d.link, "summary": d.summary,
             "source": d.source_name + (f" ({d.site})" if d.site else ""), "status": d.status,
             "found": when_words(d.found_at, now), "published": d.published[:10],
             "watches": [names.get(w, "") for w in d.watch_ids if names.get(w)], "why": list(d.why),
-            "fits": d.fits, "refs": list(d.refs)}
+            "fits": d.fits, "refs": list(d.refs), "dated": dated(d.published, d.found_at)}
 
 
 def _watch(w, now: datetime) -> dict:
@@ -134,7 +137,7 @@ def world_page(context, now: Optional[datetime] = None) -> dict:
 
 def found_sentence(page: dict, limit: int = 3) -> str:
     """What MIA says for "what have you found?": the best new finds, each with its source and the record it fits when
-    it fits one, or why there are none."""
+    it fits one, an old one said out of date with its date first, or why there are none."""
     if not page.get("available"):
         return "World Intelligence isn't on this MIA."
     new = [f for f in page["finds"] if f["status"] == "new"]
@@ -143,7 +146,8 @@ def found_sentence(page: dict, limit: int = 3) -> str:
     if not new:
         return ("Nothing new from your watches." if page["on"]
                 else "World Intelligence is off, so I'm not looking. Say \"turn on world intelligence\".")
-    said = "; ".join(f"{f['title']} (from {f['source']}" + (", " + next((w for w in f["why"] if w.startswith("fits ")), "")
-                                                          if f.get("fits") else "") + ")" for f in new[:limit])
+    said = "; ".join(f"{f['title']} (" + (f"{f['dated'].lower()}, " if f.get("dated") else "") + f"from {f['source']}"
+                     + (", " + next((w for w in f["why"] if w.startswith("fits ")), "") if f.get("fits") else "") + ")"
+                     for f in new[:limit])
     more = f" And {len(new) - limit} more on the World page." if len(new) > limit else ""
     return f"{len(new)} new: {said}.{more}"
