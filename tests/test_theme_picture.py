@@ -145,7 +145,7 @@ def test_adjusting_a_built_in_theme_saves_their_own_copy(ctx):
     from core.themes import custom_themes, theme_of
 
     said = _action_adjust_theme(ctx, {"how": "cooler"})
-    assert said.startswith("Done: My Aquatic now has a cooler field")
+    assert said.startswith("Done: My Valley now has a cooler field")
     assert theme_of(ctx) == custom_themes(ctx)[0]["id"]
 
 

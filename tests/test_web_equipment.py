@@ -165,7 +165,8 @@ def test_documents(world, tmp_path):
 def test_every_kind_has_a_form():
     for key, record in RECORDS.items():
         assert {f"{key}.add", f"{key}.edit", f"{key}.delete"} <= set(ACTION_TYPES)
-        assert [f["name"] for f in form_spec()[key]["fields"]] == [f.name for f in record.fields]
+        shown = [f["name"] for f in form_spec()[key]["fields"] if f["name"] != "meter_now"]  # an asset's reading now
+        assert shown == [f.name for f in record.fields]
     assert {"maintenance.reading", "asset.reading", "asset.document_remove"} <= set(ACTION_TYPES)
 
 

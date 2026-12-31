@@ -66,8 +66,11 @@ from core.event_bus import EventBus
 
 @pytest.fixture
 def context(tmp_path, monkeypatch):
-    """MIA's headless core context (no window) with every store on temporary files, the config too."""
+    """MIA's headless core context (no window) with every store on temporary files, the config too (tests/conftest.move_home moves every folder MIA writes, then the stores named here are pinned too)."""
     data_dir = tmp_path / "data"
+    from tests.conftest import move_home
+
+    move_home(tmp_path, monkeypatch, ("core/core_runtime.py",))  # every store and folder, the ones not named below too (2026-12-12)
     # Same real reason test_assistant_action_handlers.py's own fixture
     # isolates this: several handlers/managers call context.config.save()
     # for real (e.g. ProfileManager) — without this, a throwaway test

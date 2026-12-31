@@ -21,7 +21,7 @@ _REPEATS = ("daily", "weekly", "biweekly", "monthly", "yearly")  # daily: a remi
 
 def _event_fields(params) -> dict:
     """An event's fields from the params, checked: a title, a real date, a time read as 14:30 or 2:30 pm (made
-    24-hour), a repeat from the allowed ones, and notes; ActionError for anything that won't do.
+    24-hour), a repeat from the allowed ones, a length in minutes, and notes; ActionError for anything that won't do.
     Daily is one of the repeats.
     """
     title = str(params.get("title") or "").strip()
@@ -46,7 +46,13 @@ def _event_fields(params) -> dict:
     repeats = str(params.get("recurrence") or "").strip().lower() or None
     if repeats and repeats not in _REPEATS:
         raise ActionError("It can repeat daily, weekly, every two weeks, monthly or yearly.")
-    return {"title": title, "date": day.isoformat(), "time": time, "recurrence": repeats,
+    try:
+        minutes = int(float(params.get("minutes") or 0))
+    except (TypeError, ValueError):
+        raise ActionError("How long is it, in minutes?") from None
+    if not 0 <= minutes <= 24 * 60:
+        raise ActionError("It can be up to a day long.")
+    return {"title": title, "date": day.isoformat(), "time": time, "recurrence": repeats, "minutes": minutes,
             "notes": str(params.get("notes") or "").strip()}
 
 
@@ -111,7 +117,7 @@ def _rename(context, params) -> str:
 for _a in (
     ActionType("event.add", "Add Event", {"title": "what it is", "date": "YYYY-MM-DD", "time": "optional: 14:30",
                                          "recurrence": "optional: daily, weekly, biweekly, monthly, yearly",
-                                         "notes": "optional"}, _describe_add, _add),
+                                         "notes": "optional", "minutes": "optional: how long"}, _describe_add, _add),
     ActionType("event.delete", "Remove", {"event_id": "the event"}, _describe_delete, _delete),
     ActionType("event.rename", "Rename", {"event_id": "the event", "title": "the new name"}, _describe_rename, _rename),
 ):

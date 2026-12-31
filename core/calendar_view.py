@@ -71,7 +71,8 @@ def _days(start: date, end: date):
 
 
 def _events(context, start: date, end: date) -> list[dict]:
-    """Calendar events on each day of the span, repeats included (occurs_on)."""
+    """Calendar events on each day of the span, repeats included (occurs_on), each with its length and whether it's
+    checked off that day."""
     from core.calendar_manager import occurs_on
 
     store = getattr(context, "calendar", None)
@@ -82,7 +83,8 @@ def _events(context, start: date, end: date) -> list[dict]:
         for day in _days(start, end):
             if occurs_on(event, day):
                 out.append(_item(day, "event", event.title, event.notes or "", event.time or "",
-                                 event_id=event.event_id, repeats=event.recurrence or ""))
+                                 event_id=event.event_id, repeats=event.recurrence or "",
+                                 done=day.isoformat() in event.done_on, minutes=event.minutes))
     return out
 
 
@@ -329,6 +331,7 @@ def calendar_page(context, today: Optional[date] = None, month: Optional[str] = 
             {"name": "title", "label": "What", "type": "text", "required": True, "options": [], "default": None},
             {"name": "date", "label": "Date", "type": "date", "required": True, "options": [], "default": iso_today},
             {"name": "time", "label": "Time", "type": "text", "required": False, "options": [], "default": None},
+            {"name": "minutes", "label": "How many minutes", "type": "number", "required": False, "options": [], "default": None},
             {"name": "recurrence", "label": "Repeats", "type": "choice", "required": False,
              "options": ["", "daily", "weekly", "biweekly", "monthly", "yearly"], "default": ""},
             {"name": "notes", "label": "Notes", "type": "text", "required": False, "options": [], "default": None},

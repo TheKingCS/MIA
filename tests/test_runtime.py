@@ -1,8 +1,6 @@
 """The MIA Runtime (core/runtime.py, DEC-0155): the whole MIA built with no window, the same services and tools the
 desktop has, her schedule on a thread, and how she says she's doing."""
 
-import importlib
-import re
 import subprocess
 import sys
 import time
@@ -16,27 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.fixture
 def elsewhere(tmp_path, monkeypatch):
     """Every file MIA's core keeps (anything under the repo's data/ or config/config.json) moved to a temporary
-    folder: each core module the runtime loads has its paths under data/ re-pointed, the generalised form of the
-    server tests' fixture."""
-    source = (ROOT / "core" / "runtime.py").read_text(encoding="utf-8") + (ROOT / "core" / "assistant_tools.py").read_text(
-        encoding="utf-8") + (ROOT / "core" / "background_jobs.py").read_text(encoding="utf-8")
-    for name in sorted(set(re.findall(r"from (core\.\w+) import", source)) | {
-            f"core.{n}" for n in re.findall(r"from core import (\w+)", source)}):
-        try:
-            importlib.import_module(name)
-        except ImportError:
-            pass
-    data, moved = ROOT / "data", tmp_path / "data"
-    moved.mkdir()
-    for seed in data.iterdir():  # the small files MIA ships with (skill definitions, pathways...)
-        if seed.is_file() and seed.stat().st_size < 2_000_000:
-            (moved / seed.name).write_bytes(seed.read_bytes())
-    for name, module in list(sys.modules.items()):
-        if not name.startswith(("core.", "server.")) or module is None:
-            continue
-        for attr, value in list(vars(module).items()):
-            if isinstance(value, Path) and (value == data or data in value.parents):
-                monkeypatch.setattr(module, attr, moved / value.relative_to(data))
+    folder: each core module the runtime loads has its paths under data/ (and the folders beside it) re-pointed, by
+    the shared tests/conftest.move_home; his sealed stores are never copied in."""
+    from tests.conftest import move_home
+
+    moved = move_home(tmp_path, monkeypatch, ("core/runtime.py", "core/assistant_tools.py", "core/background_jobs.py"))
     import core.config_manager
 
     monkeypatch.setattr(core.config_manager, "_CONFIG_FILE", tmp_path / "config.json")
@@ -103,7 +85,7 @@ def test_the_runtime_runs_the_schedule_on_a_thread_and_says_how_it_is_doing(else
     finally:
         runtime.stop()
     assert ran and health["running"] and health["window"] is False and health["started_at"]
-    assert health["jobs_failing"] == ["power"] and len(health["jobs"]) == 20
+    assert health["jobs_failing"] == ["power"] and len(health["jobs"]) == 21
     assert health["services"] >= 90 and health["tools"] >= 400
     assert runtime.health()["running"] is False  # stopped cleanly
 
@@ -130,4 +112,4 @@ def test_the_health_endpoint_reports_the_runtime_to_a_signed_in_person(elsewhere
     assert client.get("/api/runtime/health").status_code == 401
     token = client.post("/api/login", json={"profile_id": alice.profile_id, "password": "hunter2"}).json()["token"]
     health = client.get("/api/runtime/health", headers={"Authorization": f"Bearer {token}"}).json()
-    assert health["window"] is False and health["running"] is False and len(health["jobs"]) == 20
+    assert health["window"] is False and health["running"] is False and len(health["jobs"]) == 21

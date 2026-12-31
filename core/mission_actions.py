@@ -44,6 +44,7 @@ RECORDS: dict[str, Record] = {r.key: r for r in (
                Field("region", "Area", "text", say="area"),
                Field("reward_xp", "XP reward", "int", default=0, say="XP"),
                Field("reward_credits", "Credits", "int", default=0, say="credits"),
+               Field("target_date", "Want it by", "date", say="by"),
            )),
 )}
 

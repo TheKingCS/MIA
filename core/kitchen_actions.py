@@ -183,11 +183,13 @@ def _clear(context, params) -> str:
 
 def _describe_missing(context, params) -> str:
     """The sentence the approval card shows for `grocery.from_recipe` (Propose); raises ActionError when it can't be done. It lists what's missing from the pantry and not already on the
-    list.
+    list; a recipe with no ingredients saved says so.
     """
-    from core.kitchen_manager import recipe_missing_ingredients
+    from core.kitchen_manager import has_ingredients, recipe_missing_ingredients
 
     recipe = _recipe(context, params)
+    if not has_ingredients(recipe):
+        raise ActionError(f"{recipe.name} has no ingredients saved yet. Add them to the recipe first.")
     missing = recipe_missing_ingredients(recipe, context.kitchen.all_pantry_items())
     if not missing:
         raise ActionError(f"You have everything for {recipe.name}.")

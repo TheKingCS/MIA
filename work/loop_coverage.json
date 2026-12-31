@@ -77,6 +77,18 @@
    "status": "none",
    "why": "deleting a past conversation, or saving one to Files, is the person's own choice; answers are watched by the ratings and turn-trace loops"
   },
+  "action:focus": {
+   "status": "none",
+   "why": "his own timer, started and stopped by him; the time is a record of his, nothing of MIA's to improve (DEC-0318)"
+  },
+  "action:goal": {
+   "status": "none",
+   "why": "his own words read by fixed rules, shown before he keeps them and undone in one press (DEC-0318)"
+  },
+  "action:day": {
+   "status": "none",
+   "why": "his own words read by fixed rules, shown before he keeps them and undone in one press (DEC-0318); a misread is a rule and its test, nothing to learn"
+  },
   "action:direction": {
    "status": "none",
    "why": "a direction is the person's own value in their own words (DEC-0141); the nudges it feeds are watched by checks.dismissed"
@@ -276,6 +288,10 @@
   "store:recall": {
    "status": "none",
    "why": "derived from his stores and rebuilt from them (core/recall_index.py, DEC-0210): it holds refs and vectors only, never a record, so there is nothing in it to improve apart from the stores it follows"
+  },
+  "store:focus": {
+   "status": "none",
+   "why": "his focus time as it ran, a record of his own; MIA judges nothing in it (DEC-0318)"
   },
   "store:activity": {
    "status": "none",

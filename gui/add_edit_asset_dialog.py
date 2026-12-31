@@ -20,6 +20,7 @@ batched until OK — same as Trip's photo add/remove).
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Optional
 
@@ -62,7 +63,7 @@ class AddEditAssetDialog(QDialog):
         """The fields with OK and Cancel; editing, they start from the asset given."""
         super().__init__(parent)
         self.setWindowTitle("Edit Asset" if asset is not None else "New Asset")
-        self.setFixedSize(380, 700)
+        self.setFixedSize(380, 820)
         self._asset = asset
         self._maintenance = maintenance
         self._context = context
@@ -95,6 +96,17 @@ class AddEditAssetDialog(QDialog):
         self.model_edit = QLineEdit()
         self.model_edit.setPlaceholderText("optional")
         layout.addWidget(self.model_edit)
+
+        # DEC-0319: what its maintenance schedule goes by. The reading is logged when OK is pressed; blank logs none.
+        layout.addWidget(QLabel("Model Year:"))
+        self.year_edit = QLineEdit()
+        self.year_edit.setPlaceholderText("optional, e.g. 2015")
+        layout.addWidget(self.year_edit)
+
+        layout.addWidget(QLabel("Mileage Now (or hours, for a machine):"))
+        self.meter_edit = QLineEdit()
+        self.meter_edit.setPlaceholderText("optional, e.g. 60,000")
+        layout.addWidget(self.meter_edit)
 
         layout.addWidget(QLabel("Serial Number:"))
         self.serial_edit = QLineEdit()
@@ -188,6 +200,8 @@ class AddEditAssetDialog(QDialog):
         self._model: str = ""
         self._purchase_price: float = 0.0
         self._warranty_until: str = ""
+        self._year: Optional[int] = None
+        self._meter_now: Optional[float] = None
 
     def _prefill(self, asset: Optional[MaintenanceAsset]) -> None:
         """Fills the fields from the asset being edited, when there is one."""
@@ -201,6 +215,7 @@ class AddEditAssetDialog(QDialog):
             self.notes_edit.setPlainText(asset.notes)
             self.manufacturer_edit.setText(asset.manufacturer)
             self.model_edit.setText(asset.model)
+            self.year_edit.setText(str(asset.year or ""))
             self.serial_edit.setText(asset.serial_number)
             self.purchase_price_spin.setValue(asset.purchase_price)
             self.warranty_edit.setText(asset.warranty_until)
@@ -280,7 +295,8 @@ class AddEditAssetDialog(QDialog):
         self._refresh_document_list()
 
     def _on_accept(self) -> None:
-        """Keeps what was entered (no purchase date when cleared) and closes; an empty name is pointed out in its box, and a warranty date not in YYYY-MM-DD form is said, instead."""
+        """Keeps what was entered (no purchase date when cleared) and closes; an empty name is pointed out in its box, and a warranty date not in YYYY-MM-DD form, a year that can't be one or a
+        mileage that isn't a number is said, instead."""
         name = self.name_edit.text().strip()
         if not name:
             self.name_edit.setPlaceholderText("Name can't be empty!")
@@ -299,7 +315,26 @@ class AddEditAssetDialog(QDialog):
             QMessageBox.warning(self, "Warranty Until", "Use the form YYYY-MM-DD, e.g. 2029-05-02, or leave it empty.")
             return
         self._warranty_until = warranty
+        year, meter = self.year_edit.text().strip(), self.meter_edit.text().replace(",", "").strip()
+        if year and not (year.isdigit() and 1900 <= int(year) <= QDate.currentDate().year() + 2):
+            QMessageBox.warning(self, "Model Year", "Give the year as four digits, e.g. 2015, or leave it empty.")
+            return
+        if meter and not re.fullmatch(r"\d+(?:\.\d+)?", meter):
+            QMessageBox.warning(self, "Mileage Now", "Give the mileage or hours as a number, or leave it empty.")
+            return
+        self._year = int(year) if year else None
+        self._meter_now = float(meter) if meter else None
         self.accept()
+
+    @property
+    def entered_year(self) -> Optional[int]:
+        """The model year entered in the dialog (None: blank)."""
+        return self._year
+
+    @property
+    def entered_meter_now(self) -> Optional[float]:
+        """The mileage or hours entered in the dialog (None: blank), for the caller to log on the asset."""
+        return self._meter_now
 
     @property
     def entered_owner_profile_id(self) -> Optional[str]:

@@ -81,10 +81,11 @@ def _readings(context, task) -> list:
 
 def task_status(task, readings: list, today: date) -> dict:
     """Pure logic (given readings). A task's urgency and its status line,
-    in the PC app's words; a meter task that also comes due by the calendar (DEC-0131) says that side too, and
+    in the PC app's words ("needs a reading" for one counting from a starting day with no meter reading yet,
+    DEC-0319); a meter task that also comes due by the calendar (DEC-0131) says that side too, and
     is due when either is."""
     from core.maintenance_manager import (calendar_fallback_days_until, calendar_fallback_due_date, days_until_due,
-                                          is_meter_task_due, is_sensor_task_due, meter_used_since_last,
+                                          is_meter_task_due, is_sensor_task_due, meter_baseline, meter_used_since_last,
                                           predicted_due_date, task_urgency)
 
     urgency = task_urgency(task, readings, today)
@@ -107,8 +108,8 @@ def task_status(task, readings: list, today: date) -> dict:
         if quick:
             text = f"{latest:g} {unit}".strip() if latest is not None else "no reading logged"
             attention = False
-        elif task.last_completed_meter_value is None:
-            text, attention = "never done", False
+        elif meter_baseline(task) is None:
+            text, attention = ("needs a reading" if task.starts_on and not task.last_completed else "never done"), False
         elif not readings:
             text, attention = "no readings logged", False
         else:
@@ -123,7 +124,7 @@ def task_status(task, readings: list, today: date) -> dict:
             if by <= 0:
                 text, attention = (f"overdue {-by}d (by the calendar)" if by < 0 else "due today (by the calendar)"), True
             else:
-                text = f"{text} · or by {calendar_fallback_due_date(task):%b} {calendar_fallback_due_date(task).day}"
+                text = f"{text} · or {_by(calendar_fallback_due_date(task), today)}"
     else:
         if latest is None:
             text, attention = "no readings logged", False
@@ -142,7 +143,7 @@ def task_status(task, readings: list, today: date) -> dict:
         if days is not None and task.interval_days:
             life = days / task.interval_days
     elif task.is_meter_task:
-        if task.meter_interval and task.last_completed_meter_value is not None and readings:
+        if task.meter_interval and meter_baseline(task) is not None and readings:
             life = ((task.meter_interval or 0.0) - (meter_used_since_last(task, readings) or 0.0)) / task.meter_interval
     elif latest is not None:
         life = 0.0 if attention else 1.0
@@ -158,7 +159,8 @@ def due_words(task, status: dict, readings: list, today: date) -> str:
     (a meter task, by what's left; "or by Mar 4" when it also comes due by the calendar, DEC-0131), "Past due 3 days" /
     "Past due 20 h". Plain, never scolding (DEC-0014). "" for
     a quick stat; the status text (never done, no readings logged...) when there's no due point to give."""
-    from core.maintenance_manager import calendar_fallback_days_until, meter_used_since_last, next_due_date
+    from core.maintenance_manager import (calendar_fallback_days_until, meter_baseline, meter_used_since_last,
+                                          next_due_date)
 
     if status.get("quick_stat"):
         return ""
@@ -177,7 +179,7 @@ def due_words(task, status: dict, readings: list, today: date) -> str:
     by = calendar_fallback_days_until(task, today) if task.is_meter_task else None  # DEC-0131's calendar side
     if by is not None and by <= 0:
         return "Due today" if by == 0 else f"Past due {-by} day{'s' if by != -1 else ''}"
-    if task.is_meter_task and task.meter_interval and task.last_completed_meter_value is not None and readings:
+    if task.is_meter_task and task.meter_interval and meter_baseline(task) is not None and readings:
         left = task.meter_interval - (meter_used_since_last(task, readings) or 0.0)
         amount = f"{abs(left):,.0f} {unit}".strip()
         if left <= 0:
@@ -197,7 +199,12 @@ def _when(days: int, today: date) -> str:
     from datetime import timedelta
 
     due = today + timedelta(days=days)
-    return f"by {due:%b} {due.day}"
+    return _by(due, today)
+
+
+def _by(due: date, today: date) -> str:
+    """Pure logic. "by Mar 4", with the year when it isn't this one."""
+    return f"by {due:%b} {due.day}" + (f", {due.year}" if due.year != today.year else "")
 
 
 def meter_reading(context, tasks: list) -> Optional[str]:
@@ -245,7 +252,8 @@ def bucket_of(days: Optional[int], urgency: str = "") -> Optional[str]:
 def _task_row(context, task, asset, today: date) -> dict:
     """One maintenance task for the screens: its status (due, overdue, its bucket, the due words the Garage card shows), its form values, its
     readings' series in the Lab once there are two to chart (`series`), and its Done action (asking for the meter
-    reading on a meter task); a quick stat has no action.
+    reading on a meter task); a quick stat has no action. A never-done task MIA found carries the day it counts from and
+    its source.
     """
     from core.equipment_actions import RECORDS
 
@@ -258,6 +266,7 @@ def _task_row(context, task, asset, today: date) -> dict:
             "asset": asset.name if asset is not None else None, "trigger": task.trigger_type, "unit": task.meter_unit,
             "priority": task.priority, "last_completed": task.last_completed, "interval_days": task.interval_days,
             "meter_interval": task.meter_interval, **status, "values": values,
+            "starts_on": task.starts_on if not task.last_completed else "", "source": task.source,
             "series": task.series_id if len(readings) > 1 else None,
             "bucket": bucket_of(status.get("days"), status.get("urgency") or "") if not status["quick_stat"] else None,
             "action": None if status["quick_stat"] else
@@ -382,8 +391,8 @@ def _upkeep_this_year(context, asset, today: date, recent: int = 5) -> dict:
 def asset_page(context, asset_id: str, today: Optional[date] = None) -> Optional[dict]:
     """One asset's page: its photo, details, notes, tasks and what needs attention, its condition, quick stats and
     meter readings (each with its trend), the missions about it, its documents, what it has cost (with a budget: this year's upkeep and the
-    latest spending too), its history (undone changes left out), its parts with what's on hand, and this year's
-    business use with its Log Use form (None without the log); None when it's gone.
+    latest spending too), its history (undone changes left out), its parts with what's on hand, where its upkeep
+    schedule came from (core/asset_upkeep.page_card), and this year's business use with its Log Use form (None without the log); None when it's gone.
     """
     from core import life_events
     from core.equipment_actions import RECORDS, form_spec
@@ -399,7 +408,8 @@ def asset_page(context, asset_id: str, today: Optional[date] = None) -> Optional
             "scope_name": SCOPES[scope_of(asset.category)]["name"], "scope_page": SCOPE_PAGES[scope_of(asset.category)],
             "owner": _owner(context, asset), "photo": asset_photo_url(context, asset),
             "details": [{"label": label, "value": value} for label, value in (
-                ("Make", asset.manufacturer), ("Model", asset.model), ("Serial number", asset.serial_number),
+                ("Year", str(asset.year or "")), ("Make", asset.manufacturer), ("Model", asset.model),
+                ("Serial number", asset.serial_number),
                 ("Bought on", asset.purchase_date), ("Warranty until", asset.warranty_until),
                 ("Owner", _owner(context, asset))) if value],
             "notes": asset.notes, "values": {f.name: data.get(f.name) for f in RECORDS["asset"].fields},
@@ -457,7 +467,10 @@ def asset_page(context, asset_id: str, today: Optional[date] = None) -> Optional
     from core.asset_parts import choices, parts_for
 
     page["parts"] = {"status": "REAL", "items": parts_for(context, asset.asset_id), "choices": choices(context)}
+    from core.asset_upkeep import page_card as upkeep_card
     from core.business_use_actions import page_section
+
+    page["upkeep"] = upkeep_card(context, asset)
 
     page["business_use"] = page_section(context, asset, today)
     return page

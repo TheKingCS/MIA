@@ -546,6 +546,23 @@ _REMIND_DAILY = re.compile(
     r"(?:\s+at\s+(?P<h2>\d{1,2})(?::(?P<m2>\d{2}))?\s*(?P<ap2>am|pm)?)?\s*[.!]?\s*$", re.I)
 
 
+def _habit_reply(context, prompt: str):
+    """"Add work on MIA for 30 minutes to my habits", "make reading a habit", in code (Zac, 2026-12-30: it became a
+    mission unless he said "every day"): read as Home's line reads it (core/day_line) and kept through add_to_day,
+    undoable. None unless everything in the message is a habit he asks for, so nothing else he says is added."""
+    from core import day_line
+
+    said = prompt.replace("’", "'")
+    things = day_line.read(said) if re.search(r"\bhabits?\b", said, re.I) and len(said) <= day_line.MAX_LENGTH else []
+    if not things or not all(t["habit"] for t in things):
+        return None
+    try:
+        return context.assistant_actions.execute(context, "add_to_day", {"text": said})
+    except Exception:
+        log.exception("Couldn't add the habit")
+        return None
+
+
 def _daily_reminder_reply(context, prompt: str):
     """"Remind me every morning to give the dog his meds", "remind me daily to check the water", in code (the
     eleventh review: it had no home, and the morning briefing took it): a daily event on his calendar from today,
@@ -557,9 +574,13 @@ def _daily_reminder_reply(context, prompt: str):
     "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time.
     A time already gone today starts it tomorrow (sweep 302).
     The hour said before the part of the day is read too ("take my medicine at 8 every night" is "Take my medicine"
-    at 8 pm: sweep 188, it had kept "at 8" in the title and set no time)."""
+    at 8 pm: sweep 188, it had kept "at 8" in the title and set no time).
+    A habit he asks for is daily too (`_habit_reply`)."""
     from datetime import date as _date
 
+    habit = _habit_reply(context, prompt)
+    if habit is not None:
+        return habit
     found = _REMIND_DAILY.match(prompt.replace("’", "'"))
     if not found:
         return None
@@ -4678,6 +4699,9 @@ _OWN_TOOLS = (
                                 r"(?:losing|gaining) (?:any )?weight|how much (?:weight )?have i (?:lost|gained)(?: so "
                                 r"far)?|what(?:'s| is) my weight(?: trend| doing| at)?|what do i weigh(?: now)?|how am i "
                                 r"doing on my (?:weight|goal weight)(?: goal)?)\s*[?.!]*\s*$", re.I), False),
+    # a meal from a restaurant, each thing looked up (Zac, 2026-12-30); core/meal_lookup.meal_out is its gate
+    ("log_meal_eaten", re.compile(r"^(?=.*\b(?:from|at)\s)(?=.*\b(?:had|ate|got|ordered|picked up|grabbed)\s)[^?]{8,300}$",
+                                  re.I), True),
     # what he ate, said (logged by name; calories only as said or from his recipe), and his day of food
     ("log_meal_eaten", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i |we )?(?:just )?(?:had|ate|have had|'ve had) [^?]{2,60}? for "
                                   r"(?:breakfast|lunch|dinner|supper|a snack|snack)|for (?:breakfast|lunch|dinner|supper)"
@@ -17449,7 +17473,7 @@ def _own_tool_for(context, said: str):
     core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`) and never when tonight's meal is already planned (the meal plan answers, sweep 268), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food (or from a restaurant core/meal_lookup.PLACES knows), foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`) and never when tonight's meal is already planned (the meal plan answers, sweep 268), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, a move only for an event on his calendar (sweep 191), a learning path's progress only for a course he started (or "how much did I practice" or "how long have I been learning" one, whose tool says it isn't started: sweep 189), work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, rigging water, a homemade wind turbine, sun-heated water, pedal power, a rocket stove, a solar food dryer (core/solar_dryer), a root cellar (core/root_cellar), computer and phone help only when core/tech_help's table answers, a sand filter, power from a creek, what his land could give, what he could build from the parts he has only for two parts or his junk (core/junk_pile.answers), or a salvaged part only when core/improvise (or core/solar_heat, core/pedal_power, core/rocket_stove, core/water_filter, core/hydro_power) answers, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -17894,9 +17918,10 @@ def _own_tool_for(context, said: str):
             if crop_named(said) is None and not re.search(r"\bhow many\b", said, re.I) and not names_garlic(said):
                 continue  # "how deep should I plant a fence post?": never a seed's depth (seeds a cell need no crop)
         if name == "log_meal_eaten":
+            from core.meal_lookup import meal_out
             from core.meals_said import meal_said
 
-            if meal_said(said) is None:
+            if meal_said(said) is None and meal_out(said) is None:
                 continue  # "I had a great time for lunch", "had a meeting for lunch": never food
         if name == "maintenance_last_done":
             from core import maintenance_said as _ms

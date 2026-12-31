@@ -3,7 +3,7 @@
  * MIA.dashboard() and the frame's shell data: the date and greeting, the
  * status strip, MIA's one finding, the focus rows (each with its kind;
  * ticking runs the item's action: confirm, undo), what's upcoming, the
- * level; and on a wide screen MIA's column (MIA.history, things to ask).
+ * level. The first screen (his line and the board) is web/day.js.
  * "Hear It" says the day aloud in MIA's voice (the engine's `briefing`,
  * spoken by /api/heavy/speak on the home computer). Waiting For Your Yes:
  * the cards MIA herself proposed (MIA.pending(), proposed_by "mia"), each
@@ -49,8 +49,6 @@
     ];
   }
 
-  // MIA's column on a wide screen: the last thing said, things to ask, a talk box that opens the chat.
-  const ASK = ["What should I focus on today?", "What's due this week?", "How are my finances?"];
   // The life cards (DEC-0129, core/web_surfaces.life_cards): what's playing, today's good news, the current or next
   // trip, and the newest pictures kept at home. Each opens its app; a card with nothing to show isn't drawn.
   // DEC-0153: the weather (or a box to name your town) and the mission in play come first.
@@ -155,20 +153,6 @@
     ].filter(Boolean));
   }
 
-  async function miaColumn() {
-    const log = $("home-mia-log");
-    if (!log) return;
-    let messages = [];
-    try {
-      const t = await MIA.history(4);
-      messages = (t && (t.messages || t.thread || t)) || [];
-      if (!Array.isArray(messages)) messages = [];
-    } catch (e) { messages = []; }
-    log.replaceChildren(...messages.slice(-2).map((m) => el("div", { class: "home-mia-msg " + (m.role === "user" ? "me" : "mia") },
-      String(m.content || m.text || ""))));
-    $("home-mia-ask").replaceChildren(...ASK.map((q) => el("a", { class: "btn btn-ghost", href: "assistant.html?ask=" + encodeURIComponent(q) }, q)));
-  }
-
   // Waiting For Your Yes: MIA's own cards, each approved or turned down here (its binding is the one shown).
   async function waiting() {
     let cards = [];
@@ -198,6 +182,7 @@
     const [home, shell] = await Promise.all([MIA.dashboard(), MIA.shell()]);
     $("greeting").textContent = home.greeting;
     hearIt(home.briefing);
+    MIADay.render(home);  // the first screen: today, water, habits, the days ahead (web/day.js)
     $("subtitle").textContent = home.focus.length
       ? (home.focus.length === 1 ? "One thing needs you today." : home.focus.length + " things need you today.") + " The rest can wait."
       : home.subtitle;
@@ -254,5 +239,4 @@
   });
 
   MIAShell.start(render);
-  miaColumn();
 })();

@@ -14,6 +14,7 @@
  * 2026-11-07 (DEC-0113, the design canvas): a mission ready to complete
  * comes first as a focus card with one big Complete; each card shows its
  * XP, the next objective, its progress count and where it came from.
+ * 2026-12-30 (DEC-0318): Active is his goals: a line to add one, and each with its steps on the card (goalCard).
  */
 (function () {
   "use strict";
@@ -189,6 +190,66 @@
           : el("span", { class: "dim" }, "Done " + day(m.updated))));
   }
 
+  // ------------------------------------------------------------ an active mission as a goal (DEC-0318)
+  // Its steps are on the card: ticked where they are, added in place, the line across it moving as they're done. The
+  // first is open; opening another keeps it open while he's here. More opens the whole mission (rewards, project...).
+  const opened = {};
+  function step(m, o) {
+    const p = { mission_id: m.id, index: o.index };
+    if (o.target > 1 || o.counts_itself) {
+      return el("li", { class: o.done ? "done" : "" }, el("span", {}, o.description + (o.for ? " (" + o.for + ")" : "")),
+        el("span", { class: "goal-count" }, el("span", { class: "dim" }, o.progress.toLocaleString() + " of " + o.target.toLocaleString()),
+          o.counts_itself || o.done ? null : el("button", { type: "button", class: "day-chip", "aria-label": "One more: " + o.description,
+            onclick: () => act({ kind: "objective.tick", params: p }, { quick: true, plain: true }) }, "+1")));
+    }
+    return el("li", { class: o.done ? "done" : "" },
+      MIARing.tick({ title: o.description, done: o.done, action: { kind: "objective.tick", params: Object.assign({ amount: o.done ? "-1" : "1" }, p) } }),
+      el("span", {}, o.description + (o.for ? " (" + o.for + ")" : "")));
+  }
+  function goalCard(m, i) {
+    const open = opened[m.id] !== undefined ? opened[m.id] : i === 0;
+    const one = m.objectives.length === 1 ? m.objectives[0] : null;  // a counted goal moves by its count, not all or nothing
+    const part = one && one.target > 1 ? Math.min(100, 100 * one.progress / one.target) : m.percent;
+    const far = one && one.target > 1 ? one.progress.toLocaleString() + " of " + one.target.toLocaleString() + " " + one.description.toLowerCase()
+      : m.total ? m.done + " of " + m.total + " steps" : "No steps yet";
+    const add = el("input", { placeholder: "Add a step", maxlength: "120", "aria-label": "Add a step to " + m.name });
+    const id = "goal-" + m.id;
+    return el("article", { class: "glass goal-card", id: id + "-card" },
+      el("button", { type: "button", class: "goal-head", "aria-expanded": String(open), "aria-controls": id, onclick: () => { opened[m.id] = !open; draw(); } },
+        el("h3", {}, m.name), el("span", { class: m.by_passed ? "passed" : "" }, [far, m.by, m.by_passed ? "gone by" : null].filter(Boolean).join(" · "))),
+      el("div", { class: "goal-bar", role: "progressbar", "aria-valuenow": String(Math.round(part)), "aria-valuemin": "0", "aria-valuemax": "100", "aria-label": m.name },
+        el("i", { style: "width:" + part + "%" })),
+      open ? el("div", { class: "goal-body", id }, m.summary ? el("p", {}, m.summary) : null,
+        el("ul", { class: "goal-steps" }, m.objectives.map((o) => step(m, o))),
+        el("form", { class: "goal-add", onsubmit: (e) => {
+          e.preventDefault();
+          if (add.value.trim()) act({ kind: "objective.add", params: { mission_id: m.id, description: add.value.trim(), target: 1 } }, { quick: true });
+          add.value = "";
+        } }, add, el("button", { type: "submit", class: "btn btn-ghost" }, "Add Step")),
+        el("div", { class: "goal-foot" }, el("span", { class: "dim" }, [source(m), m.project ? m.project.name : null, rewards(m)].filter(Boolean).join(" · ")),
+          btn("Mark Complete", "btn-ghost btn-small", () => act({ kind: "mission.complete", params: { mission_id: m.id } })),
+          btn("More", "btn-ghost btn-small", () => sheet(m)))) : null);
+  }
+  // A goal typed in one line, read as he types (MIA.goalRead, core/goals.py).
+  const goalInput = $("goal-input");
+  let goalAsk = 0, goalTimer = 0;
+  goalInput.addEventListener("input", () => {
+    clearTimeout(goalTimer);
+    goalTimer = setTimeout(async () => {
+      const mine = ++goalAsk, text = goalInput.value;
+      const g = text.trim() ? (await MIA.goalRead(text).catch(() => ({}))).goal : null;
+      if (mine !== goalAsk) return;
+      $("goal-chips").hidden = !g;
+      if (g) $("goal-chips").replaceChildren(el("strong", {}, g.name), ...g.chips.map((c) => el("span", { class: "day-chip" }, c)));
+    }, 90);
+  });
+  $("goal-line").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!goalInput.value.trim()) return;
+    const done = await act({ kind: "goal.add", params: { text: goalInput.value.trim() } }, { quick: true });
+    if (done && done.status === "executed") { goalInput.value = ""; goalAsk += 1; $("goal-chips").hidden = true; }
+  });
+
   const EMPTY = {
     active: "No active missions. Add one, or ask MIA for one.",
     daily: "No daily missions. Ask MIA: “give me a daily push-up mission”.",
@@ -325,13 +386,15 @@
     $("tabs").replaceChildren(...TABS.map(([id, l]) =>
       el("button", { type: "button", role: "tab", "aria-selected": String(id === tab), onclick: () => { tab = id; history.replaceState(null, "", "#" + id); draw(); } },
         l)));
+    $("goal-line").hidden = tab !== "active";
+    if (tab !== "active") $("goal-chips").hidden = true;
     if (tab === "bosses") { $("panel").replaceChildren(...bossesView()); MIAShell.levelCard($("level"), page.me); return; }
     if (tab === "quests") { $("panel").replaceChildren(...questsView()); MIAShell.levelCard($("level"), page.me); return; }
     const all = page[tab], ready = tab === "active" ? all.filter((m) => m.ready) : [];
     const list = all.filter((m) => !ready.includes(m));
     // no idea card: nothing in its place (replaceChildren writes a null as the text "null", seen 2026-12-01)
     $("panel").replaceChildren(...ready.map(readyCard), ...[tab === "active" ? ideaCard(page.idea) : null].filter(Boolean), section(TABS.find(([t]) => t === tab)[1] + " Missions", null,
-      list.length ? el("div", { class: "mission-grid" }, list.map(card)) : el("p", { class: "empty" }, ready.length ? "Everything else is done." : EMPTY[tab]),
+      list.length ? el("div", { class: tab === "active" ? "goal-list" : "mission-grid" }, list.map(tab === "active" ? goalCard : card)) : el("p", { class: "empty" }, ready.length ? "Everything else is done." : EMPTY[tab]),
       tab === "active" ? el("div", { class: "mission-add" },
         btn("Add Mission", "btn-amber", add),
         btn("Ask MIA For One", "btn-ghost", () => MIAShell.talk(true, "Give me a new mission based on what's going on in my life.")),

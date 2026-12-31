@@ -9,6 +9,8 @@ sweep, 2026-12-01: "had 2 eggs and toast for breakfast" was the model looking fo
   calories", logged through the screen's own action (fitness.food, undoable). Calories and protein are counted only
   when he says them or the meal is one of his own recipes (its nutrition from the Kitchen): never estimated from the
   food table, which is for recipe ingredients (raw rice, "toast" as French toast).
+- **A meal out** ("I ordered the 6 tenders meal with fried okra from Cracker Barrel") is core/meal_lookup.py's: each
+  item logged with its nutrition looked up.
 - **The day** (`eaten_on`): "what have I eaten today?", "how many calories have I had?": each meal logged, what's
   counted against his targets, and how many meals have no count.
 """
@@ -151,8 +153,14 @@ def eaten_on(context, text: str = "", today: Optional[date] = None) -> str:
 
 
 def _log_tool(context, arguments: dict) -> str:
-    """Tool log_meal_eaten: a meal from his words, kept; asked about when they aren't one."""
+    """Tool log_meal_eaten: a meal from his words, kept (one from a restaurant looked up, core/meal_lookup.py); asked
+    about when they aren't one."""
+    from core.meal_lookup import log_out
+
     words = str(arguments.get("question") or "")
+    out = log_out(context, words)
+    if out is not None:
+        return out
     on = date.today() - timedelta(days=1) if _DAY.search(words) or re.search(r"\blast night\b", words, re.I) else None
     found = log_said(context, words, on)
     if found is not None:
@@ -167,13 +175,15 @@ def _log_tool(context, arguments: dict) -> str:
 
 
 def register_meals_said_actions(registry) -> None:
-    """Registers log_meal_eaten (kept in his food log, undoable) and food_today (read only)."""
+    """Registers log_meal_eaten (kept in his food log, undoable; a restaurant's food looked up) and food_today (read only)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="log_meal_eaten", domain="workout",
         description="Log what he ate for a meal from his words (\"had 2 eggs and toast for breakfast, about 350 "
-                    "calories\"); calories only when he says them or it's one of his recipes.",
+                    "calories\"); calories when he says them or it's one of his recipes. A restaurant's food (\"I "
+                    "ordered 6 tenders with fried okra from Cracker Barrel\") has its calories, protein, carbs and fat "
+                    "looked up.",
         parameters={"type": "object", "properties": {
             "question": {"type": "string", "description": "his words"},
             "food": {"type": "string", "description": "what he ate"},

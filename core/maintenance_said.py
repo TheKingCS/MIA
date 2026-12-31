@@ -312,8 +312,9 @@ def _span_days(words: str) -> Optional[int]:
 def due(context, today: Optional[date] = None, within: Optional[int] = None, job: str = "") -> str:
     """For "what maintenance is due?": tasks due by their meter or reading, calendar tasks (or a calendar fallback)
     overdue or due within two weeks (or `within` days: "this week" is 7, sweep 255, when it had said one due in 12),
-    most overdue first, open one-time jobs, and the ones never logged. `job` ("water" for "what needs watering?",
-    sweep 277) keeps only the tasks whose name has it, and says "Nothing needs watering ..." when none is due."""
+    most overdue first, open one-time jobs (never one on a meter), and the ones never logged. `job` ("water" for "what
+    needs watering?", sweep 277) keeps only the tasks whose name has it, and says "Nothing needs watering ..." when
+    none is due."""
     soon = SOON_DAYS if within is None else within
     from core.maintenance_manager import next_due_date
 
@@ -348,7 +349,7 @@ def due(context, today: Optional[date] = None, within: Optional[int] = None, job
             if when is None:
                 if task.interval_days and not task.last_completed:
                     never.append(name)
-                elif not task.interval_days and not task.last_completed:
+                elif not task.interval_days and not task.last_completed and not getattr(task, "is_meter_task", False):
                     open_once.append(name)
                 continue
             days = (when - today).days

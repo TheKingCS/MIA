@@ -49,7 +49,7 @@ GROUPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
      ("core/work_review.py", "core/work_agents.py", "core/work_loop.py", "core/work_tasks.py", "core/work_activity.py",
       "core/dev_store.py", "core/dev_usage.py", "core/council.py", "core/council_floor.py", "core/work_runner.py",
       "core/dev_knowledge.py", "tools/work.py", "tools/dev_window.py", "work/", "core/dev_ledger.py",
-      "core/mia_coder.py", "core/dev_map.py", "core/loops.py", "core/night_school.py", "core/loop_coverage.py",
+      "core/mia_coder.py", "core/coder_bench.py", "core/night_homework.py", "core/dev_map.py", "core/loops.py", "core/night_school.py", "core/loop_coverage.py",
       "tools/night_school.py", "core/dev_checks.py", "core/corrections.py", "core/benchmarks.py",
       "tools/weekly_bench.py", "core/capability_gaps.py", "core/model_inspection.py")),
     ("How what I make is checked", "the rules my creations, workflows and imports are published by",

@@ -270,6 +270,8 @@
     const c = n.choosing || {};
     const cov = n.coverage || { counts: {} };
     const last = (n.nights || [])[0];
+    const home = n.homework || { counts: {}, open: [], habits: [] };
+    const stepSay = { drill: "a smaller drill", redo: "the same exercise again", check: "a check with no help" };
     return el("section", { class: "dev-col dev-chronicles" }, el("h2", {}, "Night School",
       el("span", { class: "n" }, (n.nights || []).length ? "last: " + last.at.slice(0, 10) : "not yet")),
       el("p", {}, "Every night from " + n.settings.start + " for " + n.settings.hours + " hours she studies with her teacher (" +
@@ -289,6 +291,13 @@
           el("span", { class: "sub" }, (cov.counts.covered || 0) + " of " + cov.total + " processes watched · " +
             (cov.counts.todo || 0) + " to do · " + (cov.counts.proposed || 0) + " proposed" +
             ((cov.next || []).length ? " · next: " + cov.next.slice(0, 4).join(", ") : ""))),
+        el("li", {}, el("span", {}, "Homework"),
+          el("span", { class: "dev-chip" }, (home.open || []).length + " open"),
+          el("span", { class: "sub" }, (home.counts.learned || 0) + " learned · " + (home.counts.parked || 0) +
+            " too hard for now" + ((home.habits || []).length ? " · her usual mistake: " + home.habits[0].what : ""))),
+        (home.open || []).slice(0, 5).map((h) => el("li", {}, el("span", {}, h.id + " · " + h.title),
+          el("span", { class: "dev-chip" }, h.step),
+          el("span", { class: "sub" }, (stepSay[h.step] || h.step) + ", due " + h.due))),
         card.map(([skill, r]) => el("li", {}, el("span", {}, skill),
           el("span", { class: "dev-chip" }, r.passed + "/" + r.lessons),
           el("span", { class: "sub" }, "lessons passed · cautious rate " + Math.round(r.bound * 100) + "%")))));

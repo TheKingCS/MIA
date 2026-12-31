@@ -2,8 +2,9 @@
 
 *The two-minute "where are we right now?" for every collaborator
 (`docs/COLLABORATION.md`). Claude rewrites it at the end of each
-session. Last updated: 2026-12-16 (mixed day sweeps 82 to 100, everyday troubles said as statements; earlier: outdoors, shop and homestead sweeps; home, kitchen, pets, body and sleep sweeps; house, yard, kitchen and road sweeps; crafts, trades and homestead sweeps; earlier: salvage builds, the farm
-emergencies on her safety floor, the business tools' day test), by claude.*
+session. Last updated: 2026-12-31 (master and the working branch joined: master's 2026-12-30 work, the Valley
+look, its calendar week, goals and focus timer, new assets' upkeep and Night School homework, comes after the
+working branch's sweeps below), by claude.*
 
 **Latest (2026-12-15 to 16): mixed day sweeps 82 to 100.** Nineteen more rounds of thirty troubles said as statements ("the zucchini are rotting at the tip", "the pto won't engage", "the gander is aggressive"), each passing on Windows: sanitation, seeds and grain, aquaponics, horses, baking, herbs, root crops, squash and melons, tomatoes and peppers, greens and beans, seed starting and corn, the lawn, woodworking, the forge and welding, sheep, pigs and cattle, concrete and paint, the tractor, the chainsaw, and geese, guineas, quail, turkeys and ducks. Nearly every sentence now gets MIA's own answer; the few left with the model are ambiguous on purpose ("the bowl cracked while drying" could be clay, "the clutch is slipping" a car). Lessons in `work/knowledge/`: crop, tool and disease words are also food, household and story words (eggplant parmesan, a kitchen tap, a sweater's red thread), so rows carry guards; a broad new row goes after the older answers it overlaps or takes their questions (earlier sweeps' tests caught each); probe every candidate tool before writing; and unblock an older answer rather than duplicate it. A flaky test (a random id holding "900") was fixed. Still waiting on Zac: the five emergency-floor and help questions in `docs/NEXT_SESSION.md`.
 
@@ -109,6 +110,27 @@ notifications in Plasma's tray, "Why?" opens her page), D6 (right-click "Ask MIA
 this receipt"; her folder in the file manager's sidebar; a read_my_file tool) and D7 (Plasma the default login, the
 full-screen login kept, Meta+M for full-screen MIA over the desktop). Left: the orb widget, the login screen's look,
 D8's touches and the VM checks.
+
+**2026-12-30: MIA's coder can run its own tests, and failures become homework (DEC-0320).** Four safe commands in her lab
+copy, no shell; each failure gets a diagnosis, a drill, a redo and a later check. Tried live with her model and teacher,
+not yet on a real night.
+
+**2026-12-30: Night School's grading fixed.** Her December lessons were failing on the generated atlas, which she has no
+tools to regenerate; the lab does it now, and she moves on from a pick that isn't moving. Not yet seen on a real night.
+
+**2026-12-30: a new asset gets its maintenance schedule by itself (DEC-0319)**, from the carmaker's published intervals for
+its year, with the source on its page and one Undo. Machines other than cars wait on SearXNG, which isn't set up on this
+PC, and get typical intervals until then.
+
+**2026-12-30: the Valley look (DEC-0318)**, from the video Zac shared as the look and function to work towards: a living
+mountain scene behind every page, and Home's first screen as one composition (his day typed in one line, today, water,
+habits, focus, the days ahead). The Calendar opens on its week by hour, active missions show their steps in place with a
+line to add a goal, and Focus is a timer MIA keeps. docs/design/VALLEY_LOOK.md has the rules and what's next.
+
+**2026-12-12: the whole suite passes** (10,426; Homestead 318 with its 3 known Windows rsync scenarios). Tests that
+build the whole of MIA now share one move of every folder she writes (tests/conftest.move_home), so none opens his
+real stores or backups; see docs/NEXT_SESSION.md. His nightly backups had been failing (Edge's locked profile
+files) and his backup folder held only test-made ones: fixed in core/backup_manager.py; Zac checks tomorrow's.
 
 **2026-12-01: MIA as the homestead's OS** (Zac's goal: "an intelligent Jarvis like OS ... the most useful tool for
 homestead and for my life ... self sufficiency and off grid living and making money and producing things"). Built:

@@ -75,19 +75,19 @@ def test_each_person_picks_their_own_theme_by_voice_and_in_settings(ctx):
     """A theme picked by voice is theirs alone; Settings offers each page's own look (DEC-0312) and then every theme."""
     changed = []
     ctx.events.subscribe("display.changed", lambda **kw: changed.append(1))
-    assert theme_of(ctx) == "aquatic" and for_shell(ctx)["id"] == "aquatic"  # the default since DEC-0183
+    assert theme_of(ctx) == "valley" and for_shell(ctx)["id"] == "valley"  # the default since DEC-0318
     assert _action_set_theme(ctx, {"theme": "the y2k one"}) == "Switched to the Y2K Cyber theme."
     assert theme_of(ctx) == "y2k" and for_shell(ctx)["material"] == "chrome"
     assert "already" in _action_set_theme(ctx, {"theme": "y2k"})
     assert "Which theme" in _action_set_theme(ctx, {"theme": "purple"})
     assert changed == [1]
     sam = SimpleNamespace(config=ctx.config, profiles=ctx.profiles, profile_id=ctx.other.profile_id)
-    assert theme_of(sam) == "aquatic"
+    assert theme_of(sam) == "valley"
     setting = SETTINGS_BY_KEY[KEY]
     assert setting.kind == "choice" and [v for v, _ in setting.options] == ["pages", *THEMES]
     assert clean_setting(KEY, "glass") == "glass" and KEY in person_settings.PERSONAL_SETTINGS
     person_settings.put(ctx, KEY, "vaporwave")
-    assert theme_of(ctx) == "aquatic"
+    assert theme_of(ctx) == "valley"
 
 
 def test_every_page_gets_the_persons_theme_with_the_shell(ctx):
@@ -158,7 +158,7 @@ def test_saving_using_and_deleting_a_theme_of_your_own(ctx):
     with pytest.raises(ActionError):
         _describe_save(ctx, {**params, "name": "Orange", "choices": {**picks, "accent": "#ff8a00"}})
     assert "goes back to each page's own look" in _describe_delete(ctx, {"id": "my_lavender"})
-    assert "Back to each page's own look" in _delete(ctx, {"id": "my_lavender"}) and theme_of(ctx) == "aquatic"
+    assert "Back to each page's own look" in _delete(ctx, {"id": "my_lavender"}) and theme_of(ctx) == "valley"
     assert "my_lavender" not in all_themes(ctx)
     with pytest.raises(ActionError):
         _describe_delete(ctx, {"id": "y2k"})
@@ -189,7 +189,7 @@ def test_the_studio_screen_lists_every_theme_with_what_it_needs(ctx):
     from core.themes import studio
 
     page = studio(ctx)
-    assert page["current"] == "aquatic" and [t["id"] for t in page["themes"]] == list(THEMES)
+    assert page["current"] == "valley" and [t["id"] for t in page["themes"]] == list(THEMES)
     assert all(t["choices"]["accent"].startswith("#") and not t["own"] for t in page["themes"])
     assert {f["id"] for f in page["fonts"]} >= {"system", "y2k", "technical"} and page["materials"] == list(MATERIALS)
     assert len(page["sample"]) == 5 and page["min_contrast"] == 4.5
@@ -292,3 +292,14 @@ def test_the_words_name_the_parts_and_the_glasses_get_a_bright_accent(ctx):
     assert parts_from("the sounds and the backdrop") == ["sound", "backdrop"]
     lens = glasses_accent(ctx)
     assert contrast(lens["accent"], "#000000") >= 9 and lens["rgb"].count(",") == 2
+
+
+def test_a_living_scene_survives_a_copy_and_only_known_scenes_are_kept():
+    """A person's own version of Valley keeps the valley behind it, in the theme and in its file (2026-12-30)."""
+    from core.theme_actions import export
+    from core.themes import as_data, build_theme, choices_of, clean_theme
+
+    valley = clean_theme(as_data(THEMES["valley"]))
+    mine = build_theme({**choices_of(valley), "radius": 8}, valley, "my_valley", "My Valley")
+    assert mine["scene"] == "valley" and export(mine)["scene"] == "valley"
+    assert "scene" not in clean_theme({**valley, "scene": "x.js"}) and "scene" not in clean_theme(as_data(THEMES["stark"]))

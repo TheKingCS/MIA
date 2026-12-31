@@ -1,0 +1,140 @@
+/*
+ * day.css: the top of Home (web/day.js; Zac's video, 2026-12-30). The first screen is one composition: the greeting
+ * and his line at the top, the valley left clear in the middle, the board along the foot; everything else Home had
+ * follows below. Only the theme's tokens are used. What a living scene changes on every page is in themes.css.
+ */
+.day { min-width: 0; margin-bottom: calc(var(--gap) * 2); }
+.day-top { max-width: 780px; }
+.day-top .home-greet { margin: 0 0 18px; }
+.day-top .home-greet h1 { text-transform: none; font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.08; text-shadow: 0 2px 24px rgba(var(--rgb-shadow), 0.35); }
+.day-top .home-date { font-family: var(--font); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+.day-line {
+  display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 22px; border-radius: 999px;
+  background: rgba(var(--rgb-bg), 0.44); border: 1px solid rgba(var(--rgb-line), 0.28);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.day-line:focus-within { border-color: rgba(var(--rgb-line), 0.62); background: rgba(var(--rgb-bg), 0.62); box-shadow: 0 12px 44px rgba(var(--rgb-shadow), 0.32); }
+.day-line input { flex: 1; min-width: 0; min-height: 44px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 1.06rem; }
+.day-line input::placeholder { color: var(--text-dim); }
+.day-line .day-add { min-height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+.day-chips { list-style: none; margin: 14px 0 0; padding: 0 0 0 12px; display: grid; gap: 8px; }
+.day-chips[hidden] { display: none; }
+.day-thing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.day-thing strong { font-weight: 600; text-shadow: 0 1px 10px rgba(var(--rgb-shadow), 0.6); }
+.day-chip {
+  text-transform: none; letter-spacing: 0;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 12px; border-radius: 999px; font: inherit; font-size: var(--text-sm);
+  color: var(--text); background: rgba(var(--rgb-panel), 0.56); border: 1px solid rgba(var(--rgb-line), 0.26);
+}
+button.day-chip { min-height: 36px; cursor: pointer; transition: background var(--dur-fast), transform var(--dur-fast); }
+button.day-chip:hover { background: rgba(var(--rgb-panel-3), 0.9); }
+button.day-chip:active { transform: scale(0.95); }
+.day-chip.guess { border-style: dashed; border-color: rgba(var(--rgb-line), 0.55); }
+.day-chip small { color: var(--text-dim); }
+.day-fly {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; padding: 7px 16px; border-radius: 999px; white-space: nowrap; font-weight: 600;
+  background: rgba(var(--rgb-panel-3), 0.94); border: 1px solid rgba(var(--rgb-line), 0.45); box-shadow: 0 10px 34px rgba(var(--rgb-shadow), 0.45);
+}
+
+/* ---------------------------------------------------------------- the board */
+.board { margin-top: 64px; }
+.board-cards { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.95fr) minmax(150px, 0.6fr); gap: 16px; align-items: stretch; }
+.board-cards > .glass { margin: 0; padding: 18px 20px; min-height: 168px; }
+.board-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.board-head h2, .water-text h2 { margin: 0; font-size: 1.05rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.board-head span { color: var(--text-dim); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.board-list { list-style: none; margin: 0; padding: 0; max-height: 226px; overflow-y: auto; scrollbar-width: thin; }
+.board-list li { display: flex; align-items: center; gap: 10px; min-height: 38px; }
+.board-what { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.3; }
+.board-what a { color: inherit; text-decoration: none; }
+.board-what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.board-what small { display: block; color: var(--text-dim); font-size: var(--text-xs); }
+.board-list li.late .board-what small { color: var(--attention); }
+.board-list li.done .board-what, .board-list li.done .board-what a { color: var(--text-dim); text-decoration: line-through; text-decoration-thickness: 1px; }
+.board-end { color: var(--text-dim); font-size: var(--text-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board-list li.now { min-height: 26px; color: var(--accent); font-size: var(--text-sm); }
+.board-list li.now i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent), rgba(var(--rgb-accent), 0.25)); }
+.board-tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.board-empty p { margin: 0; color: var(--text-dim); }
+
+/* the glass of water */
+.board-water { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
+.board-water[hidden] { display: none; }
+.water-glass { display: block; height: 188px; margin: -54px 0 -4px; overflow: visible; filter: drop-shadow(0 12px 22px rgba(var(--rgb-shadow), 0.35)); }
+.glass-wall, .glass-rim, .glass-shine, .glass-mark { fill: none; stroke: rgba(var(--rgb-light), 0.78); stroke-width: 1.4; stroke-linecap: round; }
+.glass-rim { stroke-width: 1.1; }
+.glass-shine { stroke: rgba(var(--rgb-light), 0.28); stroke-width: 3; }
+.glass-mark { stroke: rgba(var(--rgb-light), 0.4); stroke-width: 1; }
+.glass-level { transform: translateY(var(--level, 136px)); transition: transform 1300ms cubic-bezier(0.3, 0.1, 0.2, 1); }
+.water-glass.dry .glass-level { opacity: 0; }
+.wave.back { fill: rgba(var(--rgb-accent), 0.42); }
+.wave.front { fill: rgba(var(--rgb-accent-2), 0.82); }
+.glass-pour { fill: rgba(var(--rgb-accent), 0.85); transform: scaleY(0); transform-origin: 48px -24px; }
+.glass-bubbles circle { fill: rgba(var(--rgb-light), 0.75); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .day-thing { animation: day-in var(--dur) var(--ease); }
+  .wave.front { animation: wave 5.5s linear infinite; }
+  .wave.back { animation: wave 8s linear infinite reverse; }
+  .water-glass.pouring .wave.front { animation-duration: 1.4s; }
+  .water-glass.pouring .glass-pour { animation: pour 1500ms ease both; }
+  .water-glass.pouring .glass-bubbles circle { animation: bubble 1100ms ease-out both; }
+}
+@keyframes day-in { from { opacity: 0; } }
+@keyframes wave { to { transform: translateX(60px); } }
+@keyframes pour { 0% { transform: scaleY(0); opacity: 1; } 16%, 72% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes bubble { 0% { opacity: 0; transform: translateY(20px); } 25% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-38px); } }
+.water-amount { white-space: nowrap; }
+.water-amount strong { font-size: 2rem; font-weight: 300; font-variant-numeric: tabular-nums; }
+.water-text p { margin: 0; color: var(--text-dim); }
+.water-text .water-amount { color: var(--text); }
+.water-adds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.water-adds .day-chip { padding: 2px 9px; }
+
+/* the days ahead */
+.board-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(70px, 1fr); gap: 2px; margin-top: 14px; padding: 8px; overflow-x: auto; scrollbar-width: none; }
+.board-days::-webkit-scrollbar { display: none; }
+.day-of { display: grid; gap: 1px; align-content: start; padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text); text-decoration: none; transition: background var(--dur-fast); }
+.day-of:hover { background: rgba(var(--rgb-light), 0.07); }
+.day-of.is-today { background: rgba(var(--rgb-light), 0.14); }
+.day-of > span:first-child { font-size: var(--text-xs); color: var(--text-dim); white-space: nowrap; }
+.day-of strong { font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dots { display: flex; align-items: center; gap: 3px; min-height: 12px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.85; }
+.dots small { font-size: 10px; color: var(--text-dim); }
+
+/* ---------------------------------------------------------------- how it sits on Home */
+.home-day .home-main { max-width: 1500px; }
+@media (min-width: 861px) {
+  /* the sidebar already says MIA: only the account button stays, in the corner */
+  .home-day .home-brand { display: none; }
+  .home-day .home-main { position: relative; }
+  .home-day .home-top { position: absolute; top: 28px; right: 28px; z-index: 2; margin: 0; }
+  .board-days { margin-right: 76px; }  /* clear of MIA's orb */
+  .home-day .day { min-height: calc(100vh - 64px); display: flex; flex-direction: column; }
+  .home-day .board { margin-top: auto; padding-top: 72px; }
+}
+@media (min-width: 1600px) { main.home-main > .day { grid-column: 1 / -1; } }
+@media (max-width: 1360px) {
+  .board-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-cards > .board-water { margin-top: 0; }
+}
+@media (max-width: 720px) {
+  .board { margin-top: 40px; }
+  .board-cards { grid-template-columns: minmax(0, 1fr); }
+  .board-cards > :first-child { grid-row: auto; }
+  .board-cards > .glass { min-height: 0; }
+  .board-cards > .board-water { margin-top: 34px; }
+  .board-list { max-height: none; }
+  .board-list li { min-height: var(--touch); }
+  button.day-chip { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .day-line, .glass-level { transition: none; } }
+:root[data-contrast="high"] :is(.day-line, .day-chip) { background: var(--bg); border-color: var(--text); }
+.home-top .home-badge .mia-orb { --orb-d: 40px; }
+.home-day .account-menu, .home-day #gear { border-radius: 50%; }
+
+/* Focus on Home: the ring, and a press to start (web/focus.js is the whole screen) */
+.board-focus { display: grid; justify-items: center; align-content: center; gap: 8px; color: var(--text); text-decoration: none; }
+.board-focus .dial { --dial: 112px; --dial-line: 6; }
+.board-focus .dial-words span { font-size: var(--text-xs); }
+.board-focus h2 { justify-self: start; }

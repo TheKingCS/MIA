@@ -372,6 +372,8 @@ class Mission:
     # a mission counted from records is ready to claim (said once).
     trophies: list[dict] = field(default_factory=list)
     ready_said: bool = False
+    # 2026-12-30 (DEC-0318): the day he wants it by (ISO), for a goal; None when he hasn't said (core/goals.py)
+    target_date: Optional[str] = None
 
     def to_dict(self) -> dict:
         """The record as the plain dict saved in missions.json, its trophies and ready_said included."""
@@ -406,6 +408,7 @@ class Mission:
             "participant_profile_ids": list(self.participant_profile_ids),
             "trophies": [dict(t) for t in self.trophies],
             "ready_said": self.ready_said,
+            "target_date": self.target_date,
         }
 
     @staticmethod
@@ -445,6 +448,7 @@ class Mission:
             participant_profile_ids=list(data.get("participant_profile_ids", [])),
             trophies=[dict(t) for t in data.get("trophies", []) if isinstance(t, dict)],
             ready_said=bool(data.get("ready_said", False)),
+            target_date=data.get("target_date") or None,
         )
 
 
@@ -556,8 +560,9 @@ class MissionManager:
         maintenance_asset_id: Optional[str] = None,
         profile_id: Optional[str] = None,
         participant_profile_ids: Optional[list[str]] = None,
+        target_date: Optional[str] = None,
     ) -> Mission:
-        """Adds a mission with whatever it's tied to and rewards, and saves it."""
+        """Adds a mission with whatever it's tied to, its rewards and the day it's wanted by, and saves it."""
         now = datetime.now().isoformat(timespec="seconds")
         mission = Mission(
             mission_id=uuid.uuid4().hex[:10],
@@ -584,6 +589,7 @@ class MissionManager:
             maintenance_asset_id=maintenance_asset_id,
             profile_id=profile_id,
             participant_profile_ids=list(participant_profile_ids) if participant_profile_ids else [],
+            target_date=target_date or None,
         )
         self._missions.append(mission)
         self._save()

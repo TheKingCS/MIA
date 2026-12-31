@@ -104,6 +104,8 @@ REASONS: dict[str, tuple[str, str]] = {
                      "tomorrow's first thing and weather, in two sentences"),
     "morning_briefing": ("the morning briefing", "you asked for it: once a morning from the hour you said, the day's "
                          "weather and your day; \"stop the morning briefing\" turns it off"),
+    "asset_upkeep": ("a new thing's upkeep", "you added a vehicle, tool or appliance, and asked me to look up its "
+                     "maintenance schedule by myself (DEC-0319): what I found, from where, and what I still need"),
     "etsy_orders": ("your Etsy orders", "you connected your Etsy shop: every 10 minutes I bring new paid orders in "
                     "for the print queue, and say what came in, and any sale I couldn't match"),
     "filament_reorder": ("filament running low", "a spool is at its reorder point or will run out in under two weeks "

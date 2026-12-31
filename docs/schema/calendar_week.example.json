@@ -1,0 +1,436 @@
+{
+  "title": "Oct 12 – 18, 2026",
+  "start": "2026-10-12",
+  "prev": "2026-10-05",
+  "next": "2026-10-19",
+  "this_week": true,
+  "from_hour": 7,
+  "to_hour": 21,
+  "days": [
+    {
+      "date": "2026-10-12",
+      "weekday": "Mon",
+      "day": 12,
+      "today": false,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-12",
+          "time": "08:00",
+          "title": "Swim",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e0",
+          "repeats": "",
+          "done": true,
+          "minutes": 60,
+          "clock": "8:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e0",
+              "date": "2026-10-12",
+              "done": "false"
+            }
+          },
+          "start": 480,
+          "length": 60,
+          "column": 0,
+          "columns": 1
+        },
+        {
+          "date": "2026-10-12",
+          "time": "14:00",
+          "title": "Write the quote",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e1",
+          "repeats": "",
+          "done": true,
+          "minutes": 120,
+          "clock": "2:00 PM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e1",
+              "date": "2026-10-12",
+              "done": "false"
+            }
+          },
+          "start": 840,
+          "length": 120,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "weekday": "Tue",
+      "day": 13,
+      "today": false,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-13",
+          "time": "09:00",
+          "title": "Coffee with Sam",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e3",
+          "repeats": "",
+          "done": true,
+          "minutes": 45,
+          "clock": "9:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e3",
+              "date": "2026-10-13",
+              "done": "false"
+            }
+          },
+          "start": 540,
+          "length": 45,
+          "column": 0,
+          "columns": 1
+        },
+        {
+          "date": "2026-10-13",
+          "time": "13:00",
+          "title": "Haircut",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e2",
+          "repeats": "",
+          "done": true,
+          "minutes": 30,
+          "clock": "1:00 PM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e2",
+              "date": "2026-10-13",
+              "done": "false"
+            }
+          },
+          "start": 780,
+          "length": 30,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "weekday": "Wed",
+      "day": 14,
+      "today": false,
+      "anytime": [
+        {
+          "date": "2026-10-14",
+          "time": "",
+          "title": "Renew registration",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e10",
+          "repeats": "",
+          "done": true,
+          "minutes": 0,
+          "clock": "",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e10",
+              "date": "2026-10-14",
+              "done": "false"
+            }
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "date": "2026-10-14",
+          "time": "10:00",
+          "title": "Bake bread",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e4",
+          "repeats": "",
+          "done": true,
+          "minutes": 90,
+          "clock": "10:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Not Done",
+            "params": {
+              "event_id": "e4",
+              "date": "2026-10-14",
+              "done": "false"
+            }
+          },
+          "start": 600,
+          "length": 90,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "weekday": "Thu",
+      "day": 15,
+      "today": false,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-15",
+          "time": "11:00",
+          "title": "Dentist",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e5",
+          "repeats": "",
+          "done": false,
+          "minutes": 60,
+          "clock": "11:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e5",
+              "date": "2026-10-15",
+              "done": "true"
+            }
+          },
+          "start": 660,
+          "length": 60,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "weekday": "Fri",
+      "day": 16,
+      "today": true,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-16",
+          "time": "12:30",
+          "title": "Lunch walk",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e7",
+          "repeats": "",
+          "done": false,
+          "minutes": 45,
+          "clock": "12:30 PM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e7",
+              "date": "2026-10-16",
+              "done": "true"
+            }
+          },
+          "start": 750,
+          "length": 45,
+          "column": 0,
+          "columns": 1
+        },
+        {
+          "date": "2026-10-16",
+          "time": "15:30",
+          "title": "Call the feed store",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e6",
+          "repeats": "",
+          "done": false,
+          "minutes": 30,
+          "clock": "3:30 PM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e6",
+              "date": "2026-10-16",
+              "done": "true"
+            }
+          },
+          "start": 930,
+          "length": 30,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-17",
+      "weekday": "Sat",
+      "day": 17,
+      "today": false,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-17",
+          "time": "08:00",
+          "title": "Farmers market",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e8",
+          "repeats": "",
+          "done": false,
+          "minutes": 180,
+          "clock": "8:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e8",
+              "date": "2026-10-17",
+              "done": "true"
+            }
+          },
+          "start": 480,
+          "length": 180,
+          "column": 0,
+          "columns": 2
+        },
+        {
+          "date": "2026-10-17",
+          "time": "10:00",
+          "title": "Split wood",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e9",
+          "repeats": "",
+          "done": false,
+          "minutes": 60,
+          "clock": "10:00 AM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e9",
+              "date": "2026-10-17",
+              "done": "true"
+            }
+          },
+          "start": 600,
+          "length": 60,
+          "column": 1,
+          "columns": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "weekday": "Sun",
+      "day": 18,
+      "today": false,
+      "anytime": [],
+      "blocks": [
+        {
+          "date": "2026-10-18",
+          "time": "15:00",
+          "title": "Meal prep",
+          "detail": "",
+          "kind": "event",
+          "kind_label": "Event",
+          "app": "calendar",
+          "due": false,
+          "event_id": "e11",
+          "repeats": "",
+          "done": false,
+          "minutes": 90,
+          "clock": "3:00 PM",
+          "late": false,
+          "movable": true,
+          "action": {
+            "kind": "event.done",
+            "label": "Done",
+            "params": {
+              "event_id": "e11",
+              "date": "2026-10-18",
+              "done": "true"
+            }
+          },
+          "start": 900,
+          "length": 90,
+          "column": 0,
+          "columns": 1
+        }
+      ]
+    }
+  ],
+  "now": {
+    "date": "2026-10-16",
+    "minutes": 800,
+    "clock": "1:20 PM"
+  }
+}

@@ -274,12 +274,17 @@
     sensorAdd: (body) => demo ? demoOnly() : call("POST", "/api/sensors", body),  // Tracks: walks, rides and drives from GPX (DEC-0099)
     trades: (item) => read("/api/trades" + (item ? "?item=" + encodeURIComponent(item) : ""), "trades"),  // Trade Master (DEC-0149)
     lookupSearch: (words) => demo ? read("/api/lookup", "lookup_results") : call("POST", "/api/lookup", { words }),
+    mealLookup: (words, place) => demo ? demoOnly() : call("POST", "/api/meals/lookup", { words, place: place || "" }),
     // The ID wallet (core/id_wallet.py): numbers travel only in these calls, never in an action.
     wallet: () => read("/api/wallet", "wallet"),
     walletCard: (id) => demo ? read("", "wallet").then((d) => ({ ...d.cards.find((c) => c.id === id), number: "D1234-5678-9012" })) : call("GET", "/api/wallet/" + encodeURIComponent(id)),
     walletSave: (id, card) => demo ? demoOnly() : call(id ? "PUT" : "POST", "/api/wallet" + (id ? "/" + encodeURIComponent(id) : ""), card),
     communications: () => read("/api/communications", "communications"),
     hub: (area) => demo ? read("", "hub").then((d) => ({ ...d, ...(d.by_area[area] || d.by_area.home) })) : call("GET", "/api/hub/" + encodeURIComponent(area)),
+    dayRead: (text, flip) => demo ? Promise.resolve({ things: [] }) : call("POST", "/api/day/read", { text, flip: flip || [] }),  // Home's one line
+    goalRead: (text) => demo ? Promise.resolve({ goal: null }) : call("POST", "/api/goals/read", { text }),  // Missions' goal line
+    calendarWeek: (start) => read("/api/calendar/week" + (start ? "?start=" + encodeURIComponent(start) : ""), "calendar_week"),
+    focus: () => read("/api/focus", "focus"),
     dashboard: () => read("/api/dashboard", "dashboard"),
     ambient: () => read("/api/ambient", "ambient"),  // the second monitor's view (core/ambient.py, DEC-0231)
     apps: () => read("/api/apps", "apps"),

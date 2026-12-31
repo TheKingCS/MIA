@@ -13,6 +13,8 @@ truth.
 |---|---|
 | fitness.weigh_in | logs a weight (today, or a date) |
 | fitness.food | logs something eaten: a recipe's servings, or numbers |
+| fitness.meal | logs a meal item by item, each with its numbers and where they came from (core/meal_lookup.py) |
+| fitness.food_edit | puts your own numbers in something logged as eaten |
 | fitness.protein | logs grams of protein (a shake, a snack) |
 | fitness.training_done | today's training, all of it |
 | fitness.step | one step (exercise) of today's training |
@@ -164,6 +166,88 @@ def _food(context, params) -> str:
     protein, target = totals["totals"]["protein_g"], totals["targets"]["protein_g"]
     so_far = f" Protein today: {protein:g} of {target:g} g." if protein is not None and target else ""
     return f"Logged {name} for {meal}.{so_far}"
+
+
+def _known_numbers(raw: dict) -> dict:
+    """The calories, protein, carbs and fat given (zero is a number, blank isn't one); ActionError naming a bad one."""
+    from core.meal_lookup import FACTS
+
+    return {k: _number(raw[k], k.replace("_g", "").replace("kcal", "Calories"), low=-0.1)
+            for k in FACTS if raw.get(k) not in (None, "")}
+
+
+def _meal_items(params) -> tuple[str, str, list[dict]]:
+    """(meal, place, items) for `fitness.meal`, each item {name, count, from, nutrients (only the known ones)}; ActionError
+    when there's nothing eaten, too many things, or a number that isn't one."""
+    from core.fitness_manager import MEALS
+    from core.meal_lookup import MAX_ITEMS
+
+    meal = str(params.get("meal") or "snack").lower()
+    if meal not in MEALS:
+        raise ActionError("Meals are breakfast, lunch, dinner or snack.")
+    raw = params.get("items")
+    if not isinstance(raw, list) or not raw or not all(isinstance(i, dict) for i in raw):
+        raise ActionError("What did you eat?")
+    if len(raw) > MAX_ITEMS:
+        raise ActionError(f"That's more than {MAX_ITEMS} things: log them as two meals.")
+    items = []
+    for i in raw:
+        name = " ".join(str(i.get("name") or "").split())[:80]
+        if not name:
+            raise ActionError("Each thing you ate needs a name.")
+        items.append({"name": name, "count": _number(i.get("count") or 1, "How many"),
+                      "from": str(i.get("from") or "")[:120], "nutrients": _known_numbers(i)})
+    return meal, " ".join(str(params.get("place") or "").split())[:60], items
+
+
+def _describe_meal_items(context, params) -> str:
+    """The sentence the approval card shows for `fitness.meal` (Propose); raises ActionError when it can't be done. It
+    names each item with its calories, or that they aren't known."""
+    from core.meal_lookup import shown
+
+    meal, place, items = _meal_items(params)
+    _day(params)
+    said = [shown(i) + (f" ({round(i['nutrients']['kcal']):,} kcal)" if "kcal" in i["nutrients"] else " (no numbers)")
+            for i in items]
+    return f"Log {meal}" + (f" from {place}" if place else "") + ": " + ", ".join(said)
+
+
+def _meal_items_log(context, params) -> str:
+    """Does `fitness.meal` once approved: one food entry per item, with the place and where its numbers came from, and
+    says what happened."""
+    from core.meal_lookup import shown
+
+    meal, place, items = _meal_items(params)
+    fit, day = _fit(context), _day(params)
+    for i in items:
+        fit.log_food(meal, shown(i), i["nutrients"], on=day, source="meal",
+                     out={"place": place, "item": i["name"], "count": i["count"], "from": i["from"]})
+    _after(context)
+    return f"Logged {meal}" + (f" from {place}" if place else "") + f": {len(items)} thing{'s' if len(items) != 1 else ''}."
+
+
+def _food_numbers(context, params) -> tuple[dict, dict]:
+    """(the entry, the numbers given) for `fitness.food_edit`; ActionError when there's no such entry or no number."""
+    entry = _entry(_fit(context)._data["food"], params.get("entry_id"), "food entry")
+    given = _known_numbers(params)
+    if not given:
+        raise ActionError("Give the calories, the protein, or both.")
+    return entry, given
+
+
+def _describe_food_edit(context, params) -> str:
+    """The sentence the approval card shows for `fitness.food_edit` (Propose); raises ActionError when it can't be done."""
+    entry, given = _food_numbers(context, params)
+    units = {"kcal": " kcal", "protein_g": " g protein", "carbs_g": " g carbs", "fat_g": " g fat"}
+    return f"{entry['name']}: " + ", ".join(f"{v:g}{units[k]}" for k, v in given.items())
+
+
+def _food_edit(context, params) -> str:
+    """Does `fitness.food_edit` once approved, and says what happened."""
+    entry, given = _food_numbers(context, params)
+    _fit(context).edit_food(entry["id"], given)
+    _after(context)
+    return f"Updated {entry['name']}."
 
 
 def _describe_protein(context, params) -> str:
@@ -699,6 +783,12 @@ FITNESS_ACTIONS: dict[str, ActionType] = {a.kind: a for a in (
                                             "name": "what it was", "servings": "default 1", "kcal": "optional",
                                             "protein_g": "optional", "carbs_g": "optional", "fat_g": "optional",
                                             "date": "optional"}, _describe_food, _food, True),
+    ActionType("fitness.meal", "Log meal", {"meal": "breakfast/lunch/dinner/snack", "place": "where it was from (optional)",
+                                            "items": "a list of {name, count, kcal, protein_g, carbs_g, fat_g, from}",
+                                            "date": "optional"}, _describe_meal_items, _meal_items_log, True),
+    ActionType("fitness.food_edit", "Save numbers", {"entry_id": "the food entry", "kcal": "optional", "protein_g": "optional",
+                                                     "carbs_g": "optional", "fat_g": "optional"},
+               _describe_food_edit, _food_edit, True),
     ActionType("fitness.protein", "Log protein", {"grams": "how much", "name": "optional", "meal": "optional"},
                _describe_protein, _protein, True),
     ActionType("fitness.training_done", "Training done", {}, _describe_training, _training, True),

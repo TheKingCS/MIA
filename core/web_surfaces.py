@@ -548,9 +548,10 @@ def dashboard(context, now: Optional[datetime] = None) -> dict:
     kind), what's coming, the status strip, the one thing MIA noticed across apps, quick actions, the glance (Life
     State's cards, then Observations and the Inbox), recent wins (only real wins, never spending), something to remember,
     and the life cards (life_cards: music, good news, recent pictures, the trip); the weather, the mission in play,
-    Your Week and Agent Activity (DEC-0153); and all of it said in a few sentences for "Hear It" (`briefing`).
+    Your Week and Agent Activity (DEC-0153); all of it said in a few sentences for "Hear It" (`briefing`); and the board (core/day_line.board).
     """
     from core.context_assembler import assemble_life_state_v2
+    from core.day_line import board
 
     now = now or datetime.now()
     today = now.date()
@@ -592,6 +593,8 @@ def dashboard(context, now: Optional[datetime] = None) -> dict:
         "mission": active_mission(context),
         "week": your_week(context, today),
         "activity": _activity(context, _pid, now),
+        # 2026-12-30 (Zac's video): his day in one line, today's ticks, habits, water and the days ahead.
+        "board": board(context, now, focus),
     }
 
 
