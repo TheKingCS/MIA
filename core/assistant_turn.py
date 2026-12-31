@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 557: chicks and meat birds (the model's): core/animal_facts' new brooder room, chick feed and meat chicken
+    # rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how many chicks (?:can|should) (?:i|we) (?:put|keep|fit|raise) in (?:a |the |my |one )?brooder|how much (?:space|room) do chicks need(?: in (?:a |the )?brooder)?|what (?:do|should) (?:i|we) feed (?:baby )?chicks|what do (?:baby )?chicks eat|how (?:do|can) (?:i|we) raise meat (?:chickens|birds)|how (?:do|can) (?:i|we) raise broilers)\s*[?.!]*\s*$", re.I), True),
     # sweep 556: rainwater (the model's): core/crop_growing's new garden row, core/offgrid_rules' new legal and gutter rows and its older
     # first-flush, winter-barrel and linked-barrel rows; a roof's gallons is rain_catchment (it asks the roof's size)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) (?:water|use) (?:my |the |our )?(?:garden|plants|vegetables) with rain ?water|can (?:i|we) use rain ?water (?:on|for) (?:my |the |our )?(?:garden|plants|vegetables))\s*[?.!]*\s*$", re.I), True),
