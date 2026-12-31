@@ -18981,11 +18981,11 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     # never waits on.
     """One turn, in order: the lockdown phrase (core/lockdown.py), "stop", "stop everything" and "carry on"
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
-    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), a request that contradicts itself asked about (core/request_conflicts.py, D-030), "text him" or "plant them" with nothing before to say who or what asked about (core/which_one.py, D-029), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), "ok I did the first one" after she named things to do (the bill or task marked through its own tool, `_did_that_reply`), question plans and direct lookups (none in a personal conversation), then the
+    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), a request that contradicts itself asked about (core/request_conflicts.py, D-030), "text him" or "plant them" with nothing before to say who or what asked about (core/which_one.py, D-029), "the truck" or "the jam" that two of his records fit asked about before any tool runs (core/which_one.which_record), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), "ok I did the first one" after she named things to do (the bill or task marked through its own tool, `_did_that_reply`), question plans and direct lookups (none in a personal conversation), then the
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
-    answer twice is said once. Two or more changes in one reply are a job: each is said on her orb as it runs
+    answer twice is said once; a price or an amount he never said is asked for, never written (`_unsaid_amount`). Two or more changes in one reply are a job: each is said on her orb as it runs
     ("Step 2 of 3: ...") and kept as a checklist step with how it ended (core/job_steps.py, `AssistantTurn.steps`).
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
@@ -19139,6 +19139,14 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             from core.which_one import reply as which_reply
 
             walked = which_reply(conversation, prompt)
+        if walked is None:  # "the truck" or "the jam" that two of his records fit: asked which before any tool (D-029)
+            from core.which_one import which_record
+
+            try:
+                walked = which_record(context, conversation, prompt)
+            except Exception:  # noqa: BLE001 - the question is a courtesy; the turn goes on without it
+                log.exception("Couldn't check which record the request means")
+                walked = None
         if walked is None:
             walked = _greenhouse_reply(context, prompt)  # "take over the greenhouse", "flash the safety MCU" (DEC-0150)
         if walked is None:
@@ -19305,6 +19313,12 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
                     replies.append(note)
                 continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
             seen_calls.add(same)
+            unsaid = _unsaid_amount(tool_call, prompt, conversation)
+            if unsaid:  # a price or an amount he never gave is never written: he's asked (the C01-T03 re-run, D-029)
+                if unsaid not in replies:
+                    add_message(conversation, "assistant", unsaid)
+                    replies.append(unsaid)
+                continue
             if tool_call.name not in offered:  # only a tool offered this turn runs (2026-11-10)
                 log.warning("The model called %s, which wasn't offered this turn; not run.", tool_call.name)
                 confirmation = "I got that mixed up on my end. Could you say it another way?"
@@ -19358,6 +19372,34 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
              garbled=_garbled(reply.content))
     return AssistantTurn(replies=notices + [content], followup=plan_followup(context, conversation, prompt), used=used,
                          route="model", tools_offered=offered)
+
+
+# A money detail of a change ("price": 5.99) that must come from him: a figure in his words, never the model's guess.
+_AMOUNT_KEY = re.compile(r"(?:^|_)(?:price|amount|cost|total|fee|rate|budget|paid|charge)(?:_|$)", re.I)
+
+
+def _unsaid_amount(tool_call, prompt: str, conversation) -> Optional[str]:
+    """The question to ask when a change would write a price or an amount he never said ("What price should I use?"),
+    or None: only for a tool that changes records, only for an argument named for money (`_AMOUNT_KEY`) holding a
+    number, and never when that number is in this message or his earlier ones in the chat (the C01-T03 re-run,
+    2026-12-31, D-029: "Set the price on the jam" had been set to 5.99 by the model's own guess)."""
+    from core.main_thread import changes_records
+
+    if not changes_records(tool_call.name):
+        return None
+    his = " ".join([prompt] + [str(getattr(m, "content", "") or "") for m in
+                               (getattr(conversation, "messages", None) or [])[-12:] if getattr(m, "role", "") == "user"])
+    said = {float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*(?:\.\d+)?", his)}
+    for key, value in (tool_call.arguments or {}).items():
+        if not _AMOUNT_KEY.search(str(key)) or isinstance(value, bool):
+            continue
+        try:
+            number = float(str(value).replace("$", "").replace(",", "").strip())
+        except ValueError:
+            continue
+        if number and number not in said:
+            return f"What {str(key).replace('_', ' ').strip().lower()} should I use?"
+    return None
 
 
 def _defines(text: str) -> bool:

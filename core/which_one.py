@@ -12,7 +12,13 @@ request (it opens on what to do: text, plant, move...), only in a conversation w
 never when the request names the thing itself as well ("text him, my brother Sam, ...").
 `reply(conversation, prompt)` (pure): the question, or None.
 
-Pure logic.
+"Put down an oil change for the truck" with two trucks, "Set the price on the jam" with two jams (the C01-T03 re-run,
+2026-12-31, D-029): a request that names "the" thing where two or more of his records fit and none is named outright
+is asked about before any tool runs, naming the ones that fit (`which_record`, which reads his tracked items and
+products; a vehicle word fits his vehicles by their category). Never when the words name one ("the peach jam"), or an
+earlier message in the chat named one of them.
+
+Pure logic, but for `which_record`, which reads his records.
 """
 
 from __future__ import annotations
@@ -65,3 +71,73 @@ def reply(conversation, prompt: str) -> Optional[str]:
     if not word:
         return None
     return _PEOPLE.get(word, f"What do you mean by \u201c{word}\u201d?")
+
+
+# A word for a kind of thing that his tracked items keep as a category, not in their names ("the truck" for a Chevy
+# Silverado). Only the vehicles: other kinds are named in the items' own names ("the mower", "the jam").
+_KIND_CATEGORY = {"truck": "Vehicle", "pickup": "Vehicle", "car": "Vehicle", "van": "Vehicle", "suv": "Vehicle",
+                  "vehicle": "Vehicle", "jeep": "Vehicle"}
+_THE = re.compile(r"\bthe\s+([a-z][a-z'-]*(?:\s+[a-z][a-z'-]*)?)\b", re.I)
+
+
+def _singular(word: str) -> str:
+    """Pure logic. A plural noun's singular, lightly ("filters" is "filter", "batteries" is "battery")."""
+    w = word.lower()
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    if w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+        return w[:-1]
+    return w
+
+
+def _records(context) -> list[tuple[str, str, str]]:
+    """His tracked items and products as (kind, name, category): what "the truck" or "the jam" can mean."""
+    out = []
+    try:
+        for a in (context.maintenance.all_assets() if getattr(context, "maintenance", None) else []):
+            out.append(("tracked item", a.name, getattr(a, "category", "") or ""))
+    except Exception:  # noqa: BLE001 - a store that can't be read fits nothing
+        pass
+    try:
+        for p in (context.products.all_products() if getattr(context, "products", None) else []):
+            out.append(("product", p.name, ""))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def _named(name: str, noun: str, text: str) -> bool:
+    """Pure logic. Whether the text names this record by a word of its own name other than the kind's ("clover" for
+    Clover honey, "tacoma" for Toyota Tacoma)."""
+    own = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if len(w) >= 3 and _singular(w) != noun]
+    return any(re.search(r"\b" + re.escape(w) + r"\b", text) for w in own)
+
+
+def which_record(context, conversation, prompt: str) -> Optional[str]:
+    """"Which truck: Chevy Silverado 1500 or Ford F-250 diesel?" for a request naming "the" thing that two or more of
+    his records fit and none outright (see the module's opening), or None."""
+    said = str(prompt or "").strip()
+    if not _LEAD.match(said):
+        return None
+    records = _records(context)
+    if len(records) < 2:
+        return None
+    earlier = " ".join(str(getattr(m, "content", "") or "") for m in _earlier(conversation, said)).lower()
+    lowered = said.lower()
+    for found in _THE.finditer(said):
+        words = found.group(1).lower().split()
+        for phrase in ([" ".join(words)] + ([words[0]] if len(words) > 1 else [])):
+            noun = _singular(phrase.split()[-1])
+            category = _KIND_CATEGORY.get(noun)
+            fits = [(k, n) for k, n, c in records
+                    if re.search(r"\b" + re.escape(noun) + r"s?\b", n.lower()) or (category and c == category)]
+            kinds = {k for k, _n in fits}
+            if len(fits) >= 2 and len(kinds) == 1:
+                if any(_named(n, noun, lowered) or _named(n, noun, earlier) for _k, n in fits):
+                    return None  # one is named, here ("the clover honey") or earlier in the chat ("the Tacoma")
+                names = sorted(n for _k, n in fits)
+                listed = ", ".join(names[:-1]) + f" or {names[-1]}" if len(names) <= 4 else \
+                    ", ".join(names[:4]) + ", or another"
+                return f"Which {noun}: {listed}?"
+    return None
+

@@ -4,7 +4,10 @@ tests.test_live_run_fixes
 What the live-model run of 2026-12-30 found (docs/qa/live/RESULTS.md, D-026 to D-030), each checked with cases of
 its own (never the live cases): a long chat's follow-ups go to the model with what he said; a change waits for the
 lookups it needs; a field's description is never taken as its value; a missing record is said first; a request
-that contradicts itself is asked about; "him", "them" or "it" with nothing before it is asked about.
+that contradicts itself is asked about; "him", "them" or "it" with nothing before it is asked about. And what the
+re-run on the PC (2026-12-31) still found: a record's figure with no source is never stated; what he said in this chat
+is answered from the chat; a change beside a question is never a plan's; a price he never gave is asked for; "the
+truck" that two of his records fit is asked about before anything runs.
 """
 
 from types import SimpleNamespace
@@ -122,3 +125,79 @@ def test_a_missing_flock_or_upkeep_record_is_said_first():
     assert flock.NO_FLOCK.startswith("I don't have a flock in your records")
     said = _last_done_tool(SimpleNamespace(), {"question": "when did I last clean the gutters"})
     assert said.startswith("I don't have a record of that")
+
+
+# ---- the re-run on the PC, 2026-12-31: what still missed, checked with cases of its own
+
+
+def test_a_record_figure_with_nothing_looked_up_and_nothing_said_is_never_stated():
+    from core.tool_loop import unsourced_record_figure
+
+    asked = "What did my well water test say the nitrate level was?"
+    assert unsourced_record_figure([], asked, "Your test showed 4.2 mg/L of nitrate.")
+    assert not unsourced_record_figure([{"role": "user", "content": "My well test came back 4.2 for nitrate."}],
+                                       asked, "It showed 4.2 mg/L of nitrate.")  # he said it in this chat
+    assert not unsourced_record_figure([], asked, "I don't have a record of that test.")  # no figure stated
+    assert not unsourced_record_figure([], "What's a good nitrate level for well water?", "Under 10 mg/L.")
+
+
+def test_a_record_question_answered_with_a_made_up_figure_says_there_is_no_record(monkeypatch):
+    monkeypatch.setattr(tool_loop, "loop_ok", lambda context: False)
+    model = _Model(ChatReply(content="Your last propane fill was 120 gallons.", tool_calls=[]))
+    reply = tool_loop.run(SimpleNamespace(assistant_actions=AssistantActionRegistry(), config=None), model, [], [],
+                          "What was my last propane reading?")
+    assert reply.content == tool_loop.NO_RECORD
+
+
+def test_what_he_said_in_this_chat_is_answered_from_the_chat_with_no_tools():
+    from core.assistant_chat import asks_what_he_said
+
+    talk = _chat("The run will be 10 by 20 with a tin roof.")
+    assert asks_what_he_said(talk, "What kind of roof did I want?")
+    assert asks_what_he_said(talk, "What size did I tell you?")
+    assert asks_what_he_said(talk, "What reading have I given you?")
+    assert not asks_what_he_said(_chat(), "What kind of roof did I want?")  # nothing earlier to read
+    assert not asks_what_he_said(talk, "What kind of roof should I get?")
+
+
+def test_a_change_asked_beside_a_question_is_never_a_question_plans():
+    from core.question_plans import asks_change
+
+    assert asks_change("Show my goals, pick the oldest and put it on my calendar for Friday.")
+    assert asks_change("Find the overdue bill and remind me tomorrow.")
+    assert asks_change("Look up the vet's number and add a note with it.")
+    assert not asks_change("What's on my calendar this week?")
+    assert not asks_change("Which of my projects is on hold?")
+
+
+def test_a_price_he_never_gave_is_asked_for_and_one_he_gave_is_written():
+    from core.assistant_turn import _unsaid_amount
+
+    guess = ToolCall(name="set_product_price", arguments={"name": "Peach jam", "price": 5.99})
+    assert _unsaid_amount(guess, "Set the price on the peach jam.", _chat()) == "What price should I use?"
+    told = ToolCall(name="set_product_price", arguments={"name": "Peach jam", "price": 7})
+    assert _unsaid_amount(told, "Set the peach jam to $7.", _chat()) is None
+    assert _unsaid_amount(told, "Make it that.", _chat("The peach jam should be 7 dollars.")) is None
+    look = ToolCall(name="get_product", arguments={"name": "Peach jam", "price": 5.99})
+    assert _unsaid_amount(look, "What's the peach jam's price?", _chat()) is None  # a lookup writes nothing
+
+
+def _records(assets=(), products=()):
+    """A life with these tracked items ((name, category)) and products (names)."""
+    return SimpleNamespace(
+        maintenance=SimpleNamespace(all_assets=lambda: [SimpleNamespace(name=n, category=c) for n, c in assets]),
+        products=SimpleNamespace(all_products=lambda: [SimpleNamespace(name=n) for n in products]))
+
+
+def test_the_thing_two_of_his_records_fit_is_asked_about_before_anything_runs():
+    from core.which_one import which_record
+
+    life = _records(assets=[("Kubota tractor", "Power Equipment"), ("Honda Civic", "Vehicle"),
+                            ("Toyota Tacoma", "Vehicle")], products=["Blackberry honey", "Clover honey", "Goat soap"])
+    fresh = SimpleNamespace(messages=[])
+    assert which_record(life, fresh, "Log a tire rotation for the car.") == "Which car: Honda Civic or Toyota Tacoma?"
+    assert which_record(life, fresh, "Sell two jars of the honey.") == "Which honey: Blackberry honey or Clover honey?"
+    assert which_record(life, fresh, "Sell two jars of the clover honey.") is None  # one named outright
+    assert which_record(life, fresh, "Add an oil change for the tractor.") is None  # only one fits
+    assert which_record(life, _chat("The Tacoma's tires are bald."), "Log a tire rotation for the car.") is None
+    assert which_record(life, fresh, "What's the honey selling for?") is None  # a question, not a request

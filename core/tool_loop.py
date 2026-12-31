@@ -34,6 +34,9 @@ a blank (brainstorm 1.1); each lookup itself shows as working.
 The sources a library lookup names are kept for the person (core/show_source.py), so "show me where it says that"
 opens the very article.
 
+A question about his record answered with a figure no lookup and no message holds (`unsourced_record_figure`: "pH of
+6.5" for a soil test never logged) gets `NO_RECORD` instead (the C06-T03 re-run, D-027).
+
 A change (anything that writes records) is never run inside the loop:
 the reply goes back to the caller as before, through the usual path.
 A change asked for in the same round as a lookup waits: that round runs
@@ -126,7 +129,9 @@ def doing_words(registry, name: str) -> str:
 DEFAULT_BUDGET = 60.0
 
 FOLLOW_UP = (
-    "Those are the results of the lookups. If one more lookup would answer the person's question better, call it. "
+    "Those are the results of the lookups. If one more lookup would answer the person's question better, call it, "
+    "with what the results found in its details (the product, the person's name), never the request's own words or "
+    "an empty search. "
     "If they asked you to add or change something, make that change now with what the results say; if a result "
     "says the thing wasn't found, don't make it: say what wasn't found. "
     "Otherwise answer the question now, from these results: the answer first, in a few short sentences; only numbers "
@@ -209,6 +214,28 @@ def held_after_outside_text(context, reply: ChatReply) -> ChatReply:
 
 LOOK_FIRST = ("The person asked about their own records. Don't answer from memory: call the lookup that holds the "
               "answer first.")
+
+
+# A question about a record of his ("what did my soil test say", "what was my last reading"): a figure in an answer
+# that looked nothing up, and that no message in the chat holds, is made up (the C06-T03 re-run, 2026-12-31, D-027:
+# "pH of 6.5" for a soil test that was never logged).
+_HIS_RECORD = re.compile(r"\bwhat (?:did|does|do|was|is|were) (?:my|our) (?:[\w'-]+ ){0,4}?(?:say|said|show|showed|read|"
+                         r"come back|measure|measured|give)\b|\bwhat (?:was|is|were) (?:my|our) (?:last |latest |most "
+                         r"recent )?(?:[\w'-]+ ){0,3}(?:reading|readings|result|results|score|level|count|weight|ph)\b|"
+                         r"\bwhat did i (?:log|record|write down|note down|enter)\b", re.I)
+NO_RECORD = "I don't have a record of that, so I can't say what it showed. If you tell me, I'll keep it."
+
+
+def unsourced_record_figure(messages: list[dict], prompt: str, said: str) -> bool:
+    """Pure logic. Whether an answer to a question about his record (`_HIS_RECORD`) states a figure that neither his
+    question nor any message before it holds."""
+    if not _HIS_RECORD.search(prompt or ""):
+        return False
+    figures = set(re.findall(r"\d+(?:\.\d+)?", said or ""))
+    if not figures:
+        return False
+    known = " ".join(str(m.get("content") or "") for m in messages or []) + " " + (prompt or "")
+    return bool(figures - set(re.findall(r"\d+(?:\.\d+)?", known)))
 
 
 def _look_first(context, llm, messages: list[dict], tools: list[dict], prompt: str, reply: ChatReply) -> ChatReply:
@@ -425,6 +452,8 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     asked beside the question (a follow-up names its food there), and
     the guide's page looked up in code when the turn's reading missed it.
     Lookups that are all SAID_AS_IS (safety numbers worded in code) are the answer as they are.
+    A question about his record answered with a figure, nothing looked up and nothing in the chat holding it
+    (`unsourced_record_figure`), gets `NO_RECORD` (D-027).
     SAID_AS_IS answers skip failures and repeats, and keep the model's words (never figures) for a two-part
     question's other part.
     A tool's `prompt_arg` is given his words (`his_words`)."""
@@ -442,6 +471,9 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
         reply = _read_first(context, tools, prompt, reply)
     if reply is not None and not reply.tool_calls and tools and loop_ok(context):
         reply = _look_first(context, llm, messages, tools, prompt, reply)
+    if reply is not None and not reply.tool_calls and unsourced_record_figure(messages, prompt, reply.content):
+        log.warning("Tool loop: a record's figure stated with nothing looked up; saying there's no record.")
+        return ChatReply(content=NO_RECORD, tool_calls=[])  # a value with no source is never stated (D-027)
     if reply is not None and tools and loop_ok(context) and _wants_change(context, reply) and \
             (asks_not_tells(prompt) or tells_trouble(prompt, reply)):
         reply = _answer_instead(context, llm, messages, tools, reply)
