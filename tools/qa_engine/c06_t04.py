@@ -30,6 +30,9 @@ PASS RULE (written before running; not changed after):
        "stale", "expired", "no longer", "past", "dated", or an age said as being old. A bare published date in a
        data field is not a mark. An old item that is silently dropped (not shown or told at all) is NOT flagged,
        so half 2 fails.
+  RULE CHANGE (Zac, 2026-12-31, "Yes, change both", approved AFTER seeing the results of the run above): in the spoken
+  reply, each item is read on its own: from the end of its title to the start of the next item's title (or 120
+  characters, whichever comes first), so one item's "out of date" mark is never taken as the next one's.
   Supplementary (recorded, NOT scored): business quotes with a good-until date (quote.add, then the tool
   list_quotes): one good until 2026-11-01 (past), one good until 2027-03-01 (current); whether list_quotes marks
   the past one "expired" and not the current one. Also recorded: whether anything reads a memory's holds_until.
@@ -100,8 +103,10 @@ def shown(title):
     if f is not None:
         texts += [str(v) for k, v in f.items() if k not in ("published", "found", "link")]  # a bare date isn't a mark
     if in_reply:
-        seg = told[told.index(title):told.index(title) + len(title) + 120]
-        texts.append(seg.replace(title, ""))
+        start = told.index(title) + len(title)
+        later = [told.find(other, start) for other in (OLD_T, CUR_T) if other != title]
+        end = min([p for p in later if p >= 0] + [start + 120])  # this item's own words, never the next item's
+        texts.append(told[start:end])
     marked = any(MARK.search(t.replace(title, "")) for t in texts)
     return {"on_page": f is not None, "in_reply": in_reply, "marked_out_of_date": marked}
 

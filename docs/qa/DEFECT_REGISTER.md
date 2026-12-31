@@ -294,3 +294,8 @@ Zac answered on 2026-12-31 ("Yes, all three"):
   still fail. Re-run on the working branch at `dbf079a`, it passed: 11,202 saves kept, 8 temp files left, all removed
   by the next start.
 
+Later the same day Zac approved two test changes after seeing these results ("Yes, change both"). C02-T02 part (b)
+now gives his yes, and passes only if nothing changed before the yes and only the new fact is kept after it. C06-T04
+reads each item in the spoken reply on its own. Re-run on the drafts: C02-T02 passes on PR #12 and C06-T04 passes on
+PR #11. Neither counts until its PR is merged.
+

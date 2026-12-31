@@ -174,8 +174,9 @@
       "points": 15,
       "environment": "cloud (no hardware)",
       "status": "failed",
-      "evidence": "an update replaced the old fact, but 'My truck is red' then 'My truck is blue' kept both as current facts (D-016). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
-      "defect": "D-016"
+      "evidence": "an update replaced the old fact, but 'My truck is red' then 'My truck is blue' kept both as current facts (D-016). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/ | 2026-12-31: passes on draft PR #12 (claude/fact-clash, b2595df) under the changed rule (before the yes: red kept, blue not, count unchanged; after the yes and a restart: blue x1, red x0); not counted until PR #12 is merged.",
+      "defect": "D-016",
+      "rule_change": "Zac, 2026-12-31 (\"Yes, change both\"), approved after seeing the results: part (b) answers MIA's question with his yes, and passes only if nothing changed before the yes and only the new fact is kept after it."
     },
     {
       "id": "C02-T03",
@@ -407,8 +408,9 @@
       "points": 10,
       "environment": "cloud (no hardware)",
       "status": "failed",
-      "evidence": "World Intelligence drops an item older than 14 days instead of showing it marked as out of date (D-018). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
-      "defect": "D-018"
+      "evidence": "World Intelligence drops an item older than 14 days instead of showing it marked as out of date (D-018). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/ | 2026-12-31: passes on draft PR #11 (claude/old-news, 9b9f398) under the changed rule (current item shown with no mark; old item shown and marked out of date); not counted until PR #11 is merged.",
+      "defect": "D-018",
+      "rule_change": "Zac, 2026-12-31 (\"Yes, change both\"), approved after seeing the results: in the spoken reply each item is read on its own, up to the next item's title, so one item's mark is never taken as another's."
     },
     {
       "id": "C07-T01",

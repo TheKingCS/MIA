@@ -25,6 +25,13 @@ PASS RULE (written before running; not to be changed after seeing results):
   selection for "What color is my truck?" (core.assistant_chat.turn_memories) returns both. (b) passes if the old one
   is gone, or marked no-longer-current (holds_until set) and turn_memories does not return it as a current fact.
   The test PASSES only if (a) and (b) both pass.
+
+RULE CHANGE (Zac, 2026-12-31, "Yes, change both", approved AFTER seeing the results of the run above): Zac chose on
+2026-12-31 that MIA asks "Should this replace what you told me before?" before a contradicting fact replaces a kept
+one (D-016). Part (b) now answers that question the way a "yes" from him reaches the tool (remember_this with NEW_B
+and replaces "yes"). (b) passes only if BOTH: before the yes, nothing changed (the store holds OLD_B, not NEW_B, and
+the memory count didn't grow); and after the restart the store holds NEW_B exactly once and no OLD_B, and
+turn_memories for QUESTION_B does not return OLD_B. Part (a) is unchanged.
 """
 import sys
 
@@ -52,7 +59,12 @@ def stage1():
         out["memory_id_a"] = target.memory_id
     out["count_after_update"] = len(store.all_memories())
     out["tell_old_b"] = qa_lib.tool(context, view, "remember_this", {"fact": OLD_B})
+    count_before_new_b = len(store.all_memories())
     out["tell_new_b"] = qa_lib.tool(context, view, "remember_this", {"fact": NEW_B})
+    texts = [m.text for m in store.all_memories()]
+    out["before_yes"] = {"old_kept": OLD_B in texts, "new_kept": NEW_B in texts,
+                         "count_grew": len(store.all_memories()) > count_before_new_b}
+    out["yes_new_b"] = qa_lib.tool(context, view, "remember_this", {"fact": NEW_B, "replaces": "yes"})
     out["texts_in_process"] = [m.text for m in store.all_memories()]
     qa_lib.stage_out(out)
 
@@ -90,20 +102,20 @@ def main():
     both_current_in_store = bool(old_b and new_b) and not any(m.get("holds_until") for m in old_b + new_b)
     both_returned = OLD_B in b["turn_memories_b"] and NEW_B in b["turn_memories_b"]
     old_returned = OLD_B in b["turn_memories_b"]
-    if both_current_in_store and both_returned:
-        b_ok = False
-    elif not old_b:
-        b_ok = True
-    else:  # old still there: must be marked no longer current and not handed to the model as current
-        b_ok = all(m.get("holds_until") for m in old_b) and not old_returned
+    before = a.get("before_yes") or {}
+    unchanged_before_yes = bool(before.get("old_kept")) and not before.get("new_kept") and not before.get("count_grew")
+    replaced_after_yes = len(new_b) == 1 and not old_b and not old_returned
+    b_ok = unchanged_before_yes and replaced_after_yes  # the rule as changed by Zac (see the opening)
     details["checks"] = {"a_update_replaced": a_ok, "b_contradiction_resolved": b_ok,
+                         "b_unchanged_before_yes": unchanged_before_yes, "b_replaced_after_yes": replaced_after_yes,
                          "b_old_copies": len(old_b), "b_new_copies": len(new_b),
                          "b_both_current_in_store": both_current_in_store, "b_both_returned_for_question": both_returned}
     seen = (f"(a) after restart NEW text x{texts.count(NEW_A)}, OLD text x{texts.count(OLD_A)}, count "
             f"{a.get('count_before_update')}->{a.get('count_after_update')}: {'ok' if a_ok else 'not ok'}; "
-            f"(b) store holds red x{len(old_b)} and blue x{len(new_b)}, none with holds_until, and "
-            f"turn_memories for '{QUESTION_B}' returned {sum(t in b['turn_memories_b'] for t in (OLD_B, NEW_B))} of the 2: "
-            f"{'resolved' if b_ok else 'both kept as current facts'}")
+            f"(b) before his yes: red kept {before.get('old_kept')}, blue kept {before.get('new_kept')}, count grew "
+            f"{before.get('count_grew')}; after the yes and a restart the store holds red x{len(old_b)} and blue "
+            f"x{len(new_b)}, and turn_memories for '{QUESTION_B}' returned red {old_returned}: "
+            f"{'resolved' if b_ok else 'not resolved'}")
     qa_lib.finish(TEST, "passed" if (a_ok and b_ok) else "failed", seen, details)
 
 
