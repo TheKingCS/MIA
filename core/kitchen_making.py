@@ -741,6 +741,12 @@ RULES = (
      "the curds in cloth, salt them and press them an hour: about a pound. Then mozzarella (citric acid and rennet, "
      "about 30 minutes), then aged cheeses with cultures, rennet and a press. Ask \"how much cheese from a gallon of "
      "milk?\" for the yields."),
+    # sweep 560: vanilla extract (the model's)
+    (r"\b(?:make|making)\b[^?]*\bvanilla (?:extract|essence)\b|\bhomemade vanilla\b",
+     "Vanilla extract: 5 or 6 vanilla beans (about 1 oz, Grade B is fine) split lengthwise, in 1 cup of 70 to 80 "
+     "proof vodka (or bourbon or rum) in a clean glass jar. Keep it dark at room temperature, shake it now and then, "
+     "and wait at least 8 weeks, better 6 months, until it's dark brown and smells of vanilla, not alcohol. Top it up "
+     "with vodka as you use it, and add a fresh bean now and then; the beans keep giving for a year or two."),
     (r"\b(?:make|making)\b (?:my own |homemade |fresh |some |apple cider |fruit )?vinegar\b",
      "Vinegar: start from hard cider or wine (or fruit scraps fermented with sugar and water), add a vinegar mother or "
      "a splash of raw vinegar with the mother, cover with cloth, and keep it at 70 to 80 F in the dark for 4 to 8 "

@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 560: homemade goods (the model's): core/kitchen_making's new vanilla extract row
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) make (?:my own |homemade )?vanilla (?:extract|essence)\s*[?.!]*\s*$", re.I), True),
     # sweep 559: bees (the model's): core/animal_facts' new beginner-bees row, its older starting-with-bees (widened
     # for a beehive) and beekeeping-gear rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:start|set up) (?:a |my )?(?:first )?(?:bee ?hive|honey ?bee hive)|do (?:i|we) (?:need|have) to wear a bee (?:suit|veil)|what(?:'s| is) (?:a |the )?(?:good |best )?(?:beginner |first )?(?:bee|honey ?bee) (?:breed|race|kind|type)(?: for (?:a )?beginners?)?|what (?:kind of|type of) bees should (?:i|we) (?:start with|get))\s*[?.!]*\s*$", re.I), True),
