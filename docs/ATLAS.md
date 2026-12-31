@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3253 files, 611,753 lines; 3253 files describe themselves; 30,487 of 30,634 classes and functions are documented.
+3258 files, 612,639 lines; 3258 files describe themselves; 30,527 of 30,674 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 340,091 lines; 13,875 of 13,953 classes and functions documented
+973 files, 340,115 lines; 13,875 of 13,953 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-51 files, 5,763 lines; 178 of 178 classes and functions documented
+54 files, 6,569 lines; 212 of 212 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1265,6 +1265,9 @@
 - `tools/pc_check.py`: Is this computer ready to be MIA's home base? (DEC-0022, DEC-0033.) Everything the phone, the glasses and the cameras need from it, each with what to do if it isn't there yet:
 - `tools/pc_model_check.py`: Which model should MIA's home computer run? (DEC-0022.) Runs each model through MIA's golden set (core/model_bench.py) with Ollama on this computer, on its graphics card, exactly as Talk calls it, and writes what it found to `pc-check/models.md` (paste that file's contents to Claude, or just say "do
 - `tools/publish_glasses.py`: Copies MIA's glasses interface to the public page (DEC-0062).
+- `tools/qa_acceptance.py`: The Master Benchmark's acceptance tests that need no hardware (docs/qa/MASTER_BENCHMARK.md), run against the real MIA server: a throwaway MIA folder (MIA_HOME) is made, MIA's core context and server/app.py are built exactly as the phone and MIA Core build them, uvicorn serves them on 127.0.0.1, and 
+- `tools/qa_benchmark.py`: The Master Benchmark's score (docs/qa/MASTER_BENCHMARK.md, Zac's certification brief of 2026-12-21), worked out from docs/qa/benchmark.json and nothing else, so the score can never run ahead of the evidence:
+- `tools/qa_checks.py`: The benchmark's acceptance checks that need no server and no hardware (docs/qa/MASTER_BENCHMARK.md), run against MIA's real modules in a throwaway MIA folder: intent sorting on the labelled corpus (C01-T01), a fact said twice kept once (C02-T04), bad tool arguments refused before anything is saved (
 - `tools/requirements_matrix.py`: Writes MIA OS's requirements traceability matrix (Prompt 04, deliverable 11; `docs/mia_os/MIA_OS_SYSTEM_REQUIREMENTS.md` §1) from the requirement tables themselves, so it can't drift from them:
 - `tools/specialists.py`: MIA's specialists from the command line (DEC-0109; core/specialists.py).
 - `tools/tak_export.py`: MIA's waypoints as a TAK data package (core/tak.py, DEC-0099): open it in ATAK-CIV, iTAK or WinTAK (Import, then the file) and the places show on the TAK map with their names, notes and MGRS grid references. Nothing is sent: it's a file you carry to the TAK app.
@@ -1279,7 +1282,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1856 files, 184,730 lines; 14,160 of 14,229 classes and functions documented
+1858 files, 184,786 lines; 14,166 of 14,235 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2003,6 +2006,8 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_eighteen.py`: tests/test_mixed_day_sweep_five_hundred_and_eighteen.py — mixed day sweep 518, pets and laundry.
 - `tests/test_mixed_day_sweep_five_hundred_and_eleven.py`: tests/test_mixed_day_sweep_five_hundred_and_eleven.py — mixed day sweep 511, tires.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_five_hundred_and_fifteen.py — mixed day sweep 515, lawn equipment.
+- `tests/test_mixed_day_sweep_five_hundred_and_fifty.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty.py — mixed day sweep 550, canning.
+- `tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py — mixed day sweep 551, the well.
 - `tests/test_mixed_day_sweep_five_hundred_and_five.py`: tests/test_mixed_day_sweep_five_hundred_and_five.py — mixed day sweep 505, snow and ice.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty.py`: tests/test_mixed_day_sweep_five_hundred_and_forty.py — mixed day sweep 540, pigs.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py — mixed day sweep 548, compost.
