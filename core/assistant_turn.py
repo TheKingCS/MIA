@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 563: seed starting (the model's): core/crop_growing's older heat mat, seed-starting mix and
+    # seeds-that-didn't-come-up rows (the last widened for "why aren't my seeds sprouting")
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) use a (?:seedling )?heat mat|why (?:aren'?t|are not|won'?t|didn'?t|haven'?t) (?:my |the |our )?seeds? (?:sprouting|sprouted|sprout|germinating|germinated|germinate|coming up|come up|came up)|what(?:'s| is) (?:a )?seed[- ]starting (?:mix|soil))\s*[?.!]*\s*$", re.I), True),
     # sweep 562: sharpening (the model's): core/equipment_rules' older whetstone row (widened for soaking one)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should|do|does) (?:i|we|you|it) (?:need to |have to )?soak (?:my |the |a |our )?(?:whet ?stone|water ?stone|sharpening stone)(?: first| before (?:using it|i use it|sharpening))?\s*[?.!]*\s*$", re.I), True),
     # sweep 561: the coop (the model's): core/animal_facts' older bedding, deep litter, hardware cloth and no-heat rows

@@ -2400,7 +2400,9 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
      "(purple-brown patches on the canes, often from pruning wounds; cut them out below the damage, thin for air, "
      "prune in dry weather), cane borers (a wilted tip with two rings of punctures: cut 6 in below), or wet roots "
      "(root rot: they want raised beds or well-drained soil)."),
-    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|are not|never) (?:come up|coming up|sprout\w*|germinat\w*|grow\w*)\b",
+    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|are not|never) (?:come up|coming up|sprout\w*|germinat\w*|grow\w*)\b"
+     r"|\bwhy (?:aren'?t|are not|won'?t|didn'?t|did not|haven'?t) (?:my |the |our )?seeds? (?:sprout\w*|germinat\w*|com\w* up)\b"  # sweep 563
+     r"|\bseeds? (?:not|aren'?t) (?:sprout\w*|germinat\w*|coming up)\b",
      "Seeds that didn't come up, the usual causes: soil too cold (beans, squash and corn rot below about 60 F), too "
      "deep (plant about twice the seed's width), the soil dried out while they sprouted (keep it evenly moist), "
      "a crust they couldn't push through, old seed (do a paper towel test: 10 seeds rolled in a damp towel for a "
