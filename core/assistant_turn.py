@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 550: canning (the model's): core/kitchen_making's new salt-free canning and canning-milk rows
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:safe|ok|okay) to can (?:\w+ )?without salt|can (?:i|we) can (?:milk|butter|cheese|cream|dairy))\s*[?.!]*\s*$", re.I), True),
     # sweep 549: woodworking (the model's): core/craft_rules' new joint-gap row and its older cutting board glue row
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what glue (?:should|do|can) (?:i|we) use (?:for|on) (?:a |the |my )?cutting boards?|how (?:do|can) (?:i|we) (?:fix|fill|hide|close) (?:a |the |that )?gaps? in (?:a |the |my )?(?:joint|miter|mitre|dovetail|glue ?line)s?)\s*[?.!]*\s*$", re.I), True),
     # sweep 548: compost (the model's): core/crop_growing's new seeded-weeds and wood-ash rows and its older
