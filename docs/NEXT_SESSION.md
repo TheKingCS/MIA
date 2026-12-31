@@ -7,6 +7,49 @@ docs/NEXT_SESSION.md". Update it at the end of each session.
 
 *Last updated: 2026-12-30 (the Valley look, from Zac's video)*
 
+**2026-12-30: "Add Work on MIA for 30 minutes to my habits" is a habit (Zac reported it became a mission).** Asking for
+it as a habit ("to my habits", "make ... a habit", "new habit: ...") now repeats daily without "every day", on Home's line
+and in the chat (core/day_line.as_habit, core/assistant_turn._habit_reply). Restart MIA to see it. A habit
+said weekly ("... every Monday to my habits") goes on the calendar weekly, and Home's Habits card still shows daily ones only.
+
+**2026-12-30: Home's one line names things, not sentences (Zac asked).** core/day_line.py: each sentence is its own
+thing, "that day" is the day of the thing before, "On January 9th, ..." gives its day to what follows, and `name_it`
+drops the asking ("add ... to my plan", "I am getting") and writes the title in Title Case. Still rules, never the
+model. Restart MIA to see it. A said day carries on through "then", and through
+"and" when a time follows ("work at 7am tomorrow and then dinner at 6"); after a plain comma it doesn't.
+
+**2026-12-30: meals out, looked up and logged (Zac asked).** "I ordered the 6 tenders meal with fried okra from Cracker
+Barrel" is logged item by item with calories, protein, carbs and fat (core/meal_lookup.py; Kitchen, Meal Log shows and
+edits them). Numbers come from what he logged there before, then his own search engine, then the USDA table's rows for
+that restaurant (an estimate). **For Zac: the online part can't run yet.** SearXNG isn't running here and Docker isn't
+installed (docs/ONLINE_LOOKUP.md). Tried and ruled out: DuckDuckGo shows her browser a human check, Cracker Barrel's
+site refuses automated reads, NYC's MenuStat stops at 2018 without Cracker Barrel. Another way is FatSecret's free API
+(needs his account; its terms on keeping numbers and whether restaurants are in the free tier aren't checked). Tested
+with the real model on sample results only, never against live search results.
+
+**2026-12-30: two things Zac reported.** The chat page (web/assistant.html) is now the window's height and only the
+conversation scrolls, so the text box and her header stay in view (web/concept.css, web/assistant.js `follow`); checked
+in Edge at PC, short and phone sizes, not on his real phone or the desktop window. My Directions said he had everything
+for a recipe when he didn't: it was saved with no ingredients, so nothing was missing.
+Such a recipe is now left out of every "you can make" answer (core/kitchen_manager.has_ingredients). **For Zac:** add its
+ingredients in Kitchen; restart MIA for the pantry fix.
+
+**2026-12-30, later: commands and homework for MIA (DEC-0308, Zac's ask).** Her coder now works in steps with four safe
+commands (core/coder_bench.py), and a failed exercise becomes homework: diagnosis, example, drill, redo, a check a week on
+(core/night_homework.py; the dev window's Night School panel; `python -m tools.night_school homework`). Tried live with
+her own model: one real exercise went from failing to 5 of 5, mostly because an edit that dropped a blank line used to be
+thrown away without telling her why. One real homework round (Claude's diagnosis, her drill, her redo) passed. **Check
+after the next nights:** homework.json fills, and the first checks a week later. Not built: a true sandbox (a separate
+Windows account or container); training her model on her own passed work (core/model_forge.py is where it would go).
+
+**2026-12-30: why Night School passed 0 lessons.** Zac noticed it. Most of December's failed lessons (11 of 15 graded)
+failed only on test_the_atlas_is_current, some with a Vosk log line miscounted as a failed test: her coder has no
+tools, so she could never regenerate docs/ATLAS.md. Now the lab does it (core/dev_lab.refresh_atlas), through merges and
+undos too; only test files count as failures; lessons telling her to run that command aren't given back to her; and what
+she picked on recent nights ranks lower (dev.stuck had held every night). Old grades are left as they were. **Check
+after the next night:** `python -m tools.night_school`. Left: her four stuck tasks (T-0017, T-0035, T-0036, T-0041) are
+Claude's claims waiting on Zac, the glasses or real use, so they need releasing or marking blocked.
+
 **2026-12-30: new assets get their maintenance schedule by themselves (DEC-0307).** Zac added a car and it
 had no upkeep. Now a new vehicle, tool or appliance is looked up within a couple of minutes (core/asset_upkeep.py,
 core/upkeep_lookup.py): the carmaker's own intervals by model year, else a page found with SearXNG, else what's typical,

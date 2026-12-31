@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2370 files, 497,967 lines; 2370 files describe themselves; 26,383 of 26,529 classes and functions are documented.
+2376 files, 500,349 lines; 2376 files describe themselves; 26,525 of 26,671 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-901 files, 277,339 lines; 13,187 of 13,265 classes and functions documented
+904 files, 278,984 lines; 13,271 of 13,349 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -191,6 +191,7 @@
 - `core/clock.py`: One clock for MIA (LS-07, DEC-0284; `docs/mia_os/MIA_COGNITIVE_ARCHITECTURE.md` §6). Before it, 168 files in `core/` each asked the machine for a naive local time. New code asks here instead: `now()`: the time in his zone, aware of it; `today()`: the day as he means it; `week_of(day)`: Monday to Sun
 - `core/closet_actions.py`: Smart Closet's actions (DEC-0162, core/smart_closet.py) on the action contract: proposed in plain words, approved, run, undoable.
 - `core/code_atlas.py`: Documentation for everything MIA is made of (DEC-0104, Zac 2026-11-06: "every line of code ... should have documentation that explains what it is and what it does and how it does it, so that if MIA ever needed to redo this entire process herself, she could. And this should be an ongoing thing").
+- `core/coder_bench.py`: The commands MIA's own coder may run while she works (DEC-0308; Zac, 2026-12-30: "MIA needs to be able to run commands but in a safe way that doesn't break her if she does something wrong").
 - `core/communication_gate.py`: "Know when to speak", slice C of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the one path every proactive (unprompted) message from MIA goes through, so a context-aware assistant never turns into a nag.
 - `core/component_manager.py`: Backs the Component DB (modules/workshop/module.py) — docs/ROADMAP.md milestone 8.3. Same persisted-JSON pattern as core/inventory_manager.py: data/components.json, a dataclass with to_dict/from_dict, a manager class wrapping load/save.
 - `core/condition_watch.py`: "Tell me when..." (brainstorm round 16, 2026-11-25): a condition in his own world he asks her to watch, checked in code every day and said through the communication gate when it comes true. World Intelligence watches the news (core/world_intel); this watches his own records and his forecast:
@@ -482,6 +483,7 @@
 - `core/market_eve.py`: The day before a market day (Jarvis brainstorm round 2; Zac, 2026-11-23: "my businesses skills ... automation"): when he has a market day set for tomorrow (core/business_book.py MarketDay, still open), one message through the gate with what to bring: for each good, how many usually sell and so how m
 - `core/market_offer.py`: "What can I sell at the farmers market?" from what he has (Zac's goal, 2026-12-01: making money and producing things; a live sweep: the model offered a sheet of plywood). One list across the apps that each keep part of it, each from its own records, nothing guessed:
 - `core/material_manager.py`: MIA Home's fabrication-materials inventory — the first concrete slice of the proposed `mia_home_schema.sql`'s `materials` table (see `docs/VISION.md`'s "MIA Home's expanded scope" section), adapted to this project's persisted-JSON-manager convention rather than adopting SQLite, per the user's explic
+- `core/meal_lookup.py`: A meal out, said in his words, logged item by item with its nutrition looked up (Zac, 2026-12-30: "if I said I ordered the 6 tenders meal with fried okra, hashbrown casserole, and dumplings from cracker barrel she should be able to find out the protein, calories, etc").
 - `core/meal_plan.py`: The week's meals (DEC-0020, docs/KITCHEN_FITNESS_PLAN.md phase 3): what's planned each day, the prep sessions that cook ahead, the nutrition the plan adds up to against the person's targets, a shopping list for the whole week, and a suggested week from the person's own recipes. The plan is the perso
 - `core/meals_said.py`: What he ate, said in his words and kept in his food log (core/fitness_manager.py), in code (the seventeenth live sweep, 2026-12-01: "had 2 eggs and toast for breakfast" was the model looking for a recipe by that name):
 - `core/meaning.py`: Comparing what someone said with example sentences by meaning, not by the words they share (DEC-0052; docs/TOOL_CALLING_RESEARCH.md R2). A small local embedding model on the home computer's Ollama (`llm.embed_model`, default nomic-embed-text) turns each sentence into a vector; the nearest example wi
@@ -533,6 +535,7 @@
 - `core/needs_now.py`: The front of "catch me up" (brainstorm 2.1, `docs/future/JARVIS_BRAINSTORM.md`; Zac, 2026-11-23: "aware"): before the life state's wins and friction, what needs him first, what she's holding for him, and what she did on her own, each from the record it lives in, worked out in code; the model only sa
 - `core/net_worth_history.py`: Net worth over time, for the line on Money's Overview (DEC-0113, the design canvas's Money artboard: "net worth, +$X this month, and its line"). MIA only ever knew net worth *now* (core/finance_summary.py's `_net_worth`: each linked account's latest total plus property equity); this keeps one point 
 - `core/news_actions.py`: Good News Radio's buttons (core/good_news.py), so the radio is fully used without voice as well as with it (Zac, 2026-11-10; DEC-0125). Its page (web/news.html) turns it on and off, starts today's episode, follows a story or stops, and marks one misleading, each through one of these actions, and eac
+- `core/night_homework.py`: MIA's homework: what happens after she fails a Night School exercise (DEC-0308; Zac, 2026-12-30: "when she fails a test what kind of help is she getting to do better next time, she needs like homework or something, and structure to follow"). Before this, a failed exercise was thrown away with a two-
 - `core/night_school.py`: Night School (DEC-0100; Zac, 2026-11-06: "MIAs night school module where she spends time every night with Claude learning how to build herself into the best version of herself, doing tests, building her skills and proving her capabilities. I want that happening asap."). The full design is `docs/NIGH
 - `core/notification_manager.py`: A system-wide notification service any module can raise an alert through — low battery, backup complete, a medication reminder, a weather warning, etc. — without needing to know anything about how notifications are displayed.
 - `core/nutrition.py`: A recipe's nutrition facts per serving (DEC-0020): what the person typed into the recipe wins, nutrient by nutrient; the rest is worked out from its ingredients with MIA's built-in food table (core/food_table.py). Each answer says where it came from, so a screen can show "from your recipe" or "worke
@@ -912,7 +915,7 @@
 
 ## server/: the web and phone API over the engine
 
-2 files, 5,668 lines; 73 of 73 classes and functions documented
+2 files, 5,683 lines; 74 of 74 classes and functions documented
 
 - `server/__init__.py`: MIA's fourth interface tier (Mobile access, Phase 1 — 2026-09-12), sibling to core/, gui/, modules/: a small local HTTP API + static PWA, consuming core/ the same way gui/ does. See server/app.py's own docstring for the full design.
 - `server/app.py`: The Mobile access Phase 1 API (see the "Mobile access, Phase 1" plan, 2026-09-12): a small FastAPI app proving the Web Push pipeline end-to-end (login -> get VAPID public key -> subscribe -> send a test push), plus a bare static PWA shell. Deliberately minimal — no real dashboard endpoints yet; that
@@ -1147,7 +1150,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-50 files, 5,607 lines; 170 of 170 classes and functions documented
+50 files, 5,617 lines; 170 of 170 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
@@ -1202,7 +1205,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1046 files, 135,025 lines; 10,803 of 10,871 classes and functions documented
+1049 files, 135,654 lines; 10,860 of 10,928 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1323,6 +1326,7 @@
 - `tests/test_classroom_module.py`: Unit tests for modules.classroom.module's pure functions, same style as tests/test_pathway_tool.py (no Qt event loop, no fixtures).
 - `tests/test_clock.py`: LS-07 (DEC-0284): one clock. Now is aware of his zone (his setting, else the computer's), tests can freeze it, the week runs Monday to Sunday, and the day a phrase means is worked out in code: the words life notes already knew, "in N days/weeks/months", month-name and ISO dates, and "the first Satur
 - `tests/test_code_routes_corpus.py`: MIA's code routes (the answers taken in code before the model: a course's lesson, a materials list, a course's next lesson, days of water, a reminder on a day or every week, a drill, a first-aid how-to, a lab to build or simulate) each take only what they're for. Review after review (2026-11-25) fou
+- `tests/test_coder_bench.py`: The commands MIA's coder may run, and that a mistake in one can't reach her (DEC-0308, core/coder_bench.py), and the coder working in steps with them (core/mia_coder.py): it sees what a test said and puts it right.
 - `tests/test_communication_gate.py`: Slice C, "Know when to speak" (core/communication_gate.py): every rule with a fake clock, the persisted gate with delivery and deferral, the daily checks routed through it, a scripted day, and the learned pace per kind of message that replaced the fixed daily cap (DEC-0171).
 - `tests/test_component_manager.py`: Unit tests for core.component_manager. Isolates _DATA_DIR/_COMPONENTS_FILE into a tmp_path scratch area (same monkeypatch pattern as test_inventory_manager.py's isolated_paths).
 - `tests/test_condition_watch.py`: "Tell me when..." (core/condition_watch.py, 2026-11-25): his words read in code into a watch on tonight's low, tomorrow's rain, a pantry item, the feed or his supplies; checked each day and said once through the gate (every day it's true when he said "whenever"); kept in his own folder, added and st *(1 undocumented)*
@@ -1718,6 +1722,7 @@
 - `tests/test_material_list_is_a_lookup.py`: A materials question is a lookup (core/main_thread.call_changes, core/tool_loop._wants_change; live check, 2026-11-25: "what do I need to build garage shelves 8 feet wide?" reached for material_list, was taken for a change, and the model answered with quantities of its own): material_list and cut_li
 - `tests/test_material_manager.py`: Unit tests for core.material_manager. Isolates _DATA_DIR/_MATERIALS_FILE into a tmp_path scratch area, same monkeypatch pattern as test_component_manager.py's isolated_paths. materials_needing_restock() is also tested directly as a pure function (no filesystem I/O), same reasoning as every other pur
 - `tests/test_materials_reply.py`: A materials question with its structure and size answered in code (core/assistant_plan_actions.materials_reply; live check, 2026-11-25: "how many fence posts for 200 feet?" reached find_plans, and once the model said "2 posts" for 100 feet): the calculators' list, never saved; with no size, the size
+- `tests/test_meal_lookup.py`: A meal out said in his words (core/meal_lookup.py; Zac, 2026-12-30): read into its items, each one's nutrition from what he logged before, his own search engine (stood in for here: no test goes online) or the built-in table, checked in code, logged as one undoable action, and shown in the Kitchen's 
 - `tests/test_meal_plan.py`: Meal plans, prep and the shopping list (core/meal_plan.py, DEC-0020), with their actions (meal.*) and missions. Placeholder recipes and values.
 - `tests/test_meals_said.py`: The seventeenth live sweep (2026-12-01): "had 2 eggs and toast for breakfast" is logged in his food log by name (core/meals_said.py), with calories only as he says them or from his own recipe, "I had a great time for lunch" is never food, and "what have I eaten today?" reads his day back. Placeholde
 - `tests/test_measuring.py`: A check passed by his measurements (core/measuring.py; INTERACTIVE_LABS_PLAN step 4): lengths read the way he says them, each "meant at got" pair judged in code against the check's own tolerance, the attempt kept on his path with how many were within, and by voice through learning_check; the carpent
@@ -1770,7 +1775,8 @@
 - `tests/test_net_worth_voice.py`: "What's my net worth?" by voice (get_net_worth): the Money page's figure (linked accounts and property equity), each part named, his other debts taken off too since that figure leaves them out, and nothing to add up said plainly, never a made-up zero.
 - `tests/test_next_cut.py`: A plan's cut list read one cut at a time in the shop (next_cut): the plan he names, then "next cut" walking on from where he is, the last one said, "start the cuts over", a plan with no cuts or none named answered plainly, going back to a plan carrying on, a finished one named starting again, a vagu
 - `tests/test_next_lesson_reply.py`: "What's my next guitar lesson?" answered in code, read only (core/assistant_path_actions.next_lesson_reply; live sweep, 2026-11-25): a course named and started gets its next step from his own path, one not started says so and how to start it, a course named by its id as a word counts ("my next money
-- `tests/test_night_school.py`: Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never merges, and her picks are scored against her teacher's before she's trusted to choose.
+- `tests/test_night_homework.py`: MIA's homework (DEC-0308, core/night_homework.py): a failed exercise comes back with a diagnosis, a worked example and a drill, is done again, and counts as learned only on a later check with no help; and a night does it first.
+- `tests/test_night_school.py`: Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never merges, and her picks are scored against her teacher's before she's trusted to choose, and
 - `tests/test_nineteenth_sweep.py`: The nineteenth live sweep (2026-12-01): "grow all our vegetables" is the garden plan, "when do I start the seeds?" his seed-starting dates from his frost (core/planting_now.say_seed_starting), raising pigs their feed, weeks and cost (core/homestead_estimates.pig_plan) with "when are they ready?" aft
 - `tests/test_ninetieth_sweep.py`: A making-money sweep (2026-12-02): "how do I make money on a homestead?", "how can I make money from my land?" and "what's the most profitable thing to grow on an acre?" went to the model; now they're core/enterprise_sums.best_bets: the usual ways a homestead earns, quickest first, each pointing at 
 - `tests/test_ninety_eighth_sweep.py`: A daily-records sweep (2026-12-02): "when is my next bill due?", "when is my electric bill due?" and "what bills are due this week?" went to the model; now they reach list_bills, his bills' own due dates, most urgent first. The bare "what bills are due?" stays the model's (the everyday corpus).
@@ -2253,7 +2259,7 @@
 
 ## web/: the web front end (the phone, the glasses, the desktop's web view)
 
-133 files, 25,764 lines
+133 files, 25,847 lines
 
 - `web/about.js`: about.js — About MIA (claude, 2026-11-08, DEC-0142). Renders MIA.about() (core/web_about.py): what she is, her real scale as tiles, what she's working on, what she's trained for (each specialty read from the code that makes it true), how her apps are doing on this device (DEC-0057: working, partly, 
 - `web/achievements.js`: achievements.js — the Achievements page (claude, 2026-11-24, the game layer). Renders MIA.achievements() (core/achievement_cards.py): how many are unlocked, the structures built (and still to build), each chain's progress toward its next tier, and the log of every unlock, newest first. A row in the 
