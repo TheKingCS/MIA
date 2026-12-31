@@ -626,6 +626,17 @@ RULES = (
      "(wipe the rim, check it for nicks, right headspace, the full time again), or put them in the fridge and eat them "
      "within a few days, or freeze them. Usual causes: food or grease on the rim, the wrong headspace, an old or reused "
      "lid, a band too tight or loose, or cutting the processing time short. Never store an unsealed jar on the shelf."),
+    # sweep 550: canning without salt and canning milk (the model's)
+    (r"\b(?:can|canning|pickl\w*)\b[^?]*\b(?:without|no|less|low) (?:the )?salt\b|\bsalt[- ]free\b[^?]*\bcann\w*\b|\bleave (?:out )?the salt\b[^?]*\bcann\w*\b",
+     "Canning without salt: yes for vegetables, meat, tomatoes and fruit: the salt in those recipes is only for "
+     "flavor, so leave it out and the processing time stays the same. Not for fermented pickles and sauerkraut, "
+     "where salt is what keeps them safe, or quick pickles, whose brine you shouldn't change; salt-free pickle "
+     "recipes from a tested source are made for it. Use canning or pickling salt, not table salt, when you do add it."),
+    (r"\bcan (?:i|we|you) (?:can|pressure can|water bath) (?:milk|dairy|cheese|butter|cream)\b|\bcanning (?:milk|dairy|cheese|butter|cream)\b",
+     "Canning milk, butter, cream or cheese at home: no. There's no tested safe process for them (the fat shields "
+     "bacteria and botulism spores from the heat), so the USDA and the National Center for Home Food Preservation "
+     "say don't. Freeze milk and butter, make hard cheese that ages, or keep shelf-stable powdered or store-canned "
+     "milk for the pantry."),
     (r"^(?![^?]*\b(?:grease|nails|screws|bolts|tupperware|containers?)\b)[^?]*?(?:\b(?:reuse|re-use|use again|second "
      r"time)\b[^?]*\b(?:canning )?lids?\b|\blids?\b[^?]*\b(?:reuse|re-use|again)\b)",
      "Canning lids: never reuse the flat lids for canning (the sealing compound only seals once, and a failed seal is "
