@@ -369,7 +369,8 @@ BEES_HOW = (
 )
 BEES = (
     (r"\b(?:start\w*|get\w* (?:into|started)|begin\w*|new to)\b[^?]*\bbee ?keep\w*\b|\bhow (?:do|can|should) (?:i|we) "
-     r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b",
+     r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b|"
+     r"\bhow (?:do|can|should) (?:i|we) (?:start|set up) (?:a |my |our |the )?(?:first )?(?:bee ?hive|honey ?bee hive|hive of bees)\b",  # a beehive: sweep 559
      "Starting with bees: join a local beekeepers' club first (a mentor and your area's timing are worth more than "
      "any book) and take its beginner class in winter. Order bees early (packages and nucs sell out by late winter) to "
      "arrive in spring as the first flowers bloom; two hives let you compare them and share frames. Gear: hives (a "
@@ -377,6 +378,14 @@ BEES = (
      "Site them in morning sun, out of the wind, near water and away from paths. Expect no honey the first year. "
      "Check your town's and state's rules (some require registering hives). Anyone allergic to stings sees a doctor "
      "about an epinephrine plan first. Ask \"how much does it cost to start a beehive?\" for the costs."),
+    # sweep 559: which bees for a beginner (the model's)
+    (r"\b(?:best|good|which|what)\b[^?]*\b(?:bee|honey ?bee)s? (?:breed|race|kind|type|strain)s?\b|\b(?:beginner|first)\b[^?]*\b(?:bee|honey ?bee)s? (?:breed|race|kind|type|strain)s?\b|"
+     r"\b(?:which|what) (?:kind of |type of )?bees\b[^?]*\b(?:beginner|start\w*|first)\b|\bitalian\b[^?]*\bcarniolan\b|\bcarniolan\b[^?]*\bitalian\b",
+     "Bees for a beginner: Italians are gentle, build up fast and make a lot of honey, but eat through stores in winter "
+     "and can rob. Carniolans are gentle too, winter on less and build up quickly in spring, but swarm readily. Both "
+     "are easy for a first year; Carniolans suit long, cold winters. Bees from a local breeder, or a survivor or "
+     "mite-resistant line (Russians, VSH), are used to your area. Buy them as a nuc if you can: a small colony with "
+     "a laying queen and drawn comb gets going faster than a package."),
     (r"\b(?:mite count|count\w* (?:the )?mites|alcohol wash|sugar roll)\b|\b(?:check|test|monitor)\w*\b[^?]*\bvarroa\b",
      "A mite count (an alcohol wash, the most accurate): take about half a cup of bees (about 300) off a brood frame, "
      "never the queen (find her, or check the frame first), into a jar with rubbing alcohol or windshield washer "

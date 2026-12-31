@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 559: bees (the model's): core/animal_facts' new beginner-bees row, its older starting-with-bees (widened
+    # for a beehive) and beekeeping-gear rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:start|set up) (?:a |my )?(?:first )?(?:bee ?hive|honey ?bee hive)|do (?:i|we) (?:need|have) to wear a bee (?:suit|veil)|what(?:'s| is) (?:a |the )?(?:good |best )?(?:beginner |first )?(?:bee|honey ?bee) (?:breed|race|kind|type)(?: for (?:a )?beginners?)?|what (?:kind of|type of) bees should (?:i|we) (?:start with|get))\s*[?.!]*\s*$", re.I), True),
     # sweep 558: soil (the model's): core/crop_growing's older start-a-garden (widened for from scratch), raised bed
     # fill and raise-pH rows (widened for how much lime)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) start (?:a |my |our )?(?:vegetable |veggie |new )?garden(?: from scratch| for the first time)?|what (?:soil|dirt) (?:should|do|can) (?:i|we) (?:put|use) in (?:a |my |the )?raised beds?|how much (?:garden )?lime (?:should|do) (?:i|we) (?:add|put down|use|spread)(?: (?:to|on) (?:my |the )?(?:garden|soil|lawn))?)\s*[?.!]*\s*$", re.I), True),
