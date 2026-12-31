@@ -5,7 +5,8 @@
  * recorder (the mono 16-bit WAV MIA's voice path expects) and sent with
  * MIA.voice. Her spoken reply plays when her computer has a voice.
  * Every answer of hers has Copy; Summary and Export take the whole
- * conversation out of the chat (core/conversation_export.py).
+ * conversation out of the chat (core/conversation_export.py). Only the
+ * conversation scrolls (web/concept.css), so the text box stays in view.
  */
 (function () {
   "use strict";
@@ -14,11 +15,20 @@
   const params = new URLSearchParams(location.search);
   const SUGGESTIONS = ["What should I focus on today?", "What's due this week?", "How are my finances?", "What did I get done?"];
 
+  // Scrolls the conversation, never the page, to its newest: the end of it, or the top of `from` (her answer) when
+  // what follows from there is taller than the window, so a long answer is read from its first line.
+  function follow(from) {
+    const log = $("log");
+    const end = log.scrollHeight - log.clientHeight;
+    const top = from ? log.scrollTop + from.getBoundingClientRect().top - log.getBoundingClientRect().top - 14 : end;
+    log.scrollTo({ top: Math.min(end, top), behavior: "auto" });
+  }
+
   function bubble(who, text) {
     const b = el("div", { class: "chat-bubble " + who }, who === "mia" ? el("span", { class: "chat-who", "aria-hidden": "true" }, el("span", { class: "brand-reactor" })) : null,
       el("p", {}, text));
     $("log").append(b);
-    b.scrollIntoView({ block: "end", behavior: "smooth" });
+    follow();
     return b.querySelector("p");
   }
 
@@ -74,6 +84,7 @@
       orb("offline", "Can't Reach MIA");
     }
     reply.parentElement.classList.remove("thinking");
+    follow(reply.parentElement);
   }
 
   // ------------------------------------------------------------ voice (the shared recorder, web/shell.js)
@@ -106,6 +117,7 @@
       MIAShell.refresh();
     } catch (e) { reply.textContent = e.message; orb("offline", "Can't Reach MIA"); }
     reply.parentElement.classList.remove("thinking");
+    follow(reply.parentElement);
   }
   function note(text) { $("note").textContent = text; $("note").hidden = !text; }
 
@@ -141,6 +153,7 @@
             await MIA.continueChat(id);
             $("log").replaceChildren(...c.messages.slice(-12).map(past));
             toggleHistory(false);
+            follow();
             say("Picked back up: " + c.title);
           } catch (e) { say(e.message); }
         } }, "Pick It Back Up"),
@@ -169,7 +182,6 @@
     box.hidden = false;
     box.replaceChildren(el("div", { class: "chat-history-head" }, el("p", { class: "pw-label" }, title),
       el("button", { type: "button", class: "btn btn-quiet btn-small", onclick: () => { box.hidden = true; } }, "Close")), ...body);
-    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   async function showSummary(id, title) {
     const text = el("p", { class: "chat-summary dim" }, "Reading the whole conversation…");

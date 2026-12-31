@@ -244,12 +244,27 @@ body[data-app] .hero {
 /* ---------------------------------------------------------------- MIA Assistant (the concept's chat) */
 /* The conversation uses the width there is (docs/specs/CONVERSATION.md, 11A): the page has no cap of its own, and
    one message stops at a width a line can still be read across. */
-.chat-main { max-width: none; display: flex; flex-direction: column; min-height: calc(100vh - 40px); }
+/* The page is exactly the window's height and only the conversation scrolls, so her header and the text box are always
+   in view (Zac, 2026-12-30: he had to scroll down to the text box, and her first message went off the top). The body
+   is a column so a banner above the page (stopped, offline) takes its height from the conversation; not while the
+   sign-in or setup form shows (#app hidden), which may be taller than the window. */
+body[data-app="assistant"]:has(> #app:not([hidden])) { display: flex; flex-direction: column; box-sizing: border-box;
+  margin-block: 0; padding-block: 8px; height: 100vh; height: 100dvh; }
+body[data-app="assistant"] > #app:not([hidden]) { flex: 1 1 0; min-height: 0; width: 100%; grid-template-rows: minmax(0, 1fr); }
+body[data-app="assistant"] > #app > .side { height: 100%; }
+.chat-main { max-width: none; display: flex; flex-direction: column; min-height: 0; padding-bottom: 16px; }
+.chat-main > * { flex: none; }
+.chat-main > .chat-history { flex: 0 1 auto; min-height: 0; }
+/* What floats at the bottom stays clear of the text box: a short message sits above it, the song's bar below it. */
+body[data-app="assistant"] #mia-status { bottom: 88px; }
+@media (min-width: 861px) { body[data-app="assistant"].has-now-playing .chat-main { padding-bottom: 92px; }
+  body[data-app="assistant"].has-now-playing #mia-status { bottom: 164px; } }
 .chat-head { display: flex; gap: 12px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(var(--mod-rgb), 0.2); }
 .chat-head h1 { margin: 0; font-size: var(--text-lg); }
 .chat-head p { margin: 2px 0 0; }
 .chat-head .home-badge { text-decoration: none; }
-.chat-log { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 0; overflow-y: auto; }
+.chat-main > .chat-log { flex: 1 1 0; min-height: 96px; display: flex; flex-direction: column; gap: 10px; padding: 14px 0; overflow-y: auto; overscroll-behavior: contain; }
+.chat-log > * { flex: none; }
 .chat-bubble { display: flex; gap: 8px; align-items: flex-start; max-width: min(88%, 1100px); }
 .chat-bubble.mia { flex-wrap: wrap; }
 .chat-bubble.mia > p { flex: 0 1 auto; min-width: 0; max-width: 100%; }
@@ -269,7 +284,7 @@ body[data-app] .hero {
 .chip-button { border: 1px solid rgba(var(--rgb-ok), 0.35); background: rgba(var(--rgb-panel), 0.85); color: var(--text-dim);
   border-radius: 999px; padding: 6px 12px; font: var(--text-sm) var(--font); cursor: pointer; }
 .chip-button:hover { color: var(--text); border-color: rgba(var(--rgb-ok), 0.7); }
-.chat-form { display: flex; gap: 8px; align-items: center; position: sticky; bottom: 0; padding: 8px 0; }
+.chat-form { display: flex; gap: 8px; align-items: center; padding: 8px 0; }
 .chat-form input { flex: 1; min-height: 48px; border-radius: 999px; border: 1px solid rgba(var(--rgb-ok), 0.35);
   background: rgba(var(--rgb-panel), 0.95); color: var(--text); padding: 10px 18px; font: var(--text-md) var(--font); }
 .chat-mic { width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer; font-size: 20px;
@@ -278,9 +293,12 @@ body[data-app] .hero {
 @keyframes mic-pulse { 50% { box-shadow: 0 0 26px rgba(var(--rgb-bad), 0.8); } }
 @media (prefers-reduced-motion: reduce) { .chat-mic.listening { animation: none; } }
 @media (max-width: 860px) {
-  .chat-main { min-height: calc(100vh - 110px); }
-  .chat-form { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .chat-main { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body[data-app="assistant"] #mia-status { bottom: calc(152px + env(safe-area-inset-bottom)); }
+  body[data-app="assistant"].has-now-playing #mia-status { bottom: calc(232px + env(safe-area-inset-bottom)); }
 }
+/* Little height (a phone with its keyboard up): the suggestions give their room to the conversation. */
+@media (max-height: 520px) { .chat-main > .chat-chips { display: none; } }
 
 /* ---------------------------------------------------------------- Apps (the concept's tile grid) */
 .apps-head { display: flex; justify-content: space-between; align-items: flex-start; margin: 4px 0 14px; }
