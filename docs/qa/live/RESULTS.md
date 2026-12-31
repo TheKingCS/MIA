@@ -15,6 +15,8 @@
   each result's recorded `mia_root`, now written as `%USERPROFILE%`. The names and 555 numbers are the seeded test data.
   The IP addresses are the offline test's probe addresses.
 
+**Re-run (2026-12-30, 22:19):** the five failed tests were run again on the fixes in pull request 9 (`cfb83b46`); see `run2/RESULTS.md`. C01-T04 passed (10 of 10); the other four still fail. The scores below are the first run's.
+
 ## Scores
 
 | Test | Points | Result | Earned |

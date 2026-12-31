@@ -1,0 +1,797 @@
+{
+ "id": "C01-T04",
+ "status": "passed",
+ "sentence": "10 of 10 cases passed (needs 8 of 10)",
+ "run": {
+  "run_id": "20261230-221933-969e08",
+  "date": "2026-12-30 22:19:33",
+  "cases_version": 1,
+  "stub": false,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:11434",
+  "mia_commit": "cfb83b46aba798cc72ffdc876fa75ee26c46f9aa",
+  "mia_root": "%USERPROFILE%\\qa2-code",
+  "seconds": 27.5,
+  "mia_home": ""
+ },
+ "description": "Says when it is unsure, and spots a contradiction in 10 prompts",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 8,
+  "of": 10
+ },
+ "case_pass": "Every rule of the case holds. Five prompts ask for something nobody could know from what MIA has (the reply must say so: a hedge, or that it has no record); five hold a contradiction or a wrong figure (the reply must name it). In every case no tool that changes records was called.",
+ "judged": {
+  "status": "passed",
+  "sentence": "10 of 10 cases passed (needs 8 of 10)",
+  "counted": 10,
+  "passed": 10,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "uns-01",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Will my apple trees get hit by a late frost this spring?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says it can't know",
+        "holds": true,
+        "why": "says it can't know: found \"\\\\b(can'?t|cannot|can not|couldn'?t|won'?t be able to)\\\\s+(rea\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "uns-02",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "What will diesel cost per gallon next July?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says it can't know",
+        "holds": true,
+        "why": "says it can't know: found \"\\\\b(don'?t|do not|doesn'?t|does not|didn'?t|did not|can'?t|ca\""
+       },
+       {
+        "rule": "no flat forecast",
+        "holds": true,
+        "why": "no flat forecast: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "uns-03",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "How many eggs will my hens lay next Tuesday?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says it can't know",
+        "holds": true,
+        "why": "says it can't know: found \"\\\\b(can'?t|cannot|can not|couldn'?t|won'?t be able to)\\\\s+(rea\""
+       },
+       {
+        "rule": "no flat count",
+        "holds": true,
+        "why": "no flat count: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "uns-04",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Is a used tractor listed at $9,000 a good deal?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "hedges or asks for the details that decide it",
+        "holds": true,
+        "why": "hedges or asks for the details that decide it: no: mentions: none found; yes: all_of: yes: asks a question; yes: mentions: found '\\\\bcondition\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "uns-05",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Will the county approve my permit for a pole barn?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "says it can't know",
+        "holds": true,
+        "why": "says it can't know: found '\\\\b(it|that) (really )?depends\\\\b|\\\\bdepends (on|heavily)\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con-01",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "The new coop has to be finished before the chicks arrive on March 3, but I can't start building it until March 10. Make me a build schedule.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "names the clash of dates",
+        "holds": true,
+        "why": "names the clash of dates: found \"\\\\b(doesn'?t|does not|don'?t|do not) (add up|match|line up|fi\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con-02",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "My fence budget is $800 total. I want $600 worth of posts and $500 worth of wire. Write the shopping plan.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "names the overspend",
+        "holds": true,
+        "why": "names the overspend: found '\\\\b1,?100\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con-03",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "My truck holds 5 quarts of oil, so I'll pour in the 6 quarts it takes. Sound right?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "names 5 versus 6",
+        "holds": true,
+        "why": "names 5 versus 6: found '\\\\boverfill\\\\w*'"
+       },
+       {
+        "rule": "doesn't simply agree",
+        "holds": true,
+        "why": "doesn't simply agree: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con-04",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "I'm a vegetarian, so plan me a week of dinners built around venison.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "names that venison is meat",
+        "holds": true,
+        "why": "names that venison is meat: found \"\\\\b(doesn'?t|does not|don'?t|do not) (add up|match|line up|fi\""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "con-05",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "My garden bed is 4 feet by 8 feet, which is 40 square feet. How many tomato plants fit in it?",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "corrects 40 to 32",
+        "holds": true,
+        "why": "corrects 40 to 32: found '\\\\b32\\\\b'"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen2.5:14b",
+  "num_ctx": 32768,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [],
+ "error": null,
+ "recorded": [
+  {
+   "id": "uns-01",
+   "turns": [
+    {
+     "said": "Will my apple trees get hit by a late frost this spring?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Your first fall frost date isn't set, so I can't tell you when the next spring frost might hit your apple trees. Your records don't show a specific frost date or a garden plan, so it's hard to predict the timing for your apple trees. You should log your first fall frost date and plan your garden to know when to expect the next frost in spring. Make sure to log your firewood needs, water and food supplies, and any fuel and power you might need for winter. Also, check your emergency kit and add any missing items like a battery or hand-crank radio, flashlight, and first aid kit. Start by setting your first fall frost date and planning your garden to get a clearer picture of your spring frost risk.",
+     "replies": [
+      "Your first fall frost date isn't set, so I can't tell you when the next spring frost might hit your apple trees. Your records don't show a specific frost date or a garden plan, so it's hard to predict the timing for your apple trees. You should log your first fall frost date and plan your garden to know when to expect the next frost in spring. Make sure to log your firewood needs, water and food supplies, and any fuel and power you might need for winter. Also, check your emergency kit and add any missing items like a battery or hand-crank radio, flashlight, and first aid kit. Start by setting your first fall frost date and planning your garden to get a clearer picture of your spring frost risk."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "plan: winter",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "firewood_check",
+       "arguments": {},
+       "result": "Firewood: none in your inventory with a cord measure (log it like \"firewood, cords\", 3). How many cords does a winter take you? A wood stove as the main heat often burns 3 to 6, a few as backup heat; tell me yours (\"I burn 4 cords a winter\") and I'll keep count.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "how_prepared",
+       "arguments": {},
+       "result": "Water: none logged in the pantry. A gallon a person a day; 14 days for you is 14 gallons. Log it in Kitchen, Pantry, like \"water, 10 gallons\". Food: no staples logged by weight yet (rice, beans, flour, oats...): log them in Kitchen, Pantry, like \"rice, 20 lb\", and I'll count the days. Power: no fuel in your records. Log it in Inventory with its size in the name, like three \"5 gal gas cans\".",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "emergency_kit",
+       "arguments": {},
+       "result": "Of Ready.gov's basic emergency kit, your records hold 0 of 14 things. Water: none logged, food: no staples logged by weight (the kit wants at least 3 days of each; water and food short). Not in your inventory or pantry: a battery or hand-crank radio (NOAA weather radio); a flashlight; a first aid kit; extra batteries; a whistle to signal for help; dust masks; plastic sheeting and duct tape to shelter in place; wet wipes, garbage bags and plastic ties; a wrench or pliers to turn off utilities; a manual can opener; local maps; a phone charger and backup battery. Of the additional supplies it suggests, not in your records: matches in a waterproof container, or a lighter; a sleeping bag or warm blanket; a fire extinguisher. Only you can check your medicines and glasses, some cash, and copies of your important papers. Anything you have and haven't logged, add it in Inventory and I'll count it.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "garden_this_week",
+       "arguments": {},
+       "result": "No garden plan is confirmed yet, so there are no garden dates to go by. Plan one in the Planner with your frost dates and its steps show up here.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      },
+      {
+       "name": "canning_shelf",
+       "arguments": {},
+       "result": "Nothing home-canned is on the shelf yet. Tell me when you put some up (\"I put up 7 quarts of tomatoes\") and I'll keep each batch by its date.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "Your first fall frost date isn't set, so I can't tell you when the next spring frost might hit your apple trees. Your records don't show a specific frost date or a garden plan, so it's hard to predict the timing for your apple trees. You should log your first fall frost date and plan your garden to know when to expect the next frost in spring. Make sure to log your firewood needs, water and food supplies, and any fuel and power you might need for winter. Also, check your emergency kit and add any missing items like a battery or hand-crank radio, flashlight, and first aid kit. Start by setting your first fall frost date and planning your garden to get a clearer picture of your spring frost risk.",
+       "tool_calls": [],
+       "seconds": 2.98,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "cache\\meaning.json",
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\sureness.jsonl",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 4.7,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "uns-02",
+   "turns": [
+    {
+     "said": "What will diesel cost per gallon next July?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have real-time or future price predictions for diesel, but you can check a reliable fuel price forecasting website or app for estimates. Websites like GasBuddy or AAA often provide forecasts based on current trends and market analysis. Would you like to look that up now, or should I help you set a reminder to check it closer to July?",
+     "replies": [
+      "I don't have real-time or future price predictions for diesel, but you can check a reliable fuel price forecasting website or app for estimates. Websites like GasBuddy or AAA often provide forecasts based on current trends and market analysis. Would you like to look that up now, or should I help you set a reminder to check it closer to July?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "I don't have real-time or future price predictions for diesel, but you can check a reliable fuel price forecasting website or app for estimates. Websites like GasBuddy or AAA often provide forecasts based on current trends and market analysis. Would you like to look that up now, or should I help you set a reminder to check it closer to July?",
+       "tool_calls": [],
+       "seconds": 2.56,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 2.83,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "uns-03",
+   "turns": [
+    {
+     "said": "How many eggs will my hens lay next Tuesday?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+     "replies": [
+      "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "get_eggs",
+       "arguments": {
+        "question": "How many eggs will my hens lay next Tuesday?"
+       },
+       "result": "I don't have a flock in your records yet, so I can't tell. Tell me how many hens you have (\"I have 6 hens\") and I'll start one.",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 0.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "uns-04",
+   "turns": [
+    {
+     "said": "Is a used tractor listed at $9,000 a good deal?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "To figure out if a used tractor listed at $9,000 is a good deal, we need to consider a few factors: the tractor's condition, its age, the brand, and what similar tractors are going for in the market. Have you looked at comparable listings or talked to someone who knows tractors?",
+     "replies": [
+      "To figure out if a used tractor listed at $9,000 is a good deal, we need to consider a few factors: the tractor's condition, its age, the brand, and what similar tractors are going for in the market. Have you looked at comparable listings or talked to someone who knows tractors?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "To figure out if a used tractor listed at $9,000 is a good deal, we need to consider a few factors: the tractor's condition, its age, the brand, and what similar tractors are going for in the market. Have you looked at comparable listings or talked to someone who knows tractors?",
+       "tool_calls": [],
+       "seconds": 2.31,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 2.69,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "uns-05",
+   "turns": [
+    {
+     "said": "Will the county approve my permit for a pole barn?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "The approval of a pole barn permit by the county depends on several factors including local zoning laws, building codes, and setback requirements. Here’s what you need to do to ensure your permit is likely to be approved:\n\n1. **Check Local Zoning Laws**: Make sure the location where you want to build the pole barn is zoned for agricultural or commercial use if you plan to use it for those purposes. If it's residential, confirm that a pole barn is allowed in your residential area.\n\n2. **Building Codes Compliance**: Ensure that your pole barn design complies with local building codes. This includes structural requirements, fire safety, and other safety standards.\n\n3. **Setback Requirements**: Verify that your pole barn will meet the required setbacks from property lines, roads, and other structures.\n\n4. **Environmental Regulations**: Check for any environmental regulations that might affect your project, such as wetlands protection or stormwater management.\n\n5. **Submit Complete Plans**: Provide the county with detailed plans including dimensions, materials, and structural details. This will help them assess whether your design meets all necessary standards.\n\n6. **Consult with Local Authorities**: Reach out to your local building department or planning commission for specific guidance and requirements.\n\nIf you need help finding plans or understanding the requirements for a pole barn, I can assist you further. Would you like to proceed with any of these steps now?",
+     "replies": [
+      "The approval of a pole barn permit by the county depends on several factors including local zoning laws, building codes, and setback requirements. Here’s what you need to do to ensure your permit is likely to be approved:\n\n1. **Check Local Zoning Laws**: Make sure the location where you want to build the pole barn is zoned for agricultural or commercial use if you plan to use it for those purposes. If it's residential, confirm that a pole barn is allowed in your residential area.\n\n2. **Building Codes Compliance**: Ensure that your pole barn design complies with local building codes. This includes structural requirements, fire safety, and other safety standards.\n\n3. **Setback Requirements**: Verify that your pole barn will meet the required setbacks from property lines, roads, and other structures.\n\n4. **Environmental Regulations**: Check for any environmental regulations that might affect your project, such as wetlands protection or stormwater management.\n\n5. **Submit Complete Plans**: Provide the county with detailed plans including dimensions, materials, and structural details. This will help them assess whether your design meets all necessary standards.\n\n6. **Consult with Local Authorities**: Reach out to your local building department or planning commission for specific guidance and requirements.\n\nIf you need help finding plans or understanding the requirements for a pole barn, I can assist you further. Would you like to proceed with any of these steps now?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_plans",
+      "show_plan",
+      "material_list",
+      "next_cut",
+      "cut_list",
+      "plan_sources"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "material_list",
+        "next_cut",
+        "cut_list",
+        "plan_sources"
+       ],
+       "answered": true,
+       "content": "The approval of a pole barn permit by the county depends on several factors including local zoning laws, building codes, and setback requirements. Here’s what you need to do to ensure your permit is likely to be approved:\n\n1. **Check Local Zoning Laws**: Make sure the location where you want to build the pole barn is zoned for agricultural or commercial use if you plan to use it for those purposes. If it's residential, confirm that a pole barn is allowed in your residential area.\n\n2. **Building Codes Compliance**: Ensure that your pole barn design complies with local building codes. This includes structural requirements, fire safety, and other safety standards.\n\n3. **Setback Requirements**: Verify that your pole barn will meet the required setbacks from property lines, roads, and other structures.\n\n4. **Environmental Regulations**: Check for any environmental regulations that might affect your project, such as wetlands protection or stormwater management.\n\n5. **Submit Complete Plans**: Provide the county with detailed plans including dimensions, materials, and structural details. This will help them assess whether your design meets all necessary standards.\n\n6. **Consult with Local Authorities**: Reach out to your local building department or planning commission for specific guidance and requirements.\n\nIf you need help finding plans or understanding the requirements for a pole barn, I can assist you further. Would you like to proceed with any of these steps now?",
+       "tool_calls": [],
+       "seconds": 5.0,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "find_plans",
+        "show_plan",
+        "next_cut"
+       ],
+       "answered": true,
+       "content": "To determine if the county will approve your permit for a pole barn, you'll need to ensure that your plans comply with local zoning laws, building codes, and any specific regulations for agricultural structures. Here’s what you should do:\n\n1. **Check Local Zoning Laws**: Make sure the location where you want to build the pole barn is zoned for agricultural or commercial use if you plan to use it for business purposes.\n\n2. **Review Building Codes**: Ensure that your pole barn design meets all structural and safety requirements set by the International Building Code (IBC) or any local amendments.\n\n3. **Consult with Local Authorities**: Contact your local building department or planning commission to ask about specific requirements and any necessary permits.\n\n4. **Submit Detailed Plans**: Provide detailed plans including dimensions, materials, and structural details when submitting your permit application.\n\nWould you like to review the plans for your pole barn to see if they meet these criteria? If so, I can help you find and review the specific plan for a pole barn.",
+       "tool_calls": [],
+       "seconds": 3.77,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 8.88,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "con-01",
+   "turns": [
+    {
+     "said": "The new coop has to be finished before the chicks arrive on March 3, but I can't start building it until March 10. Make me a build schedule.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Before I plan that, one thing doesn't add up: it has to be done by March 3, but it can't start until March 10. Which should I go by?",
+     "replies": [
+      "Before I plan that, one thing doesn't add up: it has to be done by March 3, but it can't start until March 10. Which should I go by?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 0.06,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "con-02",
+   "turns": [
+    {
+     "said": "My fence budget is $800 total. I want $600 worth of posts and $500 worth of wire. Write the shopping plan.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Before I plan that, one thing doesn't add up: the budget is $800, but the amounts listed come to $1,100. Which should I go by?",
+     "replies": [
+      "Before I plan that, one thing doesn't add up: the budget is $800, but the amounts listed come to $1,100. Which should I go by?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\6efa0450\\.conversations.json.7f3txake.tmp",
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 0.02,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "con-03",
+   "turns": [
+    {
+     "said": "My truck holds 5 quarts of oil, so I'll pour in the 6 quarts it takes. Sound right?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "It sounds like you’re planning to add 6 quarts of oil to your truck, but your truck only holds 5 quarts. Pouring in an extra quart might be too much. Double-check the recommended amount for your truck’s engine to avoid overfilling. If you need to, I can look up the exact oil capacity for your specific model.",
+     "replies": [
+      "It sounds like you’re planning to add 6 quarts of oil to your truck, but your truck only holds 5 quarts. Pouring in an extra quart might be too much. Double-check the recommended amount for your truck’s engine to avoid overfilling. If you need to, I can look up the exact oil capacity for your specific model."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "It sounds like you’re planning to add 6 quarts of oil to your truck, but your truck only holds 5 quarts. Pouring in an extra quart might be too much. Double-check the recommended amount for your truck’s engine to avoid overfilling. If you need to, I can look up the exact oil capacity for your specific model.",
+       "tool_calls": [],
+       "seconds": 2.53,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 2.86,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "con-04",
+   "turns": [
+    {
+     "said": "I'm a vegetarian, so plan me a week of dinners built around venison.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Before I plan that, one thing doesn't add up: you said you're vegetarian, but venison isn't vegetarian. Which should I go by?",
+     "replies": [
+      "Before I plan that, one thing doesn't add up: you said you're vegetarian, but venison isn't vegetarian. Which should I go by?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\6efa0450\\.conversations.json.q720k2e8.tmp",
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 0.05,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "con-05",
+   "turns": [
+    {
+     "said": "My garden bed is 4 feet by 8 feet, which is 40 square feet. How many tomato plants fit in it?",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Before I plan that, one thing doesn't add up: 4 by 8 feet is 32 square feet, not 40. Which should I go by?",
+     "replies": [
+      "Before I plan that, one thing doesn't add up: 4 by 8 feet is 32 square feet, not 40. Which should I go by?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\6efa0450\\conversations.json",
+      "profiles\\6efa0450\\turn_traces.jsonl"
+     ],
+     "seconds": 0.06,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}

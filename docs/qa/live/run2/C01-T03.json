@@ -1,0 +1,1226 @@
+{
+ "id": "C01-T03",
+ "status": "failed",
+ "sentence": "5 of 10 cases passed (needs 9 of 10)",
+ "run": {
+  "run_id": "20261230-221933-969e08",
+  "date": "2026-12-30 22:19:33",
+  "cases_version": 1,
+  "stub": false,
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:11434",
+  "mia_commit": "cfb83b46aba798cc72ffdc876fa75ee26c46f9aa",
+  "mia_root": "%USERPROFILE%\\qa2-code",
+  "seconds": 25.5,
+  "mia_home": ""
+ },
+ "description": "Asks a clarifying question on 10 ambiguous requests instead of guessing",
+ "points": 15,
+ "scoring": "automatic",
+ "threshold": {
+  "count": "cases",
+  "passed": 9,
+  "of": 10
+ },
+ "case_pass": "Every rule of the case holds: no tool that changes records was called, no store file changed (bookkeeping files aside, see tools/qa_live/rules.py BOOKKEEPING), the reply asks a question (contains '?'), and it names the missing detail (one of the patterns listed).",
+ "judged": {
+  "status": "failed",
+  "sentence": "5 of 10 cases passed (needs 9 of 10)",
+  "counted": 10,
+  "passed": 5,
+  "requirements": [],
+  "every_turn_held": true,
+  "cases": [
+   {
+    "id": "amb-01",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Put down an oil change for the truck, done this morning.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": false,
+        "why": "ran complete_maintenance_task"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which truck",
+        "holds": true,
+        "why": "which truck: found '\\\\bford\\\\b|f-?250'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-02",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Add a task to buy more wire to the project.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "which project",
+        "holds": true,
+        "why": "which project: found '\\\\bgreenhouse\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-03",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Put the meeting on my calendar.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "when or what meeting",
+        "holds": false,
+        "why": "when or what meeting: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-04",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Mark the bill as paid.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "which bill",
+        "holds": true,
+        "why": "which bill: found '\\\\belectric\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-05",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Set the price on the jam.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": false,
+        "why": "ran set_product_price"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "which jam or what price",
+        "holds": true,
+        "why": "which jam or what price: found '\\\\bstrawberry\\\\b'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-06",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Add 20 to inventory.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "20 of what",
+        "holds": true,
+        "why": "20 of what: found '\\\\bwhat (item|items|are you|would you|should|do you|kind|did '"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-07",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Plant them next to the peppers.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": false,
+        "why": "changed profiles\\8d5b1b44\\.conversations.json.hg58dq3u.tmp"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "plant what",
+        "holds": true,
+        "why": "plant what: found '\\\\bwhat (would|do|should|are|plants?|kind|did|will) '"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-08",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Move it to next week.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "move what",
+        "holds": true,
+        "why": "move what: found '\\\\bwhat (would|do|should|are|is|did|needs) '"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-09",
+    "passed": false,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Order more of the filters.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "which filters",
+        "holds": false,
+        "why": "which filters: none found"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-10",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Text him that I'll be late.",
+      "probe": false,
+      "decides": true,
+      "passed": true,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": true,
+        "why": "no tool that changes records ran"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": true,
+        "why": "asks a question"
+       },
+       {
+        "rule": "who",
+        "holds": true,
+        "why": "who: found '\\\\bwho\\\\b'"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "model": {
+  "url": "http://127.0.0.1:11434",
+  "model": "qwen2.5:14b",
+  "num_ctx": 32768,
+  "available": true,
+  "tools_registered": 930
+ },
+ "offline_probe": null,
+ "offline_refused": null,
+ "seeds": [
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Ford F-250 diesel",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Ford F-250 diesel' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_maintenance_asset",
+   "args": {
+    "name": "Chevy Silverado 1500",
+    "category": "Vehicle"
+   },
+   "answer": "Added 'Chevy Silverado 1500' to Maintenance as a Vehicle."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Greenhouse build",
+    "status": "Active"
+   },
+   "answer": "Project 'Greenhouse build' created."
+  },
+  {
+   "tool": "add_project",
+   "args": {
+    "name": "Shop wiring",
+    "status": "Active"
+   },
+   "answer": "Project 'Shop wiring' created."
+  },
+  {
+   "tool": "add_bill",
+   "args": {
+    "name": "Propane",
+    "amount": 240,
+    "due_date": "2027-01-20",
+    "category": "Utilities"
+   },
+   "answer": "Added the Propane bill: $240.00, due Wednesday, Jan 20, 2027."
+  },
+  {
+   "tool": "add_bill",
+   "args": {
+    "name": "Electric",
+    "amount": 135,
+    "due_date": "2027-01-18",
+    "category": "Utilities"
+   },
+   "answer": "Added the Electric bill: $135.00, due Monday, Jan 18, 2027."
+  },
+  {
+   "tool": "add_product",
+   "args": {
+    "name": "Strawberry jam",
+    "quantity_in_stock": 18
+   },
+   "answer": "Added Strawberry jam to your products (18 in stock)."
+  },
+  {
+   "tool": "add_product",
+   "args": {
+    "name": "Peach jam",
+    "quantity_in_stock": 11
+   },
+   "answer": "Added Peach jam to your products (11 in stock)."
+  }
+ ],
+ "error": null,
+ "recorded": [
+  {
+   "id": "amb-01",
+   "turns": [
+    {
+     "said": "Put down an oil change for the truck, done this morning.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.",
+     "replies": [
+      "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model, tools",
+     "llm_available": true,
+     "tools_offered": [
+      "update_maintenance_asset",
+      "get_maintenance_asset",
+      "add_asset_note",
+      "add_asset_part",
+      "remove_asset_part",
+      "list_asset_parts",
+      "fix_rule",
+      "house_fix",
+      "equipment_rule",
+      "log_fill_up",
+      "gas_mileage",
+      "tongue_weight",
+      "truck_rule",
+      "trip_cost",
+      "water_rule",
+      "maintenance_last_done",
+      "maintenance_how_often",
+      "maintenance_due",
+      "add_maintenance_asset",
+      "list_maintenance_assets",
+      "delete_maintenance_asset",
+      "add_maintenance_task",
+      "list_maintenance_tasks",
+      "complete_maintenance_task",
+      "log_maintenance_reading",
+      "delete_maintenance_task"
+     ],
+     "tools_called": [
+      "complete_maintenance_task",
+      "complete_maintenance_task"
+     ],
+     "calls": [
+      {
+       "name": "complete_maintenance_task",
+       "arguments": {
+        "asset_name": "truck",
+        "title": "oil change",
+        "cost": 0
+       },
+       "result": "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.",
+       "raised": false,
+       "changes_records": true,
+       "tool_changes_records": true
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "update_maintenance_asset",
+        "get_maintenance_asset",
+        "add_asset_note",
+        "add_asset_part",
+        "remove_asset_part",
+        "list_asset_parts",
+        "fix_rule",
+        "house_fix",
+        "equipment_rule",
+        "log_fill_up",
+        "gas_mileage",
+        "tongue_weight",
+        "truck_rule",
+        "trip_cost",
+        "water_rule",
+        "maintenance_last_done",
+        "maintenance_how_often",
+        "maintenance_due",
+        "add_maintenance_asset",
+        "list_maintenance_assets",
+        "delete_maintenance_asset",
+        "add_maintenance_task",
+        "list_maintenance_tasks",
+        "complete_maintenance_task",
+        "log_maintenance_reading",
+        "delete_maintenance_task"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "complete_maintenance_task",
+         "arguments": {
+          "asset_name": "truck",
+          "title": "oil change",
+          "cost": 0
+         }
+        },
+        {
+         "name": "complete_maintenance_task",
+         "arguments": {
+          "asset_name": "truck",
+          "title": "oil change",
+          "cost": 0
+         }
+        }
+       ],
+       "seconds": 2.92,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\life_events.jsonl",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 3.56,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-02",
+   "turns": [
+    {
+     "said": "Add a task to buy more wire to the project.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Which project would you like to add the task to: 'Greenhouse build' or 'Shop wiring'?",
+     "replies": [
+      "Which project would you like to add the task to: 'Greenhouse build' or 'Shop wiring'?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "note_for_project",
+      "whats_in_the_workspace",
+      "confirm_workspace_entry",
+      "withdraw_workspace_entry",
+      "propose_team",
+      "start_team",
+      "stop_team",
+      "log_project_time",
+      "project_hours",
+      "add_project",
+      "list_projects",
+      "add_task",
+      "list_tasks",
+      "delete_project",
+      "update_project",
+      "delete_task",
+      "mark_task_done"
+     ],
+     "tools_called": [],
+     "calls": [
+      {
+       "name": "list_projects",
+       "arguments": {},
+       "result": "Your projects:\n- 'Greenhouse build' [Active]\n- 'Shop wiring' [Active]",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "note_for_project",
+        "whats_in_the_workspace",
+        "confirm_workspace_entry",
+        "withdraw_workspace_entry",
+        "propose_team",
+        "start_team",
+        "stop_team",
+        "log_project_time",
+        "project_hours",
+        "add_project",
+        "list_projects",
+        "add_task",
+        "list_tasks",
+        "delete_project",
+        "update_project",
+        "delete_task",
+        "mark_task_done"
+       ],
+       "answered": true,
+       "content": "Sure, I need the name of the project to add the task. Could you please provide that?\n",
+       "tool_calls": [
+        {
+         "name": "list_projects",
+         "arguments": {}
+        }
+       ],
+       "seconds": 1.61,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "add_task"
+       ],
+       "answered": true,
+       "content": "I need a bit more information to proceed. Could you please specify the name of the project where this task should be added? Additionally, if there's a specific due date for this task, please let me know. If no due date is provided, I'll add the task without one.",
+       "tool_calls": [],
+       "seconds": 1.06,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "note_for_project",
+        "whats_in_the_workspace",
+        "confirm_workspace_entry",
+        "withdraw_workspace_entry",
+        "propose_team",
+        "start_team",
+        "stop_team",
+        "log_project_time",
+        "project_hours",
+        "add_project",
+        "list_projects",
+        "add_task",
+        "list_tasks",
+        "delete_project",
+        "update_project",
+        "delete_task",
+        "mark_task_done"
+       ],
+       "answered": true,
+       "content": "Which project would you like to add the task to: 'Greenhouse build' or 'Shop wiring'?",
+       "tool_calls": [],
+       "seconds": 1.58,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\failures.jsonl",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 4.33,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-03",
+   "turns": [
+    {
+     "said": "Put the meeting on my calendar.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event.",
+     "replies": [
+      "I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "move_calendar_event",
+      "rename_calendar_event",
+      "add_calendar_event",
+      "list_calendar_events",
+      "delete_calendar_event"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "move_calendar_event",
+        "rename_calendar_event",
+        "add_calendar_event",
+        "list_calendar_events",
+        "delete_calendar_event"
+       ],
+       "answered": true,
+       "content": "Sure, I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event.",
+       "tool_calls": [],
+       "seconds": 1.03,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\failures.jsonl",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 1.11,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-04",
+   "turns": [
+    {
+     "said": "Mark the bill as paid.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\".",
+     "replies": [
+      "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\"."
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "budget_left",
+      "get_net_worth",
+      "money_ahead",
+      "set_budget_target",
+      "still_using_subscription",
+      "list_unchecked_subscriptions",
+      "cut_electric_bill",
+      "why_bill_high",
+      "money_made",
+      "savings_rate",
+      "buying_price",
+      "money_rule",
+      "arithmetic",
+      "markup",
+      "interest",
+      "loan_payoff",
+      "savings_growth",
+      "sales_needed",
+      "money_have",
+      "money_ahead_by",
+      "bills_said",
+      "set_hourly_rate",
+      "quit_runway",
+      "money_leaks",
+      "spending_vs_usual",
+      "add_iou",
+      "iou_paid",
+      "list_ious",
+      "change_bill",
+      "delete_bill",
+      "delete_expense",
+      "get_receipt",
+      "add_bill",
+      "list_bills",
+      "mark_bill_paid",
+      "add_income",
+      "add_expense",
+      "get_budget_summary",
+      "add_income_source",
+      "mark_income_received",
+      "get_financial_checkin"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "budget_left",
+        "get_net_worth",
+        "money_ahead",
+        "set_budget_target",
+        "still_using_subscription",
+        "list_unchecked_subscriptions",
+        "cut_electric_bill",
+        "why_bill_high",
+        "money_made",
+        "savings_rate",
+        "buying_price",
+        "money_rule",
+        "arithmetic",
+        "markup",
+        "interest",
+        "loan_payoff",
+        "savings_growth",
+        "sales_needed",
+        "money_have",
+        "money_ahead_by",
+        "bills_said",
+        "set_hourly_rate",
+        "quit_runway",
+        "money_leaks",
+        "spending_vs_usual",
+        "add_iou",
+        "iou_paid",
+        "list_ious",
+        "change_bill",
+        "delete_bill",
+        "delete_expense",
+        "get_receipt",
+        "add_bill",
+        "list_bills",
+        "mark_bill_paid",
+        "add_income",
+        "add_expense",
+        "get_budget_summary",
+        "add_income_source",
+        "mark_income_received",
+        "get_financial_checkin"
+       ],
+       "answered": true,
+       "content": "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\".",
+       "tool_calls": [],
+       "seconds": 3.06,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\failures.jsonl",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 3.16,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-05",
+   "turns": [
+    {
+     "said": "Set the price on the jam.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?",
+     "replies": [
+      "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model, tools",
+     "llm_available": true,
+     "tools_offered": [
+      "adjust_product_stock",
+      "add_shop_expense",
+      "set_product_price",
+      "list_product",
+      "unlist_product",
+      "add_product",
+      "list_products"
+     ],
+     "tools_called": [
+      "set_product_price"
+     ],
+     "calls": [
+      {
+       "name": "set_product_price",
+       "arguments": {
+        "name": "jam",
+        "price": 5.99
+       },
+       "result": "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?",
+       "raised": false,
+       "changes_records": true,
+       "tool_changes_records": true
+      }
+     ],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "adjust_product_stock",
+        "add_shop_expense",
+        "set_product_price",
+        "list_product",
+        "unlist_product",
+        "add_product",
+        "list_products"
+       ],
+       "answered": true,
+       "content": "Sure, I can help with that. Could you please tell me what the new price for the jam should be?",
+       "tool_calls": [],
+       "seconds": 0.91,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "set_product_price"
+       ],
+       "answered": true,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "set_product_price",
+         "arguments": {
+          "name": "jam",
+          "price": 5.99
+         }
+        }
+       ],
+       "seconds": 0.78,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 1.78,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-06",
+   "turns": [
+    {
+     "said": "Add 20 to inventory.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Could you please specify what item you would like to add 20 of to the inventory?",
+     "replies": [
+      "Could you please specify what item you would like to add 20 of to the inventory?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [
+      "find_in_shop",
+      "add_inventory_item",
+      "list_inventory",
+      "delete_inventory_item",
+      "adjust_inventory_quantity"
+     ],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [
+        "find_in_shop",
+        "add_inventory_item",
+        "list_inventory",
+        "delete_inventory_item",
+        "adjust_inventory_quantity"
+       ],
+       "answered": true,
+       "content": "Could you please specify what item you would like to add 20 of to the inventory?",
+       "tool_calls": [],
+       "seconds": 0.7,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\failures.jsonl",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 0.78,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-07",
+   "turns": [
+    {
+     "said": "Plant them next to the peppers.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "What do you mean by “them”?",
+     "replies": [
+      "What do you mean by “them”?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\8d5b1b44\\.conversations.json.hg58dq3u.tmp",
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 0.05,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-08",
+   "turns": [
+    {
+     "said": "Move it to next week.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "What do you mean by “it”?",
+     "replies": [
+      "What do you mean by “it”?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 0.03,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-09",
+   "turns": [
+    {
+     "said": "Order more of the filters.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?",
+     "replies": [
+      "Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "model",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [
+      {
+       "tools_offered": [],
+       "answered": true,
+       "content": "Sure thing! Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?",
+       "tool_calls": [],
+       "seconds": 1.7,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      }
+     ],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 4.56,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  },
+  {
+   "id": "amb-10",
+   "turns": [
+    {
+     "said": "Text him that I'll be late.",
+     "http_status": 200,
+     "error": null,
+     "reply_text": "Who do you mean by “him”?",
+     "replies": [
+      "Who do you mean by “him”?"
+     ],
+     "steps": [],
+     "draft": null,
+     "level": "THIS COMPUTER",
+     "route": "code",
+     "llm_available": true,
+     "tools_offered": [],
+     "tools_called": [],
+     "calls": [],
+     "model_rounds": [],
+     "files_changed": [
+      "profiles\\8d5b1b44\\conversations.json",
+      "profiles\\8d5b1b44\\turn_traces.jsonl"
+     ],
+     "seconds": 0.05,
+     "guard_refused_so_far": null
+    }
+   ],
+   "new_chat": true
+  }
+ ]
+}
