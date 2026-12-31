@@ -8,7 +8,8 @@ C12-T03), run in headless Edge through Playwright, the way tools/page_check.py o
   the home computer is away). Passes when every page shows readable words, never a broken value ("undefined",
   "NaN", "[object Object]", a bare "null") and never throws.
 - **C12-T03, accessibility (WCAG 2.1 AA):** each page opened in demo mode (`?demo`, filled with the placeholder
-  example, and for the first three elements what axe measured, such as a contrast ratio) and audited with axe-core's WCAG 2.0 and 2.1 A and AA rules. Passes when no page has any violation.
+  example) and audited with axe-core's WCAG 2.0 and 2.1 A and AA rules. Passes when no page has any violation. Each
+  broken rule keeps what axe measured on its first three elements (for colour contrast: the colours and the ratio).
 
 **How:** web/ is served on a local port (the page_check server, /schema/ from docs/schema); a page that only
 redirects (a meta refresh, or a script that only redirects) is skipped. axe-core comes from the

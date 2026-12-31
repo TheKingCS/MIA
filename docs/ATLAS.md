@@ -2,7 +2,7 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3253 files, 611,694 lines; 3253 files describe themselves; 30,482 of 30,629 classes and functions are documented.
+3253 files, 611,695 lines; 3253 files describe themselves; 30,482 of 30,629 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
@@ -1223,7 +1223,7 @@
 
 ## tools/: command-line tools for the PC and the development platform
 
-52 files, 5,914 lines; 183 of 183 classes and functions documented
+52 files, 5,915 lines; 183 of 183 classes and functions documented
 
 - `tools/app_manifests.py`: Wrote the first canonical manifest of every MIA-native app (DEC-0178, migration phase M1; `docs/mia_os/MIA_OS_APPLICATION_REGISTRY.md`), generated from the code so nothing changed behaviour. Since M3 the manifests are the app list's source (`core/web_surfaces.APPS` reads them), so `write --force` no
 - `tools/audit.py`: MIA's self-audit from the command line (DEC-0108; core/self_audit.py, core/practices.py).
