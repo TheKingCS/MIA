@@ -21,6 +21,9 @@ and a few more phrasings) through a small local embedding model
 the right plan and no small talk came near (docs/TOOL_CALLING_RESEARCH.md).
 Without the embedding model (the phone) each plan's own words decide.
 
+The steps of a job he names ("plan setting up a root cellar", `wants_steps`) are the model's, not a sheet's, but for
+the weekend's plan (D-031).
+
 A how-to or a plan asked for ("how should I move the hens across the property?", `asks_how`) whose sheet holds only
 what's missing is no question about his records: the model gives the steps (the C01-T02 live run, D-031).
 
@@ -1905,6 +1908,24 @@ _ASKS_CHANGE = re.compile(r"\b(?:put|add|schedule|book|set up|create|make|move|s
                           re.I)
 
 
+# Steps asked for, for a job he names ("Plan setting up a root cellar", "help me plan winterizing the camper", "what's
+# the plan from now until processing?"): a plan's sheet reads his records, never the job's steps, so the model writes
+# them (the C01-T02 re-run, 2026-12-31, D-031: the winter and project-picture sheets had answered three of these).
+# "I'm planning to build a greenhouse" isn't one (what it touches is the project picture's), nor his weekend's plan.
+_WANTS_STEPS = re.compile(r"^\W*(?:(?:hey )?mia,?\s+)?(?:(?:can|could|would) you\s+|please\s+)?(?:help me\s+)?(?:plan|lay out|"
+                          r"map out|walk me through|break down)\b|\bhelp me plan\b|\bwhat'?s the plan\b|"
+                          r"\b(?:give me|make me|write me|draw up|put together) a (?:\w+ )?plan\b|\bstep[- ]by[- ]step\b|"
+                          r"\bbreak (?:it|this|that) (?:down|into)\b", re.I)
+_STEPS_PLANS = frozenset({"weekend"})  # plans whose answer is itself a plan of his days
+
+
+def wants_steps(prompt: str) -> bool:
+    """Pure logic. Whether the words ask for the steps of a job ("plan setting up a root cellar"), never "I'm planning
+    to build" or "plan my week"."""
+    said = prompt or ""
+    return bool(_WANTS_STEPS.search(said)) and not re.search(r"\bplan (?:my|the|this|next) (?:week|day)\b", said, re.I)
+
+
 def asks_change(prompt: str) -> bool:
     """Pure logic. Whether the words ask for a change beside any question ("put the first one on my calendar")."""
     return bool(_ASKS_CHANGE.search(prompt or ""))
@@ -1914,7 +1935,8 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
     """The model request for a question a plan answers: (messages, the
     sheet), or None (then the normal turn runs). Never in a personal
     mode or the journal: those stay a conversation, never when a change
-    is asked for beside the question (`asks_change`, D-028), and never for a
+    is asked for beside the question (`asks_change`, D-028), never when he
+    asks for a job's steps (`wants_steps`, D-031), and never for a
     message that leans on what was said in this chat and follows no plan
     (core/conversation_state.leans_on_chat, D-026): the model answers it
     with the conversation, which no plan reads, and never for a how-to
@@ -1936,6 +1958,8 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
     if before is None and conversation_state.leans_on_chat(conversation, prompt):
         return None  # it leans on what was said in this chat, which no plan reads: the model answers with it (D-026)
     found = match_scored(context, prompt)
+    if before is None and found is not None and found[0].name not in _STEPS_PLANS and wants_steps(prompt):
+        return None  # the steps of a job he names: the model writes them, no sheet of his records does (D-031)
     switch = found is not None and bool(re.search(found[0].words, prompt.lower()))
     if before is not None and before.plan in PLAN_BY_NAME and not (switch and found[0].name != before.plan):
         plan, asked = PLAN_BY_NAME[before.plan], f"{before.question} {prompt}"

@@ -52,6 +52,9 @@ loop runs only against this computer's Ollama (the phone's small model
 keeps one round). Pure orchestration: `run()` calls the model and the
 lookups it's given; the desktop runs it on its ChatWorker thread, the
 web and voice inside `run_assistant_turn`.
+A last line that promises a lookup still to come (`promises_lookup`: "Next, I'll fetch the plan file") is asked for
+again like a tool's name, and a plan asked for that the first round wrote beside its lookups stays the answer
+(`PLAN_KEPT`, D-031).
 When every lookup found nothing of his (`found_nothing`: "There's no plan open"), the answer's figures aren't held to
 records that aren't there, so a plan's general figures stand; an answer that names one of her tools ("I'll run
 side_business_start again", `names_a_tool`) is asked for once more with no tools (`SAY_IT_NOW`; D-031).
@@ -441,8 +444,22 @@ def found_nothing(results: list[tuple[str, str]]) -> bool:
 
 # One of her tools named in the answer ("I'll run the side_business_start function again"): the model is narrating a
 # call it didn't make, never answering (the C01-T02 live run, D-031); it's asked once more, with no tools.
+# A plan written beside the first round's lookups, long enough to be the answer (core/assistant_turn.OWN_ANSWER_MIN).
+PLAN_KEPT = 200
 SAY_IT_NOW = ("Answer the person now, in plain words, from what you know and the results above. Never name a tool or a "
               "function, and never say you'll run, call or look something up: this is your last word.")
+
+
+# A last line that promises a lookup still to come ("Next, I'll fetch the University of Tennessee plan file"): the
+# answer stopped short of answering (the C01-T02 re-run, 2026-12-31, D-031).
+_PROMISES_LOOKUP = re.compile(r"\b(?:next,?\s+)?i(?:'ll| will) (?:now )?(?:fetch|look (?:it |that |this )?up|search|pull up|"
+                              r"retrieve|run|call|open|grab)\b|\blet me (?:fetch|look (?:it |that )?up|search|pull up|"
+                              r"retrieve|grab)\b", re.I)
+
+
+def promises_lookup(said: str) -> bool:
+    """Pure logic. Whether the answer's last lines promise a lookup still to come instead of answering."""
+    return bool(_PROMISES_LOOKUP.search((said or "")[-240:]))
 
 
 def names_a_tool(registry, said: str) -> bool:
@@ -486,7 +503,9 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     question's other part.
     A tool's `prompt_arg` is given his words (`his_words`).
     Lookups that all found nothing of his (`found_nothing`) hold no figures to check against; an answer naming one of
-    her tools is asked for once more, without tools (`names_a_tool`, D-031)."""
+    her tools, or promising a lookup still to come (`promises_lookup`), is asked for once more, without tools
+    (`names_a_tool`, D-031); a plan asked for that the first round wrote beside its lookups is the answer when the
+    last round's words are much shorter (`PLAN_KEPT`)."""
     from core.assistant_chat import settle_on_named_tool
     from core.question_plans import invented_numbers
 
@@ -497,6 +516,7 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
                        else DEFAULT_BUDGET)
     reply = llm.chat_with_tools(messages, tools)
     reply = settle_on_named_tool(named, messages, tools, reply, llm.chat_with_tools)
+    opened = ((reply.content if reply is not None else "") or "").strip()  # a plan written beside the first lookups
     if reply is not None and not reply.tool_calls and tools and loop_ok(context):
         reply = _read_first(context, tools, prompt, reply)
     if reply is not None and not reply.tool_calls and tools and loop_ok(context):
@@ -589,7 +609,11 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
             text += "\n\n" + strip_markdown(extra)  # the model's answer to the question's other part
         return _finish(context, prompt, asked, results, text)
     said = (reply.content if reply is not None else "") or ""
-    if names_a_tool(registry, said):  # "I'll run side_business_start again": a call narrated, never an answer
+    from core.assistant_chat import asks_for_plan
+
+    if asks_for_plan(prompt) and len(opened) >= PLAN_KEPT and len(said.strip()) < len(opened) / 2:
+        said = opened  # the plan written in the first round, never the last round's chatter about a lookup (D-031)
+    if names_a_tool(registry, said) or promises_lookup(said):  # "I'll run X again", "Next, I'll fetch...": not answers
         again = llm.chat_with_tools(talk + [{"role": "assistant", "content": said},
                                             {"role": "system", "content": SAY_IT_NOW}], [])
         again_said = (again.content if again is not None else "") or ""

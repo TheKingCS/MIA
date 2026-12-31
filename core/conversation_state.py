@@ -15,6 +15,9 @@ questions, so the follow-up is answered from the same records, not a
 guess. Kept in memory for the session: it's about the conversation
 happening now, never stored as a fact about the person.
 
+**What he said on it** (`said_about`): for "what size did I say?", his own earlier messages on the subject asked
+about are found in code and handed to the model (the C01-T05 re-run, D-026).
+
 **What came earlier** (`earlier_topics`): the model only sees the last
 few messages, so in a long conversation the start was simply gone. The
 questions asked before that window go into the system message, in the
@@ -116,6 +119,25 @@ def _stems(text: str) -> set:
 def _ties(a: set, b: set) -> bool:
     """Pure logic. Whether two messages' stems share a word, one inside the other counting ("shed" in "woodshed")."""
     return any(x == y or (len(x) >= 4 and len(y) >= 4 and (x in y or y in x)) for x in a for y in b)
+
+
+SAID_ABOUT = 6  # his earlier messages quoted for "what did I say?"
+
+
+def said_about(messages: list, prompt: str) -> list[str]:
+    """Pure logic. His own earlier messages in this chat on what the question asks about, in order: each that shares a
+    word with it (one inside the other counting: "shed" in "woodshed") and the two he said right after it, up to
+    SAID_ABOUT, the earliest first. For "what size did I say?" (the C01-T05 re-run, 2026-12-31, D-026: the model had
+    the whole chat and still said he'd never given the size), so the turn itself is handed to the model."""
+    said = [str(getattr(m, "content", "") or "").strip() for m in messages or [] if getattr(m, "role", "") == "user"]
+    if said and said[-1] == str(prompt or "").strip():
+        said = said[:-1]
+    asked = _stems(prompt)
+    keep: list[int] = []
+    for i, text in enumerate(said):
+        if text and _ties(asked, _stems(text)):
+            keep += [j for j in (i, i + 1, i + 2) if j < len(said) and j not in keep]
+    return [said[i] for i in sorted(keep)[:SAID_ABOUT]]
 
 
 def earlier_topics(messages: list, kept: int, prompt: str = "") -> str:

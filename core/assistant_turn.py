@@ -18985,7 +18985,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
-    answer twice is said once; a price or an amount he never said is asked for, never written (`_unsaid_amount`); a refusal from calls that changed nothing is said once; when every change came to nothing and the model wrote an answer of its own (`OWN_ANSWER_MIN`: a plan he asked for), that answer is said, then what wasn't saved (D-031, D-032). Two or more changes in one reply are a job: each is said on her orb as it runs
+    answer twice is said once; a price or an amount he never said is asked for, never written (`_unsaid_amount`); a refusal from calls that changed nothing is said once; when every change came to nothing and the model wrote an answer of its own (`OWN_ANSWER_MIN`: a plan he asked for), that answer is said, then what wasn't saved (D-031, D-032). An answer that names her tools is asked for once more in plain words (core/tool_loop.names_a_tool). A plan asked for with nothing to save (core/assistant_chat.plan_only) runs no change but the plan's own draft, and when the model spent the turn on such saves it's asked once more for the plan, with no tools (`PLAN_NOW`). Two or more changes in one reply are a job: each is said on her orb as it runs
     ("Step 2 of 3: ...") and kept as a checklist step with how it ended (core/job_steps.py, `AssistantTurn.steps`).
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
@@ -19301,6 +19301,10 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
 
         steps: list = []
         changed = False  # whether any call wrote a record or put up a card (core/live.version moved)
+        from core.assistant_chat import PLAN_DRAFT_TOOLS, PLAN_NOTE, plan_only
+        from core.main_thread import changes_records as _changes
+
+        plan_ask = plan_only(prompt)  # a plan asked for, nothing to save: no change but the plan's own draft (D-031)
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
             if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
@@ -19313,6 +19317,9 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
                     replies.append(note)
                 continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
             seen_calls.add(same)
+            if plan_ask and tool_call.name not in PLAN_DRAFT_TOOLS and _changes(tool_call.name):
+                log.warning("A plan was asked for and nothing to save; %s not run.", tool_call.name)
+                continue  # "plan the first month" never logs requests or links steps nobody asked for (D-031, D-032)
             unsaid = _unsaid_amount(tool_call, prompt, conversation)
             if unsaid:  # a price or an amount he never gave is never written: he's asked (the C01-T03 re-run, D-029)
                 if unsaid not in replies:
@@ -19341,6 +19348,11 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
                 said_by.setdefault(tool_call.name, set()).add(confirmation)
             replies.append(confirmation)
         own = (reply.content or "").strip()
+        if calls_to_execute and not changed and plan_ask and len(own) < OWN_ANSWER_MIN and context.llm is not None:
+            # the model spent its turn on saves nobody asked for: asked once more for the plan itself, with no tools
+            again = context.llm.chat_with_tools(messages + [{"role": "assistant", "content": own},
+                                                            {"role": "system", "content": PLAN_NOTE + PLAN_NOW}], [])
+            own = ((again.content if again is not None else "") or own).strip()
         if calls_to_execute and not changed and len(own) >= OWN_ANSWER_MIN and not _garbled(own, context):
             # every change asked for came to nothing ("I don't have a tracked item called 'Greenhouse'", "That isn't
             # one of Trade Master's jobs"), but the model had written the plan he asked for: that is the answer, and
@@ -19354,6 +19366,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             refused = list(dict.fromkeys(r for r in replies[len(notices):]
                                          if r and not r.startswith(job_steps.FAILED_STARTS)))
             replies = list(notices) + [words] + (["Not saved: " + " ".join(refused[:2])] if refused else [])
+        if plan_ask and not replies[len(notices):]:  # every call held back and nothing said: never an empty turn
+            replies.append(PLAN_FAILED)
         for said in replies[len(notices):]:
             add_message(conversation, "assistant", said)
         called = calls_to_execute[0].name if calls_to_execute else ""
@@ -19369,6 +19383,15 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     # Her own words without the model's habitual "Sure!" first and "let me know" last, on every surface, not
     # only the phone (docs/CONVERSATION_REVIEW.md), and never "the fact sheet" (her working) said aloud. An offer of
     # hers to do something stays.
+    from core.tool_loop import SAY_IT_NOW, names_a_tool
+
+    if names_a_tool(context.assistant_actions, reply.content) and not _garbled(reply.content, context):
+        # her tools named in the answer ("Add Product to Workshop: add_product"): asked once more, in plain words
+        again = context.llm.chat_with_tools(messages + [{"role": "assistant", "content": reply.content or ""},
+                                                        {"role": "system", "content": SAY_IT_NOW}], [])
+        if again is not None and (again.content or "").strip() and not names_a_tool(context.assistant_actions,
+                                                                                    again.content):
+            reply = again
     content = with_offer(conversation, polish(without_sheet_words(reply.content), prompt))
     from core.claim_check import honest
 
@@ -19395,6 +19418,8 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
 
 # The model's own words long enough to be an answer of their own (a plan, a breakdown), not a line about a call.
 OWN_ANSWER_MIN = 200
+PLAN_NOW = " Write the plan in your reply now, in plain words; don't call a tool or name one."
+PLAN_FAILED = "I couldn't put that together just now. Could you ask me again?"
 
 
 # A money detail of a change ("price": 5.99) that must come from him: a figure in his words, never the model's guess.
