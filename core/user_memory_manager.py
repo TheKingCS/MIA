@@ -465,12 +465,33 @@ class UserMemoryManager:
 
     @life_events.on_change("memory_removed", "a memory", "memory", named=False)
     def delete_memory(self, memory_id: str) -> None:
-        """Forgets a memory (noted as a correction)."""
+        """Forgets a memory for good (noted as a correction, which keeps only its category and age). Forgetting can't
+        be undone (Zac, 2026-12-30: "Erase it everywhere"; memory.forget is irreversible, core/action_effects.py): the
+        save itself is kept out of the undo log, and the copies of the memories file that held this one, in "undo
+        that" and in the lasting history (core/change_history.erase), go too, so no undo and no new backup brings
+        its words back. Only this memory's copies: memories forgotten before are left as they are."""
+        from core.undo_log import outside_undo
+
         memory = self.get_memory(memory_id)
         if memory is not None:
             self._note_correction(memory, "deleted")
         self._memories = [m for m in self._memories if m.memory_id != memory_id]
-        self._save()
+        with outside_undo():
+            self._save()
+        if memory is not None:
+            self._erase_copies([memory])
+
+    def _erase_copies(self, gone: list) -> None:
+        """The copies of the memories file that held these forgotten memories go, from "undo that" and from the
+        lasting history (core/change_history.erase), so no undo and no new backup brings their words back."""
+        from core import change_history
+
+        undo = getattr(self.context, "undo", None)
+        for memory in gone:
+            if undo is not None:
+                undo.erase(self._user_memories_file, [memory.memory_id])
+            change_history.erase(self.data_dir / change_history.FOLDER, self._user_memories_file, memory.memory_id,
+                                 memory.text)
 
     # ------------------------------------------------------------------
     # Corrections (the memory.quality loop, core/loops.py)
@@ -512,6 +533,11 @@ class UserMemoryManager:
         return out
 
     def clear_all(self) -> None:
-        """Forgets every memory."""
-        self._memories = []
-        self._save()
+        """Forgets every memory, for good like `delete_memory`: the save is kept out of the undo log and every copy
+        of the memories file that held them goes (`_erase_copies`)."""
+        from core.undo_log import outside_undo
+
+        gone, self._memories = list(self._memories), []
+        with outside_undo():
+            self._save()
+        self._erase_copies(gone)

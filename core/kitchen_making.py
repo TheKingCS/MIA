@@ -284,6 +284,13 @@ RULES = (
      "Kneading: about 10 minutes by hand, 5 to 7 in a mixer, until the dough is smooth and springs back when poked. "
      "The windowpane test: stretch a small piece thin; if it lets light through without tearing, it's ready. Whole w"
      "heat and rye take less stretch and stay a bit sticky."),
+    # sweep 553: bread in a Dutch oven (the model's)
+    (r"\b(?:make|bake|baking|making)\b[^?]*\bbread\b[^?]*\b(?:in|with) (?:a |the |my )?dutch oven\b|\bdutch oven bread\b",
+     "Bread in a Dutch oven (no-knead): 3 cups flour, 1 1/2 teaspoons salt, 1/4 teaspoon yeast and 1 1/2 cups warm "
+     "water, stirred shaggy, covered, and left 12 to 18 hours at room temperature. Fold it into a ball on a floured "
+     "counter and rest it 1 to 2 hours on parchment. Heat the empty pot with its lid in a 450 F oven for 30 minutes, "
+     "drop the dough in on its parchment, bake 30 minutes covered, then 15 to 20 uncovered until deep brown (about "
+     "205 F inside). Cool it an hour before cutting. Use oven mitts: the pot and lid are at 450 F."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|knead) bread (?:without a (?:stand )?mixer|by hand)\b",
      "Bread by hand: mix in a big bowl with a wooden spoon until shaggy, rest it 20 minutes (the flour soaks and it "
      "gets easier), then knead on a lightly floured counter: push away with the heel of your hand, fold back, turn a"
@@ -626,6 +633,17 @@ RULES = (
      "(wipe the rim, check it for nicks, right headspace, the full time again), or put them in the fridge and eat them "
      "within a few days, or freeze them. Usual causes: food or grease on the rim, the wrong headspace, an old or reused "
      "lid, a band too tight or loose, or cutting the processing time short. Never store an unsealed jar on the shelf."),
+    # sweep 550: canning without salt and canning milk (the model's)
+    (r"\b(?:can|canning|pickl\w*)\b[^?]*\b(?:without|no|less|low) (?:the )?salt\b|\bsalt[- ]free\b[^?]*\bcann\w*\b|\bleave (?:out )?the salt\b[^?]*\bcann\w*\b",
+     "Canning without salt: yes for vegetables, meat, tomatoes and fruit: the salt in those recipes is only for "
+     "flavor, so leave it out and the processing time stays the same. Not for fermented pickles and sauerkraut, "
+     "where salt is what keeps them safe, or quick pickles, whose brine you shouldn't change; salt-free pickle "
+     "recipes from a tested source are made for it. Use canning or pickling salt, not table salt, when you do add it."),
+    (r"\bcan (?:i|we|you) (?:can|pressure can|water bath) (?:milk|dairy|cheese|butter|cream)\b|\bcanning (?:milk|dairy|cheese|butter|cream)\b",
+     "Canning milk, butter, cream or cheese at home: no. There's no tested safe process for them (the fat shields "
+     "bacteria and botulism spores from the heat), so the USDA and the National Center for Home Food Preservation "
+     "say don't. Freeze milk and butter, make hard cheese that ages, or keep shelf-stable powdered or store-canned "
+     "milk for the pantry."),
     (r"^(?![^?]*\b(?:grease|nails|screws|bolts|tupperware|containers?)\b)[^?]*?(?:\b(?:reuse|re-use|use again|second "
      r"time)\b[^?]*\b(?:canning )?lids?\b|\blids?\b[^?]*\b(?:reuse|re-use|again)\b)",
      "Canning lids: never reuse the flat lids for canning (the sealing compound only seals once, and a failed seal is "
