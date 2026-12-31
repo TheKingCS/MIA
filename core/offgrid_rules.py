@@ -496,6 +496,14 @@ RULES = (
      "cracked a minute or two until it catches, then close it. Add bigger splits once it's burning well, and turn the "
      "air down only after the stove is hot. A cold chimney that pushes smoke back: hold a lit roll of newspaper up "
      "the flue for a minute first to warm it."),
+    # sweep 564: a fire that smokes a lot (the model's); smoke in the room is a draft problem, said too
+    (r"\bwhy (?:is|does) (?:my |the |our )?(?:camp ?fire|fire)\b[^?]*\b(?:smok\w*|smoky)\b(?![^?]*\b(?:alarm|detector|house|room|inside|coming in|smell)\b)"
+     r"|\b(?:my |the |our )?(?:camp ?fire|fire) (?:is|keeps) (?:so |really |too )?(?:smoky|smoking)\b(?![^?]*\b(?:alarm|detector|house|room|inside)\b)",
+     "A smoky fire is almost always wet wood or too little air. Burn seasoned wood (split, gray, cracked at the ends, "
+     "under 20 percent moisture); green or wet wood hisses and smokes. Give it air: open the stove's air control and "
+     "damper, don't smother it with big logs, and build small to large so it burns hot. Smoldering leaves, punky or "
+     "painted wood smoke too. If a stove pushes smoke into the room, that's a draft problem: a cold chimney (warm it "
+     "with lit newspaper up the flue), a closed damper or a blocked cap, so check the chimney before you burn again."),
     (r"\b(?:wood ?stove|fire)\b[^?]*\b(?:all night|overnight|through the night)\b",
      "Keeping a wood stove going all night: an hour before bed, rake the coals toward the front, then load big, dense, "
      "dry splits (oak, hickory) tight together behind them; let it burn hot 15 to 20 minutes, then turn the air down "

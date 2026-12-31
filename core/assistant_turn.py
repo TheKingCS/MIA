@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 564: making fire (the model's): core/woods_rules' new best-tinder and teepee-fire rows and
+    # core/offgrid_rules' new smoky-fire row
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?best tinder(?: for (?:a )?fire)?|how (?:do|should) (?:i|we) (?:build|make|lay) a (?:teepee|tipi|tepee|log ?cabin) fire)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:is|does) (?:my |the |our )?(?:camp ?fire|fire) (?:smoking|smoke|smoky)(?: so much| so bad| a lot)?|(?:my |the |our )?(?:camp ?fire|fire) is (?:so |really |too )?(?:smoky|smoking))\s*[?.!]*\s*$", re.I), True),
     # sweep 563: seed starting (the model's): core/crop_growing's older heat mat, seed-starting mix and
     # seeds-that-didn't-come-up rows (the last widened for "why aren't my seeds sprouting")
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) use a (?:seedling )?heat mat|why (?:aren'?t|are not|won'?t|didn'?t|haven'?t) (?:my |the |our )?seeds? (?:sprouting|sprouted|sprout|germinating|germinated|germinate|coming up|come up|came up)|what(?:'s| is) (?:a )?seed[- ]starting (?:mix|soil))\s*[?.!]*\s*$", re.I), True),
