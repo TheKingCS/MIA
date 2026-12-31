@@ -248,6 +248,13 @@ RULES_TWO = (
 
 
 WELL_THREE = (  # a water sweep (2026-12-14): the tank, filters, rain barrels, bleach, a spring box, the well itself; first
+    # sweep 551: a well after a flood (the model's)
+    (r"\b(?:well|well water|my water)\b[^?]*\b(?:after|in) (?:a |the )?flood\w*\b|\b(?:flood\w*|floodwater)\b[^?]*\b(?:my |the |our )?well\b|\bwell\b[^?]*\b(?:flooded|under water|underwater)\b",
+     "A well after a flood: don't drink it, cook with it or brush your teeth with it until it's tested; use bottled "
+     "or boiled water (a full rolling boil for 1 minute). If floodwater covered the wellhead or the pump's wiring, "
+     "leave the pump's breaker off until an electrician or well contractor checks it. Once the water's down: pump "
+     "the well until it runs clear, shock it with chlorine, flush it again, then test for coliform bacteria (your "
+     "county health department has the kit) and drink only after a clean result."),
     # a rain barrel overflowing (a seventh mixed sweep, 2026-12-14)
     # a twenty-ninth mixed sweep (2026-12-14): water troubles said as they are
     # a fifty-ninth mixed sweep, 2026-12-15: irrigation, hose and rain barrel troubles said as they are
