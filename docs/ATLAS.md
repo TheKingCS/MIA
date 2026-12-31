@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3275 files, 612,754 lines; 3275 files describe themselves; 30,561 of 30,708 classes and functions are documented.
+3276 files, 612,782 lines; 3276 files describe themselves; 30,564 of 30,711 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-974 files, 340,446 lines; 13,882 of 13,960 classes and functions documented
+974 files, 340,449 lines; 13,882 of 13,960 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1280,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1877 files, 185,374 lines; 14,227 of 14,296 classes and functions documented
+1878 files, 185,399 lines; 14,230 of 14,299 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2039,6 +2039,7 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_eight.py — mixed day sweep 568, homemade food.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_five.py — mixed day sweep 565, goats.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_four.py — mixed day sweep 564, making fire.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_nine.py — mixed day sweep 569, the car.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_one.py — mixed day sweep 561, the coop.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_seven.py — mixed day sweep 567, house repairs.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_six.py — mixed day sweep 566, plumbing.

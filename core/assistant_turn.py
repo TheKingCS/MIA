@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 569: the car (the model's): core/truck_facts' older squealing-belt (widened) and cabin-filter rows
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what does (?:a |my |the )?squealing belt mean|why (?:is|does) (?:my |the )?(?:car |truck )?belt (?:squealing|squeal|squeaking|squeak)|how (?:do|can|should) (?:i|we) (?:change|replace) (?:a |the |my )?cabin (?:air )?filter)\s*[?.!]*\s*$", re.I), True),
     # sweep 568: homemade food (the model's): core/kitchen_making's older bone-broth row (widened for keeping it)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:can|should|do|will) (?:i|we) (?:keep|store) (?:my |the |homemade )?(?:bone broth|broth|(?:chicken |beef |turkey |bone )stock)(?: in the (?:fridge|refrigerator))?\s*[?.!]*\s*$", re.I), True),
     # sweep 567: house repairs (the model's): core/house_fixes' new stair-tread row and its older taping-drywall

@@ -790,7 +790,8 @@ SUMMER_CAR = (  # a summer sweep (2026-12-13): keeping it from overheating, aske
      "and a sweet smell): a hose or clamp is cheap (tighten or replace), the radiator itself or its plastic tanks means "
      "replacing it. Keep coolant topped up and watch the temperature gauge; a stop-leak only buys time. Coolant is "
      "poisonous and sweet: wipe up puddles before animals drink it."),
-    (r"\b(?:belt|serpentine belt|fan belt)\b[^?]*\b(?:squeal\w*|squeak\w*|chirp\w*|screech\w*)\b",
+    (r"\b(?:belt|serpentine belt|fan belt)\b[^?]*\b(?:squeal\w*|squeak\w*|chirp\w*|screech\w*)\b"
+     r"|\bwhat does (?:a |my |the )?(?:squealing|squeaking|chirping|screeching) (?:serpentine |fan )?belt mean\b",  # sweep 569
      "A squealing belt: worn, glazed or loose, or a pulley going bad. With the engine off, look at the belt for "
      "cracks and shine, and push it: more than about 1/2 in of play is loose (most have an automatic tensioner, which "
      "wears out too). A belt dressing only hides it. A squeal only on cold mornings or wet days is often an old belt: "
