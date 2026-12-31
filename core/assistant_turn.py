@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 567: house repairs (the model's): core/house_fixes' new stair-tread row and its older taping-drywall
+    # and hanging-something-heavy rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|repair|tighten|stop) (?:a |my |the |our )?(?:loose|squeaky|creaky|wobbly) (?:stair ?tread|stair|step|tread)s?\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:tape|mud|tape and mud) (?:the )?drywall(?: seams| joints)?|how (?:do|can|should) (?:i|we) hang (?:a )?heavy (?:picture|mirror|painting|frame|shelf|tv))\s*[?.!]*\s*$", re.I), True),
     # sweep 566: plumbing (the model's): core/house_fixes' older dripping-shower row (widened)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|stop|repair) (?:a |my |the |our )?(?:dripping|leaking|leaky|drippy) shower\s*[?.!]*\s*$", re.I), True),
     # sweep 565: goats (the model's): core/animal_facts' new CD&T row and its older doe-in-heat (widened), lone-goat

@@ -183,6 +183,14 @@ RULES = (
      "float held at 45 degrees across the joints, and wipe the haze with a damp sponge after about 15 to 30 minutes. "
      "Let it cure (the bag says, often 2 to 3 days), then seal it. In a shower, caulk the corners and the tub joint, "
      "not grout."),
+    # sweep 567: a loose or squeaky stair tread (the model's)
+    (r"\b(?:loose|wobbly|squeak\w*|creak\w*|rocking)\b[^?]*\b(?:stair ?treads?|treads?|stairs?|steps?)\b(?![^?]*\b(?:porch|deck|outside|outdoor|concrete|brick|ladder)\b)"
+     r"|\b(?:stair ?treads?|stairs?)\b[^?]*\b(?:loose|wobbl\w*|squeak\w*|creak\w*|mov\w*)\b(?![^?]*\b(?:porch|deck|outside|outdoor|concrete|brick|ladder)\b)",
+     "A loose or squeaky stair tread: from below, if the underside is open, glue and screw wood blocks where the tread "
+     "meets the riser, and tap glued shims into any gaps under the tread. From above: drill pilot holes and drive two "
+     "or three trim-head screws (or ring-shank nails) at an angle through the tread into the stringer on each side, "
+     "and into the riser below; countersink, fill and touch up. Powdered graphite or talc worked into the joint quiets "
+     "a squeak for a while. A cracked or split tread gets replaced, not screwed: someone can fall through it."),
     (r"\b(?:squeak\w*|creak\w*)\b[^?]*\bfloor\w*\b|\bfloor\w*\b[^?]*\b(?:squeak\w*|creak\w*)\b",
      "A squeaky floor: from below, if you can reach it, drive a shim with wood glue into the gap between the joist and "
      "the subfloor, or screw a block alongside. From above: find the joist, then drive a trim-head screw (or a squeak-fix "
