@@ -336,7 +336,8 @@ TROUBLES = (
      "Bt spray while they're small, pick off the damaged ones); shallow pecks are birds, which also want the water "
      "(a bird bath nearby helps); slimy shallow holes on the low fruit are slugs (beer traps, fruit up off the "
      "ground). Leaves stripped overnight with big droppings below: hornworms."),
-    (r"\bwhat(?:'s| is) eating (?:my |the )?tomato (?:leaves|plants?)\b|\b(?:tomato )?horn ?worms?\b",
+    (r"\bwhat(?:'s| is) eating (?:my |the )?tomato (?:leaves|plants?)\b|\b(?:tomato )?horn ?worms?\b"
+     r"|\bwhat (?:eats|ate|is eating|keeps eating) (?:my |the )?tomato (?:leaves|plants?)\b",  # "what eats": sweep 571
      "Big bites gone from tomato leaves overnight, with dark droppings below, is usually tomato hornworms: big green "
      "caterpillars, hard to see. Look at dusk or with a UV flashlight and pick them off. Leave any carrying white "
      "cocoons: those are parasitic wasps that will take care of the rest. Bt (Bacillus thuringiensis) works on young "
@@ -477,7 +478,8 @@ _ASK = re.compile(r"^\s*(?:hey mia,? )?(?:my|our) |"  # a trouble said as it is 
                   r"leaves)?|cabbages?|kale|peppers?|eggplants?|pumpkins?|melons?|sweet potatoes|herbs|basil|watermelons?|beets?|plants?|crops?|vegetables|compost(?: pile)?|raised beds?|(?:fruit|apple|pear|peach|plum|cherry) trees?) |(?:moles?|voles?|gophers?) (?:are|keep|have)\b|[^?]*\b(?:is|are) covered in (?:aphids|scale|mites)\b|[^?]*\bleaves (?:have|has|are covered in) (?:a )?white powder\b|something(?:'s| is)? (?:eating|digging|dug|got)\b|i planted\b)|"
                   r"\b(?:get rid of|stop|control|kill|keep|deal with|prevent|treat|what(?:'s| is) (?:eating|causing)|"
                   # a pest sweep (2026-12-11): what a trouble or a remedy is, and whether one is safe
-                  r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting)|is (?:food grade )?diatomaceous "
+                  r"what(?:'s| is) (?:damping[- ]off|dormant oil|bt|companion planting|neem(?: oil)?)|is neem(?: oil)? safe|"  # neem: sweep 571
+                  r"what (?:eats|ate|keeps eating) |is (?:food grade )?diatomaceous "
                   r"earth safe|how (?:do|can|should) (?:i|we|you) (?:make|use|attract|mix)|why won'?t|"
                   r"what causes|why (?:are|is|do|does|aren'?t|isn'?t)|how (?:do|can|should) (?:i|we)|"
                   # a garden sweep two (2026-12-11): what a trouble is, by its name ("what is blossom end rot?")
