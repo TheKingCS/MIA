@@ -21,6 +21,9 @@ and a few more phrasings) through a small local embedding model
 the right plan and no small talk came near (docs/TOOL_CALLING_RESEARCH.md).
 Without the embedding model (the phone) each plan's own words decide.
 
+A how-to or a plan asked for ("how should I move the hens across the property?", `asks_how`) whose sheet holds only
+what's missing is no question about his records: the model gives the steps (the C01-T02 live run, D-031).
+
 Facts come from MIA's own lookups (the Assistant's registry), so a plan
 says exactly what the matching tool would, and a fix to a tool fixes
 the plan too.
@@ -1877,13 +1880,28 @@ def _personal(conversation) -> bool:
     return getattr(conversation, "mode", None) in PERSONAL_MODES or bool(getattr(conversation, "journal", False))
 
 
+# Asked how to do something, or for a plan ("how should I move the hens?", "plan the first month"): with nothing in his
+# records for it, the answer is the steps, which the model gives, never "I don't have what that needs recorded" (the
+# C01-T02 live run, D-031: "across the property" had reached the rentals and got "You have no properties tracked").
+_ASKS_HOW = re.compile(r"\b(?:how (?:should|do|would|can|could) (?:i|we)\b|how to\b|plan(?:ning)?\b|walk me through|"
+                       r"lay (?:it |this )?out\b|step[- ]by[- ]step|break (?:it|this|that) (?:down|into)|"
+                       r"what'?s the best way)", re.I)
+
+
+def asks_how(prompt: str) -> bool:
+    """Pure logic. Whether the words ask how to do something or for a plan, not about his records."""
+    return bool(_ASKS_HOW.search(prompt or ""))
+
+
 def request(context, conversation, prompt: str, today: Optional[date] = None) -> Optional[tuple[list, Sheet]]:
     """The model request for a question a plan answers: (messages, the
     sheet), or None (then the normal turn runs). Never in a personal
     mode or the journal: those stay a conversation, and never for a
     message that leans on what was said in this chat and follows no plan
     (core/conversation_state.leans_on_chat, D-026): the model answers it
-    with the conversation, which no plan reads. A plan with its own
+    with the conversation, which no plan reads, and never for a how-to
+    or a plan asked for when his records hold nothing for it (`asks_how`,
+    D-031): the model gives the steps. A plan with its own
     shape (`HOW`: the project picture area by area, the weekend as a
     plan) has it last in the system message, after the sheet."""
     if conversation is not None and _personal(conversation):
@@ -1909,6 +1927,8 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
     sheet = gather(context, plan, asked, today, tuple(composed_with(plan, prompt)))
     if not sheet.facts:
         return None
+    if all(f.kind == MISSING for f in sheet.facts) and before is None and asks_how(prompt):
+        return None  # a how-to or a plan with nothing of his to read: the model gives the steps (D-031)
     sure, why = sureness(sheet)
     from core.assistant_chat import trim_history
     from core.personality import CHARACTER, IDENTITY

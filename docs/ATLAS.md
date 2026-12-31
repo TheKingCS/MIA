@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3261 files, 612,407 lines; 3261 files describe themselves; 30,527 of 30,674 classes and functions are documented.
+3262 files, 612,705 lines; 3262 files describe themselves; 30,546 of 30,693 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-975 files, 340,476 lines; 13,888 of 13,966 classes and functions documented
+975 files, 340,627 lines; 13,893 of 13,971 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1281,7 +1281,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1862 files, 184,998 lines; 14,187 of 14,256 classes and functions documented
+1863 files, 185,145 lines; 14,201 of 14,270 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2655,6 +2655,7 @@
 - `tests/test_plan_library.py`: The Library's plans shelf (core/plan_library.py) and the material lists behind it (core/build_calcs.py): boards packed into stock lengths, each calculator's counts checked by hand, plans found by name, kept and read from files, a shopping list against the workshop's stock, the tools, the homestead, 
 - `tests/test_plan_mentions.py`: Tests for core/plan_mentions.py: a plan said in passing, offered for the calendar.
 - `tests/test_plan_price.py`: What a Planner build costs and what to charge (core/plan_price.py, brainstorm 5.1): its materials priced from his workshop (whole quantities: what's on hand gets used too), those with no price named, his hours at his rate, his margin, through his quotes' own arithmetic; without his labor in it, a fl *(1 undocumented)*
+- `tests/test_plan_run_fixes.py`: What the live-model run of 2026-12-30 found in planning (C01-T02, D-031) and in turning an objective into tasks (C04-T01, D-032), each checked with cases of its own (never the live cases): a how-to with nothing in his records is the model's; a lookup that found nothing never stands in for the plan; 
 - `tests/test_planting_now.py`: What to plant now and when to plant one crop (core/planting_now.py), from his last spring frost: each crop's next step (start indoors, transplant or sow) and its date, a step just past still fine, a window long past said so, the coming spring used once this one is well behind (a date saved with its 
 - `tests/test_planting_sweep.py`: A planting sweep (2026-12-11): forty everyday garden questions put through whole turns.
 - `tests/test_plumbing_sweep.py`: The plumbing sweep (2026-12-13): everyday plumbing questions answered in code.

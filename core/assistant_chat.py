@@ -6,7 +6,8 @@ The pure, non-Qt logic for one Assistant chat turn — moved here from
 `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4,
 docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py`
 needed the exact same request-building and tool-call-safety logic as
-the full-screen Assistant module. A how-to question is held to her own
+the full-screen Assistant module. A plan or a breakdown asked for (`asks_for_plan`) is given whole, with what's assumed
+said and nothing saved unasked (`PLAN_NOTE`, D-031, D-032). A how-to question is held to her own
 help pages only when it's about using her (`about_mia`): "how do I add
 a bill?" is; "how do I purify creek water?" is about the world, so it
 gets her tools (the offline library) and her own knowledge. `gui/` may import `core/` directly
@@ -847,6 +848,26 @@ def project_note(context, conversation, prompt: str = "") -> str:
     return note + note_for(context, conversation, prompt)
 
 
+# A plan or a breakdown asked for ("plan the first month", "break it into tasks with dependencies and priorities"):
+# the whole plan now, with any missing detail assumed and said, and nothing saved he didn't ask to have saved (the
+# C01-T02 and C04-T01 live runs, D-031 and D-032: one plan had only asked for the barn's size, another had saved eight
+# upkeep tasks against a greenhouse he doesn't track). "Plan my week" and "plan my garden" are her tools' own.
+_ASKS_FOR_PLAN = re.compile(r"\b(?:plan(?:ning)?\b(?!\s+(?:my|the|this|next)\s+(?:week|day|garden|beds?)\b)|"
+                            r"lay (?:it |this |that )?out\b|walk me through|break (?:it|this|that) (?:down|into)|"
+                            r"split (?:it|this|that) into|turn (?:it|this|that) into tasks|step[- ]by[- ]step|"
+                            r"tasks?,? (?:with |and )?(?:their |the )?dependencies|what'?s the plan)", re.I)
+PLAN_NOTE = ("They asked for a plan or a breakdown: give the whole plan now, in order. Where they asked for them, say "
+             "what each step needs done first and how urgent it is. Where a detail is missing (a size, a date, a "
+             "count), say what you assumed and carry on; ask about it at the end, never instead of the plan. Don't add "
+             "it as tasks, reminders or upkeep items unless they asked you to.")
+
+
+def asks_for_plan(prompt: str) -> bool:
+    """Pure logic. Whether the words ask for a plan or a breakdown ("plan the first month", "split it into tasks"), never
+    her own "plan my week" or "plan my garden"."""
+    return bool(_ASKS_FOR_PLAN.search(prompt or ""))
+
+
 def build_chat_request(context, conversation: "Conversation", prompt: str) -> tuple[list[dict], list[dict]]:
     """
     Decides whether `prompt` looks like an action request and builds
@@ -887,6 +908,8 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     A chat in a project (core/conversation_manager.ChatProject) has the project's name, instructions and files' text added to its system message (project_note).
     What fell out of the history window is named in the system message, the messages on what's asked now among them
     (core/conversation_state.earlier_topics with the prompt, D-026).
+    A plan or a breakdown asked for (`asks_for_plan`) gets `PLAN_NOTE`: the whole plan now, assumptions said,
+    nothing saved unasked (D-031, D-032).
     """
     mode = getattr(conversation, "mode", COMPANION) if conversation is not None else COMPANION
     if mode in PERSONAL_MODES or getattr(conversation, "journal", False):
@@ -948,6 +971,8 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
         # and changes nothing unless they ask her to.
         system += ("\n\nThey asked how to do something: explain how, from what you know and the tools' answers. "
                    "Don't add, log or change anything for them unless they ask you to.")
+    if asks_for_plan(prompt) and not agreed:
+        system += "\n\n" + PLAN_NOTE  # the whole plan now, assumptions said, nothing saved unasked (D-031, D-032)
     if agreed:
         system += (f"\n\nThey just said yes to your question “{agreed}”. Do exactly that now with the matching "
                    "tool; if it needs a detail you don't have, ask for it.")

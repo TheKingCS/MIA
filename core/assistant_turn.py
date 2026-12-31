@@ -18985,7 +18985,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
-    answer twice is said once. Two or more changes in one reply are a job: each is said on her orb as it runs
+    answer twice is said once, and a refusal from calls that changed nothing is said once; when every change came to nothing and the model wrote an answer of its own (`OWN_ANSWER_MIN`: a plan he asked for), that answer is said, then what wasn't saved (D-031, D-032). Two or more changes in one reply are a job: each is said on her orb as it runs
     ("Step 2 of 3: ...") and kept as a checklist step with how it ended (core/job_steps.py, `AssistantTurn.steps`).
     Each turn starts by clearing the last one's follow-up note, and a follow-up to a tool's answer skips the
     question plans and code answers for the model with that tool (core/conversation_state.follows_a_tool).
@@ -19289,9 +19289,10 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         replies = list(notices)
         seen_calls = set()
         said_by: dict = {}
-        from core import job_steps, orb_state
+        from core import job_steps, live, orb_state
 
         steps: list = []
+        changed = False  # whether any call wrote a record or put up a card (core/live.version moved)
         for tool_call in calls_to_execute:
             same = (tool_call.name, json.dumps(tool_call.arguments or {}, sort_keys=True, default=str))
             if same in seen_calls and not tool_call.name.startswith(("log_", "add_", "record_")):
@@ -19301,7 +19302,6 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
                 note = ("Not marked done: you said it still needs doing. Tell me once it's done, or say \"remind me "
                         "Saturday\" and I'll put it on your calendar.")
                 if note not in replies:
-                    add_message(conversation, "assistant", note)
                     replies.append(note)
                 continue  # the same call twice in one reply runs once ("the power is out" said its clock twice)
             seen_calls.add(same)
@@ -19311,18 +19311,38 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
             else:
                 # each change a step of the job: said live on her orb, kept with how it ended (core/job_steps.py)
                 cards_before = job_steps.pending_count(context)
+                version = live.version()
                 with orb_state.doing(job_steps.running_words(len(steps) + 1, len(calls_to_execute), tool_call.name)):
                     confirmation = context.assistant_actions.execute(context, tool_call.name,
                                                                      with_his_day(tool_call.name, tool_call.arguments,
                                                                                   prompt))
-                steps.append(job_steps.step(tool_call.name, confirmation, cards_before,
-                                            job_steps.pending_count(context)))
+                cards_after = job_steps.pending_count(context)
+                wrote = live.version() != version or cards_after > cards_before
+                changed = changed or wrote
+                steps.append(job_steps.step(tool_call.name, confirmation, cards_before, cards_after))
+                if not wrote and confirmation in replies:
+                    continue  # the same refusal from calls that changed nothing: said once (D-032, eight times before)
             if confirmation in said_by.get(tool_call.name, ()):
                 continue  # the same tool to the same answer twice: said once (a write that ran is still said)
             if not tool_call.name.startswith(("log_", "add_", "record_")):
                 said_by.setdefault(tool_call.name, set()).add(confirmation)
-            add_message(conversation, "assistant", confirmation)
             replies.append(confirmation)
+        own = (reply.content or "").strip()
+        if calls_to_execute and not changed and len(own) >= OWN_ANSWER_MIN and not _garbled(own, context):
+            # every change asked for came to nothing ("I don't have a tracked item called 'Greenhouse'", "That isn't
+            # one of Trade Master's jobs"), but the model had written the plan he asked for: that is the answer, and
+            # what wasn't saved is said once after it (the C01-T02 and C04-T01 live runs, D-031, D-032)
+            from core.claim_check import honest
+            from core.response_composer import polish, without_sheet_words
+
+            words = honest(context, prompt, polish(without_sheet_words(own), prompt),
+                           keep=not _personal(conversation) and not getattr(conversation, "off_record", False))
+            # what wasn't saved, each once; "I got that mixed up on my end" (a tool not offered) is no news beside a plan
+            refused = list(dict.fromkeys(r for r in replies[len(notices):]
+                                         if r and not r.startswith(job_steps.FAILED_STARTS)))
+            replies = list(notices) + [words] + (["Not saved: " + " ".join(refused[:2])] if refused else [])
+        for said in replies[len(notices):]:
+            add_message(conversation, "assistant", said)
         called = calls_to_execute[0].name if calls_to_execute else ""
         offer = _observe(context, conversation, prompt, offered, tool_called=called, reply=" ".join(replies),
                          seconds=time.monotonic() - started)
@@ -19358,6 +19378,10 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
              garbled=_garbled(reply.content))
     return AssistantTurn(replies=notices + [content], followup=plan_followup(context, conversation, prompt), used=used,
                          route="model", tools_offered=offered)
+
+
+# The model's own words long enough to be an answer of their own (a plan, a breakdown), not a line about a call.
+OWN_ANSWER_MIN = 200
 
 
 def _defines(text: str) -> bool:
