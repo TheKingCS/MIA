@@ -1,0 +1,11 @@
+BARN LEASE (made-up document for MIA's QA tests)
+
+Landlord: Orrin Vale, Pellham Road Farm
+Tenant: the person whose files these are
+Property: the east hay barn and the fenced half-acre beside it
+
+Term: January 1, 2027 to October 31, 2027.
+Rent: 215 dollars a month, due on the 5th of each month.
+Security deposit: 640 dollars, paid at signing, returned within 30 days after the lease ends if the barn is left clean.
+Notice: either side may end this lease with 45 days' written notice.
+No open flame or welding inside the barn.

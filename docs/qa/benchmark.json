@@ -387,7 +387,8 @@
       "module": "core/show_source.py",
       "points": 20,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "not_run",
+      "evidence": "2026-12-31: cases and pass rule written before any run (tools/qa_live/cases.json version 2, test C06-T02: 10 cases, passes at 9 of 10), with a made-up library pack and two made-up documents in tools/qa_live/fixtures. A stub-model plumbing check ran the pack install, the uploads and every rule end to end; not a result. Waits on a run against the real model on Zac's PC."
     },
     {
       "id": "C06-T03",

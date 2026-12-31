@@ -17,11 +17,15 @@ What it does, in order:
 2. Builds MIA's full headless runtime (``core.runtime.Runtime``: every service and the full tool registry) without
    its background schedule, so no daily check or insight talks to the model while the cases run.
 3. Seeds the data the cases need through MIA's own tools (``assistant_actions.execute`` on the person's own view, as
-   the model's tool call would), each seed's answer kept.
+   the model's tool call would), each seed's answer kept. A test's made-up library packs (``spec["library_packs"]``,
+   .zim files from tools/qa_live/fixtures) are installed first, through the library's own install
+   (``reference_library.install_pack_from_file``, what the Knowledge page's install does).
 4. Starts MIA's own phone/web server (``core.phone_server.PhoneServer``, server/app.py) on 127.0.0.1, signs in with
    ``/api/login``, and for each case starts a new chat (``/api/voice/reset``) and sends its turns, one by one, to
    ``/api/voice/text``: the route the phone and the web page use for a typed message, which runs
-   ``core.assistant_turn.run_assistant_turn`` on the signed-in person's view.
+   ``core.assistant_turn.run_assistant_turn`` on the signed-in person's view. A test's made-up documents
+   (``spec["uploads"]``) are uploaded first through ``/api/files/upload``, the phone's own upload into the person's
+   files folder (core/my_files.py), each answer kept.
 5. Records, per turn, only what happened on that turn's own thread (``Recorder``): every tool MIA ran with its
    arguments, its answer and whether it may change records (``core.main_thread``), every model round (the tools
    offered, the model's words and tool calls), the turn's route (model, code, a plan...) and the store files that
@@ -270,6 +274,36 @@ def http(method, url, body=None, token=None, timeout=60):
         return 0, f"{type(problem).__name__}: {problem}"
 
 
+def install_packs(context, paths):
+    """Installs each made-up library pack through the library's own install; returns what each install said."""
+    out = []
+    for path in paths:
+        try:
+            result = context.reference_library.install_pack_from_file(Path(path))
+            out.append({"pack": Path(path).name, "installed": bool(result.passed), "errors": list(result.errors)})
+        except Exception as problem:  # noqa: BLE001 - a pack that fails is said in the results
+            out.append({"pack": Path(path).name, "installed": False, "errors": [f"{type(problem).__name__}: {problem}"]})
+    return out
+
+
+def upload(base, token, name, path, timeout=60):
+    """One made-up document sent through MIA's own upload (/api/files/upload, as the phone sends it): (status,
+    answer)."""
+    from urllib.parse import quote
+
+    data = Path(path).read_bytes()
+    headers = {"Content-Type": "application/octet-stream", "X-Filename": quote(name), "Authorization": f"Bearer {token}"}
+    req = urllib.request.Request(f"{base}/api/files/upload", data=data, method="POST", headers=headers)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read() or b"null")
+    except urllib.error.HTTPError as e:
+        return e.code, (e.read() or b"").decode("utf-8", "replace")[:2000]
+    except Exception as problem:  # noqa: BLE001 - a dropped connection is a result too
+        return 0, f"{type(problem).__name__}: {problem}"
+
+
 def seed(context, view, seeds):
     """Runs each seed ({tool, args}) through MIA's own tool on the person's view; returns each one's answer."""
     out = []
@@ -306,6 +340,7 @@ def run(spec):
                     "num_ctx": context.config.get("llm.num_ctx"),
                     "available": bool(llm is not None and llm.is_available()),
                     "tools_registered": len(context.assistant_actions._actions)}
+    out["library_packs"] = install_packs(context, spec.get("library_packs") or [])
     out["seeds"] = seed(context, view, spec.get("seeds") or [])
     recorder = Recorder(context)
     from core.phone_server import PhoneServer
@@ -320,6 +355,10 @@ def run(spec):
         out["error"] = f"sign-in failed: {status} {answer}"
         return out
     token = answer["token"]
+    out["uploads"] = []
+    for item in spec.get("uploads") or []:
+        status, answer = upload(base, token, item["name"], item["path"])
+        out["uploads"].append({"name": item["name"], "status": status, "answer": answer})
     timeout = float(spec.get("turn_timeout", 900))
     out["cases"] = []
     for case in spec["cases"]:

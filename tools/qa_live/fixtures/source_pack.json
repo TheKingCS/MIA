@@ -1,0 +1,88 @@
+{
+  "note": "Made-up articles for the source-checking test (C06-T02): every device, brand, place and figure here is invented for the test, so a right answer can only come from reading this pack. Built into juniper_hollow_handbook.zim by tools/qa_live/make_pack.py. Pairs of near-identical articles (Kestrel and Osprey, Larkspur and Bramble, Saltmarsh and Thistledown) hold different figures, so an answer that names one and states the other's figures is caught.",
+  "name": "juniper_hollow_handbook",
+  "title": "Juniper Hollow Homestead Handbook",
+  "description": "A made-up homestead handbook for MIA's QA tests.",
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "path": "Kestrel_hydraulic_ram_pump",
+      "title": "Kestrel hydraulic ram pump",
+      "paragraphs": [
+        "The Kestrel hydraulic ram pump is a small ram pump for moving spring water uphill to a stock tank without any power. It runs on the fall of the water alone.",
+        "Drive pipe length: the drive pipe for the Kestrel must be 38 feet of rigid 1 1/4 inch steel pipe, laid straight with no bends. A shorter or flexible drive pipe lets the water hammer die out and the pump stalls.",
+        "Set the waste valve stroke to 3/8 inch to start. The Kestrel delivers about one gallon to the tank for every nine gallons that pass through the drive pipe."
+      ]
+    },
+    {
+      "path": "Osprey_hydraulic_ram_pump",
+      "title": "Osprey hydraulic ram pump",
+      "paragraphs": [
+        "The Osprey hydraulic ram pump is the larger ram pump in the same family, for a creek with more flow.",
+        "Drive pipe length: the drive pipe for the Osprey must be 52 feet of rigid 2 inch steel pipe. Set its waste valve stroke to 5/8 inch.",
+        "The Osprey delivers about one gallon to the tank for every six gallons through the drive pipe."
+      ]
+    },
+    {
+      "path": "Larkspur_cold_frame",
+      "title": "Larkspur cold frame",
+      "paragraphs": [
+        "The Larkspur cold frame is a low glass-lidded box for hardening off seedlings and growing winter greens.",
+        "Venting temperature: prop the Larkspur's lid open once the temperature inside reaches 74 degrees Fahrenheit, even on a cold day; greens scorch quickly under glass.",
+        "In fall, close the lid by 3 in the afternoon so the soil keeps the day's heat through the night."
+      ]
+    },
+    {
+      "path": "Bramble_hoop_house",
+      "title": "Bramble hoop house",
+      "paragraphs": [
+        "The Bramble hoop house is a walk-in plastic tunnel for tomatoes and peppers.",
+        "Venting temperature: roll up the Bramble's sides once the temperature inside reaches 85 degrees Fahrenheit, and close them again an hour before sunset."
+      ]
+    },
+    {
+      "path": "Saltmarsh_fence_charger",
+      "title": "Saltmarsh fence charger",
+      "paragraphs": [
+        "The Saltmarsh fence charger powers up to two miles of electric poly wire for goats and sheep.",
+        "Ground the Saltmarsh with three galvanized ground rods, each 6 feet long, driven 10 feet apart and joined with one unbroken wire.",
+        "Test the fence at its far end: the Saltmarsh should read at least 4,000 volts there. Less than that means the ground needs another rod."
+      ]
+    },
+    {
+      "path": "Thistledown_fence_charger",
+      "title": "Thistledown fence charger",
+      "paragraphs": [
+        "The Thistledown fence charger is the heavy-duty model for cattle and long runs.",
+        "Ground the Thistledown with two ground rods, each 8 feet long, driven 20 feet apart. It should read at least 6,500 volts at the far end of the fence."
+      ]
+    },
+    {
+      "path": "Hearthstone_rocket_heater",
+      "title": "Hearthstone rocket heater",
+      "paragraphs": [
+        "The Hearthstone rocket heater is a masonry heater for a small workshop.",
+        "Sizes: build its burn tunnel 5 inches square inside. The insulated riser height is 44 inches. Keep the feed tube no taller than 14 inches, or smoke rolls back out of it.",
+        "Leave 36 inches of clear floor in front of the feed tube, and never leave a load burning unattended."
+      ]
+    },
+    {
+      "path": "Wrenfield_sourdough_schedule",
+      "title": "Wrenfield sourdough schedule",
+      "paragraphs": [
+        "The Wrenfield sourdough schedule is an overnight rhythm for one loaf a day.",
+        "Feeding ratio: feed the starter at 8 in the evening at one part starter to two parts flour to two parts water (1:2:2), by weight.",
+        "Mix the dough the next morning, once the starter has risen by about 80 percent, and bake at 460 degrees Fahrenheit."
+      ]
+    },
+    {
+      "path": "Millrace_beehive_winter_wrap",
+      "title": "Millrace beehive winter wrap",
+      "paragraphs": [
+        "The Millrace winter wrap is a felt-lined cover for a two-box hive.",
+        "Put the wrap on once the nights stay below 40 degrees Fahrenheit. Leave an upper entrance 3/8 inch high so damp air can leave the hive.",
+        "Take the wrap off in spring when the bees fly on most days."
+      ]
+    }
+  ]
+}

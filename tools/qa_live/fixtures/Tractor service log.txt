@@ -1,0 +1,8 @@
+TRACTOR SERVICE LOG (made-up document for MIA's QA tests)
+
+Tractor: Delvon 2450 compact tractor
+
+Engine oil: changed at 760 hours. Next change due at 960 hours.
+Hydraulic fluid: changed at 812 hours with filter DV-3381. Next hydraulic fluid change due at 1,112 hours.
+Air filter: cleaned at 812 hours.
+Grease every fitting every 10 hours of use.

@@ -43,6 +43,7 @@ from tools.qa_engine.common import MIA_ROOT, PKG_ROOT, PY, env_for, free_port, s
 from tools.qa_live import report, rules
 
 HERE = Path(__file__).resolve().parent
+FIXTURES = HERE / "fixtures"  # made-up packs and documents a test installs
 CASES = HERE / "cases.json"
 STUB = HERE / "stub_model.py"
 DEFAULT_MODEL = "qwen2.5:14b"  # the PC's model (CLAUDE.md); only used when no config names one and none is given
@@ -127,6 +128,8 @@ def run_test(tid, test, data, llm, run_info, args, root):
     except Exception as problem:  # noqa: BLE001
         return blocked(args.out, tid, test, f"couldn't make the throwaway MIA home: {str(problem)[-300:]}", run_info)
     spec = {"test": tid, "email": PROFILE[1], "password": PROFILE[2], "seeds": test.get("seeds") or [],
+            "library_packs": [str(FIXTURES / name) for name in test.get("library_packs") or []],
+            "uploads": [{"name": name, "path": str(FIXTURES / name)} for name in test.get("uploads") or []],
             "cases": [{"id": c["id"], "turns": [t["say"] for t in c["turns"]]} for c in test["cases"]],
             "offline": bool(test.get("offline")), "dead_port": free_port(), "turn_timeout": args.turn_timeout}
     spec_path, out_path = home / "qa_live_spec.json", home / "qa_live_out.json"
