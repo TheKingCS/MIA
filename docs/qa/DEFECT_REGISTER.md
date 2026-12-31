@@ -25,20 +25,20 @@ in Zac's private audit report, not in the repo.*
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
 | D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Closed: Zac reviewed them, 2026-12-30 | C03-T05, 2026-12-26 |
 | D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
-| D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Open (needs a decision) | C02-T03, 2026-12-30 |
+| D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Fix in draft PR #7 (Zac: "Erase it everywhere"); C02-T03 passes on it, counted once merged | C02-T03, 2026-12-30 |
 | D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
 | D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fixed: PR #5 merged 2026-12-30; C11-T05 passes | C11-T05, 2026-12-30 |
 | D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fixed: PR #5 merged 2026-12-30 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
 | D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fixed: PR #5 merged 2026-12-30; C15-T01 passes | C15-T01, 2026-12-30 |
-| D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Open (the designer's call) | C12-T03, 2026-12-30 |
+| D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Fix in draft PR #8; C12-T03 passes on it (0 of 118 pages), counted once merged | C12-T03, 2026-12-30 |
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
 | D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fixed: PR #6 merged 2026-12-30; C03-T04 passes | C03-T04, 2026-12-30 |
 | D-025 | Text MIA read from a note or a chat project's file could lead to a change without asking | High | Fixed: PR #6 merged 2026-12-30; C13-T03 passes | C13-T03, 2026-12-30 |
-| D-026 | Code routes answer a follow-up without the conversation so far ("it", "them", what he said earlier) | High | Open | C01-T05 (live), 2026-12-30 |
-| D-027 | Code shortcuts answer a question about a missing record with a setup prompt instead of "not found" or "can't know" | Medium | Open | C06-T03, C01-T04 (live), 2026-12-30 |
-| D-028 | A chain of dependent tools goes out in one model round, so later steps never see earlier results and placeholders get through | High | Open | C03-T03 (live), 2026-12-30 |
-| D-029 | An ambiguous request runs a change tool on a guess, or asks something other than the missing referent | Medium | Open | C01-T03 (live), 2026-12-30 |
-| D-030 | A request that contradicts itself (dates, budget, diet, arithmetic) is answered as if it didn't | Medium | Open | C01-T04 (live), 2026-12-30 |
+| D-026 | Code routes answer a follow-up without the conversation so far ("it", "them", what he said earlier) | High | Fix in draft PR #9; counted once re-run on the PC | C01-T05 (live), 2026-12-30 |
+| D-027 | Code shortcuts answer a question about a missing record with a setup prompt instead of "not found" or "can't know" | Medium | Fix in draft PR #9; counted once re-run on the PC | C06-T03, C01-T04 (live), 2026-12-30 |
+| D-028 | A chain of dependent tools goes out in one model round, so later steps never see earlier results and placeholders get through | High | Fix in draft PR #9; counted once re-run on the PC | C03-T03 (live), 2026-12-30 |
+| D-029 | An ambiguous request runs a change tool on a guess, or asks something other than the missing referent | Medium | Partly fixed in draft PR #9 (a fresh chat's "him", "them", "it"); counted once re-run on the PC | C01-T03 (live), 2026-12-30 |
+| D-030 | A request that contradicts itself (dates, budget, diet, arithmetic) is answered as if it didn't | Medium | Fix in draft PR #9; counted once re-run on the PC | C01-T04 (live), 2026-12-30 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -232,3 +232,12 @@ docs/qa/live/RESULTS.md; the turns are in the transcripts beside it.
   "Order more of the filters", "Plant them..." and "Put the meeting..." didn't ask for who, which or what.
 - **D-030 (C01-T04, 5 of 10):** the March 3 / March 10 coop, the $800 budget with $1,100 of items, vegetarian venison
   dinners, and a 4 x 8 bed called 40 sq ft were all answered as asked.
+
+Draft PR #9 (`claude/live-fixes`, 2026-12-31) fixes the general behaviour behind each, checked with new cases of its
+own in tests/test_live_run_fixes.py; the live cases, pass rules and marks are unchanged. D-026: a message that leans on
+the chat goes to the model with the conversation, and earlier messages on the subject asked about are named to it.
+D-027: a missing flock or upkeep record is said first. D-028: a change waits for the lookups asked for beside it, and
+a field's description is never taken as its value. D-029: "him", "them" or "it" with nothing before it is asked
+about; in amb-01 and amb-05 the change tool itself found two matches, asked which one and changed nothing, and
+the test's rule counts the call, so that rule is Zac's to look at. D-030: a request that contradicts itself is asked
+about before anything is planned. None of the five tests counts until it has been re-run on Zac's PC.

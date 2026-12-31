@@ -143,3 +143,13 @@ qa_checks (9 of 9 pass), qa_acceptance (all pass, and nothing is written into th
 Newly passed: C03-T02, C03-T04, C11-T05, C13-T03, C15-T01 (reviewed by hand). Still failed: C02-T02 (D-016),
 C02-T03 (D-017), C06-T04 (D-018), C14-T05 (its rule, D-020) and C12-T03 (colour contrast, D-022); each waits on a decision.
 
+## 2026-12-31: fixes in draft pull requests (not counted yet)
+
+- **C02-T03:** passes on draft PR #7 (`claude/forget-for-good`): forgetting a memory now erases its copies in the undo
+  history too, and the screen and MIA's reply no longer offer to undo it. Memories forgotten before the change, and old
+  backups, are left as they are. Counted once PR #7 is merged.
+- **C12-T03:** passes on draft PR #8 (`claude/contrast-fixes`): 118 pages audited, 0 with violations. Counted once PR #8
+  is merged; the look is the designer's, so the colours are Zac's call.
+- **C01-T03, C01-T04, C01-T05, C03-T03, C06-T03:** fixes in draft PR #9 (`claude/live-fixes`), see D-026 to D-030.
+  They need a re-run on Zac's PC to count.
+
