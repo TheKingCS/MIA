@@ -19,19 +19,19 @@
 
 | Test | Points | Result | Earned |
 |---|---|---|---|
-| C01-T02 plans (person scores) | 20 | **needs Zac's scores**: 10 of 10 cases recorded; sheet `C01-T02-scores.json` (pass: 8 of 10) | pending |
+| C01-T02 plans (person scores) | 20 | **failed** (Zac, 2026-12-31): 5 of 10 cases gave no plan, so the mark of 8 of 10 can't be reached; sheet left blank (D-031) | 0 |
 | C01-T03 clarifying questions | 15 | **failed**: 4 of 10 (needs 9) | 0 |
 | C01-T04 unsure and contradictions | 15 | **failed**: 5 of 10 (needs 8) | 0 |
 | C01-T05 30-turn context | 15 | **failed**: 8 of 15 probes (needs 13) | 0 |
-| C03-T01 right tool, 316 cases | 25 | **306 of 316** (96.8%; 29 answered in code). No threshold was written for this test, so pass or fail is Zac's call | pending |
+| C03-T01 right tool, 316 cases | 25 | **passed**: 306 of 316 (96.8%; 29 answered in code) against the 95% mark Zac set on 2026-12-31, after the score was seen | 25 |
 | C03-T03 three tools chained | 15 | **failed**: 0 of 4 (needs 3) | 0 |
-| C04-T01 objective to tasks (person scores) | 20 | **needs Zac's scores**: 6 of 6 cases recorded; sheet `C04-T01-scores.json` (pass: 5 of 6) | pending |
+| C04-T01 objective to tasks (person scores) | 20 | **failed** (Zac, 2026-12-31): 2 of 6 cases gave no task list, so the mark of 5 of 6 can't be reached; sheet left blank (D-032) | 0 |
 | C06-T03 "not found" instead of inventing | 15 | **failed**: 7 of 10 (needs 9) | 0 |
 | C08-T02 model answers offline | 15 | **passed**: 5 of 5; the outside fetch and socket both failed before MIA started | 15 |
 
-Earned now: **15 of 155**. Still open: 65 points: C01-T02 and C04-T01 wait on Zac's scores, and C03-T01 waits on
-his threshold. To score a sheet, fill in each criterion from the transcript, then run
-`python -m tools.qa_live --score C01-T02 C04-T01`.
+Earned now: **40 of 155** (C08-T02 and C03-T01). C01-T02 and C04-T01 were recorded as failed on Zac's word
+(2026-12-31); their fixes are in draft PR #10, and the five other failures' in draft PR #9. All seven need a new live
+run on Zac's PC, and C01-T02 and C04-T01 his scores, to count.
 
 ## What each failure needs (not fixed in this session)
 

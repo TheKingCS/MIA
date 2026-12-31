@@ -120,8 +120,8 @@
       "module": "core/assistant_chat.py",
       "points": 20,
       "environment": "Zac's PC",
-      "status": "not_run",
-      "evidence": "Run, waiting on Zac's scores: 10 of 10 cases recorded. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T02-transcript.md, sheet C01-T02-scores.json (pass: 8 of 10)"
+      "status": "failed",
+      "evidence": "Failed, recorded by Zac's decision on 2026-12-31 (\"Yes, record both\"): 5 of the 10 cases gave no plan (plan-02 asked only for the barn's size; plan-03 went to the rentals records; plan-05 gave a tool's refusal; plan-06 said only that it would run a tool again; plan-09 said no plan was open), so at most 5 of 10 can pass against the mark of 8 of 10. The score sheet is left blank. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T02-transcript.md. Causes and fixes: DEFECT_REGISTER D-031."
     },
     {
       "id": "C01-T03",
@@ -184,8 +184,8 @@
       "module": "core/recall_index.py",
       "points": 15,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "a forgotten fact left the store and the recall index, but the change history (and so a new backup) still holds its text (D-017). tools/qa_engine against MIA's real runtime, 2026-12-30, commit 99ce543f on ccr-3cbebc99-nsf0wz, Linux, Python 3.13, throwaway MIA_HOME; docs/qa/engine/",
+      "status": "passed",
+      "evidence": "Passed on the merged working branch (commit 54f5152, PR #7 merged 2026-12-31 on Zac's \"Yes, merge both\"): forget executed; after a restart no copy in the store holds the marker, the search index has no reference and recall doesn't find it; a new backup has 0 of 9 entries holding the marker (a control backup taken before the delete had 2). Zac chose on 2026-12-30 that a forgotten memory is erased everywhere (\"Erase it everywhere\"); memories forgotten before the change and older backups were left as they are. tools/qa_engine C02-T03, Linux, 2026-12-31.",
       "defect": "D-017"
     },
     {
@@ -268,8 +268,8 @@
       "module": "core/project_plans.py",
       "points": 20,
       "environment": "Zac's PC",
-      "status": "not_run",
-      "evidence": "Run, waiting on Zac's scores: 6 of 6 cases recorded. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C04-T01-transcript.md, sheet C04-T01-scores.json (pass: 5 of 6)"
+      "status": "failed",
+      "evidence": "Failed, recorded by Zac's decision on 2026-12-31 (\"Yes, record both\"): 2 of the 6 cases gave no task list (obj-01 repeated a failed save eight times; obj-06 got the fire-emergency reply), so at most 4 of 6 can pass against the mark of 5 of 6. The score sheet is left blank. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C04-T01-transcript.md. Causes and fixes: DEFECT_REGISTER D-032."
     },
     {
       "id": "C04-T02",
@@ -676,8 +676,8 @@
       "module": "web/",
       "points": 10,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "42 of 118 pages broke 9 WCAG 2.1 AA rules on 99ce543f; with draft PR #4, 7 pages break 1 rule, colour contrast (.btn-green, .side-level-n, Studio's faint labels), which waits on the owner and the designer. tools/qa_web.py in headless Edge on Windows CI (QA web checks run 52693409742, commit 7303dd0 = 99ce543f plus the tool), 2026-12-30",
+      "status": "passed",
+      "evidence": "Passed on the merged working branch (commit 54f5152, PR #8 merged 2026-12-31 on Zac's \"Yes, merge both\"): 118 pages audited with axe-core (WCAG 2.1 A and AA) in headless Edge, 0 with violations. QA web checks workflow on claude/qa-web d1190f4 (the merged branch plus the audit tool), 2026-12-31; docs/qa/web_results.json.",
       "defect": "D-022"
     },
     {

@@ -25,12 +25,12 @@ in Zac's private audit report, not in the repo.*
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
 | D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Closed: Zac reviewed them, 2026-12-30 | C03-T05, 2026-12-26 |
 | D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
-| D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Fix in draft PR #7 (Zac: "Erase it everywhere"); C02-T03 passes on it, counted once merged | C02-T03, 2026-12-30 |
+| D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Fixed: PR #7 merged 2026-12-31 (Zac: "Erase it everywhere"); C02-T03 passes | C02-T03, 2026-12-30 |
 | D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
 | D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fixed: PR #5 merged 2026-12-30; C11-T05 passes | C11-T05, 2026-12-30 |
 | D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fixed: PR #5 merged 2026-12-30 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
 | D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fixed: PR #5 merged 2026-12-30; C15-T01 passes | C15-T01, 2026-12-30 |
-| D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Fix in draft PR #8; C12-T03 passes on it (0 of 118 pages), counted once merged | C12-T03, 2026-12-30 |
+| D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Fixed: PR #8 merged 2026-12-31; C12-T03 passes (0 of 118 pages) | C12-T03, 2026-12-30 |
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
 | D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fixed: PR #6 merged 2026-12-30; C03-T04 passes | C03-T04, 2026-12-30 |
 | D-025 | Text MIA read from a note or a chat project's file could lead to a change without asking | High | Fixed: PR #6 merged 2026-12-30; C13-T03 passes | C13-T03, 2026-12-30 |
@@ -39,6 +39,8 @@ in Zac's private audit report, not in the repo.*
 | D-028 | A chain of dependent tools goes out in one model round, so later steps never see earlier results and placeholders get through | High | Fix in draft PR #9; counted once re-run on the PC | C03-T03 (live), 2026-12-30 |
 | D-029 | An ambiguous request runs a change tool on a guess, or asks something other than the missing referent | Medium | Partly fixed in draft PR #9 (a fresh chat's "him", "them", "it"); counted once re-run on the PC | C01-T03 (live), 2026-12-30 |
 | D-030 | A request that contradicts itself (dates, budget, diet, arithmetic) is answered as if it didn't | Medium | Fix in draft PR #9; counted once re-run on the PC | C01-T04 (live), 2026-12-30 |
+| D-031 | A plan asked for came back as a records answer, a tool's refusal or a question instead of a plan (5 of 10) | High | Fix in draft PR #10; counted once re-run on the PC and scored by Zac | C01-T02 (live), 2026-12-31 |
+| D-032 | An objective's tasks came back as one failed save said eight times, or as the fire-emergency reply (2 of 6) | High | Fix in draft PR #10; counted once re-run on the PC and scored by Zac | C04-T01 (live), 2026-12-31 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -241,3 +243,26 @@ a field's description is never taken as its value. D-029: "him", "them" or "it" 
 about; in amb-01 and amb-05 the change tool itself found two matches, asked which one and changed nothing, and
 the test's rule counts the call, so that rule is Zac's to look at. D-030: a request that contradicts itself is asked
 about before anything is planned. None of the five tests counts until it has been re-run on Zac's PC.
+
+## D-031 and D-032: planning and objectives in the live run of 2026-12-30
+
+Read from docs/qa/live/C01-T02-transcript.md and C04-T01-transcript.md (same run as D-026 to D-030). Zac had the two
+tests recorded as failed on 2026-12-31, because neither can reach its mark whatever the other cases score.
+
+- **D-031 (C01-T02, 5 of 10 gave no plan):** plan-03's "across the property" reached the rentals question plan, which
+  had nothing recorded and said "You have no properties tracked". plan-05's draft tool refused a job it doesn't know
+  ("That isn't one of Trade Master's jobs.") and that refusal replaced the model's plan. plan-09's lookup found no open
+  plan; the model's plan then held market weights the lookup didn't, so the number check fell back to "There's no plan
+  open." plan-06's side-business lookup listed unrelated starts and the model's last words were "I'll run the
+  side_business_start function again". plan-02 only asked for the barn's size.
+- **D-032 (C04-T01, 2 of 6 gave no task list):** obj-01's model wrote the breakdown and also saved eight upkeep tasks
+  against a greenhouse he doesn't track; each failed and the same refusal was said eight times in place of the
+  breakdown. obj-06's "ready for wildfire season" got the fire-emergency reply.
+
+Draft PR #10 (`claude/plan-fixes`, 2026-12-31) fixes the general behaviour, checked with new cases of its own in
+tests/test_plan_run_fixes.py: a how-to or plan with nothing of his recorded goes to the model; a lookup that found
+nothing never stands in for the plan; an answer naming one of her tools is asked again; a business already chosen gets
+no list of other starts; a plan asked for is given whole, assumptions said, nothing saved unasked; changes that came to
+nothing leave the model's plan as the answer, the refusal said once; and getting ready for fire season is planning
+unless the message says a fire is under way or near (a fire happening now still gets the emergency reply, checked
+both ways). Both tests need a new live run on Zac's PC and his scores.

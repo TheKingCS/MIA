@@ -153,3 +153,11 @@ C02-T03 (D-017), C06-T04 (D-018), C14-T05 (its rule, D-020) and C12-T03 (colour 
 - **C01-T03, C01-T04, C01-T05, C03-T03, C06-T03:** fixes in draft PR #9 (`claude/live-fixes`), see D-026 to D-030.
   They need a re-run on Zac's PC to count.
 
+## 2026-12-31: pull requests #7 and #8 merged
+
+Zac had #7 and #8 merged into the working branch ("Yes, merge both"). On the merged code (commit `54f5152`):
+C02-T03 passed (a new backup holds the forgotten memory in 0 of 9 entries), C12-T03 passed (118 pages, 0 with
+violations), and the Linux suite passed apart from the weather test, which needs a host this workspace can't reach.
+C01-T02 and C04-T01 were recorded as failed on Zac's word; their fixes are in draft PR #10 (D-031, D-032). The score
+is 465.
+
