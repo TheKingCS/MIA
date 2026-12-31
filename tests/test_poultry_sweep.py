@@ -14,6 +14,7 @@ import tools.cloud_tests as ct
 
 ct.stub_missing()
 
+from core.flock import NO_FLOCK
 from core.animal_facts import stock_answer  # noqa: E402
 from core.assistant_turn import _own_tool_for  # noqa: E402
 
@@ -47,4 +48,4 @@ def test_each_poultry_question_gets_its_own_answer(said):
 
 def test_ducklings_get_their_niacin_and_no_answer_asks_for_a_flock():
     assert "brewer's yeast" in stock_answer("can ducks eat chicken feed?")
-    assert not any("No flock" in stock_answer(q) for q in ROUTED)
+    assert not any("No flock" in stock_answer(q) or NO_FLOCK in stock_answer(q) for q in ROUTED)

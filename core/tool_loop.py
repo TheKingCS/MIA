@@ -36,6 +36,9 @@ opens the very article.
 
 A change (anything that writes records) is never run inside the loop:
 the reply goes back to the caller as before, through the usual path.
+A change asked for in the same round as a lookup waits: that round runs
+the lookups alone, and the model asks for the change again with their
+answers in front of it (`lookups_first`; the C03-T03 live run, D-028).
 Two checks (2026-11-10): a lookup the model names that wasn't offered
 this turn isn't run; and when a lookup brought in outside text (a web
 page or search framed by `untrusted()`, or the inbox's mail), a change
@@ -124,6 +127,8 @@ DEFAULT_BUDGET = 60.0
 
 FOLLOW_UP = (
     "Those are the results of the lookups. If one more lookup would answer the person's question better, call it. "
+    "If they asked you to add or change something, make that change now with what the results say; if a result "
+    "says the thing wasn't found, don't make it: say what wasn't found. "
     "Otherwise answer the question now, from these results: the answer first, in a few short sentences; only numbers "
     "and names the results contain; say what's missing if something needed isn't there; one next step only if it "
     "follows from the results. Talk like a person, not a report, in plain text: no headings, bold or symbols."
@@ -147,6 +152,19 @@ def _lookups_only(context, calls: list[ToolCall]) -> bool:
     registry = getattr(context, "assistant_actions", None)
     known = getattr(registry, "_actions", {}) if registry is not None else {}
     return bool(calls) and all(c.name in known and not changes_records(c.name) for c in calls)
+
+
+def lookups_first(context, reply: Optional[ChatReply]) -> Optional[ChatReply]:
+    """A reply that calls lookups and changes in one round keeps only its lookups for this round: a change that needs
+    a lookup's answer ("find Rosa's number, then add a call to my calendar") is then asked for again once that answer
+    is there, never made with a guess at it (the C03-T03 live run, 2026-12-30, D-028: all four three-step chains ran
+    in one round, and a note and an event were written without the number). Any other reply as it is."""
+    if reply is None or not reply.tool_calls:
+        return reply
+    reads = [c for c in reply.tool_calls if _lookups_only(context, [c])]
+    if not reads or len(reads) == len(reply.tool_calls):
+        return reply
+    return ChatReply(content=reply.content, tool_calls=reads)
 
 
 # Lookups whose results carry outside text, and what that text is (WP-03): mail senders and subjects, World
@@ -392,6 +410,7 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     until the model's follow-up is back (`round_doing`). A lookup that brings outside text
     (OUTSIDE_WHAT) is framed as information before the model reads it
     (WP-03). Only lookups offered in `tools` run,
+    a change asked for in the same round as a lookup waits for that lookup's answer (`lookups_first`, D-028),
     and a change asked for after a lookup that brought in outside text, or in a turn whose system message carries
     outside text (a project's file, `_told_outside_text`), is held and said back (held_after_outside_text). A library answer trimmed of its own figures keeps the trim only
     when its first sentence is still there (`kept_its_opening`); else the library's text is said. When the library
@@ -429,6 +448,8 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     if reply is not None and reply.tool_calls and not _lookups_only(context, reply.tool_calls) and \
             _told_outside_text(messages):
         return held_after_outside_text(context, reply)  # a project's file in the turn never steers a change
+    if tools and loop_ok(context):
+        reply = lookups_first(context, reply)  # a change waits for the lookups it may need (D-028)
     if reply is None or not tools or not loop_ok(context) or not _lookups_only(context, reply.tool_calls):
         return reply
 
@@ -479,6 +500,8 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
             last = step >= MAX_STEPS or time.monotonic() - started > budget
             reply = llm.chat_with_tools(talk + [{"role": "system", "content": LAST_WORD if last else FOLLOW_UP}],
                                         [] if last else tools)
+            if not last:
+                reply = lookups_first(context, reply)  # the next step waits for this round's answers too
         finally:
             round_words.__exit__(None, None, None)
     log.info("Tool loop: %d round(s), %s, %.1fs", step, ", ".join(n for n, _ in results), time.monotonic() - started)

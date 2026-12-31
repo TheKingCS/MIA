@@ -49,7 +49,7 @@ def test_his_hens_counted_and_never_aged_by_a_guess():
     aged = flock.hens_said(ctx, "how old are my chickens?", today=date(2026, 12, 7))
     assert "came to you April 1, 2025, 20 months ago" in aged and "not when they hatched" in aged
     assert "Pullets: no date they came is recorded" in aged
-    assert "No flock" in flock.hens_said(SimpleNamespace(flock=None), "how many chickens do we have?")
+    assert flock.hens_said(SimpleNamespace(flock=None), "how many chickens do we have?") == flock.NO_FLOCK
     assert flock.hens_said(ctx, "how many eggs do I have?") is None
 
 

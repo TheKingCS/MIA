@@ -20,6 +20,9 @@ import re
 from core.assistant_actions import AssistantAction, AssistantActionRegistry
 
 
+
+from core.flock import NO_FLOCK  # noqa: E402  (what's said when there's no flock to answer from)
+
 def _run(context, kind: str, params: dict) -> str:
     """An action kind, checked then run, as the screens do; its own
     words when it can't."""
@@ -38,8 +41,8 @@ def own_words(arguments: dict) -> str:
 
 def _get_eggs(context, arguments: dict) -> str:
     """Tool get_eggs: for each flock, eggs today and this week, the lay rate from its hens, loose eggs, cartons on
-    hand and feed cost a dozen, read from the Chickens page (with no flock, how to start one by voice: "I have 6
-    hens", sweep 262), and when they're laying far below their own normal, that
+    hand and feed cost a dozen, read from the Chickens page (with no flock, that there's none in his records first, then
+    how to start one by voice: "I have 6 hens", sweep 262; `NO_FLOCK`, D-027), and when they're laying far below their own normal, that
     with what to check (core/unusual.py), and how long the feed will last (core/feed_runway.py). Asked about last
     week or this month (his words, a follow-up's own first): those eggs from the log (`eggs_between`). Asked whether
     they pay for the feed with no feed cost logged, that's said. With no flock, the eggs in his pantry (sweep 237), only when eggs
@@ -66,7 +69,7 @@ def _get_eggs(context, arguments: dict) -> str:
                 re.search(r"\b(?:do (?:we|i) have|have (?:we|i) got|left|pantry|fridge)\b", own_words(arguments)):  # asked what's on hand, never the flock's lay
             return ("No eggs in your pantry. Say \"we have 2 dozen eggs\" and I'll keep count, or add your flock "
                     "under Apps → Chickens.")
-        return "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
+        return NO_FLOCK
     own = str(arguments.get("question", "") or "").lower().split(" (after:")[0]
     span = _egg_span(own)
     if span is not None:
@@ -142,10 +145,11 @@ def _eggs_in_span(context, span) -> str:
 
 def _log_eggs(context, arguments: dict) -> str:
     """Tool log_eggs: proposes `flock.eggs` for the flock named (or the only one), asking which when it can't tell;
-    with no flock, says how to start one ("I have 6 hens", sweep 262)."""
+    with no flock, says first that it can't log them, then how to start one ("I have 6 hens", sweep 262; D-027)."""
     book = getattr(context, "flock", None)
     if book is None or not book.flocks:
-        return "No flock in MIA yet. Tell me how many hens you have (\"I have 6 hens\") and I'll start one."
+        return ("I can't log those yet: I don't have a flock in your records. Tell me how many hens you have "
+                "(\"I have 6 hens\") and I'll start one.")
     name = str(arguments.get("flock") or "").strip().lower()
     flock = next((f for f in book.flocks if name and name in f.name.lower()), book.flocks[0] if len(book.flocks) == 1 else None)
     if flock is None:

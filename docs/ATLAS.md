@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3252 files, 611,543 lines; 3252 files describe themselves; 30,477 of 30,624 classes and functions are documented.
+3255 files, 611,981 lines; 3255 files describe themselves; 30,502 of 30,649 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,974 lines; 13,871 of 13,949 classes and functions documented
+975 files, 340,285 lines; 13,883 of 13,961 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -710,6 +710,7 @@
 - `core/repertoire.py`: The songs he can play (the game layer, Zac 2026-11-24: "sometimes its a song unlocked on the guitar"). A song learned on an instrument is a `song_learned` life event in his own history, so it's dated, undone by "undo that" (`life_events.reversed_ids`), and never kept twice. The list (`songs`) and it
 - `core/repertoire_actions.py`: His songbook from the screen and by voice (core/repertoire.py; DEC-0125, both ways): the action `song.learned` (Music's "Can Play" tab, I Learned A Song) and the tools `learned_a_song` ("I learned Wagon Wheel on guitar") and `songs_i_can_play`. Taking one back is "undo that".
 - `core/replay.py`: A replayed week (LS-09, docs/mia_os/MIA_LIVING_SYSTEM_GAP_ANALYSIS.md section 5): MIA's once-a-day checks run on each day of a week with the one clock (core/clock.py) held at that day's hour, and what she said each day is read back from her communication gate's log. A test seeds a week of things (ev
+- `core/request_conflicts.py`: A request that contradicts itself is asked about before anything is planned (the C01-T04 live run, 2026-12-30, D-030: a coop due March 3 that can't be started until March 10 got a build schedule, an $800 budget with $1,100 of items got a shopping plan, a vegetarian got a week of venison, and a 4 x 8
 - `core/requirement_actions.py`: What each project needs, on the action contract (Procurement P1, DEC-0172; core/requirements.py): proposed in plain words, approved, run, undoable (requirements.json writes through the atomic write).
 - `core/requirements.py`: What each project needs (Procurement P1, DEC-0172; `docs/mia_os/MIA_OS_PROCUREMENT_PROPOSAL.md` section 6): one line per thing a project needs, with how many, what it has to be, the most it should cost, and how far along it is.
 - `core/response_composer.py`: How much MIA says, and how, on the device she's speaking through (DEC-0067; P2 of docs/PERSONALITY_AND_ECOSYSTEM_AUDIT.md). One identity, three surfaces:
@@ -949,6 +950,7 @@
 - `core/weekly_checkin.py`: The Sunday check-in (DEC-0047 rule 5; Zac, 2026-10-27): Sunday morning, a recap of the week just past and the layout of the week ahead.
 - `core/weight_said.py`: His weight and what he eats, asked in his words and answered from his own fitness plan and weigh-ins (core/fitness_manager.py), in code (the seventeenth live sweep, 2026-12-01: "I want to lose 20 pounds" was the model asking why, "how many calories should I eat?" was the model saying fat should be 5
 - `core/welcome.py`: What comes after User Sync (slice 5 of docs/GLASSES_FIRST_BOOT_PLAN.md): the first mission, the tour of Home, the app menu with its optional tours, and the moment MIA hands over.
+- `core/which_one.py`: "Text him that I'll be late", "Plant them next to the peppers", "Move it to next week": a request that points at someone or something only by "him", "her", "them" or "it", at the start of a conversation where nothing came before it to say who or what, is asked about before anything is done or guesse
 - `core/whimsy.py`: A little grounded inspiration toward the slow, made, hand-crafted life — the whimsy and art Zac asked MIA to keep alive (2026-11-08: "slow down, draw, create, think about forest creatures, make stuff, dream, do", and his shift from consumer to producer). The standing directions (`core/direction.py`)
 - `core/why_graph.py`: "Remember Why", slice B of docs/COGNITIVE_EXTENSION_PROPOSAL.md: the owner's reasons as a chain, with live evidence from their own records, assembled in code so the model can only phrase it, never invent it.
 - `core/win_controls.py`: MIA's hands inside a program in the Windows app (DEC-0309 W3): the Windows twin of os/files/mia-atspi, which core/desktop_access.py uses when she runs on Windows. She reads a window's controls (buttons, fields, menus, tabs, labels) through Windows' UI Automation, the interface screen readers like Na
@@ -1279,7 +1281,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1855 files, 184,646 lines; 14,154 of 14,223 classes and functions documented
+1856 files, 184,773 lines; 14,167 of 14,236 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -1898,6 +1900,7 @@
 - `tests/test_listing_sync.py`: One inventory across his selling channels (core/listing_sync.py, core/listing_actions.py, the listing half of core/etsy_api.py): a sale brings every other listing in line (Etsy's quantity set or the listing made inactive through its API, a reminder for Marketplace and his Instagram shop), a one-of-a
 - `tests/test_lite_capture_manager.py`: Unit tests for core.lite_capture_manager. format_capture_journal_title() is tested directly (pure). LiteCaptureManager itself is tested against a real tmp_path watched folder (genuine file moves/reads, same reasoning test_finance_manager.py already gives for not mocking the filesystem) with a _FakeC
 - `tests/test_lite_captures_tool.py`: Unit tests for modules.toolbox.tools.lite_captures_tool's pure format_capture_card_text(), same style as tests/test_discovery_tool.py (no Qt event loop, no fixtures).
+- `tests/test_live_run_fixes.py`: What the live-model run of 2026-12-30 found (docs/qa/live/RESULTS.md, D-026 to D-030), each checked with cases of its own (never the live cases): a long chat's follow-ups go to the model with what he said; a change waits for the lookups it needs; a field's description is never taken as its value; a 
 - `tests/test_live_sweep.py`: The live sweep's checks (tools/live_sweep.py, 2026-11-25): each sign the day's sweeps found is flagged, and a plain good answer is flagged with nothing; the corpus holds only strings and conversations of strings.
 - `tests/test_livestock_sums.py`: Livestock's land, water and a steer's cost in code (core/livestock_sums.py; a stubbed sweep, 2026-12-01: each had gone to the model), and the hay a goat eats a year and "when do I need to start my tomatoes?" reaching their existing answers. Typical figures only.
 - `tests/test_livestock_sweep.py`: A sweep of everyday livestock questions (2026-12-10): what an animal can eat ("can chickens eat potato peels?", "can goats eat tomato plants?") and telling a broody hen had gone to the model. Each now reaches core/animal_facts.py (`can_eat`, `BROODY`). A food the table doesn't have goes to the model

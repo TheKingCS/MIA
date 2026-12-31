@@ -4,6 +4,7 @@ his deadlines."""
 
 from datetime import date, timedelta
 
+from core.flock import NO_FLOCK
 from core.assistant_goods_actions import _get_deadlines, _get_eggs, _get_freedom, _get_goods, _log_eggs, _sell_goods
 from tests.test_crafting import do, shop  # noqa: F401  (the fixture)
 
@@ -16,7 +17,7 @@ def test_the_homestead_by_voice(shop):  # noqa: F811
     w = shop
     w.business, w.flock = BusinessBook(w, data_dir=w.home_dir), FlockBook(w, data_dir=w.home_dir)
     w.obligations = ObligationBook(w, data_dir=w.home_dir)
-    assert _get_eggs(w, {}).startswith("No flock in MIA yet")
+    assert _get_eggs(w, {}) == NO_FLOCK
     do(w, "flock.add", name="Layers", hens=10)
     assert _log_eggs(w, {"count": 9}) == "9 eggs logged. 9 loose on hand."
     assert _get_eggs(w, {}).startswith("Layers: 9 eggs today, 9 this week")

@@ -18969,7 +18969,7 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
     # never waits on.
     """One turn, in order: the lockdown phrase (core/lockdown.py), "stop", "stop everything" and "carry on"
     (core/stop.py), in code, first, then mode switches and the safety floor (before anything is stored or the model asked), then
-    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), "ok I did the first one" after she named things to do (the bill or task marked through its own tool, `_did_that_reply`), question plans and direct lookups (none in a personal conversation), then the
+    show-off, "look at this" (opens Look with the camera), "take me to the garage" (an area's hub, DEC-0130), "show me where it says that" (the library article her last answer came from, core/show_source.py), "show my license" (the ID wallet), "summarize this conversation" and "export this chat" (core/conversation_export.py), a taught skill being shown, started or answered (core/taught_skills.take_turn), a job being walked through (core/trade_actions.py), a request that contradicts itself asked about (core/request_conflicts.py, D-030), "text him" or "plant them" with nothing before to say who or what asked about (core/which_one.py, D-029), the greenhouse and its hardware (DEC-0150), what MIA runs on (core/service_map.py), plain-word commands, what they did (core/did_it.py), "ok I did the first one" after she named things to do (the bill or task marked through its own tool, `_did_that_reply`), question plans and direct lookups (none in a personal conversation), then the
     model with the tools offered for what was said; a tool the model calls that wasn't offered isn't run, one that
     marks something done or paid never runs on words that say it still needs doing (`_NOT_DONE`), and the
     same call twice in one reply runs once (a log or an add twice is two, like two egg collections), and the same
@@ -19119,6 +19119,14 @@ def _turn(context: AppContext, conversation: Conversation, prompt: str) -> Assis
         except Exception:
             log.exception("Couldn't follow the job")
             walked = None
+        if walked is None:  # a request that contradicts itself: asked about before anything is planned (D-030)
+            from core.request_conflicts import reply as conflict_reply
+
+            walked = conflict_reply(prompt)
+        if walked is None:  # "text him", "plant them" with nothing before to say who or what: asked (D-029)
+            from core.which_one import reply as which_reply
+
+            walked = which_reply(conversation, prompt)
         if walked is None:
             walked = _greenhouse_reply(context, prompt)  # "take over the greenhouse", "flash the safety MCU" (DEC-0150)
         if walked is None:

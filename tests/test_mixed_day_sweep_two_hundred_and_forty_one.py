@@ -10,6 +10,7 @@ How: fake stores, so the shared context's flock and budget don't decide it.
 from datetime import date
 from types import SimpleNamespace
 
+from core.flock import NO_FLOCK
 from core import assistant_goods_actions as goods
 from core import assistant_turn
 
@@ -26,7 +27,7 @@ def _no_flock(monkeypatch):
 def test_feed_asked_is_never_the_pantrys_eggs(monkeypatch):
     """Feed asked with no flock is the flock's answer; eggs asked are the pantry's."""
     ctx = _no_flock(monkeypatch)
-    assert goods._get_eggs(ctx, {"question": "how much feed do I have"}).startswith("No flock in MIA yet")
+    assert goods._get_eggs(ctx, {"question": "how much feed do I have"})== NO_FLOCK
     assert goods._get_eggs(ctx, {"question": "how many eggs do we have"}) == "Eggs: 18 in the pantry."
 
 

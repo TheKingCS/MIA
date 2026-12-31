@@ -492,7 +492,8 @@ def last_noted(context, words: str, today: Optional[date] = None) -> Optional[st
 def _last_done_tool(context, arguments: dict) -> str:
     """Tool maintenance_last_done: an upkeep task's last time (`last_done`), else his last run, walk or workout from his
     workout log (core/assistant_life_actions.last_activity, sweep 167), else the last time he said he did it
-    (core/did_it.last_did), else a dated note on one of his items (`last_noted`, sweep 327), else that it's no upkeep task of his and how to keep it: never a claim about what he said
+    (core/did_it.last_did), else a dated note on one of his items (`last_noted`, sweep 327), else that no record of it is kept (said first, the C06-T03 live run, 2026-12-30, D-027), that it's no upkeep task of his and how
+    to keep it: never a claim about what he said
     that wasn't checked (the review)."""
     from core import did_it
 
@@ -501,8 +502,8 @@ def _last_done_tool(context, arguments: dict) -> str:
     question = str(arguments.get("question") or "")
     return (last_done(context, question) or last_activity(context, question) or did_it.last_did(context, question) or
             last_noted(context, question) or
-            "That isn't one of your upkeep tasks. If it's something you do, say it when you do it (\"I fed the fish\") "
-            "and I'll keep the day.")
+            "I don't have a record of that: it isn't one of your upkeep tasks, and you haven't told me when you did it. "
+            "If it's something you do, say it when you do it (\"I fed the fish\") and I'll keep the day.")
 
 
 def register_maintenance_said_actions(registry) -> None:

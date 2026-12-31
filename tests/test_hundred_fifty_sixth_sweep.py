@@ -85,4 +85,4 @@ def test_the_twenty_sixth_reviews_cases():
     book = E(craft_recipes=E(all_recipes=lambda: [craft_recipes.CraftRecipe(recipe_id="d", name="Dishes")]))
     assert craft_recipes.recipe_exactly(book, "dishes")  # a recipe of that name still exists; the words never reach it
     said = maintenance_said._last_done_tool(E(), {"question": "when was the fish food last changed"})
-    assert said.startswith("That isn't one of your upkeep tasks.")
+    assert said.startswith("I don't have a record of that: it isn't one of your upkeep tasks")

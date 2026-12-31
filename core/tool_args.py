@@ -48,15 +48,23 @@ _NAME_KEYS = frozenset({"name", "title", "label", "item", "what"})
 _GENERIC = frozenset({"item", "thing", "entry", "record", "new item", "new entry", "new record", "something"})
 
 
+# A field's description in its place, not a value ("customer's name", "the buyer's phone number", "<name>"): the
+# C03-T03 live run, 2026-12-30 (D-028), where "customer's name" was looked up as a name and an event was written
+_DESCRIBED = re.compile(r"^(?:the |a |an |their |his |her |my |your )?(?:customer|client|person|buyer|seller|contact|"
+                        r"user|recipient|sender|friend|owner|neighbou?r|supplier|vendor)(?:'s|s'|s)?\s+(?:full )?(?:name|"
+                        r"(?:phone )?number|phone|email(?: address)?|address|id)$|^[<\[{].{1,40}[>\]}]$")
+
+
 def is_placeholder(value, key: str = "") -> bool:
     """Pure logic. Whether a value is a placeholder, not something he said: a JSON null, "null", "N/A", "untitled",
-    ""; "none" too where a date, a time or a number goes (`key`)."""
+    "", a field's description in its place ("customer's name", "<phone>": `_DESCRIBED`); "none" too where a date, a
+    time or a number goes (`key`)."""
     if value is None:
         return True
     if not isinstance(value, str):
         return False
     said = " ".join(value.lower().split()).strip(" .")
-    if said in PLACEHOLDERS:
+    if said in PLACEHOLDERS or _DESCRIBED.match(said):
         return True
     k = str(key or "").lower()
     return said in _EMPTY_THERE and bool(_DUE.match(k) or k == "time" or k.endswith("_time") or _NUMERIC.match(k))

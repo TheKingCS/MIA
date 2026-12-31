@@ -885,6 +885,8 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     The turn is noted as a follow-up, with the question it follows, for the lookup and the tool it settles on.
     The turn's note names the tools the followed question brought, the only lookups its words may go to.
     A chat in a project (core/conversation_manager.ChatProject) has the project's name, instructions and files' text added to its system message (project_note).
+    What fell out of the history window is named in the system message, the messages on what's asked now among them
+    (core/conversation_state.earlier_topics with the prompt, D-026).
     """
     mode = getattr(conversation, "mode", COMPANION) if conversation is not None else COMPANION
     if mode in PERSONAL_MODES or getattr(conversation, "journal", False):
@@ -938,7 +940,7 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     if conversation is not None and not is_action_request:  # what fell out of the window (DEC-0052 step 4)
         from core.conversation_state import earlier_topics
 
-        earlier = earlier_topics(conversation.messages, len(history))
+        earlier = earlier_topics(conversation.messages, len(history), prompt)
         if earlier:
             system += "\n\n" + earlier
     if is_action_request and prompt.lower().strip().startswith((*_WORLD_PREFIXES, *_TEACH_LEADS)) and not agreed:

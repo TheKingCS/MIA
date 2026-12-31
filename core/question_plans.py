@@ -1880,7 +1880,10 @@ def _personal(conversation) -> bool:
 def request(context, conversation, prompt: str, today: Optional[date] = None) -> Optional[tuple[list, Sheet]]:
     """The model request for a question a plan answers: (messages, the
     sheet), or None (then the normal turn runs). Never in a personal
-    mode or the journal: those stay a conversation. A plan with its own
+    mode or the journal: those stay a conversation, and never for a
+    message that leans on what was said in this chat and follows no plan
+    (core/conversation_state.leans_on_chat, D-026): the model answers it
+    with the conversation, which no plan reads. A plan with its own
     shape (`HOW`: the project picture area by area, the weekend as a
     plan) has it last in the system message, after the sheet."""
     if conversation is not None and _personal(conversation):
@@ -1892,6 +1895,8 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
     # Unless it names another plan in that plan's own words ("and what about tonight?"): meaning
     # alone can't tell (measured: "tonight" 0.741 to its plan, "last month" 0.748 to the wrong one).
     before = conversation_state.follow_up(conversation, prompt)
+    if before is None and conversation_state.leans_on_chat(conversation, prompt):
+        return None  # it leans on what was said in this chat, which no plan reads: the model answers with it (D-026)
     found = match_scored(context, prompt)
     switch = found is not None and bool(re.search(found[0].words, prompt.lower()))
     if before is not None and before.plan in PLAN_BY_NAME and not (switch and found[0].name != before.plan):
@@ -1922,7 +1927,7 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
         before = list(conversation.messages)
         if before and before[-1].role == "user" and before[-1].content == prompt:
             before = before[:-1]
-        earlier = conversation_state.earlier_topics(before, len(shown))
+        earlier = conversation_state.earlier_topics(before, len(shown), prompt)
         if earlier:
             messages[0]["content"] += "\n\n" + earlier
     messages.extend({"role": m.role, "content": m.content} for m in shown)

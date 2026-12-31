@@ -19,7 +19,11 @@ happening now, never stored as a fact about the person.
 few messages, so in a long conversation the start was simply gone. The
 questions asked before that window go into the system message, in the
 person's own words, built by code (no summary written by the model, so
-nothing in it can be made up).
+nothing in it can be made up): the last few, and the ones on what he is
+asking about now. A message that leans on what was said in this chat
+(`leans_on_chat`: "what size did I say?", "is that a problem for
+them?") is answered with the conversation, never by a question plan that
+reads only his records (D-026).
 
 **A tool's follow-up** (`followed_question`, 2026-11-24): "how long do I process quarts of green beans?" then "and
 what about corn?" or "what if I'm at 3,000 feet?". The follow-up names no tool's words, so before, it got no tools and
@@ -88,20 +92,56 @@ def forget(conversation) -> None:
 
 
 EARLIER_SHOWN = 6
+EARLIER_TIED = 12  # earlier messages on the subject asked about, beyond the last EARLIER_SHOWN
 EARLIER_CHARS = 90
 
 
-def earlier_topics(messages: list, kept: int) -> str:
-    """Pure logic. The person's questions from before the last `kept`
-    messages (the ones the model sees), most recent last; "" when nothing
-    was cut."""
+_STOP = frozenset("the and for that this with what was were did you your have has had about would will can could "
+                  "should how much many which who when where why are its it's them they those these there then than "
+                  "from into onto over under again back just also like want said say tell told give gave one two "
+                  "four second first third time going kind sort".split())
+
+
+def _stems(text: str) -> set:
+    """Pure logic. A message's words that can tie it to another: lowercase, four letters or more, without a plural s,
+    and not a common word (`_STOP`)."""
+    out = set()
+    for w in re.findall(r"[a-z][a-z'-]+", (text or "").lower()):
+        w = w.strip("'-")
+        if len(w) >= 4 and w not in _STOP:
+            out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
+    return out
+
+
+def _ties(a: set, b: set) -> bool:
+    """Pure logic. Whether two messages' stems share a word, one inside the other counting ("shed" in "woodshed")."""
+    return any(x == y or (len(x) >= 4 and len(y) >= 4 and (x in y or y in x)) for x in a for y in b)
+
+
+def earlier_topics(messages: list, kept: int, prompt: str = "") -> str:
+    """Pure logic. The person's messages from before the last `kept`
+    messages (the ones the model sees), in order; "" when nothing was cut.
+    The last EARLIER_SHOWN always; with `prompt`, also each earlier one that
+    shares a word with it and the two that came right after it, which
+    carry what he went on to say about that subject ("Back to the shed:
+    what size did I say?" after "First one is a woodshed", "It'll be 8 by
+    12": the C01-T05 live run, 2026-12-30, D-026), up to EARLIER_TIED."""
     before = messages[:-kept] if kept > 0 else list(messages)
-    asked = [str(getattr(m, "content", "") or "").strip() for m in before if getattr(m, "role", "") == "user"]
-    asked = [a if len(a) <= EARLIER_CHARS else a[:EARLIER_CHARS].rsplit(" ", 1)[0] + "…" for a in asked if a]
+    said = [str(getattr(m, "content", "") or "").strip() for m in before if getattr(m, "role", "") == "user"]
+    said = [a for a in said if a]
+    keep = set(range(max(0, len(said) - EARLIER_SHOWN), len(said)))
+    if prompt:
+        wanted, tied = _stems(prompt), []
+        for i, text in enumerate(said):
+            if _ties(wanted, _stems(text)):
+                tied.extend(j for j in (i, i + 1, i + 2) if j < len(said))
+        keep |= set(tied[:EARLIER_TIED])
+    asked = [said[i] for i in sorted(keep)]
+    asked = [a if len(a) <= EARLIER_CHARS else a[:EARLIER_CHARS].rsplit(" ", 1)[0] + "…" for a in asked]
     if not asked:
         return ""
     return ("Earlier in this conversation (older than the messages below) they asked: "
-            + "; ".join(f"“{a}”" for a in asked[-EARLIER_SHOWN:]) + ".")
+            + "; ".join(f"“{a}”" for a in asked) + ".")
 
 
 _YES = re.compile(r"^(yes|yeah|yep|yup|sure|ok|okay|please|please do|do it|go ahead|sounds good|that works|"
@@ -296,6 +336,32 @@ def looks_like_follow_up(text: str) -> bool:
                 r"(?:helpful|great|good|perfect))\b", said, re.I) and "?" not in said:
         return False  # "Thanks, that's helpful" thanks her; it asks the plan nothing (the live sweep)
     return bool(_LEADS.match(said)) or bool(_LEANS.search(said))
+
+
+# He asks about what was said in this chat ("what size did I say?", "the four projects we talked about", "back to
+# the shed", "switching to the truck again")
+_SAID_HERE = re.compile(r"\b(?:did i (?:say|tell|mention|give|want|pick|choose|decide)|i (?:said|told you|mentioned|gave "
+                        r"you)|we (?:talked|discussed|spoke|went over|covered)|did we|you said|back to|switching (?:to|back)|"
+                        r"(?:to|on) the \w+ again)\b", re.I)
+
+
+# "it", "that", "them": what he leans on when he means something said before ("this week" and "there" never count)
+_BACK = re.compile(r"\b(?:it|its|them|they|those|these|he|him|she|her|that)\b(?!\s+(?:is|are|was|were)\s+due\b)", re.I)
+
+
+def leans_on_chat(conversation, prompt: str) -> bool:
+    """Pure logic. Whether a message in a chat that has already gone on leans on what was said in it: it asks what he
+    said ("what size did I say it would be?"), or it leans on "it", "that" or "them" (`_BACK`), with at least two of
+    his messages before it. Such a turn is answered with the conversation (the model), never by a question plan that
+    reads only his records (the C01-T05 live run, 2026-12-30, D-026: "Is that a problem for them?" about blueberries
+    got "Nothing about problem them in our earlier conversations", and "what size did I say?" got the Library's
+    8 x 10 shed for his 8 x 12)."""
+    said = str(prompt or "").strip()
+    earlier = [m for m in getattr(conversation, "messages", []) or []
+               if getattr(m, "role", "") == "user" and str(getattr(m, "content", "") or "").strip() != said]
+    if len(earlier) < 2 or not said:
+        return False
+    return bool(_SAID_HERE.search(said)) or bool(_BACK.search(said))
 
 
 def follow_up(conversation, text: str) -> Optional[State]:
