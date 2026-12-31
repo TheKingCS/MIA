@@ -799,9 +799,10 @@
       "module": "core/store_lock.py",
       "points": 10,
       "environment": "cloud (no hardware)",
-      "status": "failed",
-      "evidence": "Re-run on commit 284efcd (PRs #3 to #6 merged), 2026-12-30: 20 SIGKILL rounds, 8,611 acknowledged saves, none lost and no corrupt store; the full runtime started after the 20th kill. The 19 problems are all leftover atomic-write temp files, seen between rounds, where the check restarts MIA's lighter core; the full runtime sweeps them at its start (D-020, merged). The rule counts a leftover as a problem; whether it should waits on Zac. tools/qa_engine c14_t05; docs/qa/engine/C14-T05.json",
-      "defect": "D-020"
+      "status": "passed",
+      "evidence": "Passed on the working branch at dbf079a (2026-12-31) under the rule as changed by Zac: 20 SIGKILLs at random moments, 11,202 acknowledged saves across 4 stores all present after each kill, 0 corrupt JSON, the lock free every time, and the real runtime started after the 20th kill; the 8 atomic-write temp files the kills left were all removed by that next full start. tools/qa_engine C14-T05, Linux.",
+      "defect": "D-020",
+      "rule_change": "Zac, 2026-12-31 (\"Yes, all three\"), approved after seeing the earlier run, in which no data was lost and the only failures were temp files the kills left: a temp file a kill leaves is allowed only if MIA's next full start removes it; lost or corrupt data and a stuck start still fail."
     },
     {
       "id": "C15-T01",

@@ -26,6 +26,14 @@ PASS RULE (written before running; not changed after seeing results):
   core.store_lock.StoreLock within 5 s, i.e. the next start isn't stuck; and finally the real runtime
   (`python -m core.runtime`) starts on that home after the 20th kill (logs "The MIA Runtime is up" and is still
   running 3 s later). Any loss, corrupt file, leftover temp file or stuck start is a FAIL.
+
+RULE CHANGE (Zac, 2026-12-31, "Yes, all three", approved AFTER seeing the results of the run above, in which no
+acknowledged save was lost and the only failures were atomic-write temp files left by the kills): a temp file a kill
+leaves behind is no longer a failure by itself. It is allowed only if MIA's next full start removes it: every temp
+file seen in any round must be gone once the real runtime has started after the 20th kill (and been stopped). A temp
+file still there after that start is a FAIL, as are any lost record, corrupt file or stuck start, unchanged. The
+verifier between rounds is not a full start (it builds the stores only), so leftovers are recorded there and judged
+after the runtime's start.
 """
 import json
 import random
@@ -103,6 +111,7 @@ print("JSON" + json.dumps(res))
 
 expected = {"task": set(), "inventory": set(), "journal": set(), "memory": set()}
 rounds, problems = [], []
+seen_left: set = set()  # temp files the kills left, each to be gone after the next full start
 for r in range(1, ROUNDS + 1):
     idfile = home / f"ids_round{r}.txt"
     idfile.write_text("")
@@ -143,8 +152,7 @@ for r in range(1, ROUNDS + 1):
             problems.append(f"round {r}: next start stuck on a lock {row['lock']}")
     if broken:
         problems.append(f"round {r}: corrupt json {broken[:3]}")
-    if left:
-        problems.append(f"round {r}: leftover temp files {left[:3]}")
+    seen_left.update(left)  # judged after the next full start (the rule change above)
     rounds.append(row)
     print(json.dumps(row), flush=True)
 
@@ -160,12 +168,17 @@ while time.time() < end and rt.poll() is None:
 time.sleep(3)
 alive = rt.poll() is None
 stop(rt)
+still = sorted(set(leftovers(home)) & seen_left)
+if still:
+    problems.append(f"{len(still)} of {len(seen_left)} leftover temp files still there after the next full start: "
+                    f"{still[:3]}")
 if not (up and alive):
     problems.append(f"runtime didn't come up after the 20 kills (up={up}, alive={alive}, "
                     f"log tail={(home / 'runtime_after.log').read_text(errors='replace')[-300:]!r})")
 
 total = sum(len(v) for v in expected.values())
 seen = {"rounds": ROUNDS, "acknowledged_saves": total, "by_store": {k: len(v) for k, v in expected.items()},
+        "leftover_tmp_seen": len(seen_left), "leftover_tmp_after_next_start": len(still),
         "runtime_started_after": up and alive, "problems": problems[:20]}
 details = {"home": str(home), "rounds": rounds, "problems": problems}
 if problems:
@@ -173,5 +186,6 @@ if problems:
                           f"first: {problems[0][:200]}", seen, details)
 else:
     finish(TID, "passed", f"{ROUNDS} SIGKILLs at random moments, {total} acknowledged saves across 4 stores all "
-                          f"present, 0 corrupt JSON, 0 temp leftovers, lock free every time, runtime started after.",
+                          f"present, 0 corrupt JSON, {len(seen_left)} temp files left by the kills and all removed by "
+                          f"the next full start, lock free every time, runtime started after.",
            seen, details)

@@ -142,7 +142,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | C14-T02 | 1,000 consecutive requests with no errors | `server/app.py` | 15 | cloud (no hardware) | passed |
 | C14-T03 | 24 hours with no memory growth | `server/app.py` | 15 | Zac's PC | not run |
 | C14-T04 | 72 hours of continuous operation | `server/app.py` | 15 | Zac's PC | not run |
-| C14-T05 | 20 forced restarts with no data loss | `core/store_lock.py` | 10 | cloud (no hardware) | failed |
+| C14-T05 | 20 forced restarts with no data loss | `core/store_lock.py` | 10 | cloud (no hardware) | passed (rule changed by Zac after the run) |
 
 ## C15 Self-diagnostics and maintainability (20 points)
 

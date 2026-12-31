@@ -24,11 +24,11 @@ in Zac's private audit report, not in the repo.*
 | D-013 | Backups read config.json from the code folder, so with MIA_HOME set a backup leaves it out and won't restore | Medium | Fixed: PR #3 merged 2026-12-30 | C13-T05, 2026-12-26 |
 | D-014 | `/api/heavy/ocr` answered 500 to bad bodies on Zac's PC (older code, Dec 22); not seen on 3afb0b50 on Linux | Low | Open (re-check on the PC) | PC acceptance run, 2026-12-22 |
 | D-015 | C03-T05's name rule flags 7 tools that, on reading, don't pay, send or delete | Informational | Closed: Zac reviewed them, 2026-12-30 | C03-T05, 2026-12-26 |
-| D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Open (needs a decision) | C02-T02, 2026-12-30 |
+| D-016 | A contradicting fact is kept beside the old one ("my truck is red", then "blue": both current) | Medium | Fix in draft PR #12 (Zac's pick: ask first); C02-T02 (b) still fails as written | C02-T02, 2026-12-30 |
 | D-017 | A forgotten memory's text stays in the change history for 30 days, and so in new backups | High | Fixed: PR #7 merged 2026-12-31 (Zac: "Erase it everywhere"); C02-T03 passes | C02-T03, 2026-12-30 |
-| D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Open (needs a decision) | C06-T04, 2026-12-30 |
+| D-018 | World Intelligence drops an item older than 14 days silently instead of marking it out of date | Low | Fix in draft PR #11 (Zac's pick: shown once, dated); C06-T04 still fails as written | C06-T04, 2026-12-30 |
 | D-019 | An upload killed while being written leaves a truncated file that My Files lists as saved | Medium | Fixed: PR #5 merged 2026-12-30; C11-T05 passes | C11-T05, 2026-12-30 |
-| D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fixed: PR #5 merged 2026-12-30 (swept at the next start); C14-T05's rule waits on a decision | C14-T05, 2026-12-30 |
+| D-020 | A save killed part way leaves an atomic-write temp file that nothing removes | Low | Fixed: PR #5 merged 2026-12-30 (swept at the next start); C14-T05 passes under the rule Zac changed on 2026-12-31 | C14-T05, 2026-12-30 |
 | D-021 | With no model answering, the readiness check still names the model; the health report has no store or sync line | Medium | Fixed: PR #5 merged 2026-12-30; C15-T01 passes | C15-T01, 2026-12-30 |
 | D-022 | Colour contrast below WCAG AA: `.btn-green`, `.side-level-n`, Studio's faint labels (7 pages, after PR #4) | Medium | Fixed: PR #8 merged 2026-12-31; C12-T03 passes (0 of 118 pages) | C12-T03, 2026-12-30 |
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
@@ -276,3 +276,21 @@ no list of other starts; a plan asked for is given whole, assumptions said, noth
 nothing leave the model's plan as the answer, the refusal said once; and getting ready for fire season is planning
 unless the message says a fire is under way or near (a fire happening now still gets the emergency reply, checked
 both ways). Both tests need a new live run on Zac's PC and his scores.
+
+## 2026-12-31: Zac's three picks (D-016, D-018, D-020)
+
+Zac answered on 2026-12-31 ("Yes, all three"):
+- **D-016, facts that clash:** MIA asks "Should this replace what you told me before?" Draft PR #12
+  (`claude/fact-clash`). C02-T02 part (a) passes on it. Part (b) still fails as written: the check calls
+  `remember_this` twice and never answers the question, so "red" stays and "blue" waits. The rule wants the clash
+  already resolved, so it would need a step that gives his yes. That is a rule change only Zac can make.
+- **D-018, old news:** an old item is shown once, marked "Out of date: published July 15, 2026". Draft PR #11
+  (`claude/old-news`). C06-T04 still fails as written. The old item is shown and marked, and the current item carries
+  no mark of its own. But the check reads 120 characters after each title in the spoken reply, and after the current
+  item that window reaches the old item's "out of date". Whether the window should end at the item's own words is
+  Zac's call.
+- **D-020, forced shutdowns:** the rule of C14-T05 changed, with Zac's approval given after the results were seen. A
+  temp file a kill leaves is allowed only if MIA's next full start removes it. Lost or corrupt data and a stuck start
+  still fail. Re-run on the working branch at `dbf079a`, it passed: 11,202 saves kept, 8 temp files left, all removed
+  by the next start.
+
