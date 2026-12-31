@@ -453,6 +453,23 @@ _REMIND_DAILY = re.compile(
     r"(?:\s+at\s+(?P<h2>\d{1,2})(?::(?P<m2>\d{2}))?\s*(?P<ap2>am|pm)?)?\s*[.!]?\s*$", re.I)
 
 
+def _habit_reply(context, prompt: str):
+    """"Add work on MIA for 30 minutes to my habits", "make reading a habit", in code (Zac, 2026-12-30: it became a
+    mission unless he said "every day"): read as Home's line reads it (core/day_line) and kept through add_to_day,
+    undoable. None unless everything in the message is a habit he asks for, so nothing else he says is added."""
+    from core import day_line
+
+    said = prompt.replace("’", "'")
+    things = day_line.read(said) if re.search(r"\bhabits?\b", said, re.I) and len(said) <= day_line.MAX_LENGTH else []
+    if not things or not all(t["habit"] for t in things):
+        return None
+    try:
+        return context.assistant_actions.execute(context, "add_to_day", {"text": said})
+    except Exception:
+        log.exception("Couldn't add the habit")
+        return None
+
+
 def _daily_reminder_reply(context, prompt: str):
     """"Remind me every morning to give the dog his meds", "remind me daily to check the water", in code (the
     eleventh review: it had no home, and the morning briefing took it): a daily event on his calendar from today,
@@ -461,9 +478,13 @@ def _daily_reminder_reply(context, prompt: str):
     "At 12" with no am or pm sets no time; two times, or a question in the title, are the model's.
     "At 12:30" keeps its time.
     "Every night at 12:30" is half past midnight; "every evening at 12:30" sets no time.
-    "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time."""
+    "Every night at 2:30" is in the small hours; "every morning at 12:30" sets no time.
+    A habit he asks for is daily too (`_habit_reply`)."""
     from datetime import date as _date
 
+    habit = _habit_reply(context, prompt)
+    if habit is not None:
+        return habit
     found = _REMIND_DAILY.match(prompt.replace("’", "'"))
     if not found:
         return None

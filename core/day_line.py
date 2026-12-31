@@ -14,6 +14,10 @@ at 8, send proposal" typed on Home becomes three things, each shown as it's type
 - `board(context, now)`: Home's Today card, habits (events that repeat daily, with their run of days), water and the
   days ahead, read from their own stores every time.
 
+He writes to her as he'd talk ("Also add that I start my welding class that day"): each sentence is its own thing, "that day"
+is the day of the thing before, and the title is what it is ("Start Welding Class"), not the sentence (`name_it`).
+Something added "to my habits" (or "make ... a habit") repeats daily without his saying "every day" (`as_habit`).
+
 The model is never asked: the reading is the same rules as he types and when it's kept, so what he saw is what he gets.
 """
 
@@ -53,21 +57,198 @@ _LENGTH = re.compile(r"\bfor\s+(?P<n>\d{1,3})\s*(?P<unit>minutes?|mins?|hours?|h
 _AHEAD = re.compile(rf"^\s*(?P<day>today|tonight|tomorrow|(?:next\s+|this\s+)?{_WEEKDAY})\s*:\s*", re.I)
 
 
+_SAME_DAY = re.compile(r"\b(?:on\s+)?(?:that|(?:the\s+)?same)\s+(?P<part>day|morning|afternoon|evening|night)\b", re.I)
+_LISTS = (r"(?:plans?|planner|calendar|schedule|agenda|day|to-?\s?do(?:\s+list)?|task\s+list|tasks?|missions?|list)"
+          r"(?![\w'-])")
+_ONTO = re.compile(rf"\s*\b(?:to|on|onto|in|into)\s+(?:my|the|our)\s+{_LISTS}(?:\s+(?:for|that)\b)?", re.I)
+_DAYS_LIST = re.compile(rf"\b(?:to|on|onto|in|into|for)\s+(?P<day>today|tomorrow|{_WEEKDAY})'s\s+{_LISTS}", re.I)
+_SAID_TO_HER = re.compile(
+    r"^(?:(?:and|also|plus|oh|ok|okay|hey|mia|please|so|then|after that|(?:can|could|would|will) you)\b[\s,]*)+"
+    r"(?=\S|$)", re.I)
+_REMIND = re.compile(r"^(?:remind me(?:\s+(?:to|about|that|of))?|remember(?:\s+(?:to|that))?|"
+                     r"(?:don't|do not) (?:let me )?forget(?:\s+(?:to|about|that))?|"
+                     r"make sure(?:\s+(?:to|that))?)\s+", re.I)
+_MUST = re.compile(r"^(?:i|we)(?:'ve|'d|'ll)?\s+(?:(?:need|have|want|got|plan|hope|like)\s+to|have got to|would like to|"
+                   r"gotta|should|must|will(?!\s+be\b)|can't forget to|am (?:planning|supposed|hoping|trying) to)\s+|"
+                   r"^(?:i'm|we're|we are) (?:planning|supposed|hoping|trying) to\s+|"
+                   r"^(?:i|we)'ll\s+(?!be\b)", re.I)
+_BEING = r"^(?:i'm|i am|we're|we are|(?:i|we)(?:'ll| will) be)\s+"
+_A = r"(?:a|an|the|my|our|some)\b"
+_OWN_WORDS = re.compile(r"^(?:i|we)\s+(?!(?:am|are|was|were|can|can't|cannot|don't|do|did|didn't|might|may|think|"
+                        r"won't|would|could|had|hope|wish)\b)(?=[a-z])", re.I)
+_SMALL = {"a", "an", "the", "and", "or", "but", "nor", "of", "on", "in", "at", "to", "for", "from", "by", "with", "as",
+          "x"}
+# A period after one of these doesn't end the sentence.
+_SHORTENED = re.compile(r"(?:^|[\s(])(?:dr|mr|mrs|ms|st|jr|sr|vs|ft|no|approx|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|"
+                        r"dec|[a-z])$", re.I)
+_ONE_HABIT = r"(?:(?:new|daily|everyday)\s+)*habits?"
+_HABIT = _ONE_HABIT + r"(?:\s+(?:list|tracker))?"
+_MINE = r"(?:my|the|our|an?)"
+_KEEP = r"(?:add|put|include|start|track)"
+_WHEN = r"(?:\s+(?:for|at|by|around|on|every|each|daily|starting|from|in the|today|tonight|tomorrow|next|this|please)\b.*)?"
+_HABIT_ASKS = tuple(re.compile(p, re.I) for p in (
+    rf"^{_KEEP}\s+(?P<what>.+?)\s+(?:(?:to|onto|on|in|into|as)\s+{_MINE}|to)\s+{_HABIT}(?P<when>{_WHEN})$",
+    rf"^{_KEEP}\s+(?:to|on|onto|in)\s+{_MINE}\s+{_HABIT}\s*[:-]?\s+(?:to\s+)?(?P<what>.+)$",
+    rf"^make\s+(?!(?:it|this|that)\b)(?P<what>.+?)\s+(?:into\s+)?an?\s+{_HABIT}(?P<when>{_WHEN})$",
+    rf"^(?:{_KEEP}|create|make|set up|begin|build)\s+(?:it\s+)?{_MINE}\s+{_ONE_HABIT}\s*(?::|(?:to|of|for|called|named)\b)"
+    r"\s*(?P<what>.+)$",
+    rf"^(?:{_MINE}\s+)?{_HABIT}\s*:\s*(?P<what>.+)$",
+    r"^(?:a\s+)?new\s+(?:daily\s+)?habit\s+(?:to|of)\s+(?P<what>.+)$"))
+_HABITS_AHEAD = re.compile(r"\bhabits\s*:(?P<list>[^.!?;\n]*)", re.I)
+_HALF_DAY = re.compile(r"(?:\d|\s)[ap]\.?m$", re.I)
+
+
+def _sentences(text: str) -> list[str]:
+    """Pure logic. The text's sentences. "Dr. Lee" and "Jan. 9" stay whole, and so does "8 a.m. Monday"."""
+    out, start = [], 0
+    for end in re.finditer(r"\s*[.!?]+(?:\s+|$)", text):
+        before, after = text[start:end.start()], text[end.end():]
+        if end.group().strip() == ".":
+            if _SHORTENED.search(before):
+                continue
+            if _HALF_DAY.search(before) and (not after[:1].isupper() or _DAY.match(after)):
+                continue
+        out.append(before)
+        start = end.end()
+    return out + [text[start:]]
+
+
+def _starts_another(held: str, piece: str) -> bool:
+    """Pure logic. Whether what follows an "and" is its own thing: after something with its time or day, or when a new
+    "I ..." or "add ..." follows one ("I have a dentist visit and I need to get feed"). "Sam and I" stays together."""
+    if not re.search(r"[a-z]", piece, re.I):
+        return False
+    speaks = r"^\s*(?:also\b|remind me\b|(?:i|we)(?:'\w+)?\s)"
+    if re.match(r"\s*(?:i|we)\b", piece, re.I) and len(_DAY.sub(" ", held).split()) < 2 \
+            and not any(m.end() == len(held.rstrip()) for m in _DAY.finditer(held)):
+        return False  # "tomorrow Sam and I ..."; "haircut tomorrow and I ..." has ended with its day
+    if _TIME.search(held) or _DAY.search(held) or _SAME_DAY.search(held):
+        return True
+    if re.match(r"\s*add\b", piece, re.I):
+        return bool(_ONTO.search(piece) or _DAYS_LIST.search(piece))
+    return bool(re.match(speaks, piece, re.I) and re.match(speaks + r"|^\s*add\b", held, re.I))
+
+
+def _pieces(text: str) -> list[tuple[str, str]]:
+    """Pure logic. (words, joined) for each separate thing (see `split`); `joined` is "then" or "and" when that word ties
+    it to the thing before, else ""."""
+    out: list[tuple[str, str]] = []
+    also = r"\b(?:and|plus)\s+also\b|(?<!\bi )(?<!\bwe )\balso\s+(?=(?:add|put|remind|i|i'm|i've|we)\b)"
+    cut = re.compile(rf"([,;\n]+|\b(?:and\s+)?(?:then|after that)\b|{also})", re.I)
+    for sentence in _sentences(text or ""):
+        joined = ""
+        for k, part in enumerate(cut.split(sentence)):
+            if k % 2:  # what stood between two parts
+                joined = "then" if re.search(r"then|after that", part, re.I) else joined
+                continue
+            if not part.strip(" ."):
+                continue  # ", then": the comma leaves nothing between
+            held, *more = re.split(r"\s+and\s+", part, flags=re.I)
+            for piece in more:
+                if _starts_another(held, piece):
+                    out.append((held, joined))
+                    held, joined = piece, "and"
+                else:
+                    held = f"{held} and {piece}"
+            out.append((held, joined))
+            joined = ""
+    tidy = [(re.sub(r"^\s*and\s+", "", p, flags=re.I).strip(" ."), joined) for p, joined in out]
+    return [(p, joined) for p, joined in tidy if p][:MAX_THINGS]
+
+
 def split(text: str) -> list[str]:
-    """Pure logic. The line's separate things: at commas, semicolons, new lines and "then"; at "and" only after
-    something that already has its time or day ("call Mike at 6 and gym at 8"), so "buy milk and eggs" stays one."""
-    out: list[str] = []
-    for part in re.split(r"[,;\n]+|\b(?:and\s+)?then\b", text or "", flags=re.I):
-        pieces = re.split(r"\s+and\s+", part, flags=re.I)
-        held = pieces[0]
-        for piece in pieces[1:]:
-            if (_TIME.search(held) or _DAY.search(held)) and re.search(r"[a-z]", piece, re.I):
-                out.append(held)
-                held = piece
-            else:
-                held = f"{held} and {piece}"
-        out.append(held)
-    return [re.sub(r"^\s*and\s+", "", p, flags=re.I).strip(" .") for p in out if p.strip(" .")][:MAX_THINGS]
+    """Pure logic. The line's separate things: at the end of a sentence, commas, semicolons, new lines, "then" and "also
+    add"; at "and" only where another thing starts (`_starts_another`), so "buy milk and eggs" stays one."""
+    return [words for words, _joined in _pieces(text)]
+
+
+def _says_day(words: str) -> bool:
+    """Pure logic. Whether the words name a day of their own (a repeat counts: it has its own days)."""
+    return any(p.search(words) for p in (_DAY, _SAME_DAY, _PART, _DAILY, _WEEKLY, _DAYS_LIST))
+
+
+def as_habit(words: str) -> Optional[str]:
+    """Pure logic. The thing itself when he asks for it as a habit ("add work on MIA for 30 minutes to my habits", "make
+    reading a habit", "new habit: stretch"), its day and time words kept; None when he doesn't."""
+    said = _MUST.sub("", _SAID_TO_HER.sub("", " ".join(words.split())))
+    said = re.sub(r"[\s,]+please$", "", said, flags=re.I)
+    for ask in _HABIT_ASKS:
+        found = ask.match(said.strip(" ,"))
+        if found:
+            return f"{found.group('what')} {found.groupdict().get('when') or ''}".strip()
+    return None
+
+
+def _habits_in(parts: list[str]) -> dict[int, str]:
+    """Pure logic. Which of the line's things are habits, by number, with the asking taken out. "Add read, stretch to
+    my habits" is both: a thing ending "to my habits" with no "add" of its own takes the ones back to the "add"."""
+    out = {n: said for n, said in enumerate(map(as_habit, parts)) if said}
+    for n, part in enumerate(parts):
+        last = None if n in out else as_habit(f"add {part}")
+        if last is None:
+            continue
+        first = next((k for k in range(n - 1, -1, -1) if k in out or re.match(r"(?:add|put)\b", parts[k], re.I)), None)
+        if first is None or first in out or _ONTO.search(parts[first]):
+            continue
+        out[n] = last
+        for k in range(first, n):
+            out[k] = re.sub(r"^(?:add|put)\s+", "", parts[k], flags=re.I)
+    return out
+
+
+def _title_case(words: str) -> str:
+    """Pure logic. "seed sale and tool swap" as "Seed Sale and Tool Swap"; a word with its own capitals (MIA,
+    iPhone), an address or a number stays as he wrote it."""
+    out = []
+    for n, word in enumerate(words.split()):
+        plain = word.islower() and not re.search(r"\w[.@/]\w", word)
+        if plain and (n == 0 or word not in _SMALL):
+            word = re.sub(r"[^\W\d_]", lambda m: m.group().upper(), word, count=1) if not word[0].isdigit() else word
+        out.append(word)
+    return " ".join(out)
+
+
+def name_it(words: str) -> str:
+    """Pure logic. What a thing is called, from how he said it (its day and time already out): the asking ("add ... to my
+    plan", "remind me to") and the "I am getting" go, so "I am getting new gutters on my shed" is "New Gutters for
+    Shed". Words that fit no rule are kept, never guessed at. "" when nothing is left to call it."""
+    said = _SAID_TO_HER.sub("", " ".join(words.split()).strip(" -:.,"))
+    asked = re.match(r"(?:add|put|schedule|write down|note)\b\s*", said, re.I)
+    if asked:
+        rest, onto = said[asked.end():], _ONTO.search(said)
+        if onto:
+            rest = f"{said[asked.end():max(onto.start(), asked.end())]} {said[onto.end():]}"
+        noun = r"^(?:(?:an?|the)\s+(?:new\s+)?(?:event|task|reminder|mission)\s+(?:for|to|that|called)|that)\s+"
+        # "add oil to the truck" and "schedule a vet visit" are jobs themselves
+        if onto or re.match(noun, rest, re.I) or (
+                asked.group().strip().lower() == "add" and not re.search(r"\b(?:to|in|into|on)\s+(?:the|my|our)\b", rest, re.I)):
+            said = re.sub(noun, "", rest.strip(), flags=re.I)
+    said = _REMIND.sub("", _SAID_TO_HER.sub("", said.strip()))
+    said = re.sub(r"^((?:i|we)(?:'m|'re|'ve|'ll| am| are)?)\s+(?:also|just|really)\s+", r"\1 ", said, flags=re.I)
+
+    going = re.match(_BEING + r"going to\s+", said, re.I)
+    getting = re.match(_BEING + rf"(?:getting|having)\s+(?={_A}|new\b|\d)", said, re.I)
+    being = re.match(_BEING + r"(?=[a-z]+ing\b)", said, re.I)
+    having = re.match(r"^(?:(?:i|we) have(?: got)?|(?:i|we)'ve got|(?:i|we) got(?=\s+(?:an?|my|some)\b)|there(?:'s| is| are))\s+(?!to\b)", said, re.I)
+    if _MUST.match(said):
+        said = _MUST.sub("", said)
+    elif going:
+        said = said[going.end():]
+        said = f"go to {said}" if re.match(_A, said, re.I) else said
+    elif getting:
+        said = re.sub(r"\bon (?:my|our|the)\s+", "for ", said[getting.end():], flags=re.I)
+    elif being:
+        said = re.sub(r"^starting\b", "start", said[being.end():], flags=re.I)
+    elif having:
+        said = said[having.end():]
+    else:
+        said = _OWN_WORDS.sub("", said)
+    if getting or having:
+        said = re.sub(rf"^{_A}\s+", "", said, flags=re.I)
+    said = re.sub(r"^(?:an?|my|our)\s+", "", said, flags=re.I)
+    said = re.sub(r"\b(?:my|our)\s+(?!own\b)", "", said, flags=re.I)
+    said = re.sub(r"(?:\s+(?:at|on|by|for|around|is|are))+$", "", said.strip(" -:.,"), flags=re.I)
+    return _title_case(said) if re.search(r"[^\W_]", said) else ""
 
 
 def _day_meant(words: str, today: date) -> Optional[date]:
@@ -110,9 +291,12 @@ def clock_text(hhmm: str) -> str:
     return f"{hour % 12 or 12}:{minute:02d} {'PM' if hour >= 12 else 'AM'}"
 
 
-def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date]) -> Optional[dict]:
-    """Pure logic. One thing: its day, time, repeat and length taken out of the words, and what's left as its title.
-    None when nothing is left to call it."""
+def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date],
+              before: Optional[date] = None, habit: bool = False) -> Optional[dict]:
+    """Pure logic. One thing: its day, time, repeat and length taken out of the words, and what's left named
+    (`name_it`). `before` is the day of the thing before it, for "that day". A `habit` with no repeat said is daily, from
+    the day said or today. None when nothing is left to call it."""
+    words = _DAYS_LIST.sub(lambda m: f" {m.group('day')} ", words)
     today, rest, repeats, day, part = now.date(), words, "", lead, ""
 
     def take(match) -> None:
@@ -127,6 +311,10 @@ def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date]) ->
     found = None if repeats else _DAILY.search(rest)
     if found:
         repeats, day, part = "daily", today, (found.group("part") or "").lower()
+        take(found)
+    found = _SAME_DAY.search(rest) if before else None
+    if found:
+        day, part = before, found.group("part").lower().replace("day", "")
         take(found)
     found = _PART.search(rest)
     if found:
@@ -145,6 +333,8 @@ def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date]) ->
             day = meant
             part = "night" if found.group("day").lower() == "tonight" else part
             take(found)
+    if habit and not repeats:
+        repeats, day = "daily", day or today
     time, guessed = "", False
     found = _TIME.search(rest)
     if found:
@@ -158,12 +348,9 @@ def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date]) ->
             time = f"{hour:02d}:{minute:02d}"
             if day is None:  # no day said: the next time the clock says it
                 day = today if (hour, minute) > (now.hour, now.minute) else today + timedelta(days=1)
-    title = " ".join(rest.split()).strip(" -:.")
-    title = re.sub(r"^(?:i (?:need|have|want) to|remind me to|remember to)\s+", "", title, flags=re.I)
-    title = re.sub(r"\s+(?:at|on|by|for|around)$", "", title, flags=re.I).strip()
-    if not re.search(r"[^\W_]", title):
+    title = name_it(rest)
+    if not title:
         return None
-    title = title[:1].upper() + title[1:]
     kind = "event" if day is not None else "mission"
     from core.calendar_view import day_label
 
@@ -174,12 +361,15 @@ def _read_one(words: str, now: datetime, flipped: bool, lead: Optional[date]) ->
     if minutes:
         chips.append(f"{minutes} min")
     return {"title": title[:120], "date": day.isoformat() if day else "", "time": time, "guessed": guessed,
-            "repeats": repeats, "minutes": minutes, "kind": kind, "chips": chips}
+            "repeats": repeats, "minutes": minutes, "kind": kind, "habit": habit, "chips": chips}
 
 
 def read(text: str, now: Optional[datetime] = None, flip: Iterable[int] = ()) -> list[dict]:
     """Pure logic. Every thing in the line (see the module's opening), each with its number `n`. A day said ahead of a
-    colon ("tomorrow: dentist at 2, gym at 8") is the day for all of them."""
+    colon ("tomorrow: dentist at 2, gym at 8") is the day for all of them; one said ahead of a comma ("On January 9th, I
+    have a fitting") is for the next thing. "Add to my habits: read, stretch" makes each one a habit.
+    A day said carries on to what "then" ties to it, and to what "and" does when that has a time ("work at 7am tomorrow
+    and then dinner at 6"); after a repeat, or a day only guessed from a time, it doesn't."""
     now = now or datetime.now()
     text = str(text or "")[:MAX_LENGTH].replace("’", "'")
     lead, flipped = None, set(flip)
@@ -187,11 +377,25 @@ def read(text: str, now: Optional[datetime] = None, flip: Iterable[int] = ()) ->
     if ahead:
         lead = _day_meant(ahead.group("day").lower().replace("tonight", "today"), now.date())
         text = text[ahead.end():]
-    out = []
-    for n, words in enumerate(split(text)):
-        one = _read_one(words, now, n in flipped, lead)
+    text = _HABITS_AHEAD.sub(lambda m: m.group().replace(",", ", new habit: "), text)
+    out, ahead_of, before, carried = [], None, None, None
+    pieces = _pieces(text)
+    parts = [words for words, _joined in pieces]
+    habits = _habits_in(parts)
+    for n, (words, joined) in enumerate(pieces):
+        alone = _DAY.fullmatch(words)
+        if alone:
+            ahead_of = _day_meant(alone.group("day").lower().replace("tonight", "today"), now.date())
+            continue
+        follows = joined == "then" or (joined == "and" and _TIME.search(words))
+        day = ahead_of or (carried if follows and n not in habits and not _says_day(words) else None)
+        one = _read_one(habits.get(n, words), now, n in flipped, day or lead, before, n in habits)
         if one:
             out.append({"n": n, **one})
+            ahead_of = None
+            carried = date.fromisoformat(one["date"]) if one["date"] and not one["repeats"] and (
+                day or _says_day(words)) else None
+            before = date.fromisoformat(one["date"]) if one["date"] else before
     return out
 
 
@@ -225,7 +429,7 @@ def _describe_add(context, params) -> str:
 
 
 def _add(context, params) -> str:
-    """Does `day.add`: dated things onto the calendar, loose jobs as missions (DEC-0300), and says how many."""
+    """Does `day.add`: dated things onto the calendar, loose jobs as missions (DEC-0300), and says how many (habits by name)."""
     from core import person_settings
 
     things = _things(params)
@@ -240,6 +444,10 @@ def _add(context, params) -> str:
                                        minutes=t["minutes"])
         else:
             context.missions.add_mission(t["title"], profile_id=who)
+    if all(t["repeats"] == "daily" for t in things):
+        names = [t["title"] for t in things]
+        listed = names[0] if len(names) == 1 else f"{', '.join(names[:-1])} and {names[-1]}"
+        return f"Added to your habits, every day: {listed}."
     return f"Added {t['title']}." if len(things) == 1 else f"Added {len(things)} things."
 
 
@@ -428,16 +636,18 @@ def _tool_done(context, arguments: dict) -> str:
 
 
 def register_day_line_actions(registry) -> None:
-    """Registers add_to_day and mark_event_done (DEC-0125: whatever Home's line and ticks do, voice does)."""
+    """Registers add_to_day and mark_event_done (DEC-0125: whatever Home's line and ticks do, voice does, habits too)."""
     from core.assistant_actions import AssistantAction
 
     registry.register(AssistantAction(
         name="add_to_day", domain="calendar",
         description="Adds several things to his day at once from one sentence, each with its own day and time (\"add to "
-                    "my day: call Mike at 6:30, gym at 8, send proposal\"). One event alone is add_calendar_event.",
+                    "my day: call Mike at 6:30, gym at 8, send proposal\"), or adds a daily habit (\"add stretching to my "
+                    "habits\"). One event alone is add_calendar_event.",
         parameters={"type": "object", "properties": {"text": {"type": "string", "description": "his list, in his words"}},
                     "required": ["text"]},
-        handler=_tool_add, trigger_phrases=("add to my day", "plan my day", "my day is", "put these on my day")))
+        handler=_tool_add, trigger_phrases=("add to my day", "plan my day", "my day is", "put these on my day",
+                                             "to my habits", "a habit", "new habit")))
     registry.register(AssistantAction(
         name="mark_event_done", domain="calendar",
         description="Checks off something on today's calendar, or a daily habit, as done (\"mark the gym done\").",
