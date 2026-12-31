@@ -5,7 +5,8 @@ tests.test_world_intel
 World Intelligence, phase W1 (DEC-0170; core/world_intel.py, core/world_sources.py, core/world_intel_actions.py,
 core/web_world_intel.py): a watch's words are matched phrase by phrase; the same find is kept once however it's
 linked; a run reads each source through its kind's adapter and records one that refuses; the worker thread only
-reads and the store changes when its results are collected; new finds go to the gate under one kind, each naming its
+reads and the store changes when its results are collected; old news comes after the current, one a run, marked
+out of date; new finds go to the gate under one kind, each naming its
 source; saving a find counts as engaging; the actions, the page and the voice tools agree; nothing runs while it's
 off; the source loop judges each source and a muted one isn't read; and no test goes online (every source is a
 stand-in).
@@ -67,15 +68,23 @@ def test_a_run_reads_each_source_through_its_adapter_and_records_one_that_refuse
     assert result["refused"] == ["bad"] and result["failed"] == ["down"]
 
 
-def test_old_news_is_left_out_so_a_first_run_brings_no_backlog():
+def test_old_news_comes_after_the_current_one_at_a_time_so_a_first_run_brings_no_backlog():
+    """Zac, 2026-12-31 (D-018): an old item is shown once, marked with its date, never dropped without a word; a
+    feed's backlog still comes one old item a run."""
+    from core.world_intel import dated
+
     src = world_sources.Source("rel", "Releases", "feed", "u", ("self",))
     old = {"source": "rel", "title": "Ollama v0.1", "link": "https://e.org/old", "summary": "",
            "published": (NOW - timedelta(days=40)).isoformat()}
+    older = dict(old, title="Ollama v0.0", link="https://e.org/older", published=(NOW - timedelta(days=90)).isoformat())
     fresh = {"source": "rel", "title": "Ollama v0.2", "link": "https://e.org/new", "summary": "",
              "published": (NOW - timedelta(days=2)).isoformat()}
     undated = {"source": "rel", "title": "Ollama notes", "link": "https://e.org/x", "summary": "", "published": ""}
-    result = run_watch(_watch("ollama"), NOW, {"feed": lambda s, w: [old, fresh, undated]}, sources=[src])
-    assert [item["title"] for item, _ in result["items"]] == ["Ollama v0.2", "Ollama notes"]
+    result = run_watch(_watch("ollama"), NOW, {"feed": lambda s, w: [old, fresh, older, undated]}, sources=[src])
+    assert [item["title"] for item, _ in result["items"]] == ["Ollama v0.2", "Ollama notes", "Ollama v0.1"]
+    found = NOW.isoformat(timespec="seconds")
+    assert dated(old["published"], found).startswith("Out of date: published ")
+    assert dated(fresh["published"], found) == "" and dated("", found) == ""
 
 
 def test_a_feed_that_shows_a_block_page_counts_as_refused():
