@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 555: winter in the house (the model's): the thermostat while away is core/house_fixes' winter thermostat
+    # row, an AC's lines freezing its AC row; water lines freezing is keep_pipes (widened)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:my |the |our )?(?:ac|a/c|air conditioner|central air)(?: (?:lines?|coils?|unit))? (?:is|are|keeps?|keep) (?:freezing|frozen|icing)(?: up)?\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?what (?:temp(?:erature)?|should (?:i|we) (?:set|keep) (?:the |my )?(?:thermostat|heat|house)(?: at)?) (?:should (?:i|we) (?:keep|set|leave) (?:the |my |our )?(?:house|thermostat|heat)(?: at)? )?(?:to )?(?:when|while|if) (?:(?:i'?m|i am|we'?re|we are) (?:gone|away|out|on vacation|traveling|leaving)|(?:i|we) (?:leave|go away|travel))\s*[?.!]*\s*$", re.I), True),
     # sweep 553: bread (the model's): core/kitchen_making's new Dutch oven row, and its older no-yeast,
     # proofed and bread-done rows; a biscuit recipe stays the model's
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|bake) bread without yeast|how (?:do|can) (?:i|we) (?:make|bake) bread in (?:a |the |my )?dutch oven|what (?:internal )?temp(?:erature)? should (?:the |my )?bread be when (?:it'?s|it is) done|how (?:do|can) (?:i|we) (?:know|tell) (?:if|when) (?:my |the )?dough (?:has|is) proofed(?: enough)?)\s*[?.!]*\s*$", re.I), True),
@@ -10543,7 +10547,7 @@ _OWN_TOOLS = (
                                 r"tonight)?|is it cold enough (?:tonight )?to drip (?:the |my )?(?:faucets?|taps?))\s*[?.!]*\s*$",
                                 re.I), True),
     ("keep_pipes", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:keep|stop|prevent) (?:my |the |our )?(?:water "
-                              r")?pipes (?:from )?freezing(?: (?:this winter|in (?:the )?winter|tonight))?\s*[?.!]*\s*$", re.I),
+                              r")?(?:pipes|lines|plumbing) (?:from )?freezing(?: (?:this winter|in (?:the )?winter|tonight))?\s*[?.!]*\s*$", re.I),
      True),
     ("keep_well", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:keep|stop) (?:my |the |our )?(?:well(?: pump)?|"
                              r"well house|pump house|pressure tank|well (?:pipes?|lines?)) from freezing\s*[?.!]*\s*$", re.I),

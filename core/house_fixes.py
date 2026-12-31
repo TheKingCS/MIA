@@ -1385,7 +1385,7 @@ HEATING = (
      "off its fins and keep 2 ft open around it. Ice on the lines or coil means low airflow or low refrigerant: turn "
      "it off to thaw. A humming outdoor unit with a still fan is often a failed capacitor. Refrigerant leaks and "
      "electrical parts are for a licensed HVAC tech."),
-    (r"\b(?:ac|a/c|air conditioner|central air|evaporator|coil|lines?)\b[^?]*\b(?:freez\w*|frozen|ic(?:e|ing) up|iced)\b",
+    (r"\b(?:ac|a/c|air conditioner|central air|evaporator|coil|(?<!water )lines?)\b[^?]*\b(?:freez\w*|frozen|ic(?:e|ing) up|iced)\b",  # water lines: sweep 555
      "An AC freezing up: turn the cooling off and run only the fan for a few hours to thaw it (put towels down). The "
      "usual causes are low airflow (a dirty filter, closed or blocked vents, a dirty coil or a weak blower) or low "
      "refrigerant from a leak, and running it when it's below about 60 F outside. Change the filter and open the "
