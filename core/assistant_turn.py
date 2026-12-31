@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 549: woodworking (the model's): core/craft_rules' new joint-gap row and its older cutting board glue row
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what glue (?:should|do|can) (?:i|we) use (?:for|on) (?:a |the |my )?cutting boards?|how (?:do|can) (?:i|we) (?:fix|fill|hide|close) (?:a |the |that )?gaps? in (?:a |the |my )?(?:joint|miter|mitre|dovetail|glue ?line)s?)\s*[?.!]*\s*$", re.I), True),
     # sweep 548: compost (the model's): core/crop_growing's new seeded-weeds and wood-ash rows and its older
     # manure (widened), meat and ratio rows
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) compost (?:chicken|horse|cow|goat|rabbit|sheep) (?:manure|poop)|can (?:i|we) put (?:meat|bones|fish|dairy|cheese) in (?:the |my )?compost|(?:is|are) (?:horse|cow|chicken|goat|rabbit) manure good for (?:the |my )?garden|"

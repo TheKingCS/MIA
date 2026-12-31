@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3251 files, 611,506 lines; 3251 files describe themselves; 30,474 of 30,621 classes and functions are documented.
+3252 files, 611,543 lines; 3252 files describe themselves; 30,477 of 30,624 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-973 files, 339,964 lines; 13,871 of 13,949 classes and functions documented
+973 files, 339,974 lines; 13,871 of 13,949 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1279,7 +1279,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1854 files, 184,619 lines; 14,151 of 14,220 classes and functions documented
+1855 files, 184,646 lines; 14,154 of 14,223 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2007,6 +2007,7 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_eight.py — mixed day sweep 548, compost.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_five.py — mixed day sweep 545, a cat.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_four.py — mixed day sweep 544, a dog.
+- `tests/test_mixed_day_sweep_five_hundred_and_forty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_nine.py — mixed day sweep 549, woodworking.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_one.py — mixed day sweep 541, rabbits.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_seven.py — mixed day sweep 547, starting seeds.
 - `tests/test_mixed_day_sweep_five_hundred_and_forty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_forty_six.py — mixed day sweep 546, hay.

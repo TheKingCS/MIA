@@ -4030,6 +4030,14 @@ WOOD_THREE = (
      "Clamping wood glue: 30 to 60 minutes in the clamps for ordinary yellow (PVA) glue, longer when it's cold; no "
      "stress on the joint for 24 hours. Polyurethane glue needs 1 to 2 hours clamped, epoxy by its label. Don't "
      "over-tighten: firm, even pressure with a thin bead of squeeze-out is right."),
+    # sweep 549: a gap in a joint (the model's)
+    (r"^(?![^?]*\b(?:teeth|tooth|knee|hip|shoulder|elbow|tile|grout|drywall|siding|door|window|floor(?:ing)?|deck|caulk)\b)"
+     r"(?:[^?]*\b(?:fix|fill|hide|close)\w*\b[^?]*\bgaps?\b[^?]*\b(?:joints?|miters?|mitres?|dovetails?|tenons?|glue ?lines?|seams?|wood)\b|[^?]*\bgaps?\b[^?]*\bin (?:my |the |a )?(?:joints?|miters?|mitres?|dovetails?|glue ?lines?)\b)",
+     "A gap in a joint: a hairline gap takes glue and fine sawdust from the same board, packed in and sanded once "
+     "dry (it'll match under finish better than filler). A wider one takes a thin sliver of the same wood glued in "
+     "with the grain, then planed or sanded flush; a gappy miter can be closed by burnishing the corner with a "
+     "screwdriver shank. Filler from a tube is for paint-grade work. Next time: a sharper saw, a test fit before "
+     "glue, and a tighter cut, shaved down to fit."),
     (r"\bfill\w*\b[^?]*\bnail holes?\b",
      "Filling nail holes in wood: set the nail just below the surface with a nail set, press in wood filler (stainable "
      "for a stained piece) with a putty knife, slightly proud, let it dry and sand it flush. On finished wood, a wax "
