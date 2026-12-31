@@ -232,7 +232,7 @@
       "mark_notifications_read": "act_within_grant",
       "memory.add": "act_within_grant",
       "memory.fix": "act_within_grant",
-      "memory.forget": "act_within_grant",
+      "memory.forget": "act_with_approval",
       "move_chat_to_project": "act_within_grant",
       "mute_message_topic": "act_within_grant",
       "my_own_changes": "observe",

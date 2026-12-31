@@ -114,6 +114,8 @@ EFFECTS: dict[str, tuple[str, str, str]] = {
     "inbox.file": ("records", "compensable", "moves a document into place; unfiling it reverses it"),
     "inbox.unfile": ("records", "compensable", "moves a document back to the inbox; filing it reverses it"),
     "activity.erase": ("records", "irreversible", "erases what she noted about his apps, with no copy kept"),
+    "memory.forget": ("records", "irreversible", "forgets a memory for good: its earlier copies in the undo history go "
+                                                 "too (Zac, 2026-12-30: \"Erase it everywhere\")"),
     "undo.last": ("records", "irreversible", "an undo isn't itself undone"),
     "history.undo": ("records", "irreversible", "an undo isn't itself undone"),
 }

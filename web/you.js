@@ -1,7 +1,7 @@
 /*
  * you.js — The Picture of You (DEC-0290, claude, 2026-11-23).
  * Renders MIA.picture() (core/picture_of_you.py): what MIA remembers about you, grouped, each with how she knows it
- * and where it came from, with Fix and Forget (memory.fix, memory.forget: undoable); your skills by level; what
+ * and where it came from, with Fix (memory.fix, undoable) and Forget (memory.forget, for good); your skills by level; what
  * you're learning and the stage; how you like answers. Formatting only; every fact and every change is the engine's.
  */
 (function () {

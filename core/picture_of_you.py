@@ -8,7 +8,7 @@ and a way to correct or forget it. Nothing new is collected: it lays out what sh
 
 - **What she remembers** (core/user_memory_manager.py): his memories grouped by their category, each with how it's
   known (said, observed, inferred, computed: DEC-0281), where it came from (a conversation, an approved card), whether
-  he confirmed it; Fix and Forget are the actions memory.fix and memory.forget (undoable).
+  he confirmed it; Fix and Forget are the actions memory.fix (undoable) and memory.forget (for good, with no undo).
 - **His skills** (core/skill_manager.py): the ones with any XP, by level, from what he logged and finished.
 - **What he's learning** (core/paths.py): the paths started and the stage each is on.
 - **How he likes answers** (core/answer_compare.py): each dimension's lean and how settled it is.

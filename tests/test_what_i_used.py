@@ -1,6 +1,8 @@
 """What I Used (DEC-0029, ALICE pick 1): a turn gets the memories that
 match what was asked, returns them with the reply, and each can be fixed
-or forgotten (and the forgetting undone)."""
+or forgotten (for good: Zac, 2026-12-30, "Erase it everywhere")."""
+
+import pytest
 
 from core.assistant_chat import turn_memories
 from core.assistant_turn import run_assistant_turn
@@ -44,7 +46,8 @@ class _Model:
 
 
 def test_a_turn_says_what_it_used_and_memories_can_be_fixed_or_forgotten(tmp_path, monkeypatch):
-    from core.actions import ActionCenter
+    """A turn shows the memories it used; one can be fixed (undoable) or forgotten, which is for good and says so."""
+    from core.actions import ActionCenter, ActionError
 
     world = build_world(tmp_path, monkeypatch)
     world.user_memories = UserMemoryManager(world, data_dir=tmp_path / "mem")
@@ -67,7 +70,10 @@ def test_a_turn_says_what_it_used_and_memories_can_be_fixed_or_forgotten(tmp_pat
     assert world.user_memories.get_memory(jordan.memory_id).text.endswith("bouldering.")
     p = world.actions.propose(world, "memory.forget", {"memory_id": jordan.memory_id})
     assert p.summary.startswith("Forget: The user's sister Jordan")
-    world.actions.approve(world, p.proposal_id)
-    assert world.user_memories.get_memory(jordan.memory_id) is None
-    world.actions.undo(world, p.proposal_id)
-    assert world.user_memories.get_memory(jordan.memory_id) is not None  # forgetting can be undone
+    assert p.summary.endswith("This can't be undone.")  # said on the card before he says yes
+    done = world.actions.approve(world, p.proposal_id)
+    assert world.user_memories.get_memory(jordan.memory_id) is None and done.result == "Forgotten for good."
+    assert done.as_dict()["undoable"] is False  # no Undo is offered for it
+    with pytest.raises(ActionError):
+        world.actions.undo(world, p.proposal_id)
+    assert world.user_memories.get_memory(jordan.memory_id) is None  # forgetting is for good

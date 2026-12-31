@@ -29,6 +29,9 @@ A change also keeps what the read-back after it needs (DEC-0218,
 core/read_back.py): the hash of each file it left (`after_write`) and the
 type and refs of each life event it recorded.
 
+A memory forgotten for good takes with it every change here whose copy of the memories file held it (`UndoLog.erase`,
+core/user_memory_manager.delete_memory), so "undo that" never brings it back.
+
 Two settings are never put back by an undo of another change (`STICKY_KEYS`): a
 stop-everything in force and the standing yeses. They live in the config file
 beside ordinary settings, so when an undo restores that file, `keep_sticky`
@@ -175,6 +178,17 @@ class UndoLog:
             for profile_id, changes in self._changes.items():
                 self._changes[profile_id] = deque((c for c in changes if c.change_id not in change_ids), maxlen=KEEP)
 
+    def erase(self, path: Path, needles: list) -> int:
+        """Drops every change whose copy of `path` holds any of `needles` (a memory forgotten for good: its id or its
+        words, also in a sealed copy), so "undo that" can't bring it back. Returns how many went."""
+        path = Path(path)
+        with self._lock:
+            gone = {c.change_id for changes in self._changes.values() for c in changes
+                    if _holds(c.files.get(path), needles)}
+        if gone:
+            self.forget(gone)
+        return len(gone)
+
     def recent(self, profile_id: Optional[str]) -> list[Change]:
         """A person's changes, newest first."""
         with self._lock:
@@ -185,6 +199,29 @@ class UndoLog:
         with self._lock:
             changes = self._changes.get(profile_id)
             return changes.pop() if changes else None
+
+
+def _holds(data: Optional[bytes], needles: list) -> bool:
+    """Whether a file's bytes, opened when sealed (core/at_rest.py), hold any of `needles`, as written or as JSON
+    writes them (escaped)."""
+    if not data:
+        return False
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    from core.at_rest import is_sealed, unseal
+
+    if is_sealed(text.strip()):
+        try:
+            text = unseal(text.strip())
+        except Exception:  # noqa: BLE001 - a copy that won't open here is checked as it is
+            pass
+    for needle in needles:
+        needle = str(needle or "")
+        if needle and (needle in text or json.dumps(needle)[1:-1] in text):
+            return True
+    return False
 
 
 def _dig(data: dict, dotted: str):

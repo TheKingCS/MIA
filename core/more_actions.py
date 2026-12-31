@@ -888,10 +888,11 @@ def _memory_add(context, params) -> str:
 
 
 def _memory_forget(context, params) -> str:
-    """Does forgetting the memory once it's approved, and says what happened."""
+    """Does forgetting the memory once it's approved, and says what happened: for good, with no undo (memory.forget is
+    irreversible, core/action_effects.py; Zac, 2026-12-30: "Erase it everywhere")."""
     memory = _memory(context, params)
     context.user_memories.delete_memory(memory.memory_id)
-    return "Forgotten."
+    return "Forgotten for good."
 
 
 def _say(text: str):
