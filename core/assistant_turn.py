@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 575: bikes (the model's, and a bike chain got the chainsaw's): core/equipment_rules' older tire pressure,
+    # seat height (widened) and chain rows
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:air|pressure|psi) (?:should|do|does) (?:i put in )?(?:my |the |a )?(?:bike|bicycle) tires?(?: have| take| need| be)?|how (?:high|tall) should (?:my |the |a )?(?:bike|bicycle) (?:seat|saddle) be|how often should (?:i|we|you) replace (?:a |my |the )?(?:bike|bicycle) chain)\s*[?.!]*\s*$", re.I), True),
     # sweep 574: pets (the model's): core/animal_facts' older teaching-sit row (widened for "train")
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) train (?:my |the |our |a )?(?:dog|puppy|pup) to sit\s*[?.!]*\s*$", re.I), True),
     # sweep 573: cleaning (the model's): core/house_fixes' older smelly washer row

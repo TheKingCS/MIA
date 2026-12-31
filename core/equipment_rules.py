@@ -155,9 +155,10 @@ BIKE = (
      "Oil a bike chain every 100 to 200 miles, after any ride in the rain, or when it squeaks or looks dry. Use bike "
      "chain lube (wet lube for rain and mud, dry lube for dust), not WD-40, which cleans but doesn't last. One drop "
      "per roller, turn the cranks, and wipe off the extra."),
-    (r"\b(?:worn|stretch\w*|wear)\b[^?]*\b(?:bike|bicycle) chain\b|\b(?:bike|bicycle) chain\b[^?]*\b(?:worn|stretch\w*)\b",
+    (r"\b(?:worn|stretch\w*|wear)\b[^?]*\b(?:bike|bicycle) chain\b|\b(?:bike|bicycle) chain\b[^?]*\b(?:worn|stretch\w*)\b"
+     r"|\b(?:how often|when)\b[^?]*\breplac\w*\b[^?]*\b(?:bike|bicycle) chain\b",  # how often: sweep 575
      "Checking chain wear: a chain checker tool is easiest; at 0.5% (on 11 and 12 speed) or 0.75% (on fewer gears) "
-     "it's due. With a ruler: 12 links should measure 12 inches pin to pin; at 12 1/16 in, replace it. Replacing a "
+     "it's due, often every 2,000 to 3,000 miles. With a ruler: 12 links should measure 12 inches pin to pin; at 12 1/16 in, replace it. Replacing a "
      "chain in time saves the cogs and chainrings; leave it too long and they wear with it and skip on a new chain."),
     (r"\breplac\w*\b[^?]*\b(?:bike|bicycle) chain\b",
      "Replacing a bike chain: buy one for your number of gears (8, 9, 10, 11 or 12 speed). Break the old one with a "
@@ -178,7 +179,8 @@ BIKE = (
      "A bent rim: a small wobble trues out with the spokes (ask \"how do I true a bike wheel?\"). A rim that's "
      "dented on the braking edge, cracked, or folded (tacoed) is done: it can fail under you, so replace the rim or "
      "the wheel. A badly tacoed wheel can sometimes be pushed back by hand, but only to get home slowly."),
-    (r"\b(?:raise|lower|adjust)\w*\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b|\b(?:bike|bicycle) (?:seat|saddle) is too (?:low|high)\b",  # too low: sweep 496
+    (r"\b(?:raise|lower|adjust)\w*\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b|\b(?:bike|bicycle) (?:seat|saddle) is too (?:low|high)\b"  # too low: sweep 496
+     r"|\bhow (?:high|tall|low)\b[^?]*\b(?:bike|bicycle) (?:seat|saddle)\b",  # how high: sweep 575
      "Seat height: loosen the seat post clamp, set it so that with your heel on the pedal at the bottom of the "
      "stroke your leg is straight; riding on the ball of your foot, that leaves a slight bend. Keep the post's "
      "minimum insert line hidden in the frame, line the seat up straight, and tighten the clamp."),
