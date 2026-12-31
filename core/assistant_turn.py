@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 573: cleaning (the model's): core/house_fixes' older smelly washer row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|get) (?:my |the |our )?(?:washer|washing machine) (?:to )?(?:smell|stop smelling) (?:better|good|fresh|nice)?|how (?:do|can) (?:i|we) get (?:the |that )?(?:smell|stink|musty smell|mildew smell) out of (?:my |the |our )?(?:washer|washing machine))\s*[?.!]*\s*$", re.I), True),
     # sweep 572: money (the model's): core/money_rules' older debt snowball row (widened for paying off debt)
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:pay off|get out of) (?:my |our )?(?:debts?|credit cards?|credit card debt)(?: fast| faster| quickly| quick)?\s*[?.!]*\s*$", re.I), True),
     # sweep 571: garden pests (the model's): core/garden_trouble's new neem row and its older hornworm row (widened)

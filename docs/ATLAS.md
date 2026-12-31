@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3279 files, 612,869 lines; 3279 files describe themselves; 30,573 of 30,720 classes and functions are documented.
+3280 files, 612,896 lines; 3280 files describe themselves; 30,576 of 30,723 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-974 files, 340,461 lines; 13,882 of 13,960 classes and functions documented
+974 files, 340,464 lines; 13,882 of 13,960 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1280,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1881 files, 185,474 lines; 14,239 of 14,308 classes and functions documented
+1882 files, 185,498 lines; 14,242 of 14,311 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2035,6 +2035,7 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_seventeen.py`: tests/test_mixed_day_sweep_five_hundred_and_seventeen.py — mixed day sweep 517, kitchen care.
 - `tests/test_mixed_day_sweep_five_hundred_and_seventy.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy.py — mixed day sweep 570, root crops.
 - `tests/test_mixed_day_sweep_five_hundred_and_seventy_one.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_one.py — mixed day sweep 571, garden pests.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_three.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_three.py — mixed day sweep 573, cleaning.
 - `tests/test_mixed_day_sweep_five_hundred_and_seventy_two.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_two.py — mixed day sweep 572, money.
 - `tests/test_mixed_day_sweep_five_hundred_and_six.py`: tests/test_mixed_day_sweep_five_hundred_and_six.py — mixed day sweep 506, the generator.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_five_hundred_and_sixteen.py — mixed day sweep 516, compost.

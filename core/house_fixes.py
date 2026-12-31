@@ -2288,7 +2288,8 @@ APPLIANCES = (
      "draining: clean the pump filter (front-loaders, behind a small panel at the bottom front, with a towel down) and "
      "check the drain hose for a kink. A top-loader's lid switch must click when the lid shuts. Then the drive belt or "
      "motor coupler: a repair."),
-    (r"\b(?:washer|washing machine)\b[^?]*\b(?:smell\w*|stink\w*|musty|mildew\w*|odou?r)\b",
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:smell\w*|stink\w*|musty|mildew\w*|odou?r)\b"
+     r"|\b(?:smell|stink|odou?r)\b[^?]{0,20}\bout of (?:my |the |our )?(?:washer|washing machine)\b",  # sweep 573
      "A smelly washer (front-loaders mostly): wipe the door gasket and the folds under it dry after each wash, and "
      "leave the door and detergent drawer open to dry. Clean the pump filter. Run a hot cleaning cycle monthly with "
      "washer cleaner or a cup of bleach (never mixed with vinegar). Use HE detergent, and less of it: too much leaves "
