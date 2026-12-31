@@ -1083,7 +1083,7 @@ STOCK = (
      "hem (permethrin; ivermectin pour-on for sucking lice), then again in 2 weeks to catch the ones that hatched. F"
      "ollow the label's milk and meat withdrawal times. Good feed and minerals help; lousy animals are often run dow"
      "n."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b"
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when |that )?(?:a |my |the )?(?:goat|doe) is in heat\b"  # "know my goat": sweep 565
      r"|\b(?:goats?|does?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:goats?|does?)\b[^?]*\bheat (?:cycles?|season)\b"
      r"|\bis (?:my |the |our )?(?:goat|doe) in heat\b",  # when, and is she: sweep 536
      "A doe in heat (every 18 to 21 days, usually in fall and winter; lasting 12 to 36 hours): tail flagging (waggin"
@@ -1237,6 +1237,14 @@ STOCK = (
      "Signs a cow is sick: off feed, not chewing her cud, standing apart, head low, ears drooping, a dull coat, a sw"
      "ollen left side (bloat), diarrhea, coughing or fast breathing, limping, a drop in milk, or a fever (normal is "
      "about 101.5 F). A downer cow, bloat, hard breathing or calving trouble: call the vet now."),
+    # sweep 565: CD&T for goats and sheep (the model's)
+    (r"\b(?:cd ?& ?t|cdt|cd and t)\b(?![^?]*\b(?:cow|cattle|calf|calves|horse|dog|cat|pig)\b)",
+     "CD&T is the one vaccine nearly every goat and sheep gets: it protects against enterotoxemia (overeating disease, "
+     "Clostridium perfringens types C and D) and tetanus. Adults get a booster once a year, timed 4 to 6 weeks before "
+     "kidding or lambing so the colostrum protects the babies. Kids and lambs get their first shot at about 4 to 6 "
+     "weeks old (or 1 to 2 weeks if the mother wasn't vaccinated) and a booster 3 to 4 weeks later. It's given under "
+     "the skin, often in the loose skin behind the elbow or on the neck; a small lump there afterward is normal. Ask "
+     "your vet what else your area needs."),
     (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep) (?:a )?(?:shot|injection|vaccine)\b",
      "Giving a shot to a cow, goat or sheep: read the label for the route (under the skin, SC, or into the muscle, I"
      "M) and dose by weight. Restrain it (a chute or headgate for cattle; a stanchion or someone holding a goat). Gi"

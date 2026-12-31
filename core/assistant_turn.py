@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 565: goats (the model's): core/animal_facts' new CD&T row and its older doe-in-heat (widened), lone-goat
+    # and worms rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) (?:if |when )?(?:my |the |a )?(?:goat|doe) is in heat|do goats need (?:a )?(?:buddy|friend|companion)|what(?:'s| is) (?:the )?(?:cd ?& ?t|cdt)(?: vaccine)?(?: for (?:goats|sheep))?|how (?:do|can) (?:i|we) check (?:my |a |the )?goats?'? ?(?:s )?eyelids? for worms)\s*[?.!]*\s*$", re.I), True),
     # sweep 564: making fire (the model's): core/woods_rules' new best-tinder and teepee-fire rows and
     # core/offgrid_rules' new smoky-fire row
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?best tinder(?: for (?:a )?fire)?|how (?:do|should) (?:i|we) (?:build|make|lay) a (?:teepee|tipi|tepee|log ?cabin) fire)\s*[?.!]*\s*$", re.I), True),
