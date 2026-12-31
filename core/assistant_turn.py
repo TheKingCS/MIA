@@ -4777,6 +4777,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 558: soil (the model's): core/crop_growing's older start-a-garden (widened for from scratch), raised bed
+    # fill and raise-pH rows (widened for how much lime)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) start (?:a |my |our )?(?:vegetable |veggie |new )?garden(?: from scratch| for the first time)?|what (?:soil|dirt) (?:should|do|can) (?:i|we) (?:put|use) in (?:a |my |the )?raised beds?|how much (?:garden )?lime (?:should|do) (?:i|we) (?:add|put down|use|spread)(?: (?:to|on) (?:my |the )?(?:garden|soil|lawn))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 557: chicks and meat birds (the model's): core/animal_facts' new brooder room, chick feed and meat chicken
     # rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how many chicks (?:can|should) (?:i|we) (?:put|keep|fit|raise) in (?:a |the |my |one )?brooder|how much (?:space|room) do chicks need(?: in (?:a |the )?brooder)?|what (?:do|should) (?:i|we) feed (?:baby )?chicks|what do (?:baby )?chicks eat|how (?:do|can) (?:i|we) raise meat (?:chickens|birds)|how (?:do|can) (?:i|we) raise broilers)\s*[?.!]*\s*$", re.I), True),

@@ -1229,7 +1229,8 @@ SOIL = (
      "cardboard (tape and labels off) overlapped 6 inches, soak it, then layer greens and browns (manure, grass "
      "clippings, leaves, straw) 8 to 12 inches deep, and top with 2 to 3 inches of compost. Plant right into the "
      "compost, or let it sit a season (best done in fall for spring)."),
-    (r"\b(?:raise|increase|sweeten)\w*\b[^?]*\b(?:soil'?s? )?ph\b|\bph\b[^?]*\b(?:too low|raise|up)\b|\bsoil (?:is )?too acid\w*\b",
+    (r"\b(?:raise|increase|sweeten)\w*\b[^?]*\b(?:soil'?s? )?ph\b|\bph\b[^?]*\b(?:too low|raise|up)\b|\bsoil (?:is )?too acid\w*\b|"
+     r"\bhow much (?:garden |ag |agricultural |dolomit\w* )?lime\b(?![^?]*\b(?:juice|zest|lemon|margarita|recipe|cups?|tablespoons?|teaspoons?)\b)",  # how much lime: sweep 558
      "Raising soil pH (less acid): test it first; most vegetables like 6.0 to 7.0. Garden lime (ground limestone, or "
      "dolomite if magnesium is low) is the standard: about 5 to 10 lb per 100 sq ft raises a loam one pH point "
      "(less for sand, more for clay), worked in, ideally in fall since it acts slowly over months. Wood ash works "
@@ -1517,7 +1518,7 @@ GARDEN_HOW = (
     (r"\bmulch\w*\b[^?]*\b(?:garden|beds?|vegetables?|plants)\b|\bhow (?:do|should) (?:i|we) mulch\b",
      "Mulching the garden: once the soil warms in spring (early mulch keeps it cold), weed and water, then spread 2 to 4 inches of straw (not hay, which carries seed), shredded leaves, or thin layers of grass clippings from untreated lawns, kept an inch or two off the stems; wood chips for paths and perennials. It holds water, smothers weeds, keeps the soil cool and feeds it as it rots. Cardboard underneath smothers stubborn weeds."),
     # sweep 528: starting a first garden, and the pH vegetables like (the model's)
-    (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:start|begin|plant|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring)?\s*[?.!]*\s*$",
+    (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:start|begin|plant|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring| from scratch| for the first time)?\s*[?.!]*\s*$",  # from scratch: sweep 558
      "Starting a garden: pick the sunniest spot (8 hours of sun), close to water and the house. Start small: one or two "
      "4 by 8 ft beds is plenty the first year. Test the soil through the county extension office, then dig or build "
      "the beds and mix in a few inches of compost. Grow what you eat that's easy: lettuce, peas, bush beans, zucchini, "
