@@ -15,8 +15,8 @@ switch. **For Zac:** give the new car its model year and mileage (it has neither
 published intervals). **SearXNG has never been set up on this PC** (it needs Docker, docs/ONLINE_LOOKUP.md), so
 mowers, generators and appliances get typical intervals only, and every other online lookup of hers has nothing to
 search with either; her browser's own search meets DuckDuckGo's "are you human" page when it has no window. Older assets
-aren't touched by themselves (Look Up Its Upkeep on their pages). Not done: a year field in the classic window's asset
-form (a year in the name works there).
+aren't touched by themselves (Look Up Its Upkeep on their pages). Later that day, on his asking: adding or editing an
+asset takes its model year and its mileage (or hours) now, on the web, by voice and in the classic window.
 
 **2026-12-30: the Valley look (DEC-0306).** Zac shared a video as MIA's look, feel and function. Built as a first
 version: the Valley theme, now the default, with a living mountain scene drawn on every page (web/scene.js); Home's

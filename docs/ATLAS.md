@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-2370 files, 497,762 lines; 2370 files describe themselves; 26,370 of 26,516 classes and functions are documented.
+2370 files, 497,967 lines; 2370 files describe themselves; 26,383 of 26,529 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-901 files, 277,238 lines; 13,182 of 13,260 classes and functions documented
+901 files, 277,339 lines; 13,187 of 13,265 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -919,7 +919,7 @@
 
 ## gui/: the desktop's Qt shell and dialogs
 
-125 files, 22,406 lines; 1,120 of 1,120 classes and functions documented
+125 files, 22,441 lines; 1,122 of 1,122 classes and functions documented
 
 - `gui/__init__.py`: Presentation layer only. Everything in this package talks to the rest of the system through core.app_context.AppContext and modules.module_base. ModuleBase — never by importing module internals or reaching into core services directly beyond what AppContext exposes.
 - `gui/account_dialogs.py`: Accounts and households on the desktop (2026-10-01, docs/ROADMAP.md "People and ownership"; core/profile_manager.py, core/household_manager.py):
@@ -1049,7 +1049,7 @@
 
 ## modules/: the desktop's apps, one folder each
 
-93 files, 22,686 lines; 1,028 of 1,028 classes and functions documented
+93 files, 22,692 lines; 1,028 of 1,028 classes and functions documented
 
 - `modules/__init__.py`: Every feature of MIA (Assistant, Files, Notes, Maps, etc.) lives here as an independent package. Each module package must:
 - `modules/assistant/__init__.py`: The assistant app's package: its screen and behaviour are in module.py (Assistant Chat UI — docs/ROADMAP.md milestones 5.2 (text chat), 5.3 (voice), 5.4 (device-help grounding), and 5.5 (tool use / action execution). A chat screen (). core/module_manager.py finds it by that file.
@@ -1202,7 +1202,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1046 files, 134,962 lines; 10,797 of 10,865 classes and functions documented
+1046 files, 135,025 lines; 10,803 of 10,871 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven

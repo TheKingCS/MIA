@@ -2075,6 +2075,10 @@ class AssistantTools:
                         "type": "string",
                         "description": f"One of: {', '.join(MAINTENANCE_ASSET_CATEGORIES)}. Defaults to 'Other' if unclear.",
                     },
+                    "manufacturer": {"type": "string", "description": "The make, only if the user said it, e.g. 'Ford'."},
+                    "model": {"type": "string", "description": "The model, only if the user said it, e.g. 'F-150'."},
+                    "year": {"type": "string", "description": "The model year, only if the user said it."},
+                    "meter_now": {"type": "number", "description": "Its mileage (a vehicle) or engine hours now, only if the user said it."},
                 },
                 "required": ["name"],
             },
@@ -3947,7 +3951,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_add_maintenance_asset(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `add_maintenance_asset`: adds a vehicle or piece of equipment to Maintenance. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `add_maintenance_asset`: adds a vehicle or piece of equipment to Maintenance, with its make, model, year and mileage or hours when he says them. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         name = str(arguments.get("name", "")).strip()
         if not name:
             return "I need a name to add a maintenance asset."
@@ -3957,8 +3961,16 @@ class AssistantTools:
             category = "Garden/Plant"
         if category not in MAINTENANCE_ASSET_CATEGORIES:
             category = "Other"
-        asset = context.maintenance.add_asset(name=name, category=category)
-        return f"Added '{asset.name}' to Maintenance as a {asset.category}."
+        year = re.fullmatch(r"((?:19|20)\d\d)(?:\.0)?", str(arguments.get("year", "") or "").strip())
+        asset = context.maintenance.add_asset(
+            name=name, category=category, manufacturer=str(arguments.get("manufacturer", "") or "").strip(),
+            model=str(arguments.get("model", "") or "").strip(), year=int(year.group(1)) if year else None)
+        said = f"Added '{asset.name}' to Maintenance as a {asset.category}"
+        meter = str(arguments.get("meter_now", "") or "").replace(",", "").strip()
+        if re.fullmatch(r"\d+(?:\.\d+)?", meter) and float(meter) > 0 and context.data_logger is not None:
+            reading = context.maintenance.log_meter_now(asset.asset_id, float(meter))
+            said += f", at {reading.value:,.0f} {reading.unit}"
+        return said + "."
 
     @staticmethod
     def _action_list_maintenance_assets(context: AppContext, arguments: dict) -> str:

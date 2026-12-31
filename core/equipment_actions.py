@@ -7,7 +7,8 @@ make (2026-10-06, DEC-0017), as action kinds on the contract in
 core/actions.py, from one table (core/record_actions.py): assets
 (add, edit, delete), maintenance tasks (add, edit, delete), and logging a
 reading, on a task's meter (engine hours toward the next oil change) or
-on the asset's own meter (fuel, mileage). Marking a task done is
+on the asset's own meter (fuel, mileage). Adding or editing an asset also
+takes its mileage or hours now (`METER_NOW`), logged as a reading. Marking a task done is
 `maintenance.done` (core/actions.py), which also takes a meter value.
 Removing a document from an asset keeps the stored file, so undo brings
 it back whole; deleting an asset keeps its documents for the same reason.
@@ -61,6 +62,68 @@ RECORDS: dict[str, Record] = {r.key: r for r in (
                Field("notes", "Notes", "textarea"),
            )),
 )}
+
+
+# ------------------------------------------------------------------ adding or editing an asset, with its meter
+
+
+METER_NOW = Field("meter_now", "Mileage now (or hours, for a machine)", "amount", say="mileage or hours")
+OLDEST_YEAR = 1900
+
+
+def _meter_now(params):
+    """The mileage or hours given with an asset, or None when it's blank; ActionError when it isn't a number, or the
+    model year given with it can't be one."""
+    from datetime import date
+
+    year = parse(next(f for f in RECORDS["asset"].fields if f.name == "year"), params.get("year"))
+    if year and not OLDEST_YEAR <= year <= date.today().year + 2:
+        raise ActionError(f"{year} can't be its model year.")
+    return parse(METER_NOW, params.get(METER_NOW.name))
+
+
+def _meter_words(category: str, value: float) -> str:
+    """Pure logic. A meter reading in words: "112,000 miles" for a vehicle, "120 hours" for anything else."""
+    return f"{value:,g} {'miles' if category == 'Vehicle' else 'hours'}" if value < 1e6 else f"{value:,.0f}"
+
+
+def _with_meter(kind: ActionType, adding: bool) -> ActionType:
+    """An asset record's add or edit kind that also takes the mileage or hours now, and logs it as a reading on the
+    asset's own meter in the same undoable change."""
+    from dataclasses import replace
+
+    def describe(context, params) -> str:
+        """The record's own sentence with the reading; a reading alone is a change too."""
+        value = _meter_now(params)
+        if value is None:
+            return kind.describe(context, params)
+        if adding:
+            said, category = kind.describe(context, params), params.get("category") or "Other"
+            return f"{said}{',' if ': ' in said else ':'} at {_meter_words(category, value)}"
+        asset = get(context, RECORDS["asset"], params)
+        reading = _meter_words(params.get("category") or asset.category, value)
+        try:
+            return f"{kind.describe(context, params)}; now at {reading}"
+        except ActionError as nothing:
+            if str(nothing) != "Nothing to change.":
+                raise
+            return f"Log {reading} on {asset.name}"
+
+    def execute(context, params) -> str:
+        """Saves the asset, then logs the reading on it."""
+        value = _meter_now(params)
+        store = _need(context, "maintenance")
+        if value is not None:
+            _need(context, "data_logger")
+        before = {a.asset_id for a in store.all_assets()}
+        said = kind.execute(context, params)
+        if value is not None:
+            asset_id = params.get("asset_id") if not adding else next(
+                a.asset_id for a in store.all_assets() if a.asset_id not in before)
+            store.log_meter_now(asset_id, value)
+        return said
+
+    return replace(kind, params={**kind.params, METER_NOW.name: METER_NOW.label}, describe=describe, execute=execute)
 
 
 # ------------------------------------------------------------------ deleting an asset (documents kept)
@@ -157,13 +220,14 @@ def _remove_document(context, params) -> str:
 
 
 def _kinds() -> list[ActionType]:
-    """Every equipment action kind: the asset and task record kinds (deleting an asset keeps its documents), and the
-    reading and document kinds.
+    """Every equipment action kind: the asset and task record kinds (adding or editing an asset takes its meter now;
+    deleting one keeps its documents), and the reading and document kinds.
     """
     kinds = []
     for record in RECORDS.values():
         kinds += record_kinds(record)
-    kinds = [k for k in kinds if k.kind != "asset.delete"]
+    kinds = [_with_meter(k, k.kind == "asset.add") if k.kind in ("asset.add", "asset.edit") else k
+             for k in kinds if k.kind != "asset.delete"]
     kinds += [
         ActionType("asset.delete", "Delete", {"asset_id": "the asset"},
                    lambda c, p: f"Delete the asset {get(c, RECORDS['asset'], p).name}. "
@@ -185,10 +249,12 @@ ACTION_TYPES.update(EQUIPMENT_ACTIONS)
 
 
 def form_spec() -> dict:
-    """The forms the equipment screens use: each record's fields, a task reading, an asset reading, and marking done
-    with an optional meter reading.
+    """The forms the equipment screens use: each record's fields (an asset's with its mileage or hours now, after the
+    model), a task reading, an asset reading, and marking done with an optional meter reading.
     """
     forms = {key: record_form(r) for key, r in RECORDS.items()}
+    fields = forms["asset"]["fields"]
+    fields.insert(1 + next(i for i, f in enumerate(fields) if f["name"] == "model"), field_dict(METER_NOW))
     forms["task_reading"] = {"noun": "reading", "id_param": "task_id", "fields": [field_dict(_VALUE), field_dict(_NOTE)]}
     forms["asset_reading"] = {"noun": "reading", "id_param": "asset_id",
                               "fields": [field_dict(_METER), field_dict(_VALUE), field_dict(_UNIT), field_dict(_NOTE)]}

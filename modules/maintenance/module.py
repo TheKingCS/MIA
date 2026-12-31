@@ -314,12 +314,12 @@ class MaintenanceModule(ModuleBase):
         return item.data(Qt.ItemDataRole.UserRole)
 
     def _on_add_asset(self) -> None:
-        """Adds an asset from the dialog (owner, name, category, notes, purchase, serial, make and model, price, warranty)."""
+        """Adds an asset from the dialog (owner, name, category, notes, purchase, serial, make, model, year, price, warranty) and logs its mileage or hours when given."""
         dialog = AddEditAssetDialog(context=self.context)
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return
 
-        self.context.maintenance.add_asset(
+        asset = self.context.maintenance.add_asset(
             owner_profile_id=dialog.entered_owner_profile_id,
             name=dialog.entered_name,
             category=dialog.entered_category,
@@ -330,7 +330,10 @@ class MaintenanceModule(ModuleBase):
             model=dialog.entered_model,
             purchase_price=dialog.entered_purchase_price,
             warranty_until=dialog.entered_warranty_until,
+            year=dialog.entered_year,
         )
+        if dialog.entered_meter_now is not None:
+            self.context.maintenance.log_meter_now(asset.asset_id, dialog.entered_meter_now)
         self._refresh_asset_list()
 
     def _on_edit_asset(self) -> None:
@@ -357,7 +360,10 @@ class MaintenanceModule(ModuleBase):
             model=dialog.entered_model,
             purchase_price=dialog.entered_purchase_price,
             warranty_until=dialog.entered_warranty_until,
+            year=dialog.entered_year,
         )
+        if dialog.entered_meter_now is not None:
+            self.context.maintenance.log_meter_now(asset_id, dialog.entered_meter_now)
         self._refresh_asset_list()
         self._refresh_task_list()
 

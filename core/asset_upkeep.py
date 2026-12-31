@@ -51,6 +51,7 @@ LEFT_OUT = ("Property", "Garden/Plant")
 LATER, UNDONE = "later", "undone"
 RETRY = {LATER: timedelta(hours=6), TYPICAL: timedelta(days=1)}
 RECENT_DAYS = 90
+BIG_JOB = 50000  # miles between services from which one missed before he had it is worth naming
 WAITING = " Its own needs my search engine, which isn't running on this computer yet; I'll look again once it is."
 _looking: set = set()  # asset ids being looked up now, in this process
 _lock = threading.Lock()
@@ -275,6 +276,19 @@ def _ask_for(context, asset) -> str:
     return f" Tell me {' and '.join(said[n] for n in needs)}, {why}."
 
 
+def _before_him(context, asset) -> str:
+    """The sentence naming the big jobs (every BIG_JOB miles or more) its mileage says were already due once, before
+    MIA kept track: nobody has said they were done, so the next mark alone would hide them ("" for none)."""
+    passed = [t for t in context.maintenance.tasks_for_asset(asset.asset_id)
+              if t.source and t.trigger_type == "mileage" and not t.last_completed and (t.meter_interval or 0) >= BIG_JOB
+              and (t.starts_at_meter or 0) >= (t.first_at_meter or t.meter_interval)]
+    if not passed:
+        return ""
+    jobs = "; ".join(f"{t.title[:1].lower()}{t.title[1:]} (at {t.starts_at_meter:,.0f} miles)" for t in passed[:5])
+    return (f" At its mileage these were already due once: {jobs}. If you can't find a record of one, count it as due "
+            "now; if it was done, press Done on it with the mileage it was done at.")
+
+
 def said(context, asset, found: Found, done: dict) -> str:
     """What MIA tells him once a schedule is on (or that she found none): how many jobs, from where, what they count
     from, what was corrected or left over, and what she still needs."""
@@ -302,7 +316,7 @@ def said(context, asset, found: Found, done: dict) -> str:
         parts.append(f"This schedule doesn't list: {', '.join(done['left'][:4])}. Delete any that don't apply.")
     if not parts:
         parts.append(f"{name}'s upkeep already has what I found.")
-    return " ".join(parts) + (WAITING if found.waiting else "") + _ask_for(context, asset)
+    return " ".join(parts) + (WAITING if found.waiting else "") + _before_him(context, asset) + _ask_for(context, asset)
 
 
 def _say(context, asset, words: str) -> None:
@@ -475,7 +489,7 @@ def page_card(context, asset) -> Optional[dict]:
         words = "Looking up its maintenance schedule now."
     elif kept.get("waiting"):
         words += WAITING
-    return {"status": "REAL", "found": status, "looking": looking, "said": words + _ask_for(context, asset),
+    return {"status": "REAL", "found": status, "looking": looking, "said": words + _before_him(context, asset) + _ask_for(context, asset),
             "url": kept.get("url", "") if str(kept.get("url", "")).startswith("https://") else "",
             "reminder": kept.get("reminder", ""), "checked": str(kept.get("at", ""))[:10], "needs": _needs(context, asset),
             "auto": on, "look": {"kind": "asset.upkeep_lookup", "params": {"asset_id": asset.asset_id}},

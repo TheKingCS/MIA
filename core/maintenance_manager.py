@@ -1110,6 +1110,15 @@ class MaintenanceManager:
             self._share_reading(asset_id, self._meter_kind(meter_name), value, unit, note, reading.profile_id)
         return reading
 
+    def log_meter_now(self, asset_id: str, value: float) -> Reading:
+        """Logs what an asset's own meter reads now, as given when it's added or edited: a vehicle's odometer in miles,
+        anything else's engine hours. ValueError for an unknown asset."""
+        asset = self.get_asset(asset_id)
+        if asset is None:
+            raise ValueError(f"No maintenance asset with id '{asset_id}'.")
+        name, unit = ("Odometer", "miles") if asset.category == "Vehicle" else ("Engine Hours", "hours")
+        return self.log_asset_reading(asset_id, name, value, unit=unit)
+
     def asset_meter_names(self, asset_id: str) -> list[str]:
         """Every meter name this asset has at least one logged reading
         under, derived from Data Logger series ids rather than stored

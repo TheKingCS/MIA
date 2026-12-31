@@ -330,3 +330,65 @@ def test_by_voice_the_model_is_the_one_he_calls_dusty(world, monkeypatch):
 
     assert "Looking up Dusty" in asset_upkeep._look_tool(world, {"asset": "the pony"})
     assert len(asked) == 1
+
+
+# ------------------------------------------------------------------ its year and mileage, given when it's added
+
+
+def do(world, kind, **params):
+    """Proposes and approves an action; the sentence shown."""
+    card = world.actions.propose(world, kind, params)
+    done = world.actions.approve(world, card.proposal_id)
+    assert done.status == "executed", done.result
+    return card
+
+
+def test_the_add_form_asks_for_the_year_and_the_mileage(world):
+    from core.equipment_actions import form_spec
+
+    names = [f["name"] for f in form_spec()["asset"]["fields"]]
+    assert names[:6] == ["name", "category", "year", "manufacturer", "model", "meter_now"]
+
+
+def test_added_with_its_year_and_mileage_its_schedule_knows_what_is_due(world):
+    card = do(world, "asset.add", name="Dusty", category="Vehicle", year="2015", manufacturer="Make", model="Pony",
+              meter_now="112,000")
+    assert card.summary.endswith("at 112,000 miles")
+    [car] = world.maintenance.all_assets()
+    assert car.year == 2015
+    tick(world)
+    due = {t["title"]: t["due"] for t in asset_page(world, car.asset_id, TODAY)["tasks"]}
+    assert due["Change engine oil and filter"].startswith("Due in 8,000 miles")
+    assert due["Replace spark plugs"] == "Due in 88,000 miles"
+    assert "Tell me" not in world.said[0]
+    # nobody has said the 100,000-mile jobs were done, so they're named rather than hidden behind the next mark
+    assert "already due once: replace spark plugs (at 100,000 miles); change engine coolant (at 100,000" in world.said[0]
+    for task in world.maintenance.tasks_for_asset(car.asset_id):
+        world.maintenance.mark_complete(task.task_id, meter_value=101000)
+    assert "already due" not in asset_page(world, car.asset_id, TODAY)["upkeep"]["said"]
+
+
+def test_editing_can_give_the_mileage_alone_and_undo_takes_it_back(world):
+    car = pony(world, year=2015)
+    card = do(world, "asset.edit", asset_id=car.asset_id, name="Dusty", meter_now="42000")
+    assert card.summary == "Log 42,000 miles on Dusty"
+    assert world.maintenance.asset_readings(car.asset_id, "Odometer")[-1].value == 42000
+    world.actions.undo(world, card.proposal_id)
+    assert world.maintenance.asset_readings(car.asset_id, "Odometer") == []
+
+
+def test_a_machine_takes_hours_and_an_impossible_year_is_refused(world):
+    do(world, "asset.add", name="Mower", category="Power Equipment", meter_now="50")
+    [mower] = world.maintenance.all_assets()
+    assert world.maintenance.asset_readings(mower.asset_id, "Engine Hours")[-1].unit == "hours"
+    with pytest.raises(ActionError, match="can't be its model year"):
+        world.actions.propose(world, "asset.add", {"name": "Car", "year": "20200"})
+
+
+def test_by_voice_a_car_is_added_with_what_he_says_about_it(world):
+    from core.assistant_tools import AssistantTools
+
+    said = AssistantTools._action_add_maintenance_asset(world, {
+        "name": "Dusty", "category": "Vehicle", "manufacturer": "Make", "model": "Pony", "year": 2015, "meter_now": 60000})
+    [car] = world.maintenance.all_assets()
+    assert said.endswith("at 60,000 miles.") and (car.manufacturer, car.model, car.year) == ("Make", "Pony", 2015)
