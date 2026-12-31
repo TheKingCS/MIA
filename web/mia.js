@@ -273,6 +273,7 @@
     sensorAdd: (body) => demo ? demoOnly() : call("POST", "/api/sensors", body),  // Tracks: walks, rides and drives from GPX (DEC-0099)
     trades: (item) => read("/api/trades" + (item ? "?item=" + encodeURIComponent(item) : ""), "trades"),  // Trade Master (DEC-0149)
     lookupSearch: (words) => demo ? read("/api/lookup", "lookup_results") : call("POST", "/api/lookup", { words }),
+    mealLookup: (words, place) => demo ? demoOnly() : call("POST", "/api/meals/lookup", { words, place: place || "" }),
     // The ID wallet (core/id_wallet.py): numbers travel only in these calls, never in an action.
     wallet: () => read("/api/wallet", "wallet"),
     walletCard: (id) => demo ? read("", "wallet").then((d) => ({ ...d.cards.find((c) => c.id === id), number: "D1234-5678-9012" })) : call("GET", "/api/wallet/" + encodeURIComponent(id)),

@@ -483,6 +483,13 @@ class LookupRequest(BaseModel):
     words: str = Field(..., max_length=300)
 
 
+class MealLookupRequest(BaseModel):
+    """What he ate and where, to look up before logging (core/meal_lookup.for_screen): pressing Log a Meal is him
+    asking."""
+    words: str = Field(..., max_length=300)
+    place: str = Field("", max_length=60)
+
+
 class TrailLinkRequest(BaseModel):
     """A trail map PDF to download from a direct link (core/web_trails.add_link): the park, its state, the link."""
     park: str = Field(..., max_length=80)
@@ -3387,6 +3394,14 @@ def create_app(context: AppContext) -> FastAPI:
         from core.web_lookup import look
 
         return look(view_for(context, profile_id), body.words)
+
+    @app.post("/api/meals/lookup")
+    def web_meal_lookup(body: MealLookupRequest, profile_id: str = Depends(require_profile_id)) -> dict:
+        """The Meal Log's Log a Meal (core/meal_lookup.for_screen): each thing eaten with its nutrition, to check and
+        log. Nothing is logged here; it runs outside the turn lock (it waits on the network and the model)."""
+        from core.meal_lookup import for_screen
+
+        return for_screen(view_for(context, profile_id), body.words, body.place)
 
     @app.get("/api/connections")
     def web_connections(profile_id: str = Depends(require_profile_id)) -> dict:

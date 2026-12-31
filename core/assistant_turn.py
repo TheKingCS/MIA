@@ -3317,6 +3317,9 @@ _OWN_TOOLS = (
                                 r"(?:losing|gaining) (?:any )?weight|how much (?:weight )?have i (?:lost|gained)(?: so "
                                 r"far)?|what(?:'s| is) my weight(?: trend| doing| at)?|what do i weigh(?: now)?|how am i "
                                 r"doing on my (?:weight|goal weight)(?: goal)?)\s*[?.!]*\s*$", re.I), False),
+    # a meal from a restaurant, each thing looked up (Zac, 2026-12-30); core/meal_lookup.meal_out is its gate
+    ("log_meal_eaten", re.compile(r"^(?=.*\b(?:from|at)\s)(?=.*\b(?:had|ate|got|ordered|picked up|grabbed)\s)[^?]{8,300}$",
+                                  re.I), True),
     # what he ate, said (logged by name; calories only as said or from his recipe), and his day of food
     ("log_meal_eaten", re.compile(r"^\s*(?:hey mia,? )?(?:(?:i |we )?(?:just )?(?:had|ate|have had|'ve had) [^?]{2,60}? for "
                                   r"(?:breakfast|lunch|dinner|supper|a snack|snack)|for (?:breakfast|lunch|dinner|supper)"
@@ -6434,7 +6437,7 @@ def _own_tool_for(context, said: str):
     own gate lets it (one of the land's sums only when core/land_sums answers, a brainstorm only with one of her
     blocks, an invention's state only when he has one and names
     it or says "my invention", pricing goods only when one of his recipes is named, a load's cost only when one of
-    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food, foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
+    his loads is, when upkeep was last done only when one of his tasks is, a meal only when it's food (or from a restaurant core/meal_lookup.PLACES knows), foods to cook with only when a saved recipe of his uses them all (`found_words_need_recipes`), when to order propane only from his tank's readings, one debt's payoff only for a debt of his, a planting depth
     (the seeds a cell need no crop),
     a harvest (garlic's too) or a crop's plants only for a crop she knows, how often only for his task or a job core/maintenance_said.TYPICAL knows, a safe cooking temperature only
     for a food core/kitchen_sums.SAFE_TEMPS knows, a shop rule only when core/shop_facts has one, a truck's rule only when core/truck_facts does, work's burn only for an activity core/body_sums.METS has and a body rule only when its table has one, a making figure only when core/making_facts has it, a garden trouble only for one core/garden_trouble names, a water-system figure only for one core/water_system has, a freezer's time only for a food core/kitchen_sums.freezer_known has (a money sum that can't be read never crashes the turn), a battery's
@@ -6775,9 +6778,10 @@ def _own_tool_for(context, said: str):
             if crop_named(said) is None and not re.search(r"\bhow many\b", said, re.I) and not names_garlic(said):
                 continue  # "how deep should I plant a fence post?": never a seed's depth (seeds a cell need no crop)
         if name == "log_meal_eaten":
+            from core.meal_lookup import meal_out
             from core.meals_said import meal_said
 
-            if meal_said(said) is None:
+            if meal_said(said) is None and meal_out(said) is None:
                 continue  # "I had a great time for lunch", "had a meeting for lunch": never food
         if name == "maintenance_last_done":
             from core import maintenance_said as _ms

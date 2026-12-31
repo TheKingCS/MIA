@@ -1525,7 +1525,7 @@ registry changes (`core/application.py`'s `_register_assistant_actions()`).
 | `food_today` |  | What he's eaten today (or yesterday), the calories and protein counted against his targets. |
 | `get_personal_record` |  | The user's personal record (heaviest set) for one exercise. |
 | `get_workout_summary` |  | How many workouts this week and what the last one was. |
-| `log_meal_eaten` |  | Log what he ate for a meal from his words ("had 2 eggs and toast for breakfast, about 350 calories"); calories only when he says them or it's one of his recipes. |
+| `log_meal_eaten` |  | Log what he ate for a meal from his words ("had 2 eggs and toast for breakfast, about 350 calories"); calories when he says them or it's one of his recipes. A restaurant's food ("I ordered 6 tenders with fried okra from Cracker Barrel") has its calories, protein, carbs and fat looked up. |
 | `log_workout` |  | Log a workout the user did. Each exercise as a line like '3x10 squats at 185' or '20 push-ups'; cardio like 'ran 3 miles' is kept as a note. |
 | `nutrition_in` |  | The calories, protein, fat and carbs in an amount of a food ("a dozen eggs", "a chicken breast", "100 g of rice"), from the built-in USDA food table. |
 | `protein_to_eat` |  | How much protein he should eat a day: his plan's target and today's, or a range from his weight. |

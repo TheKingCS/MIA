@@ -47,7 +47,7 @@ def kitchen_page(context, today: Optional[date] = None) -> dict:
     """The data the Kitchen screen shows, assembled here (the web only draws it): recipes (what's missing for each, whether it can be made, times
     made, favourites, ratings, photos; locked ones with the mission that unlocks them), the pantry with what expires
     (a home-canned batch flagged, for Fix Jar Count),
-    the grocery list, meals logged, the forms, and the recipe being cooked in cook mode (`cooking`).
+    the grocery list, meals logged, what this person ate with its numbers (`eaten`), the forms, and the recipe being cooked in cook mode (`cooking`).
     """
     from core.canning_shelf import MARK
     from core.kitchen_actions import RECORDS, form_spec, ingredients_text
@@ -105,6 +105,11 @@ def kitchen_page(context, today: Optional[date] = None) -> dict:
                    key=lambda m: m.date or "", reverse=True)
     page["meals"] = [{"id": m.entry_id, "date": m.date, "recipe": names.get(m.recipe_id, "a meal"),
                       "recipe_id": m.recipe_id, "notes": m.notes} for m in meals]
+    fit = getattr(context, "fitness", None)  # what this person ate, newest day first (their own log, never shared)
+    page["eaten"] = [{"id": e["id"], "date": e["date"], "meal": e["meal"], "name": e["name"], "place": e.get("place", ""),
+                      "from": e.get("from", ""), "recipe_id": e.get("recipe_id", ""),
+                      **{n: e.get(n) for n in ("kcal", "protein_g", "carbs_g", "fat_g")}}
+                     for e in sorted(fit.food_entries(since), key=lambda e: e["date"], reverse=True)] if fit is not None else []
     page["suggestions"] = [x for x in page["recipes"] if not x["locked"] and x["ingredients"]
                            and len(x["missing"]) <= 2][:8]
     page["suggestions"].sort(key=lambda x: len(x["missing"]))

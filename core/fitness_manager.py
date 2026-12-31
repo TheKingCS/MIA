@@ -352,9 +352,11 @@ class FitnessManager:
     # ------------------------------------------------------------------ food
 
     def log_food(self, meal: str, name: str, nutrients: Optional[dict] = None, on: Optional[str] = None,
-                 recipe_id: str = "", servings: float = 1.0, source: str = "quick", planned_id: str = "") -> dict:
+                 recipe_id: str = "", servings: float = 1.0, source: str = "quick", planned_id: str = "",
+                 out: Optional[dict] = None) -> dict:
         """Logs something eaten (an unknown meal becomes a snack), with whatever nutrients are known (None when not), and
-        records it in the history.
+        records it in the history. `out` is what a meal out also keeps: {place, item, count, from (where the numbers
+        came from)}, so the same thing there is known next time (core/meal_lookup.py).
         """
         meal = meal if meal in MEALS else "snack"
         entry = {"id": uuid.uuid4().hex[:10], "date": on or date.today().isoformat(), "meal": meal, "name": name,
@@ -362,6 +364,7 @@ class FitnessManager:
         for n in NUTRIENTS:
             value = (nutrients or {}).get(n)
             entry[n] = round(float(value), 1) if value is not None else None
+        entry.update({k: v for k, v in (out or {}).items() if k in ("place", "item", "count", "from") and v})
         self._data["food"].append(entry)
         self._save()
         protein = f", {entry['protein_g']:g} g protein" if entry["protein_g"] is not None else ""
@@ -373,6 +376,22 @@ class FitnessManager:
         """Deletes a food entry."""
         self._data["food"] = [f for f in self._data["food"] if f["id"] != entry_id]
         self._save()
+
+    def edit_food(self, entry_id: str, nutrients: dict) -> Optional[dict]:
+        """Puts the person's own numbers in a food entry (only the ones given); the entry, or None when it's gone."""
+        entry = next((f for f in self._data["food"] if f["id"] == entry_id), None)
+        if entry is None:
+            return None
+        for n in NUTRIENTS:
+            if nutrients.get(n) is not None:
+                entry[n] = round(float(nutrients[n]), 1)
+        entry["from"] = "your numbers"
+        self._save()
+        return entry
+
+    def food_entries(self, since: str = "") -> list[dict]:
+        """Everything logged as eaten, in the order it was logged, from a day on when `since` is given."""
+        return [f for f in self._data["food"] if f["date"] >= since]
 
     def food_for_recipe(self, recipe_id: str) -> list[dict]:
         """Every time this person logged eating a recipe."""
