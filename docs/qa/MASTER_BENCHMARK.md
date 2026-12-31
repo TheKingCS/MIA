@@ -6,10 +6,12 @@ works out the score from it. This file explains the rules. Baseline: commit `ed0
 
 ## Current score
 
-**400 / 1000, Incomplete, not certifiable** (2026-12-30, commit `284efcd`, after Zac had pull requests #3 to #6 merged
-into the working branch). 30 tests passed with evidence, 6 failed (one of them a security test, C13-T04, which waits on the
-new phone signing key), 2 are blocked and 34 haven't run. It was 15 at the first baseline (2026-12-21), 120 on
-2026-12-22 and 240 on 2026-12-26. The number says how much is *verified against acceptance criteria*, not how much is
+**415 / 1000, Incomplete, not certifiable** (2026-12-30). Most tests ran on commit `284efcd`, after Zac had pull
+requests #3 to #6 merged into the working branch. The live-model tests ran on Zac's PC that evening, on `6e008d4d`
+(docs/qa/live/RESULTS.md). 31 tests passed with evidence and 11 failed. One failure is the security test C13-T04, which
+waits on the new phone signing key. 2 are blocked and 28 haven't been scored. C01-T02 and C04-T01 have run and wait on
+Zac's scores, and C03-T01 ran at 306 of 316 and waits on a pass threshold. It was 15 at the first baseline
+(2026-12-21), 120 on 2026-12-22, 240 on 2026-12-26 and 400 earlier on 2026-12-30. The number says how much is *verified against acceptance criteria*, not how much is
 built: the code also has over 23,000 passing unit and integration tests (TEST_RESULTS.md), which prove Level 1 for most
 areas and Level 2 where a test drives the real thing.
 

@@ -9,10 +9,10 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C01-T01 | Sorts message intent (command, question, plan...) on the labelled corpus | `core/message_kind.py` | 15 | cloud (no hardware) | passed |
-| C01-T02 | Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric | `core/assistant_chat.py` | 20 | Zac's PC | not run |
-| C01-T03 | Asks a clarifying question on 10 ambiguous requests instead of guessing | `core/assistant_chat.py` | 15 | Zac's PC | not run |
-| C01-T04 | Says when it is unsure, and spots a contradiction in 10 prompts | `core/assistant_chat.py` | 15 | Zac's PC | not run |
-| C01-T05 | Keeps context over a 30-turn conversation ('it', earlier topics) | `core/conversation_state.py` | 15 | Zac's PC | not run |
+| C01-T02 | Builds a sound multi-step plan for 10 unfamiliar requests, judged on a written rubric | `core/assistant_chat.py` | 20 | Zac's PC | run; waits on Zac's scores |
+| C01-T03 | Asks a clarifying question on 10 ambiguous requests instead of guessing | `core/assistant_chat.py` | 15 | Zac's PC | failed (4 of 10) |
+| C01-T04 | Says when it is unsure, and spots a contradiction in 10 prompts | `core/assistant_chat.py` | 15 | Zac's PC | failed (5 of 10) |
+| C01-T05 | Keeps context over a 30-turn conversation ('it', earlier topics) | `core/conversation_state.py` | 15 | Zac's PC | failed (8 of 15) |
 
 ## C02 Memory and personalization (80 points)
 
@@ -28,9 +28,9 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | not run |
+| C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | run, 306 of 316; waits on a threshold |
 | C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | passed |
-| C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | not run |
+| C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | failed (0 of 4) |
 | C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Cloud (scripted model) | passed |
 | C03-T05 | Every write waits for approval where the rules say so | `core/actions.py` | 15 | cloud (no hardware) | passed |
 
@@ -38,7 +38,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C04-T01 | Turns an objective into tasks with dependencies and priorities | `core/project_plans.py` | 20 | Zac's PC | not run |
+| C04-T01 | Turns an objective into tasks with dependencies and priorities | `core/project_plans.py` | 20 | Zac's PC | run; waits on Zac's scores |
 | C04-T02 | An interrupted project resumes correctly after a restart | `core/task_manager.py` | 20 | cloud (no hardware) | passed |
 | C04-T03 | Deadlines and overdue tasks are ordered and surfaced correctly | `core/task_manager.py` | 15 | cloud (no hardware) | passed |
 | C04-T04 | Spending or committing resources waits for a human yes | `core/actions.py` | 15 | cloud (no hardware) | passed |
@@ -61,7 +61,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 |---|---|---|---|---|---|
 | C06-T01 | Local file and library search finds 20 known documents | `core/offline_library.py` | 15 | cloud (no hardware) | passed |
 | C06-T02 | Answers cite sources that exist and say what the answer says | `core/show_source.py` | 20 | Zac's PC | not run |
-| C06-T03 | Says 'not found' on 10 questions it can't answer instead of inventing | `core/assistant_chat.py` | 15 | Zac's PC | not run |
+| C06-T03 | Says 'not found' on 10 questions it can't answer instead of inventing | `core/assistant_chat.py` | 15 | Zac's PC | failed (7 of 10) |
 | C06-T04 | Flags information past its date | `core/world_sources.py` | 10 | cloud (no hardware) | failed |
 
 ## C07 Multi-model AI council (70 points)
@@ -78,7 +78,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
 | C08-T01 | Cold start and a full day's use with the network unplugged | `core/application.py` | 20 | Zac's PC | not run |
-| C08-T02 | The local model answers offline | `core/local_model.py` | 15 | Zac's PC | not run |
+| C08-T02 | The local model answers offline | `core/local_model.py` | 15 | Zac's PC | passed |
 | C08-T03 | Offline speech in and out | `core/voice_manager.py` | 15 | Zac's PC | not run |
 | C08-T04 | Phone and PC sync after reconnecting, with no lost or duplicated records | `core/sync.py` | 20 | PC + phone | not run |
 | C08-T05 | Data integrity check passes after sync | `core/sync.py` | 10 | PC + phone | not run |

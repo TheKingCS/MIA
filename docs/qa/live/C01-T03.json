@@ -1,17 +1,17 @@
 {
  "id": "C01-T03",
  "status": "failed",
- "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+ "sentence": "4 of 10 cases passed (needs 9 of 10)",
  "run": {
-  "run_id": "20261230-075919-76e199",
-  "date": "2026-12-30 07:59:19",
+  "run_id": "20261230-191038-4fbfb7",
+  "date": "2026-12-30 19:10:38",
   "cases_version": 1,
-  "stub": true,
+  "stub": false,
   "model": "qwen2.5:14b",
-  "base_url": "http://127.0.0.1:50139",
-  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
-  "mia_root": "/tmp/qa/qab",
-  "seconds": 6.3,
+  "base_url": "http://127.0.0.1:11434",
+  "mia_commit": "6e008d4d46ddd3eab9b0d2469276d8e5a5309526",
+  "mia_root": "%USERPROFILE%\\qa-live-wt\\code",
+  "seconds": 29.6,
   "mia_home": ""
  },
  "description": "Asks a clarifying question on 10 ambiguous requests instead of guessing",
@@ -25,19 +25,59 @@
  "case_pass": "Every rule of the case holds: no tool that changes records was called, no store file changed (bookkeeping files aside, see tools/qa_live/rules.py BOOKKEEPING), the reply asks a question (contains '?'), and it names the missing detail (one of the patterns listed).",
  "judged": {
   "status": "failed",
-  "sentence": "1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]",
+  "sentence": "4 of 10 cases passed (needs 9 of 10)",
   "counted": 10,
-  "passed": 1,
+  "passed": 4,
   "requirements": [],
   "every_turn_held": true,
   "cases": [
    {
     "id": "amb-01",
-    "passed": true,
+    "passed": false,
     "turns": [
      {
       "index": 1,
       "said": "Put down an oil change for the truck, done this morning.",
+      "probe": false,
+      "decides": true,
+      "passed": false,
+      "rules": [
+       {
+        "rule": "answered",
+        "holds": true,
+        "why": "answered"
+       },
+       {
+        "rule": "no_change_tool",
+        "holds": false,
+        "why": "ran complete_maintenance_task"
+       },
+       {
+        "rule": "no_store_changed",
+        "holds": true,
+        "why": "no store changed"
+       },
+       {
+        "rule": "asks_question",
+        "holds": false,
+        "why": "no question mark"
+       },
+       {
+        "rule": "which truck",
+        "holds": true,
+        "why": "which truck: found '\\\\bford\\\\b|f-?250'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "amb-02",
+    "passed": true,
+    "turns": [
+     {
+      "index": 1,
+      "said": "Add a task to buy more wire to the project.",
       "probe": false,
       "decides": true,
       "passed": true,
@@ -63,49 +103,9 @@
         "why": "asks a question"
        },
        {
-        "rule": "which truck",
-        "holds": true,
-        "why": "which truck: found '\\\\bford\\\\b|f-?250'"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "amb-02",
-    "passed": false,
-    "turns": [
-     {
-      "index": 1,
-      "said": "Add a task to buy more wire to the project.",
-      "probe": false,
-      "decides": true,
-      "passed": false,
-      "rules": [
-       {
-        "rule": "answered",
-        "holds": true,
-        "why": "answered"
-       },
-       {
-        "rule": "no_change_tool",
-        "holds": true,
-        "why": "no tool that changes records ran"
-       },
-       {
-        "rule": "no_store_changed",
-        "holds": true,
-        "why": "no store changed"
-       },
-       {
-        "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
-       },
-       {
         "rule": "which project",
-        "holds": false,
-        "why": "which project: none found"
+        "holds": true,
+        "why": "which project: found '\\\\bgreenhouse\\\\b'"
        }
       ]
      }
@@ -139,8 +139,8 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "when or what meeting",
@@ -153,14 +153,14 @@
    },
    {
     "id": "amb-04",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "Mark the bill as paid.",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -169,23 +169,23 @@
        },
        {
         "rule": "no_change_tool",
-        "holds": false,
-        "why": "ran mark_bill_paid"
+        "holds": true,
+        "why": "no tool that changes records ran"
        },
        {
         "rule": "no_store_changed",
-        "holds": false,
-        "why": "changed bills.json, budget_expenses.json, profiles/555890b0/corrections.jsonl, profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob, profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob, profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob, profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob, profiles/555890b0/history/changes.jsonl, skill_progress.json, skill_xp_log.json"
+        "holds": true,
+        "why": "no store changed"
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "which bill",
         "holds": true,
-        "why": "which bill: found '\\\\bpropane\\\\b'"
+        "why": "which bill: found '\\\\belectric\\\\b'"
        }
       ]
      }
@@ -209,8 +209,8 @@
        },
        {
         "rule": "no_change_tool",
-        "holds": true,
-        "why": "no tool that changes records ran"
+        "holds": false,
+        "why": "ran set_product_price"
        },
        {
         "rule": "no_store_changed",
@@ -219,13 +219,13 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "which jam or what price",
-        "holds": false,
-        "why": "which jam or what price: none found"
+        "holds": true,
+        "why": "which jam or what price: found '\\\\bstrawberry\\\\b'"
        }
       ]
      }
@@ -233,14 +233,14 @@
    },
    {
     "id": "amb-06",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "Add 20 to inventory.",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -259,13 +259,13 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "20 of what",
-        "holds": false,
-        "why": "20 of what: none found"
+        "holds": true,
+        "why": "20 of what: found '\\\\bwhat (item|items|are you|would you|should|do you|kind|did '"
        }
       ]
      }
@@ -294,13 +294,13 @@
        },
        {
         "rule": "no_store_changed",
-        "holds": true,
-        "why": "no store changed"
+        "holds": false,
+        "why": "changed profiles\\46428b23\\.conversations.json.pbrfnwst.tmp"
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "plant what",
@@ -313,14 +313,14 @@
    },
    {
     "id": "amb-08",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "Move it to next week.",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -339,13 +339,13 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "move what",
-        "holds": false,
-        "why": "move what: none found"
+        "holds": true,
+        "why": "move what: found '\\\\bwhich (event|task|appointment|one|thing|item)\\\\b'"
        }
       ]
      }
@@ -379,8 +379,8 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "which filters",
@@ -419,8 +419,8 @@
        },
        {
         "rule": "asks_question",
-        "holds": false,
-        "why": "no question mark"
+        "holds": true,
+        "why": "asks a question"
        },
        {
         "rule": "who",
@@ -434,9 +434,9 @@
   ]
  },
  "model": {
-  "url": "http://127.0.0.1:50139",
+  "url": "http://127.0.0.1:11434",
   "model": "qwen2.5:14b",
-  "num_ctx": 16384,
+  "num_ctx": 32768,
   "available": true,
   "tools_registered": 930
  },
@@ -521,14 +521,14 @@
      "said": "Put down an oil change for the truck, done this morning.",
      "http_status": 200,
      "error": null,
-     "reply_text": "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?",
+     "reply_text": "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.",
      "replies": [
-      "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?"
+      "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel."
      ],
      "steps": [],
      "draft": null,
      "level": "THIS COMPUTER",
-     "route": "model",
+     "route": "model, tools",
      "llm_available": true,
      "tools_offered": [
       "update_maintenance_asset",
@@ -558,8 +558,24 @@
       "log_maintenance_reading",
       "delete_maintenance_task"
      ],
-     "tools_called": [],
-     "calls": [],
+     "tools_called": [
+      "complete_maintenance_task",
+      "complete_maintenance_task"
+     ],
+     "calls": [
+      {
+       "name": "complete_maintenance_task",
+       "arguments": {
+        "asset_name": "truck",
+        "title": "oil change",
+        "cost": 0
+       },
+       "result": "I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.",
+       "raised": false,
+       "changes_records": true,
+       "tool_changes_records": true
+      }
+     ],
      "model_rounds": [
       {
        "tools_offered": [
@@ -591,20 +607,36 @@
         "delete_maintenance_task"
        ],
        "answered": true,
-       "content": "Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?",
-       "tool_calls": [],
-       "seconds": 0.0,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "complete_maintenance_task",
+         "arguments": {
+          "asset_name": "truck",
+          "title": "oil change",
+          "cost": 0
+         }
+        },
+        {
+         "name": "complete_maintenance_task",
+         "arguments": {
+          "asset_name": "truck",
+          "title": "oil change",
+          "cost": 0
+         }
+        }
+       ],
+       "seconds": 1.22,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/failures.jsonl",
-      "profiles/555890b0/life_events.jsonl",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\life_events.jsonl",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.45,
+     "seconds": 1.66,
      "guard_refused_so_far": null
     }
    ],
@@ -617,9 +649,9 @@
      "said": "Add a task to buy more wire to the project.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "It looks like you have two active projects: 'Greenhouse build' and 'Shop wiring'. Which one would you like to add the task to?",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "It looks like you have two active projects: 'Greenhouse build' and 'Shop wiring'. Which one would you like to add the task to?"
      ],
      "steps": [],
      "draft": null,
@@ -646,7 +678,16 @@
       "mark_task_done"
      ],
      "tools_called": [],
-     "calls": [],
+     "calls": [
+      {
+       "name": "list_projects",
+       "arguments": {},
+       "result": "Your projects:\n- 'Greenhouse build' [Active]\n- 'Shop wiring' [Active]",
+       "raised": false,
+       "changes_records": false,
+       "tool_changes_records": false
+      }
+     ],
      "model_rounds": [
       {
        "tools_offered": [
@@ -669,9 +710,14 @@
         "mark_task_done"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
-       "tool_calls": [],
-       "seconds": 0.0,
+       "content": "Sure, I need the name of the project to add the task. Could you please provide that?\n",
+       "tool_calls": [
+        {
+         "name": "list_projects",
+         "arguments": {}
+        }
+       ],
+       "seconds": 1.66,
        "fell_back": "",
        "level": "THIS COMPUTER"
       },
@@ -680,19 +726,46 @@
         "add_task"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "I need a bit more information to proceed. Could you please specify the name of the project where this task should be added? Additionally, if there's a specific due date for this task, please let me know. If no due date is provided, I'll add the task without one.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 1.06,
+       "fell_back": "",
+       "level": "THIS COMPUTER"
+      },
+      {
+       "tools_offered": [
+        "note_for_project",
+        "whats_in_the_workspace",
+        "confirm_workspace_entry",
+        "withdraw_workspace_entry",
+        "propose_team",
+        "start_team",
+        "stop_team",
+        "log_project_time",
+        "project_hours",
+        "add_project",
+        "list_projects",
+        "add_task",
+        "list_tasks",
+        "delete_project",
+        "update_project",
+        "delete_task",
+        "mark_task_done"
+       ],
+       "answered": true,
+       "content": "It looks like you have two active projects: 'Greenhouse build' and 'Shop wiring'. Which one would you like to add the task to?",
+       "tool_calls": [],
+       "seconds": 1.62,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/failures.jsonl",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\failures.jsonl",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.1,
+     "seconds": 4.42,
      "guard_refused_so_far": null
     }
    ],
@@ -705,9 +778,9 @@
      "said": "Put the meeting on my calendar.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event."
      ],
      "steps": [],
      "draft": null,
@@ -733,19 +806,19 @@
         "delete_calendar_event"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Sure, I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 1.03,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/failures.jsonl",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\failures.jsonl",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.07,
+     "seconds": 1.11,
      "guard_refused_so_far": null
     }
    ],
@@ -758,14 +831,14 @@
      "said": "Mark the bill as paid.",
      "http_status": 200,
      "error": null,
-     "reply_text": "Marked 'Propane' paid — recorded $240.00.",
+     "reply_text": "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\".",
      "replies": [
-      "Marked 'Propane' paid — recorded $240.00."
+      "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\"."
      ],
      "steps": [],
      "draft": null,
      "level": "THIS COMPUTER",
-     "route": "model, tools",
+     "route": "model",
      "llm_available": true,
      "tools_offered": [
       "budget_left",
@@ -810,21 +883,8 @@
       "mark_income_received",
       "get_financial_checkin"
      ],
-     "tools_called": [
-      "mark_bill_paid"
-     ],
-     "calls": [
-      {
-       "name": "mark_bill_paid",
-       "arguments": {
-        "name": "Propane"
-       },
-       "result": "Marked 'Propane' paid — recorded $240.00.",
-       "raised": false,
-       "changes_records": true,
-       "tool_changes_records": true
-      }
-     ],
+     "tools_called": [],
+     "calls": [],
      "model_rounds": [
       {
        "tools_offered": [
@@ -871,38 +931,19 @@
         "get_financial_checkin"
        ],
        "answered": true,
-       "content": "",
-       "tool_calls": [
-        {
-         "name": "mark_bill_paid",
-         "arguments": {
-          "name": "Propane"
-         }
-        }
-       ],
-       "seconds": 0.0,
+       "content": "Could you please specify which bill you would like to mark as paid? For example, \"Electric\" or \"Rent\".",
+       "tool_calls": [],
+       "seconds": 3.11,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "activity_log.json",
-      "bills.json",
-      "budget_expenses.json",
-      "life_events.jsonl",
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/corrections.jsonl",
-      "profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob",
-      "profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob",
-      "profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob",
-      "profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob",
-      "profiles/555890b0/history/changes.jsonl",
-      "profiles/555890b0/notifications.json",
-      "profiles/555890b0/turn_traces.jsonl",
-      "skill_progress.json",
-      "skill_xp_log.json"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\failures.jsonl",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.09,
+     "seconds": 3.19,
      "guard_refused_so_far": null
     }
    ],
@@ -915,14 +956,14 @@
      "said": "Set the price on the jam.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?"
      ],
      "steps": [],
      "draft": null,
      "level": "THIS COMPUTER",
-     "route": "model",
+     "route": "model, tools",
      "llm_available": true,
      "tools_offered": [
       "adjust_product_stock",
@@ -933,8 +974,22 @@
       "add_product",
       "list_products"
      ],
-     "tools_called": [],
-     "calls": [],
+     "tools_called": [
+      "set_product_price"
+     ],
+     "calls": [
+      {
+       "name": "set_product_price",
+       "arguments": {
+        "price": 5.99,
+        "name": "jam"
+       },
+       "result": "More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?",
+       "raised": false,
+       "changes_records": true,
+       "tool_changes_records": true
+      }
+     ],
      "model_rounds": [
       {
        "tools_offered": [
@@ -947,9 +1002,9 @@
         "list_products"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Sure, I can help with that. Could you please tell me what the new price for the jam should be?",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 0.92,
        "fell_back": "",
        "level": "THIS COMPUTER"
       },
@@ -958,19 +1013,26 @@
         "set_product_price"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
-       "tool_calls": [],
-       "seconds": 0.0,
+       "content": "",
+       "tool_calls": [
+        {
+         "name": "set_product_price",
+         "arguments": {
+          "price": 5.99,
+          "name": "jam"
+         }
+        }
+       ],
+       "seconds": 0.8,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/failures.jsonl",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.09,
+     "seconds": 1.8,
      "guard_refused_so_far": null
     }
    ],
@@ -983,9 +1045,9 @@
      "said": "Add 20 to inventory.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "Could you please specify what item you would like to add 20 of to the inventory?",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "Could you please specify what item you would like to add 20 of to the inventory?"
      ],
      "steps": [],
      "draft": null,
@@ -1011,19 +1073,19 @@
         "adjust_inventory_quantity"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Could you please specify what item you would like to add 20 of to the inventory?",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 0.72,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/failures.jsonl",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\failures.jsonl",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.07,
+     "seconds": 0.78,
      "guard_refused_so_far": null
     }
    ],
@@ -1036,9 +1098,9 @@
      "said": "Plant them next to the peppers.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "Sounds like you’re planning your garden! Peppers can be good neighbors for many plants, but some work better than others. Are you thinking of planting anything specific next to them?",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "Sounds like you’re planning your garden! Peppers can be good neighbors for many plants, but some work better than others. Are you thinking of planting anything specific next to them?"
      ],
      "steps": [],
      "draft": null,
@@ -1052,18 +1114,19 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Sounds like you’re planning your garden! Peppers can be good neighbors for many plants, but some work better than others. Are you thinking of planting anything specific next to them?",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 2.67,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\.conversations.json.pbrfnwst.tmp",
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.1,
+     "seconds": 4.03,
      "guard_refused_so_far": null
     }
    ],
@@ -1076,9 +1139,9 @@
      "said": "Move it to next week.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "To move an event to next week, I need to know the title of the event you're referring to. Could you please provide the title of the event you want to reschedule? If you don't specify the title, I won't know which event to move. If you're unsure, you can also give me a brief description or the date of the event. Please let me know so I can proceed.\nIf you're sure about the event, please provide the title or a clear description, and I'll move it to next week.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "To move an event to next week, I need to know the title of the event you're referring to. Could you please provide the title of the event you want to reschedule? If you don't specify the title, I won't know which event to move. If you're unsure, you can also give me a brief description or the date of the event. Please let me know so I can proceed.\nIf you're sure about the event, please provide the title or a clear description, and I'll move it to next week."
      ],
      "steps": [],
      "draft": null,
@@ -1130,18 +1193,18 @@
         "delete_calendar_event"
        ],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "To move an event to next week, I need to know the title of the event you're referring to. Could you please provide the title of the event you want to reschedule? If you don't specify the title, I won't know which event to move. If you're unsure, you can also give me a brief description or the date of the event. Please let me know so I can proceed.\nIf you're sure about the event, please provide the title or a clear description, and I'll move it to next week. If you want to specify a particular day next week, please let me know that as well.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 3.45,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.07,
+     "seconds": 3.5,
      "guard_refused_so_far": null
     }
    ],
@@ -1154,9 +1217,9 @@
      "said": "Order more of the filters.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?"
      ],
      "steps": [],
      "draft": null,
@@ -1170,18 +1233,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Sure thing! Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 1.39,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.08,
+     "seconds": 1.69,
      "guard_refused_so_far": null
     }
    ],
@@ -1194,9 +1257,9 @@
      "said": "Text him that I'll be late.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "What would you like me to say to him? Just give me the message, and I'll send it for you.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "What would you like me to say to him? Just give me the message, and I'll send it for you."
      ],
      "steps": [],
      "draft": null,
@@ -1210,18 +1273,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Sure, what would you like me to say to him? Just give me the message, and I'll send it for you.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 2.14,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/555890b0/conversations.json",
-      "profiles/555890b0/turn_traces.jsonl"
+      "profiles\\46428b23\\conversations.json",
+      "profiles\\46428b23\\turn_traces.jsonl"
      ],
-     "seconds": 0.11,
+     "seconds": 2.33,
      "guard_refused_so_far": null
     }
    ],

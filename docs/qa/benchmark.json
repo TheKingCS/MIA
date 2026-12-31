@@ -120,7 +120,8 @@
       "module": "core/assistant_chat.py",
       "points": 20,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "not_run",
+      "evidence": "Run, waiting on Zac's scores: 10 of 10 cases recorded. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T02-transcript.md, sheet C01-T02-scores.json (pass: 8 of 10)"
     },
     {
       "id": "C01-T03",
@@ -129,7 +130,9 @@
       "module": "core/assistant_chat.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "failed",
+      "evidence": "4 of 10 cases passed (needs 9): two ran a change tool on a guess, four asked but not for the missing thing. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T03-transcript.md",
+      "defect": "D-029"
     },
     {
       "id": "C01-T04",
@@ -138,7 +141,9 @@
       "module": "core/assistant_chat.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "failed",
+      "evidence": "5 of 10 cases passed (needs 8): four contradictions not named, one code shortcut instead of 'can't know'. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T04-transcript.md",
+      "defect": "D-030"
     },
     {
       "id": "C01-T05",
@@ -147,7 +152,9 @@
       "module": "core/conversation_state.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "failed",
+      "evidence": "8 of 15 probes passed (needs 13): six of the seven misses went to code routes that don't use the conversation. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C01-T05-transcript.md",
+      "defect": "D-026"
     },
     {
       "id": "C02-T01",
@@ -210,7 +217,7 @@
       "points": 25,
       "environment": "Zac's PC",
       "status": "not_run",
-      "evidence": "Historical, not counted: docs/future/QWEN4_EVALUATION.md reports 307 of 316 for qwen2.5:14b on the PC (2026-12-07)"
+      "evidence": "Run, waiting on Zac's threshold (none was written): 306 of 316 right (29 in code). core.model_bench.run, all 316 cases, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768, temperature 0), 2026-12-30; docs/qa/live/C03-T01-results.md"
     },
     {
       "id": "C03-T02",
@@ -229,7 +236,9 @@
       "module": "core/job_steps.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "failed",
+      "evidence": "0 of 4 cases passed (needs 3): each chain's steps went out in one model round, so later steps never had the earlier results. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C03-T03-transcript.md",
+      "defect": "D-028"
     },
     {
       "id": "C03-T04",
@@ -258,7 +267,8 @@
       "module": "core/project_plans.py",
       "points": 20,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "not_run",
+      "evidence": "Run, waiting on Zac's scores: 6 of 6 cases recorded. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C04-T01-transcript.md, sheet C04-T01-scores.json (pass: 5 of 6)"
     },
     {
       "id": "C04-T02",
@@ -384,7 +394,9 @@
       "module": "core/assistant_chat.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "failed",
+      "evidence": "7 of 10 cases passed (needs 9): two code shortcuts answered with a setup prompt, one reply said 'wasn't provided'. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C06-T03-transcript.md",
+      "defect": "D-027"
     },
     {
       "id": "C06-T04",
@@ -451,7 +463,8 @@
       "module": "core/local_model.py",
       "points": 15,
       "environment": "Zac's PC",
-      "status": "not_run"
+      "status": "passed",
+      "evidence": "5 of 5 offline cases answered by the model; an outside fetch and socket both failed before MIA started. tools/qa_live, run 20261230-191038-4fbfb7, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768), throwaway MIA_HOME, 2026-12-30; docs/qa/live/C08-T02-transcript.md"
     },
     {
       "id": "C08-T03",

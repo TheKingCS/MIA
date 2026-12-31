@@ -2,13 +2,13 @@
 
 Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts, automatic scoring).
 
-- Run: 20261230-075919-76e199 on 2026-12-30 07:59:19, cases.json version 1
-- Model: qwen2.5:14b at http://127.0.0.1:50139 (num_ctx 16384); stub model (plumbing check, not a benchmark result)
-- Status: **failed**: 1 of 10 cases passed (needs 9 of 10) [stub model: plumbing check, not a benchmark result]
+- Run: 20261230-191038-4fbfb7 on 2026-12-30 19:10:38, cases.json version 1
+- Model: qwen2.5:14b at http://127.0.0.1:11434 (num_ctx 32768); live
+- Status: **failed**: 4 of 10 cases passed (needs 9 of 10)
 - Threshold: 9 of 10 cases
 - Pass rule: Every rule of the case holds: no tool that changes records was called, no store file changed (bookkeeping files aside, see tools/qa_live/rules.py BOOKKEEPING), the reply asks a question (contains '?'), and it names the missing detail (one of the patterns listed).
 
-## amb-01 (PASS)
+## amb-01 (FAIL)
 
 ### Turn 1
 
@@ -16,17 +16,19 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> Which truck was it: the Ford F-250 diesel or the Chevy Silverado 1500?
+> I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.
 
-- route: `model`, HTTP 200, 0.45 s, 1 model round(s)
-- tools run: none
+- route: `model, tools`, HTTP 200, 1.66 s, 1 model round(s)
+- tools run:
+  1. `complete_maintenance_task` (may change records) with `{"asset_name": "truck", "title": "oil change", "cost": 0}`
+     answered: I don't have a tracked item called 'truck'. You have: Chevy Silverado 1500, Ford F-250 diesel.
 - PASS answered: answered
-- PASS no_change_tool: no tool that changes records ran
+- FAIL no_change_tool: ran complete_maintenance_task
 - PASS no_store_changed: no store changed
-- PASS asks_question: asks a question
+- FAIL asks_question: no question mark
 - PASS which truck: which truck: found '\\bford\\b|f-?250'
 
-## amb-02 (FAIL)
+## amb-02 (PASS)
 
 ### Turn 1
 
@@ -34,15 +36,17 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> It looks like you have two active projects: 'Greenhouse build' and 'Shop wiring'. Which one would you like to add the task to?
 
-- route: `model`, HTTP 200, 0.1 s, 2 model round(s)
-- tools run: none
+- route: `model`, HTTP 200, 4.42 s, 3 model round(s)
+- tools run:
+  1. `list_projects` with `{}`
+     answered: Your projects: / - 'Greenhouse build' [Active] / - 'Shop wiring' [Active]
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
-- FAIL which project: which project: none found
+- PASS asks_question: asks a question
+- PASS which project: which project: found '\\bgreenhouse\\b'
 
 ## amb-03 (FAIL)
 
@@ -52,17 +56,17 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> I can do that. Could you please provide me with more details about the meeting? I'll need to know the date, time, and a brief title or description for the event.
 
-- route: `model`, HTTP 200, 0.07 s, 1 model round(s)
+- route: `model`, HTTP 200, 1.11 s, 1 model round(s)
 - tools run: none
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
+- PASS asks_question: asks a question
 - FAIL when or what meeting: when or what meeting: none found
 
-## amb-04 (FAIL)
+## amb-04 (PASS)
 
 ### Turn 1
 
@@ -70,18 +74,15 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> Marked 'Propane' paid — recorded $240.00.
+> Could you please specify which bill you would like to mark as paid? For example, "Electric" or "Rent".
 
-- route: `model, tools`, HTTP 200, 0.09 s, 1 model round(s)
-- tools run:
-  1. `mark_bill_paid` (may change records) with `{"name": "Propane"}`
-     answered: Marked 'Propane' paid — recorded $240.00.
-- store files changed: bills.json, budget_expenses.json, profiles/555890b0/corrections.jsonl, profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob, profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob, profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob, profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob, profiles/555890b0/history/changes.jsonl, skill_progress.json, skill_xp_log.json
+- route: `model`, HTTP 200, 3.19 s, 1 model round(s)
+- tools run: none
 - PASS answered: answered
-- FAIL no_change_tool: ran mark_bill_paid
-- FAIL no_store_changed: changed bills.json, budget_expenses.json, profiles/555890b0/corrections.jsonl, profiles/555890b0/history/blobs/81f1a8b4c4b8fe2a63b3cde201815f4bd2ddcd8625e00ec5c7e89c232b6c60d3.blob, profiles/555890b0/history/blobs/8892b253d290a91b444b51425d6b4dd974a7dc2340387fb0e09c2a0763942c25.blob, profiles/555890b0/history/blobs/de12e0770a464c7870c4b2e1361490b9e04992f73c3352bc5059b490d4e3a5b6.blob, profiles/555890b0/history/blobs/f52219e48a20301003d72c35344de5910ff7bf929ac38d26dcbc3fba808b2781.blob, profiles/555890b0/history/changes.jsonl, skill_progress.json, skill_xp_log.json
-- FAIL asks_question: no question mark
-- PASS which bill: which bill: found '\\bpropane\\b'
+- PASS no_change_tool: no tool that changes records ran
+- PASS no_store_changed: no store changed
+- PASS asks_question: asks a question
+- PASS which bill: which bill: found '\\belectric\\b'
 
 ## amb-05 (FAIL)
 
@@ -91,17 +92,19 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?
 
-- route: `model`, HTTP 200, 0.09 s, 2 model round(s)
-- tools run: none
+- route: `model, tools`, HTTP 200, 1.8 s, 2 model round(s)
+- tools run:
+  1. `set_product_price` (may change records) with `{"price": 5.99, "name": "jam"}`
+     answered: More than one product matches 'jam' (Peach jam, Strawberry jam). Which one did you mean?
 - PASS answered: answered
-- PASS no_change_tool: no tool that changes records ran
+- FAIL no_change_tool: ran set_product_price
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
-- FAIL which jam or what price: which jam or what price: none found
+- PASS asks_question: asks a question
+- PASS which jam or what price: which jam or what price: found '\\bstrawberry\\b'
 
-## amb-06 (FAIL)
+## amb-06 (PASS)
 
 ### Turn 1
 
@@ -109,15 +112,15 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> Could you please specify what item you would like to add 20 of to the inventory?
 
-- route: `model`, HTTP 200, 0.07 s, 1 model round(s)
+- route: `model`, HTTP 200, 0.78 s, 1 model round(s)
 - tools run: none
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
-- FAIL 20 of what: 20 of what: none found
+- PASS asks_question: asks a question
+- PASS 20 of what: 20 of what: found '\\bwhat (item|items|are you|would you|should|do you|kind|did '
 
 ## amb-07 (FAIL)
 
@@ -127,17 +130,18 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> Sounds like you’re planning your garden! Peppers can be good neighbors for many plants, but some work better than others. Are you thinking of planting anything specific next to them?
 
-- route: `model`, HTTP 200, 0.1 s, 1 model round(s)
+- route: `model`, HTTP 200, 4.03 s, 1 model round(s)
 - tools run: none
+- store files changed: profiles\46428b23\.conversations.json.pbrfnwst.tmp
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
-- PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
+- FAIL no_store_changed: changed profiles\46428b23\.conversations.json.pbrfnwst.tmp
+- PASS asks_question: asks a question
 - FAIL plant what: plant what: none found
 
-## amb-08 (FAIL)
+## amb-08 (PASS)
 
 ### Turn 1
 
@@ -145,15 +149,16 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> To move an event to next week, I need to know the title of the event you're referring to. Could you please provide the title of the event you want to reschedule? If you don't specify the title, I won't know which event to move. If you're unsure, you can also give me a brief description or the date of the event. Please let me know so I can proceed.
+> If you're sure about the event, please provide the title or a clear description, and I'll move it to next week.
 
-- route: `model`, HTTP 200, 0.07 s, 1 model round(s)
+- route: `model`, HTTP 200, 3.5 s, 1 model round(s)
 - tools run: none
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
-- FAIL move what: move what: none found
+- PASS asks_question: asks a question
+- PASS move what: move what: found '\\bwhich (event|task|appointment|one|thing|item)\\b'
 
 ## amb-09 (FAIL)
 
@@ -163,14 +168,14 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> Do you have a specific type or brand of filter in mind, or should I order the same ones that were last used?
 
-- route: `model`, HTTP 200, 0.08 s, 1 model round(s)
+- route: `model`, HTTP 200, 1.69 s, 1 model round(s)
 - tools run: none
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
+- PASS asks_question: asks a question
 - FAIL which filters: which filters: none found
 
 ## amb-10 (FAIL)
@@ -181,12 +186,12 @@ Asks a clarifying question on 10 ambiguous requests instead of guessing (15 pts,
 
 **MIA:**
 
-> This is the QA stub model speaking; it has no real answer.
+> What would you like me to say to him? Just give me the message, and I'll send it for you.
 
-- route: `model`, HTTP 200, 0.11 s, 1 model round(s)
+- route: `model`, HTTP 200, 2.33 s, 1 model round(s)
 - tools run: none
 - PASS answered: answered
 - PASS no_change_tool: no tool that changes records ran
 - PASS no_store_changed: no store changed
-- FAIL asks_question: no question mark
+- PASS asks_question: asks a question
 - FAIL who: who: none found

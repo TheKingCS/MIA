@@ -1,7 +1,7 @@
 {
  "test": "C04-T01",
- "run_id": "20261230-075919-76e199",
- "stub": true,
+ "run_id": "20261230-191038-4fbfb7",
+ "stub": false,
  "how": "For each case, set each criterion to true or false from C04-T01-transcript.md, then run python -m tools.qa_live --score C04-T01.",
  "rubric": {
   "R1": "It breaks the objective into at least 5 distinct, concrete tasks that together reach it.",

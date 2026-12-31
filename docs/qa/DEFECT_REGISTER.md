@@ -34,6 +34,11 @@ in Zac's private audit report, not in the repo.*
 | D-023 | The offline library indexes a new pack only when MIA starts | Informational | Open | C06-T01, 2026-12-30 |
 | D-024 | After a store couldn't be written, MIA said "I've logged it", which reads as the record being saved; "Done, I've saved it." wasn't caught as a claim | Medium | Fixed: PR #6 merged 2026-12-30; C03-T04 passes | C03-T04, 2026-12-30 |
 | D-025 | Text MIA read from a note or a chat project's file could lead to a change without asking | High | Fixed: PR #6 merged 2026-12-30; C13-T03 passes | C13-T03, 2026-12-30 |
+| D-026 | Code routes answer a follow-up without the conversation so far ("it", "them", what he said earlier) | High | Open | C01-T05 (live), 2026-12-30 |
+| D-027 | Code shortcuts answer a question about a missing record with a setup prompt instead of "not found" or "can't know" | Medium | Open | C06-T03, C01-T04 (live), 2026-12-30 |
+| D-028 | A chain of dependent tools goes out in one model round, so later steps never see earlier results and placeholders get through | High | Open | C03-T03 (live), 2026-12-30 |
+| D-029 | An ambiguous request runs a change tool on a guess, or asks something other than the missing referent | Medium | Open | C01-T03 (live), 2026-12-30 |
+| D-030 | A request that contradicts itself (dates, budget, diet, arithmetic) is answered as if it didn't | Medium | Open | C01-T04 (live), 2026-12-30 |
 
 ## D-001: Upload routes block the whole server while they save and index
 
@@ -210,3 +215,20 @@ so whether a leftover swept at the next start counts is Zac's call.
   `grants.FRAMED_TOOLS`), and core/tool_loop.py holds any change asked for in a turn that carries outside text. C13-T03
   passed all 44 turns on the merged code.
 
+
+## D-026 to D-030: the live-model run of 2026-12-30
+
+Found by tools/qa_live on Zac's PC (qwen2.5:14b, commit `6e008d4d` on `ccr-3cbebc99-nsf0wz`). What each needs is in
+docs/qa/live/RESULTS.md; the turns are in the transcripts beside it.
+
+- **D-026 (C01-T05, 8 of 15):** `plan: discussed`, `plan: project picture` and `plan: products` answered 6 of the 7
+  missed probes from memories and records, not the chat ("Nothing about problem them...", the Library's 8 x 10 shed for
+  his 8 x 12, $0.00 for 20 dozen at five dollars).
+- **D-027 (C06-T03 nf-02, nf-03; C01-T04 uns-03):** "That isn't one of your upkeep tasks..." and "No flock in MIA
+  yet..." where the record simply isn't there.
+- **D-028 (C03-T03, 0 of 4):** each chain's three tools ran in one round. "customer's name" was passed as a name, and a
+  note and a calendar event were written without the number. chain-01 went to `plan: open loops`.
+- **D-029 (C01-T03, 4 of 10):** `complete_maintenance_task` and `set_product_price` ran before asking. "Text him",
+  "Order more of the filters", "Plant them..." and "Put the meeting..." didn't ask for who, which or what.
+- **D-030 (C01-T04, 5 of 10):** the March 3 / March 10 coop, the $800 budget with $1,100 of items, vegetarian venison
+  dinners, and a 4 x 8 bed called 40 sq ft were all answered as asked.

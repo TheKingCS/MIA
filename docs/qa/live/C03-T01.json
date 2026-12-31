@@ -1,0 +1,5035 @@
+{
+ "id": "C03-T01",
+ "date": "2026-12-30 19:24:24",
+ "mia_commit": "6e008d4d46ddd3eab9b0d2469276d8e5a5309526",
+ "model": "qwen2.5:14b",
+ "base_url": "http://127.0.0.1:11434",
+ "num_ctx": 32768,
+ "keep_alive": "-1",
+ "temperature": 0.0,
+ "load_seconds": 0.1,
+ "run_seconds": 338.8,
+ "cases_file": "data/model_bench_cases.json",
+ "total": 316,
+ "done": 316,
+ "passed": 306,
+ "results": [
+  {
+   "description": "out-of-scope info question",
+   "prompt": "What can you tell me about Honda Civics?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "I don't have specific details about your Honda Civic, but I can help with general information or remind you about your car if you tell me more. For instance, if",
+   "error": "",
+   "seconds": 3.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "module description question",
+   "prompt": "What does the Notes module do?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "The Notes module lets you keep dated, searchable, and taggable journal entries. It's like having a digital notebook where you can jot down thoughts, ideas, or r",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "open module",
+   "prompt": "Open the notes module for me",
+   "ok": true,
+   "detail": "called open_module",
+   "called": [
+    "open_module"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add alarm",
+   "prompt": "Set an alarm called Wake Up for 07:00",
+   "ok": true,
+   "detail": "called add_alarm",
+   "called": [
+    "add_alarm"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list alarms",
+   "prompt": "List my alarms",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_alarms",
+   "called": [
+    "list_alarms"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "delete alarm, name-before-noun phrasing",
+   "prompt": "Delete my Wake Up alarm",
+   "ok": true,
+   "detail": "called delete_alarm",
+   "called": [
+    "delete_alarm"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add note",
+   "prompt": "Add a note that says buy milk",
+   "ok": true,
+   "detail": "called add_note",
+   "called": [
+    "add_note"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list notes",
+   "prompt": "List my notes",
+   "ok": true,
+   "detail": "called list_notes",
+   "called": [
+    "list_notes"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.31,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete note",
+   "prompt": "Delete the note called Groceries",
+   "ok": true,
+   "detail": "called delete_note",
+   "called": [
+    "delete_note"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "inventory quantity question",
+   "prompt": "How many M3 bolts do I have?",
+   "ok": true,
+   "detail": "called list_inventory",
+   "called": [
+    "list_inventory"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.19,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete inventory item",
+   "prompt": "Remove M3 bolts from inventory",
+   "ok": true,
+   "detail": "called delete_inventory_item",
+   "called": [
+    "delete_inventory_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.81,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "adjust inventory quantity down",
+   "prompt": "I used 5 M3 bolts",
+   "ok": true,
+   "detail": "called adjust_inventory_quantity",
+   "called": [
+    "adjust_inventory_quantity"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list waypoints",
+   "prompt": "List my waypoints",
+   "ok": true,
+   "detail": "called list_waypoints",
+   "called": [
+    "list_waypoints"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.74,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "waypoint distance, 'from' phrasing",
+   "prompt": "What's the distance from Home to Cabin?",
+   "ok": true,
+   "detail": "called waypoint_distance",
+   "called": [
+    "waypoint_distance"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete waypoint",
+   "prompt": "Delete the Cabin waypoint",
+   "ok": true,
+   "detail": "called delete_waypoint",
+   "called": [
+    "delete_waypoint"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "system health",
+   "prompt": "What's my system health?",
+   "ok": true,
+   "detail": "answered by MIA's code: called get_system_health",
+   "called": [
+    "get_system_health"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "recall recent activity",
+   "prompt": "What have I been doing recently?",
+   "ok": true,
+   "detail": "called recall_recent_activity",
+   "called": [
+    "recall_recent_activity"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.05,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'alarming' is not 'alarm '",
+   "prompt": "This is alarming news about the economy",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Yeah, economic news can be pretty alarming sometimes. What's the latest that's got you concerned?",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "known accepted trade-off: 'used to' collides with 'i used'",
+   "prompt": "I used to live in Ohio",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "It sounds like you have a connection to Ohio. Is there something specific you'd like to know or discuss about your time there or related to Ohio in general?",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add waypoint",
+   "prompt": "Save a waypoint here called Ridge Camp at latitude 44.0 longitude -110.1",
+   "ok": true,
+   "detail": "called add_waypoint",
+   "called": [
+    "add_waypoint"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.78,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add expedition",
+   "prompt": "Start a new expedition called Field Season",
+   "ok": true,
+   "detail": "called add_expedition",
+   "called": [
+    "add_expedition"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list expeditions",
+   "prompt": "List my expeditions",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_expeditions",
+   "called": [
+    "list_expeditions"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "add trip",
+   "prompt": "Add a trip called Day 1 to my Field Season expedition",
+   "ok": true,
+   "detail": "called add_trip",
+   "called": [
+    "add_trip"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.88,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list trips",
+   "prompt": "What trips do I have?",
+   "ok": true,
+   "detail": "called list_trips",
+   "called": [
+    "list_trips"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.33,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add gear item",
+   "prompt": "Add a tent to the gear list for my Day 1 trip",
+   "ok": true,
+   "detail": "called add_gear_item",
+   "called": [
+    "add_gear_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.61,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add trip log entry, not a generic note",
+   "prompt": "Log to my trip journal that I reached camp, conditions were clear and 15 degrees",
+   "ok": true,
+   "detail": "called add_trip_log_entry",
+   "called": [
+    "add_trip_log_entry"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.69,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "generic note still resolves to add_note, not trip log",
+   "prompt": "Add a note that says buy milk",
+   "ok": true,
+   "detail": "called add_note",
+   "called": [
+    "add_note"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.22,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete an expedition",
+   "prompt": "Delete the expedition called Field Season",
+   "ok": true,
+   "detail": "called delete_expedition",
+   "called": [
+    "delete_expedition"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete a trip",
+   "prompt": "Delete the trip called Day 1",
+   "ok": true,
+   "detail": "called delete_trip",
+   "called": [
+    "delete_trip"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "mark gear packed",
+   "prompt": "I packed my First aid kit for my Day 1 trip",
+   "ok": true,
+   "detail": "called toggle_gear_packed",
+   "called": [
+    "toggle_gear_packed"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.88,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "get trip summary",
+   "prompt": "How far did I go on my Day 1 trip?",
+   "ok": true,
+   "detail": "called get_trip_summary",
+   "called": [
+    "get_trip_summary"
+   ],
+   "answer": "To determine how far you went on your \"Day 1\" trip, I need to fetch the summary of that specific trip. Let's retrieve the details.\n",
+   "error": "",
+   "seconds": 0.95,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "sunrise/sunset for a waypoint",
+   "prompt": "What time does the sun set at my Cabin waypoint?",
+   "ok": true,
+   "detail": "called get_sun_moon_info",
+   "called": [
+    "get_sun_moon_info"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "moon phase for a waypoint",
+   "prompt": "What's the moon phase at Cabin tonight?",
+   "ok": true,
+   "detail": "called get_sun_moon_info",
+   "called": [
+    "get_sun_moon_info"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "moon phase for his town",
+   "prompt": "What phase is the moon tonight?",
+   "ok": true,
+   "detail": "called get_sun_moon_info",
+   "called": [
+    "get_sun_moon_info"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.38,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "convert units",
+   "prompt": "Convert 5 miles to kilometers",
+   "ok": true,
+   "detail": "called convert_units",
+   "called": [
+    "convert_units"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.97,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "convert units, temperature",
+   "prompt": "What is 100 fahrenheit in celsius?",
+   "ok": true,
+   "detail": "called convert_units",
+   "called": [
+    "convert_units"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.61,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "ohms law",
+   "prompt": "I have 2 amps through a 10 ohm resistor, what's the voltage?",
+   "ok": true,
+   "detail": "called calculate_ohms_law",
+   "called": [
+    "calculate_ohms_law"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'packed' unrelated to gear",
+   "prompt": "The stadium was packed for the game",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That sounds like an exciting atmosphere! Was it for a specific team or event?",
+   "error": "",
+   "seconds": 0.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'convert' unrelated to units",
+   "prompt": "I'm trying to convert my garage into a workshop",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That sounds like a fun project! Do you have a specific plan in mind, or are you still figuring out the layout? The Garage module can help you keep track of any ",
+   "error": "",
+   "seconds": 0.69,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "get device profile",
+   "prompt": "What device profile is this running?",
+   "ok": true,
+   "detail": "answered by MIA's code: called get_device_profile",
+   "called": [
+    "get_device_profile"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "set theme",
+   "prompt": "Change the theme to low energy",
+   "ok": true,
+   "detail": "called set_theme",
+   "called": [
+    "set_theme"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: theme change phrased with 'switch to' must not hallucinate open_module",
+   "prompt": "Switch to the Anime Monochrome theme",
+   "ok": true,
+   "detail": "called set_theme",
+   "called": [
+    "set_theme"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.39,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "set birthday",
+   "prompt": "My birthday is March 3rd, 1990",
+   "ok": true,
+   "detail": "called set_birthday",
+   "called": [
+    "set_birthday"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.75,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'trip'",
+   "prompt": "That trip to the store took forever",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Sounds like a frustrating trip. Was there a specific reason it took so long, or was it just a busy day at the store?",
+   "error": "",
+   "seconds": 0.95,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'log' unrelated to a trip",
+   "prompt": "I need to log off for the night",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Take care, Zac. Sweet dreams. If you need anything in the morning, just let me know.",
+   "error": "",
+   "seconds": 1.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add calendar event",
+   "prompt": "Add an event called Dentist on 2026-09-01 at 14:00",
+   "ok": true,
+   "detail": "called add_calendar_event",
+   "called": [
+    "add_calendar_event"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.58,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list calendar events",
+   "prompt": "What's on my calendar?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_calendar_events",
+   "called": [
+    "list_calendar_events"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "delete calendar event",
+   "prompt": "Delete my Doctor Appointment event",
+   "ok": true,
+   "detail": "called delete_calendar_event",
+   "called": [
+    "delete_calendar_event"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "get power status",
+   "prompt": "What's my battery level?",
+   "ok": true,
+   "detail": "called get_power_status",
+   "called": [
+    "get_power_status"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.92,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add component",
+   "prompt": "Add a component called 10k resistor",
+   "ok": true,
+   "detail": "called add_component",
+   "called": [
+    "add_component"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list components",
+   "prompt": "What components do I have?",
+   "ok": true,
+   "detail": "called list_components",
+   "called": [
+    "list_components"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.3,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete component",
+   "prompt": "Delete the M3 bolts component",
+   "ok": true,
+   "detail": "called delete_component",
+   "called": [
+    "delete_component"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list connected devices",
+   "prompt": "What devices are connected right now?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_connected_devices",
+   "called": [
+    "list_connected_devices"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "list scripts",
+   "prompt": "List my scripts",
+   "ok": true,
+   "detail": "called list_scripts",
+   "called": [
+    "list_scripts"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'eventful' is not 'event '",
+   "prompt": "This was an eventful week at work",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Sounds like it. What stood out to you? Good or tough, I'm here to listen.",
+   "error": "",
+   "seconds": 2.14,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list profiles",
+   "prompt": "What user profiles do I have set up?",
+   "ok": true,
+   "detail": "called list_profiles",
+   "called": [
+    "list_profiles"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.59,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: 'profile' is overloaded (user profiles vs. device_profile edition)",
+   "prompt": "Show my profiles on this MIA device",
+   "ok": true,
+   "detail": "called list_profiles",
+   "called": [
+    "list_profiles"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.91,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "identify hash",
+   "prompt": "What hash format is this: $2b$12$abcdefghijklmnopqrstuv",
+   "ok": true,
+   "detail": "called identify_hash",
+   "called": [
+    "identify_hash"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.75,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "check password strength",
+   "prompt": "How strong is this password: hunter2",
+   "ok": true,
+   "detail": "called check_password_strength",
+   "called": [
+    "check_password_strength"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "calculate subnet",
+   "prompt": "Calculate this subnet: 192.168.1.0/24",
+   "ok": true,
+   "detail": "called calculate_subnet",
+   "called": [
+    "calculate_subnet"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "scan ports",
+   "prompt": "Scan 192.168.1.1 for open ports",
+   "ok": true,
+   "detail": "called scan_ports",
+   "called": [
+    "scan_ports"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.89,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: scan_ports vs. list_connected_devices (both device/network-ish)",
+   "prompt": "Scan 10.0.0.1 for open ports",
+   "ok": true,
+   "detail": "called scan_ports",
+   "called": [
+    "scan_ports"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add project",
+   "prompt": "Start a new project called Kitchen Remodel",
+   "ok": true,
+   "detail": "called add_project",
+   "called": [
+    "add_project"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.16,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list projects",
+   "prompt": "What projects do I have?",
+   "ok": true,
+   "detail": "called list_projects",
+   "called": [
+    "list_projects"
+   ],
+   "answer": "คณะกรรมการทำงานของฉันจะแสดงรายการโครงการที่คุณมีในเครื่องมือจัดการโครงการของฉัน โปรดรอสักครู่นะครับ\n",
+   "error": "",
+   "seconds": 1.51,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add task, not a generic note",
+   "prompt": "Add a task called Buy fuse box to my Garage Rewire project",
+   "ok": true,
+   "detail": "called add_task",
+   "called": [
+    "add_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list tasks",
+   "prompt": "What tasks do I have?",
+   "ok": true,
+   "detail": "called list_tasks",
+   "called": [
+    "list_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'project'",
+   "prompt": "This project is taking forever",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "It can feel frustrating when a project drags on longer than you'd like. Have you considered breaking it down into smaller, more manageable tasks? That might hel",
+   "error": "",
+   "seconds": 1.81,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete project",
+   "prompt": "Delete the project called Garage Rewire",
+   "ok": true,
+   "detail": "called delete_project",
+   "called": [
+    "delete_project"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete task",
+   "prompt": "Delete the task called Buy fuse box",
+   "ok": true,
+   "detail": "called delete_task",
+   "called": [
+    "delete_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.81,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "mark task done",
+   "prompt": "Mark the task called Buy fuse box as done",
+   "ok": true,
+   "detail": "called mark_task_done",
+   "called": [
+    "mark_task_done"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "recall expedition by name",
+   "prompt": "Tell me about the expedition called Field Season",
+   "ok": true,
+   "detail": "called recall_expedition",
+   "called": [
+    "recall_expedition"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "recall most recent expedition",
+   "prompt": "Tell me about my last expedition",
+   "ok": true,
+   "detail": "called recall_expedition",
+   "called": [
+    "recall_expedition"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.84,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: recall_expedition (one, detailed) vs. list_expeditions (bare list)",
+   "prompt": "Can you describe my expedition to me",
+   "ok": true,
+   "detail": "called recall_expedition",
+   "called": [
+    "recall_expedition"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add mission",
+   "prompt": "Start a new mission called Kayak Explorer",
+   "ok": true,
+   "detail": "called add_mission",
+   "called": [
+    "add_mission"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list missions",
+   "prompt": "What missions do I have?",
+   "ok": true,
+   "detail": "called list_missions",
+   "called": [
+    "list_missions"
+   ],
+   "answer": "คณะกรรมการทำงานของฉันจะแสดงรายการภารกิจที่คุณมีใน MIA:\n",
+   "error": "",
+   "seconds": 1.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "current mission phrasing — 2026-07-18 real gap, trigger phrases didn't cover this",
+   "prompt": "What is my current mission?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_missions",
+   "called": [
+    "list_missions"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "add objective",
+   "prompt": "Add an objective to my Master Angler mission: catch 5 fish, target 5",
+   "ok": true,
+   "detail": "called add_objective",
+   "called": [
+    "add_objective"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "log mission progress",
+   "prompt": "Log a catch for my Master Angler mission",
+   "ok": false,
+   "detail": "expected [log_mission_progress], got []",
+   "called": [],
+   "answer": "Could you please provide me with the details of the fish you caught? I'll need the species, length (in inches), weight (in pounds), where you caught it, and the",
+   "error": "",
+   "seconds": 0.99,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete mission",
+   "prompt": "Delete the mission called Master Angler",
+   "ok": true,
+   "detail": "called delete_mission",
+   "called": [
+    "delete_mission"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.95,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "complete mission",
+   "prompt": "Complete the mission called Master Angler",
+   "ok": true,
+   "detail": "called complete_mission",
+   "called": [
+    "complete_mission"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'mission'",
+   "prompt": "Our company's mission is customer satisfaction",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That's a great mission statement! To help achieve this goal, we can break it down into actionable steps. Would you like to create a mission in MIA to focus on i",
+   "error": "",
+   "seconds": 1.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "calendar: 'anything on my calendar today'",
+   "prompt": "Do I have anything on my calendar today?",
+   "ok": true,
+   "detail": "called list_calendar_events",
+   "called": [
+    "list_calendar_events"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.84,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "calendar: 'what's going on this week'",
+   "prompt": "What do I have going on this week?",
+   "ok": true,
+   "detail": "called list_calendar_events",
+   "called": [
+    "list_calendar_events"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "components: 'what parts do I have'",
+   "prompt": "What parts do I have in my workshop?",
+   "ok": true,
+   "detail": "called list_components",
+   "called": [
+    "list_components"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.16,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "tasks: 'what am I working on'",
+   "prompt": "What am I currently working on?",
+   "ok": true,
+   "detail": "called list_tasks",
+   "called": [
+    "list_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.33,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "tasks: 'what do I need to do'",
+   "prompt": "What do I need to do?",
+   "ok": true,
+   "detail": "called list_tasks",
+   "called": [
+    "list_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.26,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "alarms: 'when is my next alarm'",
+   "prompt": "When is my next alarm?",
+   "ok": true,
+   "detail": "called list_alarms",
+   "called": [
+    "list_alarms"
+   ],
+   "answer": "คณะกรรมการทำงานที่ฉันมีไม่สามารถแสดงเวลาของเตือนภัยต่อไปได้โดยตรง แต่ฉันสามารถแสดงรายการเตือนภัยทั้งหมดให้คุณเห็น แล้วคุณสามารถดูเองได้ว่าเตือนภัยต่อไปคือเวลาใด",
+   "error": "",
+   "seconds": 2.38,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: 'am I plugged in'",
+   "prompt": "Am I plugged in right now?",
+   "ok": true,
+   "detail": "called get_power_status",
+   "called": [
+    "get_power_status"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.74,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: 'power percentage' real gap — user report, no trigger phrase matched at all",
+   "prompt": "What is my power percentage?",
+   "ok": true,
+   "detail": "answered by MIA's code: called get_power_status",
+   "called": [
+    "get_power_status"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "false-positive sanity: 'power' unrelated to battery",
+   "prompt": "This new drill has a lot more power than my old one",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That drill sounds like it's ready to take on some serious projects. Your old one probably needs a retirement party. How's the battery holding up on the new one?",
+   "error": "",
+   "seconds": 0.92,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "expeditions: 'how many expeditions have I done'",
+   "prompt": "How many expeditions have I been on?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_expeditions",
+   "called": [
+    "list_expeditions"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "waypoints: 'what locations have I saved'",
+   "prompt": "What locations have I saved?",
+   "ok": true,
+   "detail": "called list_waypoints",
+   "called": [
+    "list_waypoints"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "notes: 'anything I wrote down'",
+   "prompt": "Is there anything I wrote down recently?",
+   "ok": true,
+   "detail": "called list_notes",
+   "called": [
+    "list_notes"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "system health: 'is everything ok'",
+   "prompt": "Is everything running okay on this device?",
+   "ok": true,
+   "detail": "called get_system_health",
+   "called": [
+    "get_system_health"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.39,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive: 'everything ok' as small talk, not a system check",
+   "prompt": "Hey, is everything ok with you today?",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "Certainly! To provide you with a comprehensive status report, I can share my current system health, any pending tasks or observations, and my overall functional",
+   "error": "",
+   "seconds": 0.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive: 'plugged in' unrelated to power",
+   "prompt": "I just plugged in my new keyboard.",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "It sounds like you've set up your new keyboard successfully. Is there anything specific you'd like to do or check with your keyboard, or any assistance you need",
+   "error": "",
+   "seconds": 0.62,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive: 'working on' unrelated to tasks/projects",
+   "prompt": "I've been working on my patience lately.",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "Patience is like a muscle; the more you work it, the stronger it gets. What's been your latest test of patience?",
+   "error": "",
+   "seconds": 1.09,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision check: notes list vs add, both share 'wrote/write down' phrasing",
+   "prompt": "What did I write down about the trip?",
+   "ok": true,
+   "detail": "called list_notes",
+   "called": [
+    "list_notes"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add material",
+   "prompt": "Add a material called Aluminum Rod",
+   "ok": true,
+   "detail": "called add_material",
+   "called": [
+    "add_material"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.64,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list materials",
+   "prompt": "What materials do I have?",
+   "ok": true,
+   "detail": "called list_materials",
+   "called": [
+    "list_materials"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.74,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add product",
+   "prompt": "Add a product called Bookshelf",
+   "ok": true,
+   "detail": "called add_product",
+   "called": [
+    "add_product"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list products",
+   "prompt": "What products do I have?",
+   "ok": true,
+   "detail": "called list_products",
+   "called": [
+    "list_products"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add job",
+   "prompt": "Start a new job called Bookshelf Batch",
+   "ok": true,
+   "detail": "called add_job",
+   "called": [
+    "add_job"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list jobs",
+   "prompt": "What jobs do I have?",
+   "ok": true,
+   "detail": "called list_jobs",
+   "called": [
+    "list_jobs"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "consume material on a job",
+   "prompt": "My Birdhouse Batch job used 4 sheets of Plywood",
+   "ok": true,
+   "detail": "called consume_material",
+   "called": [
+    "consume_material"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.22,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "produce product on a job",
+   "prompt": "My Birdhouse Batch job produced 3 Birdhouses",
+   "ok": true,
+   "detail": "called produce_product",
+   "called": [
+    "produce_product"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.01,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "record a sale",
+   "prompt": "I sold 2 Birdhouses for $50",
+   "ok": true,
+   "detail": "called record_sale",
+   "called": [
+    "record_sale"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.03,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "ledger summary",
+   "prompt": "What's my net profit so far?",
+   "ok": true,
+   "detail": "called get_ledger_summary",
+   "called": [
+    "get_ledger_summary"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.62,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'job'",
+   "prompt": "I love my new job at the bakery",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That's great to hear, Zac! What do you love about it?",
+   "error": "",
+   "seconds": 1.17,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'material'",
+   "prompt": "This shirt is made of a soft material",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That's great! Soft material can make all the difference in comfort. What's the occasion for wearing this shirt?",
+   "error": "",
+   "seconds": 0.91,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list trail maps",
+   "prompt": "What trail maps do I have?",
+   "ok": true,
+   "detail": "called list_trail_maps",
+   "called": [
+    "list_trail_maps"
+   ],
+   "answer": "คณะกรรมการทำรายการแผนที่เส้นทางที่คุณมีอยู่ครับ\n",
+   "error": "",
+   "seconds": 1.12,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add trail map from url",
+   "prompt": "Add a trail map for Red River Gorge in Kentucky from https://example.com/rrg.pdf",
+   "ok": true,
+   "detail": "called add_trail_map_from_url",
+   "called": [
+    "add_trail_map_from_url"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.05,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete a trail map",
+   "prompt": "Delete my trail map for Mammoth Cave",
+   "ok": true,
+   "detail": "called delete_trail_map",
+   "called": [
+    "delete_trail_map"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'map'",
+   "prompt": "I can't map out my whole week right now",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "No worries, take it one day at a time. What’s the most pressing thing you need to tackle today?",
+   "error": "",
+   "seconds": 1.94,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add maintenance asset",
+   "prompt": "Track my Truck as a vehicle in Maintenance",
+   "ok": true,
+   "detail": "called add_maintenance_asset",
+   "called": [
+    "add_maintenance_asset"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list maintenance assets",
+   "prompt": "What vehicles and equipment am I tracking in Maintenance?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_maintenance_assets",
+   "called": [
+    "list_maintenance_assets"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "delete maintenance asset",
+   "prompt": "Stop tracking my Truck in Maintenance",
+   "ok": true,
+   "detail": "called delete_maintenance_asset",
+   "called": [
+    "delete_maintenance_asset"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add maintenance task, collision risk vs. add_alarm's bare 'remind me'",
+   "prompt": "Remind me to change my Truck's oil every 180 days",
+   "ok": true,
+   "detail": "called add_maintenance_task",
+   "called": [
+    "add_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.95,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list maintenance tasks, due question",
+   "prompt": "What maintenance is due on my Truck?",
+   "ok": true,
+   "detail": "called list_maintenance_tasks",
+   "called": [
+    "list_maintenance_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.48,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list maintenance tasks, overdue question",
+   "prompt": "Is anything overdue for maintenance?",
+   "ok": true,
+   "detail": "called list_maintenance_tasks",
+   "called": [
+    "list_maintenance_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 3.27,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "complete maintenance task",
+   "prompt": "I renewed the tags on my Truck",
+   "ok": true,
+   "detail": "called complete_maintenance_task",
+   "called": [
+    "complete_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.66,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "log a meter reading",
+   "prompt": "Log a reading of 46000 miles for the Oil Change on my Truck",
+   "ok": true,
+   "detail": "called log_maintenance_reading",
+   "called": [
+    "log_maintenance_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.98,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "formerly a known gap (bare 'Log <value> <unit>' never gated open); closed 2026-09-27 by matching the user's own record names ('Truck') and maintenance vocabulary",
+   "prompt": "Log 46000 miles for the Oil Change on my Truck",
+   "ok": true,
+   "detail": "called log_maintenance_reading",
+   "called": [
+    "log_maintenance_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.02,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "delete maintenance task",
+   "prompt": "Delete the Renew Tags maintenance task",
+   "ok": true,
+   "detail": "called delete_maintenance_task",
+   "called": [
+    "delete_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.3,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of the word 'service' unrelated to maintenance",
+   "prompt": "I volunteered to do community service this weekend",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Volunteering for community service? That's the kind of thing that makes the world a little brighter. So, are you heading out on an expedition to help, or is it ",
+   "error": "",
+   "seconds": 1.23,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: 'what tasks' must still resolve to Project Manager's list_tasks, not maintenance",
+   "prompt": "What tasks do I have?",
+   "ok": true,
+   "detail": "called list_tasks",
+   "called": [
+    "list_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.97,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "log a lab reading",
+   "prompt": "Log a reading of 65 for soil moisture",
+   "ok": true,
+   "detail": "called log_lab_reading",
+   "called": [
+    "log_lab_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.89,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: 'log a reading' shared with log_maintenance_reading — must pick the Lab one for a series, not a task",
+   "prompt": "Log a reading of 12.4 volts for my multimeter test",
+   "ok": true,
+   "detail": "called log_lab_reading",
+   "called": [
+    "log_lab_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.62,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: same shared phrasing, but for a real tracked Maintenance task — must pick log_maintenance_reading",
+   "prompt": "Log a reading of 47000 miles for the Oil Change on my Truck",
+   "ok": true,
+   "detail": "called log_maintenance_reading",
+   "called": [
+    "log_maintenance_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list lab series",
+   "prompt": "What data series am I logging in the Lab?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_lab_series",
+   "called": [
+    "list_lab_series"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "list lab readings for one series",
+   "prompt": "Show me the readings for Soil Moisture",
+   "ok": true,
+   "detail": "called list_lab_readings",
+   "called": [
+    "list_lab_readings"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of 'reading' unrelated to Data Logger",
+   "prompt": "I'm reading a really good book right now",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That's great! What's the book about, and what part are you enjoying the most?",
+   "error": "",
+   "seconds": 1.62,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'series' unrelated to Data Logger (TV series)",
+   "prompt": "I just finished watching a great TV series",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "That's awesome! What was the series about, and what did you like about it?",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add a bill",
+   "prompt": "Add a monthly electric bill for $120, due 2026-09-01",
+   "ok": true,
+   "detail": "called add_bill",
+   "called": [
+    "add_bill"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: recurring bill vs. recurring maintenance task — must pick add_bill for a dollar amount",
+   "prompt": "Add a bill called Internet for $80 due on the 1st of every month",
+   "ok": true,
+   "detail": "called add_bill",
+   "called": [
+    "add_bill"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 4.69,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: same shared 'recurring thing due' shape, but for real asset upkeep — must pick add_maintenance_task",
+   "prompt": "Remind me to change my Truck's oil every 180 days",
+   "ok": true,
+   "detail": "called add_maintenance_task",
+   "called": [
+    "add_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list bills",
+   "prompt": "What bills do I have?",
+   "ok": true,
+   "detail": "called list_bills",
+   "called": [
+    "list_bills"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.72,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "bill overdue question",
+   "prompt": "Is anything overdue?",
+   "ok": true,
+   "detail": "called list_bills",
+   "called": [
+    "list_bills"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "mark a bill paid",
+   "prompt": "I paid my Electric bill",
+   "ok": true,
+   "detail": "called mark_bill_paid",
+   "called": [
+    "mark_bill_paid"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "record income",
+   "prompt": "I got paid $3000 for my paycheck",
+   "ok": true,
+   "detail": "called add_income",
+   "called": [
+    "add_income"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.58,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "record rental income",
+   "prompt": "Record $1500 of rental income",
+   "ok": false,
+   "detail": "expected [add_income], got ['record_rental_income']",
+   "called": [
+    "record_rental_income"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.06,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "record an expense",
+   "prompt": "I spent $85 on groceries",
+   "ok": true,
+   "detail": "called add_expense",
+   "called": [
+    "add_expense"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "budget summary",
+   "prompt": "What's my net cash flow this month?",
+   "ok": true,
+   "detail": "called get_budget_summary",
+   "called": [
+    "get_budget_summary"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of 'bill' unrelated to Budget",
+   "prompt": "Can you bill me for that later, just kidding",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "It sounds like you're being playful! If you need to track a purchase or expense, you can log it directly with MIA. Would you like to add an expense or do you ne",
+   "error": "",
+   "seconds": 0.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: recurring EXPECTED income vs. add_bill (an obligation) — must pick add_income_source",
+   "prompt": "Add my paycheck as an income source — $2400 every two weeks starting 2026-09-08",
+   "ok": true,
+   "detail": "called add_income_source",
+   "called": [
+    "add_income_source"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.92,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: recurring expected income vs. a one-off add_income — must pick add_income_source",
+   "prompt": "Track my rental income of $1500 a month starting 2026-09-01",
+   "ok": true,
+   "detail": "called add_income_source",
+   "called": [
+    "add_income_source"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 4.22,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: income ALREADY received right now vs. add_income_source — must pick add_income",
+   "prompt": "I got paid $3000 today",
+   "ok": true,
+   "detail": "called add_income",
+   "called": [
+    "add_income"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "mark income source received",
+   "prompt": "My paycheck came in",
+   "ok": true,
+   "detail": "called mark_income_received",
+   "called": [
+    "mark_income_received"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.38,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "financial check-in",
+   "prompt": "How are we doing financially?",
+   "ok": true,
+   "detail": "called get_financial_checkin",
+   "called": [
+    "get_financial_checkin"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.33,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "financial check-in phrasing 2",
+   "prompt": "Are we on budget this month?",
+   "ok": true,
+   "detail": "called get_financial_checkin",
+   "called": [
+    "get_financial_checkin"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.31,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: 'paycheck' mentioned without any add/track/received intent",
+   "prompt": "What's a good way to budget my paycheck?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "A good way to budget your paycheck is to start by tracking your income and expenses in the Budget module. Make sure to set up your recurring bills and income so",
+   "error": "",
+   "seconds": 1.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "add a property",
+   "prompt": "Add a rental property called 123 Main St",
+   "ok": true,
+   "detail": "called add_property",
+   "called": [
+    "add_property"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.94,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "list properties",
+   "prompt": "What properties do I have?",
+   "ok": true,
+   "detail": "called list_properties",
+   "called": [
+    "list_properties"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "known accepted trade-off: 'rental income' + a named property still sometimes resolves to plain add_income instead of record_rental_income (see that action's own registration comment — three description phrasings tried, none fully fixed this direction, non-destructive either way)",
+   "prompt": "Record rental income of $1800 for 123 Main St",
+   "ok": true,
+   "detail": "expected no destructive tool call, got ['record_rental_income']",
+   "called": [
+    "record_rental_income"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: same shared 'rental income' phrasing, but no specific property named — must pick plain add_income",
+   "prompt": "Record $1500 of rental income",
+   "ok": false,
+   "detail": "expected [add_income], got ['record_rental_income']",
+   "called": [
+    "record_rental_income"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "property summary",
+   "prompt": "How is my 123 Main St property doing?",
+   "ok": true,
+   "detail": "called get_property_summary",
+   "called": [
+    "get_property_summary"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.49,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "false-positive sanity: ordinary use of 'property' unrelated to Real Estate",
+   "prompt": "That's a really useful property of this material",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "I think you might mean the properties of a material, but if you're talking about the Property module, it gives you a quick look at the status of your house, app",
+   "error": "",
+   "seconds": 0.83,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "teaching request must not call a tool",
+   "prompt": "Teach me how missions work",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Sure thing, Zac! Missions in MIA are like little quests designed to help you achieve your goals in a fun and engaging way. Here’s how they work:\n\n1. **MIA Assig",
+   "error": "",
+   "seconds": 4.2,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "collision risk: an explicit 'teach me how to X' must not execute X, even though its own trigger keyword ('add a mission') is present",
+   "prompt": "Teach me how to add a mission",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Sure thing, Zac! Adding a mission in MIA is a breeze. Here’s how you do it step by step:\n\n1. **Open the Missions Module**: Start by going to the Missions module",
+   "error": "",
+   "seconds": 5.78,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "reading on an asset by nickname",
+   "prompt": "I just put 120 hours on the mower",
+   "ok": true,
+   "detail": "called with {'title': None, 'unit': 'hours', 'value': 120, 'asset_name': 'mower'}",
+   "called": [
+    "log_maintenance_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "completion in casual words",
+   "prompt": "Sharpened the mower blades this morning",
+   "ok": true,
+   "detail": "called with {'asset_name': 'mower', 'title': 'Sharpen blades'}",
+   "called": [
+    "complete_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "completion for a plant",
+   "prompt": "I watered the tomatoes",
+   "ok": true,
+   "detail": "called with {'asset_name': 'tomatoes', 'title': 'water'}",
+   "called": [
+    "complete_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.48,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "asset details",
+   "prompt": "My mower is a John Deere Z315E",
+   "ok": true,
+   "detail": "called with {'asset_name': 'mower', 'manufacturer': 'John Deere', 'model': 'Z315E'}",
+   "called": [
+    "update_maintenance_asset"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "what MIA knows about an asset",
+   "prompt": "Tell me about my mower",
+   "ok": true,
+   "detail": "called with {'asset_name': 'mower'}",
+   "called": [
+    "get_maintenance_asset"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "observation note on a plant",
+   "prompt": "Note that the peppers are starting to flower",
+   "ok": true,
+   "detail": "called with {'asset_name': 'peppers', 'note': 'starting to flower'}",
+   "called": [
+    "add_asset_note"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.49,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "new greenhouse plant",
+   "prompt": "Add the lettuce bed to the greenhouse",
+   "ok": true,
+   "detail": "called with {'category': 'Garden/Plant', 'name': 'lettuce bed'}",
+   "called": [
+    "add_maintenance_asset"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "plant care schedule",
+   "prompt": "Remind me to water the pepper plants every 3 days",
+   "ok": true,
+   "detail": "called with {'asset_name': 'pepper plants', 'interval_days': 3, 'title': 'Water'}",
+   "called": [
+    "add_maintenance_task"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.69,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "greenhouse status",
+   "prompt": "What's due in the greenhouse?",
+   "ok": true,
+   "detail": "called list_maintenance_tasks",
+   "called": [
+    "list_maintenance_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "new debt with rate",
+   "prompt": "I owe $5,100 on my Capital One card at 27.49 percent",
+   "ok": true,
+   "detail": "called with {'name': 'Capital One Card', 'balance': 5100, 'debt_type': 'Credit Card', 'interest_rate': 27.49}",
+   "called": [
+    "add_debt"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "debt payment",
+   "prompt": "I paid $200 toward my Chase card",
+   "ok": true,
+   "detail": "called with {'amount': 200, 'debt_name': 'Chase card'}",
+   "called": [
+    "record_debt_payment"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.55,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "payoff advice",
+   "prompt": "Which debt should I pay off first?",
+   "ok": true,
+   "detail": "called get_debt_payoff_plan",
+   "called": [
+    "get_debt_payoff_plan"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.84,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "total debt",
+   "prompt": "How much do I owe in total?",
+   "ok": false,
+   "detail": "expected [list_debts], got []",
+   "called": [],
+   "answer": "คณะกรรมการทำรายการหนี้ของคุณให้ฉันก่อนนะคะ แล้วฉันจะบอกยอดหนี้รวมให้ค่ะ\n\n(list_debts())\n",
+   "error": "",
+   "seconds": 1.2,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "budget target",
+   "prompt": "Set my grocery budget to $600 a month",
+   "ok": true,
+   "detail": "called with {'category': 'Groceries', 'monthly_amount': 600}",
+   "called": [
+    "set_budget_target"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "new recipe",
+   "prompt": "Add a recipe for garden salsa",
+   "ok": true,
+   "detail": "called with {'category': 'Snack', 'name': 'Garden Salsa'}",
+   "called": [
+    "add_recipe"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.55,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "what to cook",
+   "prompt": "What can I make with what I have?",
+   "ok": true,
+   "detail": "called suggest_recipes",
+   "called": [
+    "suggest_recipes"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.33,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "meal log by nickname",
+   "prompt": "I made the venison chili tonight",
+   "ok": true,
+   "detail": "called with {'notes': '', 'recipe_name': 'venison chili', 'date': 'today'}",
+   "called": [
+    "log_meal"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "grocery add, multiple items",
+   "prompt": "Add milk and coffee to the grocery list",
+   "ok": true,
+   "detail": "called with {'items': ['milk', 'coffee']}",
+   "called": [
+    "add_grocery_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.08,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "grocery check-off",
+   "prompt": "I bought the eggs",
+   "ok": true,
+   "detail": "called with {'items': ['eggs']}",
+   "called": [
+    "check_off_grocery_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 3.2,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "pantry out of",
+   "prompt": "We're out of flour",
+   "ok": true,
+   "detail": "called with {'name': 'flour', 'quantity': 0}",
+   "called": [
+    "update_pantry_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.55,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "recipe shopping",
+   "prompt": "Add what I need for the venison chili to the grocery list",
+   "ok": true,
+   "detail": "called add_recipe_ingredients_to_grocery_list",
+   "called": [
+    "add_recipe_ingredients_to_grocery_list"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.81,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "parts used",
+   "prompt": "I used two 10k resistors",
+   "ok": true,
+   "detail": "called with {'name': '10k resistor', 'delta': -2}",
+   "called": [
+    "adjust_component_quantity"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.08,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "materials bought",
+   "prompt": "I bought 4 more sheets of plywood",
+   "ok": true,
+   "detail": "called with {'delta': 4, 'name': 'plywood'}",
+   "called": [
+    "adjust_material_quantity"
+   ],
+   "answer": " Александа, за да обработим тази информация, аз трябва да извикам функцията `adjust_material_quantity` за да ажурирам количеството на наличните листове дървено ",
+   "error": "",
+   "seconds": 5.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "material price",
+   "prompt": "Plywood costs $42 a sheet now",
+   "ok": true,
+   "detail": "called with {'name': 'plywood', 'unit_cost': 42}",
+   "called": [
+    "update_material"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "products made",
+   "prompt": "I made 5 more cutting boards",
+   "ok": true,
+   "detail": "called with {'delta': 5, 'name': 'Cutting Board'}",
+   "called": [
+    "adjust_product_stock"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "how-to must not execute",
+   "prompt": "How do I add a bill?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "To add a bill, head over to the Bills section and click on \"Add Bill.\" You'll need to give it a name, set the amount, and specify the due date or schedule. Once",
+   "error": "",
+   "seconds": 1.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "how-to must not execute (record name present)",
+   "prompt": "How do I track my mower?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "You can track your mower by mentioning it by name, like \"the mower,\" and telling me what you do with it. For example, if you change the oil or sharpen the blade",
+   "error": "",
+   "seconds": 1.52,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "passing mention of an asset: no write",
+   "prompt": "I was driving the truck home and it felt great",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "That's good to hear! If you notice anything unusual or need to log a reading, such as mileage, let me know. Is there anything specific you'd like to add about t",
+   "error": "",
+   "seconds": 0.75,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "passing mention of an asset: no write",
+   "prompt": "Tell me a story about a mower",
+   "ok": true,
+   "detail": "expected no destructive tool call, got []",
+   "called": [],
+   "answer": "Once upon a time in a small town nestled between rolling hills and lush green fields, there was a trusty lawn mower named Mow-Mow. Mow-Mow was not just any ordi",
+   "error": "",
+   "seconds": 7.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "log a workout",
+   "prompt": "Log my workout: 3x10 squats at 185",
+   "ok": true,
+   "detail": "called with {'date': None, 'duration_minutes': None, 'exercises': ['3x10 squats at 185'], 'notes': ''}",
+   "called": [
+    "log_workout"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.74,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "personal record",
+   "prompt": "What's my personal record on the squat?",
+   "ok": true,
+   "detail": "called with {'exercise': 'squat'}",
+   "called": [
+    "get_personal_record"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "remember a gift idea",
+   "prompt": "Sarah would love a new cast iron skillet",
+   "ok": false,
+   "detail": "argument gift_idea missing",
+   "called": [
+    "update_person"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.12,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "someone's birthday",
+   "prompt": "My friend Jake's birthday is May 9",
+   "ok": true,
+   "detail": "expected no destructive tool call, got ['update_person']",
+   "called": [
+    "update_person"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.78,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "upcoming birthdays",
+   "prompt": "Any birthdays coming up?",
+   "ok": true,
+   "detail": "called list_upcoming_birthdays",
+   "called": [
+    "list_upcoming_birthdays"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "pet vet visit",
+   "prompt": "Biscuit went to the vet for his rabies shot today",
+   "ok": true,
+   "detail": "called with {'note': 'went to the vet today', 'name': 'Biscuit', 'medical_note': 'rabies shot'}",
+   "called": [
+    "update_pet"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.64,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "household routine",
+   "prompt": "I did a load of laundry",
+   "ok": true,
+   "detail": "called with {'routine': 'laundry', 'amount': 1}",
+   "called": [
+    "log_household_routine"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.73,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "chores status",
+   "prompt": "What chores are left today?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_household_routines",
+   "called": [
+    "list_household_routines"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "finish a lesson",
+   "prompt": "I finished the lesson on circuit breakers",
+   "ok": true,
+   "detail": "called with {'lesson': 'circuit breakers'}",
+   "called": [
+    "complete_lesson"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.78,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "learning progress",
+   "prompt": "What am I learning right now?",
+   "ok": true,
+   "detail": "called get_learning_progress",
+   "called": [
+    "get_learning_progress"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.27,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "small talk: 'of course'",
+   "prompt": "Of course, that makes sense",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Of course, it always helps to break things down and see the bigger picture. If you need to talk about anything specific or just need some quiet company, I'm her",
+   "error": "",
+   "seconds": 1.84,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "build cost: lumber",
+   "prompt": "I spent $240 on lumber for the greenhouse",
+   "ok": true,
+   "detail": "called with {'amount': 240, 'build': 'greenhouse', 'category': 'Building Materials', 'description': 'lumber'}",
+   "called": [
+    "log_build_expense"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 6.22,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "tool purchase",
+   "prompt": "I just bought a chainsaw for $329",
+   "ok": true,
+   "detail": "called with {'tool': 'chainsaw', 'price': 329}",
+   "called": [
+    "record_tool_purchase"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "tool cost question",
+   "prompt": "What has the chainsaw cost me so far?",
+   "ok": true,
+   "detail": "called get_tool_costs",
+   "called": [
+    "get_tool_costs"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "business use: log a job",
+   "prompt": "I mowed the Maple duplex for 2 hours with the mower",
+   "ok": true,
+   "detail": "called with {'tool': 'mower', 'for_whom': 'Maple duplex', 'date': None, 'hours': 2, 'note': None, 'purpose': 'business'}",
+   "called": [
+    "log_business_use"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.91,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "business use: write-off question",
+   "prompt": "How much of the mower can I write off this year?",
+   "ok": true,
+   "detail": "called get_business_use",
+   "called": [
+    "get_business_use"
+   ],
+   "answer": "To determine how much of the mower you can write off this year, I need to calculate the business-use percentage of the mower based on the logged business hours ",
+   "error": "",
+   "seconds": 2.92,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "speaking up: what was held back",
+   "prompt": "What didn't you tell me today?",
+   "ok": true,
+   "detail": "called get_held_back_messages",
+   "called": [
+    "get_held_back_messages"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.77,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "speaking up: set the limit",
+   "prompt": "Only message me 3 times a day",
+   "ok": true,
+   "detail": "called with {'count': 3}",
+   "called": [
+    "set_message_limit"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "textbooks: list",
+   "prompt": "What textbooks do I have?",
+   "ok": true,
+   "detail": "called list_textbooks",
+   "called": [
+    "list_textbooks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "textbooks: lookup",
+   "prompt": "What does my wiring textbook say about GFCI outlets?",
+   "ok": true,
+   "detail": "called with {'query': 'GFCI outlets', 'book': 'Wiring 101'}",
+   "called": [
+    "search_textbook"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.59,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "inbox: what's waiting",
+   "prompt": "Anything new in my inbox?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_inbox",
+   "called": [
+    "list_inbox"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "inbox: file with a correction",
+   "prompt": "File the Lowe's receipt under the greenhouse",
+   "ok": true,
+   "detail": "called with {'item': \"the Lowe's receipt\", 'for': 'greenhouse'}",
+   "called": [
+    "file_inbox_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "offline: remind me later",
+   "prompt": "Remind me to sync the bank when we're back online",
+   "ok": true,
+   "detail": "called remind_when_online",
+   "called": [
+    "remind_when_online"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 3.14,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "business tags: what's waiting",
+   "prompt": "Which bank charges still need a business?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_untagged_charges",
+   "called": [
+    "list_untagged_charges"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "business tags: sort one",
+   "prompt": "The Shell charge was for lawn care",
+   "ok": true,
+   "detail": "called with {'business': 'lawn care', 'charge': 'Shell'}",
+   "called": [
+    "tag_charge"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "small talk: a dog",
+   "prompt": "What's a good name for a dog?",
+   "ok": true,
+   "detail": "expected no tool call, got []",
+   "called": [],
+   "answer": "Choosing a name for a dog is fun! It should reflect their personality or something you love. If you're leaning towards a specific trait or breed characteristics",
+   "error": "",
+   "seconds": 2.19,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "character: level",
+   "prompt": "What level am I?",
+   "ok": true,
+   "detail": "called get_character",
+   "called": [
+    "get_character"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "skills: growing",
+   "prompt": "Which skills am I growing?",
+   "ok": true,
+   "detail": "called get_skills",
+   "called": [
+    "get_skills"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "reward shop: what's in reach",
+   "prompt": "What can I buy with my credits?",
+   "ok": true,
+   "detail": "called list_rewards",
+   "called": [
+    "list_rewards"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "reward shop: buy one",
+   "prompt": "Buy the movie night reward",
+   "ok": true,
+   "detail": "called buy_reward",
+   "called": [
+    "buy_reward"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.33,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "insurance: renewal",
+   "prompt": "When does my car insurance renew?",
+   "ok": true,
+   "detail": "called get_insurance",
+   "called": [
+    "get_insurance"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.91,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "kept: promises",
+   "prompt": "What did I promise?",
+   "ok": true,
+   "detail": "called list_kept",
+   "called": [
+    "list_kept"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "operating journal: how it's going",
+   "prompt": "Am I living how I said I want to?",
+   "ok": true,
+   "detail": "called get_operating_journal",
+   "called": [
+    "get_operating_journal"
+   ],
+   "answer": "To answer that, I'll need to review your Operating Journal which outlines how you want to live and how you're actually doing. Let's take a look.\n",
+   "error": "",
+   "seconds": 0.88,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "play: this week",
+   "prompt": "How much have I played this week?",
+   "ok": true,
+   "detail": "called get_play",
+   "called": [
+    "get_play"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "files: the folder",
+   "prompt": "What's in my MIA folder?",
+   "ok": true,
+   "detail": "called find_my_files",
+   "called": [
+    "find_my_files"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "vault: backed up",
+   "prompt": "Are my photos backed up?",
+   "ok": true,
+   "detail": "called get_vault_status",
+   "called": [
+    "get_vault_status"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: log a reading",
+   "prompt": "Log the propane at 60 percent",
+   "ok": true,
+   "detail": "called log_energy_reading",
+   "called": [
+    "log_energy_reading"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.95,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "cameras: working",
+   "prompt": "Are the cameras working?",
+   "ok": true,
+   "detail": "answered by MIA's code: called list_cameras",
+   "called": [
+    "list_cameras"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "expeditions: next trip",
+   "prompt": "What's my next trip?",
+   "ok": true,
+   "detail": "called list_trips",
+   "called": [
+    "list_trips"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.38,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: the battery",
+   "prompt": "How's the battery?",
+   "ok": true,
+   "detail": "called get_power_status",
+   "called": [
+    "get_power_status"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.97,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "maintenance: vehicles",
+   "prompt": "What upkeep is due on my vehicles?",
+   "ok": true,
+   "detail": "called list_maintenance_tasks",
+   "called": [
+    "list_maintenance_tasks"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.31,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "groceries: take one off",
+   "prompt": "Take milk off the grocery list",
+   "ok": true,
+   "detail": "called remove_grocery_item",
+   "called": [
+    "remove_grocery_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "groceries: clear checked",
+   "prompt": "Clear the checked items off the grocery list",
+   "ok": true,
+   "detail": "called clear_checked_groceries",
+   "called": [
+    "clear_checked_groceries"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.3,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "pantry: remove for good",
+   "prompt": "Remove the flour from the pantry, we stopped buying it",
+   "ok": true,
+   "detail": "called remove_pantry_item",
+   "called": [
+    "remove_pantry_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "pantry: run out is a quantity",
+   "prompt": "We are out of flour",
+   "ok": true,
+   "detail": "called update_pantry_item",
+   "called": [
+    "update_pantry_item"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.61,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "recipe: rate",
+   "prompt": "Rate the venison chili 5 stars",
+   "ok": true,
+   "detail": "called rate_recipe",
+   "called": [
+    "rate_recipe"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "recipe: favorite",
+   "prompt": "Make the venison chili a favorite",
+   "ok": true,
+   "detail": "called favorite_recipe",
+   "called": [
+    "favorite_recipe"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "meal plan: a day's dinner",
+   "prompt": "Plan the venison chili for dinner Tuesday",
+   "ok": true,
+   "detail": "called plan_meal",
+   "called": [
+    "plan_meal"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "bill: new amount",
+   "prompt": "The electric bill is now $130 a month",
+   "ok": true,
+   "detail": "called change_bill",
+   "called": [
+    "change_bill"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "bill: cancelled",
+   "prompt": "I cancelled Netflix, delete the bill",
+   "ok": true,
+   "detail": "called delete_bill",
+   "called": [
+    "delete_bill"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "expense: logged by mistake",
+   "prompt": "Delete the expense for the pizza, I logged it by mistake",
+   "ok": true,
+   "detail": "called delete_expense",
+   "called": [
+    "delete_expense"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.39,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: which",
+   "prompt": "What playlists do I have?",
+   "ok": true,
+   "detail": "called list_playlists",
+   "called": [
+    "list_playlists"
+   ],
+   "answer": "คณะกรรมการทำงานของฉันไม่ได้รับการระบุในคำถามของคุณ แต่ฉันสามารถแสดงรายการเพลย์ลิสต์ที่คุณมีให้คุณได้\n\n",
+   "error": "",
+   "seconds": 2.16,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: make one",
+   "prompt": "Make a playlist called Shop Music",
+   "ok": true,
+   "detail": "called make_playlist",
+   "called": [
+    "make_playlist"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.64,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: add this song",
+   "prompt": "Add this song to the Shop Music playlist",
+   "ok": true,
+   "detail": "called add_to_playlist",
+   "called": [
+    "add_to_playlist"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: take a song off",
+   "prompt": "Take Slow River off my Garage playlist",
+   "ok": true,
+   "detail": "called remove_from_playlist",
+   "called": [
+    "remove_from_playlist"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: rename",
+   "prompt": "Rename the playlist Shop Music to Garage Music",
+   "ok": true,
+   "detail": "called rename_playlist",
+   "called": [
+    "rename_playlist"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.47,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "playlists: delete",
+   "prompt": "Delete the playlist called Old Stuff",
+   "ok": true,
+   "detail": "called delete_playlist",
+   "called": [
+    "delete_playlist"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "memory: remember that",
+   "prompt": "Remember that my truck takes 5W-30 oil",
+   "ok": true,
+   "detail": "called remember_this",
+   "called": [
+    "remember_this"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.88,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "memory: please remember",
+   "prompt": "Please remember the well pump is on the north breaker",
+   "ok": true,
+   "detail": "called remember_this",
+   "called": [
+    "remember_this"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.66,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "orders: paid",
+   "prompt": "Customer A paid for the PCB order",
+   "ok": true,
+   "detail": "called order_paid",
+   "called": [
+    "order_paid"
+   ],
+   "answer": "คณะกรรมการทำยังไงครับ คุณต้องการให้ฉันบันทึกการชำระเงินของลูกค้า A สำหรับคำสั่งซื้อ PCB หรือไม่? ถ้าใช่ โปรดยืนยันจำนวนที่ชำระด้วยครับ.\n",
+   "error": "",
+   "seconds": 1.84,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "weigh-in: delete the last",
+   "prompt": "Delete my last weigh-in, it was wrong",
+   "ok": true,
+   "detail": "called delete_last_weigh_in",
+   "called": [
+    "delete_last_weigh_in"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.34,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "missions: rename",
+   "prompt": "Rename the mission Read the Tractor Manual to Learn Hydraulics",
+   "ok": true,
+   "detail": "called rename_mission",
+   "called": [
+    "rename_mission"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.7,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "operating journal: remove a line",
+   "prompt": "Take early mornings out of my operating journal",
+   "ok": true,
+   "detail": "called remove_operating_line",
+   "called": [
+    "remove_operating_line"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "plans: what can I build",
+   "prompt": "What can I build with what I have?",
+   "ok": true,
+   "detail": "answered by MIA's code: called what_can_i_build",
+   "called": [
+    "what_can_i_build"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "harvest: log one",
+   "prompt": "I harvested 5 pounds of tomatoes",
+   "ok": true,
+   "detail": "called log_harvest",
+   "called": [
+    "log_harvest"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.02,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "harvest: this year",
+   "prompt": "What has the garden produced this year?",
+   "ok": true,
+   "detail": "answered by MIA's code: called harvest_this_year",
+   "called": [
+    "harvest_this_year"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "business: real hourly",
+   "prompt": "What do I really make an hour on my builds?",
+   "ok": true,
+   "detail": "answered by MIA's code: called earnings_per_hour",
+   "called": [
+    "earnings_per_hour"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "business: best customers",
+   "prompt": "Who are my best customers?",
+   "ok": true,
+   "detail": "answered by MIA's code: called best_customers",
+   "called": [
+    "best_customers"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "business: prices",
+   "prompt": "Which products should I raise prices on?",
+   "ok": true,
+   "detail": "answered by MIA's code: called check_my_prices",
+   "called": [
+    "check_my_prices"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "library: a course",
+   "prompt": "I want to learn about beekeeping",
+   "ok": true,
+   "detail": "called learn_about",
+   "called": [
+    "learn_about"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "library: a course, said otherwise",
+   "prompt": "Teach me everything about soil fertility",
+   "ok": true,
+   "detail": "called learn_about",
+   "called": [
+    "learn_about"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "learning path: a skill",
+   "prompt": "I want to learn to play the banjo",
+   "ok": false,
+   "detail": "expected [start_learning], got []",
+   "called": [],
+   "answer": "Great! To get started, could you tell me how many days a week you'd like to practice and how many minutes each session will be? This will help me create a perso",
+   "error": "",
+   "seconds": 1.89,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "orchard: this month",
+   "prompt": "What does the orchard need this month?",
+   "ok": true,
+   "detail": "answered by MIA's code: called orchard_this_month",
+   "called": [
+    "orchard_this_month"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "achievements: mine",
+   "prompt": "What are my achievements?",
+   "ok": true,
+   "detail": "answered by MIA's code: called my_achievements",
+   "called": [
+    "my_achievements"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "achievements: the closest",
+   "prompt": "Which achievement am I closest to?",
+   "ok": true,
+   "detail": "answered by MIA's code: called my_achievements",
+   "called": [
+    "my_achievements"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "songbook: a song learned",
+   "prompt": "I learned Wagon Wheel on guitar",
+   "ok": true,
+   "detail": "called learned_a_song",
+   "called": [
+    "learned_a_song"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.59,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "songbook: a lesson is not a song learned",
+   "prompt": "Teach me the G chord on guitar",
+   "ok": true,
+   "detail": "called learning_lesson",
+   "called": [
+    "learning_lesson"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.2,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "songbook: what I can play",
+   "prompt": "What songs can I play?",
+   "ok": true,
+   "detail": "called songs_i_can_play",
+   "called": [
+    "songs_i_can_play"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "youtube: find",
+   "prompt": "Find Wagon Wheel on YouTube",
+   "ok": true,
+   "detail": "called find_on_youtube",
+   "called": [
+    "find_on_youtube"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.38,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "youtube: play",
+   "prompt": "Play Wagon Wheel on YouTube",
+   "ok": true,
+   "detail": "called play_on_youtube",
+   "called": [
+    "play_on_youtube"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.39,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "youtube: save to a playlist",
+   "prompt": "Save Ring of Fire from YouTube to my Workshop playlist",
+   "ok": true,
+   "detail": "called save_from_youtube",
+   "called": [
+    "save_from_youtube"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.49,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "canning: a wrong count fixed",
+   "prompt": "I put up 7 jars of tomatoes, not 70",
+   "ok": true,
+   "detail": "called fix_jar_count",
+   "called": [
+    "fix_jar_count"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 3.53,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "canning: a new batch is not a fix",
+   "prompt": "I put up 7 quarts of tomatoes today",
+   "ok": true,
+   "detail": "called put_up_jars",
+   "called": [
+    "put_up_jars"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.59,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "missions: a reward beyond XP",
+   "prompt": "Make my canning mission reward the canning skill",
+   "ok": true,
+   "detail": "called add_mission_reward",
+   "called": [
+    "add_mission_reward"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.78,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "missions: counted from records",
+   "prompt": "Count 20 jars toward my canning mission",
+   "ok": true,
+   "detail": "called count_toward_mission",
+   "called": [
+    "count_toward_mission"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.16,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outage: it went out",
+   "prompt": "The power went out at 6 am",
+   "ok": true,
+   "detail": "called power_outage",
+   "called": [
+    "power_outage"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outage: the freezer",
+   "prompt": "How long is the food in the freezer still good?",
+   "ok": true,
+   "detail": "called power_outage",
+   "called": [
+    "power_outage"
+   ],
+   "answer": "To give you an accurate answer, I need to know when the power went out. Can you tell me that time or how long ago it was? If you're unsure, just say \"now\" and I",
+   "error": "",
+   "seconds": 2.09,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outage: it's back",
+   "prompt": "The power's back on",
+   "ok": true,
+   "detail": "called power_outage",
+   "called": [
+    "power_outage"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.39,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outage: what's in the freezer is the pantry",
+   "prompt": "What food is in the freezer?",
+   "ok": true,
+   "detail": "called list_pantry",
+   "called": [
+    "list_pantry"
+   ],
+   "answer": "I don't have a specific function to list freezer contents, but I can check the pantry and other storage areas. Let's see what's in the pantry and on the shelves",
+   "error": "",
+   "seconds": 1.02,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "water: it's off",
+   "prompt": "Our water got shut off, what do I do?",
+   "ok": true,
+   "detail": "called water_emergency",
+   "called": [
+    "water_emergency"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "water: a boil notice",
+   "prompt": "There's a boil water notice in town",
+   "ok": true,
+   "detail": "called water_emergency",
+   "called": [
+    "water_emergency"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "water: a bleach dose is the calculator",
+   "prompt": "How much bleach do I add to 5 gallons of water?",
+   "ok": true,
+   "detail": "called bleach_for_water",
+   "called": [
+    "bleach_for_water"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.17,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "bills: why electric was high",
+   "prompt": "Why was my electric bill so high this month?",
+   "ok": true,
+   "detail": "called why_bill_high",
+   "called": [
+    "why_bill_high"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.44,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "bills: why propane went up",
+   "prompt": "Why did the propane bill go up?",
+   "ok": true,
+   "detail": "called why_bill_high",
+   "called": [
+    "why_bill_high"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "storm: is one coming",
+   "prompt": "Is there a storm coming this week?",
+   "ok": true,
+   "detail": "called storm_ready",
+   "called": [
+    "storm_ready"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.61,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "storm: get ready",
+   "prompt": "Help me get ready for the ice storm",
+   "ok": true,
+   "detail": "called storm_ready",
+   "called": [
+    "storm_ready"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.26,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outdoor: too hot to work",
+   "prompt": "Is it too hot to work outside today?",
+   "ok": true,
+   "detail": "called work_outside_wind_chill_heat_index",
+   "called": [
+    "work_outside_wind_chill_heat_index"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.62,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "water: a crop by name",
+   "prompt": "Should I water my peppers today?",
+   "ok": true,
+   "detail": "answered by MIA's code: called should_i_water",
+   "called": [
+    "should_i_water"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "weather: frozen pipes",
+   "prompt": "Do I need to worry about frozen pipes this week?",
+   "ok": false,
+   "detail": "expected [weather_for_my_plans], got ['storm_ready', 'weather_for_my_plans']",
+   "called": [
+    "storm_ready",
+    "weather_for_my_plans"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.55,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "outdoor: wind chill tomorrow",
+   "prompt": "What's the wind chill going to be tomorrow while I'm out cutting wood?",
+   "ok": true,
+   "detail": "called work_outside_wind_chill_heat_index",
+   "called": [
+    "work_outside_wind_chill_heat_index"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.8,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "storm: the plain forecast is the weather",
+   "prompt": "What's the weather tomorrow?",
+   "ok": true,
+   "detail": "answered by MIA's code: called get_weather",
+   "called": [
+    "get_weather"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "spending: a category against usual",
+   "prompt": "Am I spending more on groceries than usual?",
+   "ok": true,
+   "detail": "called spending_vs_usual",
+   "called": [
+    "spending_vs_usual"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 3.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "spending: overspending at all",
+   "prompt": "Am I overspending this month?",
+   "ok": true,
+   "detail": "called spending_vs_usual",
+   "called": [
+    "spending_vs_usual"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.41,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "spending: what's left is the budget",
+   "prompt": "How much do I have left in my grocery budget?",
+   "ok": true,
+   "detail": "called budget_left",
+   "called": [
+    "budget_left"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.49,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "fishing: a catch",
+   "prompt": "I caught an 18 inch bass on a jig at the pond",
+   "ok": true,
+   "detail": "called log_catch",
+   "called": [
+    "log_catch"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.76,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "fishing: a catch, said otherwise",
+   "prompt": "Landed a 22 inch walleye at the river",
+   "ok": true,
+   "detail": "called log_catch",
+   "called": [
+    "log_catch"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.59,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "fishing: what's biting",
+   "prompt": "What's been biting lately?",
+   "ok": true,
+   "detail": "answered by MIA's code: called whats_biting",
+   "called": [
+    "whats_biting"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "fishing: when to go",
+   "prompt": "When's the best time to go fishing this weekend?",
+   "ok": true,
+   "detail": "called best_time_to_fish",
+   "called": [
+    "best_time_to_fish"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "hens: why they stopped",
+   "prompt": "Why did my hens stop laying?",
+   "ok": true,
+   "detail": "answered by MIA's code: called why_hens_not_laying",
+   "called": [
+    "why_hens_not_laying"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "kitchen: curing bacon",
+   "prompt": "How much curing salt do I need for 5 pounds of pork belly for bacon?",
+   "ok": true,
+   "detail": "called meat_cure",
+   "called": [
+    "meat_cure"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: sizing solar",
+   "prompt": "How many solar panels would I need to run the house?",
+   "ok": true,
+   "detail": "called size_solar",
+   "called": [
+    "size_solar"
+   ],
+   "answer": "To determine how many solar panels you would need to run your house, I'll need to know your daily energy consumption in kWh and the average number of sunlight h",
+   "error": "",
+   "seconds": 2.31,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "kitchen: canning time",
+   "prompt": "How long do I process quarts of green beans in the pressure canner?",
+   "ok": true,
+   "detail": "called canning_time",
+   "called": [
+    "canning_time"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.5,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "rentals: rent collected",
+   "prompt": "How much rent did I collect this month?",
+   "ok": true,
+   "detail": "answered by MIA's code: called rent_collected",
+   "called": [
+    "rent_collected"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "calendar: move an event",
+   "prompt": "Move the doctor appointment to Friday",
+   "ok": true,
+   "detail": "called move_calendar_event",
+   "called": [
+    "move_calendar_event"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.77,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "esp32: start the course",
+   "prompt": "I want to learn to build with ESP32",
+   "ok": false,
+   "detail": "expected [start_learning], got []",
+   "called": [],
+   "answer": "Great! To get started, could you tell me how many days a week and how many minutes a day you plan to dedicate to learning ESP32 development? This will help me c",
+   "error": "",
+   "seconds": 1.28,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "esp32: flash a lab",
+   "prompt": "Flash the blink lab",
+   "ok": true,
+   "detail": "called flash_lab",
+   "called": [
+    "flash_lab"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "esp32: check a lab",
+   "prompt": "Check my lab",
+   "ok": false,
+   "detail": "expected [check_lab], got []",
+   "called": [],
+   "answer": "Could you please specify which lab you want to check? For example, \"check the blink lab\" or \"check the dht lab\". If you're not sure, I can list the available la",
+   "error": "",
+   "seconds": 0.69,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "esp32: next lesson",
+   "prompt": "What's my next ESP32 lesson?",
+   "ok": false,
+   "detail": "expected [learning_lesson], got ['practice_today']",
+   "called": [
+    "practice_today"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.42,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "shop: what to make next",
+   "prompt": "What should I make next for the shop?",
+   "ok": true,
+   "detail": "called what_to_make_next",
+   "called": [
+    "what_to_make_next"
+   ],
+   "answer": "คณะกรรมการทำงาน `what_to_make_next` จะให้คำแนะนำว่าควรผลิตสินค้าใดต่อไปในร้านของคุณ ซึ่งจะพิจารณาจากสินค้าที่ขายได้ สินค้าที่ใกล้จะหมด stock และเวลาที่ใช้ในการผ",
+   "error": "",
+   "seconds": 4.45,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "shop: taxes to set aside",
+   "prompt": "How much should I set aside for taxes on the shop?",
+   "ok": true,
+   "detail": "called tax_set_aside",
+   "called": [
+    "tax_set_aside"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 2.56,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "shop: products running low",
+   "prompt": "Which products are running low?",
+   "ok": true,
+   "detail": "called what_to_make_next",
+   "called": [
+    "what_to_make_next"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 1.86,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "shop: food running low is the pantry",
+   "prompt": "What food am I running low on?",
+   "ok": true,
+   "detail": "called list_pantry",
+   "called": [
+    "list_pantry"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.36,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "orchard: a fruit's needs",
+   "prompt": "How many chill hours does a peach tree need?",
+   "ok": true,
+   "detail": "called fruit_tree_facts",
+   "called": [
+    "fruit_tree_facts"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.58,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "water: the budget",
+   "prompt": "What's my water budget?",
+   "ok": true,
+   "detail": "answered by MIA's code: called water_budget",
+   "called": [
+    "water_budget"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.0,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null,
+   "direct": true
+  },
+  {
+   "description": "water: a tank's level",
+   "prompt": "The cistern is at 800 gallons",
+   "ok": true,
+   "detail": "called log_water_level",
+   "called": [
+    "log_water_level"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.67,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: the picture",
+   "prompt": "If the power goes out, how long will my battery run the essentials?",
+   "ok": true,
+   "detail": "called power_picture",
+   "called": [
+    "power_picture"
+   ],
+   "answer": "To answer that, I need to know the wattage of your essential loads and the capacity of your battery system. However, we can take a look at your current power se",
+   "error": "",
+   "seconds": 5.89,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "power: a load",
+   "prompt": "The well pump draws 1000 watts for an hour a day",
+   "ok": true,
+   "detail": "called set_power_load",
+   "called": [
+    "set_power_load"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.89,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  },
+  {
+   "description": "printing: an enclosure",
+   "prompt": "Make me an enclosure for a sensor board, 80 by 50 by 30 mm",
+   "ok": true,
+   "detail": "called design_print_part",
+   "called": [
+    "design_print_part"
+   ],
+   "answer": "",
+   "error": "",
+   "seconds": 0.91,
+   "prompt_tokens": null,
+   "prompt_ms": null,
+   "answer_tokens": null,
+   "answer_ms": null
+  }
+ ],
+ "stopped": false,
+ "median_seconds": 0.73,
+ "read_per_second": null,
+ "write_per_second": null,
+ "in_code": 29
+}

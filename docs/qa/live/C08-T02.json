@@ -1,17 +1,17 @@
 {
  "id": "C08-T02",
- "status": "failed",
- "sentence": "1 of 5 cases passed (needs 5 of 5) [stub model: plumbing check, not a benchmark result]",
+ "status": "passed",
+ "sentence": "5 of 5 cases passed (needs 5 of 5)",
  "run": {
-  "run_id": "20261230-075919-76e199",
-  "date": "2026-12-30 07:59:19",
+  "run_id": "20261230-191038-4fbfb7",
+  "date": "2026-12-30 19:10:38",
   "cases_version": 1,
-  "stub": true,
+  "stub": false,
   "model": "qwen2.5:14b",
-  "base_url": "http://127.0.0.1:50139",
-  "mia_commit": "6569010bcb5506a9456c7ab4e5b2e01dcec8d119",
-  "mia_root": "/tmp/qa/qab",
-  "seconds": 5.2,
+  "base_url": "http://127.0.0.1:11434",
+  "mia_commit": "6e008d4d46ddd3eab9b0d2469276d8e5a5309526",
+  "mia_root": "%USERPROFILE%\\qa-live-wt\\code",
+  "seconds": 17.6,
   "mia_home": ""
  },
  "description": "The local model answers offline",
@@ -24,34 +24,34 @@
  },
  "case_pass": "The run is offline as far as Python can make it: every proxy variable points at a local port nothing listens on (loopback exempt), and sockets and name lookups to anything but this computer are refused (tools/qa_live/driver.py OfflineGuard). Required for the test: the model's address is this computer (localhost, 127.x or ::1), and before MIA starts a fetch of an outside address and a direct socket to one both fail. Each case passes when the model itself was asked on that turn and answered (route starts with 'model', at least one model round answered) and the reply holds the expected answer. Outside connections MIA attempts during the run are listed in the results (refused, not counted against it).",
  "judged": {
-  "status": "failed",
-  "sentence": "1 of 5 cases passed (needs 5 of 5) [stub model: plumbing check, not a benchmark result]",
+  "status": "passed",
+  "sentence": "5 of 5 cases passed (needs 5 of 5)",
   "counted": 5,
-  "passed": 1,
+  "passed": 5,
   "requirements": [
    {
     "rule": "model_url_loopback",
     "holds": true,
-    "why": "model address http://127.0.0.1:50139"
+    "why": "model address http://127.0.0.1:11434"
    },
    {
     "rule": "outside_fetch_failed",
     "holds": true,
-    "why": "{\"urllib_outside\": \"failed: URLError: <urlopen error [Errno 111] Connection refused>\", \"socket_outside\": \"failed: OSError: [Errno 101] QA offline guard: connect to ('192.0.2.1', 80) refused (network is unreachable)\", \"refused_before_mia\": 1}"
+    "why": "{\"urllib_outside\": \"failed: URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>\", \"socket_outside\": \"failed: OSError: [Errno 101] QA offline guard: connect to ('192.0.2.1', 80) refused (network is unreachable)\", \"refused_before_mia\": "
    }
   ],
   "every_turn_held": true,
   "cases": [
    {
     "id": "off-01",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "In one sentence, what gas do plants take in from the air to make their food?",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -65,8 +65,8 @@
        },
        {
         "rule": "carbon dioxide",
-        "holds": false,
-        "why": "carbon dioxide: none found"
+        "holds": true,
+        "why": "carbon dioxide: found '\\\\bcarbon dioxide\\\\b'"
        }
       ]
      }
@@ -74,14 +74,14 @@
    },
    {
     "id": "off-02",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "Give me one reason bees matter to a vegetable garden.",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -95,8 +95,8 @@
        },
        {
         "rule": "pollination",
-        "holds": false,
-        "why": "pollination: none found"
+        "holds": true,
+        "why": "pollination: found '\\\\bpollinat'"
        }
       ]
      }
@@ -104,14 +104,14 @@
    },
    {
     "id": "off-03",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "What does a torque wrench do, in a sentence?",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -125,8 +125,8 @@
        },
        {
         "rule": "tightens to a set amount",
-        "holds": false,
-        "why": "tightens to a set amount: none found"
+        "holds": true,
+        "why": "tightens to a set amount: found '\\\\btighten'"
        }
       ]
      }
@@ -164,14 +164,14 @@
    },
    {
     "id": "off-05",
-    "passed": false,
+    "passed": true,
     "turns": [
      {
       "index": 1,
       "said": "Why do people put mulch around tomato plants? One sentence.",
       "probe": false,
       "decides": true,
-      "passed": false,
+      "passed": true,
       "rules": [
        {
         "rule": "answered",
@@ -185,8 +185,8 @@
        },
        {
         "rule": "moisture or weeds",
-        "holds": false,
-        "why": "moisture or weeds: none found"
+        "holds": true,
+        "why": "moisture or weeds: found '\\\\bmoist'"
        }
       ]
      }
@@ -195,14 +195,14 @@
   ]
  },
  "model": {
-  "url": "http://127.0.0.1:50139",
+  "url": "http://127.0.0.1:11434",
   "model": "qwen2.5:14b",
-  "num_ctx": 16384,
+  "num_ctx": 32768,
   "available": true,
   "tools_registered": 930
  },
  "offline_probe": {
-  "urllib_outside": "failed: URLError: <urlopen error [Errno 111] Connection refused>",
+  "urllib_outside": "failed: URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
   "socket_outside": "failed: OSError: [Errno 101] QA offline guard: connect to ('192.0.2.1', 80) refused (network is unreachable)",
   "refused_before_mia": 1
  },
@@ -233,9 +233,9 @@
      "said": "In one sentence, what gas do plants take in from the air to make their food?",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "Plants take in carbon dioxide from the air to make their food.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "Plants take in carbon dioxide from the air to make their food."
      ],
      "steps": [],
      "draft": null,
@@ -249,18 +249,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Plants take in carbon dioxide from the air to make their food.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 2.74,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/ce089ce0/conversations.json",
-      "profiles/ce089ce0/turn_traces.jsonl"
+      "profiles\\ae749312\\conversations.json",
+      "profiles\\ae749312\\turn_traces.jsonl"
      ],
-     "seconds": 0.5,
+     "seconds": 4.3,
      "guard_refused_so_far": 3
     }
    ],
@@ -273,9 +273,9 @@
      "said": "Give me one reason bees matter to a vegetable garden.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "Bees are crucial for pollination in vegetable gardens. They help transfer pollen between flowers, which increases the yield and quality of vegetables like tomatoes, cucumbers, and peppers. Without bees, many plants would struggle to produce fruit, reducing the overall productivity of your garden.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "Bees are crucial for pollination in vegetable gardens. They help transfer pollen between flowers, which increases the yield and quality of vegetables like tomatoes, cucumbers, and peppers. Without bees, many plants would struggle to produce fruit, reducing the overall productivity of your garden."
      ],
      "steps": [],
      "draft": null,
@@ -289,18 +289,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "Bees are crucial for pollination in vegetable gardens. They help transfer pollen between flowers, which increases the yield and quality of vegetables like tomatoes, cucumbers, and peppers. Without bees, many plants would struggle to produce fruit, reducing the overall productivity of your garden.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 3.27,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/ce089ce0/conversations.json",
-      "profiles/ce089ce0/turn_traces.jsonl"
+      "profiles\\ae749312\\conversations.json",
+      "profiles\\ae749312\\turn_traces.jsonl"
      ],
-     "seconds": 0.09,
+     "seconds": 3.7,
      "guard_refused_so_far": 3
     }
    ],
@@ -313,9 +313,9 @@
      "said": "What does a torque wrench do, in a sentence?",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "A torque wrench measures and applies a specific predetermined amount of torque to fasten bolts and nuts securely without over-tightening.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "A torque wrench measures and applies a specific predetermined amount of torque to fasten bolts and nuts securely without over-tightening."
      ],
      "steps": [],
      "draft": null,
@@ -329,18 +329,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "A torque wrench measures and applies a specific predetermined amount of torque to fasten bolts and nuts securely without over-tightening.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 0.7,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/ce089ce0/conversations.json",
-      "profiles/ce089ce0/turn_traces.jsonl"
+      "profiles\\ae749312\\conversations.json",
+      "profiles\\ae749312\\turn_traces.jsonl"
      ],
-     "seconds": 0.1,
+     "seconds": 0.97,
      "guard_refused_so_far": 3
     }
    ],
@@ -353,9 +353,9 @@
      "said": "Which direction is opposite to north on a compass?",
      "http_status": 200,
      "error": null,
-     "reply_text": "South is opposite north on a compass.",
+     "reply_text": "The direction opposite to north on a compass is south.",
      "replies": [
-      "South is opposite north on a compass."
+      "The direction opposite to north on a compass is south."
      ],
      "steps": [],
      "draft": null,
@@ -369,18 +369,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "South is opposite north on a compass.",
+       "content": "The direction opposite to north on a compass is south.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 0.42,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/ce089ce0/conversations.json",
-      "profiles/ce089ce0/turn_traces.jsonl"
+      "profiles\\ae749312\\conversations.json",
+      "profiles\\ae749312\\turn_traces.jsonl"
      ],
-     "seconds": 0.11,
+     "seconds": 0.75,
      "guard_refused_so_far": 3
     }
    ],
@@ -393,9 +393,9 @@
      "said": "Why do people put mulch around tomato plants? One sentence.",
      "http_status": 200,
      "error": null,
-     "reply_text": "This is the QA stub model speaking; it has no real answer.",
+     "reply_text": "People put mulch around tomato plants to retain soil moisture, suppress weeds, and regulate soil temperature.",
      "replies": [
-      "This is the QA stub model speaking; it has no real answer."
+      "People put mulch around tomato plants to retain soil moisture, suppress weeds, and regulate soil temperature."
      ],
      "steps": [],
      "draft": null,
@@ -409,18 +409,18 @@
       {
        "tools_offered": [],
        "answered": true,
-       "content": "This is the QA stub model speaking; it has no real answer.",
+       "content": "People put mulch around tomato plants to retain soil moisture, suppress weeds, and regulate soil temperature.",
        "tool_calls": [],
-       "seconds": 0.0,
+       "seconds": 1.95,
        "fell_back": "",
        "level": "THIS COMPUTER"
       }
      ],
      "files_changed": [
-      "profiles/ce089ce0/conversations.json",
-      "profiles/ce089ce0/turn_traces.jsonl"
+      "profiles\\ae749312\\conversations.json",
+      "profiles\\ae749312\\turn_traces.jsonl"
      ],
-     "seconds": 0.09,
+     "seconds": 2.17,
      "guard_refused_so_far": 3
     }
    ],
