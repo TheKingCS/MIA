@@ -614,13 +614,17 @@ def trim_history(messages: list["ConversationMessage"], max_messages: int = _MAX
 def turn_memories(context, prompt: str = "") -> list:
     """The memories a turn uses: the ones that match `prompt` (best
     first), or the few most recent when nothing matches. With no prompt,
-    the most recent (the older behavior, for callers without one)."""
+    the most recent (the older behavior, for callers without one). A
+    memory whose `holds_until` has passed is no longer current and never
+    one of them (D-016)."""
     from core.user_memory_manager import relevant_memories
 
     store = getattr(context, "user_memories", None)
     if store is None:
         return []
-    memories = store.all_memories()
+    today = date.today().isoformat()
+    memories = [m for m in store.all_memories()  # one no longer true ("holds_until" passed) is never a current fact
+                if not str(getattr(m, "holds_until", "") or "") or str(m.holds_until)[:10] >= today]
     if not prompt:
         return memories[:_MAX_INJECTED_MEMORIES]
     return relevant_memories(prompt, memories, _MAX_RELEVANT_MEMORIES) or memories[:_RECENT_WHEN_NOTHING_MATCHES]
