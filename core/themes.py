@@ -25,6 +25,8 @@ Plan: docs/design/EXPERIENCES_AND_THEMES.md.
   (amber needs you, red errors, green ok, gold rewards, rarity, area hues)
   are not in the list, so no theme can hide a warning (DEC-0014, DEC-0130);
   high contrast still overrides every theme (web/tokens.css).
+- `readable_inks(tokens)` (pure): the two inks that keep a theme's accent readable at WCAG AA (text on an accent fill,
+  text drawn in the accent), worked out from the theme, never set by it; core/appearance.compose sends them as `inks`.
 - `clean_theme(data)` (pure): a theme's data checked against those lists,
   values that could break out of CSS refused, numbers clamped. Every theme
   goes through it, built-in or (later) made in the Theme Studio or imported.
@@ -952,6 +954,37 @@ def meaning_problems(tokens: dict) -> list[str]:
             out.append(f"{key} would no longer read as its meaning")
         if contrast(value, "#ffffff") < 4.5:
             out.append(f"{key} would be {contrast(value, '#ffffff'):.1f}:1 on white, under 4.5:1")
+    return out
+
+
+ON_ACCENT = "#02121a"  # web/tokens.css's dark ink on an accent fill, kept wherever it reads
+
+
+def readable_inks(tokens: dict, light: bool = False) -> dict:
+    """Pure logic. The two inks a theme's accent needs to stay readable (WCAG AA, 4.5:1; benchmark C12-T03): `--on-accent`,
+    text on a button filled with the accent (web/tokens.css's dark ink where it reads, else whichever of black, white
+    and the theme's own text and background reads best: a dark accent gets light text), and `--accent-ink`, text drawn
+    in the accent itself, the accent lifted toward white (or, on a light theme, taken toward black) until it reads on
+    the theme's panels. {} when the accent isn't a #rrggbb colour."""
+    accent = str(tokens.get("--accent", ""))
+    if not _HEX.match(accent):
+        return {}
+    out = {}
+    if contrast(accent, ON_ACCENT) < 4.5:
+        inks = [c for c in (ON_ACCENT, "#000000", "#ffffff", tokens.get("--text"), tokens.get("--bg"))
+                if _HEX.match(str(c or ""))]
+        out["--on-accent"] = max(inks, key=lambda c: contrast(accent, c))
+    try:
+        panel = _hex(tuple(int(v) for v in str(tokens.get("--rgb-panel", "")).split(",")))
+    except ValueError:
+        return out
+    toward = "#000000" if light else "#ffffff"
+    ink = accent
+    for step in range(1, 21):
+        if contrast(ink, panel) >= 4.5:
+            break
+        ink = mix(accent, toward, step * 0.05)
+    out["--accent-ink"] = ink
     return out
 
 

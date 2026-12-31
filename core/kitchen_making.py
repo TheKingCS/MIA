@@ -284,6 +284,13 @@ RULES = (
      "Kneading: about 10 minutes by hand, 5 to 7 in a mixer, until the dough is smooth and springs back when poked. "
      "The windowpane test: stretch a small piece thin; if it lets light through without tearing, it's ready. Whole w"
      "heat and rye take less stretch and stay a bit sticky."),
+    # sweep 553: bread in a Dutch oven (the model's)
+    (r"\b(?:make|bake|baking|making)\b[^?]*\bbread\b[^?]*\b(?:in|with) (?:a |the |my )?dutch oven\b|\bdutch oven bread\b",
+     "Bread in a Dutch oven (no-knead): 3 cups flour, 1 1/2 teaspoons salt, 1/4 teaspoon yeast and 1 1/2 cups warm "
+     "water, stirred shaggy, covered, and left 12 to 18 hours at room temperature. Fold it into a ball on a floured "
+     "counter and rest it 1 to 2 hours on parchment. Heat the empty pot with its lid in a 450 F oven for 30 minutes, "
+     "drop the dough in on its parchment, bake 30 minutes covered, then 15 to 20 uncovered until deep brown (about "
+     "205 F inside). Cool it an hour before cutting. Use oven mitts: the pot and lid are at 450 F."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:make|knead) bread (?:without a (?:stand )?mixer|by hand)\b",
      "Bread by hand: mix in a big bowl with a wooden spoon until shaggy, rest it 20 minutes (the flour soaks and it "
      "gets easier), then knead on a lightly floured counter: push away with the heel of your hand, fold back, turn a"

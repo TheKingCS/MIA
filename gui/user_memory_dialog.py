@@ -192,7 +192,16 @@ class UserMemoryDialog(QDialog):
         dialog.exec()
 
     def _on_delete(self, memory) -> None:
-        """Forgets one memory and refreshes."""
+        """Forgets one memory for good after asking (it can't be undone: Zac, 2026-12-30), and refreshes."""
+        reply = QMessageBox.question(
+            self,
+            "Forget This Memory",
+            f"Forget \"{memory.text}\" for good? This can't be undone.",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
         self.context.user_memories.delete_memory(memory.memory_id)
         self._refresh()
 

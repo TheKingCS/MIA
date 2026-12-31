@@ -1652,13 +1652,14 @@ WINTER_GEAR = (  # a winter sweep (2026-12-13): a camper, a boat, a battery in t
 
 EQUIP_TWO = (  # a hundred-and-twenty-sixth mixed day (2026-12-17): outdoor gear's troubles said as they are
     (r"\bchain\b[^?]*\b(?:dull|not cutting|won't cut|smok\w*|sawdust|cuts crooked|cutting crooked)\b|"
-     r"\b(?:dull|sharpen\w*)\b[^?]*\bchainsaw\b|\bchainsaw\b[^?]*\b(?:dull|won't cut|not cutting|cuts crooked)\b",
+     r"\b(?:dull|sharpen\w*)\b[^?]*\bchainsaw\b|\bchain ?saw\b[^?]*\b(?:dull|won't cut|not cutting|cuts crooked|(?:cuts|pulls|is pulling|cutting) (?:to (?:one|the) side|to the (?:left|right)|at an angle))\b",  # pulls: sweep 552
      "A dull chainsaw chain: it makes fine dust instead of chips, you have to push it, or it smokes or cuts crooked. "
      "Sharpen it with a round file of the chain's size (on the chain's box or the bar) in a file guide, at the angle "
      "marked on the cutters (usually 30 degrees), the same number of strokes on every tooth, pushing away from you; "
      "file the depth gauges down every few sharpenings. Saw off and engine stopped, gloves on. Hitting dirt or a rock "
      "dulls it in a second: keep the tip out of the ground. A chain filed past the wear line, or with broken teeth, "
-     "is a new chain."),
+     "is a new chain. One that cuts crooked when it's sharp was filed more on one side (even the cutters up, left "
+     "and right, to the shortest), or the bar's rails are worn uneven: file them flat or flip the bar."),
     (r"\bchain\b[^?]*\b(?:keeps? (?:coming|falling|jumping|throwing) off|came off|comes off|falls off|jumped off|"
      r"thrown)\b[^?]*\b(?:chainsaw|saw|bar)\b|\bchainsaw\b[^?]*\bchain\b[^?]*\b(?:coming|falling|jumping|came|comes) off\b",
      "A chainsaw chain that keeps coming off: almost always too loose. With the saw off and cool, loosen the bar nuts, "

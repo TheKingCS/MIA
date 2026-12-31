@@ -1489,7 +1489,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#35d4ff"
+          }
         },
         "aurelia": {
           "id": "aurelia",
@@ -1573,7 +1576,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#e8c27a"
+          }
         },
         "homestead": {
           "id": "homestead",
@@ -1673,7 +1679,11 @@
           },
           "light": true,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--on-accent": "#ffffff",
+            "--accent-ink": "#3f6628"
+          }
         },
         "steel": {
           "id": "steel",
@@ -1762,7 +1772,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#8fb0cc"
+          }
         },
         "evergreen": {
           "id": "evergreen",
@@ -1846,7 +1859,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#d9b867"
+          }
         },
         "glacial": {
           "id": "glacial",
@@ -1930,7 +1946,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#bfe6ff"
+          }
         },
         "nebula": {
           "id": "nebula",
@@ -2014,7 +2033,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#a48bff"
+          }
         },
         "cyberpunk": {
           "id": "cyberpunk",
@@ -2061,7 +2083,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#ff2ea6"
+          }
         },
         "daylight": {
           "id": "daylight",
@@ -2157,7 +2182,11 @@
           },
           "light": true,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--on-accent": "#ffffff",
+            "--accent-ink": "#0a6aa8"
+          }
         },
         "glass": {
           "id": "glass",
@@ -2203,7 +2232,10 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--accent-ink": "#96d6ff"
+          }
         },
         "eclipse": {
           "id": "eclipse",
@@ -2287,7 +2319,11 @@
           },
           "light": false,
           "sound": "classic",
-          "scheme": "theme"
+          "scheme": "theme",
+          "inks": {
+            "--on-accent": "#000000",
+            "--accent-ink": "#e54f80"
+          }
         },
         "stark": {
           "id": "stark",
