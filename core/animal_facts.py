@@ -5215,7 +5215,7 @@ PETS_THREE = (
      "Puppy biting: normal, and they learn bite control from you. When teeth touch skin, say \"ouch\" and stop play "
      "for 10 to 20 seconds; give a chew toy instead and praise it for chewing that. Plenty of sleep (overtired puppies "
      "bite more) and no rough hand play. It mostly passes by 6 months; growling or hard biting at any age, a trainer."),
-    (r"\bteach\w*\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bsit\b",
+    (r"\b(?:teach|train)\w*\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bsit\b",  # "train": sweep 574
      "Teaching sit: hold a treat at its nose and move it slowly up and back over its head; as its bottom goes down, "
      "say \"yes\" and give the treat. Add the word \"sit\" once it does it every time, then fade the lure to a hand "
      "signal. A few short sessions a day, always ending on a success."),
