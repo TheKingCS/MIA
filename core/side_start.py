@@ -15,6 +15,8 @@ that take money, each with what it takes from his budget and the first step, che
 - **Seedlings and produce** (always open to a gardener): trays, mix and seed, and a market stall's fee.
 
 What each earns is from his records where they have it, else said as typical; nothing is bought or listed.
+A business his words have already chosen ("custom laser-engraved cutting boards as a side business",
+`chosen_business`) gets no list of other starts: the list is for choosing one (the C01-T02 live run, D-031).
 """
 
 from __future__ import annotations
@@ -116,10 +118,33 @@ def ideas(context, today: Optional[date] = None) -> list[dict]:
     return sorted(out, key=lambda i: (i["start"] is None, i["start"] or 0))
 
 
+# The business already chosen in his words ("I want to offer custom laser-engraved cutting boards as a side business",
+# "a side business selling honey"): the starts from his records don't answer it (the C01-T02 live run, D-031: seedlings
+# had come back for cutting boards).
+_CHOSEN = re.compile(r"\b(?:offer|offering|sell|selling|make|making|do|doing|start|starting|run|running|open|opening)\s+"
+                     r"(?P<a>(?!(?:a|my|some|something|anything|what|which)\b)[\w' -]{3,60}?)\s+as (?:a |my )?(?:side )?"
+                     r"(?:business|hustle|gig)\b|\bside (?:business|hustle|gig) (?:selling|making|doing|offering|of)\s+"
+                     r"(?P<b>(?!(?:what|something|anything)\b)[\w' -]{3,60}?)(?=[.,;!?]|$)", re.I)
+
+
+def chosen_business(words: str) -> Optional[str]:
+    """Pure logic. The side business his words have already chosen ("custom laser-engraved cutting boards"), or None
+    when they ask what to start."""
+    found = _CHOSEN.search(str(words or ""))
+    if not found:
+        return None
+    return " ".join((found.group("a") or found.group("b") or "").split()) or None
+
+
 def say(context, words: str = "", today: Optional[date] = None) -> str:
     """For "I have $500 to start a side business": the starts that cost nothing new (core/side_hustle.ideas, his
     eggs included), then those that take money within the budget his words say, cheapest first; a product not costed
-    yet said apart, never as fitting a budget."""
+    yet said apart, never as fitting a budget. A business his words have already chosen (`chosen_business`) gets
+    no list of other starts: what it takes is worked out from what's known about it, and his records add to that."""
+    chosen = chosen_business(words)
+    if chosen:
+        return (f"You've already picked it: {chosen}. My list of starts from your records is for choosing one, so it "
+                "doesn't apply here. Its first month is planned from what's known about selling it.")
     budget = budget_in(words)
     free = []
     try:

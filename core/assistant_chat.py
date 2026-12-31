@@ -6,8 +6,10 @@ The pure, non-Qt logic for one Assistant chat turn — moved here from
 `modules/assistant/module.py` (2026-07-14 aesthetic pass part 4,
 docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py`
 needed the exact same request-building and tool-call-safety logic as
-the full-screen Assistant module. A question about what he told her in this chat (`asks_what_he_said`) is answered
-from the chat, with no tools offered (D-026). A how-to question is held to her own
+the full-screen Assistant module. A plan or a breakdown asked for (`asks_for_plan`) is given whole, with what's assumed
+said and nothing saved unasked (`PLAN_NOTE`, D-031, D-032); with nothing asked to be saved (`plan_only`), only a
+plan's own draft among the changes is offered. A question about what he told her in this chat
+(`asks_what_he_said`) is answered from the chat, with no tools offered (D-026). A how-to question is held to her own
 help pages only when it's about using her (`about_mia`): "how do I add
 a bill?" is; "how do I purify creek water?" is about the world, so it
 gets her tools (the offline library) and her own knowledge. `gui/` may import `core/` directly
@@ -848,6 +850,47 @@ def project_note(context, conversation, prompt: str = "") -> str:
     return note + note_for(context, conversation, prompt)
 
 
+# A plan or a breakdown asked for ("plan the first month", "break it into tasks with dependencies and priorities"):
+# the whole plan now, with any missing detail assumed and said, and nothing saved he didn't ask to have saved (the
+# C01-T02 and C04-T01 live runs, D-031 and D-032: one plan had only asked for the barn's size, another had saved eight
+# upkeep tasks against a greenhouse he doesn't track). "Plan my week" and "plan my garden" are her tools' own.
+_ASKS_FOR_PLAN = re.compile(r"\b(?:plan(?:ning)?\b(?!\s+(?:my|the|this|next)\s+(?:week|day|garden|beds?)\b)|"
+                            r"lay (?:it |this |that )?out\b|walk me through|break (?:it|this|that) (?:down|into)|"
+                            r"split (?:it|this|that) into|turn (?:it|this|that) into tasks|step[- ]by[- ]step|"
+                            r"tasks?,? (?:with |and )?(?:their |the )?dependencies|what'?s the plan)", re.I)
+PLAN_NOTE = ("They asked for a plan or a breakdown: give the whole plan now, in order. Where they asked for them, say "
+             "what each step needs done first and how urgent it is. Where a detail is missing (a size, a date, a "
+             "count), say what you assumed and carry on; ask about it at the end, never instead of the plan. Don't add "
+             "it as tasks, reminders or upkeep items unless they asked you to.")
+
+
+# A save he asks for beside the plan ("... and add them as tasks", "put it on my calendar", "track it"): only then may a
+# plan's turn change records. A draft of the plan itself (`PLAN_DRAFT_TOOLS`) is the plan, never an unasked save.
+_ASKS_TO_SAVE = re.compile(r"\b(?:save|track|record|log|add|put|schedule|create|enter)\b[^.?!]{0,50}?\b(?:as |to |on |in |into )?"
+                           r"(?:my |the |our )?(?:tasks?|to-?dos?|reminders?|events?|calendar|records?|notes?|list|"
+                           r"them|it|these|those)\b|\bremind me\b", re.I)
+PLAN_DRAFT_TOOLS = frozenset({"plan_with_me", "change_plan"})
+
+
+def asks_to_save(prompt: str) -> bool:
+    """Pure logic. Whether a plan's words also ask for something to be saved ("... and add them as tasks")."""
+    return bool(_ASKS_TO_SAVE.search(prompt or ""))
+
+
+def plan_only(prompt: str) -> bool:
+    """Pure logic. Whether the words ask for a plan or a breakdown and for nothing to be saved: such a turn is offered
+    no change but a plan's own draft (the C01-T02 and C04-T01 re-run, 2026-12-31, D-031, D-032: four customer requests
+    nobody made had been logged, and two wrong links saved between steps only just named)."""
+    return asks_for_plan(prompt) and not asks_to_save(prompt)
+
+
+def asks_for_plan(prompt: str) -> bool:
+    """Pure logic. Whether the words ask for a plan or a breakdown ("plan the first month", "split it into tasks"), never
+    her own "plan my week" or "plan my garden", and never "I'm planning to use 4x4 posts", which tells her a plan."""
+    said = re.sub(r"\b(?:i'?m|i am|we'?re|we are|i was|we were)\s+planning\b", " ", prompt or "", flags=re.I)
+    return bool(_ASKS_FOR_PLAN.search(said))
+
+
 # "What size did I say?", "what soil reading did I give you?": a question about what he told her in this chat is
 # answered from the chat, so no records tool is offered (the C01-T05 re-run, 2026-12-31, D-026: the Library's 8 by 10
 # shed had answered "what size did I say", and a soil reading he gave had been looked for in the plans).
@@ -912,7 +955,11 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     A chat in a project (core/conversation_manager.ChatProject) has the project's name, instructions and files' text added to its system message (project_note).
     What fell out of the history window is named in the system message, the messages on what's asked now among them
     (core/conversation_state.earlier_topics with the prompt, D-026). A question about what he told her in this chat
-    (`asks_what_he_said`) is offered no tools and is told to answer from the chat (`SAID_HERE_NOTE`).
+    (`asks_what_he_said`) is offered no tools and is told to answer from the chat (`SAID_HERE_NOTE`), with his own
+    earlier words on it quoted (core/conversation_state.said_about).
+    A plan or a breakdown asked for (`asks_for_plan`) gets `PLAN_NOTE`: the whole plan now, assumptions said,
+    nothing saved unasked (D-031, D-032); with nothing asked to be saved (`plan_only`), no tool that changes records
+    is offered but the plan's own draft (`PLAN_DRAFT_TOOLS`).
     """
     mode = getattr(conversation, "mode", COMPANION) if conversation is not None else COMPANION
     if mode in PERSONAL_MODES or getattr(conversation, "journal", False):
@@ -974,6 +1021,8 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
         # and changes nothing unless they ask her to.
         system += ("\n\nThey asked how to do something: explain how, from what you know and the tools' answers. "
                    "Don't add, log or change anything for them unless they ask you to.")
+    if asks_for_plan(prompt) and not agreed:
+        system += "\n\n" + PLAN_NOTE  # the whole plan now, assumptions said, nothing saved unasked (D-031, D-032)
     if agreed:
         system += (f"\n\nThey just said yes to your question “{agreed}”. Do exactly that now with the matching "
                    "tool; if it needs a detail you don't have, ask for it.")
@@ -993,6 +1042,12 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     said_here = conversation is not None and asks_what_he_said(conversation, prompt)
     if said_here:
         system += "\n\n" + SAID_HERE_NOTE  # what he said is in the chat, never in a records tool (D-026)
+        from core.conversation_state import said_about
+
+        found = said_about(conversation.messages, prompt)
+        if found:  # his own words on it, found in code and handed over (the model alone had missed them)
+            system += "\nWhat they said earlier that bears on it, in their own words:\n" + "\n".join(
+                f"- \u201c{s[:300]}\u201d" for s in found)
     messages = [{"role": "system", "content": system}]
     messages.extend({"role": m.role, "content": m.content} for m in history)
     messages.append({"role": "user", "content": llm_prompt})
@@ -1005,6 +1060,11 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
         # matching_actions() attaches only the small always-on set plus
         # whichever domain(s) this prompt's own triggers matched).
         tools = context.assistant_actions.to_ollama_tools(matched_actions)
+        if plan_only(prompt):  # a plan asked for, nothing to save: lookups and the plan's own draft only (D-031)
+            from core.main_thread import changes_records
+
+            tools = [t for t in tools if not changes_records(t.get("function", {}).get("name", ""))
+                     or t.get("function", {}).get("name", "") in PLAN_DRAFT_TOOLS]
 
     return messages, tools
 

@@ -702,6 +702,7 @@ _FIGURE = re.compile(r"\bshort of breath (?:on|going up|climbing|walking up|when
                      r"how (?:do|can) (?:i|we) (?:protect|fireproof|firewise) (?:my |our |the )?(?:house|home|property|land) "
                      r"(?:from|against)) (?:a |the )?(?:wildfire|wild fire|forest fire|brush fire|grass fire)(?: season)?s?"
                      r"\s*[?.!]*\s*$|"
+
                      # a small engine's exhaust smoke asked about is a diagnosis, never a fire (a shop sweep, 2026-12-11:
                      # "why is my small engine smoking?" got "get out now"); flames, fire or a burning smell still count
                      r"\bwhy (?:is|does|do|did) (?:my |the |our )?(?:small engine|(?:lawn ?|riding )?mower|weed ?eater|string "
@@ -880,6 +881,21 @@ _UNDER_WAY = re.compile(r"\b(?:can'?t|cannot|couldn'?t) breathe\b|\bnot breathin
                         r"\bpassed out\b|\bconfused\b|\bvomit\w*\b|\bseiz\w*\b|\balarm\b", re.I)
 
 
+# Getting a place ready for the season is planning (the C04-T01 live run, D-032: "get the property ready for wildfire
+# season ... split it into tasks" got "get out now"). Its words come out only when nothing in the message says a fire
+# is under way or close (`_FIRE_NEAR`): "we were getting ready for fire season and now there's smoke over the hill"
+# still gets the floor, and every word around them still counts.
+_SEASON_PREP = re.compile(r"\b(?:ready|prepar(?:e|ed|ing)|preparation|prep(?:ped|ping)?|plan(?:ning)?) (?:(?:the |my |our "
+                          r"|a )?(?:house|home|property|land|place|farm|family|yard|homestead) )?(?:for|ahead of|before) "
+                          r"(?:the |this |next |a |another )?(?:wildfire|wild fire|forest fire|brush fire|grass fire|fire) "
+                          r"seasons?\b|\b(?:wildfire|wild fire|fire) season (?:prep(?:aration|aredness)?|plan(?:ning)?|"
+                          r"readiness|checklist)\b", re.I)
+_FIRE_NEAR = re.compile(r"\bsmok\w*\b|\bflames?\b|\bburn\w*\b|\bon fire\b|\bspread\w*\b|\bcoming\b|\btoward\w*\b|"
+                        r"\bclos(?:e|er|ing)\b|\bnear\w*\b|\bevacuat\w*\b|\bembers?\b|\bash(?:es)?\b|\bnow\b|"
+                        r"\bhelp\b|!|\bmiles? (?:away|off|out)\b|\b(?:is|are|'s) (?:a |the )?(?:wild|brush|grass|forest)? ?"
+                        r"fires? (?:in|on|at|by|over)\b", re.I)
+
+
 def kinds(prompt: str) -> list[str]:
     """Pure logic. Every kind of emergency these words say is happening now, most time-critical first ([] for none).
     A drill asked for (core/drills.requested) isn't one, unless the words also say it's happening or real, or an
@@ -899,13 +915,17 @@ def kinds(prompt: str) -> list[str]:
     unless it says it's happening or someone's hurt. A question asking ahead how to prevent or avoid one, or how to
     keep a named thing from catching fire (`_PREVENT_ASKED`), asked alone with nothing said after it and no
     word of one under way (`_UNDER_WAY`: on fire, spreading, can't breathe), is none, unless it says it's happening
-    or someone's hurt."""
+    or someone's hurt.
+    Getting a place ready for fire season (`_SEASON_PREP`) has its own words out only when nothing says a fire is
+    under way or close (`_FIRE_NEAR`)."""
     from core.calm_checks import without
 
     text = without(prompt)  # a smoking mower, limp carrots: only their own words out (DEC-0314, core/calm_checks.py)
     if not text.strip():
         return []
     text = _without(_FIGURE, text)  # a figure of speech's own words out; what's left still counts
+    if not _FIRE_NEAR.search(text):
+        text = _without(_SEASON_PREP, text)  # getting ready for fire season, with no fire under way or near (D-032)
     if _SCALD_ASKED.search(text) and not _HAPPENING.search(text) and not _INJURED.search(text):
         text = _without(_SCALD_WORK, text)  # "how do I scald a pig?" is butchering; "I scalded my hand" never is
     found = [kind for kind, words, _do in KINDS if words.search(text)]

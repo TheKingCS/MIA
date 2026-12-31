@@ -52,6 +52,12 @@ loop runs only against this computer's Ollama (the phone's small model
 keeps one round). Pure orchestration: `run()` calls the model and the
 lookups it's given; the desktop runs it on its ChatWorker thread, the
 web and voice inside `run_assistant_turn`.
+A last line that promises a lookup still to come (`promises_lookup`: "Next, I'll fetch the plan file") is asked for
+again like a tool's name, and a plan asked for that the first round wrote beside its lookups stays the answer
+(`PLAN_KEPT`, D-031).
+When every lookup found nothing of his (`found_nothing`: "There's no plan open"), the answer's figures aren't held to
+records that aren't there, so a plan's general figures stand; an answer that names one of her tools ("I'll run
+side_business_start again", `names_a_tool`) is asked for once more with no tools (`SAY_IT_NOW`; D-031).
 A SAID_AS_IS answer drops a failed lookup to the usual path, a repeat, and a sibling's refusal (NOT_AN_ANSWER), and
 keeps the model's words for a two-part question's other part (`two_part`).
 A tool whose one detail is his question (its `prompt_arg`) is given his own words, never the model's (`his_words`).
@@ -423,6 +429,45 @@ def kept_its_opening(answer: str, trimmed: str) -> bool:
     return bool(first) and first in (trimmed or "")
 
 
+# A lookup that found nothing of his ("There's no plan open", "You have no properties tracked"): no record is there,
+# so the answer's figures can't be his records' and aren't held to them (the C01-T02 live run, D-031: a feeder pig plan's
+# market weights had been refused for "There's no plan open").
+_FOUND_NOTHING = re.compile(r"^\W*(?:there'?s no|there (?:is|are) no|you have no|you don'?t have|i don'?t have|"
+                            r"nothing (?:is |was )?(?:recorded|logged|tracked|kept|open|found)|no \w+(?: \w+)? "
+                            r"(?:yet|found|open|recorded|tracked|logged)\b)", re.I)
+
+
+def found_nothing(results: list[tuple[str, str]]) -> bool:
+    """Pure logic. Whether every lookup came back saying there's nothing of his for it."""
+    return bool(results) and all(_FOUND_NOTHING.match(text or "") for _n, text in results)
+
+
+# One of her tools named in the answer ("I'll run the side_business_start function again"): the model is narrating a
+# call it didn't make, never answering (the C01-T02 live run, D-031); it's asked once more, with no tools.
+# A plan written beside the first round's lookups, long enough to be the answer (core/assistant_turn.OWN_ANSWER_MIN).
+PLAN_KEPT = 200
+SAY_IT_NOW = ("Answer the person now, in plain words, from what you know and the results above. Never name a tool or a "
+              "function, and never say you'll run, call or look something up: this is your last word.")
+
+
+# A last line that promises a lookup still to come ("Next, I'll fetch the University of Tennessee plan file"): the
+# answer stopped short of answering (the C01-T02 re-run, 2026-12-31, D-031).
+_PROMISES_LOOKUP = re.compile(r"\b(?:next,?\s+)?i(?:'ll| will) (?:now )?(?:fetch|look (?:it |that |this )?up|search|pull up|"
+                              r"retrieve|run|call|open|grab)\b|\blet me (?:fetch|look (?:it |that )?up|search|pull up|"
+                              r"retrieve|grab)\b", re.I)
+
+
+def promises_lookup(said: str) -> bool:
+    """Pure logic. Whether the answer's last lines promise a lookup still to come instead of answering."""
+    return bool(_PROMISES_LOOKUP.search((said or "")[-240:]))
+
+
+def names_a_tool(registry, said: str) -> bool:
+    """Pure logic but for the registry. Whether the words name one of her tools (a snake_case name she has)."""
+    names = {str(n).lower() for n in (getattr(registry, "_actions", None) or {})}
+    return any(w.lower() in names for w in re.findall(r"\b[a-z]+(?:_[a-z]+)+\b", said or "", re.I))
+
+
 def _plain(results: list[tuple[str, str]]) -> str:
     """Every tool result's text, one after another (a library result as its first passage, said plainly)."""
     return " ".join(_library_said(text) if name in LIBRARY_TOOLS else text for name, text in results)
@@ -456,7 +501,11 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
     (`unsourced_record_figure`), gets `NO_RECORD` (D-027).
     SAID_AS_IS answers skip failures and repeats, and keep the model's words (never figures) for a two-part
     question's other part.
-    A tool's `prompt_arg` is given his words (`his_words`)."""
+    A tool's `prompt_arg` is given his words (`his_words`).
+    Lookups that all found nothing of his (`found_nothing`) hold no figures to check against; an answer naming one of
+    her tools, or promising a lookup still to come (`promises_lookup`), is asked for once more, without tools
+    (`names_a_tool`, D-031); a plan asked for that the first round wrote beside its lookups is the answer when the
+    last round's words are much shorter (`PLAN_KEPT`)."""
     from core.assistant_chat import settle_on_named_tool
     from core.question_plans import invented_numbers
 
@@ -467,6 +516,7 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
                        else DEFAULT_BUDGET)
     reply = llm.chat_with_tools(messages, tools)
     reply = settle_on_named_tool(named, messages, tools, reply, llm.chat_with_tools)
+    opened = ((reply.content if reply is not None else "") or "").strip()  # a plan written beside the first lookups
     if reply is not None and not reply.tool_calls and tools and loop_ok(context):
         reply = _read_first(context, tools, prompt, reply)
     if reply is not None and not reply.tool_calls and tools and loop_ok(context):
@@ -559,9 +609,20 @@ def run(context, llm, messages: list[dict], tools: list[dict], prompt: str, name
             text += "\n\n" + strip_markdown(extra)  # the model's answer to the question's other part
         return _finish(context, prompt, asked, results, text)
     said = (reply.content if reply is not None else "") or ""
+    from core.assistant_chat import asks_for_plan
+
+    if asks_for_plan(prompt) and len(opened) >= PLAN_KEPT and len(said.strip()) < len(opened) / 2:
+        said = opened  # the plan written in the first round, never the last round's chatter about a lookup (D-031)
+    if names_a_tool(registry, said) or promises_lookup(said):  # "I'll run X again", "Next, I'll fetch...": not answers
+        again = llm.chat_with_tools(talk + [{"role": "assistant", "content": said},
+                                            {"role": "system", "content": SAY_IT_NOW}], [])
+        again_said = (again.content if again is not None else "") or ""
+        if again_said.strip() and not names_a_tool(registry, again_said):
+            said = again_said
     sources = "\n".join(text for _n, text in results)
     strict = all(name in LIBRARY_TOOLS for name, _t in results)  # a reference's figures, small ones too
     general = bool(results) and all(name in LIBRARY_TOOLS and GENERAL_GUIDANCE in text for name, text in results)
+    general = general or found_nothing(results)  # nothing of his found: no record for its figures to be held to
     # the library had nothing and said to answer from what she knows (no packs yet): there's no text to hold its
     # figures to, so none are "invented" (the live sweep, 2026-11-26: every potato depth was refused)
     wrong = invented_numbers(said, sources, prompt, strict) if said.strip() and not general else set()
