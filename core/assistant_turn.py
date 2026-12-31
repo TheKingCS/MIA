@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 553: bread (the model's): core/kitchen_making's new Dutch oven row, and its older no-yeast,
+    # proofed and bread-done rows; a biscuit recipe stays the model's
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|bake) bread without yeast|how (?:do|can) (?:i|we) (?:make|bake) bread in (?:a |the |my )?dutch oven|what (?:internal )?temp(?:erature)? should (?:the |my )?bread be when (?:it'?s|it is) done|how (?:do|can) (?:i|we) (?:know|tell) (?:if|when) (?:my |the )?dough (?:has|is) proofed(?: enough)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 552: chainsaws (the model's): core/equipment_rules' dull-chain row, which now says why a sharp one
+    # cuts crooked
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:my |the )?chain ?saw (?:cuts|is cutting|keeps cutting|pulls|is pulling) (?:crooked|to (?:one|the) side|to the (?:left|right)|at an angle)\s*[?.!]*\s*$", re.I), True),
     # sweep 551: the well (the model's): core/water_system's new flooded-well row and its older filter row;
     # insulating a pump house is core/house_fixes'
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we) drink (?:the )?(?:water )?from (?:my |the |our )?well after (?:a |the )?flood(?:ing)?|is (?:my |the )?well water (?:safe|ok|okay) (?:to drink )?after (?:a |the )?flood(?:ing)?|how (?:do|can) (?:i|we) change (?:a |the |my )?whole[- ]house (?:water )?filter)\s*[?.!]*\s*$", re.I), True),
