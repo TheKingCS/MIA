@@ -103,6 +103,8 @@ his threshold. To score a sheet, fill in each criterion from the transcript, the
   - storm_ready plus weather_for_my_plans for "frozen pipes".
   - practice_today for "next ESP32 lesson".
 - Full list: `C03-T01-results.md`. The historical figure was 307 of 316 (2026-12-07).
+- **Pass mark (2026-12-31):** Zac set it at 95% (301 of 316) after this score had been seen, since none was written
+  before the run. 306 of 316 passes it.
 
 ## Files
 

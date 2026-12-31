@@ -28,7 +28,7 @@ TEST_RESULTS.md when it runs. Status words: passed, failed, blocked (can't run y
 
 | ID | Test | Module | Points | Where it runs | Status |
 |---|---|---|---|---|---|
-| C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | run, 306 of 316; waits on a threshold |
+| C03-T01 | Picks the right tool on the 316-case model bench (live model) | `core/model_bench.py` | 25 | Zac's PC | passed, 306 of 316 (pass mark 95%, set after the run) |
 | C03-T02 | Rejects bad tool arguments before anything runs | `core/assistant_tools.py` | 15 | cloud (no hardware) | passed |
 | C03-T03 | Chains three tools, passing results between them | `core/job_steps.py` | 15 | Zac's PC | failed (0 of 4) |
 | C03-T04 | Reports a failed tool as failed; never claims a write that didn't happen | `core/assistant_tools.py` | 20 | Cloud (scripted model) | passed |

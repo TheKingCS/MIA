@@ -216,8 +216,9 @@
       "module": "core/model_bench.py",
       "points": 25,
       "environment": "Zac's PC",
-      "status": "not_run",
-      "evidence": "Run, waiting on Zac's threshold (none was written): 306 of 316 right (29 in code). core.model_bench.run, all 316 cases, commit 6e008d4d on ccr-3cbebc99-nsf0wz, Zac's PC, qwen2.5:14b through Ollama (num_ctx 32768, temperature 0), 2026-12-30; docs/qa/live/C03-T01-results.md"
+      "status": "passed",
+      "evidence": "306 of 316 right (96.8%) against the pass mark of 95%, which Zac set on 2026-12-31 (\"Yes, 95%\") after the score was seen, because none had been written before the run. Live model qwen2.5:14b on Zac's PC through core.model_bench.run with all 316 cases in data/model_bench_cases.json, commit 6e008d4d on ccr-3cbebc99-nsf0wz, 2026-12-30; docs/qa/live/C03-T01.json and C03-T01-results.md",
+      "pass_mark": "95% (301 of 316), set by Zac on 2026-12-31 after the run's score had been seen; no threshold had been written before the run"
     },
     {
       "id": "C03-T02",
