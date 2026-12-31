@@ -1451,7 +1451,8 @@ RULES = (
      "debt, find money in the budget (and sell what you don't use), and ask for a lower rate or a 0% balance transfer "
      "if your credit is good (watch the fee and the date it ends). Keep a small emergency cushion so a surprise doesn't "
      "go on a card."),
-    (r"\b(?:debt )?snowball\b|\bdebt avalanche\b|\bavalanche method\b",
+    (r"\b(?:debt )?snowball\b|\bdebt avalanche\b|\bavalanche method\b"
+     r"|\bhow (?:do|can|should) (?:i|we) (?:pay off|get out of|knock out) (?:my |our |the )?(?:debts?|credit cards?|credit card debt|loans)(?: fast| faster| quickly| quick)?\b",  # paying off debt: sweep 572
      "The debt snowball: pay the minimum on everything, and put every extra dollar on the smallest balance until it's "
      "gone; then roll that payment onto the next smallest, and so on, so the payment snowballs. It costs a little more "
      "interest than the avalanche (highest rate first), but each early win keeps people going. Either works if you "

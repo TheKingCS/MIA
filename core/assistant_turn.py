@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 572: money (the model's): core/money_rules' older debt snowball row (widened for paying off debt)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:pay off|get out of) (?:my |our )?(?:debts?|credit cards?|credit card debt)(?: fast| faster| quickly| quick)?\s*[?.!]*\s*$", re.I), True),
     # sweep 571: garden pests (the model's): core/garden_trouble's new neem row and its older hornworm row (widened)
     ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:is|'s) neem(?: oil)?|how (?:do|should) (?:i|we) use neem(?: oil)?|is neem(?: oil)? safe(?: for (?:my )?(?:garden|plants|vegetables|tomatoes|bees))?|what (?:eats|ate|is eating|keeps eating) (?:my |the )?tomato (?:leaves|plants?)(?: (?:overnight|at night))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 570: root crops (the model's): "when are onions ready" to core/garden_facts.harvest_when, for a garden crop
