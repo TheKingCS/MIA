@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 570: root crops (the model's): "when are onions ready" to core/garden_facts.harvest_when, for a garden crop
+    # named only (never dinner, the turkey or cookies being ready)
+    ("harvest_when", re.compile(r"^\s*(?:hey mia,? )?when (?:are|is|will) (?:my |the |our )?(?:onions?|garlic|potato(?:es)?|sweet potato(?:es)?|carrots?|tomato(?:es)?|"
+                                r"beans|peppers?|squash|pumpkins?|melons?|watermelons?|corn|sweet corn|cucumbers?|beets?|radish(?:es)?|cabbages?|broccoli|"
+                                r"peas|leeks?|turnips?|eggplants?|okra|parsnips?|cantaloupes?) (?:be )?ready(?: to (?:harvest|pick|dig|pull))?\s*[?.!]*\s*$", re.I), True),
     # sweep 569: the car (the model's): core/truck_facts' older squealing-belt (widened) and cabin-filter rows
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what does (?:a |my |the )?squealing belt mean|why (?:is|does) (?:my |the )?(?:car |truck )?belt (?:squealing|squeal|squeaking|squeak)|how (?:do|can|should) (?:i|we) (?:change|replace) (?:a |the |my )?cabin (?:air )?filter)\s*[?.!]*\s*$", re.I), True),
     # sweep 568: homemade food (the model's): core/kitchen_making's older bone-broth row (widened for keeping it)
