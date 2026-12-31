@@ -5,6 +5,7 @@
 .st-start { margin-bottom: var(--gap); }
 .st-theme { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; }
 .st-theme small { font-size: var(--label-size); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--text-faint); }
+.st-theme.on small { color: var(--text-dim); }  /* the picked theme's label on its lit chip reads at 4.5:1 (C12-T03) */
 .st-swatch { width: 14px; height: 14px; border-radius: 50%; }
 .st-grid { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .st-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px; position: sticky; top: 12px; min-width: 0; }

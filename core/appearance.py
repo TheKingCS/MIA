@@ -173,10 +173,13 @@ def readability_problems(theme: dict) -> list[str]:
 
 def compose(theme: dict, scheme_id: str) -> dict:
     """Pure logic. The theme with the scheme's tokens over its own (a copy; "theme" leaves it as it is; on a light theme
-    the accents' darker shades), and the scheme named on it (`scheme`) for the page and the Studio."""
+    the accents' darker shades), the scheme named on it (`scheme`) for the page and the Studio, and, apart from its
+    tokens, the inks that keep its accent readable once the scheme is over it (`inks`, core/themes.readable_inks: text
+    on an accent fill, text drawn in the accent; web/shell.js sets them with the tokens)."""
     out = dict(theme, tokens=dict(theme.get("tokens", {})))
     light = bool(theme.get("light"))
     out["tokens"].update(scheme_tokens(scheme_id, light))
+    out["inks"] = themes.readable_inks(out["tokens"], light)
     out["scheme"] = scheme_id if scheme_id in SCHEMES else DEFAULT_SCHEME
     if scheme_id in SCHEMES and out.get("room"):
         out["room"] = dict(out["room"], accent=scheme_colours(scheme_id, light)[0])  # the room's light follows it
