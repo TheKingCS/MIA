@@ -1627,6 +1627,7 @@ HENS = (
      "frostbite. Open it again in the morning once it's light."),
     # winter (a winter sweep two, 2026-12-11), first
     (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b"
+     r"|\bshould (?:i|we) heat (?:my |the |our )?(?:chicken )?coop\b"  # sweep 561
      # sweep 336: "should I give the chickens a heat lamp" (the model's)
      r"|\bshould (?:i|we) (?:give|get|put|use) (?:the |my |our )?(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:heat lamps?|heaters?)\b",
      "Chickens don't need heat in winter: cold-hardy breeds stay warm by fluffing their feathers and roosting together, "

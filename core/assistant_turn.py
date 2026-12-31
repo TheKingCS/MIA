@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 561: the coop (the model's): core/animal_facts' older bedding, deep litter, hardware cloth and no-heat rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)? (?:the )?(?:best )?bedding (?:is )?(?:best |good )?(?:for|in) (?:a |the |my )?(?:chicken )?coop|how (?:do|should) (?:i|we) do (?:the )?deep litter(?: method)?|what size hardware cloth (?:for|on|should (?:i|we) use (?:for|on)) (?:a |the |my )?(?:chicken )?(?:run|coop)|should (?:i|we) heat (?:my |the |our )?(?:chicken )?coop(?: in (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 560: homemade goods (the model's): core/kitchen_making's new vanilla extract row
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) make (?:my own |homemade )?vanilla (?:extract|essence)\s*[?.!]*\s*$", re.I), True),
     # sweep 559: bees (the model's): core/animal_facts' new beginner-bees row, its older starting-with-bees (widened
