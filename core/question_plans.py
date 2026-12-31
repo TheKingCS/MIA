@@ -24,6 +24,9 @@ Without the embedding model (the phone) each plan's own words decide.
 A how-to or a plan asked for ("how should I move the hens across the property?", `asks_how`) whose sheet holds only
 what's missing is no question about his records: the model gives the steps (the C01-T02 live run, D-031).
 
+A change asked for beside the question ("... and put the first one on my calendar", `asks_change`) is no plan's: plans
+only read, so the model takes the turn with her tools (D-028).
+
 Facts come from MIA's own lookups (the Assistant's registry), so a plan
 says exactly what the matching tool would, and a fix to a tool fixes
 the plan too.
@@ -1893,10 +1896,25 @@ def asks_how(prompt: str) -> bool:
     return bool(_ASKS_HOW.search(prompt or ""))
 
 
+# A change asked for beside the question ("... and put the first one on my calendar", "add it to my list"): a plan
+# only reads, so the turn is the model's, with her tools (the C03-T03 re-run, 2026-12-31, D-028: "put the first one on
+# my calendar" had gone to the open-loops plan, which said she doesn't manage his calendar).
+_ASKS_CHANGE = re.compile(r"\b(?:put|add|schedule|book|set up|create|make|move|save|log|write)\b[^.?!]{0,80}?\b(?:on|to|in|"
+                          r"into)\s+(?:my|the|our)\s+(?:calendar|list|tasks?|schedule|reminders?|notes?|planner|log)\b|"
+                          r"\bremind me\b|\bsave (?:a |it |that |this )?note\b|\badd (?:a |an )?(?:note|task|event|reminder)\b",
+                          re.I)
+
+
+def asks_change(prompt: str) -> bool:
+    """Pure logic. Whether the words ask for a change beside any question ("put the first one on my calendar")."""
+    return bool(_ASKS_CHANGE.search(prompt or ""))
+
+
 def request(context, conversation, prompt: str, today: Optional[date] = None) -> Optional[tuple[list, Sheet]]:
     """The model request for a question a plan answers: (messages, the
     sheet), or None (then the normal turn runs). Never in a personal
-    mode or the journal: those stay a conversation, and never for a
+    mode or the journal: those stay a conversation, never when a change
+    is asked for beside the question (`asks_change`, D-028), and never for a
     message that leans on what was said in this chat and follows no plan
     (core/conversation_state.leans_on_chat, D-026): the model answers it
     with the conversation, which no plan reads, and never for a how-to
@@ -1906,6 +1924,8 @@ def request(context, conversation, prompt: str, today: Optional[date] = None) ->
     plan) has it last in the system message, after the sheet."""
     if conversation is not None and _personal(conversation):
         return None
+    if asks_change(prompt):
+        return None  # a change asked for beside the question: the model's, with her tools (D-028)
     from core import conversation_state
 
     # A short follow-up to the last plan ("why?", "what if I paid $300?", "what about last month?"):

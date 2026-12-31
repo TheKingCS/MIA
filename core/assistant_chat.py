@@ -7,7 +7,8 @@ The pure, non-Qt logic for one Assistant chat turn — moved here from
 docs/ROADMAP.md) once the sidebar chat in `gui/character_panel.py`
 needed the exact same request-building and tool-call-safety logic as
 the full-screen Assistant module. A plan or a breakdown asked for (`asks_for_plan`) is given whole, with what's assumed
-said and nothing saved unasked (`PLAN_NOTE`, D-031, D-032). A how-to question is held to her own
+said and nothing saved unasked (`PLAN_NOTE`, D-031, D-032). A question about what he told her in this chat
+(`asks_what_he_said`) is answered from the chat, with no tools offered (D-026). A how-to question is held to her own
 help pages only when it's about using her (`about_mia`): "how do I add
 a bill?" is; "how do I purify creek water?" is about the world, so it
 gets her tools (the offline library) and her own knowledge. `gui/` may import `core/` directly
@@ -868,6 +869,25 @@ def asks_for_plan(prompt: str) -> bool:
     return bool(_ASKS_FOR_PLAN.search(prompt or ""))
 
 
+# "What size did I say?", "what soil reading did I give you?": a question about what he told her in this chat is
+# answered from the chat, so no records tool is offered (the C01-T05 re-run, 2026-12-31, D-026: the Library's 8 by 10
+# shed had answered "what size did I say", and a soil reading he gave had been looked for in the plans).
+_WHAT_HE_SAID = re.compile(r"\bwhat (?:[\w'-]+ ){0,3}did i (?:say|tell you|mention|give you|pick|choose|decide on|want|"
+                           r"settle on)\b|\bwhat (?:[\w'-]+ ){0,3}(?:did|have) i (?:told|given) you\b|"
+                           r"\bremind me what i (?:said|told you)\b", re.I)
+SAID_HERE_NOTE = ("They're asking what they told you earlier in this conversation: answer from the conversation above, "
+                  "in their own figures and words. If it isn't there, say you don't see it in this chat.")
+
+
+def asks_what_he_said(conversation, prompt: str) -> bool:
+    """Pure logic. Whether the words ask what he told her earlier in this chat, with something earlier to read."""
+    if not _WHAT_HE_SAID.search(prompt or ""):
+        return False
+    said = str(prompt or "").strip()
+    return any(getattr(m, "role", "") == "user" and str(getattr(m, "content", "") or "").strip() != said
+               for m in getattr(conversation, "messages", None) or [])
+
+
 def build_chat_request(context, conversation: "Conversation", prompt: str) -> tuple[list[dict], list[dict]]:
     """
     Decides whether `prompt` looks like an action request and builds
@@ -907,7 +927,8 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
     The turn's note names the tools the followed question brought, the only lookups its words may go to.
     A chat in a project (core/conversation_manager.ChatProject) has the project's name, instructions and files' text added to its system message (project_note).
     What fell out of the history window is named in the system message, the messages on what's asked now among them
-    (core/conversation_state.earlier_topics with the prompt, D-026).
+    (core/conversation_state.earlier_topics with the prompt, D-026). A question about what he told her in this chat
+    (`asks_what_he_said`) is offered no tools and is told to answer from the chat (`SAID_HERE_NOTE`).
     A plan or a breakdown asked for (`asks_for_plan`) gets `PLAN_NOTE`: the whole plan now, assumptions said,
     nothing saved unasked (D-031, D-032).
     """
@@ -989,12 +1010,15 @@ def build_chat_request(context, conversation: "Conversation", prompt: str) -> tu
         system += "\n\nIn this person's own words: " + "; ".join(
             f"“{p['said']}” means {p['meaning'] or p['tool']}" for p in said) + "."
     system += project_note(context, conversation, prompt)  # the project this chat is in: its instructions (2026-12-08)
+    said_here = conversation is not None and asks_what_he_said(conversation, prompt)
+    if said_here:
+        system += "\n\n" + SAID_HERE_NOTE  # what he said is in the chat, never in a records tool (D-026)
     messages = [{"role": "system", "content": system}]
     messages.extend({"role": m.role, "content": m.content} for m in history)
     messages.append({"role": "user", "content": llm_prompt})
 
     tools = []
-    if is_action_request and context.assistant_actions is not None:
+    if is_action_request and context.assistant_actions is not None and not said_here:
         # Domain-scoped, not the full registry — see
         # core/assistant_actions.py's docstring on why (tool-count
         # scaling has caused real live-model-only interference bugs;
