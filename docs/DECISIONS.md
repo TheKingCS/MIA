@@ -4357,3 +4357,19 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   doesn't get around a site's check. So machines other than cars need SearXNG running (docs/ONLINE_LOOKUP.md); until
   then they get what's typical, and she looks again each day.
 - Related: DEC-0053, DEC-0125, DEC-0131, DEC-0153, DEC-0156
+
+### DEC-0308: Her coder runs commands from a short safe list, and what she fails becomes homework
+- Status: APPROVED as direction (Zac, 2026-12-30: "MIA needs to be able to run commands but in a safe way that doesn't
+  break her if she does something wrong. Also when she fails a test what kind of help is she getting to do better next
+  time, she needs like homework or something, and structure to follow"). The details below are Claude's.
+- Proposed by: zac, 2026-12-30
+- Amends: DEC-0074 (her coder had no tools at all), DEC-0100 (a failed exercise was thrown away with a two-sentence note).
+- Decision: her local coder works in steps and may run four commands in its lab copy: one test file, the documentation
+  rules, read a file, search (`core/coder_bench.py`). There is no shell. Code checks each argument, undoes anything a
+  command changed, ends one that runs too long, gives it no keys, and refuses an edit that adds deleting files, starting
+  programs, the network or a path outside MIA. It stops mistakes; it is not a sandbox against an attacker.
+  Each exercise she fails becomes homework (`core/night_homework.py`): her teacher's diagnosis and a worked example, a
+  smaller drill, the same exercise again, and a week later a new one with no help, which is what counts as learned.
+  Homework comes first each night, two at most, and isn't in her marks. Three failures at a step park it for something
+  smaller. Both files are on the lab's protected list. Teacher calls a night go from 8 to 10.
+- Related: DEC-0058, DEC-0074, DEC-0100, DEC-0107, DEC-0112

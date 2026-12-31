@@ -8,6 +8,7 @@ Night School from the command line (DEC-0100, core/night_school.py).
     python -m tools.night_school run        a night now (MIA's daily check starts one at 01:30 by itself)
     python -m tools.night_school plan       what she'd study tonight and why, without running anything
     python -m tools.night_school coverage   which processes have a loop, and which don't yet (DEC-0101)
+    python -m tools.night_school homework   what she failed and is working back through (DEC-0308)
     python -m tools.night_school curriculum where she stands in each area of computing (DEC-0107)
 """
 
@@ -17,7 +18,7 @@ import sys
 
 
 def main(argv: list[str]) -> int:
-    """Runs one command (the latest night by default)."""
+    """Runs one command, homework among them (the latest night by default)."""
     from core import loop_coverage, loops, night_school
 
     if hasattr(sys.stdout, "reconfigure"):
@@ -35,10 +36,19 @@ def main(argv: list[str]) -> int:
         print(f"The plan's next step: {step['number']}. {step['title']}" if step else "The plan has no step left.")
         areas = night_school.self_assessment(loops.summary(None, "device"),
                                              dev_ledger.ledger().get("ollama-coder", {}), night_school.report_card(),
-                                             loop_coverage.report()["counts"].get("todo", 0))
+                                             loop_coverage.report()["counts"].get("todo", 0),
+                                             night_school.recent_picks())
         print("What she'd choose:")
         for a in areas[:8]:
             print(f"  {a['area']}: {a['why']}")
+        return 0
+    if command == "homework":
+        work = night_school.summary()["homework"]
+        print("Homework: " + (", ".join(f"{n} {step}" for step, n in sorted(work["counts"].items())) or "none yet") + ".")
+        for i in work["open"]:
+            print(f"  {i['id']} {i['step']}, due {i['due']}: {i['title']}" + (f" ({i['tries']} tries)" if i["tries"] else ""))
+        for h in work["habits"]:
+            print(f"  Usual mistake ({h['times']}): {h['what']}")
         return 0
     if command == "curriculum":
         from core import curriculum

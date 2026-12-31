@@ -1,6 +1,7 @@
 """Night School (DEC-0100, core/night_school.py): she chooses what to study, her teacher sets exercises
 with a test that fails first, code grades her, the teacher's lesson comes back the next time, practice never
-merges, and her picks are scored against her teacher's before she's trusted to choose."""
+merges, and her picks are scored against her teacher's before she's trusted to choose, and a pick
+that isn't moving gives way to the next."""
 
 import json
 from datetime import datetime, timedelta
@@ -36,6 +37,27 @@ def test_what_she_chooses_and_why():
     assert areas[0]["area"] == "loop dev.knowledge"
     assert [a["area"] for a in areas][1:3] == ["skill engine changes", "skill screens"]
     assert areas[-1]["area"] == "loop coverage" and not any(a["area"] == "skill reviewing" for a in areas)
+
+
+def test_she_moves_on_from_a_pick_that_isnt_moving(tmp_path):
+    """Every night of December 2026 went to one loop she couldn't change: each recent night on it now ranks it lower."""
+    progress = [{"id": "dev.stuck", "what": "stuck tasks", "state": "below", "why": "4 is above 0"},
+                {"id": "dev.suite", "what": "failing tests", "state": "below", "why": "3 is above 0"}]
+    store = DevStore(tmp_path / "nights")
+    picks = []
+    for i in range(4):
+        area = ns.self_assessment(progress, {}, {}, picked=ns.recent_picks(store))[0]["area"]
+        picks.append(area)
+        store.append({"at": f"2026-12-{i + 1:02d}T01:30:00", "her_pick": {"area": area}, "lessons": []})
+    assert picks == ["loop dev.stuck", "loop dev.suite"] * 2
+
+
+def test_a_lesson_she_cant_follow_isnt_given_back_to_her(tmp_path):
+    store = DevStore(tmp_path / "nights")
+    store.append({"at": "2026-12-01T01:30:00", "lessons": [
+        {"skill": "screens", "note": "Load themes.css after tokens.css."},
+        {"skill": "screens", "note": "Run `python -m core.code_atlas` before you finish."}]})
+    assert ns.notes_for("screens", store) == ["Load themes.css after tokens.css."]
 
 
 def exercise(**kw):

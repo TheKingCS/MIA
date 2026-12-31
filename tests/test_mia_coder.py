@@ -91,6 +91,18 @@ def test_a_passage_with_its_spacing_wrong_is_still_found_once():
     assert mia_coder.locate(exact, "return 1") == (exact.index("return 1"), exact.index("return 1") + 8)
 
 
+def test_a_long_passage_missing_a_blank_line_is_found_and_a_missing_real_line_is_named():
+    """Night School, 2026-12-30: her edits to whole functions kept missing, and she wasn't told why."""
+    text = "import a\n\ndef f():\n    x = 1\n    \n    # why\n    y = 2\n\n    return y\n\n\nend = 1\n"
+    start, stop = mia_coder.locate(text, "def f():\n    x = 1\n    # why\n    y = 2\n    return y")
+    assert text[start:stop] == "def f():\n    x = 1\n    \n    # why\n    y = 2\n\n    return y"
+    short = "def f():\n    x = 1\n    y = 2\n    return y"
+    assert mia_coder.locate(text, short) is None  # never quietly deleted
+    assert "left out this line" in mia_coder.why_not_found(text, short, False)
+    assert "# why" in mia_coder.why_not_found(text, short, False)
+    assert mia_coder.locate("a\n\nb\na\nb\n", "a\n\n\nb") is None  # two of them, blank lines aside
+
+
 def test_her_edit_lands_on_the_one_matching_row(repo):
     (repo / "core" / "table.md").write_text("| a.b  | one   |\n| c.d  | two   |\n")
     said = mia_coder.coder(reply({"core/table.md": ("| a.b | one |", "| a.b | ONE |")}))(

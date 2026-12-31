@@ -96,7 +96,7 @@ REGISTRY: dict[str, Retention] = {
             "device", _DEVICE, False),
     **_many("""activity.jsonl agents.json council.jsonl doc_baseline.json inspections.json known_failures.json
         loop_coverage.json night_school.json parity.json review_lessons.json
-        dependency_audit.json own_proposals.json self_merges.json self_repairs.json proposals.json""",
+        dependency_audit.json own_proposals.json homework.json self_merges.json self_repairs.json proposals.json""",
             "mia", _MIA, False),
     **_many("config.json default_config.json", "config", ("until changed", "reset to the defaults"), False),
 }

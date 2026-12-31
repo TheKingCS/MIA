@@ -5,6 +5,13 @@
 session. Last updated: 2026-12-30 (the Valley look), by
 claude.*
 
+**2026-12-30: MIA's coder can run its own tests, and failures become homework (DEC-0308).** Four safe commands in her lab
+copy, no shell; each failure gets a diagnosis, a drill, a redo and a later check. Tried live with her model and teacher,
+not yet on a real night.
+
+**2026-12-30: Night School's grading fixed.** Her December lessons were failing on the generated atlas, which she has no
+tools to regenerate; the lab does it now, and she moves on from a pick that isn't moving. Not yet seen on a real night.
+
 **2026-12-30: a new asset gets its maintenance schedule by itself (DEC-0307)**, from the carmaker's published intervals for
 its year, with the source on its page and one Undo. Machines other than cars wait on SearXNG, which isn't set up on this
 PC, and get typical intervals until then.
