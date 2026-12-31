@@ -60,6 +60,9 @@ _ASKING = {"how", "often", "should", "what", "when", "need", "does", "long", "mu
            "and", "one", "ever", "mine", "our", "its", "they", "them", "say", "said", "know", "tell", "want", "add"}
 # one part said two ways ("the furnace filter" is his Replace HVAC Filter)
 _SAME_PART = {"hvac": "furnace"}
+# a word that names its own part: said and missing from a task's title (and its thing's name), that task is never his
+# words' (sweep 554: "replace my wiper blades" had been his Riding Mower's Sharpen Blades)
+_OWN_PART = {"wiper", "windshield", "headlight", "taillight", "bulb"}
 
 
 def task_named(context, words: str):
@@ -67,7 +70,8 @@ def task_named(context, words: str):
     clear match; (None, None) otherwise. A task is never his words' when he said a job word its title hasn't AND its
     title has a word he didn't say (the review, 2026-12-02: "brake fluid" had been his Brake Pads, "furnace filter" his
     truck's Air Filter), while a title's extra word alone is fine ("change the oil" is his Change Oil and Filter,
-    "rotate the tires" his Tire Rotation: the second review); "hvac" and "furnace" are one part."""
+    "rotate the tires" his Tire Rotation: the second review); "hvac" and "furnace" are one part. A part word of its
+    own (`_OWN_PART`: wiper, windshield, a bulb) his title and thing don't have rules the task out (sweep 554)."""
     maint = getattr(context, "maintenance", None)
     if maint is None:
         return None, None
@@ -80,6 +84,8 @@ def task_named(context, words: str):
             extra = said - own - _words(asset.name) - _ASKING
             if extra and own - said:
                 continue  # "brake fluid" against Brake Pads: another job on the same part
+            if (said & _OWN_PART) - own - _words(asset.name):
+                continue  # "wiper blades" against Sharpen Blades: another part
             thing = len(said & _words(asset.name))
             got = hits * 2 + thing if hits else 0
             if got > score:
@@ -184,6 +190,11 @@ _CAR_OIL = ("Most cars and trucks today: every 5,000 to 7,500 miles on synthetic
 # the usual interval for a job on a thing, checked in order (the most exact first): (the thing, the job or None for
 # any, the answer). Typical guidance, said as that; the thing's manual comes first.
 TYPICAL = (
+    # sweep 554: wiper blades (the model's, after "replace my wiper blades" stopped being the mower's blades)
+    (r"\bwipers?\b|\bwiper blades?\b", None,
+     "Wiper blades: about every 6 to 12 months, sooner when they streak, skip, chatter or squeak, or the rubber is "
+     "cracked or split; hot sun and an icy winter both wear them faster. Lift them off the glass before an ice "
+     "storm, and never run them on a frozen windshield." + _ADD),
     (r"\bchain ?saws?\b|\bbar\b", r"\bbar oil\b",
      "A chainsaw's bar oil: the reservoir filled at every fill-up of gas (it's sized to run out about when the fuel "
      "does); if the bar runs dry and smokes, check the oiler hole is clear."),
