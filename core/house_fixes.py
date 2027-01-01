@@ -405,7 +405,7 @@ RULES = (
      "is most of it), then a dry silicone spray, not oil. Still heavy: the rollers. Turn the adjusting screws at the "
      "bottom of each end of the door (behind small caps) to lift it off the track evenly. Rollers that are worn, flat "
      "or cracked lift out with the door (two people, it's heavy) and are cheap to replace."),
-    (r"\bwindows?\b[^?]*\b(?:won'?t (?:open|go up|slide|budge|move)|stuck (?:shut|closed)|painted shut|hard to (?:open|lift|raise))\b",
+    (r"\bwindows?\b[^?]*\b(?:won'?t (?:open|go up|slide|budge|move)|stuck (?:shut|closed)|painted shut|hard to (?:open|lift|raise))\b|\bunstick\b (?:a |my |the )?windows?\b",  # unstick: sweep 586
      "A window that won't open: painted shut is most common. Run a utility knife or a paint zipper along every seam "
      "between the sash and the frame, inside and out, then tap the sash upward with the heel of your hand or a block. "
      "Once free, clean the tracks, rub on candle wax or dry silicone, and check the locks are open and no screw or nail "
@@ -2007,6 +2007,13 @@ INTERIOR = (
      "weight do it from the elbow rather than the wrist. Hold the hammer near the end of the handle. A bigger or "
      "thicker nail for hardwood, or drill a small pilot hole (a little thinner than the nail) in oak, near an end, or "
      "in old dry lumber; rubbing the tip on wax or soap helps. Pull a bent one with the claw over a scrap block."),
+    # sweep 586: a picture hung level (it went to the model); a heavy one keeps the row after
+    (r"^(?![^?]*\bheavy\b)[^?]*\bhang\w*\b (?:a |my |the |some )?(?:pictures?|frames?|photos?|paintings?|art)\b[^?]*\b(?:level|straight|even)\b",
+     "Hanging a picture level: the middle of it about 57 in off the floor (eye level; a little lower over a couch, "
+     "about 8 to 10 in above its back). Pull the wire taut to its peak and measure from there to the top of the frame: "
+     "the nail goes that far below where the top should be. Two nails or hooks a few inches apart, marked with a level "
+     "on painter's tape, keep it from tipping; a picture hook goes in at its own angle. A bit of putty or a bumper on "
+     "the bottom corners stops it sliding crooked."),
     (r"\bhang\w*\b[^?]*\bheavy (?:mirror|picture|art|frame|tv|shelf)\b",
      "Hanging something heavy: into a stud with wood screws when you can. Between studs in drywall: toggle bolts "
      "(snap toggles hold 50 lb or more each in 1/2 in drywall); never plastic anchors for weight. A French cleat (two "

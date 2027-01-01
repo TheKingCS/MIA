@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 586: house repairs (the model's): core/house_fixes' new row for a picture hung level, its older painted shut
+    # window row (widened)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) hang (?:a |my |the |some )?(?:pictures?|frames?|photos?|paintings?) (?:level|straight|evenly)|"
+                             r"how (?:do|can) (?:i|we) unstick (?:a |my |the )?windows?)\s*[?.!]*\s*$", re.I), True),
     # sweep 585: the freezer (the model's): core/kitchen_making's older row for freezing bread
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we|you) freeze|can (?:i|you|we) freeze) (?:a |the |my |homemade |fresh )?(?:loaf of )?(?:bread|loaves)\s*[?.!]*\s*$", re.I), True),
     # sweep 584: fishing (the model's): core/woods_rules' older rows for minnows, line and trout (widened), and
