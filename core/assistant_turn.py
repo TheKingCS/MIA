@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 592: laundry (the model's): wool in the dryer, core/house_fixes' new row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can|should|do) (?:i|we|you) (?:put|dry|tumble dry) (?:a |my |the |this |that )?(?:wool|woolen|merino|cashmere)(?: \w+)? (?:in (?:the |a )?dryer|in the tumble dryer)\s*[?.!]*\s*$", re.I), True),
     # sweep 591: computer and phone help (the model's): core/tech_help's new rows for a VPN and forwarding an email
     ("tech_help", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) a vpn|what does a vpn do|do (?:i|we) need a vpn|should (?:i|we) (?:use|get) a vpn|"
                              r"how (?:do|can) (?:i|we) forward (?:an |a |this |that |the )?(?:e-?mail|message)(?: in (?:gmail|outlook))?)\s*[?.!]*\s*$", re.I), True),

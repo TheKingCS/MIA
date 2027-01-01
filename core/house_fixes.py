@@ -3630,6 +3630,12 @@ CLEANING = (
      "wrung, or it felts and shrinks. Soak 10 to 15 minutes, swish gently, rinse in water the same temperature, press "
      "the water out, roll it in a towel, and dry it flat in shape, out of sun and heat. A machine only on its wool or "
      "hand-wash cycle, in a mesh bag. Wool needs washing rarely: air it out between wears."),
+    # sweep 592: wool in the dryer (it went to the model)
+    (r"\b(?:wool|woolen|woollen|merino|cashmere)\b[^?]*\b(?:dryer|tumble ?dr\w*|dry it in)\b|\b(?:dryer|tumble ?dr\w*)\b[^?]*"
+     r"\b(?:wool|woolen|woollen|merino|cashmere)\b",
+     "Wool in the dryer: no, not on heat: heat and tumbling felt it and it shrinks for good. Press the water out, roll "
+     "it in a towel, and dry it flat in shape, away from heat and sun. Only a label that says tumble dry (some "
+     "superwash wool) can go in, on low or no heat. Wool dryer balls are the exception: they're made to go in."),
     (r"\bclean\w*\b (?:a |my |the )?dishwasher\b",
      "Cleaning a dishwasher, monthly: pull out and rinse the filter in the bottom (twist it out; most need it), scrub it "
      "with dish soap and a brush, and clear the spray arms' holes with a toothpick. Then an empty hot cycle with a cup "
