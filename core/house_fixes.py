@@ -3114,7 +3114,7 @@ LAUNDRY_TWO = (
 # filter, pillows, sheets and a kettle. Checked before the exclusion, with `CLEANING`.
 CLEANING_TWO = (
     # a forty-eighth mixed sweep, 2026-12-15: pests and cleaning said as they are
-    (r"\bshowers?\b[^?]*\b(?:has|have|got|is|are) (?:mildew\w*|moldy|mold\w*|black spots)\b|\bmildew\w*\b[^?]*\bin (?:the |my |our )?shower\b",
+    (r"\bshowers?\b[^?]*\b(?:has|have|got|is|are) (?:mildew\w*|moldy|mold\w*|black spots)\b|\bmildew\w*\b[^?]*\b(?:in|out of|off|from) (?:the |my |our )?(?:shower|tub|bathtub)\b",  # out of: sweep 581
      "Mildew in the shower: spray it with white vinegar (or a bathroom cleaner), let it sit an hour, scrub and rinse. "
      "For black stains left behind, a mix of 1 part bleach to 10 of water on a sponge, with the fan on and gloves, and"
      " never with vinegar or ammonia (that makes a toxic gas). To keep it off: run the fan 20 minutes after every "
