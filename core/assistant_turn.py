@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 583: cooking (the model's): core/kitchen_making's older rows for a steak, roasting and bacon in the oven
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should) (?:i|we|you) (?:cook|grill|pan[- ]?fry|fry) (?:a |the |my )?steaks?(?: for (?:rare|medium(?:[- ]rare|[- ]well)?|well(?:[- ]done)?))?|"
+                              r"how long (?:do|should) (?:i|we|you) roast (?:the |my )?(?:potatoes|carrots|vegetables|veggies|root vegetables)|"
+                              r"how long (?:do|should) (?:i|we|you) (?:cook|bake) (?:the |my )?bacon in the oven)\s*[?.!]*\s*$", re.I), True),
     # sweep 582: a car (the model's): core/truck_facts' older rows for worn brakes (widened) and clicking on a turn
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) (?:if|when|whether) (?:my |the |our )?(?:car'?s? |truck'?s? )?brake(?:s| pads) (?:are (?:bad|worn|going|shot)|need (?:replacing|to be replaced|work|changing))|"
                               r"why (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep) (?:making a clicking (?:noise|sound)|click(?:ing)?) when (?:i |it )?turns?(?: the wheel)?)\s*[?.!]*\s*$", re.I), True),
