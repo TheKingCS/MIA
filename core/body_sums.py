@@ -245,6 +245,12 @@ RULES = (
      "A cough at night: a spoon of honey before bed (never to a baby under 1), your head raised on an extra pillow, a "
      "humidifier or a steamy shower, and warm drinks. A doctor for a cough past 3 weeks, coughing blood, wheezing, "
      "fever, or shortness of breath."),
+    # sweep 587: a daytime cough asked about (it went to the model); at night keeps the row before
+    (r"^(?![^?]*\b(?:night|sleep|bed|baby|infant|dog|cat|horse|goat|chickens?|calf|cow)\b)[^?]*\bwhat (?:helps|is good for|(?:can|should) (?:i|we) (?:take|do|use) for)\b[^?]*\bcough\w*\b",
+     "A cough: honey in warm tea or a spoonful on its own (never to a baby under 1), plenty of warm fluids, steam from "
+     "a shower or a humidifier, and lozenges for a tickle. From the pharmacy, dextromethorphan quiets a dry cough and "
+     "guaifenesin loosens a wet one; read the label. A doctor for one past 3 weeks, coughing blood, wheezing, a high "
+     "fever, chest pain or getting short of breath; trouble breathing is your emergency number."),
     (r"\bheartburn\b|\bacid reflux\b",
      "Heartburn: smaller meals, nothing for 2 to 3 hours before bed, the head of the bed raised, and less of what sets "
      "it off (fatty food, coffee, alcohol, chocolate, spicy food); an antacid for now. Chest pain that spreads to the "

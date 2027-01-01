@@ -204,8 +204,15 @@ RULES = (
      "went in; one under the skin can be eased up first with a needle wiped the same way. Squeeze a little to let it "
      "bleed, wash it, and cover it. Get it seen if it's deep, under a nail, glass or metal you can't get all of, or it "
      "turns red, hot and swollen over the next days."),
+    # sweep 587: a jellyfish sting (it had the bee sting's "treat a sting", which is wrong for it)
+    (r"\bjelly ?fish\b[^?]*\bstings?\b|\bstung by (?:a )?jelly ?fish\b",
+     "A jellyfish sting: get out of the water, then rinse the spot with seawater, never fresh water (it can fire more "
+     "stingers); vinegar first for box jellyfish where they live. Lift off any tentacles with tweezers or a gloved "
+     "hand, not bare fingers, then soak it in water as hot as is comfortable (about 110 to 113 F) for 20 to 45 "
+     "minutes, or use an ice pack if there's no hot water, and ibuprofen for the pain. No rubbing, no urine. Call your "
+     "emergency number for trouble breathing, chest pain, a sting over a large area or on the face, or feeling faint."),
     (r"\b(?:bee|wasp|hornet|yellow ?jacket)s? stings?\b|\bstung by (?:a )?(?:bee|wasp|hornet|yellow ?jacket)\b|\b(?:treat|do "
-     r"for|do about)\b[^?]*\bstings?\b",
+     r"for|do about)\b(?![^?]*\b(?:jelly ?fish|stingrays?|scorpions?|man o'? ?war)\b)[^?]*\bstings?\b",  # not jellyfish: sweep 587
      "A bee or wasp sting: scrape a bee's stinger out sideways with a fingernail or card as soon as you can, wash it, "
      "and hold something cold on it for 10 minutes; an antihistamine or hydrocortisone cream helps the itch and "
      "swelling. Call your emergency number now (and use an epinephrine auto-injector if they have one) for trouble breathing, swelling "

@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 587: first aid (the model's): core/body_sums' new daytime cough row, core/fix_rules' new jellyfish row and
+    # its older sunburn row
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:helps|is good for) (?:with )?(?:a |my |the )?cough|what (?:can|should) (?:i|we) (?:take|do|use) for (?:a |my |the )?cough)\s*[?.!]*\s*$", re.I), True),
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we|you) treat (?:a |my |the )?(?:jelly ?fish sting|sun ?burn)|"
+                            r"what (?:do|should|can) (?:i|we|you) (?:do|put on|use) (?:for|on) (?:a |my |the )?(?:jelly ?fish sting|sun ?burn))\s*[?.!]*\s*$", re.I), True),
     # sweep 586: house repairs (the model's): core/house_fixes' new row for a picture hung level, its older painted shut
     # window row (widened)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) hang (?:a |my |the |some )?(?:pictures?|frames?|photos?|paintings?) (?:level|straight|evenly)|"
