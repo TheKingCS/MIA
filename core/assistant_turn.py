@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 584: fishing (the model's): core/woods_rules' older rows for minnows, line and trout (widened), and
+    # core/kitchen_making's for how long raw fish keeps in the fridge
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |the )?(?:minnows|bait ?fish|shiners) alive|"
+                              r"what (?:size |pound |lb )?(?:fishing )?line should (?:i|we) use for (?:bass|trout|catfish|panfish|crappie|bluegill|walleye|pike)|"
+                              r"what(?:'s| is) (?:the |a )?(?:best |good )?(?:bait|lures?) for (?:catching )?trout)\s*[?.!]*\s*$", re.I), True),
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|will|can) (?:raw |fresh )?fish (?:keep|last|stay good|be kept) in the (?:fridge|refrigerator)\s*[?.!]*\s*$", re.I), True),
     # sweep 583: cooking (the model's): core/kitchen_making's older rows for a steak, roasting and bacon in the oven
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:do|should) (?:i|we|you) (?:cook|grill|pan[- ]?fry|fry) (?:a |the |my )?steaks?(?: for (?:rare|medium(?:[- ]rare|[- ]well)?|well(?:[- ]done)?))?|"
                               r"how long (?:do|should) (?:i|we|you) roast (?:the |my )?(?:potatoes|carrots|vegetables|veggies|root vegetables)|"

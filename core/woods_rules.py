@@ -921,7 +921,7 @@ RULES = (
      "g weeds), a spinnerbait, a crankbait or a topwater popper early and late in the day. Fish near cover: weeds, l"
      "ogs, docks and drop-offs. In hot summer midday they go deep; in spring they're shallow near beds. Check your s"
      "tate's season and limits."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) catch (?:a )?trout\b|\bwhat (?:bait|lures?)\b[^?]*\btrout\b",
+    (r"\bhow (?:do|can|should) (?:i|we|you) catch (?:a )?trout\b|\bwhat (?:bait|lures?)\b[^?]*\btrout\b|\bwhat(?:'s| is) (?:the |a )?(?:best |good )?(?:bait|lures?) for (?:catching )?trout\b",  # the best: sweep 584
      "Trout: they like cold, clear, moving water: the head and tail of pools, behind rocks, under cut banks. Use lig"
      "ht line (4 to 6 lb) and a small hook. Baits: worms, salmon eggs or a bit of corn where it's allowed; lures: sm"
      "all spinners and spoons; flies where you fly fish. Approach quietly from downstream, keep your shadow off the "
