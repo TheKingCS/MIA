@@ -10,11 +10,15 @@ household routines, while "what chores can I skip today?" still does. How: direc
 
 
 def _lookup(said: str):
-    """The direct lookup these words run on a throwaway household, by name, or None."""
+    """The direct lookup these words run on a throwaway household with one chore routine, by name, or None."""
     from tests import live_model_check
 
     context = live_model_check._build_context()
-    live_model_check._seed_fixtures(context)
+    context.recurring_missions.add_template(  # one household routine, not the whole fixture set (that left "Eggs"
+        name="Laundry", objective_description_template="Laundry ({target:g}x)", base_target=2,  # behind for
+        target_increment_per_week=0, daily_reward_xp=10, weekly_bonus_reward_xp=25,  # a later grocery test)
+        start_date="2026-09-01", recurrence="weekly", category="Household",
+    )
     found = context.assistant_actions.direct_lookup(said, context)
     return found.name if found else None
 
