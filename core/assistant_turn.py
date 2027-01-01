@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 599: baking (the model's): core/kitchen_making's too-sour sourdough, bread-baking temperature and
+    # all-purpose-for-bread-flour rows (kitchen_swap's tables lack the flour, so it fell through)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) use (?:all[- ]purpose|ap|regular|plain) flour (?:instead of|for|in place of) bread flour|why is (?:my |the )?sourdough (?:bread |starter )?(?:so |too )?sour|how (?:do|can) (?:i|we) make (?:my )?sourdough less sour|"
+                               r"what (?:temperature|temp|oven temp(?:erature)?) (?:do (?:i|you) |should (?:i|you) )?(?:to )?bake (?:a )?(?:loaf of )?bread(?: at)?|how hot (?:should|do) (?:i|you) bake bread)\s*[?.!]*\s*$", re.I), True),
     # sweep 598: the car (the model's): core/truck_facts' wiper, squealing and dim headlight rows
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how often (?:do|should) (?:i|you|we) (?:need (?:new|to replace|to change) |replace |change |get new )(?:my |the )?(?:windshield )?wiper(?: blade)?s?|"
                               r"what does (?:a |the |that )?squeal(?:ing)?(?: noise| sound)? when (?:i|you) start (?:my |the )?(?:car|truck) mean|"
