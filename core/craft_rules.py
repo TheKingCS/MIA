@@ -3788,6 +3788,13 @@ MEND_HOW = (
      "A snag in a sweater: never cut it. Gently stretch the fabric around it to ease the extra yarn back into the "
      "stitches, then push the loop to the inside with a crochet hook or a needle threader, and knot it there if it's "
      "long."),
+    # sweep 578: shrinking clothes on purpose (the model's); shrinking back stays the row after
+    (r"\bhow (?:do|can|should) (?:i|we|you) shrink\b(?![^?]*\bback\b)[^?]*\b(?:shirts?|t-?shirts?|tees?|jeans|pants|"
+     r"hoodies?|sweatshirts?|cotton|clothes|a dress)\b",
+     "Shrinking clothes on purpose: cotton shrinks most. Wash it in hot water and dry it on high heat, checking after "
+     "each round, since most of the shrink comes the first time (a few percent for pre-shrunk cotton, far more for "
+     "untreated). Jeans the same. Polyester and other synthetics barely shrink; wool felts and shrinks fast and "
+     "unevenly in hot water, so go slowly with it. It won't fully come back once it's gone too far."),
     (r"\b(?:unshrink\w*|shrunk|shrank)\b[^?]*\b(?:sweater|wool)\b|\b(?:sweater|wool \w+)\b[^?]*\b(?:shrunk|shrank)\b|\b(?:shrink|stretch)\w*\b[^?]*\b(?:sweater|wool)\b[^?]*\bback\b",
      "Unshrinking a wool sweater: soak it 30 minutes in lukewarm water with a good squirt of hair conditioner or baby "
      "shampoo (it relaxes the fibers). Don't rinse: press the water out in a towel, then gently stretch it to size and "

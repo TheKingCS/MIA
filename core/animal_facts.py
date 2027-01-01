@@ -369,7 +369,8 @@ BEES_HOW = (
 )
 BEES = (
     (r"\b(?:start\w*|get\w* (?:into|started)|begin\w*|new to)\b[^?]*\bbee ?keep\w*\b|\bhow (?:do|can|should) (?:i|we) "
-     r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b",
+     r"(?:start|get started) (?:with |keeping )?(?:honey ?)?bees\b|"
+     r"\bhow (?:do|can|should) (?:i|we) (?:start|set up) (?:a |my |our |the )?(?:first )?(?:bee ?hive|honey ?bee hive|hive of bees)\b",  # a beehive: sweep 559
      "Starting with bees: join a local beekeepers' club first (a mentor and your area's timing are worth more than "
      "any book) and take its beginner class in winter. Order bees early (packages and nucs sell out by late winter) to "
      "arrive in spring as the first flowers bloom; two hives let you compare them and share frames. Gear: hives (a "
@@ -377,6 +378,14 @@ BEES = (
      "Site them in morning sun, out of the wind, near water and away from paths. Expect no honey the first year. "
      "Check your town's and state's rules (some require registering hives). Anyone allergic to stings sees a doctor "
      "about an epinephrine plan first. Ask \"how much does it cost to start a beehive?\" for the costs."),
+    # sweep 559: which bees for a beginner (the model's)
+    (r"\b(?:best|good|which|what)\b[^?]*\b(?:bee|honey ?bee)s? (?:breed|race|kind|type|strain)s?\b|\b(?:beginner|first)\b[^?]*\b(?:bee|honey ?bee)s? (?:breed|race|kind|type|strain)s?\b|"
+     r"\b(?:which|what) (?:kind of |type of )?bees\b[^?]*\b(?:beginner|start\w*|first)\b|\bitalian\b[^?]*\bcarniolan\b|\bcarniolan\b[^?]*\bitalian\b",
+     "Bees for a beginner: Italians are gentle, build up fast and make a lot of honey, but eat through stores in winter "
+     "and can rob. Carniolans are gentle too, winter on less and build up quickly in spring, but swarm readily. Both "
+     "are easy for a first year; Carniolans suit long, cold winters. Bees from a local breeder, or a survivor or "
+     "mite-resistant line (Russians, VSH), are used to your area. Buy them as a nuc if you can: a small colony with "
+     "a laying queen and drawn comb gets going faster than a package."),
     (r"\b(?:mite count|count\w* (?:the )?mites|alcohol wash|sugar roll)\b|\b(?:check|test|monitor)\w*\b[^?]*\bvarroa\b",
      "A mite count (an alcohol wash, the most accurate): take about half a cup of bees (about 300) off a brood frame, "
      "never the queen (find her, or check the frame first), into a jar with rubbing alcohol or windshield washer "
@@ -1074,7 +1083,7 @@ STOCK = (
      "hem (permethrin; ivermectin pour-on for sucking lice), then again in 2 weeks to catch the ones that hatched. F"
      "ollow the label's milk and meat withdrawal times. Good feed and minerals help; lousy animals are often run dow"
      "n."),
-    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if|when) (?:a |my |the )?(?:goat|doe) is in heat\b"
+    (r"\bhow (?:do|can|should) (?:i|we|you) (?:tell|know) (?:if |when |that )?(?:a |my |the )?(?:goat|doe) is in heat\b"  # "know my goat": sweep 565
      r"|\b(?:goats?|does?)\b[^?]*\b(?:go|come|comes|goes|coming|going) (?:into|in) heat\b|\b(?:goats?|does?)\b[^?]*\bheat (?:cycles?|season)\b"
      r"|\bis (?:my |the |our )?(?:goat|doe) in heat\b",  # when, and is she: sweep 536
      "A doe in heat (every 18 to 21 days, usually in fall and winter; lasting 12 to 36 hours): tail flagging (waggin"
@@ -1228,6 +1237,14 @@ STOCK = (
      "Signs a cow is sick: off feed, not chewing her cud, standing apart, head low, ears drooping, a dull coat, a sw"
      "ollen left side (bloat), diarrhea, coughing or fast breathing, limping, a drop in milk, or a fever (normal is "
      "about 101.5 F). A downer cow, bloat, hard breathing or calving trouble: call the vet now."),
+    # sweep 565: CD&T for goats and sheep (the model's)
+    (r"\b(?:cd ?& ?t|cdt|cd and t)\b(?![^?]*\b(?:cow|cattle|calf|calves|horse|dog|cat|pig)\b)",
+     "CD&T is the one vaccine nearly every goat and sheep gets: it protects against enterotoxemia (overeating disease, "
+     "Clostridium perfringens types C and D) and tetanus. Adults get a booster once a year, timed 4 to 6 weeks before "
+     "kidding or lambing so the colostrum protects the babies. Kids and lambs get their first shot at about 4 to 6 "
+     "weeks old (or 1 to 2 weeks if the mother wasn't vaccinated) and a booster 3 to 4 weeks later. It's given under "
+     "the skin, often in the loose skin behind the elbow or on the neck; a small lump there afterward is normal. Ask "
+     "your vet what else your area needs."),
     (r"\bhow (?:do|can|should) (?:i|we|you) give (?:a |my |the )?(?:cow|steer|calf|heifer|goat|sheep) (?:a )?(?:shot|injection|vaccine)\b",
      "Giving a shot to a cow, goat or sheep: read the label for the route (under the skin, SC, or into the muscle, I"
      "M) and dose by weight. Restrain it (a chute or headgate for cattle; a stanchion or someone holding a goat). Gi"
@@ -1618,6 +1635,7 @@ HENS = (
      "frostbite. Open it again in the morning once it's light."),
     # winter (a winter sweep two, 2026-12-11), first
     (r"\b(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:need|want)\w*\b[^?]*\b(?:heat|heater|heat lamp|heated)\b[^?]*\bwinter\b|\bdo (?:chickens?|hens) need heat\b"
+     r"|\bshould (?:i|we) heat (?:my |the |our )?(?:chicken )?coop\b"  # sweep 561
      # sweep 336: "should I give the chickens a heat lamp" (the model's)
      r"|\bshould (?:i|we) (?:give|get|put|use) (?:the |my |our )?(?:chickens?|hens?|flock|coop)\b[^?]*\b(?:heat lamps?|heaters?)\b",
      "Chickens don't need heat in winter: cold-hardy breeds stay warm by fluffing their feathers and roosting together, "
@@ -5197,7 +5215,7 @@ PETS_THREE = (
      "Puppy biting: normal, and they learn bite control from you. When teeth touch skin, say \"ouch\" and stop play "
      "for 10 to 20 seconds; give a chew toy instead and praise it for chewing that. Plenty of sleep (overtired puppies "
      "bite more) and no rough hand play. It mostly passes by 6 months; growling or hard biting at any age, a trainer."),
-    (r"\bteach\w*\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bsit\b",
+    (r"\b(?:teach|train)\w*\b[^?]*\b(?:dog|puppy|pup)\b[^?]*\bsit\b",  # "train": sweep 574
      "Teaching sit: hold a treat at its nose and move it slowly up and back over its head; as its bottom goes down, "
      "say \"yes\" and give the treat. Add the word \"sit\" once it does it every time, then fade the lure to a hand "
      "signal. A few short sessions a day, always ending on a success."),

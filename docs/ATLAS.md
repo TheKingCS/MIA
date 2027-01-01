@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3285 files, 619,281 lines; 3285 files describe themselves; 30,898 of 31,045 classes and functions are documented.
+3308 files, 620,108 lines; 3308 files describe themselves; 30,971 of 31,118 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-983 files, 344,699 lines; 14,113 of 14,191 classes and functions documented
+983 files, 344,849 lines; 14,113 of 14,191 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1289,7 +1289,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1873 files, 186,672 lines; 14,328 of 14,397 classes and functions documented
+1896 files, 187,349 lines; 14,401 of 14,470 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2016,12 +2016,15 @@
 - `tests/test_mixed_day_sweep_five_hundred.py`: tests/test_mixed_day_sweep_five_hundred.py — mixed day sweep 500, mending and the sewing machine.
 - `tests/test_mixed_day_sweep_five_hundred_and_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_eight.py — mixed day sweep 508, tools and fasteners.
 - `tests/test_mixed_day_sweep_five_hundred_and_eighteen.py`: tests/test_mixed_day_sweep_five_hundred_and_eighteen.py — mixed day sweep 518, pets and laundry.
+- `tests/test_mixed_day_sweep_five_hundred_and_eighty.py`: tests/test_mixed_day_sweep_five_hundred_and_eighty.py — mixed day sweep 580, questions about children in general.
+- `tests/test_mixed_day_sweep_five_hundred_and_eighty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_eighty_one.py — mixed day sweep 581, cleaning.
 - `tests/test_mixed_day_sweep_five_hundred_and_eleven.py`: tests/test_mixed_day_sweep_five_hundred_and_eleven.py — mixed day sweep 511, tires.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifteen.py`: tests/test_mixed_day_sweep_five_hundred_and_fifteen.py — mixed day sweep 515, lawn equipment.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty.py — mixed day sweep 550, canning.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_eight.py — mixed day sweep 558, soil.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_five.py — mixed day sweep 555, winter in the house.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_four.py — mixed day sweep 554, the truck.
+- `tests/test_mixed_day_sweep_five_hundred_and_fifty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_nine.py — mixed day sweep 559, bees.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_one.py — mixed day sweep 551, the well.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_seven.py — mixed day sweep 557, chicks and meat birds.
 - `tests/test_mixed_day_sweep_five_hundred_and_fifty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_fifty_six.py — mixed day sweep 556, rainwater.
@@ -2045,8 +2048,28 @@
 - `tests/test_mixed_day_sweep_five_hundred_and_one.py`: tests/test_mixed_day_sweep_five_hundred_and_one.py — mixed day sweep 501, the well and the water.
 - `tests/test_mixed_day_sweep_five_hundred_and_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_seven.py — mixed day sweep 507, dairy and fencing.
 - `tests/test_mixed_day_sweep_five_hundred_and_seventeen.py`: tests/test_mixed_day_sweep_five_hundred_and_seventeen.py — mixed day sweep 517, kitchen care.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy.py — mixed day sweep 570, root crops.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_eight.py — mixed day sweep 578, mending (firewood first, all 14 already hers).
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_five.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_five.py — mixed day sweep 575, bikes.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_four.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_four.py — mixed day sweep 574, pets.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_nine.py — mixed day sweep 579, plumbing.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_one.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_one.py — mixed day sweep 571, garden pests.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_seven.py — mixed day sweep 577, compost.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_six.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_six.py — mixed day sweep 576, health.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_three.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_three.py — mixed day sweep 573, cleaning.
+- `tests/test_mixed_day_sweep_five_hundred_and_seventy_two.py`: tests/test_mixed_day_sweep_five_hundred_and_seventy_two.py — mixed day sweep 572, money.
 - `tests/test_mixed_day_sweep_five_hundred_and_six.py`: tests/test_mixed_day_sweep_five_hundred_and_six.py — mixed day sweep 506, the generator.
 - `tests/test_mixed_day_sweep_five_hundred_and_sixteen.py`: tests/test_mixed_day_sweep_five_hundred_and_sixteen.py — mixed day sweep 516, compost.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty.py — mixed day sweep 560, homemade goods.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_eight.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_eight.py — mixed day sweep 568, homemade food.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_five.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_five.py — mixed day sweep 565, goats.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_four.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_four.py — mixed day sweep 564, making fire.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_nine.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_nine.py — mixed day sweep 569, the car.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_one.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_one.py — mixed day sweep 561, the coop.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_seven.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_seven.py — mixed day sweep 567, house repairs.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_six.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_six.py — mixed day sweep 566, plumbing.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_three.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_three.py — mixed day sweep 563, seed starting.
+- `tests/test_mixed_day_sweep_five_hundred_and_sixty_two.py`: tests/test_mixed_day_sweep_five_hundred_and_sixty_two.py — mixed day sweep 562, sharpening.
 - `tests/test_mixed_day_sweep_five_hundred_and_ten.py`: tests/test_mixed_day_sweep_five_hundred_and_ten.py — mixed day sweep 510, seed starting.
 - `tests/test_mixed_day_sweep_five_hundred_and_thirteen.py`: tests/test_mixed_day_sweep_five_hundred_and_thirteen.py — mixed day sweep 513, plumbing and food storage.
 - `tests/test_mixed_day_sweep_five_hundred_and_thirty.py`: tests/test_mixed_day_sweep_five_hundred_and_thirty.py — mixed day sweep 530, the chainsaw and firewood.

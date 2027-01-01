@@ -1303,6 +1303,18 @@ RULES = (
      "water, a sealed bottle of hot water in the bag helps, pee before sleeping, and vent the shelter so your "
      "breath's moisture leaves. Never a stove, heater or charcoal in a closed tent: carbon monoxide kills. "
      "Shivering that won't stop, clumsiness or confusion is hypothermia: get them warm now."),
+    # sweep 564: the best tinder and a teepee fire (the model's)
+    (r"\b(?:best|good|what)\b[^?]*\btinder\b(?![^?]*\b(?:app|date|dating|profile)\b)|\btinder (?:for|to start) (?:a )?fire\b",
+     "Tinder, the best: birch bark (it lights even damp, from its oils), fatwood shavings, dry grass and cattail fluff, "
+     "the fine dead twigs low on a pine or spruce, cedar bark rubbed into fibers, and from home, cotton balls with "
+     "petroleum jelly or char cloth (which catches a spark). Gather a double handful, finer than you think, and keep "
+     "it dry in a bag or pocket. Have pencil-thin kindling and thumb-thick sticks ready before you light it."),
+    (r"\b(?:teepee|tipi|tepee|log ?cabin|lean[- ]to)\b (?:fire|fire lay)\b|\b(?:build|make|lay)\w*\b[^?]*\b(?:teepee|tipi|tepee|log ?cabin)\b[^?]*\bfire\b",
+     "Teepee fire: a fist of tinder in the middle, pencil-thin kindling leaned around it in a cone with a gap on the "
+     "windward side to light through, then thumb-thick sticks leaned over that. Light the tinder low, and add bigger "
+     "sticks to the cone as it catches; when it falls in, you have a bed of coals to build on. It lights fast and "
+     "throws heat up, good for boiling water. A log cabin (sticks stacked in a square around a small teepee) burns "
+     "longer and steadier, for cooking on coals."),
     (r"\bchar ?cloth\b",
      "Char cloth: 100% cotton (an old t-shirt or jeans, nothing synthetic) cut in squares and packed loosely in a "
      "small metal tin with a nail hole in the lid. Set it in a fire, outdoors; smoke and flame jet from the hole as "

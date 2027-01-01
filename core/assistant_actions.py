@@ -401,13 +401,16 @@ class AssistantActionRegistry:
         trigger phrase matches, it needs no arguments, and nothing that
         changes records matches too, and, past the lookup's own words, it names no other app's record ("what's
         running on the pickup truck?" is the truck's; "how many eggs this week?" stays the egg count); otherwise None
-        and the model decides.
+        and the model decides. A question about what someone else can do ("what chores can a 5 year old do?") is
+        asked in general, never of his records: None (sweep 580).
         Of several matches, the most specific decides when there is one (`most_specific`)."""
         from core.child_accounts import tool_allowed
 
         lowered = f" {prompt.lower().strip()} "
         if not looks_like_question(prompt):
             return None
+        if _ASKS_WHAT_SOMEONE_CAN_DO.search(lowered):
+            return None  # "what chores can a 5 year old do?" asks in general, never his own chore count (sweep 580)
         matched = most_specific([a for a in self._actions.values() if any(p in lowered for p in a.trigger_phrases)
                                  and tool_allowed(context, a.domain)], lowered)
         if not matched or any(changes_records(a.name) for a in matched):
@@ -592,6 +595,13 @@ def most_specific(matched: list, lowered: str) -> list:
         if not any(s < te and ts < e for s, e in spans for ts, te in top_spans):
             return matched
     return [winner]
+
+
+# What someone else (a child, a person of an age) can do, asked in general: never one of his own records (sweep 580:
+# "what chores can a 5 year old do?" got his household routines' count).
+_ASKS_WHAT_SOMEONE_CAN_DO = re.compile(r"\bcan (?:a|an|my|the) (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|"
+                                       r"eleven|twelve)[- ]?(?:year|yr)[- ]?olds?\b|\bcan (?:a|an|my|the) (?:kids?|child|"
+                                       r"children|toddlers?|teens?|teenagers?|preschoolers?)\b")
 
 
 def _names_its_subject(action: AssistantAction, prompt: str) -> bool:

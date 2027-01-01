@@ -15,6 +15,9 @@ from types import SimpleNamespace as E
 
 from core import assistant_turn, egg_sales, homestead_sums, receivables
 
+_TODAY = date.today().isoformat()  # "this year so far" is the clock's: the feed entries are dated today (they had
+# said March and April 2026, and broke when the year turned, 2027-01-01)
+
 
 def _route(words):
     """The first own-tool route his words take, or None."""
@@ -57,10 +60,12 @@ def test_hay_is_cut_in_the_forecast_s_first_three_dry_days(monkeypatch):
 
 
 def test_feed_spending_counts_the_flock_book_once():
+    """A feed bag in both the budget and the flock book counts once (entries dated today, so "this year" holds them
+    whatever the clock)."""
     budget = E(total_expenses_by_category=lambda start, end: {"Animals & Feed": 18.0},
-               all_expenses=lambda: [E(category="Animals & Feed", amount=18.0, date="2026-03-02", entity_id="")])
-    flock = E(entries=[E(kind="feed", cost=18.0, date="2026-03-01"), E(kind="feed", cost=18.0, date="2026-04-01"),
-                       E(kind="eggs", cost=0.0, date="2026-04-01")])
+               all_expenses=lambda: [E(category="Animals & Feed", amount=18.0, date=_TODAY, entity_id="")])
+    flock = E(entries=[E(kind="feed", cost=18.0, date=_TODAY), E(kind="feed", cost=18.0, date=_TODAY),
+                       E(kind="eggs", cost=0.0, date=_TODAY)])
     said = assistant_turn._spent_on_reply(E(budget=budget, flock=flock, config=None),
                                           "how much did I spend on animals & feed this year?")
     assert said == ("$36.00 on Animals & Feed this year: $18.00 in your budget and $18.00 more in feed logged in "
@@ -85,7 +90,8 @@ def test_a_rental_quiet_this_month_is_owed():
 
 def test_the_review_s_cases_stay_fixed(monkeypatch):
     """The sweep's review (2026-12-01): a price under the cost is said as that, never a million hens; a plain egg
-    question isn't the extra eggs'; hay out of season; feed bags matched one by one; a sold rental owes nothing."""
+    question isn't the extra eggs'; hay out of season; feed bags matched one by one (dated today, so "this year" holds them whatever the clock); a
+    sold rental owes nothing."""
     said = egg_sales.hens_for_profit(None, "how many hens do I need to make $300 a month selling eggs at $2 a dozen?")
     assert "she doesn't cover her cost" in said and "no number of hens makes money at $2.00" in said
     for words in ("what can I do with eggs?", "what should I do with the eggs?", "how do I store eggs?"):
@@ -99,9 +105,9 @@ def test_the_review_s_cases_stay_fixed(monkeypatch):
         "Your forecast has no 4 dry days in a row yet: wait for one.".replace("Your forecast has", "Your forecast (4 days) has"))
     # a $200 vet bill under Animals & Feed never hides a $60 bag only the flock book has; a bag in both counts once
     budget = E(total_expenses_by_category=lambda start, end: {"Animals & Feed": 218.0},
-               all_expenses=lambda: [E(category="Animals & Feed", amount=200.0, date="2026-03-02", entity_id=""),
-                                     E(category="Animals & Feed", amount=18.0, date="2026-04-02", entity_id="")])
-    flock = E(entries=[E(kind="feed", cost=60.0, date="2026-03-01"), E(kind="feed", cost=18.0, date="2026-04-01")])
+               all_expenses=lambda: [E(category="Animals & Feed", amount=200.0, date=_TODAY, entity_id=""),
+                                     E(category="Animals & Feed", amount=18.0, date=_TODAY, entity_id="")])
+    flock = E(entries=[E(kind="feed", cost=60.0, date=_TODAY), E(kind="feed", cost=18.0, date=_TODAY)])
     assert assistant_turn._spent_on_reply(E(budget=budget, flock=flock, config=None),
                                           "how much did I spend on animals & feed this year?").startswith(
         "$278.00 on Animals & Feed this year: $218.00 in your budget and $60.00 more")

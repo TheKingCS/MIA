@@ -1182,7 +1182,8 @@ SOIL = (
      "Meat, bones, fish, dairy and grease don't go in a home compost pile: they smell, draw rats, raccoons and dogs, "
      "and a backyard pile rarely gets hot enough to make them safe. Bokashi (a fermenting bucket) takes them, as "
      "does a sealed digester or a hot, well-managed pile in a rodent-proof bin. Otherwise the trash."),
-    (r"\bcan (?:i|we|you) compost\b[^?]*\b(?:manure|poop|dung)\b|\b(?:manure)\b[^?]*\bin (?:the )?compost\b|"
+    (r"\bcan (?:i|we|you) compost\b(?![^?]*\b(?:dog|cat|pet|puppy|kitten|human)\b)[^?]*\b(?:manure|poop|dung)\b|"  # never a pet's: sweep 577
+     r"\b(?:manure)\b[^?]*\bin (?:the )?compost\b|"
      r"\b(?:is|are) (?:horse|cow|chicken|goat|rabbit|sheep|llama|alpaca|steer) (?:manure|poop|dung)\b[^?]*\b(?:good|ok|okay|safe)\b[^?]*\b(?:garden|soil|beds?|plants?|vegetables)\b",  # is it good: sweep 548
      "Composting manure: yes, from plant-eaters (cows, horses, goats, sheep, rabbits, chickens), with its bedding: "
      "it's the best green there is. A hot pile, over 131 F for several days and turned, kills most pathogens and weed "
@@ -1208,7 +1209,18 @@ SOIL = (
      "rainwater, or tap water left out a day), stirred now and then, 1 to 3 days, then strained and used within hours, "
      "watered onto the soil around plants, diluted to the color of weak tea. Bubbling it with an aquarium pump keeps "
      "it fresh. Don't spray it on leaves of food you'll eat soon (raw manure compost can carry E. coli)."),
-    (r"\bvermicompost\w*\b|\bworm (?:bins?|farms?|composting)\b",
+    # sweep 577: finished compost used, and a pile too wet (the model's)
+    (r"\bhow (?:do|should|can) (?:i|we|you) use (?:my |the |finished |homemade )*compost\b(?! tea)|\bwhat (?:do|can) (?:i|we) do with "
+     r"(?:my |the )?(?:finished )?compost\b",
+     "Using finished compost (dark, crumbly, smelling of earth, the scraps no longer known): spread 1 to 2 inches on "
+     "the beds and work it into the top few inches in spring or fall, put a shovelful in each planting hole, "
+     "side-dress growing plants with an inch around them, top-dress the lawn with about 1/4 inch raked in, or mix "
+     "about a third into potting soil. Screen out the lumps and put them back in the pile."),
+    (r"\b(?:compost|compost pile|compost bin)\b[^?]*\b(?:too wet|soggy|slimy|waterlogged)\b",
+     "A compost pile that's too wet (soggy, slimy, or smelling sour or of rotten eggs): mix in browns (dry leaves, "
+     "straw, shredded cardboard or paper) and turn it to let air in, cover it against the rain, and keep it where it "
+     "drains. Squeezed, a handful should feel like a wrung-out sponge: a drop or two, no more."),
+    (r"\bvermicompost\w*\b|\bworm (?:bins?|farms?|composting|compost)\b",  # "worm compost": sweep 577
      "Vermicomposting is composting with red wiggler worms in a bin: a plastic tote with holes for air and drainage, "
      "bedding of shredded damp cardboard or newspaper and a handful of soil, about a pound of red wigglers (not "
      "earthworms from the yard), fed vegetable scraps buried in the bedding a little at a time, kept at 55 to 77 F and "
@@ -2400,7 +2412,9 @@ SUMMER_GARDEN = (  # a summer sweep (2026-12-13): a garden in drought, tomatoes 
      "(purple-brown patches on the canes, often from pruning wounds; cut them out below the damage, thin for air, "
      "prune in dry weather), cane borers (a wilted tip with two rings of punctures: cut 6 in below), or wet roots "
      "(root rot: they want raised beds or well-drained soil)."),
-    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|are not|never) (?:come up|coming up|sprout\w*|germinat\w*|grow\w*)\b",
+    (r"\bseeds?\b[^?]*\b(?:didn'?t|did not|won'?t|aren'?t|are not|never) (?:come up|coming up|sprout\w*|germinat\w*|grow\w*)\b"
+     r"|\bwhy (?:aren'?t|are not|won'?t|didn'?t|did not|haven'?t) (?:my |the |our )?seeds? (?:sprout\w*|germinat\w*|com\w* up)\b"  # sweep 563
+     r"|\bseeds? (?:not|aren'?t) (?:sprout\w*|germinat\w*|coming up)\b",
      "Seeds that didn't come up, the usual causes: soil too cold (beans, squash and corn rot below about 60 F), too "
      "deep (plant about twice the seed's width), the soil dried out while they sprouted (keep it evenly moist), "
      "a crust they couldn't push through, old seed (do a paper towel test: 10 seeds rolled in a damp towel for a "

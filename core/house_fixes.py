@@ -183,6 +183,14 @@ RULES = (
      "float held at 45 degrees across the joints, and wipe the haze with a damp sponge after about 15 to 30 minutes. "
      "Let it cure (the bag says, often 2 to 3 days), then seal it. In a shower, caulk the corners and the tub joint, "
      "not grout."),
+    # sweep 567: a loose or squeaky stair tread (the model's)
+    (r"\b(?:loose|wobbly|squeak\w*|creak\w*|rocking)\b[^?]*\b(?:stair ?treads?|treads?|stairs?|steps?)\b(?![^?]*\b(?:porch|deck|outside|outdoor|concrete|brick|ladder)\b)"
+     r"|\b(?:stair ?treads?|stairs?)\b[^?]*\b(?:loose|wobbl\w*|squeak\w*|creak\w*|mov\w*)\b(?![^?]*\b(?:porch|deck|outside|outdoor|concrete|brick|ladder)\b)",
+     "A loose or squeaky stair tread: from below, if the underside is open, glue and screw wood blocks where the tread "
+     "meets the riser, and tap glued shims into any gaps under the tread. From above: drill pilot holes and drive two "
+     "or three trim-head screws (or ring-shank nails) at an angle through the tread into the stringer on each side, "
+     "and into the riser below; countersink, fill and touch up. Powdered graphite or talc worked into the joint quiets "
+     "a squeak for a while. A cracked or split tread gets replaced, not screwed: someone can fall through it."),
     (r"\b(?:squeak\w*|creak\w*)\b[^?]*\bfloor\w*\b|\bfloor\w*\b[^?]*\b(?:squeak\w*|creak\w*)\b",
      "A squeaky floor: from below, if you can reach it, drive a shim with wood glue into the gap between the joist and "
      "the subfloor, or screw a block alongside. From above: find the joist, then drive a trim-head screw (or a squeak-fix "
@@ -1497,7 +1505,7 @@ HEATING = (
 # pressure tank and switch are the water system's (core/water_system.py).
 FIXTURES = (
     # a thirty-sixth mixed sweep (2026-12-14): plumbing troubles said as they are (went to the model, or a seat got the rocking toilet's answer)
-    (r"\btoilet seat\b[^?]*\b(?:loose|wobbl\w*|slid\w*|shift\w*|moves?|keeps moving)\b",
+    (r"\btoilet seat\b[^?]*\b(?:loose|wobbl\w*|slid\w*|shift\w*|moves?|keeps moving)\b|\b(?:loose|wobbly) toilet seat\b",  # said first: sweep 579
      "A loose toilet seat: pop open the little caps at the back of the seat, hold the nut under the bowl (or it may "
      "be a plastic wing nut) and tighten the bolt with a screwdriver, snug, not hard, since the china cracks. Ones "
      "that keep loosening: rubber washers or a seat with top-tightening, expanding bolts. If the whole toilet rocks, "
@@ -1513,7 +1521,8 @@ FIXTURES = (
      "under it, or on many kitchen faucets a small hex set screw on the side (an Allen key). A handle that spins "
      "without turning the water off has stripped splines on it or the stem: take the handle to a hardware store "
      "to match it, and shut the valves under the sink if it won't turn off."),
-    (r"\b(?:shower|shower ?head|tub spout|tub faucet|bath faucet)\b[^?]*\b(?:drip\w*|leak\w*|won'?t (?:stop|shut off))\b",
+    (r"\b(?:shower|shower ?head|tub spout|tub faucet|bath faucet)\b[^?]*\b(?:drip\w*|leak\w*|won'?t (?:stop|shut off))\b"
+     r"|\b(?:dripping|leaking|leaky|drippy) shower\b(?! ?(?:head|valve|cartridge|arm|door|pan|drain))",  # "fix a dripping shower": sweep 566
      "A dripping shower: a little after you turn it off is water draining from the head, which is normal for a "
      "minute. A steady drip is a worn cartridge or washer in the valve: shut the water (a valve behind an access "
      "panel, or the main), pull the handle and trim, and replace the cartridge, matched by its brand and model "
@@ -1660,7 +1669,7 @@ PLUMBING = (
      "and leave it a few hours or overnight; then run hot water and rub the rubber nozzles with your finger or an old "
      "toothbrush to push the scale out. For a removable one, soak it in a bowl of vinegar and clean the screen at its "
      "inlet. Not on gold or brass finishes for long: check the maker."),
-    (r"\btoilet\b[^?]*\b(?:rock\w*|wobbl\w*|loose|moves?)\b",
+    (r"\btoilet\b[^?]*\b(?:rock\w*|wobbl\w*|loose|moves?)\b|\b(?:wobbl\w*|loose|rocking) toilet\b(?! (?:seat|lid|handle|paper))",  # said first: sweep 579
      "A rocking toilet: tighten the two nuts at its base a little at a time, alternating (too much cracks the "
      "porcelain), then slip plastic shims under the low side, cut them off and caulk around the base (leaving the back "
      "open so a leak shows). If it rocked a long time, the wax ring may be broken: replace it, and check the floor "
@@ -2279,7 +2288,8 @@ APPLIANCES = (
      "draining: clean the pump filter (front-loaders, behind a small panel at the bottom front, with a towel down) and "
      "check the drain hose for a kink. A top-loader's lid switch must click when the lid shuts. Then the drive belt or "
      "motor coupler: a repair."),
-    (r"\b(?:washer|washing machine)\b[^?]*\b(?:smell\w*|stink\w*|musty|mildew\w*|odou?r)\b",
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:smell\w*|stink\w*|musty|mildew\w*|odou?r)\b"
+     r"|\b(?:smell|stink|odou?r)\b[^?]{0,20}\bout of (?:my |the |our )?(?:washer|washing machine)\b",  # sweep 573
      "A smelly washer (front-loaders mostly): wipe the door gasket and the folds under it dry after each wash, and "
      "leave the door and detergent drawer open to dry. Clean the pump filter. Run a hot cleaning cycle monthly with "
      "washer cleaner or a cup of bleach (never mixed with vinegar). Use HE detergent, and less of it: too much leaves "
@@ -3104,7 +3114,7 @@ LAUNDRY_TWO = (
 # filter, pillows, sheets and a kettle. Checked before the exclusion, with `CLEANING`.
 CLEANING_TWO = (
     # a forty-eighth mixed sweep, 2026-12-15: pests and cleaning said as they are
-    (r"\bshowers?\b[^?]*\b(?:has|have|got|is|are) (?:mildew\w*|moldy|mold\w*|black spots)\b|\bmildew\w*\b[^?]*\bin (?:the |my |our )?shower\b",
+    (r"\bshowers?\b[^?]*\b(?:has|have|got|is|are) (?:mildew\w*|moldy|mold\w*|black spots)\b|\bmildew\w*\b[^?]*\b(?:in|out of|off|from) (?:the |my |our )?(?:shower|tub|bathtub)\b",  # out of: sweep 581
      "Mildew in the shower: spray it with white vinegar (or a bathroom cleaner), let it sit an hour, scrub and rinse. "
      "For black stains left behind, a mix of 1 part bleach to 10 of water on a sponge, with the fan on and gloves, and"
      " never with vinegar or ammonia (that makes a toxic gas). To keep it off: run the fan 20 minutes after every "

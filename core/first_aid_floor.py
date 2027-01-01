@@ -158,7 +158,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
                         r"furnace|heater|space heater|fridge|freezer|appliance|charger|lamp|light|fan|tv|computer|"
                         r"batter(?:y|ies)|inverter|power station|car|truck|van|engine|hood)\b.{0,25}\b(?:smells?|smelling) (?:like |of )?"
                         r"(?:burning|burnt|something burning|burnt (?:plastic|wires?|rubber))\b|"
-                        r"\bsmoke alarms?\b.{0,40}\b(?:smoke|flames?|fire|going|blaring|beeping|sounding|woke)\b|"
+                        r"\b(?:smoke|fire) (?:alarms?|detectors?)\b.{0,40}\b(?:smoke|flames?|fire|going|blaring|beeping|sounding|woke)\b|"  # detectors too: sweep 564
                         r"^\s*(?:help\W*)?fire\b|\b(?:house|garage|kitchen|barn|shop|brush|grass|chimney|grease|"
                         r"electrical|car|truck|wood ?stove|attic|basement|field|wild) ?fire\b|\bfire in (?:the |my |our )?\w+|"
                         r"\b(?:we|i) (?:have|got) a fire\b|\bthere'?s (?:a )?fire\b|\bthe fire is (?:spreading|growing|"

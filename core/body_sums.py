@@ -753,7 +753,8 @@ SLEEP_TWO = (
      "Go easy on the chainsaw and the road today. Many bad nights in a row is worth looking at with a doctor."),
     (r"\bwake up tired\b|\bwak(?:e|ing) up (?:exhausted|groggy|unrested)\b|\btired (?:every|each) morning\b",
      _sleep_answer("Tired after 8 hours")),
-    (r"\b(?:too much|so much|a lot of|too many)\b.*\b(?:coffee|caffeine|energy drinks?|soda|cups)\b",
+    (r"\b(?:too much|so much|a lot of|too many)\b.*\b(?:coffee|caffeine|energy drinks?|soda|cups)\b"
+     r"|\bhow much (?:caffeine|coffee)\b[^?]*\btoo much\b",  # "how much is too much": sweep 576
      "Cutting back on caffeine: go slowly (a cup less every few days, or half-caf) to dodge the headaches. Have a "
      "glass of water first in the morning, and none after noon. About 400 mg a day (roughly four cups of brewed coffee) "
      "is the usual upper limit for healthy adults; less if it makes you jittery, your heart race or your sleep poor."),
@@ -841,7 +842,8 @@ BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches
      "when you grip; a wrist brace at night helps. Numbness or tingling in the fingers, worse at night, is often "
      "carpal tunnel. Pain on the outside of the elbow when you grip is tennis elbow. See a doctor if it's swollen, "
      "weak, numb, or not better in two weeks."),
-    (r"^\s*(?:hey mia,? )?i'?m (?:so |really |all )?(?:sore|stiff|beat up) (?:from|after) (?:work|working|the work|yesterday|lifting|splitting|chopping|haying|building)\b",
+    (r"^\s*(?:hey mia,? )?i'?m (?:so |really |all )?(?:sore|stiff|beat up) (?:from|after) (?:work|working|the work|yesterday|lifting|splitting|chopping|haying|building)\b"
+     r"|^\s*(?:hey mia,? )?what (?:helps?|is good for|'s good for) (?:with )?sore (?:muscles|arms|legs|shoulders) (?:from|after) (?:work|working|a long day|a day'?s work)\b",  # sweep 576
      "Sore from work: it peaks a day or two after and fades in a few days. Keep moving gently (a walk, easy "
      "stretching), drink water, get a good night's sleep, and use heat or a warm shower on stiff muscles. Ramp up "
      "hard work over a couple of weeks. See a doctor for sharp pain, swelling, dark brown pee after very hard work, "
@@ -989,7 +991,8 @@ BODY_SIX = (  # a hundred-and-eighty-eighth mixed day (2026-12-18): each went to
      "hours, with food, and no more than 1,200 mg in 24 hours unless a doctor says otherwise. Ask a pharmacist or "
      "doctor first with kidney or stomach trouble, ulcers, a blood thinner, high blood pressure, heart trouble, or "
      "pregnancy. Took too much: poison control now, even if you feel fine."),
-    (r"\b(?:stretch(?:es)?|exercises?)\b[^?]*\b(?:lower |low )?back (?:pain|ache|hurts?)\b|\b(?:lower |low )?back "
+    (r"\bhow (?:do|can|should) (?:i|we|you) stretch (?:my |the |your |a )?(?:lower|low) back\b|"  # sweep 576
+     r"\b(?:stretch(?:es)?|exercises?)\b[^?]*\b(?:lower |low )?back (?:pain|ache|hurts?)\b|\b(?:lower |low )?back "
      r"(?:pain|ache)\b[^?]*\b(?:stretch(?:es)?|exercises?)\b",
      "Stretches for a sore lower back, gently, never into sharp pain: knee to chest (lying down, one knee at a time, "
      "30 seconds), cat-cow on hands and knees (10 slow rounds), child's pose (30 seconds), pelvic tilts (lying with "

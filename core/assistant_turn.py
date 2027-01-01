@@ -4777,6 +4777,59 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 578: mending (the model's): core/craft_rules' new row for shrinking clothes on purpose
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) shrink (?:a |my |the )?(?:shirts?|t-?shirts?|jeans|pants|hoodies?|sweatshirts?|cotton shirts?|clothes)\s*[?.!]*\s*$", re.I), True),
+    # sweep 577: compost (the model's): core/crop_growing's older worm bin (widened), coffee grounds, chicken manure and
+    # pet waste rows, and new rows for using finished compost and a pile too wet
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|start|do) worm compost(?:ing)?|can (?:i|we) put coffee grounds (?:in|on) (?:my |the )?(?:garden|beds?|plants)|how (?:do|should|can) (?:i|we) use (?:my |the |finished )*compost|(?:is|my) (?:my |the )?compost (?:is )?too wet|can chicken manure go (?:on|in) (?:my |the )?garden|can (?:i|we) compost (?:dog|cat) (?:poop|waste|manure))\s*[?.!]*\s*$", re.I), True),
+    # sweep 576: health (the model's): core/body_sums' older nap, cold and night snacking rows, and its
+    # caffeine limit, sore-from-work and lower back stretch rows (widened)
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:bad|ok|okay|good) to (?:take a )?nap(?: during the day| in the afternoon| every day)?|how much (?:caffeine|coffee) is too much|how (?:do|can) (?:i|we) get rid of a cold (?:fast|quick|quickly)|how (?:do|can|should) (?:i|we) stretch (?:my |the )?(?:lower|low) back|what (?:helps?|is good for) sore muscles after (?:work|a long day)|how (?:do|can) (?:i|we) stop (?:eating|snacking) (?:late )?at night)\s*[?.!]*\s*$", re.I), True),
+    # sweep 575: bikes (the model's, and a bike chain got the chainsaw's): core/equipment_rules' older tire pressure,
+    # seat height (widened) and chain rows
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:air|pressure|psi) (?:should|do|does) (?:i put in )?(?:my |the |a )?(?:bike|bicycle) tires?(?: have| take| need| be)?|how (?:high|tall) should (?:my |the |a )?(?:bike|bicycle) (?:seat|saddle) be|how often should (?:i|we|you) replace (?:a |my |the )?(?:bike|bicycle) chain)\s*[?.!]*\s*$", re.I), True),
+    # sweep 574: pets (the model's): core/animal_facts' older teaching-sit row (widened for "train")
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) train (?:my |the |our |a )?(?:dog|puppy|pup) to sit\s*[?.!]*\s*$", re.I), True),
+    # sweep 573: cleaning (the model's): core/house_fixes' older smelly washer row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|get) (?:my |the |our )?(?:washer|washing machine) (?:to )?(?:smell|stop smelling) (?:better|good|fresh|nice)?|how (?:do|can) (?:i|we) get (?:the |that )?(?:smell|stink|musty smell|mildew smell) out of (?:my |the |our )?(?:washer|washing machine))\s*[?.!]*\s*$", re.I), True),
+    # sweep 572: money (the model's): core/money_rules' older debt snowball row (widened for paying off debt)
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:pay off|get out of) (?:my |our )?(?:debts?|credit cards?|credit card debt)(?: fast| faster| quickly| quick)?\s*[?.!]*\s*$", re.I), True),
+    # sweep 571: garden pests (the model's): core/garden_trouble's new neem row and its older hornworm row (widened)
+    ("garden_trouble", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:is|'s) neem(?: oil)?|how (?:do|should) (?:i|we) use neem(?: oil)?|is neem(?: oil)? safe(?: for (?:my )?(?:garden|plants|vegetables|tomatoes|bees))?|what (?:eats|ate|is eating|keeps eating) (?:my |the )?tomato (?:leaves|plants?)(?: (?:overnight|at night))?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 570: root crops (the model's): "when are onions ready" to core/garden_facts.harvest_when, for a garden crop
+    # named only (never dinner, the turkey or cookies being ready)
+    ("harvest_when", re.compile(r"^\s*(?:hey mia,? )?when (?:are|is|will) (?:my |the |our )?(?:onions?|garlic|potato(?:es)?|sweet potato(?:es)?|carrots?|tomato(?:es)?|"
+                                r"beans|peppers?|squash|pumpkins?|melons?|watermelons?|corn|sweet corn|cucumbers?|beets?|radish(?:es)?|cabbages?|broccoli|"
+                                r"peas|leeks?|turnips?|eggplants?|okra|parsnips?|cantaloupes?) (?:be )?ready(?: to (?:harvest|pick|dig|pull))?\s*[?.!]*\s*$", re.I), True),
+    # sweep 569: the car (the model's): core/truck_facts' older squealing-belt (widened) and cabin-filter rows
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what does (?:a |my |the )?squealing belt mean|why (?:is|does) (?:my |the )?(?:car |truck )?belt (?:squealing|squeal|squeaking|squeak)|how (?:do|can|should) (?:i|we) (?:change|replace) (?:a |the |my )?cabin (?:air )?filter)\s*[?.!]*\s*$", re.I), True),
+    # sweep 568: homemade food (the model's): core/kitchen_making's older bone-broth row (widened for keeping it)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how long (?:can|should|do|will) (?:i|we) (?:keep|store) (?:my |the |homemade )?(?:bone broth|broth|(?:chicken |beef |turkey |bone )stock)(?: in the (?:fridge|refrigerator))?\s*[?.!]*\s*$", re.I), True),
+    # sweep 567: house repairs (the model's): core/house_fixes' new stair-tread row and its older taping-drywall
+    # and hanging-something-heavy rows
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|repair|tighten|stop) (?:a |my |the |our )?(?:loose|squeaky|creaky|wobbly) (?:stair ?tread|stair|step|tread)s?\s*[?.!]*\s*$", re.I), True),
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:tape|mud|tape and mud) (?:the )?drywall(?: seams| joints)?|how (?:do|can|should) (?:i|we) hang (?:a )?heavy (?:picture|mirror|painting|frame|shelf|tv))\s*[?.!]*\s*$", re.I), True),
+    # sweep 566: plumbing (the model's): core/house_fixes' older dripping-shower row (widened)
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:fix|stop|repair) (?:a |my |the |our )?(?:dripping|leaking|leaky|drippy) shower\s*[?.!]*\s*$", re.I), True),
+    # sweep 565: goats (the model's): core/animal_facts' new CD&T row and its older doe-in-heat (widened), lone-goat
+    # and worms rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) (?:if |when )?(?:my |the |a )?(?:goat|doe) is in heat|do goats need (?:a )?(?:buddy|friend|companion)|what(?:'s| is) (?:the )?(?:cd ?& ?t|cdt)(?: vaccine)?(?: for (?:goats|sheep))?|how (?:do|can) (?:i|we) check (?:my |a |the )?goats?'? ?(?:s )?eyelids? for worms)\s*[?.!]*\s*$", re.I), True),
+    # sweep 564: making fire (the model's): core/woods_rules' new best-tinder and teepee-fire rows and
+    # core/offgrid_rules' new smoky-fire row
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) (?:the )?best tinder(?: for (?:a )?fire)?|how (?:do|should) (?:i|we) (?:build|make|lay) a (?:teepee|tipi|tepee|log ?cabin) fire)\s*[?.!]*\s*$", re.I), True),
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:is|does) (?:my |the |our )?(?:camp ?fire|fire) (?:smoking|smoke|smoky)(?: so much| so bad| a lot)?|(?:my |the |our )?(?:camp ?fire|fire) is (?:so |really |too )?(?:smoky|smoking))\s*[?.!]*\s*$", re.I), True),
+    # sweep 563: seed starting (the model's): core/crop_growing's older heat mat, seed-starting mix and
+    # seeds-that-didn't-come-up rows (the last widened for "why aren't my seeds sprouting")
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should) (?:i|we) use a (?:seedling )?heat mat|why (?:aren'?t|are not|won'?t|didn'?t|haven'?t) (?:my |the |our )?seeds? (?:sprouting|sprouted|sprout|germinating|germinated|germinate|coming up|come up|came up)|what(?:'s| is) (?:a )?seed[- ]starting (?:mix|soil))\s*[?.!]*\s*$", re.I), True),
+    # sweep 562: sharpening (the model's): core/equipment_rules' older whetstone row (widened for soaking one)
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should|do|does) (?:i|we|you|it) (?:need to |have to )?soak (?:my |the |a |our )?(?:whet ?stone|water ?stone|sharpening stone)(?: first| before (?:using it|i use it|sharpening))?\s*[?.!]*\s*$", re.I), True),
+    # sweep 561: the coop (the model's): core/animal_facts' older bedding, deep litter, hardware cloth and no-heat rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)? (?:the )?(?:best )?bedding (?:is )?(?:best |good )?(?:for|in) (?:a |the |my )?(?:chicken )?coop|how (?:do|should) (?:i|we) do (?:the )?deep litter(?: method)?|what size hardware cloth (?:for|on|should (?:i|we) use (?:for|on)) (?:a |the |my )?(?:chicken )?(?:run|coop)|should (?:i|we) heat (?:my |the |our )?(?:chicken )?coop(?: in (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 560: homemade goods (the model's): core/kitchen_making's new vanilla extract row
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) make (?:my own |homemade )?vanilla (?:extract|essence)\s*[?.!]*\s*$", re.I), True),
+    # sweep 559: bees (the model's): core/animal_facts' new beginner-bees row, its older starting-with-bees (widened
+    # for a beehive) and beekeeping-gear rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:start|set up) (?:a |my )?(?:first )?(?:bee ?hive|honey ?bee hive)|do (?:i|we) (?:need|have) to wear a bee (?:suit|veil)|what(?:'s| is) (?:a |the )?(?:good |best )?(?:beginner |first )?(?:bee|honey ?bee) (?:breed|race|kind|type)(?: for (?:a )?beginners?)?|what (?:kind of|type of) bees should (?:i|we) (?:start with|get))\s*[?.!]*\s*$", re.I), True),
     # sweep 558: soil (the model's): core/crop_growing's older start-a-garden (widened for from scratch), raised bed
     # fill and raise-pH rows (widened for how much lime)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) start (?:a |my |our )?(?:vegetable |veggie |new )?garden(?: from scratch| for the first time)?|what (?:soil|dirt) (?:should|do|can) (?:i|we) (?:put|use) in (?:a |my |the )?raised beds?|how much (?:garden )?lime (?:should|do) (?:i|we) (?:add|put down|use|spread)(?: (?:to|on) (?:my |the )?(?:garden|soil|lawn))?)\s*[?.!]*\s*$", re.I), True),
@@ -7523,7 +7576,7 @@ _OWN_TOOLS = (
     # Emergencies never reach these: the safety floors answer first.
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) clean a (?:small |little |minor )?cut|what helps poison ivy|"
-        r"what do (?:i|we) do for a jammed (?:finger|thumb)|how do (?:i|we) get rid of a headache without medicine|"
+        r"what do (?:i|we) do for a jammed (?:finger|thumb)|how do (?:i|we) (?:get rid of|stop) a headache without medicine|"  # "stop": sweep 576
         r"how do (?:i|we) treat (?:a )?mosquito bites?|how do (?:i|we) treat a scrape|"
         r"what(?:'s| is) in a basic first aid kit|how do (?:i|we) treat chigger bites|"
         r"how do (?:i|we) get a fish ?hook out of (?:my|his|her|your) (?:finger|hand|thumb|arm|leg)|"
@@ -10157,6 +10210,7 @@ _OWN_TOOLS = (
         r"|how (?:do|can) (?:i|we|you) fix (?:a )?slow[- ]draining (?:sink|tub|bathtub|shower|drain)"
         r"|how (?:do|should) (?:i|we|you) clean (?:a |my |the )?shower ?head"
         r"|how (?:do|can) (?:i|we|you) (?:stop|fix) (?:a |my |the )?toilet (?:from )?rocking"
+        r"|how (?:do|can) (?:i|we|you) (?:fix|tighten|stop) (?:a |my |the )?(?:wobbly|loose|rocking|wobbling) toilet(?: seat)?"  # sweep 579
         r"|what(?:'s| is) (?:a )?backflow preventer"
         r")\s*[?.!]*\s*$", re.I), True),
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) fix (?:a |my |the )?running (?:outdoor|outside) "
