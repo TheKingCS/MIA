@@ -1114,7 +1114,8 @@ SOIL_BASICS = (
      "insulate it with straw bales or bags of leaves round it, cover it against snow and rain, and turn it less. A "
      "worm bin moves indoors, to a garage or basement that stays above freezing."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:build|make|get|have) (?:healthy|good|better|living|rich) soil\b|"
-     r"\bhow (?:do|can|should) (?:i|we|you) (?:improve|build up) (?:my |the )?(?:garden )?soil\b",
+     r"\bhow (?:do|can|should) (?:i|we|you) (?:improve|build up) (?:my |the )?(?:garden )?soil\b|"
+     r"\bhow (?:do|can|should) (?:i|we|you) make (?:my |the |our )?(?:garden |yard )?soil (?:better|richer|healthier)\b",  # sweep 588
      "Building healthy soil: feed it organic matter every year (an inch or two of compost), keep it covered (mulch or "
      "cover crops; bare soil washes and bakes), disturb it as little as you can (no-till or light digging), keep "
      "living roots in it as long as you can, never walk on the beds or work it wet, and test it every few years for "
