@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 594: a sick day (the model's): core/body_sums' rows for a stuffy nose, a cold or the flu, antibiotics for
+    # a sinus infection and an upset stomach
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)? (?:good for|helps?(?: with)?) (?:a )?(?:stuffy|stuffed up|runny) nose|(?:is (?:it|this) |do i have )?(?:a )?cold or (?:the )?flu|"
+                             r"what(?:'s| is) the difference between (?:a )?cold and (?:the )?flu|(?:do|would|will) (?:i|you) need antibiotics for (?:a |my )?sinus infection|"
+                             r"what (?:helps|is good for|(?:can|should) (?:i|we) (?:take|eat|do) for) (?:an? |my )?(?:upset|sick|sour) (?:stomach|tummy|belly))\s*[?.!]*\s*$", re.I), True),
     # sweep 593: pets (the model's): a dog's or cat's shots, scooting and throwing up, core/animal_facts' rows
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:should|does|do) (?:my |our |a )?(?:dog|cat)s? (?:get|need|have) (?:its |their |his |her )?(?:shots|vaccines|vaccinations|boosters)|"
                                 r"why (?:does|do|is|are) (?:my |our |the )?(?:dog|cat|puppy|kitten)s? (?:keep )?(?:scoot\w*|throw\w* up|vomit\w*|puk\w*))\s*[?.!]*\s*$", re.I), True),

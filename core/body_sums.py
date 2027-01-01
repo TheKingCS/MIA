@@ -661,7 +661,7 @@ SLEEP = (
      "Grinding teeth at night: a dentist can confirm it and make a night guard, which protects the teeth. Lower stress "
      "before bed, less caffeine and alcohol, and notice clenching in the day (lips together, teeth apart). Jaw pain, "
      "headaches or worn teeth: see the dentist; grinding with loud snoring can be sleep apnea."),
-    (r"^(?![^?]*\b(?:take|medicine|meds?|spray|decongestant)\b)(?:[^?]*\bstuffy nose\b|[^?]*\bcongest\w*\b[^?]*\bsleep\b)",  # medicine: BODY_SIX (sweep 377)
+    (r"^(?![^?]*\b(?:take|medicine|meds?|spray|decongestant|good for|helps?)\b)(?:[^?]*\bstuffy nose\b|[^?]*\bcongest\w*\b[^?]*\bsleep\b)",  # medicine: BODY_SIX (sweep 377)
      "Sleeping with a stuffy nose: raise your head on an extra pillow, run a humidifier, take a hot shower or steam "
      "before bed, rinse with saline spray or a neti pot (with distilled or boiled water), and try nasal strips. A "
      "decongestant pill can keep you awake; ask a pharmacist which fits your other medicines."),
@@ -820,12 +820,28 @@ BODY_THREE = (  # a hundred-and-sixteenth mixed day (2026-12-16): everyday aches
      "insole, socks that wick, and rest with your feet up at night. Sharp heel pain with your first steps in the "
      "morning is plantar fasciitis: calf and foot stretches, and rolling your foot on a frozen water bottle. See a "
      "doctor for swelling, numbness, a sore that won't heal (above all with diabetes), or pain that lasts weeks."),
-    (r"^\s*(?:hey mia,? )?i (?:have|got|caught|think i have) (?:a |the )?(?:cold|head cold|chest cold)\b|\bmy nose is (?:stuffy|stuffed up|runny|congested)\b|^\s*(?:hey mia,? )?i'?m (?:stuffed up|congested)\b",
+    (r"^\s*(?:hey mia,? )?i (?:have|got|caught|think i have) (?:a |the )?(?:cold|head cold|chest cold)\b|\bmy nose is (?:stuffy|stuffed up|runny|congested)\b|^\s*(?:hey mia,? )?i'?m (?:stuffed up|congested)\b"
+     r"|^(?![^?]*\b(?:sleep|night|bed|baby|infant|dog|cat)\b)[^?]*\bwhat(?:'s| is)? (?:good for|helps?(?: with)?) (?:a )?(?:stuffy|stuffed.?up|runny) nose\b",  # sweep 594
      "A cold: rest, plenty of fluids, warm drinks and soup, honey for a cough (never for a baby under 1), salt-water "
      "gargles, and a saline rinse or steam for a stuffy nose. It usually runs 7 to 10 days. See a doctor for a fever "
      "over 103 F or lasting more than 3 days, trouble breathing, symptoms past 10 days, or getting better then much "
      "worse."),
-    (r"\bmy (?:stomach|belly|tummy|gut)\b[^?]*\b(?:hurts?|is upset|aches?|is killing me|feels (?:bad|off|sick))\b",
+    # sweep 594: a cold or the flu, and antibiotics for a sinus infection (each went to the model)
+    (r"\b(?:a )?cold or (?:the )?flu\b|\b(?:the )?flu or (?:a )?cold\b|\bdifference between (?:a )?cold and (?:the )?flu\b",
+     "A cold or the flu: a cold comes on slowly, mostly in the nose and throat, with little or no fever, and you can "
+     "still get around. The flu hits fast, often within hours, with fever, chills, body aches and exhaustion that put "
+     "you in bed; the cough is usually dry. A home test (many test for flu and COVID together) tells you for sure. "
+     "Flu medicine works best in the first 48 hours, so call a doctor early if you're over 65, pregnant, or have "
+     "asthma, diabetes or heart trouble. Trouble breathing, chest pain or confusion: get care now."),
+    (r"\bantibiotics?\b[^?]*\bsinus\w*\b|\bsinus\w*\b[^?]*\bantibiotics?\b",
+     "Antibiotics for a sinus infection: usually not. Most are viruses and clear in 7 to 10 days on their own; "
+     "antibiotics don't touch a virus. Saline rinses, steam, fluids, and a decongestant or pain reliever help "
+     "meanwhile. A doctor may give antibiotics if it lasts past 10 days without improving, gets better then worse, "
+     "or comes with a fever over 102 F for 3 or more days or bad facial pain or swelling. Swelling around the eye, a "
+     "stiff neck or confusion: get care now."),
+    (r"\bmy (?:stomach|belly|tummy|gut)\b[^?]*\b(?:hurts?|is upset|aches?|is killing me|feels (?:bad|off|sick))\b"
+     r"|^(?![^?]*\b(?:baby|infant|dog|cat|horse|goat|cow|calf)\b)[^?]*\bwhat (?:helps|is good for|(?:can|should) (?:i|we) (?:take|eat|do) for)\b"
+     r"[^?]*\b(?:an? )?(?:upset|sick|sour) (?:stomach|tummy|belly)\b",  # what helps one: sweep 594
      "An upset stomach: sip water or an electrolyte drink, eat bland food (rice, toast, bananas, crackers) in small "
      "amounts, and skip alcohol, fat and coffee for a day. See a doctor if it lasts more than a couple of days or "
      "keeps coming back. Severe pain, pain low on the right side, a hard swollen belly, blood in vomit or stool, or "
