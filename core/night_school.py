@@ -17,6 +17,8 @@ of the window, or when her teacher is resting at a usage limit:
    the ledger (core/dev_ledger.py), her Night School report card.
 2. **She chooses what to study** (`self_assessment()`), with her reasons:
    the loops below their floor, her weakest skills, the lessons she failed.
+   What she already picked on recent nights ranks lower each time
+   (`recent_picks()`), so one number she can't move never holds every night.
 3. **The focus**: in `plan` mode, the next step of `docs/BUILD_PLAN.md`; in
    `self` mode, her own pick. Over both sits her standing **directive** (a
    setting Zac sets), which shapes every night's exercises — 2026-11-08: build
@@ -31,7 +33,12 @@ of the window, or when her teacher is resting at a usage limit:
    area of computing she's furthest behind in (engineering, testing,
    documentation, design, web, apps, deploying, security, pen testing on
    herself only, monitoring), practised on her own code.
-5. **She does them** (core/mia_coder.py, her local model, in the lab). Code
+   Before those, she does her **homework** (core/night_homework.py, DEC-0320):
+   what she failed earlier comes back with a diagnosis, a worked example and
+   often a smaller drill, then the same exercise again, then a check a week
+   on with no help. A failure tonight is tomorrow's homework.
+5. **She does them** (core/mia_coder.py, her local model, in the lab, in
+   steps, running the test herself: core/coder_bench.py). Code
    grades her, not the teacher: the exercise's test first fails, then
    passes, and the full suite has nothing new failing. Her teacher reads
    what she did and writes the one lesson in it, which she's given the next
@@ -111,7 +118,7 @@ def _note_own(proposal_id: str) -> None:
 PLAN = ROOT / "docs" / "BUILD_PLAN.md"
 WHO = "MIA (night school)"
 DEFAULTS = {"enabled": True, "start": "01:30", "hours": 4.0, "mode": "plan", "lessons": 3, "shadow": 1,
-            "loop_families": 1, "teachers": ["claude-code", "codex"], "teacher_calls": 8, "benchmarks": True,
+            "loop_families": 1, "teachers": ["claude-code", "codex"], "teacher_calls": 10, "homework": 2, "benchmarks": True,
             "curriculum": True, "audit": True, "specialists": True, "inspections": True,
             # A standing objective (Zac) she shapes every night's work toward, over and above the nightly focus. "" = none.
             "directive": ""}
@@ -119,6 +126,9 @@ MODES = ("plan", "self")
 LESSON_MINUTES = 45  # a lesson isn't started with less of the window left than this
 TEST_NAME = re.compile(r"^tests/test_night_[a-z0-9_]{3,60}\.py$")
 NOTES_PER_SKILL = 5
+PICK_NIGHTS = 14  # her picks of this many past nights count against picking the same again
+PICK_COST = 0.25  # how much each one lowers its score
+CANT_RUN = "core.code_atlas"  # a lesson telling her to run this is one she can't follow: the lab does it
 CHOOSE_AFTER = 10  # nights of evidence before her own picks are trusted
 CHOOSE_BOUND = 0.6
 
@@ -172,9 +182,10 @@ def report_card(store: Optional[DevStore] = None) -> dict:
 
 
 def notes_for(skill: str, store: Optional[DevStore] = None, limit: int = NOTES_PER_SKILL) -> list[str]:
-    """Her teacher's latest lessons for a skill, newest first: what she's given before working it again."""
+    """Her teacher's latest lessons for a skill, newest first: what she's given before working it again. Those about
+    running the atlas command are left out: she has no tools, and the lab regenerates it."""
     found = [l["note"] for n in nights(store=store) for l in n.get("lessons", [])
-             if l.get("skill") == skill and l.get("note")]
+             if l.get("skill") == skill and l.get("note") and CANT_RUN not in l["note"]]
     return found[::-1][:limit]
 
 
@@ -212,8 +223,20 @@ def plan_step(text: Optional[str] = None) -> Optional[dict]:
     return None
 
 
-def self_assessment(progress: list[dict], ledger_row: dict, card: dict, todo_loops: int = 0) -> list[dict]:
-    """Pure logic. What she'd study, ranked, each with her reason; a slipping loop that one of her own models could
+def recent_picks(store: Optional[DevStore] = None) -> dict[str, int]:
+    """area -> how many of the last PICK_NIGHTS kept nights she picked it."""
+    out: dict[str, int] = {}
+    for n in nights(store=store)[-PICK_NIGHTS:]:
+        area = (n.get("her_pick") or {}).get("area")
+        if area:
+            out[area] = out.get(area, 0) + 1
+    return out
+
+
+def self_assessment(progress: list[dict], ledger_row: dict, card: dict, todo_loops: int = 0,
+                    picked: Optional[dict[str, int]] = None) -> list[dict]:
+    """Pure logic. What she'd study, ranked, each with her reason; an area ranks PICK_COST lower for each recent night
+    she already picked it (`picked`), so she moves on from what isn't moving and comes back to it later; a slipping loop that one of her own models could
     help (the model forge's playbook, DEC-0106) says which kind."""
     from core.model_forge import specialists_for
 
@@ -243,7 +266,7 @@ def self_assessment(progress: list[dict], ledger_row: dict, card: dict, todo_loo
     for a in out:
         if a["area"] not in best or a["score"] > best[a["area"]]["score"]:
             best[a["area"]] = a
-    return sorted(best.values(), key=lambda a: -a["score"])
+    return sorted(best.values(), key=lambda a: -(a["score"] - PICK_COST * (picked or {}).get(a["area"], 0)))
 
 
 def _json_in(text: str) -> dict:
@@ -298,9 +321,12 @@ def valid_exercise(ex: dict, root: Path = ROOT) -> str:
 SYLLABUS_PROMPT = """You are MIA's teacher at Night School. MIA is a personal assistant (this repository; read CLAUDE.md
 and anything you need). Tonight she studies, and you set her exercises. You only read; you never change a file.
 
-Her coder is a local model (qwen3-coder:30b) with no tools: she's given a task and the full text of up to 4 files,
-and replies with exact find-and-replace edits. She can't run anything, read other files or make new ones beyond the
-files listed (a listed file that doesn't exist yet starts empty). Each file must be under 40,000 characters. She
+Her coder is a local model (qwen3-coder:30b). She's given a task and the full text of up to 4 files, and works in
+steps: exact find-and-replace edits, and four commands (run one test file, check the documentation rules, read a file,
+search the code). She has no shell and can't change or make files beyond the ones listed (a listed file that doesn't
+exist yet starts empty). An edit that deletes files, starts programs, uses the network or names a path outside MIA is
+refused. Each file must be under 40,000 characters. The
+lab regenerates docs/ATLAS.md itself after her change, so never ask her to. She
 may never change these: {protected}.
 
 Tonight's focus: {focus}
@@ -322,7 +348,8 @@ Reply with only a JSON object:
      "files": ["the files she may change"],
      "task": "what to do, written for her: precise, small, one sitting",
      "test_name": "tests/test_night_<short_name>.py",
-     "test_code": "a complete pytest file that FAILS on the code as it is now and PASSES once the task is done",
+     "test_code": "a complete pytest file that FAILS on the code as it is now and PASSES once the task is done. Import
+       what's new inside each test function, never at the top: a file that can't be imported proves nothing",
      "real": true if this is real progress on the focus that's worth keeping, false if it's practice,
      "objective": "the curriculum objective's id, on the curriculum exercise only"}}]}}
 
@@ -330,11 +357,42 @@ Make each exercise teach something the focus needs. Start where she is: if she's
 
 GRADE_PROMPT = """You are MIA's teacher at Night School. She just did this exercise. Code already graded it: {outcome}
 ({check}). Below are the exercise and her change. Reply with only a JSON object: {{"note": "the one lesson she
-should carry into the next time she works on {skill}: specific, two sentences at most"}}.
+should carry into the next time she works on {skill}: specific, two sentences at most"}}. She writes edits and can
+run a test file, check the documentation rules, read a file and search; never tell her to run anything else.
 
 Exercise: {title}
 {task}
 
+What she said: {said}
+
+Her change:
+{diff}"""
+
+FAIL_PROMPT = """You are MIA's teacher at Night School. She just failed this exercise, so it becomes homework: she'll do
+it again another night with your help in front of her. Read the code and her change, and find the real cause. Code
+graded it: {check}
+
+Reply with only a JSON object:
+{{"note": "the one lesson she should carry into the next time she works on {skill}: specific, two sentences at most",
+  "gap": one of {gaps},
+  "example": "a short worked example of doing this kind of thing right, step by step, on a DIFFERENT small case: teach
+     the method, never give the answer to this exercise",
+  "drill": null, or one smaller exercise on only the thing she got wrong, when practising it alone would help:
+     {{"title": "short", "skill": "{skill}", "files": ["the files she may change"], "task": "precise, a few minutes' work",
+       "test_name": "tests/test_night_<short_name>.py", "test_code": "a complete pytest file that FAILS on the code as
+       it is now and PASSES once it's done, importing what's new inside each test function"}}}}
+
+She is a local model with find-and-replace edits and four commands: run one test file, check the documentation rules,
+read a file, search. Never tell her to run anything else. The lab regenerates docs/ATLAS.md itself. The gaps mean:
+{gap_words}
+
+Exercise: {title}
+{task}
+
+Its test:
+{test}
+{before}
+What she ran: {steps}
 What she said: {said}
 
 Her change:
@@ -384,6 +442,34 @@ def _default_ask(provider: str, prompt: str) -> str:
     return ask_provider(provider, prompt, purpose="night school")
 
 
+def _graded(ask, grader: str, ex: dict, done: dict, change: str, item: Optional[dict] = None) -> dict:
+    """What her teacher says about a graded exercise: the one lesson for a pass; for a failure the diagnosis, a worked
+    example and perhaps a drill as well (with what she was already told, when it was homework)."""
+    from core.night_homework import GAPS
+
+    shared = {"check": done["summary"][:600], "skill": done["skill"], "title": done["title"],
+              "task": str(ex["task"])[:3000], "said": done.get("said", "")[:600], "diff": change or "(no change)"}
+    if done["outcome"] == "pass":
+        return _json_in(ask(grader, GRADE_PROMPT.format(outcome="pass", **shared)))
+    before = ""
+    if item is not None:
+        before = (f"\nThis was already homework (try {item['tries'] + 1}). She was told: {item['note']}\nand shown: "
+                  f"{item['example'][:1200]}\nThat wasn't enough: explain it another way.\n")
+    return _json_in(ask(grader, FAIL_PROMPT.format(
+        gaps=", ".join(f'"{g}"' for g in GAPS), gap_words="\n".join(f"- {g}: {w}" for g, w in GAPS.items()),
+        test=str(ex["test_code"])[:4000], before=before,
+        steps="; ".join(f"{s['tool']} {s['target']}".strip() for s in done.get("ran", [])[:20]) or "nothing", **shared)))
+
+
+def _drill_ok(graded: dict) -> bool:
+    """Whether the teacher's drill can be used: a whole exercise, by the same rules as any other."""
+    drill = graded.get("drill")
+    try:
+        return isinstance(drill, dict) and valid_exercise(drill) == ""
+    except (OSError, TypeError, ValueError):
+        return False
+
+
 # ------------------------------------------------------------------ a lesson
 
 def _test_run(lab_folder: Path, test_name: str) -> tuple[bool, str]:
@@ -396,6 +482,14 @@ def _test_run(lab_folder: Path, test_name: str) -> tuple[bool, str]:
     return out.returncode == 0, (out.stdout or "") + (out.stderr or "")
 
 
+def _fails_by_name(said: str) -> bool:
+    """Pure logic. Whether pytest named a test that failed, which is what the lab takes as proof (DEC-0224); a file
+    that couldn't be imported names none."""
+    from core.dev_lab import suite_result
+
+    return any("::" in t for t in suite_result(said)["failed"])
+
+
 def _one_test(lab_folder: Path, test_name: str) -> bool:
     """True when the test file passes in that folder."""
     return _test_run(lab_folder, test_name)[0]
@@ -403,11 +497,14 @@ def _one_test(lab_folder: Path, test_name: str) -> bool:
 
 def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test, notes: list[str] = (),
            diff: Optional[Callable[[str], str]] = None,
-           test_run: Optional[Callable[[Path, str], tuple[bool, str]]] = None) -> dict:
+           test_run: Optional[Callable[[Path, str], tuple[bool, str]]] = None, guide: str = "",
+           checklist: str = "") -> dict:
     """One exercise: the test is shown failing, she works it, code grades it. Returns the lesson's record
     (with her change under "_diff", for her teacher, read before the lab throws practice away). When her first
     try doesn't pass its own test, she gets one more with what pytest said (as anyone would read the error and
-    fix it); the lab's full suite grades whatever she ends with. The proposal is noted as Night School's own."""
+    fix it); the lab's full suite grades whatever she ends with. The proposal is noted as Night School's own.
+    `guide` is the help that comes with homework, `checklist` her usual mistakes; the commands she ran are kept as
+    "ran"."""
     if test_run is None and one_test is _one_test:
         test_run = _test_run
     if lab is None:
@@ -419,7 +516,12 @@ def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test
     files = _paths(ex["files"])
     out = {"title": ex["title"][:120], "skill": ex.get("skill") or "engine changes", "files": files,
            "test": ex["test_name"], "real": bool(ex.get("real")), "outcome": "fail", "summary": ""}
-    plan = f"Files: {', '.join(files)}"
+    plan = (f"Files: {', '.join(files)}\n\nThe test that proves it is {ex['test_name']}: read it first, and run it with "
+            f"run_tests until it passes. You can't change it.")
+    if guide:
+        plan += "\n\n" + guide
+    if checklist:
+        plan += "\n\nYour usual mistakes, to check before you say you're done:\n" + checklist
     if notes:
         plan += "\n\nWhat your teacher taught you last time:\n" + "\n".join(f"- {n}" for n in notes)
     p = lab.create(f"Night School: {ex['title'][:80]}", ex["task"], evidence="Night School exercise", plan=plan)
@@ -430,9 +532,16 @@ def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test
     test.parent.mkdir(parents=True, exist_ok=True)
     atomic_write_text(test, str(ex["test_code"]))
     try:
-        if one_test(where, ex["test_name"]):
-            out.update(outcome="invalid", summary="its test already passed before she began")
-            lab.reject(p.proposal_id, "night school: the exercise's test already passed")
+        if one_test is _one_test:
+            passes, said = _test_run(where, ex["test_name"])
+            wrong = "" if passes or _fails_by_name(said) else \
+                "its test can't be loaded before the work is done, so it could never prove it (new imports go inside)"
+        else:
+            passes, wrong = one_test(where, ex["test_name"]), ""
+        wrong = "its test already passed before she began" if passes else wrong
+        if wrong:  # her teacher's mistake, never marked as hers
+            out.update(outcome="invalid", summary=wrong)
+            lab.reject(p.proposal_id, f"night school: {wrong}")
             return out
         p = lab.write(p.proposal_id, coder=coder(coder_ask))
     except Exception as problem:
@@ -440,6 +549,7 @@ def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test
         out["summary"] = f"couldn't write: {str(problem)[:200]}"
         return out
     out["said"] = (p.coder_said or "")[:600]
+    out["ran"] = _ran(lab, p.proposal_id)
     if p.status != lab.WRITTEN or "(changed nothing)" in (p.coder_said or ""):  # the test alone isn't her work
         lab.reject(p.proposal_id, "night school: nothing changed")
         out["summary"] = p.note or "she changed nothing"
@@ -452,6 +562,7 @@ def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test
                 p = lab.write(p.proposal_id, coder=coder(coder_ask),
                               again="It didn't pass its test yet. What pytest said:\n" + said[-1500:] + "\nFix it.")
                 out["said"] = (p.coder_said or "")[:600]
+                out["ran"] = _ran(lab, p.proposal_id)
             except Exception as problem:  # the first try stands
                 out["retry_error"] = str(problem)[:200]
     p = lab.check(p.proposal_id, suite=suite)
@@ -468,6 +579,12 @@ def lesson(ex: dict, *, lab=None, coder_ask=None, suite=None, one_test=_one_test
     else:
         lab.reject(p.proposal_id, "night school: graded, practice never merges")
     return out
+
+
+def _ran(lab, proposal_id: str) -> list[dict]:
+    """The commands she ran for a proposal, from the lab's kept trace ([] when a stand-in lab keeps none)."""
+    kept = getattr(lab, "trace", None)
+    return [s for a in kept(proposal_id) for s in a.get("steps", [])][:40] if kept else []
 
 
 def _cached_suite():
@@ -545,9 +662,9 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
           suite=None, one_test=_one_test, shadow=None, clock: Optional[Callable[[], datetime]] = None,
           config: Optional[dict] = None, store: Optional[DevStore] = None, tasks_dir=None, log=None) -> dict:
     """One night of school, as far as the window, the budget and her teacher allow: her progress, what she'd
-    study, the focus, her teacher's exercises (one for her curriculum, DEC-0107, chosen from and recorded on her own
+    study (what she picked on recent nights ranking lower), the focus, her teacher's exercises (one for her curriculum, DEC-0107, chosen from and recorded on her own
     learning paths, DEC-0112), her lessons graded by code, a shadow
-    attempt at real work, an inspection of one specialist's chosen model (DEC-0200), one of her kept changes reviewed and
+    attempt at real work, her homework first (core/night_homework.py, DEC-0320) and tonight's failures set as the next, an inspection of one specialist's chosen model (DEC-0200), one of her kept changes reviewed and
     put in on Claude's pass (core/self_merges.py, DEC-0225), study hall for one specialist (DEC-0109), loops drafted, the weekly benchmarks, the
     weekly self-audit (DEC-0108) and the shared development history brought up to date (core/dev_history.py,
     T-0021). Her own merges wait while everything is stopped (`stopped`). Returns the night's record."""
@@ -582,7 +699,8 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
                           "coverage": coverage["share"], "card": card}
 
     # 2. What she'd study, 3. tonight's focus
-    areas = self_assessment(progress, ledger_row, card, coverage["counts"].get("todo", 0))
+    areas = self_assessment(progress, ledger_row, card, coverage["counts"].get("todo", 0),
+                            recent_picks(store))
     record["her_pick"] = areas[0] if areas else None
     step = plan_step()
     if cfg["mode"] == "self" and areas:
@@ -603,8 +721,38 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
         if objective is not None:
             record["objective"] = objective.id
 
+    # 3b. Homework first (core/night_homework.py): what she failed before, with the help it came back with
+    from core import night_homework
+
+    calls, today, desk = 0, start.date(), store.folder
+    run_suite = suite or _cached_suite()
+    usual = night_homework.checklist(desk)
+    record["homework"] = []
+    for item in night_homework.due(desk, today, int(cfg.get("homework", 2))):
+        if stopped():
+            break
+        ex = night_homework.exercise_of(item)
+        problem = valid_exercise(ex)
+        if problem:  # the code has moved on: the file grew, or its test is in already
+            night_homework.record(desk, item["id"], "invalid", today)
+            record["homework"].append({"id": item["id"], "step": item["step"], "title": ex.get("title", ""),
+                                       "outcome": "invalid", "summary": problem})
+            continue
+        done = lesson(ex, lab=lab, coder_ask=coder_ask, suite=run_suite, one_test=one_test,
+                      notes=notes_for(item["skill"], store), guide=night_homework.guide(item), checklist=usual)
+        change, graded = done.pop("_diff", ""), {}
+        grader = _teacher(list(cfg["teachers"]), calls, int(cfg["teacher_calls"])) if done["outcome"] == "fail" else None
+        if grader:
+            try:
+                graded = _graded(ask, grader, ex, done, change, item)
+                done["note"] = str(graded.get("note") or "")[:400]
+            except Exception as problem:
+                record["notes"].append(f"homework {item['id']} wasn't graded: {str(problem)[:120]}")
+            calls += 1
+        after = night_homework.record(desk, item["id"], done["outcome"], today, graded, change)
+        record["homework"].append({**done, "id": item["id"], "step": item["step"], "next": after["step"]})
+
     # 4. The teacher sets the night
-    calls = 0
     teacher = _teacher(list(cfg["teachers"]), calls, int(cfg["teacher_calls"]))
     record["teacher"] = teacher or ""
     exercises = []
@@ -616,6 +764,9 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
 
                 focus_text += (f"\n\nOne exercise tonight is for her curriculum instead of the focus; give it "
                                f"\"objective\": \"{objective.id}\". {lesson_brief(objective)}")
+            to_teach = night_homework.for_teacher(desk, today)
+            if to_teach:
+                focus_text += f"\n\nFrom her homework:\n{to_teach}"
             said = _json_in(ask(teacher, SYLLABUS_PROMPT.format(
                 protected=", ".join(PROTECTED), focus=focus_text,
                 directive=cfg.get("directive") or "(none set — study toward the focus and her own growth)",
@@ -642,13 +793,12 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
         record["notes"].append("no teacher had time tonight: she practised on real work alone")
 
     # 5. Her lessons
-    run_suite = suite or _cached_suite()
     for ex in exercises:
         if stopped():
             record["notes"].append("the night ended before every lesson")
             break
         done = lesson(ex, lab=lab, coder_ask=coder_ask, suite=run_suite, one_test=one_test,
-                      notes=notes_for(ex.get("skill") or "engine changes", store))
+                      notes=notes_for(ex.get("skill") or "engine changes", store), checklist=usual)
         her_change = done.pop("_diff", "")
         if objective is not None and ex.get("objective") == objective.id:
             done["objective"] = objective.id
@@ -656,17 +806,21 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
                 from core import curriculum
 
                 curriculum.record_lesson(mine, objective.id, done["outcome"] == "pass", title=done.get("title", ""))
+        graded = {}
         if done["outcome"] in ("pass", "fail") and done.get("proposal"):
             grader = _teacher(list(cfg["teachers"]), calls, int(cfg["teacher_calls"]))
             if grader:
                 try:
-                    graded = _json_in(ask(grader, GRADE_PROMPT.format(
-                        outcome=done["outcome"], check=done["summary"][:300], skill=done["skill"], title=done["title"],
-                        task=ex["task"][:3000], said=done.get("said", "")[:600], diff=her_change or "(no change)")))
+                    graded = _graded(ask, grader, ex, done, her_change)
                     done["note"] = str(graded.get("note") or "")[:400]
                 except Exception as problem:
                     record["notes"].append(f"a lesson wasn't graded: {str(problem)[:120]}")
                 calls += 1
+        if done["outcome"] == "pass" and ex.get("review_of"):
+            if night_homework.learned(desk, ex["review_of"], today):
+                done["learned"] = ex["review_of"]
+        elif done["outcome"] == "fail":  # nothing she fails is thrown away: it's her next homework
+            done["homework"] = night_homework.assign(desk, ex, graded, her_change, today, _drill_ok(graded))["id"]
         record["lessons"].append(done)
 
     # 6. Real work: a shadow attempt the ledger counts
@@ -783,6 +937,12 @@ def night(now: Optional[datetime] = None, *, ask: Optional[Callable[[str, str], 
     passed = sum(1 for l in record["lessons"] if l.get("outcome") == "pass")
     tried = sum(1 for l in record["lessons"] if l.get("outcome") in ("pass", "fail"))
     line = f"{record['focus']}: passed {passed} of {tried} lessons"
+    home = [h for h in record["homework"] if h.get("outcome") in ("pass", "fail")]
+    if home:
+        line += f", {sum(1 for h in home if h['outcome'] == 'pass')} of {len(home)} homework"
+    newly = sum(1 for l in record["lessons"] if l.get("learned"))
+    if newly:
+        line += f", {newly} learned for good"
     work_activity.record(WHO, "night", "", line, log) if log else work_activity.record(WHO, "night", "", line)
     return record
 
@@ -844,18 +1004,20 @@ def launch() -> None:
 
 
 def summary() -> dict:
-    """For the dev window: the latest nights, her report card, her choosing, her loops' reach, the settings."""
+    """For the dev window: her homework, the latest nights, her report card, her choosing, her loops' reach, the settings."""
     from core import loop_coverage
 
+    from core import night_homework
+
     cov = loop_coverage.report()
-    return {"nights": [dict(n, text=describe(n)) for n in nights()[-5:]][::-1], "card": report_card(),
+    return {"homework": night_homework.summary(_store().folder), "nights": [dict(n, text=describe(n)) for n in nights()[-5:]][::-1], "card": report_card(),
             "choosing": choosing(), "settings": settings(), "step": plan_step(),
             "coverage": {"counts": cov["counts"], "share": cov["share"], "total": cov["total"],
                          "next": [r["id"] for r in loop_coverage.next_family()]}}
 
 
 def describe(record: dict) -> str:
-    """A night in a few lines, for the terminal and the dev window."""
+    """A night in a few lines, homework first, for the terminal and the dev window."""
     lines = [f"Night of {record.get('at', '')[:10]}: {record.get('focus', '')}"]
     if record.get("objective"):
         lines.append(f"  Curriculum: {record['objective']}")
@@ -864,9 +1026,14 @@ def describe(record: dict) -> str:
         lines.append(f"  She chose: {record['her_pick']['area']} ({record['her_pick']['why']})"
                      + ("" if agreed is None else " - her teacher agreed" if agreed
                         else f" - her teacher would have chosen {record.get('better_pick') or 'differently'}"))
+    for h in record.get("homework", []):
+        lines.append(f"  Homework {h['id']}, {h['step']} [{h.get('outcome')}] {h.get('title')}"
+                     + (f": now {h['next']}" if h.get("next") else f": {h.get('summary', '')[:100]}"))
     for l in record.get("lessons", []):
         lines.append(f"  [{l.get('outcome')}] {l.get('title')}: {l.get('summary', '')[:120]}"
-                     + (" (kept for Zac in the lab)" if l.get("kept") else ""))
+                     + (" (kept for Zac in the lab)" if l.get("kept") else "")
+                     + (f" (homework {l['homework']})" if l.get("homework") else "")
+                     + (f" ({l['learned']} learned)" if l.get("learned") else ""))
         if l.get("note"):
             lines.append(f"      Lesson: {l['note']}")
     for s in record.get("shadow", []):

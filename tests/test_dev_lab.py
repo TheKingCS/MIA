@@ -3,7 +3,8 @@ in an isolated worktree, checked against rules the lab can't touch and
 against the suite at the start, and reaches the running copy only on
 approval, reverting itself if it breaks something there. A coder's steps
 are kept as its method trace: tools and targets only. A change to code needs a
-test that fails before it and passes after (DEC-0224), and its merge names it."""
+test that fails before it and passes after (DEC-0224), and its merge names it. The generated
+atlas is made afresh by the lab, through a merge and an undo too."""
 
 import subprocess
 from pathlib import Path
@@ -104,7 +105,7 @@ def test_nothing_written_and_rejecting(repo):
 
 
 def test_the_rules():
-    """Protected paths are caught, a suite's result is read from its output, and only new failures count."""
+    """Protected paths are caught, a suite's result is read from its output (test files only, never a log line), and only new failures count."""
     assert lab.touches_protected(["core/thing.py", "core/dev_lab.py", "deploy/x.sh", "docs/DECISIONS.md"]) == \
         ["core/dev_lab.py", "deploy/x.sh", "docs/DECISIONS.md"]
     out = "FAILED tests/test_a.py::one - assert 1\nFAILED tests/test_b.py::two\n== 2 failed, 9 passed in 3.1s =="
@@ -112,6 +113,62 @@ def test_the_rules():
                                      ["tests/test_a.py::one", "tests/test_b.py::two"], "finished": True}
     assert lab.new_failures({"failed": ["a", "b"]}, {"failed": ["a"]}) == ["b"]
     assert not lab.suite_result("Traceback...")["finished"]
+    noisy = "ERROR (VoskAPI:Model():model.cc:122) Folder 'x' has no model\nERROR tests/test_c.py - ImportError\n" \
+            "== 9 passed, 1 error in 3.1s =="
+    assert lab.suite_result(noisy)["failed"] == ["tests/test_c.py"]  # a library's log line isn't a test
+
+
+GENERATOR = """from pathlib import Path
+names = sorted(p.name for p in Path("core").glob("*.py"))
+Path("docs/ATLAS.md").write_text("\\n".join(names) + "\\n")
+"""
+
+
+@pytest.fixture
+def atlas_repo(repo, monkeypatch):
+    """The small repository with an atlas generated from its files, and git told how to merge it."""
+    import sys
+
+    monkeypatch.setattr(lab, "_python", lambda: sys.executable)
+    (repo / "docs").mkdir()
+    (repo / "core" / "code_atlas.py").write_text(GENERATOR)
+    (repo / ".gitattributes").write_text("docs/ATLAS.md merge=generated\n")
+    (repo / ".gitignore").write_text("__pycache__/\n")  # as MIA's own: a cache file is never part of a change
+    lab.refresh_atlas(repo)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "an atlas")
+    return repo
+
+
+def atlas_of(where: Path) -> list[str]:
+    """The files an atlas lists."""
+    return (where / "docs" / "ATLAS.md").read_text().split()
+
+
+def test_the_lab_regenerates_the_atlas_after_a_change_but_not_in_place_of_one(atlas_repo):
+    p = lab.create("Add a file", "x")
+    p = lab.write(p.proposal_id, coder=lambda t, cwd, py: (Path(cwd) / "core" / "new.py").write_text("A = 1\n"))
+    assert p.status == lab.WRITTEN and "new.py" in atlas_of(lab.folder(p))
+    (atlas_repo / "docs" / "ATLAS.md").write_text("stale\n")
+    git(atlas_repo, "commit", "-qam", "a stale atlas")
+    idle = lab.create("Nothing", "x")
+    assert lab.write(idle.proposal_id, coder=lambda t, cwd, py: "").status == lab.NOT_READY
+
+
+def test_two_changes_that_both_moved_the_atlas_go_in_and_come_out(atlas_repo):
+    """Each changes the same generated lines: neither conflicts, the atlas is right after each step, and an undo
+    leaves the other's entry."""
+    made = []
+    for name in ("new_a.py", "new_b.py"):
+        p = lab.create(f"Add {name}", "x")
+        lab.write(p.proposal_id, coder=lambda t, cwd, py, n=name: (Path(cwd) / "core" / n).write_text("A = 1\n"))
+        made.append(lab.check(p.proposal_id, suite=proven))
+    for p in made:
+        assert lab.approve(p.proposal_id, suite=suite({"*": []})).status == lab.MERGED
+    assert {"new_a.py", "new_b.py"} <= set(atlas_of(atlas_repo))
+    assert lab.revert(made[0].proposal_id).status == lab.REVERTED
+    assert "new_a.py" not in atlas_of(atlas_repo) and "new_b.py" in atlas_of(atlas_repo)
+    assert lab._git("status", "--porcelain", "--untracked-files=no") == ""
 
 
 def test_a_failure_already_in_the_running_copy_doesnt_revert(repo):

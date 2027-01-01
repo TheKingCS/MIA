@@ -387,14 +387,21 @@ def recipe_missing_ingredients(recipe: Recipe, pantry_items: list[PantryItem]) -
     return missing
 
 
+def has_ingredients(recipe: Recipe) -> bool:
+    """Pure logic. Whether the recipe names at least one ingredient. One saved by name only can't be checked against
+    the pantry: nothing is missing from it, which must never be said as "you have everything" (Zac, 2026-12-30)."""
+    return any(str(i.get("name", "")).strip() for i in recipe.ingredients or [])
+
+
 def recipes_makeable_from_pantry(
     recipes: list[Recipe], pantry_items: list[PantryItem],
 ) -> list[tuple[Recipe, list[str]]]:
     """Pure logic — testable without Qt. One (recipe, missing_ingredients)
     pair per recipe, sorted fewest-missing-first — the most actionable
     suggestions come first, a fully-makeable recipe ([] missing) always
-    sorts to the very front."""
-    results = [(recipe, recipe_missing_ingredients(recipe, pantry_items)) for recipe in recipes]
+    sorts to the very front. A recipe with no ingredients saved is left
+    out (has_ingredients): there's nothing to match."""
+    results = [(recipe, recipe_missing_ingredients(recipe, pantry_items)) for recipe in recipes if has_ingredients(recipe)]
     return sorted(results, key=lambda pair: len(pair[1]))
 
 
@@ -925,7 +932,7 @@ class KitchenManager:
     # ------------------------------------------------------------------
 
     def recipes_makeable_now(self) -> list[tuple[Recipe, list[str]]]:
-        """Every recipe with what it's missing from the pantry, the ones that can be made now first."""
+        """Every recipe with ingredients saved and what it's missing from the pantry, the ones that can be made now first."""
         return recipes_makeable_from_pantry(self.all_recipes(), self._pantry)
 
 

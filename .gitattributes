@@ -1,3 +1,6 @@
+# Made from the code: the lab keeps the running copy's and regenerates it (core/dev_lab.py). Anywhere else git has no
+# such merge driver and merges it as text, as before.
+docs/ATLAS.md merge=generated
 # Windows batch files need CRLF; shell scripts must stay LF even on Windows checkouts.
 *.bat text eol=crlf
 *.ps1 text eol=crlf

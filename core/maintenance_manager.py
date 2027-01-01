@@ -23,6 +23,14 @@ same "take the current date as an explicit parameter, not
 datetime.now() internally" testability convention, not a new one
 invented for this file.
 
+**A schedule with a starting point** (DEC-0319): a task MIA found for a new asset
+(core/asset_upkeep.py) has never been done, so it counts from the day it was
+got (`starts_on`) and, on a meter, from the last mark its schedule had already
+passed at the first reading (`starts_at_meter`, `first_meter_start`), until
+it's done once. That is never written as "last done". Those tasks (they carry a
+`source`) share one odometer or hour meter: a reading on one, or on the asset's
+own Odometer or Engine Hours, reaches them all (`_share_reading`).
+
 v2 adds six trigger types (Calendar/Runtime/Mileage/Cycles/Condition/
 Sensor) plus a derived Prediction estimate. Runtime/Mileage/Cycles/
 Condition share one "meter" mechanism (a cumulative reading vs. an
@@ -122,7 +130,8 @@ DEFAULT_METER_UNITS = {
 class MaintenanceAsset:
     """Something the household looks after: a vehicle, a tool, an appliance, the property, a plant. Its make, model,
     serial, purchase date and price (0 when unknown), warranty end, documents filed under it, its photo, notes, and whose it is
-    (None: the household's, counting toward everyone's stats; a profile id: only theirs, like one person's car).
+    (None: the household's, counting toward everyone's stats; a profile id: only theirs, like one person's car). Its
+    model year, and what MIA's upkeep lookup found for it (`upkeep`, DEC-0319).
     """
     asset_id: str
     name: str  # "2019 Ford F-150", "Lawn Mower", "Trek E-Bike"
@@ -151,6 +160,9 @@ class MaintenanceAsset:
     warranty_until: str = ""
     # 2026-11-07 (Q-0014): its photo, a bare filename under the household's asset_photos/ ("" = none).
     photo: str = ""
+    # DEC-0319: its model year (None = unknown), and what MIA's upkeep lookup found for it (core/asset_upkeep.py).
+    year: Optional[int] = None
+    upkeep: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         """The record as the plain dict saved in maintenance.json (its photo too, by file name)."""
@@ -169,6 +181,8 @@ class MaintenanceAsset:
             "purchase_price": self.purchase_price,
             "warranty_until": self.warranty_until,
             "photo": self.photo,
+            "year": self.year,
+            "upkeep": dict(self.upkeep),
         }
 
     @staticmethod
@@ -190,6 +204,8 @@ class MaintenanceAsset:
             purchase_price=float(data.get("purchase_price", 0.0) or 0.0),
             warranty_until=data.get("warranty_until", "") or "",
             photo=data.get("photo", "") or "",
+            year=data.get("year"),
+            upkeep=dict(data.get("upkeep") or {}),
         )
 
 
@@ -200,7 +216,8 @@ class MaintenanceTask:
     crossing a threshold. A meter task may also carry a calendar fallback (`calendar_fallback_days`, DEC-0131) and be
     due whichever comes first — "every 50 hours OR yearly" is one task and one completion, not two. It also carries a
     priority, whether to put it on the calendar by itself when due, the reading rewards count from (so a truck's
-    existing miles aren't new achievement), and whether it's the asset's one lifetime-usage meter.
+    existing miles aren't new achievement), and whether it's the asset's one lifetime-usage meter. One MIA found
+    (`source`, DEC-0319) counts from a starting day and mark until it's first done.
     """
     task_id: str
     asset_id: str
@@ -261,6 +278,13 @@ class MaintenanceTask:
     # distinction: a service-interval task can share both the same
     # trigger_type AND the same meter_unit as the real lifetime meter.
     tracks_lifetime_usage: bool = False
+    # DEC-0319: where a task that has never been done counts from (see the module's opening). `first_at_meter` is a
+    # first service later than the rest ("first at 200,000 miles, then every 100,000"); `source` says where MIA found
+    # the job ("" for one a person made).
+    starts_on: str = ""
+    starts_at_meter: Optional[float] = None
+    first_at_meter: Optional[float] = None
+    source: str = ""
 
     def to_dict(self) -> dict:
         """The record as the plain dict saved in maintenance.json."""
@@ -284,6 +308,10 @@ class MaintenanceTask:
             "priority": self.priority,
             "reward_baseline_value": self.reward_baseline_value,
             "tracks_lifetime_usage": self.tracks_lifetime_usage,
+            "starts_on": self.starts_on,
+            "starts_at_meter": self.starts_at_meter,
+            "first_at_meter": self.first_at_meter,
+            "source": self.source,
         }
 
     @staticmethod
@@ -309,6 +337,10 @@ class MaintenanceTask:
             priority=data.get("priority", "normal"),
             reward_baseline_value=data.get("reward_baseline_value"),
             tracks_lifetime_usage=data.get("tracks_lifetime_usage", False),
+            starts_on=data.get("starts_on", "") or "",
+            starts_at_meter=data.get("starts_at_meter"),
+            first_at_meter=data.get("first_at_meter"),
+            source=data.get("source", "") or "",
         )
 
     @property
@@ -340,14 +372,40 @@ class MaintenanceTask:
 # should_run_once_daily()/should_send_checkin() already established.
 # ----------------------------------------------------------------------
 
+def counts_from(task: MaintenanceTask) -> str:
+    """Pure logic. The day a task's calendar side counts from: when it was last done, else the starting day it was
+    given (DEC-0319); "" with neither."""
+    return task.last_completed or task.starts_on or ""
+
+
+def meter_baseline(task: MaintenanceTask) -> Optional[float]:
+    """Pure logic. The reading a meter task counts from: the one at its last completion, else, while it has never been
+    done, its starting mark (DEC-0319); None with neither."""
+    if task.last_completed_meter_value is not None:
+        return task.last_completed_meter_value
+    return None if task.last_completed else task.starts_at_meter
+
+
+def first_meter_start(task: MaintenanceTask, reading: float) -> Optional[float]:
+    """Pure logic. Where a never-done meter task starts counting, from the first reading known: the last mark of its
+    schedule already passed, so a car at 95,000 miles has its 10,000-mile job due at 100,000 (and its 100,000-mile one
+    too), and one with a later first service has that first. None without an interval."""
+    if not task.meter_interval or task.meter_interval <= 0:
+        return None
+    first = task.first_at_meter or task.meter_interval
+    if reading < first:
+        return first - task.meter_interval
+    return first + ((reading - first) // task.meter_interval) * task.meter_interval
+
+
 def next_due_date(task: MaintenanceTask) -> Optional[date]:
     """None if interval_days is None (one-time task) or the task has
-    never been completed yet — there's no real anchor date to compute
-    forward from in either case, so this honestly returns None rather
-    than guessing from created_at."""
-    if task.interval_days is None or not task.last_completed:
+    never been completed and has no starting day — there's no real anchor
+    date to compute forward from in either case, so this honestly returns
+    None rather than guessing from created_at."""
+    if task.interval_days is None or not counts_from(task):
         return None
-    last = date.fromisoformat(task.last_completed)
+    last = date.fromisoformat(counts_from(task))
     return date.fromordinal(last.toordinal() + task.interval_days)
 
 
@@ -366,12 +424,12 @@ def is_overdue(task: MaintenanceTask, today: date) -> bool:
 
 
 def calendar_fallback_due_date(task: MaintenanceTask) -> Optional[date]:
-    """Pure logic. For a compound task (DEC-0131), the date its calendar fallback comes due (last completion +
-    calendar_fallback_days). None when there's no fallback or the task was never completed — no anchor to count from,
-    the same honesty as next_due_date()."""
-    if not task.calendar_fallback_days or not task.last_completed:
+    """Pure logic. For a compound task (DEC-0131), the date its calendar fallback comes due (last completion, or its
+    starting day, + calendar_fallback_days). None when there's no fallback or no day to count from, the same honesty
+    as next_due_date()."""
+    if not task.calendar_fallback_days or not counts_from(task):
         return None
-    last = date.fromisoformat(task.last_completed)
+    last = date.fromisoformat(counts_from(task))
     return date.fromordinal(last.toordinal() + task.calendar_fallback_days)
 
 
@@ -398,15 +456,14 @@ def _latest_reading_value(readings: list[Reading]) -> Optional[float]:
 
 
 def meter_used_since_last(task: MaintenanceTask, readings: list[Reading]) -> Optional[float]:
-    """Latest logged value minus the value at last completion. None if
-    there are no readings yet, or the task has never been completed (no
-    baseline to measure "used since" from)."""
-    if task.last_completed_meter_value is None:
-        return None
+    """Latest logged value minus the value at last completion (or its
+    starting mark, meter_baseline). None if there are no readings yet, or
+    there's no baseline to measure "used since" from."""
+    baseline = meter_baseline(task)
     latest = _latest_reading_value(readings)
-    if latest is None:
+    if baseline is None or latest is None:
         return None
-    return latest - task.last_completed_meter_value
+    return latest - baseline
 
 
 def is_meter_task_due(task: MaintenanceTask, readings: list[Reading]) -> bool:
@@ -521,7 +578,7 @@ def task_urgency(task: MaintenanceTask, readings: list[Reading], today: date) ->
         # Compound (DEC-0131): due when the meter OR the calendar fallback fires, whichever comes first. A pure meter
         # task (no fallback) keeps its exact prior behavior, because fallback_remaining is then None.
         fallback_remaining = calendar_fallback_days_until(task, today)
-        have_meter = task.last_completed_meter_value is not None and bool(readings)
+        have_meter = meter_baseline(task) is not None and bool(readings)
         if (have_meter and is_meter_task_due(task, readings)) or (
             fallback_remaining is not None and fallback_remaining < 0
         ):
@@ -656,8 +713,9 @@ class MaintenanceManager:
         owner_profile_id: Optional[str] = None,
         purchase_price: float = 0.0,
         warranty_until: str = "",
+        year: Optional[int] = None,
     ) -> MaintenanceAsset:
-        """Adds an asset with whatever details are known."""
+        """Adds an asset with whatever details are known, its model year too (None: unknown)."""
         asset = MaintenanceAsset(
             asset_id=uuid.uuid4().hex[:10],
             name=name,
@@ -671,6 +729,7 @@ class MaintenanceManager:
             owner_profile_id=owner_profile_id,
             purchase_price=purchase_price,
             warranty_until=warranty_until or "",
+            year=year or None,
         )
         self._assets.append(asset)
         self._save()
@@ -810,9 +869,13 @@ class MaintenanceManager:
         priority: str = "normal",
         reward_baseline_value: Optional[float] = None,
         tracks_lifetime_usage: bool = False,
+        starts_on: str = "",
+        first_at_meter: Optional[float] = None,
+        source: str = "",
     ) -> MaintenanceTask:
         """Adds a task for an asset, due by calendar, meter or sensor. A meter task with calendar_fallback_days is
-        compound (DEC-0131): due by the meter OR that many days since last done, whichever comes first."""
+        compound (DEC-0131): due by the meter OR that many days since last done, whichever comes first. One MIA found
+        (`source`) counts from `starts_on` until it's first done (DEC-0319)."""
         task = MaintenanceTask(
             task_id=uuid.uuid4().hex[:10],
             asset_id=asset_id,
@@ -831,6 +894,9 @@ class MaintenanceManager:
             priority=priority,
             reward_baseline_value=reward_baseline_value,
             tracks_lifetime_usage=tracks_lifetime_usage,
+            starts_on=starts_on,
+            first_at_meter=first_at_meter,
+            source=source,
         )
         self._tasks.append(task)
         self._save()
@@ -919,9 +985,70 @@ class MaintenanceManager:
     # writes, keyed by this task's series_id.
     # ------------------------------------------------------------------
 
-    def log_reading(self, task_id: str, value: float, unit: str = "", note: str = "") -> Reading:
+    def _start_meter(self, task: MaintenanceTask, value: float) -> bool:
+        """Gives a never-done task MIA found its starting mark from the first reading (first_meter_start); whether it
+        did (the caller saves)."""
+        if not task.source or not task.is_meter_task or meter_baseline(task) is not None or task.last_completed:
+            return False
+        task.starts_at_meter = first_meter_start(task, value)
+        return task.starts_at_meter is not None
+
+    def restart_meter(self, task_id: str) -> None:
+        """Works out a never-done task's starting mark again, after its interval was corrected (DEC-0319)."""
+        task = self.get_task(task_id)
+        if task is None or task.last_completed:
+            return
+        task.starts_at_meter = None
+        latest = _latest_reading_value(self.readings_for_task(task_id))
+        if latest is not None:
+            self._start_meter(task, latest)
+        self._save()
+
+    def _share_reading(self, asset_id: str, trigger_type: str, value: float, unit: str, note: str,
+                       profile_id: Optional[str], skip: str = "") -> None:
+        """Passes an odometer or hour-meter reading on to the asset's other tasks MIA found that go by the same meter
+        (DEC-0319), so it's told once. A task a person made is left alone: its readings may count from its last
+        service rather than the whole meter."""
+        started = False
+        for task in self.tasks_for_asset(asset_id):
+            if not task.source or task.task_id == skip or task.trigger_type != trigger_type:
+                continue
+            self.context.data_logger.add_reading(series_id=task.series_id, value=value, unit=task.meter_unit or unit,
+                                                 note=note, profile_id=profile_id)
+            started = self._start_meter(task, value) or started
+        if started:
+            self._save()
+
+    @staticmethod
+    def _meter_kind(meter_name: str) -> str:
+        """Pure logic. The trigger type an asset meter's name stands for: mileage (Odometer), runtime (Engine Hours),
+        else ""."""
+        name = meter_name.lower()
+        if "odometer" in name or "mile" in name:
+            return "mileage"
+        return "runtime" if "hour" in name else ""
+
+    def catch_up_meter(self, asset_id: str) -> None:
+        """Gives the tasks MIA just found the asset's latest odometer or hour reading, when one was already logged on
+        its own meter and they have none."""
+        for meter in self.asset_meter_names(asset_id):
+            readings, kind = self.asset_readings(asset_id, meter), self._meter_kind(meter)
+            latest = _latest_reading_value(readings)
+            if not kind or latest is None:
+                continue
+            started = False
+            for task in self.tasks_for_asset(asset_id):
+                if task.source and task.trigger_type == kind and not self.readings_for_task(task.task_id):
+                    self.context.data_logger.add_reading(series_id=task.series_id, value=latest, unit=task.meter_unit,
+                                                         note=f"From its {meter.lower()}")
+                    started = self._start_meter(task, latest) or started
+            if started:
+                self._save()
+
+    def log_reading(self, task_id: str, value: float, unit: str = "", note: str = "", share: bool = True) -> Reading:
         """Logs a meter or sensor reading for a task into its Data Logger series, credited to whoever is signed in, and
-        publishes activity.logged (what rewards count from). ValueError for an unknown task.
+        publishes activity.logged (what rewards count from). A reading on a task MIA found reaches the others on the
+        same meter (`share`; a caller that logs each task itself passes False). ValueError for an unknown task.
         """
         task = self.get_task(task_id)
         if task is None:
@@ -931,6 +1058,10 @@ class MaintenanceManager:
             series_id=task.series_id, value=value, unit=unit or task.meter_unit, note=note,
             profile_id=active_profile.profile_id if active_profile is not None else None,
         )
+        if self._start_meter(task, value):
+            self._save()
+        if share and task.source and task.is_meter_task:
+            self._share_reading(task.asset_id, task.trigger_type, value, unit, note, reading.profile_id, skip=task_id)
         # Event-sourced groundwork (2026-09-14) — see
         # core/rewards_manager.py's own docstring for the full design;
         # this is real activity a hardware sensor would eventually
@@ -966,14 +1097,27 @@ class MaintenanceManager:
         return f"maintenance_asset_{asset_id}_{meter_name}"
 
     def log_asset_reading(self, asset_id: str, meter_name: str, value: float, unit: str = "", note: str = "") -> Reading:
-        """Logs a reading on one of an asset's own meters, not tied to a task."""
+        """Logs a reading on one of an asset's own meters, not tied to a task; its odometer or hours also reach the
+        tasks MIA found for it (_share_reading)."""
         if self.get_asset(asset_id) is None:
             raise ValueError(f"No maintenance asset with id '{asset_id}'.")
         active_profile = self.context.profiles.get_active_profile() if self.context.profiles is not None else None
-        return self.context.data_logger.add_reading(
+        reading = self.context.data_logger.add_reading(
             series_id=self._asset_series_id(asset_id, meter_name), value=value, unit=unit, note=note,
             profile_id=active_profile.profile_id if active_profile is not None else None,
         )
+        if self._meter_kind(meter_name):
+            self._share_reading(asset_id, self._meter_kind(meter_name), value, unit, note, reading.profile_id)
+        return reading
+
+    def log_meter_now(self, asset_id: str, value: float) -> Reading:
+        """Logs what an asset's own meter reads now, as given when it's added or edited: a vehicle's odometer in miles,
+        anything else's engine hours. ValueError for an unknown asset."""
+        asset = self.get_asset(asset_id)
+        if asset is None:
+            raise ValueError(f"No maintenance asset with id '{asset_id}'.")
+        name, unit = ("Odometer", "miles") if asset.category == "Vehicle" else ("Engine Hours", "hours")
+        return self.log_asset_reading(asset_id, name, value, unit=unit)
 
     def asset_meter_names(self, asset_id: str) -> list[str]:
         """Every meter name this asset has at least one logged reading

@@ -222,6 +222,7 @@ SEALED_STORES = [
     ("core.smart_closet", "ClosetBook", "smart_closet.json"),
     ("core.world_intel", "WorldBook", "world_intel.json"),
     ("core.price_book", "PriceBook", "price_observations.json"),
+    ("core.focus_timer", "FocusBook", "focus_sessions.json"),  # their focus time (DEC-0318)
     ("core.iou_book", "IouBook", "ious.json"),  # money owed him (DEC-0301)
     ("core.taught_skills", "SkillBook", "taught_skills.json"),
     ("core.condition_watch", "WatchList", "condition_watches.json"),

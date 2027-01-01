@@ -4474,3 +4474,69 @@ REJECTED. Seeded 2026-10-05 from decisions already made and recorded in
   Nothing goes to Amazon. The route depends on the model, found first, with the Echo kept off Wi-Fi so it isn't
   updated past the unlock. Bricking it is acceptable. Plan: docs/ECHO_PLAN.md.
 - Related: DEC-0315 (rejected), DEC-0015 (where MIA runs)
+### DEC-0317: Backups leave the browser profiles out and skip a locked file instead of failing
+- Status: PROPOSED (Claude, 2026-12-12; built, so his backups work again tonight, and undone on his word)
+- Proposed by: claude, 2026-12-12
+- Decision: A backup (nightly or by hand) leaves out each browser profile under data/ (core/browser's
+  `profiles/<id>/browser/profile` and `browser/<person>/profile`), and a file another program holds locked is left
+  out and named (`BackupResult.skipped`, logged) rather than failing the whole backup. A restore sets the live browser
+  profiles aside and puts them back, so restoring never removes his browser. Why: with Edge open (his everyday
+  browser, DEC-0196) its locked profile files failed every nightly backup ("Permission denied", since 2026-12-09 at
+  least); the profile's saved sign-ins and cookies are sealed to this Windows account, so a copy couldn't be used on
+  another computer anyway, and they'd be the most sensitive thing in a backup. What he loses: his browser's sign-ins,
+  history and bookmarks aren't in MIA's backups (Edge's own sync keeps bookmarks if he turns it on).
+- Related: DEC-0117, DEC-0196, DEC-0259
+
+### DEC-0318: The Valley look: a living scene, one line for the day, and things you see happen
+- Status: APPROVED as direction (Zac, 2026-12-30, with a video: "This is the feel I am going for with MIA. This should
+  be the aesthetic/look and function we are working towards. It looks complete, fluid, smart"). The details below are
+  Claude's reading of it, built as a first version for his look.
+- Proposed by: zac, 2026-12-30
+- Amends: DEC-0183 (glass stays the identity; Valley takes Aquatic's place as the default theme), DEC-0113 (Home's
+  wide-screen MIA column goes; her orb opens Talk there as on every page).
+- Decision: MIA's look is a full-screen living scene behind clear glass, a light greeting, one line that turns a typed
+  day into calendar events and missions, and small physical motion that shows each change land. Built: the Valley theme
+  and its scene on every page, and Home's first screen (`core/day_line.py`, `web/day.js`, `web/scene.js`). A calendar
+  event can now be checked off for a day (`event.done`), and one that repeats daily is a habit with its run of days.
+  Then, after Zac saw it (2026-12-30: "I like how the screenshot look, let's continue"): the Calendar opens on a week by
+  hour with drag to move, active missions show their steps on the card with a line to add a goal (a goal is a mission
+  with the day he wants it by, never a second record), and a Focus timer MIA keeps, with its time.
+  The rules for the next screens and their order: `docs/design/VALLEY_LOOK.md`. Every other theme stays pickable.
+- Related: DEC-0023, DEC-0125, DEC-0183, DEC-0184, DEC-0186, DEC-0300, DEC-0302
+
+### DEC-0319: A new asset's maintenance schedule is looked up by itself
+- Status: APPROVED (Zac, 2026-12-30: "MIA should be able to look up newly added assets and build maintenance schedules
+  based on public information about the assets and automatically do so when a new asset is added"). The details below
+  are Claude's.
+- Proposed by: zac, 2026-12-30, after adding a car and finding no upkeep on it
+- Amends: DEC-0053 (a lookup is asked for or agreed to): this one runs without asking each time, because this request is
+  the asking. Only an asset's make, model and year can leave the computer, never its name, notes or serial number.
+- Decision: a vehicle, tool or appliance added from 2026-12-30 on with no upkeep of its own gets its schedule within a
+  couple of minutes, however it was added (`core/asset_upkeep.py`, the job `asset_upkeep`). Where from, best first
+  (`core/upkeep_lookup.py`): the carmaker's own published intervals for that year, as VehicleSymptoms.com copies them
+  from the manuals (it invites programs to read it), read in code; a page about the machine found with his SearXNG,
+  read by her local model and kept only where the page's own words say it; what's typical for its kind, said as typical.
+  It is one undoable change, said to him with its source, and one he undoes isn't looked up again. His request is the
+  standing yes the grant check asks for; `maintenance.auto_upkeep` turns it off (the asset's page, or by voice).
+  Jobs count from the day he got it, never written as last done, and one mileage or hours reading reaches them all.
+  When he gives the year, her tasks are corrected in place, never one he changed; a leftover is named, not deleted.
+- Why not a search in her browser: DuckDuckGo asked a windowless browser to prove it's a person (2026-12-30), and she
+  doesn't get around a site's check. So machines other than cars need SearXNG running (docs/ONLINE_LOOKUP.md); until
+  then they get what's typical, and she looks again each day.
+- Related: DEC-0053, DEC-0125, DEC-0131, DEC-0153, DEC-0156
+
+### DEC-0320: Her coder runs commands from a short safe list, and what she fails becomes homework
+- Status: APPROVED as direction (Zac, 2026-12-30: "MIA needs to be able to run commands but in a safe way that doesn't
+  break her if she does something wrong. Also when she fails a test what kind of help is she getting to do better next
+  time, she needs like homework or something, and structure to follow"). The details below are Claude's.
+- Proposed by: zac, 2026-12-30
+- Amends: DEC-0074 (her coder had no tools at all), DEC-0100 (a failed exercise was thrown away with a two-sentence note).
+- Decision: her local coder works in steps and may run four commands in its lab copy: one test file, the documentation
+  rules, read a file, search (`core/coder_bench.py`). There is no shell. Code checks each argument, undoes anything a
+  command changed, ends one that runs too long, gives it no keys, and refuses an edit that adds deleting files, starting
+  programs, the network or a path outside MIA. It stops mistakes; it is not a sandbox against an attacker.
+  Each exercise she fails becomes homework (`core/night_homework.py`): her teacher's diagnosis and a worked example, a
+  smaller drill, the same exercise again, and a week later a new one with no help, which is what counts as learned.
+  Homework comes first each night, two at most, and isn't in her marks. Three failures at a step park it for something
+  smaller. Both files are on the lab's protected list. Teacher calls a night go from 8 to 10.
+- Related: DEC-0058, DEC-0074, DEC-0100, DEC-0107, DEC-0112

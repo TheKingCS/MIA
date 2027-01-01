@@ -32,6 +32,9 @@ Proposals are kept on this device (`data/lab/proposals.json`), and beside
 them each coder attempt's method trace (`data/lab/traces/<id>.json`, T-0025):
 the tools it used and on what, in order, never what it wrote; the
 retrospective (core/dev_knowledge.py) writes method entries from it.
+The lab regenerates `docs/ATLAS.md` after each change (`refresh_atlas`): it's made from the code, and no coder
+here can run the command, so an out-of-date one is never counted against a change. A merge or an undo keeps the
+running copy's atlas and makes it afresh.
 `quiet_job_flags()` is how MIA starts her background jobs on Windows so
 nothing they run ever flashes a window on the desktop.
 """
@@ -77,7 +80,7 @@ PROTECTED = (
     "core/work_activity.py", "core/dev_store.py", "core/dev_usage.py", "core/council.py", "core/council_floor.py", "core/work_runner.py", "core/dev_knowledge.py", "tools/work.py",
     "tools/dev_window.py", "work/",
     # What MIA's creations are checked and published by (DEC-0091): she can't loosen her own rules.
-    "core/creation_spec.py", "core/creation_actions.py", "core/creations.py", "core/record_sets.py", "core/creation_sources.py", "core/workflows.py", "core/dev_ledger.py", "core/mia_coder.py", "core/dev_map.py", "core/record_import.py", "core/loops.py",
+    "core/creation_spec.py", "core/creation_actions.py", "core/creations.py", "core/record_sets.py", "core/creation_sources.py", "core/workflows.py", "core/dev_ledger.py", "core/mia_coder.py", "core/coder_bench.py", "core/night_homework.py", "core/dev_map.py", "core/record_import.py", "core/loops.py",
     # Night School grades her and keeps the map of what her loops watch (DEC-0100, DEC-0101).
     "core/night_school.py", "core/loop_coverage.py", "tools/night_school.py", "core/dev_checks.py",
     "core/corrections.py", "core/benchmarks.py", "tools/weekly_bench.py", "core/capability_gaps.py", "core/good_news.py",
@@ -204,7 +207,9 @@ def passed_count(summary: str) -> Optional[int]:
 
 
 _PASSED = re.compile(r"^PASSED (\S+)", re.MULTILINE)  # pytest -rp names each test that passed
-_FAILED = re.compile(r"^(?:FAILED|ERROR) (\S+)", re.MULTILINE)  # an error (a broken fixture, a failed import) fails too
+# An error (a broken fixture, a failed import) fails too. Only a test file's name counts: a library's own log line
+# ("ERROR (VoskAPI:Model()...") is not a test (Night School, 2026-12).
+_FAILED = re.compile(r"^(?:FAILED|ERROR) (\S+\.py\S*)", re.MULTILINE)
 
 
 def suite_result(output: str) -> dict:
@@ -291,6 +296,42 @@ def folder(p: Proposal) -> Path:
     return LAB_ROOT / p.proposal_id
 
 
+# ---------------------------------------------------------------- the atlas, made from the code
+
+ATLAS = "docs/ATLAS.md"
+
+
+def refresh_atlas(where: Path) -> None:
+    """Regenerates docs/ATLAS.md in a folder with that folder's own code. Nothing happens where there's no generator;
+    a failure (her file doesn't parse) is only logged, since the suite then says what's wrong."""
+    if not (where / "core" / "code_atlas.py").exists():
+        return
+    try:
+        out = subprocess.run([_python(), "-m", "core.code_atlas"], cwd=str(where), capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", timeout=300,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if out.returncode != 0:
+            log.warning("The atlas wasn't regenerated: %s", (out.stderr or "").strip()[-300:])
+    except (OSError, subprocess.SubprocessError) as problem:
+        log.warning("The atlas wasn't regenerated: %s", problem)
+
+
+def _keep_atlas(p: Proposal) -> tuple:
+    """Pure logic. The git setting for a merge or undo of a change that touched the atlas: with .gitattributes, git
+    keeps the running copy's instead of conflicting (`_settle_atlas` then makes it afresh). Nothing otherwise."""
+    return ("-c", "merge.generated.driver=true") if ATLAS in p.files else ()
+
+
+def _settle_atlas(p: Proposal) -> None:
+    """After a merge or an undo of a change that touched the atlas: made afresh for the running copy as it is now, and
+    folded into that same commit (only that file), so taking the commit back takes the atlas back too."""
+    if ATLAS not in p.files:
+        return
+    refresh_atlas(ROOT)
+    if _git("status", "--porcelain", "--", ATLAS):
+        _git("commit", "--amend", "--no-edit", "--only", "--", ATLAS, author=OWNER)
+
+
 # ---------------------------------------------------------------- the steps
 
 
@@ -341,7 +382,8 @@ def run_claude(task: str, cwd: Path, python: str) -> str:
 
 def write(proposal_id: str, coder: Optional[Callable] = None, again: str = "") -> Proposal:
     """Claude Code writes the change in the lab; the lab commits it. With `again` (what went wrong the first time,
-    e.g. the failing test's output), a written proposal gets one more try on top of the first. A coder that says what
+    e.g. the failing test's output), a written proposal gets one more try on top of the first. The atlas is
+    regenerated with a change (`refresh_atlas`), never in place of one. A coder that says what
     steps it took (a CoderSaid) has them kept as the proposal's trace (data/lab/traces)."""
     p = get(proposal_id)
     if p.status not in (DRAFTED, NOT_READY) + ((WRITTEN,) if again else ()):
@@ -358,6 +400,8 @@ def write(proposal_id: str, coder: Optional[Callable] = None, again: str = "") -
             return _put(p)  # the second try changed nothing: the first stands
         p.status, p.note = NOT_READY, "The coder changed nothing."
         return _put(p)
+    refresh_atlas(lab)
+    _git("add", "-A", cwd=lab)
     _git("commit", "-m", f"lab: {p.title}\n\n{p.problem}", cwd=lab, author=LAB_AUTHOR)
     p.status, p.note = WRITTEN, ""
     return _put(p)
@@ -594,8 +638,8 @@ def merge_message(p: Proposal) -> str:
 
 def approve(proposal_id: str, suite: Optional[Callable] = None) -> Proposal:
     """Zac's approval (or Claude's pass, core/self_merges.py): the protected list checked again as it is now, then
-    merged into the running copy with a message naming the tests that show it helped (a merge that conflicts is aborted, never left half-way), the suite again, reverted by
-    itself on a new failure. Refused while everything is stopped, or when it deletes tests. The proposal is recorded
+    merged into the running copy with a message naming the tests that show it helped (a merge that conflicts is aborted, never left half-way), the atlas made afresh in that same
+    commit when the change touched it, the suite again, reverted by itself on a new failure. Refused while everything is stopped, or when it deletes tests. The proposal is recorded
     as in, with its commit, before the suite runs, so a crash from there on leaves it listed and undoable; a suite
     that can't run counts as one that didn't pass."""
     p = get(proposal_id)
@@ -619,7 +663,8 @@ def approve(proposal_id: str, suite: Optional[Callable] = None) -> Proposal:
     # never saw (2026-11-03: Zac's uncommitted Plaid work failed a Plaid test,
     # and the merge was reverted for a failure that was already there).
     before = (suite or run_suite)(ROOT)
-    _git("merge", "--no-ff", "--no-edit", p.branch, "-m", merge_message(p), author=OWNER, undo=("merge", "--abort"))
+    _git(*_keep_atlas(p), "merge", "--no-ff", "--no-edit", p.branch, "-m", merge_message(p), author=OWNER, undo=("merge", "--abort"))
+    _settle_atlas(p)
     p.merged_as = _git("rev-parse", "HEAD")
     # Kept before the suite runs: if this process dies or the suite times out from here on, the record already
     # says it's in, with its commit, so it's listed and can be undone (it used to stay "ready" with the merge in).
@@ -644,14 +689,15 @@ def approve(proposal_id: str, suite: Optional[Callable] = None) -> Proposal:
 def revert(proposal_id: str, why: str = "") -> Proposal:
     """Takes a merged proposal back out of the running copy (Zac's Undo on one of her own changes, DEC-0225): its merge
     commit is reverted, history kept, and it can be retried later; a revert that conflicts is aborted, so her code is
-    never left with conflict markers. ValueError for one that isn't in, or whose files have unsaved edits here."""
+    never left with conflict markers; the atlas is made afresh in that same commit. ValueError for one that isn't in, or whose files have unsaved edits here."""
     p = get(proposal_id)
     if p.status != MERGED or not p.merged_as:
         raise ValueError(f"Only a change that's in can be undone; this one is {p.status}.")
     dirty = [ln[3:] for ln in _git("status", "--porcelain").splitlines()]
     if set(dirty) & set(p.files):
         raise ValueError("Files it changed have unsaved edits here: " + ", ".join(sorted(set(dirty) & set(p.files))))
-    _git("revert", "-m", "1", "--no-edit", p.merged_as, author=OWNER, undo=("revert", "--abort"))
+    _git(*_keep_atlas(p), "revert", "-m", "1", "--no-edit", p.merged_as, author=OWNER, undo=("revert", "--abort"))
+    _settle_atlas(p)
     p.status, p.note = REVERTED, (why or "Undone by Zac.") + " Restart MIA to load it; the history keeps both."
     return _put(p)
 
@@ -659,8 +705,8 @@ def revert(proposal_id: str, why: str = "") -> Proposal:
 def retry(proposal_id: str) -> Proposal:
     """A reverted proposal, again: git won't merge a branch whose merge was
     reverted (its commits count as merged), so its change is rebuilt as a new
-    commit on a new branch from the running copy as it is now, ready for a
-    fresh check."""
+    commit on a new branch from the running copy as it is now, with its atlas
+    regenerated, ready for a fresh check."""
     p = get(proposal_id)
     if p.status != REVERTED:
         raise ValueError(f"Only a reverted proposal is retried; this one is {p.status}.")
@@ -677,6 +723,8 @@ def retry(proposal_id: str) -> Proposal:
             _git("rm", "-q", "--ignore-unmatch", "--", path, cwd=lab)
         else:
             _git("checkout", p.branch, "--", path, cwd=lab)
+    refresh_atlas(lab)
+    _git("add", "-A", cwd=lab)
     _git("commit", "-m", f"lab: {p.title} (again, on {base[:10]})\n\n{p.problem}", cwd=lab, author=LAB_AUTHOR)
     p.branch, p.base, p.status, p.note, p.merged_as = branch, base, WRITTEN, "Rebuilt on the running copy, to check again.", ""
     return _put(p)

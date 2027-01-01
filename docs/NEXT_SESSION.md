@@ -5,7 +5,82 @@ start from a fresh copy of this repo with no memory of past chats, so
 **anything not written here is forgotten.** Start a session with "read
 docs/NEXT_SESSION.md". Update it at the end of each session.
 
-*Last updated: 2026-12-16 (page looks, the two dashboards, computer and phone help, the Echo's speaker program)*
+*Last updated: 2026-12-31 (master and the working branch joined; master's 2026-12-30 notes first, then the
+working branch's from 2026-12-16)*
+
+**2026-12-30: "Add Work on MIA for 30 minutes to my habits" is a habit (Zac reported it became a mission).** Asking for
+it as a habit ("to my habits", "make ... a habit", "new habit: ...") now repeats daily without "every day", on Home's line
+and in the chat (core/day_line.as_habit, core/assistant_turn._habit_reply). Restart MIA to see it. A habit
+said weekly ("... every Monday to my habits") goes on the calendar weekly, and Home's Habits card still shows daily ones only.
+
+**2026-12-30: Home's one line names things, not sentences (Zac asked).** core/day_line.py: each sentence is its own
+thing, "that day" is the day of the thing before, "On January 9th, ..." gives its day to what follows, and `name_it`
+drops the asking ("add ... to my plan", "I am getting") and writes the title in Title Case. Still rules, never the
+model. Restart MIA to see it. A said day carries on through "then", and through
+"and" when a time follows ("work at 7am tomorrow and then dinner at 6"); after a plain comma it doesn't.
+
+**2026-12-30: meals out, looked up and logged (Zac asked).** "I ordered the 6 tenders meal with fried okra from Cracker
+Barrel" is logged item by item with calories, protein, carbs and fat (core/meal_lookup.py; Kitchen, Meal Log shows and
+edits them). Numbers come from what he logged there before, then his own search engine, then the USDA table's rows for
+that restaurant (an estimate). **For Zac: the online part can't run yet.** SearXNG isn't running here and Docker isn't
+installed (docs/ONLINE_LOOKUP.md). Tried and ruled out: DuckDuckGo shows her browser a human check, Cracker Barrel's
+site refuses automated reads, NYC's MenuStat stops at 2018 without Cracker Barrel. Another way is FatSecret's free API
+(needs his account; its terms on keeping numbers and whether restaurants are in the free tier aren't checked). Tested
+with the real model on sample results only, never against live search results.
+
+**2026-12-30: two things Zac reported.** The chat page (web/assistant.html) is now the window's height and only the
+conversation scrolls, so the text box and her header stay in view (web/concept.css, web/assistant.js `follow`); checked
+in Edge at PC, short and phone sizes, not on his real phone or the desktop window. My Directions said he had everything
+for a recipe when he didn't: it was saved with no ingredients, so nothing was missing.
+Such a recipe is now left out of every "you can make" answer (core/kitchen_manager.has_ingredients). **For Zac:** add its
+ingredients in Kitchen; restart MIA for the pantry fix.
+
+**2026-12-30, later: commands and homework for MIA (DEC-0320, Zac's ask).** Her coder now works in steps with four safe
+commands (core/coder_bench.py), and a failed exercise becomes homework: diagnosis, example, drill, redo, a check a week on
+(core/night_homework.py; the dev window's Night School panel; `python -m tools.night_school homework`). Tried live with
+her own model: one real exercise went from failing to 5 of 5, mostly because an edit that dropped a blank line used to be
+thrown away without telling her why. One real homework round (Claude's diagnosis, her drill, her redo) passed. **Check
+after the next nights:** homework.json fills, and the first checks a week later. Not built: a true sandbox (a separate
+Windows account or container); training her model on her own passed work (core/model_forge.py is where it would go).
+
+**2026-12-30: why Night School passed 0 lessons.** Zac noticed it. Most of December's failed lessons (11 of 15 graded)
+failed only on test_the_atlas_is_current, some with a Vosk log line miscounted as a failed test: her coder has no
+tools, so she could never regenerate docs/ATLAS.md. Now the lab does it (core/dev_lab.refresh_atlas), through merges and
+undos too; only test files count as failures; lessons telling her to run that command aren't given back to her; and what
+she picked on recent nights ranks lower (dev.stuck had held every night). Old grades are left as they were. **Check
+after the next night:** `python -m tools.night_school`. Left: her four stuck tasks (T-0017, T-0035, T-0036, T-0041) are
+Claude's claims waiting on Zac, the glasses or real use, so they need releasing or marking blocked.
+
+**2026-12-30: new assets get their maintenance schedule by themselves (DEC-0319).** Zac added a car and it
+had no upkeep. Now a new vehicle, tool or appliance is looked up within a couple of minutes (core/asset_upkeep.py,
+core/upkeep_lookup.py): the carmaker's own intervals by model year, else a page found with SearXNG, else what's typical,
+said as that. The asset's page says where it came from, asks for the year and mileage, and has Look Again and the
+switch. **For Zac:** give the new car its model year and mileage (it has neither, so it starts from the middle of its maker's
+published intervals). **SearXNG has never been set up on this PC** (it needs Docker, docs/ONLINE_LOOKUP.md), so
+mowers, generators and appliances get typical intervals only, and every other online lookup of hers has nothing to
+search with either; her browser's own search meets DuckDuckGo's "are you human" page when it has no window. Older assets
+aren't touched by themselves (Look Up Its Upkeep on their pages). Later that day, on his asking: adding or editing an
+asset takes its model year and its mileage (or hours) now, on the web, by voice and in the classic window.
+
+**2026-12-30: the Valley look (DEC-0318).** Zac shared a video as MIA's look, feel and function. Built as a first
+version: the Valley theme, now the default, with a living mountain scene drawn on every page (web/scene.js); Home's
+first screen (web/day.js, core/day_line.py): his day typed in one line, today's ticks with the now line, water as a
+glass that fills, habits with their run of days, the next 14 days. What it is, the rules for the next screens and their
+order: docs/design/VALLEY_LOOK.md. **For Zac:** if he had picked a theme himself, he picks Valley in Settings, Look
+(a new default never overrides a choice); then say what to change. Later the same day, on his "let's continue": the Calendar's week by
+hour (web/week.js; dragging moves an event, with a mouse only, a phone uses the card's Move), missions as goals with
+their steps on the card and a line to add one (core/goals.py), and the Focus timer (web/focus.html, core/focus_timer.py;
+part of the Calendar app, and a card on Home). Next: Home below the first screen (Today's Focus repeats the Today card),
+then each app's page. Not checked: his real phone and the desktop window (QtWebEngine), only Edge at PC and phone sizes.
+Muse replied (H-0107): read it before changing the look's values; its legibility check was run the same day and the
+midday scene, quiet text and sidebar were adjusted to pass.
+Fixed for now: the water target (64 oz); no alert when a focus ends with its page closed (its time is still kept); a
+goal's day going by shows on its card only. Three tests fail on this date and aren't from this work: hatch tracker and
+real estate depreciation (fixed dates aged out), and test_data_root's backup check before 2 a.m.
+
+**2026-12-12, for Zac first: his backups.** His nightly backup had failed since at least 2026-12-09 ("Permission denied": Edge, his everyday browser, holds its profile files under data/profiles/<id>/browser/profile locked while it runs, and one locked file failed the whole backup). And ~/MIA Backups held only test-made backups: until today the test suite wrote mia_auto_<date>.zip there (the shipped seed files and test photos, none of his data), which took a real nightly's name on the same day, and rotation went by those. Fixed: backups leave the browser profiles out (locked while Edge runs, and their saved sign-ins only open on this Windows account) and skip-and-name any other locked file; a restore keeps the live browser profiles (core/backup_manager.py). Tests never reach ~/MIA Backups, the real data/ through backup_manager, or the folders beside data/ (tests/conftest.py; 816 test photos were removed from trip_photos/). Today's test runs also wrote mia_auto_2026-12-12.zip there (the last, from a subprocess test running a whole MIA with MIA_HOME set, which still backs up to the user's home: that test now gets its own); it was removed. **So Zac has no backup of his data right now.** The seven left (2026-11-15 to 2026-12-09) are test-made, holding none of his data: restoring one would replace his data/ with test files. Zac: delete those seven (Claude didn't, they're in his own folder), make a backup by hand today (Settings, Backups), and check tomorrow that last night's worked.
+
+**2026-12-12: everything tested.** MIA's suite: 10,426 passed, 9 skipped, after fixing 7 failures and the run's writes into his real data/. The 5 skill-momentum tests had fixed September dates the 90-day XP log had aged out (now relative to today). Tests that build the whole of MIA (the runtime, the server, the core context, the state export) opened stores no fixture had moved: his sealed craft recipes, obligations and materials, which the test key can't open, were copied aside as `.unreadable-` files (84 in one run, removed: each identical to his file), and the server test listed his 478 offline packs. Now one shared move, `tests/conftest.move_home`, re-points data/ and the folders beside it, seeding only the files git tracks. Tests with no backup.folder no longer restore his real ~/MIA Backups. Homestead: 318 passed, 3 failed (the rsync scenarios, Windows only, as known; PyYAML isn't in MIA's venv, so it ran from a temp venv). For Zac: four older `.unreadable-` copies in data/ (missions.json 2026-11-30; notifications.json 2026-12-01 twice and 2026-12-06) weren't from tests this session; compare them with the live files before deleting them.
 
 **Homestead dashboards (Zac, 2026-12-16):** built (DEC-0313, see below); the images aren't in the repo because they show his town.
 

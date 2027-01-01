@@ -94,6 +94,7 @@ JOBS: tuple[tuple[str, int, str], ...] = (
     ("festivals", 600, "_check_festivals"),  # selling events read once a day when he's switched it on (festival_finder)
     ("post_results", 600, "_check_post_results"),  # each published post's numbers, read once a day (post_results)
     ("engagement_read", 600, "_check_engagement_read"),  # customers' comments, reviews and emails read (core/engagement)
+    ("asset_upkeep", 60, "_check_asset_upkeep"),  # a new asset's maintenance schedule looked up (DEC-0319)
 )
 
 # The once-a-day checks, in the order they run: (name, the method). Each has its own "already ran today" gate.
@@ -220,6 +221,13 @@ class BackgroundJobs:
     def _check_alarms(self) -> None:
         """Every 20 seconds: rings any alarm that's due now."""
         self.context.alarms.check_due(datetime.now())
+
+    def _check_asset_upkeep(self) -> None:
+        """Every minute: a newly added vehicle, tool or appliance with no upkeep has its maintenance schedule looked up
+        on a thread of its own, put on it as one undoable change and said through the gate (core/asset_upkeep.tick)."""
+        from core import asset_upkeep
+
+        asset_upkeep.tick(self.context)
 
     def _check_etsy_orders(self) -> None:
         """Every 10 minutes: his new paid Etsy orders brought in (nothing until he's connected Etsy), Etsy asked on a

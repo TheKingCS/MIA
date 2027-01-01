@@ -169,6 +169,67 @@
       { name: "kcal", label: "Calories", type: "number" }, { name: "protein_g", label: "Protein (g)", type: "number" }]);
     if (v) act({ kind: "fitness.food", params: v });
   }
+  // A meal in his words, looked up (core/meal_lookup.py), its numbers his to check and change before it's logged.
+  const mealNow = () => { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 17 ? "snack" : "dinner"; };
+  async function logMealOut() {
+    const said = await form("What did you eat?", [
+      { name: "words", label: "What you had (6 tenders, fried okra, dumplings)", type: "text", required: true },
+      { name: "place", label: "Where it was from", type: "text" },
+      { name: "meal", label: "Meal", type: "choice", options: MEALS, default: mealNow() },
+      { name: "date", label: "Day, if not today", type: "date" }]);
+    if (!said) return;
+    MIAShell.say("Looking it up. This can take a minute.");
+    let found;
+    try { found = await MIA.mealLookup(said.words, said.place); } catch (e) { MIAShell.say(e.message); return; }
+    if (found.problem) MIAShell.say(found.problem);
+    if (!found.items.length) return;
+    const fields = [], values = {};
+    found.items.forEach((i, n) => {
+      const name = (i.count !== 1 ? i.count + " " : "") + i.name;
+      fields.push({ name: "kcal" + n, label: name + ": calories, " + (i.kcal != null ? i.from : "not found"), type: "number" },
+        { name: "protein_g" + n, label: name + ": protein in grams", type: "number" });
+      values["kcal" + n] = i.kcal;
+      values["protein_g" + n] = i.protein_g;
+    });
+    const v = await form("Check the numbers", fields, values);
+    if (!v) return;
+    const items = found.items.map((i, n) => {
+      const same = ["kcal", "protein_g"].every((k) => String(v[k + n]) === String(i[k] == null ? "" : i[k]));
+      return Object.assign({}, i, { kcal: v["kcal" + n], protein_g: v["protein_g" + n], from: same ? i.from : "your numbers" });
+    });
+    act({ kind: "fitness.meal", params: { meal: said.meal, date: said.date, place: found.place, items } });
+  }
+  async function foodNumbers(e) {
+    const v = await form("Numbers for " + e.name, [{ name: "kcal", label: "Calories", type: "number" },
+      { name: "protein_g", label: "Protein (g)", type: "number" }, { name: "carbs_g", label: "Carbs (g)", type: "number" },
+      { name: "fat_g", label: "Fat (g)", type: "number" }], e);
+    if (v) act({ kind: "fitness.food_edit", params: Object.assign({ entry_id: e.id }, v) });
+  }
+
+  // What he ate, a day at a time, newest first: each thing with its numbers and where they came from.
+  function eatenCard() {
+    const days = [];
+    (page.eaten || []).forEach((e) => {
+      if (!days.length || days[days.length - 1].date !== e.date) days.push({ date: e.date, entries: [] });
+      days[days.length - 1].entries.push(e);
+    });
+    const sum = (list, k) => Math.round(list.reduce((n, e) => n + (e[k] || 0), 0)).toLocaleString();
+    const numbers = (e) => [["kcal", " kcal"], ["protein_g", " g protein"], ["carbs_g", " g carbs"], ["fat_g", " g fat"]]
+      .filter(([k]) => e[k] != null).map(([k, unit]) => Math.round(e[k]).toLocaleString() + unit).join(" · ") || "No numbers yet";
+    return section("What you ate", buttons(btn("Log a Meal", "btn-amber", logMealOut)),
+      days.length ? days.map((d) => {
+        const unknown = d.entries.filter((e) => e.kcal == null).length;
+        return el("div", { class: "rows" },
+          el("p", { class: "pw-label" }, [day(d.date), sum(d.entries, "kcal") + " kcal", sum(d.entries, "protein_g") + " g protein",
+            unknown ? unknown + " without calories" : null].filter(Boolean).join(" · ")),
+          d.entries.slice().sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal)).map((e) => el("div", { class: "row money-row" },
+            el("div", {}, el("div", { class: "row-title" }, e.recipe_id ? recipeLink(e.recipe_id, e.name) : e.name),
+              el("div", { class: "row-sub" }, [cap(e.meal), e.place, numbers(e), e.from].filter(Boolean).join(" · "))),
+            buttons(btn(e.kcal == null ? "Add Numbers" : "Edit", "btn-ghost", () => foodNumbers(e)),
+              btn("Remove", "btn-ghost", () => act({ kind: "fitness.food_delete", params: { entry_id: e.id } }))))));
+      }) : el("p", { class: "dim" }, "Nothing logged in the last two months. Press Log a Meal, or tell MIA: “I had 6 tenders with fried okra from Cracker Barrel”."));
+  }
+
   async function addProtein() {
     const v = await form("Add protein", [{ name: "grams", label: "Grams", type: "number", required: true },
       { name: "name", label: "What (a shake, a snack)", type: "text" }]);
@@ -305,7 +366,7 @@
     ],
     pantry: () => [pantryCard()],
     grocery: () => [groceryCard()],
-    meals: () => [section("Meal log", null, page.meals.length ? el("div", { class: "rows" }, page.meals.map((m) =>
+    meals: () => [eatenCard(), section("Recipes you've made", null, page.meals.length ? el("div", { class: "rows" }, page.meals.map((m) =>
       el("div", { class: "row money-row" },
         el("div", {}, el("div", { class: "row-title" }, m.recipe_id ? recipeLink(m.recipe_id, m.recipe) : m.recipe), el("div", { class: "row-sub" }, [day(m.date), m.notes].filter(Boolean).join(" · "))),
         buttons(btn("Remove", "btn-ghost", () => act({ kind: "meal.delete", params: { entry_id: m.id } }))))))

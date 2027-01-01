@@ -125,6 +125,7 @@ if TYPE_CHECKING:
     from core.standing_reports import ReportList
     from core.requirements import RequirementBook
     from core.price_book import PriceBook
+    from core.focus_timer import FocusBook
     from core.iou_book import IouBook
     from core.taught_skills import SkillBook
     from core.runs import RunBook
@@ -307,6 +308,7 @@ class AppContext:
     standing_reports: Optional["ReportList"] = field(default=None, repr=False)  # "every Sunday tell me ..."
     requirements: Optional["RequirementBook"] = field(default=None, repr=False)  # DEC-0172 what each project needs
     prices: Optional["PriceBook"] = field(default=None, repr=False)  # DEC-0172 prices seen, per product
+    focus: Optional["FocusBook"] = field(default=None, repr=False)  # DEC-0318 the focus timer
     ious: Optional["IouBook"] = field(default=None, repr=False)  # DEC-0301 money people owe him
     taught_skills: Optional["SkillBook"] = field(default=None, repr=False)  # DEC-0123 what the person taught her
     runs: Optional["RunBook"] = field(default=None, repr=False)  # DEC-0188 what runs in steps, where, why it ended

@@ -38,6 +38,7 @@ from core.assistant_accessibility_actions import register_accessibility_actions
 from core.assistant_actions import AssistantAction
 from core.assistant_answer_style_actions import register_answer_style_actions
 from core.assistant_asset_part_actions import register_asset_part_actions
+from core.asset_upkeep import register_upkeep_lookup_actions
 from core.assistant_backup_actions import register_backup_actions
 from core.assistant_desktop_actions import register_desktop_actions
 from core.assistant_library_actions import register_library_actions
@@ -178,6 +179,9 @@ from core.solar_size import register_solar_size_actions
 from core.canning_times import register_canning_time_actions
 from core.rent_collected import register_rent_collected_actions
 from core.calendar_move import register_calendar_move_actions
+from core.day_line import register_day_line_actions
+from core.focus_timer import register_focus_timer_actions
+from core.goals import register_goal_actions
 from core.drills import register_drill_tools
 from core.part_specs import register_part_spec_tools
 from core.esp32_lab import register_esp32_lab_actions
@@ -229,6 +233,7 @@ from core.maintenance_manager import (
     MaintenanceTask,
     days_until_due as maintenance_days_until_due,
     is_sensor_task_due,
+    meter_baseline,
     meter_used_since_last,
 )
 from core.online_watch import remind_when_online_action
@@ -419,6 +424,7 @@ class AssistantTools:
         register_subscription_actions(self.context.assistant_actions)  # "still using it?" on subscriptions (DEC-0054)
         register_proposal_actions(self.context.assistant_actions)  # mission ideas and field recordings (DEC-0125)
         register_asset_part_actions(self.context.assistant_actions)  # the parts an asset uses
+        register_upkeep_lookup_actions(self.context.assistant_actions)  # its schedule looked up online (DEC-0319)
         register_health_actions(self.context.assistant_actions)  # sleep, visits, medications, records (DEC-0129)
         register_notification_actions(self.context.assistant_actions)  # read out and mark notifications read (DEC-0125)
         register_achievement_actions(self.context.assistant_actions)  # the achievements log by voice (2026-11-24)
@@ -516,6 +522,9 @@ class AssistantTools:
         register_canning_time_actions(self.context.assistant_actions)  # canning times for his altitude
         register_rent_collected_actions(self.context.assistant_actions)  # rent collected by property
         register_calendar_move_actions(self.context.assistant_actions)  # moving a calendar event
+        register_day_line_actions(self.context.assistant_actions)  # his day in one line, and checking it off
+        register_goal_actions(self.context.assistant_actions)  # a goal in one line
+        register_focus_timer_actions(self.context.assistant_actions)  # the focus timer
         register_esp32_lab_actions(self.context.assistant_actions)  # the ESP32 lab bench
         register_drill_tools(self.context.assistant_actions)  # scenario drills
         register_part_spec_tools(self.context.assistant_actions)  # part specs for the free build
@@ -2119,6 +2128,10 @@ class AssistantTools:
                         "type": "string",
                         "description": f"One of: {', '.join(MAINTENANCE_ASSET_CATEGORIES)}. Defaults to 'Other' if unclear.",
                     },
+                    "manufacturer": {"type": "string", "description": "The make, only if the user said it, e.g. 'Ford'."},
+                    "model": {"type": "string", "description": "The model, only if the user said it, e.g. 'F-150'."},
+                    "year": {"type": "string", "description": "The model year, only if the user said it."},
+                    "meter_now": {"type": "number", "description": "Its mileage (a vehicle) or engine hours now, only if the user said it."},
                 },
                 "required": ["name"],
             },
@@ -4041,7 +4054,7 @@ class AssistantTools:
 
     @staticmethod
     def _action_add_maintenance_asset(context: AppContext, arguments: dict) -> str:
-        """Assistant tool `add_maintenance_asset`: adds a vehicle or piece of equipment to Maintenance. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
+        """Assistant tool `add_maintenance_asset`: adds a vehicle or piece of equipment to Maintenance, with its make, model, year and mileage or hours when he says them. Returns the reply in words (a missing or unknown name says so, nothing changes)."""
         name = str(arguments.get("name", "")).strip()
         if not name:
             return "I need a name to add a maintenance asset."
@@ -4051,8 +4064,16 @@ class AssistantTools:
             category = "Garden/Plant"
         if category not in MAINTENANCE_ASSET_CATEGORIES:
             category = "Other"
-        asset = context.maintenance.add_asset(name=name, category=category)
-        return f"Added '{asset.name}' to Maintenance as a {asset.category}."
+        year = re.fullmatch(r"((?:19|20)\d\d)(?:\.0)?", str(arguments.get("year", "") or "").strip())
+        asset = context.maintenance.add_asset(
+            name=name, category=category, manufacturer=str(arguments.get("manufacturer", "") or "").strip(),
+            model=str(arguments.get("model", "") or "").strip(), year=int(year.group(1)) if year else None)
+        said = f"Added '{asset.name}' to Maintenance as a {asset.category}"
+        meter = str(arguments.get("meter_now", "") or "").replace(",", "").strip()
+        if re.fullmatch(r"\d+(?:\.\d+)?", meter) and float(meter) > 0 and context.data_logger is not None:
+            reading = context.maintenance.log_meter_now(asset.asset_id, float(meter))
+            said += f", at {reading.value:,.0f} {reading.unit}"
+        return said + "."
 
     @staticmethod
     def _action_list_maintenance_assets(context: AppContext, arguments: dict) -> str:
@@ -4155,13 +4176,14 @@ class AssistantTools:
                     done_on = date.fromisoformat(task.last_completed[:10])
                     status = (f"last done {done_on:%b} {done_on.day}, {done_on.year}; tell me its {unit} "
                               f"(\"the truck is at 52,300 miles\") and I'll say when it's next due")
-                elif task.last_completed_meter_value is None:
+                elif meter_baseline(task) is None:
                     status = "never done"
                 elif not readings and task.meter_interval:
                     # done at a reading, none logged since (sweep 220: "changed the oil at 41,200 miles" was then
                     # "no readings logged"): due at that reading plus its interval
-                    done_at = task.last_completed_meter_value
-                    status = (f"done at {done_at:,.0f} {unit}, next due at {done_at + task.meter_interval:,.0f} {unit}; "
+                    done_at = meter_baseline(task)  # the reading at its last completion, else its starting mark
+                    said = "done at" if task.last_completed_meter_value is not None else "counting from"
+                    status = (f"{said} {done_at:,.0f} {unit}, next due at {done_at + task.meter_interval:,.0f} {unit}; "
                               f"tell me its {unit} now and I'll say how far off that is")
                 elif not readings:
                     status = "no readings logged"

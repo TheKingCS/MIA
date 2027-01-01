@@ -61,7 +61,9 @@
       "water_rule",
       "fix_rule",
       "house_fix",
-      "equipment_rule"
+      "equipment_rule",
+      "look_up_upkeep",
+      "set_upkeep_lookup"
     ],
     "actions": [
       "asset.add",
@@ -73,6 +75,8 @@
       "asset.part_add",
       "asset.part_remove",
       "asset.reading",
+      "asset.upkeep_auto",
+      "asset.upkeep_lookup",
       "maintenance.done",
       "maintenance.reading",
       "maintenance_task.add",
@@ -121,7 +125,11 @@
       "water_rule": "observe",
       "fix_rule": "observe",
       "house_fix": "observe",
-      "equipment_rule": "observe"
+      "equipment_rule": "observe",
+      "look_up_upkeep": "act_within_grant",
+      "set_upkeep_lookup": "act_within_grant",
+      "asset.upkeep_lookup": "act_within_grant",
+      "asset.upkeep_auto": "act_within_grant"
     },
     "outside": []
   },
@@ -137,7 +145,8 @@
     },
     "background": [
       "maintenance_insight",
-      "warranty"
+      "warranty",
+      "asset_upkeep"
     ]
   }
 }

@@ -127,6 +127,7 @@ SEALED = frozenset({
     "smart_closet.json",  # their clothes and outfits (DEC-0162)
     "world_intel.json",  # what they watch the world for, and what it found (DEC-0170)
     "price_observations.json",  # what they've seen things cost, and where (DEC-0172)
+    "focus_sessions.json",  # what they focused on, and how long (DEC-0318)
     "ious.json",  # who owes them money, and how much (DEC-0301)
     "taught_skills.json",  # what they taught her: steps hold their own words and records (DEC-0123)
     "notifications.json",  # what MIA told them

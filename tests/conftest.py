@@ -4,6 +4,12 @@ tests.conftest
 
 Session-wide test setup.
 
+2026-12-12: also `move_home(tmp_path, monkeypatch, sources)`, the one move
+of every folder MIA writes for a test that builds the whole of her (the
+runtime, the server, the export command), seeded only with the files git
+tracks in data/; the folders beside data/ and backup_manager's paths for
+the whole session; and backups that never reach his ~/MIA Backups.
+
 Redirects core.logger's log file into a scratch temp directory before
 any test runs. core/logger.py's root logger is configured once per
 process (guarded by a module-level flag) and its file path is a
@@ -236,8 +242,8 @@ _REAL_CONFIG_FILE = Path(__file__).resolve().parent.parent / "config" / "config.
 
 
 def _data_snapshot() -> dict[str, float]:
-    """The modification times of everything in the real data folder, the real config and the work record, and the
-    names at the top of the repository, to catch a test writing there."""
+    """The modification times of everything in the real data folder, the folders beside it, the real config and the
+    work record, and the names at the top of the repository, to catch a test writing there."""
     snapshot = {}
     if _REAL_DATA_DIR.exists():
         snapshot = {
@@ -246,6 +252,12 @@ def _data_snapshot() -> dict[str, float]:
         }
     if _REAL_CONFIG_FILE.exists():
         snapshot["../config/config.json"] = _REAL_CONFIG_FILE.stat().st_mtime
+    for folder in ("trip_photos", "trail_maps", "lite_captures", "maintenance_documents", "homestead_snapshots",
+                   "financial_snapshots"):  # the folders beside data/ (2026-12-12: test photos had landed there)
+        beside = _REAL_DATA_DIR.parent / folder
+        if beside.exists():
+            snapshot.update({f"../{folder}/{p.relative_to(beside).as_posix()}": p.stat().st_mtime
+                             for p in beside.rglob("*")})
     work = _REAL_DATA_DIR.parent / "work"  # the development record: tasks and the history (2026-11-06, T-0049)
     for p in [work / "activity.jsonl", *sorted((work / "tasks").glob("*.md"))]:
         if p.exists():
@@ -351,3 +363,128 @@ def _no_follow_up_note_between_tests():
     clear_turn_follow_up()
     yield
     clear_turn_follow_up()
+
+
+# 2026-12-12: the fixtures that build the whole of MIA (the runtime, the server) each re-pointed a hand-kept list of
+# stores, and the stores added since (craft recipes, the business book, the festival finder...) opened his real
+# files: a sealed one the test key couldn't open was copied aside 75 times in one run (core/at_rest._set_aside), and
+# the server test listed his 478 real offline packs. One generalised move, kept here so every such fixture shares it.
+_HOME_FOLDERS = ("data", "logs", "trip_photos", "trail_maps", "maintenance_documents", "lite_captures",
+                 "homestead_snapshots", "financial_snapshots", "reference_library")  # core/data_root's layout
+
+
+def _shipped_data_files() -> list[Path]:
+    """The files in data/ that ship with MIA (tracked by git: the skill definitions, pathways, food table and test
+    cases); everything else there is his. Without git, the small files that aren't sealed (core/at_rest)."""
+    import subprocess
+
+    from core import at_rest
+    from core.data_root import SEED_DIR
+
+    root = Path(__file__).resolve().parent.parent
+    try:
+        listed = subprocess.run(["git", "ls-files", "data"], cwd=root, capture_output=True, text=True, timeout=30)
+        if listed.returncode == 0 and listed.stdout.strip():
+            return [root / line for line in listed.stdout.splitlines() if (root / line).is_file()]
+    except (OSError, subprocess.SubprocessError):
+        pass
+    prefix = at_rest.PREFIX.encode("ascii")
+    return [p for p in SEED_DIR.iterdir() if p.is_file() and p.stat().st_size < 2_000_000
+            and prefix not in p.read_bytes()[:65536]]
+
+
+def move_home(tmp_path: Path, monkeypatch, sources=("core/core_runtime.py",)) -> Path:
+    """Every folder MIA writes (data/ and the folders beside it, core/data_root) re-pointed under `tmp_path` for one
+    test, in each core and server module, after importing every core module the `sources` files import. The files
+    data/ ships with (the skill definitions, pathways and food table) are copied in; his own never are. Returns the
+    moved data folder."""
+    import importlib
+    import re
+    import sys
+
+    from core.data_root import HOME
+
+    root = Path(__file__).resolve().parent.parent
+    text = "".join((root / s).read_text(encoding="utf-8") for s in sources)
+    for name in sorted(set(re.findall(r"from (core\.\w+) import", text)) | {
+            f"core.{n}" for n in re.findall(r"from core import (\w+)", text)}):
+        try:
+            importlib.import_module(name)
+        except ImportError:
+            pass
+    moved_data = tmp_path / "data"
+    moved_data.mkdir(exist_ok=True)
+    for seed in _shipped_data_files():
+        if seed.name != ".gitkeep":
+            (moved_data / seed.name).write_bytes(seed.read_bytes())
+    folders = [(HOME / name, tmp_path / name) for name in _HOME_FOLDERS]
+    for name, module in list(sys.modules.items()):
+        if not name.startswith(("core.", "server.")) or module is None:
+            continue
+        for attr, value in list(vars(module).items()):
+            if not isinstance(value, Path):
+                continue
+            for real, moved in folders:
+                if value == real or real in value.parents:
+                    monkeypatch.setattr(module, attr, moved / value.relative_to(real))
+                    break
+    return moved_data
+
+
+# 2026-12-12: a test that runs the daily checks with no backup.folder set restored his real newest backup from
+# ~/MIA Backups into a scratch folder (core/restore_drill.run), putting his store names in the test log. With the
+# setting unset, a test's backups live in a temp folder; a test that sets backup.folder still gets its own.
+import core.web_backups as web_backups_module  # noqa: E402
+
+_TEST_BACKUPS = Path(tempfile.mkdtemp(prefix="mia_test_backups_"))
+_real_backup_folder = web_backups_module.folder
+
+
+def _test_backup_folder(context) -> Path:
+    """The `backup.folder` setting when a test sets one, else a temp folder, never his own MIA Backups."""
+    config = getattr(context, "config", None)
+    return _real_backup_folder(context) if config is not None and config.get("backup.folder", "") else _TEST_BACKUPS
+
+
+web_backups_module.folder = _test_backup_folder
+
+
+# 2026-12-12: the folders beside data/ for the whole session. A test's trip photos had been landing in the real
+# trip_photos/ (816 test pictures found there), and a test running the daily checks zipped his real data/ and config
+# (core/backup_manager's own paths) into a backup. Every module that keeps one of those folders, or backup_manager's
+# data/config/pending restore, points at a temp home unless a test points it somewhere itself.
+import core.backup_manager as backup_manager_module  # noqa: E402
+import core.finance_manager  # noqa: E402,F401
+import core.homestead_manager  # noqa: E402,F401
+import core.lite_capture_manager  # noqa: E402,F401
+import core.reference_library_manager  # noqa: E402,F401
+import core.trail_map_library  # noqa: E402,F401
+import core.trip_manager  # noqa: E402,F401
+
+_TEST_HOME = Path(tempfile.mkdtemp(prefix="mia_test_home_"))
+
+
+def _redirect_home_folders() -> None:
+    """Every loaded core module's paths under a folder beside data/ (`_HOME_FOLDERS` but data/ itself, whose stores
+    are moved one by one above or per test by `move_home`) re-pointed under `_TEST_HOME`; core.data_root, where they
+    are defined, is left as it is."""
+    import sys
+
+    from core.data_root import HOME
+
+    folders = [(HOME / name, _TEST_HOME / name) for name in _HOME_FOLDERS if name != "data"]
+    for name, module in list(sys.modules.items()):
+        if not name.startswith("core.") or name == "core.data_root" or module is None:  # where they're defined stays
+            continue
+        for attr, value in list(vars(module).items()):
+            if isinstance(value, Path):
+                for real, moved in folders:
+                    if value == real or real in value.parents:
+                        setattr(module, attr, moved / value.relative_to(real))
+                        break
+
+
+_redirect_home_folders()
+backup_manager_module._DATA_DIR = _TEST_HOME / "data"
+backup_manager_module._CONFIG_FILE = _TEST_HOME / "config" / "config.json"
+backup_manager_module.PENDING_RESTORE = _TEST_HOME / "restore_pending.zip"

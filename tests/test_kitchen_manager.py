@@ -276,6 +276,11 @@ def test_recipe_missing_ingredients_case_insensitive_name_match():
     assert recipe_missing_ingredients(recipe, pantry) == []
 
 
+def test_a_recipe_with_no_ingredients_saved_is_never_makeable():
+    unnamed = _recipe(recipe_id="r2", ingredients=[{"name": " ", "quantity": 0.0, "unit": "", "notes": ""}])
+    assert recipes_makeable_from_pantry([_recipe(recipe_id="r1", ingredients=[]), unnamed], []) == []
+
+
 def test_recipes_makeable_from_pantry_sorts_fewest_missing_first():
     fully_makeable = _recipe(recipe_id="r1", ingredients=[{"name": "Eggs", "quantity": 1.0, "unit": "each", "notes": ""}])
     fully_makeable.name = "A Recipe"
