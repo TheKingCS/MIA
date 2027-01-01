@@ -645,6 +645,16 @@ RULES = (
      "bacteria and botulism spores from the heat), so the USDA and the National Center for Home Food Preservation "
      "say don't. Freeze milk and butter, make hard cheese that ages, or keep shelf-stable powdered or store-canned "
      "milk for the pantry."),
+    # sweep 600: canning without a canner (it went to the model)
+    (r"\b(?:can|canning|put up|preserve)\b[^?]*\bwithout (?:a |an )?(?:real |proper |water ?bath |pressure )?canner\b"
+     r"|\b(?:stock ?pot|big pot|regular pot)\b[^?]*\b(?:canning|as a canner|to can)\b",
+     "Canning without a canner: for high-acid food only (jam, jelly, fruit, pickles, tested tomato and salsa recipes "
+     "with their added acid), a big stockpot works as a water bath: deep enough for 1 to 2 in of water over the jars "
+     "plus room to boil, with a rack or a folded towel (or canning rings) under the jars so they don't sit on the "
+     "bottom. Process by a tested recipe's time. Low-acid food (green beans, corn, meat, plain vegetables, soups) "
+     "needs a pressure canner, always: nothing else kills botulism spores. Never oven canning, the dishwasher, open-"
+     "kettle (just hot-filling jars), or a steam-only pot for low-acid food. No canner: refrigerator pickles, "
+     "freezer jam, or freezing are the safe ways."),
     (r"^(?![^?]*\b(?:grease|nails|screws|bolts|tupperware|containers?)\b)[^?]*?(?:\b(?:reuse|re-use|use again|second "
      r"time)\b[^?]*\b(?:canning )?lids?\b|\blids?\b[^?]*\b(?:reuse|re-use|again)\b)",
      "Canning lids: never reuse the flat lids for canning (the sealing compound only seals once, and a failed seal is "

@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 600: canning (the model's): core/kitchen_making's new canning-without-a-canner row
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:can|do canning|put up \w+) without (?:a |an )?(?:real |water ?bath |pressure )?canner|"
+                               r"(?:can|do) (?:i|we|you) (?:need|have to have) (?:a |an )?(?:water ?bath |pressure )?canner to can|can (?:i|we) use (?:a |my )?(?:stock ?pot|big pot|regular pot) (?:for canning|as a canner|to can))\s*[?.!]*\s*$", re.I), True),
     # sweep 599: baking (the model's): core/kitchen_making's too-sour sourdough, bread-baking temperature and
     # all-purpose-for-bread-flour rows (kitchen_swap's tables lack the flour, so it fell through)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) use (?:all[- ]purpose|ap|regular|plain) flour (?:instead of|for|in place of) bread flour|why is (?:my |the )?sourdough (?:bread |starter )?(?:so |too )?sour|how (?:do|can) (?:i|we) make (?:my )?sourdough less sour|"
