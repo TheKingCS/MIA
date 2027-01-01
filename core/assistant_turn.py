@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 578: mending (the model's): core/craft_rules' new row for shrinking clothes on purpose
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) shrink (?:a |my |the )?(?:shirts?|t-?shirts?|jeans|pants|hoodies?|sweatshirts?|cotton shirts?|clothes)\s*[?.!]*\s*$", re.I), True),
     # sweep 577: compost (the model's): core/crop_growing's older worm bin (widened), coffee grounds, chicken manure and
     # pet waste rows, and new rows for using finished compost and a pile too wet
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|start|do) worm compost(?:ing)?|can (?:i|we) put coffee grounds (?:in|on) (?:my |the )?(?:garden|beds?|plants)|how (?:do|should|can) (?:i|we) use (?:my |the |finished )*compost|(?:is|my) (?:my |the )?compost (?:is )?too wet|can chicken manure go (?:on|in) (?:my |the )?garden|can (?:i|we) compost (?:dog|cat) (?:poop|waste|manure))\s*[?.!]*\s*$", re.I), True),
