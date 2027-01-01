@@ -4777,6 +4777,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 582: a car (the model's): core/truck_facts' older rows for worn brakes (widened) and clicking on a turn
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:know|tell) (?:if|when|whether) (?:my |the |our )?(?:car'?s? |truck'?s? )?brake(?:s| pads) (?:are (?:bad|worn|going|shot)|need (?:replacing|to be replaced|work|changing))|"
+                              r"why (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep) (?:making a clicking (?:noise|sound)|click(?:ing)?) when (?:i |it )?turns?(?: the wheel)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 578: mending (the model's): core/craft_rules' new row for shrinking clothes on purpose
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) shrink (?:a |my |the )?(?:shirts?|t-?shirts?|jeans|pants|hoodies?|sweatshirts?|cotton shirts?|clothes)\s*[?.!]*\s*$", re.I), True),
     # sweep 577: compost (the model's): core/crop_growing's older worm bin (widened), coffee grounds, chicken manure and

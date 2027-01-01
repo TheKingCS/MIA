@@ -422,7 +422,7 @@ DRIVING = (
      "them, then jump it. Cranks slowly: a weak battery or a cold morning. Cranks fine but won't catch: fuel (the "
      "gauge, the fuel pump's hum when the key turns on) or spark; check for a security light flashing (the key isn't "
      "recognized). Starts and dies: fuel or the idle air. A check engine light gives a code to read."),
-    (r"\bwhen\b[^?]*\b(?:replace|change)\b[^?]*\bbrake pads?\b|\bhow (?:do|can) (?:i|we|you) (?:know|tell)\b[^?]*\bbrake pads?\b",
+    (r"\bwhen\b[^?]*\b(?:replace|change)\b[^?]*\bbrake pads?\b|\bhow (?:do|can) (?:i|we|you) (?:know|tell)\b[^?]*\bbrake pads?\b|\bhow (?:do|can) (?:i|we|you) (?:know|tell) (?:if|when|whether) (?:my |the |our )?(?:car'?s? |truck'?s? )?brakes (?:are (?:bad|worn|going|shot)|need (?:replacing|to be replaced|work|changing))\b",  # brakes: sweep 582
      "Replacing brake pads: when there's about 3 to 4 mm (1/8 in) of pad left, a high squeal from the wear indicator, "
      "a grinding (metal on metal: now, before it ruins the rotors), a longer stop, or a pulsing pedal. Look through "
      "the wheel spokes at the pad's thickness against the rotor. Often every 30,000 to 70,000 miles."),
