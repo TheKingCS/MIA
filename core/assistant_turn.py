@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 595: seed starting (the model's): core/crop_growing's seed-saving row (store-bought tomatoes) and its heat
+    # mat row (the temperature seeds need to germinate)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:save|keep|grow) (?:the )?seeds? (?:from|out of) (?:a |the )?(?:store[- ]?bought|grocery(?: store)?|supermarket) (?:tomato(?:es)?|peppers?|squash|melons?|beans?|vegetables?|produce)|"
+                             r"what (?:temperature|temp) do (?:peppers?|tomato(?:es)?|eggplants?|melons?|squash|cucumbers?|seeds?) need to (?:germinate|sprout))\s*[?.!]*\s*$", re.I), True),
     # sweep 594: a sick day (the model's): core/body_sums' rows for a stuffy nose, a cold or the flu, antibiotics for
     # a sinus infection and an upset stomach
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is)? (?:good for|helps?(?: with)?) (?:a )?(?:stuffy|stuffed up|runny) nose|(?:is (?:it|this) |do i have )?(?:a )?cold or (?:the )?flu|"

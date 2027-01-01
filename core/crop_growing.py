@@ -1453,6 +1453,14 @@ GARDEN_HOW = (
      "How deep to plant seeds: about 2 to 3 times the seed's width. Tiny seeds (lettuce, carrots, many flowers) just "
      "pressed onto the surface or barely covered; medium (beets, spinach, tomatoes) 1/4 to 1/2 in; big ones (beans, "
      "peas, corn, squash) about 1 in. The packet says it. Firm the soil over them and keep it moist until they're up."),
+    # sweep 595: seed from store-bought produce (the row after said nothing of it)
+    (r"^(?![^?]*\b(?:buy|buying|bought at|sell|sells|packets?)\b)[^?]*\b(?:store[- ]?bought|grocery|supermarket)\b[^?]*\bseeds?\b"
+     r"|^(?![^?]*\b(?:buy|buying|sell|sells|packets?)\b)[^?]*\bseeds?\b[^?]*\b(?:store[- ]?bought|grocery|supermarket)\b",
+     "Seed from store-bought produce: you can try, but most grocery tomatoes, peppers and squash are hybrids, so "
+     "their seed grows plants unlike the parent, often worse, and some won't ripen in time. Heirloom tomatoes (often "
+     "labeled so) and dry beans from the bulk bin come truer. Peppers and melons must be fully ripe inside. For a "
+     "tomato: scoop the seeds with their gel into a jar of water for 3 days to ferment, rinse, and dry on a plate. A "
+     "packet of seed you like is the surer bet."),
     (r"\b(?:save|saving|collect\w*|keep\w*)\b (?:my )?(?:own )?(?:garden |vegetable |tomato |bean |flower )?seeds?\b",
      "Saving seed: from open-pollinated or heirloom plants (hybrids, F1 on the packet, don't come true). The easy ones: "
      "beans, peas, lettuce and tomatoes (they mostly self-pollinate). Let the best plants' pods dry on the vine; scoop "
