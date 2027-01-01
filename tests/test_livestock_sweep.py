@@ -43,9 +43,11 @@ def test_every_animal_named_gets_its_own_verdict():
     assert "for chickens" in said and "for goats" in said
 
 
-@pytest.mark.parametrize("said", ("can I give bananas to my dog", "can goats eat pumpkin", "can I feed my pigs corn",
-                                  "can my kids eat grapes", "can chickens eat cucumbers"))  # lettuce joined the table: sweep 541
+@pytest.mark.parametrize("said", ("can I give kiwi to my dog", "can goats eat pumpkin", "can I feed my pigs corn",
+                                  "can my kids eat grapes", "can chickens eat cucumbers"))  # lettuce joined the table: sweep 541;
+# bananas joined it in sweep 590, so kiwi stands in for a food it hasn't
 def test_a_food_or_eater_the_table_doesnt_have_goes_to_the_model(said):
+    """A food the table lacks (kiwi since sweep 590's bananas joined it) or an eater it lacks (kids) goes to the model."""
     found = assistant_turn._own_tool_for(SimpleNamespace(), said)
     assert found is None or found[0] != "animal_facts", (said, found)
 

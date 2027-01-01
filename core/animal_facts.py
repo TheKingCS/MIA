@@ -4680,6 +4680,14 @@ CAN_EAT = (
       "goat": "no to the leaves, vines and green fruit (solanine): a nibble rarely harms, a bellyful can; ripe "
               "tomatoes, yes, as a treat", "pig": "ripe fruit, yes; the vines and leaves, no",
       "rabbit": "no", "dog": "no to the plant; a ripe tomato, a little", "cow": "no to the vines", "horse": "no"}),
+    # sweep 590: bananas and their peels (it went to the model)
+    (r"banana peels?|banana skins?|bananas?",
+     {"chicken": "yes, the fruit as a treat; the peel too, chopped small, washed, and organic if you can (peels hold "
+                 "spray)", "goat": "yes, the fruit and the peel, a little as a treat",
+      "pig": "yes, the fruit and the peel", "rabbit": "a small slice of the fruit now and then (it's sugary); not the "
+      "peel", "horse": "yes, a banana as a treat, peeled or not, a piece at a time", "cow": "yes, a few as a treat",
+      "dog": "a few slices of the fruit, yes; not the peel (hard to digest)", "cat": "a tiny bite at most; cats "
+      "don't need fruit"}),
     (r"avocados?",
      {k: "no: avocado (the skin, pit and leaves most) carries persin, which can kill birds and harm the heart"
       for k in ("chicken", "goat", "rabbit", "horse", "cow")} | {"pig": "no: persin in the skin, pit and leaves",
