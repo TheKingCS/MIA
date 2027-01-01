@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 589: money (the model's): core/money_rules' older buy-or-lease row and its new cash-or-card row
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:lease or buy|buy or lease) (?:a |the |my |our )?(?:new |used )?(?:car|truck|van|suv|vehicle)|"
+                              r"(?:(?:is it|which is) better (?:to )?|which is better,? )(?:pay (?:with )?)?(?:cash|debit) or (?:use )?(?:a )?credit(?: card)?|should (?:i|we) (?:pay (?:with )?)?(?:cash|debit) or (?:use )?(?:a )?credit(?: card)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 588: a garden (the model's): core/crop_growing's older healthy soil row (widened)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:improve (?:my |the |our )?(?:garden )?soil|make (?:my |the |our )?(?:garden |yard )?soil (?:better|richer|healthier))\s*[?.!]*\s*$", re.I), True),
     # sweep 587: first aid (the model's): core/body_sums' new daytime cough row, core/fix_rules' new jellyfish row and

@@ -1557,10 +1557,16 @@ RULES = (
      "feed or pasture to cut feed bills. Heat with your own wood if you have it, and catch rainwater for the garden. "
      "Trade work and surplus with neighbors. Watch the hidden costs: fuel, vet bills and gadgets."),
     (r"\b(?:buy|buying)\b[^?]*\bor\b[^?]*\blease\b|\blease\b[^?]*\bor\b[^?]*\bbuy\b",
-     "Buying or leasing a truck: leasing gives lower payments and a new truck every few years, but you never own it, "
+     "Buying or leasing a vehicle: leasing gives lower payments and a new one every few years, but you never own it, "
      "mileage limits (often 10,000 to 15,000 a year) cost extra if you go over, and towing, hauling and farm wear show "
      "at turn-in. For hard use and long keeping, buying (a reliable used one, or new kept 10 years) usually costs much "
      "less over time. Compare the total cost over the years you'd drive it, not the monthly payment."),
+    # sweep 589: cash or a credit card (it went to the model)
+    (r"\b(?:cash|debit)\b[^?]*\bor\b[^?]*\bcredit(?: cards?)?\b|\bcredit(?: cards?)?\b[^?]*\bor\b[^?]*\b(?:cash|debit)\b",
+     "Cash or a credit card: a card paid off in full every month is usually better: fraud protection (you dispute a "
+     "charge instead of losing the money), rewards, and it builds your credit. Cash or debit is better if you carry a "
+     "balance or spend more with a card, because card interest (often 20% or more a year) wipes out any reward. Never "
+     "carry a balance to earn points."),
     (r"\bwhat(?:'s| is| does)\b[^?]*\bescrow\b|\bescrow account\b",
      "Escrow, on a mortgage, is an account the lender keeps for your property taxes and homeowners insurance: part of "
      "every payment goes into it, and the lender pays those bills when due. Each year they check it; if taxes or "
