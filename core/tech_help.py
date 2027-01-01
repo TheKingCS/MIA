@@ -109,7 +109,7 @@ RULES = (
      "Windows, Settings, Network & internet, Advanced network settings, Network reset is the last step. Still down "
      "for everyone: call your internet provider."),
     (r"(?=.*\b(?:internet|wi-?fi|wifi|connection|download(?:s|ing)?|streaming)\b)(?=.*\b(?:slow|sluggish|laggy|"
-     r"buffering|keeps buffering)\b)",
+     r"buffering|keeps buffering|faster|speed (?:it )?up)\b)",  # faster: sweep 591
      "Run a speed test (search \"speed test\") near the router, then farther away. Slow everywhere: restart the modem "
      "and router, and compare with the speed your plan promises; if it's far under, call your provider. Slow only far "
      "from the router: move the router higher and central, out of cabinets, or add a mesh point. A cable to the "
@@ -125,6 +125,31 @@ RULES = (
      "Windows: Settings, Bluetooth & devices, Add device, Bluetooth. On Android: Settings, Connected devices, Pair new "
      "device. If it won't connect: charge it, remove (forget) it on both sides and pair again, turn Bluetooth off and "
      "on, and make sure it isn't still connected to another phone or computer nearby."),
+    # sweep 591: a printer onto the Wi-Fi, the Wi-Fi's own password, blocking a number, forwarding an email, a VPN
+    (r"(?=.*\bprinter\b)(?=.*\b(?:connect|hook up|get|put|add)\b)(?=.*\b(?:wi-?fi|wifi|wireless|network|internet)\b)",
+     "A printer onto the Wi-Fi: on the printer's own screen or buttons, find Wireless (or Wi-Fi) setup, pick your "
+     "network and type its password. No screen: press the router's WPS button, then the printer's Wi-Fi button within "
+     "2 minutes, or use the printer maker's app, which walks you through it. Then on Windows: Settings, Bluetooth & "
+     "devices, Printers & scanners, Add device. The printer and the computer have to be on the same Wi-Fi."),
+    (r"(?=.*\b(?:find|see|get|what(?:'s| is)|forgot|show)\b)(?=.*\b(?:wi-?fi|wifi|wireless|network|router)(?: password| key"
+     r"| security key)\b)",
+     "Your Wi-Fi password: on Windows 11, Settings, Network & internet, Wi-Fi, Manage known networks, click your "
+     "network, then View Wi-Fi security key. On an Android phone connected to it, Settings, Network & internet (or "
+     "Connections), Wi-Fi, tap the gear beside the network, then Share: it shows the password under a QR code. If it "
+     "was never changed, it's also on the sticker on the router."),
+    (r"(?=.*\bblock\w*\b)(?=.*\b(?:number|caller|calls?|texts?|contact|spam calls?)\b)",
+     "Blocking a number: on Android, open the Phone app, Recents, tap the number (or hold it), then Block (or Block "
+     "and report spam); Settings in the Phone app, Blocked numbers, lists them and lets you add one. On an iPhone, "
+     "Recents, tap the (i) beside it, Block this Caller. Blocked calls go quietly to voicemail."),
+    (r"(?=.*\bforward\w*\b)(?=.*\b(?:e-?mails?|messages?|gmail|outlook)\b)(?!.*\b(?:to me|automatic\w*|all)\b)",
+     "Forwarding an email: open it, then Forward (the right-pointing arrow; in Gmail it's under the three dots, or at "
+     "the bottom of the message), type the address it's going to, add a note if you like, and Send. It goes with its "
+     "attachments."),
+    (r"\bwhat(?:'s| is| does)\b[^?]*\b(?:a )?vpn\b|\bdo (?:i|we) need a vpn\b|\bshould (?:i|we) (?:use|get) a vpn\b",
+     "A VPN sends your internet through an encrypted tunnel to the VPN company's server, so the Wi-Fi you're on (a "
+     "coffee shop's, a hotel's) can't see what you do and websites see the VPN's address instead of yours. It doesn't "
+     "make you anonymous, stop scams or viruses, and the VPN company can see your traffic instead, so pick a known "
+     "paid one (free ones often sell your data). At home on your own Wi-Fi, most people don't need one."),
     # printers
     (r"(?=.*\bprint(?:er|ing)?\b)(?=.*\b(?:offline|won'?t print|not printing|can'?t print|isn'?t printing|stuck|"
      r"jammed?|queue|not working|won'?t connect|add|set up|install)\b)",
@@ -212,7 +237,7 @@ RULES = (
      "toothpick (lint packs in there), never metal. Restart it. A laptop: check the plug's light and the outlet, and "
      "hold the power button 30 seconds with the charger off. If it still won't, the battery or port needs a repair "
      "shop."),
-    (rf"(?=.*\bbattery\b)(?=.*\b(?:drains?|draining|dies|dying|doesn'?t last|won'?t last|dead by|goes down fast)\b)",
+    (rf"(?=.*\bbattery\b)(?=.*\b(?:drains?|draining|dies|die|dying|doesn'?t last|won'?t last|dead by|goes down fast)\b)",
      "Settings, Battery shows which app is using it. Usual fixes: lower the brightness and screen timeout, turn on "
      "Battery saver, stop background use for the app at the top, and turn off location for apps that don't need it. "
      "Restart and update. A phone over two or three years old may just need a new battery."),

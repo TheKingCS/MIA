@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 591: computer and phone help (the model's): core/tech_help's new rows for a VPN and forwarding an email
+    ("tech_help", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) a vpn|what does a vpn do|do (?:i|we) need a vpn|should (?:i|we) (?:use|get) a vpn|"
+                             r"how (?:do|can) (?:i|we) forward (?:an |a |this |that |the )?(?:e-?mail|message)(?: in (?:gmail|outlook))?)\s*[?.!]*\s*$", re.I), True),
     # sweep 589: money (the model's): core/money_rules' older buy-or-lease row and its new cash-or-card row
     ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:should (?:i|we) (?:lease or buy|buy or lease) (?:a |the |my |our )?(?:new |used )?(?:car|truck|van|suv|vehicle)|"
                               r"(?:(?:is it|which is) better (?:to )?|which is better,? )(?:pay (?:with )?)?(?:cash|debit) or (?:use )?(?:a )?credit(?: card)?|should (?:i|we) (?:pay (?:with )?)?(?:cash|debit) or (?:use )?(?:a )?credit(?: card)?)\s*[?.!]*\s*$", re.I), True),
