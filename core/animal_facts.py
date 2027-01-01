@@ -4993,6 +4993,8 @@ PETS_HOW = (
      "nths, for their joints. A female spayed before her first or second heat has much less chance of mammary cancer"
      ". Low-cost clinics are common."),
     (r"\bhow often (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get) (?:shots|vaccines|vaccinations|boosters)\b|\bwhat shots (?:does|do) (?:a |my )?(?:dog|puppy|cat|kitten)s? need\b"
+     r"|\bwhen (?:should|does|do) (?:a |my |our )?(?:dog|cat)s? (?:get|need|have) (?:its |their |his |her )?(?:shots|vaccines|"
+     r"vaccinations|boosters)\b"  # an adult's shots: sweep 593
      r"|\bhow often (?:does|do|should) (?:a |my )?(?:dog|puppy|cat|kitten)s? (?:need|get|have) (?:a |their |its )?rabies (?:shots?|vaccines?|vaccinations?|boosters?)\b",  # rabies: sweep 544
      "Shots: puppies and kittens get a series every 3 to 4 weeks from about 6 to 8 weeks old until about 16 weeks, t"
      "hen a booster at a year. After that the core shots (distemper-parvo for dogs, the FVRCP combo for cats) every "
@@ -5256,7 +5258,7 @@ PETS_THREE = (
     (r"\bscoot\w*\b",
      "A dog scooting: usually full anal glands, which a vet or groomer can empty; also worms, an itchy rear from "
      "allergies, or something stuck in the fur. Look for swelling, redness or worms. If it keeps on, has a lump or "
-     "smell, or licks there a lot, the vet; glands can abscess."),
+     "smell, or licks there a lot, the vet; glands can abscess. A cat scooting is the same, though less often."),
     (r"\b(?:dog|pet)\b[^?]*\b(?:smell|odou?r|stink)\b[^?]*\bhouse\b|\b(?:smell|odou?r)\b[^?]*\bhouse\b[^?]*\bdogs?\b",
      "Dog smell in the house: wash its bedding weekly in hot water, bathe and brush it (a smelly dog can mean ears, "
      "teeth or skin, so check those), vacuum often with baking soda sprinkled on carpets first, wash throws and "

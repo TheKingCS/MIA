@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 593: pets (the model's): a dog's or cat's shots, scooting and throwing up, core/animal_facts' rows
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:when (?:should|does|do) (?:my |our |a )?(?:dog|cat)s? (?:get|need|have) (?:its |their |his |her )?(?:shots|vaccines|vaccinations|boosters)|"
+                                r"why (?:does|do|is|are) (?:my |our |the )?(?:dog|cat|puppy|kitten)s? (?:keep )?(?:scoot\w*|throw\w* up|vomit\w*|puk\w*))\s*[?.!]*\s*$", re.I), True),
     # sweep 592: laundry (the model's): wool in the dryer, core/house_fixes' new row
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:can|should|do) (?:i|we|you) (?:put|dry|tumble dry) (?:a |my |the |this |that )?(?:wool|woolen|merino|cashmere)(?: \w+)? (?:in (?:the |a )?dryer|in the tumble dryer)\s*[?.!]*\s*$", re.I), True),
     # sweep 591: computer and phone help (the model's): core/tech_help's new rows for a VPN and forwarding an email
