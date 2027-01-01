@@ -1505,7 +1505,7 @@ HEATING = (
 # pressure tank and switch are the water system's (core/water_system.py).
 FIXTURES = (
     # a thirty-sixth mixed sweep (2026-12-14): plumbing troubles said as they are (went to the model, or a seat got the rocking toilet's answer)
-    (r"\btoilet seat\b[^?]*\b(?:loose|wobbl\w*|slid\w*|shift\w*|moves?|keeps moving)\b",
+    (r"\btoilet seat\b[^?]*\b(?:loose|wobbl\w*|slid\w*|shift\w*|moves?|keeps moving)\b|\b(?:loose|wobbly) toilet seat\b",  # said first: sweep 579
      "A loose toilet seat: pop open the little caps at the back of the seat, hold the nut under the bowl (or it may "
      "be a plastic wing nut) and tighten the bolt with a screwdriver, snug, not hard, since the china cracks. Ones "
      "that keep loosening: rubber washers or a seat with top-tightening, expanding bolts. If the whole toilet rocks, "
@@ -1669,7 +1669,7 @@ PLUMBING = (
      "and leave it a few hours or overnight; then run hot water and rub the rubber nozzles with your finger or an old "
      "toothbrush to push the scale out. For a removable one, soak it in a bowl of vinegar and clean the screen at its "
      "inlet. Not on gold or brass finishes for long: check the maker."),
-    (r"\btoilet\b[^?]*\b(?:rock\w*|wobbl\w*|loose|moves?)\b",
+    (r"\btoilet\b[^?]*\b(?:rock\w*|wobbl\w*|loose|moves?)\b|\b(?:wobbl\w*|loose|rocking) toilet\b(?! (?:seat|lid|handle|paper))",  # said first: sweep 579
      "A rocking toilet: tighten the two nuts at its base a little at a time, alternating (too much cracks the "
      "porcelain), then slip plastic shims under the low side, cut them off and caulk around the base (leaving the back "
      "open so a leak shows). If it rocked a long time, the wax ring may be broken: replace it, and check the floor "

@@ -10186,6 +10186,7 @@ _OWN_TOOLS = (
         r"|how (?:do|can) (?:i|we|you) fix (?:a )?slow[- ]draining (?:sink|tub|bathtub|shower|drain)"
         r"|how (?:do|should) (?:i|we|you) clean (?:a |my |the )?shower ?head"
         r"|how (?:do|can) (?:i|we|you) (?:stop|fix) (?:a |my |the )?toilet (?:from )?rocking"
+        r"|how (?:do|can) (?:i|we|you) (?:fix|tighten|stop) (?:a |my |the )?(?:wobbly|loose|rocking|wobbling) toilet(?: seat)?"  # sweep 579
         r"|what(?:'s| is) (?:a )?backflow preventer"
         r")\s*[?.!]*\s*$", re.I), True),
     ("water_rule", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can) (?:i|we|you) fix (?:a |my |the )?running (?:outdoor|outside) "
