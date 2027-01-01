@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 597: wood finishing (the model's): core/craft_rules' rows for time between coats, oil on a cutting board,
+    # oil- or water-based poly, removing old varnish, a sticky finish and darkening wood without stain
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|does|do) (?:polyurethane|poly|varnish|stain|the finish) (?:need to )?dry between coats|"
+                              r"can (?:i|we|you) use (?:olive|vegetable|canola|coconut|mineral) oil on (?:a |my |the )?cutting boards?|"
+                              r"what(?:'s| is) the difference between oil (?:and|or) water[- ]based (?:poly|polyurethane|finish|paint|stain)|"
+                              r"how (?:do|can) (?:i|we) (?:remove|get off|take off) (?:the )?(?:old )?(?:varnish|finish|polyurethane|shellac|lacquer)(?: from (?:a |the |my )?(?:table|chair|dresser|furniture|wood))?|"
+                              r"why is (?:my |the )?(?:finish|polyurethane|poly|varnish|stain) (?:still )?(?:sticky|tacky)|"
+                              r"how (?:do|can) (?:i|we) (?:make|get) (?:the )?wood darker without (?:a )?stain|how (?:do|can) (?:i|we) darken wood without (?:a )?stain)\s*[?.!]*\s*$", re.I), True),
     # sweep 596: carpentry (the model's): core/craft_rules' rows for deck screws, nails or screws, a 2x4's load,
     # squaring a frame, outdoor wood, a shelf, wood glue and nail holes
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|do) (?:my |the )?deck screws (?:be|need to be)|what (?:size|length) deck screws(?: should i use| do i need)?|"

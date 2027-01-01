@@ -1704,7 +1704,16 @@ _RAGS = ("Oily rags can catch fire on their own as they dry: lay them flat outsi
 # rubbing out, durability, outdoor and tabletop finishes, refinishing and stripping, water rings, scratches, wax and
 # food safety. Applying polyurethane, a glass-smooth finish, blotchy pine and oily rags stay the older rows'.
 FINISHING = (
-    (r"\boil[- ]based\b[^?]*\bwater[- ]based\b|\bwater[- ]based\b[^?]*\boil[- ]based\b",
+    # sweep 597: darkening wood without stain (it went to the model)
+    (r"\b(?:darken|darker)\b[^?]*\bwood\b[^?]*\bwithout (?:a )?stain\b|\bwood\b[^?]*\bdarker\b[^?]*\bwithout (?:a )?stain\b"
+     r"|\b(?:darken|age|aging|ebonize|ebonizing)\b[^?]*\bwood\b[^?]*\b(?:naturally|without stain)\b",
+     "Darker wood without stain: an oil finish (boiled linseed, tung, or Danish oil) deepens and warms the color on "
+     "its own, and oil-based polyurethane ambers it more. Sunlight darkens cherry and walnut over weeks (a sunny "
+     "window). For gray-brown to black: steel wool soaked in white vinegar for a day or two, strained and brushed on, "
+     "reacts with the tannins (oak and walnut go dark fast; wipe strong black tea on first for maple or pine). Test "
+     "on a scrap; it keeps darkening as it dries."),
+    (r"\boil[- ]based\b[^?]*\bwater[- ]based\b|\bwater[- ]based\b[^?]*\boil[- ]based\b"
+     r"|\boil (?:and|or|vs\.?|versus) water[- ]based\b|\bwater (?:and|or|vs\.?|versus) oil[- ]based\b",  # "oil and water based": sweep 597
      "Oil- or water-based polyurethane: oil-based is a little tougher, ambers to a warm glow (nice on walnut and "
      "cherry, yellow on maple and white paint), smells strongly and dries slowly (a coat a day). Water-based stays "
      "clear, barely smells, dries in a couple of hours and cleans up with water, but needs an extra coat or two. For "
@@ -4092,7 +4101,9 @@ WOOD_THREE = (
      "Board feet: thickness in inches times width in inches times length in inches, divided by 144 (or with length in "
      "feet, divided by 12). A board 1 in thick, 6 in wide and 8 ft long is 1 x 6 x 8 / 12 = 4 board feet. Rough lumber "
      "is measured at its rough thickness (a 4/4 board is 1 in)."),
-    (r"\b(?:remov|strip)\w*\b[^?]*\b(?:old )?(?:finish|varnish|paint|stain)\b[^?]*\bwood\b|\bstrip\w*\b[^?]*\bfurniture\b",
+    (r"\b(?:remov|strip)\w*\b[^?]*\b(?:old )?(?:finish|varnish|paint|stain)\b[^?]*\bwood\b|\bstrip\w*\b[^?]*\bfurniture\b"
+     r"|^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) (?:remove|get off|take off) (?:the )?old (?:varnish|finish|polyurethane|shellac|lacquer)"
+     r"(?: from (?:a |the |my )?(?:table|chair|dresser|desk|furniture))?\s*[?.!]*\s*$",  # old varnish said alone: sweep 597
      "Removing an old finish: a chemical stripper (gel clings best) brushed on thick, left as the label says, then the "
      "softened finish scraped off with a plastic scraper and the corners cleaned with steel wool; neutralize as the "
      "label says, let it dry, then sand. Outdoors or with good airflow, with gloves and eye protection. Old paint may "
