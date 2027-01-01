@@ -2052,6 +2052,27 @@ JOINERY = (
      "Glue squeeze-out: let it skin over to rubbery (about 20 to 30 minutes for wood glue) and scrape or pare it off "
      "with a chisel; wiping it wet smears it into the grain, where it blocks stain. Dried, scrape or chisel it. Tape "
      "along inside corners before gluing, or wax the area, and stain will take evenly."),
+    # sweep 596: deck screw length, nails or screws for framing, and what a 2x4 holds (each went to the model)
+    (r"\b(?:how long|what length|what size)\b[^?]*\bdeck(?:ing)? screws?\b|\bdeck(?:ing)? screws?\b[^?]*\b(?:how long|length)\b",
+     "Deck screws: long enough to go through the board and about 1 1/4 to 1 1/2 in into the joist. For 5/4 decking "
+     "(1 in thick), 2 1/2 in screws; for 2x decking (1 1/2 in), 3 in. Two per joist, about 3/4 in in from each edge, "
+     "coated or stainless for treated lumber (stainless near salt water or for cedar and redwood). Composite decking "
+     "takes its maker's own screws."),
+    (r"\b(?:nails?|screws?)\b[^?]*\b(?:or|vs\.?|versus|difference)\b[^?]*\b(?:nails?|screws?)\b[^?]*\bfram\w*\b"
+     r"|\bfram\w*\b[^?]*\b(?:nails?|screws?)\b[^?]*\b(?:or|vs\.?|versus)\b[^?]*\b(?:nails?|screws?)\b"
+     r"|\bdifference between\b[^?]*\b(?:nails?\b[^?]*\bscrews?|screws?\b[^?]*\bnails?)\b[^?]*\bfram\w*\b",
+     "Nails or screws for framing: nails, usually. A nail bends before it breaks, so it holds against the side-to-side "
+     "(shear) load walls and floors carry; ordinary screws are harder but brittle and can snap. Framers use 16d "
+     "nails (3 1/2 in) through a stud's face, 8d or 10d where they toe-nail. Screws are fine where you want to take "
+     "it apart, or pull boards tight, and structural screws (rated ones, like GRK or LedgerLOK) are made for it. "
+     "Never drywall or deck screws for framing that carries a load. Joist hangers and straps take their own nails."),
+    (r"\bhow much (?:weight|load)\b[^?]*\b2 ?x ?(?:4|6|8|10|12)s?\b|\b2 ?x ?(?:4|6|8|10|12)s?\b[^?]*\b(?:hold|support|carry)\b[^?]*\b(?:weight|pounds?|lbs?|load)\b",
+     "What a 2x4 holds depends most on how it's used. Standing on end as a stud or post, a short one holds a great "
+     "deal (thousands of pounds) if it's braced so it can't bow. Laid flat or on edge across a gap it holds far less, "
+     "and less the longer the span: on edge it's several times stiffer than flat. So for a shelf, a loft or a roof, "
+     "look up the span table for the size, species and spacing (the lumberyard or building code has them), or go a "
+     "size up; a sag you can see means it's overloaded. Anything people stand under or on: follow the span tables or "
+     "ask someone who builds to code."),
     (r"\b(?:what|which|best)\b[^?]*\bglue\b[^?]*\bwood\w*\b|\bwood ?glue\b[^?]*\bbest\b",
      "Glue for woodworking: yellow PVA wood glue (Titebond Original) for most indoor work; Titebond III for outdoor "
      "and cutting boards (water-resistant); hide glue for antiques and anything you may take apart (it releases with "

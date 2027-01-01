@@ -4753,6 +4753,13 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 596: carpentry (the model's): core/craft_rules' rows for deck screws, nails or screws, a 2x4's load,
+    # squaring a frame, outdoor wood, a shelf, wood glue and nail holes
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|do) (?:my |the )?deck screws (?:be|need to be)|what (?:size|length) deck screws(?: should i use| do i need)?|"
+                              r"what(?:'s| is) the difference between (?:a )?nails? and (?:a )?screws? for framing|(?:should i use )?nails or screws for framing|"
+                              r"how much (?:weight|load) (?:can|will) (?:a |one )?2 ?x ?(?:4|6|8) (?:hold|support|carry)|how (?:do|can) (?:i|we) square (?:a |the |my )?(?:frame|box|cabinet|wall)|"
+                              r"what(?:'s| is)? (?:the )?(?:best )?wood (?:is )?(?:best )?for outdoor (?:projects?|furniture|use)|how (?:do|can) (?:i|we) (?:build|make) (?:a |some )?(?:wall )?shel(?:f|ves)|"
+                              r"what(?:'s| is)? (?:the )?(?:best )?glue (?:is )?(?:best )?for wood|how (?:do|can) (?:i|we) fill (?:the )?nail holes)\s*[?.!]*\s*$", re.I), True),
     # sweep 595: seed starting (the model's): core/crop_growing's seed-saving row (store-bought tomatoes) and its heat
     # mat row (the temperature seeds need to germinate)
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:save|keep|grow) (?:the )?seeds? (?:from|out of) (?:a |the )?(?:store[- ]?bought|grocery(?: store)?|supermarket) (?:tomato(?:es)?|peppers?|squash|melons?|beans?|vegetables?|produce)|"
