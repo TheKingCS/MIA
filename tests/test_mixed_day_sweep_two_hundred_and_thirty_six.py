@@ -60,8 +60,26 @@ def test_whose_birthday_is_next_names_the_nearest_however_far():
         "Next up: Quillnear's birthday is March 14. That's in 84 days."
 
 
-def test_a_pet_is_added_once_and_its_vet_appointment_kept():
-    """"Add my dog X" adds a dog, never twice; the vet appointment goes on the calendar and is read back."""
+
+def _pin_calendar_clock(monkeypatch, today):
+    """Pins core/calendar_move's clock to the test's day, so the year said with a date follows it (the calendar tool
+    reads the real clock; these had broken when the year turned, 2027-01-01)."""
+    import datetime as _dt
+
+    class _Day(_dt.date):
+        """A date whose today() is the test's day."""
+
+        @classmethod
+        def today(cls):
+            """The test's day."""
+            return today
+
+    monkeypatch.setattr("core.calendar_move.date", _Day)
+
+def test_a_pet_is_added_once_and_its_vet_appointment_kept(monkeypatch):
+    """"Add my dog X" adds a dog, never twice; the vet appointment goes on the calendar and is read back, the year said
+    by the test's day (its clock pinned)."""
+    _pin_calendar_clock(monkeypatch, TODAY)
     ctx = live_model_check._build_context()
     assert pet_said.answer(ctx, "add my dog Quillrex", TODAY) == "Added Quillrex the dog to Pets."
     assert pet_said.answer(ctx, "add my dog Quillrex", TODAY) == "Quillrex is already in Pets."

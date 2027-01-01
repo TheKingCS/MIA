@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 576: health (the model's): core/body_sums' older nap, cold and night snacking rows, and its
+    # caffeine limit, sore-from-work and lower back stretch rows (widened)
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:bad|ok|okay|good) to (?:take a )?nap(?: during the day| in the afternoon| every day)?|how much (?:caffeine|coffee) is too much|how (?:do|can) (?:i|we) get rid of a cold (?:fast|quick|quickly)|how (?:do|can|should) (?:i|we) stretch (?:my |the )?(?:lower|low) back|what (?:helps?|is good for) sore muscles after (?:work|a long day)|how (?:do|can) (?:i|we) stop (?:eating|snacking) (?:late )?at night)\s*[?.!]*\s*$", re.I), True),
     # sweep 575: bikes (the model's, and a bike chain got the chainsaw's): core/equipment_rules' older tire pressure,
     # seat height (widened) and chain rows
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:air|pressure|psi) (?:should|do|does) (?:i put in )?(?:my |the |a )?(?:bike|bicycle) tires?(?: have| take| need| be)?|how (?:high|tall) should (?:my |the |a )?(?:bike|bicycle) (?:seat|saddle) be|how often should (?:i|we|you) replace (?:a |my |the )?(?:bike|bicycle) chain)\s*[?.!]*\s*$", re.I), True),
@@ -7544,7 +7547,7 @@ _OWN_TOOLS = (
     # Emergencies never reach these: the safety floors answer first.
     ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:"
         r"how do (?:i|we) clean a (?:small |little |minor )?cut|what helps poison ivy|"
-        r"what do (?:i|we) do for a jammed (?:finger|thumb)|how do (?:i|we) get rid of a headache without medicine|"
+        r"what do (?:i|we) do for a jammed (?:finger|thumb)|how do (?:i|we) (?:get rid of|stop) a headache without medicine|"  # "stop": sweep 576
         r"how do (?:i|we) treat (?:a )?mosquito bites?|how do (?:i|we) treat a scrape|"
         r"what(?:'s| is) in a basic first aid kit|how do (?:i|we) treat chigger bites|"
         r"how do (?:i|we) get a fish ?hook out of (?:my|his|her|your) (?:finger|hand|thumb|arm|leg)|"

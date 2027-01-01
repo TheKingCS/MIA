@@ -41,8 +41,26 @@ def test_a_job_done_with_its_miles_says_when_it_is_next_due(context):
     assert "done at 41,200 miles, next due at 46,200 miles" in listed
 
 
-def test_a_renewal_s_due_date_is_kept_and_read_back(context):
+
+def _pin_calendar_clock(monkeypatch, today):
+    """Pins core/calendar_move's clock to the test's day, so the year said with a date follows it (the calendar tool
+    reads the real clock; these had broken when the year turned, 2027-01-01)."""
+    import datetime as _dt
+
+    class _Day(_dt.date):
+        """A date whose today() is the test's day."""
+
+        @classmethod
+        def today(cls):
+            """The test's day."""
+            return today
+
+    monkeypatch.setattr("core.calendar_move.date", _Day)
+
+def test_a_renewal_s_due_date_is_kept_and_read_back(context, monkeypatch):
+    """A renewal's due date goes on the calendar and is read back, the year said by the test's day (its clock pinned)."""
     today = date(2026, 12, 19)
+    _pin_calendar_clock(monkeypatch, today)
     said = renewal_said.answer(context, "the Quilltruck registration is due March 15", today=today)
     assert said.startswith("Added \"Quilltruck registration due\" to your calendar for Monday, Mar 15, 2027")
     said = renewal_said.answer(context, "when is the Quilltruck registration due", today=today)
