@@ -4753,6 +4753,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 585: the freezer (the model's): core/kitchen_making's older row for freezing bread
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|should|can) (?:i|we|you) freeze|can (?:i|you|we) freeze) (?:a |the |my |homemade |fresh )?(?:loaf of )?(?:bread|loaves)\s*[?.!]*\s*$", re.I), True),
     # sweep 584: fishing (the model's): core/woods_rules' older rows for minnows, line and trout (widened), and
     # core/kitchen_making's for how long raw fish keeps in the fridge
     ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) keep (?:my |the )?(?:minnows|bait ?fish|shiners) alive|"
@@ -10574,7 +10576,9 @@ _OWN_TOOLS = (
                                 r"(?:how long (?:can|will|do|does|should) (?:i |we |you )?(?:keep |store )?(?:my |the |our |a |an )?"
                                 r"(?:frozen )?[a-z ]{3,30}? (?:keep |last |stay good |be good )?in (?:the |a |my )?(?:deep |chest )?"
                                 r"freezer|how long (?:does|do|will|is) (?:frozen )[a-z ]{3,30}? (?:last|keep|good)|can (?:i|you|we) "
-                                r"freeze (?:raw |fresh |farm |my |the )?eggs)\s*[?.!]*\s*$", re.I), True),
+                                r"freeze (?:raw |fresh |farm |my |the )?eggs"
+                                r"|how long (?:is|are) (?:my |the |our )?[a-z ]{3,30}? good in (?:the |a |my )?freezer"  # sweep 585
+                                r"|can (?:i|you|we) freeze (?:hard |cheddar |shredded |block )?cheese)\s*[?.!]*\s*$", re.I), True),
     # dry staples stored long (a sweep, 2026-12-03: it went to the model)
     ("dried_life", re.compile(r"^\s*(?:hey mia,? )?how long (?:does|do|will|can) (?:white |brown |dry |dried )?(?:rice|beans|"
                               r"wheat|oats|flour|pasta) (?:last|keep)(?: (?:in storage|stored|in mylar|long[- ]term|in a "
