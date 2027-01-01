@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 577: compost (the model's): core/crop_growing's older worm bin (widened), coffee grounds, chicken manure and
+    # pet waste rows, and new rows for using finished compost and a pile too wet
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:make|start|do) worm compost(?:ing)?|can (?:i|we) put coffee grounds (?:in|on) (?:my |the )?(?:garden|beds?|plants)|how (?:do|should|can) (?:i|we) use (?:my |the |finished )*compost|(?:is|my) (?:my |the )?compost (?:is )?too wet|can chicken manure go (?:on|in) (?:my |the )?garden|can (?:i|we) compost (?:dog|cat) (?:poop|waste|manure))\s*[?.!]*\s*$", re.I), True),
     # sweep 576: health (the model's): core/body_sums' older nap, cold and night snacking rows, and its
     # caffeine limit, sore-from-work and lower back stretch rows (widened)
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:is it (?:bad|ok|okay|good) to (?:take a )?nap(?: during the day| in the afternoon| every day)?|how much (?:caffeine|coffee) is too much|how (?:do|can) (?:i|we) get rid of a cold (?:fast|quick|quickly)|how (?:do|can|should) (?:i|we) stretch (?:my |the )?(?:lower|low) back|what (?:helps?|is good for) sore muscles after (?:work|a long day)|how (?:do|can) (?:i|we) stop (?:eating|snacking) (?:late )?at night)\s*[?.!]*\s*$", re.I), True),
