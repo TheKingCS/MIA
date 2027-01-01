@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 598: the car (the model's): core/truck_facts' wiper, squealing and dim headlight rows
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how often (?:do|should) (?:i|you|we) (?:need (?:new|to replace|to change) |replace |change |get new )(?:my |the )?(?:windshield )?wiper(?: blade)?s?|"
+                              r"what does (?:a |the |that )?squeal(?:ing)?(?: noise| sound)? when (?:i|you) start (?:my |the )?(?:car|truck) mean|"
+                              r"why (?:are|is) (?:my |the )?headlights? (?:so )?dim)\s*[?.!]*\s*$", re.I), True),
     # sweep 597: wood finishing (the model's): core/craft_rules' rows for time between coats, oil on a cutting board,
     # oil- or water-based poly, removing old varnish, a sticky finish and darkening wood without stain
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how long (?:should|does|do) (?:polyurethane|poly|varnish|stain|the finish) (?:need to )?dry between coats|"

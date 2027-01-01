@@ -383,7 +383,8 @@ DRIVING = (
      "it's full or the light stays on, don't drive it: tow it. (A yellow oil light on some cars only means oil "
      "change due.)"),
     # sweep 466: dim headlights (it went to the model)
-    (r"\bheadlights? (?:are|is|seem|look|getting|got) (?:so |really |too )?dim\w*\b|\bdim headlights?\b(?![^?]*\b(?:start|crank)\w*\b)",
+    (r"\bheadlights? (?:are|is|seem|look|getting|got) (?:so |really |too )?dim\w*\b|\bdim headlights?\b(?![^?]*\b(?:start|crank)\w*\b)"
+     r"|\bwhy (?:are|is) (?:my |the )?headlights? (?:so )?dim\b",  # asked why: sweep 598
      "Dim headlights: look at the lenses first; yellowed or cloudy ones cut the light by half, and a restoration kit "
      "fixes them. Clear lenses: bulbs dim with age (halogens after 2 to 3 years), so replace them in pairs, and check "
      "the aim. Lights that dim at idle, flicker or brighten when you rev point to the charging: a running engine "
@@ -595,7 +596,8 @@ TRUCK_HOW = (
      "(some need the air box or a wheel-well liner moved). Never touch a halogen bulb's glass with bare fingers: the "
      "oil makes it burn out early. Seat the new one, test it, and change both sides together, as the other is close "
      "behind. A tail or brake light is usually from inside the trunk or a couple of screws on the lens."),
-    (r"\b(?:change|replace|put on|install)\w*\b (?:my |the |new )?(?:windshield )?wiper(?: blade)?s?\b",
+    (r"\b(?:change|replace|put on|install)\w*\b (?:my |the |new )?(?:windshield )?wiper(?: blade)?s?\b"
+     r"|\bhow often\b[^?]*\bwiper(?: blade)?s?\b",  # how often: sweep 598
      "Replacing wiper blades: get the length for each side (the manual or a store's lookup; driver and passenger often "
      "differ). Lift the arm off the glass, press the little tab where the blade meets the hook, and slide the old one "
      "down and off. Hook the new one on until it clicks, and lower the arm gently: if it snaps back, it can crack the "
