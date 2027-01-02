@@ -2134,7 +2134,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 
 def _everyday_reply(context, prompt: str):
-    """The small everyday answers, in code (the weeks until a holiday as a whole number when they are one, "About 51
+    """The small everyday answers, in code (daylight saving time by his country, core/date_said with region.country_of,
+    sweep 619; the weeks until a holiday as a whole number when they are one, "About 51
     weeks", never "51.0", sweep 614; the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
     night's, sweep 269; a timed outing said "I went for a 30 minute bike ride" logged as a workout, `_WENT_FOR`, sweep
     294; a lift said with its weight, "I benched 185 for 5", `_LIFT_SAID`, its record asked, "what's my bench max",
@@ -2187,7 +2188,10 @@ def _everyday_reply(context, prompt: str):
         return books
     from core import date_said
 
-    dated = date_said.answer(said)  # "what's the date next Tuesday?", "what day is January 1?" (sweep 179)
+    from core import region as _region
+
+    # "what's the date next Tuesday?", "what day is January 1?" (sweep 179); daylight saving by his country (sweep 619)
+    dated = date_said.answer(said, country=_region.country_of(context) if getattr(context, "config", None) else "US")
     if dated:
         return dated
     from core import budget_said
