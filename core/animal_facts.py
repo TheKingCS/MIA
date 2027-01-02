@@ -4823,6 +4823,14 @@ PETS = (
      "A limping dog: check the paw first (a thorn, a cut pad, a torn nail, ice between the toes), then feel up the leg "
      "for heat or swelling. Rest it, short leashed walks only, a day or two. To the vet today if it won't put any "
      "weight on it, the leg hangs wrong, it's swollen or hot, or it cries when touched; never people's pain pills."),
+    # sweep 608: hairballs (it went to the model)
+    # "is throwing up hairballs", said as it happens, keeps the throwing-up row below (sweeps 6, 25 and 127)
+    (r"^(?![^?]*\b(?:throwing up|threw up|vomit\w*|puking)\b)[^?]*\bhair ?balls?\b",
+     "Hairballs: a cat swallows loose fur grooming, and most passes; bringing one up now and then (a tube of fur, with "
+     "some hacking first) is normal, more so in long-haired cats and at shedding time. Fewer: brush it every day or "
+     "two, a hairball food or a vet's hairball gel, and water (wet food, a fountain). To the vet if it's more than "
+     "once or twice a month, it retches with nothing coming up, won't eat, is constipated or lethargic: that can be "
+     "a blockage."),
     (r"\bcat\b[^?]*\b(?:throwing up|vomit\w*|threw up|puking)\b",
      "A cat throwing up: once now and then, often a hairball or eating too fast, is common; small meals and a "
      "hairball food help. To the vet the same day if it's more than once or twice in a day, there's blood, it won't eat "
