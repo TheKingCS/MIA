@@ -4755,6 +4755,8 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 617: plumbing (all code), then dogs: core/animal_facts' scratching and bad breath rows (widened)
+    ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why is my (?:dog|puppy) scratching so much|why does my (?:dog|puppy) have (?:such )?(?:bad|stinky) breath|my (?:dog|puppy)'?s breath (?:smells|stinks))\s*[?.!]*\s*$", re.I), True),
     # sweep 616: chainsaws and small engines: core/equipment_rules' flooded engine row and its restringing row (widened)
     ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:start|unflood) (?:a |the |my )?flooded (?:chain ?saw|mower|trimmer|weed ?eater|engine|generator|tiller)|"
                                   r"how (?:do|can) (?:i|we) (?:change|replace) the (?:string|line) on (?:a |the |my )?(?:weed ?eater|weed ?wacker|string trimmer|trimmer))\s*[?.!]*\s*$", re.I), True),

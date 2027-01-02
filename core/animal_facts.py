@@ -5159,7 +5159,8 @@ PETS_THREE = (
      "trips that end somewhere good (a walk, a park), not only the vet. Stop every 2 to 3 hours for water and a walk. "
      "Never leave it in a parked car in warm weather: it heats past 100 F in minutes. A dog that still vomits or "
      "panics: ask the vet about anti-nausea or calming medicine made for dogs."),
-    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? scratching|scratch\w* (?:all the time|constantly|a lot|nonstop)|is (?:so |really )?itchy)\b",
+    # "why is my dog scratching so much" (went to the model): sweep 617
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:keeps? scratching|scratch\w* (?:all the time|constantly|a lot|nonstop|so much)|is (?:so |really )?itchy)\b",
      "A dog that keeps scratching: fleas first, even if you don't see them (comb the base of the tail over a white "
      "towel for black specks that turn red when wet), then dry skin (winter, too many baths), allergies to food or "
      "pollen, or a skin infection. Monthly flea prevention for every pet in the house, a fish-oil supplement and an "
@@ -5179,7 +5180,8 @@ PETS_THREE = (
      "food, boiled chicken and rice, in small meals for a few days, back to its food slowly. To the vet today: a puppy, "
      "an old or small dog, blood or black stool, vomiting too, a swollen belly, weakness, or more than a day or two. "
      "Something eaten (trash, a toy, a toxic plant): call the vet or a pet poison line."),
-    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:has|got) (?:really |terrible |bad |awful )?(?:bad|stinky|smelly) breath\b|\bbad breath\b[^?]*\b(?:dog|puppy|cat)\b",
+    # "why does my dog have bad breath", "my dog's breath stinks" (went to the model): sweep 617
+    (r"\b(?:dog|puppy|pup)\b[^?]*\b(?:has|got|have) (?:really |terrible |bad |awful |such )?(?:bad|stinky|smelly) breath\b|\b(?:dog|puppy|pup)'?s breath (?:smells|stinks)\b|\bbad breath\b[^?]*\b(?:dog|puppy|cat)\b",
      "Bad breath in a dog is usually its teeth: tartar and gum disease (look for brown buildup and red gums). Brush "
      "with dog toothpaste (never people's, it can have xylitol) a few times a week, dental chews help, and a vet "
      "cleaning for heavy tartar. A sweet or fruity smell, a smell like urine, or red, bleeding gums: the vet."),
