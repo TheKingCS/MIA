@@ -513,6 +513,11 @@ TOOLCARE = (
      "with 3-in-1 or boiled linseed oil, or a bucket of sand mixed with a little oil to plunge shovels and hoes into). "
      "Hang them off the floor and away from the walls in a damp shed, and keep the shed's air moving. A few bags of "
      "silica gel or a moisture absorber in a toolbox help, and a rust-inhibiting spray before winter storage."),
+    # sweep 605: storing kitchen knives (it went to the model)
+    (r"^(?![^?]*\b(?:sharp|dishwasher|sink|soak\w*)\b)[^?]*\b(?:store|storing|keep|put)\b[^?]*\b(?:kitchen )?knives\b",
+     "Storing kitchen knives: a wall-mounted magnetic strip (wood-faced is gentlest on the edge; put the spine on "
+     "first and roll the blade down), a knife block, or an in-drawer block; loose in a drawer they dull, chip and cut "
+     "fingers, so use edge guards there. Store them clean and fully dry, and out of children's reach."),
     # keeping kitchen knives sharp (a mixed sweep, 2026-12-14)
     (r"\bkeep\w*\b[^?]*\bknives?\b[^?]*\bsharp\b|\bknives?\b[^?]*\b(?:stay|staying) sharp\b|\b(?:knife|knives)\b[^?]*\bdishwasher\b|"
      r"\bdishwasher\b[^?]*\b(?:knife|knives)\b",  # the dishwasher: sweep 463

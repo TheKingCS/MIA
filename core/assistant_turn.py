@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 605: kitchen care (the model's): core/kitchen_making's rusty cast iron row and core/equipment_rules'
+    # keeping-knives row (widened to storing them)
+    ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:get|remove|clean) (?:the )?rust (?:off|from) (?:my |a |the )?cast iron(?: pan| skillet)?\s*[?.!]*\s*$", re.I), True),
+    ("equipment_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the best way to store (?:my |kitchen )?knives|how (?:should|do) (?:i|we) store (?:my |kitchen )?knives|where should (?:i|we) (?:keep|store) (?:my |kitchen )?knives)\s*[?.!]*\s*$", re.I), True),
     # sweep 604: soil and compost (the model's): core/crop_growing's compost, pH, mulch and raised bed rows and
     # its new compost-or-manure and fall cover crop rows
     ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can'?t|cannot|shouldn'?t|should not|can not) (?:go|i put) in(?:to)? (?:the |my )?compost|how (?:do|can) (?:i|we) make (?:my |the )?soil less acid(?:ic)?|"
