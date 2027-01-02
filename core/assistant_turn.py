@@ -4753,6 +4753,12 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 602: storms (the model's): core/offgrid_rules' watch-or-warning, thunderstorm shower, storm-signs, wind
+    # chill and frost rows, and core/woods_rules' ice and lightning-distance rows
+    ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the difference between a (?:weather )?watch and a warning|what(?:'s| is| does) a tornado watch(?: mean)?|is it safe to (?:shower|take a shower|take a bath|bathe|do (?:the )?dishes) (?:during|in) a (?:thunderstorm|lightning storm|storm)|"
+                                r"how (?:do|can) (?:i|you) (?:tell|know) (?:if|when) a (?:storm|thunderstorm) is coming|what(?:'s| is) (?:a |the )?wind ?chill|"
+                                r"how (?:do|can) (?:i|we) (?:protect|cover) (?:my |the )?(?:plants|garden|tomatoes) (?:from|for) (?:the )?frost(?: tonight)?)\s*[?.!]*\s*$", re.I), True),
+    ("woods_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|you) (?:tell|know) if (?:the )?ice is safe(?: to (?:walk|skate|fish) on)?|how far away is (?:the )?lightning(?: if i count)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 601: pests (the model's): core/house_fixes' mosquito row and new spider and bird feeder rows, and
     # core/crop_growing's new plants-that-repel-bugs row
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:keeps|repels) mosquito(?:e)?s away|are spiders (?:good|helpful|bad)(?: to (?:keep|have) around| to have| for the garden)?|should (?:i|we) (?:kill|leave) (?:the )?spiders?|"

@@ -247,7 +247,7 @@ KINDS: list[tuple[str, re.Pattern, str]] = [
      "Get them out of the water without going in yourself if you can: reach with a pole or throw something that "
      "floats. If they aren't breathing normally, start CPR; drowning is a lack of air, so give rescue breaths too if "
      "you know how. Keep them warm."),
-    ("shock", re.compile(r"\b(?:tree|limb|branch)\b.{0,25}\b(?:on|onto|across|into|took down) (?:the |a )?power "
+    ("shock", re.compile(r"\b(?:tree|limb|branch)\b.{0,25}\b(?:on|onto|across|into|took down) (?:the |a |my |our )?power "
                          r"lines?\b|\belectrocut\w*|\b(?:got|been|was|is) (?:shocked|zapped)\b|\belectric(?:al)? shock\b|"
                          r"\btouched (?:a|the) (?:live|power) (?:wire|line)\b|"
                          # a power line brought down, said as what did it (a forty-fifth mixed sweep, 2026-12-15:

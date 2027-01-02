@@ -1411,6 +1411,22 @@ WINTER = (
      "it's rewarmed. Get out of the cold and warm it gently in warm (not hot) water or against skin, never rubbing it "
      "or using a fire or heater, which burns numb skin. Don't thaw it if it could freeze again. Hard, white or numb "
      "skin needs a doctor."),
+    # sweep 602: a watch or a warning, showering in a thunderstorm, and a storm's signs (each went to the model)
+    (r"^(?![^?]*\btornado\b)[^?]*\b(?:watch\b[^?]*\bwarning|warning\b[^?]*\bwatch)\b",
+     "A watch or a warning (the National Weather Service's words, for storms, tornadoes, floods and winter weather): "
+     "a watch means the weather could produce it, so get ready and keep alerts on; a warning means it's happening or "
+     "about to, where you are, so act now (shelter, leave a flood area, stay off the roads). An advisory is a lesser "
+     "one: a nuisance that can still be dangerous if you're careless."),
+    (r"\b(?:shower|bath|bathe|dishes|wash\w*)\b[^?]*\b(?:thunderstorm|lightning|storm)\b|\b(?:thunderstorm|lightning)\b[^?]*\b(?:shower|bath|bathe)\b",
+     "Showering in a thunderstorm: better not. Lightning that hits a house or the lines can travel through metal pipes "
+     "and the water in them, so wait for the storm to pass before a shower or bath, washing dishes by hand, or using a "
+     "corded phone; stay away from outlets and plugged-in gear too. Wait 30 minutes after the last thunder."),
+    (r"\b(?:how (?:do|can) (?:i|you) (?:tell|know)|signs?)\b[^?]*\b(?:storm|thunderstorm)\b[^?]*\b(?:coming|on the way|brewing|approaching)\b"
+     r"|\bsigns? of (?:a |an )?(?:coming |approaching )?(?:storm|thunderstorm)\b",
+     "Signs a storm is coming: tall, anvil-topped clouds building in the afternoon, the sky darkening and turning "
+     "green or dark gray, a sudden cool gust and the wind shifting, the air going still and heavy, thunder (any you "
+     "can hear means lightning can reach you: go in), and the barometer falling fast. Animals go quiet and the leaves "
+     "show their pale undersides. A weather radio or your phone's alerts are the surest."),
     (r"\bwhat(?:'s| is)\b[^?]*\bwind ?chill\b|\bwind ?chill\b[^?]*\b(?:mean|means|work)\b",
      "Wind chill is how cold it feels on bare skin, because wind strips away the thin layer of warm air the body "
      "holds. At 0 F with a 15 mph wind it feels like -19 F, and frostbite can start on exposed skin in about 30 "
