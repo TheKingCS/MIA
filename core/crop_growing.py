@@ -85,6 +85,13 @@ RULES = (
      "deep, in at least 6 to 8 hours of sun. Untreated wood (cedar lasts longest), metal or block; skip old railroad "
      "ties and old pressure-treated wood (creosote and arsenic). Lay cardboard on the grass, then fill with about 60% "
      "topsoil and 40% compost; ask MIA how much soil a bed needs and she works the cubic yards."),
+    # sweep 615: the easiest vegetables for a first garden (went to the model)
+    (r"\b(?:easiest|easy|simplest|beginner)\b[^?]*\b(?:vegetables?|veggies|crops?|things)\b[^?]*\bgrow\w*\b|\b(?:vegetables?|veggies)\b[^?]*\b(?:easiest|easy|simplest)\b[^?]*\bgrow\b"
+     r"|\bwhat\b[^?]*\bgrow\b[^?]*\b(?:first|beginner'?s?) garden\b",
+     "The easiest vegetables for a first garden: bush beans, zucchini and summer squash, radishes, lettuce and "
+     "other salad greens, kale and chard, cherry tomatoes (more forgiving than big slicers), peas in the cool of "
+     "spring, and potatoes. Herbs like basil, parsley, chives and mint are easy too (mint in a pot: it spreads). "
+     "Start small, a bed or two in full sun near a hose, and grow what you like to eat."),
     (r"\bshade\b",
      "What grows in part shade (3 to 6 hours of sun): leafy crops do best, lettuce, spinach, kale, chard, arugula and "
      "Asian greens, then peas, radishes, beets, green onions and herbs like parsley, mint and cilantro. In summer they "
@@ -255,7 +262,8 @@ RULES = (
      "the root aside. Loosen the bed a foot deep, sift out stones, use only well-rotted compost, and sow them where they "
      "grow (transplanting forks them too). Hairy carrots mean too much nitrogen; stubby ones, heavy soil (try short "
      "kinds like Danvers or Chantenay)."),
-    (r"\b(?:aren'?t|not|won'?t)\b[^?]*\bpeppers?\b[^?]*\b(?:producing|setting|fruiting)\b|\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit|flower)|not (?:setting|fruiting)|"
+    # "why won't my peppers produce" (went to the model): sweep 615
+    (r"\b(?:aren'?t|not|won'?t)\b[^?]*\bpeppers?\b[^?]*\b(?:produc\w*|set\w*|fruit\w*)\b|\bpeppers?\b[^?]*\b(?:not producing|no peppers|won'?t (?:set|produce|fruit|flower)|not (?:setting|fruiting)|"
      r"aren'?t (?:producing|setting|fruiting)|(?:flowers?|blossoms?) (?:fall|drop)\w*|(?:dropping|losing) (?:their |the |all their )?(?:flowers|blossoms))\b",
      "Peppers not setting fruit: heat (they drop blossoms above about 90 F days or 75 F nights) or cold under 60 F "
      "nights, too much nitrogen (all leaves), uneven water, or too little sun. Wait out a heat wave (they set again when "

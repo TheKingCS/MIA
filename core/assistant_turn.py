@@ -4755,6 +4755,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 615: the garden: core/crop_growing's new easiest vegetables row (the peppers row widened takes "why won't
+    # my peppers produce" through grow_rule's own route)
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:vegetables|veggies) are (?:the )?easiest to grow|what are (?:the |some )?(?:easiest|easy) (?:vegetables|veggies|things) to grow|"
+                             r"what should i grow in my first garden)\s*[?.!]*\s*$", re.I), True),
     # sweep 613: woodstoves (all code), then cleaning (the model's): core/house_fixes' new wine stain and greasy
     # cabinets rows, and its musty house row (widened)
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:remove|get out|get rid of) (?:a |the )?(?:red )?wine stain|how (?:do|can) (?:i|we) get rid of (?:a |the |that )?(?:musty|mildew) (?:smell|odou?r)|"
