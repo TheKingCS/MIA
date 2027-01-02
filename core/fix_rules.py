@@ -416,6 +416,14 @@ MINOR_TWO = (  # minor first aid, a second round (2026-12-13), checked first; ea
      "two days; walk on it only as it lets you. See a doctor if it swelled within hours, you heard a pop, it gives way "
      "or locks, or it isn't better in a week. Can't put weight on it, can't straighten it, or it looks out of place: "
      "get it seen today."),
+    # sweep 607: a concussion's signs (it went to the model)
+    (r"\bconcuss\w*\b",
+     "Signs of a concussion, after a blow to the head (or a hard jolt): a headache, feeling foggy or slowed down, "
+     "confusion or not remembering what happened, dizziness or balance trouble, nausea, blurry vision, and bothered "
+     "by light or noise; they can show up hours later. Stop what you're doing, rest, no driving, and have someone "
+     "with you. An emergency now: vomiting more than once, a headache getting worse, very sleepy or hard to wake, one "
+     "pupil bigger than the other, slurred words, weakness or numbness, a seizure, or passing out. Otherwise get it "
+     "checked by a doctor within a day, and rest from screens and hard work until it clears."),
     (r"\b(?:bump|knot|goose ?egg|lump)\b[^?]*\bhead\b|\b(?:hit|bumped|banged|smacked) my head\b",
      "A bump on the head: a cold pack in a cloth, 15 to 20 minutes, and rest. Watch it for the next day, and have "
      "someone check on you: vomiting more than once, a headache getting worse, confusion, very sleepy or hard to "

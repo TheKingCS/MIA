@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 607: first aid (the model's): core/fix_rules' sprain and sunburn rows and its new concussion row
+    ("fix_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:do|should) (?:i|we|you) do (?:for|about) a (?:sprained|twisted|rolled) (?:ankle|wrist|knee)|what(?:'s| is) good for (?:a )?sun ?burn|"
+                            r"how (?:do|can) (?:i|you) (?:know|tell) if (?:i|he|she|they|you|someone) (?:have|has) a concussion|what are (?:the )?signs of a concussion|signs of a concussion)\s*[?.!]*\s*$", re.I), True),
     # sweep 606: computer help (the model's): core/tech_help's new IP address and router restart rows, and its
     # printer row (widened to "connect")
     ("tech_help", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:find|see|check) (?:my |our |the )?ip address|what(?:'s| is) my ip(?: address)?|"
