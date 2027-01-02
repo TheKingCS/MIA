@@ -1712,6 +1712,13 @@ FINISHING = (
      "window). For gray-brown to black: steel wool soaked in white vinegar for a day or two, strained and brushed on, "
      "reacts with the tannins (oak and walnut go dark fast; wipe strong black tea on first for maple or pine). Test "
      "on a scrap; it keeps darkening as it dries."),
+    # sweep 618: oil or water based stain got the polyurethane answer; stain gets its own, placed first
+    (r"\b(?:oil|water)\b[^?]*\b(?:oil|water)[- ]?based\b[^?]*\bstains?\b|\bstains?\b[^?]*\boil[- ]?based\b[^?]*\bwater[- ]?based\b|\bstains?\b[^?]*\bwater[- ]?based\b[^?]*\boil[- ]?based\b",
+     "Oil- or water-based stain: oil-based soaks in slowly, gives more working time and an even, warm color, and is "
+     "the easier of the two for a first project; it needs mineral spirits to clean up and a day to dry before a "
+     "topcoat. Water-based dries in an hour or two, smells less and cleans up with water, but dries fast enough to "
+     "lap and raises the grain (wipe with a damp rag, let it dry and sand with 220 first). Either way, test on a "
+     "scrap of the same wood, and put an oil-based topcoat over oil stain only once it's fully dry."),
     (r"\boil[- ]based\b[^?]*\bwater[- ]based\b|\bwater[- ]based\b[^?]*\boil[- ]based\b"
      r"|\boil (?:and|or|vs\.?|versus) water[- ]based\b|\bwater (?:and|or|vs\.?|versus) oil[- ]based\b",  # "oil and water based": sweep 597
      "Oil- or water-based polyurethane: oil-based is a little tougher, ambers to a warm glow (nice on walnut and "
@@ -1828,7 +1835,8 @@ FINISHING = (
      "renewed every year or two; or let cedar, teak, white oak or black locust gray naturally. Spar or marine "
      "varnish (several coats) looks great but needs sanding and recoating every year or two in sun. Indoor "
      "polyurethane peels outside."),
-    (r"\bfinish\b[^?]*\b(?:table ?top|dining table|kitchen table)\b|\b(?:table ?top)\b[^?]*\bfinish\b",
+    # "the best finish for a table" (went to the model): sweep 618
+    (r"\bfinish\b[^?]*\b(?:table ?top|dining table|kitchen table|coffee table|(?:a |the |my )tables?\b(?! ?saws?\b))|\b(?:table ?top)\b[^?]*\bfinish\b",
      "A finish for a tabletop: oil-based or water-based polyurethane, 4 coats or more, for the toughest against "
      "water, heat and wear; a hardwax oil for a natural look that's easy to repair; a catalyzed finish for the most "
      "durable. Finish the underside too so it moves evenly. Avoid shellac or wax alone on a table people eat at."),
@@ -2052,6 +2060,19 @@ JOINERY = (
      "The strongest wood joints: a well-fit mortise and tenon (drawbored or wedged), dovetails (against pulling apart), "
      "and box joints, all from long-grain glue surface. Long grain glued to long grain is stronger than the wood "
      "itself; end grain glues poorly, so butt joints need screws, dowels or a tenon. Fit matters more than the joint."),
+    # sweep 618: gluing wood together and a gouge in wood (each went to the model)
+    (r"^(?![^?]*\b(?:cutting board|leather|hide|plastic|metal|glass)\b)[^?]*\b(?:how (?:do|can|should) (?:i|we|you) glue (?:two )?(?:boards?|wood|pieces?)|glu\w* (?:wood|boards?|two boards) together|glue (?:up )?boards|edge[- ]glu\w*)\b",
+     "Gluing wood together: joint the edges straight and flat first (they should meet with no gap; glue won't fill "
+     "one). Yellow wood glue (Titebond) on one face, a thin even coat, then clamp every 8 to 12 inches, alternating "
+     "above and below the boards so they stay flat, just tight enough for a thin bead of squeeze-out all along. 30 to "
+     "60 minutes in the clamps, a day before it's worked hard. Scrape the squeeze-out when it's rubbery; wiping it wet "
+     "smears it into the grain, where stain won't take."),
+    (r"\bgouges?\b[^?]*\b(?:wood|table|floor|furniture|board)\b|\b(?:fix|fill|repair)\w*\b[^?]*\b(?:a )?gouge\b(?![^?]*\b(?:carving|sharpen\w*|tool|chisel)\b)",
+     "A gouge in wood: a shallow one can often be steamed up: a damp cloth over it and a hot iron for a few seconds "
+     "swells crushed fibers back (it won't lift wood that's missing). Missing wood: on bare wood, a stainable wood "
+     "filler pressed in a little proud, dried and sanded flush; on finished furniture, a wax fill stick or a "
+     "hardwood-colored putty matched to the finish. A big one on a tabletop: glue in a patch of the same wood, grain "
+     "lined up. Test any filler on a scrap first: most take stain lighter than the wood around them."),
     (r"\bhow many clamps\b|\bclamps?\b[^?]*\bglue[- ]?ups?\b",
      "Clamps for a glue-up: one every 6 to 10 inches along the joint, alternated above and below a panel to keep it "
      "flat, and enough to dry-fit the whole thing first. For a 4 ft panel, about 5 to 7 bar or pipe clamps. Snug, "

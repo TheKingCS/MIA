@@ -4755,6 +4755,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 618: wood finishing: core/craft_rules' new oil or water based stain, gluing wood together and gouge rows, and
+    # its tabletop finish row (widened)
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what'?s the best finish for (?:a |my )?(?:table|dining table|kitchen table|coffee table|tabletop)|"
+                              r"how (?:do|can) (?:i|we) (?:fix|fill|repair) (?:a )?(?:wood )?gouge(?: in (?:wood|the table|my table))?|how (?:do|can) (?:i|we) glue (?:wood|boards|two boards) together|"
+                              r"how (?:do|can) (?:i|we) glue up boards|what'?s the difference between oil and water[- ]based stain)\s*[?.!]*\s*$", re.I), True),
     # sweep 617: plumbing (all code), then dogs: core/animal_facts' scratching and bad breath rows (widened)
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why is my (?:dog|puppy) scratching so much|why does my (?:dog|puppy) have (?:such )?(?:bad|stinky) breath|my (?:dog|puppy)'?s breath (?:smells|stinks))\s*[?.!]*\s*$", re.I), True),
     # sweep 616: chainsaws and small engines: core/equipment_rules' flooded engine row and its restringing row (widened)
