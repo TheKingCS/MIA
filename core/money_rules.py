@@ -1283,6 +1283,23 @@ LOCAL = (
 
 RULES = (
     # personal money's rules of thumb (a sweep, 2026-12-03: each went to the model); US figures only in the US
+    # sweep 612: how to save for retirement, a car loan's rate and a lower bill (each went to the model)
+    (r"^(?![^?]*\bhow much\b)[^?]*\b(?:how (?:do|can|should) (?:i|we)|best way to)\b[^?]*\b(?:save|saving|start saving|invest)\b[^?]*\bretire\w*\b",
+     "Saving for retirement, in the usual order (general guidance, not advice for your situation): put in enough at "
+     "work to get any employer match (free money); then an IRA (in the US, a Roth if your tax rate is low now); then "
+     "more at work, aiming at about 15% of income in all. Invest it in low-cost, broad index or target-date funds, "
+     "set it to go in automatically each payday, raise it a point a year, and leave it alone through the ups and "
+     "downs. Self-employed: a SEP IRA or solo 401(k)."),
+    (r"\b(?:good|fair|normal|average|decent)\b[^?]*\b(?:interest )?rate\b[^?]*\b(?:car|auto|truck|vehicle) loans?\b|\b(?:car|auto|truck) loan\b[^?]*\b(?:good|fair|normal) (?:interest )?rate\b",
+     "A good car loan rate depends on your credit score and today's rates, so compare rather than guess: get a quote "
+     "from a credit union and your bank before the dealer (they'll often beat it, or the dealer will match it), and "
+     "look up the current average for your score and term (new cars are usually a few points lower than used). A "
+     "shorter term costs less in all; keep it to 60 months or under, and bargain the car's price before the loan."),
+    (r"\bnegotiat\w*\b[^?]*\b(?:bills?|rates?|lower|price)\b|\b(?:get|have)\b[^?]*\b(?:internet|phone|cable|insurance) bill\b[^?]*\b(?:lowered|down|reduced)\b",
+     "Getting a bill lowered (internet, phone, TV, insurance): look up what new customers and competitors pay, then "
+     "call and ask for the retention or loyalty department; say you're thinking of leaving and name the better price. "
+     "Ask about promotions, a lower plan you'd be fine with, and dropping extras (equipment rental, add-ons). Polite "
+     "and firm; if the first person says no, thank them and call again. For insurance, shop it every year or two."),
     # what one should have, never his own balance (the review)
     (r"^(?![^?]*\b(?:do (?:i|we) have|did (?:i|we)|balance|loan|withdraw\w*|cash(?:ing)? out)\b)[^?]*?(?:\bhow much\b[^?]*"
      r"\b(?:saved|save|have)\b[^?]*\bretire\w*\b|\bretirement\b[^?]*\b(?:how much|enough|on track)\b)",

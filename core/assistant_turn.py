@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 612: personal money (the model's): core/money_rules' new retirement, car loan rate and lower-bill rows
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:save|start saving|invest) for retirement|what(?:'s| is) a (?:good|fair|normal) (?:interest )?rate (?:on|for) a (?:car|auto|truck) loan|"
+                              r"how (?:do|can) (?:i|we) negotiate (?:a )?lower (?:bill|rate)s?|how (?:do|can) (?:i|we) (?:negotiate|get) (?:my |a |the )?(?:internet|phone|cable|insurance) bill (?:lowered|down|reduced))\s*[?.!]*\s*$", re.I), True),
     # sweep 611: the car (the model's): core/truck_facts' squeaking brakes row, and its shaking car row (widened to
     # "what does it mean when")
     ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|do) (?:i|we) do (?:if|when|about) (?:my |the |our )?brakes (?:squeak|squeal|are squeaking|are squealing)|"
