@@ -4753,6 +4753,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 610: health and fitness (the model's): core/body_sums' new build-muscle and is-coffee-bad rows
+    ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:build|gain|put on) muscle|what(?:'s| is) the best way to build muscle|"
+                             r"is (?:coffee|caffeine|drinking coffee) (?:bad|good|healthy|unhealthy) for (?:you|me|your health))\s*[?.!]*\s*$", re.I), True),
     # sweep 609: house repairs and appliances (the model's): core/house_fixes' dead-outlet row (widened to "not work"),
     # and its washer (widened) and ice maker rows; a fridge that isn't cold keeps home_trouble's food-first answer
     ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|do|is|isn'?t|won'?t) (?:my |the |our |an? )?(?:outlets?|receptacles?) (?:not )?work(?:ing)?|"

@@ -2,11 +2,11 @@
 
 *Generated from the code by `python -m core.code_atlas` (DEC-0104); never edit by hand, a test keeps it current. Each line is the file's own first paragraph: to change it, change the file. How to rebuild MIA from these, in what order: `docs/REBUILD.md`.*
 
-3316 files, 614,400 lines; 3316 files describe themselves; 30,683 of 30,830 classes and functions are documented.
+3317 files, 614,443 lines; 3317 files describe themselves; 30,686 of 30,833 classes and functions are documented.
 
 ## core/: the engine: every store, rule and calculation; knows nothing of the screens
 
-974 files, 340,874 lines; 13,882 of 13,960 classes and functions documented
+974 files, 340,889 lines; 13,882 of 13,960 classes and functions documented
 
 - `core/__init__.py`: The MIA kernel.
 - `core/accessibility.py`: Making MIA comfortable for anyone (2026-10-01): bigger text, a high-contrast look, and reading the screen aloud. Each person's own choices (core/person_settings.py: `display.text_size`, `display.high_contrast`), applied when they sign in.
@@ -1280,7 +1280,7 @@
 
 ## tests/: the test suite: what each part must do
 
-1918 files, 186,592 lines; 14,349 of 14,418 classes and functions documented
+1919 files, 186,620 lines; 14,352 of 14,421 classes and functions documented
 
 - `tests/__init__.py`: MIA's test suite: one file per part of MIA, each saying what that part must do (run with pytest).
 - `tests/assistant_registry.py`: Builds the real desktop Assistant action registry (exactly what core/application.py registers) without booting Qt or any managers, and reports how a prompt would be routed. Shared by the routing tests and the audit script. `demo_context()` supplies realistic record names (a mower, tomato beds, a ven
@@ -2344,6 +2344,7 @@
 - `tests/test_mixed_day_sweep_six_hundred_and_one.py`: tests/test_mixed_day_sweep_six_hundred_and_one.py — mixed day sweep 601, pests.
 - `tests/test_mixed_day_sweep_six_hundred_and_seven.py`: tests/test_mixed_day_sweep_six_hundred_and_seven.py — mixed day sweep 607, first aid.
 - `tests/test_mixed_day_sweep_six_hundred_and_six.py`: tests/test_mixed_day_sweep_six_hundred_and_six.py — mixed day sweep 606, computer help.
+- `tests/test_mixed_day_sweep_six_hundred_and_ten.py`: tests/test_mixed_day_sweep_six_hundred_and_ten.py — mixed day sweep 610, health and fitness.
 - `tests/test_mixed_day_sweep_six_hundred_and_three.py`: tests/test_mixed_day_sweep_six_hundred_and_three.py — mixed day sweep 603, the maker's business.
 - `tests/test_mixed_day_sweep_six_hundred_and_two.py`: tests/test_mixed_day_sweep_six_hundred_and_two.py — mixed day sweep 602, homestead how-tos (all code) then storms.
 - `tests/test_mixed_day_sweep_sixteen.py`: The sixteenth mixed day sweep: 30 garden troubles said as they are, each to its answer, none kept as done.

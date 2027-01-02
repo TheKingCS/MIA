@@ -548,6 +548,18 @@ EXERCISE = (
      "Knee pain when squatting: knees track over the toes (not caving in), hips back first, weight through the whole "
      "foot, depth only as low as you can with good form, and a warm-up first. Strengthen the hips (bridges, side-lying "
      "leg raises). Sharp pain, swelling, locking or a knee giving way: stop and see a doctor or physical therapist."),
+    # sweep 610: how to build muscle, and whether coffee is bad (each went to the model)
+    (r"^(?![^?]*\bhow long\b)[^?]*\b(?:how (?:do|can|should) (?:i|you|we)|best way to)\b[^?]*\b(?:build|gain|put on|grow)\b[^?]*\bmuscles?\b",
+     "Building muscle: lift 2 to 4 times a week, each muscle at least twice, with the big moves (squats, deadlifts or "
+     "hinges, presses, rows, pull-ups) for 3 or 4 sets of about 6 to 12 reps, the last couple hard. Add a little "
+     "weight or a rep each week. Eat enough: about 0.7 to 1 gram of protein per pound of the weight you want, spread "
+     "over the day, and a small calorie surplus. Sleep 7 to 9 hours. Expect changes in 6 to 8 weeks, and steady gains "
+     "for the first year."),
+    (r"^(?![^?]*\b(?:dogs?|cats?|pets?|chickens?|hens?|horses?|goats?|animals?|plants?|gardens?|soil|compost|grounds)\b)[^?]*\b(?:is|are)\b[^?]*\b(?:coffee|caffeine)\b[^?]*\b(?:bad|good|healthy|unhealthy)\b(?:[^?]*\bfor (?:you|me|your health)\b)?",
+     "Coffee for most healthy adults: fine and maybe good, up to about 400 mg of caffeine a day (about 4 cups of "
+     "brewed coffee); it's linked to lower risks of some diseases. Less is better if it upsets your stomach, raises "
+     "your heart rate or blood pressure, makes you anxious, or hurts your sleep (none after about noon). Pregnant: 200 "
+     "mg or less. Watch the sugar and cream, and energy drinks."),
     (r"\bhow long\b[^?]*\b(?:build|gain|see)\b[^?]*\bmuscle\b",
      "How long muscle takes: a beginner feels stronger in 2 to 4 weeks (mostly the nerves learning), sees changes in 6 "
      "to 12 weeks of steady training, and can gain about 1 to 2 lb of muscle a month in the first year, slower after. "
