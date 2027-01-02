@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 609: house repairs and appliances (the model's): core/house_fixes' dead-outlet row (widened to "not work"),
+    # and its washer (widened) and ice maker rows; a fridge that isn't cold keeps home_trouble's food-first answer
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|do|is|isn'?t|won'?t) (?:my |the |our |an? )?(?:outlets?|receptacles?) (?:not )?work(?:ing)?|"
+                             r"why (?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?(?:washer|washing machine) spin(?:ning)?|"
+                             r"why (?:does|is) (?:my |the |our )?ice maker (?:not work(?:ing)?|not making ice)|why (?:won'?t|doesn'?t|isn'?t) (?:my |the |our )?ice maker (?:work(?:ing)?|make ice|making ice))\s*[?.!]*\s*$", re.I), True),
     # sweep 608: dogs and cats (the model's): core/animal_facts' new hairball row
     ("animal_facts", re.compile(r"^\s*(?:hey mia,? )?(?:why (?:does|do|is) (?:my |the |our )?cats? (?:throw(?:ing)? up|keep throwing up|cough(?:ing)? up|get(?:ting)?|have|having) hair ?balls|"
                                 r"how (?:do|can) (?:i|we) (?:help|stop|prevent|reduce) (?:my |the |our )?cat'?s? hair ?balls|what (?:helps|do i do for|can i give for) (?:a cat'?s? )?hair ?balls)\s*[?.!]*\s*$", re.I), True),

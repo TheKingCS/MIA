@@ -355,7 +355,7 @@ RULES = (
     # a dead outlet, and a dryer that won't start or heat (a whole-turn sweep, 2026-12-03: each went to the model)
     (r"\b(?:outlets?|receptacles?)\b[^?]*\b(?:not "
      r"working|stopped working|quit working|dead|no power|won'?t "
-     r"work|doesn'?t work|isn'?t working)\b|\bno power\b[^?]*\b(?:outlets?|receptacles?)\b",
+     r"work|doesn'?t work|isn'?t working|(?:does|do) not work|not work|won'?t turn on)\b|\bno power\b[^?]*\b(?:outlets?|receptacles?)\b",  # does not work: sweep 609
      "An outlet with no power, easiest first: see if a wall switch controls it; press reset on every GFCI outlet "
      "nearby (kitchen, bath, garage, outdoors and basement; one GFCI can feed others downstream); look in the panel for "
      "a breaker sitting in the middle (push it fully off, then on). Still dead: a loose wire, often a push-in "
@@ -2290,7 +2290,8 @@ APPLIANCES = (
      "additive or a booster like citric acid, and run an empty cycle with a cup of vinegar to clear the machine. A "
      "film that wipes off with vinegar is minerals; one that doesn't (etching) is soft water and too much detergent: "
      "use less."),
-    (r"\b(?:washer|washing machine)\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\bspin\w*\b",
+    (r"\b(?:washer|washing machine)\b[^?]*\b(?:not|isn'?t|won'?t|doesn'?t)\b[^?]*\bspin\w*\b"
+     r"|\b(?:won'?t|doesn'?t|isn'?t)\b[^?]*\b(?:washer|washing machine)\b[^?]*\bspin\w*\b",  # "why won't my washer spin": sweep 609
      "A washer that won't spin: most often an unbalanced load (spread it out, or a heavy item alone) or water not "
      "draining: clean the pump filter (front-loaders, behind a small panel at the bottom front, with a towel down) and "
      "check the drain hose for a kink. A top-loader's lid switch must click when the lid shuts. Then the drive belt or "
