@@ -733,7 +733,8 @@ RULES = (
      "the bowl, then the float and needle, then the main jet; spray carb cleaner through every passage and push a "
      "thin wire (not a drill) through the jet's hole till you can see light. Reassemble, new gaskets if they tear "
      "(a rebuild kit), fresh gas. A cheap replacement carburetor is often easier than a stubborn clean."),
-    (r"\b(?:re-?string\w*|re-?spool\w*|re-?load\w*|replac\w*|put\w* (?:new )?line)\b[^?]*\b(?:weed ?eater|weed ?wacker|"
+    # "change the string on a weed eater" (went to the model): sweep 616
+    (r"\b(?:re-?string\w*|re-?spool\w*|re-?load\w*|replac\w*|put\w* (?:new )?line|chang\w* (?:the )?(?:string|line))\b[^?]*\b(?:weed ?eater|weed ?wacker|"
      r"string trimmer|trimmer|weed whip)\b|\btrimmer line\b",
      "Restringing a string trimmer: engine off, spark plug wire off. Pop the head apart (squeeze the tabs) or use "
      "the head's threading holes. Cut the line the manual says (often 10 to 20 ft) of the right diameter (0.065 or "
