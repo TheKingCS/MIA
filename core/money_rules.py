@@ -425,6 +425,19 @@ ONLINE = (
      "More reviews: ship fast and pack well (most bad reviews are about shipping), a handwritten thank-you card with a "
      "line asking for a review, and a message a few days after delivery checking it arrived well. Never offer "
      "anything for a review; Etsy forbids it."),
+    # sweep 603: more Etsy sales and the time to post (each went to the model)
+    (r"\b(?:more|increase|boost|get)\b[^?]*\b(?:sales|buyers|orders|views)\b[^?]*\betsy\b|\betsy\b[^?]*\b(?:more|increase|boost)\b[^?]*\b(?:sales|views|orders)\b",
+     "More Etsy sales, in order of what helps most: photos first (daylight, a plain background, the first photo the "
+     "whole piece, then details, scale and it in use; ten of them); titles and tags in the words a buyer types "
+     "(\"walnut cutting board\", not a clever name), all 13 tags used; a clear description with size, wood and care; "
+     "more listings (each is a door in, so list variations separately); prompt replies and fast shipping for "
+     "reviews; and a shop that looks finished (banner, about, policies). Free shipping over 35 dollars in the US gets "
+     "a boost. Check the Stats each month for which searches bring views, and copy what sells."),
+    (r"\b(?:best|good|what) time\b[^?]*\bpost\b[^?]*\b(?:instagram|facebook|tiktok|social)\b|\bwhen (?:should|do) (?:i|we) post\b[^?]*\b(?:instagram|facebook|tiktok|social)\b",
+     "When to post: when your own followers are on, which Instagram and Facebook show you (Insights, or Professional "
+     "dashboard, then when your followers are most active). Without that, weekday mornings and evenings (about 7 to 9 "
+     "and 6 to 9) and Sunday afternoons are common peaks. It matters less than posting steadily and good pictures: "
+     "pick a time you can keep, test a few weeks, and keep what gets the most saves and shares."),
     (r"\b(?:bad|negative|poor|unfair|1[- ]star)\b[^?]*\breviews?\b",
      "A bad review: wait a day before answering. Message the buyer privately, kindly, and offer to put it right "
      "(replace, repair, refund); many change the review after. Then reply once in public, short and calm: thank them, "

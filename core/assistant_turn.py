@@ -4753,6 +4753,14 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 603: the maker's business (the model's): core/craft_rules' pricing (a custom piece, by the hour) and
+    # new materials-cost rows, and core/money_rules' photo, website, more-Etsy-sales, when-to-post and bad review rows
+    ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:should|do|can) (?:i|we) charge for a custom (?:table|bench|desk|cabinet|bookshelf|piece)|"
+                              r"what (?:should|do) (?:i|we) charge (?:per hour|an hour|by the hour|hourly) for (?:woodworking|carpentry|furniture|custom work)|"
+                              r"how (?:do|can) (?:i|we) (?:figure|work out|calculate|figure out) (?:my |the )?(?:cost of (?:my )?materials|material costs?))\s*[?.!]*\s*$", re.I), True),
+    ("money_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) take (?:good|better) (?:photos|pictures) of (?:my )?(?:products|work|pieces)|should (?:i|we) sell on etsy or (?:on )?(?:my|our) own (?:website|site)|"
+                              r"how (?:do|can) (?:i|we) get more (?:sales|buyers|orders|views) on etsy|how (?:do|should|can) (?:i|we) (?:handle|deal with|respond to) a (?:bad|negative|1[- ]star) review|"
+                              r"what(?:'s| is) the best time to post on (?:instagram|facebook|tiktok))\s*[?.!]*\s*$", re.I), True),
     # sweep 602: storms (the model's): core/offgrid_rules' watch-or-warning, thunderstorm shower, storm-signs, wind
     # chill and frost rows, and core/woods_rules' ice and lightning-distance rows
     ("offgrid_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what(?:'s| is) the difference between a (?:weather )?watch and a warning|what(?:'s| is| does) a tornado watch(?: mean)?|is it safe to (?:shower|take a shower|take a bath|bathe|do (?:the )?dishes) (?:during|in) a (?:thunderstorm|lightning storm|storm)|"

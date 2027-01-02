@@ -3227,11 +3227,21 @@ RULES = (
      "about a 10% fee. Stay safe: meet in a public place or a police station's lot, take cash or an instant payment app "
      "from a person you can see, never a check, never ship for a local buyer, and ignore anyone who overpays or wants a "
      "code sent to their phone."),
+    # sweep 603: working out materials' cost for one piece (it went to the model)
+    (r"\b(?:figure|work out|calculate|add up|know)\b[^?]*\b(?:cost of (?:my |the )?materials?|material costs?|materials? cost)\b",
+     "Materials' cost for one piece: list everything that goes into it. Wood by the board foot (thickness in inches x "
+     "width x length in feet / 12, times the price a board foot), plus about 20 to 30% for waste and defects; glue, "
+     "screws and hardware by what the piece uses; finish and sandpaper by the share of a can or pack one piece takes "
+     "(a quart that finishes 10 boards is a tenth each). Add packaging if you ship. Write it on the piece's card and "
+     "update it when prices change; it's the first line of the price, before your hours and the shop's share."),
     # woodworking-type work only: food, soap and a quilt have their own (the review)
     (r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey)\b).*\bprice\b[^?]*\b(?:woodwork\w*|wood ?work|crafts?|"
      r"furniture|carvings?|pottery|turnings?|wooden \w+|cutting boards?|boards?|bowls?|spoons?|cups?|mugs?|knives?)\b|"
      r"^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey|tax|fees?|shipping)\b).*\b(?:charge|ask) for (?:a |my |our )?"
-     r"(?:hand ?carved |handmade |wooden |turned )?(?:spoons?|bowls?|cutting boards?|boards?|cups?|mugs?|knives?|carvings?)\b",  # sweep 441
+     r"(?:hand ?carved |handmade |wooden |turned )?(?:spoons?|bowls?|cutting boards?|boards?|cups?|mugs?|knives?|carvings?)\b"  # sweep 441
+     r"|^(?!.*\b(?:quilts?|jam|jelly|bread|soap|candles?|eggs?|honey|tax|fees?|shipping)\b).*\b(?:charge|ask) for (?:a |my |our |the )?"
+     r"custom (?:tables?|benches?|desks?|cabinets?|shel(?:f|ves)|furniture|pieces?|orders?|builds?)\b"
+     r"|\bcharge\b[^?]*\b(?:per hour|an hour|by the hour|hourly)\b[^?]*\b(?:woodwork\w*|carpentry|furniture|crafts?|custom work)\b",  # sweep 603
      "Pricing handmade work: materials, plus your hours at a wage you'd take for the work, plus about 10 to 20% for "
      "the shop (tools, blades, finish, sandpaper, power, fees); that's the least you sell it for, and it's the "
      "wholesale price if a shop will carry it, which sells at about twice that. Then check what the same thing "
