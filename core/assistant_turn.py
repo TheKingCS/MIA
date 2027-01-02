@@ -4753,6 +4753,10 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 611: the car (the model's): core/truck_facts' squeaking brakes row, and its shaking car row (widened to
+    # "what does it mean when")
+    ("truck_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:should|do) (?:i|we) do (?:if|when|about) (?:my |the |our )?brakes (?:squeak|squeal|are squeaking|are squealing)|"
+                              r"what does it mean when (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:shakes|vibrates|wobbles))\s*[?.!]*\s*$", re.I), True),
     # sweep 610: health and fitness (the model's): core/body_sums' new build-muscle and is-coffee-bad rows
     ("body_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can|should) (?:i|we) (?:build|gain|put on) muscle|what(?:'s| is) the best way to build muscle|"
                              r"is (?:coffee|caffeine|drinking coffee) (?:bad|good|healthy|unhealthy) for (?:you|me|your health))\s*[?.!]*\s*$", re.I), True),

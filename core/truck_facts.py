@@ -680,7 +680,8 @@ TRUCK_HOW = (
      "a new cotter pin. A hub too hot to touch after driving means trouble."),
     (r"\bwhy (?:is|does) (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:keep )?(?:shak\w*|vibrat\w*|wobbl\w*)\b(?! when (?:i |you )?(?:brake|stop|braking|slow down))|"
      r"^\s*(?:my|our|the) (?:car|truck|van|suv|jeep|pickup) (?:shakes|is shaking|vibrates) at idle\b|"
-     r"^\s*(?:my|our|the) steering wheel (?:shakes|is shaking|vibrates|wobbles)\s*[?.!]*\s*$",
+     r"^\s*(?:my|our|the) steering wheel (?:shakes|is shaking|vibrates|wobbles)\s*[?.!]*\s*$|"
+     r"^\s*(?:hey mia,? )?what does it mean when (?:my |the |our )?(?:car|truck|van|suv|jeep|vehicle|pickup|steering wheel) (?:shakes|vibrates|wobbles)\s*[?.!]*\s*$",  # sweep 611
      "A shaking truck or car, by when: at highway speed, a tire out of balance or a bent wheel (balance them). When "
      "braking, warped rotors (ask \"why does my car shake when I brake?\"). At idle or stopped, a misfire or a worn "
      "motor mount (a check engine light points to the misfire). When accelerating, a CV axle or U-joint, or a "
