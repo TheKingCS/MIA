@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 601: pests (the model's): core/house_fixes' mosquito row and new spider and bird feeder rows, and
+    # core/crop_growing's new plants-that-repel-bugs row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:keeps|repels) mosquito(?:e)?s away|are spiders (?:good|helpful|bad)(?: to (?:keep|have) around| to have| for the garden)?|should (?:i|we) (?:kill|leave) (?:the )?spiders?|"
+                             r"how (?:do|can) (?:i|we) keep (?:the )?squirrels (?:off|out of|away from) (?:my |the |our )?bird ?feeders?)\s*[?.!]*\s*$", re.I), True),
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what|which) (?:plants|flowers|herbs) (?:repel|keep away|deter) (?:bugs|insects|pests|mosquitoes|flies)\s*[?.!]*\s*$", re.I), True),
     # sweep 600: canning (the model's): core/kitchen_making's new canning-without-a-canner row
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?(?:can (?:i|we|you) (?:can|do canning|put up \w+) without (?:a |an )?(?:real |water ?bath |pressure )?canner|"
                                r"(?:can|do) (?:i|we|you) (?:need|have to have) (?:a |an )?(?:water ?bath |pressure )?canner to can|can (?:i|we) use (?:a |my )?(?:stock ?pot|big pot|regular pot) (?:for canning|as a canner|to can))\s*[?.!]*\s*$", re.I), True),

@@ -2728,8 +2728,21 @@ CRITTERS = (
      "Cockroaches: take away food and water: dishes done at night, food in sealed containers, crumbs swept, leaks "
      "fixed. Gel baits in small dots under sinks, behind appliances and in cracks, and boric acid dust in wall voids; "
      "no sprays near the baits. Seal gaps around pipes. A big infestation: a pest control service."),
+    # sweep 601: spiders and squirrels at the bird feeder (each went to the model)
+    (r"\bspiders?\b[^?]*\b(?:good|helpful|useful|keep around|leave|harmless|bad)\b|\bshould (?:i|we) (?:kill|leave) (?:the )?spiders?\b",
+     "Spiders: mostly good to have. They eat flies, mosquitoes, moths and other pests, and almost all are harmless to "
+     "people. Leave the ones in the garden, the barn and quiet corners; put one outside in a cup if it bothers you. "
+     "The two to know in the US are the black widow (shiny black, red hourglass underneath; in woodpiles, sheds and "
+     "outhouses) and the brown recluse (brown, a violin shape on its back; in closets and boxes in the South and "
+     "Midwest): wear gloves in those spots, and shake out boots and clothes left in the garage. Fewer indoors: seal "
+     "gaps, cut clutter, and vacuum webs and egg sacs."),
+    (r"\bsquirrels?\b[^?]*\b(?:bird ?feeders?|feeders?|bird ?seed)\b|\b(?:bird ?feeders?)\b[^?]*\bsquirrels?\b",
+     "Squirrels off a bird feeder: hang it at least 5 ft off the ground and 8 to 10 ft from anything they can jump "
+     "from (a branch, the roof, a fence), on a pole with a baffle (a cone or tube) under it, or from a wire with "
+     "spinners. A weight-triggered feeder shuts when a squirrel climbs on. Seed mixed with hot pepper (safflower or "
+     "seed sold as hot) doesn't bother birds but squirrels leave it. Or give them their own corn far from the feeder."),
     (r"\bmosquito\w*\b[^?]*\b(?:yard|outside|garden|property|porch|house|home|everywhere)\b(?![^?]*\b(?:bites?|bitten)\b)|"
-     r"\b(?:keep|get rid of|repel)\b[^?]*\bmosquito\w*\b(?:[^?]*\baway)?(?![^?]*\b(?:bites?|bitten|chickens?|horses?|goats?|pond|tank)\b)",  # sweep 482
+     r"\b(?:keep|keeps|get rid of|repel|repels)\b[^?]*\bmosquito\w*\b(?:[^?]*\baway)?(?![^?]*\b(?:bites?|bitten|chickens?|horses?|goats?|pond|tank)\b)",  # sweep 482; keeps: 601
      "Fewer mosquitoes in a yard: tip out standing water weekly (buckets, tires, gutters, plant saucers, birdbaths: "
      "change it twice a week); mosquito dunks (BTi) in rain barrels and ponds, safe for animals; keep grass short; and "
      "a fan on the porch (they're weak fliers). Repellent with DEET, picaridin or oil of lemon eucalyptus on people."),

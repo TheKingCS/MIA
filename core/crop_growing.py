@@ -295,6 +295,15 @@ RULES = (
      "roots and onions. After beans or peas, heavy feeders like corn, squash or the cabbage family do well. After the "
      "cabbage family, roots, onions or the tomato family. Squash, cucumbers and melons are one family too; keep them "
      "moving. A cover crop of clover or rye over winter helps any bed."),
+    # sweep 601: plants that repel bugs (it went to the model); before the last three rows, which
+    # grow_rule reads by position for "together"
+    (r"\b(?:plants?|flowers?|herbs?)\b[^?]*\b(?:repel|repels|keep away|keeps away|deter|deters)\b[^?]*\b(?:bugs?|insects?|pests?|mosquito\w*|flies)\b"
+     r"|\b(?:plants?|flowers?|herbs?)\b[^?]*\b(?:keep|keeps) (?:bugs?|insects?|pests?|mosquito\w*|flies) away\b",
+     "Plants that repel bugs: fewer than the claims say. Growing citronella, lavender or marigolds won't keep "
+     "mosquitoes off a porch (crushed leaves rubbed on skin help a little, briefly). What works in a garden: strong "
+     "herbs and onions mixed among crops confuse some pests' noses; nasturtiums draw aphids off other plants; "
+     "marigolds' roots cut root-knot nematodes when grown thickly a season ahead; and dill, fennel, yarrow, alyssum "
+     "and other small flowers bring in the ladybugs, lacewings and wasps that eat pests, which helps most."),
     # sweep 337: "can I plant potatoes next to tomatoes", "can tomatoes and potatoes be planted together"
     (r"^\s*(?:hey mia,? )?(?:can|should) (?:i|we|you) (?:plant|grow|put) (?:my |the )?(?:potato\w*|tomato\w*) (?:next to|near|"
      r"with|beside) (?:my |the )?(?:tomato\w*|potato\w*)|^\s*(?:hey mia,? )?(?:can|should) (?:potato\w* and tomato\w*|tomato\w* "
