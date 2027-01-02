@@ -814,7 +814,8 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "(a bubble or break in it), a bad igniter on gas, or a door seal that's torn."),
     (r"^(?![^?]*\b(?:basement|crawl ?space|washer|washing machine|towels?|car|truck|fridge|dishwasher)\b)[^?]*?(?:\b(?:house|home|room|"
      r"closet|cabin|place)\b[^?]*\b(?:smells? musty|musty|smells? (?:like )?mildew|smells? damp)\b|\b(?:musty|mildew) (?:smell|odou?r)\b[^?]*\b(?:"
-     r"house|home|room|closet|cabin|place)\b)",  # "a musty smell in the closet": sweep 493
+     r"house|home|room|closet|cabin|place)\b)"  # "a musty smell in the closet": sweep 493
+     r"|^\s*(?:hey mia,? )?how (?:do|can) (?:i|we) get rid of (?:a |the |that )?(?:musty|mildew|mildewy) (?:smell|odou?r)\s*[?.!]*\s*$",  # sweep 613
      "A musty-smelling house is damp somewhere: mold or mildew growing on something wet. Find it by nose: under "
      "sinks, behind the toilet, closets on outside walls, the basement or crawl space, carpet, and the window sills. "
      "Fix the water (a leak, a dryer vented indoors, firewood stored inside, no bath fan), then keep the humidity "
@@ -3309,6 +3310,18 @@ CLEANING = (
      "or baking soda to pull it out, or soak it in a mix of a little dish soap and 3% hydrogen peroxide (whites and "
      "colorfast fabric only; test a seam), then wash cold with an oxygen bleach. Check it before the dryer: heat sets "
      "what's left, so repeat until it's gone. Dried in already: soak overnight in oxygen bleach."),
+    # sweep 613: a wine stain on clothes, and grease on kitchen cabinets (each went to the model); carpet keeps its own
+    (r"^(?![^?]*\b(?:carpet|rug|couch|sofa|upholstery|mattress)\b)[^?]*\b(?:remove|get out|get rid of|clean|out of)\b[^?]*\b(?:red )?wine (?:stains?|spills?)\b"
+     r"|^(?![^?]*\b(?:carpet|rug|couch|sofa|upholstery|mattress)\b)[^?]*\b(?:get|remove)\b[^?]*\bwine\b[^?]*\bout of\b[^?]*\b(?:clothes|shirt|tablecloth|fabric|jeans|dress|napkin)\b",
+     "A red wine stain on clothes or a tablecloth: blot it (don't rub), then flush it from the back with cold water. "
+     "Work in a drop of dish soap, or a paste of dish soap and hydrogen peroxide on whites and colorfast fabric (test "
+     "a seam), let it sit 20 to 30 minutes, rinse, then wash cold with an oxygen bleach. Check it before the dryer: "
+     "heat sets it. Dried in: soak overnight in oxygen bleach. On carpet, ask about carpet."),
+    (r"\b(?:grease|greasy|grime|sticky)\b[^?]*\b(?:kitchen )?cabinets?\b|\bcabinets?\b[^?]*\b(?:grease|greasy|sticky)\b",
+     "Grease on kitchen cabinets: warm water with a good squirt of dish soap (it cuts grease), wiped on with a soft "
+     "cloth, then a clean damp cloth and dry. Stubborn, sticky film: a paste of baking soda and a little water or "
+     "vegetable oil rubbed gently with the grain, or a citrus degreaser; on painted doors, test a hidden spot first. "
+     "Skip abrasive pads on finished wood. Wipe above the stove weekly so it never builds up."),
     (r"\bhow (?:do|can|should) (?:i|we|you) (?:get|remove|clean) (?:red )?wine (?:stains? )?(?:out of|from|off) (?:a |the |my )?(?:carpet|rug|couch)\b",
      "Red wine on carpet: blot (never rub) with a white cloth to soak up all you can. Pour a little cold water on it"
      " and blot again. Then a mix of 1 tablespoon dish soap, 1 tablespoon white vinegar and 2 cups warm water: dab o"
