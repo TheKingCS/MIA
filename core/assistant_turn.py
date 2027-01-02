@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 606: computer help (the model's): core/tech_help's new IP address and router restart rows, and its
+    # printer row (widened to "connect")
+    ("tech_help", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:find|see|check) (?:my |our |the )?ip address|what(?:'s| is) my ip(?: address)?|"
+                             r"how (?:do|can|should) (?:i|we) (?:restart|reboot|reset|power cycle) (?:my |our |the )?(?:router|modem|wi-?fi)|should (?:i|we) restart (?:my |our |the )?(?:router|modem)|"
+                             r"how (?:do|can) (?:i|we) (?:connect|hook up|set up|add) (?:my |a |the |our )?(?:printer|wireless printer))\s*[?.!]*\s*$", re.I), True),
     # sweep 605: kitchen care (the model's): core/kitchen_making's rusty cast iron row and core/equipment_rules'
     # keeping-knives row (widened to storing them)
     ("making_food", re.compile(r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:get|remove|clean) (?:the )?rust (?:off|from) (?:my |a |the )?cast iron(?: pan| skillet)?\s*[?.!]*\s*$", re.I), True),

@@ -150,9 +150,20 @@ RULES = (
      "coffee shop's, a hotel's) can't see what you do and websites see the VPN's address instead of yours. It doesn't "
      "make you anonymous, stop scams or viruses, and the VPN company can see your traffic instead, so pick a known "
      "paid one (free ones often sell your data). At home on your own Wi-Fi, most people don't need one."),
+    # sweep 606: an IP address and restarting the router (each went to the model)
+    (r"\b(?:find|what(?:'s| is)|see|check|look up)\b[^?]*\b(?:my |the |our )?ip address\b",
+     "Your IP address: there are two. The local one (on your home network, like 192.168.1.23): on Windows, Settings, "
+     "Network & internet, then Wi-Fi or Ethernet, then the connection's Properties; on a phone, Wi-Fi settings, tap "
+     "the network. The public one (what websites see, shared by everything in the house): search \"what is my ip\". "
+     "Don't post either one publicly."),
+    (r"\b(?:restart|reboot|power cycle|power-cycle|unplug|reset)\b[^?]*\b(?:router|modem|wi-?fi box)\b",
+     "Restarting the router: unplug the modem and the router (or the one box) for 30 seconds, plug the modem in first "
+     "and wait until its lights settle, then the router, and give it two minutes. That's a restart, and it's safe. "
+     "The pinhole Reset button held for 10 seconds is different: it wipes the Wi-Fi name, password and settings back "
+     "to the sticker's, so only do that if you mean to set it up again."),
     # printers
     (r"(?=.*\bprint(?:er|ing)?\b)(?=.*\b(?:offline|won'?t print|not printing|can'?t print|isn'?t printing|stuck|"
-     r"jammed?|queue|not working|won'?t connect|add|set up|install)\b)",
+     r"jammed?|queue|not working|won'?t connect|add|set up|install|connect)\b)",  # connect: sweep 606
      "Turn the printer off and on and check it's on the same Wi-Fi as the computer. On Windows: Settings, Bluetooth & "
      "devices, Printers & scanners, click the printer: Open print queue and Cancel all clears a stuck job, and "
      "\"Run the troubleshooter\" checks the rest. To add one: Add device on that same page. A paper jam: power off, "
