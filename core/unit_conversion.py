@@ -42,6 +42,7 @@ WEIGHT_UNITS = {
     "Pounds (lb)": _linear(0.45359237),
     "Grams (g)": _linear(0.001),
     "Ounces (oz)": _linear(0.028349523125),
+    "US Tons (ton)": _linear(907.18474),  # the short ton, 2,000 lb (sweep 614: "how many pounds in a ton")
 }
 
 # US customary volume/cooking measurements. Base unit is liters. All
@@ -60,6 +61,7 @@ VOLUME_UNITS = {
     "US Fluid Ounces (fl oz)": _linear(0.0295735295625),
     "US Tablespoons (tbsp)": _linear(0.01478676478125),
     "US Teaspoons (tsp)": _linear(0.00492892159375),
+    "Cubic Feet (ft\u00b3)": _linear(28.316846592),  # exact: 12 in cubed (sweep 614: "gallons in a cubic foot")
 }
 
 TEMPERATURE_UNITS = {
@@ -220,4 +222,4 @@ def resolve_unit_key(units: dict, text: str) -> Optional[str]:
 _ALIASES = {"f": "fahrenheit", "degrees f": "fahrenheit", "deg f": "fahrenheit", "c": "celsius", "degrees c": "celsius",
             "deg c": "celsius", "centigrade": "celsius", "k": "kelvin", "gram": "grams", "g": "grams", "lb": "pounds",
             "lbs": "pounds", "pound": "pounds", "ounce": "ounces", "foot": "feet", "inch": "inches",
-            "square foot": "square feet"}  # "foot" was no unit (a sweep, 2026-12-02)
+            "square foot": "square feet", "cubic foot": "cubic feet", "ton": "us tons", "tons": "us tons"}  # "foot" was no unit (a sweep, 2026-12-02)

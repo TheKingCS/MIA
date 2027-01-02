@@ -2134,7 +2134,8 @@ _NOT_EGG_PRICE = re.compile(r"\b(?:walmart|store|costco|aldi|kroger|grocery|bene
 
 
 def _everyday_reply(context, prompt: str):
-    """The small everyday answers, in code (the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
+    """The small everyday answers, in code (the weeks until a holiday as a whole number when they are one, "About 51
+    weeks", never "51.0", sweep 614; the live sweep, 2026-11-25; a night slept logged, "on Friday" as Friday
     night's, sweep 269; a timed outing said "I went for a 30 minute bike ride" logged as a workout, `_WENT_FOR`, sweep
     294; a lift said with its weight, "I benched 185 for 5", `_LIFT_SAID`, its record asked, "what's my bench max",
     `_LIFT_MAX`, and minutes on a machine, "log 45 minutes on the bike", `_MINUTES_ON`, sweep 323; a bedtime and a
@@ -2253,7 +2254,8 @@ def _everyday_reply(context, prompt: str):
         if not days:
             return f"{label} is today."
         if (found.group("unit") or "").lower() == "weeks":
-            return f"About {days / 7:.1f} weeks ({days} days) until {label} ({when:%A}, {when:%B} {when.day})."
+            weeks = f"{days / 7:.1f}".removesuffix(".0")  # "About 51 weeks", never "51.0" (sweep 614)
+            return f"About {weeks} weeks ({days} days) until {label} ({when:%A}, {when:%B} {when.day})."
         return f"{days} day{'' if days == 1 else 's'} until {label} ({when:%A}, {when:%B} {when.day})."
     found = _AREA.search(said)
     if found and not re.search(r"\b(?:materials?|how many|cost|price|build)\b", said, re.I) and not _NOT_AREA.search(said):
