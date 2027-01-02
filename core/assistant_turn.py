@@ -4759,6 +4759,9 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 620: small house repairs: core/house_fixes' loose doorknob row (widened) and its new sliding glass door row
+    ("house_fix", re.compile(r"^\s*(?:hey mia,? )?(?:how (?:do|can) (?:i|we) (?:fix|tighten) (?:a |the |my )?(?:loose|wobbly) (?:door ?knob|door handle)|"
+                             r"how (?:do|can) (?:i|we) fix (?:a |the |my )?(?:sliding (?:glass |patio )?|patio |barn |slider )door that (?:sticks|won'?t slide))\s*[?.!]*\s*$", re.I), True),
     # sweep 618: wood finishing: core/craft_rules' new oil or water based stain, gluing wood together and gouge rows, and
     # its tabletop finish row (widened)
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what'?s the best finish for (?:a |my )?(?:table|dining table|kitchen table|coffee table|tabletop)|"

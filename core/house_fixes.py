@@ -855,6 +855,14 @@ SPRING_HOUSE = (  # a spring sweep (2026-12-13): spring cleaning, the roof after
      "tangled in its cord or on the pit's side; free it (unplug first). It runs, stops, and runs again every minute "
      "or two: the check valve on the discharge pipe has failed, so water runs back into the pit; replace it. Also "
      "check the discharge outside isn't frozen or draining right back toward the house."),
+    # sweep 620: a sliding glass (patio) door that sticks, placed first; a bare "sliding door" stays the barn door's
+    # (sweep 489 decided it on a homestead)
+    (r"\b(?:sliding (?:glass|patio) |glass sliding |patio |slider )doors?\b(?![^?]*\b(?:barn|shed|closet)\b)[^?]*\b(?:stuck|sticks|sticking|jammed|won'?t (?:slide|open|close|move)|hard to (?:open|slide))\b",
+     "A sliding glass door that sticks: vacuum the bottom track, then scrub out the grit with a stiff brush and wipe it "
+     "(no oil or grease, it holds dirt; a little silicone spray is fine). Still dragging: the rollers. There's an "
+     "adjusting screw behind a small cap at each bottom corner of the door; turn it to raise the door off the track "
+     "evenly (a quarter turn at a time, both sides). Worn or broken rollers: lift the door out (two people, it's heavy "
+     "glass) and replace them; take one to the hardware store to match it. Bent track: a block of wood and a hammer."),
     (r"\b(?:barn|sliding|slider|shed) doors?\b[^?]*\b(?:stuck|sticks|sticking|jammed|won'?t (?:slide|open|close|move)|hard to (?:open|slide))\b",
      "A sliding barn door stuck: look at the track first. Clean dirt, bird nests and ice out of it, and check it "
      "hasn't sagged or pulled loose from the wall (tighten or re-anchor it into the framing). Check the rollers turn "
@@ -1843,7 +1851,9 @@ INTERIOR = (
      "press it down with a damp sponge or seam roller from the middle out, and wipe off any glue. A bubble: "
      "slit it with a sharp knife, glue behind it with a syringe, and smooth it flat. Peeling everywhere in a "
      "bathroom is steam: run a fan. To take it all off, that's a stripping job."),
-    (r"\b(?:door ?knob|door handle|door lever)s?\b[^?]*\b(?:is |are )?(?:loose|wobbly|wobbl\w*|falling off|came off|spins)\b",
+    # "fix a loose door knob" (the adjective first, went to the model): sweep 620
+    (r"\b(?:door ?knob|door handle|door lever)s?\b[^?]*\b(?:is |are )?(?:loose|wobbly|wobbl\w*|falling off|came off|spins)\b"
+     r"|\b(?:loose|wobbly) (?:door ?knob|door handle|door lever)s?\b",
      "A loose doorknob: most have two screws on the plate on the inside side (or under the trim ring, which "
      "twists or pops off): tighten them. An old knob with a set screw on its neck: tighten that onto the "
      "spindle. A knob that spins without opening the latch has a broken latch mechanism inside: replace the "
