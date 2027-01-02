@@ -1252,6 +1252,7 @@ SOIL = (
      "clippings, leaves, straw) 8 to 12 inches deep, and top with 2 to 3 inches of compost. Plant right into the "
      "compost, or let it sit a season (best done in fall for spring)."),
     (r"\b(?:raise|increase|sweeten)\w*\b[^?]*\b(?:soil'?s? )?ph\b|\bph\b[^?]*\b(?:too low|raise|up)\b|\bsoil (?:is )?too acid\w*\b|"
+     r"\b(?:make|get)\b[^?]*\bsoil\b[^?]*\bless acid\w*\b|"  # sweep 604
      r"\bhow much (?:garden |ag |agricultural |dolomit\w* )?lime\b(?![^?]*\b(?:juice|zest|lemon|margarita|recipe|cups?|tablespoons?|teaspoons?)\b)",  # how much lime: sweep 558
      "Raising soil pH (less acid): test it first; most vegetables like 6.0 to 7.0. Garden lime (ground limestone, or "
      "dolomite if magnesium is low) is the standard: about 5 to 10 lb per 100 sq ft raises a loam one pH point "
@@ -1269,6 +1270,18 @@ SOIL = (
      "A soil amendment changes the soil itself (texture, water-holding, pH), where a fertilizer feeds the plant: "
      "compost, aged manure, leaf mold, peat or coir, biochar, lime or sulfur for pH, gypsum for some clays, sand only "
      "in huge amounts. Compost is the one nearly every soil wants; the rest by a soil test."),
+    # sweep 604: compost or manure, and a fall cover crop (each went to the model)
+    (r"\b(?:difference|different)\b[^?]*\bcompost\b[^?]*\bmanure\b|\bdifference\b[^?]*\bmanure\b[^?]*\bcompost\b|\bcompost (?:or|vs\.?|versus) manure\b",
+     "Compost or manure: compost is anything organic (leaves, scraps, manure too) broken down by a hot pile until it's "
+     "dark, crumbly and earthy-smelling; it feeds gently and builds the soil, and you can plant straight into it. "
+     "Manure is animal droppings: richer in nitrogen, but fresh it burns plants, carries weed seed and can carry E. "
+     "coli, so compost it first or spread it in fall, at least 90 to 120 days before harvesting food that touches the "
+     "soil. Rotted or composted manure is both."),
+    (r"\b(?:what|which|best|good)\b[^?]*\bcover crops?\b[^?]*\b(?:plant|sow|grow|use)\b|\bcover crops? (?:for|in) (?:the )?(?:fall|winter|autumn)\b",
+     "A cover crop for fall: cereal rye is the toughest (sow until about a month before the ground freezes; it "
+     "survives winter and holds the soil); crimson clover or hairy vetch add nitrogen (sow 6 to 8 weeks before frost, "
+     "often mixed with rye or oats); oats winter-kill in the cold and leave an easy mulch for an early spring bed; "
+     "daikon radish breaks up hard ground and rots away. Cut or turn it in 2 to 3 weeks before planting in spring."),
     (r"\bgreen manure\b",
      "A green manure is a cover crop grown to be turned in or cut and left as mulch, to feed the soil: legumes (crimson "
      "clover, hairy vetch, field peas) add nitrogen; rye, oats and buckwheat add organic matter and smother weeds. Cut "
@@ -1545,7 +1558,8 @@ GARDEN_HOW = (
      "A cold frame: a bottomless box of wood, straw bales or blocks, about 3 by 6 ft, the back 12 to 18 inches high and the front 8 to 12 so the lid slopes to the south, with an old window or a polycarbonate sheet hinged on top, on well-drained ground. Prop the lid open on sunny days (it can pass 80 F inside even in winter and cook the plants) and close it at night. Good for hardening off, early starts and greens all winter."),
     (r"\b(?:what|which)\b[^?]*\b(?:grow|plant)\b[^?]*\b(?:in|over|through) (?:the )?winter\b|\bwinter (?:garden\w*|crops|vegetables)\b",
      "What grows in winter with protection (a cold frame, low tunnel or row cover) in most places: spinach, kale, lettuce and mache, arugula, chard, Asian greens, scallions, and carrots and leeks left in the ground under mulch; garlic overwinters for summer. Plant them in late summer to early fall so they're nearly grown before days get short (under about 10 hours of light they barely grow); then they hold and are picked all winter."),
-    (r"\bmulch\w*\b[^?]*\b(?:garden|beds?|vegetables?|plants)\b|\bhow (?:do|should) (?:i|we) mulch\b",
+    (r"\bmulch\w*\b[^?]*\b(?:garden|beds?|vegetables?|plants)\b|\bhow (?:do|should) (?:i|we) mulch\b"
+     r"|^\s*(?:hey mia,? )?(?:what|which) (?:kind of |type of )?mulch (?:should|do|can) (?:i|we) use\b",  # sweep 604
      "Mulching the garden: once the soil warms in spring (early mulch keeps it cold), weed and water, then spread 2 to 4 inches of straw (not hay, which carries seed), shredded leaves, or thin layers of grass clippings from untreated lawns, kept an inch or two off the stems; wood chips for paths and perennials. It holds water, smothers weeds, keeps the soil cool and feeds it as it rots. Cardboard underneath smothers stubborn weeds."),
     # sweep 528: starting a first garden, and the pH vegetables like (the model's)
     (r"^\s*(?:hey mia,? )?how (?:do|can|should) (?:i|we) (?:start|begin|plant|make) (?:a |my |our )?(?:first |new |vegetable |veggie |food )?garden(?: (?:next|this) (?:spring|year)| in (?:the )?spring| from scratch| for the first time)?\s*[?.!]*\s*$",  # from scratch: sweep 558

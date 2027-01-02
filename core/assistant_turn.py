@@ -4753,6 +4753,11 @@ _OWN_TOOLS = (
                             r"(?:until|till|before|does it take for) (?:the |my |our )?(?:pigs?|hogs?) (?:are |is |to be )?"
                             r"(?:ready|butcher weight)|when (?:are|will) (?:the |my |our )?(?:pigs|hogs) (?:be )?ready(?: to "
                             r"butcher)?)\s*[?.!]*\s*$", re.I), True),
+    # sweep 604: soil and compost (the model's): core/crop_growing's compost, pH, mulch and raised bed rows and
+    # its new compost-or-manure and fall cover crop rows
+    ("grow_rule", re.compile(r"^\s*(?:hey mia,? )?(?:what (?:can'?t|cannot|shouldn'?t|should not|can not) (?:go|i put) in(?:to)? (?:the |my )?compost|how (?:do|can) (?:i|we) make (?:my |the )?soil less acid(?:ic)?|"
+                             r"what(?:'s| is) the best mulch for (?:a |the |my )?(?:vegetable )?garden|(?:what|which) (?:kind of )?mulch should (?:i|we) use|how (?:do|can) (?:i|we) fill a raised bed (?:cheaply|for cheap|on the cheap)|"
+                             r"what(?:'s| is) the difference between compost and manure|(?:what|which) cover crop should (?:i|we) (?:plant|sow|grow)(?: this fall| in the fall| for (?:the )?winter)?)\s*[?.!]*\s*$", re.I), True),
     # sweep 603: the maker's business (the model's): core/craft_rules' pricing (a custom piece, by the hour) and
     # new materials-cost rows, and core/money_rules' photo, website, more-Etsy-sales, when-to-post and bad review rows
     ("craft_rule", re.compile(r"^\s*(?:hey mia,? )?(?:how much (?:should|do|can) (?:i|we) charge for a custom (?:table|bench|desk|cabinet|bookshelf|piece)|"
